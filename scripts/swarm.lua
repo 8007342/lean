@@ -90,6 +90,21 @@ local function lemma_text(p, commit)
   if p:match("^lean/%.lake/") then return read(p), 0 end
   return run("git show " .. q(commit .. ":" .. p))
 end
+-- A lemma that imports another proof file can pass the axiom check only once that file is proved and compiled again:
+-- until then Lean sees its `sorry`. Such a lemma waits.
+local function ready(p)
+  if p:match("^lean/%.lake/") then return true end
+  local text = read(p) or ""
+  for m in text:gmatch("\nimport (LeanBoard%.Proofs%.[%w_.]+)") do
+    local rel = m:gsub("%.", "/")
+    local src, olean = "lean/" .. rel .. ".lean", "lean/.lake/build/lib/lean/" .. rel .. ".olean"
+    if (read(src) or "sorry"):find("%f[%w_]sorry%f[^%w_]") then return false end
+    local _, newer = run("test " .. q(olean) .. " -nt " .. q(src))
+    if newer ~= 0 then return false end
+  end
+  return true
+end
+
 local function choose(me, w)
   local mine, all = history(me)
   local best, rank, later
@@ -98,6 +113,7 @@ local function choose(me, w)
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
     if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
+    if m < w.attempts and not solved(p) and not ready(p) then goto skip end
     if m < w.attempts and not solved(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
@@ -599,6 +615,7 @@ commands["self-test"] = function()
   codes, n, info = { 124, 124, 0 }, 0, {}
   check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
   sketch.self_test(check)
+  check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("lean/LeanBoard/Proofs/Erdos269Infinite/TailLcmOne.lean"))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end

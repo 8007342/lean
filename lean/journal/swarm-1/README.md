@@ -80,3 +80,6 @@ is easy for them; outlines with gaps remain the main task.
 - 22:25 UTC: `PartialLcm` and `FactorizationLcm` were first refused because Lean saw `sorry` in a lemma they import,
   through a compiled file made before that lemma was proved. Each proved lemma is now built as soon as it is published,
   and the two answers are handed in again, unchanged, as a second try.
+- 22:30 UTC: a lemma that imports another proof file now waits until that file is proved and compiled again. The
+  planner's first answers for `FactorizationLcm`, `TailLcmOne`, `SummableLcm` and `GoodPrime` were refused for that
+  reason alone; they are handed in again, unchanged, once the runner with this rule is running.
