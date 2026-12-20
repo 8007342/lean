@@ -14,6 +14,7 @@ import { createHighlighter } from 'shiki';
 import temml from 'temml';
 import { ROOT, REPO, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
+import { progressData, progress } from './site-progress.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
@@ -44,7 +45,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 const lean = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false })
@@ -265,6 +266,7 @@ async function main() {
   for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
   out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
   out.set('site/centilean/index.html', centilean());
+  out.set('site/progress/index.html', progress(progressData(problems, modules), shell));
   out.set('site/problems/index.html', fallback());
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);

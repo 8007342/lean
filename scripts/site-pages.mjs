@@ -50,7 +50,7 @@ ${ul([
     'One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.'].filter(Boolean))}
 </div><div><h2>Not yet</h2>
 ${ul([
-    'Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof.',
+    'Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof. <a href="/progress/">The progress page</a> counts who closed each lemma.',
     'We have not shown that a team of agents is faster or cheaper than one agent. The runs so far are of different problems, so they cannot be compared. A fair test is planned.',
     'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.',
     'We have proved none of the Millennium problems.'])}
@@ -60,6 +60,7 @@ ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">
 <h3 class="grouphead">Millennium problems</h3><p class="small">${esc(th.groups.find((g) => g.id === 'millennium').blurb)} Each page reports what others have claimed, as of ${DATE}.</p>
 <div class="cards">${mill}</div></section>
 <section><h2>How we measure progress</h2>
+<p><a href="/progress/">The progress page</a> shows which lemmas are closed, who closed them, and what the attempts cost.</p>
 <p>A proof search does not end with one number that means “nearly there”. <a href="/centilean/">CentiLEAN</a> is our proposal for what to track instead. It is a proposal under review.</p></section>
 </main><footer class="wide"><p><a href="${REPO}">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>`;
   return shell({ title: 'Lean progress board', description: 'Hard mathematics proved in the open with small cooperating agents: what Lean has checked here, and how each proof came about.', current: '/', body });
@@ -188,7 +189,7 @@ ${ul([
     'It treated the death of a plan as the death of the goal.'])}
 
 <h2 id="example">Our runs so far</h2>
-<p>Every run so far had one plan, so a single false lemma would have sent it back to planning.</p>
+<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from the morning of 20 December 2026, before the swarm; <a href="/progress/">the progress page</a> has the current ones.</p>
 <div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
 ${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>

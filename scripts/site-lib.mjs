@@ -74,6 +74,7 @@ export function menu(current) {
 <nav aria-label="Site"><ul>
 <li>${link('/', 'Home')}</li>
 ${groups}
+<li>${link('/progress/', 'Progress')}</li>
 <li>${link('/centilean/', 'CentiLEAN')}</li>
 <li>${link('/board/', 'Live board')}</li>
 </ul></nav></details>`;

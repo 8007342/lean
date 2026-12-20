@@ -25,7 +25,7 @@ lean: sign_argument, rel_ne
 Take three colours other than the one on $H$, with permutations $\varphi, \psi, \chi$. For two different colours, $\varphi^{-1}\psi$ has no fixed point, since a fixed point would give one set two colours. Among three permutations, two have the same sign, and their quotient is an even permutation without fixed points. So it is enough to show that no two classes can have an even relative permutation.
 
 ## Even permutations without fixed points, up to renaming
-lean: EvenDerangement4, EvenDerangement6, IsLarge.relabel
+lean: evenDerangement4, evenDerangement6, IsLarge.relabel
 
 A permutation of $4$ points with no fixed point and even sign has cycle type $2+2$. A permutation of $6$ points with no fixed point and even sign has cycle type $3+3$ or $4+2$. All permutations of one type are conjugate. Renaming the points of the left and right halves turns the pair of classes into one where the first class pairs $i$ with $i$ and the second pairs $i$ with a fixed standard permutation of that type. Renaming keeps every colour class a Steiner system. `EvenDerangement4` and `EvenDerangement6` give the conjugating permutation, and `IsLarge.relabel` carries the renaming over to the colouring.
 
