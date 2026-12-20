@@ -90,7 +90,7 @@ test('the Millennium pages say we proved none, give a date and sources, and have
 });
 test('the landing page separates what works today from what is planned, and does not overclaim', () => {
   const html = read('site/index.html');
-  assert.match(html, /What works today/); assert.match(html, /Planned, or not shown/);
+  assert.match(html, /What works today/); assert.match(html, /Not yet/);
   assert.match(html, /have not yet contributed to a proof/);
   assert.match(html, /We have proved none of the Millennium problems\./);
   assert.doesNotMatch(html.replace(/<[^>]+>/g, ' '), /\b(solved a\b|breakthrough|faster than|chance of success is \d|\d\s?%)/i);

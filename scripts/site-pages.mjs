@@ -25,10 +25,11 @@ export function landing(problems, th, prog) {
     .map((p) => card(`/p/${p.id}/`, p.title, th.problems[p.id].card, th.problems[p.id], status(p))).join('\n');
   const mill = prog.problems.map((m) => card(`/millennium/${m.id}/`, m.title, m.card, th.problems[m.id], { id: 'millennium', label: 'Not proved here' })).join('\n');
   const body = `<main id="main" class="wide">
-<section class="intro"><h1>Can a team of agents and local tools help prove hard mathematics, and show its work?</h1>
+<section class="intro"><h1>Hard mathematics, proved in the open, one checked step at a time</h1>
 ${paras([
-    'This site follows an experiment. We state open problems in Lean, a proof checker, and try to prove them with the Tillandsias platform. Each page says how far to trust what it shows.',
-    'The far goal is large, and it may not be reachable. We want to learn whether such a system can take part in research-level formal mathematics. The furthest target we have written down is a second, independent Lean proof of two Navier–Stokes cases that others have already claimed. We do not claim to have solved any famous problem, and none of our results is first.'])}
+    'Tillandsias is a platform where many small AI agents work together: some in the cloud, some on one ordinary workstation. Here we point it at mathematics. The agents plan and prove, and Lean, a proof checker, decides what counts.',
+    'We aim high: at all seven Millennium problems. Where others already have a proof or a claim, we want to check it, extend it and explain it. Our furthest target is a second, independent Lean proof of two Navier–Stokes cases. We start small, with known results, so that every part of the method can be tested.',
+    'We publish the way each proof was found as well as the proof: the plan, the dead ends, the cost, and points where anyone can pick up the work. If the method helps us, it should help other researchers too.'])}
 </section>
 <section><h2>How it works</h2>
 <ol class="how">
@@ -38,17 +39,17 @@ ${paras([
 <li><strong>Check.</strong> A script asks the Lean kernel to replay the proof. Only then does a page say that a problem is checked here.</li>
 <li><strong>Record.</strong> Every step is kept, so you can walk back from the result to the start, open any snapshot, and continue from it.</li>
 </ol>
-<p>Tillandsias is the platform that this project is a test bed for. It runs a project in a container, with agents, small local tools and a queue for heavy jobs beside it.</p></section>
+<p>Tillandsias gives each project its own safe workspace, with the agents, the tools and a queue for heavy jobs. Splitting the work into small, focused jobs is the idea we are testing: each agent needs little context, and a weak one can waste time but cannot get a false proof accepted.</p></section>
 <section class="two"><div><h2>What works today</h2>
 ${ul([
     `Checked by the Lean kernel here: ${list(checked)}.`,
     `In progress, with the statement in Lean and the proof not finished: ${list(progress)}.`,
     fresh.length ? `Not started: ${list(fresh)}.` : '',
-    'A planner and several smaller provers can split a theorem and close its lemmas. Every run is recorded.'].filter(Boolean))}
-</div><div><h2>Planned, or not shown</h2>
+    'One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.'].filter(Boolean))}
+</div><div><h2>Not yet</h2>
 ${ul([
     'Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof.',
-    'We have not shown that a team of agents is faster or cheaper than one agent. One run is on record, with nothing to compare it with.',
+    'We have not shown that a team of agents is faster or cheaper than one agent. The runs so far are of different problems, so they cannot be compared. A fair test is planned.',
     'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.',
     'We have proved none of the Millennium problems.'])}
 </div></section>
@@ -59,7 +60,7 @@ ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">
 <section><h2>How we measure progress</h2>
 <p>A proof search does not end with one number that means “nearly there”. <a href="/centilean/">CentiLEAN</a> is our proposal for what to track instead. It is a proposal under review.</p></section>
 </main><footer class="wide"><p><a href="${REPO}">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>`;
-  return shell({ title: 'Lean progress board', description: 'Open problems stated in Lean, what has been checked here, and how each proof came about.', current: '/', body });
+  return shell({ title: 'Lean progress board', description: 'Hard mathematics proved in the open with small cooperating agents: what Lean has checked here, and how each proof came about.', current: '/', body });
 }
 
 // ---------------------------------------------------------------------------------------------

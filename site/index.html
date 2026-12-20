@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lean progress board</title><meta name="description" content="Open problems stated in Lean, what has been checked here, and how each proof came about.">
+<title>Lean progress board</title><meta name="description" content="Hard mathematics proved in the open with small cooperating agents: what Lean has checked here, and how each proof came about.">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
 <body><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -16,9 +16,10 @@
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 <main id="main" class="wide">
-<section class="intro"><h1>Can a team of agents and local tools help prove hard mathematics, and show its work?</h1>
-<p>This site follows an experiment. We state open problems in Lean, a proof checker, and try to prove them with the Tillandsias platform. Each page says how far to trust what it shows.</p>
-<p>The far goal is large, and it may not be reachable. We want to learn whether such a system can take part in research-level formal mathematics. The furthest target we have written down is a second, independent Lean proof of two Navier–Stokes cases that others have already claimed. We do not claim to have solved any famous problem, and none of our results is first.</p>
+<section class="intro"><h1>Hard mathematics, proved in the open, one checked step at a time</h1>
+<p>Tillandsias is a platform where many small AI agents work together: some in the cloud, some on one ordinary workstation. Here we point it at mathematics. The agents plan and prove, and Lean, a proof checker, decides what counts.</p>
+<p>We aim high: at all seven Millennium problems. Where others already have a proof or a claim, we want to check it, extend it and explain it. Our furthest target is a second, independent Lean proof of two Navier–Stokes cases. We start small, with known results, so that every part of the method can be tested.</p>
+<p>We publish the way each proof was found as well as the proof: the plan, the dead ends, the cost, and points where anyone can pick up the work. If the method helps us, it should help other researchers too.</p>
 </section>
 <section><h2>How it works</h2>
 <ol class="how">
@@ -28,11 +29,11 @@
 <li><strong>Check.</strong> A script asks the Lean kernel to replay the proof. Only then does a page say that a problem is checked here.</li>
 <li><strong>Record.</strong> Every step is kept, so you can walk back from the result to the start, open any snapshot, and continue from it.</li>
 </ol>
-<p>Tillandsias is the platform that this project is a test bed for. It runs a project in a container, with agents, small local tools and a queue for heavy jobs beside it.</p></section>
+<p>Tillandsias gives each project its own safe workspace, with the agents, the tools and a queue for heavy jobs. Splitting the work into small, focused jobs is the idea we are testing: each agent needs little context, and a weak one can waste time but cannot get a false proof accepted.</p></section>
 <section class="two"><div><h2>What works today</h2>
-<ul><li>Checked by the Lean kernel here: Example: a prime above every n; Erdős 1084: easy upper bound in the plane.</li><li>In progress, with the statement in Lean and the proof not finished: Erdős 889: two new primes; Erdős 269: the infinite-P case is irrational; Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8.</li><li>Not started: Sperner's lemma.</li><li>A planner and several smaller provers can split a theorem and close its lemmas. Every run is recorded.</li></ul>
-</div><div><h2>Planned, or not shown</h2>
-<ul><li>Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof.</li><li>We have not shown that a team of agents is faster or cheaper than one agent. One run is on record, with nothing to compare it with.</li><li>No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.</li><li>We have proved none of the Millennium problems.</li></ul>
+<ul><li>Checked by the Lean kernel here: Example: a prime above every n; Erdős 1084: easy upper bound in the plane.</li><li>In progress, with the statement in Lean and the proof not finished: Erdős 889: two new primes; Erdős 269: the infinite-P case is irrational; Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8.</li><li>Not started: Sperner's lemma.</li><li>One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.</li></ul>
+</div><div><h2>Not yet</h2>
+<ul><li>Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof.</li><li>We have not shown that a team of agents is faster or cheaper than one agent. The runs so far are of different problems, so they cannot be compared. A fair test is planned.</li><li>No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.</li><li>We have proved none of the Millennium problems.</li></ul>
 </div></section>
 <section><h2>The problems</h2>
 <h3 class="grouphead">Erdős problems</h3><p class="small">Questions asked by Paul Erdős, stated in Lean by Google DeepMind’s formal-conjectures project.</p><div class="cards"><article class="card themed" style="--a:#0b5cad;--ad:#7db8f7"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Seven points, each with a circle of width 1. Two circles touch exactly when their points are 1 apart. Here there are 12 such pairs, fewer than 3 times 7." focusable="false">
@@ -95,7 +96,7 @@
 <text class="tx" x="39" y="46">210</text>
 </svg></div>
 <h3><a class="stretch" href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></h3>
-<p class="chip s-progress">In progress</p><p>Common multiples of infinitely many primes add up to an irrational number.</p></article>
+<p class="chip s-progress">In progress</p><p>Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</p></article>
 <article class="card themed" style="--a:#6b3fa0;--ad:#c4a3f0"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A small case: the six pairs from {1, 2, 3, 4}. Two are joined when they share one number. Opposite pairs share none, so three colours are enough here." focusable="false">
 <line class="si" x1="80" y1="16" x2="121.6" y2="33"/>
 <line class="si" x1="80" y1="16" x2="38.4" y2="67"/>
