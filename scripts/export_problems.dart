@@ -122,6 +122,9 @@ Map<String, dynamic> _export(
   if (fresh && result == null) {
     throw FormatException('$id: missing from lean/check-report.json');
   }
+  if (fresh && (result!['decl'] != q['decl'] || result['module'] != module)) {
+    throw FormatException('$id: the last check was of a different proof');
+  }
   final level = fresh ? result!['level'] as String : 'stale';
   q['check'] = {
     'level': level,

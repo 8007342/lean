@@ -20,6 +20,13 @@ theorem f_le_of_forall {d n B : ℕ}
     (h : ∀ s : Finset (ℝ^ d), s.card = n → (∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) →
       unitDistNum s ≤ B) :
     f d n ≤ B := by
-  sorry
+  unfold f
+  refine ciSup_le' fun s => ?_
+  refine ciSup_le' fun hcard => ?_
+  refine ciSup_le' fun hsep => ?_
+  refine h s hcard fun p hp q hq hpq => ?_
+  have h1 : (1 : ENNReal) ≤ edist p q := hsep hp hq hpq
+  rw [edist_dist] at h1
+  exact ENNReal.one_le_ofReal.mp h1
 
 end Erdos1084

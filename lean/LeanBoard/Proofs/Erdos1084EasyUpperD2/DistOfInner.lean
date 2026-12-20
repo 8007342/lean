@@ -17,6 +17,14 @@ open scoped EuclideanGeometry
 theorem dist_lt_one_of_inner {p q q' : ℝ^ 2} (hq : dist p q = 1) (hq' : dist p q' = 1)
     (h : 1 / 2 < (q 0 - p 0) * (q' 0 - p 0) + (q 1 - p 1) * (q' 1 - p 1)) :
     dist q q' < 1 := by
-  sorry
+  have hq2 : (p 0 - q 0) ^ 2 + (p 1 - q 1) ^ 2 = 1 := by
+    simp only [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs] at hq
+    exact Real.sqrt_eq_one.mp hq
+  have hq2' : (p 0 - q' 0) ^ 2 + (p 1 - q' 1) ^ 2 = 1 := by
+    simp only [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs] at hq'
+    exact Real.sqrt_eq_one.mp hq'
+  simp only [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs]
+  rw [Real.sqrt_lt' one_pos]
+  nlinarith [hq2, hq2', h]
 
 end Erdos1084
