@@ -104,20 +104,19 @@ ${scene('lost')}
 
 // ---------------------------------------------------------------------------------------------
 export function centilean() {
-  const rows = [
-    ['The statement was locked', '08:42:37', 'no plan yet', '1', '1', 'not counted'],
-    ['The plan was made', '08:44:28', '0 of 5', '5', '1', num(55806)],
-    ['Lemmas 3 and 4 were closed', '08:45:25', '2 of 5', '3', '1', num(139273)],
-    ['Lemmas 2 and 5 were closed', '08:45:26', '4 of 5', '1', '1', num(221777)],
-    ['Lemma 1 was closed', '08:45:37', '5 of 5', '0', 'none left', num(265403)],
-    ['The checker accepted the proof', '08:46:45 and 08:47:43', '5 of 5', '0', 'none left', num(265403)],
+  const run = (id, name) => `<a href="/p/${id}/">${name}</a>`;
+  const rows = [ // counted by Lean on 20 December 2026; tokens from the journals
+    [run('erdos-1084-easy-upper-d2', 'Erdős 1084'), 'Proved and checked', '5 of 5', '0', '0', num(265403)],
+    [run('erdos-889-v0-gt-1', 'Erdős 889'), 'Proved and checked', '5 of 5', '0', '0', num(58629)],
+    [run('erdos-269-infinite', 'Erdős 269'), 'Being worked on', '2 of 13', '11', '0', num(169658)],
+    [run('erdos-835', 'Erdős 835'), 'Being worked on', '4 of 10', '6', '0', num(154521)],
   ];
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif({ motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' })}</div><div>
 <p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
-<p class="note"><strong>This is a proposal under review.</strong> An independent review on 20 December 2026 confirmed the proved rules and found <a href="#review">real gaps</a>, which are being fixed. Nothing here is final, and most of it is not yet built. The numbers in the worked example are real.</p>
+<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and most of it is not yet built. The numbers on this page are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
-<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance yet</a><a href="#blunder">Blunders</a><a href="#proved">What is proved</a><a href="#review">What a review found</a><a href="#example">Worked example</a><a href="#resume">Resume</a></nav>
+<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#resume">Resume</a></nav>
 
 <h2 id="idea">Where the idea came from</h2>
 ${paras([
@@ -131,68 +130,72 @@ ${paras([
     'But nobody chooses the worst lemma against us. A lemma was true or false before we looked. So a number here is a measure of our own ignorance, not a score against an opponent. Also, two plans can share a lemma, and then one failure sinks both. A chess move never works like that.'])}
 
 <h2 id="state">What we track</h2>
-<p>CentiLEAN is a set of five things, not one number. The first three are facts. The last two are estimates, and are kept apart.</p>
-<div class="scroll"><table><thead><tr><th>What</th><th>Kind</th><th>In plain words</th></tr></thead><tbody>
-<tr><td><strong>Work finished</strong></td><td>Fact</td><td>Which lemmas Lean has closed. Closing a lemma never lowers this.</td></tr>
-<tr><td><strong>Where we stand</strong></td><td>Fact</td><td>Open, proved or refuted. Once decided, it stays decided.</td></tr>
-<tr><td><strong>How far to go, and what would sink it</strong></td><td>Fact, given the plan</td><td>The fewest open lemmas that would finish the job, and the fewest false lemmas that would end it. “One false lemma would end this plan” is a sentence we expect to print often.</td></tr>
-<tr><td><strong>The chance</strong></td><td>Estimate</td><td>The share of comparable runs that end checked within their budget. It is an interval, not a point.</td></tr>
-<tr><td><strong>The evidence</strong></td><td>Count</td><td>How many earlier forecasts of the same kind have been settled, and how many attacks a lemma has survived.</td></tr>
+<p>CentiLEAN is a record of a search, in plain counts. It is not a score. Everything in it is read from Lean or from the journal.</p>
+<div class="scroll"><table><thead><tr><th>What</th><th>In plain words</th></tr></thead><tbody>
+<tr><td><strong>Where the goal stands</strong></td><td>Proved, being worked on, in need of a new plan, or refuted. Only a counterexample to the goal itself can refute it.</td></tr>
+<tr><td><strong>Lemmas checked</strong></td><td>How many Lean has accepted, each counted once, and how many of them a current plan still uses.</td></tr>
+<tr><td><strong>Lemmas open or suspect</strong></td><td>A suspect lemma has a possible counterexample that Lean has not confirmed. Nobody works on proving it until that is settled.</td></tr>
+<tr><td><strong>Plans</strong></td><td>How many are alive and how many have died. Dead plans stay on the list.</td></tr>
+<tr><td><strong>Blunders so far</strong></td><td>Lemmas that turned out to be false. This count never goes down.</td></tr>
+<tr><td><strong>Effort</strong></td><td>Failed attempts, and tokens used out of the budget that was set before the run.</td></tr>
+<tr><td><strong>Attacks</strong></td><td>Whether anyone looked for a counterexample, how, and how far.</td></tr>
 </tbody></table></div>
-<p class="small">A progress number is never a chance of success. A plan can be wrong, and the work finished says nothing about how much remains.</p>
+<p class="small">None of this is a chance of success. One open lemma can hold all the difficulty, and nothing here measures that.</p>
 
-<h2 id="chance">Why no chance of success is shown yet</h2>
+<h2 id="next">Choosing what to do next</h2>
 ${paras([
-    'We have defined a score on the Stockfish pattern, called cL, where 100 cL would mean that half of comparable runs end checked. We hold it back. Stockfish’s scale was fitted to millions of games. We have only a few runs, each of a different kind.',
-    'Our rule is that a chance may be shown for a kind of problem only when at least 30 forecasts of that kind have come true or failed, at least one of them was a refuted lemma, and the forecasts beat simply quoting the average. Thirty is a proposal. Today, no kind passes. Until then a page shows counts, such as “5 lemmas closed, none refuted, in 1 run”.',
-    'A forecast is written down before its outcome. One edited afterwards is void.'])}
+    'The same record gives advice: attack a suspect lemma first, write a new plan when every plan has died, stop when the budget is spent, and otherwise work on the lemma that looks cheapest and has failed least.',
+    'That last rule is fair, and Lean has checked the proof. However badly the other lemmas go, no open lemma is left waiting for ever. Fair does not mean clever: the rule cannot promise to pick the best lemma.'])}
+
+<h2 id="chance">Why no chance of success is shown</h2>
+${paras([
+    'Our first version had a chance in it, worked out from the chances of the lemmas. The review showed that its definition and its proof were about different things, so we took it out.',
+    'It can return only as Stockfish does it: as how often whole runs of the same kind really ended in a checked proof. That needs at least 30 finished runs of a kind, with some failures among them. We have four runs, each of a different problem.'])}
 
 ${scene('fog')}
 <h2 id="blunder">What a blunder is</h2>
 ${paras([
-    'A blunder is a lemma that Lean shows to be false, by a proof of its opposite or by a counterexample that the kernel or <code>decide</code> confirms. An opinion that a lemma “looks false” does not count.',
-    'A blunder ends its plan. The lemmas already closed stay true and stay in the record, but they no longer count towards the theorem. This is why “four of five lemmas closed” can be worth nothing: if the fifth is false, the work still standing is zero.',
-    'To catch blunders early, the plan is to attack each open lemma before a prover is paid for it: try its opposite with cheap tools first. Surviving an attack never lowers the chance that a lemma is true, but how much it raises it depends on how many false lemmas that attack would have caught. The first measurement is below: simple attacks miss many false lemmas. So survived attacks are shown as a count and move no number.'])}
+    'A blunder is a lemma that Lean shows to be false. It ends every plan that uses the lemma. It does not end the goal: the page then says “Every plan so far was refuted. The theorem itself has not been refuted. A new plan is needed.”',
+    'The lemmas already checked are still true. They wait, unused, until a new plan picks them up, and they are never counted twice.',
+    'None of our plans has been refuted yet. That is not evidence that our planners are good: most lemmas were never attacked.'])}
 
-<h2 id="proved">What is proved, and what cannot be</h2>
-<p>The rules of CentiLEAN are modelled in Lean, in a file of about 900 lines. Our design note records that it compiled with 29 theorems and no new axioms when it was written. In plain words, it proves that:</p>
-${ul([
-    'a better part never gives a worse whole;',
-    'a false lemma refutes its plan, and a proved plan proves its goal;',
-    'once a goal is decided, no later step undoes it;',
-    '“fewest lemmas left” and “fewest false lemmas that would sink it” are the true minimums, as long as no lemma is shared;',
-    'work finished is never lowered by a search step;',
-    'a chance interval, computed by the stated rules, is correct whatever way the lemmas depend on each other;',
-    'the Brier score, which we use to judge forecasts, rewards honest chances.'])}
-<p>It also shows by example that some tempting rules fail. Multiplying lemma chances is wrong: two lemmas at one half could give a plan chance of zero, one half or one quarter, depending on how they depend on each other. Counting shared lemmas twice is wrong. And “nearly done” can mean nothing, as above.</p>
-<p><strong>What no proof can give:</strong> that an estimate is right. Every theorem about chances starts from the assumption that the inputs are correct. Only outcomes can test that, and that is the point of recording forecasts. Likewise nothing proves that a weight reflects difficulty, that an attack has power, or that nobody missed a better plan.</p>
-
-<h2 id="review">What an independent review found</h2>
-<p>A second agent, which had no part in the design, tried to break it. The proved rules held. These gaps did not:</p>
-${ul([
-    'The state did not record the effort spent or the blunders so far, and both matter when deciding whether to go on.',
-    'The rule for choosing the next lemma had no memory. It could pick the same failed lemma for ever.',
-    '“Fewest lemmas left” is useful for choosing work, but it does not measure progress. It can rise when a plan gets better.',
-    'A refuted plan was treated as the end of the goal, when it only means that a new plan is needed.'])}
-<p>The review also tested the attacks on 36 false lemmas, written to look like honest mistakes, and 14 true ones:</p>
+<h2 id="attack">Attacking our own lemmas</h2>
+<p>The best time to find a false lemma is before anyone tries to prove it. So we measured which attacks work, on 36 false lemmas written to look like honest mistakes, and 14 true ones:</p>
 <div class="scroll"><table><thead><tr><th>Attack</th><th>False lemmas caught, of 36</th></tr></thead><tbody>
 <tr><td>Simple Lean tactics on the opposite statement</td><td>0</td></tr>
 <tr><td>Random testing with Lean’s <code>plausible</code></td><td>3</td></tr>
 <tr><td>A search through small numbers</td><td>26 suspected, 15 confirmed by a cheap check</td></tr>
 </tbody></table></div>
-<p>No true lemma was accused. The false lemmas were chosen to be quick to settle, so the real success rate is probably lower.</p>
+<p>No true lemma was accused. The search through small numbers now comes first in the design. It cannot touch lemmas about things a computer cannot list, such as infinite sums, and the page will say “could not be searched” for those. The false lemmas were chosen to be quick to settle, so the real success rate is probably lower.</p>
 
-<h2 id="example">A worked example: Erdős 1084</h2>
-<p>This was our first finished run, for <a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a>. A planner and five smaller provers closed five lemmas. We replay it as CentiLEAN would have shown it. We assumed that one plan was in the tree, that each open lemma counts as one, and that the glue between lemmas counts as closed because the skeleton compiled.</p>
-<div class="scroll"><table><thead><tr><th>Step</th><th>Time (UTC)</th><th>Lemmas closed</th><th>Left to prove</th><th>False lemmas that would end it</th><th>Tokens so far</th></tr></thead><tbody>
-${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n')}
+<h2 id="proved">What is proved, and what cannot be</h2>
+<p>The rules are modelled in Lean, in <a href="${REPO}/blob/main/lean/CentiLean/Core.lean">a file anyone can check</a>. Among other things, it proves that:</p>
+${ul([
+    'a false lemma ends exactly the plans that use it;',
+    'when every plan has died, the goal needs a new plan and is not refuted, and a new plan brings it back;',
+    'the history only grows: effort, failed attempts, checked lemmas, blunders and dead plans never go down;',
+    'a suspect lemma changes nothing until Lean has confirmed it;',
+    'the rule for choosing the next lemma is fair.'])}
+<p>It also shows by example that some tempting rules fail, such as multiplying the chances of the lemmas.</p>
+<p><strong>What no proof can give:</strong> that a lemma is easy, that an attack would have found the mistake, or that nobody missed a better plan.</p>
+
+<h2 id="review">How the first version failed</h2>
+<p>An agent that had no part in the design tried to break it on 20 December 2026. The proved rules held, but the measure had real gaps, and this page describes the repaired version:</p>
+${ul([
+    'It did not record effort or past blunders, so a fresh start and a third rescue attempt looked the same.',
+    'Its rule for choosing the next lemma had no memory, and could pick the same failed lemma for ever.',
+    'It showed “fewest lemmas left” as progress, although that number can rise when a plan gets better.',
+    'It treated the death of a plan as the death of the goal.'])}
+
+<h2 id="example">Our runs so far</h2>
+<p>Every run so far had one plan, so a single false lemma would have sent it back to planning.</p>
+<div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
+${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
 ${ul([
-    'From the first second until the last lemma, one false lemma would have lost the run, and no second plan existed in Lean. At 08:45:26 the state was “four of five”, which looks close and could have been worth nothing.',
-    'No attack on any lemma was recorded. The run was safe in hindsight, not by evidence.',
-    'The chance column is empty on purpose. With lemma chances anywhere from one half to one, the honest interval for the plan is zero to one: it says nothing. So none is shown.',
-    'In hindsight the lemmas needed 8 compile attempts in all (2, 1, 3, 1, 1). Counted by attempts, the work left would have read 8, 4, 2, 0. That is a measurement afterwards, not a forecast.',
-    'This was one easy theorem, and a proof of a stronger bound is known. The agents were told not to look for one, and may have seen one in training. This example cannot tell a good forecaster from an overconfident one.'])}
+    'Erdős 1084 at 08:45:26 shows why counts need care. Four of five lemmas were checked, which looks nearly done. Had the fifth been false, a new plan would have been needed, with those four waiting unused.',
+    'In Erdős 835, proving one lemma made three others valid at once: they were large checked searches that rested on it.',
+    'The tokens of the session that coordinates the agents are not counted.'])}
 
 <h2 id="resume">How partial progress is resumed</h2>
 ${paras([
@@ -207,5 +210,5 @@ ${paras([
     'Branches that hold snapshots are merged, never squashed or rebased, because that would destroy the snapshots. Before anything from a run is staged, <code>lua scripts/journal.lua lint</code> must pass: it refuses private data.',
     'A script that computes the state above from a snapshot is planned. It does not exist yet.'])}
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
-  return shell({ title: 'CentiLEAN · Lean progress board', description: 'A proposal for measuring progress on a proof: what is finished, where we stand, how far to go, and why no chance of success is shown yet. Under review.', current: '/centilean/', themed: true, style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
+  return shell({ title: 'CentiLEAN · Lean progress board', description: 'A proposal for recording the search for a proof: what is checked, what is open, what went wrong and what it cost. No chance of success is shown. Under review.', current: '/centilean/', themed: true, style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
 }

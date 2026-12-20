@@ -18,7 +18,7 @@ planner's short paper proof and the Mathlib names it suggested, ending in `sorry
   proof, so a model cannot change the statement.
 - **Local Experts are on:** the Mathlib lemma finder suggests lemmas before the first try and after most
   errors. It must have passed its own test first. The best model also runs once with it off.
-- At most 8,000 tokens a reply, temperature 0.6, and at most 3 hours a model. Attempts that did not run
+- At most 16,000 tokens a reply, temperature 0.6, and at most 3 hours a model. Attempts that did not run
   because time was up are reported as not run.
 - In this part, one model at a time, with nothing else on the GPU except the embedder.
 
@@ -40,6 +40,17 @@ fit on the GPU running on the CPU.
 | Qwen4-35B-A3B | 34.6 GB, partly on the CPU | general |
 | Goedel-Prover-V2-8B Q4_K_M | 5.0 GB | trained for Lean |
 | Goedel-Prover-V3 Q4_K_M | 16.8 GB | trained for Lean |
+
+## Changed after the first four attempts, which were voided
+
+On 2026-12-20, before any counted attempt (reasons in `void/README.md`):
+
+- The Goedel models get the request they were trained on; the others get short instructions. All see the same
+  file and the same lemma suggestions.
+- An answer may be bare tactics or a whole Lean file. From a file, the harness takes the proof of our theorem and
+  any helper lemmas before it. The statement never comes from the model.
+- The limit for a reply went from 8,000 to 16,000 tokens, for every model.
+- Nothing is recorded when the inference service fails to answer.
 
 ## What it can and cannot show
 

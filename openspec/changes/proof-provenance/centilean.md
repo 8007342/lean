@@ -1,35 +1,31 @@
 # Design: CentiLEAN, a measure for the search for a proof
 
-Status: proposal, 2026-12-20. Nothing is built. The model is `lean/CentiLean/Core.lean` (895
-lines, core Lean only). It compiles with Lean 4.37.1 (`cd lean && lake env lean
-CentiLean/Core.lean`): exit code 0, no warnings, no `sorry`, no `native_decide`, no new axiom;
-the 29 theorems it prints use at most `propext`, `Classical.choice` and `Quot.sound`. This file
-follows `centicolons.md` (sections 7 and 8) and `ledger-core.md`, and changes neither.
+Status: proposal, 2026-12-20, **second version, after an independent review**
+(`centilean-review.md`). Nothing is built. The model is `lean/CentiLean/Core.lean` (1670 lines,
+core Lean only). It compiles with Lean 4.37.1 (`cd lean && lake env lean CentiLean/Core.lean`):
+exit code 0, no warnings, no `sorry`, no `native_decide`, no new axiom; the 46 theorems it prints
+use at most `propext`, `Classical.choice` and `Quot.sound`. This file follows `centicolons.md`
+(sections 7 and 8) and `ledger-core.md`, and changes neither.
 
 ## 0. Summary
 
-- **CentiLEAN is a state of five fields, not one number**: closed work, verdict, the least work
-  left to prove and the least number of refutations that lose, a chance interval, and the
-  evidence behind that interval. The first three are facts. The last two are estimates.
-- **The right theory is the AND/OR tree with proof numbers, not minimax between two players.**
-  A goal is an OR over plans; a plan is an AND over lemmas. Minimax is the special case where
-  AND is a minimum (proved: `rank_and`, `rank_or`), but nobody chooses the worst lemma against
-  us: a lemma was true or false before we looked.
-- **The opponent is built, not met**: a refuter that attacks every open lemma. A Lean-checked
-  refutation is a blunder, and it ends the plan (proved).
-- **A scalar "cL" on the Stockfish pattern is defined but may not be shown yet.** Stockfish's
-  +1.00 means a 50 % win rate because it was fitted to 5.6 million games. We have one run.
-- **Refuted:** multiplying lemma chances; proof numbers as a bound when lemmas are shared;
-  pruning by one number while ranking by another; "one run shows calibration".
-- **Not solved:** nothing here measures difficulty, and no theorem says an estimate is right.
+- **CentiLEAN is a record of a search, in counts**: what Lean has settled, what is suspected,
+  effort against budget, failed attempts, plans that died. It is not a score and shows no chance.
+- **The theory that fits is the AND/OR tree, not two players.** A goal is an OR over plans; a
+  plan is an AND over lemmas. Nobody picks our worst lemma: it was true or false before we looked.
+- **The opponent is built**: a refuter. Measured by the review on 36 planted false lemmas, the
+  refuter of the first version caught 3. A numeric search found 26; Lean confirmed 15 cheaply.
+- **A blunder ends a plan, not the goal.** A goal whose plans are all refuted "needs a plan".
+  Its closed lemmas stay closed and are counted once, whoever reuses them.
+- **Given up after the review:** `pn` and `dn` as readings, the chance interval, cL increments.
+- **Not solved:** nothing measures difficulty, and no theorem says an estimate is right.
 
 ## 1. How to read this
 
-- **Fetched** means a sub-agent opened that URL on 2026-12-20 and the claim is quoted or read
-  from it. **Not verified** means the source was blocked (arxiv.org, nature.com, lczero.org,
-  chessprogramming.org) and the claim rests on a search snippet or on memory, as marked.
-- **Proved** names a theorem in `Core.lean`. **Fails** names a compiled counterexample there.
-- **Measured** is read from a file or computed from the tree. **Estimated** is somebody's guess.
+- **Fetched**: a sub-agent opened that URL on 2026-12-20. **Not verified**: the source was
+  blocked (arxiv.org, nature.com, lczero.org, chessprogramming.org), as marked.
+- **Proved** names a theorem in `Core.lean`; **fails** names a compiled counterexample there.
+- **Measured (review)** is read from `centilean-review.md`, part 2; I did not repeat it.
 
 ## 2. Research
 
@@ -59,13 +55,13 @@ GitHub (fetched). How Fairy-Stockfish changes search per variant: not verified.
 | Engine idea | What it is | Counterpart in proof search |
 |---|---|---|
 | Alpha-beta | Stop examining a move once it is shown worse than one already examined; same result as minimax | **Real, in a simpler form.** One proved plan decides an OR; one refuted lemma decides an AND; the rest need no work (`proved_stable`, `refuted_stable`). The α and β windows themselves have no meaning without a scalar value |
-| Iterative deepening | Repeat a depth-limited search with growing limits | **Real.** Grow the budget per lemma instead of the depth (D6: 8 rounds, then replan). df-pn does this with proof-number thresholds (not verified) |
-| Quiescence | Do not evaluate an unstable position; search on until it is quiet | **Real.** Do not estimate a lemma while cheap automation can still change it: run the cheap list of D6 on the lemma and on its negation first |
+| Iterative deepening | Repeat a depth-limited search with growing limits | **Real.** Grow the budget per lemma instead of the depth: attempts add to a lemma's key until another lemma is tried (`fair`) |
+| Quiescence | Do not evaluate an unstable position; search on until it is quiet | **Real.** Do not estimate a lemma while cheap automation can still change it: attack it first (section 5) |
 | Horizon effect | Trouble beyond the depth limit is invisible | **Real, and worse.** A false lemma is invisible at any depth until attacked. This is trap 2 of `centicolons.md` 8.6 |
 | Null move | Pass; if the position still wins, cut | **None.** There is no pass. The skeleton check ("the theorem compiles with only the lemmas missing") looks similar and is exact, not a heuristic |
-| Late move reductions | Search later-ranked moves less deeply; re-search if one surprises | **Plausible, untested.** Smaller model and budget for lemmas ranked easy, as the 1084 run did; a failure sends the lemma back at full budget |
+| Late move reductions | Search later-ranked moves less deeply; re-search if one surprises | **Plausible, untested.** Smaller model and budget for lemmas ranked easy, as the runs did |
 | Aspiration window | Search inside a guessed score window; a miss costs a re-search | **Weak.** A budget set from the estimate. Running out is a signal to replan, at the price of the work spent |
-| Transposition table | A cache of positions already seen | **Real.** Results keyed by statement hash (the ledger's ids). It turns the tree into a graph, where proof numbers stop being bounds (section 6, R2) |
+| Transposition table | A cache of positions already seen | **Real.** Results keyed by statement hash (the ledger's ids). It turns the tree into a graph, where proof numbers stop being bounds (R2) |
 | Leela: PUCT search with a learned policy and value | Replaces rollouts by a network | **Real and dominant** in the systems of 2.3. It needs a value learned from very many outcomes, which we do not have |
 | Fairy-Stockfish | Stockfish's search with rules and evaluation per variant | **Real as a warning.** One core, one calibration **per class** of problem, prover tier and budget. An anchor fitted on one class says nothing about another |
 
@@ -85,265 +81,266 @@ GitHub (fetched). How Fairy-Stockfish changes search per variant: not verified.
 | Brier score = mean of (forecast − outcome)², strictly proper, = reliability − resolution + uncertainty; rule of three: no event in n trials gives a 95 % interval of 0 to 3/n; rule of succession (s + 1)/(n + 2) | Wikipedia pages of those names | Fetched |
 
 **Conclusion.** The operator's guess is right: *plan = OR choice, lemmas = AND* fits, and the
-field already uses it. Minimax is the same arithmetic on three values, but the picture of an
-opponent who picks our worst lemma misleads in two ways. No one optimises against us, so a
-value is a chance over our own ignorance, not a guaranteed score. And unlike a chess move, a
-lemma shared by two plans fails in both at once. HTPS multiplies child values to **rank** what to
-expand, and says the independence is assumed. That is fine for steering search. It is not
-fine for a number shown to a reader (R1).
+field already uses it. Minimax is the same arithmetic on three values, but no one optimises
+against us, and a lemma or an idea shared by two plans fails in both at once. HTPS multiplies
+child values to **rank** what to expand and says the independence is assumed; that is fine for
+steering a search and not for a number shown to a reader (R1).
 
-## 3. The state
+## 3. The review, finding by finding
 
-| Field | Unit | Kind | What is proved about it |
-|---|---|---|---|
-| **Closed work** `C` | cc, from the ledger core | Measured | The ledger's T1 to T9. Here: no search step lowers it (`closed_mono`); new estimates cannot touch it (`reestimate_keeps_facts`) |
-| **Live work** `L ≤ C` | closed lemmas in a plan that is not refuted | Measured | `live_le_closed`. Falls to 0 for a plan when one of its lemmas is refuted (example `almost`) |
-| **Verdict** | proved, refuted, open | Computed from the tree | Monotone backup; stable once decided (section 6) |
-| **To prove** `pn` | open lemmas, or estimated attempts when weights are given | Computed. With weight 1 it is a count; with other weights it is as good as the weights | Least over all ways to finish, and attained, **in a tree** (`pn_sound`, `pn_attained`) |
-| **To lose** `dn` | refutations | Computed | Least number of false lemmas that kill the goal (`dn_sound`, `dn_attained`). `dn = 1` means one blunder loses |
-| **Chance** `[lo, hi]` | share of comparable runs that end kernel-checked within the budget | **Estimated** | Only: if the lemma intervals are right, the goal's interval is right, whatever the dependence (`interval_sound`) |
-| **Evidence** | `n` resolved forecasts of the same class; attacks survived, by kind | Measured | Nothing; it is a count |
+| Finding | Judgement | Evidence, and what changed |
+|---|---|---|
+| F1. The state has no effort, attempts or blunders; `select` never learns and starves a plan | **Accepted** | Its examples compile here (`Ta`, `Tb`, `select_after_failure`, `starve`). New: `Run`, `view`, `pick`, `fair` |
+| F1, the fix "let `select` read estimate + attempts" | **Refuted as stated** | Inside a plan `select` reads the refutation weights: with a proving weight of 100, lemma 1 is still named first (compiled). `pick` reads one key instead |
+| F2. A refuted plan at the root can never be replanned; "refuted" reads as "false"; closed work counts a reused lemma twice | **Accepted** | Compiled (`repaired`: 10 for 5). New: `Goal`, `needsPlan`, work counted by lemma id |
+| F2. "Live work falls to 0 overstates the loss" | **Accepted in wording, not in arithmetic** | Until a plan reuses them, no living plan needs those lemmas: live is 0. They are **idle**, not lost; after the repair live is 4 again (compiled) |
+| F3. `dn` is 1 for every single plan, and 2 for two plans that fail together | **Accepted** | `dn_single_plan`. `dn` is no longer shown |
+| F4. `pn` is not progress; the unsplit plan wins | **Accepted** | Compiled (`e0` against `e3`, `X`, `Y`, `lazy`). `pn` is no longer shown |
+| F5. The chance is defined with a budget, the theorem has none; "+100 cL" is wrong; rule 3 can never be met; the interval is empty at 13 lemmas | **Accepted, all four** | Compiled. Section 8 |
+| F6. Some theorems hold by construction | **Accepted** | Marked in section 7. `pruned_is_worse` holds for a constant key (compiled) |
+| Part 2. The measurement | **Accepted as measured** | Section 5 is rebuilt on it |
+| 3.4. "Any power above zero pays for itself" | **Not shown** | The cost counted is Lean time. The numeric search needed a generator written by hand per family (140 lines for 42 statements); that cost is not in the figure |
+| 4. "Show plans alive: k" in place of `dn` | **Accepted with F3's own caveat** | k plans are not k chances when they rest on the same idea. The sentence in section 10 says so |
 
-The acceptance of a proof stays with `scripts/check_proofs.lua`. "Proved" in this model means
-every leaf is closed; it does not replace the checker.
+## 4. The state
 
-**The scalar, held back.** Following Stockfish: **100 cL means that half of the comparable
-recorded runs in this state ended kernel-checked within their budget**, and
-`cL = 100 + 100 · log2(p / (1 − p))`. So 0 cL is one chance in three and 200 cL is two in three.
-The log-odds scale is chosen because independent evidence about **one** lemma adds on it: an
-attack that would have caught half of the false lemmas adds 100 cL when it is survived. It
-does not add across lemmas. A run has three outcomes, as a game has: kernel-checked (win),
-refuted (loss), budget spent (draw). Proved and refuted are verdicts, not scores, as "mate" is
-in chess. cL is not shown until section 7 allows it.
+Everything here is **measured**: read from the ledger, the journal or the register of lemma ids.
 
-## 4. The adversary
+| Field | Unit | What is proved about it |
+|---|---|---|
+| **Status** of the goal | proved, working, needs a plan, statement refuted | Section 7, P13 to P15 |
+| **Closed** | lemmas (and cc from the ledger core), **once per lemma id** | Never lowered (`history_mono`). Does not read the plans, so reuse cannot count twice |
+| **Live** and **idle** | closed lemmas that a living plan uses, and those none uses | closed = live + idle; a new plan never lowers live |
+| **Open** and **suspect** | lemmas of living plans | A suspect changes no status (`suspect_keeps_status`) |
+| **Plans** alive, refuted | plans | Refuted plans stay listed; their count never falls |
+| **Blunders so far** | refuted lemmas | Never falls |
+| **Failed attempts** | per lemma, against the cap | Never falls; a failure is a step and changes the view |
+| **Spent** against **budget** | the unit the run registered (tokens) | Never falls |
+| **Attacks** | per lemma: kind and outcome (section 5) | Nothing; a list |
 
-For every open lemma, at the moment it is stated and before a prover is paid for it:
+- **Two states that differ only in history are told apart** (compiled: `ra`, `rb`).
+- The acceptance of a proof stays with `scripts/check_proofs.lua`. **Kept inside, not shown:**
+  `pn`, as one possible estimate for `pick`. **Dropped:** `dn`, the chance interval, cL.
 
-1. the cheap list of D6 on the **negation** (already required for statements by D3, row 4);
-2. `plausible` and `decide` on small cases;
-3. a prover given the negation, with a small fixed budget (what Aristotle does inside its search).
+## 5. The adversary, rebuilt on the measurement
 
-- **A hit counts only when Lean checks it**: a proof of the negation, or a counterexample that
-  `decide` or the kernel confirms. An opinion that a lemma "looks false" is not a hit.
-- **A hit is a blunder.** The lemma becomes `dead`, its plan is refuted (`all_refuted_left`),
-  no later work rescues it (`refuted_stable`), live work falls and closed work stays.
-- **Surviving a sound attack never lowers the chance that the lemma is true**
-  (`survive_not_lower`). How much it raises it depends on the attack's **power**: the share of
-  false lemmas it would have caught. An attack with no power changes nothing (compiled example:
-  6 in 10 stays 6 in 10; with power 3 of 4 it becomes 6 in 7).
-- **Power is measured, not assumed**: plant known-false lemmas (drop a hypothesis, turn ≤ into
-  <, change a constant) and count how many each attack kind catches. Until that is done, a
-  survived attack is shown as a count, and moves no number.
-- At an AND node the selection rule works on the lemma that is cheapest to refute first. Bad
-  news is cheapest early.
+Measured (review) on 36 false variants of lemmas from the 889, 1084 and 269 plans, each with a
+Lean proof of its negation, and 14 true controls. The totals are a compiled check (`measured`).
 
-## 5. Selection, replanning and stopping
+| Attack | Caught, of 36 | Note |
+|---|---|---|
+| Six tactics on the bare negation | **0** | The negation starts with ∃; none of them looks for a witness |
+| `plausible` (100 or 2,000 instances) | **3** | 33 have no `Testable` instance; the result depends on the seed |
+| Numeric search, exact arithmetic over small values | **26 candidates** | 8 cannot be computed |
+| The six tactics on the candidate substituted in | **15 confirmed** | 11 remain: true counterexamples that need a proof of 1 to 13 lines |
+| False alarms on the 14 controls | 0 | |
 
-- **Next lemma** (`select`, the most-proving node): at a choice of plans, the plan with the
-  least `pn`; inside a plan, the lemma with the least `dn`. While the verdict is open it always
-  names an open lemma (`select_some`). With provers in parallel the rule decides where the
-  strongest model and the largest budget go, not who waits.
-- **Replan** when (a) a lemma is refuted: forced; (b) a lemma uses up its budget (D6: 8 repair
-  rounds, 12 compile attempts in the 1084 run); (c) another plan's `pn` is lower by a set margin.
-- **Stop** when the root is proved (hand to the checker), when every plan is refuted (file
-  "statement suspect", D6), or when the problem budget of D6 is spent (an attempt record).
-- **Pruning by budget** keeps a branch when its key is within the budget. Every pruned branch
-  is ranked worse than every kept one (`pruned_is_worse`), and the best branch survives if any
-  does (`prune_keeps_best`). If estimates never overstate the real cost, pruning at `pn > B`
-  never drops a branch that could be finished within `B` (`prune_sound`). **We cannot promise
-  that estimates never overstate**, and one overestimate prunes a cheap branch (compiled
-  example). So a pruned plan is recorded as "set aside at budget B", not as dead.
+**Order of attack, for each new lemma, before a prover is paid:**
 
-## 6. What is proved, and what is refuted
+1. **Numeric search**, with its generator stored beside the lemma and the range it covered.
+2. **Confirm** a candidate with the tactic list on the substituted instance.
+3. **`plausible`**, for statements over ℕ without an inner ∃, with three fixed seeds.
+4. A model-driven refuter, only for lemmas the search cannot compute. **Untested.**
 
-All in `lean/CentiLean/Core.lean`. A theorem is about the model.
+The tactic list on the bare negation is dropped for lemmas. D3, row 4 uses it on statements;
+that is the runtime design's to change.
+
+**Five outcomes, never merged:**
+
+| Outcome | Meaning | Effect |
+|---|---|---|
+| **Hit** | Lean checked the refutation | A blunder. Every plan using the lemma is refuted (`plan_refuted`) |
+| **Suspect** | A counterexample was computed; Lean has not confirmed it | No status changes. The lemma gets no prover, and settling it comes before any other work (`advise_work`) |
+| **Survived** | The search ran over a stated range and found nothing | Recorded with kind and range. Moves no number |
+| **Not computable** | The attack cannot be run on this statement | Not survival |
+| **Not attacked** | No generator was written | Not survival |
+
+**Lemmas that stay unattacked** (measured): statements about objects that cannot be computed
+(`iSup`, `tsum`, `Summable`, `Nat.nth`): 0 of 8, and most of the Erdős 269 plan is of this kind;
+boundary mistakes whose only counterexample is irrational: 0 of 2; existence claims: 6 of 6
+candidates not confirmed, so suspect at best. A wrong generator finds nothing and looks like
+survival, so the range is recorded. Power is reported per kind of statement (0 of 8 to 4 of
+4), from one sample written by the reviewer and biased to small counterexamples.
+
+## 6. Selection, replanning and stopping
+
+`advise` reads the state and returns one of seven answers (six have compiled examples):
+
+| When | Advice |
+|---|---|
+| A plan has every lemma closed | hand to the checker |
+| Lean checked a refutation of the statement itself | "statement suspect" (D6) |
+| Every plan is refuted, or none is written | **write a plan**, whatever the budget (`advise_writePlan`) |
+| Spent ≥ budget | stop: budget spent, attempt record |
+| A lemma of a living plan is suspect | settle it first |
+| Otherwise | work on `pick`: the candidate with the least **estimate + failed attempts** |
+| No candidate is left under its attempt cap | replan |
+
+- **Fair (`fair`, `fair_bound`).** However the others fail, a candidate `j` is picked after at
+  most (number of candidates) × (key of `j` + 1) failures elsewhere. So no lemma is repeated
+  for ever while another waits, and no living plan starves. In `starve`, the second plan is
+  tried after two failures (compiled). The bound is for an unchanged list of candidates;
+  closing a lemma or reaching a cap only shortens the list (argued, not proved).
+- **Fair is not good.** The theorem holds for every estimate, a useless one included. The
+  estimate may be the plan's old `pn`, so a short plan goes first; `lazy` then gets the first
+  attempts, and fairness is what moves on from it.
+
+## 7. What is proved, and what is refuted
+
+A theorem is about the model. "By construction": true because of how a definition is written (F6).
 
 | | Statement | Theorem |
 |---|---|---|
-| P1 | The backup rules are monotone: better children never give a worse parent; for whole trees too | `and_mono`, `or_mono`, `val_mono` |
-| P2 | A refuted AND child refutes the plan; a proved OR child proves the goal | `all_refuted_left/right`, `any_proved_left/right` |
-| P3 | A decided goal stays decided under any later step (closing, refuting, splitting, replanning below it) | `proved_stable`, `refuted_stable` |
-| P4 | `pn` is the least cost of any way to finish, and some way attains it; the same for `dn` and ways to lose | `pn_sound`, `pn_attained`, `dn_sound`, `dn_attained` |
-| P5 | `pn = ∞` exactly when refuted; `dn = ∞` exactly when proved; with positive weights `pn = 0` exactly when proved | `pn_inf_iff`, `dn_inf_iff`, `pn_zero_iff` |
-| P6 | Raising an estimate never lowers `pn` or `dn` | `pn_mono`, `dn_mono` |
-| P7 | Budget pruning is sound when estimates never overstate | `prune_sound` |
-| P8 | Threshold pruning never keeps a worse branch over a better one | `pruned_is_worse`, `prune_keeps_best` |
-| P9 | Selection always finds an open lemma while the verdict is open | `select_some` |
-| P10 | Chance intervals: AND gives `[lo₁ + lo₂ − 1, min(hi₁, hi₂)]`, OR gives `[max(lo₁, lo₂), min(1, hi₁ + hi₂)]`, sound for **every** joint distribution, and monotone | `interval_sound`, `lo_mono`, `hi_mono` |
-| P11 | Surviving a sound attack never lowers a lemma's chance; a hit leaves none | `survive_not_lower`, `hit_refutes` |
-| P12 | Closed work is never lowered by a search step or by new estimates; live ≤ closed | `closed_mono`, `reestimate_keeps_facts`, `live_le_closed` |
-| P13 | The Brier score is proper: a stated chance other than the real frequency costs `n(a − k)²` more | `brier_proper` |
+| P1 | The AND/OR backup is monotone, for whole trees too | `and_mono`, `or_mono`, `val_mono` |
+| P2 | A refuted AND child refutes the plan; a proved OR child proves the goal | `all_refuted_left`, `any_proved_left` |
+| P3 | In a tree a decided node stays decided when open lemmas are replaced | `proved_stable`, `refuted_stable` |
+| P4 | In a tree `pn` and `dn` are the least cost to prove and to refute, and are attained | `pn_sound`, `pn_attained`, `dn_sound`, `dn_attained` |
+| P5 | `pn = ∞` iff refuted; `dn = ∞` iff proved; `pn = 0` iff proved; both monotone in the weights | `pn_inf_iff`, `dn_inf_iff`, `pn_zero_iff`, `pn_mono` |
+| P6 | Budget pruning is sound when estimates never overstate | `prune_sound` |
+| P7 | Threshold pruning agrees with its own key (by construction) | `pruned_is_worse`, `prune_keeps_best` |
+| P8 | Chance intervals from lemma intervals are sound for every dependence, for "a proof exists" | `interval_sound` |
+| P9 | **With a budget only the upper bound survives** | `win_le_hi` |
+| P10 | Surviving a sound attack never lowers a lemma's chance of being true | `survive_not_lower` |
+| P11 | The Brier score is proper; one stated chance per class never beats the class's base rate | `brier_proper`, `never_beats_base_rate` |
+| P12 | **A refuted lemma refutes exactly the plans that use it** | `plan_refuted`, `planVal_refuted_iff` |
+| P13 | **The goal is refuted only by a refutation of its own statement** | `statementRefuted_iff` |
+| P14 | **Every plan refuted: the goal needs a plan, and is not refuted** | `all_plans_refuted` |
+| P15 | **A new living plan brings it back to working**; adding a plan keeps a proved goal proved | `replan_reopens`, `add_keeps_proved` |
+| P16 | **Closed = live + idle; a new plan never lowers live.** Closed work does not read the plans (by construction), so reuse counts once | `closed_eq_live_add_idle`, `liveWork_add` |
+| P17 | **History only grows**: spent, each attempt count, closed work, blunders, refuted plans | `history_mono` |
+| P18 | **A suspect changes no status** | `suspect_keeps_status` |
+| P19 | **Fairness of `pick`** | `fair`, `fair_bound` |
+| P20 | **A prover is paid only** for an open, unsuspected lemma of a living plan, under its cap, with budget left and no suspect waiting | `advise_work` |
 
 | | Rule that fails | Compiled counterexample |
 |---|---|---|
-| R1 | **Multiplying lemma chances.** Two lemmas at 1/2 each: the product says 1/4. If they exclude each other the plan's chance is 0; if they stand or fall together it is 1/2. Same lemma chances, so **no** rule reading only those can be right | `Ω4` |
-| R2 | **Proof numbers with shared lemmas.** One lemma used twice: `pn = 2`, one proof suffices. Two plans sharing a lemma: `dn = 2`, one refutation kills both. Two such plans are not two chances | `shared`, `sharedPlans` |
-| R3 | **Pruning when an estimate is too high**: an estimate of 9 for a lemma costing 1 is pruned at budget 5 | after `prune_sound` |
-| R4 | **Ranking by chance, pruning by effort**: the branch ranked best is discarded | after `prune_keeps_best` |
-| R5 | **Scoring by absolute error**: with 7 of 10 true, saying 100 % beats the honest 70 % | section 8 of the model |
-| R6 | **Judging calibration from one run**: after one success, "100 %" scores better than "60 %" | same |
-| R7 | **The honest interval is often empty of content**: ten lemmas at 90 % each give `[0, 90 %]`; the product would announce 35 % | `chain` |
-| R8 | **"95 % done"**: four of five lemmas closed, the fifth refuted: closed 4, live 0 | `almost` |
+| R1 | Multiplying lemma chances: 1/2 and 1/2 give 0 or 1/2, not 1/4 | `Ω4` |
+| R2 | `pn`, `dn` and `closedN` with shared lemmas | `shared`, `sharedPlans`, `repaired` |
+| R3 | Pruning on an overestimate; ranking by chance and pruning by effort | after `prune_sound`, `prune_keeps_best` |
+| R4 | Scoring by absolute error; judging calibration from one run | section 8 of the model |
+| R5 | The first version's state: same fields, different history | `Ta`, `Tb` |
+| R6 | `select`: repeats one lemma, starves a plan, and "estimate + attempts" does not repair it | `select_after_failure`, `starve`, section 13 |
+| R7 | `pn` as progress; `dn` as a reading | `e0`/`e3`, `X`/`Y`, `lazy`, `dn_single_plan` |
+| R8 | The tree model after a blunder: no replan is possible | section 10 |
+| R9 | The chance interval as "runs that end checked"; "+100 cL per survived attack" | section 10 |
+| R10 | The interval at realistic size: 13 lemmas at 92 % give a lower bound of 0 | `chain` |
 
-**Cannot be proved, by anyone:**
+**Cannot be proved:** that an estimate is right; that `pick` chooses well; that an attack has
+power (it is measured); that a surviving lemma is true; that the plans written are the plans
+that exist. **Not proved, could be:** fairness while the candidate list changes; that a proved
+goal stays proved under every step (it needs "the statement is not refuted later").
 
-1. **That an estimate is right.** `interval_sound`, `prune_sound` and `survive_not_lower` all
-   take correct inputs as a hypothesis. Only outcomes can test it (section 7).
-2. That a weight reflects difficulty. Trap 1 of `centicolons.md` 8.6 (one lemma can hold all
-   the difficulty) stays open: at `pn = 1` the remaining lemma may be the whole problem.
-3. That the adversary has power. Soundness of a hit is Lean's; power is an experiment.
-4. That the tree is the right tree: a plan nobody wrote down has no node.
+## 8. The chance: dropped from the first version
 
-**Not proved here, but could be:** `pn` on graphs (it is not a bound, R2; an exact graph version
-needs set costs); wider-than-binary nodes (nested binary nodes are used); that the interval of
-P10 is the tightest possible at every node (both ends are reached in the two-lemma example only).
+- **Why.** The definition was "share of comparable runs that end kernel-checked within the
+  budget"; the theorem was about "a proof exists in the tree" (R9). With a budget only an upper
+  bound can be proved (P9), and at realistic size the lower bound was 0 anyway (R10).
+- **Correction.** "A survived attack of power one half adds 100 cL" was true of the odds that
+  the lemma is true and false of cL as defined (compiled: 3:7 becomes 3:5). No increment is stated.
+- **What would bring it back, all four:**
+  1. the chance is a **frequency of whole runs** in a class, never derived from lemma chances;
+  2. at least 30 resolved runs in the class, with at least one lost and one out of budget;
+  3. forecasts that **vary inside a class**, scored by Brier against the base rate of
+     **earlier** runs (P11 shows the first version's rule could not be met);
+  4. the anchor refitted whenever planner, tier or budget changes (the Stockfish lesson).
+- cL keeps its definition on paper (100 cL = half of such runs end checked). It is not built.
 
-## 7. Calibration
+## 9. Replay: four runs
 
-- **Record before the outcome.** Each forecast is a line: problem, node, class, the stated
-  chance or label, the budget, the time. Later one line resolves it: kernel-checked, refuted,
-  or budget spent. A forecast edited after its outcome is void.
-- **Class** = kind of node (lemma or plan) × the planner's label (easy, medium, hard) × prover
-  tier × budget. Numbers from different classes are never pooled (the Fairy-Stockfish lesson).
-- **Score**: Brier, with its three parts. Reliability says whether "7 in 10" came true 7 times
-  in 10. Proper by P13; R5 shows why not a simpler score.
-- **When a chance may be shown**, per class, all three: at least **30 resolved forecasts**; at
-  least **one refuted outcome among them** (a class that has never seen a blunder cannot price
-  one: with 0 blunders in n the 95 % bound on the blunder rate is still 3/n); and a Brier score
-  better than always stating the class's base rate. Thirty is a proposal.
-- **Before that, show counts**: "5 lemmas of this kind closed, 0 refuted, in 1 run".
-  Never the rule-of-succession figure (6 in 7 here): it is mostly prior.
-- **Refit** when the planner, a prover tier or a budget changes. Stockfish's anchor moved from
-  113 to 167 cp in two years for that reason.
+From `lean/journal/erdos-{1084,889,269,835}/` (`steps.json`, `spans.jsonl`, `run.json`). Every
+row is a compiled example (section 15 of the model).
 
-**Where we stand, honestly.** One finished run. It gives five lemma forecasts, made as labels
-(three "easy", two "medium") and not as chances, all closed, none attacked, none refuted; and
-one plan, which held. The theorem was easy and a proof existed and may have been in training
-(journal README). By R6 this run cannot tell a calibrated planner from an overconfident one.
-**No chance and no cL can be shown for any class today.**
+**Assumed:** one plan per run entered Lean (ideas dropped on paper are not plans: 4 for 1084,
+2 for 889); failed attempts = recorded compile attempts − 1; 1084 registered no token budget
+and a cap of 12; the others 2,000,000 tokens and 20; the coordinator's tokens are not counted.
 
-## 8. Replay: Erdős 1084
+| Run, step (UTC) | Status | Closed | Open | Plans alive / refuted | Blunders | Failed | Tokens spent / budget |
+|---|---|---|---|---|---|---|---|
+| 1084, statement 08:42:37 | needs a plan | 0 | — | 0 / 0 | 0 | 0 | 0 / none |
+| 1084, plan 08:44:28 | working | 0 | 5 | 1 / 0 | 0 | 0 | 55,806 / none |
+| 1084, lemmas 3, 4 08:45:25 | working | 2 | 3 | 1 / 0 | 0 | 2 | 139,273 / none |
+| 1084, lemmas 2, 5 08:45:26 | working | 4 | 1 | 1 / 0 | 0 | 2 | 221,777 / none |
+| 1084, lemma 1 08:45:37 | all closed; kernel-checked 08:46:45 | 5 | 0 | — | 0 | 3 | 265,403 / none |
+| 889, plan and proofs 09:51:02 | all closed; kernel-checked 09:52:15 | 5 | 0 | — | 0 | not recorded | 58,629 / 2,000,000 |
+| 269, plan 09:53:28 | working | 0 | 13 | 1 / 0 | 0 | 0 | 82,460 / 2,000,000 |
+| 269, lemmas 5, 9 09:55:42 | working (journal ends) | 2 | 11 | 1 / 0 | 0 | 0 | 169,658 / 2,000,000 |
+| 835, plan 09:59:30 | working | 0 | 10 | 1 / 0 | 0 | 0 | 107,982 / 2,000,000 |
+| 835, lemma 7 10:01:42 | working (journal ends) | 1 | 9 | 1 / 0 | 0 | 0 | 154,521 / 2,000,000 |
 
-From `lean/journal/erdos-1084/` (`steps.json`, `spans.jsonl`, `decisions.md`). The verdict,
-`pn`, `dn` and the lemma counts are compiled examples (`e0` to `e4`, `row`).
+- **Attacks.** 1084: none recorded. 889: the journal says the planner "tested every lemma by
+  computation before handing over", and the statement was tested below 40: a numeric attack
+  survived, recorded in prose only, with no range. 269 and 835: none in the journals; the review
+  attacked three open 269 lemmas and found nothing, on statements that are mostly not computable.
+- **All four runs so far:** 4 plans written, none refuted; 13 lemmas closed of 33 planned, none
+  refuted, none suspect; 3 failed compile attempts, all in 1084. With no blunder in 13 lemmas
+  the 95 % bound on the blunder rate is 3/13, or 23 %. **Still nothing to show as a chance.**
+- **Every run has one plan.** One false lemma would have sent each to "needs a plan". The
+  compiled counterfactual for 1084 at 08:45:26: status needs a plan, closed 4, live 0, idle 4,
+  blunders 1.
+- 889 came from one agent in one span: no steps between "no plan" and "all closed".
 
-**Assumed:** one plan entered the tree, because the four dropped ideas were "ruled out on paper"
-and never written in Lean; every open lemma weighs 1 to prove and 1 to refute; the glue counts
-as closed since the skeleton compiled; no lemma was cheap, so each holds 160 of the 800 cc of
-`centicolons.md` 8.4 (the cheap list was not recorded as run); lemmas that finished in the same
-second are one step.
+## 10. The backwards trail on the website
 
-| Step (UTC) | Verdict | Lemmas closed | cc | To prove `pn` | To lose `dn` | Attacks recorded | Chance | Tokens so far |
-|---|---|---|---|---|---|---|---|---|
-| Statement locked, 08:42:37 | open | no plan | 0 | 1 | 1 | 0 | not shown | not counted |
-| Plan, 08:44:28 | open | 0 of 5 | 0 | 5 | 1 | 0 | not shown | 55,806 |
-| Lemmas 3 and 4, 08:45:25 | open | 2 of 5 | 320 | 3 | 1 | 0 | not shown | 139,273 |
-| Lemmas 2 and 5, 08:45:26 | open | 4 of 5 | 640 | 1 | 1 | 0 | not shown | 221,777 |
-| Lemma 1, 08:45:37 | all leaves closed | 5 of 5 | 800 | 0 | ∞ | 0 | not needed | 265,403 |
-| Check, 08:46:45; recheck, 08:47:43 | kernel-checked | 5 of 5 | 800 + `p.checked` | 0 | ∞ | — | — | 265,403 |
+This extends `website.md` section 5 and keeps W3, W10 and its section 8: fixed sentences,
+units, no percent sign, no gauge, no trend line. **One "Recorded" block per event. There is no
+"Estimated" line in the first version.**
 
-What the replay shows:
+What a reader is told, by field:
 
-- **`dn` was 1 from the first second to the last open one.** One false lemma would have lost
-  the run, and there was no second plan in Lean. At 08:45:26 the state was "4 of 5, 640 cc",
-  which is exactly the shape of trap 2. The compiled counterfactual: lemma 1 refuted at that
-  moment gives verdict refuted, live work 0, closed work unchanged.
-- **No attack was recorded**, so nothing was known about the lemmas beyond the planner's labels.
-  The run was safe in hindsight, not by evidence.
-- **The honest interval at the plan step is 0 to 100 %** for lemma chances anywhere from 50 %
-  to 100 % (compiled). It carries no information, and the table says "not shown".
-- **In hindsight** the lemmas needed 8 compile attempts in all (2, 1, 3, 1, 1), so the weighted
-  `pn` would have read 8, 4, 2, 0. That is a measurement after the fact, not a forecast: the
-  planner's "medium" lemmas did take more attempts (2 and 3 against 1), in a sample of five.
+| State | Fixed sentence |
+|---|---|
+| working, one plan | "4 of 5 lemmas are checked. One plan exists. If one open lemma is false, a new plan is needed." |
+| working, k plans | "k plans are open. They may rest on the same idea, so this is not k chances." |
+| needs a plan | "Every plan so far was refuted. **The theorem itself has not been refuted.** A new plan is needed." |
+| statement refuted | "Lean checked a counterexample to the statement as written." |
+| idle lemmas | "n checked lemmas are not used by any current plan. They are still true." |
+| suspect | "A possible counterexample to lemma i was computed. Lean has not confirmed it. Work on it is paused." |
+| attacks | "Searched for counterexamples: found none in <range>" · "could not be searched" · "not searched" |
+| effort | "169,658 of 2,000,000 tokens used · 0 failed attempts · 0 refuted lemmas so far" |
 
-## 9. The backwards trail on the website
-
-This extends `website.md` section 5 and keeps its rules W3 and W10 and its section 8: fixed
-sentences, units, no percent sign, no gauge, no trend line.
-
-- **Two lines per event, never merged.** "Recorded" holds facts. "Estimated" holds the chance,
-  set in a different style, always with its `n`, or the fixed sentence "No estimate: too few
-  earlier runs of this kind (n = 1)".
-- **A chance, once allowed, is printed as a frequency with its class**: "Plans like this ended
-  checked in 21 of 30 earlier runs". cL appears in the detail view only, with its definition.
-- **History is steps with breaks.** A blunder closes a segment. No line joins the segments.
-- **Walking back from a blunder** leads to the event that stated the lemma, and shows what was
-  known then: the label, the attacks it had survived, and the forecast.
-- **The forecast that failed stays on the page**, marked "scored as a miss".
-
-An event after a blunder would read (**invented for illustration; no such event exists**):
+After a blunder (**invented for illustration; no such event exists**):
 
 ```
-Lemma 3 was refuted                                   Plan 1 ended
+Lemma 3 was refuted                                    Plan 1 ended
 Recorded   A counterexample was found and Lean checked it.
-           Plan 1: 2 lemmas were closed. They are still true and still
-           in the ledger. They no longer count towards this theorem.
-           Live work 2 -> 0 lemmas. Closed work 2 lemmas, unchanged.
-           Plans left: 0. A new plan is needed.
-Estimated  Before this step: "plans like this ended checked in 21 of 30
-           earlier runs". That estimate is now scored as a miss.
-What led to this:  Plan 1 (lemma 3 was labelled "easy"; it had survived
-           0 attacks)
+           Plans: 0 open, 1 refuted. Refuted lemmas so far: 1.
+           2 checked lemmas are not used by any current plan.
+           They are still true.
+           The theorem itself has not been refuted. A new plan is needed.
+           61,200 of 2,000,000 tokens used. 4 failed attempts.
+What led to this:  Plan 1, lemma 3. Searched for counterexamples
+           before proving: not searched.
 ```
 
-And the same step of the real run, as it would read today:
+A refuted plan closes a segment of the history. The drop a reader sees is in "used by a
+current plan", never in "checked".
 
-```
-Lemmas 2 and 5 were closed                            08:45:26
-Recorded   4 of 5 lemmas closed. 1 open.
-           One false lemma would end this plan. No other plan exists.
-           Attacks on the open lemma: none recorded.
-Estimated  No estimate: too few earlier runs of this kind (n = 0 then).
-```
+## 11. What does not carry over from chess
 
-Fixed sentences, by field: `dn = 1` → "One false lemma would end this plan."; `dn = k > 1` and
-no shared lemma → "It would take k false lemmas to end every plan."; shared lemmas → the count
-is not shown (R2), and the shared lemma is named instead.
+- **The unit**: a centipawn is fitted to millions of games between the same two players; we
+  have four runs on four problems. **An opponent who chooses**: none, so no minimax value, no
+  α and β, no null move. **Depth**: budgets and attempt caps replace it. **Independent
+  moves**: plans share lemmas and ideas (R1, R2). **Self-play training**: no outcomes yet.
+- Carried over: cut-offs, growing budgets, a cache by statement hash, refitting after a
+  change, and testing a heuristic by outcome before believing it, as the review did.
 
-## 10. What does not carry over from chess
+## 12. A first small version
 
-1. **The meaning of the unit.** A centipawn is fitted to millions of games between the same
-   two players. A proof search has few runs, each on a different problem. cL may stay
-   unpublishable for most classes for a long time. The state of section 3 does not need it.
-2. **An opponent who chooses.** There is none; so no minimax value, no α and β, no null move.
-3. **Depth.** A proof has no ply count that means the same thing in two branches. Budgets
-   replace depth, and they are estimates.
-4. **Independence of moves.** Plans share lemmas, and lemma chances are dependent. Sums and
-   products over children are wrong in exactly the cases that matter (R1, R2).
-5. **A static evaluation that can be trained by self-play.** Ours would have to be trained on
-   outcomes we have not produced.
+1. **Register**: lemma ids (statement hashes), plans as lists of ids, refuted plans kept.
+2. **`scripts/centilean.lua`**: the `View` of section 4 from a journal snapshot; test vectors: section 9.
+3. **Spans**: `lean.prove` gains failed attempts; new `lean.attack` (lemma, kind, range, outcome).
+4. **Adversary**: steps 1 to 3 of section 5. The planner writes the generator with the lemma.
+5. **`advise`** as a function of the snapshot, printed for the coordinator, never for readers.
+6. The trail shows the "Recorded" block. No chance, no cL, no `pn`, no `dn`.
 
-## 11. A first small version
+## 13. Questions only the operator can answer
 
-No chance, no cL, no model download. Each item is one script or one record kind.
-
-1. **Record the tree.** The journal's plan step already lists lemmas; add the plan's id and, for
-   a replan, the parent goal. Dropped-on-paper ideas stay out of the tree.
-2. **`scripts/centilean.lua`**: from a journal snapshot, compute verdict, closed, live, `pn` and
-   `dn` with weight 1, and refuse to print `dn` when a lemma hash occurs twice. Its test vectors
-   are the compiled examples of `Core.lean` (`e0` to `e4`, `almost`, `shared`).
-3. **Adversary, step 1 and 2 of section 4**, as a span `lean.attack` (lemma number, kind,
-   budget, hit or survived), under the telemetry rules of the runtime design, 15.5.
-4. **Forecast lines** in the journal: the planner's label per lemma, written before the provers
-   start, resolved by the checker. Brier is computed and stored, and shown nowhere.
-5. **Planted false lemmas**: a small set per problem, to measure each attack kind's power.
-6. The trail shows the "Recorded" line only. The "Estimated" line prints its fixed sentence.
-
-## 12. Questions only the operator can answer
-
-1. **Scalar.** Do you accept that CentiLEAN ships as a state of counts, with cL defined and
-   held back until a class has 30 resolved forecasts including a blunder? Or should cL not
-   exist at all until then?
-2. **The anchor.** Is "100 cL = half of comparable runs end kernel-checked within budget" the
-   right meaning, with budget-spent as a draw? And is the fixed log-odds slope acceptable?
-3. **Blunders on purpose.** May runs be spent on planted false lemmas and on problems expected
-   to fail? Without recorded losses no chance can ever be shown.
-4. **Adversary budget.** What share of a problem's budget may the refuter spend before any
-   prover starts?
-5. **Classes.** Is the class key of section 7 right, and who labels difficulty: the planner
-   alone, or a second agent that does not see the plan?
-6. **Display.** Is "One false lemma would end this plan" acceptable on a public page for a
-   proof that later succeeds?
-7. **Home of the model.** Should `lean/CentiLean/Core.lean` join a Lake library and the gate,
-   as asked for `Ledger/Core.lean` (`ledger-core.md`, question 7)?
+1. **No chance at all in the first version**, with the four conditions of section 8 for its
+   return: accepted? May runs be spent on problems expected to fail (condition 2)?
+2. **Who writes the numeric generator**, and what may it cost per lemma? It is the one attack
+   that worked, and its cost is the one figure nobody measured.
+3. **A suspect pauses its lemma.** Who settles it, and within what budget?
+4. **Unattackable lemmas** (most of the 269 plan): try the untested model refuter, or show "could not be searched"?
+5. **Estimate for `pick`**: the plan's open-lemma count, the planner's label, or none? Fair for all three.
+6. Is "If one open lemma is false, a new plan is needed" acceptable on a public page?
+7. Should `lean/CentiLean/Core.lean` join a Lake library and the gate?
