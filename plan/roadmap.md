@@ -1,9 +1,15 @@
 # Roadmap
 
+**Aim:** formalise and understand the road to the Millennium problems, Navier-Stokes first.
+In 2026 several of them gained machine-checked claims from others, including the forced
+Navier-Stokes breakdown, Clay variants (C) and (D). Being first on those is no longer possible;
+no prize has been awarded for them. Status, sources and caveats:
+`research/lean/millennium-formalisation-status.md`.
+
 ## Next
-1. **Lean forge image (pending in Tillandsias).** No host has Lean yet. Once the image
-   exists: `lake exe cache get && lake build`, then run the export without `--no-lean`
-   and confirm the example flips to `proved`.
+1. **Make `proved` trustworthy.** `scripts/export_problems.dart` accepts any axiom except
+   `sorryAx`, so a custom axiom would pass. Allow only `propext`, `Classical.choice` and
+   `Quot.sound`. First task of the OpenSpec change `lean-local-experts-runtime`.
 2. **Port the first five statements** from google-deepmind/formal-conjectures
    (Apache-2.0) into `lean/LeanBoard/Problems/` (one file each, upstream reference
    and licence in the docstring), and set each `decl` in `lean/problems.json`:
@@ -12,18 +18,31 @@
    - Erdős 269 `variants.infinite` (infinite-P case irrational)
    - Mathlib good first issue: Sperner's lemma (not yet stated anywhere)
    - Erdős 835 (χ(J(2k,k)) > k+1 for 3 ≤ k ≤ 8, finite cases)
-   All are "open/statement only" here today.
-3. **Acceptance path.** For formal-conjectures research-solved items: prove, submit to
+   Check first whether each is still unproved: this field moved fast in late 2026.
+3. **Lean + Local Experts runtime.** OpenSpec change `lean-local-experts-runtime`.
+4. **Navier-Stokes ladder, first rungs.** Port the four Clay variants as separate statements,
+   then scaling, the energy cancellation and Ladyzhenskaya's 2D inequality. Best large goal:
+   2D global regularity for smooth data. All 12 rungs are in the research file, section 5.
+5. **Board rendering.** Keep `flutter_math_fork` behind one `MathView` widget. Add a parse test
+   for every formula, spoken labels, "Copy LaTeX", a bundled Lean font (renamed JuliaMono
+   subset) and build-time Lean highlighting. Evidence: `research/web/math-rendering.md`.
+6. **Acceptance path.** For formal-conjectures research-solved items: prove, submit to
    the Palomar registry (palomar-registry.org) first, wait for acceptance, then PR the
    `formal_proof` link to formal-conjectures (Google CLA needed). Sperner goes to
    Mathlib instead (human-written PR text, AI use disclosed). All outward steps need
    the operator.
-4. **Deploy** (operator): `npm ci && npm run build && npx wrangler deploy`. Raise
+7. **Deploy** (operator): `npm ci && npm run build && npx wrangler deploy`. Raise
    branch discipline to level 1 before connecting Workers Builds.
-5. Container test bed: run `lake build` and the export inside the Lean forge, and
-   record timings per host tier.
+
+## Waiting on Tillandsias
+Causes and workarounds are in `FORGE_DIAGNOSTICS.md`.
+- Lean MCP server: do not time out while the Lean image is first built.
+- `experts_retrieve`: resolve the embedding endpoint the way `spec_answer` does.
+- Add `bwrap` to the Lean image, for `lake check` and `lake comparator`.
 
 ## Research
-TODO: problem selection follows
-`~/claudia/research/lean-open-problem-sources-2026-12-19.md` (host-side research library,
-not in this repo). Distill its sources into `research/` with provenance before citing.
+- `research/lean/`: Millennium status and ladder; local models, retrieval and checkers.
+- `research/web/`: maths and Lean rendering.
+- TODO: distill the host-side `lean-open-problem-sources-2026-12-19.md` (not in this repo)
+  into `research/`, with provenance, before citing it.
+- TODO: archive copies are pending for every source, because the proxy blocks web.archive.org.

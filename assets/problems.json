@@ -1,16 +1,21 @@
 {
-  "generated": "2026-12-19T03:54:14.863968Z",
-  "axiomsChecked": false,
+  "generated": "2026-12-20T07:53:02.728417Z",
+  "axiomsChecked": true,
   "problems": [
     {
       "id": "example-exists-prime-ge",
       "title": "Example: a prime above every n",
-      "status": "statement",
+      "status": "proved",
       "latex": "\\forall n \\in \\mathbb{N},\\ \\exists p \\ge n,\\ p \\text{ prime}",
       "decl": "LeanBoard.exists_prime_ge",
       "source": "This repository (toolchain smoke test)",
       "notes": "Proved in LeanBoard/Example.lean; its status becomes proved once the export script has run against a built project.",
-      "lean": "import Mathlib\n\n/-!\n# Example\n\nA tiny, fully proved theorem using Mathlib. It exists so the toolchain,\nthe Mathlib cache and the export script (`#print axioms`) have one\nsorry-free declaration to check.\n-/\n\nnamespace LeanBoard\n\n/-- Euclid: above every natural number there is a prime. -/\ntheorem exists_prime_ge (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime :=\n  Nat.exists_infinite_primes n\n\nend LeanBoard"
+      "lean": "import Mathlib\n\n/-!\n# Example\n\nA tiny, fully proved theorem using Mathlib. It exists so the toolchain,\nthe Mathlib cache and the export script (`#print axioms`) have one\nsorry-free declaration to check.\n-/\n\nnamespace LeanBoard\n\n/-- Euclid: above every natural number there is a prime. -/\ntheorem exists_prime_ge (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime :=\n  Nat.exists_infinite_primes n\n\nend LeanBoard",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     },
     {
       "id": "erdos-1084-easy-upper-d2",
