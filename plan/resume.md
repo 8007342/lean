@@ -1,31 +1,15 @@
-# Where to pick up (2026-12-20, 10:30 UTC)
+# Where to pick up (2026-12-20)
 
-Read this first in a new session, then `roadmap.md`. Delete lines as they are done.
+Read this first in a new session, then `roadmap.md`.
 
-## Running or waiting
-1. **Mathlib lemma finder** (`tools/lemma-finder`, not committed yet): its index is being built by queued
-   jobs and resumes by itself. Then it takes its own test (`lemma-finder eval`). Commit the source.
-2. **Local-model comparison** (registered in `lean/journal/local-models-1/`): start it only when the finder has
-   passed its test. It costs no cloud tokens. Submit it to the host queue, in bundles of 25 minutes, until
-   `report` shows 40 attempts for each model or its three hours are used:
-   `lua scripts/local_compare.lua run 25`, then `lua scripts/local_compare.lua report`.
-3. **Both Goedel provers together:** message macuahuitl-fedora "start" first. It unloads Qwen4-35B, loads both
-   provers with fixed GPU layers and sends the loaded set. Send "end" afterwards.
-4. **CentiLEAN revision** after its review: a Fable agent is editing `lean/CentiLean/Core.lean` and
-   `centilean.md` in the main checkout. Recompile, read the new theorems, commit, then update the site page.
+1. **Local-model comparison** runs unattended from the host queue (`scripts/local_loop.sh`) and pushes to
+   `work/0889-runs` after each bundle. See `lua scripts/local_compare.lua report`. If it stopped, submit it again.
+2. Then both Goedel provers together: message macuahuitl-fedora "start" first, "end" after.
+3. The best local model takes the 17 open lemmas: 11 of Erdős 269, 6 of Erdős 835. Commit and push each one.
+4. **CentiLEAN page:** bring it up to date with the revised `centilean.md` (no `pn`, `dn` or chance for readers;
+   "needs a new plan" instead of "refuted"), and keep it in step from now on.
+5. The lemma finder passed its test but only tied with plain text search on held-out questions. Use both.
+6. Pictures come last, after the proofs (operator): `openspec/changes/proof-shows/`, on `work/3001-site`. Harder
+   problems such as Riemann need the most care: computed graphics, Blender and ComfyUI, with the characters.
 
-## Open lemmas, local models first
-- Erdős 269, eleven: Enum, PartialLcm, FactorizationLcm, TailLcmOne, SummableLcm, IrrationalCriterion, SumInvSq,
-  LacunarySummable, SmoothCount, SmallProduct, GoodPrime.
-- Erdős 835, six: ExactCover, Divisibility, ExchangePerm, Relabel, EvenDerangement4, EvenDerangement6.
-- Attack each with the numeric search before paying a cloud prover (`centilean-review.md`).
-
-## Branches
-- `work/0889-runs`: proofs and runs (main checkout). `work/3001-site`: the website (`worktrees/site`).
-- Releases: merge into `dev`, then `main`. Every push to `main` deploys; a few a day at most.
-
-## Waiting on others
-- macuahuitl-fedora: `experts_retrieve`, the Lean MCP start, `bwrap`, re-indexing and the NPU for Local Experts.
-  It will message before any relaunch. Everything in `~/.cache/tillandsias-project` survives one.
-- The operator: whether "a new Lean proof from the paper, without seeing the existing Lean" counts as the
-  second Navier-Stokes proof; a human proof-read of the statements; the illustrated proofs (`proof-shows`).
+The operator wants frequent commits and pushes to work branches. Only `main` deploys.

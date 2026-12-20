@@ -11,7 +11,7 @@ use std::process::{exit, Command};
 
 /// The best hit must score at least this, or the answer is a refusal.
 /// Chosen on the development questions of eval.tsv only; README.md says how well it works.
-pub const FLOOR: f32 = 0.0;
+pub const FLOOR: f32 = 0.755;
 
 pub type Res<T> = Result<T, String>;
 
