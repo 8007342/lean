@@ -1,0 +1,40 @@
+{
+  "problem": "erdos-835",
+  "registered_at": "2026-12-20T09:48:57Z",
+  "arm": "planner and provers",
+  "start": {
+    "statement_blob": "8c791b4604df3ceea0c971de0e5ee9153ce475c4",
+    "proof_blob": "8f54df842dde6a17b672214ccba6d5fb49f70b50",
+    "state": "the bare statement, proof is sorry"
+  },
+  "lean": {
+    "toolchain": "leanprover/lean4:v4.37.1",
+    "mathlib": "v4.37.1"
+  },
+  "roles": {
+    "planner": "the session model (Claude Opus 5.5)",
+    "prover": "asked for by tier: haiku for easy, sonnet for medium, the session model for hard lemmas"
+  },
+  "limits": {
+    "total_agent_tokens": 2000000,
+    "prover_compile_attempts": 20,
+    "rounds_per_lemma": 3
+  },
+  "rules": [
+    "agents see the statement and Mathlib only",
+    "no web",
+    "no search for existing proofs",
+    "no new axioms, no native_decide",
+    "the trusted statement may not change"
+  ],
+  "tools": {
+    "lean_mcp": "not available in this session",
+    "local_experts": "project search is broken; a Mathlib lemma finder is being built and is used only from the moment it passes its test"
+  },
+  "prior": {
+    "informal_proof": "known upstream as solved",
+    "formal_proof": "none linked upstream; one web search on 2026-12-20 found none",
+    "training": "the models may have seen informal proofs"
+  },
+  "reporting": "the run is reported whether it succeeds or not"
+}
