@@ -20,7 +20,16 @@ planner's short paper proof and the Mathlib names it suggested, ending in `sorry
   errors. It must have passed its own test first. The best model also runs once with it off.
 - At most 8,000 tokens a reply, temperature 0.6, and at most 3 hours a model. Attempts that did not run
   because time was up are reported as not run.
-- One model at a time, with nothing else on the GPU except the embedder.
+- In this part, one model at a time, with nothing else on the GPU except the embedder.
+
+**Added before any model was tried, at the operator's request: both provers together.** Goedel V2-8B and
+Goedel V3 also run at the same time, each on all ten lemmas under the same rules, with whatever does not
+fit on the GPU running on the CPU.
+
+- **Throughput** is the number of different lemmas solved per hour of wall time, from the start until both
+  have finished.
+- It is compared with each model alone, and with the two run one after the other.
+- We also report how much each model slows down, and how much of it ran on the GPU.
 
 ## The models
 
@@ -40,6 +49,8 @@ planner's short paper proof and the Mathlib names it suggested, ending in `sorry
 - The general models and Goedel-Prover-V3 may expect other prompts or tools than this harness gives them,
   so a poor result says something about the pair, not only about the model.
 - Ten lemmas are few: one lemma is ten points.
+- In the run with both provers they do not talk to each other yet. It measures shared hardware, not
+  cooperation.
 
 ## Decided in advance
 
