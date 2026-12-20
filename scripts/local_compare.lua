@@ -39,6 +39,9 @@ local function ready(model)
   local ask = function(n) return run("jq -n --arg m " .. q(model) .. " '{model:$m, max_tokens:" .. n
     .. ", temperature:0, messages:[{role:\"user\", content:\"Count upwards from 1, one number per line, without stopping.\"}]}'"
     .. " | curl -sS -m 600 " .. URL .. "/chat/completions -H 'content-type: application/json' -d @- | jq -r '.usage.completion_tokens // 0'") end
+  -- A question to a model that is not loaded makes the server load it, with its own settings. So look first.
+  local loaded = run("curl -sS -m 20 " .. URL .. "/health | jq -r '.all_models_loaded[]|select(.status==\"ready\")|.model_name'")
+  if not ("\n" .. loaded):find("\n" .. model .. "\n", 1, true) then return nil, "it is not loaded; the host has to load it first" end
   ask(8)
   local others = run("curl -sS -m 20 " .. URL .. "/health | jq -r --arg m " .. q(model)
     .. " '.all_models_loaded[]|select(.type==\"llm\" and .model_name!=$m)|select((.launch_command|join(\" \")|test(\"-ngl 0( |$)\"))|not)|.model_name'")
