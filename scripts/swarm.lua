@@ -95,9 +95,9 @@ local function lemma_text(p, commit)
 end
 -- A lemma that imports another proof file can pass the axiom check only once that file is proved and compiled again:
 -- until then Lean sees its `sorry`. Such a lemma waits.
-local function ready(p)
-  if p:match("^lean/%.lake/") then return true end
-  local text = read(p) or ""
+local function ready(p, given)
+  if not given and p:match("^lean/%.lake/") then return true end
+  local text = given or read(p) or ""
   for m in text:gmatch("\nimport (LeanBoard%.Proofs%.[%w_.]+)") do
     local rel = m:gsub("%.", "/")
     local src, olean = "lean/" .. rel .. ".lean", "lean/.lake/build/lib/lean/" .. rel .. ".olean"
@@ -561,7 +561,12 @@ local function publish(p, commit)
   print(rc == 0 and "PUBLISHED" or "commit or push failed, will need a look", name_of(p), rc == 0 and "" or out:sub(-300))
   -- Lemmas that import this one are checked against its compiled form: build it now, or they would still see `sorry`.
   local module = p:gsub("^lean/", ""):gsub("%.lean$", ""):gsub("/", ".")
-  local built, brc = run("cd lean && timeout 1200 lake build " .. q(module) .. " 2>&1 | tail -3")
+  -- Build every module of the same problem: a file that imports this one, even through another, is compiled again.
+  local dir, mods = p:match("^(.*)/[^/]+%.lean$"), { q(module) }
+  for f in (run("ls " .. q(dir)) or ""):gmatch("([%w_]+)%.lean") do
+    mods[#mods + 1] = q((dir .. "/" .. f):gsub("^lean/", ""):gsub("/", "."))
+  end
+  local built, brc = run("cd lean && timeout 1800 lake build " .. table.concat(mods, " ") .. " 2>&1 | tail -3")
   print(brc == 0 and "BUILT" or "build failed", module, brc == 0 and "" or built)
 end
 
@@ -636,7 +641,7 @@ commands["self-test"] = function()
   codes, n, info = { 124, 124, 0 }, 0, {}
   check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
   sketch.self_test(check)
-  check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("lean/LeanBoard/Proofs/Erdos269Infinite/TailLcmOne.lean"))
+  check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("x.lean", "\nimport LeanBoard.Proofs.Nope.Missing\n") and ready("x.lean", "\nimport LeanBoard.Defs.Erdos269\n"))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end

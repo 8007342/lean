@@ -98,3 +98,6 @@ is easy for them; outlines with gaps remain the main task.
 - Tested offline (40 checks, including the section 9 replay rows) and on 7 planted lemmas: all 5 false ones were
   refuted and neither true one was flagged. On the lemmas open at 23:00 it could search none: they are over sets of
   primes or real numbers, which a small-value search cannot reach.
+- 23:50 UTC: `SummableLcm` was refused four times because `TailLcmTwo`, which it imports, had been compiled before
+  `FactorizationLcm` (imported by `TailLcmTwo`) was proved; the waiting rule looked only one import deep. After each
+  proof the swarm now rebuilds every module of that problem. The planner's unchanged answer was handed in a fifth time.
