@@ -1,0 +1,91 @@
+#!/usr/bin/env lua
+-- Lets a model on this computer try lemmas that still end in `sorry`, with Lean's errors as feedback.
+--
+--   lua scripts/local_prover.lua <model> <base url> <results.jsonl> <commit>:<path> ...
+--
+-- Each lemma file is read from git, as a cloud prover was given it. Only the text after `:= by`
+-- is replaced, so the model cannot change the statement. A lemma counts as proved when Lean
+-- accepts the file with the three standard axioms. Finished lemmas are skipped on a rerun.
+-- Nothing leaves this computer. Results hold counts only, no proof text.
+local ROUNDS = tonumber(os.getenv("ROUNDS") or "5")
+local model, url, results = arg[1], arg[2], arg[3]
+assert(url and url:match("^http://inference:"), "only the local inference service is allowed")
+local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
+local TMP = "lean/.lake/tmp-local"
+local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
+local function run(cmd)
+  local p = io.popen("cd " .. q(ROOT) .. " && " .. cmd .. "; echo \"rc=$?\""); local s = p:read("a"); p:close()
+  local body, rc = s:match("^(.*)rc=(%d+)%s*$")
+  return body, tonumber(rc)
+end
+local function write(path, s) local f = assert(io.open(path, "w")); f:write(s); f:close() end
+run("mkdir -p " .. TMP)
+local tag = model:gsub("[^%w]", "_")
+local base = ROOT .. "/" .. TMP .. "/" .. tag
+
+local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean file with one theorem whose proof is `sorry`. "
+  .. "Reply with one ```lean code block that holds only the tactic proof that goes after `:= by`, indented by two spaces. "
+  .. "Do not repeat the theorem. Do not use sorry, axioms or native_decide."
+
+local function ask(messages)
+  write(base .. ".msgs", messages)
+  local req = "jq -n --arg m " .. q(model) .. " --slurpfile x " .. q(TMP .. "/" .. tag .. ".msgs")
+    .. " '{model:$m, messages:$x[0], temperature:0.3, max_tokens:2500}' | curl -sS -m 600 " .. q(url .. "/chat/completions")
+    .. " -H 'content-type: application/json' -d @- > " .. q(TMP .. "/" .. tag .. ".reply")
+  run(req)
+  local text = run("jq -j '.choices[0].message.content // empty' " .. q(TMP .. "/" .. tag .. ".reply"))
+  local tokens = run("jq -j '.usage.total_tokens // 0' " .. q(TMP .. "/" .. tag .. ".reply"))
+  return text, tonumber(tokens) or 0
+end
+local function add(messages, role, text)
+  write(base .. ".txt", text); write(base .. ".msgs", messages)
+  return (run("jq -c --arg r " .. role .. " --rawfile t " .. q(TMP .. "/" .. tag .. ".txt") .. " '. + [{role:$r, content:$t}]' " .. q(TMP .. "/" .. tag .. ".msgs")))
+end
+
+local function proof_of(text)
+  text = text:gsub("<think>.-</think>", "")
+  local body = text:match("```%w*\n(.-)```") or text
+  body = body:gsub("^.-:= by[ \t]*\n", "", 1):gsub("%s+$", "")
+  for _, bad in ipairs({ "sorry", "axiom", "native_decide", "admit", "#", "\nend ", "\ntheorem ", "\nlemma ", "unsafe" }) do
+    if ("\n" .. body):find(bad, 1, true) then return nil, "The reply used something that is not allowed: " .. bad end
+  end
+  if body:match("^%s*$") then return nil, "The reply held no proof." end
+  if not body:match("^%s") then body = "  " .. body:gsub("\n", "\n  ") end
+  return body
+end
+
+for i = 4, #arg do
+  local commit, path = arg[i]:match("^(%x+):(.+)$")
+  local name = path:match("([^/]+/[^/]+)%.lean$")
+  local done = run("grep -c " .. q('"lemma":"' .. name .. '"') .. " " .. q(results) .. " 2>/dev/null")
+  if (tonumber(done) or 0) == 0 then
+    local file, rc = run("git show " .. q(commit .. ":" .. path)); assert(rc == 0, "no such file: " .. arg[i])
+    local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. path)
+    local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
+    local ns = file:match("\nnamespace (%S+)")
+    local t0, tokens, proved, used, why = os.time(), 0, false, 0, ""
+    local messages = add("[]", "system", SYSTEM)
+    messages = add(messages, "user", file)
+    for round = 1, ROUNDS do
+      used = round
+      local text, n = ask(messages); tokens = tokens + n
+      local body, err = proof_of(text)
+      if body then
+        local out
+        write(base .. ".lean", file:sub(1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1) .. "\n#print axioms " .. ns .. "." .. decl .. "\n")
+        out = run("cd lean && timeout 180 lake env lean " .. q(".lake/tmp-local/" .. tag .. ".lean") .. " 2>&1")
+        local ax = out:match("depends on axioms: %[([^%]]*)%]")
+        local clean = out:find("does not depend on any axioms", 1, true) ~= nil
+        if ax then clean = true; for x in ax:gmatch("[^,%s]+") do if x ~= "propext" and x ~= "Classical.choice" and x ~= "Quot.sound" then clean = false end end end
+        if clean and not out:find(": error", 1, true) then proved = true; break end
+        err = "Lean rejected it:\n" .. out:gsub("%.lake/tmp%-local/", ""):sub(1, 2500)
+        why = out:match("error[^\n]*") or "rejected"
+      else why = err end
+      messages = add(messages, "assistant", text:sub(1, 6000))
+      messages = add(messages, "user", err .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
+    end
+    local f = assert(io.open(results, "a"))
+    f:write(('{"lemma":"%s","model":"%s","proved":%s,"rounds":%d,"tokens":%d,"seconds":%d}\n'):format(name, model, tostring(proved), used, tokens, os.time() - t0)); f:close()
+    print(name, model, proved and "PROVED" or "not proved", used .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s", proved and "" or why:sub(1, 120))
+  end
+end

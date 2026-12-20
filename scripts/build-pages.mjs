@@ -104,12 +104,12 @@ function leanSection(p, module) {
   const block = (path, title, badge, open) => {
     const id = `lean-${path.split('/').pop().replace('.lean', '')}`;
     const src = read(path);
-    const decls = [...src.matchAll(/^(?:private )?theorem (?:erdos_1084\.variants\.)?([\w.']+)/gm)].map((m) => m[1]);
+    const decls = [...src.matchAll(/^(?:private )?theorem (?:\w+\.variants\.)?([^\s({[:]+)/gm)].map((m) => m[1]);
     if (badge) for (const d of decls) anchors[d] ??= id;
     return `<details id="${id}"${open ? ' open' : ''}><summary>${esc(title)} ${badge}</summary>${lean(src)}</details>`;
   };
   const name = (path) => {
-    const m = read(path).match(/^theorem ([\w.']+)/m);
+    const m = read(path).match(/^theorem ([^\s({[:]+)/m);
     return m ? `Lemma ${m[1]}` : path.split('/').pop();
   };
   const html = [
@@ -138,22 +138,26 @@ function metrics(spans, steps) {
   const checks = spans.filter((s) => s.name === 'lean.check');
   const sum = (list, f) => list.reduce((a, s) => a + f(s), 0);
   const tries = sum(provers, (s) => s.attributes.compile_attempts);
-  const wall = Math.max(...provers.map(secs));
+  const total = sum(agents, (s) => s.attributes.tokens_total);
   const t0 = Math.min(...spans.map((s) => Date.parse(s.start)));
   const t1 = Math.max(...spans.map((s) => Date.parse(s.end)));
   const tile = (v, l) => `<div><dt>${l}</dt><dd>${v}</dd></div>`;
   const rows = [plan, ...provers, ...checks];
-  const label = (s) => s === plan ? 'Plan' : s.name === 'lean.check' ? (s === checks[0] ? 'First check' : 'Second check')
-    : steps.find((x) => x.lemma === s.attributes.lemma).decl;
+  const label = (s) => s === plan ? (provers.length ? 'Plan' : 'Plan and proof') : s.name === 'lean.check' ? (s === checks[0] ? 'First check' : 'Second check')
+    : steps.find((x) => x.lemma === s.attributes.lemma)?.decl ?? `Lemma ${s.attributes.lemma}`;
   const who = (s) => TIER[s.attributes.model] ?? [0, 'Lean, no AI'];
+  const tiles = provers.length
+    ? [[`${provers.filter((s) => s.attributes.outcome === 'proved').length} of ${provers.length}`, 'lemma jobs that succeeded'], [num(agents.length), 'agents'], [`${secs(plan)} s`, 'planning'],
+      [`${(Math.max(...provers.map((s) => Date.parse(s.end))) - Math.min(...provers.map((s) => Date.parse(s.start)))) / 1000} s`, 'proving, side by side'], [num(total), 'tokens used by the agents'], [`${tries - provers.length} of ${tries}`, 'compile attempts that failed']]
+    : [[num(plan.attributes.lemmas), 'lemmas proved'], ['1', 'agent'], [`${secs(plan)} s`, 'planning and proving'], [num(total), 'tokens used by the agent']];
   const pos = (t) => (((Date.parse(t) - t0) / (t1 - t0)) * 100).toFixed(2);
   const kinds = [...new Map(rows.map((s) => [who(s)[0], who(s)])).values()];
   return `<dl class="tiles">
-${tile(`${provers.length} of ${provers.length}`, 'lemmas proved')}${tile(num(agents.length), 'agents')}${tile(`${secs(plan)} s`, 'planning')}${tile(`${wall} s`, 'proving, side by side')}${tile(num(sum(agents, (s) => s.attributes.tokens_total)), 'tokens used by the agents')}${tile(`${tries - provers.length} of ${tries}`, 'compile attempts that failed')}
+${tiles.map(([v, l]) => tile(v, l)).join('')}
 </dl>
 <h3>When each step ran</h3>
 <p class="legend">${kinds.map(([k, l]) => `<span><i class="k${k}"></i>${l}</span>`).join('')}</p>
-<div class="chart" role="img" aria-label="Timeline of the plan, the five lemma proofs running side by side, and the two checks. The table below has the same data.">
+<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
 ${rows.map((s) => `<div class="row"><span class="name">${esc(label(s))}</span><span class="track"><span class="bar k${who(s)[0]}" tabindex="0" style="left:${pos(s.start)}%;width:${(pos(s.end) - pos(s.start)).toFixed(2)}%"><span class="tip">${esc(label(s))}: ${secs(s)} s${s.attributes.tokens_total ? `, ${num(s.attributes.tokens_total)} tokens` : ''}</span></span></span><span class="val">${secs(s)} s</span></div>`).join('\n')}
 <div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>${Math.round((t1 - t0) / 1000)} s</span></span><span class="val"></span></div></div>
 <details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
@@ -179,7 +183,7 @@ git switch -c my-attempt ${short}</code></pre>
 
 function process(p, anchors) {
   const run = readdirSync(join(ROOT, 'lean/journal')).map((d) => `lean/journal/${d}`)
-    .find((d) => JSON.parse(read(`${d}/steps.json`)).problem === p.id);
+    .find((d) => existsSync(join(ROOT, d, 'steps.json')) && JSON.parse(read(`${d}/steps.json`)).problem === p.id);
   if (!run) return null;
   const { steps, notes, files } = JSON.parse(read(`${run}/steps.json`));
   const spans = read(`${run}/spans.jsonl`).trim().split('\n').map((l) => JSON.parse(l))
