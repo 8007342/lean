@@ -2,6 +2,7 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+import 'open_page.dart';
 import 'problem.dart';
 import 'proof_graph.dart';
 
@@ -63,9 +64,12 @@ class ProblemTile extends StatelessWidget {
     leading: CircleAvatar(backgroundColor: statusColor(problem.status)),
     title: Text(problem.title),
     subtitle: Text('${problem.status.label} · ${problem.source}'),
-    onTap: () => Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => ProblemPage(problem: problem)),
-    ),
+    onTap: () {
+      if (openProblemPage(problem.id)) return;
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => ProblemPage(problem: problem)),
+      );
+    },
   );
 }
 
@@ -87,7 +91,7 @@ class ProblemPage extends StatelessWidget {
             Text(check.summary, style: text.bodySmall),
             Text(
               problem.review == null
-                  ? 'No person has reviewed the Lean statement yet.'
+                  ? 'No human has proof-read the Lean statement yet.'
                   : 'Lean statement reviewed by ${problem.review!.by} '
                         'on ${problem.review!.date}.',
               style: text.bodySmall,

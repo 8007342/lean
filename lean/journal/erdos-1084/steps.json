@@ -1,0 +1,73 @@
+{
+  "problem": "erdos-1084-easy-upper-d2",
+  "files": "Erdos1084",
+  "notes": [
+    "This was one run of one easy theorem. There is no single-agent run to compare it with, so it does not show that a team is faster or cheaper.",
+    "The tokens of the session that coordinated the agents are not counted.",
+    "The agents were told not to look for existing proofs. They may still have seen one in training.",
+    "Start times are worked out from each agent's reported duration, so they are accurate to a few seconds. Model versions are the current ones for the tiers we asked for."
+  ],
+  "steps": [
+    {
+      "id": "statement", "at": "2026-12-20T08:42:37Z", "kind": "Statement",
+      "title": "The statement was copied from its source and locked",
+      "who": "Coordinator (Claude Opus 5.5)",
+      "text": "The definitions and the theorem come from formal-conjectures. Their hashes were recorded, so a proof attempt cannot quietly change what is being proved.",
+      "commit": "063218684778309258a0967f2beb854ecd1cb74d"
+    },
+    {
+      "id": "plan", "after": ["statement"], "at": "2026-12-20T08:44:28Z", "kind": "Plan",
+      "title": "The planner split the theorem into five lemmas",
+      "who": "Planner (Claude Opus 5.5)", "span": {"name": "lean.plan"},
+      "text": "It chose to point every pair upwards. It also proved that the five lemmas are enough: the theorem compiled with only the lemmas missing.",
+      "commit": "26d9b950da6673e5be43c96e39d27b023acbd732",
+      "dropped": [
+        ["Allow six neighbours per point, then halve", "It needs double counting, and a separate argument for the strict inequality."],
+        ["Remove an extreme point and use induction", "It needs the same three-neighbour bound, with more bookkeeping."],
+        ["Work with angles", "It creates extra cases that coordinates avoid."],
+        ["Prove first that a largest count exists", "It turned out to be unnecessary."]
+      ],
+      "droppedNote": "These were ruled out on paper. Nobody tried them in Lean."
+    },
+    {
+      "id": "lemma1", "after": ["plan"], "at": "2026-12-20T08:45:37Z", "kind": "Lemma proved", "lemma": 1,
+      "title": "Two arrows in the same slice point in similar directions", "decl": "sector_inner",
+      "who": "Prover (Claude Sonnet 5.5)",
+      "text": "The first attempt failed in the middle slice: Lean's arithmetic tactic could not multiply two square-root bounds. Arguing by contradiction with squares worked."
+    },
+    {
+      "id": "lemma2", "after": ["plan"], "at": "2026-12-20T08:45:26Z", "kind": "Lemma proved", "lemma": 2,
+      "title": "Similar directions mean closer than 1", "decl": "dist_lt_one_of_inner",
+      "who": "Prover (Claude Haiku 5.5)", "text": "Proved at the first attempt."
+    },
+    {
+      "id": "lemma3", "after": ["plan"], "at": "2026-12-20T08:45:25Z", "kind": "Lemma proved", "lemma": 3,
+      "title": "Counting arrows counts every pair", "decl": "unitDistNum_le_sum",
+      "who": "Prover (Claude Sonnet 5.5)",
+      "text": "Two attempts failed on details: one argument had to be given explicitly, and the reversed pair had to be unfolded by hand. The third worked."
+    },
+    {
+      "id": "lemma4", "after": ["plan"], "at": "2026-12-20T08:45:25Z", "kind": "Lemma proved", "lemma": 4,
+      "title": "There is always a top point", "decl": "exists_top",
+      "who": "Prover (Claude Haiku 5.5)", "text": "Proved at the first attempt."
+    },
+    {
+      "id": "lemma5", "after": ["plan"], "at": "2026-12-20T08:45:26Z", "kind": "Lemma proved", "lemma": 5,
+      "title": "A bound for every set bounds the maximum", "decl": "f_le_of_forall",
+      "who": "Prover (Claude Haiku 5.5)", "text": "Proved at the first attempt."
+    },
+    {
+      "id": "check", "after": ["lemma1", "lemma2", "lemma3", "lemma4", "lemma5"], "at": "2026-12-20T08:46:45Z", "kind": "Check",
+      "title": "Lean accepted the whole proof",
+      "who": "The Lean kernel (no AI)",
+      "text": "The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again."
+    },
+    {
+      "id": "recheck", "after": ["check"], "at": "2026-12-20T08:47:43Z", "kind": "Check",
+      "title": "The checker was tightened, and the proof passed again",
+      "who": "The Lean kernel (no AI)",
+      "text": "The report now names the exact theorem and file it checked. While preparing this page, an agent also noticed that the formula had left out “for n ≥ 1”. It was added. The Lean statement always had it.",
+      "commit": "6d536c896907335b2e401a5cfff3d850bb55c741"
+    }
+  ]
+}

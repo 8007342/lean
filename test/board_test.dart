@@ -124,15 +124,16 @@ void main() {
     });
   });
 
-  testWidgets('a checked problem says how, and that nobody reviewed it', (
-    t,
-  ) async {
-    await t.pumpWidget(LeanBoardApp(board: loadAsset()));
-    await t.tap(find.textContaining('Example: a prime'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('Checked here by the Lean kernel'), findsOne);
-    expect(find.textContaining('No person has reviewed'), findsOne);
-  });
+  testWidgets(
+    'a checked problem says how, and that no human has proof-read it',
+    (t) async {
+      await t.pumpWidget(LeanBoardApp(board: loadAsset()));
+      await t.tap(find.textContaining('Example: a prime'));
+      await t.pumpAndSettle();
+      expect(find.textContaining('Checked here by the Lean kernel'), findsOne);
+      expect(find.textContaining('No human has proof-read'), findsOne);
+    },
+  );
 
   test('graph layout places every problem and the Mathlib root', () {
     final board = loadAsset();

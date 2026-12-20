@@ -45,8 +45,8 @@ Candidates drawn from the research file. Check each is still needed before start
    `formal_proof` link to formal-conjectures (Google CLA needed). Sperner goes to
    Mathlib instead (human-written PR text, AI use disclosed). All outward steps need
    the operator.
-7. **Deploy** (operator): `npm ci && npm run build && npx wrangler deploy`. Raise
-   branch discipline to level 1 before connecting Workers Builds.
+7. **Proof journal, lemma ledger and problem pages.** OpenSpec change `proof-provenance`. A first
+   version of the pages is live; next are snapshots, resuming and the fair comparison.
 
 ## Waiting on Tillandsias
 Causes and workarounds are in `FORGE_DIAGNOSTICS.md`.
