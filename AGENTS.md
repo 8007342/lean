@@ -3,9 +3,9 @@
 Read [CLAUDE.md](CLAUDE.md): it is the rule set for every agent here, whatever the tool.
 The short form:
 
-- Branch discipline is in `.tillandsias/branch-discipline.yaml` (level 0 today: push
-  to `main`). Once Cloudflare Workers Builds is connected, `main` deploys: raise to
-  level 1 first (work on `dev`, pull requests into `main`).
+- Branch discipline is in `.tillandsias/branch-discipline.yaml` (level 2): work on
+  `work/<id>`, merge into `dev`, release by merging `dev` into `main`. Every push to
+  `main` deploys the public site.
 - Gates before a push: `flutter analyze` prints "No issues found!", `flutter test`
   prints "All tests passed!", `dart run scripts/export_problems.dart --no-lean` leaves
   `assets/problems.json` consistent; with Lean available, the two checks in CLAUDE.md

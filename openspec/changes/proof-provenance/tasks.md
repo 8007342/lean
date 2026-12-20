@@ -4,21 +4,22 @@ Reasons are in `design.md` and the three parts. Phase 1 comes before any new jou
 
 ## 1. Journal and privacy check
 
-- [ ] 1.1 `journal.lua lint`: allowed fields only, private data refused, with tests that plant each kind
+- [x] 1.1 `journal.lua lint`: allowed fields only, private data refused, with tests that plant each kind
 - [ ] 1.2 Convert the Erdős 1084 lines, labelled as not registered beforehand; retire `trace.lua`
 - [ ] 1.3 `journal.lua snapshot`: check validity, record it, print the commit trailers
 - [ ] 1.4 `journal.lua resume` and `trace`
 - [ ] 1.5 Emit `lean.check` from `check_proofs.lua`
-- [ ] 1.6 Add the lint to the gates in `CLAUDE.md`
+- [x] 1.6 Add the lint to the gates in `CLAUDE.md`
 
 ## 2. First problem pages
 
-- [ ] 2.1 Add fields for known results and outside proofs to `lean/problems.json`
-- [ ] 2.2 Generate one page per problem, with the sentence table and its tests
-- [ ] 2.3 Add the process from the journal and the files at each snapshot
-- [ ] 2.4 Link the board to the pages, and check them on a phone-sized screen
+- [x] 2.1 Say in `lean/problems.json` what was known before
+- [ ] 2.1b Record outside proofs as data, once someone has opened them
+- [x] 2.2 Generate one page per problem, with the sentence table and its tests
+- [x] 2.3 Add the process from the journal and the files at each snapshot
+- [x] 2.4 Link the board to the pages, and check them on a phone-sized screen
 - [ ] 2.5 Operator: open the registry entry for the stronger Erdős 1084 result and confirm it
-- [ ] 2.6 Write the Erdős 1084 explanation, each step linked to its lemma
+- [x] 2.6 Write the Erdős 1084 explanation, each step linked to its lemma
 
 ## 3. Lemma ledger
 
@@ -37,5 +38,6 @@ Reasons are in `design.md` and the three parts. Phase 1 comes before any new jou
 ## 5. Later
 
 - [ ] 5.1 Export to a collector, once Tillandsias has one
-- [ ] 5.2 MathML, a bundled Lean font and highlighting
+- [x] 5.2 MathML with a bundled maths font, and Lean highlighting
+- [ ] 5.2b A bundled Lean font
 - [ ] 5.3 Harborth's exact formula for Erdős 1084, as the first hard run

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T08:47:43.657223Z",
+  "generated": "2026-12-20T09:26:50.297491Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -9,6 +9,8 @@
       "decl": "LeanBoard.exists_prime_ge",
       "source": "This repository (toolchain smoke test)",
       "notes": "Proved in LeanBoard/Proofs/ExistsPrimeGe.lean.",
+      "plain": "However large a number you pick, there is a prime at least that large.",
+      "known": "Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.",
       "lean": "import Mathlib\n\n/-!\n# Example: a prime above every n\n\nA tiny, fully proved theorem using Mathlib, so that the toolchain, the Mathlib cache and the\nchecker have one honest proof to accept. The statement it must match is in\n`LeanBoard/Statements/ExistsPrimeGe.lean`.\n-/\n\nnamespace LeanBoard\n\n/-- Euclid: above every natural number there is a prime. -/\ntheorem exists_prime_ge (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime :=\n  Nat.exists_infinite_primes n\n\nend LeanBoard",
       "check": {
         "level": "kernel-checked",
@@ -33,6 +35,8 @@
       "licence": "Apache-2.0",
       "notes": "Proved here by a planner and five smaller provers, as a test of cooperating agents. This is a known result, not a first proof: a stronger bound, 3n - c√n, already has a Lean proof registered elsewhere (PALOMAR-2026-12-13-000011). How this proof came about: lean/journal/erdos-1084.",
       "decl": "Erdos1084.erdos_1084.variants.easy_upper_d2",
+      "plain": "Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.",
+      "known": "The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof.",
       "lean": "import LeanBoard.Proofs.Erdos1084EasyUpperD2.SectorInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.DistOfInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.CountByOrientation\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.ExistsTop\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.FLe\n\n/-!\n# Erdős 1084, the easy upper bound in the plane\n\nPoint each unit-distance pair upwards (to the right if it is horizontal). A point has at most three\nupward neighbours, one in each of three 60° sectors, and a top point has none. So there are at most\n`3 * (n - 1)` pairs.\n-/\n\nnamespace Erdos1084\n\nopen scoped Finset EuclideanGeometry\n\nvariable {n : ℕ}\n\n/-- `q` is higher than `p`, or equally high and further right. -/\nprivate def Above (p q : ℝ^ 2) : Prop := p 1 < q 1 ∨ (p 1 = q 1 ∧ p 0 < q 0)\n\nprivate theorem above_total (p q : ℝ^ 2) (h : p ≠ q) : Above p q ∨ Above q p := by\n  unfold Above\n  rcases lt_trichotomy (p 1) (q 1) with h1 | h1 | h1\n  · exact .inl (.inl h1)\n  · rcases lt_trichotomy (p 0) (q 0) with h0 | h0 | h0\n    · exact .inl (.inr ⟨h1, h0⟩)\n    · refine absurd ?_ h\n      ext i\n      fin_cases i\n      · exact h0\n      · exact h1\n    · exact .inr (.inr ⟨h1.symm, h0⟩)\n  · exact .inr (.inl h1)\n\nprivate theorem coords_of_dist {p q : ℝ^ 2} (h : dist p q = 1) :\n    (q 0 - p 0) ^ 2 + (q 1 - p 1) ^ 2 = 1 := by\n  rw [dist_comm, EuclideanSpace.dist_eq, Real.sqrt_eq_one, Fin.sum_univ_two] at h\n  simpa [Real.dist_eq, sq_abs] using h\n\nprivate theorem above_coords {p q : ℝ^ 2} (h : Above p q) :\n    0 < q 1 - p 1 ∨ (q 1 - p 1 = 0 ∧ 0 < q 0 - p 0) := by\n  rcases h with h | ⟨h, h'⟩\n  · exact .inl (sub_pos.2 h)\n  · exact .inr ⟨by rw [h, sub_self], sub_pos.2 h'⟩\n\nopen Classical in\n/-- At most three upward neighbours: the sector map into `Bool × Bool` is injective and misses\n`(true, false)`. -/\nprivate theorem card_above_le_three {s : Finset (ℝ^ 2)}\n    (hs : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) (p : ℝ^ 2) :\n    #{q ∈ s | Above p q ∧ dist p q = 1} ≤ 3 := by\n  let g : ℝ^ 2 → Bool × Bool := fun q =>\n    (decide (1 / 2 < q 0 - p 0), decide (-(1 / 2) < q 0 - p 0))\n  let t : Finset (Bool × Bool) := {(true, true), (false, true), (false, false)}\n  have ht : #t = 3 := by decide\n  rw [← ht]\n  refine Finset.card_le_card_of_injOn g ?_ ?_\n  · intro q _\n    by_cases h1 : 1 / 2 < q 0 - p 0\n    · have h2 : -(1 / 2) < q 0 - p 0 := by linarith\n      simp only [g, t, h1, h2]; decide\n    · by_cases h2 : -(1 / 2) < q 0 - p 0 <;> simp only [g, t, h1, h2] <;> decide\n  · intro q hq q' hq' hg\n    simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hq hq'\n    obtain ⟨hqs, hqa, hqd⟩ := hq\n    obtain ⟨hqs', hqa', hqd'⟩ := hq'\n    simp only [g, Prod.mk.injEq, decide_eq_decide] at hg\n    by_contra hne\n    exact absurd (dist_lt_one_of_inner hqd hqd' (sector_inner (coords_of_dist hqd)\n      (coords_of_dist hqd') (above_coords hqa) (above_coords hqa') hg.1 hg.2))\n      (not_lt.2 (hs q hqs q' hqs' hne))\n\n/-- It is easy to check that $f_2(n) < 3n$. -/\ntheorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n < 3 * n := by\n  classical\n  have key : f 2 n ≤ (n - 1) * 3 := by\n    refine f_le_of_forall fun s hcard hs => ?_\n    obtain ⟨p, hp, htop⟩ := exists_top (Finset.card_pos.1 (by omega : 0 < #s))\n    refine (unitDistNum_le_sum s Above above_total).trans ?_\n    have h0 : #{q ∈ s | Above p q ∧ dist p q = 1} = 0 :=\n      Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun q hq h => htop q hq h.1)\n    rw [← Finset.add_sum_erase s _ hp, h0, zero_add, ← hcard, ← Finset.card_erase_of_mem hp]\n    exact Finset.sum_le_card_nsmul _ _ 3 fun q _ => card_above_le_three hs q\n  omega\n\nend Erdos1084",
       "check": {
         "level": "kernel-checked",
@@ -49,14 +53,16 @@
     },
     {
       "id": "erdos-889-v0-gt-1",
-      "title": "Erdős 889: v₀(n) > 1 (Erdős–Selfridge 1967)",
+      "title": "Erdős 889: two new primes (Erdős–Selfridge 1967)",
       "status": "statement",
       "latex": "v_0(n) > 1 \\quad \\text{for all } n \\notin \\{0,1,2,3,4,7,8,16\\}",
       "lean": "-- Upstream: FormalConjectures/ErdosProblems/889.lean\n-- theorem erdos_889.variants.v0_gt_1 (see upstream for v0) := by sorry",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #889",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
       "licence": "Apache-2.0",
-      "notes": "Research solved (Erdős and Selfridge, 1967), no formal proof linked. Elementary number theory on prime factors of consecutive integers; v0 is defined upstream."
+      "notes": "Research solved (Erdős and Selfridge, 1967), no formal proof linked. Elementary number theory on prime factors of consecutive integers; v0 is defined upstream.",
+      "plain": "Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
+      "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it."
     },
     {
       "id": "erdos-269-infinite",
@@ -67,7 +73,9 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
-      "notes": "Research solved for infinite P; the finite-P question stays open. a_1 < a_2 < ... and the series are as defined upstream: confirm the definitions when porting."
+      "notes": "Research solved for infinite P; the finite-P question stays open. a_1 < a_2 < ... and the series are as defined upstream: confirm the definitions when porting.",
+      "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
+      "known": "The source marks this case as solved. The case of finitely many primes is still open there."
     },
     {
       "id": "mathlib-sperner",
@@ -78,7 +86,9 @@
       "source": "leanprover-community/mathlib4, good first issue",
       "sourceUrl": "https://github.com/leanprover-community/mathlib4/issues?q=is%3Aissue+Sperner",
       "licence": "Apache-2.0",
-      "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use."
+      "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use.",
+      "plain": "Cut a triangle into smaller triangles and colour the corners with three colours, following a simple rule along the edges. Some small triangle then has all three colours. The same holds in every dimension.",
+      "known": "This is a classical result by Emanuel Sperner, from 1928."
     },
     {
       "id": "erdos-835",
@@ -89,7 +99,9 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
-      "notes": "Finite cases, so a certified computation may decide them; the larger k likely need a verified SAT certificate pipeline."
+      "notes": "Finite cases, so a certified computation may decide them; the larger k likely need a verified SAT certificate pipeline.",
+      "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
+      "known": "The source says these six cases are known. The general question is still open there."
     }
   ]
 }

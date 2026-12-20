@@ -37,18 +37,23 @@ Proved about a Lean model that matched the real scorer on 800 random inputs (det
 Our own ledger therefore refuses repeated ids, zero weights and unknown statuses. The findings were sent
 to the Tillandsias coordinator on 2026-12-20.
 
-## Until the operator answers
+## The operator's answers (2026-12-20)
 
-These are the cautious defaults. Nothing that depends on a different answer is published before then.
-
-| Question | Default |
+| Question | Answer |
 |---|---|
 | What the journal may publish | Goals, tried steps, dead ends, summaries, model names, token counts. Never transcripts or the operator's messages |
-| Names of people | "a person" |
+| Work nobody has reviewed | Published, with the words "No human has proof-read this yet" |
 | First line for known results | "Known result. It was not first proved here." |
-| Explanations nobody has reviewed | Published only with the label "not reviewed by a person" |
-| Name of the grade | "Lemma ledger", so that it is not added to Tillandsias' CentiColons |
-| New page dependency (Temml) | Not added; the first version shows LaTeX source beside plain words |
+| Name of the grade | "Lemma ledger". Together with the Tillandsias maintainers, decide whether it can become part of CentiColons for every project, or is too different |
+| Token budget for the fair comparison | About 16 million |
+| Maths on the pages | LaTeX and Lean, both pretty-printed, with the metrics and the way back |
+
+## First version as built
+
+- Pages are generated in the forge and committed. The deploy build needs no Lean and no git history.
+- The generator is a Node script, not Lua: the maths (Temml) and Lean colouring (Shiki) are Node libraries.
+- The steps shown on a page live in `lean/journal/<run>/steps.json`, next to the spans. They become
+  `lean.snapshot` and `lean.decision` spans with task 1.2.
 
 ## Order of work
 
