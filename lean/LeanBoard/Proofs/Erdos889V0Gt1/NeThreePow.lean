@@ -16,6 +16,20 @@ Confirmed names: `Nat.pow_mod`, `Nat.Prime.dvd_of_dvd_pow`, `pow_dvd_pow`.
 namespace Erdos889
 
 theorem two_pow_add_one_ne_three_pow {m : ℕ} (hm : 5 ≤ m) (c : ℕ) : 2 ^ m + 1 ≠ 3 ^ c := by
-  sorry
+  intro h
+  have h32 : 2 ^ 5 ∣ 2 ^ m := pow_dvd_pow 2 hm
+  have hc : 3 ^ c = 6561 ^ (c / 8) * 3 ^ (c % 8) := by
+    conv_lhs => rw [← Nat.div_add_mod c 8, pow_add, pow_mul]
+    norm_num
+  have e32 : 6561 ^ (c / 8) % 32 = 1 := by simp [Nat.pow_mod]
+  have e5 : 6561 ^ (c / 8) % 5 = 1 := by simp [Nat.pow_mod]
+  have h5 : ¬ 5 ∣ 2 ^ m := fun h => by
+    have := Nat.le_of_dvd (by norm_num) (Nat.prime_five.dvd_of_dvd_pow h)
+    omega
+  have hr : c % 8 < 8 := Nat.mod_lt _ (by norm_num)
+  generalize c % 8 = r at *
+  generalize 6561 ^ (c / 8) = X at *
+  rw [hc] at h
+  interval_cases r <;> omega
 
 end Erdos889
