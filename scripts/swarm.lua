@@ -36,6 +36,9 @@ local function field(json_file, filter) return (run("jq -j " .. q(filter) .. " "
 
 local prompts = dofile(path("scripts/prompts.lua"))
 local sketch = dofile(path("scripts/sketch.lua"))
+-- CentiLEAN (scripts/centilean.lua): the order of work, and a refuter that runs before any model is paid.
+local centilean = dofile(path("scripts/centilean.lua"))
+centilean.configure({ dir = DIR, tmp = TMP })
 -- The rules for reading a proof out of a reply are the ones the comparison uses.
 local source = assert(read("scripts/local_prover.lua"))
 local proof_of = assert(load(assert(source:match("\n(local FORBIDDEN.-)\nfor sample = ")) .. "\nreturn proof_of"))()
@@ -107,9 +110,13 @@ end
 
 local function choose(me, w)
   local mine, all = history(me)
+  -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
+  -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
+  local order, held = centilean.ranks(centilean.view(centilean.snapshot()))
   local best, rank, later
   for i, p in ipairs(current()) do
     local n = name_of(p)
+    if held[n] and not solved(p) then goto skip end
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
     if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
@@ -117,7 +124,7 @@ local function choose(me, w)
     if m < w.attempts and not solved(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
-      local r = { others < w.after and 1 or 0, m, active(p, me), i }
+      local r = { others < w.after and 1 or 0, order[n] and order[n].pos or math.huge, m, active(p, me), i }
       if not rank or better(r, rank) then best, rank = p, r end
     end
     ::skip::
@@ -360,6 +367,19 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
     .. sketch.fill(body, function(k) return "apply " .. names[k] .. " <;> assumption" end) .. "\n" .. tail
   local out2 = check_text(me, outline)
   if out2:find(": error", 1, true) then return nil, "With its gaps as lemmas, the outline does not close the goal:\n" .. out2:sub(1, 2000) end
+  -- CentiLEAN: try to refute each gap before a model spends tokens on it (small values, then Lean confirms).
+  -- The outline is registered either way, so a refuted one is counted; choose() holds its gaps back.
+  local hit
+  for k, st in ipairs(said) do
+    local rec = centilean.attack("sub/" .. id .. "." .. k, head .. sketch.stub(names[k], st) .. tail, function(phase, text)
+      local file = TMP:gsub("^lean/", "") .. "/check/" .. me .. "-attack-" .. phase .. ".lean"
+      write("lean/" .. file, text)
+      return (run_lean(file))
+    end)
+    centilean.record(rec)
+    print(me, name_of(p), "gap " .. k .. ": " .. rec.outcome)
+    if rec.outcome == "hit" and not hit then hit = "Gap " .. k .. " of this outline is false; Lean checked a counterexample (" .. rec.range:match("refuted at (.*)$") .. "). Write another outline whose gaps are true." end
+  end
   write(TMP .. "/sketch/" .. key(p) .. ".count", tostring(n))
   write(TMP .. "/sketch/" .. id .. ".lean", outline)
   write(TMP .. "/sketch/" .. id .. ".head", head); write(TMP .. "/sketch/" .. id .. ".tail", tail)
@@ -372,6 +392,7 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   end
   f:close()
   f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
+  if hit then return nil, hit end
   return #said
 end
 

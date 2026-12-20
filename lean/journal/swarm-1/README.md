@@ -83,3 +83,18 @@ is easy for them; outlines with gaps remain the main task.
 - 22:30 UTC: a lemma that imports another proof file now waits until that file is proved and compiled again. The
   planner's first answers for `FactorizationLcm`, `TailLcmOne`, `SummableLcm` and `GoodPrime` were refused for that
   reason alone; they are handed in again, unchanged, once the runner with this rule is running.
+
+## CentiLEAN steers the swarm (from 2026-12-20, about 23:05 UTC)
+
+`scripts/centilean.lua` is the first small version of the design in
+`openspec/changes/proof-provenance/centilean.md`, ported from `lean/CentiLean/Core.lean`. From now on:
+- A goal is an OR over plans (accepted outlines), and a plan is an AND over its gaps. A closed lemma is counted once,
+  whoever reuses it.
+- Workers take lemmas in CentiLEAN's `pick` order, the least (open lemmas in its plan + failed attempts). The
+  estimate is cheap and says nothing about difficulty; the fairness bound of `Core.lean` holds for it.
+- Before an outline's gaps become lemmas, a refuter tries small values on each gap and asks Lean to prove the
+  negation. A gap Lean refutes ends its plan, not the goal, and the goal goes back to "write a plan". A candidate Lean
+  does not confirm makes the gap suspect, and a suspect is settled first.
+- Tested offline (40 checks, including the section 9 replay rows) and on 7 planted lemmas: all 5 false ones were
+  refuted and neither true one was flagged. On the lemmas open at 23:00 it could search none: they are over sets of
+  primes or real numbers, which a small-value search cannot reach.
