@@ -14,8 +14,11 @@
 -- computer except requests to the Tillandsias inference service. The journal holds counts only.
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
 if not ROOT:match("^/") then local p = io.popen("cd '" .. ROOT .. "' && pwd"); ROOT = p:read("l"); p:close() end
-local DIR = "lean/journal/swarm-1"
-local TMP = "lean/.lake/tmp-swarm"
+-- SWARM_TRY=<folder under lean/.lake> runs a trial there: its own fleet.json and lemmas.txt, nothing committed.
+local TRIAL = os.getenv("SWARM_TRY")
+assert(not TRIAL or TRIAL:match("^tmp%-[%w%-]+$"), "a trial folder is called tmp-<name>")
+local DIR = TRIAL and ("lean/.lake/" .. TRIAL) or "lean/journal/swarm-1"
+local TMP = TRIAL and DIR or "lean/.lake/tmp-swarm"
 local LEAN_SLOTS = tonumber(os.getenv("LEAN_SLOTS") or "3")
 io.stdout:setvbuf("line")
 
@@ -78,25 +81,39 @@ local function better(a, b)
 end
 local function choose(me, w)
   local mine, all = history(me)
-  local best, rank
+  local best, rank, later
   for i, p in ipairs(lemmas) do
     local n = name_of(p)
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     if m < w.attempts and not solved(p) then
+      -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
+      if w.strict and others < w.after then later = p; goto skip end
       local r = { others < w.after and 1 or 0, m, active(p, me), i }
       if not rank or better(r, rank) then best, rank = p, r end
     end
+    ::skip::
   end
+  if not best and later then return later, "later" end
   return best, best and (mine[name_of(best)] or 0) + 1
 end
 
--- One file through Lean, at most LEAN_SLOTS at a time on this computer.
+-- Runs Lean on a file, at most LEAN_SLOTS at a time on this computer. When Lean itself cannot start (exit 69, or
+-- its own refusal), that says nothing about the proof: try again, and stop the worker if it does not recover.
+local function not_started(out, rc) return rc == 69 or out:find("refused:lean:", 1, true) ~= nil or out:find("runtime_unavailable", 1, true) ~= nil end
+local function run_lean(file)
+  for try = 1, 6 do
+    local out, rc = run("cd lean && flock .lake/tmp-slot" .. math.random(LEAN_SLOTS) .. " timeout 240 lake env lean " .. q(file) .. " 2>&1")
+    if not not_started(out, rc) then return out, rc end
+    print("Lean did not start, try " .. try .. " of 6"); run("sleep " .. 10 * try)
+  end
+  print("Lean does not start, stopping; this attempt is not recorded"); os.exit(4)
+end
+
 local function lean(me, text, decl_full)
-  local file = ".lake/tmp-swarm/check/" .. me .. ".lean"
+  local file = TMP:gsub("^lean/", "") .. "/check/" .. me .. ".lean"
   write("lean/" .. file, text .. "\n#print axioms " .. decl_full .. "\n")
-  local slot = math.random(LEAN_SLOTS)
-  local out = run("cd lean && flock .lake/tmp-swarm/slot" .. slot .. " timeout 240 lake env lean " .. q(file) .. " 2>&1")
-  out = out:gsub("%.lake/tmp%-swarm/check/", "")
+  local out = run_lean(file)
+  out = out:gsub("%.lake/tmp%-[%w%-]+/check/", "")
   local clean = out:find("does not depend on any axioms", 1, true) ~= nil
   local ax = out:match("depends on axioms: %[([^%]]*)%]")
   if ax then
@@ -109,6 +126,13 @@ end
 -- Where a worker may send requests: this computer's inference service, or the forge's own router, which is the
 -- only way to models on other hosts. Never another host directly.
 local function allowed(url) return url:match("^http://inference:%d+/") ~= nil or url == "http://localhost:13306/v1" end
+-- Asking for a model that is not loaded makes the server load it and perhaps drop another one. So look first.
+-- The router decides for itself, so it is not asked.
+local function loaded(w)
+  if not w.url:match("^http://inference:") then return true end
+  local names = run("curl -sS -m 20 " .. q(w.url .. "/health") .. " | jq -r '.all_models_loaded[]|select(.status==\"ready\")|.model_name'")
+  return ("\n" .. names):find("\n" .. w.model .. "\n", 1, true) ~= nil
+end
 -- "No room right now" (503 with Retry-After) is not a failure: the seconds to wait, or nil.
 local function busy(headers)
   local status = headers:match("^HTTP/%S+ (%d+)")
@@ -217,10 +241,10 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
   local relative = me .. "-steps.lean"
   local function try(bodies)
     local text, ranges = copies(head, statement, decl, bodies)
-    write("lean/.lake/tmp-swarm/check/" .. relative, text .. tail)
-    local out, rc = run("cd lean && flock .lake/tmp-swarm/slot" .. math.random(LEAN_SLOTS) .. " timeout 240 lake env lean .lake/tmp-swarm/check/" .. relative .. " 2>&1")
+    write(TMP .. "/check/" .. relative, text .. tail)
+    local out, rc = run_lean(TMP:gsub("^lean/", "") .. "/check/" .. relative)
     if rc ~= 0 and rc ~= 1 then return nil end
-    return verdicts(out, ".lake/tmp-swarm/check/" .. relative, ranges)
+    return verdicts(out, TMP:gsub("^lean/", "") .. "/check/" .. relative, ranges)
   end
   local first = try({ "  skip" })
   if not first or not first[1].state then return "failed", nil, 0, 0 end
@@ -270,13 +294,20 @@ local function worker(me, minutes, commit)
   local w = { model = get("model", '""'), url = get("url", '"http://inference:13305/api/v1"'), style = get("style", '"chat"'),
     rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
     max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"), timeout = tonumber(get("timeout_s", "1800")),
-    notes = get("reads_notes", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
+    notes = get("reads_notes", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
   assert(w.style == "auto" or allowed(w.url), "only the Tillandsias inference service or the forge's router is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
-  local stop, failures = os.time() + 60 * minutes, 0
+  local stop, failures, waiting = os.time() + 60 * minutes, 0, false
   while os.time() < stop do
     local p, try = choose(me, w)
     if not p then break end
+    if w.style ~= "auto" and not loaded(w) then
+      -- Models take turns on the card: a worker waits for the shift in which its model is loaded.
+      if not waiting then print(me, "waiting for its model to be loaded"); waiting = true end
+      run("sleep 30"); goto next
+    end
+    waiting = false
+    if try == "later" then run("sleep 20"); goto next end
     write(TMP .. "/active/" .. me, key(p))
     local name = name_of(p)
     local file, rc = run("git show " .. q(commit .. ":" .. p)); assert(rc == 0, "no such file: " .. p)
@@ -346,6 +377,7 @@ local function worker(me, minutes, commit)
         :format(name, me, w.model, try, result, rounds, tokens, cut, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
       print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
     end
+    ::next::
   end
 end
 
@@ -386,7 +418,7 @@ function commands.start()
   end
   while true do
     local _, alive = run("r=1; for p in " .. table.concat(pids, " ") .. "; do grep -q '^State:[[:space:]]*[^Z[:space:]]' /proc/$p/status 2>/dev/null && r=0; done; (exit $r)")
-    for _, p in ipairs(lemmas) do if solved(p) then publish(p, commit) end end
+    if not TRIAL then for _, p in ipairs(lemmas) do if solved(p) then publish(p, commit) end end end
     if alive ~= 0 then break end
     run("sleep 10")
   end
@@ -431,6 +463,7 @@ commands["self-test"] = function()
   check("others get our instructions", prompts.request("Qwen3.5-4B", "F\n", "", "G") == "G")
   -- Until the comparison script uses the same file, its wording for Goedel must not drift from ours.
   check("same words as in the comparison", source:find("provide a detailed proof plan outlining the main proof steps and strategies.", 1, true) ~= nil or source:find("prompts.lua", 1, true) ~= nil)
+  check("a Lean that did not start is not a rejected proof", not_started("", 69) and not_started("lean: runtime_unavailable: x", 1) and not not_started("a.lean:1:1: error: x", 1))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end

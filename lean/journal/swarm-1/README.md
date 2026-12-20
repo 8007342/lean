@@ -26,3 +26,15 @@ not dropped, so the comparison cannot name a best model yet.
 
 The workers differ in model, size, answer length and number of tries, and they share one computer. The result says
 what this fleet did, not which model is best, and not that a swarm beats one model. That needs its own test.
+
+## Changed after trials on solved lemmas, before the first attempt on an open one
+
+On 2026-12-20, from three short trials on lemmas of Erdős 889 that were already proved. No trial proved one.
+
+- **Models take turns on the graphics card.** Kimina 8B and BFS-Prover 7B come first, then Ternary-Bonsai 27B alone
+  on what is left. Two Bonsai models at once ran at about a third of the speed.
+- **Bonsai 8B was taken out.** All ten of its replies in the trial were cut off; the one we read repeated a line.
+- **Bonsai 27B's thinking is capped**, so that it has room to answer.
+- **Each prover gets the request it was trained on** (`scripts/prompts.lua`).
+- **When Lean itself cannot start, the try is repeated** and nothing is counted. In the first trial such a failure
+  was counted as a rejected proof.

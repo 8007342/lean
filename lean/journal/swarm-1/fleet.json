@@ -1,8 +1,64 @@
 {
   "workers": [
-    { "name": "lean-tactics", "model": "none", "style": "auto" },
-    { "name": "quick-bonsai-8b", "model": "Bonsai-8B-gguf", "rounds": 2, "attempts": 4, "max_tokens": 4000, "temperature": 0.7 },
-    { "name": "quick-qwen3-4b", "model": "Qwen3-4B-Instruct-2507-GGUF", "rounds": 2, "attempts": 2, "max_tokens": 3000, "temperature": 0.7 },
-    { "name": "thinker-bonsai-27b", "model": "Ternary-Bonsai-2.5-27B-GGUF-Ternary-Bonsai-2.5-27B-Q2_0-mtp", "rounds": 3, "attempts": 4, "after": 2, "max_tokens": 20000, "reads_notes": true }
+    {
+      "name": "lean-tactics",
+      "model": "none",
+      "style": "auto"
+    },
+    {
+      "name": "bfs-7b-steps",
+      "model": "BFS-Prover-V2-7B-Q4_K_M",
+      "style": "steps",
+      "rounds": 40,
+      "attempts": 3,
+      "max_tokens": 200,
+      "temperature": 1.0,
+      "timeout_s": 120
+    },
+    {
+      "name": "kimina-8b-a",
+      "model": "Kimina-Prover-Distill-8B-Q4_K_M",
+      "rounds": 2,
+      "attempts": 8,
+      "max_tokens": 8000,
+      "extra": {
+        "top_p": 0.95
+      }
+    },
+    {
+      "name": "kimina-8b-b",
+      "model": "Kimina-Prover-Distill-8B-Q4_K_M",
+      "rounds": 2,
+      "attempts": 8,
+      "max_tokens": 8000,
+      "reads_notes": true,
+      "extra": {
+        "top_p": 0.95
+      }
+    },
+    {
+      "name": "bonsai-27b-short",
+      "model": "Ternary-Bonsai-2.5-27B-GGUF-Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+      "rounds": 3,
+      "attempts": 3,
+      "max_tokens": 6000,
+      "reads_notes": true,
+      "extra": {
+        "thinking_budget_tokens": 2500
+      }
+    },
+    {
+      "name": "bonsai-27b-long",
+      "model": "Ternary-Bonsai-2.5-27B-GGUF-Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+      "rounds": 2,
+      "attempts": 4,
+      "after": 6,
+      "strict": true,
+      "max_tokens": 20000,
+      "reads_notes": true,
+      "extra": {
+        "thinking_budget_tokens": 15000
+      }
+    }
   ]
 }
