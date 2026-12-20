@@ -96,6 +96,8 @@ local function choose(me, w)
   for i, p in ipairs(current()) do
     local n = name_of(p)
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
+    -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
+    if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
     if m < w.attempts and not solved(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
@@ -443,7 +445,7 @@ local function worker(me, minutes, commit)
       if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
       else
         local n, reason
-        if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me) or "", 0, "stop"
+        if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. try .. ".txt") or read(TMP .. "/replay/" .. me) or "", 0, "stop"
         else text, n, reason, pause = ask(me, w, messages, p) end
         tokens = tokens + n
         if not text then result = reason == "solved" and "dropped" or "service"; break end

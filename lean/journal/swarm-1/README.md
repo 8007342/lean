@@ -61,3 +61,11 @@ Trial on a theorem made for the purpose: an outline with two gaps, both closed b
 and accepted by Lean.
 - From 21:10 UTC an outline is refused when one of its gaps is the whole lemma again. The first two accepted outlines
   (`SummableLcm`, `ExactCover`) were of that kind, a single `sorry`, and were withdrawn before anyone worked on them.
+
+## Cloud planners write outlines (from 2026-12-20, about 22:05 UTC)
+
+After 100 minutes and 83 attempts, the local workers had proved 1 of 17 lemmas (by Lean's tactics). From here a cloud
+agent (Claude Sonnet) writes, for each open lemma, an outline whose hard steps are `sorry`. The `cloud-outlines`
+worker hands these in, and they go through the same path as a model's outline: Lean checks them, each gap becomes a
+lemma, and the gaps are for the local workers. The cloud agents are told not to prove the lemmas themselves. A lemma
+proved this way is credited to both, and the journal keeps which outline it came from.
