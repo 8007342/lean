@@ -1,0 +1,228 @@
+#!/usr/bin/env lua
+-- Decides which problems are proved, and writes lean/check-report.json.
+--
+--   lua scripts/check_proofs.lua            check every problem that has a "module"
+--   lua scripts/check_proofs.lua --cheats   check that false proofs are rejected
+--   lua scripts/check_proofs.lua --lock     record the hashes of the trusted files
+--
+-- A problem is "kernel-checked" when its trusted files match lean/statements.lock, its proof has
+-- the trusted statement and only the standard axioms (lean/CheckProof.lean), and leanchecker
+-- replays every untrusted module it uses. Needs lake, jq and sha256sum.
+--
+-- Not covered: building a proof runs its code unsandboxed. This catches careless or over-eager
+-- proofs, not a file written to attack the checker.
+
+local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
+local LEAN = ROOT .. "/lean"
+local PARALLEL = 4
+
+local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
+local function die(msg) io.stderr:write("error: " .. msg .. "\n"); os.exit(1) end
+
+local function start(cmd) return io.popen("cd " .. q(LEAN) .. " && " .. cmd, "r") end
+local function finish(p)
+  local out = p:read("a")
+  return p:close() == true, out
+end
+local function capture(cmd)
+  local ok, out = finish(start(cmd))
+  if not ok then die("failed: " .. cmd .. "\n" .. out) end
+  return out
+end
+
+local function hashes(paths)
+  local res = {}
+  if #paths == 0 then return res end
+  local quoted = {}
+  for i, p in ipairs(paths) do quoted[i] = q(p) end
+  for line in capture("sha256sum -- " .. table.concat(quoted, " ")):gmatch("[^\n]+") do
+    local sha, path = line:match("^(%x+)%s+%*?(.+)$")
+    res[path] = sha
+  end
+  return res
+end
+
+local function list(cmd)
+  local res = {}
+  for line in capture(cmd):gmatch("[^\n]+") do res[#res + 1] = line end
+  return res
+end
+
+local function trusted_files()
+  return list("find LeanBoard/Statements LeanBoard/Defs -name '*.lean' 2>/dev/null | LC_ALL=C sort")
+end
+
+local function read_lock()
+  local res, f = {}, io.open(LEAN .. "/statements.lock")
+  if not f then return res end
+  for line in f:lines() do
+    local sha, path = line:match("^(%x+)  (.+)$")
+    if sha then res[path] = sha end
+  end
+  f:close()
+  return res
+end
+
+-- Returns the first trusted file that is missing from the lock or differs from it.
+local function lock_mismatch(lock, actual)
+  for path, sha in pairs(actual) do
+    if lock[path] ~= sha then return path end
+  end
+  for path in pairs(lock) do
+    if not actual[path] then return path end
+  end
+end
+
+-- Runs cmd(item) for every item, a few at a time (each loads Mathlib), then done(item, ok, output).
+local function each(items, cmd, done)
+  for first = 1, #items, PARALLEL do
+    local running = {}
+    for i = first, math.min(first + PARALLEL - 1, #items) do
+      running[#running + 1] = { items[i], start(cmd(items[i]) .. " 2>&1") }
+    end
+    for _, r in ipairs(running) do done(r[1], finish(r[2])) end
+  end
+end
+
+-- Checks {decl, stmt, proof} items; fills level, axioms, reason.
+local function check(items)
+  local replay = {}
+  each(items, function(it)
+    return table.concat({ "lake env lean --run CheckProof.lean", q(it.decl), q(it.stmt), q(it.proof) }, " ")
+  end, function(it, ok, out)
+    local modules
+    it.level, it.axioms, modules, it.reason = out:match("^([^\t\n]*)\t([^\t\n]*)\t([^\t\n]*)\t([^\n]*)\n$")
+    if not ok or not it.level then die("the checker failed on " .. it.proof .. ":\n" .. out) end
+    if it.level == "ok" then
+      it.replay = {}
+      for m in modules:gmatch("[^,]+") do it.replay[#it.replay + 1] = q(m) end
+      replay[#replay + 1] = it
+    end
+  end)
+  each(replay, function(it)
+    return "lake env leanchecker " .. table.concat(it.replay, " ")
+  end, function(it, ok, out)
+    if ok then
+      it.level = "kernel-checked"
+    else
+      it.level, it.reason, it.detail = "rejected", "the kernel replay failed", out
+    end
+  end)
+end
+
+local function json(s)
+  return '"' .. s:gsub('[%c"\\]', function(c) return ("\\u%04x"):format(c:byte()) end) .. '"'
+end
+
+local function write(path, text)
+  local f = assert(io.open(path, "w"))
+  f:write(text)
+  f:close()
+end
+
+local function lock_command()
+  local files, out = trusted_files(), {}
+  local sums = hashes(files)
+  for _, p in ipairs(files) do out[#out + 1] = sums[p] .. "  " .. p .. "\n" end
+  write(LEAN .. "/statements.lock", table.concat(out))
+  print("locked " .. #files .. " trusted files")
+end
+
+local function problems_command()
+  local wrong = lock_mismatch(read_lock(), hashes(trusted_files()))
+  if wrong then
+    die(wrong .. " does not match lean/statements.lock. If the statement was meant to change, "
+      .. "review it and run: lua scripts/check_proofs.lua --lock")
+  end
+  local input_files = list("{ printf '%s\\n' lean-toolchain lake-manifest.json lakefile.toml "
+    .. "CheckProof.lean statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
+    .. "find LeanBoard -name '*.lean'; } | LC_ALL=C sort")
+  local inputs = hashes(input_files)
+  capture("lake build 2>&1")
+
+  local items = {}
+  for _, line in ipairs(list([[jq -r '.problems[] | select(.module) | [.id, .decl, .module] | @tsv' problems.json]])) do
+    local id, decl, module = line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)$")
+    if not id then die("a problem with a module also needs a decl: " .. line) end
+    items[#items + 1] = { id = id, decl = decl,
+      stmt = "LeanBoard.Statements." .. module, proof = "LeanBoard.Proofs." .. module }
+  end
+  check(items)
+
+  -- A file edited while the check ran would otherwise be recorded as checked.
+  local after = hashes(input_files)
+  for _, p in ipairs(input_files) do
+    if after[p] ~= inputs[p] then die(p .. " changed during the check; run it again") end
+  end
+
+  local ins, res = {}, {}
+  for i, p in ipairs(input_files) do ins[i] = "    " .. json(p) .. ": " .. json(inputs[p]) end
+  for i, it in ipairs(items) do
+    local ax = {}
+    for a in it.axioms:gmatch("[^,]+") do ax[#ax + 1] = a end
+    table.sort(ax)
+    for j, a in ipairs(ax) do ax[j] = json(a) end
+    res[i] = ('    %s: {\n      "level": %s,\n      "axioms": [%s],\n      "reason": %s\n    }')
+      :format(json(it.id), json(it.level), table.concat(ax, ", "), json(it.reason))
+    print(it.id .. ": " .. it.level .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
+    if it.detail then io.stderr:write(it.detail) end
+  end
+  local toolchain = capture("cat lean-toolchain"):gsub("%s+$", "")
+  local mathlib = capture([[jq -r '.packages[] | select(.name == "mathlib") | .rev' lake-manifest.json]]):gsub("%s+$", "")
+  write(LEAN .. "/check-report.json", ('{\n  "checkedAt": %s,\n  "method": "statement+axioms+leanchecker",\n'
+    .. '  "toolchain": %s,\n  "mathlibRev": %s,\n  "inputs": {\n%s\n  },\n  "results": {\n%s\n  }\n}\n'):format(
+    json(os.date("!%Y-%m-%dT%H:%M:%SZ")), json(toolchain), json(mathlib),
+    table.concat(ins, ",\n"), table.concat(res, ",\n")))
+  print("wrote lean/check-report.json")
+end
+
+-- The expected verdict is exact: a cheat that merely fails to build is not a pass.
+local EXPECT = {
+  ExtraHypothesis = { "rejected", "statement differs" },
+  HiddenAxiom = { "extra-axioms", "Cheats.hidden" },
+  HonestDefinition = { "kernel-checked", "" },
+  HonestPigeonhole = { "kernel-checked", "" },
+  NativeDecide = { "extra-axioms", "native_decide" },
+  RedefinedNotion = { "rejected", "defined in Cheats.Proofs" },
+  ShadowedName = { "rejected", "statement differs" },
+  SkipKernel = { "rejected", "kernel replay failed" },
+  Sorry = { "has-sorry", "" },
+  UserAxiom = { "extra-axioms", "Cheats.cheat" },
+  WeakerConclusion = { "rejected", "statement differs" },
+}
+
+local function cheats_command()
+  capture("lake build Cheats 2>&1")
+  local items = {}
+  for _, f in ipairs(list("ls Cheats/Statements")) do
+    local name = f:match("^(.*)%.lean$")
+    if not EXPECT[name] then die("no expected verdict for Cheats/Statements/" .. f) end
+    items[#items + 1] = { name = name, decl = "Cheats.claim",
+      stmt = "Cheats.Statements." .. name, proof = "Cheats.Proofs." .. name }
+  end
+  local expected = 0
+  for _ in pairs(EXPECT) do expected = expected + 1 end
+  if #items ~= expected then die("the suite has " .. #items .. " cases, expected " .. expected) end
+  check(items)
+  local bad = 0
+  local function report(name, ok, got)
+    print((ok and "ok    " or "WRONG ") .. name .. ": " .. got)
+    if not ok then bad = bad + 1 end
+  end
+  for _, it in ipairs(items) do
+    local want = EXPECT[it.name]
+    report(it.name, it.level == want[1] and it.reason:find(want[2], 1, true) ~= nil,
+      it.level .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
+  end
+  local a, b = { x = "1" }, { x = "1", y = "2" }
+  report("lock, unchanged", lock_mismatch(a, a) == nil, "accepted")
+  report("lock, edited file", lock_mismatch(a, { x = "9" }) == "x", "refused")
+  report("lock, unlisted file", lock_mismatch(a, b) == "y", "refused")
+  report("lock, missing file", lock_mismatch(b, a) == "y", "refused")
+  if bad > 0 then die(bad .. " wrong verdicts") end
+  print("All verdicts correct.")
+end
+
+local commands = { ["--cheats"] = cheats_command, ["--lock"] = lock_command }
+if arg[1] and not commands[arg[1]] then die("unknown option " .. arg[1]) end
+(commands[arg[1]] or problems_command)()

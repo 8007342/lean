@@ -8,5 +8,12 @@ scope = "leanprover-community"
 # Keep in step with lean-toolchain (Mathlib tag v4.37.1 uses leanprover/lean4:v4.37.1).
 rev = "v4.37.1"
 
+# Statements/ and Defs/ are trusted and hash-locked; Proofs/ is not. See scripts/check_proofs.lua.
 [[lean_lib]]
 name = "LeanBoard"
+globs = ["LeanBoard", "LeanBoard.Statements.+", "LeanBoard.Proofs.+"]
+
+# False or dishonest "proofs" the checker must reject. Not a default target.
+[[lean_lib]]
+name = "Cheats"
+globs = ["Cheats.+"]

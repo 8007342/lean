@@ -1,114 +1,146 @@
 // Exports lean/problems.json (hand-kept metadata) to assets/problems.json
-// (what the app reads), checking each problem's `decl` with `#print axioms`.
+// (what the app reads), taking each problem's proof status from
+// lean/check-report.json.
 //
-//   dart run scripts/export_problems.dart            # check axioms with lake
-//   dart run scripts/export_problems.dart --no-lean  # metadata only
+//   dart run scripts/export_problems.dart            # check with Lean first
+//   dart run scripts/export_problems.dart --no-lean  # reuse the last report
 //
-// A declaration whose axioms do not include `sorryAx` is marked `proved`.
-// One that depends on `sorryAx` keeps its declared status (statement or
-// partial), never `proved`. Without `--no-lean` a missing `lake`, a failed
-// build or a declaration missing from the output is an error: the export
-// never guesses a status.
+// Only a "kernel-checked" result in that report makes a problem `proved`; see
+// scripts/check_proofs.lua for what it means. A `proved` written by hand in
+// lean/problems.json is an error. If any file the report was made from has
+// changed since, its results are exported as `stale`, never as `proved`.
 import 'dart:convert';
 import 'dart:io';
 
 Future<void> main(List<String> args) async {
   final useLean = !args.contains('--no-lean');
   final root = File.fromUri(Platform.script).parent.parent;
-  final leanDir = Directory('${root.path}/lean');
-  final meta = jsonDecode(
-    File('${leanDir.path}/problems.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
-  final problems = (meta['problems'] as List).cast<Map<String, dynamic>>();
+  final lean = '${root.path}/lean';
 
-  final decls = [
-    for (final p in problems)
-      if (p['decl'] != null) p['decl'] as String,
-  ];
-  final axioms = useLean && decls.isNotEmpty
-      ? await printAxioms(leanDir, decls)
-      : <String, List<String>>{};
+  if (useLean) {
+    final p = await Process.start('lua', [
+      '${root.path}/scripts/check_proofs.lua',
+    ], mode: ProcessStartMode.inheritStdio);
+    if (await p.exitCode != 0) {
+      stderr.writeln('error: the proof check failed; nothing was exported');
+      exit(1);
+    }
+  }
 
-  final out = <Map<String, dynamic>>[];
-  for (final p in problems) {
-    final q = Map<String, dynamic>.from(p);
-    final file = q.remove('leanFile') as String?;
-    if (file != null) {
-      q['lean'] = File('${leanDir.path}/$file').readAsStringSync().trim();
-    }
-    final decl = q['decl'] as String?;
-    if (useLean && decl != null) {
-      final ax = axioms[decl];
-      if (ax == null) {
-        stderr.writeln('error: no #print axioms output for $decl');
-        exit(1);
-      }
-      q['axioms'] = ax;
-      if (!ax.contains('sorryAx')) q['status'] = 'proved';
-    }
-    out.add(q);
+  final report = _readJson('$lean/check-report.json') as Map<String, dynamic>;
+  final inputs = (report['inputs'] as Map).cast<String, String>();
+  final meta = _readJson('$lean/problems.json') as Map<String, dynamic>;
+
+  final List<Map<String, dynamic>> problems;
+  try {
+    problems = exportProblems(
+      problems: (meta['problems'] as List).cast<Map<String, dynamic>>(),
+      report: report,
+      reviews: (_readJson('$lean/reviews.json') as List)
+          .cast<Map<String, dynamic>>(),
+      fresh: await _unchanged(inputs, lean),
+      readLean: (path) => File('$lean/$path').readAsStringSync().trim(),
+    );
+  } on FormatException catch (e) {
+    stderr.writeln('error: ${e.message}');
+    exit(1);
   }
 
   final json = const JsonEncoder.withIndent('  ').convert({
     'generated': DateTime.now().toUtc().toIso8601String(),
-    'axiomsChecked': useLean,
-    'problems': out,
+    'problems': problems,
   });
   File('${root.path}/assets/problems.json').writeAsStringSync('$json\n');
-  stdout.writeln(
-    'wrote assets/problems.json (${out.length} problems, '
-    'axioms ${useLean ? 'checked' : 'NOT checked'})',
-  );
+  stdout.writeln('wrote assets/problems.json (${problems.length} problems)');
 }
 
-/// Runs `lake env lean` on a generated file of `#print axioms` commands and
-/// returns decl -> axioms.
-Future<Map<String, List<String>>> printAxioms(
-  Directory leanDir,
-  List<String> decls,
-) async {
-  final dir = Directory('${leanDir.path}/.lake/export')
-    ..createSync(recursive: true);
-  final check = File('${dir.path}/PrintAxioms.lean');
-  check.writeAsStringSync(
-    ['import LeanBoard', for (final d in decls) '#print axioms $d'].join('\n'),
-  );
+dynamic _readJson(String path) => jsonDecode(File(path).readAsStringSync());
 
-  final r = await Process.run('lake', [
-    'env',
-    'lean',
-    check.path,
-  ], workingDirectory: leanDir.path);
-  if (r.exitCode != 0) {
-    stderr.writeln(
-      'error: lake env lean failed (exit ${r.exitCode}). '
-      'Run `lake exe cache get && lake build` in lean/ first, '
-      'or pass --no-lean.\n${r.stdout}${r.stderr}',
+/// Whether every file the report was made from still has the same SHA-256.
+Future<bool> _unchanged(Map<String, String> inputs, String dir) async {
+  if (inputs.isEmpty) return false;
+  for (final path in inputs.keys) {
+    if (!File('$dir/$path').existsSync()) return false;
+  }
+  final tool = Platform.isMacOS ? ['shasum', '-a', '256'] : ['sha256sum'];
+  final r = await Process.run(tool.first, [
+    ...tool.skip(1),
+    ...inputs.keys,
+  ], workingDirectory: dir);
+  if (r.exitCode != 0) return false;
+  final now = <String, String>{};
+  for (final line in const LineSplitter().convert(r.stdout as String)) {
+    final i = line.indexOf(' ');
+    now[line.substring(i).trimLeft()] = line.substring(0, i);
+  }
+  return inputs.entries.every((e) => now[e.key] == e.value);
+}
+
+/// Applies the check report and the human reviews to the hand-kept problems.
+/// Throws [FormatException] rather than guess a status.
+List<Map<String, dynamic>> exportProblems({
+  required List<Map<String, dynamic>> problems,
+  required Map<String, dynamic> report,
+  required List<Map<String, dynamic>> reviews,
+  required bool fresh,
+  required String Function(String path) readLean,
+}) {
+  final results = report['results'] as Map<String, dynamic>;
+  final inputs = report['inputs'] as Map<String, dynamic>;
+  return [
+    for (final p in problems)
+      _export(p, report, results, inputs, reviews, fresh, readLean),
+  ];
+}
+
+Map<String, dynamic> _export(
+  Map<String, dynamic> problem,
+  Map<String, dynamic> report,
+  Map<String, dynamic> results,
+  Map<String, dynamic> inputs,
+  List<Map<String, dynamic>> reviews,
+  bool fresh,
+  String Function(String path) readLean,
+) {
+  final q = Map<String, dynamic>.from(problem);
+  final id = q['id'];
+  for (final key in ['check', 'review']) {
+    if (q.containsKey(key)) {
+      throw FormatException('$id: "$key" may not be written by hand');
+    }
+  }
+  if (q['status'] == 'proved') {
+    throw FormatException(
+      '$id: "proved" may not be written by hand; only the proof check sets it',
     );
-    exit(1);
   }
-  return parseAxioms(r.stdout as String);
-}
+  final module = q.remove('module') as String?;
+  if (module == null) return q;
 
-/// Parses Lean's `#print axioms` messages:
-///   'A.b' depends on axioms: [propext, sorryAx]
-///   'A.b' does not depend on any axioms
-Map<String, List<String>> parseAxioms(String output) {
-  final res = <String, List<String>>{};
-  final dep = RegExp(
-    r"'([^']+)' depends on axioms: \[([^\]]*)\]",
-    dotAll: true,
-  );
-  final none = RegExp(r"'([^']+)' does not depend on any axioms");
-  for (final m in dep.allMatches(output)) {
-    res[m[1]!] = m[2]!
-        .split(',')
-        .map((s) => s.trim())
-        .where((s) => s.isNotEmpty)
-        .toList();
+  q['lean'] = readLean('LeanBoard/Proofs/$module.lean');
+  final result = results[id] as Map<String, dynamic>?;
+  if (fresh && result == null) {
+    throw FormatException('$id: missing from lean/check-report.json');
   }
-  for (final m in none.allMatches(output)) {
-    res[m[1]!] = const [];
+  final level = fresh ? result!['level'] as String : 'stale';
+  q['check'] = {
+    'level': level,
+    if (fresh) ...{
+      'axioms': result!['axioms'],
+      'reason': result['reason'],
+      'toolchain': report['toolchain'],
+      'mathlibRev': report['mathlibRev'],
+      'checkedAt': report['checkedAt'],
+    },
+  };
+  if (level == 'kernel-checked') q['status'] = 'proved';
+
+  // A review counts only for the exact statement file the person read.
+  final file = 'LeanBoard/Statements/$module.lean';
+  for (final r in reviews) {
+    if (fresh && r['file'] == file && r['sha256'] == inputs[file]) {
+      q['review'] = {'by': r['by'], 'date': r['date']};
+    }
   }
-  return res;
+  return q;
 }

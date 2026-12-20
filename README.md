@@ -10,8 +10,10 @@ running Lean projects and their containers.
 - `lean/`: Lean 4 + Mathlib lake project (`lean-toolchain` pinned to v4.37.1,
   Mathlib tag `v4.37.1`). `lean/problems.json` is the hand-kept problem list.
 - `scripts/export_problems.dart`: writes `assets/problems.json` (what the app
-  reads) from `lean/problems.json`, marking a problem `proved` only when
-  `#print axioms` shows no `sorryAx`.
+  reads) from `lean/problems.json` and the last proof check.
+- `scripts/check_proofs.lua`: decides what is `proved`: the proof has the trusted
+  statement, uses only the three standard axioms, and passes a kernel replay.
+  `--cheats` runs it against false proofs that it must reject.
 - `openspec/`: specs. `plan/`: roadmap and next steps. `research/`: sources.
 
 ## Lean
@@ -21,12 +23,13 @@ cd lean
 lake exe cache get   # download prebuilt Mathlib oleans (do this first)
 lake build
 cd ..
-dart run scripts/export_problems.dart            # checks axioms with lake
+lua scripts/check_proofs.lua --cheats            # the checker rejects false proofs
+dart run scripts/export_problems.dart            # checks every proof, then exports
 dart run scripts/export_problems.dart --no-lean  # metadata only
 ```
 
-Lean is not installed on every host; the Tillandsias Lean forge image is
-pending (see `plan/roadmap.md`).
+In a Tillandsias forge, `lake` and `lean` work out of the box. Known problems are in
+`FORGE_DIAGNOSTICS.md`.
 
 ## App
 

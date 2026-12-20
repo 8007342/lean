@@ -8,9 +8,10 @@ The short form:
   level 1 first (work on `dev`, pull requests into `main`).
 - Gates before a push: `flutter analyze` prints "No issues found!", `flutter test`
   prints "All tests passed!", `dart run scripts/export_problems.dart --no-lean` leaves
-  `assets/problems.json` consistent; with Lean available, `lake build` in `lean/`.
-- Never mark a problem `proved` by hand: only the export script does, from
-  `#print axioms` (no `sorryAx`).
+  `assets/problems.json` consistent; with Lean available, the two checks in CLAUDE.md
+  section 2.
+- Never mark a problem `proved` by hand: only `scripts/check_proofs.lua` decides.
+- Never change a trusted statement to make a proof work, and never record a human review.
 - Work is an OpenSpec change; plans live in `plan/`; research keeps its sources.
 - No GitHub Actions (the fleet limits cloud builds). Never deploy, `wrangler login`
   or use Cloudflare credentials without the operator.
