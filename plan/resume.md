@@ -2,6 +2,11 @@
 
 Read this first in a new session, then `roadmap.md`.
 
+**Comparison so far:** Goedel-Prover-V2-8B finished at 16:30 UTC: 35 of 40 attempts inside its 3 hours, 1 of 10
+lemmas proved (`NeThreePow`: failed once, then proved twice). The other five attempts did not run because time was
+up. Next is Ternary-Bonsai 27B; macuahuitl-fedora was asked at 16:33 UTC to swap the models. Submit
+`bash scripts/local_loop.sh` to the host queue only after it confirms the loaded set.
+
 1. **Local-model comparison** runs unattended from the host queue (`scripts/local_loop.sh`) and pushes to
    `work/0889-runs` after each bundle. See `lua scripts/local_compare.lua report`. If it stopped, submit it again.
 2. Then both Goedel provers together: message macuahuitl-fedora "start" first, "end" after.
