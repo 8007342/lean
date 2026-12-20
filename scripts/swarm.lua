@@ -323,10 +323,16 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
   local at = file:sub(1, start):match("()\n/%-%-.-%-/\n$") or start
   local head, statement, tail = file:sub(1, at), file:sub(at + 1, a - 1), file:sub(b + 1)
-  local out = check_text(me, sketch.with_print(head) .. helpers .. "\n" .. statement .. ":= by\n"
+  -- The lemma itself is stated first, in the same words, so that a gap that is the whole lemma again is seen.
+  local out = check_text(me, sketch.with_print(head) .. helpers .. "\n" .. statement .. ":= by\n  extract_goal\n"
     .. sketch.fill(body, function() return "extract_goal; sorry" end) .. "\n" .. tail)
   if out:find(": error", 1, true) then return nil, "Lean rejected the outline:\n" .. out:sub(1, 2500) end
   local said = sketch.extracted(out)
+  local whole = table.remove(said, 1)
+  local flat = function(x) return (x or ""):gsub("%s+", " ") end
+  for _, st in ipairs(said) do
+    if flat(st) == flat(whole) then return nil, "One gap of this outline is the whole lemma again. Prove some of it, and leave only the hard steps." end
+  end
   if #said ~= #gaps then return nil, "Lean could not state the gaps of this outline. Prove the steps instead." end
   n = n + 1
   local id = key(p) .. ".s" .. n

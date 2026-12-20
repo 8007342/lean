@@ -59,3 +59,5 @@ outlines per lemma.
 
 Trial on a theorem made for the purpose: an outline with two gaps, both closed by Lean's own tactics, then put together
 and accepted by Lean.
+- From 21:10 UTC an outline is refused when one of its gaps is the whole lemma again. The first two accepted outlines
+  (`SummableLcm`, `ExactCover`) were of that kind, a single `sorry`, and were withdrawn before anyone worked on them.
