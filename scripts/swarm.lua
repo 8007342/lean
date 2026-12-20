@@ -105,6 +105,17 @@ local function lean(me, text, decl_full)
   return clean and not out:find(": error", 1, true), out
 end
 
+-- Where a worker may send requests: this computer's inference service, or the forge's own router, which is the
+-- only way to models on other hosts. Never another host directly.
+local function allowed(url) return url:match("^http://inference:%d+/") ~= nil or url == "http://localhost:13306/v1" end
+-- "No room right now" (503 with Retry-After) is not a failure: the seconds to wait, or nil.
+local function busy(headers)
+  local status = headers:match("^HTTP/%S+ (%d+)")
+  if status ~= "503" and status ~= "429" then return nil end
+  local wait = tonumber(headers:lower():match("\nretry%-after:%s*(%d+)"))
+  return wait and math.max(5, math.min(wait, 600))
+end
+
 -- A streamed answer, put together. An answer without a finish reason was broken off on the way.
 local function join_stream(file)
   return (run("sed -n 's/^data: *//p' " .. q(file) .. " | grep -v '^\\[DONE\\]' | jq -cs '{text: (map(.choices[0]?.delta.content // \"\")|add // \"\"), "
@@ -119,13 +130,13 @@ local function ask(me, w, messages, p)
   write(t .. ".msgs", messages)
   run("jq -n --arg m " .. q(w.model) .. " --slurpfile x " .. q(t .. ".msgs") .. " --argjson e " .. q(w.extra)
     .. " '{model:$m, messages:$x[0], temperature:" .. w.temperature .. ", max_tokens:" .. w.max_tokens .. ", stream:true, stream_options:{include_usage:true}} + $e' > " .. q(t .. ".req"))
-  local _, rc = run("curl -sSN -m " .. w.timeout .. " " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
+  local _, rc = run("curl -sSN -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
     .. " > " .. q(t .. ".reply") .. " 2> " .. q(t .. ".err") .. " & pid=$!\n"
     .. "while kill -0 $pid 2>/dev/null; do if [ -e " .. q(TMP .. "/solved/" .. key(p) .. ".lean") .. " ]; then kill $pid; wait $pid 2>/dev/null; exit 77; fi; sleep 1; done; wait $pid")
   if solved(p) then return nil, 0, "solved" end
   write(t .. ".answer", join_stream(t .. ".reply"))
   local reason = run("jq -j .finish " .. q(t .. ".answer"))
-  if rc ~= 0 or reason == "" then return nil, 0, "service" end
+  if rc ~= 0 or reason == "" then return nil, 0, "service", busy(read(t .. ".headers") or "") end
   return (run("jq -j .text " .. q(t .. ".answer"))), tonumber((run("jq -j .tokens " .. q(t .. ".answer")))) or 0, reason
 end
 local function add(me, messages, role, text)
@@ -222,9 +233,9 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
     for _ = 1, STEP_TRIES do
       run("jq -n --arg m " .. q(w.model) .. " --rawfile s " .. q(t .. ".state") .. " '{model:$m, prompt:$s, temperature:" .. w.temperature
         .. ", max_tokens:" .. w.max_tokens .. "}' > " .. q(t .. ".req"))
-      local _, rc = run("curl -sS -m " .. w.timeout .. " " .. q(w.url .. "/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req") .. " > " .. q(t .. ".reply"))
+      local _, rc = run("curl -sS -D " .. q(t .. ".headers") .. " -m " .. w.timeout .. " " .. q(w.url .. "/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req") .. " > " .. q(t .. ".reply"))
       local _, bad = run("jq -e '.choices[0].text' " .. q(t .. ".reply") .. " >/dev/null 2>&1")
-      if rc ~= 0 or bad ~= 0 then return "service", nil, rounds, tokens end
+      if rc ~= 0 or bad ~= 0 then return "service", nil, rounds, tokens, busy(read(t .. ".headers") or "") end
       tokens = tokens + (tonumber((run("jq -j '.usage.completion_tokens // 0' " .. q(t .. ".reply")))) or 0)
       local tactic = run("jq -j '.choices[0].text' " .. q(t .. ".reply")):gsub("^.*:::", ""):gsub("^%s+", ""):gsub("%s+$", "")
       local banned = refused(tactic)
@@ -259,7 +270,7 @@ local function worker(me, minutes, commit)
     rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
     max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"), timeout = tonumber(get("timeout_s", "1800")),
     notes = get("reads_notes", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
-  assert(w.style == "auto" or w.url:match("^http://inference:"), "only the Tillandsias inference service is allowed")
+  assert(w.style == "auto" or allowed(w.url), "only the Tillandsias inference service or the forge's router is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
   local stop, failures = os.time() + 60 * minutes, 0
   while os.time() < stop do
@@ -272,11 +283,11 @@ local function worker(me, minutes, commit)
     local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
     local ns = file:match("\nnamespace (%S+)")
     local doc_text = file:match("Paper proof%.(.-)%-/") or ""
-    local t0, tokens, cut, rounds, result = os.time(), 0, 0, 0, "failed"
+    local t0, tokens, cut, rounds, result, pause = os.time(), 0, 0, 0, "failed", nil
     local messages
     if w.style == "steps" then
       local whole
-      result, whole, rounds, tokens = steps(me, w, p, file, a, b, decl, ns, stop)
+      result, whole, rounds, tokens, pause = steps(me, w, p, file, a, b, decl, ns, stop)
       if result == "proved" then result = accept(me, p, whole) end
     elseif w.style ~= "auto" then
       local goedel = w.style == "goedel"
@@ -295,7 +306,7 @@ local function worker(me, minutes, commit)
       if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
       else
         local n, reason
-        text, n, reason = ask(me, w, messages, p); tokens = tokens + n
+        text, n, reason, pause = ask(me, w, messages, p); tokens = tokens + n
         if not text then result = reason == "solved" and "dropped" or "service"; break end
         if reason == "length" then cut = cut + 1 end
         body, err, helpers = proof_of(text, decl)
@@ -321,7 +332,10 @@ local function worker(me, minutes, commit)
       end
     end
     write(TMP .. "/active/" .. me, "")
-    if result == "service" then
+    if result == "service" and pause then
+      print(me, name, "no room for the model right now, waiting " .. pause .. " s")
+      run("sleep " .. pause)
+    elseif result == "service" then
       -- Says nothing about the model, so no attempt is recorded. Three in a row end this worker.
       failures = failures + 1
       print(me, name, "no answer from the inference service (" .. failures .. ")")
@@ -407,6 +421,10 @@ commands["self-test"] = function()
   check("copies get their own names and lines", text:find("theorem t_try3 ", 1, true) ~= nil and ranges[1][1] == 3 and ranges[2][1] == 6)
   local v = verdicts("a.lean:3:30: error: unsolved goals\nn : Nat\n⊢ n = n\na.lean:6:1: warning: unused\na.lean:10:2: error: unknown tactic", "a.lean", ranges)
   check("Lean's messages go to the right copy", v[1].errors == 1 and v[1].state == "n : Nat\n⊢ n = n" and v[2].errors == 0 and v[3].errors == 1 and not v[3].state)
+  check("only our own addresses are allowed", allowed("http://inference:13305/api/v1") and allowed("http://localhost:13306/v1")
+    and not allowed("http://localhost:13306.example.org/v1") and not allowed("http://localhost:8080/v1") and not allowed("http://inference.example.org/v1"))
+  check("a full pool means waiting", busy("HTTP/1.1 503 Service Unavailable\r\nRetry-After: 20\r\n") == 20
+    and busy("HTTP/1.1 503 Service Unavailable\r\n") == nil and busy("HTTP/1.1 200 OK\r\nRetry-After: 20\r\n") == nil)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
