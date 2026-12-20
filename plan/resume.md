@@ -4,10 +4,11 @@ Read this first in a new session, then `roadmap.md`.
 
 **Comparison so far:** Goedel-Prover-V2-8B finished at 16:30 UTC: 35 of 40 attempts inside its 3 hours, 1 of 10
 lemmas proved (`NeThreePow`: failed once, then proved twice). The other five attempts did not run because time was
-up. Ternary-Bonsai 27B is next and **has not started**:
-macuahuitl-fedora loaded it (`-ngl 99`, `--parallel 1`, context 32768), but it was gone from the server's list
-when checked before the run. Submit `bash scripts/local_loop.sh` to the host queue only when
-`http://inference:13305/api/v1/health` lists it as ready with those settings. Goedel V3 comes after it.
+up. Ternary-Bonsai 27B is next: it vanished
+from the server once after loading, and was loaded again at 16:36 UTC (`-ngl 99`, `--parallel 1`, context 32768,
+`--spec-type draft-mtp`). Its run is submitted to the host queue after this commit; the report shows how far it got.
+If it stopped early, check that `http://inference:13305/api/v1/health` still lists the model before submitting again.
+Goedel V3 comes after it.
 
 1. **Local-model comparison** runs unattended from the host queue (`scripts/local_loop.sh`) and pushes to
    `work/0889-runs` after each bundle. See `lua scripts/local_compare.lua report`. If it stopped, submit it again.
