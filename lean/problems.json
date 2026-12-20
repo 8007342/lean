@@ -31,26 +31,28 @@
       "title": "Erdős 889: two new primes (Erdős–Selfridge 1967)",
       "status": "statement",
       "latex": "v_0(n) > 1 \\quad \\text{for all } n \\notin \\{0,1,2,3,4,7,8,16\\}",
-      "lean": "-- Upstream: FormalConjectures/ErdosProblems/889.lean\n-- theorem erdos_889.variants.v0_gt_1 (see upstream for v0) := by sorry",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #889",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
       "licence": "Apache-2.0",
-      "notes": "Research solved (Erdős and Selfridge, 1967), no formal proof linked. Elementary number theory on prime factors of consecutive integers; v0 is defined upstream.",
+      "notes": "Known since 1967. Being proved here from the bare statement.",
       "plain": "Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
-      "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it."
+      "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it.",
+      "module": "Erdos889V0Gt1",
+      "decl": "Erdos889.erdos_889.variants.v0_gt_1"
     },
     {
       "id": "erdos-269-infinite",
       "title": "Erdős 269: the infinite-P case is irrational",
       "status": "statement",
       "latex": "P \\text{ an infinite set of primes} \\implies \\sum_{n\\ge 1} \\frac{1}{[a_1,\\dots,a_n]} \\notin \\mathbb{Q}",
-      "lean": "-- Upstream: FormalConjectures/ErdosProblems/269.lean\n-- theorem erdos_269.variants.infinite := by sorry",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
-      "notes": "Research solved for infinite P; the finite-P question stays open. a_1 < a_2 < ... and the series are as defined upstream: confirm the definitions when porting.",
+      "notes": "Marked as solved upstream. Being proved here from the bare statement.",
       "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
-      "known": "The source marks this case as solved. The case of finitely many primes is still open there."
+      "known": "The source marks this case as solved. The case of finitely many primes is still open there.",
+      "module": "Erdos269Infinite",
+      "decl": "Erdos269.erdos_269.variants.infinite"
     },
     {
       "id": "mathlib-sperner",
@@ -70,13 +72,14 @@
       "title": "Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8",
       "status": "statement",
       "latex": "\\chi\\big(J(2k,k)\\big) > k+1 \\quad \\text{for } 3 \\le k \\le 8",
-      "lean": "-- Upstream: FormalConjectures/ErdosProblems/835.lean\n-- (finite cases; see upstream for the exact statement) := by sorry",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
-      "notes": "Finite cases, so a certified computation may decide them; the larger k likely need a verified SAT certificate pipeline.",
+      "notes": "Marked as known upstream. Being proved here from the bare statement.",
       "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
-      "known": "The source says these six cases are known. The general question is still open there."
+      "known": "The source says these six cases are known. The general question is still open there.",
+      "module": "Erdos835Known",
+      "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases"
     }
   ]
 }

@@ -14,6 +14,9 @@ running Lean projects and their containers.
 - `scripts/check_proofs.lua`: decides what is `proved`: the proof has the trusted
   statement, uses only the three standard axioms, and passes a kernel replay.
   `--cheats` runs it against false proofs that it must reject.
+- `site/`: the static site served at `/` (landing page, problem pages, Millennium pages, CentiLEAN),
+  written by `scripts/build-pages.mjs` from `assets/problems.json`, `lean/themes.json`
+  (group, motif and colours per problem) and `lean/programme.json`. The board in `lib/` is served at `/board/`.
 - `openspec/`: specs. `plan/`: roadmap and next steps. `research/`: sources.
 
 ## Lean
@@ -39,20 +42,20 @@ Flutter version is pinned in `.flutter-version` (3.47.7).
 flutter pub get
 flutter analyze
 flutter test
-npm run build        # scripts/build-web.sh -> build/web
+npm run build        # scripts/build-web.sh -> build/site: site/ at /, the board at /board/
 ```
 
 ## Deploy
 
 Every push to `main` builds and deploys https://lean.tlatoani.net through Cloudflare Workers
-Builds (`npm run build`, then `npx wrangler deploy`). Work happens on `work/<id>` branches,
+Builds (`npm run build`, then `npx wrangler deploy`; `wrangler.jsonc` has no build command of its own, so the app is built once). Work happens on `work/<id>` branches,
 which are merged into `dev`; merging `dev` into `main` is a release. There are no GitHub Actions.
 
 The problem pages are generated in the forge and committed, because the deploy build has no Lean:
 
 ```sh
 npm ci
-node scripts/build-pages.mjs      # writes web/p, web/problems and web/blob
+node scripts/build-pages.mjs      # writes site/index.html, site/p, site/millennium, site/centilean, site/problems, site/blob
 lua scripts/journal.lua lint      # refuses private data
 ```
 

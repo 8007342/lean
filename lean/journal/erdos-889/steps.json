@@ -1,0 +1,45 @@
+{
+  "problem": "erdos-889-v0-gt-1",
+  "files": "Erdos889",
+  "notes": [
+    "The rules and limits of this run were published before it started.",
+    "One agent planned the proof and proved every lemma, so no other provers were needed.",
+    "This was one run of one problem. It cannot be compared directly with the team run on Erdős 1084, which is a different problem.",
+    "The agent had no web access and was told not to look for existing proofs. It may still have seen one in training.",
+    "The tokens of the session that coordinated the work are not counted."
+  ],
+  "steps": [
+    {
+      "id": "statement", "at": "2026-12-20T09:48:20Z", "kind": "Statement",
+      "title": "The statement was copied from its source and locked",
+      "who": "Coordinator (Claude Opus 5.5)",
+      "text": "The run began from the bare statement. As a test of the copy, a computation over the numbers below 40 found exactly the eight exceptions it names.",
+      "commit": "81d04bb4bdc60d0419e786f31238b11f4b863ee1"
+    },
+    {
+      "id": "plan", "after": ["statement"], "at": "2026-12-20T09:50:37Z", "kind": "Plan",
+      "title": "One agent found a proof and split it into five lemmas",
+      "who": "Planner (Claude Opus 5.5)",
+      "text": "Only the steps k = 0, 1 and 2 are needed. It tested every lemma by computation before handing over.",
+      "commit": "50481b118edb33713241b21b520dd9cdd450c3cf",
+      "dropped": [
+        ["Treat n and n + 1 both as prime powers", "It leads to equations such as 2^a + 1 = q^b. Splitting on whether the exponent is even or odd avoids them."],
+        ["Look at larger steps k", "It was not needed: for n below 5,000 the steps 0, 1 and 2 already leave only the eight exceptions."]
+      ],
+      "droppedNote": "These were dropped during planning."
+    },
+    {
+      "id": "proof", "after": ["plan"], "at": "2026-12-20T09:51:02Z", "kind": "Lemmas proved",
+      "title": "The same agent had already proved all five lemmas",
+      "who": "Planner (Claude Opus 5.5)",
+      "text": "It proved them privately to be sure they were true. The coordinator put those proofs in place unchanged, apart from one lemma's name."
+    },
+    {
+      "id": "check", "after": ["proof"], "at": "2026-12-20T09:52:15Z", "kind": "Check",
+      "title": "Lean accepted the whole proof",
+      "who": "The Lean kernel (no AI)",
+      "text": "The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again.",
+      "commit": "b6ba0af004b898cd6febca7382b9a9f7f2c6241d"
+    }
+  ]
+}

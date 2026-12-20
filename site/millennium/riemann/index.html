@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Riemann hypothesis · Lean progress board</title><meta name="description" content="Where do the zeros of the zeta function lie? We have proved none of the Millennium problems. This page reports what others have claimed as of 20 December 2026.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#a0306e;--ad:#f0a0cc"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<li><details class="grp" open><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/" aria-current="page">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<li><details class="grp"><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The first ten non-trivial zeros of the zeta function. All lie on the line with real part one half, inside the strip from 0 to 1." focusable="false">
+<rect class="ft" x="36" y="4" width="88" height="86" rx="2"/>
+<line class="sa dash" x1="80" y1="4" x2="80" y2="90"/>
+<circle class="fi" cx="80" cy="87.7" r="3"/>
+<circle class="fi" cx="80" cy="74.0" r="3"/>
+<circle class="fi" cx="80" cy="66.0" r="3"/>
+<circle class="fi" cx="80" cy="55.2" r="3"/>
+<circle class="fi" cx="80" cy="50.1" r="3"/>
+<circle class="fi" cx="80" cy="40.8" r="3"/>
+<circle class="fi" cx="80" cy="34.2" r="3"/>
+<circle class="fi" cx="80" cy="29.3" r="3"/>
+<circle class="fi" cx="80" cy="20.0" r="3"/>
+<circle class="fi" cx="80" cy="16.5" r="3"/>
+<text class="tx" x="36" y="99" text-anchor="middle">0</text><text class="tx" x="80" y="99" text-anchor="middle">1/2</text><text class="tx" x="124" y="99" text-anchor="middle">1</text>
+</svg></div><div>
+<p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
+<h1>The Riemann hypothesis</h1></div></div>
+<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on 20 December 2026. This field moves fast. The page has no check marks, because nothing here was checked by us.</p>
+<h2 id="question">The question</h2><p class="lead">The Riemann hypothesis says that every non-trivial zero of the Riemann zeta function has real part one half. It is tied closely to how the prime numbers are spread out.</p>
+<h2 id="claimed">What others have proved or claimed</h2><ul><li>Alpoge released a Lean proof on 20 November 2026.</li><li>The Lean FRO and the Mathlib Initiative say they certify both the statement and the proof, after builds by many people and checks by several independent kernels.</li><li>No written proof exists. The shortened edition’s own README says that no paper comes with it and that no mathematician has read it through.</li></ul>
+<h2 id="accepted">What is accepted</h2><p>Formally checked, and certified as above. Clay has not awarded a prize. It called the result “a moment of enormous historic significance” and the way to human understanding “arduous”, as Wikipedia quotes it. At least one audit paper asks whether a trivially true predicate in the archive matters (seen only in a summary; we have not resolved it).</p>
+<p class="small">Clay takes no direct submissions. A solution must be published in a qualifying outlet, two years must pass, and it must gain general acceptance. A Lean proof alone does not start that clock.</p>
+<h2 id="lean">The statement in Lean</h2><p>The statement is in Mathlib as RiemannHypothesis. We found no fidelity problem.</p>
+<h2 id="plan">What we plan to contribute</h2><p>We do not attempt an independent proof. We say so plainly.</p>
+<p>Planned, not started: rebuild the compact edition of the Lean proof from its cache and record the time, memory and disk it needs; map its dependencies; and look for places where it re-proves something that Mathlib already has.</p>
+<p>The original proof has about 17 million lines. A team at Anthropic shortened it to about 300,000 (readable) and about 76,000 (compact). Any pull request to the community project waits for the project owner.</p>
+<p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
+<h2 id="sources">Sources</h2>
+<p class="small">All read on 20 December 2026, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
+<ul><li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis">Lean FRO and Mathlib Initiative: certification</a></li><li><a href="https://github.com/leanprover-community/riemann-hypothesis">Community clean-up project</a></li><li><a href="https://github.com/lsernau/grh-lean">Compact edition</a></li><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/LSeries/RiemannZeta.lean">Mathlib: the statement</a></li><li><a href="https://en.wikipedia.org/wiki/Millennium_Prize_Problems">Wikipedia: Millennium Prize Problems</a></li></ul>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

@@ -1,4 +1,4 @@
-// Writes one static page per problem into web/, which `flutter build web` copies as it is.
+// Writes the static site into site/, which scripts/build-web.sh serves at "/".
 //
 //   node scripts/build-pages.mjs           write the pages
 //   node scripts/build-pages.mjs --check   fail if the committed pages are out of date
@@ -6,20 +6,17 @@
 // The output is committed, because the deploy build has no Lean and may lack the git history that
 // the snapshots come from. Node, not Lua: the maths (Temml) and Lean colouring (Shiki) need it.
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
 import temml from 'temml';
+import { ROOT, REPO, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
+import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const REPO = 'https://github.com/8007342/lean';
-const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
 const num = (n) => n.toLocaleString('en-US');
-const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // What a page says about trust. Fixed sentences, so that no page can claim too much.
 export function trust(p) {
@@ -32,10 +29,12 @@ export function trust(p) {
     out.push({ ok: false, text: 'Not counted as proved here: its files changed since the last check.' });
   } else if (level) {
     out.push({ ok: false, text: 'Not proved here.', more: level === 'has-sorry' ? 'The proof still has gaps.' : `The check did not accept it: ${p.check.reason}.` });
+  } else if (p.module) {
+    out.push({ ok: false, text: 'In progress. Not proved here.', more: 'The statement is in Lean here, and the proof is not finished.' });
   } else {
     out.push({ ok: false, text: 'Not proved here.', more: 'Nobody has started on it here yet.' });
   }
-  if (level) {
+  if (level || p.module) {
     out.push(p.review
       ? { ok: true, text: `A human proof-read the Lean statement on ${day(p.review.date)}.` }
       : { ok: false, text: 'No human has proof-read this yet.', more: 'Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.' });
@@ -43,6 +42,8 @@ export function trust(p) {
   return out;
 }
 
+// Folders that this script owns inside site/. Everything else there is written by hand.
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 const lean = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false })
@@ -99,17 +100,17 @@ function leanSection(p, module) {
   }
   const f = leanFiles(p, module);
   const anchors = {};
-  const checked = p.check.level === 'kernel-checked';
+  const checked = p.check?.level === 'kernel-checked';
   const mark = checked ? '<span class="mark">✓ Checked by the Lean kernel</span>' : '<span class="open">Not accepted yet</span>';
   const block = (path, title, badge, open) => {
     const id = `lean-${path.split('/').pop().replace('.lean', '')}`;
     const src = read(path);
-    const decls = [...src.matchAll(/^(?:private )?theorem (?:erdos_1084\.variants\.)?([\w.']+)/gm)].map((m) => m[1]);
+    const decls = [...src.matchAll(/^(?:private )?theorem (?:\w+\.variants\.)?([^\s({[:]+)/gm)].map((m) => m[1]);
     if (badge) for (const d of decls) anchors[d] ??= id;
     return `<details id="${id}"${open ? ' open' : ''}><summary>${esc(title)} ${badge}</summary>${lean(src)}</details>`;
   };
   const name = (path) => {
-    const m = read(path).match(/^theorem ([\w.']+)/m);
+    const m = read(path).match(/^theorem ([^\s({[:]+)/m);
     return m ? `Lemma ${m[1]}` : path.split('/').pop();
   };
   const html = [
@@ -119,12 +120,17 @@ function leanSection(p, module) {
     block(f.main, f.lemmas.length ? 'The main proof, which joins the lemmas' : 'The proof', mark, !f.lemmas.length),
     ...f.lemmas.map((l) => block(l, name(l), mark, false)),
   ].join('\n');
-  const again = `<h3>Check it yourself</h3>
+  const again = p.check ? `<h3>Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone ${REPO}
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
 lua scripts/check_proofs.lua</code></pre>
-<p class="small">Checked with Lean ${esc(p.check.toolchain?.split(':v').pop() ?? '')} and Mathlib <code>${esc(p.check.mathlibRev?.slice(0, 10) ?? '')}</code>. Axioms: ${esc((p.check.axioms ?? []).join(', '))}.</p>`;
+<p class="small">Checked with Lean ${esc(p.check.toolchain?.split(':v').pop() ?? '')} and Mathlib <code>${esc(p.check.mathlibRev?.slice(0, 10) ?? '')}</code>. Axioms: ${esc((p.check.axioms ?? []).join(', '))}.</p>`
+    : `<h3>Build it yourself</h3>
+<p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
+<pre class="plain"><code>git clone ${REPO}
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
+<p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p>`;
   return { html: html + again, anchors };
 }
 
@@ -138,22 +144,26 @@ function metrics(spans, steps) {
   const checks = spans.filter((s) => s.name === 'lean.check');
   const sum = (list, f) => list.reduce((a, s) => a + f(s), 0);
   const tries = sum(provers, (s) => s.attributes.compile_attempts);
-  const wall = Math.max(...provers.map(secs));
+  const total = sum(agents, (s) => s.attributes.tokens_total);
   const t0 = Math.min(...spans.map((s) => Date.parse(s.start)));
   const t1 = Math.max(...spans.map((s) => Date.parse(s.end)));
   const tile = (v, l) => `<div><dt>${l}</dt><dd>${v}</dd></div>`;
   const rows = [plan, ...provers, ...checks];
-  const label = (s) => s === plan ? 'Plan' : s.name === 'lean.check' ? (s === checks[0] ? 'First check' : 'Second check')
-    : steps.find((x) => x.lemma === s.attributes.lemma).decl;
+  const label = (s) => s === plan ? (provers.length ? 'Plan' : 'Plan and proof') : s.name === 'lean.check' ? (s === checks[0] ? 'First check' : 'Second check')
+    : steps.find((x) => x.lemma === s.attributes.lemma)?.decl ?? `Lemma ${s.attributes.lemma}`;
   const who = (s) => TIER[s.attributes.model] ?? [0, 'Lean, no AI'];
+  const tiles = provers.length
+    ? [[`${provers.filter((s) => s.attributes.outcome === 'proved').length} of ${provers.length}`, 'lemma jobs that succeeded'], [num(agents.length), 'agents'], [`${secs(plan)} s`, 'planning'],
+      [`${(Math.max(...provers.map((s) => Date.parse(s.end))) - Math.min(...provers.map((s) => Date.parse(s.start)))) / 1000} s`, 'proving, side by side'], [num(total), 'tokens used by the agents'], [`${tries - provers.length} of ${tries}`, 'compile attempts that failed']]
+    : [[num(plan.attributes.lemmas), 'lemmas proved'], ['1', 'agent'], [`${secs(plan)} s`, 'planning and proving'], [num(total), 'tokens used by the agent']];
   const pos = (t) => (((Date.parse(t) - t0) / (t1 - t0)) * 100).toFixed(2);
   const kinds = [...new Map(rows.map((s) => [who(s)[0], who(s)])).values()];
   return `<dl class="tiles">
-${tile(`${provers.length} of ${provers.length}`, 'lemmas proved')}${tile(num(agents.length), 'agents')}${tile(`${secs(plan)} s`, 'planning')}${tile(`${wall} s`, 'proving, side by side')}${tile(num(sum(agents, (s) => s.attributes.tokens_total)), 'tokens used by the agents')}${tile(`${tries - provers.length} of ${tries}`, 'compile attempts that failed')}
+${tiles.map(([v, l]) => tile(v, l)).join('')}
 </dl>
 <h3>When each step ran</h3>
 <p class="legend">${kinds.map(([k, l]) => `<span><i class="k${k}"></i>${l}</span>`).join('')}</p>
-<div class="chart" role="img" aria-label="Timeline of the plan, the five lemma proofs running side by side, and the two checks. The table below has the same data.">
+<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
 ${rows.map((s) => `<div class="row"><span class="name">${esc(label(s))}</span><span class="track"><span class="bar k${who(s)[0]}" tabindex="0" style="left:${pos(s.start)}%;width:${(pos(s.end) - pos(s.start)).toFixed(2)}%"><span class="tip">${esc(label(s))}: ${secs(s)} s${s.attributes.tokens_total ? `, ${num(s.attributes.tokens_total)} tokens` : ''}</span></span></span><span class="val">${secs(s)} s</span></div>`).join('\n')}
 <div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>${Math.round((t1 - t0) / 1000)} s</span></span><span class="val"></span></div></div>
 <details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
@@ -179,7 +189,7 @@ git switch -c my-attempt ${short}</code></pre>
 
 function process(p, anchors) {
   const run = readdirSync(join(ROOT, 'lean/journal')).map((d) => `lean/journal/${d}`)
-    .find((d) => JSON.parse(read(`${d}/steps.json`)).problem === p.id);
+    .find((d) => existsSync(join(ROOT, d, 'steps.json')) && JSON.parse(read(`${d}/steps.json`)).problem === p.id);
   if (!run) return null;
   const { steps, notes, files } = JSON.parse(read(`${run}/steps.json`));
   const spans = read(`${run}/spans.jsonl`).trim().split('\n').map((l) => JSON.parse(l))
@@ -204,56 +214,66 @@ ${s.commit ? snapshot(s.commit, files) : ''}${back(s)}</li>`;
 <p class="small">Raw data: <a href="${REPO}/tree/main/${run}">the journal, with its trace</a>.</p>`;
 }
 
-const shell = (title, description, body) => `<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"></head>
-<body>${body}</body></html>
-`;
-
-function page(p, module) {
-  const t = trust(p);
+function page(p, module, t) {
+  const tr = trust({ ...p, module });
   const code = leanSection(p, module);
   const story = process(p, code.anchors);
+  const st = status({ ...p, module });
   const nav = [['result', 'Result'], ['proof', 'Proof'], ['lean', 'Lean'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
-  return shell(`${p.title} · Lean progress board`, `${p.plain} ${t.map((x) => x.text).join(' ')}`, `
-<header><a href="/problems/">All problems</a><h1>${esc(p.title)}</h1></header>
-<main>
+  const group = themes().groups.find((g) => g.id === t.group);
+  return shell({
+    title: `${p.title} · Lean progress board`,
+    description: `${p.plain} ${tr.map((x) => x.text).join(' ')}`,
+    current: `/p/${p.id}/`, themed: true, style: accentStyle(t),
+    body: `
+<main id="main">
+<div class="hero"><div class="motif" data-motif="${esc(t.motif)}">${motif(t)}</div><div>
+<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
+<h1>${esc(p.title)}</h1></div></div>
 <section aria-label="The problem"><p class="lead">${esc(p.plain)}</p>
 <div class="formula">${math(p.latex, true)}</div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>${esc(p.latex)}</code></pre></details>
 <p class="small">Source: ${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}">${esc(p.source)}</a>` : esc(p.source)}${p.licence ? ` (${esc(p.licence)})` : ''}</p></section>
-<nav aria-label="On this page">${nav.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
+<nav class="onpage" aria-label="On this page">${nav.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
-${t.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
+${tr.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
 <section id="proof"><h2>The proof, explained</h2>${explanation(p.id, code.anchors)}</section>
 <section id="lean"><h2>The Lean code</h2>${code.html}</section>
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`);
-}
-
-function index(problems) {
-  return shell('All problems · Lean progress board', 'Every problem on the Lean progress board, with what has been checked here.', `
-<header><a href="/">Board</a><h1>All problems</h1></header><main><p class="lead">Each page shows the problem, how far to trust the result, the Lean code and, where we have it, how the proof came about.</p>
-<ul class="problems">${problems.map((p) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a><p>${esc(p.plain)}</p><p class="small">${esc(trust(p).slice(1).map((x) => x.text).join(' '))}</p></li>`).join('\n')}</ul></main>`);
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
+  });
 }
 
 async function main() {
   shiki = await createHighlighter(LEAN);
   const { problems } = JSON.parse(read('assets/problems.json'));
   const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
+  const th = themes();
+  const prog = programme();
+  set({ problems, themes: th, programme: prog });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known) throw new Error(`${p.id}: needs "plain" and "known"`);
-    out.set(`web/p/${p.id}/index.html`, page(p, modules[p.id]));
+    const t = th.problems[p.id];
+    if (!t) throw new Error(`${p.id}: add it to lean/themes.json (group, motif, accent, accentDark, card, caption)`);
+    out.set(`site/p/${p.id}/index.html`, page(p, modules[p.id], t));
   }
-  out.set('web/problems/index.html', index(problems));
-  for (const [sha, text] of blobs) out.set(`web/blob/${sha}.txt`, text);
+  for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
+  out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
+  out.set('site/centilean/index.html', centilean());
+  out.set('site/problems/index.html', fallback());
+  out.set('site/404.html', notFound());
+  for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
   // Every link to a place on the same page must lead somewhere.
   for (const [path, html] of out) {
     if (!path.endsWith('.html')) continue;
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
+    // A link to another page of this site must lead to a page that exists. /board/ is built apart.
+    for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
+      const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));
+      if (!known) throw new Error(`${path}: nothing at ${a}`);
+    }
   }
   if (globalThis.process.argv.includes('--check')) {
     const old = [...out].filter(([p, s]) => !existsSync(join(ROOT, p)) || read(p) !== s).map(([p]) => p);
@@ -261,7 +281,7 @@ async function main() {
     console.log(`ok: ${out.size} files are up to date`);
     return;
   }
-  for (const d of ['web/p', 'web/problems', 'web/blob']) rmSync(join(ROOT, d), { recursive: true, force: true });
+  for (const d of GENERATED) rmSync(join(ROOT, d), { recursive: true, force: true });
   for (const [p, s] of out) { mkdirSync(dirname(join(ROOT, p)), { recursive: true }); writeFileSync(join(ROOT, p), s); }
   console.log(`wrote ${out.size} files`);
 }
