@@ -77,3 +77,6 @@ hardware". That is wrong. The cloud planner handed in a complete proof with no g
 Lean ran here. Its line in `attempts.jsonl` names the worker `cloud-outlines`. From now on a planner's answer without
 gaps is recorded and committed as a cloud agent's complete proof. The planners may hand in complete proofs when a lemma
 is easy for them; outlines with gaps remain the main task.
+- 22:25 UTC: `PartialLcm` and `FactorizationLcm` were first refused because Lean saw `sorry` in a lemma they import,
+  through a compiled file made before that lemma was proved. Each proved lemma is now built as soon as it is published,
+  and the two answers are handed in again, unchanged, as a second try.

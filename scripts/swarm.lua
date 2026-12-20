@@ -522,6 +522,10 @@ local function publish(p, commit)
   local out, rc = run("lua scripts/journal.lua lint >/dev/null && git add " .. q(p) .. " " .. q(DIR) .. " && git commit -q -F " .. q(TMP .. "/message")
     .. " -- " .. q(p) .. " " .. q(DIR) .. " && git push -q origin work/0889-runs 2>&1")
   print(rc == 0 and "PUBLISHED" or "commit or push failed, will need a look", name_of(p), rc == 0 and "" or out:sub(-300))
+  -- Lemmas that import this one are checked against its compiled form: build it now, or they would still see `sorry`.
+  local module = p:gsub("^lean/", ""):gsub("%.lean$", ""):gsub("/", ".")
+  local built, brc = run("cd lean && timeout 1200 lake build " .. q(module) .. " 2>&1 | tail -3")
+  print(brc == 0 and "BUILT" or "build failed", module, brc == 0 and "" or built)
 end
 
 local commands = {}
