@@ -23,7 +23,7 @@ assert(url and url:match("^http://inference:"), "only the local inference servic
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
 local TMP = "lean/.lake/tmp-local"
 if not results:match("^/") then results = ROOT .. "/" .. results end
-if not results:match("^/") then results = os.getenv("PWD") .. "/" .. results end
+io.stdout:setvbuf("no")
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local function run(cmd)
   local p = io.popen("cd " .. q(ROOT) .. " && " .. cmd .. "; echo \"rc=$?\""); local s = p:read("a"); p:close()
@@ -75,18 +75,37 @@ local function question_after(err)
   return err:match("⊢ ([^\n]+)")
 end
 
-local function proof_of(text)
+-- The proof in a reply: the last complete code block. Models answer with bare tactics or with a whole file;
+-- from a file we take the proof of our theorem, and helper lemmas written before it. The statement itself
+-- is never taken from the model.
+local FORBIDDEN = { "sorry", "admit", "axiom", "native_decide", "unsafe", "implemented_by", "extern" }
+local NOT_IN_HELPERS = { "notation", "macro", "syntax", "elab", "instance", "def", "abbrev", "structure", "inductive",
+  "class", "open", "variable", "universe", "set_option", "attribute", "namespace", "section", "import", "opaque" }
+local function word(s, w) return s:find("%f[%w_]" .. w .. "%f[^%w_]") ~= nil end
+local function proof_of(text, decl)
   text = text:gsub("<think>.-</think>", "")
-  local body = text:match("```%w*\n(.-)```") or text
-  -- Some models repeat the whole file: keep only the proof of the last theorem in it.
-  local whole = body:match("^.*\ntheorem .-:= by[ \t]*\n(.*)$") or body:match("^%s*theorem .-:= by[ \t]*\n(.*)$")
-  body = (whole or body):gsub("\nend [%w_.]+%s*$", ""):gsub("^%s*by[ \t]*\n", ""):gsub("%s+$", "")
-  for _, bad in ipairs({ "sorry", "axiom", "native_decide", "admit", "#", "\nend ", "\ntheorem ", "\nlemma ", "unsafe" }) do
-    if ("\n" .. body):find(bad, 1, true) then return nil, "The reply used something that is not allowed: " .. bad end
+  local block
+  for b in text:gmatch("```lean4?[ \t]*\n(.-)```") do block = b end
+  if not block then for b in text:gmatch("```[ \t]*\n(.-)```") do block = b end end
+  if not block then return nil, "The reply held no complete ```lean code block. Keep the plan short, so that the code fits." end
+  block = "\n" .. block
+  local helpers, body = "", block
+  local plain = decl:gsub("%p", "%%%0")
+  local i = block:find("\n[%w ]*theorem%s+[%w_.]*" .. plain .. "%f[^%w_.']") or block:find("\n[%w ]*lemma%s+[%w_.]*" .. plain .. "%f[^%w_.']")
+  if i then
+    body = block:sub(i):match(":= by[ \t]*\n?(.*)$")
+    if not body then return nil, "The proof of " .. decl .. " must start with `:= by`." end
+    helpers = block:sub(1, i):gsub("/%-.-%-/", ""):gsub("%-%-[^\n]*", "")
+    helpers = helpers:gsub("\nimport [^\n]*", ""):gsub("\nopen [^\n]*", ""):gsub("\nset_option [^\n]*", ""):gsub("\nnamespace [^\n]*", "")
+    helpers = helpers:match("\n(p?r?i?v?a?t?e? ?theorem%s.*)$") or helpers:match("\n(p?r?i?v?a?t?e? ?lemma%s.*)$") or ""
+    for _, w in ipairs(NOT_IN_HELPERS) do if word(helpers, w) then return nil, "Only lemmas may be added before the theorem, not `" .. w .. "`." end end
   end
-  if body:match("^%s*$") then return nil, "The reply held no proof." end
+  body = body:gsub("\nend [%w_.]+.*$", ""):gsub("\n#%a.*$", ""):gsub("^%s*\n", ""):gsub("^%s*by[ \t]*\n", ""):gsub("%s+$", "")
+  for _, w in ipairs(FORBIDDEN) do if word(helpers .. "\n" .. body, w) then return nil, "The proof uses `" .. w .. "`, which is not allowed." end end
+  if ("\n" .. body):find("\n%s*theorem ") or ("\n" .. body):find("\n%s*lemma ") then return nil, "Put helper lemmas before the theorem." end
+  if body:match("^%s*$") then return nil, "The code block held no proof." end
   if not body:match("^%s") then body = "  " .. body:gsub("\n", "\n  ") end
-  return body
+  return body, nil, helpers
 end
 
 for sample = 1, SAMPLES do for i = 4, #arg do
@@ -100,17 +119,25 @@ for sample = 1, SAMPLES do for i = 4, #arg do
     local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
     local ns = file:match("\nnamespace (%S+)")
     local t0, tokens, proved, used, why = os.time(), 0, false, 0, ""
-    local messages = add("[]", "system", SYSTEM)
+    -- Goedel-Prover was trained on this request, so it gets its own words; the others get instructions.
+    local goedel = model:find("Goedel", 1, true) ~= nil
+    local messages = goedel and "[]" or add("[]", "system", SYSTEM)
     lookups, hits = 0, 0
     local doc = file:match("Paper proof%.(.-)%-/") or ""
-    messages = add(messages, "user", file .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc:sub(1, 250)))
+    local task = goedel and ("Complete the following Lean 4 code:\n\n```lean4\n" .. file .. "```\n\nBefore producing the Lean 4 code to formally "
+      .. "prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\nThe plan should highlight "
+      .. "key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.") or file
+    messages = add(messages, "user", task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc:sub(1, 250)))
     for round = 1, ROUNDS do
       used = round
       local text, n = ask(messages); tokens = tokens + n
-      local body, err = proof_of(text)
+      local body, err, helpers = proof_of(text, decl)
       if body then
         local out
-        write(base .. ".lean", file:sub(1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1) .. "\n#print axioms " .. ns .. "." .. decl .. "\n")
+        local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
+        local doc = file:sub(1, start):match("()\n/%-%-.-%-/\n$")
+        local at = doc or start
+        write(base .. ".lean", file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1) .. "\n#print axioms " .. ns .. "." .. decl .. "\n")
         out = run("cd lean && timeout 180 lake env lean " .. q(".lake/tmp-local/" .. tag .. ".lean") .. " 2>&1")
         local ax = out:match("depends on axioms: %[([^%]]*)%]")
         local clean = out:find("does not depend on any axioms", 1, true) ~= nil
