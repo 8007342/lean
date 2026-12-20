@@ -18,7 +18,18 @@ Contents
  6. The adversary: what surviving an attack does to an estimate
  7. Closed work against live work
  8. Scoring estimates (Brier)
- 9. The Erdős 1084 run, replayed
+ 9. The Erdős 1084 run, replayed (first version)
+
+Second version, after the review (`centilean-review.md`):
+10. What the review showed: its counterexamples, compiled
+11. Lemmas by id, plans, and a goal that can be replanned
+12. History in the state: effort, attempts, blunders
+13. A fair choice of the next lemma; continue, replan or stop
+14. The chance with a budget; the measured adversary
+15. Four runs, replayed
+
+Sections 1 to 9 are true of trees and are kept. Their `select`, `closedN`, `live`, `pn` and
+`dn` are not what a reader is shown any more: see `View` in section 12.
 -/
 
 namespace CentiLean
@@ -430,7 +441,8 @@ example : dn unit sharedPlans = fin 2 ∧
 
 /-! ## 4. Selection and pruning -/
 
-/-- Which open lemma to work on. In a plan (AND) take the lemma that is cheapest to refute:
+/-- Superseded by `pick` (section 13): this rule never learns from a failed attempt
+(`select_after_failure`). Which open lemma to work on. In a plan (AND) take the lemma that is cheapest to refute:
 if the plan is going to die, find out early. In a choice (OR) take the plan that is cheapest
 to prove. This is the "most-proving node" of proof-number search. -/
 def select (w r : Nat → Nat) : Tree → Option Nat
@@ -743,7 +755,8 @@ example :
 
 /-! ## 7. Closed work against live work -/
 
-/-- Closed lemmas: what the ledger counts. -/
+/-- Closed leaves of the tree. It counts a lemma once per plan that uses it (section 10,
+`repaired`); `closedWork` (section 11) counts by id. -/
 def closedN : Tree → Nat
   | .closed => 1
   | .dead => 0
@@ -893,3 +906,765 @@ end CentiLean
 #print axioms CentiLean.live_le_closed
 #print axioms CentiLean.reestimate_keeps_facts
 #print axioms CentiLean.brier_proper
+
+/-! # Second version: after the review
+
+`openspec/changes/proof-provenance/centilean-review.md` attacked sections 1 to 9. Its
+counterexamples are kept here as compiled examples (section 10). Sections 11 to 15 are the
+repair: lemmas by id, a goal that can be replanned, history in the state, a fair choice of the
+next lemma, and what a budget does to the chance. Sections 1 to 9 are unchanged and remain
+true of trees; section 10 says what they do not give. -/
+
+namespace CentiLean
+open Tree Status Cost
+
+/-! ## 10. What the review showed -/
+
+def noAny : Tree → Bool
+  | .any _ _ => false
+  | .all a b => noAny a && noAny b
+  | _ => true
+
+/-- (Review F3.) With weight 1 the disproof number of every undecided single plan is 1.
+It is a constant, not a reading. -/
+theorem dn_single_plan : ∀ t, noAny t = true → val t = unknown → dn unit t = fin 1
+  | .closed, _, h => by simp [val] at h
+  | .dead, _, h => by simp [val] at h
+  | .todo _, _, _ => rfl
+  | .any _ _, h, _ => by simp [noAny] at h
+  | .all a b, hn, h => by
+      simp only [noAny, Bool.and_eq_true] at hn
+      simp only [val] at h
+      have iha := dn_single_plan a hn.1
+      have ihb := dn_single_plan b hn.2
+      have pa := dn_inf_iff unit a
+      have pb := dn_inf_iff unit b
+      simp only [dn]
+      cases ha : val a <;> cases hb : val b <;> simp [ha, hb, Status.and] at h <;>
+        simp_all [Cost.min]
+
+/-- Every field of the first version at once. -/
+def fields (l h : Nat → Nat) (t : Tree) : Status × Nat × Nat × Cost × Cost × Nat × Nat :=
+  (val t, closedN t, live t, pn unit t, dn unit t, lo 100 l t, hi 100 h t)
+
+def Ta : Tree := .all (.all .closed .closed) (.todo 1)
+def Tb : Tree := .any .dead (.any .dead (.any .dead Ta))
+
+/-- (F1.) Fails: a plan, and the same plan after three refuted plans, agree in every field. -/
+example (l h : Nat → Nat) : fields l h Ta = fields l h Tb := by
+  simp [fields, Ta, Tb, val, closedN, live, pn, dn, lo, hi, Status.and, Status.or, Cost.min,
+    Cost.add, unit]
+
+/-- (F4.) Fails as progress: "nothing done" and "4 of 5 closed" agree on verdict, `pn`, `dn`;
+writing the plan raised `pn` from 1 to 5. -/
+example : (val e0, pn unit e0, dn unit e0) = (val e3, pn unit e3, dn unit e3) ∧
+    pn unit (subst (fun _ => e1) e0) = fin 5 := by decide
+
+/-- (F4.) A worse state reads better: one open lemma of real cost 50 against three of cost 1. -/
+def X : Tree := .all (.all (.all (.all .closed .closed) .closed) .closed) (.todo 1)
+def Y : Tree := .all (.todo 2) (.all (.todo 3) (.todo 4))
+example : pn unit X = fin 1 ∧ pn unit Y = fin 3 ∧
+    pn (fun i => if i = 1 then 50 else 1) X = fin 50 := by decide
+
+/-- (F4.) The plan that is "the theorem again" has `pn = 1` and wins the selection. -/
+def lazy : Tree :=
+  .any (.todo 99) (.all (.all (.all (.all .closed .closed) .closed) (.todo 4)) (.todo 5))
+example : pn unit lazy = fin 1 ∧ select unit unit lazy = some 99 := by decide
+
+/-- (F3.) Two plans with different ids give `dn = 2`; if lemma 3 is lemma 1 restated (`Ω4`)
+the second plan adds no chance. No check on ids can see this. -/
+example : dn unit (.any (.todo 1) (.todo 3)) = fin 2 ∧
+    freq Ω4 (.any (.todo 1) (.todo 3)) = freq Ω4 (.todo 1) := by decide
+
+theorem subst_todo : ∀ t : Tree, subst Tree.todo t = t
+  | .closed => rfl
+  | .dead => rfl
+  | .todo _ => rfl
+  | .all a b => by simp [subst, subst_todo a, subst_todo b]
+  | .any a b => by simp [subst, subst_todo a, subst_todo b]
+
+/-- (F1.) Fails: `select` of section 4 does not learn. A failed attempt leaves the tree as it
+was, so the same lemma is named again. -/
+theorem select_after_failure (w r : Nat → Nat) (t : Tree) :
+    select w r (subst Tree.todo t) = select w r t := by rw [subst_todo]
+
+/-- (F1.) Starvation: the plan with two open lemmas is never tried. -/
+def starve : Tree := .any (.all (.all .closed .closed) (.todo 1)) (.all (.todo 2) (.todo 3))
+example : select unit unit starve = some 1 ∧
+    select unit unit (subst Tree.todo (subst Tree.todo starve)) = some 1 := by decide
+
+/-- (F2.) Fails: in the tree model a refuted plan at the root can never be replanned. -/
+example (σ : Nat → Tree) : val (subst σ (subst (fun _ => .dead) e3)) = refuted :=
+  refuted_stable σ _ (by decide)
+
+/-- (F2.) Fails: `closedN` counts a reused lemma once per plan. A repaired plan that reuses
+the four closed lemmas and the glue reads 10, with 5 distinct pieces. -/
+def repaired : Tree :=
+  .any (subst (fun _ => .dead) e3) (plan5 (.todo 6) .closed .closed .closed .closed)
+example : closedN e3 = 5 ∧ closedN repaired = 10 := by decide
+
+/-- (F5.) `holds` has no budget and no order of work: here a proof exists in the world `ω`,
+and `select` works on a lemma that is unprovable there, before and after a failure. -/
+example :
+    let ω : World := fun i => i == 2
+    let t : Tree := .any (.todo 1) (.todo 2)
+    holds ω t = true ∧ ω 1 = false ∧ select unit unit t = some 1 ∧
+    select unit unit (subst Tree.todo t) = some 1 := by decide
+
+/-- (F5.) With one stated chance per class, nothing scores strictly better than the class's
+own base rate. The first version's third condition for showing a chance could never be met. -/
+theorem never_beats_base_rate (n k a : Int) (hn : 0 ≤ n) :
+    ¬ (k * (n - a) ^ 2 + (n - k) * a ^ 2 < k * (n - k) ^ 2 + (n - k) * k ^ 2) :=
+  Int.not_lt.mpr (brier_proper n k a hn)
+
+/-- (F5.) The first version said a survived attack of power one half "adds 100 cL". Ten runs:
+3 end checked, 3 have a true lemma and spend the budget, 4 have a false lemma. The attack
+doubles the odds that the lemma is true (6:4 to 6:2). The odds of a checked run, which is
+what cL is defined on, go from 3:7 to 3:5. That is not a doubling. -/
+example :
+    let Ω := List.range 10
+    let win : Nat → Bool := fun x => x < 3
+    let good : Nat → Bool := fun x => x < 6
+    let hit : Nat → Bool := fun x => decide (6 ≤ x ∧ x < 8)
+    (∀ x ∈ Ω, hit x = true → good x = false) ∧
+    count good Ω = 6 ∧ count (fun x => good x && !hit x) Ω = 6 ∧
+    count (fun x => !good x && !hit x) Ω = 2 ∧
+    count win Ω = 3 ∧ count (fun x => win x && !hit x) Ω = 3 ∧
+    count (fun x => !win x && !hit x) Ω = 5 ∧ 3 * 7 ≠ 2 * (3 * 5) := by decide
+
+/-- (F5.) Thirteen lemmas, the size of the Erdős 269 plan, at 92 % each: lower bound 0. -/
+example : lo 100 (fun _ => 92) (chain 13) = 0 ∧ lo 100 (fun _ => 93) (chain 13) = 9 := by decide
+
+/-- (F6.) `pruned_is_worse` holds for every key, a constant one included. It says the rule is
+consistent with itself, not that the key is a good one. -/
+example (l : List Nat) (x y : Nat) (hx : x ∈ l) (hp : x ∉ kept (fun _ => 0) 0 l)
+    (hy : y ∈ kept (fun _ => 0) 0 l) : False := by
+  have := pruned_is_worse (fun _ => 0) 0 l x y hx hp hy; omega
+
+/-! ## 11. Lemmas by id, plans, and a goal that can be replanned -/
+
+/-- What is known about one lemma. `suspect`: a counterexample was computed and Lean has
+not confirmed it. -/
+inductive Fact where
+  | todo | suspect | closed | refuted
+  deriving DecidableEq, Repr
+
+/-- A suspect is not a blunder: for the verdict it is an open lemma. -/
+def kind : Fact → Status
+  | .closed => proved
+  | .refuted => refuted
+  | _ => unknown
+
+theorem kind_refuted (x : Fact) : kind x = refuted ↔ x = .refuted := by cases x <;> simp [kind]
+theorem kind_proved (x : Fact) : kind x = proved ↔ x = .closed := by cases x <;> simp [kind]
+
+abbrev Facts := Nat → Fact
+
+def setFact (f : Facts) (i : Nat) (v : Fact) : Facts := fun j => if j = i then v else f j
+
+/-- A plan is the list of lemma ids it needs. Its value: `proved` when all are closed,
+`refuted` when one is refuted, otherwise `unknown` (alive). -/
+def planVal (f : Facts) : List Nat → Status
+  | [] => proved
+  | i :: is => (kind (f i)).and (planVal f is)
+
+theorem planVal_refuted_iff (f : Facts) :
+    ∀ p : List Nat, planVal f p = refuted ↔ ∃ i, i ∈ p ∧ f i = .refuted
+  | [] => by simp [planVal]
+  | i :: is => by
+      simp only [planVal, Status.and_refuted_iff, planVal_refuted_iff f is, List.mem_cons,
+        kind_refuted]
+      constructor
+      · rintro (h | ⟨j, hj, hf⟩)
+        · exact ⟨i, .inl rfl, h⟩
+        · exact ⟨j, .inr hj, hf⟩
+      · rintro ⟨j, (rfl | hj), hf⟩
+        · exact .inl hf
+        · exact .inr ⟨j, hj, hf⟩
+
+theorem planVal_proved_iff (f : Facts) :
+    ∀ p : List Nat, planVal f p = proved ↔ ∀ i, i ∈ p → f i = .closed
+  | [] => by simp [planVal]
+  | i :: is => by
+      simp only [planVal, Status.and_proved_iff, planVal_proved_iff f is, List.mem_cons,
+        kind_proved]
+      constructor
+      · rintro ⟨h1, h2⟩ j (rfl | hj)
+        · exact h1
+        · exact h2 j hj
+      · intro h
+        exact ⟨h i (.inl rfl), fun j hj => h j (.inr hj)⟩
+
+/-- **A refuted lemma refutes the plans that use it**, and only those. -/
+theorem plan_refuted {f : Facts} {p : List Nat} {i : Nat} (hi : i ∈ p) (h : f i = .refuted) :
+    planVal f p = refuted := (planVal_refuted_iff f p).mpr ⟨i, hi, h⟩
+
+theorem planVal_congr {f f' : Facts} (h : ∀ j, kind (f j) = kind (f' j)) :
+    ∀ p : List Nat, planVal f p = planVal f' p
+  | [] => rfl
+  | i :: is => by simp [planVal, h i, planVal_congr h is]
+
+/-- A goal: its own statement (lemma id `stmt`, so that it can be attacked too) and every
+plan written for it so far. Refuted plans stay in the list. -/
+structure Goal where
+  stmt : Nat
+  plans : List (List Nat)
+
+def Goal.add (g : Goal) (p : List Nat) : Goal := { g with plans := p :: g.plans }
+
+/-- `needsPlan` is not `statementRefuted`: the first says our plans ran out, the second that
+Lean has checked a refutation of the statement itself. -/
+inductive GoalStatus where
+  | proved | statementRefuted | working | needsPlan
+  deriving DecidableEq, Repr
+
+def goalStatus (f : Facts) (g : Goal) : GoalStatus :=
+  if f g.stmt = .refuted then .statementRefuted
+  else if g.plans.any (fun p => decide (planVal f p = proved)) then .proved
+  else if g.plans.any (fun p => decide (planVal f p = unknown)) then .working
+  else .needsPlan
+
+/-- **The goal is refuted only by a refutation of its own statement.** -/
+theorem statementRefuted_iff (f : Facts) (g : Goal) :
+    goalStatus f g = .statementRefuted ↔ f g.stmt = .refuted := by
+  unfold goalStatus
+  by_cases h : f g.stmt = .refuted
+  · simp [h]
+  · simp only [h, ↓reduceIte, iff_false]
+    split
+    · simp
+    · split <;> simp
+
+/-- **When every plan is refuted the goal needs a plan.** It is not refuted. -/
+theorem all_plans_refuted (f : Facts) (g : Goal) (hs : f g.stmt ≠ .refuted)
+    (h : ∀ p, p ∈ g.plans → planVal f p = refuted) : goalStatus f g = .needsPlan := by
+  have a1 : (g.plans.any fun p => decide (planVal f p = proved)) = false :=
+    Bool.eq_false_iff.mpr (fun hh => by
+      rw [List.any_eq_true] at hh
+      obtain ⟨p, hp, hd⟩ := hh
+      simp [h p hp] at hd)
+  have a2 : (g.plans.any fun p => decide (planVal f p = unknown)) = false :=
+    Bool.eq_false_iff.mpr (fun hh => by
+      rw [List.any_eq_true] at hh
+      obtain ⟨p, hp, hd⟩ := hh
+      simp [h p hp] at hd)
+  simp [goalStatus, hs, a1, a2]
+
+/-- **Replanning works**: a new plan that is alive brings the goal back to `working`. -/
+theorem replan_reopens (f : Facts) (g : Goal) (p : List Nat)
+    (hg : goalStatus f g = .needsPlan) (hp : planVal f p = unknown) :
+    goalStatus f (g.add p) = .working := by
+  unfold goalStatus at *
+  simp only [Goal.add, List.any_cons]
+  by_cases h1 : f g.stmt = .refuted
+  · simp [h1] at hg
+  · simp only [h1, ↓reduceIte] at hg ⊢
+    by_cases h2 : (g.plans.any fun p => decide (planVal f p = proved)) = true
+    · simp [h2] at hg
+    · simp [h2, hp]
+
+/-- A proved goal stays proved when a plan is added. -/
+theorem add_keeps_proved (f : Facts) (g : Goal) (p : List Nat)
+    (hg : goalStatus f g = .proved) : goalStatus f (g.add p) = .proved := by
+  unfold goalStatus at *
+  simp only [Goal.add, List.any_cons]
+  by_cases h1 : f g.stmt = .refuted
+  · simp [h1] at hg
+  · simp only [h1, ↓reduceIte] at hg ⊢
+    by_cases hA : (g.plans.any fun p => decide (planVal f p = proved)) = true
+    · simp [hA]
+    · by_cases hB : (g.plans.any fun p => decide (planVal f p = unknown)) = true
+      · simp [hA, hB] at hg
+      · simp [hA, hB] at hg
+
+theorem goalStatus_congr {f f' : Facts} (h : ∀ j, kind (f j) = kind (f' j)) (g : Goal) :
+    goalStatus f g = goalStatus f' g := by
+  have e1 : (fun p => decide (planVal f p = proved)) = (fun p => decide (planVal f' p = proved)) := by
+    funext p; rw [planVal_congr h]
+  have e2 : (fun p => decide (planVal f p = unknown)) = (fun p => decide (planVal f' p = unknown)) := by
+    funext p; rw [planVal_congr h]
+  have e3 : (f g.stmt = .refuted) = (f' g.stmt = .refuted) := by
+    rw [← kind_refuted, ← kind_refuted, h]
+  unfold goalStatus
+  simp only [e1, e2, e3]
+
+/-- **A suspect changes no verdict.** Marking an open lemma as suspect leaves every plan and
+the goal as they were. Only a Lean-checked refutation is a blunder. -/
+theorem suspect_keeps_status (f : Facts) (g : Goal) (i : Nat) (h : f i = .todo) :
+    goalStatus (setFact f i .suspect) g = goalStatus f g := by
+  apply goalStatus_congr
+  intro j
+  unfold setFact
+  by_cases hj : j = i
+  · subst hj; simp [h, kind]
+  · simp [hj]
+
+/-! ### Work, counted once per lemma -/
+
+theorem count_mono {α : Type} {p q : α → Bool} (h : ∀ x, p x = true → q x = true) :
+    ∀ l : List α, count p l ≤ count q l
+  | [] => Nat.le_refl _
+  | x :: xs => by
+      have := count_mono h xs
+      have hx := h x
+      simp only [count]
+      by_cases hp : p x = true
+      · simp [hp, hx hp]; omega
+      · simp [hp]; split <;> omega
+
+theorem count_cons_ge {α : Type} (p : α → Bool) (x : α) (l : List α) :
+    count p l ≤ count p (x :: l) := by simp only [count]; omega
+
+theorem count_append {α : Type} (p : α → Bool) :
+    ∀ a b : List α, count p (a ++ b) = count p a + count p b
+  | [], b => by simp [count]
+  | x :: xs, b => by simp [count, count_append p xs b]; omega
+
+theorem count_split {α : Type} (p q : α → Bool) :
+    ∀ l : List α, count p l = count (fun x => p x && q x) l + count (fun x => p x && !q x) l
+  | [] => rfl
+  | x :: xs => by
+      have := count_split p q xs
+      simp only [count]
+      by_cases hp : p x = true <;> by_cases hq : q x = true <;> simp [hp, hq] <;> omega
+
+def isClosed (f : Facts) (i : Nat) : Bool := decide (f i = .closed)
+def isRefuted (f : Facts) (i : Nat) : Bool := decide (f i = .refuted)
+
+/-- Lemma `i` is needed by a plan that is not refuted. -/
+def usedLive (f : Facts) (g : Goal) (i : Nat) : Bool :=
+  g.plans.any (fun p => decide (planVal f p ≠ refuted) && decide (i ∈ p))
+
+/-- Closed work reads the facts and the register of lemma ids (each id once; the ledger
+refuses duplicates). It does not read the plans, so a lemma that two plans use counts once. -/
+def closedWork (f : Facts) (reg : List Nat) : Nat := count (isClosed f) reg
+def liveWork (f : Facts) (g : Goal) (reg : List Nat) : Nat :=
+  count (fun i => isClosed f i && usedLive f g i) reg
+/-- Closed lemmas that no living plan uses now. They are still true. -/
+def idleWork (f : Facts) (g : Goal) (reg : List Nat) : Nat :=
+  count (fun i => isClosed f i && !usedLive f g i) reg
+def blunders (f : Facts) (reg : List Nat) : Nat := count (isRefuted f) reg
+def plansRefuted (f : Facts) (g : Goal) : Nat :=
+  count (fun p => decide (planVal f p = refuted)) g.plans
+def plansAlive (f : Facts) (g : Goal) : Nat :=
+  count (fun p => decide (planVal f p = unknown)) g.plans
+
+theorem closed_eq_live_add_idle (f : Facts) (g : Goal) (reg : List Nat) :
+    closedWork f reg = liveWork f g reg + idleWork f g reg := count_split _ _ reg
+
+/-- **A new plan never lowers live work**, and it cannot raise closed work at all: reused
+lemmas move from idle to live. -/
+theorem liveWork_add (f : Facts) (g : Goal) (p reg : List Nat) :
+    liveWork f g reg ≤ liveWork f (g.add p) reg := by
+  apply count_mono
+  intro i h
+  simp only [Bool.and_eq_true] at h ⊢
+  refine ⟨h.1, ?_⟩
+  simp only [usedLive, Goal.add, List.any_cons, Bool.or_eq_true]
+  exact .inr h.2
+
+/-- The review's case, repaired. Plan `[1,2,3,4,5]` with 2 to 5 closed; lemma 1 is refuted.
+Closed 4, live 0, idle 4: the four are true and unused. A new plan restates lemma 1 as 6 and
+reuses the rest: closed 4 (not 8), live 4, idle 0, and the goal is `working` again. -/
+example :
+    let f : Facts := fun i => if i = 1 then .refuted else if 2 ≤ i ∧ i ≤ 5 then .closed else .todo
+    let reg := [1, 2, 3, 4, 5, 6]
+    let g : Goal := ⟨0, [[1, 2, 3, 4, 5]]⟩
+    let g' := g.add [6, 2, 3, 4, 5]
+    goalStatus f g = .needsPlan ∧
+    (closedWork f reg, liveWork f g reg, idleWork f g reg) = (4, 0, 4) ∧
+    goalStatus f g' = .working ∧
+    (closedWork f reg, liveWork f g' reg, idleWork f g' reg) = (4, 4, 0) ∧
+    (blunders f reg, plansRefuted f g', plansAlive f g') = (1, 1, 1) := by decide
+
+/-! ## 12. History in the state -/
+
+def bump (a : Nat → Nat) (i : Nat) : Nat → Nat := fun j => if j = i then a j + 1 else a j
+
+/-- The state of a run. `spent`, `budget` and `cap` are in the units the run registered
+(tokens; failed attempts per lemma). -/
+structure Run where
+  facts : Facts
+  goal : Goal
+  reg : List Nat
+  attempts : Nat → Nat
+  spent : Nat
+  budget : Nat
+  cap : Nat
+
+def Run.failed (s : Run) (i c : Nat) : Run :=
+  { s with attempts := bump s.attempts i, spent := s.spent + c }
+def Run.settle (s : Run) (i : Nat) (v : Fact) (c : Nat) : Run :=
+  { s with facts := setFact s.facts i v, spent := s.spent + c }
+def Run.replan (s : Run) (p fresh : List Nat) (c : Nat) : Run :=
+  { s with goal := s.goal.add p, reg := s.reg ++ fresh, spent := s.spent + c }
+
+/-- The steps of a run. A failed attempt is a step. Only an unsettled lemma (open or
+suspect) changes its fact. A plan is added; none is ever removed. -/
+inductive Step : Run → Run → Prop where
+  | failed (s : Run) (i c : Nat) : Step s (s.failed i c)
+  | settle (s : Run) (i : Nat) (v : Fact) (c : Nat)
+      (h : s.facts i = .todo ∨ s.facts i = .suspect) : Step s (s.settle i v c)
+  | replan (s : Run) (p fresh : List Nat) (c : Nat) : Step s (s.replan p fresh c)
+
+theorem setFact_keep {f : Facts} {i : Nat} (v w : Fact) (h : f i = .todo ∨ f i = .suspect)
+    (hw : w = .closed ∨ w = .refuted) {j : Nat} (hj : f j = w) : setFact f i v j = w := by
+  unfold setFact
+  by_cases e : j = i
+  · subst e; rcases h with h | h <;> rcases hw with hw | hw <;> simp_all
+  · simp [e, hj]
+
+/-- **History only grows.** No step lowers the effort spent, any attempt count, closed
+work, the number of blunders or the number of refuted plans. -/
+theorem history_mono {s s' : Run} (h : Step s s') :
+    s.spent ≤ s'.spent ∧ (∀ i, s.attempts i ≤ s'.attempts i) ∧
+    closedWork s.facts s.reg ≤ closedWork s'.facts s'.reg ∧
+    blunders s.facts s.reg ≤ blunders s'.facts s'.reg ∧
+    plansRefuted s.facts s.goal ≤ plansRefuted s'.facts s'.goal := by
+  cases h with
+  | failed i c =>
+      refine ⟨Nat.le_add_right _ _, ?_, Nat.le_refl _, Nat.le_refl _, Nat.le_refl _⟩
+      intro j; simp only [Run.failed, bump]; split <;> omega
+  | settle i v c hu =>
+      refine ⟨Nat.le_add_right _ _, fun _ => Nat.le_refl _, ?_, ?_, ?_⟩
+      · apply count_mono; intro j hj
+        simp only [isClosed, decide_eq_true_eq] at hj ⊢
+        exact setFact_keep v .closed hu (.inl rfl) hj
+      · apply count_mono; intro j hj
+        simp only [isRefuted, decide_eq_true_eq] at hj ⊢
+        exact setFact_keep v .refuted hu (.inr rfl) hj
+      · apply count_mono; intro p hp
+        simp only [decide_eq_true_eq, planVal_refuted_iff] at hp ⊢
+        obtain ⟨j, hj, hf⟩ := hp
+        exact ⟨j, hj, setFact_keep v .refuted hu (.inr rfl) hf⟩
+  | replan p fresh c =>
+      refine ⟨Nat.le_add_right _ _, fun _ => Nat.le_refl _, ?_, ?_, ?_⟩
+      · simp only [Run.replan, closedWork, count_append]; omega
+      · simp only [Run.replan, blunders, count_append]; omega
+      · exact count_cons_ge _ p s.goal.plans
+
+def sumOver (a : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | i :: is => a i + sumOver a is
+
+/-- What a reader is shown. No `pn`, no `dn`, no chance. -/
+structure View where
+  status : GoalStatus
+  closed : Nat
+  live : Nat
+  openLive : Nat
+  suspects : Nat
+  plansAlive : Nat
+  plansRefuted : Nat
+  blunders : Nat
+  failed : Nat
+  spent : Nat
+  budget : Nat
+  deriving DecidableEq, Repr
+
+def view (s : Run) : View where
+  status := goalStatus s.facts s.goal
+  closed := closedWork s.facts s.reg
+  live := liveWork s.facts s.goal s.reg
+  openLive := count (fun i => decide (s.facts i = .todo) && usedLive s.facts s.goal i) s.reg
+  suspects := count (fun i => decide (s.facts i = .suspect)) s.reg
+  plansAlive := plansAlive s.facts s.goal
+  plansRefuted := plansRefuted s.facts s.goal
+  blunders := blunders s.facts s.reg
+  failed := sumOver s.attempts s.reg
+  spent := s.spent
+  budget := s.budget
+
+/-- The review's `Ta` and `Tb` in this model: the same living plan, once fresh and once after
+three refuted plans. -/
+def ra : Run :=
+  ⟨fun i => if i = 2 ∨ i = 3 then .closed else .todo, ⟨0, [[1, 2, 3]]⟩, [1, 2, 3], fun _ => 0, 30, 100, 3⟩
+def rb : Run :=
+  ⟨fun i => if i = 2 ∨ i = 3 then .closed else if 4 ≤ i ∧ i ≤ 6 then .refuted else .todo,
+   ⟨0, [[1, 2, 3], [4], [5], [6]]⟩, [1, 2, 3, 4, 5, 6], fun _ => 0, 90, 100, 3⟩
+
+/-- **States that differ only in history are told apart**: the same status, closed and live
+work and open lemmas, and different blunders, refuted plans and effort spent. -/
+example : (view ra).status = (view rb).status ∧ (view ra).closed = (view rb).closed ∧
+    (view ra).live = (view rb).live ∧ (view ra).openLive = (view rb).openLive ∧
+    view ra ≠ view rb ∧ (view rb).blunders = 3 ∧ (view rb).plansRefuted = 3 ∧
+    (view ra).spent = 30 ∧ (view rb).spent = 90 := by decide
+
+/-- A failed attempt is visible (against `select_after_failure`). -/
+example : view (ra.failed 1 5) ≠ view ra ∧ (view (ra.failed 1 5)).failed = 1 := by decide
+
+/-! ## 13. A fair choice of the next lemma -/
+
+/-- The key of a lemma: its estimate plus its failed attempts. The estimate may be the old
+proof number of its plan; the theorems below hold for every estimate. -/
+def key (est att : Nat → Nat) (i : Nat) : Nat := est i + att i
+
+/-- Work on the candidate with the least key. -/
+def pick (est att : Nat → Nat) (ids : List Nat) : Option Nat := best (key est att) ids
+
+def failOnce (est : Nat → Nat) (ids : List Nat) (att : Nat → Nat) : Nat → Nat :=
+  match pick est att ids with
+  | some i => bump att i
+  | none => att
+
+/-- The attempt counts after `n` rounds in which the picked lemma fails every time. -/
+def failN (est : Nat → Nat) (ids : List Nat) : Nat → (Nat → Nat) → (Nat → Nat)
+  | 0, att => att
+  | n + 1, att => failN est ids n (failOnce est ids att)
+
+/-- How many failures the other candidates can absorb before their keys pass `K`. -/
+def pot (K : Nat) (k : Nat → Nat) : List Nat → Nat
+  | [] => 0
+  | i :: is => (K + 1 - k i) + pot K k is
+
+theorem pot_anti (K : Nat) {k k' : Nat → Nat} (h : ∀ i, k i ≤ k' i) :
+    ∀ ids : List Nat, pot K k' ids ≤ pot K k ids
+  | [] => Nat.le_refl _
+  | i :: is => by have := pot_anti K h is; have := h i; simp only [pot]; omega
+
+theorem pot_le (K : Nat) (k : Nat → Nat) : ∀ ids : List Nat, pot K k ids ≤ ids.length * (K + 1)
+  | [] => by simp [pot]
+  | i :: is => by
+      have := pot_le K k is
+      simp only [pot, List.length, Nat.succ_mul]; omega
+
+theorem pot_bump (est att : Nat → Nat) (K i : Nat) (hk : key est att i ≤ K) :
+    ∀ ids : List Nat, i ∈ ids → pot K (key est (bump att i)) ids + 1 ≤ pot K (key est att) ids
+  | [], h => by simp at h
+  | x :: xs, h => by
+      have hmono : ∀ j, key est att j ≤ key est (bump att i) j := by
+        intro j; simp only [key, bump]; split <;> omega
+      have hrest := pot_anti K hmono xs
+      have hx := hmono x
+      simp only [pot]
+      by_cases e : x = i
+      · subst e
+        have : key est (bump att x) x = key est att x + 1 := by simp [key, bump]; omega
+        omega
+      · have hi : i ∈ xs := by
+          rcases List.mem_cons.mp h with h | h
+          · exact absurd h.symm e
+          · exact h
+        have := pot_bump est att K i hk xs hi
+        omega
+
+theorem best_some_of_mem {α : Type} (key : α → Nat) :
+    ∀ (l : List α) (x : α), x ∈ l → ∃ y, best key l = some y
+  | [], _, h => by simp at h
+  | z :: zs, _, _ => by
+      simp only [best]
+      cases best key zs with
+      | none => exact ⟨z, rfl⟩
+      | some y => by_cases h : key y < key z <;> simp [h]
+
+/-- **Fairness.** Let `j` be a candidate. However the others fail, `j` is picked after at most
+`pot` failures elsewhere: the sum, over the candidates, of how far each key is below `j`'s,
+plus one. So no lemma is repeated for ever while another waits, and no living plan starves. -/
+theorem fair (est : Nat → Nat) (ids : List Nat) (j : Nat) (hj : j ∈ ids) :
+    ∀ (n : Nat) (att : Nat → Nat),
+      (∀ m, m < n → pick est (failN est ids m att) ids ≠ some j) →
+      n ≤ pot (key est att j) (key est att) ids
+  | 0, _, _ => Nat.zero_le _
+  | n + 1, att, h => by
+      have h0 := h 0 (Nat.succ_pos n)
+      simp only [failN] at h0
+      obtain ⟨i, hi⟩ := best_some_of_mem (key est att) ids j hj
+      have hpick : pick est att ids = some i := hi
+      have hij : i ≠ j := by intro e; subst e; exact h0 hpick
+      have hmem : i ∈ ids := best_mem _ ids i hi
+      have hle : key est att i ≤ key est att j := best_le _ ids i hi j hj
+      have hstep : failOnce est ids att = bump att i := by simp [failOnce, hpick]
+      have hkey : key est (bump att i) j = key est att j := by
+        simp [key, bump, Ne.symm hij]
+      have ih := fair est ids j hj n (bump att i) (by
+        intro m hm
+        have := h (m + 1) (Nat.succ_lt_succ hm)
+        simpa [failN, hstep] using this)
+      rw [hkey] at ih
+      have := pot_bump est att (key est att j) i hle ids hmem
+      omega
+
+/-- A bound that needs no arithmetic on the keys: at most (candidates) × (key of `j` + 1). -/
+theorem fair_bound (est : Nat → Nat) (ids : List Nat) (j : Nat) (hj : j ∈ ids)
+    (n : Nat) (att : Nat → Nat)
+    (h : ∀ m, m < n → pick est (failN est ids m att) ids ≠ some j) :
+    n ≤ ids.length * (key est att j + 1) :=
+  Nat.le_trans (fair est ids j hj n att h) (pot_le _ _ ids)
+
+/-- The review's `starve`, repaired. Lemma 1 (estimate 1: its plan has one open lemma) and
+lemmas 2 and 3 (estimate 2). After two failures on lemma 1 the other plan is tried. -/
+example :
+    let est : Nat → Nat := fun i => if i = 1 then 1 else 2
+    let ids := [1, 2, 3]
+    pick est (fun _ => 0) ids = some 1 ∧
+    pick est (failN est ids 1 (fun _ => 0)) ids = some 1 ∧
+    pick est (failN est ids 2 (fun _ => 0)) ids = some 2 ∧
+    pot (key est (fun _ => 0) 2) (key est (fun _ => 0)) ids = 4 := by decide
+
+/-- The review's own fix, "let `select` read estimate + attempts", is not enough for the
+tree rule: inside a plan `select` reads the refutation weights, so a lemma whose proving
+weight has grown to 100 is still named first. Hence `pick`, which reads one key. -/
+example : select (fun i => if i = 1 then 100 else 1) unit (.all (.todo 1) (.todo 2)) = some 1 := by
+  decide
+
+/-- Lemmas a prover may be given now: open, not suspect, needed by a living plan, under
+their attempt cap. -/
+def candidates (s : Run) : List Nat :=
+  s.reg.filter (fun i => decide (s.facts i = .todo) && usedLive s.facts s.goal i &&
+    decide (s.attempts i < s.cap))
+
+def suspectsOf (s : Run) : List Nat :=
+  s.reg.filter (fun i => decide (s.facts i = .suspect) && usedLive s.facts s.goal i)
+
+inductive Advice where
+  | handToChecker | statementSuspect | writePlan | budgetSpent
+  | settle (i : Nat) | work (i : Nat) | replan
+  deriving DecidableEq, Repr
+
+/-- Continue, replan or stop. It reads the history: effort against budget, attempts against
+the cap, suspects first. -/
+def advise (est : Nat → Nat) (s : Run) : Advice :=
+  match goalStatus s.facts s.goal with
+  | .proved => .handToChecker
+  | .statementRefuted => .statementSuspect
+  | .needsPlan => .writePlan
+  | .working =>
+    if s.budget ≤ s.spent then .budgetSpent
+    else match suspectsOf s with
+      | i :: _ => .settle i
+      | [] => match pick est s.attempts (candidates s) with
+        | some i => .work i
+        | none => .replan
+
+/-- **A prover is paid only for a lemma that is open, not suspect, needed by a living plan
+and under its cap, while budget is left and no suspect waits.** -/
+theorem advise_work (est : Nat → Nat) (s : Run) (i : Nat) (h : advise est s = .work i) :
+    s.facts i = .todo ∧ usedLive s.facts s.goal i = true ∧ s.attempts i < s.cap ∧
+    s.spent < s.budget ∧ i ∈ s.reg ∧ suspectsOf s = [] := by
+  unfold advise at h
+  split at h <;> try (simp at h)
+  split at h
+  · simp at h
+  · next hb =>
+    split at h
+    · simp at h
+    · next hs =>
+      split at h
+      · next j hj =>
+        simp only [Advice.work.injEq] at h; subst h
+        have hm := best_mem _ _ _ hj
+        simp only [candidates, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at hm
+        exact ⟨hm.2.1.1, hm.2.1.2, hm.2.2, by omega, hm.1, hs⟩
+      · simp at h
+
+/-- With every plan refuted the advice is to write a plan, whatever the budget. -/
+theorem advise_writePlan (est : Nat → Nat) (s : Run) (hs : s.facts s.goal.stmt ≠ .refuted)
+    (h : ∀ p, p ∈ s.goal.plans → planVal s.facts p = refuted) : advise est s = .writePlan := by
+  simp [advise, all_plans_refuted s.facts s.goal hs h]
+
+/-- A lemma that reached its cap is not offered again; with nothing else to offer: replan. -/
+example :
+    let s : Run := { ra with attempts := fun _ => 3 }
+    advise (fun _ => 1) ra = .work 1 ∧ advise (fun _ => 1) s = .replan ∧
+    advise (fun _ => 1) { ra with spent := 100 } = .budgetSpent ∧
+    advise (fun _ => 1) (ra.settle 1 .suspect 0) = .settle 1 ∧
+    advise (fun _ => 1) (ra.settle 1 .refuted 0) = .writePlan ∧
+    advise (fun _ => 1) (ra.settle 1 .closed 0) = .handToChecker := by decide
+
+/-! ## 14. The chance, with a budget, and the measured adversary -/
+
+/-- **What a budget leaves of `interval_sound`: the upper bound.** `win ω` says the run ends
+checked within its budget in world `ω`. A run can end checked only if a proof exists, and
+that is all that is assumed. The lower bound does not survive (section 10, `holds`). -/
+theorem win_le_hi (Ω : List World) (h : Nat → Nat) (hh : ∀ i, freq Ω (.todo i) ≤ h i)
+    (t : Tree) (win : World → Bool) (hw : ∀ ω, win ω = true → holds ω t = true) :
+    count win Ω ≤ hi Ω.length h t :=
+  Nat.le_trans (count_mono hw Ω)
+    (interval_sound Ω (fun _ => 0) h (fun _ => Nat.zero_le _) hh t).2
+
+/-- The review's measurement, by source lemma: (false variants planted, caught by
+`plausible`, numeric candidates, candidates Lean confirmed with the tactic list). The tactic
+list on the bare negation caught none in any row. -/
+def measured : List (Nat × Nat × Nat × Nat) :=
+  [(2, 2, 2, 2), (2, 1, 2, 1), (5, 0, 5, 0), (2, 0, 0, 0), (7, 0, 5, 5), (3, 0, 3, 3),
+   (3, 0, 3, 0), (4, 0, 4, 4), (2, 0, 2, 0), (6, 0, 0, 0)]
+
+/-- The totals the document quotes: 36 planted, 3, 26 candidates, 15 confirmed; so 11
+suspects and 10 missed. A confirmed hit is never more than a candidate. -/
+example :
+    (measured.map (·.1)).sum = 36 ∧ (measured.map (·.2.1)).sum = 3 ∧
+    (measured.map (·.2.2.1)).sum = 26 ∧ (measured.map (·.2.2.2)).sum = 15 ∧
+    26 - 15 = 11 ∧ 36 - 26 = 10 ∧ measured.all (fun r => r.2.2.2 ≤ r.2.2.1) := by decide
+
+/-! ## 15. Four runs, replayed in the second model
+
+Units: tokens for `spent` and `budget`; failed compile attempts for `failed`. Assumed: a
+lemma's failed attempts are its recorded compile attempts minus one; 1084 registered no
+token budget (shown as 0) and a cap of 12 attempts; the other three registered 2,000,000
+tokens and 20 attempts. -/
+
+def mkRun (closed : List Nat) (plans : List (List Nat)) (reg : List Nat) (att : Nat → Nat)
+    (spent budget cap : Nat) : Run :=
+  ⟨fun i => if i ∈ closed then .closed else .todo, ⟨0, plans⟩, reg, att, spent, budget, cap⟩
+
+def reg5 : List Nat := [1, 2, 3, 4, 5]
+def att1084 (upto : Nat) : Nat → Nat := fun i =>
+  if i = 3 ∧ 1 ≤ upto then 2 else if i = 1 ∧ 2 ≤ upto then 1 else 0
+
+-- Erdős 1084: statement, plan, lemmas 3 and 4, lemmas 2 and 5, lemma 1.
+example : view (mkRun [] [] [] (fun _ => 0) 0 0 12) =
+    ⟨.needsPlan, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩ := by decide
+example : view (mkRun [] [reg5] reg5 (fun _ => 0) 55806 0 12) =
+    ⟨.working, 0, 0, 5, 0, 1, 0, 0, 0, 55806, 0⟩ := by decide
+example : view (mkRun [3, 4] [reg5] reg5 (att1084 1) 139273 0 12) =
+    ⟨.working, 2, 2, 3, 0, 1, 0, 0, 2, 139273, 0⟩ := by decide
+example : view (mkRun [2, 3, 4, 5] [reg5] reg5 (att1084 1) 221777 0 12) =
+    ⟨.working, 4, 4, 1, 0, 1, 0, 0, 2, 221777, 0⟩ := by decide
+example : view (mkRun reg5 [reg5] reg5 (att1084 2) 265403 0 12) =
+    ⟨.proved, 5, 5, 0, 0, 0, 0, 0, 3, 265403, 0⟩ := by decide
+
+-- Erdős 889: the plan and all five proofs arrived in one span.
+example : view (mkRun reg5 [reg5] reg5 (fun _ => 0) 58629 2000000 20) =
+    ⟨.proved, 5, 5, 0, 0, 0, 0, 0, 0, 58629, 2000000⟩ := by decide
+
+-- Erdős 269, as far as its journal goes: plan of 13, then lemmas 5 and 9.
+def reg13 : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+example : view (mkRun [] [reg13] reg13 (fun _ => 0) 82460 2000000 20) =
+    ⟨.working, 0, 0, 13, 0, 1, 0, 0, 0, 82460, 2000000⟩ := by decide
+example : view (mkRun [5, 9] [reg13] reg13 (fun _ => 0) 169658 2000000 20) =
+    ⟨.working, 2, 2, 11, 0, 1, 0, 0, 0, 169658, 2000000⟩ := by decide
+
+-- Erdős 835, as far as its journal goes: plan of 10, then lemma 7.
+def reg10 : List Nat := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+example : view (mkRun [] [reg10] reg10 (fun _ => 0) 107982 2000000 20) =
+    ⟨.working, 0, 0, 10, 0, 1, 0, 0, 0, 107982, 2000000⟩ := by decide
+example : view (mkRun [7] [reg10] reg10 (fun _ => 0) 154521 2000000 20) =
+    ⟨.working, 1, 1, 9, 0, 1, 0, 0, 0, 154521, 2000000⟩ := by decide
+
+/-- The counterfactual of section 9, in this model: lemma 1 of 1084 refuted at 08:45:26.
+The goal needs a plan (it is not refuted); the four closed lemmas are idle, not lost. -/
+example :
+    let s := (mkRun [2, 3, 4, 5] [reg5] reg5 (att1084 1) 221777 0 12).settle 1 .refuted 0
+    (view s).status = .needsPlan ∧ (view s).closed = 4 ∧ (view s).live = 0 ∧
+    idleWork s.facts s.goal s.reg = 4 ∧ (view s).blunders = 1 ∧ (view s).plansRefuted = 1 := by
+  decide
+
+end CentiLean
+
+#print axioms CentiLean.dn_single_plan
+#print axioms CentiLean.select_after_failure
+#print axioms CentiLean.never_beats_base_rate
+#print axioms CentiLean.plan_refuted
+#print axioms CentiLean.statementRefuted_iff
+#print axioms CentiLean.all_plans_refuted
+#print axioms CentiLean.replan_reopens
+#print axioms CentiLean.add_keeps_proved
+#print axioms CentiLean.suspect_keeps_status
+#print axioms CentiLean.closed_eq_live_add_idle
+#print axioms CentiLean.liveWork_add
+#print axioms CentiLean.history_mono
+#print axioms CentiLean.fair
+#print axioms CentiLean.fair_bound
+#print axioms CentiLean.advise_work
+#print axioms CentiLean.advise_writePlan
+#print axioms CentiLean.win_le_hi
