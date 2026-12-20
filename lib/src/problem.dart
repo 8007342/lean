@@ -12,7 +12,8 @@ enum ProblemStatus {
   /// Some lemmas proved, main theorem still depends on `sorryAx`.
   partial('partial', 'Partial'),
 
-  /// `#print axioms` shows no `sorryAx`.
+  /// Kernel-checked here against the trusted statement, with only the standard
+  /// axioms (`scripts/check_proofs.lua`).
   proved('proved', 'Proved');
 
   const ProblemStatus(this.id, this.label);
@@ -38,6 +39,8 @@ class Problem {
     this.decl,
     this.dependsOn = const [],
     this.notes,
+    this.check,
+    this.review,
   });
 
   final String id;
@@ -53,10 +56,16 @@ class Problem {
   final String? sourceUrl;
   final String? licence;
 
-  /// Fully qualified Lean declaration checked with `#print axioms`.
+  /// Fully qualified Lean declaration the proof check looks at.
   final String? decl;
   final List<String> dependsOn;
   final String? notes;
+
+  /// Result of this project's own proof check; null when there is no Lean here.
+  final ProofCheck? check;
+
+  /// The person who compared the Lean statement with its source, if anyone has.
+  final ({String by, String date})? review;
 
   factory Problem.fromJson(Map<String, dynamic> j) => Problem(
     id: j['id'] as String,
@@ -70,7 +79,55 @@ class Problem {
     decl: j['decl'] as String?,
     dependsOn: (j['dependsOn'] as List?)?.cast<String>() ?? const [],
     notes: j['notes'] as String?,
+    check: switch (j['check']) {
+      final Map<String, dynamic> c => ProofCheck.fromJson(c),
+      _ => null,
+    },
+    review: switch (j['review']) {
+      {'by': final String by, 'date': final String date} => (
+        by: by,
+        date: date,
+      ),
+      _ => null,
+    },
   );
+}
+
+class ProofCheck {
+  const ProofCheck({
+    required this.level,
+    this.axioms = const [],
+    this.reason = '',
+    this.toolchain,
+    this.checkedAt,
+  });
+
+  final String level;
+  final List<String> axioms;
+  final String reason;
+  final String? toolchain;
+  final String? checkedAt;
+
+  factory ProofCheck.fromJson(Map<String, dynamic> j) => ProofCheck(
+    level: j['level'] as String,
+    axioms: (j['axioms'] as List?)?.cast<String>() ?? const [],
+    reason: j['reason'] as String? ?? '',
+    toolchain: j['toolchain'] as String?,
+    checkedAt: j['checkedAt'] as String?,
+  );
+
+  /// One plain sentence for the problem page.
+  String get summary => switch (level) {
+    'kernel-checked' =>
+      'Checked here by the Lean kernel'
+          '${toolchain == null ? '' : ' (${toolchain!.split(':').last})'}'
+          '${checkedAt == null ? '' : ' on ${checkedAt!.split('T').first}'}.',
+    'has-sorry' => 'Not proved yet: the proof still has gaps (sorry).',
+    'extra-axioms' =>
+      'Not counted as proved: it relies on extra axioms (${axioms.join(', ')}).',
+    'stale' => 'Needs a new check: its files changed since the last one.',
+    _ => 'Not counted as proved: $reason.',
+  };
 }
 
 class Board {

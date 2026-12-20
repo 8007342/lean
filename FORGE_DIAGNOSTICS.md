@@ -113,9 +113,9 @@ error: `lake check` needs `bwrap` to sandbox the code it checks, and it was not 
 - **Workaround:** `lake env leanchecker <module>` replays a module through the kernel. It does
   not compare the statement with a trusted one.
 
-### 4. A custom axiom could be exported as `proved` (this repository)
+### 4. A custom axiom could be exported as `proved` (this repository, fixed)
 
-`scripts/export_problems.dart` marks a theorem `proved` when its axioms omit `sorryAx`. This
+`scripts/export_problems.dart` marked a theorem `proved` when its axioms omitted `sorryAx`. This
 file compiles, and its axioms are `[cheat]`:
 
 ```lean
@@ -123,9 +123,13 @@ axiom cheat : (1 : Nat) = 2
 theorem bogus : (1 : Nat) = 2 := cheat
 ```
 
-Found by reading the script; I did not export the false theorem. The rule should accept only
-`propext`, `Classical.choice` and `Quot.sound`. This is the first task of the
-`lean-local-experts-runtime` change.
+Found by reading the script; I did not export the false theorem. Fixed the same day by
+`scripts/check_proofs.lua`. Its cheat suite (`lean/Cheats/`) holds this case and eight others,
+among them a "proof" of 1 = 2 that skips the kernel and shows no axioms at all. Only the kernel
+replay catches that one.
+
+One Lean process that loaded Mathlib 22 times crashed, probably out of memory. The checker now
+uses one process per proof, four at a time.
 
 ### Smaller points
 

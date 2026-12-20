@@ -46,6 +46,22 @@ new axiom, and SHALL record what blocked it.
 - **WHEN** an attempt reaches its limit without a checked proof
 - **THEN** the file still compiles and a record names the blocker
 
+### Requirement: Hand-offs point to pushed work
+An agent handing work to another SHALL name a pushed commit and the files that hold the state, and
+SHALL NOT rely on the receiver having seen its conversation.
+
+#### Scenario: a lemma is handed over
+- **WHEN** a planner gives a lemma to a prover in another session
+- **THEN** the prover can start from the named commit and files alone
+
+### Requirement: Telemetry without private data
+Agents and tools SHALL emit traces and metrics that contain no goal text, proof text, prompts,
+file system paths, host names, user names or addresses.
+
+#### Scenario: a failed attempt
+- **WHEN** a proof attempt fails
+- **THEN** its telemetry says which role, model and reason, and contains no proof text
+
 ### Requirement: Evaluated before use
 An index or model SHALL pass a test on held-out examples before agents rely on it.
 

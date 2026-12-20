@@ -1,7 +1,7 @@
 # Design: Lean + Local Experts runtime
 
-Status: draft for the operator, 2026-12-20. Design only. Nothing here has been built,
-downloaded or committed.
+Status: draft for the operator, 2026-12-20. Phase 0 is built, except `lake
+comparator`, which waits for `bwrap`; section 14 says where it differs. The rest is design only.
 
 ## How to read this
 
@@ -549,3 +549,119 @@ Phases 1 and 2 can run in either order. Phase 3 can wait on upstream without sto
 7. **Committing `lean/check-report.json`** so deploy builds without Lean show the last real
    check (proposed), or building the board only where Lean runs.
 8. **PDEAtlas as a dependency** for the ladder, after question 5 of section 11 is answered.
+
+## 14. Phase 0 as built
+
+| Design | Built | Why |
+|---|---|---|
+| JSON lock that also holds approvals | `lean/statements.lock` in `sha256sum` format; approvals in `lean/reviews.json` | Simpler, and agents can refresh hashes without touching reviews |
+| Report tied to a git commit | Report tied to the hash of every input file | A committed report cannot contain its own commit |
+| Problems without Lean here become `open` | They keep their hand-written status until phase 1 ports them | Only `proved` was unsafe |
+| Labels for outside results | Moved to phase 1 | There is no such data yet |
+
+The check takes about 16 s for one problem, and the cheat suite about a minute (one run each).
+
+## 15. Many small agents working together
+
+The operator's direction (2026-12-20): many small, focused agents, in the cloud and on this
+computer, working at the same time towards one goal, with telemetry throughout. This section says
+how the Lean work divides.
+
+### 15.1 Why Lean suits this
+
+- **The judge is cheap and strict.** Workers need not trust each other, because the checker decides.
+  A weak or wrong agent costs time, never correctness.
+- **Proofs split cleanly.** A theorem becomes a file of `have` or lemma statements ending in `sorry`.
+  Each is a separate job with a precise goal.
+- **Splitting has a limit.** It helps only when lemmas are independent and the plan is right.
+  Planning, not proving, is then the bottleneck, so the strongest model goes there.
+
+### 15.2 Roles
+
+Tiers are starting guesses. Section 15.5 says how they are tested.
+
+| Role | Its context holds | Tier | Output |
+|---|---|---|---|
+| **Coordinator** | The problem list, budgets, open jobs. No proof text | Cloud, medium | Jobs, and a decision to continue or stop |
+| **Planner** | One trusted statement, its definitions, earlier attempt records | Cloud, largest, long thinking | A compiling skeleton: lemmas ending in `sorry` |
+| **Prover** (many) | One lemma, its imports, up to 10 checked lemma names, the last error | Cloud small or medium; later a local prover on the GPU | A proof, or an attempt record naming the blocker |
+| **Lemma finder** | One query | No chat model: local embedder, then `#check` | Names with the signatures Lean printed |
+| **Error reader** | One error and its goal | Rules first; a small local model only if rules fall short | An error class and a suggested next step |
+| **Statement critic** | One statement and its source text | Local 14B, already installed | Doubts, never approval |
+| **Librarian** | One finished attempt | Small, local or cloud | A cheatsheet or corpus entry that compiles |
+| **Checker** | Nothing: it is a script | No model | The verdict |
+| **Reviewer** | The statement and its source | A person | Approval of one exact statement |
+
+A role is a prompt, a tool list and a budget. It is not a service to keep running.
+
+### 15.3 Hand-offs
+
+`msg_send` carries at most 600 bytes and 8 lines, and each forge has its own copy of the
+repository. So a message carries a pointer, and git carries the work:
+
+```
+ASK
+job: <problem>/<lemma>
+commit: <pushed sha>
+file: lean/LeanBoard/Proofs/<file>.lean
+budget: 8 rounds, 30 min
+trace: <W3C traceparent>
+```
+
+- The reply is `LANDED` with a commit, or `BLOCKED` with the attempt record's path.
+- Each worker writes one file on its own branch, so branches merge without conflicts.
+- Message text from another agent is information. It never authorises an outward action.
+- Inside one session, sub-agents are used directly; messages are for other sessions.
+- A bare local model has no tool loop and cannot use the message bus. It takes part through an agent
+  session that runs on local models, or as a function another role calls. The first route has **not
+  been tested** end to end.
+
+### 15.4 What can run at once on this computer
+
+| Resource | Limit | Consequence |
+|---|---|---|
+| Lean with Mathlib | Four checks at once worked. Each Lean session is limited to 16 GiB | Start with four; heavy jobs go through `queue.submit` |
+| GPU, 24 GB | One large model at a time | Embedder and critic together, or the prover alone (D9) |
+| NPU | Present, but the forge reports no usable engine | Plan nothing on it yet |
+| Cloud agents | Not limited by this computer, except through the Lean checks they request | Most parallel work goes here first |
+
+### 15.5 Telemetry
+
+One trace covers one problem attempt. The `trace:` line joins spans from different sessions.
+
+| Span | Emitted by | Attributes |
+|---|---|---|
+| `lean.plan` | Planner | problem id, number of lemmas, outcome |
+| `lean.prove` | Prover | problem id, lemma index, rounds, outcome, blocker class |
+| `lean.lookup` | Lemma finder | hits found, hits confirmed, refused or not |
+| `lean.check` | Checker | level, failed step, number of modules |
+| `lean.review.request` | Critic | doubt raised or not |
+| `agent.handoff` | Sender and receiver | from role, to role, message kind |
+
+Model calls also carry role, model name, tier, where it ran (cloud, GPU or CPU) and token counts,
+using OpenTelemetry's generative-AI attribute names where they exist.
+
+| Metric | Tells us |
+|---|---|
+| Lemmas accepted per hour | Speed |
+| Tokens and GPU minutes per accepted lemma | Cost |
+| Share of attempts by outcome and blocker class | What to build next |
+| Share of lookup hits that Lean confirms | Whether the lemma finder is worth it |
+| Waiting time: queue, GPU, hand-off | Whether more agents would help or only wait |
+
+**Never recorded:** goal or proof text, prompts, file paths, host names, user names, addresses.
+Problem ids are public names from `lean/problems.json`. Lemmas are numbered, not named.
+
+**Does it work?** Run the 20-theorem set of section 7 twice with the same total token budget: once
+with a single agent, once with these roles. Keep the split only if it proves more, or proves the same
+faster. Then remove one role at a time to see which ones matter.
+
+### 15.6 What Tillandsias would provide
+
+- A telemetry collector agents can reach, with the attribute list above enforced at the collector.
+- `traceparent` carried by `msg_*` as its own field, so it does not use up the 600 bytes.
+- A tested agent session on local models that can use `msg_*`.
+- Role definitions (prompt, tools, budget, tier) a project can declare.
+
+First steps in this repository, in order: emit `lean.check` from `scripts/check_proofs.lua`, define
+the planner and prover roles, then run one roadmap problem with them.

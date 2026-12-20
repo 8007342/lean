@@ -54,8 +54,8 @@ hash. Agents SHALL NOT record approvals.
 - **THEN** it counts as not reviewed until a person approves the new version
 
 ### Requirement: Reproducible check report
-Each check SHALL record the commit, toolchain, Mathlib revision and statement hashes it used. The
-export SHALL treat a result as stale when any of them no longer matches.
+Each check SHALL record the toolchain, the Mathlib revision and the hash of every project file it
+depended on. The export SHALL treat results as stale when any of those files has changed.
 
 #### Scenario: Mathlib was upgraded
 - **WHEN** the Mathlib revision differs from the one in the report

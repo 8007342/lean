@@ -82,6 +82,17 @@ class ProblemPage extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Text(problem.status.label, style: text.labelLarge),
+          if (problem.check case final check?) ...[
+            const SizedBox(height: 4),
+            Text(check.summary, style: text.bodySmall),
+            Text(
+              problem.review == null
+                  ? 'No person has reviewed the Lean statement yet.'
+                  : 'Lean statement reviewed by ${problem.review!.by} '
+                        'on ${problem.review!.date}.',
+              style: text.bodySmall,
+            ),
+          ],
           const SizedBox(height: 12),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,

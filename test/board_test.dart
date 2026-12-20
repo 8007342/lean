@@ -8,7 +8,7 @@ import 'package:lean_board/main.dart';
 import 'package:lean_board/src/problem.dart';
 import 'package:lean_board/src/proof_graph.dart';
 
-import '../scripts/export_problems.dart' show parseAxioms;
+import '../scripts/export_problems.dart' show exportProblems;
 
 Board loadAsset() => Board.fromJson(
   jsonDecode(File('assets/problems.json').readAsStringSync())
@@ -39,15 +39,84 @@ void main() {
     expect(() => ProblemStatus.parse('done'), throwsFormatException);
   });
 
-  test('parseAxioms reads both #print axioms forms', () {
-    final ax = parseAxioms(
-      "'A.x' depends on axioms: [propext, sorryAx]\n"
-      "'A.y' depends on axioms: [propext,\n Classical.choice, Quot.sound]\n"
-      "'A.z' does not depend on any axioms\n",
-    );
-    expect(ax['A.x'], ['propext', 'sorryAx']);
-    expect(ax['A.y'], ['propext', 'Classical.choice', 'Quot.sound']);
-    expect(ax['A.z'], isEmpty);
+  group('export', () {
+    const file = 'LeanBoard/Statements/X.lean';
+    Map<String, dynamic> export({
+      Map<String, dynamic> problem = const {'module': 'X'},
+      String level = 'kernel-checked',
+      bool fresh = true,
+      List<Map<String, dynamic>> reviews = const [],
+    }) => exportProblems(
+      problems: [
+        {'id': 'x', 'status': 'statement', ...problem},
+      ],
+      report: {
+        'inputs': {file: 'abc'},
+        'results': {
+          'x': {'level': level, 'axioms': <String>[], 'reason': ''},
+        },
+      },
+      reviews: reviews,
+      fresh: fresh,
+      readLean: (_) => 'theorem x',
+    ).single;
+
+    test('only a kernel-checked result is proved', () {
+      expect(export()['status'], 'proved');
+      for (final l in ['has-sorry', 'extra-axioms', 'rejected']) {
+        expect(export(level: l)['status'], 'statement', reason: l);
+      }
+    });
+
+    test('a stale report proves nothing', () {
+      final p = export(fresh: false);
+      expect(p['status'], 'statement');
+      expect((p['check'] as Map)['level'], 'stale');
+    });
+
+    test('hand-written results are refused', () {
+      for (final p in <Map<String, dynamic>>[
+        {'status': 'proved'},
+        {'status': 'proved', 'module': 'X'},
+        {
+          'check': {'level': 'kernel-checked'},
+        },
+        {
+          'review': {'by': 'x', 'date': 'y'},
+        },
+      ]) {
+        expect(() => export(problem: p), throwsFormatException, reason: '$p');
+      }
+    });
+
+    test('a problem missing from the report is refused', () {
+      expect(
+        () => export(problem: {'module': 'X', 'id': 'y'}),
+        throwsFormatException,
+      );
+    });
+
+    test('a review counts only for the same statement file', () {
+      Map<String, dynamic> review(String sha) => {
+        'file': file,
+        'sha256': sha,
+        'by': 'A person',
+        'date': '2026-12-20',
+      };
+      expect(export(reviews: [review('abc')])['review'], isNotNull);
+      expect(export(reviews: [review('old')])['review'], isNull);
+      expect(export()['review'], isNull);
+    });
+  });
+
+  testWidgets('a checked problem says how, and that nobody reviewed it', (
+    t,
+  ) async {
+    await t.pumpWidget(LeanBoardApp(board: loadAsset()));
+    await t.tap(find.textContaining('Example: a prime'));
+    await t.pumpAndSettle();
+    expect(find.textContaining('Checked here by the Lean kernel'), findsOne);
+    expect(find.textContaining('No person has reviewed'), findsOne);
   });
 
   test('graph layout places every problem and the Mathlib root', () {
