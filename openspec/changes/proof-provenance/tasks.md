@@ -24,7 +24,8 @@ Reasons are in `design.md` and the three parts. Phase 1 comes before any new jou
 ## 3. Lemma ledger
 
 - [ ] 3.1 `CheckProof.lean --tree`: each lemma, its dependencies and whether it is closed
-- [ ] 3.2 The ledger: strict input, fixed budget, plan changes named
+- [x] 3.2a Prove the rules of a shared grading core in Lean (`lean/Ledger/Core.lean`, `ledger-core.md`)
+- [ ] 3.2b Use the core here once Tillandsias has built it: strict input, fixed budget, plan changes named
 - [ ] 3.3 Gate cases: a split earns nothing; a repeated id is refused
 - [ ] 3.4 Show the counts on the pages
 
