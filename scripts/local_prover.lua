@@ -25,7 +25,8 @@ local base = ROOT .. "/" .. TMP .. "/" .. tag
 
 local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean file with one theorem whose proof is `sorry`. "
   .. "Reply with one ```lean code block that holds only the tactic proof that goes after `:= by`, indented by two spaces. "
-  .. "Do not repeat the theorem. Do not use sorry, axioms or native_decide."
+  .. "Do not repeat the theorem. Do not use sorry, axioms or native_decide. "
+  .. "Write Lean 4 syntax: no commas between tactics, `⟨a, b⟩` for pairs, names like Nat.Prime and Finset.sum_le_sum."
 
 local function ask(messages)
   write(base .. ".msgs", messages)
@@ -45,7 +46,9 @@ end
 local function proof_of(text)
   text = text:gsub("<think>.-</think>", "")
   local body = text:match("```%w*\n(.-)```") or text
-  body = body:gsub("^.-:= by[ \t]*\n", "", 1):gsub("%s+$", "")
+  -- Some models repeat the whole file: keep only the proof of the last theorem in it.
+  local whole = body:match("^.*\ntheorem .-:= by[ \t]*\n(.*)$") or body:match("^%s*theorem .-:= by[ \t]*\n(.*)$")
+  body = (whole or body):gsub("\nend [%w_.]+%s*$", ""):gsub("^%s*by[ \t]*\n", ""):gsub("%s+$", "")
   for _, bad in ipairs({ "sorry", "axiom", "native_decide", "admit", "#", "\nend ", "\ntheorem ", "\nlemma ", "unsafe" }) do
     if ("\n" .. body):find(bad, 1, true) then return nil, "The reply used something that is not allowed: " .. bad end
   end
