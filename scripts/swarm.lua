@@ -105,22 +105,28 @@ local function lean(me, text, decl_full)
   return clean and not out:find(": error", 1, true), out
 end
 
--- A question to a model. Stops as soon as someone else has solved the lemma, which also frees the model.
+-- A streamed answer, put together. An answer without a finish reason was broken off on the way.
+local function join_stream(file)
+  return (run("sed -n 's/^data: *//p' " .. q(file) .. " | grep -v '^\\[DONE\\]' | jq -cs '{text: (map(.choices[0]?.delta.content // \"\")|add // \"\"), "
+    .. "finish: (map(.choices[0]?.finish_reason // empty)|last // \"\"), tokens: (map(.usage.completion_tokens? // empty)|last // 0)}' 2>/dev/null"))
+end
+
+-- A question to a model. The answer is streamed, so that closing the connection stops the model, also
+-- through the link to another host. Stops as soon as someone else has solved the lemma, which also frees the model.
 -- Returns text, tokens, reason; text is nil when there was no answer, with reason "solved" or "service".
 local function ask(me, w, messages, p)
   local t = TMP .. "/chat/" .. me
   write(t .. ".msgs", messages)
   run("jq -n --arg m " .. q(w.model) .. " --slurpfile x " .. q(t .. ".msgs") .. " --argjson e " .. q(w.extra)
-    .. " '{model:$m, messages:$x[0], temperature:" .. w.temperature .. ", max_tokens:" .. w.max_tokens .. "} + $e' > " .. q(t .. ".req"))
-  local _, rc = run("curl -sS -m 1800 " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
+    .. " '{model:$m, messages:$x[0], temperature:" .. w.temperature .. ", max_tokens:" .. w.max_tokens .. ", stream:true, stream_options:{include_usage:true}} + $e' > " .. q(t .. ".req"))
+  local _, rc = run("curl -sSN -m " .. w.timeout .. " " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
     .. " > " .. q(t .. ".reply") .. " 2> " .. q(t .. ".err") .. " & pid=$!\n"
     .. "while kill -0 $pid 2>/dev/null; do if [ -e " .. q(TMP .. "/solved/" .. key(p) .. ".lean") .. " ]; then kill $pid; wait $pid 2>/dev/null; exit 77; fi; sleep 1; done; wait $pid")
   if solved(p) then return nil, 0, "solved" end
-  local _, bad = run("jq -e '.choices[0].message' " .. q(t .. ".reply") .. " > /dev/null 2>&1")
-  if rc ~= 0 or bad ~= 0 then return nil, 0, "service" end
-  return (run("jq -j '.choices[0].message.content // empty' " .. q(t .. ".reply"))),
-    tonumber((run("jq -j '.usage.completion_tokens // 0' " .. q(t .. ".reply")))) or 0,
-    (run("jq -j '.choices[0].finish_reason // empty' " .. q(t .. ".reply")))
+  write(t .. ".answer", join_stream(t .. ".reply"))
+  local reason = run("jq -j .finish " .. q(t .. ".answer"))
+  if rc ~= 0 or reason == "" then return nil, 0, "service" end
+  return (run("jq -j .text " .. q(t .. ".answer"))), tonumber((run("jq -j .tokens " .. q(t .. ".answer")))) or 0, reason
 end
 local function add(me, messages, role, text)
   local t = TMP .. "/chat/" .. me
@@ -156,7 +162,7 @@ local function worker(me, minutes, commit)
   local get = function(k, d) return field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|." .. k .. " // " .. d) end
   local w = { model = get("model", '""'), url = get("url", '"http://inference:13305/api/v1"'), style = get("style", '"chat"'),
     rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
-    max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"),
+    max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"), timeout = tonumber(get("timeout_s", "1800")),
     notes = get("reads_notes", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
   assert(w.style == "auto" or w.url:match("^http://inference:"), "only the Tillandsias inference service is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
@@ -294,6 +300,12 @@ commands["self-test"] = function()
   check("sorry is refused", proof_of("```lean\ntheorem t : True := by\n  sorry\n```", "t") == nil)
   check("running code is refused", refused("  run_tac foo") == "run_tac" and refused("  simp") == nil)
   check("ordinary names pass", refused("  exact Polynomial.eval x p") == nil and refused("  #eval 1") == "#eval")
+  run("mkdir -p " .. TMP)
+  write(TMP .. "/stream-test", 'data: {"choices":[{"delta":{"role":"assistant","content":null},"finish_reason":null}]}\n\ndata: {"choices":[{"delta":{"content":"a\\nb"},"finish_reason":null}]}\n\n'
+    .. 'data: {"choices":[{"delta":{"content":"c"},"finish_reason":"length"}]}\n\ndata: {"choices":[],"usage":{"completion_tokens":7}}\n\ndata: [DONE]\n\n')
+  check("a streamed answer is put together", join_stream(TMP .. "/stream-test"):gsub("%s+$", "") == '{"text":"a\\nbc","finish":"length","tokens":7}')
+  write(TMP .. "/stream-test", 'data: {"choices":[{"delta":{"content":"a"},"finish_reason":null}]}\n\n')
+  check("a broken-off answer has no finish reason", join_stream(TMP .. "/stream-test"):find('"finish":""', 1, true) ~= nil)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
