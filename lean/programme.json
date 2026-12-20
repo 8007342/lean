@@ -1,0 +1,160 @@
+{
+  "asOf": "2026-12-20",
+  "note": "Facts come from research/lean/millennium-formalisation-status.md and openspec/changes/millennium-program/plan.md, both dated 2026-12-20. Their authors opened some sources and saw others only in search summaries; a source marked 'summary' below was not opened.",
+  "clayRules": "Clay takes no direct submissions. A solution must be published in a qualifying outlet, two years must pass, and it must gain general acceptance. A Lean proof alone does not start that clock.",
+  "problems": [
+    {
+      "id": "navier-stokes",
+      "title": "Navier–Stokes existence and smoothness",
+      "card": "Do smooth flows of a fluid stay smooth, or can they blow up?",
+      "question": "Clay asks for a proof of one of four statements about the equations of a thick fluid in three dimensions. Two say that smooth starting flows always have smooth solutions for all time (with no outside force, in all of space or on a repeating box). The other two say that some starting flow and some outside force have no such solution.",
+      "claimed": [
+        "OpenAI published a paper and a Lean proof on 8 September 2026 of the two statements with an outside force (called C and D). It says it does not intend to claim the prize.",
+        "A separate development in another proof assistant, HOL Light, says it proves the same two statements.",
+        "Alpoge and Buckmaster posted a paper and a Lean package on 20 November 2026 that claim a blow-up with no outside force. That would refute the other two statements. The certificate the proof depends on is not in their repository, so the claim is not checked."
+      ],
+      "accepted": "No prize has been awarded. Clay wrote that the problem “has apparently been settled”, as Wikipedia quotes it. The two forced statements are machine-checked by their authors’ account. Critics argue that the Lean proof does not follow the written proof faithfully (seen only in a summary), and that the method does not reach the case with no outside force. The unforced claim is not verified.",
+      "lean": "Faithful Lean statements exist: Google DeepMind’s formal-conjectures project has all four. Two traps are known: stating “one of the four” as a single goal makes a triviality, and Lean treats a derivative as zero where a function is not differentiable.",
+      "plan": [
+        "We cannot be first on the forced statements. What is still open is smaller: a Lean formalisation written from the paper alone, without the existing Lean code.",
+        "Planned, not started: rebuild and check what exists, then state the four statements with sanity tests, then a ladder of known theorems (scaling, a cancellation identity, Ladyzhenskaya’s inequality in two dimensions).",
+        "A cost estimate for the whole route is one to thirty billion tokens and six to twenty-four months. It is a guess made from one easy run, and it may be far off."
+      ],
+      "sources": [
+        ["Formal Conjectures, Millennium folder", "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"],
+        ["OpenAI: Lean proof of the forced cases", "https://github.com/openai/NavierStokesAndEuler"],
+        ["OpenAI: announcement", "https://openai.com/index/navier-stokes-solution/"],
+        ["HOL Light development", "https://github.com/hol-light-family/Navier_Stokes"],
+        ["Alpoge and Buckmaster: unforced blow-up package", "https://github.com/tristanbuckmaster/navier-stokes"],
+        ["BlowupZoo: a ladder of blow-up results in Lean", "https://github.com/lean-dojo/BlowupZoo"],
+        ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
+        ["Wikipedia: Navier–Stokes existence and smoothness", "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"]
+      ]
+    },
+    {
+      "id": "riemann",
+      "title": "The Riemann hypothesis",
+      "card": "Where do the zeros of the zeta function lie?",
+      "question": "The Riemann hypothesis says that every non-trivial zero of the Riemann zeta function has real part one half. It is tied closely to how the prime numbers are spread out.",
+      "claimed": [
+        "Alpoge released a Lean proof on 20 November 2026.",
+        "The Lean FRO and the Mathlib Initiative say they certify both the statement and the proof, after builds by many people and checks by several independent kernels.",
+        "No written proof exists. The shortened edition’s own README says that no paper comes with it and that no mathematician has read it through."
+      ],
+      "accepted": "Formally checked, and certified as above. Clay has not awarded a prize. It called the result “a moment of enormous historic significance” and the way to human understanding “arduous”, as Wikipedia quotes it. At least one audit paper asks whether a trivially true predicate in the archive matters (seen only in a summary; we have not resolved it).",
+      "lean": "The statement is in Mathlib as RiemannHypothesis. We found no fidelity problem.",
+      "plan": [
+        "We do not attempt an independent proof. We say so plainly.",
+        "Planned, not started: rebuild the compact edition of the Lean proof from its cache and record the time, memory and disk it needs; map its dependencies; and look for places where it re-proves something that Mathlib already has.",
+        "The original proof has about 17 million lines. A team at Anthropic shortened it to about 300,000 (readable) and about 76,000 (compact). Any pull request to the community project waits for the project owner."
+      ],
+      "sources": [
+        ["Lean FRO and Mathlib Initiative: certification", "https://leanprover-community.github.io/blog/posts/riemann-hypothesis"],
+        ["Community clean-up project", "https://github.com/leanprover-community/riemann-hypothesis"],
+        ["Compact edition", "https://github.com/lsernau/grh-lean"],
+        ["Mathlib: the statement", "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/LSeries/RiemannZeta.lean"],
+        ["Wikipedia: Millennium Prize Problems", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"]
+      ]
+    },
+    {
+      "id": "bsd",
+      "title": "Birch and Swinnerton-Dyer conjecture",
+      "card": "How does counting points on a curve relate to a function built from it?",
+      "question": "The conjecture links the number of independent rational points on an elliptic curve to the behaviour of its L-function at one point.",
+      "claimed": [
+        "OpenAI published a proof of the rank statement over the rationals on 19 December 2026, with a Lean formalisation. The leading coefficient is left open in general.",
+        "Wikipedia reports that the Lean code compiled for two outside checkers, and that the written proof has not been peer reviewed."
+      ],
+      "accepted": "Not accepted. The claim was one day old on 20 December 2026 and had not been reviewed. No prize has been awarded.",
+      "lean": "Google DeepMind’s formal-conjectures project has a weak and a strong form, both still marked open when our notes were written. The statement asserts the analytic continuation instead of assuming it, which makes it stronger than versions that assume it.",
+      "plan": [
+        "We have no plan for this problem yet."
+      ],
+      "sources": [
+        ["OpenAI: note on the proof", "https://github.com/openai/math/blob/main/lean/docs/386.md"],
+        ["OpenAI: history", "https://github.com/openai/math/blob/main/history.md"],
+        ["Formal Conjectures: BSD", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"],
+        ["Wikipedia: Birch and Swinnerton-Dyer conjecture", "https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture"]
+      ]
+    },
+    {
+      "id": "yang-mills",
+      "title": "Yang–Mills existence and mass gap",
+      "card": "Can the field theory behind the strong force be built rigorously?",
+      "question": "Clay asks for two things: that a quantum Yang–Mills theory exists in four dimensions, and that it has a positive mass gap.",
+      "claimed": [
+        "A public Lean archive constructs a four-dimensional pure Yang–Mills theory. It says a positive mass gap is outside its scope.",
+        "Wikipedia says a team led by David Gross verified the existence part. A coordinated rewrite says a full build, an axiom audit and a line-by-line audit are still outstanding."
+      ],
+      "accepted": "Not accepted. Clay asks for both parts, so the problem is open: the mass gap is not claimed.",
+      "lean": "We found no faithful Lean statement. The LeanMillenniumPrizeProblems version is marked incomplete, because a two-dimensional toy model can satisfy it. Mathlib has no Wightman axioms or lattice gauge theory that we found.",
+      "plan": [
+        "We have no plan for this problem yet."
+      ],
+      "sources": [
+        ["Public Lean archive", "https://github.com/yang-mills-group/OpenAI-YM-20261028"],
+        ["Coordinated rewrite", "https://github.com/hairer/humanise-yang-mills"],
+        ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
+        ["Wikipedia: Yang–Mills existence and mass gap", "https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_existence_and_mass_gap"]
+      ]
+    },
+    {
+      "id": "hodge",
+      "title": "The Hodge conjecture",
+      "card": "Which shapes inside an algebraic variety come from algebra?",
+      "question": "The Hodge conjecture says that certain classes in the topology of a smooth complex algebraic variety are built from algebraic subvarieties.",
+      "claimed": [
+        "We found no credible claim of a full proof. OpenAI’s collection has special cases, such as abelian varieties with complex multiplication."
+      ],
+      "accepted": "Open.",
+      "lean": "The statement in LeanMillenniumPrizeProblems is vacuously true: a compiled test by Kevin Buzzard shows it holds for a trivial reason. Google DeepMind’s formal-conjectures project has no Hodge file. Mathlib lacks analytic topology on the complex points, a Hodge decomposition and the cycle-class map.",
+      "plan": [
+        "We have no plan for this problem yet. Our notes do say that every statement should be tested for vacuity before anyone relies on it."
+      ],
+      "sources": [
+        ["Vacuity test for the Hodge statement", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems/blob/main/Tests/Hodge/StatementIsVacuous.lean"],
+        ["OpenAI collection", "https://github.com/openai/math"],
+        ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"]
+      ]
+    },
+    {
+      "id": "p-vs-np",
+      "title": "P versus NP",
+      "card": "If an answer is quick to check, is it quick to find?",
+      "question": "Can every problem whose answers are quick to check also be solved quickly?",
+      "claimed": [
+        "We found no credible claim. A preprint title in OpenAI’s collection says two algebraic classes, VP and VNP, differ. That is an algebraic analogue and not P versus NP."
+      ],
+      "accepted": "Open.",
+      "lean": "A faithful statement exists as P_ne_NP in Google DeepMind’s formal-conjectures project. An earlier encoding in LeanMillenniumPrizeProblems put every language in NP, and was fixed in September 2026. We found no complexity classes P or NP in Mathlib.",
+      "plan": [
+        "We have no plan for this problem yet."
+      ],
+      "sources": [
+        ["Formal Conjectures: P versus NP", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/PvsNP.lean"],
+        ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
+        ["OpenAI collection", "https://github.com/openai/math"]
+      ]
+    },
+    {
+      "id": "poincare",
+      "title": "The Poincaré conjecture",
+      "card": "The one Millennium problem that is solved.",
+      "question": "The Poincaré conjecture says that a three-dimensional shape with no holes, in which every loop can be pulled tight, is a three-dimensional sphere.",
+      "claimed": [
+        "Perelman solved it. Clay awarded the prize in 2010, and he declined it.",
+        "A repository says it proves the smooth and topological forms in Lean, following Morgan and Tian, with a checking setup."
+      ],
+      "accepted": "Yes. It is the only Millennium problem that Clay counts as solved. Do not confuse it with the smooth four-dimensional conjecture, for which OpenAI claims a counterexample.",
+      "lean": "Mathlib has a file for the statement. Ricci flow, the tool of the proof, is not in Mathlib as far as we found.",
+      "plan": [
+        "We have no plan for this problem. It is solved, and the Lean work above is by others."
+      ],
+      "sources": [
+        ["Wikipedia: Millennium Prize Problems", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"],
+        ["Lean proof, by others", "https://github.com/frenzymath/PoincareConjecture"],
+        ["Formal Conjectures: Poincaré", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/Poincare.lean"]
+      ]
+    }
+  ]
+}

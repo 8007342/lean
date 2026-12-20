@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Birch and Swinnerton-Dyer conjecture · Lean progress board</title><meta name="description" content="How does counting points on a curve relate to a function built from it? We have proved none of the Millennium problems. This page reports what others have claimed as of 20 December 2026.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#5f6b00;--ad:#cbd860"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<li><details class="grp" open><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/" aria-current="page">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<li><details class="grp"><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The elliptic curve y squared equals x cubed minus x, with its three points of order two marked." focusable="false">
+<path class="sa" d="M42.0 50.0 L43.0 41.7 L43.9 38.4 L44.9 36.1 L45.8 34.3 L46.8 32.8 L47.7 31.5 L48.7 30.5 L49.6 29.6 L50.5 28.9 L51.5 28.2 L52.5 27.7 L53.4 27.3 L54.3 27.0 L55.3 26.7 L56.2 26.5 L57.2 26.5 L58.2 26.4 L59.1 26.5 L60.0 26.6 L61.0 26.7 L62.0 27.0 L62.9 27.2 L63.8 27.6 L64.8 28.0 L65.8 28.4 L66.7 28.9 L67.7 29.5 L68.6 30.1 L69.5 30.8 L70.5 31.6 L71.5 32.4 L72.4 33.3 L73.3 34.3 L74.3 35.4 L75.2 36.7 L76.2 38.0 L77.2 39.6 L78.1 41.5 L79.0 44.0 L80.0 50.0 L80.0 50.0 L79.0 56.0 L78.1 58.5 L77.2 60.4 L76.2 62.0 L75.2 63.3 L74.3 64.6 L73.3 65.7 L72.4 66.7 L71.5 67.6 L70.5 68.4 L69.5 69.2 L68.6 69.9 L67.7 70.5 L66.7 71.1 L65.8 71.6 L64.8 72.0 L63.8 72.4 L62.9 72.8 L62.0 73.0 L61.0 73.3 L60.0 73.4 L59.1 73.5 L58.2 73.6 L57.2 73.5 L56.2 73.5 L55.3 73.3 L54.3 73.0 L53.4 72.7 L52.5 72.3 L51.5 71.8 L50.5 71.1 L49.6 70.4 L48.7 69.5 L47.7 68.5 L46.8 67.2 L45.8 65.7 L44.9 63.9 L43.9 61.6 L43.0 58.3 L42.0 50.0 Z"/>
+<path class="sa" d="M173.1 183.0 L170.9 177.8 L168.8 172.6 L166.7 167.7 L164.6 162.9 L162.6 158.2 L160.7 153.7 L158.8 149.3 L156.9 145.1 L155.0 141.0 L153.3 137.0 L151.5 133.1 L149.8 129.4 L148.2 125.8 L146.6 122.3 L145.0 119.0 L143.5 115.7 L142.0 112.6 L140.6 109.5 L139.2 106.6 L137.8 103.8 L136.5 101.1 L135.3 98.4 L134.1 95.9 L132.9 93.4 L131.8 91.0 L130.7 88.8 L129.7 86.5 L128.7 84.4 L127.7 82.3 L126.8 80.4 L126.0 78.4 L125.1 76.6 L124.4 74.8 L123.6 73.0 L123.0 71.3 L122.3 69.7 L121.7 68.1 L121.2 66.5 L120.7 65.0 L120.2 63.5 L119.8 62.1 L119.4 60.6 L119.1 59.3 L118.8 57.9 L118.6 56.5 L118.4 55.2 L118.2 53.9 L118.1 52.6 L118.0 51.3 L118.0 50.0 L118.0 50.0 L118.0 48.7 L118.1 47.4 L118.2 46.1 L118.4 44.8 L118.6 43.5 L118.8 42.1 L119.1 40.7 L119.4 39.4 L119.8 37.9 L120.2 36.5 L120.7 35.0 L121.2 33.5 L121.7 31.9 L122.3 30.3 L123.0 28.7 L123.6 27.0 L124.4 25.2 L125.1 23.4 L126.0 21.6 L126.8 19.6 L127.7 17.7 L128.7 15.6 L129.7 13.5 L130.7 11.2 L131.8 9.0 L132.9 6.6 L134.1 4.1 L135.3 1.6 L136.5 -1.1 L137.8 -3.8 L139.2 -6.6 L140.6 -9.5 L142.0 -12.6 L143.5 -15.7 L145.0 -19.0 L146.6 -22.3 L148.2 -25.8 L149.8 -29.4 L151.5 -33.1 L153.3 -37.0 L155.0 -41.0 L156.9 -45.1 L158.8 -49.3 L160.7 -53.7 L162.6 -58.2 L164.6 -62.9 L166.7 -67.7 L168.8 -72.6 L170.9 -77.8 L173.1 -83.0"/>
+<line class="sl" x1="4" y1="50" x2="156" y2="50"/>
+<circle class="fi" cx="42.0" cy="50" r="3"/>
+<circle class="fi" cx="80.0" cy="50" r="3"/>
+<circle class="fi" cx="118.0" cy="50" r="3"/>
+</svg></div><div>
+<p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
+<h1>Birch and Swinnerton-Dyer conjecture</h1></div></div>
+<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on 20 December 2026. This field moves fast. The page has no check marks, because nothing here was checked by us.</p>
+<h2 id="question">The question</h2><p class="lead">The conjecture links the number of independent rational points on an elliptic curve to the behaviour of its L-function at one point.</p>
+<h2 id="claimed">What others have proved or claimed</h2><ul><li>OpenAI published a proof of the rank statement over the rationals on 19 December 2026, with a Lean formalisation. The leading coefficient is left open in general.</li><li>Wikipedia reports that the Lean code compiled for two outside checkers, and that the written proof has not been peer reviewed.</li></ul>
+<h2 id="accepted">What is accepted</h2><p>Not accepted. The claim was one day old on 20 December 2026 and had not been reviewed. No prize has been awarded.</p>
+<p class="small">Clay takes no direct submissions. A solution must be published in a qualifying outlet, two years must pass, and it must gain general acceptance. A Lean proof alone does not start that clock.</p>
+<h2 id="lean">The statement in Lean</h2><p>Google DeepMind’s formal-conjectures project has a weak and a strong form, both still marked open when our notes were written. The statement asserts the analytic continuation instead of assuming it, which makes it stronger than versions that assume it.</p>
+<h2 id="plan">What we plan to contribute</h2><p>We have no plan for this problem yet.</p>
+<p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
+<h2 id="sources">Sources</h2>
+<p class="small">All read on 20 December 2026, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
+<ul><li><a href="https://github.com/openai/math/blob/main/lean/docs/386.md">OpenAI: note on the proof</a></li><li><a href="https://github.com/openai/math/blob/main/history.md">OpenAI: history</a></li><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean">Formal Conjectures: BSD</a></li><li><a href="https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture">Wikipedia: Birch and Swinnerton-Dyer conjecture</a></li></ul>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

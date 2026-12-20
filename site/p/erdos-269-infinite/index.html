@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős 269: the infinite-P case is irrational · Lean progress board</title><meta name="description" content="Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction. Known result. It was not first proved here. In progress. Not proved here. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#00701a;--ad:#5fd07a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp" open><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/" aria-current="page">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<li><details class="grp"><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif" data-motif="nested-multiples"><svg viewBox="0 0 160 100" role="img" aria-label="Each box holds the next: the least common multiple of 2, then of 2 and 3, then of 2, 3 and 5, then of 2, 3, 5 and 7, which is 210." focusable="false">
+<rect class="ft" x="6" y="6" width="148" height="88" rx="6"/>
+<text class="tx" x="12" y="19">2</text>
+<rect class="ft" x="15" y="15" width="130" height="70" rx="6"/>
+<text class="tx" x="21" y="28">6</text>
+<rect class="ft" x="24" y="24" width="112" height="52" rx="6"/>
+<text class="tx" x="30" y="37">30</text>
+<rect class="ft" x="33" y="33" width="94" height="34" rx="6"/>
+<text class="tx" x="39" y="46">210</text>
+</svg></div><div>
+<p class="kicker">Erdős problems · <span class="chip s-progress">In progress</span></p>
+<h1>Erdős 269: the infinite-P case is irrational</h1></div></div>
+<section aria-label="The problem"><p class="lead">Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mtext> an infinite set of primes</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder></mrow><mfrac><mn>1</mn><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mfrac><mo>∉</mo><mi>ℚ</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>P \text{ an infinite set of primes} \implies \sum_{n\ge 1} \frac{1}{[a_1,\dots,a_n]} \notin \mathbb{Q}</code></pre></details>
+<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean">google-deepmind/formal-conjectures, Erdős Problem #269</a> (Apache-2.0)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#proof">Proof</a><a href="#lean">Lean</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> The source marks this case as solved. The case of finitely many primes is still open there.</li>
+<li class="no"><strong>In progress. Not proved here.</strong> The statement is in Lean here, and the proof is not finished.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p>No explanation has been written yet.</p></section>
+<section id="lean"><h2>The Lean code</h2><p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>
+<details id="statement-Erdos269Infinite" open><summary>The statement, locked before the proof began </summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Statement: Erdős 269, the case of infinitely many primes</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Source: google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/269.lean` at commit</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`e688457d92e4b8e29c5b1d9929df72c01d00191a`, Apache-2.0.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- If the set of primes $P$ is infinite, the sum is irrational. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> erdos_269.variants.infinite</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Irrational (series P) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="defs-Erdos269"><summary>The definitions it uses </summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Copyright 2025 The Formal Conjectures Authors.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Licensed under the Apache License, Version 2.0 (the "License");</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">you may not use this file except in compliance with the License.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">You may obtain a copy of the License at</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    https://www.apache.org/licenses/LICENSE-2.0</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Unless required by applicable law or agreed to in writing, software</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">distributed under the License is distributed on an "AS IS" BASIS,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">See the License for the specific language governing permissions and</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">limitations under the License.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mathlib</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Definitions for Erdős Problem 269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Trusted: this file's hash is in `lean/statements.lock`. Copied from google-deepmind/formal-conjectures,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`FormalConjectures/ErdosProblems/269.lean` at commit</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`e688457d92e4b8e29c5b1d9929df72c01d00191a`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- A positive integer $n$ has all its prime factors in the set $P$.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">By convention, $1$ satisfies this for any $P$ as it has no prime divisors. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HasPrimeFactorsIn</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (n : ℕ) : </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Prop</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> :=</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  n > </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∧ ∀ p, p.Prime → p ∣ n → p ∈ P</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- The infinite, strictly increasing sequence $\{a_0, a_1, \dots\}$ of integers</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">whose prime factors all belong to $P$. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">noncomputable</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> a</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) : ℕ → ℕ := Nat.nth &#x3C;| HasPrimeFactorsIn P</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- The $n$-th partial least common multiple, $[a_0, \dots, a_{n-1}]$, which is</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">the LCM of the first $n$ integers in the sequence. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">noncomputable</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> partialLcm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (n : ℕ) : ℕ :=</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  (Finset.range n).lcm (a P)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- The sum $\sum_{n=1}^\infty \frac{1}{[a_0,\ldots,a_{n - 1}]}$. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">noncomputable</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> series</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) : ℝ := ∑' n, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / (partialLcm P n)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-Erdos269Infinite"><summary>The main proof, which joins the lemmas <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.PartialLcm</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.TailLcmOne</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.TailLcmTwo</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.SummableLcm</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.IrrationalCriterion</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.TailBound</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.GoodPrime</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Assembly. Write `L_n = partialLcm P n`. If the sum were rational with denominator `B`, then for every</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`N` the positive number `B * ∑_{n > N} L_N / L_n` would be an integer. We make it less than `1` by</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">stopping just before a well-chosen prime `p = a_N` of `P`: the next terms each have the new factor</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`1/p`, and few smooth numbers come before the next prime of `P` adds a second new factor.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- The tail after a well-chosen prime of `P` is as small as we like. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> small_tail</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (ε : ℝ) (hε : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; ε) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∃ N, (partialLcm P N : ℝ) * ∑' j, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) &#x3C; ε := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  classical</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨hmono, hsm, hsurj⟩ := a_enum P h h_inf</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨r, hr, -⟩ := h_inf.exists_gt </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨s, hs, hrs⟩ := h_inf.exists_gt r</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -- the cutoff `C`, chosen so that `</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> r s / C &#x3C; ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">`</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨C, hC⟩ := exists_nat_gt (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * ((r : ℝ) * s) / ε)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hC0 : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; C := lt_of_le_of_lt (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity) hC</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨Y, hY⟩ := exists_nat_gt (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * (C : ℝ) / ε)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨p, hp, p', hp', hX, hpp, hcard⟩ :=</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exists_good_prime P h_inf (ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity) C (max (s + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) Y)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hsp : s &#x3C; p := lt_of_lt_of_le (Nat.lt_succ_self s) ((le_max_left _ _).trans hX)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hYp : (Y : ℝ) ≤ p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast (le_max_right _ _).trans hX</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hp0 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; p := (h p hp).pos</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hp0' : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hp0</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpp0 : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; p' := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast (h p' hp').pos</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpsm : HasPrimeFactorsIn P p :=</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ⟨hp0, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> q hq hd => </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rwa [(Nat.prime_dvd_prime_iff_eq hq (h p hp)).mp hd]⟩</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨N, hN⟩ := hsurj p hpsm</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine ⟨N, ?_⟩</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hLN : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; partialLcm P N := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hpos N</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hL : ∀ j, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hpos _</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> key : ∑' j, (partialLcm P N : ℝ) * (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j)) ≤</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + C / p + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * ((r : ℝ) * s) / C := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    refine tail_bound (HasPrimeFactorsIn P) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => a P (N + j)) _ p p' C ((r : ℝ) * s) (ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> i j hij => hmono (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => hsm _) hp0 (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> simp [hN]) hpp.le</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hC0) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := hL j; positivity) ?_ ?_ ?_ ?_</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · intro j</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := Nat.le_of_dvd (hpos _) (tail_lcm_one P h h_inf hp hN j).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h' : (p : ℝ) * partialLcm P N ≤ partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast this</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rw [mul_one_div, div_le_div_iff₀ (hL j) hp0']</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      linarith</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · intro j hj</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := Nat.le_of_dvd (hpos _) ((tail_lcm_one P h h_inf hp hN j).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> p' hp' hpp hj)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h' : (p : ℝ) * p' * partialLcm P N ≤ partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast this</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rw [mul_one_div, div_le_div_iff₀ (hL j) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity)]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      linarith</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · intro j</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := tail_lcm_two P h h_inf hr hs hp hrs.ne (hrs.trans hsp) hsp hN j</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h' : (partialLcm P N : ℝ) * (a P (N + j) : ℝ) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          r * s * p * partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast this</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ha : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; a P (N + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast (hsm (N + j)).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rw [mul_one_div, div_le_div_iff₀ (hL j) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity)]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      linarith</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · convert hcard</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [tsum_mul_left] at key</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e1 : (C : ℝ) / p &#x3C; ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [div_lt_iff₀ hε] at hY</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [div_lt_iff₀ hp0']</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    nlinarith</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e2 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * ((r : ℝ) * s) / C &#x3C; ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + ε / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [div_lt_iff₀ hε] at hC</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [div_lt_iff₀ hC0]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    nlinarith</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  linarith</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- If the set of primes $P$ is infinite, the sum is irrational. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> erdos_269.variants.infinite</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Irrational (series P) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact irrational_of_small_tails (partialLcm P) hpos hdvd (summable_partialLcm P h h_inf)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (small_tail P h h_inf)</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-Enum"><summary>Lemma a_enum <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`a P` enumerates the `P`-smooth numbers: increasing, only smooth values, all smooth values.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. `1` and every `p ∈ P` are smooth (the only prime factor of a prime `p` is `p`), so the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">set of smooth numbers contains the infinite set `P` and is infinite. The rest is `Nat.nth`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Set.Infinite.mono`, `Nat.prime_dvd_prime_iff_eq`, `Nat.nth_strictMono`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.nth_mem_of_infinite`, `Nat.nth_count` (needs `DecidablePred`; use `classical`). The infinitude</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">hypothesis of the `nth` lemmas is written `(Set.ofPred p).Infinite`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> a_enum</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    StrictMono (a P) ∧ (∀ n, HasPrimeFactorsIn P (a P n)) ∧</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ∀ m, HasPrimeFactorsIn P m → ∃ n, a P n = m := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-FactorizationLcm"><summary>Lemma factorization_partialLcm <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.PartialLcm</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">For `q ∈ P`, the exponent of `q` in `lcm(a₀, ..., a_n)` is `⌊log_q a_n⌋`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Let `e = Nat.log q (a P n)`. Then `q ^ e ≤ a P n` and `q ^ e` is smooth, so it is some</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`a P i`, with `i ≤ n` by monotonicity; hence `q ^ e ∣ lcm`. Conversely, if `q ^ (e + 1)` divided the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">lcm, it would divide some `a P i` with `i ≤ n` (a prime power dividing a finite lcm divides one of</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">its members: induct over the finset, using the factorization of a binary lcm), so</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`q ^ (e + 1) ≤ a P i ≤ a P n`, against the definition of `e`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`, `Finset.dvd_lcm`, `Finset.lcm_insert`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.factorization_lcm`, `Nat.Prime.pow_dvd_iff_le_factorization`, `Nat.Prime.dvd_of_dvd_pow`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> factorization_partialLcm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {q : ℕ} (hq : q ∈ P) (n : ℕ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (partialLcm P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)).factorization q = Nat.log q (a P n) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-GoodPrime"><summary>Lemma exists_good_prime <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.LacunarySummable</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.SmoothCount</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.SmallProduct</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">There are arbitrarily late `p &#x3C; p'` in `P` with few smooth numbers in `[p, min p' (C p))`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">This is the step that handles dense and sparse `P` at once.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Suppose not: for some `ε, C, X`, every pair `p &#x3C; p'` in `P` with `p ≥ X` has more than</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`ε * p` smooth numbers in `[p, min p' (C p))`. That interval has at most `p' - p` members, so</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`p' > (1 + ε) * p`. By `summable_of_lacunary`, `∑_{p ∈ P} 1/p &#x3C; ∞`. If `C = 0` the interval is empty</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">and the count `0` is not above `ε * p`: done. Otherwise `exists_small_product` with `δ = ε / (2 C)`</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">and `smooth_count_le` with `x = C * p` give at most `ε * p / 2 + ∏ q` smooth numbers below `C * p`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Take `p ∈ P` with `p ≥ X` and `p ≥ 2 * ∏ q / ε`, and any larger `p' ∈ P`: contradiction.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Set.Infinite.exists_gt`, `Nat.card_Ico`, `Finset.card_filter_le`, `Finset.card_le_card`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`exists_nat_gt`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">open</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> scoped</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Classical </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_good_prime</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h_inf : P.Infinite) (ε : ℝ) (hε : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; ε) (C X : ℕ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∃ p ∈ P, ∃ p' ∈ P, X ≤ p ∧ p &#x3C; p' ∧</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (((Finset.Ico p (min p' (C * p))).filter (HasPrimeFactorsIn P)).card : ℝ) ≤ ε * p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-IrrationalCriterion"><summary>Lemma irrational_of_small_tails <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Irrationality criterion for `∑ 1 / L n` along a divisibility chain. No primes here.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Suppose the sum is `A / B` with `B ≥ 1`. Take `N` from `hsmall` with `ε = 1 / B`. Then</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`B * L N * ∑' n, 1 / L n = A * L N` is an integer, and so is `B * L N * ∑ n ∈ range (N+1), 1 / L n`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">because `L n ∣ L N` for `n ≤ N`. Their difference `B * (L N * ∑' j, 1 / L (N+1+j))` is an integer,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">positive (a convergent series of positive terms), and less than `1`: contradiction.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Summable.sum_add_tsum_nat_add`, `Summable.tsum_pos`, `summable_nat_add_iff`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Rat.num_div_den`, `Nat.cast_div`, `Int.cast_lt`; `Irrational x` is `x ∉ Set.range Rat.cast`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The library lemma puts the shift as `j + (N + 1)`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> irrational_of_small_tails</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (L : ℕ → ℕ) (hpos : ∀ n, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; L n)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hdvd : ∀ m n, m ≤ n → L m ∣ L n) (hsum : Summable </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n => (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / L n)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hsmall : ∀ ε : ℝ, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; ε → ∃ N, (L N : ℝ) * ∑' j, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / L (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) &#x3C; ε) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Irrational (∑' n, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / L n) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-LacunarySummable"><summary>Lemma summable_of_lacunary <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">If from some point on consecutive members of `P` grow by a factor `1 + ε`, then `∑_{p ∈ P} 1/p &#x3C; ∞`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. If `P` is finite the indicator has finite support. Otherwise let `q_0 &#x3C; q_1 &#x3C; ...` list</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">the members of `P` that are at least `max X 1`. Then `q_{k+1} ≥ (1 + ε) * q_k`, so `q_k ≥ (1 + ε)^k`</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">and `∑ 1 / q_k` is dominated by a convergent geometric series. The finitely many smaller members do</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">not matter.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `summable_of_hasFiniteSupport`, `summable_subtype_iff_indicator`, `Nat.nth_strictMono`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.range_nth_of_infinite`, `summable_geometric_of_lt_one`, `Summable.of_nonneg_of_le`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Function.Injective.summable_iff`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> summable_of_lacunary</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (ε : ℝ) (hε : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; ε) (X : ℕ)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hlac : ∀ p ∈ P, ∀ p' ∈ P, X ≤ p → p &#x3C; p' → (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + ε) * (p : ℝ) ≤ p') :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Summable (P.indicator </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n : ℕ => (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / n) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-PartialLcm"><summary>Lemma partialLcm_pos_and_dvd <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The partial lcms are positive and each divides the next.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Every `a P n` is positive (`a_enum`), and an lcm of finitely many nonzero numbers is</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">nonzero; the empty lcm is `1`. Enlarging the range enlarges the lcm in the divisibility order.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Finset.lcm_eq_zero_iff`, `Finset.lcm_mono`, `Finset.range_mono`, `Nat.pos_of_ne_zero`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> partialLcm_pos_and_dvd</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (∀ n, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; partialLcm P n) ∧ ∀ m n, m ≤ n → partialLcm P m ∣ partialLcm P n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-SmallProduct"><summary>Lemma exists_small_product <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">If `∑_{p ∈ P} 1/p &#x3C; ∞`, finitely many primes outside `P` make `∏ (1 - 1/q)` as small as we like.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. The sum of `1/q` over all primes diverges, so it diverges over the primes outside `P`</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">(the difference is dominated by the convergent sum over `P`). Pick a finite set `F` of those with</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`∑ q ∈ F, 1/q > log (1/δ)`. As `0 ≤ 1 - 1/q ≤ exp (-1/q)`, the product is at most</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`exp (-∑ 1/q) &#x3C; δ`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `not_summable_one_div_on_primes`, `summable_of_sum_le`, `Summable.add`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Summable.of_nonneg_of_le`, `Real.one_sub_le_exp_neg`, `Finset.prod_le_prod`, `Real.exp_sum`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Real.exp_log`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_small_product</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hsum : Summable (P.indicator </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n : ℕ => (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / n)) (δ : ℝ) (hδ : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; δ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∃ F : Finset ℕ, (∀ q ∈ F, q.Prime ∧ q ∉ P) ∧ ∏ q ∈ F, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (q : ℝ)) &#x3C; δ := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-SmoothCount"><summary>Lemma smooth_count_le <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Sieve by a finite set `F` of primes outside `P`: at most `x * ∏ (1 - 1/q) + ∏ q` smooth numbers</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">lie below `x`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Let `Q = ∏ q ∈ F, q`, squarefree with prime factors exactly `F`. A smooth `m` is coprime</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">to `Q`, as a common prime factor would lie in both `P` and `F`. So the count is at most the number of</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`m ∈ Ico 0 x` coprime to `Q`, at most `φ(Q) * (x / Q + 1)` by the library, which is at most</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`x * φ(Q) / Q + Q`; and `φ(Q) / Q = ∏ (1 - 1/q)`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Nat.Ico_filter_coprime_le`, `Nat.totient_eq_mul_prod_factors` (over `ℚ`),</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.primeFactors_prod`, `Nat.totient_le`, `Nat.cast_div_le`, `Nat.Coprime`, `Prime.exists_mem_finset_dvd`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">open</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> scoped</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Classical </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">in</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> smooth_count_le</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (F : Finset ℕ) (hF : ∀ q ∈ F, q.Prime ∧ q ∉ P) (x : ℕ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (((Finset.range x).filter (HasPrimeFactorsIn P)).card : ℝ) ≤</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      x * ∏ q ∈ F, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (q : ℝ)) + ∏ q ∈ F, (q : ℝ) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-SumInvSq"><summary>Lemma sum_inv_sq_le <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">A finite set of integers that are all at least `M ≥ 1` has `∑ 1/m² ≤ 2/M`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. The set is contained in `Ioo (M - 1) (n + 1)` for `n` its maximum, and the library bounds</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`∑ i ∈ Ioo k n, (i ^ 2)⁻¹ ≤ 2 / (k + 1)`; take `k = M - 1`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `sum_Ioo_inv_sq_le`, `Finset.sum_le_sum_of_subset_of_nonneg`, `Finset.le_sup`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> sum_inv_sq_le</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (M : ℕ) (hM : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; M) (S : Finset ℕ) (hS : ∀ m ∈ S, M ≤ m) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∑ m ∈ S, (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / (m : ℝ) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / M := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-SummableLcm"><summary>Lemma summable_partialLcm <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.PartialLcm</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.TailLcmTwo</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The series converges.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Choose three elements `r &#x3C; s &#x3C; p` of the infinite set `P`, and `N` with `a_N = p`. By</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`tail_lcm_two`, `1 / L_{N+1+j} ≤ r * s * p / (L_N * a_{N+j} ^ 2)`, and `a_{N+j} ≥ N + j ≥ j`; better,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`a_{N+j} ≥ j + 1`, since `a` is strictly increasing with `a_0 ≥ 1`. Compare with `∑ 1/(j+1)^2`, then</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">drop the first `N + 1` terms.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Set.Infinite.exists_gt`, `Summable.of_nonneg_of_le`, `summable_nat_add_iff`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Real.summable_one_div_nat_pow`, `Summable.mul_left`, `StrictMono.le_apply`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> summable_partialLcm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    Summable </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n => (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / (partialLcm P n) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-TailBound"><summary>Lemma tail_bound <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.SumInvSq</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Summing the three tail estimates. Pure counting: `b` lists the smooth numbers from `p` on, `t j` is</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`L_N / L_{N+1+j}`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. By `Real.tsum_le_of_sum_range_le` it is enough to bound `∑ j ∈ range n, t j`. Split the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">indices into three classes.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `b j &#x3C; min p' (C * p)`: these `b j` are distinct members of the filtered interval, so there are at</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  most `ε * p` of them, each with `t j ≤ 1 / p`. Total at most `ε`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `p' ≤ b j &#x3C; C * p`: at most `C * p` indices, each with `t j ≤ 1 / (p * p')`. Total at most</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  `C / p' ≤ C / p`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `C * p ≤ b j`: `t j ≤ K * p / (b j) ^ 2`, and `sum_inv_sq_le` with `M = C * p`, applied to the image</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  under the injective `b`, gives at most `K * p * 2 / (C * p) = 2 * K / C`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Real.tsum_le_of_sum_range_le`, `Finset.sum_filter_add_sum_filter_not`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Finset.sum_le_card_nsmul`, `Finset.card_le_card_of_injOn`, `Finset.sum_image`, `StrictMono.injective`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> tail_bound</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (T : ℕ → </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">Prop</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) [DecidablePred T] (b : ℕ → ℕ) (t : ℕ → ℝ) (p p' C : ℕ) (K ε : ℝ)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hb : StrictMono b) (hT : ∀ j, T (b j)) (hp : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; p) (hb0 : p ≤ b </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (hpp : p ≤ p')</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hC : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; C) (hK : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ K) (ht0 : ∀ j, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ t j) (h1 : ∀ j, t j ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / p)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (h2 : ∀ j, p' ≤ b j → t j ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (p * p')) (h3 : ∀ j, t j ≤ K * p / (b j : ℝ) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hcard : (((Finset.Ico p (min p' (C * p))).filter T).card : ℝ) ≤ ε * p) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∑' j, t j ≤ ε + C / p + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * K / C := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hp' : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hp</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpp' : (p : ℝ) ≤ p' := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hpp</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hp'</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; p' := hp'.trans_le hpp'</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hC' : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) &#x3C; C := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast hC</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hbp : ∀ j, p ≤ b j := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => hb0.trans (hb.monotone (Nat.zero_le j))</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine Real.tsum_le_of_sum_range_le ht0 </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n => ?_</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  -- each term is bounded according to its </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">class</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  have</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> hpt</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ∀ j ∈ Finset.range n, t j ≤</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b j &#x3C; min p' (C * p) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">then</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / p </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) +</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b j &#x3C; C * p </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">then</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) / (p * p') </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) +</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> C * p ≤ b j </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">then</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> K * p * (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (b j : ℝ) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">else</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    intro j _</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e2 : (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : ℝ) ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (p * p') := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    by_cases hc : C * p ≤ b j</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h := h3 j</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rw [ite_eq_right (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> simp [hc]), ite_eq_right (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega), ite_eq_left hc, mul_one_div]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      linarith</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · rw [ite_eq_left (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">show</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> b j &#x3C; C * p </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega), ite_eq_right hc]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      by_cases hq : p' ≤ b j</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · rw [ite_eq_right (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> simp [hq])]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        linarith [h2 j hq]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · rw [ite_eq_left (lt_min (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega))]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        linarith [h1 j]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine (Finset.sum_le_sum hpt).trans ?_</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, ← Finset.sum_filter, ← Finset.sum_filter,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ← Finset.sum_filter, Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ← Finset.mul_sum]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine add_le_add (add_le_add ?_ ?_) ?_</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc : ((Finset.range n).filter </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => b j &#x3C; min p' (C * p)).card ≤</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        ((Finset.Ico p (min p' (C * p))).filter T).card := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      refine Finset.card_le_card_of_injOn b (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j hj => ?_) hb.injective.injOn</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">      have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hj' := (Finset.mem_filter.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (Finset.mem_coe.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hj)).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      exact Finset.mem_coe.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        (Finset.mem_filter.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨Finset.mem_Ico.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨hbp j, hj'⟩, hT j⟩)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc' := (Nat.cast_le (α := ℝ).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc).trans hcard</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [mul_one_div, div_le_iff₀ hp']</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exact hc'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc : ((Finset.range n).filter </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => b j &#x3C; C * p).card ≤ (Finset.range (C * p)).card := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      refine Finset.card_le_card_of_injOn b (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j hj => ?_) hb.injective.injOn</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      exact Finset.mem_coe.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (Finset.mem_range.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (Finset.mem_filter.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (Finset.mem_coe.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hj)).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [Finset.card_range] at hc</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc' : (((Finset.range n).filter </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => b j &#x3C; C * p).card : ℝ) ≤ C * p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      exact_mod_cast hc</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    calc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _ ≤ (C * p : ℝ) * (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / (p * p')) := mul_le_mul_of_nonneg_right hc' (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      _ = C / p' := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> field_simp</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      _ ≤ C / p := div_le_div_of_nonneg_left hC'.le hp' hpp'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hs := sum_inv_sq_le (C * p) (Nat.mul_pos hC hp)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (((Finset.range n).filter </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> j => C * p ≤ b j).image b) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        intro m hm</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        obtain ⟨j, hj, rfl⟩ := Finset.mem_image.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hm</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        exact (Finset.mem_filter.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hj).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [Finset.sum_image hb.injective.injOn] at hs</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    calc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> _ ≤ K * p * (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / ((C * p : ℕ) : ℝ)) := mul_le_mul_of_nonneg_left hs (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> positivity)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      _ = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * K / C := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> push_cast; field_simp</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-TailLcmOne"><summary>Lemma tail_lcm_one <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.PartialLcm</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.FactorizationLcm</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">When the prime `p = a_N` arrives, the lcm gains the factor `p`, and once a larger `p' ∈ P` has</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">arrived too, it has gained `p * p'`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. `N ≠ 0`, because `a_0 = 1` is not prime (`1` is smooth and is the least smooth number).</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Write `N = n + 1`; then `a_n &#x3C; p &#x3C; p'`, so by `factorization_partialLcm` the exponents of `p` and `p'`</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">in `L_N` are `Nat.log _ (a_n) = 0`, i.e. neither prime divides `L_N`. But `L_N ∣ L_{N+1+j}`, and</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`p = a_N` divides `L_{N+1+j}`; if `p' ≤ a_{N+j}` then `p'` is some `a_i` with `i ≤ N + j`, so it</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">divides too. Pairwise coprime divisors multiply.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Nat.Coprime.mul_dvd_of_dvd_of_dvd`, `Nat.Prime.coprime_iff_not_dvd`, `Nat.coprime_primes`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.Prime.dvd_iff_one_le_factorization`, `Nat.log_of_lt`, `Finset.dvd_lcm`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> tail_lcm_one</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {p N : ℕ} (hp : p ∈ P) (hN : a P N = p) (j : ℕ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    p * partialLcm P N ∣ partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) ∧</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ∀ p' ∈ P, p &#x3C; p' → p' ≤ a P (N + j) →</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        p * p' * partialLcm P N ∣ partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details>
+<details id="lean-TailLcmTwo"><summary>Lemma tail_lcm_two <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos269</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.Enum</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.PartialLcm</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos269Infinite.FactorizationLcm</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Two fixed primes `r ≠ s` of `P` make the lcm grow quadratically after `p = a_N`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. As in `tail_lcm_one`, `N = n + 1` with `a_n &#x3C; p`. Let `m = a_{N+j} ≥ p` and</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`D = L_{N+1+j} / L_N`, an integer. By `factorization_partialLcm` the exponent of `r` in `D` is</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`I - i`, where `I = Nat.log r m` and `i = Nat.log r a_n ≤ I`; likewise `J - k` for `s`; and the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">exponent of `p` in `D` is at least `1`. As `r, s, p` are distinct primes,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`r ^ (I - i) * s ^ (J - k) * p ∣ D`. Now `m &#x3C; r ^ (I + 1) = r ^ (I - i) * r * r ^ i` and</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`r ^ i ≤ a_n &#x3C; p`, so `m ≤ r ^ (I - i) * r * p`; likewise `m ≤ s ^ (J - k) * s * p`. Multiply:</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`m ^ 2 ≤ r ^ (I - i) * s ^ (J - k) * r * s * p ^ 2 ≤ D * (r * s * p)`. Multiply by `L_N`.</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Mathlib: `Nat.lt_pow_succ_log_self`, `Nat.pow_log_le_self`, `Nat.log_mono_right`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.factorization_div`, `Nat.Prime.pow_dvd_iff_le_factorization`, `Nat.coprime_primes`,</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.Coprime.pow`, `Nat.Coprime.mul_dvd_of_dvd_of_dvd`, `Nat.le_of_dvd`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> tail_lcm_two</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    {r s p N : ℕ} (hr : r ∈ P) (hs : s ∈ P) (hp : p ∈ P) (hrs : r ≠ s) (hrp : r &#x3C; p) (hsp : s &#x3C; p)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hN : a P N = p) (j : ℕ) :</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    partialLcm P N * a P (N + j) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ r * s * p * partialLcm P (N + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨hmono, -, hsurj⟩ := a_enum P h h_inf</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hrP := h r hr</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hsP := h s hs</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpP := h p hp</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨k, hk⟩ := hsurj r ⟨hrP.pos, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> q hq hqr => </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rwa [(Nat.prime_dvd_prime_iff_eq hq hrP).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hqr]⟩</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hkN : k &#x3C; N := hmono.lt_iff_lt.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rw [hk, hN]; exact hrp)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨n, rfl⟩ : ∃ n, N = n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := ⟨N - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega⟩</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hnp : a P n &#x3C; p := hN ▸ hmono (Nat.lt_succ_self n)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpm : p ≤ a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) := hN ▸ hmono.monotone (Nat.le_add_right _ _)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">show</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j = (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ring]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨D, hD⟩ := hdvd (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hD0 : D ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rintro rfl</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := hpos (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    simp [hD] at this</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hfac : ∀ q ∈ P, Nat.log q (a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j)) = Nat.log q (a P n) + D.factorization q := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    intro q hq</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [← factorization_partialLcm P h h_inf hq, ← factorization_partialLcm P h h_inf hq, hD,</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      Nat.factorization_mul (hpos _).ne' hD0, Finsupp.add_apply]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hbound : ∀ q ∈ P, q &#x3C; p →</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) ≤ q ^ D.factorization q * (q * p) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    intro q hq hqp</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h1 := Nat.lt_pow_succ_log_self (h q hq).one_lt (a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j))</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h2 : q ^ Nat.log q (a P n) ≤ p := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rcases Nat.eq_zero_or_pos (a P n) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h0 | h0</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · simpa [h0] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">using</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpP.one_lt.le</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · exact (Nat.pow_log_le_self q h0.ne').trans hnp.le</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [hfac q hq] at h1</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    calc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) ≤ q ^ D.factorization q * (q * q ^ Nat.log q (a P n)) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          refine h1.le.trans (le_of_eq ?_)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          rw [Nat.succ_eq_add_one]; ring</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      _ ≤ _ := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> gcongr</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hpD : p ∣ D := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h1 := hfac p hp</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [Nat.log_of_lt hnp, zero_add] at h1</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h2 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; Nat.log p (a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j)) := Nat.log_pos hpP.one_lt hpm</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exact Nat.dvd_of_factorization_pos (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hle : r ^ D.factorization r * s ^ D.factorization s * p ≤ D := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    refine Nat.le_of_dvd (Nat.pos_of_ne_zero hD0) ?_</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> crs := (Nat.coprime_primes hrP hsP).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hrs</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> crp := (Nat.coprime_primes hrP hpP).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hrp.ne</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> csp := (Nat.coprime_primes hsP hpP).</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hsp.ne</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    exact Nat.Coprime.mul_dvd_of_dvd_of_dvd</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (Nat.Coprime.mul_left (crp.pow_left _) (csp.pow_left _))</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      (Nat.Coprime.mul_dvd_of_dvd_of_dvd (Nat.Coprime.pow _ _ crs)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        (Nat.ordProj_dvd D r) (Nat.ordProj_dvd D s)) hpD</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [hD]</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  calc</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> partialLcm P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) * a P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> + j) ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ≤ partialLcm P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) * ((r ^ D.factorization r * (r * p)) *</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          (s ^ D.factorization s * (s * p))) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        rw [sq]</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        exact Nat.mul_le_mul_left _ (Nat.mul_le_mul (hbound r hr hrp) (hbound s hs hsp))</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    _ = r * s * p * (partialLcm P (n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) *</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          (r ^ D.factorization r * s ^ D.factorization s * p)) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ring</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    _ ≤ _ := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> gcongr</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details><h3>Build it yourself</h3>
+<p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
+<p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p></section>
+
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

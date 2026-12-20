@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example: a prime above every n · Lean progress board</title><meta name="description" content="However large a number you pick, there is a prime at least that large. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 20, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#00717a;--ad:#5fd0d8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/" aria-current="page">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif" data-motif="primes-line"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 2 to 31 on a line, with the primes marked. Above 20 the next prime is 23." focusable="false">
+<line class="sl" x1="6" y1="60" x2="154" y2="60"/>
+<circle class="fa" cx="6.0" cy="60" r="4.2"/>
+<circle class="fa" cx="11.1" cy="60" r="4.2"/>
+<line class="sl" x1="16.2" y1="56" x2="16.2" y2="64"/>
+<circle class="fa" cx="21.3" cy="60" r="4.2"/>
+<line class="sl" x1="26.4" y1="56" x2="26.4" y2="64"/>
+<circle class="fa" cx="31.5" cy="60" r="4.2"/>
+<line class="sl" x1="36.6" y1="56" x2="36.6" y2="64"/>
+<line class="sl" x1="41.7" y1="56" x2="41.7" y2="64"/>
+<line class="sl" x1="46.8" y1="56" x2="46.8" y2="64"/>
+<circle class="fa" cx="51.9" cy="60" r="4.2"/>
+<line class="sl" x1="57.0" y1="56" x2="57.0" y2="64"/>
+<circle class="fa" cx="62.1" cy="60" r="4.2"/>
+<line class="sl" x1="67.2" y1="56" x2="67.2" y2="64"/>
+<line class="sl" x1="72.3" y1="56" x2="72.3" y2="64"/>
+<line class="sl" x1="77.4" y1="56" x2="77.4" y2="64"/>
+<circle class="fa" cx="82.6" cy="60" r="4.2"/>
+<line class="sl" x1="87.7" y1="56" x2="87.7" y2="64"/>
+<circle class="fa" cx="92.8" cy="60" r="4.2"/>
+<line class="sl" x1="97.9" y1="56" x2="97.9" y2="64"/>
+<line class="sl" x1="103.0" y1="56" x2="103.0" y2="64"/>
+<line class="sl" x1="108.1" y1="56" x2="108.1" y2="64"/>
+<circle class="fa" cx="113.2" cy="60" r="4.2"/>
+<line class="sl" x1="118.3" y1="56" x2="118.3" y2="64"/>
+<line class="sl" x1="123.4" y1="56" x2="123.4" y2="64"/>
+<line class="sl" x1="128.5" y1="56" x2="128.5" y2="64"/>
+<line class="sl" x1="133.6" y1="56" x2="133.6" y2="64"/>
+<line class="sl" x1="138.7" y1="56" x2="138.7" y2="64"/>
+<circle class="fa" cx="143.8" cy="60" r="4.2"/>
+<line class="sl" x1="148.9" y1="56" x2="148.9" y2="64"/>
+<circle class="fa" cx="154.0" cy="60" r="4.2"/>
+<path class="sa" d="M97.9 40 L113.2 40 M109.2 36 L113.2 44"/>
+<path class="sa" d="M109.2 36 L113.2 44"/>
+<text class="tx" x="97.9" y="82" text-anchor="middle">n = 20</text><text class="tx" x="121.2" y="82" text-anchor="middle">23</text>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Example: a prime above every n</h1></div></div>
+<section aria-label="The problem"><p class="lead">However large a number you pick, there is a prime at least that large.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∀</mi><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo separator="true">,</mo><mtext> </mtext><mi>∃</mi><mi>p</mi><mo>≥</mo><mi>n</mi><mo separator="true">,</mo><mtext> </mtext><mi>p</mi><mtext> prime</mtext></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\forall n \in \mathbb{N},\ \exists p \ge n,\ p \text{ prime}</code></pre></details>
+<p class="small">Source: This repository (toolchain smoke test)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#proof">Proof</a><a href="#lean">Lean</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 20, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p>No explanation has been written yet.</p></section>
+<section id="lean"><h2>The Lean code</h2><p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>
+<details id="statement-ExistsPrimeGe" open><summary>The statement, locked before the proof began </summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mathlib</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Statement: a prime above every n</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Source: this repository (toolchain smoke test).</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- Euclid: above every natural number there is a prime. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_prime_ge</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard</span></span></code></pre></details>
+<details id="lean-ExistsPrimeGe" open><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mathlib</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Example: a prime above every n</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">A tiny, fully proved theorem using Mathlib, so that the toolchain, the Mathlib cache and the</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">checker have one honest proof to accept. The statement it must match is in</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`LeanBoard/Statements/ExistsPrimeGe.lean`.</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- Euclid: above every natural number there is a prime. -/</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_prime_ge</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime :=</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Nat.exists_infinite_primes n</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard</span></span></code></pre></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

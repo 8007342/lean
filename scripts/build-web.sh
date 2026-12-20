@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Builds the Flutter web app into build/web (served by wrangler.jsonc).
+# Builds the whole site into build/site (served by wrangler.jsonc): the static pages from site/ at "/",
+# and the Flutter board at /board/. Nothing else builds the app: wrangler.jsonc has no build command.
 # Shape copied from 8007342/demon_attack scripts/build-web.sh.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -31,4 +32,5 @@ fi
 
 "$flutter_bin" config --no-analytics
 "$flutter_bin" pub get --enforce-lockfile
-"$flutter_bin" build web --release --base-href / --no-web-resources-cdn
+"$flutter_bin" build web --release --base-href /board/ --no-web-resources-cdn
+node scripts/assemble-site.mjs
