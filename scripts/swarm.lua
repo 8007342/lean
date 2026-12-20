@@ -31,6 +31,7 @@ local function read(p) local f = io.open(path(p)); if not f then return nil end;
 local function exists(p) local f = io.open(path(p)); if f then f:close() end; return f ~= nil end
 local function field(json_file, filter) return (run("jq -j " .. q(filter) .. " " .. q(json_file)):gsub("%s+$", "")) end
 
+local prompts = dofile(path("scripts/prompts.lua"))
 -- The rules for reading a proof out of a reply are the ones the comparison uses.
 local source = assert(read("scripts/local_prover.lua"))
 local proof_of = assert(load(assert(source:match("\n(local FORBIDDEN.-)\nfor sample = ")) .. "\nreturn proof_of"))()
@@ -290,14 +291,11 @@ local function worker(me, minutes, commit)
       result, whole, rounds, tokens, pause = steps(me, w, p, file, a, b, decl, ns, stop)
       if result == "proved" then result = accept(me, p, whole) end
     elseif w.style ~= "auto" then
-      local goedel = w.style == "goedel"
-      local task = goedel and ("Complete the following Lean 4 code:\n\n```lean4\n" .. file .. "```\n\nBefore producing the Lean 4 code to formally "
-        .. "prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\nThe plan should highlight "
-        .. "key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.") or file
+      local system, task = prompts.request(w.model, file, doc_text, SYSTEM)
       task = task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc_text:sub(1, 250))
       local notes = w.notes and read(TMP .. "/notes/" .. key(p))
       if notes then task = task .. "\n\nA colleague's last try, which Lean rejected. Use what is right in it, or take another way:\n" .. notes end
-      messages = add(me, goedel and "[]" or add(me, "[]", "system", SYSTEM), "user", task)
+      messages = add(me, system and add(me, "[]", "system", system) or "[]", "user", task)
     end
     for round = 1, w.style == "steps" and 0 or w.rounds do
       if solved(p) then result = "dropped"; break end
@@ -425,6 +423,14 @@ commands["self-test"] = function()
     and not allowed("http://localhost:13306.example.org/v1") and not allowed("http://localhost:8080/v1") and not allowed("http://inference.example.org/v1"))
   check("a full pool means waiting", busy("HTTP/1.1 503 Service Unavailable\r\nRetry-After: 20\r\n") == 20
     and busy("HTTP/1.1 503 Service Unavailable\r\n") == nil and busy("HTTP/1.1 200 OK\r\nRetry-After: 20\r\n") == nil)
+  local sys, ask_goedel = prompts.request("Goedel-Prover-V2-8B", "F\n", "", "G")
+  check("Goedel and Pythagoras get their trained request", sys == nil and ask_goedel:find("^Complete the following Lean 4 code:\n\n```lean4\nF\n```") ~= nil
+    and select(2, prompts.request("Pythagoras-Prover-4B", "F\n", "", "G")) == ask_goedel)
+  local ks, ku = prompts.request("Kimina-Prover-Distill-8B", "F\n", " two\n words ", "G")
+  check("Kimina gets its own", ks:find("expert in mathematics", 1, true) ~= nil and ku:find("# Problem:two words\n# Formal statement:\n```lean4\nF", 1, true) ~= nil)
+  check("others get our instructions", prompts.request("Qwen3.5-4B", "F\n", "", "G") == "G")
+  -- Until the comparison script uses the same file, its wording for Goedel must not drift from ours.
+  check("same words as in the comparison", source:find("provide a detailed proof plan outlining the main proof steps and strategies.", 1, true) ~= nil or source:find("prompts.lua", 1, true) ~= nil)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
