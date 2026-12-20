@@ -5,6 +5,7 @@
 //
 // The output is committed, because the deploy build has no Lean and may lack the git history that
 // the snapshots come from. Node, not Lua: the maths (Temml) and Lean colouring (Shiki) need it.
+import { scene } from './characters.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -55,6 +56,8 @@ function prose(text) {
 }
 
 const FIGURES = {
+  arrows: scene('arrows'),
+  primes: scene('primes'),
   sectors: `<figure><svg viewBox="0 0 320 186" role="img" aria-label="A half circle of radius 1 above the point p, cut into three slices of 60 degrees, with one arrow in each slice.">
 <path class="s1" d="M160 160 L280 160 A120 120 0 0 0 220 56.1 Z"/><path class="s2" d="M160 160 L220 56.1 A120 120 0 0 0 100 56.1 Z"/><path class="s3" d="M160 160 L100 56.1 A120 120 0 0 0 40 160 Z"/>
 <g class="arrow"><path d="M160 160 L264 100"/><path d="M160 160 L170.5 40.5"/><path d="M160 160 L56 100"/></g>
@@ -65,7 +68,7 @@ const FIGURES = {
 
 function explanation(id, anchors) {
   const path = `lean/explain/${id}.md`;
-  if (!existsSync(join(ROOT, path))) return '<p>No explanation has been written yet.</p>';
+  if (!existsSync(join(ROOT, path))) return `${scene('building')}<p>No explanation has been written yet.</p>`;
   const [head, ...steps] = read(path).split(/^## /m);
   const [, by, intro] = head.match(/^by: (.+)\n([\s\S]*)$/);
   const paras = (t) => t.trim().split(/\n\n+/).map((x) => `<p>${prose(x)}</p>`).join('\n');
@@ -209,6 +212,7 @@ ${s.commit ? snapshot(s.commit, files) : ''}${back(s)}</li>`;
   return `${metrics(spans, steps)}
 <h3>What these numbers do not show</h3><ul>${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
 <h2 id="backwards">Backwards, from the result to the start</h2>
+${scene('tracks')}
 <p>The latest step comes first. Follow “What led to this” to go back one step.</p>
 <ol class="steps" reversed>${[...steps].reverse().map(item).join('\n')}</ol>
 <p class="small">Raw data: <a href="${REPO}/tree/main/${run}">the journal, with its trace</a>.</p>`;

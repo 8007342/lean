@@ -30,6 +30,7 @@ Each of the three slices holds at most one arrow from $p$. Hence $u(p) \le 3$ fo
 
 ## The top point has none
 lean: exists_top
+figure: arrows
 
 Some point $t$ of $S$ has no point above it, and no level point to its right. No arrow leaves it, so $u(t) = 0$.
 

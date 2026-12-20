@@ -127,3 +127,23 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .themed h2{border-top-color:color-mix(in srgb,var(--ac) 40%,var(--line))}
 @media (max-width:34rem){.hero{grid-template-columns:1fr}.hero .motif{max-width:15rem}.intro h1{font-size:1.65rem}}
 @media (min-width:60rem){body main:not(.wide){padding-top:.4rem}}
+/* Tlatoāni and Mācron (scripts/characters.mjs). They hold still when the reader prefers less motion. */
+.cast{margin:1.4rem auto 1.2rem}
+.cast svg{max-width:27rem;overflow:visible}
+.intro .cast{margin-top:.6rem}
+@media (prefers-reduced-motion:no-preference){
+.cast .blink{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
+.cast .sway{transform-box:fill-box;transform-origin:right center;animation:sway 3.6s ease-in-out infinite alternate}
+.cast .tail{transform-box:fill-box;transform-origin:left bottom;animation:sway 2.8s ease-in-out infinite alternate}
+.cast .orb{animation:glow 2.4s ease-in-out infinite alternate}
+.cast .bob{animation:bob 1.8s ease-in-out infinite alternate}
+.cast .wobble{transform-box:fill-box;transform-origin:center bottom;animation:wobble 2.2s ease-in-out infinite alternate}
+.cast .swing{transform-origin:250px 0;animation:wobble 2.6s ease-in-out infinite alternate}
+.cast .drift{animation:mist 6s ease-in-out infinite alternate}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@keyframes bob{from{transform:translateY(2px)}to{transform:translateY(-5px)}}
+@keyframes wobble{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes mist{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+}
