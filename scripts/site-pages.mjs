@@ -1,5 +1,6 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
+import { scene } from './characters.mjs';
 import { esc, shell, status, accentStyle, motif, menuGroups, REPO } from './site-lib.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
@@ -26,6 +27,7 @@ export function landing(problems, th, prog) {
   const mill = prog.problems.map((m) => card(`/millennium/${m.id}/`, m.title, m.card, th.problems[m.id], { id: 'millennium', label: 'Not proved here' })).join('\n');
   const body = `<main id="main" class="wide">
 <section class="intro"><h1>Hard mathematics, proved in the open, one checked step at a time</h1>
+${scene('hello')}
 ${paras([
     'Tillandsias is a platform where many small AI agents work together: some in the cloud, some on one ordinary workstation. Here we point it at mathematics. The agents plan and prove, and Lean, a proof checker, decides what counts.',
     'We aim high: at all seven Millennium problems. Where others already have a proof or a claim, we want to check it, extend it and explain it. Our furthest target is a second, independent Lean proof of two Navier–Stokes cases. We start small, with known results, so that every part of the method can be tested.',
@@ -96,6 +98,7 @@ ${groups.map((g) => `<h2>${esc(g.title)}</h2><ul>${g.items.map(([h, t]) => `<li>
 
 export function notFound() {
   return shell({ title: 'Page not found · Lean progress board', description: 'This page does not exist.', body: `<main id="main"><h1>Page not found</h1>
+${scene('lost')}
 <p>There is nothing at this address. Try the menu at the top left, or go to the <a href="/">home page</a>.</p></main>` });
 }
 
@@ -144,6 +147,7 @@ ${paras([
     'Our rule is that a chance may be shown for a kind of problem only when at least 30 forecasts of that kind have come true or failed, at least one of them was a refuted lemma, and the forecasts beat simply quoting the average. Thirty is a proposal. Today, no kind passes. Until then a page shows counts, such as “5 lemmas closed, none refuted, in 1 run”.',
     'A forecast is written down before its outcome. One edited afterwards is void.'])}
 
+${scene('fog')}
 <h2 id="blunder">What a blunder is</h2>
 ${paras([
     'A blunder is a lemma that Lean shows to be false, by a proof of its opposite or by a counterexample that the kernel or <code>decide</code> confirms. An opinion that a lemma “looks false” does not count.',
