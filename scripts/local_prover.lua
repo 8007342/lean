@@ -46,6 +46,9 @@ local function ask(messages)
     .. " '{model:$m, messages:$x[0], temperature:0.6, max_tokens:'" .. MAX_TOKENS .. "'}' | curl -sS -m 600 " .. q(url .. "/chat/completions")
     .. " -H 'content-type: application/json' -d @- > " .. q(TMP .. "/" .. tag .. ".reply")
   run(req)
+  -- A lost connection or a server error says nothing about the model: stop, and record no attempt.
+  local _, bad = run("jq -e '.choices[0].message' " .. q(TMP .. "/" .. tag .. ".reply") .. " > /dev/null 2>&1")
+  if bad ~= 0 then print("stopped: no answer from the inference service; this attempt is not recorded"); os.exit(3) end
   local text = run("jq -j '.choices[0].message.content // empty' " .. q(TMP .. "/" .. tag .. ".reply"))
   local tokens = run("jq -j '.usage.total_tokens // 0' " .. q(TMP .. "/" .. tag .. ".reply"))
   return text, tonumber(tokens) or 0

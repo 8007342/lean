@@ -32,6 +32,26 @@ local function file(model) return DIR .. "/" .. model:gsub("[^%w%-]", "_") .. ".
 local function spent(model) return tonumber((run("jq -s 'map(.seconds)|add // 0' " .. q(file(model)) .. " 2>/dev/null"))) or 0 end
 local function count(model) return tonumber((run("grep -c . " .. q(file(model)) .. " 2>/dev/null"))) or 0 end
 
+-- The rules allow only the model under test and the embedder on the GPU. Small helpers that run on the
+-- CPU (-ngl 0) are fine. The speed is measured after the model is warm, with nothing else running.
+local SLOW = { ["Qwen4-35B-A3B-GGUF"] = 5 } -- larger than the GPU, so part of it runs on the CPU
+local function ready(model)
+  local ask = function(n) return run("jq -n --arg m " .. q(model) .. " '{model:$m, max_tokens:" .. n
+    .. ", temperature:0, messages:[{role:\"user\", content:\"Count upwards from 1, one number per line, without stopping.\"}]}'"
+    .. " | curl -sS -m 600 " .. URL .. "/chat/completions -H 'content-type: application/json' -d @- | jq -r '.usage.completion_tokens // 0'") end
+  ask(8)
+  local others = run("curl -sS -m 20 " .. URL .. "/health | jq -r --arg m " .. q(model)
+    .. " '.all_models_loaded[]|select(.type==\"llm\" and .model_name!=$m)|select((.launch_command|join(\" \")|test(\"-ngl 0( |$)\"))|not)|.model_name'")
+  if others:match("%S") then return nil, "another large model is loaded: " .. others:gsub("%s+", " ") end
+  local t0 = run("date +%s%N"); local n = tonumber((ask(400))) or 0; local t1 = run("date +%s%N")
+  local speed = n / ((tonumber(t1) - tonumber(t0)) / 1e9)
+  local f = assert(io.open(ROOT .. "/" .. DIR .. "/speeds.tsv", "a"))
+  f:write(("%s\t%s\t%.1f tokens a second\n"):format(os.date("!%Y-%m-%dT%H:%M:%SZ"), model, speed)); f:close()
+  print(("%s: %.1f tokens a second"):format(model, speed))
+  if speed < (SLOW[model] or 15) then return nil, "too slow, so it is probably not on the GPU" end
+  return true
+end
+
 local commands = {}
 function commands.run()
   local stop = os.time() + 60 * tonumber(arg[2] or "25")
@@ -40,6 +60,8 @@ function commands.run()
   for _, model in ipairs(MODELS) do
     local left = math.min((LIMIT * 60 - spent(model)) // 60, (stop - os.time()) // 60)
     if count(model) < SAMPLES * #lemmas and left >= 1 then
+      local ok, why = ready(model)
+      if not ok then print("stopped before " .. model .. ": " .. why); os.exit(1) end
       local quoted = {}
       for i, l in ipairs(lemmas) do quoted[i] = q(l) end
       io.stdout:write(("== %s, %d attempts done, up to %d minutes\n"):format(model, count(model), left)); io.stdout:flush()
@@ -47,7 +69,7 @@ function commands.run()
         .. " MINUTES=" .. left .. " MAX_TOKENS=" .. get(".max_tokens") .. " lua scripts/local_prover.lua " .. q(model) .. " " .. URL
         .. " " .. q(file(model)) .. " " .. table.concat(quoted, " ") .. " 2>&1")
       for line in p:lines() do print(line) end
-      p:close()
+      if not p:close() then print("stopped: the prover ended early"); os.exit(1) end
     end
     if os.time() >= stop then break end
   end
