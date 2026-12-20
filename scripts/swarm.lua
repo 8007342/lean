@@ -1,0 +1,305 @@
+#!/usr/bin/env lua
+-- A small fleet of local models working on the same open lemmas, with Lean as the only judge.
+--
+--   lua scripts/swarm.lua start  [minutes]   start every worker in fleet.json, commit what Lean accepts
+--   lua scripts/swarm.lua worker <name> <minutes> <commit>   one worker (started by `start`)
+--   lua scripts/swarm.lua report             counts per worker and per lemma
+--   lua scripts/swarm.lua self-test          checks that need no model and no Lean
+--
+-- How they work together:
+--   * Quick workers try every lemma first. Slow workers prefer lemmas that quick ones failed on.
+--   * A failed proof and Lean's error go on a shared board. Workers with `reads_notes` see them.
+--   * As soon as Lean accepts a proof, every other worker drops that lemma, even in mid-answer.
+-- A model never writes the statement, and cannot mark anything as proved. Nothing leaves this
+-- computer except requests to the Tillandsias inference service. The journal holds counts only.
+local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
+if not ROOT:match("^/") then local p = io.popen("cd '" .. ROOT .. "' && pwd"); ROOT = p:read("l"); p:close() end
+local DIR = "lean/journal/swarm-1"
+local TMP = "lean/.lake/tmp-swarm"
+local LEAN_SLOTS = tonumber(os.getenv("LEAN_SLOTS") or "3")
+io.stdout:setvbuf("line")
+
+local function q(s) return "'" .. tostring(s):gsub("'", "'\\''") .. "'" end
+local function run(cmd)
+  local p = io.popen("cd " .. q(ROOT) .. " && { " .. cmd .. "\n}; echo \"rc=$?\""); local s = p:read("a"); p:close()
+  local body, rc = s:match("^(.*)rc=(%d+)%s*$")
+  return body or s, tonumber(rc) or 1
+end
+local function path(p) return ROOT .. "/" .. p end
+local function write(p, s) local f = assert(io.open(path(p), "w")); f:write(s); f:close() end
+local function read(p) local f = io.open(path(p)); if not f then return nil end; local s = f:read("a"); f:close(); return s end
+local function exists(p) local f = io.open(path(p)); if f then f:close() end; return f ~= nil end
+local function field(json_file, filter) return (run("jq -j " .. q(filter) .. " " .. q(json_file)):gsub("%s+$", "")) end
+
+-- The rules for reading a proof out of a reply are the ones the comparison uses.
+local source = assert(read("scripts/local_prover.lua"))
+local proof_of = assert(load(assert(source:match("\n(local FORBIDDEN.-)\nfor sample = ")) .. "\nreturn proof_of"))()
+-- Commands that run code while Lean checks the file, or weaken the check, are refused here as well.
+local ALSO_FORBIDDEN = { "run_tac", "run_cmd", "run_elab", "by_elab", "elab", "macro", "initialize", "set_option",
+  "ofReduceBool", "skipKernelTC", "unsafeCast", "unsafeIO" }
+local function refused(code)
+  local command = ("\n" .. code):match("\n%s*(#%a+)")
+  if command then return command end
+  for _, w in ipairs(ALSO_FORBIDDEN) do if code:find("%f[%w_]" .. w .. "%f[^%w_]") then return w end end
+end
+
+local lemmas = {}
+do
+  local list = read(DIR .. "/lemmas.txt")
+  if list then for l in list:gmatch("[^\n]+") do if not l:match("^#") then lemmas[#lemmas + 1] = l end end end
+end
+local function name_of(p) return p:match("([^/]+/[^/]+)%.lean$") end
+local function key(p) return (name_of(p):gsub("/", "__")) end
+local function solved(p) return exists(TMP .. "/solved/" .. key(p) .. ".lean") end
+
+-- Attempts so far: by this worker and by all. Read from the journal, so a restart goes on where it stopped.
+local function history(me)
+  local mine, all = {}, {}
+  for line in (read(DIR .. "/attempts.jsonl") or ""):gmatch("[^\n]+") do
+    local l, w = line:match('"lemma":"([^"]+)","worker":"([^"]+)"')
+    if l then all[l] = (all[l] or 0) + 1; if w == me then mine[l] = (mine[l] or 0) + 1 end end
+  end
+  return mine, all
+end
+local function active(p, me)
+  local n = 0
+  for w in (read(TMP .. "/workers.txt") or ""):gmatch("[^\n]+") do
+    if w ~= me and read(TMP .. "/active/" .. w) == key(p) then n = n + 1 end
+  end
+  return n
+end
+
+-- What to try next. Fewest own tries first; a slow worker (`after` > 0) prefers lemmas that others have
+-- already failed on; then the lemma with the fewest workers on it.
+local function better(a, b)
+  for i = 1, #a do if a[i] ~= b[i] then return a[i] < b[i] end end
+  return false
+end
+local function choose(me, w)
+  local mine, all = history(me)
+  local best, rank
+  for i, p in ipairs(lemmas) do
+    local n = name_of(p)
+    local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
+    if m < w.attempts and not solved(p) then
+      local r = { others < w.after and 1 or 0, m, active(p, me), i }
+      if not rank or better(r, rank) then best, rank = p, r end
+    end
+  end
+  return best, best and (mine[name_of(best)] or 0) + 1
+end
+
+-- One file through Lean, at most LEAN_SLOTS at a time on this computer.
+local function lean(me, text, decl_full)
+  local file = ".lake/tmp-swarm/check/" .. me .. ".lean"
+  write("lean/" .. file, text .. "\n#print axioms " .. decl_full .. "\n")
+  local slot = math.random(LEAN_SLOTS)
+  local out = run("cd lean && flock .lake/tmp-swarm/slot" .. slot .. " timeout 240 lake env lean " .. q(file) .. " 2>&1")
+  out = out:gsub("%.lake/tmp%-swarm/check/", "")
+  local clean = out:find("does not depend on any axioms", 1, true) ~= nil
+  local ax = out:match("depends on axioms: %[([^%]]*)%]")
+  if ax then
+    clean = true
+    for x in ax:gmatch("[^,%s]+") do if x ~= "propext" and x ~= "Classical.choice" and x ~= "Quot.sound" then clean = false end end
+  end
+  return clean and not out:find(": error", 1, true), out
+end
+
+-- A question to a model. Stops as soon as someone else has solved the lemma, which also frees the model.
+-- Returns text, tokens, reason; text is nil when there was no answer, with reason "solved" or "service".
+local function ask(me, w, messages, p)
+  local t = TMP .. "/chat/" .. me
+  write(t .. ".msgs", messages)
+  run("jq -n --arg m " .. q(w.model) .. " --slurpfile x " .. q(t .. ".msgs") .. " --argjson e " .. q(w.extra)
+    .. " '{model:$m, messages:$x[0], temperature:" .. w.temperature .. ", max_tokens:" .. w.max_tokens .. "} + $e' > " .. q(t .. ".req"))
+  local _, rc = run("curl -sS -m 1800 " .. q(w.url .. "/chat/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req")
+    .. " > " .. q(t .. ".reply") .. " 2> " .. q(t .. ".err") .. " & pid=$!\n"
+    .. "while kill -0 $pid 2>/dev/null; do if [ -e " .. q(TMP .. "/solved/" .. key(p) .. ".lean") .. " ]; then kill $pid; wait $pid 2>/dev/null; exit 77; fi; sleep 1; done; wait $pid")
+  if solved(p) then return nil, 0, "solved" end
+  local _, bad = run("jq -e '.choices[0].message' " .. q(t .. ".reply") .. " > /dev/null 2>&1")
+  if rc ~= 0 or bad ~= 0 then return nil, 0, "service" end
+  return (run("jq -j '.choices[0].message.content // empty' " .. q(t .. ".reply"))),
+    tonumber((run("jq -j '.usage.completion_tokens // 0' " .. q(t .. ".reply")))) or 0,
+    (run("jq -j '.choices[0].finish_reason // empty' " .. q(t .. ".reply")))
+end
+local function add(me, messages, role, text)
+  local t = TMP .. "/chat/" .. me
+  write(t .. ".txt", text); write(t .. ".add", messages)
+  return (run("jq -c --arg r " .. role .. " --rawfile t " .. q(t .. ".txt") .. " '. + [{role:$r, content:$t}]' " .. q(t .. ".add")))
+end
+
+local FINDER = os.getenv("LEMMA_FINDER") or ""
+local function experts(question)
+  if FINDER == "" or not question then return "" end
+  local out, rc = run("timeout 120 " .. FINDER .. " search " .. q(question:gsub("%s+", " "):sub(1, 600)) .. " -k 8 2>/dev/null")
+  if rc ~= 0 or out:find("^unsupported") or out:find("^not%-ready") or out:match("^%s*$") then return "" end
+  return "\n\nMathlib lemmas that may help (Lean confirms that they exist):\n" .. out:sub(1, 3000)
+end
+local function question_after(err)
+  local name = err:match("[Uu]nknown [%a ]*`([^`]+)`") or err:match("[Uu]nknown [%a ]*\x27([^\x27]+)\x27")
+  if name then return (name:gsub("[%._]", " ")) end
+  return err:match("⊢ ([^\n]+)")
+end
+
+local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean file with one theorem whose proof is `sorry`. "
+  .. "Reply with one ```lean code block that holds the whole proof of that theorem, starting at the word `theorem`. "
+  .. "You may put helper lemmas before it, each fully proved. Keep the statement exactly as it is. "
+  .. "Do not use sorry, axioms or native_decide. Use current Lean 4 Mathlib names."
+
+-- Proofs worth trying before any model is asked. No tokens, only Lean.
+local AUTOMATIC = { "  decide +kernel", "  intros\n  simp_all", "  intros\n  grind", "  intros\n  omega", "  intros\n  aesop",
+  "  revert ρ\n  decide +kernel", "  intros\n  positivity", "  intros\n  nlinarith" }
+
+local function worker(me, minutes, commit)
+  math.randomseed(os.time(), #me)
+  local fleet = DIR .. "/fleet.json"
+  local get = function(k, d) return field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|." .. k .. " // " .. d) end
+  local w = { model = get("model", '""'), url = get("url", '"http://inference:13305/api/v1"'), style = get("style", '"chat"'),
+    rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
+    max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"),
+    notes = get("reads_notes", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
+  assert(w.style == "auto" or w.url:match("^http://inference:"), "only the Tillandsias inference service is allowed")
+  if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
+  local stop, failures = os.time() + 60 * minutes, 0
+  while os.time() < stop do
+    local p, try = choose(me, w)
+    if not p then break end
+    write(TMP .. "/active/" .. me, key(p))
+    local name = name_of(p)
+    local file, rc = run("git show " .. q(commit .. ":" .. p)); assert(rc == 0, "no such file: " .. p)
+    local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. p)
+    local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
+    local ns = file:match("\nnamespace (%S+)")
+    local doc_text = file:match("Paper proof%.(.-)%-/") or ""
+    local t0, tokens, cut, rounds, result = os.time(), 0, 0, 0, "failed"
+    local messages
+    if w.style ~= "auto" then
+      local goedel = w.style == "goedel"
+      local task = goedel and ("Complete the following Lean 4 code:\n\n```lean4\n" .. file .. "```\n\nBefore producing the Lean 4 code to formally "
+        .. "prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\nThe plan should highlight "
+        .. "key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.") or file
+      task = task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc_text:sub(1, 250))
+      local notes = w.notes and read(TMP .. "/notes/" .. key(p))
+      if notes then task = task .. "\n\nA colleague's last try, which Lean rejected. Use what is right in it, or take another way:\n" .. notes end
+      messages = add(me, goedel and "[]" or add(me, "[]", "system", SYSTEM), "user", task)
+    end
+    for round = 1, w.rounds do
+      if solved(p) then result = "dropped"; break end
+      rounds = round
+      local body, err, helpers, text
+      if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
+      else
+        local n, reason
+        text, n, reason = ask(me, w, messages, p); tokens = tokens + n
+        if not text then result = reason == "solved" and "dropped" or "service"; break end
+        if reason == "length" then cut = cut + 1 end
+        body, err, helpers = proof_of(text, decl)
+        local bad = body and refused((helpers or "") .. "\n" .. body)
+        if bad then body, err = nil, "The proof uses `" .. bad .. "`, which is not allowed." end
+      end
+      if body then
+        local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
+        local at = file:sub(1, start):match("()\n/%-%-.-%-/\n$") or start
+        local whole = file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1)
+        local ok, out = lean(me, whole, ns .. "." .. decl)
+        if ok then
+          write(TMP .. "/solved/" .. me .. ".part", whole)
+          if solved(p) then result = "dropped"
+          else assert(os.rename(path(TMP .. "/solved/" .. me .. ".part"), path(TMP .. "/solved/" .. key(p) .. ".lean"))); result = "proved" end
+          break
+        end
+        err = "Lean rejected it:\n" .. out:sub(1, 2500)
+        if w.style ~= "auto" then write(TMP .. "/notes/" .. key(p), "```lean\n" .. (helpers .. "\n" .. body):sub(1, 4000) .. "\n```\n" .. err:sub(1, 1500)) end
+      end
+      if text then
+        messages = add(me, messages, "assistant", text:gsub("<think>.-</think>", ""):sub(1, 6000))
+        messages = add(me, messages, "user", err .. (round < w.rounds and experts(question_after(err)) or "")
+          .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
+      end
+    end
+    write(TMP .. "/active/" .. me, "")
+    if result == "service" then
+      -- Says nothing about the model, so no attempt is recorded. Three in a row end this worker.
+      failures = failures + 1
+      print(me, name, "no answer from the inference service (" .. failures .. ")")
+      if failures == 3 then os.exit(3) end
+      run("sleep 30")
+    else
+      failures = 0
+      local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
+      f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"seconds":%d,"at":"%s"}\n')
+        :format(name, me, w.model, try, result, rounds, tokens, cut, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
+      print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
+    end
+  end
+end
+
+-- Puts one accepted proof into the project and pushes it. Only a file that still holds the sorry is replaced.
+local function publish(p, commit)
+  local proof, before = read(TMP .. "/solved/" .. key(p) .. ".lean"), run("git show " .. q(commit .. ":" .. p))
+  local now = read(p)
+  if now ~= before and now ~= proof then return end          -- someone else changed it: leave it alone
+  local _, same = run("git diff --quiet HEAD -- " .. q(p))
+  if now == proof and same == 0 then return end              -- already committed
+  local known = (read(DIR .. "/attempts.jsonl") or ""):find('"lemma":"' .. name_of(p) .. '","[^\n]*"result":"proved"')
+  if not known then return end                               -- the worker has not written its record yet
+  if run("git branch --show-current"):gsub("%s", "") ~= "work/0889-runs" then print("not on work/0889-runs, not committing"); return end
+  write(p, proof)
+  local who = run("jq -rs --arg l " .. q(name_of(p)) .. " '[.[]|select(.lemma==$l and .result==\"proved\")][0].model // \"\"' " .. q(DIR .. "/attempts.jsonl")):gsub("%s+$", "")
+  local message = "Local swarm proves " .. name_of(p) .. "\n\nFound by " .. (who == "" and "Lean's own tactics, without a model" or who)
+    .. " on our own hardware. Lean accepts it with the standard axioms.\n\n"
+    .. "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ALj27Rbe9Ca5zFUntwDPKP\n"
+  write(TMP .. "/message", message)
+  local out, rc = run("lua scripts/journal.lua lint >/dev/null && git add " .. q(p) .. " " .. q(DIR) .. " && git commit -q -F " .. q(TMP .. "/message")
+    .. " -- " .. q(p) .. " " .. q(DIR) .. " && git push -q origin work/0889-runs 2>&1")
+  print(rc == 0 and "PUBLISHED" or "commit or push failed, will need a look", name_of(p), rc == 0 and "" or out:sub(-300))
+end
+
+local commands = {}
+function commands.start()
+  local minutes = tonumber(arg[2] or "25")
+  local commit = read(TMP .. "/commit")
+  run("mkdir -p " .. TMP .. "/solved " .. TMP .. "/notes " .. TMP .. "/active " .. TMP .. "/chat " .. TMP .. "/check " .. TMP .. "/log")
+  if not commit then commit = run("git rev-parse HEAD"):gsub("%s", ""); write(TMP .. "/commit", commit) end
+  local names = run("jq -r '.workers[]|select(.off|not)|.name' " .. q(DIR .. "/fleet.json"))
+  write(TMP .. "/workers.txt", names)
+  local pids = {}
+  for me in names:gmatch("[^\n]+") do
+    write(TMP .. "/active/" .. me, "")
+    local pid = run("lua scripts/swarm.lua worker " .. q(me) .. " " .. minutes .. " " .. commit .. " >> " .. q(TMP .. "/log/" .. me) .. " 2>&1 < /dev/null & echo $!")
+    pids[#pids + 1] = pid:match("%d+")
+  end
+  while true do
+    local _, alive = run("r=1; for p in " .. table.concat(pids, " ") .. "; do grep -q '^State:[[:space:]]*[^Z[:space:]]' /proc/$p/status 2>/dev/null && r=0; done; (exit $r)")
+    for _, p in ipairs(lemmas) do if solved(p) then publish(p, commit) end end
+    if alive ~= 0 then break end
+    run("sleep 10")
+  end
+  commands.report()
+end
+function commands.worker() worker(arg[2], tonumber(arg[3]), arg[4]) end
+function commands.report()
+  local f = q(DIR .. "/attempts.jsonl")
+  print("worker | attempts | proved | dropped | replies cut off | tokens | minutes")
+  io.write((run("jq -rs 'group_by(.worker)[]|[.[0].worker, length, (map(select(.result==\"proved\"))|length), (map(select(.result==\"dropped\"))|length), "
+    .. "(map(.cut_off)|add), (map(.tokens)|add), ((map(.seconds)|add)/60|floor)]|join(\" | \")' " .. f)))
+  local n = 0
+  for _, p in ipairs(lemmas) do if solved(p) then n = n + 1 end end
+  print(("\n%d of %d lemmas proved"):format(n, #lemmas))
+  io.write((run("jq -rs '[.[]|select(.result==\"proved\")][]|[.lemma,.worker,.at]|join(\" | \")' " .. f)))
+end
+commands["self-test"] = function()
+  local function check(what, ok) print((ok and "ok: " or "FAIL: ") .. what); if not ok then os.exit(1) end end
+  check("a block is read", proof_of("x\n```lean\ntheorem t : True := by\n  trivial\n```", "t") == "  trivial")
+  check("sorry is refused", proof_of("```lean\ntheorem t : True := by\n  sorry\n```", "t") == nil)
+  check("running code is refused", refused("  run_tac foo") == "run_tac" and refused("  simp") == nil)
+  check("ordinary names pass", refused("  exact Polynomial.eval x p") == nil and refused("  #eval 1") == "#eval")
+  check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
+  check("lemmas are listed and hold one sorry", (function()
+    for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
+    return #lemmas > 0
+  end)())
+end
+local c = commands[arg[1] or "report"]
+if not c then io.stderr:write("unknown command\n"); os.exit(2) end
+c()
