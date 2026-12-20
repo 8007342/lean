@@ -97,16 +97,15 @@ local function choose(me, w)
   return best, best and (mine[name_of(best)] or 0) + 1
 end
 
--- Runs Lean on a file, at most LEAN_SLOTS at a time on this computer. When Lean itself cannot start (exit 69, or
--- its own refusal), that says nothing about the proof: try again, and stop the worker if it does not recover.
-local function not_started(out, rc) return rc == 69 or out:find("refused:lean:", 1, true) ~= nil or out:find("runtime_unavailable", 1, true) ~= nil end
+-- Runs Lean on a file, at most LEAN_SLOTS at a time. Only a check that really took place counts (see lean_run.lua).
+local lean_run = dofile(path("scripts/lean_run.lua"))
+local slow = 0
 local function run_lean(file)
-  for try = 1, 6 do
-    local out, rc = run("cd lean && flock .lake/tmp-slot" .. math.random(LEAN_SLOTS) .. " timeout 240 lake env lean " .. q(file) .. " 2>&1")
-    if not not_started(out, rc) then return out, rc end
-    print("Lean did not start, try " .. try .. " of 6"); run("sleep " .. 10 * try)
-  end
-  print("Lean does not start, stopping; this attempt is not recorded"); os.exit(4)
+  local info = {}
+  local out, rc = lean_run.check(run, file, 240, "flock .lake/tmp-slot" .. math.random(LEAN_SLOTS), info)
+  if not out then print("Lean cannot check anything right now, stopping; this attempt is not recorded"); os.exit(4) end
+  if info.slow then slow = slow + 1 end
+  return out, rc
 end
 
 local function lean(me, text, decl_full)
@@ -315,6 +314,7 @@ local function worker(me, minutes, commit)
     local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
     local ns = file:match("\nnamespace (%S+)")
     local doc_text = file:match("Paper proof%.(.-)%-/") or ""
+    slow = 0
     local t0, tokens, cut, rounds, result, pause = os.time(), 0, 0, 0, "failed", nil
     local messages
     if w.style == "steps" then
@@ -373,8 +373,8 @@ local function worker(me, minutes, commit)
     else
       failures = 0
       local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
-      f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"seconds":%d,"at":"%s"}\n')
-        :format(name, me, w.model, try, result, rounds, tokens, cut, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
+      f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"too_slow":%d,"seconds":%d,"at":"%s"}\n')
+        :format(name, me, w.model, try, result, rounds, tokens, cut, slow, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
       print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
     end
     ::next::
@@ -463,7 +463,14 @@ commands["self-test"] = function()
   check("others get our instructions", prompts.request("Qwen3.5-4B", "F\n", "", "G") == "G")
   -- Until the comparison script uses the same file, its wording for Goedel must not drift from ours.
   check("same words as in the comparison", source:find("provide a detailed proof plan outlining the main proof steps and strategies.", 1, true) ~= nil or source:find("prompts.lua", 1, true) ~= nil)
-  check("a Lean that did not start is not a rejected proof", not_started("", 69) and not_started("lean: runtime_unavailable: x", 1) and not not_started("a.lean:1:1: error: x", 1))
+  check("a Lean that did not start is not a rejected proof", lean_run.not_started("", 69) and lean_run.not_started("lean: runtime_unavailable: x", 1) and not lean_run.not_started("a.lean:1:1: error: x", 1))
+  local codes, n = { 124, 0, 124, 0 }, 0
+  local fake = function(cmd) if cmd:find("sleep", 1, true) or cmd:find("printf", 1, true) then return "", 0 end; n = n + 1; return "", codes[n] end
+  local info = {}
+  local out = lean_run.check(fake, "x.lean", 1, "", info)
+  check("out of time twice on a healthy computer is the proof's fault", info.slow and out:find("ran out of time", 1, true) ~= nil)
+  codes, n, info = { 124, 124, 0 }, 0, {}
+  check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end

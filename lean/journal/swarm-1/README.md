@@ -38,3 +38,7 @@ On 2026-12-20, from three short trials on lemmas of Erdős 889 that were already
 - **Each prover gets the request it was trained on** (`scripts/prompts.lua`).
 - **When Lean itself cannot start, the try is repeated** and nothing is counted. In the first trial such a failure
   was counted as a rejected proof.
+- **A check that did not happen is not a rejection.** When Lean runs out of time, the check is repeated, and a small
+  proof that always works tells whether the computer or the proof is to blame. Only then is the proof called too slow.
+- **Controls:** Kimina 8B proved one of three solved lemmas of Erdős 889 (`Split`) in a trial, and the step worker with
+  BFS-Prover 7B proved an easy theorem made for the purpose. It had proved none of the three solved lemmas.

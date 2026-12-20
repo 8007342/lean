@@ -33,6 +33,7 @@ end
 local function write(path, s) local f = assert(io.open(path, "w")); f:write(s); f:close() end
 run("mkdir -p " .. TMP)
 local prompts = dofile(ROOT .. "/scripts/prompts.lua")
+local lean_run = dofile(ROOT .. "/scripts/lean_run.lua")
 local tag = model:gsub("[^%w]", "_")
 local base = ROOT .. "/" .. TMP .. "/" .. tag
 
@@ -136,14 +137,9 @@ for sample = 1, SAMPLES do for i = 4, #arg do
         local doc = file:sub(1, start):match("()\n/%-%-.-%-/\n$")
         local at = doc or start
         write(base .. ".lean", file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1) .. "\n#print axioms " .. ns .. "." .. decl .. "\n")
-        -- When Lean itself cannot start (exit 69), that says nothing about the proof: try again, then stop.
-        for try = 1, 6 do
-          local code
-          out, code = run("cd lean && timeout 180 lake env lean " .. q(".lake/tmp-local/" .. tag .. ".lean") .. " 2>&1")
-          if code ~= 69 and not out:find("refused:lean:", 1, true) and not out:find("runtime_unavailable", 1, true) then break end
-          if try == 6 then print("stopped: Lean does not start; this attempt is not recorded"); os.exit(3) end
-          run("sleep " .. 10 * try)
-        end
+        -- Only a check that really took place counts (see lean_run.lua).
+        out = lean_run.check(run, ".lake/tmp-local/" .. tag .. ".lean", 180, "")
+        if not out then print("stopped: Lean cannot check anything right now; this attempt is not recorded"); os.exit(3) end
         local ax = out:match("depends on axioms: %[([^%]]*)%]")
         local clean = out:find("does not depend on any axioms", 1, true) ~= nil
         if ax then clean = true; for x in ax:gmatch("[^,%s]+") do if x ~= "propext" and x ~= "Classical.choice" and x ~= "Quot.sound" then clean = false end end end
