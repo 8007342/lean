@@ -6,6 +6,8 @@ Status: proposal, 2026-12-20. Three designers worked at the same time; each wrot
 |---|---|
 | [journal.md](journal.md) | What is recorded, what a snapshot is, how to resume and compare |
 | [centicolons.md](centicolons.md) | Can the CentiColon score be trusted, and how to grade an unfinished proof |
+| [ledger-core.md](ledger-core.md) | The grading rules shared with Tillandsias, proved in Lean |
+| [centilean.md](centilean.md) | CentiLEAN: how a search for a proof stands, and what may not be claimed |
 | [website.md](website.md) | How a visitor reads the result and walks the process backwards |
 
 This file settles where they meet. Where it differs from a part, this file wins.

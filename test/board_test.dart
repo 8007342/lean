@@ -157,6 +157,12 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byType(Math), findsOneWidget);
     expect(find.byKey(const Key('lean-code')), findsOneWidget);
-    expect(find.textContaining('Apache-2.0'), findsOneWidget);
+    // The licence is below the Lean code, which is built only when scrolled to.
+    await t.dragUntilVisible(
+      find.textContaining('Licence: Apache-2.0'),
+      find.byType(ListView),
+      const Offset(0, -300),
+    );
+    expect(find.textContaining('Licence: Apache-2.0'), findsOneWidget);
   });
 }

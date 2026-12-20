@@ -24,9 +24,18 @@ Reasons are in `design.md` and the three parts. Phase 1 comes before any new jou
 ## 3. Lemma ledger
 
 - [ ] 3.1 `CheckProof.lean --tree`: each lemma, its dependencies and whether it is closed
-- [ ] 3.2 The ledger: strict input, fixed budget, plan changes named
+- [x] 3.2a Prove the rules of a shared grading core in Lean (`lean/Ledger/Core.lean`, `ledger-core.md`)
+- [ ] 3.2b Use the core here once Tillandsias has built it: strict input, fixed budget, plan changes named
 - [ ] 3.3 Gate cases: a split earns nothing; a repeated id is refused
 - [ ] 3.4 Show the counts on the pages
+
+## 3b. CentiLEAN
+
+- [x] 3b.1 Design the metric and prove its rules in Lean (`lean/CentiLean/Core.lean`, `centilean.md`)
+- [ ] 3b.2 Independent review, and the power of each attack measured on planted false lemmas
+- [ ] 3b.3 Attack every lemma before provers are paid for it, and record the attacks
+- [ ] 3b.4 Show the state after each step on the pages: closed, open, and what one blunder would cost
+- [ ] 3b.5 Show a chance only once a class has 30 resolved forecasts, with a failure among them
 
 ## 4. Fair comparison
 
