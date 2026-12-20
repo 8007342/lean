@@ -125,3 +125,11 @@ test('check marks appear only on checked Lean code', () => {
     assert.equal(marks, (html.match(/✓ Checked by the Lean kernel/g) ?? []).length, f);
   }
 });
+test('every picture of the characters has a description and a caption, and no writing inside', async () => {
+  const { scene, sceneNames } = await import('./characters.mjs');
+  for (const n of sceneNames) {
+    const s = scene(n);
+    assert.match(s, /aria-label="[^"]{30,}"/); assert.match(s, /<figcaption>[^<]{20,}/); assert.doesNotMatch(s, /<text/);
+    assert.ok((s.match(/class="tail"/g) ?? []).length <= 1, `${n}: Tlatoāni has exactly one tail`);
+  }
+});

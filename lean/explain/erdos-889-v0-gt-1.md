@@ -4,6 +4,7 @@ For a number $n$ and a step $k$, count the primes that divide $n+k$ but none of 
 
 ## Large primes are always new
 lean: one_lt_v₀_of_two_primes
+figure: primes
 
 Let $p$ be a prime factor of $n+k$ with $p > k$. If $p$ also divided $n+i$ for some $i < k$, it would divide the difference $k - i$, which lies between $1$ and $k$. That is impossible, because $p > k$. So it is enough to find a step $k$ for which $n+k$ has two different prime factors larger than $k$.
 
