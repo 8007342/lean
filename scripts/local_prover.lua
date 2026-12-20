@@ -7,7 +7,11 @@
 -- is replaced, so the model cannot change the statement. A lemma counts as proved when Lean
 -- accepts the file with the three standard axioms. Finished lemmas are skipped on a rerun.
 -- Nothing leaves this computer. Results hold counts only, no proof text.
+--
+-- LEMMA_FINDER="<command>" turns on the Mathlib lemma finder: the model gets matching lemmas before
+-- its first try and again after each error. The command is called with `search "<question>" -k 8`.
 local ROUNDS = tonumber(os.getenv("ROUNDS") or "5")
+local FINDER = os.getenv("LEMMA_FINDER") or ""
 local model, url, results = arg[1], arg[2], arg[3]
 assert(url and url:match("^http://inference:"), "only the local inference service is allowed")
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
@@ -43,6 +47,23 @@ local function add(messages, role, text)
   return (run("jq -c --arg r " .. role .. " --rawfile t " .. q(TMP .. "/" .. tag .. ".txt") .. " '. + [{role:$r, content:$t}]' " .. q(TMP .. "/" .. tag .. ".msgs")))
 end
 
+-- Lemmas Lean confirms, for a question in words or Lean. Returns "" when the finder is off or refuses.
+local lookups, hits = 0, 0
+local function experts(question)
+  if FINDER == "" then return "" end
+  lookups = lookups + 1
+  local out, rc = run("timeout 120 " .. FINDER .. " search " .. q(question:gsub("%s+", " "):sub(1, 600)) .. " -k 8 2>/dev/null")
+  if rc ~= 0 or out:find("^unsupported") or out:find("^not%-ready") or out:match("^%s*$") then return "" end
+  hits = hits + 1
+  return "\n\nMathlib lemmas that may help (Lean confirms that they exist):\n" .. out:sub(1, 3000)
+end
+-- What to look up after an error: unknown names first, then the goal Lean could not close.
+local function question_after(err)
+  local name = err:match("[Uu]nknown [%a ]*`([^`]+)`") or err:match("[Uu]nknown [%a ]*\x27([^\x27]+)\x27")
+  if name then return (name:gsub("[%._]", " ")) end
+  return err:match("⊢ ([^\n]+)")
+end
+
 local function proof_of(text)
   text = text:gsub("<think>.-</think>", "")
   local body = text:match("```%w*\n(.-)```") or text
@@ -68,7 +89,9 @@ for i = 4, #arg do
     local ns = file:match("\nnamespace (%S+)")
     local t0, tokens, proved, used, why = os.time(), 0, false, 0, ""
     local messages = add("[]", "system", SYSTEM)
-    messages = add(messages, "user", file)
+    lookups, hits = 0, 0
+    local doc = file:match("Paper proof%.(.-)%-/") or ""
+    messages = add(messages, "user", file .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc:sub(1, 250)))
     for round = 1, ROUNDS do
       used = round
       local text, n = ask(messages); tokens = tokens + n
@@ -85,10 +108,12 @@ for i = 4, #arg do
         why = out:match("error[^\n]*") or "rejected"
       else why = err end
       messages = add(messages, "assistant", text:sub(1, 6000))
-      messages = add(messages, "user", err .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
+      local ask_for = round < ROUNDS and question_after(err)
+      messages = add(messages, "user", err .. (ask_for and experts(ask_for) or "")
+        .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
     end
     local f = assert(io.open(results, "a"))
-    f:write(('{"lemma":"%s","model":"%s","proved":%s,"rounds":%d,"tokens":%d,"seconds":%d}\n'):format(name, model, tostring(proved), used, tokens, os.time() - t0)); f:close()
+    f:write(('{"lemma":"%s","model":"%s","proved":%s,"rounds":%d,"tokens":%d,"seconds":%d,"experts":%s,"lookups":%d,"lookups_answered":%d}\n'):format(name, model, tostring(proved), used, tokens, os.time() - t0, tostring(FINDER ~= ""), lookups, hits)); f:close()
     print(name, model, proved and "PROVED" or "not proved", used .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s", proved and "" or why:sub(1, 120))
   end
 end
