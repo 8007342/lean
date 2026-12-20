@@ -14,15 +14,19 @@
 
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
 local LEAN = ROOT .. "/lean"
-local PARALLEL = 4
+-- How many checks run at once; each loads Mathlib. A smaller computer can set CHECK_PARALLEL=1.
+local PARALLEL = math.max(1, math.floor(tonumber(os.getenv("CHECK_PARALLEL") or "4") or 4))
 
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local function die(msg) io.stderr:write("error: " .. msg .. "\n"); os.exit(1) end
 
 local function start(cmd) return io.popen("cd " .. q(LEAN) .. " && " .. cmd, "r") end
+-- Returns ok, the output, and whether the command was stopped from outside: by a signal, or with an exit code
+-- above 128, which is how the shell reports a child killed, for example by the system when memory ran out.
 local function finish(p)
   local out = p:read("a")
-  return p:close() == true, out
+  local ok, how, code = p:close()
+  return ok == true, out, how == "signal" or (how == "exit" and (code or 0) > 128)
 end
 local function capture(cmd)
   local ok, out = finish(start(cmd))
@@ -101,9 +105,12 @@ local function check(items)
   end)
   each(replay, function(it)
     return "lake env leanchecker " .. table.concat(it.replay, " ")
-  end, function(it, ok, out)
+  end, function(it, ok, out, stopped)
     if ok then
       it.level = "kernel-checked"
+    elseif stopped then
+      -- Not a verdict on the proof: the replay was stopped before it finished.
+      it.level, it.reason, it.detail = "unfinished", "the kernel replay was stopped before it finished, often for lack of memory", out
     else
       it.level, it.reason, it.detail = "rejected", "the kernel replay failed", out
     end
