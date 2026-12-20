@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erdős 269: the infinite-P case is irrational · Lean progress board</title><meta name="description" content="Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction. Known result. It was not first proved here. In progress. Not proved here. No human has proof-read this yet.">
+<title>Erdős 269: the infinite-P case is irrational · Lean progress board</title><meta name="description" content="Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction. Known result. It was not first proved here. Not proved here. No human has proof-read this yet.">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
 <body class="themed" style="--a:#00701a;--ad:#5fd07a"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -27,7 +27,7 @@
 <rect class="ft" x="33" y="33" width="94" height="34" rx="6"/>
 <text class="tx" x="39" y="46">210</text>
 </svg></div><div>
-<p class="kicker">Erdős problems · <span class="chip s-progress">In progress</span></p>
+<p class="kicker">Erdős problems · <span class="chip s-rejected">Not accepted yet</span></p>
 <h1>Erdős 269: the infinite-P case is irrational</h1></div></div>
 <section aria-label="The problem"><p class="lead">Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.</p>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mtext> an infinite set of primes</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder></mrow><mfrac><mn>1</mn><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mfrac><mo>∉</mo><mi>ℚ</mi></mrow></math></div>
@@ -36,7 +36,7 @@
 <nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#proof">Proof</a><a href="#lean">Lean</a></nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 <li class="info"><strong>Known result. It was not first proved here.</strong> The source marks this case as solved. The case of finitely many primes is still open there.</li>
-<li class="no"><strong>In progress. Not proved here.</strong> The statement is in Lean here, and the proof is not finished.</li>
+<li class="no"><strong>Not proved here.</strong> The proof still has gaps.</li>
 <li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
 <section id="proof"><h2>The proof, explained</h2><p>No explanation has been written yet.</p></section>
 <section id="lean"><h2>The Lean code</h2><p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>
@@ -618,11 +618,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          (r ^ D.factorization r * s ^ D.factorization s * p)) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ring</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    _ ≤ _ := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> gcongr</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details><h3>Build it yourself</h3>
-<p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos269</span></span></code></pre></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
-cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
-<p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p></section>
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext, sorryAx.</p></section>
 
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
 </body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8 · Lean progress board</title><meta name="description" content="Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough. Known result. It was not first proved here. In progress. Not proved here. No human has proof-read this yet.">
+<title>Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8 · Lean progress board</title><meta name="description" content="Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough. Known result. It was not first proved here. Not proved here. No human has proof-read this yet.">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
 <body class="themed" style="--a:#6b3fa0;--ad:#c4a3f0"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -37,7 +37,7 @@
 <circle class="fh" cx="121.6" cy="67" r="6"/><text class="tx" x="130" y="70" text-anchor="start">14</text>
 <circle class="fh" cx="38.4" cy="33" r="6"/><text class="tx" x="30" y="36" text-anchor="end">23</text>
 </svg></div><div>
-<p class="kicker">Erdős problems · <span class="chip s-progress">In progress</span></p>
+<p class="kicker">Erdős problems · <span class="chip s-rejected">Not accepted yet</span></p>
 <h1>Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</h1></div></div>
 <section aria-label="The problem"><p class="lead">Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.</p>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>χ</mi><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>J</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><mo>&gt;</mo><mi>k</mi><mo>+</mo><mn>1</mn><mspace width="1em"></mspace><mtext>for </mtext><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>8</mn></mrow></math></div>
@@ -46,7 +46,7 @@
 <nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#proof">Proof</a><a href="#lean">Lean</a></nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 <li class="info"><strong>Known result. It was not first proved here.</strong> The source says these six cases are known. The general question is still open there.</li>
-<li class="no"><strong>In progress. Not proved here.</strong> The statement is in Lean here, and the proof is not finished.</li>
+<li class="no"><strong>Not proved here.</strong> The proof still has gaps.</li>
 <li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
 <section id="proof"><h2>The proof, explained</h2><p>No explanation has been written yet.</p></section>
 <section id="lean"><h2>The Lean code</h2><p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>
@@ -855,11 +855,12 @@
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ∀ i j, g (exch k i j) = f (exch k (α i) (β j)) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
 <span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos835</span></span></code></pre></details><h3>Build it yourself</h3>
-<p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos835</span></span></code></pre></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
-cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
-<p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p></section>
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext, sorryAx.</p></section>
 
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
 </body></html>

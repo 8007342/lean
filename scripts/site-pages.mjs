@@ -112,9 +112,9 @@ export function centilean() {
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif({ motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' })}</div><div>
 <p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
-<p class="note"><strong>This is a proposal under review.</strong> An independent review of the measure is still running. Nothing here is final, and most of it is not yet built. The numbers in the worked example are real.</p>
+<p class="note"><strong>This is a proposal under review.</strong> An independent review on 20 December 2026 confirmed the proved rules and found <a href="#review">real gaps</a>, which are being fixed. Nothing here is final, and most of it is not yet built. The numbers in the worked example are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
-<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance yet</a><a href="#blunder">Blunders</a><a href="#proved">What is proved</a><a href="#example">Worked example</a><a href="#resume">Resume</a></nav>
+<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance yet</a><a href="#blunder">Blunders</a><a href="#proved">What is proved</a><a href="#review">What a review found</a><a href="#example">Worked example</a><a href="#resume">Resume</a></nav>
 
 <h2 id="idea">Where the idea came from</h2>
 ${paras([
@@ -140,7 +140,7 @@ ${paras([
 
 <h2 id="chance">Why no chance of success is shown yet</h2>
 ${paras([
-    'We have defined a score on the Stockfish pattern, called cL, where 100 cL would mean that half of comparable runs end checked. We hold it back. Stockfish’s scale was fitted to millions of games. We have one finished run.',
+    'We have defined a score on the Stockfish pattern, called cL, where 100 cL would mean that half of comparable runs end checked. We hold it back. Stockfish’s scale was fitted to millions of games. We have only a few runs, each of a different kind.',
     'Our rule is that a chance may be shown for a kind of problem only when at least 30 forecasts of that kind have come true or failed, at least one of them was a refuted lemma, and the forecasts beat simply quoting the average. Thirty is a proposal. Today, no kind passes. Until then a page shows counts, such as “5 lemmas closed, none refuted, in 1 run”.',
     'A forecast is written down before its outcome. One edited afterwards is void.'])}
 
@@ -148,7 +148,7 @@ ${paras([
 ${paras([
     'A blunder is a lemma that Lean shows to be false, by a proof of its opposite or by a counterexample that the kernel or <code>decide</code> confirms. An opinion that a lemma “looks false” does not count.',
     'A blunder ends its plan. The lemmas already closed stay true and stay in the record, but they no longer count towards the theorem. This is why “four of five lemmas closed” can be worth nothing: if the fifth is false, the work still standing is zero.',
-    'To catch blunders early, the plan is to attack each open lemma before a prover is paid for it: try its opposite with cheap tools first. Surviving an attack never lowers the chance that a lemma is true, but how much it raises it depends on how many false lemmas that attack would have caught. We have not measured that yet, so survived attacks are shown as a count and move no number.'])}
+    'To catch blunders early, the plan is to attack each open lemma before a prover is paid for it: try its opposite with cheap tools first. Surviving an attack never lowers the chance that a lemma is true, but how much it raises it depends on how many false lemmas that attack would have caught. The first measurement is below: simple attacks miss many false lemmas. So survived attacks are shown as a count and move no number.'])}
 
 <h2 id="proved">What is proved, and what cannot be</h2>
 <p>The rules of CentiLEAN are modelled in Lean, in a file of about 900 lines. Our design note records that it compiled with 29 theorems and no new axioms when it was written. In plain words, it proves that:</p>
@@ -163,8 +163,23 @@ ${ul([
 <p>It also shows by example that some tempting rules fail. Multiplying lemma chances is wrong: two lemmas at one half could give a plan chance of zero, one half or one quarter, depending on how they depend on each other. Counting shared lemmas twice is wrong. And “nearly done” can mean nothing, as above.</p>
 <p><strong>What no proof can give:</strong> that an estimate is right. Every theorem about chances starts from the assumption that the inputs are correct. Only outcomes can test that, and that is the point of recording forecasts. Likewise nothing proves that a weight reflects difficulty, that an attack has power, or that nobody missed a better plan.</p>
 
+<h2 id="review">What an independent review found</h2>
+<p>A second agent, which had no part in the design, tried to break it. The proved rules held. These gaps did not:</p>
+${ul([
+    'The state did not record the effort spent or the blunders so far, and both matter when deciding whether to go on.',
+    'The rule for choosing the next lemma had no memory. It could pick the same failed lemma for ever.',
+    '“Fewest lemmas left” is useful for choosing work, but it does not measure progress. It can rise when a plan gets better.',
+    'A refuted plan was treated as the end of the goal, when it only means that a new plan is needed.'])}
+<p>The review also tested the attacks on 36 false lemmas, written to look like honest mistakes, and 14 true ones:</p>
+<div class="scroll"><table><thead><tr><th>Attack</th><th>False lemmas caught, of 36</th></tr></thead><tbody>
+<tr><td>Simple Lean tactics on the opposite statement</td><td>0</td></tr>
+<tr><td>Random testing with Lean’s <code>plausible</code></td><td>3</td></tr>
+<tr><td>A search through small numbers</td><td>26 suspected, 15 confirmed by a cheap check</td></tr>
+</tbody></table></div>
+<p>No true lemma was accused. The false lemmas were chosen to be quick to settle, so the real success rate is probably lower.</p>
+
 <h2 id="example">A worked example: Erdős 1084</h2>
-<p>This is the one finished run with a full record, for <a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a>. A planner and five smaller provers closed five lemmas. We replay it as CentiLEAN would have shown it. We assumed that one plan was in the tree, that each open lemma counts as one, and that the glue between lemmas counts as closed because the skeleton compiled.</p>
+<p>This was our first finished run, for <a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a>. A planner and five smaller provers closed five lemmas. We replay it as CentiLEAN would have shown it. We assumed that one plan was in the tree, that each open lemma counts as one, and that the glue between lemmas counts as closed because the skeleton compiled.</p>
 <div class="scroll"><table><thead><tr><th>Step</th><th>Time (UTC)</th><th>Lemmas closed</th><th>Left to prove</th><th>False lemmas that would end it</th><th>Tokens so far</th></tr></thead><tbody>
 ${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
@@ -173,7 +188,7 @@ ${ul([
     'No attack on any lemma was recorded. The run was safe in hindsight, not by evidence.',
     'The chance column is empty on purpose. With lemma chances anywhere from one half to one, the honest interval for the plan is zero to one: it says nothing. So none is shown.',
     'In hindsight the lemmas needed 8 compile attempts in all (2, 1, 3, 1, 1). Counted by attempts, the work left would have read 8, 4, 2, 0. That is a measurement afterwards, not a forecast.',
-    'This was one easy theorem, and a proof of a stronger bound is known. The agents were told not to look for one, and may have seen one in training. With one run, this example cannot tell a good forecaster from an overconfident one.'])}
+    'This was one easy theorem, and a proof of a stronger bound is known. The agents were told not to look for one, and may have seen one in training. This example cannot tell a good forecaster from an overconfident one.'])}
 
 <h2 id="resume">How partial progress is resumed</h2>
 ${paras([

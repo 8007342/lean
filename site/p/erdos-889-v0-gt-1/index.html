@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erdős 889: two new primes (Erdős–Selfridge 1967) · Lean progress board</title><meta name="description" content="Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once. Known result. It was not first proved here. In progress. Not proved here. No human has proof-read this yet.">
+<title>Erdős 889: two new primes (Erdős–Selfridge 1967) · Lean progress board</title><meta name="description" content="Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 20, 2026. No human has proof-read this yet.">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
 <body class="themed" style="--a:#9a4a00;--ad:#f0b060"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -34,7 +34,7 @@
 <rect class="sl" x="141" y="66" width="18" height="18" rx="3"/><text class="tx" x="150" y="79" text-anchor="middle">17</text>
 <circle class="fa" cx="150" cy="54" r="6.5"/><text class="tb" x="150" y="56.6" text-anchor="middle">17</text>
 </svg></div><div>
-<p class="kicker">Erdős problems · <span class="chip s-progress">In progress</span></p>
+<p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
 <h1>Erdős 889: two new primes (Erdős–Selfridge 1967)</h1></div></div>
 <section aria-label="The problem"><p class="lead">Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.</p>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn><mspace width="1em"></mspace><mtext>for all </mtext><mi>n</mi><mo>∉</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1,2,3,4,7,8,16</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math></div>
@@ -43,7 +43,7 @@
 <nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#proof">Proof</a><a href="#lean">Lean</a><a href="#process">How it happened</a><a href="#backwards">Backwards</a></nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 <li class="info"><strong>Known result. It was not first proved here.</strong> Erdős and Selfridge proved this in 1967. The source links no formal proof of it.</li>
-<li class="no"><strong>In progress. Not proved here.</strong> The statement is in Lean here, and the proof is not finished.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 20, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
 <li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
 <section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude (planner and coordinator). It is not checked by Lean, and no human has proof-read it yet.</p>
 <p>For a number <math><mi>n</mi></math> and a step <math><mi>k</mi></math>, count the primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> but none of <math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>. Call them the new primes of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>. We look for a step <math><mi>k</mi></math> with at least two new primes.</p>
@@ -119,7 +119,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ⨆ k, (v n k : ℕ∞)</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Erdos889V0Gt1"><summary>The main proof, which joins the lemmas <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
+<details id="lean-Erdos889V0Gt1"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.Bridge</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.EvenExponent</span></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.OtherPrime</span></span>
@@ -192,7 +192,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · exact one_lt_v₀_of_two_primes (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) hp hq hpq hp.one_lt hq.one_lt hpn hqn</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Bridge"><summary>Lemma one_lt_v₀_of_two_primes <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
+<details id="lean-Bridge"><summary>Lemma one_lt_v₀_of_two_primes <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Bridge: two prime divisors of `n + k` larger than `k` give `1 &#x3C; v₀ n`</span></span>
@@ -223,7 +223,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact lt_of_lt_of_le (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast h1) (le_iSup (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> k => (v n k : ℕ∞)) k)</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-EvenExponent"><summary>Lemma exists_two_primes_dvd_two_pow_even_sub_one <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
+<details id="lean-EvenExponent"><summary>Lemma exists_two_primes_dvd_two_pow_even_sub_one <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># For `t ≥ 2`, `2 ^ (2 * t) - 1` has two different prime factors</span></span>
@@ -257,7 +257,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  omega</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-NeThreePow"><summary>Lemma two_pow_add_one_ne_three_pow <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
+<details id="lean-NeThreePow"><summary>Lemma two_pow_add_one_ne_three_pow <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># `2 ^ m + 1` is not a power of 3 for `m ≥ 5`</span></span>
@@ -292,7 +292,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  interval_cases r &#x3C;;> omega</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-OtherPrime"><summary>Lemma exists_prime_dvd_two_pow_add_one <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.NeThreePow</span></span>
+<details id="lean-OtherPrime"><summary>Lemma exists_prime_dvd_two_pow_add_one <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.NeThreePow</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># For `m ≥ 5`, `2 ^ m + 1` has a prime factor other than 2 and 3</span></span>
@@ -318,7 +318,7 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact hcon d hd (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rintro rfl; omega) h3 hdv</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Split"><summary>Lemma eq_two_pow_or_two_primes_of_even <span class="open">Not accepted yet</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
+<details id="lean-Split"><summary>Lemma eq_two_pow_or_two_primes_of_even <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
 <span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># An even number is a power of two or has two different prime factors</span></span>
@@ -339,11 +339,12 @@ Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · exact Or.inl h</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · exact Or.inr ⟨</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, q, Nat.prime_two, hq, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rintro rfl; exact absurd ho (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> decide), hx, hqx⟩</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details><h3>Build it yourself</h3>
-<p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
-cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
-<p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p></section>
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
 <section id="process"><h2>How it happened</h2><dl class="tiles">
 <div><dt>lemmas proved</dt><dd>5</dd></div><div><dt>agent</dt><dd>1</dd></div><div><dt>planning and proving</dt><dd>117 s</dd></div><div><dt>tokens used by the agent</dt><dd>58,629</dd></div>
 </dl>
