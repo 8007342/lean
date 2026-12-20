@@ -42,3 +42,9 @@ On 2026-12-20, from three short trials on lemmas of Erdős 889 that were already
   proof that always works tells whether the computer or the proof is to blame. Only then is the proof called too slow.
 - **Controls:** Kimina 8B proved one of three solved lemmas of Erdős 889 (`Split`) in a trial, and the step worker with
   BFS-Prover 7B proved an easy theorem made for the purpose. It had proved none of the three solved lemmas.
+
+## Where help came from
+
+- `EvenDerangement4` was proved by the tactic list, without a model. The line that did it, `revert ρ` and then
+  `decide +kernel`, is in the list because the cloud planner had noted that this lemma can be decided by the kernel.
+- Every lemma file holds a short paper proof and Mathlib names written by the cloud planner, and every worker sees them.

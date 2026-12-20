@@ -72,7 +72,8 @@ within 4 attempts, those lemmas go to cloud agents after a single local attempt 
 
 - 18 of 40 attempts ran in its 3 hours, and 2 of 10 lemmas were proved. In 14 of the 18, the token count is exactly
   that of three replies cut off at 16,000 tokens, so no proof was handed in. Its score is mostly about that limit.
-- Until 2026-12-20 19:50 UTC the harness did not notice when Lean itself failed to start, and would have counted that
-  as a rejected proof. It was seen in a later trial. We cannot tell whether it happened in this comparison, because
-  the errors were not kept; the last saved conversation of each model shows none.
+- Both runs used a harness that counted a check as a rejected proof when Lean failed to start or ran out of time.
+  This was found later, in trials and on another host, and fixed at 19:50 and 20:17 UTC on 2026-12-20. We cannot tell
+  whether it happened in these runs, because the errors were not kept; the last saved conversation of each model
+  shows no failed start.
 - From now on Kimina and Pythagoras get the requests they were trained on. Goedel's request has not changed.
