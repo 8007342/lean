@@ -16,6 +16,7 @@ wants each proof told beautifully, with pictures, colour and motion, beside the 
   they are exact. Image models are used for atmosphere only, never for a diagram someone might rely on.
 - Sound is optional, off until asked for, and used where it means something, such as hearing primes
   arrive in Erdős 889.
+- Tlatoāni and Mācron guide the reader, drawn by the operator's canon (`characters.md`).
 - The trust sentences appear in both views. Every animation can be paused and has a still version.
 
 ## Capabilities
