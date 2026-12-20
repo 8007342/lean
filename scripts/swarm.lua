@@ -403,7 +403,7 @@ local function worker(me, minutes, commit)
   local w = { model = get("model", '""'), url = get("url", '"http://inference:13305/api/v1"'), style = get("style", '"chat"'),
     rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
     max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"), timeout = tonumber(get("timeout_s", "1800")),
-    notes = get("reads_notes", "false") == "true", sketch = get("sketch", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
+    notes = get("reads_notes", "false") == "true", complete = get("complete", "null") ~= "null" and get("complete", '""') or nil, sketch = get("sketch", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
   assert(w.style == "auto" or allowed(w.url), "only the Tillandsias inference service or the forge's router is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
   local stop, failures, waiting = os.time() + 60 * minutes, 0, false
@@ -425,7 +425,7 @@ local function worker(me, minutes, commit)
     local ns = file:match("\nnamespace (%S+)")
     local doc_text = file:match("Paper proof%.(.-)%-/") or ""
     slow = 0
-    local t0, tokens, cut, rounds, result, pause = os.time(), 0, 0, 0, "failed", nil
+    local t0, tokens, cut, rounds, result, pause, credit = os.time(), 0, 0, 0, "failed", nil, nil
     local messages
     if w.style == "steps" then
       local whole
@@ -466,6 +466,7 @@ local function worker(me, minutes, commit)
         local ok, out = lean(me, whole, ns .. "." .. decl)
         if ok then
           result = accept(me, p, whole)
+          if w.style == "replay" and result == "proved" then credit = w.complete or w.model end
           break
         end
         err = "Lean rejected it:\n" .. out:sub(1, 2500)
@@ -491,7 +492,7 @@ local function worker(me, minutes, commit)
       failures = 0
       local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
       f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"too_slow":%d,"seconds":%d,"at":"%s"}\n')
-        :format(name, me, w.model, try, result, rounds, tokens, cut, slow, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
+        :format(name, me, credit or w.model, try, result, rounds, tokens, cut, slow, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
       print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
     end
     ::next::
@@ -510,10 +511,12 @@ local function publish(p, commit)
   if run("git branch --show-current"):gsub("%s", "") ~= "work/0889-runs" then print("not on work/0889-runs, not committing"); return end
   write(p, proof)
   local who = run("jq -rs --arg l " .. q(name_of(p)) .. " '[.[]|select(.lemma==$l and .result==\"proved\")][0].model // \"\"' " .. q(DIR .. "/attempts.jsonl")):gsub("%s+$", "")
-  local credit = (who == "" or who == "none") and "Lean's own tactics, without a model"
-    or who:match("^assembled") and ("the swarm, " .. who .. " that its workers proved one by one") or who
-  local message = "Local swarm proves " .. name_of(p) .. "\n\nFound by " .. credit
-    .. " on our own hardware. Lean accepts it with the standard axioms.\n\n"
+  local cloud = who:find("cloud", 1, true) ~= nil
+  local credit = (who == "" or who == "none") and "Lean's own tactics, without a model, on our own hardware"
+    or who:match("^assembled") and ("the swarm, " .. who .. " that its workers proved one by one")
+    or cloud and who or (who .. ", on our own hardware")
+  local message = (cloud and "Cloud planner proves " or "Local swarm proves ") .. name_of(p) .. "\n\nFound by " .. credit
+    .. ". Lean accepts it with the standard axioms.\n\n"
     .. "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ALj27Rbe9Ca5zFUntwDPKP\n"
   write(TMP .. "/message", message)
   local out, rc = run("lua scripts/journal.lua lint >/dev/null && git add " .. q(p) .. " " .. q(DIR) .. " && git commit -q -F " .. q(TMP .. "/message")

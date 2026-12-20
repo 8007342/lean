@@ -69,3 +69,11 @@ agent (Claude Sonnet) writes, for each open lemma, an outline whose hard steps a
 worker hands these in, and they go through the same path as a model's outline: Lean checks them, each gap becomes a
 lemma, and the gaps are for the local workers. The cloud agents are told not to prove the lemmas themselves. A lemma
 proved this way is credited to both, and the journal keeps which outline it came from.
+
+### Correction: `Enum` was proved by a cloud agent, not by the local swarm
+
+Commit `052cde9` says "Local swarm proves Erdos269Infinite/Enum ... Found by cloud planner, outline only on our own
+hardware". That is wrong. The cloud planner handed in a complete proof with no gaps, and no local model took part; only
+Lean ran here. Its line in `attempts.jsonl` names the worker `cloud-outlines`. From now on a planner's answer without
+gaps is recorded and committed as a cloud agent's complete proof. The planners may hand in complete proofs when a lemma
+is easy for them; outlines with gaps remain the main task.
