@@ -10,12 +10,20 @@
 --
 -- LEMMA_FINDER="<command>" turns on the Mathlib lemma finder: the model gets matching lemmas before
 -- its first try and again after each error. The command is called with `search "<question>" -k 8`.
-local ROUNDS = tonumber(os.getenv("ROUNDS") or "5")
+--
+-- ROUNDS tries with feedback make one attempt; SAMPLES independent attempts are made per lemma, so
+-- that "solved in k attempts" can be counted. MINUTES stops a run; finished attempts are kept.
+local ROUNDS = tonumber(os.getenv("ROUNDS") or "3")
+local SAMPLES = tonumber(os.getenv("SAMPLES") or "1")
+local MAX_TOKENS = math.floor(tonumber(os.getenv("MAX_TOKENS") or "8000"))
+local DEADLINE = os.time() + 60 * tonumber(os.getenv("MINUTES") or "600")
 local FINDER = os.getenv("LEMMA_FINDER") or ""
 local model, url, results = arg[1], arg[2], arg[3]
 assert(url and url:match("^http://inference:"), "only the local inference service is allowed")
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
 local TMP = "lean/.lake/tmp-local"
+if not results:match("^/") then results = ROOT .. "/" .. results end
+if not results:match("^/") then results = os.getenv("PWD") .. "/" .. results end
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local function run(cmd)
   local p = io.popen("cd " .. q(ROOT) .. " && " .. cmd .. "; echo \"rc=$?\""); local s = p:read("a"); p:close()
@@ -35,7 +43,7 @@ local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean fi
 local function ask(messages)
   write(base .. ".msgs", messages)
   local req = "jq -n --arg m " .. q(model) .. " --slurpfile x " .. q(TMP .. "/" .. tag .. ".msgs")
-    .. " '{model:$m, messages:$x[0], temperature:0.3, max_tokens:2500}' | curl -sS -m 600 " .. q(url .. "/chat/completions")
+    .. " '{model:$m, messages:$x[0], temperature:0.6, max_tokens:'" .. MAX_TOKENS .. "'}' | curl -sS -m 600 " .. q(url .. "/chat/completions")
     .. " -H 'content-type: application/json' -d @- > " .. q(TMP .. "/" .. tag .. ".reply")
   run(req)
   local text = run("jq -j '.choices[0].message.content // empty' " .. q(TMP .. "/" .. tag .. ".reply"))
@@ -78,10 +86,11 @@ local function proof_of(text)
   return body
 end
 
-for i = 4, #arg do
+for sample = 1, SAMPLES do for i = 4, #arg do
+  if os.time() > DEADLINE then print("time is up"); os.exit(0) end
   local commit, path = arg[i]:match("^(%x+):(.+)$")
   local name = path:match("([^/]+/[^/]+)%.lean$")
-  local done = run("grep -c " .. q('"lemma":"' .. name .. '"') .. " " .. q(results) .. " 2>/dev/null")
+  local done = run("grep -c " .. q('"lemma":"' .. name .. '","model":"' .. model .. '","sample":' .. sample .. ",") .. " " .. q(results) .. " 2>/dev/null")
   if (tonumber(done) or 0) == 0 then
     local file, rc = run("git show " .. q(commit .. ":" .. path)); assert(rc == 0, "no such file: " .. arg[i])
     local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. path)
@@ -113,7 +122,7 @@ for i = 4, #arg do
         .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
     end
     local f = assert(io.open(results, "a"))
-    f:write(('{"lemma":"%s","model":"%s","proved":%s,"rounds":%d,"tokens":%d,"seconds":%d,"experts":%s,"lookups":%d,"lookups_answered":%d}\n'):format(name, model, tostring(proved), used, tokens, os.time() - t0, tostring(FINDER ~= ""), lookups, hits)); f:close()
-    print(name, model, proved and "PROVED" or "not proved", used .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s", proved and "" or why:sub(1, 120))
+    f:write(('{"lemma":"%s","model":"%s","sample":%d,"proved":%s,"rounds":%d,"tokens":%d,"seconds":%d,"experts":%s,"lookups":%d,"lookups_answered":%d}\n'):format(name, model, sample, tostring(proved), used, tokens, os.time() - t0, tostring(FINDER ~= ""), lookups, hits)); f:close()
+    print(name, model, "attempt " .. sample, proved and "PROVED" or "not proved", used .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s", proved and "" or why:sub(1, 120))
   end
-end
+end end
