@@ -156,6 +156,101 @@ local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean fi
 local AUTOMATIC = { "  decide +kernel", "  intros\n  simp_all", "  intros\n  grind", "  intros\n  omega", "  intros\n  aesop",
   "  revert ρ\n  decide +kernel", "  intros\n  positivity", "  intros\n  nlinarith" }
 
+-- Keeps the first accepted proof of a lemma; the other workers see the file and drop the lemma.
+local function accept(me, p, whole)
+  if solved(p) then return "dropped" end
+  write(TMP .. "/solved/" .. me .. ".part", whole)
+  assert(os.rename(path(TMP .. "/solved/" .. me .. ".part"), path(TMP .. "/solved/" .. key(p) .. ".lean")))
+  return "proved"
+end
+
+-- One step at a time, for models trained to answer a proof state with a single tactic (BFS-Prover).
+-- Lean tries many candidates in one go: each is a copy of the theorem with its own name. A copy without
+-- errors is a proof; a copy whose only error is "unsolved goals" is a position to go on from.
+local function copies(head, statement, decl, bodies)
+  local text, ranges = head, {}
+  for k, body in ipairs(bodies) do
+    local _, before = text:gsub("\n", "")
+    text = text .. statement:gsub("theorem " .. decl:gsub("%p", "%%%0"), function() return "theorem " .. decl .. "_try" .. k end, 1)
+      .. ":= by\n" .. body .. "\n\n"
+    local _, after = text:gsub("\n", "")
+    ranges[k] = { before + 1, after }
+  end
+  return text, ranges
+end
+local function verdicts(out, file, ranges)
+  local v = {}
+  for k in ipairs(ranges) do v[k] = { errors = 0 } end
+  local marks = {}
+  for at, line, kind, start in ("\n" .. out .. "\n"):gmatch("()\n" .. file:gsub("%p", "%%%0") .. ":(%d+):%d+: (%a+)[^:\n]*: ()") do
+    marks[#marks + 1] = { at = at, line = tonumber(line), kind = kind, start = start }
+  end
+  for i, m in ipairs(marks) do
+    if m.kind == "error" then
+      local text = ("\n" .. out .. "\n"):sub(m.start, (marks[i + 1] and marks[i + 1].at or #out + 3) - 1)
+      for k, r in ipairs(ranges) do
+        if m.line >= r[1] and m.line <= r[2] then v[k].errors = v[k].errors + 1; v[k].state = text:match("^unsolved goals\n(.-)%s*$") end
+      end
+    end
+  end
+  return v
+end
+local STEP_TRIES = 8
+local function steps(me, w, p, file, a, b, decl, ns, stop)
+  local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0")) + 1
+  local head, statement = file:sub(1, start - 1), file:sub(start, a - 1)
+  local doc = head:match("()/%-%-[^%z]-%-/\n$")
+  if doc then head = head:gsub("/%-%-.-%-/\n$", function(d) return d:gsub("^/%-%-", "/-") end) end
+  local tail = ns and ("\nend " .. ns .. "\n") or ""
+  local relative = me .. "-steps.lean"
+  local function try(bodies)
+    local text, ranges = copies(head, statement, decl, bodies)
+    write("lean/.lake/tmp-swarm/check/" .. relative, text .. tail)
+    local out, rc = run("cd lean && flock .lake/tmp-swarm/slot" .. math.random(LEAN_SLOTS) .. " timeout 240 lake env lean .lake/tmp-swarm/check/" .. relative .. " 2>&1")
+    if rc ~= 0 and rc ~= 1 then return nil end
+    return verdicts(out, ".lake/tmp-swarm/check/" .. relative, ranges)
+  end
+  local first = try({ "  skip" })
+  if not first or not first[1].state then return "failed", nil, 0, 0 end
+  local open, seen, tokens, rounds = { { body = "", state = first[1].state, score = 0 } }, { [first[1].state] = true }, 0, 0
+  while #open > 0 and rounds < w.rounds and os.time() < stop do
+    if solved(p) then return "dropped", nil, rounds, tokens end
+    table.sort(open, function(x, y) return x.score > y.score end)
+    local node = table.remove(open, 1); rounds = rounds + 1
+    local t, counts, order = TMP .. "/chat/" .. me, {}, {}
+    write(t .. ".state", (node.state:match("^(.-)\n\n") or node.state) .. ":::")
+    for _ = 1, STEP_TRIES do
+      run("jq -n --arg m " .. q(w.model) .. " --rawfile s " .. q(t .. ".state") .. " '{model:$m, prompt:$s, temperature:" .. w.temperature
+        .. ", max_tokens:" .. w.max_tokens .. "}' > " .. q(t .. ".req"))
+      local _, rc = run("curl -sS -m " .. w.timeout .. " " .. q(w.url .. "/completions") .. " -H 'content-type: application/json' -d @" .. q(t .. ".req") .. " > " .. q(t .. ".reply"))
+      local _, bad = run("jq -e '.choices[0].text' " .. q(t .. ".reply") .. " >/dev/null 2>&1")
+      if rc ~= 0 or bad ~= 0 then return "service", nil, rounds, tokens end
+      tokens = tokens + (tonumber((run("jq -j '.usage.completion_tokens // 0' " .. q(t .. ".reply")))) or 0)
+      local tactic = run("jq -j '.choices[0].text' " .. q(t .. ".reply")):gsub("^.*:::", ""):gsub("^%s+", ""):gsub("%s+$", "")
+      local banned = refused(tactic)
+      for _, x in ipairs({ "sorry", "admit", "axiom", "native_decide", "unsafe" }) do if tactic:find("%f[%w_]" .. x .. "%f[^%w_]") then banned = x end end
+      if tactic ~= "" and not banned then
+        if not counts[tactic] then order[#order + 1] = tactic end
+        counts[tactic] = (counts[tactic] or 0) + 1
+      end
+    end
+    local bodies = {}
+    for i, tactic in ipairs(order) do bodies[i] = node.body .. "  " .. tactic:gsub("\n", "\n  ") .. "\n" end
+    local found = #bodies > 0 and try(bodies) or {}
+    for i, v in ipairs(found) do
+      if v.errors == 0 then
+        local whole = file:sub(1, a - 1) .. ":= by\n" .. bodies[i] .. file:sub(b + 1)
+        if lean(me, whole, ns .. "." .. decl) then return "proved", whole, rounds, tokens end
+      elseif v.errors == 1 and v.state and not seen[v.state] then
+        seen[v.state] = true
+        -- Steps the model suggests often are followed first.
+        open[#open + 1] = { body = bodies[i], state = v.state, score = node.score + math.log(counts[order[i]] / STEP_TRIES) }
+      end
+    end
+  end
+  return "failed", nil, rounds, tokens
+end
+
 local function worker(me, minutes, commit)
   math.randomseed(os.time(), #me)
   local fleet = DIR .. "/fleet.json"
@@ -179,7 +274,11 @@ local function worker(me, minutes, commit)
     local doc_text = file:match("Paper proof%.(.-)%-/") or ""
     local t0, tokens, cut, rounds, result = os.time(), 0, 0, 0, "failed"
     local messages
-    if w.style ~= "auto" then
+    if w.style == "steps" then
+      local whole
+      result, whole, rounds, tokens = steps(me, w, p, file, a, b, decl, ns, stop)
+      if result == "proved" then result = accept(me, p, whole) end
+    elseif w.style ~= "auto" then
       local goedel = w.style == "goedel"
       local task = goedel and ("Complete the following Lean 4 code:\n\n```lean4\n" .. file .. "```\n\nBefore producing the Lean 4 code to formally "
         .. "prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\nThe plan should highlight "
@@ -189,7 +288,7 @@ local function worker(me, minutes, commit)
       if notes then task = task .. "\n\nA colleague's last try, which Lean rejected. Use what is right in it, or take another way:\n" .. notes end
       messages = add(me, goedel and "[]" or add(me, "[]", "system", SYSTEM), "user", task)
     end
-    for round = 1, w.rounds do
+    for round = 1, w.style == "steps" and 0 or w.rounds do
       if solved(p) then result = "dropped"; break end
       rounds = round
       local body, err, helpers, text
@@ -209,9 +308,7 @@ local function worker(me, minutes, commit)
         local whole = file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1)
         local ok, out = lean(me, whole, ns .. "." .. decl)
         if ok then
-          write(TMP .. "/solved/" .. me .. ".part", whole)
-          if solved(p) then result = "dropped"
-          else assert(os.rename(path(TMP .. "/solved/" .. me .. ".part"), path(TMP .. "/solved/" .. key(p) .. ".lean"))); result = "proved" end
+          result = accept(me, p, whole)
           break
         end
         err = "Lean rejected it:\n" .. out:sub(1, 2500)
@@ -306,6 +403,10 @@ commands["self-test"] = function()
   check("a streamed answer is put together", join_stream(TMP .. "/stream-test"):gsub("%s+$", "") == '{"text":"a\\nbc","finish":"length","tokens":7}')
   write(TMP .. "/stream-test", 'data: {"choices":[{"delta":{"content":"a"},"finish_reason":null}]}\n\n')
   check("a broken-off answer has no finish reason", join_stream(TMP .. "/stream-test"):find('"finish":""', 1, true) ~= nil)
+  local text, ranges = copies("import X\n\n", "theorem t (n : Nat) : n = n ", "t", { "  skip", "  rfl", "  bad" })
+  check("copies get their own names and lines", text:find("theorem t_try3 ", 1, true) ~= nil and ranges[1][1] == 3 and ranges[2][1] == 6)
+  local v = verdicts("a.lean:3:30: error: unsolved goals\nn : Nat\n⊢ n = n\na.lean:6:1: warning: unused\na.lean:10:2: error: unknown tactic", "a.lean", ranges)
+  check("Lean's messages go to the right copy", v[1].errors == 1 and v[1].state == "n : Nat\n⊢ n = n" and v[2].errors == 0 and v[3].errors == 1 and not v[3].state)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
