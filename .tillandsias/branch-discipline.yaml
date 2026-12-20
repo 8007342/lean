@@ -1,8 +1,13 @@
 # Branch discipline (see the Tillandsias project-discipline skill).
-# Level 0: push to main freely while the project is a scaffold with no
-# production deploy wired. Raise to level 1 (integration branch `dev`,
-# pull requests into main) before Cloudflare Workers Builds is connected,
-# because then every push to main deploys. Levels only move forward.
+# Level 2 (operator, 2026-12-20): work on work/<id>, merge into `dev`, and release by merging `dev`
+# into `main`. Every push to main deploys lean.tlatoani.net through Cloudflare Workers Builds.
+# Plain git is enough: the forge mirror relays pushes. Levels only move forward.
 version: 1
-level: 0
+level: 2
 default_branch: main
+integration:
+  linux: dev
+  forge: dev
+  windows: dev
+  macos: dev
+work_ref: "work/[0-9]{3,4}-[a-z0-9]{4}"

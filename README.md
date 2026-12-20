@@ -42,19 +42,21 @@ flutter test
 npm run build        # scripts/build-web.sh -> build/web
 ```
 
-## Deploy (operator or forge step; not automated)
+## Deploy
 
-Cloudflare Worker with static assets (`wrangler.jsonc`), custom domain
-`lean.tlatoani.net`. There is no CI. With Cloudflare credentials available:
+Every push to `main` builds and deploys https://lean.tlatoani.net through Cloudflare Workers
+Builds (`npm run build`, then `npx wrangler deploy`). Work happens on `work/<id>` branches,
+which are merged into `dev`; merging `dev` into `main` is a release. There are no GitHub Actions.
+
+The problem pages are generated in the forge and committed, because the deploy build has no Lean:
 
 ```sh
 npm ci
-npm run build
-npx wrangler deploy
+node scripts/build-pages.mjs      # writes web/p, web/problems and web/blob
+lua scripts/journal.lua lint      # refuses private data
 ```
 
-`npm run deploy:check` (`wrangler deploy --dry-run`) validates the config
-without deploying.
+`npm run deploy:check` (`wrangler deploy --dry-run`) validates the config without deploying.
 
 ## Licence
 
