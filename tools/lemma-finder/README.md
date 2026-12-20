@@ -1,0 +1,58 @@
+# lemma-finder
+
+Asks in plain words which Mathlib lemma says something, and prints only names Lean accepts.
+It is expert E3 in `openspec/changes/lean-local-experts-runtime/design.md`. Everything stays on
+this computer: Lean lists the declarations, the local embedding service compares meanings.
+
+```sh
+cargo build --release --manifest-path tools/lemma-finder/Cargo.toml
+F=$CARGO_TARGET_DIR/release/lemma-finder
+$F search "a prime that divides a product divides a factor" -k 5   # --no-check is faster
+```
+
+| Reply starts with | Exit | Meaning |
+|---|---|---|
+| a name | 0 | best first: name, module:line, score, then the signature Lean printed |
+| `unsupported:` | 3 | best score is below the floor; Mathlib probably lacks it |
+| `not-ready:` | 1 | no index, an index for another Mathlib, or no Lean or embedding service |
+
+## Building the index
+
+Needed after each change of the Mathlib revision in `lean/lake-manifest.json`. Run both through
+`queue.submit` (`idempotent: true`):
+
+- `lemma-finder extract`, class build, about 2 minutes: names, types and docstrings from Lean's
+  environment (Mathlib, Batteries and Init, without tactics, private, deprecated or unnamed ones).
+- `lemma-finder build --minutes 24`, class light: stops after that time and resumes when run
+  again. Repeat it until it prints `complete`. All shards took 96 minutes together.
+
+Data: `~/.cache/tillandsias-project/lemma-index/` (or `$LEMMA_INDEX`), 350,136 records: 179 MB
+of vectors (512 dimensions, int8) and 126 MB of text.
+
+## Evaluation
+
+`lemma-finder eval dev|held|all` runs `eval.tsv`. The questions were written before the index
+existed; one expected name was corrected afterwards because Mathlib had renamed the theorem. The
+floor (0.755) was chosen on the development questions; the held-out ones were then run once.
+
+| | Development | Held out |
+|---|---|---|
+| Expected lemma in top 10 | 26/27 | 11/13 |
+| Expected lemma first | 11/27 | 6/13 |
+| Real questions refused | 0/27 | 0/13 |
+| Absent topics refused | 7/7 | 3/3 |
+| `grep -i` on a guessed name, first 10 matches | 19/27 | 11/13 |
+
+The grep row is generous to grep: it searches the full names Lean gave, and the guesses were
+written by someone who knows Mathlib's naming.
+
+Missed: two-colourable iff no odd cycle (rank 27), coprime divisor of a product (rank 20),
+pi is irrational (not in the top 100, though grep finds it at once).
+
+## Weaknesses
+
+- The floor is fragile: on the development questions the lowest real score was 0.759 and the
+  highest absent one 0.751. An answer above the floor can still be beside the point.
+- Lean confirms that a name exists, not that the lemma answers the question. Read the signature.
+- Short, famous facts without a docstring can be missed. Also try grep or `exact?`.
+- If you can guess the name, grep is about as good and quicker.

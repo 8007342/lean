@@ -1,0 +1,52 @@
+# question<TAB>accepted names, separated by |, or - when Mathlib lacks it<TAB>grep pattern guessed from the question alone
+# Every third question (3rd, 6th, ...) of each kind is held out: never used for tuning.
+If a function sends a finite set into a strictly smaller finite set, two different elements have the same image	Finset.exists_ne_map_eq_of_card_lt_of_maps_to	exists_ne_map_eq
+A subset of a finite set that has at least as many elements is the whole set	Finset.eq_of_subset_of_card_le	eq_of_subset_of_card
+The size of a union plus the size of the intersection is the sum of the two sizes	Finset.card_union_add_card_inter|Finset.card_inter_add_card_union	card_union_add
+The number of k-element subsets of a finite set is a binomial coefficient	Finset.card_powersetCard	card_powerset
+A family of subsets of an n-element set where none contains another has at most n choose n/2 members	IsAntichain.sperner	sperner
+If there are more than n times as many objects as boxes, some box holds more than n objects	Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to|Fintype.exists_lt_card_fiber_of_mul_lt_card	exists_lt_card
+A family of sets that pairwise intersect contains at most half of all subsets	Set.Intersecting.card_le	intersecting.*card
+For every n there is a prime number at least n	Nat.exists_infinite_primes	infinite_primes
+There is always a prime between n and 2n	Nat.exists_prime_lt_and_le_two_mul|Nat.bertrand	bertrand
+If a prime divides a product then it divides one of the factors	Nat.Prime.dvd_mul|Prime.dvd_or_dvd|Prime.dvd_mul|Nat.Prime.dvd_or_dvd	prime.*dvd_mul
+Raising a nonzero residue to the power p minus 1 gives 1 modulo a prime p	ZMod.pow_card_sub_one_eq_one|Int.ModEq.pow_card_sub_one_eq_one	pow_card_sub_one
+The factorial of p minus 1 is congruent to -1 modulo a prime p	ZMod.wilsons_lemma|Nat.prime_iff_fac_equiv_neg_one	wilson
+There are infinitely many primes congruent to a modulo q when a and q are coprime	Nat.infinite_setOf_prime_and_eq_mod|Nat.forall_exists_prime_gt_and_eq_mod|Nat.infinite_setOf_prime_and_modEq|Nat.forall_exists_prime_gt_and_modEq	dirichlet
+A prime that is not 3 modulo 4 is a sum of two squares	Nat.Prime.sq_add_sq	sum_two_squares
+If a is coprime to b and divides b times c, then a divides c	Nat.Coprime.dvd_of_dvd_mul_left|IsCoprime.dvd_of_dvd_mul_left	coprime.*dvd_of_dvd_mul
+The greatest common divisor times the least common multiple of two numbers is their product	Nat.gcd_mul_lcm|gcd_mul_lcm	gcd_mul_lcm
+The least common multiple of two numbers divides m exactly when both numbers divide m	Nat.lcm_dvd_iff|lcm_dvd_iff	lcm_dvd
+The least common multiple over a finite set divides a when every member does	Finset.lcm_dvd_iff|Finset.lcm_dvd	finset.*lcm
+Adding Euler's phi over all divisors of n gives n	Nat.sum_totient|Nat.sum_totient'	sum_totient
+The square root of two is irrational	irrational_sqrt_two|Nat.Prime.irrational_sqrt	irrational_sqrt
+Pi is an irrational number	irrational_pi	irrational_pi
+An irrational number has infinitely many rational approximations with error below one over the denominator squared	Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational|Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational	exists_rat_abs_sub
+The sum of an irrational number and a rational number is irrational	Irrational.add_ratCast|Irrational.ratCast_add	irrational.add
+Numbers that are extremely well approximated by rationals are transcendental	Liouville.transcendental	transcendental.*approx
+The harmonic series diverges	Real.not_summable_one_div_natCast|Real.not_summable_natCast_inv|Real.tendsto_sum_range_one_div_nat_succ_atTop	harmonic
+The sum of the reciprocals of the squares is pi squared over six	hasSum_zeta_two|riemannZeta_two	zeta_two
+The sum of one over n to the p converges exactly when p is greater than 1	Real.summable_one_div_nat_rpow|Real.summable_nat_rpow_inv|Real.summable_one_div_nat_pow|Real.summable_nat_pow_inv	summable_one_div
+The infinite geometric series with ratio r below one sums to one over one minus r	tsum_geometric_of_lt_one|hasSum_geometric_of_lt_one|tsum_geometric_of_norm_lt_one|hasSum_geometric_of_norm_lt_one|tsum_geometric_of_abs_lt_one|hasSum_geometric_of_abs_lt_one	sum_geometric
+An alternating series whose terms decrease to zero converges	Antitone.tendsto_alternating_series_of_tendsto_zero|Antitone.cauchySeq_alternating_series_of_tendsto_zero	alternating_series
+The sum of the reciprocals of the primes diverges	Nat.Primes.not_summable_one_div|not_summable_one_div_on_primes	not_summable.*prime
+A graph can be coloured with two colours exactly when it has no odd cycle	SimpleGraph.isBipartite_iff_forall_walk_even_length	bipartite_iff
+A set of mutually adjacent vertices has at most as many members as there are colours in a proper colouring	SimpleGraph.IsClique.card_le_of_colorable|SimpleGraph.IsClique.card_le_of_coloring|SimpleGraph.IsClique.card_le_chromaticNumber|SimpleGraph.cliqueNum_le_chromaticNumber	clique.*chromatic
+The complete graph on n vertices needs n colours	SimpleGraph.chromaticNumber_top|SimpleGraph.chromaticNumber_completeGraph	chromaticNumber_complete
+The degrees of all vertices add up to twice the number of edges	SimpleGraph.sum_degrees_eq_twice_card_edges	sum_degrees
+If every finite subgraph can be mapped to a finite graph, such as a colouring, then the whole infinite graph can	SimpleGraph.nonempty_hom_of_forall_finite_subgraph_hom	colorable.*finite
+The angles of a triangle add up to pi	EuclideanGeometry.angle_add_angle_add_angle_eq_pi	angle_add_angle
+In a right triangle the square of the hypotenuse is the sum of the squares of the other sides	EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two|InnerProductGeometry.norm_add_sq_eq_norm_sq_add_norm_sq'|InnerProductGeometry.norm_add_sq_eq_norm_sq_add_norm_sq_iff_angle_eq_pi_div_two	pythagor
+For four points on a circle, the products of opposite sides add up to the product of the diagonals	EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical	ptolemy
+The weighted geometric mean is at most the weighted arithmetic mean	Real.geom_mean_le_arith_mean_weighted|NNReal.geom_mean_le_arith_mean_weighted|Real.geom_mean_le_arith_mean2_weighted|NNReal.geom_mean_le_arith_mean2_weighted|Real.geom_mean_le_arith_mean	geom_mean_le
+The absolute value of an inner product is at most the product of the norms	abs_real_inner_le_norm|norm_inner_le_norm	cauchy_schwarz
+The Leray projection onto divergence-free vector fields is bounded	-	leray
+The Aubin-Lions lemma: a compact embedding of Bochner spaces from bounds on time derivatives	-	aubin
+Global existence of weak solutions of the Navier-Stokes equations	-	navier
+Every planar graph can be coloured with four colours	-	four_col
+The primes contain arbitrarily long arithmetic progressions	-	green_tao
+Calderon-Zygmund singular integral operators are bounded on L^p	-	calderon
+The plane cannot be coloured with four colours so that points at unit distance differ in colour	-	unit_dist
+A graph is perfect exactly when it has no odd hole and no odd antihole	-	perfect_graph
+The Atiyah-Singer index theorem for elliptic operators	-	atiyah
+Every elliptic curve over the rationals is modular	-	modularity
