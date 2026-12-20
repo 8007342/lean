@@ -129,7 +129,7 @@ local function allowed(url) return url:match("^http://inference:%d+/") ~= nil or
 -- The router decides for itself, so it is not asked.
 local function loaded(w)
   if not w.url:match("^http://inference:") then return true end
-  local names = run("curl -sS -m 20 " .. q(w.url .. "/health") .. " | jq -r '.all_models_loaded[]|select(.status==\"ready\")|.model_name'")
+  local names = run("curl -sS -m 20 " .. q(w.url .. "/health") .. " | jq -r '.all_models_loaded[]|select(.status==\"ready\" or .status==\"in_use\")|.model_name'")
   return ("\n" .. names):find("\n" .. w.model .. "\n", 1, true) ~= nil
 end
 -- "No room right now" (503 with Retry-After) is not a failure: the seconds to wait, or nil.
