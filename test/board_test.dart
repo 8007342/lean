@@ -48,12 +48,18 @@ void main() {
       List<Map<String, dynamic>> reviews = const [],
     }) => exportProblems(
       problems: [
-        {'id': 'x', 'status': 'statement', ...problem},
+        {'id': 'x', 'status': 'statement', 'decl': 'D.x', ...problem},
       ],
       report: {
         'inputs': {file: 'abc'},
         'results': {
-          'x': {'level': level, 'axioms': <String>[], 'reason': ''},
+          'x': {
+            'decl': 'D.x',
+            'module': 'X',
+            'level': level,
+            'axioms': <String>[],
+            'reason': '',
+          },
         },
       },
       reviews: reviews,
@@ -94,6 +100,15 @@ void main() {
         () => export(problem: {'module': 'X', 'id': 'y'}),
         throwsFormatException,
       );
+    });
+
+    test('an entry pointed at another proof is refused', () {
+      for (final p in [
+        {'module': 'Y'},
+        {'module': 'X', 'decl': 'D.y'},
+      ]) {
+        expect(() => export(problem: p), throwsFormatException, reason: '$p');
+      }
     });
 
     test('a review counts only for the same statement file', () {

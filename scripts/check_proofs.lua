@@ -144,7 +144,7 @@ local function problems_command()
   for _, line in ipairs(list([[jq -r '.problems[] | select(.module) | [.id, .decl, .module] | @tsv' problems.json]])) do
     local id, decl, module = line:match("^([^\t]+)\t([^\t]+)\t([^\t]+)$")
     if not id then die("a problem with a module also needs a decl: " .. line) end
-    items[#items + 1] = { id = id, decl = decl,
+    items[#items + 1] = { id = id, decl = decl, module = module,
       stmt = "LeanBoard.Statements." .. module, proof = "LeanBoard.Proofs." .. module }
   end
   check(items)
@@ -162,8 +162,8 @@ local function problems_command()
     for a in it.axioms:gmatch("[^,]+") do ax[#ax + 1] = a end
     table.sort(ax)
     for j, a in ipairs(ax) do ax[j] = json(a) end
-    res[i] = ('    %s: {\n      "level": %s,\n      "axioms": [%s],\n      "reason": %s\n    }')
-      :format(json(it.id), json(it.level), table.concat(ax, ", "), json(it.reason))
+    res[i] = ('    %s: {\n      "decl": %s,\n      "module": %s,\n      "level": %s,\n      "axioms": [%s],\n      "reason": %s\n    }')
+      :format(json(it.id), json(it.decl), json(it.module), json(it.level), table.concat(ax, ", "), json(it.reason))
     print(it.id .. ": " .. it.level .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
     if it.detail then io.stderr:write(it.detail) end
   end

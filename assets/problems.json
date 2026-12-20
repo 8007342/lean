@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T08:25:30.730772Z",
+  "generated": "2026-12-20T08:47:43.657223Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -20,19 +20,32 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T08:25:30Z"
+        "checkedAt": "2026-12-20T08:47:43Z"
       }
     },
     {
       "id": "erdos-1084-easy-upper-d2",
       "title": "Erdős 1084: easy upper bound in the plane",
-      "status": "statement",
-      "latex": "f_2(n) < 3n",
-      "lean": "-- Upstream: FormalConjectures/ErdosProblems/1084.lean\n-- theorem erdos_1084.variants.easy_upper_d2 : f 2 n < 3 * n := by sorry\n-- (paraphrased; port the exact statement before proving)",
+      "status": "proved",
+      "latex": "f_2(n) < 3n \\quad \\text{for } n \\ge 1",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #1084",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean",
       "licence": "Apache-2.0",
-      "notes": "Research solved upstream, no formal proof linked. Docstring calls it easy to check. f is defined with a supremum over finite point sets in R^d; check the supremum is well behaved before investing."
+      "notes": "Proved here by a planner and five smaller provers, as a test of cooperating agents. This is a known result, not a first proof: a stronger bound, 3n - c√n, already has a Lean proof registered elsewhere (PALOMAR-2026-12-13-000011). How this proof came about: lean/journal/erdos-1084.",
+      "decl": "Erdos1084.erdos_1084.variants.easy_upper_d2",
+      "lean": "import LeanBoard.Proofs.Erdos1084EasyUpperD2.SectorInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.DistOfInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.CountByOrientation\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.ExistsTop\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.FLe\n\n/-!\n# Erdős 1084, the easy upper bound in the plane\n\nPoint each unit-distance pair upwards (to the right if it is horizontal). A point has at most three\nupward neighbours, one in each of three 60° sectors, and a top point has none. So there are at most\n`3 * (n - 1)` pairs.\n-/\n\nnamespace Erdos1084\n\nopen scoped Finset EuclideanGeometry\n\nvariable {n : ℕ}\n\n/-- `q` is higher than `p`, or equally high and further right. -/\nprivate def Above (p q : ℝ^ 2) : Prop := p 1 < q 1 ∨ (p 1 = q 1 ∧ p 0 < q 0)\n\nprivate theorem above_total (p q : ℝ^ 2) (h : p ≠ q) : Above p q ∨ Above q p := by\n  unfold Above\n  rcases lt_trichotomy (p 1) (q 1) with h1 | h1 | h1\n  · exact .inl (.inl h1)\n  · rcases lt_trichotomy (p 0) (q 0) with h0 | h0 | h0\n    · exact .inl (.inr ⟨h1, h0⟩)\n    · refine absurd ?_ h\n      ext i\n      fin_cases i\n      · exact h0\n      · exact h1\n    · exact .inr (.inr ⟨h1.symm, h0⟩)\n  · exact .inr (.inl h1)\n\nprivate theorem coords_of_dist {p q : ℝ^ 2} (h : dist p q = 1) :\n    (q 0 - p 0) ^ 2 + (q 1 - p 1) ^ 2 = 1 := by\n  rw [dist_comm, EuclideanSpace.dist_eq, Real.sqrt_eq_one, Fin.sum_univ_two] at h\n  simpa [Real.dist_eq, sq_abs] using h\n\nprivate theorem above_coords {p q : ℝ^ 2} (h : Above p q) :\n    0 < q 1 - p 1 ∨ (q 1 - p 1 = 0 ∧ 0 < q 0 - p 0) := by\n  rcases h with h | ⟨h, h'⟩\n  · exact .inl (sub_pos.2 h)\n  · exact .inr ⟨by rw [h, sub_self], sub_pos.2 h'⟩\n\nopen Classical in\n/-- At most three upward neighbours: the sector map into `Bool × Bool` is injective and misses\n`(true, false)`. -/\nprivate theorem card_above_le_three {s : Finset (ℝ^ 2)}\n    (hs : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) (p : ℝ^ 2) :\n    #{q ∈ s | Above p q ∧ dist p q = 1} ≤ 3 := by\n  let g : ℝ^ 2 → Bool × Bool := fun q =>\n    (decide (1 / 2 < q 0 - p 0), decide (-(1 / 2) < q 0 - p 0))\n  let t : Finset (Bool × Bool) := {(true, true), (false, true), (false, false)}\n  have ht : #t = 3 := by decide\n  rw [← ht]\n  refine Finset.card_le_card_of_injOn g ?_ ?_\n  · intro q _\n    by_cases h1 : 1 / 2 < q 0 - p 0\n    · have h2 : -(1 / 2) < q 0 - p 0 := by linarith\n      simp only [g, t, h1, h2]; decide\n    · by_cases h2 : -(1 / 2) < q 0 - p 0 <;> simp only [g, t, h1, h2] <;> decide\n  · intro q hq q' hq' hg\n    simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hq hq'\n    obtain ⟨hqs, hqa, hqd⟩ := hq\n    obtain ⟨hqs', hqa', hqd'⟩ := hq'\n    simp only [g, Prod.mk.injEq, decide_eq_decide] at hg\n    by_contra hne\n    exact absurd (dist_lt_one_of_inner hqd hqd' (sector_inner (coords_of_dist hqd)\n      (coords_of_dist hqd') (above_coords hqa) (above_coords hqa') hg.1 hg.2))\n      (not_lt.2 (hs q hqs q' hqs' hne))\n\n/-- It is easy to check that $f_2(n) < 3n$. -/\ntheorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n < 3 * n := by\n  classical\n  have key : f 2 n ≤ (n - 1) * 3 := by\n    refine f_le_of_forall fun s hcard hs => ?_\n    obtain ⟨p, hp, htop⟩ := exists_top (Finset.card_pos.1 (by omega : 0 < #s))\n    refine (unitDistNum_le_sum s Above above_total).trans ?_\n    have h0 : #{q ∈ s | Above p q ∧ dist p q = 1} = 0 :=\n      Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun q hq h => htop q hq h.1)\n    rw [← Finset.add_sum_erase s _ hp, h0, zero_add, ← hcard, ← Finset.card_erase_of_mem hp]\n    exact Finset.sum_le_card_nsmul _ _ 3 fun q _ => card_above_le_three hs q\n  omega\n\nend Erdos1084",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-20T08:47:43Z"
+      }
     },
     {
       "id": "erdos-889-v0-gt-1",
