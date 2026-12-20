@@ -48,3 +48,14 @@ On 2026-12-20, from three short trials on lemmas of Erdős 889 that were already
 - `EvenDerangement4` was proved by the tactic list, without a model. The line that did it, `revert ρ` and then
   `decide +kernel`, is in the list because the cloud planner had noted that this lemma can be decided by the kernel.
 - Every lemma file holds a short paper proof and Mathlib names written by the cloud planner, and every worker sees them.
+
+## Splitting a lemma into smaller ones (added 2026-12-20, 20:45 UTC)
+
+A model may hand in an outline whose hard steps are `sorry`, at most six. Lean checks the rest, `extract_goal` states
+each gap, and each gap becomes a lemma that any worker can take, before the larger lemmas. Lean then checks that the
+outline closes the original goal with those lemmas. When all of them are proved, the pieces are put together and Lean
+checks the whole proof again; only that is published. A gap may be split once more, not further. At most three
+outlines per lemma.
+
+Trial on a theorem made for the purpose: an outline with two gaps, both closed by Lean's own tactics, then put together
+and accepted by Lean.

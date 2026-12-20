@@ -35,6 +35,7 @@ local function exists(p) local f = io.open(path(p)); if f then f:close() end; re
 local function field(json_file, filter) return (run("jq -j " .. q(filter) .. " " .. q(json_file)):gsub("%s+$", "")) end
 
 local prompts = dofile(path("scripts/prompts.lua"))
+local sketch = dofile(path("scripts/sketch.lua"))
 -- The rules for reading a proof out of a reply are the ones the comparison uses.
 local source = assert(read("scripts/local_prover.lua"))
 local proof_of = assert(load(assert(source:match("\n(local FORBIDDEN.-)\nfor sample = ")) .. "\nreturn proof_of"))()
@@ -79,10 +80,20 @@ local function better(a, b)
   for i = 1, #a do if a[i] ~= b[i] then return a[i] < b[i] end end
   return false
 end
+local function current()
+  local list = {}
+  for l in (read(TMP .. "/subs.txt") or ""):gmatch("[^\n]+") do list[#list + 1] = l end
+  for _, l in ipairs(lemmas) do list[#list + 1] = l end
+  return list
+end
+local function lemma_text(p, commit)
+  if p:match("^lean/%.lake/") then return read(p), 0 end
+  return run("git show " .. q(commit .. ":" .. p))
+end
 local function choose(me, w)
   local mine, all = history(me)
   local best, rank, later
-  for i, p in ipairs(lemmas) do
+  for i, p in ipairs(current()) do
     local n = name_of(p)
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     if m < w.attempts and not solved(p) then
@@ -185,7 +196,8 @@ end
 local SYSTEM = "You are an expert in Lean 4 and Mathlib. You are given a Lean file with one theorem whose proof is `sorry`. "
   .. "Reply with one ```lean code block that holds the whole proof of that theorem, starting at the word `theorem`. "
   .. "You may put helper lemmas before it, each fully proved. Keep the statement exactly as it is. "
-  .. "Do not use sorry, axioms or native_decide. Use current Lean 4 Mathlib names."
+  .. "Do not use axioms or native_decide. Use current Lean 4 Mathlib names. If one step is too hard, you may write "
+  .. "`sorry` for that step only, at most six times: Lean checks the rest, and each gap becomes a lemma of its own."
 
 -- Proofs worth trying before any model is asked. No tokens, only Lean.
 local AUTOMATIC = { "  decide +kernel", "  intros\n  simp_all", "  intros\n  grind", "  intros\n  omega", "  intros\n  aesop",
@@ -286,6 +298,96 @@ local function steps(me, w, p, file, a, b, decl, ns, stop)
   return "failed", nil, rounds, tokens
 end
 
+-- An outline with gaps: Lean checks it, `extract_goal` states each gap, and each gap becomes a lemma of its own.
+-- Then Lean checks that the outline closes the original goal with those lemmas, still unproved. Returns the number of
+-- gaps, or nil and what to tell the model.
+local MAX_OUTLINES, MAX_GAPS, MAX_DEPTH = 3, 6, 2
+local function check_text(me, text)
+  local file = TMP:gsub("^lean/", "") .. "/check/" .. me .. "-outline.lean"
+  write("lean/" .. file, text)
+  return (run_lean(file))
+end
+local function depth(p) local _, n = p:gsub("%.s%d+%.", ""); return n end
+local function try_sketch(me, p, file, a, b, decl, ns, text)
+  if depth(p) >= MAX_DEPTH then return nil, "This lemma is already a part of a part: prove it in full, without `sorry`." end
+  local n = tonumber(read(TMP .. "/sketch/" .. key(p) .. ".count") or "0") or 0
+  if n >= MAX_OUTLINES then return nil, "Enough outlines of this lemma are waiting: prove it in full, without `sorry`." end
+  local body, err, helpers = proof_of((text:gsub("%f[%w_]sorry%f[^%w_]", "SKETCHGAP")), decl)
+  if not body then return nil, err end
+  if (helpers or ""):find("SKETCHGAP", 1, true) then return nil, "Helper lemmas must be fully proved; leave gaps only in the main proof." end
+  body = body:gsub("SKETCHGAP", "sorry")
+  local bad = refused((helpers or "") .. "\n" .. body)
+  if bad then return nil, "The proof uses `" .. bad .. "`, which is not allowed." end
+  local gaps = sketch.holes(body)
+  if #gaps > MAX_GAPS then return nil, "Leave at most " .. MAX_GAPS .. " gaps." end
+  local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
+  local at = file:sub(1, start):match("()\n/%-%-.-%-/\n$") or start
+  local head, statement, tail = file:sub(1, at), file:sub(at + 1, a - 1), file:sub(b + 1)
+  local out = check_text(me, sketch.with_print(head) .. helpers .. "\n" .. statement .. ":= by\n"
+    .. sketch.fill(body, function() return "extract_goal; sorry" end) .. "\n" .. tail)
+  if out:find(": error", 1, true) then return nil, "Lean rejected the outline:\n" .. out:sub(1, 2500) end
+  local said = sketch.extracted(out)
+  if #said ~= #gaps then return nil, "Lean could not state the gaps of this outline. Prove the steps instead." end
+  n = n + 1
+  local id = key(p) .. ".s" .. n
+  local stubs, names = "", {}
+  for k, st in ipairs(said) do names[k] = decl .. "_s" .. n .. "_" .. k; stubs = stubs .. sketch.stub(names[k], st) .. "\n" end
+  local outline = head .. helpers .. "\n" .. stubs .. statement .. ":= by\n"
+    .. sketch.fill(body, function(k) return "apply " .. names[k] .. " <;> assumption" end) .. "\n" .. tail
+  local out2 = check_text(me, outline)
+  if out2:find(": error", 1, true) then return nil, "With its gaps as lemmas, the outline does not close the goal:\n" .. out2:sub(1, 2000) end
+  write(TMP .. "/sketch/" .. key(p) .. ".count", tostring(n))
+  write(TMP .. "/sketch/" .. id .. ".lean", outline)
+  write(TMP .. "/sketch/" .. id .. ".head", head); write(TMP .. "/sketch/" .. id .. ".tail", tail)
+  local f = assert(io.open(path(TMP .. "/subs.txt"), "a"))
+  for k, st in ipairs(said) do
+    local part = TMP .. "/sub/" .. id .. "." .. k .. ".lean"
+    write(part, head .. sketch.stub(names[k], st) .. tail)
+    write(TMP .. "/sketch/" .. id .. "." .. k .. ".stub", sketch.stub(names[k], st))
+    f:write(part .. "\n")
+  end
+  f:close()
+  f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
+  return #said
+end
+
+-- When every gap of an outline is proved, the outline with those proofs in place is checked as a whole.
+local function assemble_all(commit)
+  local progress = true
+  while progress do
+    progress = false
+    for line in (read(TMP .. "/sketches.txt") or ""):gmatch("[^\n]+") do
+      local id, parent, count = line:match("^(%S+)\t(%S+)\t(%d+)$")
+      if id and not solved(parent) and not exists(TMP .. "/sketch/" .. id .. ".failed") then
+        local head, tail, stubs, proved, ready = read(TMP .. "/sketch/" .. id .. ".head"), read(TMP .. "/sketch/" .. id .. ".tail"), {}, {}, true
+        for k = 1, tonumber(count) do
+          local part = TMP .. "/sub/" .. id .. "." .. k .. ".lean"
+          local stub = read(TMP .. "/sketch/" .. id .. "." .. k .. ".stub")
+          local name = stub:match("^theorem (%S+)")
+          local done = solved(part) and sketch.middle(read(TMP .. "/solved/" .. key(part) .. ".lean"), head, tail)
+          if not done then ready = false; break end
+          stubs[name], proved[name] = stub, done
+        end
+        if ready then
+          local whole = sketch.assemble(read(TMP .. "/sketch/" .. id .. ".lean"), stubs, proved)
+          local file = lemma_text(parent, commit)
+          local a = file:find(":= by\n  sorry\n", 1, true)
+          local decl, ns = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)"), file:match("\nnamespace (%S+)")
+          local t0 = os.time()
+          local ok = whole and lean("assembler", whole, ns .. "." .. decl)
+          print("assembler", name_of(parent), ok and "the parts make a proof" or "the parts do not fit together")
+          local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
+          f:write(('{"lemma":"%s","worker":"assembler","model":"assembled from %s parts","attempt":1,"result":"%s","rounds":1,"tokens":0,"cut_off":0,"too_slow":0,"seconds":%d,"at":"%s"}\n')
+            :format(name_of(parent), count, ok and "proved" or "failed", os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
+          if ok then accept("assembler", parent, whole); progress = true end
+          -- A failed outline is not tried again: mark it by its id.
+          if not ok then write(TMP .. "/sketch/" .. id .. ".failed", "") end
+        end
+      end
+    end
+  end
+end
+
 local function worker(me, minutes, commit)
   math.randomseed(os.time(), #me)
   local fleet = DIR .. "/fleet.json"
@@ -293,14 +395,14 @@ local function worker(me, minutes, commit)
   local w = { model = get("model", '""'), url = get("url", '"http://inference:13305/api/v1"'), style = get("style", '"chat"'),
     rounds = tonumber(get("rounds", "2")), attempts = tonumber(get("attempts", "1")), after = tonumber(get("after", "0")),
     max_tokens = tonumber(get("max_tokens", "8000")), temperature = get("temperature", "0.6"), timeout = tonumber(get("timeout_s", "1800")),
-    notes = get("reads_notes", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
+    notes = get("reads_notes", "false") == "true", sketch = get("sketch", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
   assert(w.style == "auto" or allowed(w.url), "only the Tillandsias inference service or the forge's router is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
   local stop, failures, waiting = os.time() + 60 * minutes, 0, false
   while os.time() < stop do
     local p, try = choose(me, w)
     if not p then break end
-    if w.style ~= "auto" and not loaded(w) then
+    if w.style ~= "auto" and w.style ~= "replay" and not loaded(w) then
       -- Models take turns on the card: a worker waits for the shift in which its model is loaded.
       if not waiting then print(me, "waiting for its model to be loaded"); waiting = true end
       run("sleep 30"); goto next
@@ -309,7 +411,7 @@ local function worker(me, minutes, commit)
     if try == "later" then run("sleep 20"); goto next end
     write(TMP .. "/active/" .. me, key(p))
     local name = name_of(p)
-    local file, rc = run("git show " .. q(commit .. ":" .. p)); assert(rc == 0, "no such file: " .. p)
+    local file, rc = lemma_text(p, commit); assert(rc == 0 and file, "no such file: " .. p)
     local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. p)
     local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
     local ns = file:match("\nnamespace (%S+)")
@@ -335,12 +437,19 @@ local function worker(me, minutes, commit)
       if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
       else
         local n, reason
-        text, n, reason, pause = ask(me, w, messages, p); tokens = tokens + n
+        if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me) or "", 0, "stop"
+        else text, n, reason, pause = ask(me, w, messages, p) end
+        tokens = tokens + n
         if not text then result = reason == "solved" and "dropped" or "service"; break end
         if reason == "length" then cut = cut + 1 end
         body, err, helpers = proof_of(text, decl)
         local bad = body and refused((helpers or "") .. "\n" .. body)
         if bad then body, err = nil, "The proof uses `" .. bad .. "`, which is not allowed." end
+        if not body and w.sketch and err and err:find("`sorry`", 1, true) then
+          local parts, why = try_sketch(me, p, file, a, b, decl, ns, text)
+          if parts then result = "sketched"; print(me, name, "outline accepted, " .. parts .. " gaps are now lemmas of their own"); break end
+          err = why
+        end
       end
       if body then
         local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
@@ -393,7 +502,9 @@ local function publish(p, commit)
   if run("git branch --show-current"):gsub("%s", "") ~= "work/0889-runs" then print("not on work/0889-runs, not committing"); return end
   write(p, proof)
   local who = run("jq -rs --arg l " .. q(name_of(p)) .. " '[.[]|select(.lemma==$l and .result==\"proved\")][0].model // \"\"' " .. q(DIR .. "/attempts.jsonl")):gsub("%s+$", "")
-  local message = "Local swarm proves " .. name_of(p) .. "\n\nFound by " .. (who == "" and "Lean's own tactics, without a model" or who)
+  local credit = (who == "" or who == "none") and "Lean's own tactics, without a model"
+    or who:match("^assembled") and ("the swarm, " .. who .. " that its workers proved one by one") or who
+  local message = "Local swarm proves " .. name_of(p) .. "\n\nFound by " .. credit
     .. " on our own hardware. Lean accepts it with the standard axioms.\n\n"
     .. "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01ALj27Rbe9Ca5zFUntwDPKP\n"
   write(TMP .. "/message", message)
@@ -406,18 +517,19 @@ local commands = {}
 function commands.start()
   local minutes = tonumber(arg[2] or "25")
   local commit = read(TMP .. "/commit")
-  run("mkdir -p " .. TMP .. "/solved " .. TMP .. "/notes " .. TMP .. "/active " .. TMP .. "/chat " .. TMP .. "/check " .. TMP .. "/log")
+  run("mkdir -p " .. TMP .. "/sketch " .. TMP .. "/sub " .. TMP .. "/replay " .. TMP .. "/solved " .. TMP .. "/notes " .. TMP .. "/active " .. TMP .. "/chat " .. TMP .. "/check " .. TMP .. "/log")
   if not commit then commit = run("git rev-parse HEAD"):gsub("%s", ""); write(TMP .. "/commit", commit) end
   local names = run("jq -r '.workers[]|select(.off|not)|.name' " .. q(DIR .. "/fleet.json"))
   write(TMP .. "/workers.txt", names)
   local pids = {}
   for me in names:gmatch("[^\n]+") do
     write(TMP .. "/active/" .. me, "")
-    local pid = run("lua scripts/swarm.lua worker " .. q(me) .. " " .. minutes .. " " .. commit .. " >> " .. q(TMP .. "/log/" .. me) .. " 2>&1 < /dev/null & echo $!")
+    local pid = run("lua " .. q(arg[0]) .. " worker " .. q(me) .. " " .. minutes .. " " .. commit .. " >> " .. q(TMP .. "/log/" .. me) .. " 2>&1 < /dev/null & echo $!")
     pids[#pids + 1] = pid:match("%d+")
   end
   while true do
     local _, alive = run("r=1; for p in " .. table.concat(pids, " ") .. "; do grep -q '^State:[[:space:]]*[^Z[:space:]]' /proc/$p/status 2>/dev/null && r=0; done; (exit $r)")
+    assemble_all(commit)
     if not TRIAL then for _, p in ipairs(lemmas) do if solved(p) then publish(p, commit) end end end
     if alive ~= 0 then break end
     run("sleep 10")
@@ -471,6 +583,7 @@ commands["self-test"] = function()
   check("out of time twice on a healthy computer is the proof's fault", info.slow and out:find("ran out of time", 1, true) ~= nil)
   codes, n, info = { 124, 124, 0 }, 0, {}
   check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
+  sketch.self_test(check)
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
