@@ -111,8 +111,8 @@ export function centilean() {
   const rows = [ // counted by Lean on 20 December 2026; tokens from the journals
     [run('erdos-1084-easy-upper-d2', 'Erdős 1084'), 'Proved and checked', '5 of 5', '0', '0', num(265403)],
     [run('erdos-889-v0-gt-1', 'Erdős 889'), 'Proved and checked', '5 of 5', '0', '0', num(58629)],
-    [run('erdos-269-infinite', 'Erdős 269'), 'All lemmas closed, full check pending', '13 of 13', '0', '0', num(169658)],
-    [run('erdos-835', 'Erdős 835'), 'All lemmas closed, full check pending', '10 of 10', '0', '0', num(154521)],
+    [run('erdos-269-infinite', 'Erdős 269'), 'Proved and checked', '13 of 13', '0', '0', num(169658)],
+    [run('erdos-835', 'Erdős 835'), 'Proved and checked', '10 of 10', '0', '0', num(154521)],
   ];
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif({ motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' })}</div><div>

@@ -220,7 +220,7 @@ ${tile(`${localAccepted} of ${num(localAttempts)}`, 'local-model attempts in the
 </dl>
 
 <h2 id="problems">Each problem</h2>
-<p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough: the full check has to run again.</p>
+<p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough.</p>
 ${legend(Object.keys(KINDS))}
 <div class="probs">
 ${d.rows.map((r) => `<div class="prob"><p><a href="/p/${r.id}/">${esc(r.short)}</a> <span class="chip ${r.checked ? 's-checked' : 's-progress'}">${esc(r.statusText)}</span></p>
@@ -298,7 +298,7 @@ ${cut.map((w) => `<tr><td>${esc(w.name)}</td><td>${esc(w.model)}</td><td>${num(w
 <li><strong>Small local models alone rarely close research-level lemmas.</strong> On the ${d.swarmLemmas} open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other ${planner}.</li>
 <li><strong>Splitting a lemma into smaller gap lemmas is in place.</strong> A worker may hand in an outline; Lean checks it, each gap becomes a lemma any worker can take, and the pieces are checked again when put together.</li>
 <li><strong>A first version of CentiLEAN’s search rules now chooses what the swarm works on.</strong> It started when only a few lemmas were left, so this run cannot show whether it helps. It also held back <code>SummableLcm</code>, whose proof was right, because our own out-of-date files had made it fail too often. <a href="/centilean/">Read the proposal</a>.</li>
-<li><strong>Memory is our current limit.</strong> The last step of the full check for Erdős 269 and 835 needs more than the 16 GiB it was given.</li>
+<li><strong>A check that runs out of memory may be asking for too much at once.</strong> The full check of Erdős 269 and 835 was stopped at 16 GiB, and we first blamed the limit. In fact our checker had the kernel replay every file of a proof at the same time, each with its own copy of Mathlib. Replaying them in turn fits in the same 16 GiB.</li>
 </ul></section>
 
 <p class="small">Raw data: <a href="${REPO}/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="${REPO}/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="${REPO}/tree/main/lean/journal/local-models-lenovinha">the laptop run</a>.</p>

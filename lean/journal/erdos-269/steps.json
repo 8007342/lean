@@ -135,6 +135,13 @@
       "title": "Every lemma passes, but the full check ran out of memory",
       "who": "The Lean kernel (no AI)",
       "text": "The statement matches the locked one, and only the three standard axioms are used. The kernel replayed all 13 lemma files, one at a time, without complaint. The replay of the last file, which joins them, was stopped at the 16 GiB memory limit. The proof does not count as checked until that replay passes. It will be run again with more memory."
+    },
+    {
+      "id": "recheck", "after": ["check"], "at": "2026-12-21T16:02:40Z", "kind": "Check",
+      "title": "Lean accepted the whole proof",
+      "who": "The Lean kernel (no AI)",
+      "text": "The statement matched the locked one, only the three standard axioms were used, and the kernel checked all 14 proof files again. The proof had not changed. The earlier stop was our mistake: we had asked for the last file, but the replay tool also takes every file whose name starts the same way, and it loaded the Mathlib library once for each of them at the same time. Now it takes the files in turn, and 16 GiB is enough.",
+      "commit": "b5a11650d9b2ef1fa417bb92993254d2345d6d96"
     }
   ]
 }
