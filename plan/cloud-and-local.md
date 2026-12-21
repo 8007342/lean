@@ -58,7 +58,7 @@ ladder of known theorems in `plan/roadmap.md`).
 Another forge cannot reach this forge's working files, so everything goes through git. The rules for
 any agent are in `AGENTS.md` section "Joining the proof work". In short:
 
-1. Fetch `work/0889-runs` (the runs branch) and branch from it: `work/<4 digits>-<4 letters>`.
+1. Fetch `dev` (the integration branch) and branch from it: `work/<4 digits>-<4 letters>`.
 2. Claim lemmas: add `lean/journal/claims/<Problem>__<Lemma>.json` with the arm, tool, model and an
    expiry two hours ahead, commit and push at once. A claim is advice, not a lock: Lean decides, and a
    duplicate proof is only wasted effort.

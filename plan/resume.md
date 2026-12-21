@@ -37,3 +37,6 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 The operator wants frequent commits and pushes to work branches. Only `main` deploys, at milestones, after the gates.
 Pictures come last.
+
+**Branches:** `work/0889-runs` is finished: all of it is in `dev` and `main`. The mirror refuses further pushes to it,
+because the redesign moved `web/` files to `site/`. Start new work on a new `work/` branch from `dev`.
