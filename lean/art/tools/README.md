@@ -1,0 +1,42 @@
+# Art tools: Blender block-outs and reusable figures
+
+The pictures for the proofs are made in two steps, the way macron.dev makes its art:
+
+1. **Block-out in Blender** (the `bpy` 5.3 wheel, Python 3.13, headless). A scene script builds the
+   picture in 3D, with every count the mathematics needs computed and asserted, and renders a
+   colour (clay) pass and a depth pass.
+2. **Paint in the forge's ComfyUI studio** (`studio.run_workflow`) with a workflow from
+   `lean/art/workflows/`. ControlNet depth and canny from the block-out keep the geometry and the
+   counts; IP-Adapter takes the look from a macron.dev canon picture.
+
+## Files
+
+- `figures.py`: Tlatoāni and Mācron as posable Blender figures built to the canon. Import it from
+  any scene, place a figure with `loc`, `height` and `facing`, pose it with `pose={...}`, or rotate
+  its named joints (`<prefix>-head`, `-arm_r`, `-hand_l`, `-tail0`, ...) and keyframe them for
+  animation. `<prefix>-hand_r` / `-hand_l` are where a scene parents a held prop.
+- `turnaround.py`: renders both figures from four sides; run it after every change to `figures.py`.
+- `scene.py`: the shared parts of every block-out: greenhouse, bench, pots, camera, the middle-60 % check, and the clay and depth passes (1600x1000, lossless).
+- `blockout_erdos_1084.py`, `blockout_erdos_835.py`, `blockout_centilean.py`: one scene each; every count the mathematics needs is asserted.
+
+
+## Status of the figures: working models, not canon
+
+`figures.py` is a working model. The operator has not approved it, and it is not canon. Its proportions
+and colours were taken from these macron.dev pictures, which the art brief names as the style to match:
+`assets/Quote Anchors Hold.png`, `assets/Ranitas Quiet Pond.png` and `assets/Understand Movement.png`,
+read with the canon (`assets/Tlatoāni + Mācron cannon guidelines.md`, sections 3 to 8 for Tlatoāni and
+15 to 22 for Mācron). Where the figures and a canon picture disagree, the picture wins: fix the figure.
+
+## Running
+
+In a forge:
+
+    uv python install 3.13
+    uv venv --python 3.13 ~/.cache/tillandsias-project/bpy/venv
+    uv pip install --python ~/.cache/tillandsias-project/bpy/venv/bin/python bpy==5.3.0
+    ~/.cache/tillandsias-project/bpy/venv/bin/python -I lean/art/tools/turnaround.py /work/tmp/imagegen/figs
+    ~/.cache/tillandsias-project/bpy/venv/bin/python -I lean/art/tools/blockout_erdos_1084.py /work/tmp/imagegen/pots
+
+Then call `studio.run_workflow` with the request saved beside the picture (`<problem>/recipe/studio-request.json`).
+Each picture's `art.json` records the models, licences, seeds and the faults seen.
