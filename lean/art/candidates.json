@@ -2,16 +2,16 @@
  {
   "problem": "erdos-1084-easy-upper-d2",
   "n": 1,
-  "render": "pots-52",
-  "sha256": "e82199d3ead1",
+  "render": "pots-42",
+  "sha256": "e7743da25015",
   "cut": [
+   0.005,
    0,
-   0,
-   0.045,
+   0.055,
    0
   ],
-  "alt": "In a sunny greenhouse a pink axolotl touches seven flower pots standing close together on a workbench, one in the middle and six around it. A small robot holds up one more pot, for which there is no room.",
-  "checked": "7 equal pots: 1 in the middle and 6 around it, each touching the middle one. The robot’s pot is apart.",
+  "alt": "In a sunny greenhouse a pink axolotl touches seven flower pots standing close together on a workbench, one in the middle and six around it. A small robot tries to add one more pot, but the ring is full.",
+  "checked": "7 equal pots: 1 in the middle and 6 around it, each touching the middle one. The robot’s pot is outside the ring.",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -41,10 +41,21 @@
      "Quote-Anchors-Hold.png 72fe39ab0051",
      "output 50bd233ee0da"
     ],
-    "seed": 52,
+    "seed": 53,
     "prompt": "Keep picture 2 exactly as it is, the same greenhouse, workbench, seven touching flower pots and robot. Change only the pink axolotl on the left: below the short cream sleeves its bare arms and its little four-fingered hands are pink skin, the same pink as its face. On each side of its head it has three separate long feathery coral-pink gills, each shaped like a leaf with frilly edges, exactly like the axolotl of picture 1.",
     "negative_prompt": "cream arms on the axolotl, gloves, robot arms on the axolotl, ears, comb gills, extra pots, mustache, crown, extra robots, text, blurry",
-    "output": "e82199d3ead1"
+    "output": "913f2845ab1f"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "output 913f2845ab1f"
+    ],
+    "seed": 42,
+    "prompt": "Keep picture 2 exactly as it is: the same greenhouse, the same pink axolotl, the same workbench, the same seven flower pots touching each other in the same places. Change only the small robot: it now stands on the workbench directly to the right of the group of pots and holds the extra flower pot in front of its body with both arms, pushing it hard from the right against the group, leaning into it with effort, but the seven pots leave no gap and the extra pot stays outside. The robot's antenna with the cyan orb is visible.",
+    "negative_prompt": "pot above the head, extra pots, gap between the pots, moved pots, pink robot arms, extra robots, text, blurry",
+    "output": "e7743da25015"
    }
   ]
  },
@@ -54,7 +65,7 @@
   "render": "pots-53",
   "sha256": "913f2845ab1f",
   "cut": [
-   0,
+   0.005,
    0,
    0.045,
    0
@@ -195,65 +206,30 @@
   ]
  },
  {
-  "problem": "erdos-889-v0-gt-1",
-  "n": 2,
-  "render": "stones-890",
-  "sha256": "fbb1c772e883",
-  "alt": "A small robot with a basket crosses a pond on stepping stones. The next stone holds two seeds, one yellow and one blue. The other stones hold one seed or none.",
-  "checked": "Exactly one stone has two seeds (yellow and blue). All others have one or none.",
-  "steps": [
-   {
-    "workflow": "lean/art/workflows/qwen-edit-layout.json",
-    "inputs": [
-     "Quote-Anchors-Hold.png 72fe39ab0051",
-     "erdos-889-v0-gt-1-flat.png d1b315b17280"
-    ],
-    "seed": 890,
-    "prompt": "Turn the simple flat layout of picture 2 into a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading. A garden pond with clear teal water, reeds, lily pads and lush green banks in soft morning light. Six flat grey stepping stones cross the water in a row from the left front to the right back, exactly where the grey ovals are in picture 2. The small cream robot of picture 1, with the dark screen face, two happy cyan eyes and one antenna, stands on the second stone, carrying a small woven basket, reaching happily towards the third stone. Big round shiny seeds lie on the stones as in picture 2: one red seed on the first stone, exactly two seeds side by side on the third stone, one yellow and one blue, one green seed on the fourth stone, no seed on the fifth stone, one red seed on the last stone. No axolotl, no table, no text.",
-    "negative_prompt": "axolotl, table, scroll, text, letters, extra seeds, extra stones, extra robots, extra basket, flat vector, blurry",
-    "output": "fbb1c772e883"
-   }
-  ]
- },
- {
   "problem": "erdos-269-infinite",
   "n": 1,
-  "render": "crates-5",
-  "sha256": "4aef6b53faf2",
+  "render": "crates-35",
+  "sha256": "8d1392f0e8df",
   "cut": [
    0,
    0.012,
    0.03,
    0
   ],
-  "drops": {
-   "at": [
-    [
-     391,
-     545
-    ],
-    [
-     511,
-     521
-    ],
-    [
-     640,
-     490
-    ],
-    [
-     810,
-     448
-    ],
-    [
-     1035,
-     370
-    ]
-   ],
-   "first": 66,
-   "ratio": 0.62
+  "crates": {
+   "x": 362,
+   "y": 612,
+   "first": 40,
+   "ratio": 1.5,
+   "n": 6,
+   "light": 1010
   },
-  "alt": "A pink axolotl gathers golden light in a glass jar. Beside it stands a row of crates, each much bigger than the last, leading into bright light. Over each crate hangs a drop of light, each smaller than the last.",
-  "checked": "5 crates, only growing; each has more volume than all before it together, by its front width. 5 drops, only shrinking: each is 0.62 of the one before, drawn by lean/art/tools/finish.mjs. The row runs into bright light.",
+  "drops": {
+   "first": 62,
+   "ratio": 0.66
+  },
+  "alt": "A pink axolotl gathers golden light in a glass jar. Beside it a row of open crates, each half as wide again as the last, runs out of the picture into bright light. Over each crate hangs a drop of light, each smaller than the last.",
+  "checked": "6 crates, each 1.5 times the one before; each opening is 1.35 times the width of the crate before it. The sixth is cut by the edge of the picture. 6 drops, each 0.66 of the one before. Crates and drops are placed by lean/art/tools/finish.mjs.",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -275,12 +251,61 @@
     "prompt": "Remove every yellow drop of light and every spark near the wooden crates; the air above and around the crates is empty. Keep the glowing glass jar in the axolotl's hands. At the right edge of the picture, after the last crate, add one more wooden crate that is much bigger than all others, cut off by the picture edge and fading into the bright white haze. Keep the pink axolotl, the other five crates, the greenhouse, the plants and the floor exactly the same.",
     "negative_prompt": "drops, sparks, flames, lamps, text, robot",
     "output": "4aef6b53faf2"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "output 4aef6b53faf2",
+     "stage-crates.png 58dadaff6f67"
+    ],
+    "seed": 35,
+    "prompt": "Keep picture 2 exactly: the same six open wooden crates with thin frames, same sizes and places. Add warm wood grain, dark ink outlines and soft shading to the crates in the style of picture 1.",
+    "negative_prompt": "thick frames, drops, sparks, extra crates, text, robot",
+    "output": "8d1392f0e8df"
    }
   ]
  },
  {
   "problem": "example-exists-prime-ge",
   "n": 1,
+  "render": "path-81",
+  "sha256": "0821fd40d266",
+  "cut": [
+   0.1,
+   0.05,
+   0.09,
+   0.05
+  ],
+  "alt": "At dusk a small robot runs along a path of stepping stones that reaches over the horizon. It has just passed a glowing stone, and another one glows further on.",
+  "checked": "The stones go on to the horizon, past the last glowing one. 2 stones glow; 1 is ahead of the robot.",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Ranitas-Quiet-Pond.png 3485469768ea",
+     "example-exists-prime-ge-flat.png 7876b28fad5f"
+    ],
+    "seed": 33,
+    "prompt": "Turn the simple flat layout of picture 2 into a finished 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, dusk sky from violet to orange, dark tree silhouettes, fireflies. A straight path of flat round stepping stones runs through a dark green meadow from the front of the picture to a vanishing point on the horizon, the stones getting smaller and smaller and never ending, exactly as in picture 2. Most stones are grey. Three stones glow with warm golden light: one near the front, one in the middle distance, and one far ahead near the horizon. The small cream robot of picture 1, with the dark screen face, two cyan eyes and one glowing antenna, runs along the path in the middle, seen from the side and a little from behind, looking ahead at the next glowing stone. No axolotl, no frogs, no water, no wooden deck, no text.",
+    "negative_prompt": "axolotl, frog, pond, water, deck, chessboard, text, letters, extra robots, end of path, wall, flat vector, blurry",
+    "output": "5d774611f0d3"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Ranitas-Quiet-Pond.png 3485469768ea",
+     "output 5d774611f0d3"
+    ],
+    "seed": 81,
+    "prompt": "Keep picture 2: the same violet and orange dusk sky, dark trees, fireflies, dark green meadow and the same straight path of stepping stones to the horizon. The bright light on the horizon at the end of the path is gone: the path goes on over the horizon as small grey stones. Exactly two stones glow golden: the large near one and the one further ahead. The small cream robot of picture 1 runs away from us on the path, on the grey stones between the two glowing stones, seen from behind and a little from the side: we see the back of its round cream head, one ear disc, the glowing cyan antenna orb, its arms swinging and one foot lifted. It runs towards the horizon.",
+    "negative_prompt": "face towards the viewer, sun on the horizon, light at the end of the path, axolotl, frog, water, deck, text, extra robots, end of path",
+    "output": "0821fd40d266"
+   }
+  ]
+ },
+ {
+  "problem": "example-exists-prime-ge",
+  "n": 2,
   "render": "path-63",
   "sha256": "401bc08161e5",
   "cut": [
@@ -290,7 +315,7 @@
    0
   ],
   "alt": "At dusk a small robot runs beside a path of stepping stones that reaches to the horizon. A few stones glow, and there is always another glowing one further on.",
-  "checked": "The path reaches the horizon. Three glows: a near stone, one far ahead, and one on the horizon, so at least one is ahead of the robot.",
+  "checked": "The path reaches the horizon. At least one glowing stone is ahead of the robot.",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -317,48 +342,22 @@
   ]
  },
  {
-  "problem": "example-exists-prime-ge",
-  "n": 2,
-  "render": "path-61",
-  "sha256": "9f526ff4b5a5",
-  "cut": [
-   0,
-   0,
-   0.03,
-   0
-  ],
-  "alt": "At dusk a small robot runs beside a path of stepping stones that reaches to the horizon. A few stones glow, and there is always another glowing one further on.",
-  "checked": "The path reaches the horizon. Three glows: a near stone, one far ahead, and one on the horizon, so at least one is ahead of the robot.",
-  "steps": [
-   {
-    "workflow": "lean/art/workflows/qwen-edit-layout.json",
-    "inputs": [
-     "Ranitas-Quiet-Pond.png 3485469768ea",
-     "example-exists-prime-ge-flat.png 7876b28fad5f"
-    ],
-    "seed": 33,
-    "prompt": "Turn the simple flat layout of picture 2 into a finished 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, dusk sky from violet to orange, dark tree silhouettes, fireflies. A straight path of flat round stepping stones runs through a dark green meadow from the front of the picture to a vanishing point on the horizon, the stones getting smaller and smaller and never ending, exactly as in picture 2. Most stones are grey. Three stones glow with warm golden light: one near the front, one in the middle distance, and one far ahead near the horizon. The small cream robot of picture 1, with the dark screen face, two cyan eyes and one glowing antenna, runs along the path in the middle, seen from the side and a little from behind, looking ahead at the next glowing stone. No axolotl, no frogs, no water, no wooden deck, no text.",
-    "negative_prompt": "axolotl, frog, pond, water, deck, chessboard, text, letters, extra robots, end of path, wall, flat vector, blurry",
-    "output": "5d774611f0d3"
-   },
-   {
-    "workflow": "lean/art/workflows/qwen-edit-layout.json",
-    "inputs": [
-     "Ranitas-Quiet-Pond.png 3485469768ea",
-     "output 5d774611f0d3"
-    ],
-    "seed": 61,
-    "prompt": "Keep picture 2: the same dusk sky, trees, fireflies, meadow and the same straight path of stepping stones to the horizon with the same glowing golden stones. Change only the robot: the small cream robot of picture 1 is now twice as large and runs happily on the grass just beside the path, seen from the side in profile facing left towards the path and the horizon, one leg lifted in a running step, arms swinging, dark screen face with cyan eyes and a smile, glowing antenna. Its body does not cover any glowing stone.",
-    "negative_prompt": "axolotl, frog, water, deck, text, extra robots, standing still, end of path, blurry",
-    "output": "9f526ff4b5a5"
-   }
-  ]
- },
- {
   "problem": "centilean",
   "n": 1,
-  "render": "chess-91",
-  "sha256": "a1bdc7e1d031",
+  "render": "chess-23",
+  "sha256": "cc2690469445",
+  "cut": [
+   0,
+   0.006,
+   0.012,
+   0
+  ],
+  "antenna": {
+   "x": 467.5,
+   "y": 427,
+   "h": 27,
+   "r": 8
+  },
   "alt": "A pink axolotl and a small robot sit side by side at a chessboard on a greenhouse terrace. On the other side of the table there is only white fog, and nobody in it.",
   "checked": "Both friends are on the same side. Nobody and no figure is in the fog.",
   "steps": [
@@ -382,37 +381,16 @@
     "prompt": "Keep picture 2: the same greenhouse, the same pink axolotl on the stool, the same table and chessboard. Add the small cream robot of picture 1, with its dark screen face, cyan eyes and little sprout antenna: it sits on the table right next to the axolotl, close to the axolotl's arm on the near left side of the chessboard, on the same side as the axolotl, and looks to the right over the chessboard. The far right side of the table is empty, and behind it a big bank of thick soft glowing white fog fills the whole right side of the picture and hides the sea and the palms; nobody is there. The far chess pieces fade into the fog.",
     "negative_prompt": "robot on the right side, robot in the fog, two robots, jar, chair on the right, person, face, ghost, shadow figure, sad, text",
     "output": "a1bdc7e1d031"
-   }
-  ]
- },
- {
-  "problem": "centilean",
-  "n": 2,
-  "render": "chess-92",
-  "sha256": "ec1516eab1fa",
-  "alt": "A pink axolotl and a small robot sit side by side at a chessboard on a greenhouse terrace. On the other side of the table there is only white fog, and nobody in it.",
-  "checked": "Both friends are on the same side. Nobody and no figure is in the fog.",
-  "steps": [
+   },
    {
     "workflow": "lean/art/workflows/qwen-edit.json",
     "inputs": [
-     "Chess-Tlatoani-vs-Macron.png 8adaf0a328d1"
+     "output a1bdc7e1d031"
     ],
-    "seed": 13,
-    "prompt": "Remove the robot, the glass jar, the chair and the cushion on the right side. The right side of the round table is empty, only the teal table runner lies there. Behind the empty side of the table drifts thick soft white fog. The pink axolotl looks curious and calm, with a closed mouth and a small smile. Keep the axolotl, the chessboard, the chess pieces, the table, the plants, the hanging globes and the lantern the same.",
-    "negative_prompt": "robot, jar, chair, person, face, ghost, sad, worried, open mouth, text",
-    "output": "1a28edf3a5b9"
-   },
-   {
-    "workflow": "lean/art/workflows/qwen-edit-layout.json",
-    "inputs": [
-     "Chess-Tlatoani-vs-Macron.png 8adaf0a328d1",
-     "output 1a28edf3a5b9"
-    ],
-    "seed": 92,
-    "prompt": "Keep picture 2: the same greenhouse, the same pink axolotl on the stool, the same table and chessboard. Add the small cream robot of picture 1, with its dark screen face, cyan eyes and little sprout antenna: it sits on the table right next to the axolotl, close to the axolotl's arm on the near left side of the chessboard, on the same side as the axolotl, and looks to the right over the chessboard. The far right side of the table is empty, and behind it a big bank of thick soft glowing white fog fills the whole right side of the picture and hides the sea and the palms; nobody is there. The far chess pieces fade into the fog.",
-    "negative_prompt": "robot on the right side, robot in the fog, two robots, jar, chair on the right, person, face, ghost, shadow figure, sad, text",
-    "output": "ec1516eab1fa"
+    "seed": 23,
+    "prompt": "Remove the tiny green leaf sprout on top of the robot's head, so that the top of its head is plain and smooth. Remove the two black chess pieces that stand on the table in front of the board. Keep everything else exactly the same.",
+    "negative_prompt": "sprout, leaf on the robot, antenna, orb",
+    "output": "cc2690469445"
    }
   ]
  }

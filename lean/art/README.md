@@ -7,7 +7,7 @@ The brief is `plan/art-brief.md`. **The operator chooses; no picture here is can
 - `pictures.json`: the chosen ones, in use on the site (`site/art/`). Set with `node lean/art/tools/choose.mjs <problem>=<n>`,
   then `node scripts/build-pages.mjs`.
 - `workflows/`: from macron.dev, with our size. Picture 1 is the characters (a canon picture of macron.dev), picture 2 the layout.
-- `tools/finish.mjs` crops and exports the renders, and draws the drops of light of `erdos-269-infinite`, whose sizes must be exact:
+- `tools/finish.mjs` crops and exports the renders, and draws the crates and drops of light of `erdos-269-infinite`, whose sizes must be exact:
   the image model kept drawing them the wrong way round.
 - Layouts: flat ones (`blockout.py`, `<problem>/layout.png`) and 3D ones (`tools/`, `<problem>/recipe/`), by two other computers of
   the fleet. The posable 3D figures are working models, not canon.
