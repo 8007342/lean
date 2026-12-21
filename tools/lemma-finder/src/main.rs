@@ -14,7 +14,7 @@ pub type Res<T> = Result<T, String>;
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
        lemma-finder search \"<question>\" [-k 10] [--no-check]
-       lemma-finder eval [dev|held|all]";
+       lemma-finder eval [dev|held|all | file <questions.tsv>]";
 
 pub fn repo() -> PathBuf {
     PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
@@ -214,6 +214,7 @@ fn run(args: &[String]) -> Res<()> {
             }
             search(question.ok_or_else(usage)?, k, checked)
         }
+        Some("eval") if rest.len() == 2 && rest[0] == "file" => eval::run_file(&rest[1]),
         Some("eval") => eval::run(rest.first().map_or("dev", String::as_str)),
         _ => Err(usage()),
     }

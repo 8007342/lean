@@ -72,3 +72,30 @@ pub fn run(split: &str) -> Res<()> {
     println!("grep: in first 10 matches {grep_ten}/{n}, anywhere {grep_any}/{n}; silent on absent topics {grep_silent}/{none}");
     Ok(())
 }
+
+/// Scores a file of `label<TAB>declaration<TAB>question` lines. Prints the rank of the declaration among the first
+/// 50 hits, 0 if it is not there, then the 50 names: input for a reranker. Names missing from the index are skipped.
+pub fn run_file(path: &str) -> Res<()> {
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+    let index = Index::open()?;
+    let names: Vec<&str> = index.names().collect();
+    let known: std::collections::HashSet<&str> = names.iter().copied().collect();
+    let mut rows = Vec::new();
+    for l in text.lines() {
+        let [label, name, question] = l.split('\t').collect::<Vec<_>>()[..] else {
+            return Err(format!("bad line in {path}: {l}"));
+        };
+        if known.contains(name) {
+            rows.push((label, name, question));
+        }
+    }
+    for part in rows.chunks(embed::profile().batch) {
+        let vectors = embed::queries(&part.iter().map(|r| r.2).collect::<Vec<_>>())?;
+        for ((label, name, _), v) in part.iter().zip(&vectors) {
+            let hits: Vec<&str> = index.top(v, 50).iter().map(|h| names[h.1]).collect();
+            let rank = hits.iter().position(|h| h == name).map_or(0, |p| p + 1);
+            println!("{label}\t{name}\t{rank}\t{}", hits.join(" "));
+        }
+    }
+    Ok(())
+}

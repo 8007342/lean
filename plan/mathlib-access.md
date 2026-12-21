@@ -64,6 +64,24 @@ kind we have. **Snapshots of proof states** need a patched Lean, and we do not p
   line. The broken copies are not a fair timing, since Lean reuses the unchanged part.
 - Still to do: the client in `scripts/lean_run.lua`, restarts, and memory over a long run.
 
+### Result of trial 2 (2026-12-21): keep the 4B
+
+MathlibQR questions whose declaration is in our index: 891, about 188 declarations. Right name in the top 10:
+
+| Search | Top 1 | Top 10 | Top 50 | Our 40 questions, top 10 |
+|---|---|---|---|---|
+| **4B, 512 dimensions (kept)** | 33.1 % | **69.8 %** | 82.8 % | 37 |
+| 8B, 4096 dimensions | 32.4 % | 66.7 % | 81.9 % | 38 |
+| 4B, then `bge-reranker-v2-m3` on its top 50 | 35.5 % | 66.6 % | 82.8 % | not run |
+
+- The mark was 5 points better. The 8B is 3.1 points **worse** (95 % interval 0.2 to 6.0, resampling declarations). The reranker is
+  3.2 worse, and that may be chance (interval 6.8 worse to 0.3 better).
+- The planned reranker, Qwen3-Reranker-4B, was **not tested**: the copy on our service is a broken conversion that crashes the
+  model server. A good copy is a new download, so it needs the operator's yes. LeanSearch v2 gained 12 points with a larger
+  one of that family, so this is still the best next try.
+- The paper's 0.657 for the 8B alone is close to our 0.667, though the questions and the embedded text are not the same.
+- `eval file` in `tools/lemma-finder` repeats the test. The 8B index may be deleted; it takes 1.4 GB.
+
 ## 4. How it fits the forge
 
 - **Trust does not move.** Warm Lean, the hammer and search are for finding a proof. Only `scripts/check_proofs.lua` accepts

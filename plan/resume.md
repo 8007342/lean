@@ -17,11 +17,9 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
-   about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
-   `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
-   top 10). Tell macuahuitl-fedora when the 8B can be unloaded; the Mathlib tier of Local Experts (their row 3024-zimc)
-   can take the vectors. Until that tier exists, `experts_retrieve` answers Mathlib questions with project files.
+1. **Mathlib search: done, the 4B stays.** Neither the 8B index nor a small reranker beat it (`plan/mathlib-access.md`, result of
+   trial 2). Until the Mathlib tier of Local Experts exists (row 3024-zimc of the forge), `experts_retrieve` answers Mathlib
+   questions with project files; use `lemma-finder search`.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
    Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
    **Pictures** (`plan/art-brief.md`): yoga-silverblue drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
@@ -29,7 +27,7 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
    the studio with macron.dev's `art/workflows/qwen-edit-layout.json` (picture 1 the characters, picture 2 the layout).
    yolanda-windows reviews candidates. The operator chooses.
 3. **Mathlib access trials** (`plan/mathlib-access.md`): warm Lean passed (client still to be built);
-   then reranker, LeanHammer, Loogle, then the swarm with them. memo cannot check proofs until its Tillandsias is updated.
+   the 8B index and a small reranker did not help; next LeanHammer, Loogle, then the swarm with them. memo cannot check proofs until its Tillandsias is updated.
 4. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (not `mathlib-sperner`, which has a public proof;
    a new set is still to be chosen). CentiLEAN (`scripts/centilean.lua`) steers the swarm. The claims lister and
    the outline importer are built (`scripts/claims.lua`).

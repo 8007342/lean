@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
-import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 
@@ -205,9 +205,8 @@ function page(p, module, t) {
     current: `/p/${p.id}/`, themed: true, style: accentStyle(t),
     body: `
 <main id="main">
-<div class="hero"><div class="motif" data-motif="${esc(t.motif)}">${motif(t)}</div><div>
-<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
-<h1>${esc(p.title)}</h1></div></div>
+${hero(p.id, t, `<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
+<h1>${esc(p.title)}</h1>`)}
 <section aria-label="The problem"><p class="lead">${esc(p.plain)}</p>
 <div class="formula">${math(p.latex, true)}</div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>${esc(p.latex)}</code></pre></details>
@@ -216,7 +215,7 @@ function page(p, module, t) {
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 ${tr.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
 ${elsewhere(p)}
-<section id="proof"><h2>The proof, explained</h2>${explained}</section>
+<section id="proof"><h2>The proof, explained</h2>${drawing(p.id, t)}${explained}</section>
 <section id="lean"><h2>The Lean files</h2>${code}</section>
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
 ${proof.previews()}
