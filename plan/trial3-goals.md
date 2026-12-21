@@ -74,7 +74,7 @@ goals that are not in the list, without network and without Mathlib:
 | Test | Outcome |
 |---|---|
 | Built-in selector | Works. It closed associativity of `Nat.gcd` with `apply Nat.gcd_assoc`, a premise it found |
-| Line broken on purpose, no guard | Lean reports the broken line but still registers a selector that cannot run. The hammer then turned to the shipped one and failed only because `lsof` is missing here |
+| Line broken on purpose, no guard | Lean reports the broken line but still registers a selector that cannot run. The hammer then turned to the shipped one and stopped at a missing program, `lsof`; the download it leads to was not reached |
 | Line broken, or left out, with the guard | `TOOL-ERROR` before the hammer starts |
 | No premises at all | Two of three goals still closed, by `grind` alone |
 | `a ∣ b`, `b ∣ a`, so `a = b` in `Nat` | Not closed, with or without premises |
