@@ -12,6 +12,7 @@
 <ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
 <li><details class="grp"><summary>Classics and warm-ups</summary>
 <ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
 <li><a href="/centilean/" aria-current="page">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
@@ -80,7 +81,7 @@
 <circle class="fi" cx="145.6" cy="92.0" r="2.2"/>
 </svg></div><div>
 <p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
-<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and most of it is not yet built. The numbers on this page are real.</p>
+<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#resume">Resume</a></nav>
 
@@ -161,12 +162,12 @@
 <ul><li>It did not record effort or past blunders, so a fresh start and a third rescue attempt looked the same.</li><li>Its rule for choosing the next lemma had no memory, and could pick the same failed lemma for ever.</li><li>It showed “fewest lemmas left” as progress, although that number can rise when a plan gets better.</li><li>It treated the death of a plan as the death of the goal.</li></ul>
 
 <h2 id="example">Our runs so far</h2>
-<p>Every run so far had one plan, so a single false lemma would have sent it back to planning.</p>
+<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
 <div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
 <tr><td><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a></td><td>Proved and checked</td><td>5 of 5</td><td>0</td><td>0</td><td>265,403</td></tr>
 <tr><td><a href="/p/erdos-889-v0-gt-1/">Erdős 889</a></td><td>Proved and checked</td><td>5 of 5</td><td>0</td><td>0</td><td>58,629</td></tr>
-<tr><td><a href="/p/erdos-269-infinite/">Erdős 269</a></td><td>Being worked on</td><td>2 of 13</td><td>11</td><td>0</td><td>169,658</td></tr>
-<tr><td><a href="/p/erdos-835/">Erdős 835</a></td><td>Being worked on</td><td>4 of 10</td><td>6</td><td>0</td><td>154,521</td></tr>
+<tr><td><a href="/p/erdos-269-infinite/">Erdős 269</a></td><td>All lemmas closed, full check pending</td><td>13 of 13</td><td>0</td><td>0</td><td>169,658</td></tr>
+<tr><td><a href="/p/erdos-835/">Erdős 835</a></td><td>All lemmas closed, full check pending</td><td>10 of 10</td><td>0</td><td>0</td><td>154,521</td></tr>
 </tbody></table></div>
 <ul><li>Erdős 1084 at 08:45:26 shows why counts need care. Four of five lemmas were checked, which looks nearly done. Had the fifth been false, a new plan would have been needed, with those four waiting unused.</li><li>In Erdős 835, proving one lemma made three others valid at once: they were large checked searches that rested on it.</li><li>The tokens of the session that coordinates the agents are not counted.</li></ul>
 
@@ -179,6 +180,6 @@ cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build
 cd .. &amp;&amp; lua scripts/check_proofs.lua</code></pre>
 <p>The first command fetches the project and the second starts your own branch at the snapshot. The third downloads prebuilt Mathlib and builds, and the last asks the checker which proofs the kernel accepts. The lemmas that still say <code>sorry</code> are what is left to do.</p>
 <p>Branches that hold snapshots are merged, never squashed or rebased, because that would destroy the snapshots. Before anything from a run is staged, <code>lua scripts/journal.lua lint</code> must pass: it refuses private data.</p>
-<p>A script that computes the state above from a snapshot is planned. It does not exist yet.</p>
+<p>A first small version, <code>scripts/centilean.lua</code>, has chosen the order of work in our local swarm since the evening of 20 December. Before the parts of a new plan become lemmas, it tries small numbers against them. On seven lemmas made up as a test, it caught all five false ones and flagged neither true one. It has not been shown to help on a real problem: the lemmas open at the time were about sets of primes and real numbers, which small numbers cannot test.</p>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
 </body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress · Lean progress board</title><meta name="description" content="33 of 33 lemmas closed across four Erdős problems: who closed them, what the attempts cost, and what we learned.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#455a64;--ad:#b0c4ce"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<li><details class="grp"><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
+<li><a href="/progress/" aria-current="page">Progress</a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A tree of choices: a goal, its plans, and the lemmas each plan needs." focusable="false">
+<line class="sl" x1="80.0" y1="12.0" x2="45.0" y2="32.0"/>
+<line class="sa" x1="80.0" y1="12.0" x2="115.0" y2="32.0"/>
+<line class="sl" x1="45.0" y1="32.0" x2="27.5" y2="52.0"/>
+<line class="sl" x1="45.0" y1="32.0" x2="62.5" y2="52.0"/>
+<line class="sa" x1="115.0" y1="32.0" x2="97.5" y2="52.0"/>
+<line class="sl" x1="115.0" y1="32.0" x2="132.5" y2="52.0"/>
+<line class="sl" x1="27.5" y1="52.0" x2="18.8" y2="72.0"/>
+<line class="sl" x1="27.5" y1="52.0" x2="36.2" y2="72.0"/>
+<line class="sl" x1="62.5" y1="52.0" x2="53.8" y2="72.0"/>
+<line class="sl" x1="62.5" y1="52.0" x2="71.2" y2="72.0"/>
+<line class="sl" x1="97.5" y1="52.0" x2="88.8" y2="72.0"/>
+<line class="sa" x1="97.5" y1="52.0" x2="106.2" y2="72.0"/>
+<line class="sl" x1="132.5" y1="52.0" x2="123.8" y2="72.0"/>
+<line class="sl" x1="132.5" y1="52.0" x2="141.2" y2="72.0"/>
+<line class="sl" x1="18.8" y1="72.0" x2="14.4" y2="92.0"/>
+<line class="sl" x1="18.8" y1="72.0" x2="23.1" y2="92.0"/>
+<line class="sl" x1="36.2" y1="72.0" x2="31.9" y2="92.0"/>
+<line class="sl" x1="36.2" y1="72.0" x2="40.6" y2="92.0"/>
+<line class="sl" x1="53.8" y1="72.0" x2="49.4" y2="92.0"/>
+<line class="sl" x1="53.8" y1="72.0" x2="58.1" y2="92.0"/>
+<line class="sl" x1="71.2" y1="72.0" x2="66.9" y2="92.0"/>
+<line class="sl" x1="71.2" y1="72.0" x2="75.6" y2="92.0"/>
+<line class="sl" x1="88.8" y1="72.0" x2="84.4" y2="92.0"/>
+<line class="sl" x1="88.8" y1="72.0" x2="93.1" y2="92.0"/>
+<line class="sa" x1="106.2" y1="72.0" x2="101.9" y2="92.0"/>
+<line class="sl" x1="106.2" y1="72.0" x2="110.6" y2="92.0"/>
+<line class="sl" x1="123.8" y1="72.0" x2="119.4" y2="92.0"/>
+<line class="sl" x1="123.8" y1="72.0" x2="128.1" y2="92.0"/>
+<line class="sl" x1="141.2" y1="72.0" x2="136.9" y2="92.0"/>
+<line class="sl" x1="141.2" y1="72.0" x2="145.6" y2="92.0"/>
+<circle class="fa" cx="80.0" cy="12.0" r="4"/>
+<circle class="fi" cx="45.0" cy="32.0" r="2.2"/>
+<circle class="fa" cx="115.0" cy="32.0" r="4"/>
+<circle class="fi" cx="27.5" cy="52.0" r="2.2"/>
+<circle class="fi" cx="62.5" cy="52.0" r="2.2"/>
+<circle class="fa" cx="97.5" cy="52.0" r="4"/>
+<circle class="fi" cx="132.5" cy="52.0" r="2.2"/>
+<circle class="fi" cx="18.8" cy="72.0" r="2.2"/>
+<circle class="fi" cx="36.2" cy="72.0" r="2.2"/>
+<circle class="fi" cx="53.8" cy="72.0" r="2.2"/>
+<circle class="fi" cx="71.2" cy="72.0" r="2.2"/>
+<circle class="fi" cx="88.8" cy="72.0" r="2.2"/>
+<circle class="fa" cx="106.2" cy="72.0" r="4"/>
+<circle class="fi" cx="123.8" cy="72.0" r="2.2"/>
+<circle class="fi" cx="141.2" cy="72.0" r="2.2"/>
+<circle class="fi" cx="14.4" cy="92.0" r="2.2"/>
+<circle class="fi" cx="23.1" cy="92.0" r="2.2"/>
+<circle class="fi" cx="31.9" cy="92.0" r="2.2"/>
+<circle class="fi" cx="40.6" cy="92.0" r="2.2"/>
+<circle class="fi" cx="49.4" cy="92.0" r="2.2"/>
+<circle class="fi" cx="58.1" cy="92.0" r="2.2"/>
+<circle class="fi" cx="66.9" cy="92.0" r="2.2"/>
+<circle class="fi" cx="75.6" cy="92.0" r="2.2"/>
+<circle class="fi" cx="84.4" cy="92.0" r="2.2"/>
+<circle class="fi" cx="93.1" cy="92.0" r="2.2"/>
+<circle class="fa" cx="101.9" cy="92.0" r="4"/>
+<circle class="fi" cx="110.6" cy="92.0" r="2.2"/>
+<circle class="fi" cx="119.4" cy="92.0" r="2.2"/>
+<circle class="fi" cx="128.1" cy="92.0" r="2.2"/>
+<circle class="fi" cx="136.9" cy="92.0" r="2.2"/>
+<circle class="fi" cx="145.6" cy="92.0" r="2.2"/>
+</svg></div><div>
+<p class="kicker">Progress</p><h1>What is closed, and who closed it</h1></div></div>
+<p class="lead">Four Erdős problems are in Lean here. Each proof is split into lemmas. This page counts which lemmas Lean has accepted, who wrote each accepted proof, and what the attempts cost.</p>
+<p class="small">Data up to December 21, 2026, 02:08 UTC, read from the repository when the site was built: the lemma files and their history, and the journals.</p>
+<nav class="onpage" aria-label="On this page"><a href="#problems">Problems</a><a href="#elsewhere">Here and elsewhere</a><a href="#time">Over time</a><a href="#workers">Attempts</a><a href="#tokens">Tokens</a><a href="#cutoff">Cut off</a><a href="#learned">What we learned</a></nav>
+
+<dl class="tiles">
+<div><dt>lemmas closed</dt><dd>33 of 33</dd></div>
+<div><dt>closed by cloud models</dt><dd>32</dd></div>
+<div><dt>closed by Lean’s own tactics</dt><dd>1</dd></div>
+<div><dt>closed by local models</dt><dd>0</dd></div>
+<div><dt>local-model attempts in the swarm that Lean accepted</dt><dd>1 of 203</dd></div>
+</dl>
+
+<h2 id="problems">Each problem</h2>
+<p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough: the full check has to run again.</p>
+<p class="legend"><span><i class="k1"></i>Cloud models (Claude)</span><span><i class="k2"></i>Lean’s own tactics, no model</span><span><i class="k3"></i>Local models</span></p>
+<div class="probs">
+<div class="prob"><p><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
+<span class="split" role="img" aria-label="Erdős 1084: 5 closed by cloud models, of 5 lemmas."><span class="k1" style="flex:5"></span></span><p class="small">5 of 5 lemmas closed. 5 by cloud models.</p></div>
+<div class="prob"><p><a href="/p/erdos-889-v0-gt-1/">Erdős 889</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
+<span class="split" role="img" aria-label="Erdős 889: 5 closed by cloud models, of 5 lemmas."><span class="k1" style="flex:5"></span></span><p class="small">5 of 5 lemmas closed. 5 by cloud models.</p></div>
+<div class="prob"><p><a href="/p/erdos-269-infinite/">Erdős 269</a> <span class="chip s-progress">All lemmas closed, full check pending</span></p>
+<span class="split" role="img" aria-label="Erdős 269: 13 closed by cloud models, of 13 lemmas."><span class="k1" style="flex:13"></span></span><p class="small">13 of 13 lemmas closed. 13 by cloud models.</p></div>
+<div class="prob"><p><a href="/p/erdos-835/">Erdős 835</a> <span class="chip s-progress">All lemmas closed, full check pending</span></p>
+<span class="split" role="img" aria-label="Erdős 835: 9 closed by cloud models, 1 closed by Lean’s tactics, of 10 lemmas."><span class="k1" style="flex:9"></span><span class="k2" style="flex:1"></span></span><p class="small">10 of 10 lemmas closed. 9 by cloud models, 1 by Lean’s tactics.</p></div>
+</div>
+<details><summary>Every lemma, with who closed it and when</summary><div class="scroll"><table><thead><tr><th>Lemma</th><th>Closed</th><th>By</th><th>Commit</th></tr></thead><tbody>
+<tr><td><code>Erdos1084EasyUpperD2/CountByOrientation</code></td><td>08:48 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td><code>Erdos1084EasyUpperD2/DistOfInner</code></td><td>08:48 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td><code>Erdos1084EasyUpperD2/ExistsTop</code></td><td>08:48 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td><code>Erdos1084EasyUpperD2/FLe</code></td><td>08:48 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td><code>Erdos1084EasyUpperD2/SectorInner</code></td><td>08:48 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td><code>Erdos889V0Gt1/Bridge</code></td><td>09:52 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td><code>Erdos889V0Gt1/EvenExponent</code></td><td>09:52 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td><code>Erdos889V0Gt1/NeThreePow</code></td><td>09:52 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td><code>Erdos889V0Gt1/OtherPrime</code></td><td>09:52 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td><code>Erdos889V0Gt1/Split</code></td><td>09:52 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td><code>Erdos269Infinite/Enum</code></td><td>22:00 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/052cde9a30514143039b9a7c0ce06a5154433e19">052cde9</a></td></tr>
+<tr><td><code>Erdos269Infinite/FactorizationLcm</code></td><td>23:08 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/248a0bb1aecd425b1b1fabbf4e34663bd6bc2211">248a0bb</a></td></tr>
+<tr><td><code>Erdos269Infinite/GoodPrime</code></td><td>23:08 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/5da828fd7a390a89adeac1508a6d632f0c329af6">5da828f</a></td></tr>
+<tr><td><code>Erdos269Infinite/IrrationalCriterion</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/9ca60fd7801f190729a76a5023bcf1de5396596d">9ca60fd</a></td></tr>
+<tr><td><code>Erdos269Infinite/LacunarySummable</code></td><td>22:22 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/5790b5198ed5b29122cb555ab564bf03c14f16de">5790b51</a></td></tr>
+<tr><td><code>Erdos269Infinite/PartialLcm</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/dc77bf723d6a7e6d7d368ec5f331c89b26f3d3d5">dc77bf7</a></td></tr>
+<tr><td><code>Erdos269Infinite/SmallProduct</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/3dbd299066d84463d03857cdcc6227fa438d031d">3dbd299</a></td></tr>
+<tr><td><code>Erdos269Infinite/SmoothCount</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/d46462d38d9717cad54a6026a82014699fa61210">d46462d</a></td></tr>
+<tr><td><code>Erdos269Infinite/SumInvSq</code></td><td>22:22 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/ee4e07dfa830f9659fef5350b37568aca61950f7">ee4e07d</a></td></tr>
+<tr><td><code>Erdos269Infinite/SummableLcm</code></td><td>00:28 UTC</td><td>Cloud planner (Claude Sonnet), put in by hand</td><td><a href="https://github.com/8007342/lean/commit/818ab2fa7b9b73ef561cb02bf3895ce168864180">818ab2f</a></td></tr>
+<tr><td><code>Erdos269Infinite/TailBound</code></td><td>09:56 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/cf5d5c99b1d6ce9b5c1de0a28fb1141677179f6b">cf5d5c9</a></td></tr>
+<tr><td><code>Erdos269Infinite/TailLcmOne</code></td><td>23:30 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/33efc23b7b1e620092f08eb2ac920a8e8a6a8c6f">33efc23</a></td></tr>
+<tr><td><code>Erdos269Infinite/TailLcmTwo</code></td><td>09:56 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/4dbe9dd017417b90f73b5e0ba045ef6b31315d1e">4dbe9dd</a></td></tr>
+<tr><td><code>Erdos835Known/Checker</code></td><td>10:02 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/f7083133b8248fffcbfc5692f323677c9ece4258">f708313</a></td></tr>
+<tr><td><code>Erdos835Known/CoreK4</code></td><td>10:00 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/5c439cad425193d9e5dc0dce15a0b71c345fea12">5c439ca</a></td></tr>
+<tr><td><code>Erdos835Known/CoreK6Type33</code></td><td>10:00 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/5c439cad425193d9e5dc0dce15a0b71c345fea12">5c439ca</a></td></tr>
+<tr><td><code>Erdos835Known/CoreK6Type42</code></td><td>10:00 UTC</td><td>Cloud models (Claude Opus, Sonnet, Haiku), in the first run</td><td><a href="https://github.com/8007342/lean/commit/5c439cad425193d9e5dc0dce15a0b71c345fea12">5c439ca</a></td></tr>
+<tr><td><code>Erdos835Known/Divisibility</code></td><td>22:22 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/a1ffb64d9f537ea7700471552927edc8dee10c3a">a1ffb64</a></td></tr>
+<tr><td><code>Erdos835Known/EvenDerangement4</code></td><td>20:18 UTC</td><td>Lean’s tactic list, in the swarm</td><td><a href="https://github.com/8007342/lean/commit/25e19a212ebc1a3bf536d5b82afad880a78d0dbb">25e19a2</a></td></tr>
+<tr><td><code>Erdos835Known/EvenDerangement6</code></td><td>22:22 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/16d8d6b9057b8390a417986d20bc843a9cd3a3fa">16d8d6b</a></td></tr>
+<tr><td><code>Erdos835Known/ExactCover</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/426eddf35b5ab63266cf0fbaa51e10cbfce10159">426eddf</a></td></tr>
+<tr><td><code>Erdos835Known/ExchangePerm</code></td><td>22:23 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/daa345c6938ba0dc9080f6bcbd69b0a6cc538660">daa345c</a></td></tr>
+<tr><td><code>Erdos835Known/Relabel</code></td><td>22:22 UTC</td><td>Cloud planner (Claude Sonnet), in the swarm</td><td><a href="https://github.com/8007342/lean/commit/19c9a1f122cfe4a305446f0a76edb0588d5f392f">19c9a1f</a></td></tr>
+</tbody></table></div></details>
+<p class="small">“Closed” means the lemma’s file has no gap left and Lean accepted it with the trusted statement and the three standard axioms. The time is that of the first commit without a gap. In the first runs, a cloud planner (Claude Opus) wrote the plan and cloud provers (Claude Opus, Sonnet or Haiku) closed lemmas; some lemmas were closed in the plan itself.</p>
+
+<h2 id="elsewhere">Made here, and what exists elsewhere</h2>
+<p>All four results were known before, on paper. What we made here is the Lean proof. This table says whether we know of another Lean proof. Each problem’s page has the references.</p>
+<div class="scroll"><table><thead><tr><th>Problem</th><th>Made here by</th><th>Lean proofs elsewhere</th></tr></thead><tbody>
+<tr><td><a href="/p/erdos-1084-easy-upper-d2/#elsewhere">Erdős 1084</a></td><td>cloud models (5 lemmas)</td><td><strong>A stronger result is proved in Lean elsewhere.</strong> A stronger bound has a Lean proof elsewhere. For this exact statement the source links none.</td></tr>
+<tr><td><a href="/p/erdos-889-v0-gt-1/#elsewhere">Erdős 889</a></td><td>cloud models (5 lemmas)</td><td><strong>No other Lean proof found.</strong> We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.</td></tr>
+<tr><td><a href="/p/erdos-269-infinite/#elsewhere">Erdős 269</a></td><td>cloud models (13 lemmas)</td><td><strong>No other Lean proof found.</strong> We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.</td></tr>
+<tr><td><a href="/p/erdos-835/#elsewhere">Erdős 835</a></td><td>cloud models (9 lemmas), Lean’s tactics (1 lemma)</td><td><strong>Partly proved in Lean elsewhere.</strong> The source links a Lean proof that covers k = 3, 5, 7 and 8, as part of a more general result. For k = 4 and k = 6 it links none, and a web search on 21 December 2026 found none. There may be one we missed.</td></tr>
+</tbody></table></div>
+
+<h2 id="time">Lemmas closed over time</h2>
+<p>The first runs closed 16 lemmas on the morning of 20 December. The local swarm then worked on the 17 open lemmas from 20:18 UTC, and closed one with Lean’s tactics. Then a cloud planner (Claude Sonnet) joined it and closed 16, the last at 00:28 UTC on December 21, 2026. Four of its proofs waited between 45 minutes and two hours: they were refused because of out-of-date compiled files on our side, and accepted unchanged later.</p>
+<div class="scroll"><svg class="tl" viewBox="0 0 440 230" role="img" aria-label="Lemmas closed on 20 and 21 December 2026, counted up and coloured by who closed them. 33 of 33 were closed by 00:28 UTC. The table below has every lemma.">
+<line class="grid" x1="34" x2="426" y1="196" y2="196"/><text x="28" y="200" text-anchor="end">0</text><line class="grid" x1="34" x2="426" y1="153.5" y2="153.5"/><text x="28" y="157.5" text-anchor="end">10</text><line class="grid" x1="34" x2="426" y1="111" y2="111"/><text x="28" y="115" text-anchor="end">20</text><line class="grid" x1="34" x2="426" y1="68.5" y2="68.5"/><text x="28" y="72.5" text-anchor="end">30</text><line class="grid" x1="34" x2="426" y1="26" y2="26"/><text x="28" y="30" text-anchor="end">40</text>
+<text x="34" y="212" text-anchor="middle">08:00</text><text x="80.11764705882354" y="212" text-anchor="middle">10:00</text><text x="126.23529411764706" y="212" text-anchor="middle">12:00</text><text x="172.3529411764706" y="212" text-anchor="middle">14:00</text><text x="218.47058823529412" y="212" text-anchor="middle">16:00</text><text x="264.5882352941177" y="212" text-anchor="middle">18:00</text><text x="310.7058823529412" y="212" text-anchor="middle">20:00</text><text x="356.8235294117647" y="212" text-anchor="middle">22:00</text><text x="402.94117647058823" y="212" text-anchor="middle">00:00</text>
+<text x="426" y="226" text-anchor="end">hour, UTC</text>
+<line class="ref" x1="34" x2="426" y1="55.75000000000001" y2="55.75000000000001"/><text x="38" y="50.75000000000001">33 lemmas in the four plans</text>
+<line class="mark" x1="317.72601307189547" x2="317.72601307189547" y1="59.75000000000001" y2="196"/><text x="313.72601307189547" y="89.75" text-anchor="end">swarm starts</text>
+<path class="wash k1" d="M34.0 196.0H52.8V174.8H77.3V153.5H78.7V149.3H78.8V145.0H80.4V132.3H81.0V128.0H317.7V128.0H357.0V123.7H365.4V119.5H365.5V115.3H365.5V111.0H365.6V106.8H365.6V102.5H365.8V98.3H365.8V94.0H365.8V89.8H365.8V85.5H366.0V81.3H366.0V77.0H383.0V72.8H383.2V68.5H391.6V64.3H413.8V60.0H426.0V60.0V196.0H426.0V196.0H413.8V196.0H391.6V196.0H383.2V196.0H383.0V196.0H366.0V196.0H366.0V196.0H365.8V196.0H365.8V196.0H365.8V196.0H365.8V196.0H365.6V196.0H365.6V196.0H365.5V196.0H365.5V196.0H365.4V196.0H357.0V196.0H317.7V196.0H81.0V196.0H80.4V196.0H78.8V196.0H78.7V196.0H77.3V196.0H52.8V196.0H34.0Z"/><path class="wash k2" d="M34.0 196.0H52.8V174.8H77.3V153.5H78.7V149.3H78.8V145.0H80.4V132.3H81.0V128.0H317.7V123.7H357.0V119.5H365.4V115.3H365.5V111.0H365.5V106.8H365.6V102.5H365.6V98.3H365.8V94.0H365.8V89.8H365.8V85.5H365.8V81.3H366.0V77.0H366.0V72.8H383.0V68.5H383.2V64.3H391.6V60.0H413.8V55.8H426.0V55.8V60.0H426.0V60.0H413.8V64.3H391.6V68.5H383.2V72.8H383.0V77.0H366.0V81.3H366.0V85.5H365.8V89.8H365.8V94.0H365.8V98.3H365.8V102.5H365.6V106.8H365.6V111.0H365.5V115.3H365.5V119.5H365.4V123.7H357.0V128.0H317.7V128.0H81.0V132.3H80.4V145.0H78.8V149.3H78.7V153.5H77.3V174.8H52.8V196.0H34.0Z"/>
+<path class="line c1" d="M34.0 196.0H52.8V174.8H77.3V153.5H78.7V149.3H78.8V145.0H80.4V132.3H81.0V128.0H317.7V128.0H357.0V123.7H365.4V119.5H365.5V115.3H365.5V111.0H365.6V106.8H365.6V102.5H365.8V98.3H365.8V94.0H365.8V89.8H365.8V85.5H366.0V81.3H366.0V77.0H383.0V72.8H383.2V68.5H391.6V64.3H413.8V60.0H426.0V60.0"/><path class="line c2" d="M317.7 123.7H357.0V119.5H365.4V115.3H365.5V111.0H365.5V106.8H365.6V102.5H365.6V98.3H365.8V94.0H365.8V89.8H365.8V85.5H365.8V81.3H366.0V77.0H366.0V72.8H383.0V68.5H383.2V64.3H391.6V60.0H413.8V55.8H426.0V55.8"/>
+<line class="axis" x1="34" x2="426" y1="196" y2="196"/>
+<circle class="pt c1" tabindex="0" cx="52.8" cy="174.8" r="4"><title>08:48 UTC: CountByOrientation (Erdős 1084), DistOfInner (Erdős 1084), ExistsTop (Erdős 1084), FLe (Erdős 1084), SectorInner (Erdős 1084), by cloud models. 5 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="77.3" cy="153.5" r="4"><title>09:52 UTC: Bridge (Erdős 889), EvenExponent (Erdős 889), NeThreePow (Erdős 889), OtherPrime (Erdős 889), Split (Erdős 889), by cloud models. 10 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="78.7" cy="149.3" r="4"><title>09:56 UTC: TailLcmTwo (Erdős 269), by cloud models. 11 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="78.8" cy="145.0" r="4"><title>09:56 UTC: TailBound (Erdős 269), by cloud models. 12 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="80.4" cy="132.3" r="4"><title>10:00 UTC: CoreK4 (Erdős 835), CoreK6Type33 (Erdős 835), CoreK6Type42 (Erdős 835), by cloud models. 15 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="81.0" cy="128.0" r="4"><title>10:02 UTC: Checker (Erdős 835), by cloud models. 16 closed in all.</title></circle>
+<circle class="pt c2" tabindex="0" cx="317.7" cy="123.7" r="4"><title>20:18 UTC: EvenDerangement4 (Erdős 835), by Lean’s tactics. 17 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="357.0" cy="119.5" r="4"><title>22:00 UTC: Enum (Erdős 269), by cloud models. 18 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.4" cy="115.3" r="4"><title>22:22 UTC: SumInvSq (Erdős 269), by cloud models. 19 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.5" cy="111.0" r="4"><title>22:22 UTC: Divisibility (Erdős 835), by cloud models. 20 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.5" cy="106.8" r="4"><title>22:22 UTC: LacunarySummable (Erdős 269), by cloud models. 21 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.6" cy="102.5" r="4"><title>22:22 UTC: Relabel (Erdős 835), by cloud models. 22 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.6" cy="98.3" r="4"><title>22:22 UTC: EvenDerangement6 (Erdős 835), by cloud models. 23 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.8" cy="94.0" r="4"><title>22:23 UTC: ExactCover (Erdős 835), by cloud models. 24 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.8" cy="89.8" r="4"><title>22:23 UTC: SmallProduct (Erdős 269), by cloud models. 25 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.8" cy="85.5" r="4"><title>22:23 UTC: ExchangePerm (Erdős 835), by cloud models. 26 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="365.8" cy="81.3" r="4"><title>22:23 UTC: SmoothCount (Erdős 269), by cloud models. 27 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="366.0" cy="77.0" r="4"><title>22:23 UTC: IrrationalCriterion (Erdős 269), by cloud models. 28 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="366.0" cy="72.8" r="4"><title>22:23 UTC: PartialLcm (Erdős 269), by cloud models. 29 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="383.0" cy="68.5" r="4"><title>23:08 UTC: GoodPrime (Erdős 269), by cloud models. 30 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="383.2" cy="64.3" r="4"><title>23:08 UTC: FactorizationLcm (Erdős 269), by cloud models. 31 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="391.6" cy="60.0" r="4"><title>23:30 UTC: TailLcmOne (Erdős 269), by cloud models. 32 closed in all.</title></circle>
+<circle class="pt c1" tabindex="0" cx="413.8" cy="55.8" r="4"><title>00:28 UTC: SummableLcm (Erdős 269), by cloud models. 33 closed in all.</title></circle>
+<text class="end" x="424" y="47.75000000000001" text-anchor="end">33</text>
+</svg></div>
+<p class="legend"><span><i class="k1"></i>Cloud models (Claude)</span><span><i class="k2"></i>Lean’s own tactics, no model</span></p>
+
+<h2 id="workers">Attempts, and how many Lean accepted</h2>
+<p>Each bar is a worker’s attempts; the solid part is the attempts Lean accepted. The comparison runs used lemmas that cloud models had already proved, so a success there re-proves a known lemma and closes nothing new.</p>
+<p class="legend"><span><i class="k1"></i>Cloud models (Claude)</span><span><i class="k2"></i>Lean’s own tactics, no model</span><span><i class="k3"></i>Local models</span></p>
+<div class="hbars" role="img" aria-label="Attempts per worker or model, and how many Lean accepted. The table below has the same numbers.">
+<p class="hgroup">The swarm, on the 17 open lemmas of Erdős 269 and 835</p>
+<div class="hrow" tabindex="0"><span class="name">lean-tactics</span><span class="htrack"><span class="hb k2 faint" style="width:28.57%"></span><span class="hb k2" style="width:1.30%"></span><span class="tip">lean-tactics: 22 attempts, 1 accepted, 1 different lemma</span></span><span class="val">1 of 22</span></div>
+<div class="hrow" tabindex="0"><span class="name">bfs-7b-steps</span><span class="htrack"><span class="hb k3 faint" style="width:64.94%"></span><span class="hb k3" style="width:1.30%"></span><span class="tip">bfs-7b-steps: 50 attempts, 1 accepted, 1 different lemma</span></span><span class="val">1 of 50</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-a</span><span class="htrack"><span class="hb k3 faint" style="width:98.70%"></span><span class="tip">kimina-8b-a: 76 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 76</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-b</span><span class="htrack"><span class="hb k3 faint" style="width:100.00%"></span><span class="tip">kimina-8b-b: 77 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 77</span></div>
+<div class="hrow" tabindex="0"><span class="name">cloud-outlines</span><span class="htrack"><span class="hb k1 faint" style="width:31.17%"></span><span class="hb k1" style="width:19.48%"></span><span class="tip">cloud-outlines: 24 attempts, 15 accepted, 15 different lemmas</span></span><span class="val">15 of 24</span></div>
+<p class="hgroup">Comparison on 10 lemmas already proved, one workstation</p>
+<div class="hrow" tabindex="0"><span class="name">Goedel Prover V2 8B</span><span class="htrack"><span class="hb k3 faint" style="width:45.45%"></span><span class="hb k3" style="width:2.60%"></span><span class="tip">Goedel Prover V2 8B: 35 attempts, 2 accepted, 1 different lemma</span></span><span class="val">2 of 35</span></div>
+<div class="hrow" tabindex="0"><span class="name">Ternary Bonsai 2.5 27B</span><span class="htrack"><span class="hb k3 faint" style="width:23.38%"></span><span class="hb k3" style="width:3.90%"></span><span class="tip">Ternary Bonsai 2.5 27B: 18 attempts, 3 accepted, 2 different lemmas</span></span><span class="val">3 of 18</span></div>
+<p class="hgroup">The same 10 lemmas on a laptop (RTX 3070, 8 GB)</p>
+<div class="hrow" tabindex="0"><span class="name">Qwen3.5 4B MTP</span><span class="htrack"><span class="hb k3 faint" style="width:25.97%"></span><span class="tip">Qwen3.5 4B MTP: 20 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 20</span></div>
+<div class="hrow" tabindex="0"><span class="name">Kimina Prover Distill 1.7B</span><span class="htrack"><span class="hb k3 faint" style="width:25.97%"></span><span class="tip">Kimina Prover Distill 1.7B: 20 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 20</span></div>
+<div class="hrow" tabindex="0"><span class="name">Pythagoras Prover 4B</span><span class="htrack"><span class="hb k3 faint" style="width:25.97%"></span><span class="tip">Pythagoras Prover 4B: 20 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 20</span></div>
+<div class="hrow" tabindex="0"><span class="name">Goedel Prover V2 8B</span><span class="htrack"><span class="hb k3 faint" style="width:25.97%"></span><span class="tip">Goedel Prover V2 8B: 20 attempts, 0 accepted, 0 different lemmas</span></span><span class="val">0 of 20</span></div>
+</div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Worker or model</th><th>Run</th><th>Kind</th><th>Attempts</th><th>Accepted</th><th>Lemmas proved</th><th>Tokens</th></tr></thead><tbody>
+<tr><td>lean-tactics (no model)</td><td>swarm</td><td>Lean’s own tactics, no model</td><td>22</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>bfs-7b-steps (BFS Prover V2 7B)</td><td>swarm</td><td>Local models</td><td>50</td><td>1</td><td>1</td><td>144,381</td></tr>
+<tr><td>kimina-8b-a (Kimina Prover Distill 8B)</td><td>swarm</td><td>Local models</td><td>76</td><td>0</td><td>0</td><td>1,209,904</td></tr>
+<tr><td>kimina-8b-b (Kimina Prover Distill 8B)</td><td>swarm</td><td>Local models</td><td>77</td><td>0</td><td>0</td><td>1,192,422</td></tr>
+<tr><td>cloud-outlines (Claude Sonnet)</td><td>swarm</td><td>Cloud models (Claude)</td><td>24</td><td>15</td><td>15</td><td>not recorded</td></tr>
+<tr><td>Goedel Prover V2 8B</td><td>workstation</td><td>Local models</td><td>35</td><td>2</td><td>1 (NeThreePow)</td><td>1,299,552</td></tr>
+<tr><td>Ternary Bonsai 2.5 27B</td><td>workstation</td><td>Local models</td><td>18</td><td>3</td><td>2 (ExistsTop, Split)</td><td>826,773</td></tr>
+<tr><td>Qwen3.5 4B MTP</td><td>laptop</td><td>Local models</td><td>20</td><td>0</td><td>0</td><td>76,253</td></tr>
+<tr><td>Kimina Prover Distill 1.7B</td><td>laptop</td><td>Local models</td><td>20</td><td>0</td><td>0</td><td>177,597</td></tr>
+<tr><td>Pythagoras Prover 4B</td><td>laptop</td><td>Local models</td><td>20</td><td>0</td><td>0</td><td>178,938</td></tr>
+<tr><td>Goedel Prover V2 8B</td><td>laptop</td><td>Local models</td><td>20</td><td>0</td><td>0</td><td>297,819</td></tr>
+</tbody></table></div></details>
+<ul>
+<li>In the swarm, the local models (BFS-Prover 7B and two Kimina 8B workers) made 203 attempts. They proved none of the 17 lemmas. Kimina handed in four outlines. Two were withdrawn because a gap was the whole lemma again; one split <code>TailLcmOne</code> into four smaller lemmas, and one split one of those again.</li>
+<li>BFS-Prover proved one of those four smaller lemmas. The cloud planner had closed <code>TailLcmOne</code> itself seconds earlier, so the piece was not needed and is not counted as a closed lemma.</li>
+<li>Lean’s own tactic list closed <code>EvenDerangement4</code>, with no model. The cloud planner had noted that the kernel can decide it.</li>
+<li>In the workstation comparison, local models re-proved 3 of the 10 known lemmas: Goedel Prover V2 8B <code>NeThreePow</code>; Ternary Bonsai 2.5 27B <code>ExistsTop</code> and <code>Split</code>. On the laptop: 0 of 80 attempts, with a control in which Lean accepted all 10 finished proofs.</li>
+<li>The cloud planner’s 24 answers include ones refused only because a file they import was not yet compiled; they were handed in again unchanged.</li>
+</ul>
+
+<h2 id="tokens">Tokens spent</h2>
+<p>Tokens are the words and pieces of words a model reads and writes. The swarm’s cloud planner did not record its tokens, so it has no bar. Lean’s tactics use none. The tokens of the session that coordinates the agents are not counted anywhere.</p>
+<div class="hbars" role="img" aria-label="Tokens spent per worker or model. The table below has the same numbers.">
+<p class="hgroup">The first runs, cloud models, per problem</p>
+<div class="hrow" tabindex="0"><span class="name">Erdős 1084</span><span class="htrack"><span class="hb k1" style="width:20.42%"></span><span class="tip">Erdős 1084: 265,403 tokens</span></span><span class="val">265K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Erdős 889</span><span class="htrack"><span class="hb k1" style="width:4.51%"></span><span class="tip">Erdős 889: 58,629 tokens</span></span><span class="val">59K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Erdős 269</span><span class="htrack"><span class="hb k1" style="width:13.06%"></span><span class="tip">Erdős 269: 169,658 tokens</span></span><span class="val">170K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Erdős 835</span><span class="htrack"><span class="hb k1" style="width:11.89%"></span><span class="tip">Erdős 835: 154,521 tokens</span></span><span class="val">155K</span></div>
+<p class="hgroup">The swarm, on the 17 open lemmas of Erdős 269 and 835</p>
+<div class="hrow" tabindex="0"><span class="name">bfs-7b-steps</span><span class="htrack"><span class="hb k3" style="width:11.11%"></span><span class="tip">bfs-7b-steps: 144,381 tokens</span></span><span class="val">144K</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-a</span><span class="htrack"><span class="hb k3" style="width:93.10%"></span><span class="tip">kimina-8b-a: 1,209,904 tokens</span></span><span class="val">1.2M</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-b</span><span class="htrack"><span class="hb k3" style="width:91.76%"></span><span class="tip">kimina-8b-b: 1,192,422 tokens</span></span><span class="val">1.2M</span></div>
+<div class="hrow" tabindex="0"><span class="name">cloud-outlines</span><span class="htrack"><span class="tip">cloud-outlines: tokens not recorded</span></span><span class="val">not recorded</span></div>
+<p class="hgroup">Comparison on 10 lemmas already proved, one workstation</p>
+<div class="hrow" tabindex="0"><span class="name">Goedel Prover V2 8B</span><span class="htrack"><span class="hb k3" style="width:100.00%"></span><span class="tip">Goedel Prover V2 8B: 1,299,552 tokens</span></span><span class="val">1.3M</span></div>
+<div class="hrow" tabindex="0"><span class="name">Ternary Bonsai 2.5 27B</span><span class="htrack"><span class="hb k3" style="width:63.62%"></span><span class="tip">Ternary Bonsai 2.5 27B: 826,773 tokens</span></span><span class="val">827K</span></div>
+<p class="hgroup">The same 10 lemmas on a laptop (RTX 3070, 8 GB)</p>
+<div class="hrow" tabindex="0"><span class="name">Qwen3.5 4B MTP</span><span class="htrack"><span class="hb k3" style="width:5.87%"></span><span class="tip">Qwen3.5 4B MTP: 76,253 tokens</span></span><span class="val">76K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Kimina Prover Distill 1.7B</span><span class="htrack"><span class="hb k3" style="width:13.67%"></span><span class="tip">Kimina Prover Distill 1.7B: 177,597 tokens</span></span><span class="val">178K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Pythagoras Prover 4B</span><span class="htrack"><span class="hb k3" style="width:13.77%"></span><span class="tip">Pythagoras Prover 4B: 178,938 tokens</span></span><span class="val">179K</span></div>
+<div class="hrow" tabindex="0"><span class="name">Goedel Prover V2 8B</span><span class="htrack"><span class="hb k3" style="width:22.92%"></span><span class="tip">Goedel Prover V2 8B: 297,819 tokens</span></span><span class="val">298K</span></div>
+</div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Worker or model</th><th>Tokens</th></tr></thead><tbody>
+<tr><td>Erdős 1084, first run (cloud)</td><td>265,403</td></tr>
+<tr><td>Erdős 889, first run (cloud)</td><td>58,629</td></tr>
+<tr><td>Erdős 269, first run (cloud)</td><td>169,658</td></tr>
+<tr><td>Erdős 835, first run (cloud)</td><td>154,521</td></tr>
+<tr><td>bfs-7b-steps</td><td>144,381</td></tr>
+<tr><td>kimina-8b-a</td><td>1,209,904</td></tr>
+<tr><td>kimina-8b-b</td><td>1,192,422</td></tr>
+<tr><td>cloud-outlines</td><td>not recorded</td></tr>
+<tr><td>Goedel Prover V2 8B</td><td>1,299,552</td></tr>
+<tr><td>Ternary Bonsai 2.5 27B</td><td>826,773</td></tr>
+<tr><td>Qwen3.5 4B MTP</td><td>76,253</td></tr>
+<tr><td>Kimina Prover Distill 1.7B</td><td>177,597</td></tr>
+<tr><td>Pythagoras Prover 4B</td><td>178,938</td></tr>
+<tr><td>Goedel Prover V2 8B</td><td>297,819</td></tr>
+</tbody></table></div></details>
+
+<h2 id="cutoff">Replies cut off</h2>
+<p>A reply is cut off when the model reaches its length limit before it finishes; then no proof is handed in. Only the swarm records this per reply.</p>
+<div class="hbars" role="img" aria-label="Replies cut off at the length limit, per local worker in the swarm. The table below has the same numbers.">
+<p class="hgroup">The swarm’s local workers</p>
+<div class="hrow" tabindex="0"><span class="name">bfs-7b-steps</span><span class="htrack"><span class="hb k3 faint" style="width:100.00%"></span><span class="tip">bfs-7b-steps: 0 of 1,413 replies cut off</span></span><span class="val">0 of 1,413</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-a</span><span class="htrack"><span class="hb k3 faint" style="width:100.00%"></span><span class="hb k3" style="width:34.90%"></span><span class="tip">kimina-8b-a: 52 of 149 replies cut off</span></span><span class="val">52 of 149</span></div>
+<div class="hrow" tabindex="0"><span class="name">kimina-8b-b</span><span class="htrack"><span class="hb k3 faint" style="width:100.00%"></span><span class="hb k3" style="width:36.67%"></span><span class="tip">kimina-8b-b: 55 of 150 replies cut off</span></span><span class="val">55 of 150</span></div>
+</div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Worker</th><th>Model</th><th>Replies</th><th>Cut off</th><th>Reply limit</th></tr></thead><tbody>
+<tr><td>bfs-7b-steps</td><td>BFS Prover V2 7B</td><td>1,413</td><td>0</td><td>200 tokens, one proof step each</td></tr>
+<tr><td>kimina-8b-a</td><td>Kimina Prover Distill 8B</td><td>149</td><td>52</td><td>11,000 tokens, 7,000 of them for thinking</td></tr>
+<tr><td>kimina-8b-b</td><td>Kimina Prover Distill 8B</td><td>150</td><td>55</td><td>11,000 tokens, 7,000 of them for thinking</td></tr>
+</tbody></table></div></details>
+<ul>
+<li>Each bar is all of a worker’s replies; the solid part is the share cut off. BFS-Prover writes one short proof step per reply, so its replies are many and never reach the limit.</li>
+<li>Not recorded per reply, so not in the chart: in the workstation comparison, 14 of Ternary-Bonsai 27B’s 18 attempts used exactly the tokens of three replies cut off at 16,000; on the laptop, about half of Pythagoras-Prover 4B’s replies at 4,000 tokens, and some of Goedel-Prover V2 8B’s at 8,000, were cut off. Ternary-Bonsai 8B was taken out of the swarm after all ten of its trial replies were cut off.</li>
+</ul>
+
+<section class="learned" id="learned"><h2>What we learned</h2>
+<ul>
+<li><strong>The harness works.</strong> Lean checks every answer, the harness writes the proof into the file so no model can change the statement, every accepted proof is credited to whoever wrote it, and answers that cheat or still have gaps are refused.</li>
+<li><strong>Small local models alone rarely close research-level lemmas.</strong> On the 17 open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other 16.</li>
+<li><strong>Splitting a lemma into smaller gap lemmas is in place.</strong> A worker may hand in an outline; Lean checks it, each gap becomes a lemma any worker can take, and the pieces are checked again when put together.</li>
+<li><strong>A first version of CentiLEAN’s search rules now chooses what the swarm works on.</strong> It started when only a few lemmas were left, so this run cannot show whether it helps. It also held back <code>SummableLcm</code>, whose proof was right, because our own out-of-date files had made it fail too often. <a href="/centilean/">Read the proposal</a>.</li>
+<li><strong>Memory is our current limit.</strong> The last step of the full check for Erdős 269 and 835 needs more than the 16 GiB it was given.</li>
+</ul></section>
+
+<p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="https://github.com/8007342/lean/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="https://github.com/8007342/lean/tree/main/lean/journal/local-models-lenovinha">the laptop run</a>.</p>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

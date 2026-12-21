@@ -1,0 +1,79 @@
+{
+  "workers": [
+    {
+      "name": "lean-tactics",
+      "model": "none",
+      "style": "auto"
+    },
+    {
+      "name": "bfs-7b-steps",
+      "model": "BFS-Prover-V2-7B-Q4_K_M",
+      "style": "steps",
+      "rounds": 40,
+      "attempts": 3,
+      "max_tokens": 200,
+      "temperature": 1.0,
+      "timeout_s": 120
+    },
+    {
+      "name": "kimina-8b-a",
+      "model": "Kimina-Prover-Distill-8B-Q4_K_M",
+      "rounds": 2,
+      "attempts": 8,
+      "max_tokens": 11000,
+      "extra": {
+        "top_p": 0.95,
+        "thinking_budget_tokens": 7000
+      },
+      "sketch": true
+    },
+    {
+      "name": "kimina-8b-b",
+      "model": "Kimina-Prover-Distill-8B-Q4_K_M",
+      "rounds": 2,
+      "attempts": 8,
+      "max_tokens": 11000,
+      "reads_notes": true,
+      "extra": {
+        "top_p": 0.95,
+        "thinking_budget_tokens": 7000
+      },
+      "sketch": true
+    },
+    {
+      "name": "bonsai-27b-short",
+      "model": "Ternary-Bonsai-2.5-27B-GGUF-Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+      "rounds": 3,
+      "attempts": 3,
+      "max_tokens": 6000,
+      "reads_notes": true,
+      "extra": {
+        "thinking_budget_tokens": 2500
+      },
+      "sketch": true
+    },
+    {
+      "name": "bonsai-27b-long",
+      "model": "Ternary-Bonsai-2.5-27B-GGUF-Ternary-Bonsai-2.5-27B-Q2_0-mtp",
+      "rounds": 2,
+      "attempts": 4,
+      "after": 6,
+      "strict": true,
+      "max_tokens": 20000,
+      "reads_notes": true,
+      "extra": {
+        "thinking_budget_tokens": 15000
+      },
+      "sketch": true
+    },
+    {
+      "name": "cloud-outlines",
+      "model": "cloud planner, outline only",
+      "style": "replay",
+      "sketch": true,
+      "rounds": 1,
+      "attempts": 5,
+      "complete": "cloud agent (Claude Sonnet), complete proof, no local model"
+    }
+  ]
+}

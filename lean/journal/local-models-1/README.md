@@ -67,3 +67,13 @@ On 2026-12-20, before any counted attempt (reasons in `void/README.md`):
 
 The best model takes the 17 open lemmas of Erdős 269 and 835. If it solves fewer than half of these ten
 within 4 attempts, those lemmas go to cloud agents after a single local attempt each.
+
+## Notes after Ternary-Bonsai's run
+
+- 18 of 40 attempts ran in its 3 hours, and 2 of 10 lemmas were proved. In 14 of the 18, the token count is exactly
+  that of three replies cut off at 16,000 tokens, so no proof was handed in. Its score is mostly about that limit.
+- Both runs used a harness that counted a check as a rejected proof when Lean failed to start or ran out of time.
+  This was found later, in trials and on another host, and fixed at 19:50 and 20:17 UTC on 2026-12-20. We cannot tell
+  whether it happened in these runs, because the errors were not kept; the last saved conversation of each model
+  shows no failed start.
+- From now on Kimina and Pythagoras get the requests they were trained on. Goedel's request has not changed.

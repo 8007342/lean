@@ -1,0 +1,140 @@
+{
+  "problem": "erdos-269-infinite",
+  "files": "Erdos269",
+  "notes": [
+    "The rules and limits of this run were published before it started.",
+    "The tiles and the timeline cover the first run in the morning only: the plan and two lemmas. The other eleven lemmas were proved in the evening, and those proofs have no timing or token spans.",
+    "A cloud planner (Claude Opus 5.5) wrote the plan and a short paper proof of every lemma. Two cloud provers of the same model closed TailLcmTwo and TailBound.",
+    "The other eleven lemmas were proved by cloud agents (Claude Sonnet). They had been asked for outlines with gaps and handed in complete proofs. Only Lean ran on the local computer for those.",
+    "Local models tried every one of these eleven lemmas first and proved none. One of them, BFS-Prover 7B, did prove a smaller lemma cut from TailLcmOne, but TailLcmOne itself had been proved seconds earlier, so that piece was not needed.",
+    "The agents had no web access and were told not to look for existing proofs. They may still have seen an informal proof in training.",
+    "This was one run of one problem and cannot be compared directly with the runs on other problems.",
+    "The tokens of the session that coordinated the work are not counted."
+  ],
+  "steps": [
+    {
+      "id": "statement", "at": "2026-12-20T09:48:57Z", "kind": "Statement",
+      "title": "The statement was copied from its source and locked",
+      "who": "Coordinator (Claude Opus 5.5)",
+      "text": "The run began from the bare statement for an infinite set of primes.",
+      "commit": "81d04bb4bdc60d0419e786f31238b11f4b863ee1"
+    },
+    {
+      "id": "plan", "after": ["statement"], "at": "2026-12-20T09:54:57Z", "kind": "Plan",
+      "title": "One agent split the proof into 13 lemmas",
+      "who": "Planner (Claude Opus 5.5)",
+      "text": "The plan bounds the tail of the series after a well-chosen prime. The theorem compiled from the 13 lemmas while all of them were still gaps.",
+      "commit": "f69119361f99f1c2aad4971c12f4a2833955ca44"
+    },
+    {
+      "id": "taillcmtwo", "after": ["plan"], "at": "2026-12-20T09:56:13Z", "kind": "Lemma proved",
+      "title": "TailLcmTwo: two fixed primes make the terms fall like 1/m²",
+      "who": "Prover (Claude Opus 5.5)",
+      "text": "Accepted on the first compile.",
+      "decl": "tail_lcm_two",
+      "commit": "4dbe9dd017417b90f73b5e0ba045ef6b31315d1e"
+    },
+    {
+      "id": "tailbound", "after": ["plan"], "at": "2026-12-20T09:56:36Z", "kind": "Lemma proved",
+      "title": "TailBound: adding up the three zones",
+      "who": "Prover (Claude Opus 5.5)",
+      "text": "Accepted on the first compile. It uses SumInvSq, which was still a gap.",
+      "decl": "tail_bound",
+      "commit": "cf5d5c99b1d6ce9b5c1de0a28fb1141677179f6b"
+    },
+    {
+      "id": "enum", "after": ["plan"], "at": "2026-12-20T22:00:20Z", "kind": "Lemma proved",
+      "title": "Enum: the list holds exactly the smooth numbers, in order",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 7 failed attempts by local workers. The commit message credits the local swarm. That is a mistake, corrected in the swarm's journal.",
+      "decl": "a_enum",
+      "commit": "052cde9a30514143039b9a7c0ce06a5154433e19"
+    },
+    {
+      "id": "suminvsq", "after": ["plan"], "at": "2026-12-20T22:22:18Z", "kind": "Lemma proved",
+      "title": "SumInvSq: the sum of 1/m² from M on is at most 2/M",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 7 failed attempts by local workers.",
+      "decl": "sum_inv_sq_le",
+      "commit": "ee4e07dfa830f9659fef5350b37568aca61950f7"
+    },
+    {
+      "id": "lacunary", "after": ["plan"], "at": "2026-12-20T22:22:42Z", "kind": "Lemma proved",
+      "title": "LacunarySummable: fast-growing primes have a finite sum of reciprocals",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 7 failed attempts by local workers.",
+      "decl": "summable_of_lacunary",
+      "commit": "5790b5198ed5b29122cb555ab564bf03c14f16de"
+    },
+    {
+      "id": "smallproduct", "after": ["plan"], "at": "2026-12-20T22:23:20Z", "kind": "Lemma proved",
+      "title": "SmallProduct: primes outside P make the product small",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 5 failed attempts by local workers.",
+      "decl": "exists_small_product",
+      "commit": "3dbd299066d84463d03857cdcc6227fa438d031d"
+    },
+    {
+      "id": "smoothcount", "after": ["plan"], "at": "2026-12-20T22:23:23Z", "kind": "Lemma proved",
+      "title": "SmoothCount: a sieve bounds how many smooth numbers there are",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 5 failed attempts by local workers.",
+      "decl": "smooth_count_le",
+      "commit": "d46462d38d9717cad54a6026a82014699fa61210"
+    },
+    {
+      "id": "criterion", "after": ["plan"], "at": "2026-12-20T22:23:45Z", "kind": "Lemma proved",
+      "title": "IrrationalCriterion: small tails make the sum irrational",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Complete proof handed in on the first try, after 5 failed attempts by local workers.",
+      "decl": "irrational_of_small_tails",
+      "commit": "9ca60fd7801f190729a76a5023bcf1de5396596d"
+    },
+    {
+      "id": "partiallcm", "after": ["enum"], "at": "2026-12-20T22:23:57Z", "kind": "Lemma proved",
+      "title": "PartialLcm: each least common multiple divides the next",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "The same proof was refused once, because Lean still saw an old compiled copy of a lemma it imports. It was accepted unchanged on the second try.",
+      "decl": "partialLcm_pos_and_dvd",
+      "commit": "dc77bf723d6a7e6d7d368ec5f331c89b26f3d3d5"
+    },
+    {
+      "id": "goodprime", "after": ["lacunary", "smallproduct", "smoothcount"], "at": "2026-12-20T23:08:12Z", "kind": "Lemma proved",
+      "title": "GoodPrime: some prime of P has few smooth numbers after it",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "The heart of the proof. Accepted on the second try; the first was refused because of old compiled copies of the lemmas it imports.",
+      "decl": "exists_good_prime",
+      "commit": "5da828fd7a390a89adeac1508a6d632f0c329af6"
+    },
+    {
+      "id": "factorization", "after": ["enum"], "at": "2026-12-20T23:08:34Z", "kind": "Lemma proved",
+      "title": "FactorizationLcm: the exponent of each prime in the least common multiple",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Accepted on the third try, after two refusals because of old compiled copies.",
+      "decl": "factorization_partialLcm",
+      "commit": "248a0bb1aecd425b1b1fabbf4e34663bd6bc2211"
+    },
+    {
+      "id": "taillcmone", "after": ["enum", "factorization"], "at": "2026-12-20T23:30:26Z", "kind": "Lemma proved",
+      "title": "TailLcmOne: each new prime adds a new factor",
+      "who": "Cloud agent (Claude Sonnet)",
+      "text": "Accepted on the second try. Two minutes earlier a local model, Kimina 8B, had split this lemma into four smaller ones, and local workers had started on them.",
+      "decl": "tail_lcm_one",
+      "commit": "33efc23b7b1e620092f08eb2ac920a8e8a6a8c6f"
+    },
+    {
+      "id": "summable", "after": ["taillcmtwo"], "at": "2026-12-21T00:28:22Z", "kind": "Lemma proved",
+      "title": "SummableLcm: the series converges",
+      "who": "Cloud agent (Claude Sonnet), put in by the coordinator",
+      "text": "The agent's first answer was refused four times because of old compiled files, and then the search rules held the lemma back for having failed too often. The coordinator put in the unchanged answer by hand after Lean accepted it. It was the last gap.",
+      "decl": "summable_partialLcm",
+      "commit": "818ab2fa7b9b73ef561cb02bf3895ce168864180"
+    },
+    {
+      "id": "check", "after": ["criterion", "partiallcm", "taillcmone", "taillcmtwo", "tailbound", "suminvsq", "goodprime", "summable"], "at": "2026-12-21T00:35:00Z", "kind": "Check, not finished",
+      "title": "Every lemma passes, but the full check ran out of memory",
+      "who": "The Lean kernel (no AI)",
+      "text": "The statement matches the locked one, and only the three standard axioms are used. The kernel replayed all 13 lemma files, one at a time, without complaint. The replay of the last file, which joins them, was stopped at the 16 GiB memory limit. The proof does not count as checked until that replay passes. It will be run again with more memory."
+    }
+  ]
+}
