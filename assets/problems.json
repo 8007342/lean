@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T15:16:25.480368Z",
+  "generated": "2026-12-21T16:02:57.999036Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -34,7 +34,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T00:35:12Z"
+        "checkedAt": "2026-12-21T16:02:40Z"
       }
     },
     {
@@ -82,7 +82,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T00:35:12Z"
+        "checkedAt": "2026-12-21T16:02:40Z"
       }
     },
     {
@@ -134,18 +134,18 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T00:35:12Z"
+        "checkedAt": "2026-12-21T16:02:40Z"
       }
     },
     {
       "id": "erdos-269-infinite",
       "title": "Erdős 269: the infinite-P case is irrational",
-      "status": "statement",
+      "status": "proved",
       "latex": "P \\text{ an infinite set of primes} \\implies \\sum_{n\\ge 1} \\frac{1}{[a_1,\\dots,a_n]} \\notin \\mathbb{Q}",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as solved upstream. Every lemma is proved here; the full kernel replay is still to finish.",
+      "notes": "Marked as solved upstream. Every lemma is proved here, and the full kernel check passes.",
       "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
       "known": "The source marks this case as solved. The case of finitely many primes is still open there.",
       "decl": "Erdos269.erdos_269.variants.infinite",
@@ -168,16 +168,16 @@
       },
       "lean": "import LeanBoard.Defs.Erdos269\nimport LeanBoard.Proofs.Erdos269Infinite.Enum\nimport LeanBoard.Proofs.Erdos269Infinite.PartialLcm\nimport LeanBoard.Proofs.Erdos269Infinite.TailLcmOne\nimport LeanBoard.Proofs.Erdos269Infinite.TailLcmTwo\nimport LeanBoard.Proofs.Erdos269Infinite.SummableLcm\nimport LeanBoard.Proofs.Erdos269Infinite.IrrationalCriterion\nimport LeanBoard.Proofs.Erdos269Infinite.TailBound\nimport LeanBoard.Proofs.Erdos269Infinite.GoodPrime\n\n/-!\nAssembly. Write `L_n = partialLcm P n`. If the sum were rational with denominator `B`, then for every\n`N` the positive number `B * ∑_{n > N} L_N / L_n` would be an integer. We make it less than `1` by\nstopping just before a well-chosen prime `p = a_N` of `P`: the next terms each have the new factor\n`1/p`, and few smooth numbers come before the next prime of `P` adds a second new factor.\n-/\n\nnamespace Erdos269\n\n/-- The tail after a well-chosen prime of `P` is as small as we like. -/\nprivate theorem small_tail (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)\n    (ε : ℝ) (hε : 0 < ε) :\n    ∃ N, (partialLcm P N : ℝ) * ∑' j, (1 : ℝ) / partialLcm P (N + 1 + j) < ε := by\n  classical\n  obtain ⟨hmono, hsm, hsurj⟩ := a_enum P h h_inf\n  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf\n  obtain ⟨r, hr, -⟩ := h_inf.exists_gt 0\n  obtain ⟨s, hs, hrs⟩ := h_inf.exists_gt r\n  -- the cutoff `C`, chosen so that `2 r s / C < ε / 4`\n  obtain ⟨C, hC⟩ := exists_nat_gt (8 * ((r : ℝ) * s) / ε)\n  have hC0 : (0 : ℝ) < C := lt_of_le_of_lt (by positivity) hC\n  obtain ⟨Y, hY⟩ := exists_nat_gt (4 * (C : ℝ) / ε)\n  obtain ⟨p, hp, p', hp', hX, hpp, hcard⟩ :=\n    exists_good_prime P h_inf (ε / 4) (by positivity) C (max (s + 1) Y)\n  have hsp : s < p := lt_of_lt_of_le (Nat.lt_succ_self s) ((le_max_left _ _).trans hX)\n  have hYp : (Y : ℝ) ≤ p := by exact_mod_cast (le_max_right _ _).trans hX\n  have hp0 : 0 < p := (h p hp).pos\n  have hp0' : (0 : ℝ) < p := by exact_mod_cast hp0\n  have hpp0 : (0 : ℝ) < p' := by exact_mod_cast (h p' hp').pos\n  have hpsm : HasPrimeFactorsIn P p :=\n    ⟨hp0, fun q hq hd => by rwa [(Nat.prime_dvd_prime_iff_eq hq (h p hp)).mp hd]⟩\n  obtain ⟨N, hN⟩ := hsurj p hpsm\n  refine ⟨N, ?_⟩\n  have hLN : (0 : ℝ) < partialLcm P N := by exact_mod_cast hpos N\n  have hL : ∀ j, (0 : ℝ) < partialLcm P (N + 1 + j) := fun j => by exact_mod_cast hpos _\n  have key : ∑' j, (partialLcm P N : ℝ) * (1 / partialLcm P (N + 1 + j)) ≤\n      ε / 4 + C / p + 2 * ((r : ℝ) * s) / C := by\n    refine tail_bound (HasPrimeFactorsIn P) (fun j => a P (N + j)) _ p p' C ((r : ℝ) * s) (ε / 4)\n      (fun i j hij => hmono (by omega)) (fun j => hsm _) hp0 (by simp [hN]) hpp.le\n      (by exact_mod_cast hC0) (by positivity) (fun j => by have := hL j; positivity) ?_ ?_ ?_ ?_\n    · intro j\n      have := Nat.le_of_dvd (hpos _) (tail_lcm_one P h h_inf hp hN j).1\n      have h' : (p : ℝ) * partialLcm P N ≤ partialLcm P (N + 1 + j) := by exact_mod_cast this\n      rw [mul_one_div, div_le_div_iff₀ (hL j) hp0']\n      linarith\n    · intro j hj\n      have := Nat.le_of_dvd (hpos _) ((tail_lcm_one P h h_inf hp hN j).2 p' hp' hpp hj)\n      have h' : (p : ℝ) * p' * partialLcm P N ≤ partialLcm P (N + 1 + j) := by exact_mod_cast this\n      rw [mul_one_div, div_le_div_iff₀ (hL j) (by positivity)]\n      linarith\n    · intro j\n      have := tail_lcm_two P h h_inf hr hs hp hrs.ne (hrs.trans hsp) hsp hN j\n      have h' : (partialLcm P N : ℝ) * (a P (N + j) : ℝ) ^ 2 ≤\n          r * s * p * partialLcm P (N + 1 + j) := by exact_mod_cast this\n      have ha : (0 : ℝ) < a P (N + j) := by exact_mod_cast (hsm (N + j)).1\n      rw [mul_one_div, div_le_div_iff₀ (hL j) (by positivity)]\n      linarith\n    · convert hcard\n  rw [tsum_mul_left] at key\n  have e1 : (C : ℝ) / p < ε / 4 := by\n    rw [div_lt_iff₀ hε] at hY\n    rw [div_lt_iff₀ hp0']\n    nlinarith\n  have e2 : 2 * ((r : ℝ) * s) / C < ε / 4 + ε / 8 := by\n    rw [div_lt_iff₀ hε] at hC\n    rw [div_lt_iff₀ hC0]\n    nlinarith\n  linarith\n\n/-- If the set of primes $P$ is infinite, the sum is irrational. -/\ntheorem erdos_269.variants.infinite (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :\n    Irrational (series P) := by\n  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf\n  exact irrational_of_small_tails (partialLcm P) hpos hdvd (summable_partialLcm P h h_inf)\n    (small_tail P h h_inf)\n\nend Erdos269",
       "check": {
-        "level": "unfinished",
+        "level": "kernel-checked",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "reason": "the kernel replay was stopped before it finished, often for lack of memory",
+        "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T00:35:12Z"
+        "checkedAt": "2026-12-21T16:02:40Z"
       }
     },
     {
@@ -207,12 +207,12 @@
     {
       "id": "erdos-835",
       "title": "Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8",
-      "status": "statement",
+      "status": "proved",
       "latex": "\\chi\\big(J(2k,k)\\big) > k+1 \\quad \\text{for } 3 \\le k \\le 8",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as known upstream. Every lemma is proved here; the full kernel replay is still to finish.",
+      "notes": "Marked as known upstream. Every lemma is proved here, and the full kernel check passes.",
       "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
       "known": "The source says these six cases are known. The general question is still open there.",
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
@@ -250,16 +250,16 @@
       },
       "lean": "import LeanBoard.Proofs.Erdos835Known.ExactCover\nimport LeanBoard.Proofs.Erdos835Known.Divisibility\nimport LeanBoard.Proofs.Erdos835Known.ExchangePerm\nimport LeanBoard.Proofs.Erdos835Known.Relabel\nimport LeanBoard.Proofs.Erdos835Known.EvenDerangement4\nimport LeanBoard.Proofs.Erdos835Known.EvenDerangement6\nimport LeanBoard.Proofs.Erdos835Known.CoreK4\nimport LeanBoard.Proofs.Erdos835Known.CoreK6Type33\nimport LeanBoard.Proofs.Erdos835Known.CoreK6Type42\n\n/-!\n# Erdős 835, the known cases 3 ≤ k ≤ 8\n\nA colouring with `k + 1` colours splits the `k`-sets into `k + 1` Steiner systems `S(k-1, k, 2k)`.\nFor `k = 3, 5, 7, 8` one such system already fails a divisibility condition. For `k = 4, 6` a sign\nargument shows that three pairwise disjoint systems cannot all avoid the same `k`-set.\n-/\n\nopen Finset SimpleGraph\n\nnamespace Erdos835\n\n/-- The sign argument: if two colour classes always exchange the left half by an odd relative\npermutation, three classes that all avoid the left half are impossible. -/\ntheorem sign_argument {k : ℕ} (hk : 3 ≤ k) (f : Finset (Fin (k + k)) → Fin (k + 1))\n    (hf : IsLarge (k + k) k f)\n    (odd : ∀ (c d : Fin (k + 1)), c ≠ d → ∀ φ ψ : Equiv.Perm (Fin k),\n      (∀ i, f (exch k i (φ i)) = c) → (∀ i, f (exch k i (ψ i)) = d) →\n      Equiv.Perm.sign (φ⁻¹ * ψ) ≠ 1) : False := by\n  have h3 : 2 < #((univ : Finset (Fin (k + 1))).erase (f (leftHalf k))) := by\n    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]; omega\n  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := two_lt_card_iff.1 h3\n  have hp : ∀ x ∈ (univ : Finset (Fin (k + 1))).erase (f (leftHalf k)),\n      ∃ φ : Equiv.Perm (Fin k), ∀ i, f (exch k i (φ i)) = x := fun x hx => by\n    obtain ⟨φ, hφ⟩ := (hf x).exists_perm (ne_of_mem_erase hx).symm\n    exact ⟨φ, fun i => (hφ i _).2 rfl⟩\n  obtain ⟨φ, hφ⟩ := hp a ha\n  obtain ⟨ψ, hψ⟩ := hp b hb\n  obtain ⟨χ, hχ⟩ := hp c hc\n  have h1 := odd a b hab φ ψ hφ hψ\n  have h2 := odd a c hac φ χ hφ hχ\n  have h4 := odd b c hbc ψ χ hψ hχ\n  simp only [map_mul, map_inv] at h1 h2 h4\n  rcases Int.units_eq_one_or (Equiv.Perm.sign φ) with e1 | e1 <;>\n  rcases Int.units_eq_one_or (Equiv.Perm.sign ψ) with e2 | e2 <;>\n  rcases Int.units_eq_one_or (Equiv.Perm.sign χ) with e3 | e3 <;>\n  simp [e1, e2, e3] at h1 h2 h4\n\n/-- The relative permutation of two different classes has no fixed point. -/\ntheorem rel_ne {k : ℕ} {f : Finset (Fin (k + k)) → Fin (k + 1)} {c d : Fin (k + 1)} (hcd : c ≠ d)\n    {φ ψ : Equiv.Perm (Fin k)} (hφ : ∀ i, f (exch k i (φ i)) = c)\n    (hψ : ∀ i, f (exch k i (ψ i)) = d) (i : Fin k) : (φ⁻¹ * ψ) i ≠ i := by\n  intro h\n  have h' : ψ i = φ i := by\n    have := congrArg φ h\n    simpa using this\n  exact hcd ((hφ i).symm.trans (h' ▸ hψ i))\n\n/-- Move a relative permutation to a standard form `π`. -/\ntheorem standardise {k : ℕ} {f : Finset (Fin (k + k)) → Fin (k + 1)} (hf : IsLarge (k + k) k f)\n    {c d : Fin (k + 1)} {φ ψ τ : Equiv.Perm (Fin k)} (hφ : ∀ i, f (exch k i (φ i)) = c)\n    (hψ : ∀ i, f (exch k i (ψ i)) = d) {π : Fin k → Fin k}\n    (hτ : ∀ i, (φ⁻¹ * ψ) (τ i) = τ (π i)) :\n    ∃ g : Finset (Fin (k + k)) → Fin (k + 1), IsLarge (k + k) k g ∧\n      (∀ i, g (exch k i i) = c) ∧ ∀ i, g (exch k i (π i)) = d := by\n  obtain ⟨g, hg, h⟩ := hf.relabel τ (φ * τ)\n  refine ⟨g, hg, fun i => ?_, fun i => ?_⟩\n  · rw [h]; exact hφ (τ i)\n  · have e : (φ * τ) (π i) = ψ (τ i) := by\n      rw [Equiv.Perm.mul_apply, ← hτ i]; simp\n    rw [h, e]; exact hψ (τ i)\n\ntheorem no_large4 (f : Finset (Fin (4 + 4)) → Fin (4 + 1)) (hf : IsLarge (4 + 4) 4 f) : False := by\n  refine sign_argument (by norm_num) f hf fun c d hcd φ ψ hφ hψ hs => ?_\n  obtain ⟨τ, hτ⟩ := evenDerangement4 _ (rel_ne hcd hφ hψ) hs\n  obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n  exact no_type22 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n\ntheorem no_large6 (f : Finset (Fin (6 + 6)) → Fin (6 + 1)) (hf : IsLarge (6 + 6) 6 f) : False := by\n  refine sign_argument (by norm_num) f hf fun c d hcd φ ψ hφ hψ hs => ?_\n  rcases evenDerangement6 _ (rel_ne hcd hφ hψ) hs with ⟨τ, hτ⟩ | ⟨τ, hτ⟩\n  · obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n    exact no_type33 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n  · obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n    exact no_type42 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n\n/-- For $3 \\leq k \\leq 8$, the chromatic number of $J(2k, k)$ is greater than $k+1$. -/\ntheorem johnsonGraph_2k_k_chromaticNumber_known_cases (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 8) :\n    J(2 * k, k).chromaticNumber > k + 1 := by\n  by_contra hcon\n  have hcol : (J(2 * k, k)).Colorable (k + 1) := by\n    rw [← chromaticNumber_le_iff_colorable]\n    push_cast\n    exact not_lt.1 hcon\n  obtain ⟨f, hf⟩ := exists_isLarge k (by omega) hcol\n  have hdvd := (hf 0).dvd_choose (by omega)\n  interval_cases k\n  · exact absurd (hdvd 1 (by norm_num)) (by decide)\n  · exact no_large4 f hf\n  · exact absurd (hdvd 3 (by norm_num)) (by decide)\n  · exact no_large6 f hf\n  · exact absurd (hdvd 5 (by norm_num)) (by decide)\n  · exact absurd (hdvd 5 (by norm_num)) (by decide)\n\nend Erdos835",
       "check": {
-        "level": "unfinished",
+        "level": "kernel-checked",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
           "propext"
         ],
-        "reason": "the kernel replay was stopped before it finished, often for lack of memory",
+        "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T00:35:12Z"
+        "checkedAt": "2026-12-21T16:02:40Z"
       }
     }
   ]

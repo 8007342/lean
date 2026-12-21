@@ -104,7 +104,9 @@ local function check(items)
     end
   end)
   each(replay, function(it)
-    return "lake env leanchecker " .. table.concat(it.replay, " ")
+    -- leanchecker also replays every module whose name starts with a given one, all at once, and each
+    -- replay loads Mathlib. One thread makes it replay them in turn, so memory stays that of one replay.
+    return "lake env env LEAN_NUM_THREADS=1 leanchecker " .. table.concat(it.replay, " ")
   end, function(it, ok, out, stopped)
     if ok then
       it.level = "kernel-checked"
