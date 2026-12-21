@@ -24,6 +24,16 @@ off. Better access helps a prover that can already prove. Trial 5 tests whether 
 - **LeanSearch v2 uses the embedder we chose**, Qwen3-Embedding-8B, and then a reranker. Its question set is public
   (Apache-2.0): 200 declarations, 946 questions; 188 of the 200 are in our index by name. That is a far better test than our 50.
 - Qwen3-Reranker-4B, which its public site uses, is already on our inference service.
+- **What the papers report** (opened 2026-12-21; the figures were extracted by a small model, so check a table before quoting it):
+  - LeanSearch v2 ([2605.13137](https://arxiv.org/html/2605.13137v1)), recall in the top 10 on MathlibQR: 0.657 with the embedder
+    alone, 0.780 with the 8B reranker; LeanFinder 0.698, LeanExplore 0.569. So most of the gain may come from the reranker, and
+    trial 2 must score it separately. It embeds the statement **and** a description in words.
+  - The same paper, Claude Sonnet 4.5 with 8 rounds, 100 FATE-H problems: 4 solved with no search, 14 with standard search, 20 with
+    the reasoning mode. Search can matter a lot for a strong prover. This is not evidence about our small ones.
+  - LeanExplore's benchmark ([2612.00494](https://arxiv.org/html/2612.00494)): 3,200 questions, CC BY 4.0. Its authors build one of the
+    engines compared, and it has no row for a plain embedder. A possible second test set.
+  - Kimina Lean Server ([2504.21230](https://arxiv.org/abs/2504.21230)) claims checks 1.5 to 2 times faster. Our trial 1 is not
+    comparable: different files and a different baseline.
 
 ## 3. The trials
 
