@@ -1,0 +1,53 @@
+{
+  "problem": "erdos-1084-easy-upper-d2",
+  "status": "draft candidates for composition, light and colour; the final is made from them with Qwen-Image-Edit on another host. Not canon.",
+  "scene_change": "None of substance. Mācron holds the eighth pot up over his head beside the ring, so it plainly has nowhere to go; Tlatoāni points into the ring from behind the bench.",
+  "pipeline": {
+    "1_blockout": "lean/art/tools/blockout_erdos_1084.py (Blender 5.3 bpy wheel, headless): exact 3D scene. The seven pot centres are computed (one, then six at distance 2R at 60-degree steps) and asserted to touch the middle pot; the eighth pot is asserted to be lifted clear and beside the ring. The characters come from lean/art/tools/figures.py (reusable, posable, canon-built). Writes a clay (colour) pass and a depth pass, 1344x840; previews in recipe/.",
+    "2_paint": "lean/art/workflows/sdxl-depth-style.json in the forge's ComfyUI studio (studio.run_workflow): SDXL base from an empty latent; ControlNet union depth (0.85, to 80 %) and canny from the clay pass (0.55, to 60 %) keep the geometry and the count; IP-Adapter plus (style transfer, 0.6) takes the look from macron.dev 'Quote Anchors Hold.png'. 30 steps dpmpp_2m karras, cfg 6. Exact request: recipe/studio-request.json.",
+    "3_finish": "1344x840 upscaled to 1600x1000 (ImageMagick), WebP quality 94."
+  },
+  "models": [
+    {"file": "sd_xl_base_1.0.safetensors", "sha256_16": "31e35c80fc4829d1", "licence": "CreativeML OpenRAIL++-M"},
+    {"file": "sdxl_vae.safetensors", "sha256_16": "235745af8d86bf4a", "licence": "MIT"},
+    {"file": "controlnet-union diffusion_pytorch_model_promax.safetensors (xinsir)", "sha256_16": "9fae2e50cb431bfc", "licence": "Apache-2.0"},
+    {"file": "ip-adapter-plus_sdxl_vit-h.safetensors", "sha256_16": "3f5062b8400c94b7", "licence": "Apache-2.0"},
+    {"file": "clip_vision model.safetensors (ViT-H)", "sha256_16": "6ca9667da1ca9e0b", "licence": "Apache-2.0"}
+  ],
+  "prompt": "see recipe/studio-request.json (overrides.prompt and overrides.negative_prompt)",
+  "candidates": [
+    {
+      "file": "candidate-1.webp",
+      "seed": 3084,
+      "alt": "In a sunny greenhouse a pink axolotl reaches towards seven flower pots packed together on a bench, one in the middle and six around it, while a tiny robot beside them holds up one more pot that has nowhere to go.",
+      "must_be_true": {
+        "counted": "7 pots on the bench: 1 in the middle, 6 around it, all the same size, each touching the middle one (counted on a crop at full size). The eighth pot is held above Mācron, clear of the ring and of the bench.",
+        "holds": true
+      },
+      "canon_faults": [
+        "Mācron off-model: teal body instead of a cream shell, the screen face is lost; reads as a small figure, not clearly as Mācron.",
+        "Tlatoāni: pink and axolotl-like, gills read, but the face is flat and the tunic is barely there; eyes are teal, not dark.",
+        "The whole picture is warm but washed: the bench and the floor share one salmon tone, little depth.",
+        "The pots' soil is drawn as pale discs with a pattern, not dark soil."
+      ],
+      "strengths": "The count reads at a glance and is in the middle 60 %; the held pot over Mācron tells the joke; warm greenhouse light."
+    },
+    {
+      "file": "candidate-2.webp",
+      "seed": 3086,
+      "alt": "A pale greenhouse scene: an axolotl touches a ring of seven flower pots, one in the middle and six around it, and a small robot stands beside a pot that does not fit.",
+      "must_be_true": {
+        "counted": "7 pots: 1 in the middle, 6 around it, equal, each touching the middle one (counted on a crop at full size). The eighth pot is apart, above and right of the ring, not touching it.",
+        "holds": true
+      },
+      "canon_faults": [
+        "Tlatoāni drifts to cream: the body is not pink (canon: pink body), the face is a mascot.",
+        "Mācron is pink and white with a red top, off-model; no dark screen face.",
+        "The eighth pot reads as standing on the bench behind Mācron, not as held by him.",
+        "Very pale overall; weak on a white page."
+      ],
+      "strengths": "The cleanest ring of the two; strong soft shadows; calm background."
+    }
+  ],
+  "next": "On the final host: Qwen-Image-Edit from candidate-1 with the canon pictures as references for both characters; keep the ring and the held pot as they are. On this host the depth/canny pipeline keeps the count for erdos-835 and centilean as well."
+}
