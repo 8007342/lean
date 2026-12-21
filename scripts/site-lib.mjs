@@ -94,7 +94,7 @@ export function shell({ title, description, body, current = '', style = '', them
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/png" href="/favicon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
 <body${themed ? ` class="themed" style="${esc(style)}"` : ''}><a class="skip" href="#main">Skip to the content</a>
 <header class="top">${menu(current)}<a class="brand" href="/">Lean progress board</a></header>
 ${body}
