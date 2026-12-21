@@ -1,6 +1,6 @@
 # Trial 3: the goals for LeanHammer (draft)
 
-Status: draft for the coordinator, 2026-12-22. Nothing in it has been run. Trial 3 is in `plan/mathlib-access.md`.
+Status: approved by the coordinator with changes, 2026-12-21; the changes are included. Nothing in it has been run. Trial 3 is in `plan/mathlib-access.md`.
 
 ## The rule
 
@@ -14,20 +14,27 @@ Disclosure: I had read most of these proofs before the script existed. The rule 
 
 ## How each goal is run
 
-- **Budget:** 60 s per goal and tool. All goals fit in about an hour per tool, plus Lean's start, in bundles
-  of 30 minutes. So the rule's fallback, every second goal, is not needed.
-- **Tools:** our tactic list (`AUTOMATIC` in `scripts/swarm.lua`), the hammer, and its premise selector alone.
-- **Out of reach:** the file with our proof, and every file that imports it. Only the listed imports stay.
-- **Pass mark:** at least 3 goals that the hammer closes and the tactic list does not. Goals the tactic list closes stay in
-  the list but do not count.
+Fixed on 2026-12-21, before any goal was run.
+
+- **Order:** the proof check of `dev`, then the tactic list on all goals, then the hammer once its premises are settled.
+- **Same conditions for every tool:** 60 s per goal, the same imports, helpers removed. The tools are our tactic list
+  (`AUTOMATIC` in `scripts/swarm.lua`), the hammer, and its premise selector alone.
+- **The tactic list runs again on every goal,** `EvenDerangement4` included. Results from `swarm-1` are not reused: they
+  came from another setup.
+- **Out of reach:** the file with our proof, and every file that imports it. Only the listed imports stay. Theorems proved
+  earlier in the same file are removed, and definitions the goal mentions stay. Results mark these goals, because they
+  are harder than the originals.
+- **Versions:** the hammer runs on Lean 4.37.0 and our files are for 4.37.1. A goal that does not compile on 4.37.0 is
+  reported and left out, not rewritten.
+- **Gaps are stated by Lean,** with `extract_goal`, once Mathlib is here. The hash of a gap covers its text, not its context.
+- **Pass mark:** at least 3 goals that the hammer closes and the tactic list does not. A lemma and the gap from its own
+  proof count at most once together, and so do the `key` gaps of the two K6 files.
 - **What counts:** the text the hammer returns, compiled without the hammer on our Lean 4.37.1, with the three standard axioms.
+- **Every goal is reported as one of:** closed, not closed, timed out, did not compile, tool error. A tool error is not a
+  failure of the hammer.
+- After each goal, the premise selector's server is stopped, and we check that it is gone.
 
-## Known before the trial
-
-In `swarm-1` the tactic list closed `Erdos835Known/EvenDerangement4` and failed on the other 16 lemmas it was given, so
-that lemma does not count. The remaining lemmas and all gaps have to be run through the tactic list first.
-
-## Does the hammer build here? Yes (2026-12-22, memo)
+## Does the hammer build here? Yes (2026-12-21, memo)
 
 - LeanHammer v4.37.0 (`3b13fb0`) built in 201 s as one build job, without Mathlib and without clang: the cvc5 binding came
   precompiled from its GitHub release. Peak memory was not measured; the job stayed under the 11.7 GiB ceiling.
@@ -44,15 +51,18 @@ that lemma does not count. The remaining lemmas and all gaps have to be run thro
 
 It starts a server on 127.0.0.1 that keeps running after Lean exits, so the trial has to stop it.
 
-## For the coordinator to decide
+### Premises without a download
 
-1. **Helpers in the same file.** Some files prove small theorems before the planned one. I propose to remove them, because
-   they are part of our proof; definitions that the goal mentions stay.
-2. **Trivial gaps stay in.** The rule picks some one-line gaps, such as `hb`. The pass mark already guards against them.
-3. **Gaps are stated by Lean**, with `extract_goal`, once Mathlib is here. The hash of a gap covers its text only, not its
-   context, so two gaps with the same text (`key` in the two K6 files) have the same hash.
-4. **Versions.** The hammer runs on Lean 4.37.0 and our files are for 4.37.1. A goal that does not compile on 4.37.0 is
-   reported and left out, not rewritten.
+Read in the sources of v4.37.0, not run. The hammer asks whichever premise selector Lean has registered last, and only
+`Hammer/Tactic.lean` registers the one that downloads. This line, after `import Hammer`, puts Lean's own default back:
+
+    set_library_suggestions open Lean.LibrarySuggestions in sineQuaNonSelector.filterGrindAnnotated.intersperse currentFile
+
+- Nothing else in the hammer or its packages calls the downloading selector, so there is no server to stop either.
+- Lean's selector ranks theorems by the names they share with the goal (Sine Qua Non); it uses no model. Expect other,
+  perhaps weaker, premises. A result with it is about the hammer with this selector, and the report must say so.
+- `currentFile` offers theorems of the same file, which is one more reason to remove the helpers.
+- If the line fails to compile, the hammer falls back to the downloading selector. Run it without network access.
 
 ## The list
 
