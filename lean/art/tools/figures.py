@@ -1,4 +1,6 @@
-"""Reusable Blender figures of Tlatoāni and Mācron, built to the macron.dev canon.
+"""Reusable Blender figures of Tlatoāni and Mācron, built to the macron.dev canon. WORKING MODELS, NOT CANON:
+the operator has not approved them (proportions taken from macron.dev "Quote Anchors Hold", "Ranitas Quiet Pond"
+and "Understand Movement"; see lean/art/tools/README.md).
 
 Import from a scene script run with the bpy wheel (Python 3.13):
 
