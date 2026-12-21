@@ -1,12 +1,13 @@
-# Second forge: where to pick up (2026-12-22, after the restart)
+# Second forge: where to pick up (2026-12-21, after the restart)
 
 For a new session on the second forge (host memo). `~/src` is a 1.5 GB in-memory disk and is lost on restart: push often.
 
 **Role:** lend this computer's compute to the coordinator forge (`lean-forge` on macuahuitl), which reviews and merges.
 `memo-windows`, a session on the computer itself, manages memory, the tray, the proxy and local models. The operator
-approved restarts of this computer "as needed" on 2026-12-22.
+approved restarts of this computer "as needed" on 2026-12-21.
 
 **Checked after the restart**
+- **The clock runs 8 hours fast** (checked against three public servers). Commits made here before 18:30 UTC on 2026-12-21 carry that error.
 - 23 GiB of memory, 16 cores. Queue ceilings: light 3 GiB, build and heavy 11.7 GiB.
 - A push to a `work/` branch reaches GitHub, although the tray says signed-out.
 - The health endpoint of the local model relay answers.
