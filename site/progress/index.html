@@ -94,16 +94,16 @@
 </dl>
 
 <h2 id="problems">Each problem</h2>
-<p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough: the full check has to run again.</p>
+<p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough.</p>
 <p class="legend"><span><i class="k1"></i>Cloud models (Claude)</span><span><i class="k2"></i>Lean’s own tactics, no model</span><span><i class="k3"></i>Local models</span></p>
 <div class="probs">
 <div class="prob"><p><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
 <span class="split" role="img" aria-label="Erdős 1084: 5 closed by cloud models, of 5 lemmas."><span class="k1" style="flex:5"></span></span><p class="small">5 of 5 lemmas closed. 5 by cloud models.</p></div>
 <div class="prob"><p><a href="/p/erdos-889-v0-gt-1/">Erdős 889</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
 <span class="split" role="img" aria-label="Erdős 889: 5 closed by cloud models, of 5 lemmas."><span class="k1" style="flex:5"></span></span><p class="small">5 of 5 lemmas closed. 5 by cloud models.</p></div>
-<div class="prob"><p><a href="/p/erdos-269-infinite/">Erdős 269</a> <span class="chip s-progress">All lemmas closed, full check pending</span></p>
+<div class="prob"><p><a href="/p/erdos-269-infinite/">Erdős 269</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
 <span class="split" role="img" aria-label="Erdős 269: 13 closed by cloud models, of 13 lemmas."><span class="k1" style="flex:13"></span></span><p class="small">13 of 13 lemmas closed. 13 by cloud models.</p></div>
-<div class="prob"><p><a href="/p/erdos-835/">Erdős 835</a> <span class="chip s-progress">All lemmas closed, full check pending</span></p>
+<div class="prob"><p><a href="/p/erdos-835/">Erdős 835</a> <span class="chip s-checked">Proved: checked by the Lean kernel</span></p>
 <span class="split" role="img" aria-label="Erdős 835: 9 closed by cloud models, 1 closed by Lean’s tactics, of 10 lemmas."><span class="k1" style="flex:9"></span><span class="k2" style="flex:1"></span></span><p class="small">10 of 10 lemmas closed. 9 by cloud models, 1 by Lean’s tactics.</p></div>
 </div>
 <details><summary>Every lemma, with who closed it and when</summary><div class="scroll"><table><thead><tr><th>Lemma</th><th>Closed</th><th>By</th><th>Commit</th></tr></thead><tbody>
@@ -293,7 +293,7 @@
 <li><strong>Small local models alone rarely close research-level lemmas.</strong> On the 17 open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other 16.</li>
 <li><strong>Splitting a lemma into smaller gap lemmas is in place.</strong> A worker may hand in an outline; Lean checks it, each gap becomes a lemma any worker can take, and the pieces are checked again when put together.</li>
 <li><strong>A first version of CentiLEAN’s search rules now chooses what the swarm works on.</strong> It started when only a few lemmas were left, so this run cannot show whether it helps. It also held back <code>SummableLcm</code>, whose proof was right, because our own out-of-date files had made it fail too often. <a href="/centilean/">Read the proposal</a>.</li>
-<li><strong>Memory is our current limit.</strong> The last step of the full check for Erdős 269 and 835 needs more than the 16 GiB it was given.</li>
+<li><strong>A check that runs out of memory may be asking for too much at once.</strong> The full check of Erdős 269 and 835 was stopped at 16 GiB, and we first blamed the limit. In fact our checker had the kernel replay every file of a proof at the same time, each with its own copy of Mathlib. Replaying them in turn fits in the same 16 GiB.</li>
 </ul></section>
 
 <p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="https://github.com/8007342/lean/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="https://github.com/8007342/lean/tree/main/lean/journal/local-models-lenovinha">the laptop run</a>.</p>

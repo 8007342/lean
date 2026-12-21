@@ -21,7 +21,7 @@ The short form:
 
 Any agent, in any forge and with any tool (Claude Code, Codex, Antigravity), may prove open lemmas.
 The full plan is `plan/cloud-and-local.md`, section 4. The short form:
-- Branch from `work/0889-runs` as `work/<4 digits>-<4 letters>`.
+- Branch from `dev` as `work/<4 digits>-<4 letters>`.
 - Claim a lemma with `lean/journal/claims/<Problem>__<Lemma>.json` and push the claim at once.
 - Edit only `lean/LeanBoard/Proofs/<Problem>/<Lemma>.lean`.
 - Before pushing, run `lua scripts/check_proofs.lua` and `lua scripts/journal.lua lint`.
