@@ -28,7 +28,7 @@ If a newer build brings its own `lean` and `lake`, prefer those, and tell the co
 
 **Next, once `cache.mathlib.org` answers**
 1. In `lean/`: `lake exe cache get`.
-2. Check all proofs of `origin/dev` at `2597573`: `lua scripts/check_proofs.lua` from the root, as one heavy job,
+2. Check all proofs of the `origin/dev` of that moment, and report its commit: `lua scripts/check_proofs.lua` from the root, as one heavy job,
    idempotent. All five should be "kernel-checked". "unfinished" means the replay was stopped, often for lack of memory;
    it is not a wrong proof. 11.7 GiB is untested for Erdős 269 and 835.
 3. Send the coordinator the verdicts, the time and the peak memory as a message. Do not commit `check-report.json`.
