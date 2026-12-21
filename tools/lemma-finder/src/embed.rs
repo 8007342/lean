@@ -6,13 +6,40 @@ use std::net::TcpStream;
 use std::time::Duration;
 
 const HOST: &str = "inference:13305";
-pub const MODEL: &str = "Qwen3-Embedding-4B-GGUF";
-/// The model is trained so that the first dimensions of a vector are a usable shorter vector.
-pub const DIM: usize = 512;
+/// An embedder and how its index is kept. LEMMA_MODEL picks one: `4b` (default) or `8b`.
+pub struct Profile {
+    pub model: &'static str,
+    /// The model is trained so that the first dimensions of a vector are a usable shorter vector.
+    pub dim: usize,
+    pub batch: usize,
+    /// The best hit must score at least this, or the answer is a refusal. Chosen on the
+    /// development questions of eval.tsv only; README.md says how well it works.
+    pub floor: f32,
+    pub folder: &'static str,
+}
+
+const SMALL: Profile =
+    Profile { model: "Qwen3-Embedding-4B-GGUF", dim: 512, batch: 128, floor: 0.755, folder: "lemma-index" };
+/// Kept at full length, so that a shorter vector can be cut from it without embedding again.
+/// The floor is 0, which refuses nothing, until one is chosen on the finished index.
+const LARGE: Profile =
+    Profile { model: "Qwen3-Embedding-8B-GGUF", dim: 4096, batch: 32, floor: 0.0, folder: "lemma-index-8b" };
+
+pub fn profile() -> &'static Profile {
+    match std::env::var("LEMMA_MODEL").as_deref() {
+        Err(_) | Ok("4b") => &SMALL,
+        Ok("8b") => &LARGE,
+        Ok(other) => {
+            println!("LEMMA_MODEL is 4b or 8b, not {other}");
+            std::process::exit(1)
+        }
+    }
+}
+
 const INSTRUCTION: &str =
     "Instruct: Given a question about mathematics, retrieve the Lean theorem that states it\nQuery: ";
 
-pub type Vector = [i8; DIM];
+pub type Vector = Vec<i8>;
 
 fn escape(s: &str, out: &mut String) {
     out.push('"');
@@ -49,23 +76,19 @@ fn post(body: &str) -> Res<String> {
     Ok(body.to_string())
 }
 
-/// Shorten to DIM and scale so that the largest entry is 127. Lengths differ, so `cosine`
+/// Shorten to the profile's length and scale so that the largest entry is 127. Lengths differ, so `cosine`
 /// divides by them: that is the "normalise again" that shortened vectors need.
 fn quantise(v: &[f32]) -> Res<Vector> {
-    let v = v.get(..DIM).ok_or("embedding is too short")?;
+    let v = v.get(..profile().dim).ok_or("embedding is too short")?;
     let max = v.iter().fold(0f32, |m, x| m.max(x.abs()));
     if !(max > 0.0 && max.is_finite()) {
         return Err("embedding is zero or not a number".into());
     }
-    let mut out = [0i8; DIM];
-    for (o, x) in out.iter_mut().zip(v) {
-        *o = (x / max * 127.0).round() as i8;
-    }
-    Ok(out)
+    Ok(v.iter().map(|x| (x / max * 127.0).round() as i8).collect())
 }
 
 pub fn embed(texts: &[String]) -> Res<Vec<Vector>> {
-    let mut body = format!("{{\"model\":\"{MODEL}\",\"input\":[");
+    let mut body = format!("{{\"model\":\"{}\",\"input\":[", profile().model);
     for (i, t) in texts.iter().enumerate() {
         if i > 0 {
             body.push(',');
@@ -83,7 +106,7 @@ pub fn embed(texts: &[String]) -> Res<Vec<Vector>> {
         let list = &list[..list.find(']').ok_or_else(bad)?];
         let v: Vec<f32> = list
             .split(',')
-            .take(DIM)
+            .take(profile().dim)
             .map(|x| x.trim().parse().map_err(|_| bad()))
             .collect::<Res<_>>()?;
         let digits = after("\"index\":").ok_or_else(bad)?;

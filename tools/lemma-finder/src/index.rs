@@ -1,13 +1,12 @@
-//! The index on disk: records.tsv (first line: Mathlib revision), vectors.i8 (DIM bytes a
+//! The index on disk: records.tsv (first line: Mathlib revision), vectors.i8 (one byte per dimension a
 //! record, same order) and meta, which is written last and says what the vectors belong to.
 
-use crate::embed::{self, cosine, Vector, DIM, MODEL};
+use crate::embed::{self, cosine, profile, Vector};
 use crate::{data_dir, mathlib_revision, Res};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::time::{Duration, Instant};
 
-const BATCH: usize = 128;
 /// Raise this when `document` changes: old vectors then no longer count.
 const TEXT_FORMAT: u32 = 2;
 
@@ -67,7 +66,8 @@ fn read_records() -> Res<(String, String)> {
 
 fn identity(revision: &str, records: &str) -> String {
     let hash = records.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
-    format!("mathlib {revision}\nmodel {MODEL}\ndimensions {DIM}\ntext-format {TEXT_FORMAT}\nrecords {hash:016x}\n")
+    let (model, dim) = (profile().model, profile().dim);
+    format!("mathlib {revision}\nmodel {model}\ndimensions {dim}\ntext-format {TEXT_FORMAT}\nrecords {hash:016x}\n")
 }
 
 /// Embeds a batch. Too long a text fails the whole batch, so a failed batch is halved, and a
@@ -97,6 +97,7 @@ fn embed_all(texts: &[String], cut: &mut usize) -> Res<Vec<Vector>> {
 pub fn build(minutes: u64) -> Res<()> {
     let io = |e: std::io::Error| e.to_string();
     let dir = data_dir();
+    let dim = profile().dim;
     let (revision, records) = read_records()?;
     if revision != mathlib_revision()? {
         return Err("not-ready: stale-records, run `lemma-finder extract`".into());
@@ -116,11 +117,11 @@ pub fn build(minutes: u64) -> Res<()> {
         fs::write(&part_meta, &identity).map_err(io)?;
     }
     let mut out = OpenOptions::new().append(true).create(true).open(&part).map_err(io)?;
-    let mut done = out.metadata().map_err(io)?.len() as usize / DIM;
-    out.set_len((done * DIM) as u64).map_err(io)?;
+    let mut done = out.metadata().map_err(io)?.len() as usize / dim;
+    out.set_len((done * dim) as u64).map_err(io)?;
 
     let (start, first, mut cut) = (Instant::now(), done, 0);
-    for batch in lines[done.min(lines.len())..].chunks(BATCH) {
+    for batch in lines[done.min(lines.len())..].chunks(profile().batch) {
         if start.elapsed() > Duration::from_secs(minutes * 60) {
             println!("partial: {done} of {} records, run `build` again", lines.len());
             return Ok(());
@@ -164,7 +165,7 @@ impl Index {
             return Err("not-ready: stale-index, records or settings changed: run `lemma-finder build`".into());
         }
         let vectors = fs::read(dir.join("vectors.i8")).map_err(|e| e.to_string())?;
-        if vectors.len() != records.lines().count() * DIM {
+        if vectors.len() != records.lines().count() * profile().dim {
             return Err("not-ready: damaged index, rename `meta` and run `lemma-finder build`".into());
         }
         Ok(Index { records, vectors })
@@ -179,20 +180,21 @@ impl Index {
     }
 
     /// The k best (score, record number), best first.
-    pub fn top(&self, query: &Vector, k: usize) -> Vec<(f32, usize)> {
+    pub fn top(&self, query: &[i8], k: usize) -> Vec<(f32, usize)> {
+        let dim = profile().dim;
         let vectors: &[u8] = &self.vectors;
         // Safety: u8 and i8 have the same size and alignment, and every bit pattern is valid.
         let vectors = unsafe { std::slice::from_raw_parts(vectors.as_ptr() as *const i8, vectors.len()) };
         let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
-        let size = (vectors.len() / DIM).div_ceil(threads).max(1);
+        let size = (vectors.len() / dim).div_ceil(threads).max(1);
         let mut best: Vec<(f32, usize)> = std::thread::scope(|s| {
             let jobs: Vec<_> = vectors
-                .chunks(size * DIM)
+                .chunks(size * dim)
                 .enumerate()
                 .map(|(t, part)| {
                     s.spawn(move || {
                         let mut scores: Vec<(f32, usize)> = part
-                            .chunks(DIM)
+                            .chunks(dim)
                             .enumerate()
                             .map(|(i, v)| (cosine(query, v), t * size + i))
                             .collect();

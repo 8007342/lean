@@ -9,10 +9,6 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::process::{exit, Command};
 
-/// The best hit must score at least this, or the answer is a refusal.
-/// Chosen on the development questions of eval.tsv only; README.md says how well it works.
-pub const FLOOR: f32 = 0.755;
-
 pub type Res<T> = Result<T, String>;
 
 const USAGE: &str = "usage: lemma-finder extract
@@ -29,7 +25,8 @@ pub fn data_dir() -> PathBuf {
     match std::env::var_os("LEMMA_INDEX") {
         Some(d) => d.into(),
         None => PathBuf::from(std::env::var_os("HOME").expect("HOME is not set"))
-            .join(".cache/tillandsias-project/lemma-index"),
+            .join(".cache/tillandsias-project")
+            .join(embed::profile().folder),
     }
 }
 
@@ -151,9 +148,10 @@ fn search(question: &str, k: usize, checked: bool) -> Res<()> {
     let index = index::Index::open()?;
     let query = embed::queries(&[question])?.remove(0);
     let hits = index.top(&query, k);
+    let floor = embed::profile().floor;
     let best = hits.first().map_or(0.0, |h| h.0);
-    if best < FLOOR {
-        return Err(format!("unsupported: nothing close enough (best score {best:.3}, floor {FLOOR})"));
+    if best < floor {
+        return Err(format!("unsupported: nothing close enough (best score {best:.3}, floor {floor})"));
     }
     let records: Vec<_> = hits.iter().map(|h| index.record(h.1)).collect();
     let signatures = if checked {

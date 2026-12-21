@@ -7,12 +7,12 @@
 <nav aria-label="Site"><ul>
 <li><a href="/">Home</a></li>
 <li><details class="grp" open><summary>Erdős problems</summary>
-<ul><li><a href="/p/erdos-1084-easy-upper-d2/" aria-current="page">Erdős 1084: easy upper bound in the plane</a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)</a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational</a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</a></li></ul></details></li>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/" aria-current="page">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
 <li><details class="grp"><summary>Millennium problems</summary>
-<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness</a></li><li><a href="/millennium/riemann/">The Riemann hypothesis</a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture</a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap</a></li><li><a href="/millennium/hodge/">The Hodge conjecture</a></li><li><a href="/millennium/p-vs-np/">P versus NP</a></li><li><a href="/millennium/poincare/">The Poincaré conjecture</a></li></ul></details></li>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
 <li><details class="grp"><summary>Classics and warm-ups</summary>
-<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n</a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)</a></li></ul></details></li>
-<li><a href="/progress/">Progress</a></li>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
 <li><a href="/centilean/">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
@@ -702,86 +702,86 @@ git switch -c my-attempt 0632186</code></pre>
 <p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-1084">the journal, with its trace</a>.</p></section>
 <section id="refs"><h2>References and definitions</h2>
 <div popover class="pv" id="pv-decl-unitDistNum" role="dialog" aria-labelledby="pv-decl-unitDistNum-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-unitDistNum-h" tabindex="-1" autofocus><code>unitDistNum</code></h3>
 <p>The number of pairs of points of a finite set <code>s</code> in a metric space that are distance 1 apart.</p><pre class="plain stmt"><code>noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
   #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}</code></pre>
 <p><a href="#decl-unitDistNum">Full code, above the steps</a></p></div>
 <div popover class="pv" id="pv-decl-f" role="dialog" aria-labelledby="pv-decl-f-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-f" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-f" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-f-h" tabindex="-1" autofocus><code>f</code></h3>
 <p>The maximal number of pairs of points which are distance 1 apart that a set of <code>n</code> 1-separated points in <code>ℝ^d</code> make.</p><pre class="plain stmt"><code>noncomputable def f (d n : ℕ) : ℕ :=
   ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' 1 (s : Set (ℝ^ d))), unitDistNum s</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-f">Full code, above the steps</a></p></div>
 <div popover class="pv" id="pv-decl-Metric.IsSeparated'" role="dialog" aria-labelledby="pv-decl-Metric.IsSeparated'-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Metric.IsSeparated'" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Metric.IsSeparated'" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-Metric.IsSeparated'-h" tabindex="-1" autofocus><code>Metric.IsSeparated'</code></h3>
 <p>A set <code>s</code> is <code>≥ ε</code>-separated if its elements are pairwise at distance greater or equal to <code>ε</code> from each other.</p><pre class="plain stmt"><code>def Metric.IsSeparated' {X : Type*} [PseudoEMetricSpace X] (ε : ℝ≥0∞) (s : Set X) : Prop :=
   s.Pairwise (ε ≤ edist · ·)</code></pre>
 <p><a href="#decl-Metric.IsSeparated'">Full code, above the steps</a></p></div>
 <div popover class="pv" id="pv-decl-notation-EuclideanSpace" role="dialog" aria-labelledby="pv-decl-notation-EuclideanSpace-h"><div class="pvbar"><span class="small">Lean notation</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-notation-EuclideanSpace" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-notation-EuclideanSpace" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-notation-EuclideanSpace-h" tabindex="-1" autofocus><code>ℝ^…</code></h3>
 <pre class="plain stmt"><code>@[inherit_doc] scoped[EuclideanGeometry] notation &quot;ℝ^&quot; n:65 =&gt; EuclideanSpace ℝ (Fin n)</code></pre>
 <p><a href="#decl-notation-EuclideanSpace">Full code, above the steps</a></p></div>
 <div popover class="pv" id="pv-decl-Above" role="dialog" aria-labelledby="pv-decl-Above-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Above" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Above" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-Above-h" tabindex="-1" autofocus><code>Above</code></h3>
 <p><code>q</code> is higher than <code>p</code>, or equally high and further right.</p><pre class="plain stmt"><code>private def Above (p q : ℝ^ 2) : Prop := p 1 &lt; q 1 ∨ (p 1 = q 1 ∧ p 0 &lt; q 0)</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-Above">Full code, in Erdos1084EasyUpperD2.lean</a></p></div>
 <div popover class="pv" id="pv-ref-surjection-count" role="dialog" aria-labelledby="pv-ref-surjection-count-h"><div class="pvbar"><span class="small">In Mathlib</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-surjection-count" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-surjection-count" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-surjection-count-h" tabindex="-1" autofocus>Counting by a map that hits everything</h3>
 <p><code>Finset.card_le_card_of_surjOn</code></p>
 <p>Let <math><mi>s</mi></math> and <math><mi>t</mi></math> be finite sets. If a map sends some element of <math><mi>s</mi></math> to each element of <math><mi>t</mi></math>, then <math><mi>t</mi></math> has at most as many elements as <math><mi>s</mi></math>. Here <math><mi>s</mi></math> is the set of arrows and <math><mi>t</mi></math> is the set of pairs.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Finset.card_le_card_of_surjOn#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-decl-right_aux" role="dialog" aria-labelledby="pv-decl-right_aux-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-right_aux" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-right_aux" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-right_aux-h" tabindex="-1" autofocus><code>right_aux</code></h3>
 <pre class="plain stmt"><code>private lemma right_aux {a b c d : ℝ} (h₁ : a ^ 2 + b ^ 2 = 1) (h₂ : c ^ 2 + d ^ 2 = 1)
     (hb : 0 ≤ b) (hd : 0 ≤ d) (ha : 1 / 2 &lt; a) (hac : a ≤ c) : 1 / 2 &lt; a * c + b * d := by</code></pre>
 <p><a href="#decl-right_aux">Full code, in SectorInner.lean</a></p></div>
 <div popover class="pv" id="pv-decl-left_aux" role="dialog" aria-labelledby="pv-decl-left_aux-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-left_aux" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-left_aux" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-left_aux-h" tabindex="-1" autofocus><code>left_aux</code></h3>
 <pre class="plain stmt"><code>private lemma left_aux {a b c d : ℝ} (h₁ : a ^ 2 + b ^ 2 = 1) (h₂ : c ^ 2 + d ^ 2 = 1)
     (hb : 0 &lt; b) (hd : 0 ≤ d) (hc : c ≤ -(1 / 2)) (hac : a ≤ c) : 1 / 2 &lt; a * c + b * d := by</code></pre>
 <p><a href="#decl-left_aux">Full code, in SectorInner.lean</a></p></div>
 <div popover class="pv" id="pv-ref-inner-product" role="dialog" aria-labelledby="pv-ref-inner-product-h"><div class="pvbar"><span class="small">Term</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-inner-product" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-inner-product" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-inner-product-h" tabindex="-1" autofocus>Inner product</h3>
 
 <p>For <math><mrow><mi>v</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><mi>w</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> in the plane, <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mi>a</mi><mi>c</mi><mo>+</mo><mi>b</mi><mi>d</mi></mrow></math>. If both vectors have length <math><mn>1</mn></math>, this number is the cosine of the angle between them. The Lean proof works with <math><mrow><mi>a</mi><mi>c</mi><mo>+</mo><mi>b</mi><mi>d</mi></mrow></math> directly.</p></div>
 <div popover class="pv" id="pv-ref-euclidean-distance" role="dialog" aria-labelledby="pv-ref-euclidean-distance-h"><div class="pvbar"><span class="small">In Mathlib</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-euclidean-distance" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-euclidean-distance" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-euclidean-distance-h" tabindex="-1" autofocus>Distance in coordinates</h3>
 <p><code>EuclideanSpace.dist_eq</code></p>
 <p>The distance between two points of Euclidean space is the square root of the sum of the squared distances between their coordinates.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=EuclideanSpace.dist_eq#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-one-separated" role="dialog" aria-labelledby="pv-ref-one-separated-h"><div class="pvbar"><span class="small">Term</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-one-separated" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-one-separated" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-one-separated-h" tabindex="-1" autofocus>Allowed sets of points</h3>
 
 <p>A set of points is allowed here if any two different points of it are at distance at least <math><mn>1</mn></math>. The points of <math><mi>S</mi></math> are all in such a set, so no two of them can be closer than <math><mn>1</mn></math>.</p></div>
 <div popover class="pv" id="pv-decl-coords_of_dist" role="dialog" aria-labelledby="pv-decl-coords_of_dist-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-coords_of_dist" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-coords_of_dist" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-coords_of_dist-h" tabindex="-1" autofocus><code>coords_of_dist</code></h3>
 <pre class="plain stmt"><code>private theorem coords_of_dist {p q : ℝ^ 2} (h : dist p q = 1) :
     (q 0 - p 0) ^ 2 + (q 1 - p 1) ^ 2 = 1 := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-coords_of_dist">Full code, in Erdos1084EasyUpperD2.lean</a></p></div>
 <div popover class="pv" id="pv-decl-above_coords" role="dialog" aria-labelledby="pv-decl-above_coords-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-above_coords" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-above_coords" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-above_coords-h" tabindex="-1" autofocus><code>above_coords</code></h3>
 <pre class="plain stmt"><code>private theorem above_coords {p q : ℝ^ 2} (h : Above p q) :
     0 &lt; q 1 - p 1 ∨ (q 1 - p 1 = 0 ∧ 0 &lt; q 0 - p 0) := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Above" title="Lean definition: Above"><code>Above</code></button></p><p><a href="#decl-above_coords">Full code, in Erdos1084EasyUpperD2.lean</a></p></div>
 <div popover class="pv" id="pv-decl-dist_lt_one_of_inner" role="dialog" aria-labelledby="pv-decl-dist_lt_one_of_inner-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-dist_lt_one_of_inner" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-dist_lt_one_of_inner" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-dist_lt_one_of_inner-h" tabindex="-1" autofocus><code>dist_lt_one_of_inner</code></h3>
 <pre class="plain stmt"><code>theorem dist_lt_one_of_inner {p q q' : ℝ^ 2} (hq : dist p q = 1) (hq' : dist p q' = 1)
     (h : 1 / 2 &lt; (q 0 - p 0) * (q' 0 - p 0) + (q 1 - p 1) * (q' 1 - p 1)) :
     dist q q' &lt; 1 := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-dist_lt_one_of_inner">Full code, in step 3</a></p></div>
 <div popover class="pv" id="pv-decl-sector_inner" role="dialog" aria-labelledby="pv-decl-sector_inner-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sector_inner" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sector_inner" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-sector_inner-h" tabindex="-1" autofocus><code>sector_inner</code></h3>
 <pre class="plain stmt"><code>theorem sector_inner {a b c d : ℝ} (h₁ : a ^ 2 + b ^ 2 = 1) (h₂ : c ^ 2 + d ^ 2 = 1)
     (hab : 0 &lt; b ∨ (b = 0 ∧ 0 &lt; a)) (hcd : 0 &lt; d ∨ (d = 0 ∧ 0 &lt; c))
@@ -789,42 +789,42 @@ git switch -c my-attempt 0632186</code></pre>
     1 / 2 &lt; a * c + b * d := by</code></pre>
 <p><a href="#decl-sector_inner">Full code, in step 2</a></p></div>
 <div popover class="pv" id="pv-ref-injection-count" role="dialog" aria-labelledby="pv-ref-injection-count-h"><div class="pvbar"><span class="small">In Mathlib</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-injection-count" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-injection-count" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-injection-count-h" tabindex="-1" autofocus>Counting by a one-to-one map</h3>
 <p><code>Finset.card_le_card_of_injOn</code></p>
 <p>Let <math><mi>s</mi></math> and <math><mi>t</mi></math> be finite sets. If a map sends <math><mi>s</mi></math> into <math><mi>t</mi></math> and never sends two elements of <math><mi>s</mi></math> to the same place, then <math><mi>s</mi></math> has at most as many elements as <math><mi>t</mi></math>. Here <math><mi>s</mi></math> is the set of arrows from <math><mi>p</mi></math> and <math><mi>t</mi></math> is the set of three slices.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Finset.card_le_card_of_injOn#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-finite-maximum" role="dialog" aria-labelledby="pv-ref-finite-maximum-h"><div class="pvbar"><span class="small">In Mathlib</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-finite-maximum" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-finite-maximum" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-finite-maximum-h" tabindex="-1" autofocus>A finite set has a largest element</h3>
 <p><code>Finset.exists_max_image</code></p>
 <p>For a function from a nonempty finite set to a linearly ordered type, some element of the set gives the largest value. Here points are compared by height first, and then by how far right they are.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Finset.exists_max_image#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-decl-above_total" role="dialog" aria-labelledby="pv-decl-above_total-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-above_total" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-above_total" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-above_total-h" tabindex="-1" autofocus><code>above_total</code></h3>
 <pre class="plain stmt"><code>private theorem above_total (p q : ℝ^ 2) (h : p ≠ q) : Above p q ∨ Above q p := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Above" title="Lean definition: Above"><code>Above</code></button></p><p><a href="#decl-above_total">Full code, in step 1</a></p></div>
 <div popover class="pv" id="pv-decl-card_above_le_three" role="dialog" aria-labelledby="pv-decl-card_above_le_three-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-card_above_le_three" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-card_above_le_three" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-card_above_le_three-h" tabindex="-1" autofocus><code>card_above_le_three</code></h3>
 <p>At most three upward neighbours: the sector map into <code>Bool × Bool</code> is injective and misses <code>(true, false)</code>.</p><pre class="plain stmt"><code>private theorem card_above_le_three {s : Finset (ℝ^ 2)}
     (hs : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) (p : ℝ^ 2) :
     #{q ∈ s | Above p q ∧ dist p q = 1} ≤ 3 := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Above" title="Lean definition: Above"><code>Above</code></button></p><p><a href="#decl-card_above_le_three">Full code, in step 4</a></p></div>
 <div popover class="pv" id="pv-decl-unitDistNum_le_sum" role="dialog" aria-labelledby="pv-decl-unitDistNum_le_sum-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum_le_sum" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum_le_sum" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-unitDistNum_le_sum-h" tabindex="-1" autofocus><code>unitDistNum_le_sum</code></h3>
 <pre class="plain stmt"><code>theorem unitDistNum_le_sum {X : Type*} [MetricSpace X] (s : Finset X) (r : X → X → Prop)
     [DecidableRel r] (hr : ∀ p q, p ≠ q → r p q ∨ r q p) :
     unitDistNum s ≤ ∑ p ∈ s, #{q ∈ s | r p q ∧ dist p q = 1} := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button></p><p><a href="#decl-unitDistNum_le_sum">Full code, in step 1</a></p></div>
 <div popover class="pv" id="pv-decl-exists_top" role="dialog" aria-labelledby="pv-decl-exists_top-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_top" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_top" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-exists_top-h" tabindex="-1" autofocus><code>exists_top</code></h3>
 <pre class="plain stmt"><code>theorem exists_top {s : Finset (ℝ^ 2)} (hs : s.Nonempty) :
     ∃ p ∈ s, ∀ q ∈ s, ¬(p 1 &lt; q 1 ∨ (p 1 = q 1 ∧ p 0 &lt; q 0)) := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-exists_top">Full code, in step 5</a></p></div>
 <div popover class="pv" id="pv-decl-f_le_of_forall" role="dialog" aria-labelledby="pv-decl-f_le_of_forall-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-f_le_of_forall" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-f_le_of_forall" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-f_le_of_forall-h" tabindex="-1" autofocus><code>f_le_of_forall</code></h3>
 <pre class="plain stmt"><code>theorem f_le_of_forall {d n B : ℕ}
     (h : ∀ s : Finset (ℝ^ d), s.card = n → (∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) →
@@ -832,12 +832,12 @@ git switch -c my-attempt 0632186</code></pre>
     f d n ≤ B := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button></p><p><a href="#decl-f_le_of_forall">Full code, in step 6</a></p></div>
 <div popover class="pv" id="pv-ref-supremum-bound" role="dialog" aria-labelledby="pv-ref-supremum-bound-h"><div class="pvbar"><span class="small">In Mathlib</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-supremum-bound" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-supremum-bound" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-supremum-bound-h" tabindex="-1" autofocus>Bounding a supremum</h3>
 <p><code>ciSup_le'</code></p>
 <p>If every member of a family is at most <math><mi>a</mi></math>, then the supremum of the family is at most <math><mi>a</mi></math>. This version is for orders with a least element, such as the natural numbers, and it also covers an empty family.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ciSup_le%27#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-decl-easy_upper_d2" role="dialog" aria-labelledby="pv-decl-easy_upper_d2-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-easy_upper_d2" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-easy_upper_d2" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-easy_upper_d2-h" tabindex="-1" autofocus><code>easy_upper_d2</code></h3>
 <p>It is easy to check that <math><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>3</mn><mi>n</mi></mrow></math>.</p><pre class="plain stmt"><code>theorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n &lt; 3 * n := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button></p><p><a href="#decl-easy_upper_d2">Full code, in step 6</a></p></div></section>

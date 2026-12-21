@@ -1,6 +1,6 @@
 //! Scores the index on eval.tsv, next to grep on a guessed name.
 
-use crate::{embed, index::Index, Res, FLOOR};
+use crate::{embed, index::Index, Res};
 
 /// What `grep -i` finds for a pattern whose only special part is `.*`.
 fn matches(name: &str, pattern: &str) -> bool {
@@ -19,6 +19,7 @@ pub fn run(split: &str) -> Res<()> {
     if !["dev", "held", "all"].contains(&split) {
         return Err("eval takes dev, held or all".into());
     }
+    let floor = embed::profile().floor;
     let index = Index::open()?;
     let names: Vec<&str> = index.names().collect();
     let (mut present, mut absent) = (0, 0);
@@ -46,7 +47,7 @@ pub fn run(split: &str) -> Res<()> {
         let found: Vec<&str> = names.iter().copied().filter(|x| matches(x, guess)).collect();
         if *accepted == "-" {
             none += 1;
-            refused += (best < FLOOR) as usize;
+            refused += (best < floor) as usize;
             grep_silent += found.is_empty() as usize;
             println!("   -  {best:.3}  -/{}  {question}  [{}]", found.len(), names[hits[0].1]);
             continue;
@@ -59,15 +60,15 @@ pub fn run(split: &str) -> Res<()> {
         let place = found.iter().position(|x| good.contains(x)).map(|p| p + 1);
         n += 1;
         first += (rank == Some(1)) as usize;
-        refused_wrongly += (best < FLOOR) as usize;
-        in_ten += (best >= FLOOR && rank.is_some_and(|r| r <= 10)) as usize;
+        refused_wrongly += (best < floor) as usize;
+        in_ten += (best >= floor && rank.is_some_and(|r| r <= 10)) as usize;
         grep_ten += place.is_some_and(|p| p <= 10) as usize;
         grep_any += place.is_some() as usize;
         let show = |x: Option<usize>| x.map_or("-".into(), |r| r.to_string());
         println!("{:>4}  {best:.3}  {}/{}  {question}", show(rank), show(place), found.len());
     }
     println!("\n{split}: expected lemma in top 10: {in_ten}/{n} (first: {first}); wrongly refused: {refused_wrongly}/{n}");
-    println!("absent topics refused: {refused}/{none} (floor {FLOOR})");
+    println!("absent topics refused: {refused}/{none} (floor {floor})");
     println!("grep: in first 10 matches {grep_ten}/{n}, anywhere {grep_any}/{n}; silent on absent topics {grep_silent}/{none}");
     Ok(())
 }

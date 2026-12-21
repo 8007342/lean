@@ -324,7 +324,7 @@ ${this.prose(r.text)}${link}${r.kind === 'term' ? '' : '<p class="small">Summary
 ${chip('It uses:', this.uses(d).filter((x) => x.split === undefined).map((x) => this.name(x)))}<p><a href="#decl-${esc(d.name)}">Full code, ${this.where(d)}</a></p>`;
       }
       out.push(`<div popover class="pv" id="${pv}" role="dialog" aria-labelledby="${pv}-h"><div class="pvbar"><span class="small">${what}</span>
-<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="${pv}" popovertargetaction="hide">Close</button></div>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="${pv}" popovertargetaction="hide">Close</button></div>
 <h3 id="${pv}-h" tabindex="-1" autofocus>${title}</h3>
 ${body}</div>`);
     }
