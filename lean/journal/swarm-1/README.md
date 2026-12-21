@@ -101,3 +101,8 @@ is easy for them; outlines with gaps remain the main task.
 - 23:50 UTC: `SummableLcm` was refused four times because `TailLcmTwo`, which it imports, had been compiled before
   `FactorizationLcm` (imported by `TailLcmTwo`) was proved; the waiting rule looked only one import deep. After each
   proof the swarm now rebuilds every module of that problem. The planner's unchanged answer was handed in a fifth time.
+- 00:30 UTC (21 December): `SummableLcm` was proved by the cloud planner's unchanged first answer, put in by the
+  coordinator by hand. CentiLEAN held the lemma back from the workers once it had passed its cap of 20 failed attempts,
+  most of them refusals caused by the stale build; so it was checked by hand the same way the swarm does it: the
+  statement is identical, Lean compiles it, and it uses only `propext`, `Classical.choice` and `Quot.sound`. This is the
+  last open lemma of Erdős 269 and 835. Not counted in `attempts.jsonl`.
