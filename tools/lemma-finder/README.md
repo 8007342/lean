@@ -29,6 +29,14 @@ Needed after each change of the Mathlib revision in `lean/lake-manifest.json`. R
 Data: `~/.cache/tillandsias-project/lemma-index/` (or `$LEMMA_INDEX`), 350,136 records: 179 MB
 of vectors (512 dimensions, int8) and 126 MB of text.
 
+## Two embedders
+
+`LEMMA_MODEL` picks the embedder: `4b` (default, 512 dimensions) or `8b` (Qwen3-Embedding-8B, 4096
+dimensions, kept in full so that a shorter vector can be cut from it). Each has its own folder,
+`lemma-index` and `lemma-index-8b`, and `meta` records the model and the dimensions, so vectors of
+one are never compared with a question of the other. The 8B index can start from a copy of the 4B
+`records.tsv`. It has no floor yet (it refuses nothing) until one is chosen on the development questions.
+
 ## Evaluation
 
 `lemma-finder eval dev|held|all` runs `eval.tsv`. The questions were written before the index
