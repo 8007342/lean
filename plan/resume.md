@@ -1,4 +1,4 @@
-# Where to pick up (2026-12-21, about 16:15 UTC)
+# Where to pick up (2026-12-21, about 16:35 UTC)
 
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
@@ -17,11 +17,16 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-1. Local Experts: a fixed embedding endpoint and a new index come with the relaunch. A Mathlib tier is filed with
-   macuahuitl. Until then: `TILLANDSIAS_EMBED_ENDPOINT=http://inference:13305/api/v1 tillandsias-plan experts-retrieve "<q>"`.
-2. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (next problems: `mathlib-sperner`,
-   then the Navier-Stokes ladder). CentiLEAN (`scripts/centilean.lua`) steers the swarm. Build the claims lister
-   and the outline importer first.
+1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
+   about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
+   `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
+   top 10). Tell macuahuitl-fedora when the 8B can be unloaded; the Mathlib tier of Local Experts (their row 3024-zimc)
+   can take the vectors. Until that tier exists, `experts_retrieve` answers Mathlib questions with project files.
+2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
+   Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
+3. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (next problems: `mathlib-sperner`,
+   then the Navier-Stokes ladder). CentiLEAN (`scripts/centilean.lua`) steers the swarm. The claims lister and
+   the outline importer are built (`scripts/claims.lua`).
 
 The operator wants frequent commits and pushes to work branches. Only `main` deploys, at milestones, after the gates.
 Pictures come last.
