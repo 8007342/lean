@@ -36,6 +36,9 @@ local function field(json_file, filter) return (run("jq -j " .. q(filter) .. " "
 
 local prompts = dofile(path("scripts/prompts.lua"))
 local sketch = dofile(path("scripts/sketch.lua"))
+-- CentiLEAN (scripts/centilean.lua): the order of work, and a refuter that runs before any model is paid.
+local centilean = dofile(path("scripts/centilean.lua"))
+centilean.configure({ dir = DIR, tmp = TMP })
 -- The rules for reading a proof out of a reply are the ones the comparison uses.
 local source = assert(read("scripts/local_prover.lua"))
 local proof_of = assert(load(assert(source:match("\n(local FORBIDDEN.-)\nfor sample = ")) .. "\nreturn proof_of"))()
@@ -92,9 +95,9 @@ local function lemma_text(p, commit)
 end
 -- A lemma that imports another proof file can pass the axiom check only once that file is proved and compiled again:
 -- until then Lean sees its `sorry`. Such a lemma waits.
-local function ready(p)
-  if p:match("^lean/%.lake/") then return true end
-  local text = read(p) or ""
+local function ready(p, given)
+  if not given and p:match("^lean/%.lake/") then return true end
+  local text = given or read(p) or ""
   for m in text:gmatch("\nimport (LeanBoard%.Proofs%.[%w_.]+)") do
     local rel = m:gsub("%.", "/")
     local src, olean = "lean/" .. rel .. ".lean", "lean/.lake/build/lib/lean/" .. rel .. ".olean"
@@ -107,9 +110,13 @@ end
 
 local function choose(me, w)
   local mine, all = history(me)
+  -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
+  -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
+  local order, held = centilean.ranks(centilean.view(centilean.snapshot()))
   local best, rank, later
   for i, p in ipairs(current()) do
     local n = name_of(p)
+    if held[n] and not solved(p) then goto skip end
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
     if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
@@ -117,7 +124,7 @@ local function choose(me, w)
     if m < w.attempts and not solved(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
-      local r = { others < w.after and 1 or 0, m, active(p, me), i }
+      local r = { others < w.after and 1 or 0, order[n] and order[n].pos or math.huge, m, active(p, me), i }
       if not rank or better(r, rank) then best, rank = p, r end
     end
     ::skip::
@@ -360,6 +367,19 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
     .. sketch.fill(body, function(k) return "apply " .. names[k] .. " <;> assumption" end) .. "\n" .. tail
   local out2 = check_text(me, outline)
   if out2:find(": error", 1, true) then return nil, "With its gaps as lemmas, the outline does not close the goal:\n" .. out2:sub(1, 2000) end
+  -- CentiLEAN: try to refute each gap before a model spends tokens on it (small values, then Lean confirms).
+  -- The outline is registered either way, so a refuted one is counted; choose() holds its gaps back.
+  local hit
+  for k, st in ipairs(said) do
+    local rec = centilean.attack("sub/" .. id .. "." .. k, head .. sketch.stub(names[k], st) .. tail, function(phase, text)
+      local file = TMP:gsub("^lean/", "") .. "/check/" .. me .. "-attack-" .. phase .. ".lean"
+      write("lean/" .. file, text)
+      return (run_lean(file))
+    end)
+    centilean.record(rec)
+    print(me, name_of(p), "gap " .. k .. ": " .. rec.outcome)
+    if rec.outcome == "hit" and not hit then hit = "Gap " .. k .. " of this outline is false; Lean checked a counterexample (" .. rec.range:match("refuted at (.*)$") .. "). Write another outline whose gaps are true." end
+  end
   write(TMP .. "/sketch/" .. key(p) .. ".count", tostring(n))
   write(TMP .. "/sketch/" .. id .. ".lean", outline)
   write(TMP .. "/sketch/" .. id .. ".head", head); write(TMP .. "/sketch/" .. id .. ".tail", tail)
@@ -372,6 +392,7 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   end
   f:close()
   f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
+  if hit then return nil, hit end
   return #said
 end
 
@@ -540,7 +561,12 @@ local function publish(p, commit)
   print(rc == 0 and "PUBLISHED" or "commit or push failed, will need a look", name_of(p), rc == 0 and "" or out:sub(-300))
   -- Lemmas that import this one are checked against its compiled form: build it now, or they would still see `sorry`.
   local module = p:gsub("^lean/", ""):gsub("%.lean$", ""):gsub("/", ".")
-  local built, brc = run("cd lean && timeout 1200 lake build " .. q(module) .. " 2>&1 | tail -3")
+  -- Build every module of the same problem: a file that imports this one, even through another, is compiled again.
+  local dir, mods = p:match("^(.*)/[^/]+%.lean$"), { q(module) }
+  for f in (run("ls " .. q(dir)) or ""):gmatch("([%w_]+)%.lean") do
+    mods[#mods + 1] = q((dir .. "/" .. f):gsub("^lean/", ""):gsub("/", "."))
+  end
+  local built, brc = run("cd lean && timeout 1800 lake build " .. table.concat(mods, " ") .. " 2>&1 | tail -3")
   print(brc == 0 and "BUILT" or "build failed", module, brc == 0 and "" or built)
 end
 
@@ -615,7 +641,7 @@ commands["self-test"] = function()
   codes, n, info = { 124, 124, 0 }, 0, {}
   check("out of time on a slow computer is checked again", lean_run.check(fake, "x.lean", 1, "", info) == "" and not info.slow)
   sketch.self_test(check)
-  check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("lean/LeanBoard/Proofs/Erdos269Infinite/TailLcmOne.lean"))
+  check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("x.lean", "\nimport LeanBoard.Proofs.Nope.Missing\n") and ready("x.lean", "\nimport LeanBoard.Defs.Erdos269\n"))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
   check("lemmas are listed and hold one sorry", (function()
     for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end

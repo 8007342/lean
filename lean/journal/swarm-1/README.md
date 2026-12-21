@@ -83,3 +83,35 @@ is easy for them; outlines with gaps remain the main task.
 - 22:30 UTC: a lemma that imports another proof file now waits until that file is proved and compiled again. The
   planner's first answers for `FactorizationLcm`, `TailLcmOne`, `SummableLcm` and `GoodPrime` were refused for that
   reason alone; they are handed in again, unchanged, once the runner with this rule is running.
+
+## CentiLEAN steers the swarm (from 2026-12-20, about 23:05 UTC)
+
+`scripts/centilean.lua` is the first small version of the design in
+`openspec/changes/proof-provenance/centilean.md`, ported from `lean/CentiLean/Core.lean`. From now on:
+- A goal is an OR over plans (accepted outlines), and a plan is an AND over its gaps. A closed lemma is counted once,
+  whoever reuses it.
+- Workers take lemmas in CentiLEAN's `pick` order, the least (open lemmas in its plan + failed attempts). The
+  estimate is cheap and says nothing about difficulty; the fairness bound of `Core.lean` holds for it.
+- Before an outline's gaps become lemmas, a refuter tries small values on each gap and asks Lean to prove the
+  negation. A gap Lean refutes ends its plan, not the goal, and the goal goes back to "write a plan". A candidate Lean
+  does not confirm makes the gap suspect, and a suspect is settled first.
+- Tested offline (40 checks, including the section 9 replay rows) and on 7 planted lemmas: all 5 false ones were
+  refuted and neither true one was flagged. On the lemmas open at 23:00 it could search none: they are over sets of
+  primes or real numbers, which a small-value search cannot reach.
+- 23:50 UTC: `SummableLcm` was refused four times because `TailLcmTwo`, which it imports, had been compiled before
+  `FactorizationLcm` (imported by `TailLcmTwo`) was proved; the waiting rule looked only one import deep. After each
+  proof the swarm now rebuilds every module of that problem. The planner's unchanged answer was handed in a fifth time.
+- 00:30 UTC (21 December): `SummableLcm` was proved by the cloud planner's unchanged first answer, put in by the
+  coordinator by hand. CentiLEAN held the lemma back from the workers once it had passed its cap of 20 failed attempts,
+  most of them refusals caused by the stale build; so it was checked by hand the same way the swarm does it: the
+  statement is identical, Lean compiles it, and it uses only `propext`, `Classical.choice` and `Quot.sound`. This is the
+  last open lemma of Erdős 269 and 835. Not counted in `attempts.jsonl`.
+
+## The full check (21 December, 00:35 UTC)
+
+`scripts/check_proofs.lua` passed the statement and axiom checks for Erdős 269 and 835: the trusted statements match
+the lock, and both proofs use only `propext`, `Classical.choice` and `Quot.sound`. The kernel replay was "unfinished"
+for both. The host's kernel log shows `leanchecker` killed at the 16 GiB memory cap of every Lean container. Replayed
+one module at a time, every lemma module passes: 11 of 12 for 835 and 13 of 14 for 269, 4 to 46 s each. Only the two
+top-level files, which tie the lemmas together, need more memory than the cap. A larger cap for heavy Lean jobs is on
+its way to the host. Neither problem is marked proved until the full replay passes.
