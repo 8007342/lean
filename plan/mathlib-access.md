@@ -1,0 +1,88 @@
+# Faster access to Mathlib: what to try, in what order, and how we decide
+
+Status: plan, 2026-12-21, by the coordinator. The operator asked for it. Pass marks below are set before any trial runs.
+
+## 1. The question
+
+Mathlib (8,785 files, 7.2 GB compiled, 350,136 statements in our index) costs us time in three places:
+
+| Cost | Measured on 2026-12-21 | Fixed by |
+|---|---|---|
+| Starting Lean again for every check | 3.3 s with Mathlib; BFS-Prover spent 6.5 s per step over 1,413 steps | Trial 1 |
+| Not knowing a lemma's name | the 4B index finds 37 of 40 in its top 10; the final names still come from the model | Trials 2 and 4 |
+| Closing small goals by hand | `exact?` takes 9.5 s, of which 5.7 s builds a table that is thrown away | Trials 1 and 3 |
+
+It is **not** why the first swarm failed: Kimina 8B spent nearly all of its 11 hours writing, and 107 of 299 replies were cut
+off. Better access helps a prover that can already prove. Trial 5 tests whether it helps ours.
+
+## 2. What we found already
+
+- **We have a warm Lean today.** `lean-mcp` (lean-lsp-mcp 0.33.0) runs in every forge with a Lean project. Loading Mathlib
+  costs 5 to 7 s per kind of call; after that, a small check took 0.01 s and four tactics on one goal took 0.11 s together.
+  Trivial goals, one client: Trial 1 measures real ones.
+- The same server has switches for a REPL (`LEAN_REPL`) and a local Loogle (`LEAN_LOOGLE_LOCAL`). The host sets them.
+- **LeanSearch v2 uses the embedder we chose**, Qwen3-Embedding-8B, and then a reranker. Its question set is public
+  (Apache-2.0): 200 declarations, 946 questions; 188 of the 200 are in our index by name. That is a far better test than our 50.
+- Qwen3-Reranker-4B, which its public site uses, is already on our inference service.
+
+## 3. The trials
+
+Each trial changes one thing. Lemmas for trials 3 and 5 are ones **we** already proved, with our proof files and their
+imports removed from reach, so a tool cannot find the answer in the project.
+
+| | Trial | Where | Test | Keep it if | Stop if |
+|---|---|---|---|---|---|
+| 1 | **Warm Lean** through `lean-mcp`, as a new way to check in `scripts/lean_run.lua` | coordinator forge | Replay stored swarm answers and all solved lemmas both ways, plus the cheat suite's files | same verdict on every file, and the median BFS-Prover check at least 3 times faster | one wrong "accepted" that we cannot explain |
+| 2 | **8B index**, then **8B + reranker 4B** | coordinator forge, GPU of macuahuitl | the 188 known declarations of MathlibQR, and our 50 questions; the 4B index is the baseline | recall in the top 10 beats the 4B by 5 points or more on MathlibQR, and it does not lose on our 40 | less than that: keep the 4B, which is smaller |
+| 3 | **LeanHammer**, and its premise selector alone | memo, in a separate Lake project on v4.37.0 | solved lemmas and their small gaps, 60 s each, against our tactic list | it closes at least 3 goals that the tactic list does not, and those proofs compile **without** the hammer | it does not build in one session, or needs more than 11 GiB |
+| 4 | **Loogle**, run locally | macuahuitl, its own container | 20 questions by shape taken from our proofs, next to the winner of trial 2 | it finds at least 4 lemmas the index misses in its top 10 | the index covers it |
+| 5 | **All that passed, in the swarm** | both forges | the same lemmas, budget and model, with and without the new tools | more lemmas closed for the same Lean time and tokens | no difference: say so, and spend the effort on the models |
+
+**Order:** 1 and 2 first and side by side (one needs Lean, the other the GPU), 3 at the same time on memo, then 4, then 5.
+
+Not planned, and why: **Kimina Lean Server** solves the same problem as trial 1 for many machines; take it up if one warm
+Lean is not enough. **Pantograph** steps through proof states; its main branch is on Lean 4.35. **LeanExplore** is a second search of the
+kind we have. **Snapshots of proof states** need a patched Lean, and we do not patch what we trust.
+
+## 4. How it fits the forge
+
+- **Trust does not move.** Warm Lean, the hammer and search are for finding a proof. Only `scripts/check_proofs.lua` accepts
+  one: a fresh Lean, the locked statement, the three standard axioms, the kernel replay.
+- **No new dependency in `lean/`.** The hammer brings Duper, lean-smt, cvc5 and Zipperposition. They stay in a separate Lake
+  project, and only finished proof text crosses over. If its proofs need its own library, that text does not count.
+- **Memory.** One Lean with Mathlib peaks at 4.2 GB. Here, normal calls share 16 GiB, so one warm Lean leaves room for about two
+  other checks. memo reports about 11.7 GiB per job (calculated, not yet tried). Loogle's documented 13 GiB to
+  build its index and 7 GiB to run fit neither, so it needs its own container on macuahuitl.
+- **A long-lived process needs rules.** Restart after a set number of checks or when memory passes a limit; one caller at a
+  time; if it dies, the check did not happen and is repeated, as in `lean_run.lua` now.
+- **Local Experts.** The winner of trial 2 becomes the Mathlib tier (their row 3024-zimc): our vectors, with embedder, dimensions and Mathlib
+  revision recorded. Then every forge asks one service, and none keeps its own copy.
+- **Asked of the host:** the switches for Loogle and the REPL, and which models stay on the GPU.
+  The 8B, the 4B and a small chat model leave about 3.4 GB free on the card, so a prover does not fit beside them.
+
+## 5. How it fits CentiLEAN
+
+CentiLEAN records a search in counts (`openspec/changes/proof-provenance/centilean.md`). Its rules stay; the tools plug in here:
+
+| Part of CentiLEAN | What changes |
+|---|---|
+| **Refuter**, before a prover is paid | Confirming a candidate is a handful of tactics on one instance: with warm Lean, cheap enough for every gap. New attack kind to try: the hammer on the negation. Only a refutation Lean checked is a hit |
+| **Attempts** | The hammer and the tactic list go first and cost 0 tokens. Their failures are counted by tool, **apart from the cap of 20**, so cheap tries cannot lock a lemma. A tool that did not run is not a failed attempt (`SummableLcm` was held back that way) |
+| **Effort** | Lean seconds stand beside tokens. Otherwise a tool that costs only Lean time looks free |
+| **`pick`** | The closeness of the best search hits could serve as the estimate. It stays fair for any estimate (`fair`), but fair is not good: compare it with recorded outcomes first |
+| **Cache** | Results keyed by statement hash and Mathlib revision, so no goal is checked twice |
+| **Status** | Search never changes a status. "Nothing found" is not evidence that a lemma is missing or false |
+
+New journal fields: the tool, its version, Lean seconds, the index used, and whether the final proof uses a name that the
+search returned. The last one shows whether search helped or merely ran.
+
+## 6. The cloud side of the three-arm experiment
+
+The operator's answer (2026-12-21): Codex and Antigravity are part of the fleet, with much smaller token allowances, and can run in
+Tillandsias forges. So:
+
+- Claude runs arms A and C on the whole lemma set. Codex and Antigravity run arm A on the same **five** lemmas, drawn before
+  anyone starts. Compare tools on those five only.
+- Five lemmas can show a tool that fails or shines, not a ranking.
+- The set must be new. Sperner is not: a general Lean 4 proof was published on 2026-12-02 (`plan/sperner.md`).
+- Trials 1 to 4 come first, so that every arm gets the same tools.

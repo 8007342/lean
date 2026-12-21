@@ -24,8 +24,9 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
    can take the vectors. Until that tier exists, `experts_retrieve` answers Mathlib questions with project files.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
    Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
-3. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (next problems: `mathlib-sperner`,
-   then the Navier-Stokes ladder). CentiLEAN (`scripts/centilean.lua`) steers the swarm. The claims lister and
+3. **Mathlib access trials** (`plan/mathlib-access.md`): warm Lean, reranker, LeanHammer, Loogle, then the swarm with them.
+4. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (not `mathlib-sperner`, which has a public proof;
+   a new set is still to be chosen). CentiLEAN (`scripts/centilean.lua`) steers the swarm. The claims lister and
    the outline importer are built (`scripts/claims.lua`).
 
 The operator wants frequent commits and pushes to work branches. Only `main` deploys, at milestones, after the gates.
