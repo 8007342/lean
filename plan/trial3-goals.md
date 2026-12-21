@@ -1,4 +1,4 @@
-# Trial 3: the goals for LeanHammer (draft)
+# Trial 3: LeanHammer with Lean's built-in selector
 
 Status: approved by the coordinator with changes, 2026-12-21; the changes are included. Nothing in it has been run. Trial 3 is in `plan/mathlib-access.md`.
 
@@ -16,9 +16,15 @@ Disclosure: I had read most of these proofs before the script existed. The rule 
 
 Fixed on 2026-12-21, before any goal was run.
 
-- **Order:** the proof check of `dev`, then the tactic list on all goals, then the hammer once its premises are settled.
+- **Name of the result:** "LeanHammer with Lean's built-in selector", everywhere. If it misses the mark, that says nothing
+  about LeanHammer as shipped, which uses a trained model to choose premises.
+- **Trial 3b,** only if the operator allows the downloads: LeanHammer as shipped, same goals, same mark, reported next to
+  this one. It does not change the result of trial 3.
+- **Order:** the proof check of `dev`, then the tactic list on all goals, then the hammer.
+- **No network** for any run of the trial.
 - **Same conditions for every tool:** 60 s per goal, the same imports, helpers removed. The tools are our tactic list
-  (`AUTOMATIC` in `scripts/swarm.lua`), the hammer, and its premise selector alone.
+  (`AUTOMATIC` in `scripts/swarm.lua`), the hammer, and `grind +suggestions`: a plain Lean tactic that uses the same
+  built-in selector, without the hammer. The pass mark concerns the hammer only.
 - **The tactic list runs again on every goal,** `EvenDerangement4` included. Results from `swarm-1` are not reused: they
   came from another setup.
 - **Out of reach:** the file with our proof, and every file that imports it. Only the listed imports stay. Theorems proved
@@ -30,9 +36,13 @@ Fixed on 2026-12-21, before any goal was run.
 - **Pass mark:** at least 3 goals that the hammer closes and the tactic list does not. A lemma and the gap from its own
   proof count at most once together, and so do the `key` gaps of the two K6 files.
 - **What counts:** the text the hammer returns, compiled without the hammer on our Lean 4.37.1, with the three standard axioms.
+  A "Try this" line alone is not a proof: the hammer also printed `grind => sorry` for goals it had not closed. Text that calls
+  `duper` or `smt` needs the hammer's own libraries, so it does not count; those goals are reported separately.
 - **Every goal is reported as one of:** closed, not closed, timed out, did not compile, tool error. A tool error is not a
   failure of the hammer.
-- After each goal, the premise selector's server is stopped, and we check that it is gone.
+- After each goal, we check that no premise selector's server is running. The built-in selector starts none.
+- **Guard:** each hammer run starts with a small tactic that stops with `TOOL-ERROR` unless a built-in selector is registered
+  and runs. See the tests below.
 
 ## Does the hammer build here? Yes (2026-12-21, memo)
 
@@ -41,7 +51,7 @@ Fixed on 2026-12-21, before any goal was run.
 - With the network cut off and no premises, it closed small goals through Duper and through cvc5 (`smt`). With
   `disableSmt := true` it runs without cvc5, but cvc5 is still a dependency of the build.
 - Use `lake lean File.lean`. Under `lake env lean`, `smt` crashed because the native library was not loaded.
-- The premise selector has not run. It needs three downloads, which wait for the operator:
+- The shipped premise selector has not run. It needs three downloads, which wait for the operator:
 
 | File | Size | Source | Licence |
 |---|---|---|---|
@@ -49,20 +59,31 @@ Fixed on 2026-12-21, before any goal was run.
 | `premise-selector-v4.36.0.gguf` | 166 MB | Hugging Face, chasenorman | **none stated**, and no model card |
 | `llama-premise-v15-bin-ubuntu-vulkan-x64.tar.gz` | 30 MB | GitHub, FrederickPu/llama.cpp, a modified llama.cpp, prebuilt | MIT |
 
-It starts a server on 127.0.0.1 that keeps running after Lean exits, so the trial has to stop it.
+It starts a server on 127.0.0.1 that keeps running after Lean exits, so trial 3b has to stop it after each goal. Its code calls
+`lsof`, which this forge does not have.
 
-### Premises without a download
+### Lean's built-in selector: how, and what the tests showed
 
-Read in the sources of v4.37.0, not run. The hammer asks whichever premise selector Lean has registered last, and only
-`Hammer/Tactic.lean` registers the one that downloads. This line, after `import Hammer`, puts Lean's own default back:
+The hammer asks whichever premise selector was registered last. This line, after `import Hammer`, registers Lean's default:
 
     set_library_suggestions open Lean.LibrarySuggestions in sineQuaNonSelector.filterGrindAnnotated.intersperse currentFile
 
-- Nothing else in the hammer or its packages calls the downloading selector, so there is no server to stop either.
-- Lean's selector ranks theorems by the names they share with the goal (Sine Qua Non); it uses no model. Expect other,
-  perhaps weaker, premises. A result with it is about the hammer with this selector, and the report must say so.
+It uses no model and starts no server: it ranks theorems by the names they share with the goal. Tested on 2026-12-21 on tiny
+goals that are not in the list, without network and without Mathlib:
+
+| Test | Outcome |
+|---|---|
+| Built-in selector | Works. It closed associativity of `Nat.gcd` with `apply Nat.gcd_assoc`, a premise it found |
+| Line broken on purpose, no guard | Lean reports the broken line but still registers a selector that cannot run. The hammer then turned to the shipped one and failed only because `lsof` is missing here |
+| Line broken, or left out, with the guard | `TOOL-ERROR` before the hammer starts |
+| No premises at all | Two of three goals still closed, by `grind` alone |
+| `a ∣ b`, `b ∣ a`, so `a = b` in `Nat` | Not closed, with or without premises |
+
+- So checking that some selector is registered is not enough; the guard also checks that it runs.
+- For the goal `b ∣ a`, `0 < a`, so `b ≤ a` in `Nat`, all 100 suggestions had the same score and came in alphabetical order:
+  98 were about `Int`, and `Nat.le_of_dvd`, which closes the goal, was not among them. Expect this selector to be weak on
+  goals with common names. We do not tune it for the trial.
 - `currentFile` offers theorems of the same file, which is one more reason to remove the helpers.
-- If the line fails to compile, the hammer falls back to the downloading selector. Run it without network access.
 
 ## The list
 
