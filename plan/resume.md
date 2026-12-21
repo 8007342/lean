@@ -1,23 +1,38 @@
-# Where to pick up (2026-12-20)
+# Where to pick up (2026-12-21, about 01:00 UTC)
 
-Read this first in a new session, then `roadmap.md`.
+Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
-**Comparison so far:** Goedel-Prover-V2-8B finished at 16:30 UTC: 35 of 40 attempts inside its 3 hours, 1 of 10
-lemmas proved (`NeThreePow`: failed once, then proved twice). The other five attempts did not run because time was
-up. Ternary-Bonsai 27B is next: it vanished
-from the server once after loading, and was loaded again at 16:36 UTC (`-ngl 99`, `--parallel 1`, context 32768,
-`--spec-type draft-mtp`). Its run is submitted to the host queue after this commit; the report shows how far it got.
-If it stopped early, check that `http://inference:13305/api/v1/health` still lists the model before submitting again.
-Goedel V3 comes after it.
+## State
 
-1. **Local-model comparison** runs unattended from the host queue (`scripts/local_loop.sh`) and pushes to
-   `work/0889-runs` after each bundle. See `lua scripts/local_compare.lua report`. If it stopped, submit it again.
-2. Then both Goedel provers together: message macuahuitl-fedora "start" first, "end" after.
-3. The best local model takes the 17 open lemmas: 11 of Erdős 269, 6 of Erdős 835. Commit and push each one.
-4. **CentiLEAN page:** bring it up to date with the revised `centilean.md` (no `pn`, `dn` or chance for readers;
-   "needs a new plan" instead of "refuted"), and keep it in step from now on.
-5. The lemma finder passed its test but only tied with plain text search on held-out questions. Use both.
-6. Pictures come last, after the proofs (operator): `openspec/changes/proof-shows/`, on `work/3001-site`. Harder
-   problems such as Riemann need the most care: computed graphics, Blender and ComfyUI, with the characters.
+- **Erdős 1084 and 889:** kernel-checked and live on https://lean.tlatoani.net.
+- **Erdős 269 and 835:** every lemma has a proof, with no `sorry` anywhere. The statement and axiom checks of
+  `scripts/check_proofs.lua` pass. The kernel replay passes for every lemma module on its own, but the two top-level
+  modules (`LeanBoard.Proofs.Erdos269Infinite`, `LeanBoard.Proofs.Erdos835Known`) are killed at the 16 GiB memory cap
+  of Lean containers. A fix (Tillandsias #2710) gives heavy jobs 3/4 of host RAM. It needs a forge relaunch, which
+  macuahuitl-fedora asks for first. **Not released yet:** do not mark them proved, and leave the modified
+  `lean/check-report.json` uncommitted until the rerun.
+- Who proved what: the cloud planner (Claude Sonnet) proved 15 of the 17 swarm lemmas, plus `SummableLcm`, put in
+  by hand; Lean's tactics proved `EvenDerangement4`; local models proved none (`lean/journal/swarm-1/README.md`).
 
-The operator wants frequent commits and pushes to work branches. Only `main` deploys.
+## Next, in order
+
+1. After the relaunch, submit the full check as a heavy job through the queue, so it gets the larger memory:
+   `queue.submit {command: ["env","CHECK_PARALLEL=1","lua","scripts/check_proofs.lua"], class: "heavy",
+   idempotent: true}`. A per-module replay helper is `lean/.lake/tmp-replay.lua <Problem>`, if it survives.
+2. If both are "kernel-checked": add a check step to `lean/journal/erdos-835/steps.json`, and write
+   `lean/explain/erdos-269-infinite.md` and `lean/journal/erdos-269/steps.json` in the style of 835. Run the gates
+   in CLAUDE.md section 2, the export, then merge `work/0889-runs` and `work/3001-site` (progress page, e8cfb28 or
+   later) into `dev`, and release `dev` into `main`.
+3. The swarm loop (`scripts/swarm_loop.sh`, queue ticket q3f5d00020) ends at 2026-12-21T18:00Z, or after 3 idle
+   bundles. There are no open lemmas now, so it will stop by itself.
+4. Embedding benchmark (`scripts/embbench/`): with 14 questions, the 4B embedder ties the lemma finder. The 8B run
+   was started on the CPU at 23:10 UTC. If it finished, add its row to `scripts/embbench/README.md` and tell
+   macuahuitl it can unload Qwen3-Embedding-8B-GGUF. More questions come from every new invented name.
+5. Local Experts: a fixed embedding endpoint and a new index come with the relaunch. A Mathlib tier is filed with
+   macuahuitl. Until then: `TILLANDSIAS_EMBED_ENDPOINT=http://inference:13305/api/v1 tillandsias-plan experts-retrieve "<q>"`.
+6. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (next problems: `mathlib-sperner`,
+   then the Navier-Stokes ladder). CentiLEAN (`scripts/centilean.lua`) steers the swarm. Build the claims lister
+   and the outline importer first.
+
+The operator wants frequent commits and pushes to work branches. Only `main` deploys, at milestones, after the gates.
+Pictures come last.
