@@ -7,9 +7,11 @@ all permutations of type 2+2 are conjugate. `decide` over the 24 permutations al
 
 namespace Erdos835
 
+
 theorem evenDerangement4 (ρ : Equiv.Perm (Fin 4)) (h : ∀ i, ρ i ≠ i)
     (hs : Equiv.Perm.sign ρ = 1) :
     ∃ τ : Equiv.Perm (Fin 4), ∀ i, ρ (τ i) = τ ((![1, 0, 3, 2] : Fin 4 → Fin 4) i) := by
-  sorry
+  revert ρ
+  decide +kernel
 
 end Erdos835

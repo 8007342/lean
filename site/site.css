@@ -35,7 +35,7 @@ figure{margin:1rem 0;text-align:center}
 figure svg{width:100%;max-width:22rem;height:auto}
 svg text{fill:var(--soft);font-size:13px}
 .s1{fill:var(--k1);opacity:.2}.s2{fill:var(--k2);opacity:.2}.s3{fill:var(--k3);opacity:.2}
-.arrow path{stroke:var(--ink);stroke-width:2;fill:none}.dot circle{fill:var(--ink)}
+.arrow path{stroke:var(--ink);stroke-width:2;fill:none}.dashed path{stroke-dasharray:6 5;stroke:var(--k1)}.dot circle{fill:var(--ink)}
 details{margin:.7rem 0}
 summary{cursor:pointer;padding:.35rem 0}
 #lean>details{border-bottom:1px solid var(--line);margin:0}
@@ -109,7 +109,8 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){.motif .fl{stroke-dasharray:7 7;animation:drift 5s linear infinite}@keyframes drift{to{stroke-dashoffset:-28}}}
 .kicker{margin:0;color:var(--soft);font-size:.92rem}
 .chip{display:inline-block;padding:.05rem .55rem;border-radius:99px;font-size:.82rem;font-weight:600;border:1px solid currentColor}
-.s-checked{color:var(--yes)}.s-progress{color:var(--no)}.s-new,.s-millennium,.s-stale,.s-rejected{color:var(--soft)}
+.f-none,.f-part,.f-stronger,.f-exists,.f-unknown{color:var(--ink)}
+.s-checked{color:var(--yes)}.s-progress,.s-pending{color:var(--no)}.s-new,.s-millennium,.s-stale,.s-rejected{color:var(--soft)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem;margin:.8rem 0 1.6rem}
 .card{position:relative;padding:.8rem;border:1px solid var(--line);border-top:4px solid var(--ac);border-radius:10px;background:var(--bg)}
 .card:hover{background:var(--wash)}
@@ -147,3 +148,40 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 @keyframes wobble{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
 @keyframes mist{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
 }
+/* Progress page (scripts/site-progress.mjs). Series colours are --k1..--k3, validated as a set. */
+.probs{display:grid;gap:.4rem 0}
+.prob{padding:.6rem 0;border-bottom:1px solid var(--line)}
+.prob>p:first-child{margin:0 0 .4rem;font-weight:600;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem}
+.split{display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden}
+.split>span{display:block;min-width:4px}
+.split .rest{background:var(--line)}
+.legend span{display:inline-flex;align-items:center}
+.hbars{margin:.6rem 0 1rem}
+.hgroup{margin:1rem 0 .2rem;color:var(--soft);font-size:.86rem}
+.hrow{display:grid;grid-template-columns:11rem 1fr 6.5rem;gap:.6rem;align-items:center;min-height:1.9rem;font-size:.86rem;border-radius:4px}
+.hrow:hover,.hrow:focus{background:var(--wash)}
+.hrow .name{line-height:1.15;overflow-wrap:anywhere;padding:.2rem 0}
+.hrow .val{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.htrack{position:relative;height:1.9rem;border-left:1px solid var(--line)}
+.hb{position:absolute;left:0;top:.58rem;height:.75rem;border-radius:0 4px 4px 0;min-width:2px}
+.hb.faint{opacity:.3}
+.hrow .tip{top:auto;bottom:1.7rem;left:0;right:auto}
+.hrow:hover .tip,.hrow:focus .tip{display:block}
+.tl{display:block;width:100%;max-width:30rem;height:auto;margin:.6rem 0 .2rem}
+.tl text{font-size:13px}
+.tl .end{fill:var(--ink);font-weight:600}
+.tl .grid{stroke:var(--line);stroke-width:1}
+.tl .axis{stroke:var(--soft);stroke-width:1}
+.tl .ref{stroke:var(--soft);stroke-width:1.5;stroke-dasharray:6 4}
+.tl .mark{stroke:var(--soft);stroke-width:1}
+.tl .wash{opacity:.12}
+.tl path.k1{fill:var(--k1)}.tl path.k2{fill:var(--k2)}.tl path.k3{fill:var(--k3)}
+.tl .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tl .c1{stroke:var(--k1)}.tl .c2{stroke:var(--k2)}.tl .c3{stroke:var(--k3)}
+.tl .pt{stroke:var(--bg);stroke-width:2}
+.tl .pt.c1{fill:var(--k1)}.tl .pt.c2{fill:var(--k2)}.tl .pt.c3{fill:var(--k3)}
+.tl .pt:hover,.tl .pt:focus{r:6px}
+.learned{background:var(--wash);border-radius:8px;padding:.2rem 1.1rem .6rem;margin-top:2.6rem}
+.learned h2{border-top:0;margin-top:.6rem}
+@media (max-width:34rem){.hrow{grid-template-columns:7rem 1fr 4.8rem;gap:.4rem;font-size:.78rem}}
+@media (forced-colors:active){.hb,.split>span,.legend i{forced-color-adjust:none;border:1px solid CanvasText}}

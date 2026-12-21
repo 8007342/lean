@@ -10,7 +10,19 @@
       "notes": "Proved in LeanBoard/Proofs/ExistsPrimeGe.lean.",
       "module": "ExistsPrimeGe",
       "plain": "However large a number you pick, there is a prime at least that large.",
-      "known": "Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools."
+      "known": "Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "Already in Mathlib, Lean’s mathematics library.",
+        "made": "Written here as a test of the tools. The proof is one line that uses Mathlib’s own theorem.",
+        "links": [
+          {
+            "label": "Mathlib: Nat.exists_infinite_primes",
+            "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html",
+            "note": "The library theorem that says the same."
+          }
+        ]
+      }
     },
     {
       "id": "erdos-1084-easy-upper-d2",
@@ -24,7 +36,29 @@
       "decl": "Erdos1084.erdos_1084.variants.easy_upper_d2",
       "module": "Erdos1084EasyUpperD2",
       "plain": "Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.",
-      "known": "The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof."
+      "known": "The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof.",
+      "elsewhere": {
+        "formal": "stronger",
+        "text": "A stronger bound has a Lean proof elsewhere. For this exact statement the source links none.",
+        "made": "Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 1084",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "PALOMAR-2026-12-13-000011",
+            "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011",
+            "note": "A Lean proof of the stronger bound 3n − c√n, linked by the source. We have not opened or rebuilt it."
+          },
+          {
+            "label": "erdosproblems.com, problem 1084",
+            "url": "https://www.erdosproblems.com/1084",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      }
     },
     {
       "id": "erdos-889-v0-gt-1",
@@ -34,11 +68,37 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #889",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
       "licence": "Apache-2.0",
-      "notes": "Known since 1967. Being proved here from the bare statement.",
+      "notes": "Known since 1967. Proved here from the bare statement by one agent.",
       "plain": "Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
       "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it.",
       "module": "Erdos889V0Gt1",
-      "decl": "Erdos889.erdos_889.variants.v0_gt_1"
+      "decl": "Erdos889.erdos_889.variants.v0_gt_1",
+      "elsewhere": {
+        "formal": "none",
+        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.",
+        "links": [
+          {
+            "label": "Erdős and Selfridge, 1967",
+            "note": "The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics, pages 428–430. Cited from the source; we have not read it."
+          },
+          {
+            "label": "Formal Conjectures, problem 889",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "KitaKen1/erdos-889-capital-v1-finite",
+            "url": "https://github.com/KitaKen1/erdos-889-capital-v1-finite",
+            "note": "Kenta Kitamura’s Lean proof of a different, related statement about the same problem. We have not rebuilt it."
+          },
+          {
+            "label": "erdosproblems.com, problem 889",
+            "url": "https://www.erdosproblems.com/889",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      }
     },
     {
       "id": "erdos-269-infinite",
@@ -48,11 +108,28 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as solved upstream. Being proved here from the bare statement.",
+      "notes": "Marked as solved upstream. Every lemma is proved here; the full kernel replay is still to finish.",
       "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
       "known": "The source marks this case as solved. The case of finitely many primes is still open there.",
       "module": "Erdos269Infinite",
-      "decl": "Erdos269.erdos_269.variants.infinite"
+      "decl": "Erdos269.erdos_269.variants.infinite",
+      "elsewhere": {
+        "formal": "none",
+        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement. A cloud model (Claude) planned it, and cloud agents proved all 13 lemmas. Lean checked every step on our own computer. Local models tried and proved none of the lemmas.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 269",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "erdosproblems.com, problem 269",
+            "url": "https://www.erdosproblems.com/269",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      }
     },
     {
       "id": "mathlib-sperner",
@@ -65,7 +142,18 @@
       "licence": "Apache-2.0",
       "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use.",
       "plain": "Cut a triangle into smaller triangles and colour the corners with three colours, following a simple rule along the edges. Some small triangle then has all three colours. The same holds in every dimension.",
-      "known": "This is a classical result by Emanuel Sperner, from 1928."
+      "known": "This is a classical result by Emanuel Sperner, from 1928.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Not started here. We have not yet made a proper search for existing formal proofs.",
+        "links": [
+          {
+            "label": "Sperner’s lemma on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sperner%27s_lemma",
+            "note": "The statement and its history."
+          }
+        ]
+      }
     },
     {
       "id": "erdos-835",
@@ -75,11 +163,43 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as known upstream. Being proved here from the bare statement.",
+      "notes": "Marked as known upstream. Every lemma is proved here; the full kernel replay is still to finish.",
       "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
       "known": "The source says these six cases are known. The general question is still open there.",
       "module": "Erdos835Known",
-      "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases"
+      "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
+      "elsewhere": {
+        "formal": "part",
+        "text": "The source links a Lean proof that covers k = 3, 5, 7 and 8, as part of a more general result. For k = 4 and k = 6 it links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement. A cloud model (Claude) planned it, a search program found the case trees for k = 4 and 6, and Lean checks those trees. Cloud agents proved the remaining lemmas except one, which Lean’s own tactics closed. Local models proved none of the lemmas.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 835",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "PALOMAR-2026-11-01-000008",
+            "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008",
+            "note": "A Lean proof for every odd k > 2 and every k > 2 with k + 1 composite, linked by the source. That includes 3, 5, 7 and 8. We have not opened or rebuilt it."
+          },
+          {
+            "label": "Ma and Tang, A note on Erdős Problem #835",
+            "url": "https://github.com/QuanyuTang/erdos-problem-835",
+            "note": "Their proof on paper for every k > 2 where k + 1 is not prime."
+          },
+          {
+            "label": "Brouwer, Johnson graphs",
+            "url": "https://aeb.win.tue.nl/graphs/Johnson.html",
+            "note": "The source cites this page for the six known cases. We could not open it from this workspace."
+          },
+          {
+            "label": "erdosproblems.com, problem 835",
+            "url": "https://www.erdosproblems.com/835",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      }
     }
   ]
 }

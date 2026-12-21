@@ -32,6 +32,8 @@ local function run(cmd)
 end
 local function write(path, s) local f = assert(io.open(path, "w")); f:write(s); f:close() end
 run("mkdir -p " .. TMP)
+local prompts = dofile(ROOT .. "/scripts/prompts.lua")
+local lean_run = dofile(ROOT .. "/scripts/lean_run.lua")
 local tag = model:gsub("[^%w]", "_")
 local base = ROOT .. "/" .. TMP .. "/" .. tag
 
@@ -119,14 +121,11 @@ for sample = 1, SAMPLES do for i = 4, #arg do
     local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
     local ns = file:match("\nnamespace (%S+)")
     local t0, tokens, proved, used, why = os.time(), 0, false, 0, ""
-    -- Goedel-Prover was trained on this request, so it gets its own words; the others get instructions.
-    local goedel = model:find("Goedel", 1, true) ~= nil
-    local messages = goedel and "[]" or add("[]", "system", SYSTEM)
-    lookups, hits = 0, 0
+    -- Each prover gets the request it was trained on; the others get our instructions.
     local doc = file:match("Paper proof%.(.-)%-/") or ""
-    local task = goedel and ("Complete the following Lean 4 code:\n\n```lean4\n" .. file .. "```\n\nBefore producing the Lean 4 code to formally "
-      .. "prove the given theorem, provide a detailed proof plan outlining the main proof steps and strategies.\nThe plan should highlight "
-      .. "key ideas, intermediate lemmas, and proof structures that will guide the construction of the final formal proof.") or file
+    local system, task = prompts.request(model, file, doc, SYSTEM)
+    local messages = system and add("[]", "system", system) or "[]"
+    lookups, hits = 0, 0
     messages = add(messages, "user", task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc:sub(1, 250)))
     for round = 1, ROUNDS do
       used = round
@@ -138,7 +137,9 @@ for sample = 1, SAMPLES do for i = 4, #arg do
         local doc = file:sub(1, start):match("()\n/%-%-.-%-/\n$")
         local at = doc or start
         write(base .. ".lean", file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1) .. "\n#print axioms " .. ns .. "." .. decl .. "\n")
-        out = run("cd lean && timeout 180 lake env lean " .. q(".lake/tmp-local/" .. tag .. ".lean") .. " 2>&1")
+        -- Only a check that really took place counts (see lean_run.lua).
+        out = lean_run.check(run, ".lake/tmp-local/" .. tag .. ".lean", 180, "")
+        if not out then print("stopped: Lean cannot check anything right now; this attempt is not recorded"); os.exit(3) end
         local ax = out:match("depends on axioms: %[([^%]]*)%]")
         local clean = out:find("does not depend on any axioms", 1, true) ~= nil
         if ax then clean = true; for x in ax:gmatch("[^,%s]+") do if x ~= "propext" and x ~= "Classical.choice" and x ~= "Quot.sound" then clean = false end end end
