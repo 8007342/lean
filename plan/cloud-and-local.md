@@ -85,7 +85,8 @@ lint` checks the journal for private data before every push.
    progress page shows them.
 4. CentiLEAN steering in the swarm (in progress: `scripts/centilean.lua`).
 
-## 6. Not decided here
+## 6. Which cloud tools
 
-Which cloud tools and models to run, and their cost, are the operator's choice. Each tool's terms
+Decided on 2026-12-21: Claude on the whole set, Codex and Antigravity on five shared lemmas (`plan/mathlib-access.md`,
+section 6). Sperner is out as a test set: it has a public Lean proof (`plan/sperner.md`). The next set is not chosen yet. Each tool's terms
 and sign-in stay with the operator; a forge never signs in or accepts terms on its own.

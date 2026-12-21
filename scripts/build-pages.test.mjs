@@ -47,6 +47,18 @@ test('the menu lists every problem exactly once, in a group, on every page', () 
     assert.match(menu, /href="\/"/); assert.match(menu, /href="\/centilean\/"/); assert.match(menu, /href="\/board\/"/);
   }
 });
+test('the menu says how far each problem is, in words beside the bar, and shows no bar without a plan', () => {
+  const menu = menuOf(read('site/index.html'));
+  const items = [...menu.matchAll(/<a href="\/(?:p|millennium)\/[^"]+">.*?<\/a>/g)].map((m) => m[0]);
+  assert.equal(items.length, allIds.length);
+  for (const i of items) {
+    assert.match(i, /<span class="mt">[^<]+<\/span>/);
+    const [, done, of] = i.match(/(\d+) of (\d+) lemmas/) ?? [];
+    if (of) assert.ok(i.includes(`flex:${done}"`) && i.includes(`flex:${of - done}"`), i);
+    if (/No plan/.test(i)) assert.match(i, /<span class="mb" aria-hidden="true"><\/span>/);
+    if (i.includes('/millennium/')) assert.match(i, /No plan here yet/);
+  }
+});
 test('the menu needs no script: it is made of details elements', () => {
   const menu = menuOf(read('site/index.html'));
   assert.match(menu, /^<details class="menu"/);

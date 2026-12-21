@@ -61,7 +61,8 @@ let site = null;
 export const set = (s) => { site = s; };
 export const get = () => site;
 
-// The entries of the menu: [group, [[href, title]]]. Plain data from lean/themes.json.
+// The entries of the menu: [group, [[href, title, count]]]. Titles and groups are plain data from lean/themes.json.
+// A count is { done, of, text }: lemmas Lean has accepted, of those in the plan. It says nothing about difficulty.
 export function menuGroups() {
   const { groups } = site.themes;
   const out = groups.map((g) => ({ ...g, items: [] }));
@@ -69,22 +70,26 @@ export function menuGroups() {
     const t = site.themes.problems[id];
     const g = out.find((x) => x.id === t?.group);
     if (!g) throw new Error(`${id}: no group in lean/themes.json (known groups: ${groups.map((x) => x.id).join(', ')})`);
-    g.items.push([href, title]);
+    g.items.push([href, title, site.counts?.[id] ?? { done: 0, of: 0, text: 'No plan yet' }]);
   };
   for (const p of site.problems) put(p.id, `/p/${p.id}/`, p.title);
   for (const p of site.programme.problems) put(p.id, `/millennium/${p.id}/`, p.title);
   return out.filter((g) => g.items.length);
 }
 
+// The bar is for the eye; the words beside it say the same.
+const meter = (c) => `<span class="mb" aria-hidden="true">${c.of ? `<i style="flex:${c.done}"></i><span style="flex:${c.of - c.done}"></span>` : ''}</span><span class="mt">${esc(c.text)}</span>`;
+
 export function menu(current) {
-  const link = (href, label) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  const link = (href, label, count) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${esc(label)}${count ? meter(count) : ''}</a>`;
+  const total = site.counts?.total;
   const groups = menuGroups().map((g) => `<li><details class="grp"${g.items.some(([h]) => h === current) ? ' open' : ''}><summary>${esc(g.title)}</summary>
-<ul>${g.items.map(([h, t]) => `<li>${link(h, t)}</li>`).join('')}</ul></details></li>`).join('\n');
+<ul>${g.items.map(([h, t, c]) => `<li>${link(h, t, c)}</li>`).join('')}</ul></details></li>`).join('\n');
   return `<details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li>${link('/', 'Home')}</li>
 ${groups}
-<li>${link('/progress/', 'Progress')}</li>
+<li>${link('/progress/', 'Progress', total)}</li>
 <li>${link('/centilean/', 'CentiLEAN')}</li>
 <li>${link('/board/', 'Live board')}</li>
 </ul></nav></details>`;

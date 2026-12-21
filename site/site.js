@@ -26,42 +26,73 @@
   if (!HTMLElement.prototype.showPopover) return hideLean();
 
   const from = new WeakMap(); // the button that last opened each preview
+  const pins = new Map(); // preview -> its entry in the side panel
   const isOpen = (pv) => pv.matches(':popover-open');
-  const pinButton = (pv) => pv.querySelector('.pin');
-  const unmark = (pv) => { pv.classList.remove('pinned'); pinButton(pv).setAttribute('aria-pressed', 'false'); };
-  const close = (pv) => { pv.hidePopover(); from.get(pv)?.focus({ preventScroll: true }); };
-  // Changing the attribute closes the preview, so it is shown again.
-  const pin = (pv, on) => {
-    if (on) for (const o of document.querySelectorAll('.pv.pinned')) o.hidePopover();
-    pv.popover = on ? 'manual' : 'auto';
-    pv.classList.toggle('pinned', on);
-    pinButton(pv).setAttribute('aria-pressed', on);
-    if (!isOpen(pv)) pv.showPopover({ source: from.get(pv) });
-    pinButton(pv).focus({ preventScroll: true });
+  const make = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+
+  // The side panel. Each entry is a <details>, so any number can be open, and a reader can go back and forth.
+  const count = make('span');
+  const list = make('div', { className: 'pinlist' });
+  const fold = make('button', { type: 'button', className: 'btn' });
+  const clear = make('button', { type: 'button', className: 'btn', textContent: 'Unpin all' });
+  const panel = make('aside', { id: 'pins', hidden: true }, make('div', { className: 'pinhead' }, count, fold, clear), list);
+  panel.setAttribute('aria-label', 'Pinned definitions');
+  count.setAttribute('role', 'status');
+  document.body.append(panel);
+  const folded = (yes) => { list.hidden = yes; fold.textContent = yes ? 'Show' : 'Hide'; fold.setAttribute('aria-expanded', !yes); };
+  folded(false);
+  const update = () => { panel.hidden = !pins.size; count.textContent = `${pins.size} pinned`; clear.hidden = pins.size < 2; };
+
+  // The content moves into the panel, so nothing is on the page twice.
+  const pin = (pv) => {
+    const [bar, head, ...rest] = pv.children;
+    const title = make('span', { className: 'pintitle' });
+    title.append(...[...head.childNodes].map((n) => n.cloneNode(true)));
+    const kind = make('span', { className: 'small', textContent: bar.querySelector('.small').textContent });
+    const off = make('button', { type: 'button', className: 'btn', textContent: 'Unpin' });
+    const entry = make('details', { open: true }, make('summary', {}, title, ' ', kind), ...rest, off);
+    off.addEventListener('click', () => { unpin(pv); (list.querySelector('summary') ?? from.get(pv))?.focus({ preventScroll: true }); });
+    for (const e of pins.values()) e.open = false; // the new one is open, the others wait folded
+    pins.set(pv, entry);
+    list.prepend(entry);
+    if (isOpen(pv)) pv.hidePopover();
+    folded(false); update();
+    entry.querySelector('summary').focus({ preventScroll: true });
   };
+  const unpin = (pv) => {
+    const entry = pins.get(pv);
+    pv.append(...[...entry.children].slice(1, -1));
+    entry.remove(); pins.delete(pv); update();
+  };
+  const show = (pv) => { // the phrase of a pinned preview leads to its entry
+    const entry = pins.get(pv);
+    folded(false); entry.open = true;
+    entry.scrollIntoView({ block: 'nearest' });
+    entry.querySelector('summary').focus({ preventScroll: true });
+  };
+  fold.addEventListener('click', () => folded(!list.hidden));
+  clear.addEventListener('click', () => { for (const pv of [...pins.keys()]) unpin(pv); });
+  addEventListener('beforeprint', () => { for (const pv of [...pins.keys()]) unpin(pv); }); // print lists every preview
   for (const b of document.querySelectorAll('.pin')) b.hidden = false;
 
   document.addEventListener('click', (e) => {
     const ref = e.target.closest('.ref'), pinner = e.target.closest('.pin'), link = e.target.closest('a[href^="#"]');
-    if (ref) from.set(document.getElementById(ref.getAttribute('popovertarget')), ref);
-    if (pinner) pin(pinner.closest('.pv'), pinner.getAttribute('aria-pressed') !== 'true');
+    if (ref) {
+      const pv = document.getElementById(ref.getAttribute('popovertarget'));
+      if (pins.has(pv)) { e.preventDefault(); show(pv); } else from.set(pv, ref);
+    }
+    if (pinner) pin(pinner.closest('.pv'));
     if (link) {
-      for (const pv of document.querySelectorAll('.pv:popover-open:not(.pinned)')) pv.hidePopover();
+      for (const pv of document.querySelectorAll('.pv:popover-open')) pv.hidePopover();
       openAt(link.getAttribute('href'));
     }
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || $('.pv:popover-open:not(.pinned)')) return;
-    const pv = $('.pv.pinned:popover-open');
-    if (pv) close(pv);
-  });
   document.addEventListener('toggle', (e) => { // does not bubble, so it is caught on the way down
     const pv = e.target;
-    if (!pv.classList?.contains('pv')) return;
-    if (!isOpen(pv)) { if (pv.classList.contains('pinned')) { unmark(pv); pv.popover = 'auto'; } return; }
+    if (!pv.classList?.contains('pv') || !isOpen(pv)) return;
     // A sheet at the bottom must not cover the phrase it belongs to.
     const b = from.get(pv), box = pv.getBoundingClientRect();
-    if (!b || b.closest('.pv') || pv.classList.contains('pinned') || box.width < innerWidth - 40) return;
+    if (!b || b.closest('.pv, #pins') || box.width < innerWidth - 40) return;
     const over = b.getBoundingClientRect().bottom + 12 - box.top;
     if (over > 0) scrollBy(0, over);
   }, true);
