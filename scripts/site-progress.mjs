@@ -239,7 +239,7 @@ ${d.rows.map((r) => `<tr><td><a href="/p/${r.id}/#elsewhere">${esc(r.short)}</a>
 </tbody></table></div>
 
 <h2 id="time">Lemmas closed over time</h2>
-<p>The first runs closed ${firstRun} lemmas on the morning of 20 December. The local swarm then worked on the ${d.swarmLemmas} open lemmas from 20:18 UTC, and closed one with Lean’s tactics. Then a cloud planner (Claude Sonnet) joined it and closed ${planner}, the last at ${hhmm(d.latestClosed)} UTC on ${fullDay(d.latestClosed)}. Several of its proofs waited for hours: they were refused because of out-of-date compiled files on our side, and accepted unchanged later.</p>
+<p>The first runs closed ${firstRun} lemmas on the morning of 20 December. The local swarm then worked on the ${d.swarmLemmas} open lemmas from 20:18 UTC, and closed one with Lean’s tactics. Then a cloud planner (Claude Sonnet) joined it and closed ${planner}, the last at ${hhmm(d.latestClosed)} UTC on ${fullDay(d.latestClosed)}. Four of its proofs waited between 45 minutes and two hours: they were refused because of out-of-date compiled files on our side, and accepted unchanged later.</p>
 ${timeline(d.rows)}
 
 <h2 id="workers">Attempts, and how many Lean accepted</h2>
