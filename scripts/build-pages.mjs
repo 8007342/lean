@@ -6,18 +6,17 @@
 // The output is committed, because the deploy build has no Lean and may lack the git history that
 // the snapshots come from. Node, not Lua: the maths (Temml) and Lean colouring (Shiki) need it.
 import { scene } from './characters.mjs';
+import { ProofPage, math } from './proof-page.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
-import temml from 'temml';
 import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
-const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
 const num = (n) => n.toLocaleString('en-US');
 
 // What a page says about trust. Fixed sentences, so that no page can claim too much.
@@ -50,13 +49,16 @@ export function trust(p) {
 export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
-const lean = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false })
-  .replace('<pre ', '<pre role="region" aria-label="Lean code" ');
-
-function prose(text) {
-  return text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/).map((t) =>
-    t.startsWith('$$') ? math(t.slice(2, -2), true) : t.startsWith('$') ? math(t.slice(1, -1)) : esc(t).replace(/`([^`]+)`/g, '<code>$1</code>')).join('');
-}
+// Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
+// style becomes a class of site/site.css.
+const STYLES = { '#24292E;#E1E4E8': '', '#005CC5;#79B8FF': 'h1', '#D73A49;#F97583': 'h2', '#6A737D;#6A737D': 'h3', '#6F42C1;#B392F0': 'h4', '#032F62;#9ECBFF': 'h5', '#B31D28;#FDAEB7': 'h6' };
+const colour = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false })
+  .replace(/<pre [^>]*>/, '<pre class="shiki">')
+  .replace(/<span style="--shiki-light:(#\w{6});(?:--shiki-light-font-style:italic;)?--shiki-dark:(#\w{6})[^"]*">([^<]*)<\/span>/g, (_, a, b, text) => {
+    const c = STYLES[`${a};${b}`];
+    if (c === undefined) throw new Error(`a new code colour, ${a} and ${b}: add it to STYLES and to site/site.css`);
+    return c ? `<span class="${c}">${text}</span>` : text;
+  }).replace(/<span class="line">(.*?)<\/span>(?=\n|<\/code>)/g, '$1');
 
 // How a result here relates to work elsewhere. Written by hand in lean/problems.json ("elsewhere").
 function elsewhere(p) {
@@ -91,65 +93,8 @@ const FIGURES = {
 <figcaption>At most one arrow fits in each slice.</figcaption></figure>`,
 };
 
-function explanation(id, anchors) {
-  const path = `lean/explain/${id}.md`;
-  if (!existsSync(join(ROOT, path))) return `${scene('building')}<p>No explanation has been written yet.</p>`;
-  const [head, ...steps] = read(path).split(/^## /m);
-  const [, by, intro] = head.match(/^by: (.+)\n([\s\S]*)$/);
-  const paras = (t) => t.trim().split(/\n\n+/).map((x) => `<p>${prose(x)}</p>`).join('\n');
-  return `<p class="note">Explanation written by ${esc(by)}. It is not checked by Lean, and no human has proof-read it yet.</p>
-${paras(intro)}
-<ol class="proof">${steps.map((s) => {
-    const [title, ...rest] = s.split('\n');
-    let body = rest.join('\n');
-    const take = (key) => { const m = body.match(new RegExp(`^${key}: (.+)$`, 'm')); if (m) body = body.replace(m[0], ''); return m?.[1]; };
-    const names = (take('lean') ?? '').split(', ').filter(Boolean);
-    const figure = take('figure');
-    for (const n of names) if (!anchors[n]) throw new Error(`${path}: no Lean declaration called ${n}`);
-    return `<li><h3>${prose(title)}</h3>${paras(body)}${figure ? FIGURES[figure] : ''}
-<p class="links">In Lean: ${names.map((n) => `<a href="#${anchors[n]}"><code>${esc(n)}</code></a>`).join(', ') || 'no lemma for this step'}</p></li>`;
-  }).join('\n')}</ol>`;
-}
-
-// The Lean files of a checked problem: statement, definitions, main proof, lemmas.
-function leanFiles(p, module) {
-  const base = 'lean/LeanBoard';
-  const main = `${base}/Proofs/${module}.lean`;
-  const stmt = `${base}/Statements/${module}.lean`;
-  const defs = [...read(stmt).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((m) => `${base}/Defs/${m[1]}.lean`);
-  const dir = `${base}/Proofs/${module}`;
-  const lemmas = existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).sort().map((f) => `${dir}/${f}`) : [];
-  return { stmt, defs, main, lemmas };
-}
-
-function leanSection(p, module) {
-  if (!module) {
-    return { html: `<p>The statement has not been brought into this project yet. This is only a pointer to the source.</p>${lean(p.lean)}`, anchors: {} };
-  }
-  const f = leanFiles(p, module);
-  const anchors = {};
-  const checked = p.check?.level === 'kernel-checked';
-  const pending = p.check?.level === 'unfinished';
-  const mark = pending ? '<span class="open">Full check pending</span>' : checked ? '<span class="mark">✓ Checked by the Lean kernel</span>' : '<span class="open">Not accepted yet</span>';
-  const block = (path, title, badge, open) => {
-    const id = `lean-${path.split('/').pop().replace('.lean', '')}`;
-    const src = read(path);
-    const decls = [...src.matchAll(/^(?:private )?theorem (?:\w+\.variants\.)?([^\s({[:]+)/gm)].map((m) => m[1]);
-    if (badge) for (const d of decls) anchors[d] ??= id;
-    return `<details id="${id}"${open ? ' open' : ''}><summary>${esc(title)} ${badge}</summary>${lean(src)}</details>`;
-  };
-  const name = (path) => {
-    const m = read(path).match(/^theorem ([^\s({[:]+)/m);
-    return m ? `Lemma ${m[1]}` : path.split('/').pop();
-  };
-  const html = [
-    '<p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>',
-    block(f.stmt, 'The statement, locked before the proof began', '', true).replace('id="lean-', 'id="statement-'),
-    ...f.defs.map((d) => block(d, 'The definitions it uses', '', false).replace('id="lean-', 'id="defs-')),
-    block(f.main, f.lemmas.length ? 'The main proof, which joins the lemmas' : 'The proof', mark, !f.lemmas.length),
-    ...f.lemmas.map((l) => block(l, name(l), mark, false)),
-  ].join('\n');
-  const again = p.check ? `<h3>Check it yourself</h3>
+function checkIt(p) {
+  return p.check ? `<h3>Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone ${REPO}
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
@@ -160,7 +105,6 @@ lua scripts/check_proofs.lua</code></pre>
 <pre class="plain"><code>git clone ${REPO}
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
 <p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p>`;
-  return { html: html + again, anchors };
 }
 
 const TIER = { 'claude-opus-5-5': [1, 'Large model'], 'claude-sonnet-5-5': [2, 'Medium model'], 'claude-haiku-5-5': [3, 'Small model'] };
@@ -216,7 +160,7 @@ git switch -c my-attempt ${short}</code></pre>
 <p><a href="${REPO}/commit/${commit}">See commit ${short} on GitHub</a></p></details>`;
 }
 
-function process(p, anchors) {
+function process(p, proof) {
   const run = readdirSync(join(ROOT, 'lean/journal')).map((d) => `lean/journal/${d}`)
     .find((d) => existsSync(join(ROOT, d, 'steps.json')) && JSON.parse(read(`${d}/steps.json`)).problem === p.id);
   if (!run) return null;
@@ -231,7 +175,7 @@ function process(p, anchors) {
     return `<li id="step-${s.id}"><h3>${esc(s.title)}</h3>
 <p class="small">${esc(s.kind)} · ${s.at.slice(11, 16)} UTC · ${esc(s.who)}${span ? ` · ${secs(span)} s · ${num(span.attributes.tokens_total)} tokens` : ''}</p>
 <p>${esc(s.text)}</p>
-${s.decl ? `<p class="links">In Lean: <a href="#${anchors[s.decl]}"><code>${esc(s.decl)}</code></a></p>` : ''}
+${s.decl ? `<p class="links">In Lean: ${proof.name(proof.all.get(s.decl))}</p>` : ''}
 ${s.dropped ? `<details class="dead"><summary>${s.dropped.length} ideas it dropped</summary><ul>${s.dropped.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join('')}</ul><p>${esc(s.droppedNote)}</p></details>` : ''}
 ${s.commit ? snapshot(s.commit, files) : ''}${back(s)}</li>`;
   };
@@ -246,10 +190,14 @@ ${scene('tracks')}
 
 function page(p, module, t) {
   const tr = trust({ ...p, module });
-  const code = leanSection(p, module);
-  const story = process(p, code.anchors);
+  const proof = new ProofPage({ p, module, refs, colour, figures: FIGURES });
+  const explained = proof.explanation();
+  const code = module ? proof.filesSection() + checkIt(p)
+    : `<p>The statement has not been brought into this project yet. This is only a pointer to the source.</p>${colour(p.lean)}`;
+  const story = process(p, proof);
+  for (const f of proof.files) blobs.set(f.sha, f.src);
   const st = status({ ...p, module });
-  const nav = [['result', 'Result'], ['elsewhere', 'Here and elsewhere'], ['proof', 'Proof'], ['lean', 'Lean'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
+  const nav = [['result', 'Result'], ['elsewhere', 'Here and elsewhere'], ['proof', 'Proof'], ['lean', 'Lean files'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
   const group = themes().groups.find((g) => g.id === t.group);
   return shell({
     title: `${p.title} · Lean progress board`,
@@ -268,12 +216,15 @@ function page(p, module, t) {
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 ${tr.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
 ${elsewhere(p)}
-<section id="proof"><h2>The proof, explained</h2>${explanation(p.id, code.anchors)}</section>
-<section id="lean"><h2>The Lean code</h2>${code.html}</section>
+<section id="proof"><h2>The proof, explained</h2>${explained}</section>
+<section id="lean"><h2>The Lean files</h2>${code}</section>
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
+${proof.previews()}
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
   });
 }
+
+const refs = JSON.parse(read('lean/explain/refs.json'));
 
 async function main() {
   shiki = await createHighlighter(LEAN);
@@ -301,6 +252,8 @@ async function main() {
     if (!path.endsWith('.html')) continue;
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
+    for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/p\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));

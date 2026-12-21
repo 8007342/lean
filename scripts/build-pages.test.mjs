@@ -141,3 +141,95 @@ test('every picture of the characters has a description and a caption, and no wr
     assert.ok((s.match(/class="tail"/g) ?? []).length <= 1, `${n}: Tlatoāni has exactly one tail`);
   }
 });
+
+// ---- proof pages (plan/proofreading-ux.md) ----
+import { declarations, named } from './proof-page.mjs';
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&(lt|gt|quot|amp|#x3C|#x26|#39);/g, (m, k) => ({ lt: '<', gt: '>', quot: '"', amp: '&', '#x3C': '<', '#x26': '&', '#39': "'" })[k]);
+const count = (s, x) => s.split(x).length - 1;
+const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
+  const m = modules[p.id];
+  const dir = `lean/LeanBoard/Proofs/${m}`;
+  const stmt = read(`lean/LeanBoard/Statements/${m}.lean`);
+  const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), `${dir}.lean`,
+    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : [])];
+  const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
+  return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, decls: files.flatMap((f) => declarations(read(f)).map((d) => ({ ...d, src: read(f) }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
+});
+const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?(?=<section id=|</main>)`))?.[0] ?? '';
+
+test('the parser finds every declaration, and no name twice', () => {
+  const n = Object.fromEntries(proofPages.map((x) => [x.id, x.decls.length]));
+  for (const x of proofPages) {
+    const words = x.files.map((f) => (read(f).match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
+    assert.equal(n[x.id], words, x.id);
+    assert.equal(new Set(x.decls.map((d) => d.name)).size, x.decls.length, x.id);
+  }
+});
+test('every declaration has one home, with its whole code', () => {
+  for (const x of proofPages) for (const d of x.decls) {
+    assert.equal(count(x.html, ` id="decl-${d.name}"`), 1, `${x.id}: ${d.name}`);
+    const home = text(x.html.slice(x.html.indexOf(` id="decl-${d.name}"`)));
+    const L = d.src.split('\n');
+    const parts = d.split === undefined ? [[d.start, Math.min(d.end, d.start + 1)], [d.end - 1, d.end]] : [[d.start, d.split], [d.split, d.end]];
+    for (const [a, b] of parts) assert.ok(home.includes(L.slice(a, b).join('\n')), `${x.id}: ${d.name}, lines ${a + 1} to ${b}`);
+  }
+});
+test('the Lean named in a step is in the text, open, with its proof closed', () => {
+  for (const x of proofPages.filter((y) => y.md)) {
+    const proof = section(x.html, 'proof');
+    for (const [, names] of x.md.matchAll(/^lean: (.+)$/gm)) for (const n of names.split(', ')) assert.match(proof, new RegExp(` id="decl-${n.replace(/\./g, '\\.')}"`), `${x.id}: ${n}`);
+    assert.doesNotMatch(proof, /<details class="decl">/);
+    assert.doesNotMatch(x.html, /<details class="pf" open/);
+    assert.doesNotMatch(section(x.html, 'process') + proof, /In Lean: <a href="#lean-/);
+  }
+});
+test('old addresses of Lean files still lead somewhere, and ids are unique', () => {
+  for (const x of proofPages) {
+    for (const f of x.files) assert.ok(x.html.includes(` id="${f.includes('/Defs/') ? 'defs' : 'lean'}-${f.split('/').pop().replace('.lean', '')}"`), f);
+    assert.ok(x.html.includes(` id="statement-${modules[x.id]}"`));
+    for (const f of [...x.files, x.stmtPath]) {
+      const pre = f.includes('/Defs/') ? 'file-defs' : f.includes('/Statements/') ? 'file-statement' : 'lean';
+      const [, blob] = x.html.match(new RegExp(`id="${pre}-${f.split('/').pop().replace('.lean', '')}"><p class="small"><a href="(/blob/\\w+\\.txt)"`)) ?? [];
+      assert.equal(read(`site${blob}`), read(f), f);
+    }
+  }
+  for (const f of pages()) { const ids = [...read(f).matchAll(/ id="([^"]+)"/g)].map((m) => m[1]); assert.equal(new Set(ids).size, ids.length, f); }
+});
+test('every marked phrase opens a preview, and every preview is reached', () => {
+  for (const x of proofPages) {
+    assert.doesNotMatch(x.html, /\]\((ref|lean):/);
+    const refs = section(x.html, 'refs');
+    const popovers = [...refs.matchAll(/<div popover class="pv" id="([^"]+)"/g)].map((m) => m[1]);
+    const targets = [...x.html.matchAll(/class="ref[^"]*" popovertarget="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(new Set(targets), new Set(popovers), x.id);
+    assert.doesNotMatch(refs, /class="shiki|<details/);
+    for (const [, url] of refs.matchAll(/target="_blank"[^>]*|href="(http:[^"]*)"/g)) assert.equal(url, undefined);
+  }
+});
+test('formulas keep their source, and no block sits inside a paragraph', () => {
+  for (const x of proofPages.filter((y) => y.md)) {
+    assert.equal(count(section(x.html, 'proof'), 'class="tex"'), (x.md.match(/\$\$[\s\S]+?\$\$/g) ?? []).length, x.id);
+    for (const [p] of x.html.matchAll(/<p[ >](?:(?!<\/p>)[\s\S])*/g)) assert.doesNotMatch(p.slice(2), /<(details|div|pre|p)[ >]/, `${x.id}: ${p.slice(0, 80)}`);
+  }
+});
+test('names used by a declaration are found, and variables are not', () => {
+  const of = (id, name, inProof) => {
+    const x = proofPages.find((y) => y.id === id), d = x.decls.find((y) => y.name === name), L = d.src.split('\n');
+    return named((inProof ? L.slice(d.split, d.end) : L.slice(d.at, d.split)).join('\n'), new Map(x.decls.map((y) => [y.name, y])), name, inProof).map((y) => y.name);
+  };
+  for (const n of ['IsDesign', 'decode', 'Cert', 'refute']) assert.ok(of('erdos-835', 'refute_sound').includes(n), n);
+  assert.ok(of('erdos-269-infinite', 'tail_bound', true).includes('sum_inv_sq_le'));
+  assert.deepEqual(of('erdos-1084-easy-upper-d2', 'easy_upper_d2'), ['f']);
+  assert.deepEqual(of('erdos-1084-easy-upper-d2', 'sector_inner'), []);
+  assert.ok(of('erdos-269-infinite', 'tail_lcm_two').includes('a'));
+  assert.ok(!of('erdos-269-infinite', 'tail_bound').includes('a'));
+});
+test('the check mark stands on proofs only, never on a statement, a step or a preview', () => {
+  for (const x of proofPages) {
+    for (const [, s] of x.html.matchAll(/<details class="decl"[^>]*><summary>(.*?)<\/summary>/g)) assert.doesNotMatch(s, /✓/);
+    for (const [, s] of x.html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)) assert.doesNotMatch(s, /✓/);
+    assert.doesNotMatch(section(x.html, 'refs'), /✓/);
+    assert.match(x.md ? x.html : 'compare the two', /compare the two/);
+    assert.ok(x.html.length < 400000, x.id);
+  }
+});

@@ -41,7 +41,7 @@
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn><mspace width="1em"></mspace><mtext>for all </mtext><mi>n</mi><mo>∉</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1,2,3,4,7,8,16</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math></div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>v_0(n) &gt; 1 \quad \text{for all } n \notin \{0,1,2,3,4,7,8,16\}</code></pre></details>
 <p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean">google-deepmind/formal-conjectures, Erdős Problem #889</a> (Apache-2.0)</p></section>
-<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean</a><a href="#process">How it happened</a><a href="#backwards">Backwards</a></nav>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a><a href="#process">How it happened</a><a href="#backwards">Backwards</a></nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 <li class="info"><strong>Known result. It was not first proved here.</strong> Erdős and Selfridge proved this in 1967. The source links no formal proof of it.</li>
 <li class="yes"><strong>The Lean kernel accepted a proof here on December 21, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
@@ -54,9 +54,30 @@
 <li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean">Formal Conjectures, problem 889</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026.</li>
 <li><a href="https://github.com/KitaKen1/erdos-889-capital-v1-finite">KitaKen1/erdos-889-capital-v1-finite</a>. Kenta Kitamura’s Lean proof of a different, related statement about the same problem. We have not rebuilt it.</li>
 <li><a href="https://www.erdosproblems.com/889">erdosproblems.com, problem 889</a>. The problem’s home page, with its history. Named by the source; we could not open it from this workspace.</li></ul></section>
-<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude (planner and coordinator). It is not checked by Lean, and no human has proof-read it yet.</p>
-<p>For a number <math><mi>n</mi></math> and a step <math><mi>k</mi></math>, count the primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> but none of <math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>. Call them the new primes of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>. We look for a step <math><mi>k</mi></math> with at least two new primes.</p>
-<ol class="proof"><li><h3>Large primes are always new</h3><p>Let <math><mi>p</mi></math> be a prime factor of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> with <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. If <math><mi>p</mi></math> also divided <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> for some <math><mrow><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow></math>, it would divide the difference <math><mrow><mi>k</mi><mo>−</mo><mi>i</mi></mrow></math>, which lies between <math><mn>1</mn></math> and <math><mi>k</mi></math>. That is impossible, because <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. So it is enough to find a step <math><mi>k</mi></math> for which <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> has two different prime factors larger than <math><mi>k</mi></math>.</p><figure class="cast"><svg viewBox="0 0 420 170" role="img" aria-label="Mācron walks along a row of stepping stones with a basket and gasps as two glowing orbs arrive at once. Tlatoāni peeks over the edge."><g transform="translate(268 62) scale(0.62)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude (planner and coordinator). No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>For a number <math><mi>n</mi></math> and a step <math><mi>k</mi></math>, count the primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> but none of <math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>. Call them <button type="button" class="ref" popovertarget="pv-decl-v" title="Lean definition: v">the new primes</button> of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>. We look for a step <math><mi>k</mi></math> with <button type="button" class="ref" popovertarget="pv-decl-v₀" title="Lean definition: v₀">at least two new primes</button>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>v0_gt_1</code></summary><div class="target" id="statement-Erdos889V0Gt1">
+<pre class="shiki stmt"><code><span class="h3">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span>
+<span class="h2">theorem</span><span class="h4"> erdos_889.variants.v0_gt_1</span> :
+    ∀ n : ℕ, n ∉ ({<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">2</span>, <span class="h1">3</span>, <span class="h1">4</span>, <span class="h1">7</span>, <span class="h1">8</span>, <span class="h1">16</span>} : Finset ℕ) → <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+<div class="target" id="defs-Erdos889"><details class="decl" open><summary>Lean definition: <code>v</code></summary>
+<div class="target" id="decl-v"><pre class="shiki stmt"><code><span class="h3">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span>
+<span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
+  ((n + k).primeFactors.filter (<span class="h2">fun</span> p =>
+    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>v₀</code></summary>
+<div class="target" id="decl-v₀"><pre class="shiki stmt"><code><span class="h3">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> v₀</span> (n : ℕ) : ℕ∞ :=
+  ⨆ k, (v n k : ℕ∞)</code></pre>
+</div></details></div></section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Large primes are always new <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Let <math><mi>p</mi></math> be a prime factor of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> with <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. If <math><mi>p</mi></math> also divided <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> for some <math><mrow><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow></math>, it would divide the difference <math><mrow><mi>k</mi><mo>−</mo><mi>i</mi></mrow></math>, which lies between <math><mn>1</mn></math> and <math><mi>k</mi></math>. That is impossible, because <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. So it is enough to find a step <math><mi>k</mi></math> for which <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> has two different prime factors larger than <math><mi>k</mi></math>.</p><figure class="cast"><svg viewBox="0 0 420 170" role="img" aria-label="Mācron walks along a row of stepping stones with a basket and gasps as two glowing orbs arrive at once. Tlatoāni peeks over the edge."><g transform="translate(268 62) scale(0.62)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
 <path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
 <g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g><g transform="translate(200 0) scale(-1 1)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
 <path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
@@ -71,298 +92,323 @@
 <rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
 <rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
 <g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="39" cy="50" r="4.5"/><circle cx="61" cy="50" r="4.5"/><path d="M47 59 h6"/></g></g><g class="bob"><circle cx="140" cy="60" r="11" fill="#EC6F7B"/><circle cx="205" cy="58" r="11" fill="#276D69"/></g></svg><figcaption>Mācron collects each new prime along the way. Two at once was not in the plan.</figcaption></figure>
-<p class="links">In Lean: <a href="#lean-Bridge"><code>one_lt_v₀_of_two_primes</code></a></p></li>
-<li><h3>An even number is a power of two, or we are done</h3><p>One of <math><mi>n</mi></math> and <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> is even. If that even number is not a power of two, it has an odd prime factor besides <math><mn>2</mn></math>. That gives two different primes, with <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> or <math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math>.</p>
-<p class="links">In Lean: <a href="#lean-Split"><code>eq_two_pow_or_two_primes_of_even</code></a></p></li>
-<li><h3>Numbers just above a power of two</h3><p>If <math><mi>m</mi></math> is odd, then <math><mn>3</mn></math> divides <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. For <math><mrow><mi>m</mi><mo>≥</mo><mn>5</mn></mrow></math> there is a second odd prime factor, because <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn></mrow></math> is never a power of <math><mn>3</mn></math>. Suppose <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>3</mn><mi>c</mi></msup></mrow></math>. Since <math><mn>32</mn></math> divides <math><msup><mn>2</mn><mi>m</mi></msup></math>,
-<math display="block" class="tml-display" style="display:block math;"><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>≡</mo><mn>1</mn><mo></mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mn>32</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo></mrow></math>
-which forces <math><mn>8</mn></math> to divide <math><mi>c</mi></math>. Then <math><mn>5</mn></math> divides <math><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mi>m</mi></msup></mrow></math>, which is impossible.</p>
-<p class="links">In Lean: <a href="#lean-Erdos889V0Gt1"><code>three_dvd_two_pow_add_one</code></a>, <a href="#lean-NeThreePow"><code>two_pow_add_one_ne_three_pow</code></a>, <a href="#lean-OtherPrime"><code>exists_prime_dvd_two_pow_add_one</code></a></p></li>
-<li><h3>Numbers just below a power of four</h3><p>For <math><mrow><mi>t</mi><mo>≥</mo><mn>2</mn></mrow></math>,
-<math display="block" class="tml-display" style="display:block math;"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mi>t</mi></msup><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mi>t</mi></msup><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math>
-Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math><mn>2</mn></math>, so they share no prime. Each gives a prime of its own.</p>
-<p class="links">In Lean: <a href="#lean-EvenExponent"><code>exists_two_primes_dvd_two_pow_even_sub_one</code></a></p></li>
-<li><h3>Four cases finish the proof</h3><p>If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup></mrow></math> with <math><mi>a</mi></math> odd, use <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup></mrow></math> with <math><mi>a</mi></math> even, use <math><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>−</mo><mn>1</mn></mrow></math> with <math><mi>a</mi></math> odd, use <math><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>−</mo><mn>1</mn></mrow></math> with <math><mi>a</mi></math> even, use <math><mi>n</mi></math> itself. The exponents too small for these arguments leave exactly the excepted values <math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>8</mn></mrow></math> and <math><mn>16</mn></math>.</p>
-<p class="links">In Lean: <a href="#lean-Erdos889V0Gt1"><code>one_lt_v₀_of_dvd</code></a>, <a href="#lean-Erdos889V0Gt1"><code>v0_gt_1</code></a></p></li></ol></section>
-<section id="lean"><h2>The Lean code</h2><p>The statement ends in <code>sorry</code> on purpose: it only fixes what has to be proved. The proof is in the files below it.</p>
-<details id="statement-Erdos889V0Gt1" open><summary>The statement, locked before the proof began </summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Statement: Erdős 889, the lower bound v₀(n) > 1</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Source: google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/889.lean` at commit</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`e688457d92e4b8e29c5b1d9929df72c01d00191a`, Apache-2.0.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> erdos_889.variants.v0_gt_1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> :</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∀ n : ℕ, n ∉ ({</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">7</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} : Finset ℕ) → </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; v₀ n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  sorry</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="defs-Erdos889"><summary>The definitions it uses </summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Copyright 2025 The Formal Conjectures Authors.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Licensed under the Apache License, Version 2.0 (the "License");</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">you may not use this file except in compliance with the License.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">You may obtain a copy of the License at</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">    https://www.apache.org/licenses/LICENSE-2.0</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Unless required by applicable law or agreed to in writing, software</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">distributed under the License is distributed on an "AS IS" BASIS,</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">See the License for the specific language governing permissions and</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">limitations under the License.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Mathlib</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Definitions for Erdős Problem 889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Trusted: this file's hash is in `lean/statements.lock`. Copied from google-deepmind/formal-conjectures,</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`FormalConjectures/ErdosProblems/889.lean` at commit</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`e688457d92e4b8e29c5b1d9929df72c01d00191a`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">open</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Finset</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> v</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (n k : ℕ) : ℕ :=</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ((n + k).primeFactors.filter (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> p =></span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∀ i ∈ range k, ¬ p ∣ n + i)).card</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">noncomputable</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> def</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> v₀</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (n : ℕ) : ℕ∞ :=</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  ⨆ k, (v n k : ℕ∞)</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Erdos889V0Gt1"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.Bridge</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.EvenExponent</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.OtherPrime</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.Split</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Erdős 889, the lower bound v₀(n) > 1</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">One of `n`, `n + 1` is even. If it is not a power of two it has two prime factors, and `k = 0` or</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`k = 1` works. Otherwise:</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `n = 2 ^ a`, `a` odd: 3 and another odd prime divide `n + 1 = 2 ^ a + 1` (`k = 1`);</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `n = 2 ^ a`, `a` even: the same for `n + 2 = 2 * (2 ^ (a - 1) + 1)` (`k = 2`);</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `n + 1 = 2 ^ a`, `a` odd: the same for `n + 2 = 2 ^ a + 1` (`k = 2`);</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">* `n + 1 = 2 ^ a`, `a` even: `n = 2 ^ a - 1` has two prime factors (`k = 0`).</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The small exponents give exactly the excluded `n`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> three_dvd_two_pow_add_one</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {m : ℕ} (hm : Odd m) : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  simpa </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">using</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Odd.nat_add_dvd_pow_add_pow </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hm</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- If `2 ^ m + 1 ∣ n + k` with `m ≥ 5` odd and `k ≤ 2`, then 3 and another prime do the job. -/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">private</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> one_lt_v₀_of_dvd</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {n k m : ℕ} (hk : k ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (h0 : n + k ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (hm : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ m)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hodd : Odd m) (h : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ n + k) : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; v₀ n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨q, hq, hq2, hq3, hqd⟩ := exists_prime_dvd_two_pow_add_one hm</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := hq.two_le</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact one_lt_v₀_of_two_primes h0 Nat.prime_three hq (Ne.symm hq3) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ((three_dvd_two_pow_add_one hodd).trans h) (hqd.trans h)</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> erdos_889.variants.v0_gt_1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> :</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∀ n : ℕ, n ∉ ({</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">7</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">} : Finset ℕ) → </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; v₀ n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  intro n hn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rcases Nat.even_or_odd' n </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨b, hb | hb⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · rcases eq_two_pow_or_two_primes_of_even (x := n) ⟨b, hb⟩ </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ha5 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ a := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        by_contra hlt</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : a &#x3C; </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        interval_cases a &#x3C;;> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rcases Nat.even_or_odd a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> he | ho</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · obtain ⟨m, rfl⟩ : ∃ m, a = m + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := ⟨a - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega⟩</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hmo : Odd m := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          rcases Nat.even_or_odd m </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h | h</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          · exact absurd he (Nat.not_even_iff_odd.mpr h.add_one)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          · exact h</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hm5 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ m := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          rcases hmo </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨c, hc⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        exact one_lt_v₀_of_dvd (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) le_rfl (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) hm5 hmo</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          ⟨</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rw [ha, pow_succ]; ring⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · exact one_lt_v₀_of_dvd (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) ha5 ho (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rw [ha])</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · exact one_lt_v₀_of_two_primes (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) hp hq hpq hp.pos hq.pos hpn hqn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · rcases eq_two_pow_or_two_primes_of_even (x := n + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) ⟨b + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega⟩ </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ha4 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ a := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        by_contra hlt</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> : a &#x3C; </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        interval_cases a &#x3C;;> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      rcases Nat.even_or_odd' a </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨t, rfl | rfl⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · obtain ⟨p, q, hp, hq, hpq, hpn, hqn⟩ :=</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          exists_two_primes_dvd_two_pow_even_sub_one (t := t) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">        have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hn' : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * t) - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        rw [hn'] at hpn hqn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        exact one_lt_v₀_of_two_primes (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) hp hq hpq hp.pos hq.pos hpn hqn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      · exact one_lt_v₀_of_dvd (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) le_rfl (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) ⟨t, rfl⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">          (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rw [← ha])</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    · exact one_lt_v₀_of_two_primes (k := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) hp hq hpq hp.one_lt hq.one_lt hpn hqn</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Bridge"><summary>Lemma one_lt_v₀_of_two_primes <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># Bridge: two prime divisors of `n + k` larger than `k` give `1 &#x3C; v₀ n`</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Let `p > k` be a prime dividing `n + k`. If `p ∣ n + i` with `i &#x3C; k`, then</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`p ∣ (n + k) - (n + i) = k - i`, and `0 &#x3C; k - i ≤ k &#x3C; p`, a contradiction. So `p` is counted by</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`v n k`; the same holds for `q`. Hence `1 &#x3C; v n k ≤ v₀ n`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`n + k ≠ 0` is needed: `Nat.primeFactors 0 = ∅`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Confirmed names: `Finset.one_lt_card`, `Nat.mem_primeFactors`, `Nat.dvd_sub`, `Nat.le_of_dvd`,</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`le_iSup`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> one_lt_v₀_of_two_primes</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {n k p q : ℕ} (h0 : n + k ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hkp : k &#x3C; p) (hkq : k &#x3C; q)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (hpn : p ∣ n + k) (hqn : q ∣ n + k) : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; v₀ n := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> key : ∀ r : ℕ, r.Prime → k &#x3C; r → r ∣ n + k →</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      r ∈ (n + k).primeFactors.filter (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> p => ∀ i ∈ Finset.range k, ¬ p ∣ n + i) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    intro r hr hkr hrn</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    refine Finset.mem_filter.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨Nat.mem_primeFactors.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨hr, hrn, h0⟩, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> i hi hd => ?_⟩</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hi := Finset.mem_range.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hi</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h := Nat.le_of_dvd (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) (Nat.dvd_sub hrn hd)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    omega</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h1 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; v n k := Finset.one_lt_card.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ⟨p, key p hp hkp hpn, q, key q hq hkq hqn, hpq⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact lt_of_lt_of_le (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> exact_mod_cast h1) (le_iSup (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> k => (v n k : ℕ∞)) k)</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-EvenExponent"><summary>Lemma exists_two_primes_dvd_two_pow_even_sub_one <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># For `t ≥ 2`, `2 ^ (2 * t) - 1` has two different prime factors</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. `2 ^ (2 * t) - 1 = (2 ^ t + 1) * (2 ^ t - 1)`, and both factors exceed 1. Take a</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">prime `p ∣ 2 ^ t + 1` and a prime `q ∣ 2 ^ t - 1`. If `p = q`, then `p` divides the difference 2,</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">so `p = 2`, but `2 ^ t + 1` is odd.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The bound is sharp: `2 ^ 2 - 1 = 3`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Confirmed names: `Nat.exists_prime_and_dvd`, `Nat.sq_sub_sq`, `Nat.dvd_sub`,</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`Nat.prime_dvd_prime_iff_eq`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_two_primes_dvd_two_pow_even_sub_one</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {t : ℕ} (ht : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ t) :</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * t) - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∧ q ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * t) - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h4 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t := Nat.pow_le_pow_right (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> norm_num) ht</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h2 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t := dvd_pow_self </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hf : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> * t) - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) * (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    rw [← Nat.sq_sub_sq, ← pow_mul, mul_comm t </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, one_pow]</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨p, hp, hpd⟩ := Nat.exists_prime_and_dvd (n := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd (n := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine ⟨p, q, hp, hq, ?_, hf ▸ hpd.mul_right _, hf ▸ hqd.mul_left _⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rintro rfl</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h := Nat.dvd_sub hpd hqd</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> - (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ t - </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [e, Nat.prime_dvd_prime_iff_eq hp Nat.prime_two] at h</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  subst h</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  omega</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-NeThreePow"><summary>Lemma two_pow_add_one_ne_three_pow <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># `2 ^ m + 1` is not a power of 3 for `m ≥ 5`</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. Suppose `2 ^ m + 1 = 3 ^ c`. As `32 ∣ 2 ^ m`, `3 ^ c ≡ 1 (mod 32)`. The order of 3</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">modulo 32 is 8, so `8 ∣ c`: write `c = 8 * d + r` with `r &#x3C; 8` and check the eight residues.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Then `3 ^ c = (3 ^ 8) ^ d = 6561 ^ d ≡ 1 (mod 5)`, so `5 ∣ 2 ^ m`, hence `5 ∣ 2`, a contradiction.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">(`c = 0` needs no special care.)</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">The bound is sharp: `2 ^ 3 + 1 = 3 ^ 2`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Confirmed names: `Nat.pow_mod`, `Nat.Prime.dvd_of_dvd_pow`, `pow_dvd_pow`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> two_pow_add_one_ne_three_pow</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {m : ℕ} (hm : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ m) (c : ℕ) : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ c := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  intro h</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h32 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m := pow_dvd_pow </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hm</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hc : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ c = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6561</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (c / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) * </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (c % </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    conv_lhs => rw [← Nat.div_add_mod c </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, pow_add, pow_mul]</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    norm_num</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e32 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6561</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (c / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) % </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">32</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> simp [Nat.pow_mod]</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> e5 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6561</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (c / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) % </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> simp [Nat.pow_mod]</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h5 : ¬ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h => </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">    have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := Nat.le_of_dvd (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> norm_num) (Nat.prime_five.dvd_of_dvd_pow h)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    omega</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> hr : c % </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> &#x3C; </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := Nat.mod_lt _ (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> norm_num)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  generalize c % </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> = r at *</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  generalize </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">6561</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ (c / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) = X at *</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rw [hc] at h</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  interval_cases r &#x3C;;> omega</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-OtherPrime"><summary>Lemma exists_prime_dvd_two_pow_add_one <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Proofs.Erdos889V0Gt1.NeThreePow</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># For `m ≥ 5`, `2 ^ m + 1` has a prime factor other than 2 and 3</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. If every prime factor of `2 ^ m + 1` were 3, then `2 ^ m + 1` would be a power of 3</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">(`Nat.eq_prime_pow_of_unique_prime_dvd`), against `two_pow_add_one_ne_three_pow`. So some prime</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">factor `q ≠ 3` exists, and `q ≠ 2` because `2 ^ m + 1` is odd.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">No parity of `m` is needed. The bound is sharp: `2 ^ 3 + 1 = 9`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Confirmed names: `Nat.eq_prime_pow_of_unique_prime_dvd`, `dvd_pow_self`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> exists_prime_dvd_two_pow_add_one</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {m : ℕ} (hm : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ≤ m) :</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    ∃ q : ℕ, q.Prime ∧ q ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∧ q ≠ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∧ q ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m + </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  by_contra hcon</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  push Not at hcon</span></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  have</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h2 : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ m := dvd_pow_self </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  refine two_pow_add_one_ne_three_pow hm _ (Nat.eq_prime_pow_of_unique_prime_dvd (p := </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> omega) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fun</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {d} hd hdv => ?_)</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  by_contra h3</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  exact hcon d hd (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rintro rfl; omega) h3 hdv</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details>
-<details id="lean-Split"><summary>Lemma eq_two_pow_or_two_primes_of_even <span class="mark">✓ Checked by the Lean kernel</span></summary><pre role="region" aria-label="Lean code" class="shiki shiki-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e" tabindex="0"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> LeanBoard.Defs.Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/-!</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"># An even number is a power of two or has two different prime factors</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Paper proof. By `Nat.eq_two_pow_or_exists_odd_prime_and_dvd`, `x` is a power of two or has an odd</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">prime factor `q`. In the second case 2 and `q` are different primes dividing `x`.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">`x = 0` is covered: every prime divides 0.</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">Confirmed names: `Nat.eq_two_pow_or_exists_odd_prime_and_dvd`, `Nat.prime_two`.</span></span>
-<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">-/</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">namespace</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">theorem</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> eq_two_pow_or_two_primes_of_even</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {x : ℕ} (hx : </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ∣ x) :</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    (∃ a : ℕ, x = </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ^ a) ∨ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x ∧ q ∣ x := </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  rcases Nat.eq_two_pow_or_exists_odd_prime_and_dvd x </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">with</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> h | ⟨q, hq, hqx, ho⟩</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · exact Or.inl h</span></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  · exact Or.inr ⟨</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, q, Nat.prime_two, hq, </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> rintro rfl; exact absurd ho (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">by</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> decide), hx, hqx⟩</span></span>
-<span class="line"></span>
-<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">end</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Erdos889</span></span></code></pre></details><h3>Check it yourself</h3>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>one_lt_v₀_of_two_primes</code></summary>
+<div class="target" id="decl-one_lt_v₀_of_two_primes"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> one_lt_v₀_of_two_primes</span> {n k p q : ℕ} (h0 : n + k ≠ <span class="h1">0</span>)
+    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hkp : k &#x3C; p) (hkq : k &#x3C; q)
+    (hpn : p ∣ n + k) (hqn : q ∣ n + k) : <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><details class="pf"><summary>Lean proof, 9 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-one_lt_v₀_of_two_primes"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of one_lt_v₀_of_two_primes"><code><span class="h2">  have</span> key : ∀ r : ℕ, r.Prime → k &#x3C; r → r ∣ n + k →
+      r ∈ (n + k).primeFactors.filter (<span class="h2">fun</span> p => ∀ i ∈ Finset.range k, ¬ p ∣ n + i) := <span class="h2">by</span>
+    intro r hr hkr hrn
+    refine Finset.mem_filter.<span class="h1">2</span> ⟨Nat.mem_primeFactors.<span class="h1">2</span> ⟨hr, hrn, h0⟩, <span class="h2">fun</span> i hi hd => ?_⟩
+<span class="h2">    have</span> hi := Finset.mem_range.<span class="h1">1</span> hi
+<span class="h2">    have</span> h := Nat.le_of_dvd (<span class="h2">by</span> omega) (Nat.dvd_sub hrn hd)
+    omega
+<span class="h2">  have</span> h1 : <span class="h1">1</span> &#x3C; v n k := Finset.one_lt_card.<span class="h1">2</span> ⟨p, key p hp hkp hpn, q, key q hq hkq hqn, hpq⟩
+  exact lt_of_lt_of_le (<span class="h2">by</span> exact_mod_cast h1) (le_iSup (<span class="h2">fun</span> k => (v n k : ℕ∞)) k)</code></pre>
+<p class="small"><a href="#lean-Bridge">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>An even number is a power of two, or we are done <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>One of <math><mi>n</mi></math> and <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> is even. If that even number is not a power of two, <button type="button" class="ref" popovertarget="pv-ref-power-of-two-or-odd-prime" title="In Mathlib: Power of two, or an odd prime factor">it has an odd prime factor</button> besides <math><mn>2</mn></math>. That gives two different primes, with <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> or <math><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>eq_two_pow_or_two_primes_of_even</code></summary>
+<div class="target" id="decl-eq_two_pow_or_two_primes_of_even"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> eq_two_pow_or_two_primes_of_even</span> {x : ℕ} (hx : <span class="h1">2</span> ∣ x) :
+    (∃ a : ℕ, x = <span class="h1">2</span> ^ a) ∨ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x ∧ q ∣ x := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-eq_two_pow_or_two_primes_of_even"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of eq_two_pow_or_two_primes_of_even"><code>  rcases Nat.eq_two_pow_or_exists_odd_prime_and_dvd x <span class="h2">with</span> h | ⟨q, hq, hqx, ho⟩
+  · exact Or.inl h
+  · exact Or.inr ⟨<span class="h1">2</span>, q, Nat.prime_two, hq, <span class="h2">by</span> rintro rfl; exact absurd ho (<span class="h2">by</span> decide), hx, hqx⟩</code></pre>
+<p class="small"><a href="#lean-Split">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Numbers just above a power of two <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>If <math><mi>m</mi></math> <button type="button" class="ref" popovertarget="pv-ref-odd-power-sum" title="In Mathlib: x + y divides xⁿ + yⁿ for odd n">is odd</button>, then <math><mn>3</mn></math> divides <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. For <math><mrow><mi>m</mi><mo>≥</mo><mn>5</mn></mrow></math> there is <button type="button" class="ref" popovertarget="pv-ref-only-one-prime-factor" title="In Mathlib: Only one prime factor means a prime power">a second odd prime factor</button>, because <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn></mrow></math> is never a power of <math><mn>3</mn></math>. Suppose <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>3</mn><mi>c</mi></msup></mrow></math>. Since <math><mn>32</mn></math> divides <math><msup><mn>2</mn><mi>m</mi></msup></math>,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>≡</mo><mn>1</mn><mo></mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mn>32</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>3^c \equiv 1 \pmod{32},</code></pre></details></div>
+<p class="cont"><button type="button" class="ref" popovertarget="pv-ref-order-modulo" title="Term: Powers of 3 modulo 32">which forces</button> <math><mn>8</mn></math> to divide <math><mi>c</mi></math>. Then <math><mn>5</mn></math> divides <math><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>−</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mi>m</mi></msup></mrow></math>, which is impossible.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>three_dvd_two_pow_add_one</code></summary>
+<div class="target" id="decl-three_dvd_two_pow_add_one"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> three_dvd_two_pow_add_one</span> {m : ℕ} (hm : Odd m) : <span class="h1">3</span> ∣ <span class="h1">2</span> ^ m + <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_dvd_two_pow_add_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_dvd_two_pow_add_one"><code>  simpa <span class="h2">using</span> Odd.nat_add_dvd_pow_add_pow <span class="h1">2</span><span class="h1"> 1</span> hm</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>two_pow_add_one_ne_three_pow</code></summary>
+<div class="target" id="decl-two_pow_add_one_ne_three_pow"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> two_pow_add_one_ne_three_pow</span> {m : ℕ} (hm : <span class="h1">5</span> ≤ m) (c : ℕ) : <span class="h1">2</span> ^ m + <span class="h1">1</span> ≠ <span class="h1">3</span> ^ c := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 15 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-two_pow_add_one_ne_three_pow"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of two_pow_add_one_ne_three_pow"><code>  intro h
+<span class="h2">  have</span> h32 : <span class="h1">2</span> ^ <span class="h1">5</span> ∣ <span class="h1">2</span> ^ m := pow_dvd_pow <span class="h1">2</span> hm
+<span class="h2">  have</span> hc : <span class="h1">3</span> ^ c = <span class="h1">6561</span> ^ (c / <span class="h1">8</span>) * <span class="h1">3</span> ^ (c % <span class="h1">8</span>) := <span class="h2">by</span>
+    conv_lhs => rw [← Nat.div_add_mod c <span class="h1">8</span>, pow_add, pow_mul]
+    norm_num
+<span class="h2">  have</span> e32 : <span class="h1">6561</span> ^ (c / <span class="h1">8</span>) % <span class="h1">32</span> = <span class="h1">1</span> := <span class="h2">by</span> simp [Nat.pow_mod]
+<span class="h2">  have</span> e5 : <span class="h1">6561</span> ^ (c / <span class="h1">8</span>) % <span class="h1">5</span> = <span class="h1">1</span> := <span class="h2">by</span> simp [Nat.pow_mod]
+<span class="h2">  have</span> h5 : ¬ <span class="h1">5</span> ∣ <span class="h1">2</span> ^ m := <span class="h2">fun</span> h => <span class="h2">by</span>
+<span class="h2">    have</span> := Nat.le_of_dvd (<span class="h2">by</span> norm_num) (Nat.prime_five.dvd_of_dvd_pow h)
+    omega
+<span class="h2">  have</span> hr : c % <span class="h1">8</span> &#x3C; <span class="h1">8</span> := Nat.mod_lt _ (<span class="h2">by</span> norm_num)
+  generalize c % <span class="h1">8</span> = r at *
+  generalize <span class="h1">6561</span> ^ (c / <span class="h1">8</span>) = X at *
+  rw [hc] at h
+  interval_cases r &#x3C;;> omega</code></pre>
+<p class="small"><a href="#lean-NeThreePow">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>exists_prime_dvd_two_pow_add_one</code></summary>
+<div class="target" id="decl-exists_prime_dvd_two_pow_add_one"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> exists_prime_dvd_two_pow_add_one</span> {m : ℕ} (hm : <span class="h1">5</span> ≤ m) :
+    ∃ q : ℕ, q.Prime ∧ q ≠ <span class="h1">2</span> ∧ q ≠ <span class="h1">3</span> ∧ q ∣ <span class="h1">2</span> ^ m + <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_prime_dvd_two_pow_add_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_prime_dvd_two_pow_add_one"><code>  by_contra hcon
+  push Not at hcon
+<span class="h2">  have</span> h2 : <span class="h1">2</span> ∣ <span class="h1">2</span> ^ m := dvd_pow_self <span class="h1">2</span> (<span class="h2">by</span> omega)
+  refine two_pow_add_one_ne_three_pow hm _ (Nat.eq_prime_pow_of_unique_prime_dvd (p := <span class="h1">3</span>) (<span class="h2">by</span> omega) <span class="h2">fun</span> {d} hd hdv => ?_)
+  by_contra h3
+  exact hcon d hd (<span class="h2">by</span> rintro rfl; omega) h3 hdv</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-two_pow_add_one_ne_three_pow" title="Lean lemma, proved here: two_pow_add_one_ne_three_pow"><code>two_pow_add_one_ne_three_pow</code></button></p><p class="small"><a href="#lean-OtherPrime">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Numbers just below a power of four <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>For <math><mrow><mi>t</mi><mo>≥</mo><mn>2</mn></mrow></math>,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mn>2</mn><mrow><mn>2</mn><mi>t</mi></mrow></msup><mo>−</mo><mn>1</mn><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mi>t</mi></msup><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mi>t</mi></msup><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>2^{2t} - 1 = (2^t - 1)(2^t + 1).</code></pre></details></div>
+<p class="cont">Both factors are odd, greater than <math><mn>1</mn></math>, and differ by <math><mn>2</mn></math>, so <button type="button" class="ref" popovertarget="pv-ref-coprime" title="Term: No common prime">they share no prime</button>. <button type="button" class="ref" popovertarget="pv-ref-prime-factor-exists" title="In Mathlib: A number other than 1 has a prime factor">Each gives a prime</button> of its own.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_two_primes_dvd_two_pow_even_sub_one</code></summary>
+<div class="target" id="decl-exists_two_primes_dvd_two_pow_even_sub_one"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> exists_two_primes_dvd_two_pow_even_sub_one</span> {t : ℕ} (ht : <span class="h1">2</span> ≤ t) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ <span class="h1">2</span> ^ (<span class="h1">2</span> * t) - <span class="h1">1</span> ∧ q ∣ <span class="h1">2</span> ^ (<span class="h1">2</span> * t) - <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 13 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_two_primes_dvd_two_pow_even_sub_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_two_primes_dvd_two_pow_even_sub_one"><code><span class="h2">  have</span> h4 : <span class="h1">2</span> ^ <span class="h1">2</span> ≤ <span class="h1">2</span> ^ t := Nat.pow_le_pow_right (<span class="h2">by</span> norm_num) ht
+<span class="h2">  have</span> h2 : <span class="h1">2</span> ∣ <span class="h1">2</span> ^ t := dvd_pow_self <span class="h1">2</span> (<span class="h2">by</span> omega)
+<span class="h2">  have</span> hf : <span class="h1">2</span> ^ (<span class="h1">2</span> * t) - <span class="h1">1</span> = (<span class="h1">2</span> ^ t + <span class="h1">1</span>) * (<span class="h1">2</span> ^ t - <span class="h1">1</span>) := <span class="h2">by</span>
+    rw [← Nat.sq_sub_sq, ← pow_mul, mul_comm t <span class="h1">2</span>, one_pow]
+  obtain ⟨p, hp, hpd⟩ := Nat.exists_prime_and_dvd (n := <span class="h1">2</span> ^ t + <span class="h1">1</span>) (<span class="h2">by</span> omega)
+  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd (n := <span class="h1">2</span> ^ t - <span class="h1">1</span>) (<span class="h2">by</span> omega)
+  refine ⟨p, q, hp, hq, ?_, hf ▸ hpd.mul_right _, hf ▸ hqd.mul_left _⟩
+  rintro rfl
+<span class="h2">  have</span> h := Nat.dvd_sub hpd hqd
+<span class="h2">  have</span> e : <span class="h1">2</span> ^ t + <span class="h1">1</span> - (<span class="h1">2</span> ^ t - <span class="h1">1</span>) = <span class="h1">2</span> := <span class="h2">by</span> omega
+  rw [e, Nat.prime_dvd_prime_iff_eq hp Nat.prime_two] at h
+  subst h
+  omega</code></pre>
+<p class="small"><a href="#lean-EvenExponent">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Four cases finish the proof <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup></mrow></math> with <math><mi>a</mi></math> odd, use <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup></mrow></math> with <math><mi>a</mi></math> even, use <math><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>2</mn><mrow><mi>a</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>−</mo><mn>1</mn></mrow></math> with <math><mi>a</mi></math> odd, use <math><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>+</mo><mn>1</mn></mrow></math>. If <math><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>a</mi></msup><mo>−</mo><mn>1</mn></mrow></math> with <math><mi>a</mi></math> even, use <math><mi>n</mi></math> itself. The exponents too small for these arguments leave exactly <button type="button" class="ref" popovertarget="pv-ref-paper-erdos-selfridge-1967" title="Paper or source: Erdős and Selfridge, 1967">the excepted values</button> <math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mn>8</mn></mrow></math> and <math><mn>16</mn></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>one_lt_v₀_of_dvd</code></summary>
+<div class="target" id="decl-one_lt_v₀_of_dvd"><pre class="shiki stmt"><code><span class="h3">/-- If `2 ^ m + 1 ∣ n + k` with `m ≥ 5` odd and `k ≤ 2`, then 3 and another prime do the job. -/</span>
+<span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> one_lt_v₀_of_dvd</span> {n k m : ℕ} (hk : k ≤ <span class="h1">2</span>) (h0 : n + k ≠ <span class="h1">0</span>) (hm : <span class="h1">5</span> ≤ m)
+    (hodd : Odd m) (h : <span class="h1">2</span> ^ m + <span class="h1">1</span> ∣ n + k) : <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-one_lt_v₀_of_dvd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of one_lt_v₀_of_dvd"><code>  obtain ⟨q, hq, hq2, hq3, hqd⟩ := exists_prime_dvd_two_pow_add_one hm
+<span class="h2">  have</span> := hq.two_le
+  exact one_lt_v₀_of_two_primes h0 Nat.prime_three hq (Ne.symm hq3) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega)
+    ((three_dvd_two_pow_add_one hodd).trans h) (hqd.trans h)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-three_dvd_two_pow_add_one" title="Lean lemma, proved here: three_dvd_two_pow_add_one"><code>three_dvd_two_pow_add_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_two_primes" title="Lean lemma, proved here: one_lt_v₀_of_two_primes"><code>one_lt_v₀_of_two_primes</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_prime_dvd_two_pow_add_one" title="Lean lemma, proved here: exists_prime_dvd_two_pow_add_one"><code>exists_prime_dvd_two_pow_add_one</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>v0_gt_1</code></summary>
+<div class="target" id="decl-v0_gt_1"><pre class="shiki stmt"><code><span class="h3">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span>
+<span class="h2">theorem</span><span class="h4"> erdos_889.variants.v0_gt_1</span> :
+    ∀ n : ℕ, n ∉ ({<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">2</span>, <span class="h1">3</span>, <span class="h1">4</span>, <span class="h1">7</span>, <span class="h1">8</span>, <span class="h1">16</span>} : Finset ℕ) → <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><details class="pf"><summary>Lean proof, 37 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-v0_gt_1"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of v0_gt_1"><code>  intro n hn
+  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn
+  rcases Nat.even_or_odd' n <span class="h2">with</span> ⟨b, hb | hb⟩
+  · rcases eq_two_pow_or_two_primes_of_even (x := n) ⟨b, hb⟩ <span class="h2">with</span>
+      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩
+    · <span class="h2">have</span> ha5 : <span class="h1">5</span> ≤ a := <span class="h2">by</span>
+        by_contra hlt
+<span class="h2">        have</span> : a &#x3C; <span class="h1">5</span> := <span class="h2">by</span> omega
+        interval_cases a &#x3C;;> omega
+      rcases Nat.even_or_odd a <span class="h2">with</span> he | ho
+      · obtain ⟨m, rfl⟩ : ∃ m, a = m + <span class="h1">1</span> := ⟨a - <span class="h1">1</span>, <span class="h2">by</span> omega⟩
+<span class="h2">        have</span> hmo : Odd m := <span class="h2">by</span>
+          rcases Nat.even_or_odd m <span class="h2">with</span> h | h
+          · exact absurd he (Nat.not_even_iff_odd.mpr h.add_one)
+          · exact h
+<span class="h2">        have</span> hm5 : <span class="h1">5</span> ≤ m := <span class="h2">by</span>
+          rcases hmo <span class="h2">with</span> ⟨c, hc⟩
+          omega
+        exact one_lt_v₀_of_dvd (k := <span class="h1">2</span>) le_rfl (<span class="h2">by</span> omega) hm5 hmo
+          ⟨<span class="h1">2</span>, <span class="h2">by</span> rw [ha, pow_succ]; ring⟩
+      · exact one_lt_v₀_of_dvd (k := <span class="h1">1</span>) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega) ha5 ho (<span class="h2">by</span> rw [ha])
+    · exact one_lt_v₀_of_two_primes (k := <span class="h1">0</span>) (<span class="h2">by</span> omega) hp hq hpq hp.pos hq.pos hpn hqn
+  · rcases eq_two_pow_or_two_primes_of_even (x := n + <span class="h1">1</span>) ⟨b + <span class="h1">1</span>, <span class="h2">by</span> omega⟩ <span class="h2">with</span>
+      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩
+    · <span class="h2">have</span> ha4 : <span class="h1">4</span> ≤ a := <span class="h2">by</span>
+        by_contra hlt
+<span class="h2">        have</span> : a &#x3C; <span class="h1">4</span> := <span class="h2">by</span> omega
+        interval_cases a &#x3C;;> omega
+      rcases Nat.even_or_odd' a <span class="h2">with</span> ⟨t, rfl | rfl⟩
+      · obtain ⟨p, q, hp, hq, hpq, hpn, hqn⟩ :=
+          exists_two_primes_dvd_two_pow_even_sub_one (t := t) (<span class="h2">by</span> omega)
+<span class="h2">        have</span> hn' : <span class="h1">2</span> ^ (<span class="h1">2</span> * t) - <span class="h1">1</span> = n := <span class="h2">by</span> omega
+        rw [hn'] at hpn hqn
+        exact one_lt_v₀_of_two_primes (k := <span class="h1">0</span>) (<span class="h2">by</span> omega) hp hq hpq hp.pos hq.pos hpn hqn
+      · exact one_lt_v₀_of_dvd (k := <span class="h1">2</span>) le_rfl (<span class="h2">by</span> omega) (<span class="h2">by</span> omega) ⟨t, rfl⟩
+          (<span class="h2">by</span> rw [← ha])
+    · exact one_lt_v₀_of_two_primes (k := <span class="h1">1</span>) (<span class="h2">by</span> omega) hp hq hpq hp.one_lt hq.one_lt hpn hqn</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_dvd" title="Lean lemma, proved here: one_lt_v₀_of_dvd"><code>one_lt_v₀_of_dvd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_two_primes" title="Lean lemma, proved here: one_lt_v₀_of_two_primes"><code>one_lt_v₀_of_two_primes</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one" title="Lean lemma, proved here: exists_two_primes_dvd_two_pow_even_sub_one"><code>exists_two_primes_dvd_two_pow_even_sub_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-eq_two_pow_or_two_primes_of_even" title="Lean lemma, proved here: eq_two_pow_or_two_primes_of_even"><code>eq_two_pow_or_two_primes_of_even</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-Erdos889V0Gt1"><p class="small"><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Erdős 889, the lower bound v₀(n) > 1</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Source: google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/889.lean` at commit</span>
+<span class="h3">`e688457d92e4b8e29c5b1d9929df72c01d00191a`, Apache-2.0.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-Erdos889"><p class="small"><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h3">/-</span>
+<span class="h3">Copyright 2025 The Formal Conjectures Authors.</span>
+
+<span class="h3">Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="h3">you may not use this file except in compliance with the License.</span>
+<span class="h3">You may obtain a copy of the License at</span>
+
+<span class="h3">    https://www.apache.org/licenses/LICENSE-2.0</span>
+
+<span class="h3">Unless required by applicable law or agreed to in writing, software</span>
+<span class="h3">distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="h3">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="h3">See the License for the specific language governing permissions and</span>
+<span class="h3">limitations under the License.</span>
+<span class="h3">-/</span>
+<span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definitions for Erdős Problem 889</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Copied from google-deepmind/formal-conjectures,</span>
+<span class="h3">`FormalConjectures/ErdosProblems/889.lean` at commit</span>
+<span class="h3">`e688457d92e4b8e29c5b1d9929df72c01d00191a`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Finset
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v" title="Lean definition: v"><code>v</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button>, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Erdos889V0Gt1"><p class="small"><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+<span class="h2">import</span> LeanBoard.Proofs.Erdos889V0Gt1.Bridge
+<span class="h2">import</span> LeanBoard.Proofs.Erdos889V0Gt1.EvenExponent
+<span class="h2">import</span> LeanBoard.Proofs.Erdos889V0Gt1.OtherPrime
+<span class="h2">import</span> LeanBoard.Proofs.Erdos889V0Gt1.Split
+
+<span class="h3">/-!</span>
+<span class="h3"># Erdős 889, the lower bound v₀(n) > 1</span>
+
+<span class="h3">One of `n`, `n + 1` is even. If it is not a power of two it has two prime factors, and `k = 0` or</span>
+<span class="h3">`k = 1` works. Otherwise:</span>
+<span class="h3">* `n = 2 ^ a`, `a` odd: 3 and another odd prime divide `n + 1 = 2 ^ a + 1` (`k = 1`);</span>
+<span class="h3">* `n = 2 ^ a`, `a` even: the same for `n + 2 = 2 * (2 ^ (a - 1) + 1)` (`k = 2`);</span>
+<span class="h3">* `n + 1 = 2 ^ a`, `a` odd: the same for `n + 2 = 2 ^ a + 1` (`k = 2`);</span>
+<span class="h3">* `n + 1 = 2 ^ a`, `a` even: `n = 2 ^ a - 1` has two prime factors (`k = 0`).</span>
+<span class="h3">The small exponents give exactly the excluded `n`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-three_dvd_two_pow_add_one" title="Lean lemma, proved here: three_dvd_two_pow_add_one"><code>three_dvd_two_pow_add_one</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_dvd" title="Lean lemma, proved here: one_lt_v₀_of_dvd"><code>one_lt_v₀_of_dvd</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v0_gt_1" title="Lean lemma, proved here: v0_gt_1"><code>v0_gt_1</code></button>, shown in full in step 5.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>Lemma one_lt_v₀_of_two_primes <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Bridge"><p class="small"><a href="/blob/3a989168d0bd1be9181a3180df708fbeaf2cf177.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+
+<span class="h3">/-!</span>
+<span class="h3"># Bridge: two prime divisors of `n + k` larger than `k` give `1 &#x3C; v₀ n`</span>
+
+<span class="h3">Paper proof. Let `p > k` be a prime dividing `n + k`. If `p ∣ n + i` with `i &#x3C; k`, then</span>
+<span class="h3">`p ∣ (n + k) - (n + i) = k - i`, and `0 &#x3C; k - i ≤ k &#x3C; p`, a contradiction. So `p` is counted by</span>
+<span class="h3">`v n k`; the same holds for `q`. Hence `1 &#x3C; v n k ≤ v₀ n`.</span>
+
+<span class="h3">`n + k ≠ 0` is needed: `Nat.primeFactors 0 = ∅`.</span>
+
+<span class="h3">Confirmed names: `Finset.one_lt_card`, `Nat.mem_primeFactors`, `Nat.dvd_sub`, `Nat.le_of_dvd`,</span>
+<span class="h3">`le_iSup`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_two_primes" title="Lean lemma, proved here: one_lt_v₀_of_two_primes"><code>one_lt_v₀_of_two_primes</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>Lemma exists_two_primes_dvd_two_pow_even_sub_one <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-EvenExponent"><p class="small"><a href="/blob/5bfbd360e56f7a17994b75ca335b94a84aa8bb20.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+
+<span class="h3">/-!</span>
+<span class="h3"># For `t ≥ 2`, `2 ^ (2 * t) - 1` has two different prime factors</span>
+
+<span class="h3">Paper proof. `2 ^ (2 * t) - 1 = (2 ^ t + 1) * (2 ^ t - 1)`, and both factors exceed 1. Take a</span>
+<span class="h3">prime `p ∣ 2 ^ t + 1` and a prime `q ∣ 2 ^ t - 1`. If `p = q`, then `p` divides the difference 2,</span>
+<span class="h3">so `p = 2`, but `2 ^ t + 1` is odd.</span>
+
+<span class="h3">The bound is sharp: `2 ^ 2 - 1 = 3`.</span>
+
+<span class="h3">Confirmed names: `Nat.exists_prime_and_dvd`, `Nat.sq_sub_sq`, `Nat.dvd_sub`,</span>
+<span class="h3">`Nat.prime_dvd_prime_iff_eq`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one" title="Lean lemma, proved here: exists_two_primes_dvd_two_pow_even_sub_one"><code>exists_two_primes_dvd_two_pow_even_sub_one</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>Lemma two_pow_add_one_ne_three_pow <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-NeThreePow"><p class="small"><a href="/blob/8c535f34c30bbd22aa2db110d01d7b41749ea241.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+
+<span class="h3">/-!</span>
+<span class="h3"># `2 ^ m + 1` is not a power of 3 for `m ≥ 5`</span>
+
+<span class="h3">Paper proof. Suppose `2 ^ m + 1 = 3 ^ c`. As `32 ∣ 2 ^ m`, `3 ^ c ≡ 1 (mod 32)`. The order of 3</span>
+<span class="h3">modulo 32 is 8, so `8 ∣ c`: write `c = 8 * d + r` with `r &#x3C; 8` and check the eight residues.</span>
+<span class="h3">Then `3 ^ c = (3 ^ 8) ^ d = 6561 ^ d ≡ 1 (mod 5)`, so `5 ∣ 2 ^ m`, hence `5 ∣ 2`, a contradiction.</span>
+<span class="h3">(`c = 0` needs no special care.)</span>
+
+<span class="h3">The bound is sharp: `2 ^ 3 + 1 = 3 ^ 2`.</span>
+
+<span class="h3">Confirmed names: `Nat.pow_mod`, `Nat.Prime.dvd_of_dvd_pow`, `pow_dvd_pow`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-two_pow_add_one_ne_three_pow" title="Lean lemma, proved here: two_pow_add_one_ne_three_pow"><code>two_pow_add_one_ne_three_pow</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>Lemma exists_prime_dvd_two_pow_add_one <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-OtherPrime"><p class="small"><a href="/blob/6db916a8c7da643116f783a7a320bfeec853b6ca.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.Erdos889V0Gt1.NeThreePow
+
+<span class="h3">/-!</span>
+<span class="h3"># For `m ≥ 5`, `2 ^ m + 1` has a prime factor other than 2 and 3</span>
+
+<span class="h3">Paper proof. If every prime factor of `2 ^ m + 1` were 3, then `2 ^ m + 1` would be a power of 3</span>
+<span class="h3">(`Nat.eq_prime_pow_of_unique_prime_dvd`), against `two_pow_add_one_ne_three_pow`. So some prime</span>
+<span class="h3">factor `q ≠ 3` exists, and `q ≠ 2` because `2 ^ m + 1` is odd.</span>
+
+<span class="h3">No parity of `m` is needed. The bound is sharp: `2 ^ 3 + 1 = 9`.</span>
+
+<span class="h3">Confirmed names: `Nat.eq_prime_pow_of_unique_prime_dvd`, `dvd_pow_self`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_prime_dvd_two_pow_add_one" title="Lean lemma, proved here: exists_prime_dvd_two_pow_add_one"><code>exists_prime_dvd_two_pow_add_one</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
+<details class="file"><summary>Lemma eq_two_pow_or_two_primes_of_even <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Split"><p class="small"><a href="/blob/86768c8f758f84b55b1e0b9e22652ad533a7f0e5.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
+
+<span class="h3">/-!</span>
+<span class="h3"># An even number is a power of two or has two different prime factors</span>
+
+<span class="h3">Paper proof. By `Nat.eq_two_pow_or_exists_odd_prime_and_dvd`, `x` is a power of two or has an odd</span>
+<span class="h3">prime factor `q`. In the second case 2 and `q` are different primes dividing `x`.</span>
+
+<span class="h3">`x = 0` is covered: every prime divides 0.</span>
+
+<span class="h3">Confirmed names: `Nat.eq_two_pow_or_exists_odd_prime_and_dvd`, `Nat.prime_two`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Erdos889</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-eq_two_pow_or_two_primes_of_even" title="Lean lemma, proved here: eq_two_pow_or_two_primes_of_even"><code>eq_two_pow_or_two_primes_of_even</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details><h3>Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
@@ -442,5 +488,101 @@ git switch -c my-attempt 50481b1</code></pre>
 git switch -c my-attempt 81d04bb</code></pre>
 <p><a href="https://github.com/8007342/lean/commit/81d04bb4bdc60d0419e786f31238b11f4b863ee1">See commit 81d04bb on GitHub</a></p></details><p class="links">This is where the run began.</p></li></ol>
 <p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-889">the journal, with its trace</a>.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-v" role="dialog" aria-labelledby="pv-decl-v-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-v-h" tabindex="-1" autofocus><code>v</code></h3>
+<p><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> counts the prime factors of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> which do not divide <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> for all <math><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow></math>.</p><pre class="plain stmt"><code>def v (n k : ℕ) : ℕ :=
+  ((n + k).primeFactors.filter (fun p =&gt;
+    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
+<p><a href="#decl-v">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-v₀" role="dialog" aria-labelledby="pv-decl-v₀-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v₀" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-v₀-h" tabindex="-1" autofocus><code>v₀</code></h3>
+<p><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the supremum of <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for all <math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p><pre class="plain stmt"><code>noncomputable def v₀ (n : ℕ) : ℕ∞ :=
+  ⨆ k, (v n k : ℕ∞)</code></pre>
+<p><a href="#decl-v₀">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-ref-power-of-two-or-odd-prime" role="dialog" aria-labelledby="pv-ref-power-of-two-or-odd-prime-h"><div class="pvbar"><span class="small">In Mathlib</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-power-of-two-or-odd-prime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-power-of-two-or-odd-prime-h" tabindex="-1" autofocus>Power of two, or an odd prime factor</h3>
+<p><code>Nat.eq_two_pow_or_exists_odd_prime_and_dvd</code></p>
+<p>Every natural number is a power of two or is divisible by an odd prime. (The number <math><mn>0</mn></math> is divisible by every prime.)</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.eq_two_pow_or_exists_odd_prime_and_dvd#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-two_pow_add_one_ne_three_pow" role="dialog" aria-labelledby="pv-decl-two_pow_add_one_ne_three_pow-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-two_pow_add_one_ne_three_pow" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-two_pow_add_one_ne_three_pow-h" tabindex="-1" autofocus><code>two_pow_add_one_ne_three_pow</code></h3>
+<pre class="plain stmt"><code>theorem two_pow_add_one_ne_three_pow {m : ℕ} (hm : 5 ≤ m) (c : ℕ) : 2 ^ m + 1 ≠ 3 ^ c := by</code></pre>
+<p><a href="#decl-two_pow_add_one_ne_three_pow">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-ref-odd-power-sum" role="dialog" aria-labelledby="pv-ref-odd-power-sum-h"><div class="pvbar"><span class="small">In Mathlib</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-odd-power-sum" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-odd-power-sum-h" tabindex="-1" autofocus>x + y divides xⁿ + yⁿ for odd n</h3>
+<p><code>Odd.nat_add_dvd_pow_add_pow</code></p>
+<p>For natural numbers <math><mi>x</mi></math> and <math><mi>y</mi></math> and an odd exponent <math><mi>n</mi></math>, <math><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow></math> divides <math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math>. With <math><mrow><mi>x</mi><mo>=</mo><mn>2</mn></mrow></math> and <math><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow></math>, it says that <math><mn>3</mn></math> divides <math><mrow><msup><mn>2</mn><mi>m</mi></msup><mo>+</mo><mn>1</mn></mrow></math> for odd <math><mi>m</mi></math>.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Odd.nat_add_dvd_pow_add_pow#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-only-one-prime-factor" role="dialog" aria-labelledby="pv-ref-only-one-prime-factor-h"><div class="pvbar"><span class="small">In Mathlib</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-only-one-prime-factor" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-only-one-prime-factor-h" tabindex="-1" autofocus>Only one prime factor means a prime power</h3>
+<p><code>Nat.eq_prime_pow_of_unique_prime_dvd</code></p>
+<p>If <math><mrow><mi>n</mi><mo>≠</mo><mn>0</mn></mrow></math> and <math><mi>p</mi></math> is the only prime that can divide <math><mi>n</mi></math>, then <math><mi>n</mi></math> is a power of <math><mi>p</mi></math>. With <math><mrow><mi>p</mi><mo>=</mo><mn>3</mn></mrow></math>: a number that is not a power of <math><mn>3</mn></math> has another prime factor.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.eq_prime_pow_of_unique_prime_dvd#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-order-modulo" role="dialog" aria-labelledby="pv-ref-order-modulo-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-order-modulo" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-order-modulo-h" tabindex="-1" autofocus>Powers of 3 modulo 32</h3>
+
+<p>The smallest exponent <math><mrow><mi>c</mi><mo>≥</mo><mn>1</mn></mrow></math> with <math><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>≡</mo><mn>1</mn><mo></mo><mspace width="0.4444em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mn>32</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is <math><mn>8</mn></math>, since <math><mrow><msup><mn>3</mn><mn>8</mn></msup><mo>=</mo><mn>6561</mn><mo>=</mo><mn>205</mn><mo>⋅</mo><mn>32</mn><mo>+</mo><mn>1</mn></mrow></math>. So <math><mrow><msup><mn>3</mn><mi>c</mi></msup><mo>≡</mo><mn>1</mn><mo></mo><mspace width="0.4444em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mn>32</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> holds exactly when <math><mn>8</mn></math> divides <math><mi>c</mi></math>. This <math><mn>8</mn></math> is called the order of <math><mn>3</mn></math> modulo <math><mn>32</mn></math>.</p></div>
+<div popover class="pv" id="pv-ref-coprime" role="dialog" aria-labelledby="pv-ref-coprime-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-coprime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-coprime-h" tabindex="-1" autofocus>No common prime</h3>
+
+<p>Two positive whole numbers are coprime if no prime divides both. A prime that divides two numbers also divides their difference. Here the difference is <math><mn>2</mn></math>, so a common prime would be <math><mn>2</mn></math>, but both factors are odd.</p></div>
+<div popover class="pv" id="pv-ref-prime-factor-exists" role="dialog" aria-labelledby="pv-ref-prime-factor-exists-h"><div class="pvbar"><span class="small">In Mathlib</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-prime-factor-exists" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-prime-factor-exists-h" tabindex="-1" autofocus>A number other than 1 has a prime factor</h3>
+<p><code>Nat.exists_prime_and_dvd</code></p>
+<p>Every natural number other than <math><mn>1</mn></math> is divisible by some prime.</p><p><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.exists_prime_and_dvd#doc" target="_blank" rel="noopener">Mathlib documentation (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-three_dvd_two_pow_add_one" role="dialog" aria-labelledby="pv-decl-three_dvd_two_pow_add_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-three_dvd_two_pow_add_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-three_dvd_two_pow_add_one-h" tabindex="-1" autofocus><code>three_dvd_two_pow_add_one</code></h3>
+<pre class="plain stmt"><code>private theorem three_dvd_two_pow_add_one {m : ℕ} (hm : Odd m) : 3 ∣ 2 ^ m + 1 := by</code></pre>
+<p><a href="#decl-three_dvd_two_pow_add_one">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-one_lt_v₀_of_two_primes" role="dialog" aria-labelledby="pv-decl-one_lt_v₀_of_two_primes-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-one_lt_v₀_of_two_primes" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-one_lt_v₀_of_two_primes-h" tabindex="-1" autofocus><code>one_lt_v₀_of_two_primes</code></h3>
+<pre class="plain stmt"><code>theorem one_lt_v₀_of_two_primes {n k p q : ℕ} (h0 : n + k ≠ 0)
+    (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) (hkp : k &lt; p) (hkq : k &lt; q)
+    (hpn : p ∣ n + k) (hqn : q ∣ n + k) : 1 &lt; v₀ n := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p><a href="#decl-one_lt_v₀_of_two_primes">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_prime_dvd_two_pow_add_one" role="dialog" aria-labelledby="pv-decl-exists_prime_dvd_two_pow_add_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_prime_dvd_two_pow_add_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_prime_dvd_two_pow_add_one-h" tabindex="-1" autofocus><code>exists_prime_dvd_two_pow_add_one</code></h3>
+<pre class="plain stmt"><code>theorem exists_prime_dvd_two_pow_add_one {m : ℕ} (hm : 5 ≤ m) :
+    ∃ q : ℕ, q.Prime ∧ q ≠ 2 ∧ q ≠ 3 ∧ q ∣ 2 ^ m + 1 := by</code></pre>
+<p><a href="#decl-exists_prime_dvd_two_pow_add_one">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-one_lt_v₀_of_dvd" role="dialog" aria-labelledby="pv-decl-one_lt_v₀_of_dvd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-one_lt_v₀_of_dvd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-one_lt_v₀_of_dvd-h" tabindex="-1" autofocus><code>one_lt_v₀_of_dvd</code></h3>
+<p>If <code>2 ^ m + 1 ∣ n + k</code> with <code>m ≥ 5</code> odd and <code>k ≤ 2</code>, then 3 and another prime do the job.</p><pre class="plain stmt"><code>private theorem one_lt_v₀_of_dvd {n k m : ℕ} (hk : k ≤ 2) (h0 : n + k ≠ 0) (hm : 5 ≤ m)
+    (hodd : Odd m) (h : 2 ^ m + 1 ∣ n + k) : 1 &lt; v₀ n := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p><a href="#decl-one_lt_v₀_of_dvd">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one" role="dialog" aria-labelledby="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one-h" tabindex="-1" autofocus><code>exists_two_primes_dvd_two_pow_even_sub_one</code></h3>
+<pre class="plain stmt"><code>theorem exists_two_primes_dvd_two_pow_even_sub_one {t : ℕ} (ht : 2 ≤ t) :
+    ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ 2 ^ (2 * t) - 1 ∧ q ∣ 2 ^ (2 * t) - 1 := by</code></pre>
+<p><a href="#decl-exists_two_primes_dvd_two_pow_even_sub_one">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-eq_two_pow_or_two_primes_of_even" role="dialog" aria-labelledby="pv-decl-eq_two_pow_or_two_primes_of_even-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-eq_two_pow_or_two_primes_of_even" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-eq_two_pow_or_two_primes_of_even-h" tabindex="-1" autofocus><code>eq_two_pow_or_two_primes_of_even</code></h3>
+<pre class="plain stmt"><code>theorem eq_two_pow_or_two_primes_of_even {x : ℕ} (hx : 2 ∣ x) :
+    (∃ a : ℕ, x = 2 ^ a) ∨ ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ p ≠ q ∧ p ∣ x ∧ q ∣ x := by</code></pre>
+<p><a href="#decl-eq_two_pow_or_two_primes_of_even">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-ref-paper-erdos-selfridge-1967" role="dialog" aria-labelledby="pv-ref-paper-erdos-selfridge-1967-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-erdos-selfridge-1967" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-erdos-selfridge-1967-h" tabindex="-1" autofocus>Erdős and Selfridge, 1967</h3>
+
+<p>P. Erdős and J. L. Selfridge, “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics (1967), pages 428–430. The source of the Lean statement gives the result with these eight exceptions and cites this paper. We have not read the paper; the link goes to the source.</p><p><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-v0_gt_1" role="dialog" aria-labelledby="pv-decl-v0_gt_1-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" aria-pressed="false" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v0_gt_1" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-v0_gt_1-h" tabindex="-1" autofocus><code>v0_gt_1</code></h3>
+<p><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> for all <math><mi>n</mi></math> except <math><mi>n</mi></math> = 0, 1, 2, 3, 4, 7, 8, 16</p><pre class="plain stmt"><code>theorem erdos_889.variants.v0_gt_1 :
+    ∀ n : ℕ, n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) → 1 &lt; v₀ n := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p><a href="#decl-v0_gt_1">Full code, in step 5</a></p></div></section>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
 </body></html>
