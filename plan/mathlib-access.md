@@ -44,6 +44,16 @@ Not planned, and why: **Kimina Lean Server** solves the same problem as trial 1 
 Lean is not enough. **Pantograph** steps through proof states; its main branch is on Lean 4.35. **LeanExplore** is a second search of the
 kind we have. **Snapshots of proof states** need a patched Lean, and we do not patch what we trust.
 
+### Result of trial 1 (2026-12-21): kept
+
+- 89 files (34 accepted proofs, a broken copy of each, 21 files from the first swarm): the same verdict and the same number of
+  errors as a fresh Lean on every file.
+- 55 of them again, without the broken copies, grouped by import line: median 0.09 s against 3.11 s; 11.9 s plus 56.4 s of loading, against
+  179 s. Each change of the import line costs about 4 s, so a worker should stay on one lemma or one import line.
+- First measurement, in mixed order: accepted proofs took 4.3 s against 3.2 s, because nearly every file changed the import
+  line. The broken copies are not a fair timing, since Lean reuses the unchanged part.
+- Still to do: the client in `scripts/lean_run.lua`, restarts, and memory over a long run.
+
 ## 4. How it fits the forge
 
 - **Trust does not move.** Warm Lean, the hammer and search are for finding a proof. Only `scripts/check_proofs.lua` accepts

@@ -3,7 +3,9 @@
 Status: built 2026-12-21 in `scripts/proof-page.mjs`, `site/site.css` and `site/site.js`. Scope: `/p/<id>/` pages.
 Tried in Chromium at 360 px and 1280 px, light and dark. Not tried: Firefox, Safari, a screen reader, print preview.
 Built differently from the text below: a marked phrase also has a tooltip (`title`) that names its target; code
-colours are classes, not inline styles; a preview of a declaration lists the definitions it uses.
+colours are classes, not inline styles; a preview of a declaration lists the definitions it uses. Since then
+(the operator's request): any number of previews can be pinned. They move into one panel, on the right from 70rem and at the
+bottom below that. The newest is open and the others are folded; this replaces "one at a time" below.
 
 The reader is a mathematician, often new to Lean, who checks two things: does the prose argument hold, and does
 each Lean statement say what the prose claims. One rule settles most choices here:

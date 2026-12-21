@@ -96,6 +96,13 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .menu a[aria-current=page]{background:var(--wash);box-shadow:inset 3px 0 var(--link)}
 @media (prefers-reduced-motion:no-preference){.menu[open] nav{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(-1.5rem);opacity:0}}}
 
+/* Beside each problem in the menu: lemmas accepted, of those in the plan. An empty dashed track means there is no plan. */
+.mb{display:flex;height:6px;margin:.35rem 0 .15rem;border-radius:3px;background:var(--line);overflow:hidden}
+.mb:empty{height:0;background:none;border-top:2px dashed var(--line);border-radius:0;margin:.5rem 0 .3rem}
+.mb i{background:var(--yes)}
+.mt{display:block;color:var(--soft);font-size:.8rem;font-weight:400}
+@media (forced-colors:active){.mb i{forced-color-adjust:none;background:CanvasText}}
+
 /* Problem heads and cards */
 .hero{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:1.2rem;align-items:center;margin:1.4rem 0 .6rem}
 .hero h1{margin:.2rem 0 0}
@@ -213,16 +220,27 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 /* Never set `display` on .pv: it would show closed previews. */
 .pv{inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:50dvh;overflow:auto;padding:.6rem 1.1rem 1rem;color:var(--ink);background:var(--pop);border:1px solid var(--line);border-radius:10px 10px 0 0;box-shadow:var(--shade);font-size:1rem}
 .pv h3{margin:.5rem 0;outline:none}
-.pv.pinned{max-height:35dvh;border-color:var(--ac,var(--link))}
 .pvbar{display:flex;align-items:center;gap:.5rem;position:sticky;top:-.6rem;background:var(--pop);padding:.3rem 0}
 .pvbar .small{margin-right:auto}
 @media (min-width:48rem){
-@supports (position-area:bottom){.pv:not(.pinned){inset:auto;position-area:bottom span-right;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;width:min(34rem,92vw);max-height:60vh;margin:.3rem 0;border-radius:10px}}
-.pv.pinned{inset:auto 1rem 1rem auto;width:clamp(20rem,calc((100vw - 48rem)/2 - 1rem),34rem);max-height:60vh;border-radius:10px}}
-@media (max-width:47.99rem){body:has(.pv.pinned:popover-open){padding-bottom:36dvh}}
+@supports (position-area:bottom){.pv{inset:auto;position-area:bottom span-right;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;width:min(34rem,92vw);max-height:60vh;margin:.3rem 0;border-radius:10px}}
+}
+/* Pinned previews (site.js): a panel on the right where there is room, else a sheet at the bottom that folds away. */
+#pins{position:fixed;inset:auto 0 0 0;z-index:15;max-height:42dvh;overflow:auto;padding:0 1.1rem;background:var(--pop);border-top:2px solid var(--ac,var(--link));box-shadow:var(--shade)}
+.pinhead{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.5rem;padding:.4rem 0;background:var(--pop);font-weight:600}
+.pinhead span{margin-right:auto}
+.pinlist details{margin:0;border-top:1px solid var(--line);padding-bottom:.2rem}
+.pinlist details[open]{padding-bottom:.8rem}
+.pinlist summary{min-height:2.75rem;padding:.6rem 0;overflow-wrap:anywhere}
+.pintitle{font-weight:600}
+body:has(#pins:not([hidden])){padding-bottom:44dvh}
+@media (min-width:70rem){
+#pins{inset:3.2rem 0 0 auto;width:23rem;max-height:none;border-top:0;border-left:1px solid var(--line);box-shadow:none}
+body:has(#pins:not([hidden])){padding:0 23rem 0 0}
+body:has(#pins:not([hidden])) .top{margin-right:-23rem}}
 @media print{
 :root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#ccc;--wash:#fff}
-.top,.onpage,.skip,.pvbar .btn,.btn,.self,.hint,.tex{display:none!important}
+.top,.onpage,.skip,#pins,.pvbar .btn,.btn,.self,.hint,.tex{display:none!important}
 summary{list-style:none}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .ref{text-decoration:none}

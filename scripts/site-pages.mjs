@@ -119,7 +119,7 @@ export function centilean() {
 <p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
 <p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
-<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#resume">Resume</a></nav>
+<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
 
 <h2 id="idea">Where the idea came from</h2>
 ${paras([
@@ -199,6 +199,27 @@ ${ul([
     'Erdős 1084 at 08:45:26 shows why counts need care. Four of five lemmas were checked, which looks nearly done. Had the fifth been false, a new plan would have been needed, with those four waiting unused.',
     'In Erdős 835, proving one lemma made three others valid at once: they were large checked searches that rested on it.',
     'The tokens of the session that coordinates the agents are not counted.'])}
+
+<h2 id="machine">How we tuned this for our own computers</h2>
+<p>The first swarm of local models proved none of its 17 lemmas. So before trying again we measured where the time and the memory went. The numbers are from one workstation with a 24 GB graphics card and 64 GB of memory, on 20 and 21 December 2026.</p>
+<div class="scroll"><table><thead><tr><th>Question</th><th>What we measured</th><th>What we do now</th></tr></thead><tbody>
+<tr><td><strong>Was Lean too slow for the models?</strong></td><td>Not for the ones that think first. Two Kimina 8B workers ran for 11 hours in all, and 107 of their 299 replies were cut off before an answer.</td><td>Lean’s own tactics go first, because they cost no tokens. A cloud model plans. Local models get small steps.</td></tr>
+<tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. The swarm does not use it yet.</td></tr>
+<tr><td><strong>How much memory does Mathlib need?</strong></td><td>4.2 GB for one Lean, but only about 0.15 GB of that is its own. The rest is files that several can share.</td><td>Two or three checks side by side in 16 GB.</td></tr>
+<tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time. Both proofs now pass in 16 GB.</td></tr>
+<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of 40 test questions the right one is among the first ten.</td><td>We are building a second index with a stronger model. It replaces the first only if it does better on a larger public test.</td></tr>
+</tbody></table></div>
+<h3>Why this fits a small fleet</h3>
+${paras([
+    'The work splits by what each computer has. Checking a proof needs memory and no graphics card. Searching needs a graphics card for a short while, and the index is built once for everyone. Planning needs a large model, and that is the part we buy from the cloud, in small amounts.',
+    'None of this has to be trusted. A loaded Lean, a search or a weak model can only suggest a proof. A new Lean and the kernel still check every proof from the start, so a mistake in a fast tool costs time and never a false result.',
+    'CentiLEAN gains from it too. Trying to refute a lemma means many small checks, and at a tenth of a second each we can afford that for every step of a plan before a model is paid to prove it.'])}
+<h3>What we got wrong</h3>
+${ul([
+    'We first blamed the memory limit for the failed check. The cause was our own script, which replayed everything at once.',
+    'Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts.',
+    'Our first test of the loaded Lean made it look slower than a new one. It reloads when the list of imports changes, and our test changed it for almost every file.'])}
+<p><strong>Not shown yet:</strong> that any of this makes us prove more. That is the next test: the same lemmas, with and without the new tools. <a href="${REPO}/blob/main/plan/mathlib-access.md">The plan</a> says in advance what would count as a success.</p>
 
 <h2 id="resume">How partial progress is resumed</h2>
 ${paras([

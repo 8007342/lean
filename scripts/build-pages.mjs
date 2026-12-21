@@ -224,6 +224,21 @@ ${proof.previews()}
   });
 }
 
+// What the menu says beside each problem: lemmas that Lean has accepted, of those in the plan.
+export function counts(problems, modules, prog, data) {
+  const out = {};
+  for (const p of problems) {
+    const row = data.rows.find((r) => r.id === p.id);
+    const checked = status(p).id === 'checked';
+    if (row) out[p.id] = { done: row.closed.length, of: row.lemmas.length, text: `${row.closed.length} of ${row.lemmas.length} lemmas${checked ? ', checked' : ''}` };
+    else if (modules[p.id]) out[p.id] = { done: checked ? 1 : 0, of: 1, text: checked ? 'One theorem, checked' : 'One theorem, open' };
+  }
+  const lemmas = data.rows.flatMap((r) => r.lemmas), closed = lemmas.filter((l) => !l.open).length;
+  out.total = { done: closed, of: lemmas.length, text: `${closed} of ${lemmas.length} lemmas in all plans` };
+  for (const p of prog.problems) out[p.id] = { done: 0, of: 0, text: 'No plan here yet' };
+  return out;
+}
+
 const refs = JSON.parse(read('lean/explain/refs.json'));
 
 async function main() {
@@ -232,7 +247,8 @@ async function main() {
   const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
   const th = themes();
   const prog = programme();
-  set({ problems, themes: th, programme: prog });
+  const data = progressData(problems, modules);
+  set({ problems, themes: th, programme: prog, counts: counts(problems, modules, prog, data) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -243,7 +259,7 @@ async function main() {
   for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
   out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
   out.set('site/centilean/index.html', centilean());
-  out.set('site/progress/index.html', progress(progressData(problems, modules), shell));
+  out.set('site/progress/index.html', progress(data, shell));
   out.set('site/problems/index.html', fallback());
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
