@@ -41,7 +41,8 @@ into `build/site`. In `site/`, `index.html`, `404.html`, `p/`, `millennium/`, `c
 hand-edit them. `site.css`, `site.js`, `fonts/` and `_headers` are written by hand (`site.js`
 stays under 10 KB). A new problem needs an entry in `lean/themes.json` (group, motif in
 `lean/motifs/`, two accent colours with contrast 4.5 or more, card text); the Millennium pages
-come from `lean/programme.json`. Explanations live in `lean/explain/`, the record of each run
+come from `lean/programme.json`. Explanations live in `lean/explain/`
+(marks and previews: `plan/proofreading-ux.md`; what the previews say: `lean/explain/refs.json`), the record of each run
 in `lean/journal/`.
 
 ## 4. Outward actions
