@@ -2,16 +2,16 @@
  {
   "problem": "erdos-1084-easy-upper-d2",
   "n": 1,
-  "render": "pots-42",
-  "sha256": "e7743da25015",
+  "render": "pots-102",
+  "sha256": "8ba7b95e37a3",
   "cut": [
    0.005,
-   0,
-   0.055,
+   0.012,
+   0.06,
    0
   ],
   "alt": "In a sunny greenhouse a pink axolotl touches seven flower pots standing close together on a workbench, one in the middle and six around it. A small robot tries to add one more pot, but the ring is full.",
-  "checked": "7 equal pots: 1 in the middle and 6 around it, each touching the middle one. The robot’s pot is outside the ring.",
+  "checked": "7 equal pots: 1 in the middle and 6 around it, each touching the middle one. The robot’s pot is outside the ring and about the same size (rim 7 % wider, and nearer to the viewer).",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -56,6 +56,16 @@
     "prompt": "Keep picture 2 exactly as it is: the same greenhouse, the same pink axolotl, the same workbench, the same seven flower pots touching each other in the same places. Change only the small robot: it now stands on the workbench directly to the right of the group of pots and holds the extra flower pot in front of its body with both arms, pushing it hard from the right against the group, leaning into it with effort, but the seven pots leave no gap and the extra pot stays outside. The robot's antenna with the cyan orb is visible.",
     "negative_prompt": "pot above the head, extra pots, gap between the pots, moved pots, pink robot arms, extra robots, text, blurry",
     "output": "e7743da25015"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output e7743da25015"
+    ],
+    "seed": 102,
+    "prompt": "Make the flower pot in the robot's hands much smaller: it is now exactly the same size and the same shape as each of the seven flower pots on the table. The robot holds this small pot with both hands and looks at the full group with a puzzled little face. Keep the seven pots on the table, the pink axolotl, the table and the greenhouse exactly the same.",
+    "negative_prompt": "large pot, extra pots, text, marks on the arm",
+    "output": "8ba7b95e37a3"
    }
   ]
  },
@@ -228,7 +238,7 @@
    "first": 62,
    "ratio": 0.66
   },
-  "alt": "A pink axolotl gathers golden light in a glass jar. Beside it a row of open crates, each half as wide again as the last, runs out of the picture into bright light. Over each crate hangs a drop of light, each smaller than the last.",
+  "alt": "A pink axolotl gathers golden light in a glass jar. Beside it a row of open crates, each big enough to hold the one before it, runs out of the picture into bright light. Over each crate hangs a drop of light, each smaller than the last.",
   "checked": "6 crates, each 1.5 times the one before; each opening is 1.35 times the width of the crate before it. The sixth is cut by the edge of the picture. 6 drops, each 0.66 of the one before. Crates and drops are placed by lean/art/tools/finish.mjs.",
   "steps": [
    {
@@ -268,15 +278,15 @@
  {
   "problem": "example-exists-prime-ge",
   "n": 1,
-  "render": "path-81",
-  "sha256": "0821fd40d266",
+  "render": "path-111",
+  "sha256": "faeb28bc66d6",
   "cut": [
    0.1,
    0.05,
    0.09,
    0.05
   ],
-  "alt": "At dusk a small robot runs along a path of stepping stones that reaches over the horizon. It has just passed a glowing stone, and another one glows further on.",
+  "alt": "At dusk a small robot runs beside a path of stepping stones that reaches over the horizon. It has just passed a glowing stone, and another one glows further on.",
   "checked": "The stones go on to the horizon, past the last glowing one. 2 stones glow; 1 is ahead of the robot.",
   "steps": [
    {
@@ -300,6 +310,16 @@
     "prompt": "Keep picture 2: the same violet and orange dusk sky, dark trees, fireflies, dark green meadow and the same straight path of stepping stones to the horizon. The bright light on the horizon at the end of the path is gone: the path goes on over the horizon as small grey stones. Exactly two stones glow golden: the large near one and the one further ahead. The small cream robot of picture 1 runs away from us on the path, on the grey stones between the two glowing stones, seen from behind and a little from the side: we see the back of its round cream head, one ear disc, the glowing cyan antenna orb, its arms swinging and one foot lifted. It runs towards the horizon.",
     "negative_prompt": "face towards the viewer, sun on the horizon, light at the end of the path, axolotl, frog, water, deck, text, extra robots, end of path",
     "output": "0821fd40d266"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 0821fd40d266"
+    ],
+    "seed": 111,
+    "prompt": "Change only the small robot: seen from behind, it runs with two complete legs with round boots. One boot stands on the grass, the other leg is lifted behind it. It has two arms with small round hands. Keep its size, its place, its head and its glowing antenna. Keep the path, the glowing stones, the grey stones, the meadow, the trees and the sky exactly the same.",
+    "negative_prompt": "one leg, missing leg, three legs, face, second robot, light on the horizon, text",
+    "output": "faeb28bc66d6"
    }
   ]
  },
@@ -355,8 +375,8 @@
   "antenna": {
    "x": 467.5,
    "y": 427,
-   "h": 27,
-   "r": 8
+   "h": 19,
+   "r": 7
   },
   "alt": "A pink axolotl and a small robot sit side by side at a chessboard on a greenhouse terrace. On the other side of the table there is only white fog, and nobody in it.",
   "checked": "Both friends are on the same side. Nobody and no figure is in the fog.",
