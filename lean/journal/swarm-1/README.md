@@ -106,3 +106,12 @@ is easy for them; outlines with gaps remain the main task.
   most of them refusals caused by the stale build; so it was checked by hand the same way the swarm does it: the
   statement is identical, Lean compiles it, and it uses only `propext`, `Classical.choice` and `Quot.sound`. This is the
   last open lemma of Erdős 269 and 835. Not counted in `attempts.jsonl`.
+
+## The full check (21 December, 00:35 UTC)
+
+`scripts/check_proofs.lua` passed the statement and axiom checks for Erdős 269 and 835: the trusted statements match
+the lock, and both proofs use only `propext`, `Classical.choice` and `Quot.sound`. The kernel replay was "unfinished"
+for both. The host's kernel log shows `leanchecker` killed at the 16 GiB memory cap of every Lean container. Replayed
+one module at a time, every lemma module passes: 11 of 12 for 835 and 13 of 14 for 269, 4 to 46 s each. Only the two
+top-level files, which tie the lemmas together, need more memory than the cap. A larger cap for heavy Lean jobs is on
+its way to the host. Neither problem is marked proved until the full replay passes.
