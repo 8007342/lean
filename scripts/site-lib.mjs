@@ -25,11 +25,21 @@ export const SURFACES = { light: ['#ffffff', '#f5f6f8'], dark: ['#191919', '#232
 export const themes = () => JSON.parse(read('lean/themes.json'));
 export const programme = () => JSON.parse(read('lean/programme.json'));
 
+// Whether a formal proof exists elsewhere, in fixed words ("elsewhere.formal" in lean/problems.json).
+export const FORMAL = {
+  none: 'No other Lean proof found',
+  part: 'Partly proved in Lean elsewhere',
+  stronger: 'A stronger result is proved in Lean elsewhere',
+  exists: 'Already proved in Lean elsewhere',
+  unknown: 'Not searched yet',
+};
+
 // A problem's status, in the words the site uses. One place, so cards, pages and the menu agree.
 export function status(p) {
   if (p.millennium) return { id: 'millennium', label: 'Not proved here' };
   const level = p.check?.level;
   if (level === 'kernel-checked') return { id: 'checked', label: 'Checked by Lean here' };
+  if (level === 'unfinished') return { id: 'pending', label: 'Full check pending' };
   if (level === 'stale') return { id: 'stale', label: 'Check out of date' };
   if (level) return { id: 'rejected', label: 'Not accepted yet' };
   if (p.module) return { id: 'progress', label: 'In progress' };

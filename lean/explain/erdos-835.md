@@ -21,6 +21,7 @@ Split the $2k$ points into a left half $H$ and a right half. One colour is used 
 
 ## Three colours cannot all have the same parity
 lean: sign_argument, rel_ne
+figure: swaps
 
 Take three colours other than the one on $H$, with permutations $\varphi, \psi, \chi$. For two different colours, $\varphi^{-1}\psi$ has no fixed point, since a fixed point would give one set two colours. Among three permutations, two have the same sign, and their quotient is an even permutation without fixed points. So it is enough to show that no two classes can have an even relative permutation.
 

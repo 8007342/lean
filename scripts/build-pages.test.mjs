@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { trust } from './build-pages.mjs';
 
-const levels = [undefined, 'kernel-checked', 'has-sorry', 'extra-axioms', 'rejected', 'stale'];
+const levels = [undefined, 'kernel-checked', 'has-sorry', 'extra-axioms', 'rejected', 'unfinished', 'stale'];
 const all = levels.flatMap((level) => [undefined, { date: '2026-12-20' }].map((review) => ({
   level, review,
   lines: trust({ known: 'K.', review, check: level && { level, reason: 'r', checkedAt: '2026-12-20T00:00:00Z' } }).map((x) => x.text),
@@ -102,6 +102,14 @@ test('CentiLEAN is called a proposal under review, and shows no chance', () => {
   assert.match(html, /No chance|no chance/);
   assert.doesNotMatch(html, /✓|\d\s?%/);
   assert.match(html, /git switch -c my-attempt/);
+});
+test('every problem says what exists elsewhere, with references', () => {
+  for (const p of problems) {
+    const html = read(`site/p/${p.id}/index.html`);
+    assert.match(html, /<h2>Made here, and what exists elsewhere<\/h2>/);
+    assert.ok(p.elsewhere.links.length >= 1, p.id);
+    for (const l of p.elsewhere.links) if (l.url) assert.match(l.url, /^https:\/\//);
+  }
 });
 test('old addresses still exist', () => {
   assert.ok(existsSync(join(ROOT, 'site/problems/index.html')));

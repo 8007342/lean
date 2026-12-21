@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T10:20:29.802829Z",
+  "generated": "2026-12-21T15:16:25.480368Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -11,6 +11,18 @@
       "notes": "Proved in LeanBoard/Proofs/ExistsPrimeGe.lean.",
       "plain": "However large a number you pick, there is a prime at least that large.",
       "known": "Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "Already in Mathlib, Lean’s mathematics library.",
+        "made": "Written here as a test of the tools. The proof is one line that uses Mathlib’s own theorem.",
+        "links": [
+          {
+            "label": "Mathlib: Nat.exists_infinite_primes",
+            "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html",
+            "note": "The library theorem that says the same."
+          }
+        ]
+      },
       "lean": "import Mathlib\n\n/-!\n# Example: a prime above every n\n\nA tiny, fully proved theorem using Mathlib, so that the toolchain, the Mathlib cache and the\nchecker have one honest proof to accept. The statement it must match is in\n`LeanBoard/Statements/ExistsPrimeGe.lean`.\n-/\n\nnamespace LeanBoard\n\n/-- Euclid: above every natural number there is a prime. -/\ntheorem exists_prime_ge (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime :=\n  Nat.exists_infinite_primes n\n\nend LeanBoard",
       "check": {
         "level": "kernel-checked",
@@ -22,7 +34,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T10:20:29Z"
+        "checkedAt": "2026-12-21T00:35:12Z"
       }
     },
     {
@@ -37,6 +49,28 @@
       "decl": "Erdos1084.erdos_1084.variants.easy_upper_d2",
       "plain": "Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.",
       "known": "The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof.",
+      "elsewhere": {
+        "formal": "stronger",
+        "text": "A stronger bound has a Lean proof elsewhere. For this exact statement the source links none.",
+        "made": "Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 1084",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "PALOMAR-2026-12-13-000011",
+            "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011",
+            "note": "A Lean proof of the stronger bound 3n − c√n, linked by the source. We have not opened or rebuilt it."
+          },
+          {
+            "label": "erdosproblems.com, problem 1084",
+            "url": "https://www.erdosproblems.com/1084",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      },
       "lean": "import LeanBoard.Proofs.Erdos1084EasyUpperD2.SectorInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.DistOfInner\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.CountByOrientation\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.ExistsTop\nimport LeanBoard.Proofs.Erdos1084EasyUpperD2.FLe\n\n/-!\n# Erdős 1084, the easy upper bound in the plane\n\nPoint each unit-distance pair upwards (to the right if it is horizontal). A point has at most three\nupward neighbours, one in each of three 60° sectors, and a top point has none. So there are at most\n`3 * (n - 1)` pairs.\n-/\n\nnamespace Erdos1084\n\nopen scoped Finset EuclideanGeometry\n\nvariable {n : ℕ}\n\n/-- `q` is higher than `p`, or equally high and further right. -/\nprivate def Above (p q : ℝ^ 2) : Prop := p 1 < q 1 ∨ (p 1 = q 1 ∧ p 0 < q 0)\n\nprivate theorem above_total (p q : ℝ^ 2) (h : p ≠ q) : Above p q ∨ Above q p := by\n  unfold Above\n  rcases lt_trichotomy (p 1) (q 1) with h1 | h1 | h1\n  · exact .inl (.inl h1)\n  · rcases lt_trichotomy (p 0) (q 0) with h0 | h0 | h0\n    · exact .inl (.inr ⟨h1, h0⟩)\n    · refine absurd ?_ h\n      ext i\n      fin_cases i\n      · exact h0\n      · exact h1\n    · exact .inr (.inr ⟨h1.symm, h0⟩)\n  · exact .inr (.inl h1)\n\nprivate theorem coords_of_dist {p q : ℝ^ 2} (h : dist p q = 1) :\n    (q 0 - p 0) ^ 2 + (q 1 - p 1) ^ 2 = 1 := by\n  rw [dist_comm, EuclideanSpace.dist_eq, Real.sqrt_eq_one, Fin.sum_univ_two] at h\n  simpa [Real.dist_eq, sq_abs] using h\n\nprivate theorem above_coords {p q : ℝ^ 2} (h : Above p q) :\n    0 < q 1 - p 1 ∨ (q 1 - p 1 = 0 ∧ 0 < q 0 - p 0) := by\n  rcases h with h | ⟨h, h'⟩\n  · exact .inl (sub_pos.2 h)\n  · exact .inr ⟨by rw [h, sub_self], sub_pos.2 h'⟩\n\nopen Classical in\n/-- At most three upward neighbours: the sector map into `Bool × Bool` is injective and misses\n`(true, false)`. -/\nprivate theorem card_above_le_three {s : Finset (ℝ^ 2)}\n    (hs : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → 1 ≤ dist p q) (p : ℝ^ 2) :\n    #{q ∈ s | Above p q ∧ dist p q = 1} ≤ 3 := by\n  let g : ℝ^ 2 → Bool × Bool := fun q =>\n    (decide (1 / 2 < q 0 - p 0), decide (-(1 / 2) < q 0 - p 0))\n  let t : Finset (Bool × Bool) := {(true, true), (false, true), (false, false)}\n  have ht : #t = 3 := by decide\n  rw [← ht]\n  refine Finset.card_le_card_of_injOn g ?_ ?_\n  · intro q _\n    by_cases h1 : 1 / 2 < q 0 - p 0\n    · have h2 : -(1 / 2) < q 0 - p 0 := by linarith\n      simp only [g, t, h1, h2]; decide\n    · by_cases h2 : -(1 / 2) < q 0 - p 0 <;> simp only [g, t, h1, h2] <;> decide\n  · intro q hq q' hq' hg\n    simp only [Finset.coe_filter, Set.mem_ofPred_eq] at hq hq'\n    obtain ⟨hqs, hqa, hqd⟩ := hq\n    obtain ⟨hqs', hqa', hqd'⟩ := hq'\n    simp only [g, Prod.mk.injEq, decide_eq_decide] at hg\n    by_contra hne\n    exact absurd (dist_lt_one_of_inner hqd hqd' (sector_inner (coords_of_dist hqd)\n      (coords_of_dist hqd') (above_coords hqa) (above_coords hqa') hg.1 hg.2))\n      (not_lt.2 (hs q hqs q' hqs' hne))\n\n/-- It is easy to check that $f_2(n) < 3n$. -/\ntheorem erdos_1084.variants.easy_upper_d2 (hn : n ≠ 0) : f 2 n < 3 * n := by\n  classical\n  have key : f 2 n ≤ (n - 1) * 3 := by\n    refine f_le_of_forall fun s hcard hs => ?_\n    obtain ⟨p, hp, htop⟩ := exists_top (Finset.card_pos.1 (by omega : 0 < #s))\n    refine (unitDistNum_le_sum s Above above_total).trans ?_\n    have h0 : #{q ∈ s | Above p q ∧ dist p q = 1} = 0 :=\n      Finset.card_eq_zero.2 (Finset.filter_eq_empty_iff.2 fun q hq h => htop q hq h.1)\n    rw [← Finset.add_sum_erase s _ hp, h0, zero_add, ← hcard, ← Finset.card_erase_of_mem hp]\n    exact Finset.sum_le_card_nsmul _ _ 3 fun q _ => card_above_le_three hs q\n  omega\n\nend Erdos1084",
       "check": {
         "level": "kernel-checked",
@@ -48,7 +82,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T10:20:29Z"
+        "checkedAt": "2026-12-21T00:35:12Z"
       }
     },
     {
@@ -59,10 +93,36 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #889",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
       "licence": "Apache-2.0",
-      "notes": "Known since 1967. Being proved here from the bare statement.",
+      "notes": "Known since 1967. Proved here from the bare statement by one agent.",
       "plain": "Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
       "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it.",
       "decl": "Erdos889.erdos_889.variants.v0_gt_1",
+      "elsewhere": {
+        "formal": "none",
+        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.",
+        "links": [
+          {
+            "label": "Erdős and Selfridge, 1967",
+            "note": "The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics, pages 428–430. Cited from the source; we have not read it."
+          },
+          {
+            "label": "Formal Conjectures, problem 889",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "KitaKen1/erdos-889-capital-v1-finite",
+            "url": "https://github.com/KitaKen1/erdos-889-capital-v1-finite",
+            "note": "Kenta Kitamura’s Lean proof of a different, related statement about the same problem. We have not rebuilt it."
+          },
+          {
+            "label": "erdosproblems.com, problem 889",
+            "url": "https://www.erdosproblems.com/889",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      },
       "lean": "import LeanBoard.Defs.Erdos889\nimport LeanBoard.Proofs.Erdos889V0Gt1.Bridge\nimport LeanBoard.Proofs.Erdos889V0Gt1.EvenExponent\nimport LeanBoard.Proofs.Erdos889V0Gt1.OtherPrime\nimport LeanBoard.Proofs.Erdos889V0Gt1.Split\n\n/-!\n# Erdős 889, the lower bound v₀(n) > 1\n\nOne of `n`, `n + 1` is even. If it is not a power of two it has two prime factors, and `k = 0` or\n`k = 1` works. Otherwise:\n* `n = 2 ^ a`, `a` odd: 3 and another odd prime divide `n + 1 = 2 ^ a + 1` (`k = 1`);\n* `n = 2 ^ a`, `a` even: the same for `n + 2 = 2 * (2 ^ (a - 1) + 1)` (`k = 2`);\n* `n + 1 = 2 ^ a`, `a` odd: the same for `n + 2 = 2 ^ a + 1` (`k = 2`);\n* `n + 1 = 2 ^ a`, `a` even: `n = 2 ^ a - 1` has two prime factors (`k = 0`).\nThe small exponents give exactly the excluded `n`.\n-/\n\nnamespace Erdos889\n\nprivate theorem three_dvd_two_pow_add_one {m : ℕ} (hm : Odd m) : 3 ∣ 2 ^ m + 1 := by\n  simpa using Odd.nat_add_dvd_pow_add_pow 2 1 hm\n\n/-- If `2 ^ m + 1 ∣ n + k` with `m ≥ 5` odd and `k ≤ 2`, then 3 and another prime do the job. -/\nprivate theorem one_lt_v₀_of_dvd {n k m : ℕ} (hk : k ≤ 2) (h0 : n + k ≠ 0) (hm : 5 ≤ m)\n    (hodd : Odd m) (h : 2 ^ m + 1 ∣ n + k) : 1 < v₀ n := by\n  obtain ⟨q, hq, hq2, hq3, hqd⟩ := exists_prime_dvd_two_pow_add_one hm\n  have := hq.two_le\n  exact one_lt_v₀_of_two_primes h0 Nat.prime_three hq (Ne.symm hq3) (by omega) (by omega)\n    ((three_dvd_two_pow_add_one hodd).trans h) (hqd.trans h)\n\n/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/\ntheorem erdos_889.variants.v0_gt_1 :\n    ∀ n : ℕ, n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) → 1 < v₀ n := by\n  intro n hn\n  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hn\n  rcases Nat.even_or_odd' n with ⟨b, hb | hb⟩\n  · rcases eq_two_pow_or_two_primes_of_even (x := n) ⟨b, hb⟩ with\n      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩\n    · have ha5 : 5 ≤ a := by\n        by_contra hlt\n        have : a < 5 := by omega\n        interval_cases a <;> omega\n      rcases Nat.even_or_odd a with he | ho\n      · obtain ⟨m, rfl⟩ : ∃ m, a = m + 1 := ⟨a - 1, by omega⟩\n        have hmo : Odd m := by\n          rcases Nat.even_or_odd m with h | h\n          · exact absurd he (Nat.not_even_iff_odd.mpr h.add_one)\n          · exact h\n        have hm5 : 5 ≤ m := by\n          rcases hmo with ⟨c, hc⟩\n          omega\n        exact one_lt_v₀_of_dvd (k := 2) le_rfl (by omega) hm5 hmo\n          ⟨2, by rw [ha, pow_succ]; ring⟩\n      · exact one_lt_v₀_of_dvd (k := 1) (by omega) (by omega) ha5 ho (by rw [ha])\n    · exact one_lt_v₀_of_two_primes (k := 0) (by omega) hp hq hpq hp.pos hq.pos hpn hqn\n  · rcases eq_two_pow_or_two_primes_of_even (x := n + 1) ⟨b + 1, by omega⟩ with\n      ⟨a, ha⟩ | ⟨p, q, hp, hq, hpq, hpn, hqn⟩\n    · have ha4 : 4 ≤ a := by\n        by_contra hlt\n        have : a < 4 := by omega\n        interval_cases a <;> omega\n      rcases Nat.even_or_odd' a with ⟨t, rfl | rfl⟩\n      · obtain ⟨p, q, hp, hq, hpq, hpn, hqn⟩ :=\n          exists_two_primes_dvd_two_pow_even_sub_one (t := t) (by omega)\n        have hn' : 2 ^ (2 * t) - 1 = n := by omega\n        rw [hn'] at hpn hqn\n        exact one_lt_v₀_of_two_primes (k := 0) (by omega) hp hq hpq hp.pos hq.pos hpn hqn\n      · exact one_lt_v₀_of_dvd (k := 2) le_rfl (by omega) (by omega) ⟨t, rfl⟩\n          (by rw [← ha])\n    · exact one_lt_v₀_of_two_primes (k := 1) (by omega) hp hq hpq hp.one_lt hq.one_lt hpn hqn\n\nend Erdos889",
       "check": {
         "level": "kernel-checked",
@@ -74,7 +134,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T10:20:29Z"
+        "checkedAt": "2026-12-21T00:35:12Z"
       }
     },
     {
@@ -85,23 +145,39 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as solved upstream. Being proved here from the bare statement.",
+      "notes": "Marked as solved upstream. Every lemma is proved here; the full kernel replay is still to finish.",
       "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
       "known": "The source marks this case as solved. The case of finitely many primes is still open there.",
       "decl": "Erdos269.erdos_269.variants.infinite",
+      "elsewhere": {
+        "formal": "none",
+        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement. A cloud model (Claude) planned it, and cloud agents proved all 13 lemmas. Lean checked every step on our own computer. Local models tried and proved none of the lemmas.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 269",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "erdosproblems.com, problem 269",
+            "url": "https://www.erdosproblems.com/269",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      },
       "lean": "import LeanBoard.Defs.Erdos269\nimport LeanBoard.Proofs.Erdos269Infinite.Enum\nimport LeanBoard.Proofs.Erdos269Infinite.PartialLcm\nimport LeanBoard.Proofs.Erdos269Infinite.TailLcmOne\nimport LeanBoard.Proofs.Erdos269Infinite.TailLcmTwo\nimport LeanBoard.Proofs.Erdos269Infinite.SummableLcm\nimport LeanBoard.Proofs.Erdos269Infinite.IrrationalCriterion\nimport LeanBoard.Proofs.Erdos269Infinite.TailBound\nimport LeanBoard.Proofs.Erdos269Infinite.GoodPrime\n\n/-!\nAssembly. Write `L_n = partialLcm P n`. If the sum were rational with denominator `B`, then for every\n`N` the positive number `B * ∑_{n > N} L_N / L_n` would be an integer. We make it less than `1` by\nstopping just before a well-chosen prime `p = a_N` of `P`: the next terms each have the new factor\n`1/p`, and few smooth numbers come before the next prime of `P` adds a second new factor.\n-/\n\nnamespace Erdos269\n\n/-- The tail after a well-chosen prime of `P` is as small as we like. -/\nprivate theorem small_tail (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite)\n    (ε : ℝ) (hε : 0 < ε) :\n    ∃ N, (partialLcm P N : ℝ) * ∑' j, (1 : ℝ) / partialLcm P (N + 1 + j) < ε := by\n  classical\n  obtain ⟨hmono, hsm, hsurj⟩ := a_enum P h h_inf\n  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf\n  obtain ⟨r, hr, -⟩ := h_inf.exists_gt 0\n  obtain ⟨s, hs, hrs⟩ := h_inf.exists_gt r\n  -- the cutoff `C`, chosen so that `2 r s / C < ε / 4`\n  obtain ⟨C, hC⟩ := exists_nat_gt (8 * ((r : ℝ) * s) / ε)\n  have hC0 : (0 : ℝ) < C := lt_of_le_of_lt (by positivity) hC\n  obtain ⟨Y, hY⟩ := exists_nat_gt (4 * (C : ℝ) / ε)\n  obtain ⟨p, hp, p', hp', hX, hpp, hcard⟩ :=\n    exists_good_prime P h_inf (ε / 4) (by positivity) C (max (s + 1) Y)\n  have hsp : s < p := lt_of_lt_of_le (Nat.lt_succ_self s) ((le_max_left _ _).trans hX)\n  have hYp : (Y : ℝ) ≤ p := by exact_mod_cast (le_max_right _ _).trans hX\n  have hp0 : 0 < p := (h p hp).pos\n  have hp0' : (0 : ℝ) < p := by exact_mod_cast hp0\n  have hpp0 : (0 : ℝ) < p' := by exact_mod_cast (h p' hp').pos\n  have hpsm : HasPrimeFactorsIn P p :=\n    ⟨hp0, fun q hq hd => by rwa [(Nat.prime_dvd_prime_iff_eq hq (h p hp)).mp hd]⟩\n  obtain ⟨N, hN⟩ := hsurj p hpsm\n  refine ⟨N, ?_⟩\n  have hLN : (0 : ℝ) < partialLcm P N := by exact_mod_cast hpos N\n  have hL : ∀ j, (0 : ℝ) < partialLcm P (N + 1 + j) := fun j => by exact_mod_cast hpos _\n  have key : ∑' j, (partialLcm P N : ℝ) * (1 / partialLcm P (N + 1 + j)) ≤\n      ε / 4 + C / p + 2 * ((r : ℝ) * s) / C := by\n    refine tail_bound (HasPrimeFactorsIn P) (fun j => a P (N + j)) _ p p' C ((r : ℝ) * s) (ε / 4)\n      (fun i j hij => hmono (by omega)) (fun j => hsm _) hp0 (by simp [hN]) hpp.le\n      (by exact_mod_cast hC0) (by positivity) (fun j => by have := hL j; positivity) ?_ ?_ ?_ ?_\n    · intro j\n      have := Nat.le_of_dvd (hpos _) (tail_lcm_one P h h_inf hp hN j).1\n      have h' : (p : ℝ) * partialLcm P N ≤ partialLcm P (N + 1 + j) := by exact_mod_cast this\n      rw [mul_one_div, div_le_div_iff₀ (hL j) hp0']\n      linarith\n    · intro j hj\n      have := Nat.le_of_dvd (hpos _) ((tail_lcm_one P h h_inf hp hN j).2 p' hp' hpp hj)\n      have h' : (p : ℝ) * p' * partialLcm P N ≤ partialLcm P (N + 1 + j) := by exact_mod_cast this\n      rw [mul_one_div, div_le_div_iff₀ (hL j) (by positivity)]\n      linarith\n    · intro j\n      have := tail_lcm_two P h h_inf hr hs hp hrs.ne (hrs.trans hsp) hsp hN j\n      have h' : (partialLcm P N : ℝ) * (a P (N + j) : ℝ) ^ 2 ≤\n          r * s * p * partialLcm P (N + 1 + j) := by exact_mod_cast this\n      have ha : (0 : ℝ) < a P (N + j) := by exact_mod_cast (hsm (N + j)).1\n      rw [mul_one_div, div_le_div_iff₀ (hL j) (by positivity)]\n      linarith\n    · convert hcard\n  rw [tsum_mul_left] at key\n  have e1 : (C : ℝ) / p < ε / 4 := by\n    rw [div_lt_iff₀ hε] at hY\n    rw [div_lt_iff₀ hp0']\n    nlinarith\n  have e2 : 2 * ((r : ℝ) * s) / C < ε / 4 + ε / 8 := by\n    rw [div_lt_iff₀ hε] at hC\n    rw [div_lt_iff₀ hC0]\n    nlinarith\n  linarith\n\n/-- If the set of primes $P$ is infinite, the sum is irrational. -/\ntheorem erdos_269.variants.infinite (P : Set ℕ) (h : ∀ p ∈ P, p.Prime) (h_inf : P.Infinite) :\n    Irrational (series P) := by\n  obtain ⟨hpos, hdvd⟩ := partialLcm_pos_and_dvd P h h_inf\n  exact irrational_of_small_tails (partialLcm P) hpos hdvd (summable_partialLcm P h h_inf)\n    (small_tail P h h_inf)\n\nend Erdos269",
       "check": {
-        "level": "has-sorry",
+        "level": "unfinished",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
-          "propext",
-          "sorryAx"
+          "propext"
         ],
-        "reason": "depends on sorry",
+        "reason": "the kernel replay was stopped before it finished, often for lack of memory",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T10:20:29Z"
+        "checkedAt": "2026-12-21T00:35:12Z"
       }
     },
     {
@@ -115,7 +191,18 @@
       "licence": "Apache-2.0",
       "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use.",
       "plain": "Cut a triangle into smaller triangles and colour the corners with three colours, following a simple rule along the edges. Some small triangle then has all three colours. The same holds in every dimension.",
-      "known": "This is a classical result by Emanuel Sperner, from 1928."
+      "known": "This is a classical result by Emanuel Sperner, from 1928.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Not started here. We have not yet made a proper search for existing formal proofs.",
+        "links": [
+          {
+            "label": "Sperner’s lemma on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sperner%27s_lemma",
+            "note": "The statement and its history."
+          }
+        ]
+      }
     },
     {
       "id": "erdos-835",
@@ -125,23 +212,54 @@
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
       "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
-      "notes": "Marked as known upstream. Being proved here from the bare statement.",
+      "notes": "Marked as known upstream. Every lemma is proved here; the full kernel replay is still to finish.",
       "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
       "known": "The source says these six cases are known. The general question is still open there.",
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
+      "elsewhere": {
+        "formal": "part",
+        "text": "The source links a Lean proof that covers k = 3, 5, 7 and 8, as part of a more general result. For k = 4 and k = 6 it links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "made": "Written here from the bare statement. A cloud model (Claude) planned it, a search program found the case trees for k = 4 and 6, and Lean checks those trees. Cloud agents proved the remaining lemmas except one, which Lean’s own tactics closed. Local models proved none of the lemmas.",
+        "links": [
+          {
+            "label": "Formal Conjectures, problem 835",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+          },
+          {
+            "label": "PALOMAR-2026-11-01-000008",
+            "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008",
+            "note": "A Lean proof for every odd k > 2 and every k > 2 with k + 1 composite, linked by the source. That includes 3, 5, 7 and 8. We have not opened or rebuilt it."
+          },
+          {
+            "label": "Ma and Tang, A note on Erdős Problem #835",
+            "url": "https://github.com/QuanyuTang/erdos-problem-835",
+            "note": "Their proof on paper for every k > 2 where k + 1 is not prime."
+          },
+          {
+            "label": "Brouwer, Johnson graphs",
+            "url": "https://aeb.win.tue.nl/graphs/Johnson.html",
+            "note": "The source cites this page for the six known cases. We could not open it from this workspace."
+          },
+          {
+            "label": "erdosproblems.com, problem 835",
+            "url": "https://www.erdosproblems.com/835",
+            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+          }
+        ]
+      },
       "lean": "import LeanBoard.Proofs.Erdos835Known.ExactCover\nimport LeanBoard.Proofs.Erdos835Known.Divisibility\nimport LeanBoard.Proofs.Erdos835Known.ExchangePerm\nimport LeanBoard.Proofs.Erdos835Known.Relabel\nimport LeanBoard.Proofs.Erdos835Known.EvenDerangement4\nimport LeanBoard.Proofs.Erdos835Known.EvenDerangement6\nimport LeanBoard.Proofs.Erdos835Known.CoreK4\nimport LeanBoard.Proofs.Erdos835Known.CoreK6Type33\nimport LeanBoard.Proofs.Erdos835Known.CoreK6Type42\n\n/-!\n# Erdős 835, the known cases 3 ≤ k ≤ 8\n\nA colouring with `k + 1` colours splits the `k`-sets into `k + 1` Steiner systems `S(k-1, k, 2k)`.\nFor `k = 3, 5, 7, 8` one such system already fails a divisibility condition. For `k = 4, 6` a sign\nargument shows that three pairwise disjoint systems cannot all avoid the same `k`-set.\n-/\n\nopen Finset SimpleGraph\n\nnamespace Erdos835\n\n/-- The sign argument: if two colour classes always exchange the left half by an odd relative\npermutation, three classes that all avoid the left half are impossible. -/\ntheorem sign_argument {k : ℕ} (hk : 3 ≤ k) (f : Finset (Fin (k + k)) → Fin (k + 1))\n    (hf : IsLarge (k + k) k f)\n    (odd : ∀ (c d : Fin (k + 1)), c ≠ d → ∀ φ ψ : Equiv.Perm (Fin k),\n      (∀ i, f (exch k i (φ i)) = c) → (∀ i, f (exch k i (ψ i)) = d) →\n      Equiv.Perm.sign (φ⁻¹ * ψ) ≠ 1) : False := by\n  have h3 : 2 < #((univ : Finset (Fin (k + 1))).erase (f (leftHalf k))) := by\n    rw [card_erase_of_mem (mem_univ _), card_univ, Fintype.card_fin]; omega\n  obtain ⟨a, b, c, ha, hb, hc, hab, hac, hbc⟩ := two_lt_card_iff.1 h3\n  have hp : ∀ x ∈ (univ : Finset (Fin (k + 1))).erase (f (leftHalf k)),\n      ∃ φ : Equiv.Perm (Fin k), ∀ i, f (exch k i (φ i)) = x := fun x hx => by\n    obtain ⟨φ, hφ⟩ := (hf x).exists_perm (ne_of_mem_erase hx).symm\n    exact ⟨φ, fun i => (hφ i _).2 rfl⟩\n  obtain ⟨φ, hφ⟩ := hp a ha\n  obtain ⟨ψ, hψ⟩ := hp b hb\n  obtain ⟨χ, hχ⟩ := hp c hc\n  have h1 := odd a b hab φ ψ hφ hψ\n  have h2 := odd a c hac φ χ hφ hχ\n  have h4 := odd b c hbc ψ χ hψ hχ\n  simp only [map_mul, map_inv] at h1 h2 h4\n  rcases Int.units_eq_one_or (Equiv.Perm.sign φ) with e1 | e1 <;>\n  rcases Int.units_eq_one_or (Equiv.Perm.sign ψ) with e2 | e2 <;>\n  rcases Int.units_eq_one_or (Equiv.Perm.sign χ) with e3 | e3 <;>\n  simp [e1, e2, e3] at h1 h2 h4\n\n/-- The relative permutation of two different classes has no fixed point. -/\ntheorem rel_ne {k : ℕ} {f : Finset (Fin (k + k)) → Fin (k + 1)} {c d : Fin (k + 1)} (hcd : c ≠ d)\n    {φ ψ : Equiv.Perm (Fin k)} (hφ : ∀ i, f (exch k i (φ i)) = c)\n    (hψ : ∀ i, f (exch k i (ψ i)) = d) (i : Fin k) : (φ⁻¹ * ψ) i ≠ i := by\n  intro h\n  have h' : ψ i = φ i := by\n    have := congrArg φ h\n    simpa using this\n  exact hcd ((hφ i).symm.trans (h' ▸ hψ i))\n\n/-- Move a relative permutation to a standard form `π`. -/\ntheorem standardise {k : ℕ} {f : Finset (Fin (k + k)) → Fin (k + 1)} (hf : IsLarge (k + k) k f)\n    {c d : Fin (k + 1)} {φ ψ τ : Equiv.Perm (Fin k)} (hφ : ∀ i, f (exch k i (φ i)) = c)\n    (hψ : ∀ i, f (exch k i (ψ i)) = d) {π : Fin k → Fin k}\n    (hτ : ∀ i, (φ⁻¹ * ψ) (τ i) = τ (π i)) :\n    ∃ g : Finset (Fin (k + k)) → Fin (k + 1), IsLarge (k + k) k g ∧\n      (∀ i, g (exch k i i) = c) ∧ ∀ i, g (exch k i (π i)) = d := by\n  obtain ⟨g, hg, h⟩ := hf.relabel τ (φ * τ)\n  refine ⟨g, hg, fun i => ?_, fun i => ?_⟩\n  · rw [h]; exact hφ (τ i)\n  · have e : (φ * τ) (π i) = ψ (τ i) := by\n      rw [Equiv.Perm.mul_apply, ← hτ i]; simp\n    rw [h, e]; exact hψ (τ i)\n\ntheorem no_large4 (f : Finset (Fin (4 + 4)) → Fin (4 + 1)) (hf : IsLarge (4 + 4) 4 f) : False := by\n  refine sign_argument (by norm_num) f hf fun c d hcd φ ψ hφ hψ hs => ?_\n  obtain ⟨τ, hτ⟩ := evenDerangement4 _ (rel_ne hcd hφ hψ) hs\n  obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n  exact no_type22 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n\ntheorem no_large6 (f : Finset (Fin (6 + 6)) → Fin (6 + 1)) (hf : IsLarge (6 + 6) 6 f) : False := by\n  refine sign_argument (by norm_num) f hf fun c d hcd φ ψ hφ hψ hs => ?_\n  rcases evenDerangement6 _ (rel_ne hcd hφ hψ) hs with ⟨τ, hτ⟩ | ⟨τ, hτ⟩\n  · obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n    exact no_type33 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n  · obtain ⟨g, hg, h1, h2⟩ := standardise hf hφ hψ hτ\n    exact no_type42 (hg c) (hg d) (fun B h h' => hcd (h.symm.trans h')) h1 h2\n\n/-- For $3 \\leq k \\leq 8$, the chromatic number of $J(2k, k)$ is greater than $k+1$. -/\ntheorem johnsonGraph_2k_k_chromaticNumber_known_cases (k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 8) :\n    J(2 * k, k).chromaticNumber > k + 1 := by\n  by_contra hcon\n  have hcol : (J(2 * k, k)).Colorable (k + 1) := by\n    rw [← chromaticNumber_le_iff_colorable]\n    push_cast\n    exact not_lt.1 hcon\n  obtain ⟨f, hf⟩ := exists_isLarge k (by omega) hcol\n  have hdvd := (hf 0).dvd_choose (by omega)\n  interval_cases k\n  · exact absurd (hdvd 1 (by norm_num)) (by decide)\n  · exact no_large4 f hf\n  · exact absurd (hdvd 3 (by norm_num)) (by decide)\n  · exact no_large6 f hf\n  · exact absurd (hdvd 5 (by norm_num)) (by decide)\n  · exact absurd (hdvd 5 (by norm_num)) (by decide)\n\nend Erdos835",
       "check": {
-        "level": "has-sorry",
+        "level": "unfinished",
         "axioms": [
           "Classical.choice",
           "Quot.sound",
-          "propext",
-          "sorryAx"
+          "propext"
         ],
-        "reason": "depends on sorry",
+        "reason": "the kernel replay was stopped before it finished, often for lack of memory",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-20T10:20:29Z"
+        "checkedAt": "2026-12-21T00:35:12Z"
       }
     }
   ]

@@ -12,7 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
 import temml from 'temml';
-import { ROOT, REPO, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, motif, themes, programme } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 
@@ -27,6 +27,8 @@ export function trust(p) {
   out.push({ ok: null, text: 'Known result. It was not first proved here.', more: p.known });
   if (level === 'kernel-checked') {
     out.push({ ok: true, text: `The Lean kernel accepted a proof here on ${day(p.check.checkedAt)}.`, more: 'It proves the Lean statement below, using only Lean’s three standard axioms.' });
+  } else if (level === 'unfinished') {
+    out.push({ ok: false, text: 'Not counted as proved here yet: the full check has not finished.', more: 'No gaps are left, the statement matches the locked one, and only the three standard axioms are used. But the last step, a replay of the whole proof in the Lean kernel, was stopped before it finished, for lack of memory.' });
   } else if (level === 'stale') {
     out.push({ ok: false, text: 'Not counted as proved here: its files changed since the last check.' });
   } else if (level) {
@@ -53,10 +55,32 @@ const lean = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', themes:
 
 function prose(text) {
   return text.split(/(\$\$[\s\S]+?\$\$|\$[^$]+\$)/).map((t) =>
-    t.startsWith('$$') ? math(t.slice(2, -2), true) : t.startsWith('$') ? math(t.slice(1, -1)) : esc(t)).join('');
+    t.startsWith('$$') ? math(t.slice(2, -2), true) : t.startsWith('$') ? math(t.slice(1, -1)) : esc(t).replace(/`([^`]+)`/g, '<code>$1</code>')).join('');
+}
+
+// How a result here relates to work elsewhere. Written by hand in lean/problems.json ("elsewhere").
+function elsewhere(p) {
+  const e = p.elsewhere;
+  return `<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-${e.formal}">${esc(FORMAL[e.formal])}</span></p>
+${e.made ? `<p><strong>Made here.</strong> ${esc(e.made)}</p>` : ''}
+<p><strong>Elsewhere.</strong> ${esc(e.text)}</p>
+<h3>References</h3><ul class="refs">${e.links.map((l) => `<li>${l.url ? `<a href="${esc(l.url)}">${esc(l.label)}</a>` : `<strong>${esc(l.label)}</strong>`}. ${esc(l.note)}</li>`).join('\n')}</ul></section>`;
 }
 
 const FIGURES = {
+  zones: `<figure><svg viewBox="0 0 320 150" role="img" aria-label="A number line cut into three zones. From p to p prime each term is at most 1 over p. From p prime to C times p each term is at most 1 over p times p prime. Beyond C times p the terms fall like 1 over m squared.">
+<rect class="s1" x="30" y="30" width="80" height="80"/><rect class="s2" x="110" y="82" width="90" height="28"/><path class="s3" d="M200 90 C225 101 255 106 300 107 L300 110 L200 110 Z"/>
+<g class="arrow"><path d="M12 110 L308 110"/><path d="M30 104 V116"/><path d="M110 104 V116"/><path d="M200 104 V116"/></g>
+<text x="30" y="132" text-anchor="middle">p</text><text x="110" y="132" text-anchor="middle">p′</text><text x="200" y="132" text-anchor="middle">Cp</text>
+<text x="70" y="22" text-anchor="middle">each ≤ 1/p</text><text x="155" y="72" text-anchor="middle">≤ 1/(pp′)</text><text x="252" y="80" text-anchor="middle">like 1/m²</text></svg>
+<figcaption>How large one term of the tail can be, zone by zone (not to scale). The first zone is the dangerous one, so we choose a prime p with few smooth numbers there.</figcaption></figure>`,
+  swaps: `<figure><svg viewBox="0 0 320 190" role="img" aria-label="Four points on the left and four on the right. Each left point is joined to exactly one right point, twice: by solid lines for one colour and by dashed lines for another. No left point has the same partner in both.">
+<g class="arrow"><path d="M90 30 L230 30"/><path d="M90 72 L230 72"/><path d="M90 114 L230 114"/><path d="M90 156 L230 156"/></g>
+<g class="arrow dashed"><path d="M90 30 L230 72"/><path d="M90 72 L230 30"/><path d="M90 114 L230 156"/><path d="M90 156 L230 114"/></g>
+<g class="dot">${[30, 72, 114, 156].map((y) => `<circle cx="90" cy="${y}" r="6"/><circle cx="230" cy="${y}" r="6"/>`).join('')}</g>
+<text x="90" y="184" text-anchor="middle">left half</text><text x="230" y="184" text-anchor="middle">right half</text></svg>
+<figcaption>Two colours for k = 4, as two ways to pair left with right. Following a solid line and then a dashed one back swaps the left points in two pairs: an even permutation with no fixed point.</figcaption></figure>`,
   arrows: scene('arrows'),
   primes: scene('primes'),
   sectors: `<figure><svg viewBox="0 0 320 186" role="img" aria-label="A half circle of radius 1 above the point p, cut into three slices of 60 degrees, with one arrow in each slice.">
@@ -105,7 +129,8 @@ function leanSection(p, module) {
   const f = leanFiles(p, module);
   const anchors = {};
   const checked = p.check?.level === 'kernel-checked';
-  const mark = checked ? '<span class="mark">✓ Checked by the Lean kernel</span>' : '<span class="open">Not accepted yet</span>';
+  const pending = p.check?.level === 'unfinished';
+  const mark = pending ? '<span class="open">Full check pending</span>' : checked ? '<span class="mark">✓ Checked by the Lean kernel</span>' : '<span class="open">Not accepted yet</span>';
   const block = (path, title, badge, open) => {
     const id = `lean-${path.split('/').pop().replace('.lean', '')}`;
     const src = read(path);
@@ -224,7 +249,7 @@ function page(p, module, t) {
   const code = leanSection(p, module);
   const story = process(p, code.anchors);
   const st = status({ ...p, module });
-  const nav = [['result', 'Result'], ['proof', 'Proof'], ['lean', 'Lean'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
+  const nav = [['result', 'Result'], ['elsewhere', 'Here and elsewhere'], ['proof', 'Proof'], ['lean', 'Lean'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
   const group = themes().groups.find((g) => g.id === t.group);
   return shell({
     title: `${p.title} · Lean progress board`,
@@ -242,6 +267,7 @@ function page(p, module, t) {
 <nav class="onpage" aria-label="On this page">${nav.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
 <section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
 ${tr.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
+${elsewhere(p)}
 <section id="proof"><h2>The proof, explained</h2>${explanation(p.id, code.anchors)}</section>
 <section id="lean"><h2>The Lean code</h2>${code.html}</section>
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
@@ -258,7 +284,7 @@ async function main() {
   set({ problems, themes: th, programme: prog });
   const out = new Map();
   for (const p of problems) {
-    if (!p.plain || !p.known) throw new Error(`${p.id}: needs "plain" and "known"`);
+    if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
     const t = th.problems[p.id];
     if (!t) throw new Error(`${p.id}: add it to lean/themes.json (group, motif, accent, accentDark, card, caption)`);
     out.set(`site/p/${p.id}/index.html`, page(p, modules[p.id], t));

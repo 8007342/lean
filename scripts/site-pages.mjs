@@ -20,7 +20,7 @@ export function landing(problems, th, prog) {
   const withStatus = problems.map((p) => ({ p, st: status(p) }));
   const names = (id) => withStatus.filter((x) => x.st.id === id).map((x) => esc(short(x.p)));
   const list = (a) => (a.length ? a.join('; ') : 'none');
-  const checked = names('checked'), progress = names('progress'), fresh = names('new');
+  const checked = names('checked'), pending = names('pending'), progress = names('progress'), fresh = names('new');
   const groups = menuGroups().filter((g) => g.id !== 'millennium');
   const cards = (g) => problems.filter((p) => th.problems[p.id].group === g.id)
     .map((p) => card(`/p/${p.id}/`, p.title, th.problems[p.id].card, th.problems[p.id], status(p))).join('\n');
@@ -45,8 +45,10 @@ ${paras([
 <section class="two"><div><h2>What works today</h2>
 ${ul([
     `Checked by the Lean kernel here: ${list(checked)}.`,
-    `In progress, with the statement in Lean and the proof not finished: ${list(progress)}.`,
+    pending.length ? `Written in full, with the full check still to finish, so not counted as proved: ${list(pending)}.` : '',
+    progress.length ? `In progress, with the statement in Lean and the proof not finished: ${list(progress)}.` : '',
     fresh.length ? `Not started: ${list(fresh)}.` : '',
+    'Each problem’s page says who wrote the proof, and links the proofs we know of elsewhere.',
     'One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.'].filter(Boolean))}
 </div><div><h2>Not yet</h2>
 ${ul([
@@ -109,13 +111,13 @@ export function centilean() {
   const rows = [ // counted by Lean on 20 December 2026; tokens from the journals
     [run('erdos-1084-easy-upper-d2', 'Erdős 1084'), 'Proved and checked', '5 of 5', '0', '0', num(265403)],
     [run('erdos-889-v0-gt-1', 'Erdős 889'), 'Proved and checked', '5 of 5', '0', '0', num(58629)],
-    [run('erdos-269-infinite', 'Erdős 269'), 'Being worked on', '2 of 13', '11', '0', num(169658)],
-    [run('erdos-835', 'Erdős 835'), 'Being worked on', '4 of 10', '6', '0', num(154521)],
+    [run('erdos-269-infinite', 'Erdős 269'), 'All lemmas closed, full check pending', '13 of 13', '0', '0', num(169658)],
+    [run('erdos-835', 'Erdős 835'), 'All lemmas closed, full check pending', '10 of 10', '0', '0', num(154521)],
   ];
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif({ motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' })}</div><div>
 <p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
-<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and most of it is not yet built. The numbers on this page are real.</p>
+<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#resume">Resume</a></nav>
 
@@ -189,7 +191,7 @@ ${ul([
     'It treated the death of a plan as the death of the goal.'])}
 
 <h2 id="example">Our runs so far</h2>
-<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from the morning of 20 December 2026, before the swarm; <a href="/progress/">the progress page</a> has the current ones.</p>
+<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
 <div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
 ${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
@@ -209,7 +211,7 @@ cd .. &amp;&amp; lua scripts/check_proofs.lua</code></pre>
 ${paras([
     'The first command fetches the project and the second starts your own branch at the snapshot. The third downloads prebuilt Mathlib and builds, and the last asks the checker which proofs the kernel accepts. The lemmas that still say <code>sorry</code> are what is left to do.',
     'Branches that hold snapshots are merged, never squashed or rebased, because that would destroy the snapshots. Before anything from a run is staged, <code>lua scripts/journal.lua lint</code> must pass: it refuses private data.',
-    'A script that computes the state above from a snapshot is planned. It does not exist yet.'])}
+    'A first small version, <code>scripts/centilean.lua</code>, has chosen the order of work in our local swarm since the evening of 20 December. Before the parts of a new plan become lemmas, it tries small numbers against them. On seven lemmas made up as a test, it caught all five false ones and flagged neither true one. It has not been shown to help on a real problem: the lemmas open at the time were about sets of primes and real numbers, which small numbers cannot test.'])}
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: 'CentiLEAN · Lean progress board', description: 'A proposal for recording the search for a proof: what is checked, what is open, what went wrong and what it cost. No chance of success is shown. Under review.', current: '/centilean/', themed: true, style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
 }
