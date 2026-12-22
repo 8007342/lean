@@ -122,7 +122,35 @@ splitting a proof into more files makes the full check slower. The same replay o
 (`runtime_busy`). That was the unexplained failure of 2026-12-22. Give each call its own size:
 `env TILLANDSIAS_LEAN_MEMORY_MIB=6000 CHECK_PARALLEL=3 lua scripts/check_proofs.lua`. The checker now also waits and tries again.
 
+## The loop: every iteration removes one bottleneck
+
+1. **Measure:** `lua scripts/writer_clock.lua --save`, then `lua scripts/bottleneck.lua`.
+2. **Pick** the largest share. Write down the expected gain **before** building anything.
+3. **Change one thing.** Measure again on the same work.
+4. **Keep it only if the gain is there** and no verdict changed. Otherwise take it out and say so in the table.
+5. **Record it** in the table below, failures too.
+
+| Date | Bottleneck | Change | Before | After | Kept |
+|---|---|---|---|---|---|
+| 2026-12-22 | Lean started again for each check | Warm Lean | 3.1 s | 0.1 s (medians, 55 files) | yes |
+| 2026-12-22 | The replay loads Mathlib for each file | One replay for all (`--fast`; `leanchecker` still decides `proved`) | 153 s | 8 s, with receipts | yes |
+| 2026-12-22 | Unchanged proofs checked again | Fingerprints (`--fast`) | 41.6 s | 3.1 s | yes |
+| 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
+
+**Open, largest first**
+
+- **The writer.** Its time could not be seen until now, and the transcripts of the proof runs of last night are gone. The next proof run is the first
+  baseline: thinking, writing, Lean, search, and why Lean said no. If "unknown name" leads, better search pays; if "goal not closed" leads,
+  finer lemmas and automatic tactics do.
+- **The statement check:** 30 s of a 42 s fast run with everything new, one Mathlib per proof.
+- **Search quality:** a perfect ranker over today's layers stops at 84.1 %, so it needs a second embedder (`plan/mathlib-access.md`).
+
 ## How to measure
+
+- **`lua scripts/writer_clock.lua`** splits a writer's time from Claude Code's transcripts and counts the kinds of messages in Lean's answers.
+  **Run it with `--save` before a restart:** the forge does not keep transcripts. It stores counts, times and the names of checked files only.
+  Its first use, on three agents that built tools and proved nothing: thinking 21 %, writing 23 %, Lean 19 %, other commands 37 %.
+  The message counts are rough: a command that only prints such words counts too.
 
 - **`lua scripts/bottleneck.lua`** ranks the last full check, call by call, and sums up the warm Lean and the search. `check_proofs.lua` writes one
   span per Lean call; `CHECK_TRACE=0` turns that off.

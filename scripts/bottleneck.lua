@@ -1,7 +1,8 @@
 #!/usr/bin/env lua
 -- What is slow? Reads the OpenTelemetry spans of the forge and ranks where the time went.
 --
---   lua scripts/bottleneck.lua          the last run of scripts/check_proofs.lua, call by call, and the warm Lean
+--   lua scripts/bottleneck.lua          the last run of scripts/check_proofs.lua, call by call, the warm Lean, and the
+--                                       writers (from what scripts/writer_clock.lua --save has stored)
 --   lua scripts/bottleneck.lua 5        the last 5 runs of the checker
 --
 -- "busy" adds up the calls; "wall" is the time that passed. busy / wall says how many calls ran at once on average.
@@ -46,6 +47,16 @@ for _, name in ipairs({ "lean.warm", "lemma-finder.check", "lemma-finder.search"
 end
 print(("\nFast replay against leanchecker, all days: %d verdicts compared in %d runs, %d disagreements, %d not compared%s")
   :format(cmp.count, cmp.runs, cmp.disagree, cmp.missing, cmp.disagree > 0 and "   <-- release nothing until this is understood" or ""))
+do
+  local all, rows = 0, {}
+  for _, k in ipairs({ "think", "write", "lean", "search", "files", "other" }) do
+    local w = warm["writer." .. k]
+    if w then all = all + w.s; rows[#rows + 1] = { k, w } end
+  end
+  table.sort(rows, function(a, b) return a[2].s > b[2].s end)
+  if all > 0 then print(("\nThe writers, all days: %.0f s of work"):format(all)) end
+  for _, r in ipairs(rows) do print(("  %-7s %7.0f s  %3.0f %%  %5d steps"):format(r[1], r[2].s, 100 * r[2].s / all, r[2].n)) end
+end
 for i = math.max(1, #order - show + 1), #order do
   local r = order[i]
   print(("\ncheck_proofs, %s%s"):format(r.root and r.root.what or "?", r.root and (", wall %.1f s"):format(r.root.s) or " (did not finish)"))
