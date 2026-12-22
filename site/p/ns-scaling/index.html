@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navier–Stokes: the scaling law · Lean progress board</title><meta name="description" content="Zoom into a flow and speed up time to match: the result obeys the same equations. In the plane the zoomed flow has the same energy. In space it has less, so a bound on the energy says less and less about small scales. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#0b5cad;--ad:#7db8f7"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/" aria-current="page">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif" data-motif="zoom-flow"><svg viewBox="0 0 160 100" role="img" aria-label="A swirl, and the same swirl at half the size." focusable="false">
+<path class="sa" d="M54.0 50.0 L54.5 50.1 L55.0 50.6 L55.2 51.2 L55.1 51.9 L54.7 52.7 L54.0 53.3 L53.0 53.8 L51.8 53.8 L50.5 53.5 L49.2 52.8 L48.1 51.6 L47.3 50.0 L47.0 48.1 L47.3 46.1 L48.1 44.1 L49.6 42.3 L51.6 40.9 L54.0 40.0 L56.7 39.8 L59.6 40.4 L62.2 41.8 L64.6 43.9 L66.3 46.7 L67.3 50.0 L67.4 53.6 L66.5 57.2 L64.6 60.6 L61.8 63.5 L58.2 65.6 L54.0 66.7 L49.5 66.6 L45.1 65.4 L41.0 63.0 L37.6 59.4 L35.2 55.0 L34.0 50.0 L34.1 44.7 L35.7 39.4 L38.7 34.7 L42.9 30.8 L48.1 28.0 L54.0 26.7 L60.2 26.9 L66.2 28.8 L71.7 32.3 L76.1 37.2 L79.2 43.2 L80.7 50.0 L80.3 57.0 L78.1 63.9 L74.0 70.0 L68.4 75.0 L61.6 78.4 L54.0 80.0 L46.1 79.5 L38.4 76.9 L31.6 72.4 L26.1 66.1 L22.3 58.5 L20.7 50.0 L21.3 41.2 L24.2 32.8 L29.3 25.3 L36.2 19.2 L44.7 15.1 L54.0 13.3 L63.6 14.0 L72.9 17.3 L81.1 22.9 L87.7 30.6 L92.1 39.8 L94.0 50.0"/>
+<path class="sa" d="M126.0 50.0 L126.3 50.1 L126.5 50.3 L126.6 50.6 L126.6 51.0 L126.4 51.3 L126.0 51.7 L125.5 51.9 L124.9 51.9 L124.2 51.8 L123.6 51.4 L123.0 50.8 L122.7 50.0 L122.5 49.1 L122.6 48.1 L123.1 47.1 L123.8 46.2 L124.8 45.4 L126.0 45.0 L127.4 44.9 L128.8 45.2 L130.1 45.9 L131.3 46.9 L132.2 48.3 L132.7 50.0 L132.7 51.8 L132.3 53.6 L131.3 55.3 L129.9 56.7 L128.1 57.8 L126.0 58.3 L123.8 58.3 L121.6 57.7 L119.5 56.5 L117.8 54.7 L116.6 52.5 L116.0 50.0 L116.1 47.3 L116.9 44.7 L118.3 42.3 L120.4 40.4 L123.1 39.0 L126.0 38.3 L129.1 38.5 L132.1 39.4 L134.8 41.2 L137.1 43.6 L138.6 46.6 L139.3 50.0 L139.1 53.5 L138.0 56.9 L136.0 60.0 L133.2 62.5 L129.8 64.2 L126.0 65.0 L122.0 64.8 L118.2 63.5 L114.8 61.2 L112.0 58.1 L110.2 54.2 L109.3 50.0 L109.6 45.6 L111.1 41.4 L113.6 37.6 L117.1 34.6 L121.3 32.6 L126.0 31.7 L130.8 32.0 L135.4 33.6 L139.6 36.4 L142.8 40.3 L145.1 44.9 L146.0 50.0"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Navier–Stokes: the scaling law</h1></div></div>
+<section aria-label="The problem"><p class="lead">Zoom into a flow and speed up time to match: the result obeys the same equations. In the plane the zoomed flow has the same energy. In space it has less, so a bound on the energy says less and less about small scales.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>u</mi><mi>ℓ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>ℓ</mi><mspace width="0.1667em"></mspace><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mi>t</mi><mo separator="true">,</mo><mi>ℓ</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mo movablelimits="false">∫</mo><mi>|</mi><msub><mi>u</mi><mi>ℓ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>=</mo><msup><mi>ℓ</mi><mrow><mspace width="0.1667em"></mspace><mn>2</mn><mo>−</mo><mi>n</mi></mrow></msup><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mi>t</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>u_\ell(t,x) = \ell\, u(\ell^2 t, \ell x),\qquad \int |u_\ell(t,x)|^2\,dx = \ell^{\,2-n} \int |u(\ell^2 t,x)|^2\,dx</code></pre></details>
+<p class="small">Source: This repository (rung 2 of the ladder in research/lean/millennium-formalisation-status.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> This symmetry is classical. It is the usual first explanation of why the plane is understood and space is not. It proves nothing about blow-up by itself.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> BlowupZoo has a scaling result for flows with an outside force. We have not searched for this exact statement.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/lean-dojo/BlowupZoo">BlowupZoo</a>. A collection of Lean proofs about blow-up, including fluids. Its README was read on 20 December 2026.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Take a flow <math><mi>u</mi></math> with pressure <math><mi>p</mi></math> that obeys <button type="button" class="ref" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution">the equations</button> in <math><mi>n</mi></math>-dimensional space. For <math><mrow><mi>ℓ</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, look at <math><mrow><msub><mi>u</mi><mi>ℓ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>ℓ</mi><mspace width="0.1667em"></mspace><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mi>t</mi><mo separator="true">,</mo><mi>ℓ</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> and <math><mrow><msub><mi>p</mi><mi>ℓ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>ℓ</mi><mn>2</mn></msup><mi>t</mi><mo separator="true">,</mo><mi>ℓ</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>scaling</code></summary><div class="target" id="statement-NavierStokesScaling">
+<pre class="shiki stmt"><code><span class="h3">/-- If `(u, p)` solves the unforced equations, so does `l u(l²t, lx)`, `l² p(l²t, lx)`, for every `l > 0`.</span>
+<span class="h3">Its energy is `l^(2-n)` times the energy of `u` at time `l²t`: unchanged in the plane, and smaller</span>
+<span class="h3">under zoom (`l > 1`) in space. (If the energy is infinite, Lean writes 0 for both sides.) -/</span>
+<span class="h2">theorem</span><span class="h4"> scaling</span> {n : ℕ} {ν l : ℝ} (hl : <span class="h1">0</span> &#x3C; l) {u : ℝ → Space n → Space n}
+    {p : ℝ → Space n → ℝ} (h : IsSolution ν u p) :
+    IsSolution ν (<span class="h2">fun</span> t x => l • u (l ^ <span class="h1">2</span> * t) (l • x)) (<span class="h2">fun</span> t x => l ^ <span class="h1">2</span> * p (l ^ <span class="h1">2</span> * t) (l • x)) ∧
+    ∀ t ≥ <span class="h1">0</span>, ∫ x, ‖l • u (l ^ <span class="h1">2</span> * t) (l • x)‖ ^ <span class="h1">2</span> = l ^ (<span class="h1">2</span> - (n : ℤ)) * ∫ x, ‖u (l ^ <span class="h1">2</span> * t) x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+<div class="target" id="defs-NavierStokes"><details class="decl" open><summary>Lean definition: <code>Space</code></summary>
+<div class="target" id="decl-Space"><pre class="shiki stmt"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>divergence</code></summary>
+<div class="target" id="decl-divergence"><pre class="shiki stmt"><code><span class="h3">/-- The divergence of a vector field: the sum of the `∂vᵢ/∂xᵢ`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> divergence</span> {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i <span class="h1">1</span>) i</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>IsSolution</code></summary>
+<div class="target" id="decl-IsSolution"><pre class="shiki stmt"><code><span class="h3">/-- The velocity `u` and pressure `p`, smooth up to time 0, solve</span>
+<span class="h3">`∂ₜu + (u·∇)u = νΔu - ∇p`, `div u = 0`. At time 0 the first equation follows by continuity. -/</span>
+<span class="h2">structure</span><span class="h4"> IsSolution</span> {n : ℕ} (ν : ℝ) (u : ℝ → Space n → Space n) (p : ℝ → Space n → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+  smooth_u : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => u z.<span class="h1">1</span> z.<span class="h1">2</span>) (Ici <span class="h1">0</span> ×ˢ univ)
+  smooth_p : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => p z.<span class="h1">1</span> z.<span class="h1">2</span>) (Ici <span class="h1">0</span> ×ˢ univ)
+  momentum : ∀ t > <span class="h1">0</span>, ∀ x, deriv (<span class="h2">fun</span> s => u s x) t + fderiv ℝ (u t) x (u t x) =
+    ν • Δ (u t) x - gradient (p t) x
+  incompressible : ∀ t ≥ <span class="h1">0</span>, ∀ x, divergence (u t) x = <span class="h1">0</span></code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p></div></details></div></section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Every term gets the same factor <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Each derivative in space brings out one factor <math><mi>ℓ</mi></math>, and a derivative in time brings out <math><msup><mi>ℓ</mi><mn>2</mn></msup></math>. Together with the factors in front, all four terms of the equation are multiplied by <math><msup><mi>ℓ</mi><mn>3</mn></msup></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><msub><mi>u</mi><mi>ℓ</mi></msub><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>u</mi><mi>ℓ</mi></msub><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msub><mi>u</mi><mi>ℓ</mi></msub><mo separator="true">,</mo><mspace width="1em"></mspace><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><msub><mi>u</mi><mi>ℓ</mi></msub><mo separator="true">,</mo><mspace width="1em"></mspace><mo form="prefix" stretchy="false">∇</mo><msub><mi>p</mi><mi>ℓ</mi></msub><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\partial_t u_\ell,\quad (u_\ell\cdot\nabla)u_\ell,\quad \nu\Delta u_\ell,\quad \nabla p_\ell.</code></pre></details></div>
+<p class="cont">So the equation still holds. The divergence is multiplied by <math><msup><mi>ℓ</mi><mn>2</mn></msup></math>, and zero stays zero.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>laplacian_comp_smul</code></summary>
+<div class="target" id="decl-laplacian_comp_smul"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> laplacian_comp_smul</span> {n : ℕ} (l : ℝ) (v : Space n → Space n) (hv : ContDiff ℝ <span class="h1">2</span> v)
+    (x : Space n) : Δ (<span class="h2">fun</span> y => v (l • y)) x = l ^ <span class="h1">2</span> • Δ v (l • x) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-laplacian_comp_smul"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of laplacian_comp_smul"><code>  simp only [InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
+  rw [iteratedFDeriv_comp_const_smul l hv]
+  simp [Finset.smul_sum]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>gradient_comp_smul</code></summary>
+<div class="target" id="decl-gradient_comp_smul"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> gradient_comp_smul</span> {n : ℕ} (l : ℝ) (q : Space n → ℝ) (x : Space n) :
+    gradient (<span class="h2">fun</span> y => q (l • y)) x = l • gradient q (l • x) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-gradient_comp_smul"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of gradient_comp_smul"><code><span class="h2">  have</span> : fderiv ℝ (<span class="h2">fun</span> y => q (l • y)) x = l • fderiv ℝ q (l • x) := fderiv_comp_smul l
+  simp [gradient, this]</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>What happens to the energy <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Substitute <math><mrow><mi>y</mi><mo>=</mo><mi>ℓ</mi><mi>x</mi></mrow></math>. The square of the speed gives <math><msup><mi>ℓ</mi><mn>2</mn></msup></math>, and the volume gives <math><msup><mi>ℓ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi></mrow></msup></math>. The energy is multiplied by <math><msup><mi>ℓ</mi><mrow><mn>2</mn><mo>−</mo><mi>n</mi></mrow></msup></math>. For <math><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow></math> that is <math><mn>1</mn></math>. For <math><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow></math> it is <math><mrow><mn>1</mn><mi>/</mi><mi>ℓ</mi></mrow></math>, which shrinks as we zoom in.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>scaling</code></summary>
+<div class="target" id="decl-scaling"><pre class="shiki stmt"><code><span class="h3">/-- If `(u, p)` solves the unforced equations, so does `l u(l²t, lx)`, `l² p(l²t, lx)`, for every `l > 0`.</span>
+<span class="h3">Its energy is `l^(2-n)` times the energy of `u` at time `l²t`: unchanged in the plane, and smaller</span>
+<span class="h3">under zoom (`l > 1`) in space. (If the energy is infinite, Lean writes 0 for both sides.) -/</span>
+<span class="h2">theorem</span><span class="h4"> scaling</span> {n : ℕ} {ν l : ℝ} (hl : <span class="h1">0</span> &#x3C; l) {u : ℝ → Space n → Space n}
+    {p : ℝ → Space n → ℝ} (h : IsSolution ν u p) :
+    IsSolution ν (<span class="h2">fun</span> t x => l • u (l ^ <span class="h1">2</span> * t) (l • x)) (<span class="h2">fun</span> t x => l ^ <span class="h1">2</span> * p (l ^ <span class="h1">2</span> * t) (l • x)) ∧
+    ∀ t ≥ <span class="h1">0</span>, ∫ x, ‖l • u (l ^ <span class="h1">2</span> * t) (l • x)‖ ^ <span class="h1">2</span> = l ^ (<span class="h1">2</span> - (n : ℤ)) * ∫ x, ‖u (l ^ <span class="h1">2</span> * t) x‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><details class="pf"><summary>Lean proof, 68 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-scaling"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of scaling"><code><span class="h2">  have</span> hl2 : <span class="h1">0</span> &#x3C; l ^ <span class="h1">2</span> := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hmap : ContDiff ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => ((l ^ <span class="h1">2</span> * z.<span class="h1">1</span>, l • z.<span class="h1">2</span>) : ℝ × Space n)) := <span class="h2">by</span>
+    fun_prop
+<span class="h2">  have</span> hmaps : MapsTo (<span class="h2">fun</span> z : ℝ × Space n => ((l ^ <span class="h1">2</span> * z.<span class="h1">1</span>, l • z.<span class="h1">2</span>) : ℝ × Space n))
+      (Ici <span class="h1">0</span> ×ˢ univ) (Ici <span class="h1">0</span> ×ˢ univ) := <span class="h2">by</span>
+    rintro ⟨t, x⟩ ⟨ht, -⟩
+    exact ⟨mul_nonneg hl2.le ht, mem_univ _⟩
+<span class="h2">  have</span> hslice : ∀ t ≥ <span class="h1">0</span>, ContDiff ℝ ∞ (u t) := <span class="h2">by</span>
+    intro t ht
+<span class="h2">    have</span> : ContDiff ℝ ∞ (<span class="h2">fun</span> x : Space n => ((t, x) : ℝ × Space n)) := <span class="h2">by</span> fun_prop
+    exact contDiffOn_univ.mp (h.smooth_u.comp this.contDiffOn (<span class="h2">fun</span> x _ => ⟨ht, mem_univ _⟩))
+<span class="h2">  have</span> hf : ∀ (t : ℝ) (ht : <span class="h1">0</span> ≤ t) (x : Space n),
+      fderiv ℝ (<span class="h2">fun</span> y => l • u t (l • y)) x = l ^ <span class="h1">2</span> • fderiv ℝ (u t) (l • x) := <span class="h2">by</span>
+    intro t ht x
+<span class="h2">    have</span> e : fderiv ℝ (<span class="h2">fun</span> y => u t (l • y)) x = l • fderiv ℝ (u t) (l • x) := fderiv_comp_smul l
+<span class="h2">    have</span> hd : DifferentiableAt ℝ (<span class="h2">fun</span> y => u t (l • y)) x :=
+      (((hslice t ht).differentiable (<span class="h2">by</span> simp)).comp (differentiable_id.const_smul l)) x
+    rw [fderiv_fun_const_smul hd, e, smul_smul, sq]
+  refine ⟨⟨(h.smooth_u.comp hmap.contDiffOn hmaps).const_smul l,
+    contDiffOn_const.mul (h.smooth_p.comp hmap.contDiffOn hmaps), <span class="h2">fun</span> t ht x => ?_, <span class="h2">fun</span> t ht x => ?_⟩, <span class="h2">fun</span> t _ => ?_⟩
+  · <span class="h2">have</span> ht' : <span class="h1">0</span> &#x3C; l ^ <span class="h1">2</span> * t := <span class="h2">by</span> positivity
+<span class="h2">    have</span> hm := h.momentum _ ht' (l • x)
+<span class="h2">    have</span> e1 : deriv (<span class="h2">fun</span> s => l • u (l ^ <span class="h1">2</span> * s) (l • x)) t =
+        l ^ <span class="h1">3</span> • deriv (<span class="h2">fun</span> s => u s (l • x)) (l ^ <span class="h1">2</span> * t) := <span class="h2">by</span>
+<span class="h2">      have</span> hd : DifferentiableAt ℝ (<span class="h2">fun</span> s => u s (l • x)) (l ^ <span class="h1">2</span> * t) := <span class="h2">by</span>
+<span class="h2">        have</span> hat : ContDiffAt ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => u z.<span class="h1">1</span> z.<span class="h1">2</span>) (l ^ <span class="h1">2</span> * t, l • x) :=
+          h.smooth_u.contDiffAt (prod_mem_nhds (Ici_mem_nhds ht') Filter.univ_mem)
+<span class="h2">        have</span> : ContDiffAt ℝ ∞ (<span class="h2">fun</span> s : ℝ => ((s, l • x) : ℝ × Space n)) (l ^ <span class="h1">2</span> * t) := <span class="h2">by</span> fun_prop
+        exact (ContDiffAt.comp (l ^ <span class="h1">2</span> * t) hat this).differentiableAt (<span class="h2">by</span> simp)
+<span class="h2">      have</span> h2 := (hd.hasDerivAt.scomp t (((hasDerivAt_id t).const_mul (l ^ <span class="h1">2</span>)))).const_smul l
+<span class="h2">      have</span> := h2.deriv
+      simp only [Function.comp_def] at this
+      refine this.trans ?_
+      rw [smul_smul]; congr <span class="h1">1</span>; ring
+<span class="h2">    have</span> e3 : Δ (<span class="h2">fun</span> y => l • u (l ^ <span class="h1">2</span> * t) (l • y)) x = l ^ <span class="h1">3</span> • Δ (u (l ^ <span class="h1">2</span> * t)) (l • x) := <span class="h2">by</span>
+<span class="h2">      have</span> hs2 : ContDiff ℝ <span class="h1">2</span> (u (l ^ <span class="h1">2</span> * t)) := (hslice _ ht'.le).of_le (<span class="h2">by</span> simp)
+<span class="h2">      have</span> := InnerProductSpace.laplacian_smul (𝕜 := ℝ) l (f := <span class="h2">fun</span> y => u (l ^ <span class="h1">2</span> * t) (l • y)) (x := x)
+        (hs2.comp (contDiff_id.const_smul l)).contDiffAt
+<span class="h2">      have</span> e : (l • <span class="h2">fun</span> y => u (l ^ <span class="h1">2</span> * t) (l • y)) = <span class="h2">fun</span> y => l • u (l ^ <span class="h1">2</span> * t) (l • y) := rfl
+      rw [e, laplacian_comp_smul l _ hs2, smul_smul] at this
+      rw [this]; congr <span class="h1">1</span>; ring
+<span class="h2">    have</span> e4 : gradient (<span class="h2">fun</span> y => l ^ <span class="h1">2</span> * p (l ^ <span class="h1">2</span> * t) (l • y)) x =
+        l ^ <span class="h1">3</span> • gradient (p (l ^ <span class="h1">2</span> * t)) (l • x) := <span class="h2">by</span>
+<span class="h2">      have</span> hsp : ContDiff ℝ ∞ (p (l ^ <span class="h1">2</span> * t)) := <span class="h2">by</span>
+<span class="h2">        have</span> : ContDiff ℝ ∞ (<span class="h2">fun</span> x : Space n => ((l ^ <span class="h1">2</span> * t, x) : ℝ × Space n)) := <span class="h2">by</span> fun_prop
+        exact contDiffOn_univ.mp (h.smooth_p.comp this.contDiffOn (<span class="h2">fun</span> x _ => ⟨ht'.le, mem_univ _⟩))
+<span class="h2">      have</span> hd : DifferentiableAt ℝ (<span class="h2">fun</span> y => p (l ^ <span class="h1">2</span> * t) (l • y)) x :=
+        ((hsp.differentiable (<span class="h2">by</span> simp)).comp (differentiable_id.const_smul l)) x
+<span class="h2">      have</span> e : fderiv ℝ (<span class="h2">fun</span> y => l ^ <span class="h1">2</span> * p (l ^ <span class="h1">2</span> * t) (l • y)) x =
+          l ^ <span class="h1">2</span> • fderiv ℝ (<span class="h2">fun</span> y => p (l ^ <span class="h1">2</span> * t) (l • y)) x := fderiv_const_mul hd _
+<span class="h2">      have</span> g := gradient_comp_smul l (p (l ^ <span class="h1">2</span> * t)) x
+      simp only [gradient] at g ⊢
+      rw [e, map_smul, g, smul_smul]; congr <span class="h1">1</span>
+<span class="h2">      try</span> ring
+    rw [e1, hf _ ht'.le, e3, e4]
+<span class="h2">    have</span> hx : (l ^ <span class="h1">2</span> • fderiv ℝ (u (l ^ <span class="h1">2</span> * t)) (l • x)) (l • u (l ^ <span class="h1">2</span> * t) (l • x)) =
+        l ^ <span class="h1">3</span> • fderiv ℝ (u (l ^ <span class="h1">2</span> * t)) (l • x) (u (l ^ <span class="h1">2</span> * t) (l • x)) := <span class="h2">by</span>
+      change l ^ <span class="h1">2</span> • fderiv ℝ (u (l ^ <span class="h1">2</span> * t)) (l • x) (l • u (l ^ <span class="h1">2</span> * t) (l • x)) = _
+      rw [map_smul, smul_smul]; congr <span class="h1">1</span>
+    rw [hx, ← smul_add, hm, smul_sub, smul_comm ν]
+  · <span class="h2">have</span> := h.incompressible (l ^ <span class="h1">2</span> * t) (mul_nonneg hl2.le ht) (l • x)
+    simp only [divergence] at this ⊢
+    rw [hf _ (mul_nonneg hl2.le ht)]
+    simp [← Finset.mul_sum, this]
+  · <span class="h2">have</span> := Measure.integral_comp_smul_of_nonneg volume (<span class="h2">fun</span> y => ‖u (l ^ <span class="h1">2</span> * t) y‖ ^ <span class="h1">2</span>) l (hR := hl.le)
+    simp only [norm_smul, mul_pow, integral_const_mul, this, finrank_euclideanSpace_fin, smul_eq_mul]
+    rw [← mul_assoc, zpow_sub₀ hl.ne']
+    simp [div_eq_mul_inv]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-laplacian_comp_smul" title="Lean lemma, proved here: laplacian_comp_smul"><code>laplacian_comp_smul</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-gradient_comp_smul" title="Lean lemma, proved here: gradient_comp_smul"><code>gradient_comp_smul</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Is the definition sensible? <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Two small checks: a fluid at rest is a solution, and the flow <math><mrow><mi>x</mi><mo>↦</mo><mi>x</mi></mrow></math>, which spreads out everywhere, is not.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>isSolution_zero</code></summary>
+<div class="target" id="decl-isSolution_zero"><pre class="shiki stmt"><code><span class="h3">/-- Not vacuous: the fluid at rest is a solution. -/</span>
+<span class="h2">theorem</span><span class="h4"> isSolution_zero</span> {n : ℕ} (ν : ℝ) :
+    IsSolution ν (<span class="h2">fun</span> _ _ => (<span class="h1">0</span> : Space n)) (<span class="h2">fun</span> _ _ => <span class="h1">0</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-isSolution_zero"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of isSolution_zero"><code>  refine ⟨contDiffOn_const, contDiffOn_const, <span class="h2">fun</span> t _ x => ?_, <span class="h2">fun</span> t _ x => ?_⟩
+  · <span class="h2">have</span> h1 : Δ (<span class="h2">fun</span> _ : Space n => (<span class="h1">0</span> : Space n)) x = <span class="h1">0</span> := <span class="h2">by</span> simp
+<span class="h2">    have</span> h2 : gradient (<span class="h2">fun</span> _ : Space n => (<span class="h1">0</span> : ℝ)) x = <span class="h1">0</span> := <span class="h2">by</span> simp [gradient]
+    rw [h1, h2]; simp
+  · simp [divergence]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>not_isSolution_id</code></summary>
+<div class="target" id="decl-not_isSolution_id"><pre class="shiki stmt"><code><span class="h3">/-- Not everything is a solution: the flow `x ↦ x` has divergence `n`. -/</span>
+<span class="h2">theorem</span><span class="h4"> not_isSolution_id</span> {n : ℕ} (hn : <span class="h1">0</span> &#x3C; n) (ν : ℝ) (p : ℝ → Space n → ℝ) :
+    ¬ IsSolution ν (<span class="h2">fun</span> _ x => x) p := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_isSolution_id"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_isSolution_id"><code>  intro h
+<span class="h2">  have</span> := h.incompressible <span class="h1">0</span> le_rfl <span class="h1">0</span>
+  simp [divergence] at this
+  omega</code></pre>
+</div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-NavierStokesScaling"><p class="small"><a href="/blob/d1c1b6ef58f11ae83f1e8fbd349381a985f14311.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the scaling law of the Navier–Stokes equations</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">A classical fact, stated for this project (rung 2 of the ladder in</span>
+<span class="h3">`research/lean/millennium-formalisation-status.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-NavierStokes"><p class="small"><a href="/blob/db20b7041a5fbfb0f03a139efc8d6762c955a7d2.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definitions: the Navier–Stokes equations without outside force</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project, for smooth flows in</span>
+<span class="h3">`n`-dimensional space and all times `t ≥ 0`. This is not one of Clay's four statements: it asks for no</span>
+<span class="h3">bound on the energy and no decay.</span>
+
+<span class="h3">Lean's derivative is 0 where a function has none, so the equations mean what they should only together</span>
+<span class="h3">with the smoothness fields.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian ContDiff
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button>, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details>
+<details class="file"><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-NavierStokesScaling"><p class="small"><a href="/blob/24c0d7c8fe36fced977fbd87c031eb1383aab131.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># The scaling law of the Navier–Stokes equations</span>
+
+<span class="h3">Every term of the momentum equation picks up the same factor `l³`. The energy follows from the change of</span>
+<span class="h3">variables `y = lx`. Two checks of the definition come last: rest is a solution, `x ↦ x` is not.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory Set
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian ContDiff
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-laplacian_comp_smul" title="Lean lemma, proved here: laplacian_comp_smul"><code>laplacian_comp_smul</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-gradient_comp_smul" title="Lean lemma, proved here: gradient_comp_smul"><code>gradient_comp_smul</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-scaling" title="Lean lemma, proved here: scaling"><code>scaling</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-isSolution_zero" title="Lean lemma, proved here: isSolution_zero"><code>isSolution_zero</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-not_isSolution_id" title="Lean lemma, proved here: not_isSolution_id"><code>not_isSolution_id</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-IsSolution" role="dialog" aria-labelledby="pv-decl-IsSolution-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsSolution" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsSolution-h" tabindex="-1" autofocus><code>IsSolution</code></h3>
+<p>The velocity <code>u</code> and pressure <code>p</code>, smooth up to time 0, solve <code>∂ₜu + (u·∇)u = νΔu - ∇p</code>, <code>div u = 0</code>. At time 0 the first equation follows by continuity.</p><pre class="plain stmt"><code>structure IsSolution {n : ℕ} (ν : ℝ) (u : ℝ → Space n → Space n) (p : ℝ → Space n → ℝ) : Prop where
+  smooth_u : ContDiffOn ℝ ∞ (fun z : ℝ × Space n =&gt; u z.1 z.2) (Ici 0 ×ˢ univ)
+  smooth_p : ContDiffOn ℝ ∞ (fun z : ℝ × Space n =&gt; p z.1 z.2) (Ici 0 ×ˢ univ)
+  momentum : ∀ t &gt; 0, ∀ x, deriv (fun s =&gt; u s x) t + fderiv ℝ (u t) x (u t x) =
+    ν • Δ (u t) x - gradient (p t) x
+  incompressible : ∀ t ≥ 0, ∀ x, divergence (u t) x = 0</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p><p><a href="#decl-IsSolution">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-Space" role="dialog" aria-labelledby="pv-decl-Space-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Space" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Space-h" tabindex="-1" autofocus><code>Space</code></h3>
+<p><code>n</code>-dimensional Euclidean space.</p><pre class="plain stmt"><code>abbrev Space (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p><a href="#decl-Space">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-divergence" role="dialog" aria-labelledby="pv-decl-divergence-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-divergence" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-divergence-h" tabindex="-1" autofocus><code>divergence</code></h3>
+<p>The divergence of a vector field: the sum of the <code>∂vᵢ/∂xᵢ</code>.</p><pre class="plain stmt"><code>noncomputable def divergence {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i 1) i</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-divergence">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-laplacian_comp_smul" role="dialog" aria-labelledby="pv-decl-laplacian_comp_smul-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-laplacian_comp_smul" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-laplacian_comp_smul-h" tabindex="-1" autofocus><code>laplacian_comp_smul</code></h3>
+<pre class="plain stmt"><code>theorem laplacian_comp_smul {n : ℕ} (l : ℝ) (v : Space n → Space n) (hv : ContDiff ℝ 2 v)
+    (x : Space n) : Δ (fun y =&gt; v (l • y)) x = l ^ 2 • Δ v (l • x) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-laplacian_comp_smul">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-gradient_comp_smul" role="dialog" aria-labelledby="pv-decl-gradient_comp_smul-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-gradient_comp_smul" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-gradient_comp_smul-h" tabindex="-1" autofocus><code>gradient_comp_smul</code></h3>
+<pre class="plain stmt"><code>theorem gradient_comp_smul {n : ℕ} (l : ℝ) (q : Space n → ℝ) (x : Space n) :
+    gradient (fun y =&gt; q (l • y)) x = l • gradient q (l • x) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-gradient_comp_smul">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-scaling" role="dialog" aria-labelledby="pv-decl-scaling-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-scaling" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-scaling-h" tabindex="-1" autofocus><code>scaling</code></h3>
+<p>If <code>(u, p)</code> solves the unforced equations, so does <code>l u(l²t, lx)</code>, <code>l² p(l²t, lx)</code>, for every <code>l &gt; 0</code>. Its energy is <code>l^(2-n)</code> times the energy of <code>u</code> at time <code>l²t</code>: unchanged in the plane, and smaller under zoom (<code>l &gt; 1</code>) in space. (If the energy is infinite, Lean writes 0 for both sides.)</p><pre class="plain stmt"><code>theorem scaling {n : ℕ} {ν l : ℝ} (hl : 0 &lt; l) {u : ℝ → Space n → Space n}
+    {p : ℝ → Space n → ℝ} (h : IsSolution ν u p) :
+    IsSolution ν (fun t x =&gt; l • u (l ^ 2 * t) (l • x)) (fun t x =&gt; l ^ 2 * p (l ^ 2 * t) (l • x)) ∧
+    ∀ t ≥ 0, ∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2 = l ^ (2 - (n : ℤ)) * ∫ x, ‖u (l ^ 2 * t) x‖ ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><p><a href="#decl-scaling">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-isSolution_zero" role="dialog" aria-labelledby="pv-decl-isSolution_zero-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-isSolution_zero" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-isSolution_zero-h" tabindex="-1" autofocus><code>isSolution_zero</code></h3>
+<p>Not vacuous: the fluid at rest is a solution.</p><pre class="plain stmt"><code>theorem isSolution_zero {n : ℕ} (ν : ℝ) :
+    IsSolution ν (fun _ _ =&gt; (0 : Space n)) (fun _ _ =&gt; 0) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><p><a href="#decl-isSolution_zero">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-not_isSolution_id" role="dialog" aria-labelledby="pv-decl-not_isSolution_id-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_isSolution_id" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_isSolution_id-h" tabindex="-1" autofocus><code>not_isSolution_id</code></h3>
+<p>Not everything is a solution: the flow <code>x ↦ x</code> has divergence <code>n</code>.</p><pre class="plain stmt"><code>theorem not_isSolution_id {n : ℕ} (hn : 0 &lt; n) (ν : ℝ) (p : ℝ → Space n → ℝ) :
+    ¬ IsSolution ν (fun _ x =&gt; x) p := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button></p><p><a href="#decl-not_isSolution_id">Full code, in step 3</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

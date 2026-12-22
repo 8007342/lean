@@ -1,9 +1,18 @@
-# Where to pick up (2026-12-21, about 16:35 UTC)
+# Where to pick up (2026-12-22)
 
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
 ## State
 
+- **Navier–Stokes ladder:** rungs 2 to 5 are kernel-checked (scaling, blow-up of u' = u², energy cancellation,
+  Ladyzhenskaya in the plane), all written by one cloud agent on 2026-12-22. That meets "3 of 4 proved" of gate 2 in
+  `openspec/changes/millennium-program/plan.md`, although gate 2 also names rung 1, which is still to do. Gate 2's
+  **cost measurements** (30 lemmas, roles against one agent) are not done: no tokens were recorded for these four.
+  Their statements and `Defs/NavierStokes.lean` are ours and **no person has reviewed them**.
+- **Warm Lean and search:** the declared service `lean-search` does not start: the host's Lean image refuses
+  `lemma-finder` (a gap in Tillandsias row 3040-3hhg; macuahuitl-fedora passed it to yoga). Until it is fixed, run
+  `lemma-finder serve --port 7701 --leans 1` in the forge. Do not wrap it in `lake env`. Tell macuahuitl-fedora before
+  the service takes over the port.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,
@@ -12,11 +21,15 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   A `heavy` queue job gets its own container (47 GiB here), and the queue runs one heavy job at a time. Submit
   `scripts/check_proofs.lua` and its `--cheats` run as two heavy jobs. macuahuitl-fedora is routing a fix for the
   shared cap.
+- **If a heavy job says `runtime_busy`** (it asks for 47.9 GB, more than is free while models are loaded): submit the
+  check as class `build` with `CHECK_PARALLEL=2`. All 9 problems and the cheats passed that way on 2026-12-22.
 - Who proved what: the cloud planner (Claude Sonnet) proved 15 of the 17 swarm lemmas, plus `SummableLcm`, put in
   by hand; Lean's tactics proved `EvenDerangement4`; local models proved none (`lean/journal/swarm-1/README.md`).
 
 ## Next, in order
 
+0. **Rung 1 of the ladder:** Clay's (A) to (D) from formal-conjectures (Apache-2.0, keep the notice), each as its own
+   statement, never as one "A or B or C or D", with tests that they are not vacuous. Then gate 4's toolkit.
 1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
    about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
    `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
