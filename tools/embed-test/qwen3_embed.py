@@ -44,7 +44,8 @@ def main():
     folder, texts, out = sys.argv[1:4]
     c = json.load(open(os.path.join(folder, "config.json")))
     texts = json.load(open(texts))
-    tok = Tokenizer.from_file(os.path.join(folder, "tokenizer.json")).compile()  # tokenizers 1.0
+    tok = Tokenizer.from_file(os.path.join(folder, "tokenizer.json"))
+    tok = tok.compile() if hasattr(tok, "compile") else tok  # from tokenizers 1.0 on
     ids = [e.ids[:2048] for e in tok.encode_batch(texts)]
     w = Weights(folder)
     heads, kv, hd, eps = c["num_attention_heads"], c["num_key_value_heads"], c["head_dim"], c["rms_norm_eps"]
