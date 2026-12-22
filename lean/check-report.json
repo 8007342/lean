@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-21T16:02:40Z",
+  "checkedAt": "2026-12-22T03:12:04Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -11,6 +11,8 @@
     "LeanBoard/Defs/Erdos269.lean": "81b33a440416b378c1bfc33cfbdb272353c262f08bf320ab9ff9445118308013",
     "LeanBoard/Defs/Erdos889.lean": "e66bc6400d0a90c3e56b26e518e027adca5eff49d5b5eea34bd0ac7ee168e22a",
     "LeanBoard/Defs/Johnson.lean": "a50e93f736904a22b2cf170c292b0247d9317ba42f4a4a6ea7fe39bfb19259b9",
+    "LeanBoard/Defs/NavierStokes.lean": "812fffabb24feca79c5ddbeeded36d8bc685e1cbb241e706d4877a7e02d857f9",
+    "LeanBoard/Proofs/EnergyCancellation.lean": "fccb6f0b6e3893bf5e70d1db492f80a4ae7814884700cfbd3c9cde701bfda6f1",
     "LeanBoard/Proofs/Erdos1084EasyUpperD2.lean": "ca7d579e4d7bcf6351f817bd17d533ef3649ddef8e3e281ab5789219bf649494",
     "LeanBoard/Proofs/Erdos1084EasyUpperD2/CountByOrientation.lean": "6168e200781261b21e61318970f7988b1e2e6ac98519fc6fe9d045b84e56445c",
     "LeanBoard/Proofs/Erdos1084EasyUpperD2/DistOfInner.lean": "06e775b071a059c7b3742e7bf73441cbf579d0a4205efe253038b23b8180c476",
@@ -50,15 +52,22 @@
     "LeanBoard/Proofs/Erdos889V0Gt1/OtherPrime.lean": "ffb3ac0a6ce68503bfe4b400789902cf281f2d57541c28545d14528b11a37150",
     "LeanBoard/Proofs/Erdos889V0Gt1/Split.lean": "f93e59d4cf40806a2e33bd4dcdefe7092734aa60e29220cdd83ac34bbc3bf91a",
     "LeanBoard/Proofs/ExistsPrimeGe.lean": "a12f2e4470142aad98f4203656269b2ee9cb1b3c0423018bad6f829682808e3f",
+    "LeanBoard/Proofs/Ladyzhenskaya.lean": "f8141a0254cae3115d3a29ad5018f7ca33f5f00128cf01d77e03a227a09f46b7",
+    "LeanBoard/Proofs/NavierStokesScaling.lean": "7d37044c8165c721744f50a2389ac59bbd4efc3e11d0d7115305e922ae8d5b9d",
+    "LeanBoard/Proofs/SquareBlowup.lean": "3ec6215e2925eb83b58639a87524e303c25f83e03d5a3a685a16bf1e063c70f4",
+    "LeanBoard/Statements/EnergyCancellation.lean": "9537e1ecec3b9b659e1a3af8eb82278d2c4d7e75621fbec5ed81e43ef889178a",
     "LeanBoard/Statements/Erdos1084EasyUpperD2.lean": "b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7",
     "LeanBoard/Statements/Erdos269Infinite.lean": "3a5eb2d8220446e79ea5e5746372c43ad93fead4e83c6d75933aa191415eab85",
     "LeanBoard/Statements/Erdos835Known.lean": "e49c8dc11425ea74361b6f344a27d35d8eed21d3534b98559835b1d1f9867d0c",
     "LeanBoard/Statements/Erdos889V0Gt1.lean": "64942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1",
     "LeanBoard/Statements/ExistsPrimeGe.lean": "a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b",
+    "LeanBoard/Statements/Ladyzhenskaya.lean": "54b11901ddfcce2385b4d45b3d5332ad830657de0b48a970231b40ee8652678b",
+    "LeanBoard/Statements/NavierStokesScaling.lean": "38e353c3859e96399b4ade71cfef28979791eff884297a63759bbc30500b6965",
+    "LeanBoard/Statements/SquareBlowup.lean": "5ba4be34b88a9aa1a3ab31dd9d15d74df8a0b08896222647864178b445b6f65b",
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "e1f6597dc099d5a4c391c96d26c27a9ad3ba47aa0bc5b11de289cd5c010706fd",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "323e44fe4209241c2daec1fbda9f5ddeee843f549b21b5abf45820e3fbdaeef9"
+    "statements.lock": "733ceafef106c8783e7dacf84e9c2c82dc9b3f4121c551d41aff8b2936e732b7"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -92,6 +101,34 @@
     "erdos-835": {
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
       "module": "Erdos835Known",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-square-blowup": {
+      "decl": "NavierStokes.square_blowup",
+      "module": "SquareBlowup",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-scaling": {
+      "decl": "NavierStokes.scaling",
+      "module": "NavierStokesScaling",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-energy-cancellation": {
+      "decl": "NavierStokes.energy_cancellation",
+      "module": "EnergyCancellation",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-ladyzhenskaya": {
+      "decl": "NavierStokes.ladyzhenskaya",
+      "module": "Ladyzhenskaya",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
