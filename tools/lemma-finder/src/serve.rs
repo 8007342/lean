@@ -293,7 +293,10 @@ fn refuse(reason: &str, detail: &str, retry: Option<u64>) -> Value {
 
 fn hit(index: &Index, (score, i): (f32, usize), source: &str) -> Value {
     let r = index.record(i);
-    json!({ "name": r.name, "kind": r.kind, "signature": index::without_types(r.signature), "module": r.module,
+    // Records hold `name.{u} (x : X) : T`; the name is already a field.
+    let sig = r.signature.strip_prefix(r.name).unwrap_or(r.signature);
+    let sig = sig.strip_prefix(".{").map_or(sig, |s| s.split_once('}').map_or(s, |(_, s)| s));
+    json!({ "name": r.name, "kind": r.kind, "signature": index::without_types(sig.trim()), "module": r.module,
             "line": r.line.parse::<u64>().unwrap_or(0), "score": (score as f64 * 1000.0).round() / 1000.0, "source": source })
 }
 
@@ -360,7 +363,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
     if hits.is_empty() {
         let mut v = refuse("no-confident-hit", "nothing above the floor", None);
         v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
-        v["floor"] = embed::profile().floor.into();
+        v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
         return v;
     }

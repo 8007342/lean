@@ -2,7 +2,8 @@
 
 `lemma-finder serve --port 7701 [--leans 1] [--recycle 300]` keeps the Mathlib index and Lean warm in one
 long-lived process. In the project's service slot (`.tillandsias/config.toml`, `[[services]]` named
-`lean-search`) it listens on **127.0.0.1:7701 of the forge's own network namespace**: only this forge reaches it.
+`lean-search`) it listens on **127.0.0.1:7701 of the forge's own network namespace**: only this forge reaches it.**The fixed port is safe only because the slot shares the forge's network namespace and one forge serves exactly
+one project.** Whoever changes either of these must give each project its own socket or port first.
 
 ## Wire
 
@@ -10,7 +11,7 @@ TCP, one JSON object per line each way; a connection may carry many requests, an
 and reply has `"v": 1`. A request with another `v` gets `refused: "bad-version"`.
 
 Optional on every request: `trace` (32 hex digits) and `parent` (16 hex digits), so the server's span joins the
-caller's OpenTelemetry trace. Every reply carries `span: {trace, id}`.
+caller's OpenTelemetry trace. Every reply carries `span: {trace, id}`, except `bad-version` and a line that is not JSON.
 
 ## Requests
 
@@ -69,3 +70,10 @@ One OpenTelemetry span per request, as OTLP JSON (one `resourceSpans` object per
 | `exact?` | about 10 s | 28 to 77 ms |
 | `search` by name | | under 1 ms |
 | `search` by meaning | | 80 ms with the embedding, 10 ms for a question asked before |
+
+## Fixtures
+
+`stub/fixtures.jsonl`: one `{request, reply}` pair per line, taken from the real service, for callers' tests that
+must not depend on a live service. The line marked `"when": "constructed …"` was written by hand from the real message, since the embedding
+service could not be stopped for it. A caller should also test a closed port (no service) and a `mathlib_commit` that
+differs from its own manifest.
