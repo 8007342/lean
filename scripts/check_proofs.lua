@@ -36,6 +36,55 @@ local function capture(cmd)
   return out
 end
 
+-- Telemetry: one OpenTelemetry span per Lean call and per run, in the files of `lemma-finder serve`, so that one
+-- report covers both. Counts, times and module names only. `CHECK_TRACE=0` turns it off. It never changes a verdict.
+local TRACE = os.getenv("CHECK_TRACE") ~= "0" and ((os.getenv("HOME") or "") .. "/.cache/tillandsias-project/telemetry")
+local function hex(n)
+  local r = assert(io.open("/dev/urandom", "rb"))
+  local b = r:read(n); r:close()
+  return (b:gsub(".", function(c) return ("%02x"):format(c:byte()) end))
+end
+local trace_id, root_id = hex(16), hex(8)
+local function span(name, id, parent, t0, t1, attrs)
+  if not (TRACE and t0 and t1) then return end
+  local as = {}
+  for k, v in pairs(attrs) do
+    as[#as + 1] = ('{"key":"%s","value":{"%s":"%s"}}'):format(k, math.type(v) == "integer" and "intValue" or "stringValue",
+      (tostring(v):gsub('[^%w%._%-/ ]', "_")))
+  end
+  local f = io.open(("%s/spans-%d.jsonl"):format(TRACE, os.time() // 86400), "a")
+  if not f then return end
+  f:write(('{"resourceSpans":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"check-proofs"}}]},'
+    .. '"scopeSpans":[{"scope":{"name":"check-proofs"},"spans":[{"traceId":"%s","spanId":"%s",%s"name":"%s","kind":1,'
+    .. '"startTimeUnixNano":"%s","endTimeUnixNano":"%s","attributes":[%s]}]}]}]}\n')
+    :format(trace_id, id, parent and ('"parentSpanId":"%s",'):format(parent) or "", name, t0, t1, table.concat(as, ",")))
+  f:close()
+end
+
+-- Wraps a Lean command so that it notes its own start and end, and waits when the host has no memory for it just now
+-- (exit 69, `runtime_busy`: nothing ran, so there is no verdict to lose). After about 5 minutes it gives up as before.
+local stamps = {}
+local function lean(cmd, name, attrs)
+  local tmp = os.tmpname()
+  stamps[#stamps + 1] = { tmp = tmp, name = name, attrs = attrs }
+  local t = q(tmp)
+  return ("( n=0; while :; do s=$(date +%%s%%N); %s >%s.out 2>&1; rc=$?; e=$(date +%%s%%N); "
+    .. "if [ $rc = 69 ] && [ $n -lt 20 ] && grep -q runtime_busy %s.out; then n=$((n+1)); sleep 15; else break; fi; done; "
+    .. "echo $s $e $rc $n >%s; cat %s.out; rm -f %s.out; exit $rc )"):format(cmd, t, t, t, t, t)
+end
+-- Writes the spans of the calls that have ended.
+local function flush()
+  for _, x in ipairs(stamps) do
+    local f = io.open(x.tmp)
+    local t0, t1, rc, n = (f and f:read("a") or ""):match("(%d+) (%d+) (%d+) (%d+)")
+    if f then f:close() end
+    os.remove(x.tmp)
+    x.attrs["exit"], x.attrs["busy.retries"] = math.tointeger(rc or 0), math.tointeger(n or 0)
+    span(x.name, hex(8), root_id, t0, t1, x.attrs)
+  end
+  stamps = {}
+end
+
 local function hashes(paths)
   local res = {}
   if #paths == 0 then return res end
@@ -84,9 +133,12 @@ local function each(items, cmd, done)
   for first = 1, #items, PARALLEL do
     local running = {}
     for i = first, math.min(first + PARALLEL - 1, #items) do
-      running[#running + 1] = { items[i], start(cmd(items[i]) .. " 2>&1") }
+      running[#running + 1] = { items[i], start(cmd(items[i])) }
     end
-    for _, r in ipairs(running) do done(r[1], finish(r[2])) end
+    local results = {}
+    for j, r in ipairs(running) do results[j] = table.pack(finish(r[2])) end
+    flush()
+    for j, r in ipairs(running) do done(r[1], table.unpack(results[j], 1, 3)) end
   end
 end
 
@@ -102,7 +154,8 @@ end
 local function check(items)
   local replay = {}
   each(items, function(it)
-    return table.concat({ "lake env lean --run CheckProof.lean", q(it.decl), q(it.stmt), q(it.proof) }, " ")
+    return lean(table.concat({ "lake env lean --run CheckProof.lean", q(it.decl), q(it.stmt), q(it.proof) }, " "),
+      "check.statement", { ["check.module"] = it.proof })
   end, function(it, ok, out)
     local modules
     it.level, it.axioms, modules, it.reason = out:match("^([^\t\n]*)\t([^\t\n]*)\t([^\t\n]*)\t([^\n]*)\n$")
@@ -117,7 +170,8 @@ local function check(items)
   each(replay, function(it)
     -- leanchecker also replays every module whose name starts with a given one, all at once, and each
     -- replay loads Mathlib. One thread makes it replay them in turn, so memory stays that of one replay.
-    return "lake env env LEAN_NUM_THREADS=1 leanchecker " .. table.concat(it.replay, " ")
+    return lean("lake env env LEAN_NUM_THREADS=1 leanchecker " .. table.concat(it.replay, " "),
+      "check.replay", { ["check.module"] = it.proof, ["check.replayed_modules"] = #it.replay })
   end, function(it, ok, out, stopped)
     if ok then
       it.level = "kernel-checked"
@@ -207,7 +261,8 @@ local function problems_command(changed_only)
     .. "CheckProof.lean statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
     .. "find LeanBoard -name '*.lean'; } | LC_ALL=C sort")
   local inputs = hashes(input_files)
-  capture("lake build 2>&1")
+  capture(lean("lake build", "check.build", { ["check.module"] = "LeanBoard" }))
+  flush()
   lap("build")
 
   local items = {}
@@ -263,7 +318,8 @@ local EXPECT = {
 }
 
 local function cheats_command()
-  capture("lake build Cheats 2>&1")
+  capture(lean("lake build Cheats", "check.build", { ["check.module"] = "Cheats" }))
+  flush()
   local items = {}
   for _, f in ipairs(list("ls Cheats/Statements")) do
     local name = f:match("^(.*)%.lean$")
@@ -296,4 +352,7 @@ end
 
 local commands = { ["--cheats"] = cheats_command, ["--changed"] = function() problems_command(true) end, ["--lock"] = lock_command }
 if arg[1] and not commands[arg[1]] then die("unknown option " .. arg[1]) end
-(commands[arg[1]] or problems_command)()
+local function now() local p = io.popen("date +%s%N"); local t = p:read("l"); p:close(); return t end
+local began = now()
+;(commands[arg[1]] or problems_command)()
+span("check.run", root_id, nil, began, now(), { ["check.mode"] = ((arg[1] or "full"):gsub("^%-+", "")), ["check.parallel"] = PARALLEL })

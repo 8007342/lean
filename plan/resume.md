@@ -22,8 +22,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   again (both according to macuahuitl-fedora).
 - **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
-- **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
-  no output; macuahuitl-fedora is filing that). Run them directly in the forge, side by side: about 3 minutes for both.
+- **Next bottleneck, measured 2026-12-22:** the full check loads Mathlib 94 times for the replay. `lean/ReplayOnce.lean` does the replay in 6 s instead of
+  153 s; the design and what must pass before it may be trusted are in `plan/bottlenecks.md`.
+- **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
+  (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,

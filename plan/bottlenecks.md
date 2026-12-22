@@ -72,7 +72,45 @@ arms are 64,000 and 39,000. A built-in agent with four tools still uses 24,719, 
 4. **Setup and surprises**, not in any trace: an old image, a program built for a newer system library, a service container that vanished, queue
    jobs that fail without a log, a draft refused by the command check and sent again. Tonight they cost more than Lean did.
 
+## Measured on 2026-12-22, after the warm Mathlib
+
+**Is Lean the bottleneck? Not while proofs are written. In the full check yes, but for loading Mathlib, not for the mathematics.**
+
+| Loop | Time | Where it goes |
+|---|---|---|
+| Writing proofs (five runs of last night, 528 s from first to last check) | Lean 42 s, 8 % | The other 92 % is the writer: reading, thinking, writing. Waiting for a free Lean: 0 s. A search: 24 ms |
+| Full check of 20 proofs (one timed run) | 194 s | kernel replay 153 s, statements and axioms 38 s, build 3 s |
+
+The replay costs about 3 s **per file** (309 s for 94 files, two at once on average), whatever is in the file: `leanchecker` imports Mathlib again for each. So
+splitting a proof into more files makes the full check slower. The same replay on one loaded Mathlib (`lean/ReplayOnce.lean`, two runs):
+
+| | `leanchecker` | One Mathlib |
+|---|---|---|
+| All 20 proofs | 153 s | **6 s**: 1.9 s loading, 2.1 s replay on 20 threads, the rest is starting |
+| The largest, Erdős 835 (13 files) | 36.8 s | 2.0 to 2.1 s, half of it one lemma, `CoreK6Type33` |
+| The cheat `SkipKernel` | rejected | rejected |
+
+**Design, in order**
+
+1. **One replay for all proofs.** `check_proofs.lua` calls `ReplayOnce` once for all of them. It uses the same kernel function as `leanchecker` and is
+   stricter in one way: it also replays `Defs`, and builds on constants that the kernel has just checked. Before it may say `proved`: the whole
+   cheat suite through it, the same verdicts as `leanchecker` on every proof, a cheat with the same name in two files, and a yes from the
+   operator, because this is the part that we trust. Releases can keep `leanchecker` as a second opinion.
+2. **The statement check in the same process** (38 s now, 20 loads of Mathlib). It would read the environment that was just replayed. Expected,
+   not measured: the full check in about 15 s.
+3. **Then no cache is needed** for replays. If the board grows to thousands of files: a cache keyed by the hash of the compiled file, its
+   imports and the toolchain. `--changed` already does this per problem.
+4. **The writer**, the real bottleneck of the other loop. More writers on finer lemmas (2.2 times faster for 2.7 times the tokens, one trial), and
+   smaller edits instead of whole files. To see more, the trace needs spans for the writer: tokens, and time to the first check.
+
+**Queue jobs:** in a queue job every Lean call asks for a container as large as the job's ceiling (19 GB), so several at once are refused
+(`runtime_busy`). That was the unexplained failure of 2026-12-22. Give each call its own size:
+`env TILLANDSIAS_LEAN_MEMORY_MIB=6000 CHECK_PARALLEL=3 lua scripts/check_proofs.lua`. The checker now also waits and tries again.
+
 ## How to measure
+
+- **`lua scripts/bottleneck.lua`** ranks the last full check, call by call, and sums up the warm Lean and the search. `check_proofs.lua` writes one
+  span per Lean call; `CHECK_TRACE=0` turns that off.
 
 - Check with `lua scripts/warm_check.lua <run> <file>`; it labels the check. Run `lua scripts/warm_check.lua <run> start`
   **before** you start to think, or the first draft is not in the numbers.
