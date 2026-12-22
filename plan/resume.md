@@ -12,13 +12,13 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Uniqueness of smooth periodic solutions** (problem 10 of that plan) is proved: `ns-periodic-uniqueness`, one cloud agent.
   No person has reviewed the statement. No tokens were recorded per lemma.
 - **Warm Lean and search run as a service** (2026-12-22): `services.ensure {name: lean-search}`, port 7701, two Leans.
-  A check of a real proof file takes 2.7 s (median of 24); a trivial one 15 to 30 ms. Local Experts answer Mathlib
+  A check of a real proof file takes 0.1 to 2 s, a trivial one 15 to 30 ms (`plan/bottlenecks.md`). Local Experts answer Mathlib
   questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
   glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
-- **Telemetry:** spans written before the service of 2026-12-22 restarts can be garbled (306 of about 7,400 lines), because
-  threads wrote in pieces. Fixed in `serve.rs`; the running service needs a restart to use it. Skip lines that do not parse.
+- **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
+- **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
 - **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
-  no output). Run directly in the forge, the check passed in 3 min 21 s.
+  no output; macuahuitl-fedora is filing that). Run them directly in the forge, side by side: about 3 minutes for both.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,
@@ -35,10 +35,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Sobolev's L^6 inequality on R^3** (problem 5 of that plan; the general form is in Mathlib), then **Mertens' first theorem**
-   (problem 11) as the measured run that gate 2 still needs: 30 or more lemmas, roles against one agent, the same budget. Record
-   for each lemma the time for writing, searching, Lean, waiting, the final check and setup; fix the largest share first.
-   Known next speed-up: each check elaborates its dependencies again, so keep them loaded.
+0. **Read `plan/bottlenecks.md`.** Problems 5, 7, 9, 11, 12 and (for the right half of the strip) 13 of that plan are proved, and
+   Mertens' second theorem. Next: (a) several writers at once on one outline, against one agent, with tokens recorded: the
+   comparison of gate 2; (b) problem 8, Liouville on R^n, which Mathlib lacks; (c) problem 14, the zero-free region, which can
+   use the growth bound in `Proofs/ZetaZeros/Growth.lean`.
 1. **Mathlib search: done, the 4B stays.** Neither the 8B index nor a small reranker beat it (`plan/mathlib-access.md`, result of
    trial 2). Local Experts now answer Mathlib questions with it.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.

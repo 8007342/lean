@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How many zeros zeta has near a given height · Lean progress board</title><meta name="description" content="The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T there are at most about log T zeros. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#6b3fa0;--ad:#c4a3f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/" aria-current="page">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Dots on a vertical line. A shaded band across the line holds a few of them." focusable="false">
+<rect class="ft" x="48" y="34" width="64" height="24"/>
+<path class="si" d="M80 4 V96"/>
+<circle class="sa" cx="80" cy="88" r="3"/><circle class="sa" cx="80" cy="70" r="3"/><circle class="sa" cx="80" cy="54" r="3"/><circle class="sa" cx="80" cy="46" r="3"/><circle class="sa" cx="80" cy="38" r="3"/><circle class="sa" cx="80" cy="26" r="3"/><circle class="sa" cx="80" cy="14" r="3"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>How many zeros zeta has near a given height</h1></div></div>
+<section aria-label="The problem"><p class="lead">The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T there are at most about log T zeros.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>#</mi><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>s</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo separator="true">,</mo><mtext> </mtext><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>−</mo><mi>T</mi><mi>|</mi><mo>≤</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo>≤</mo><mi>C</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>T</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\#\{ s : \zeta(s) = 0,\ \operatorname{Re} s \ge \tfrac12,\ |\operatorname{Im} s - T| \le \tfrac12 \} \le C \log T</code></pre></details>
+<p class="small">Source: Classical (Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9); stated in this repository, after problem 13 in openspec/changes/millennium-program/plan.md</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> A textbook step on the way to counting all zeros up to a height, which Riemann described in 1859 and von Mangoldt proved. It does not touch the Riemann hypothesis itself.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Jensen’s bound for the number of zeros comes from Mathlib.</p>
+<p><strong>Elsewhere.</strong> We did not find it in Mathlib, and have not searched other projects.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/Complex/JensenFormula.lean">Mathlib: Jensen’s formula</a>. The bound for the number of zeros in a disc.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>A function that is not too large on the edge of a disc and not too small at its centre cannot have many zeros inside. We use this for zeta in a disc round <math><mrow><mn>2</mn><mo>+</mo><mi>i</mi><mi>T</mi></mrow></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>zeta_zeros_near_height</code></summary><div class="target" id="statement-ZetaZeros">
+<pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every height `T ≥ 2`: the zeros `s` of the Riemann zeta function with `1/2 ≤ Re s` and</span>
+<span class="h3">`|Im s - T| ≤ 1/2` are finite in number, and there are at most `C log T` of them. Each zero is counted once. -/</span>
+<span class="h2">theorem</span><span class="h4"> zeta_zeros_near_height</span> : ∃ C : ℝ, ∀ T : ℝ, <span class="h1">2</span> ≤ T →
+    {s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.Finite ∧
+      ({s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.ncard : ℝ) ≤ C * Real.log T := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>A series that reaches further left <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>The series <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo movablelimits="false">∑</mo><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup></mrow></math> converges only for <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow></math>. Compare each term with the integral of <math><msup><mi>t</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup></math> from <math><mi>n</mi></math> to <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math>. Multiplied by <math><mrow><mi>s</mi><mo>−</mo><mn>1</mn></mrow></math>, the difference is</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup><mo>+</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></msup><mo>−</mo><msup><mi>n</mi><mrow><mn>1</mn><mo>−</mo><mi>s</mi></mrow></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>a_n(s) = (s-1)\,n^{-s} + (n+1)^{1-s} - n^{1-s}.</code></pre></details></div>
+
+<p>The power <math><msup><mi>t</mi><mrow class="tml-med-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup></math> changes slowly, and so <math><mrow><mi>|</mi><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mi>|</mi><mi>s</mi><mo>−</mo><mn>1</mn><mi>|</mi><mspace width="0.1667em"></mspace><mi>|</mi><mi>s</mi><mi>|</mi><mspace width="0.1667em"></mspace><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. These numbers have a finite sum for every <math><mi>s</mi></math> with <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow></math>. In Lean the numbering starts at <math><mn>0</mn></math>, so the term with index <math><mi>n</mi></math> there is <math><msub><mi>a</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></math> here.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean definition: <code>term</code></summary>
+<div class="target" id="decl-term"><pre class="shiki stmt"><code><span class="h3">/-- One term of a series for `(s - 1) ζ(s) - 1` that converges for `Re s > 0`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> term</span> (n : ℕ) (s : ℂ) : ℂ :=
+  (s - <span class="h1">1</span>) * ((n + <span class="h1">1</span> : ℝ) : ℂ) ^ (-s) + (((n + <span class="h1">1</span> + <span class="h1">1</span> : ℝ) : ℂ) ^ (<span class="h1">1</span> - s) - ((n + <span class="h1">1</span> : ℝ) : ℂ) ^ (<span class="h1">1</span> - s))</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>norm_cpow_sub_le</code></summary>
+<div class="target" id="decl-norm_cpow_sub_le"><pre class="shiki stmt"><code><span class="h3">/-- The power `t ^ (-s)` changes slowly after `m`. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_cpow_sub_le</span> {m t : ℝ} (hm : <span class="h1">0</span> &#x3C; m) (h1 : m ≤ t) (h2 : t ≤ m + <span class="h1">1</span>) {s : ℂ} (hs : <span class="h1">0</span> &#x3C; s.re) :
+    ‖(t : ℂ) ^ (-s) - (m : ℂ) ^ (-s)‖ ≤ ‖s‖ * m ^ (-s.re - <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 13 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_cpow_sub_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_cpow_sub_le"><code><span class="h2">  have</span> h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (s := Icc m (m + <span class="h1">1</span>)) (C := ‖s‖ * m ^ (-s.re - <span class="h1">1</span>))
+    (f := <span class="h2">fun</span> y : ℝ => (y : ℂ) ^ (-s)) (f' := <span class="h2">fun</span> y : ℝ => -s * (y : ℂ) ^ (-s - <span class="h1">1</span>))
+    (<span class="h2">fun</span> y hy => (hasDerivAt_cpow (hm.trans_le hy.<span class="h1">1</span>) (-s)).hasDerivWithinAt)
+    (<span class="h2">fun</span> y hy => <span class="h2">by</span>
+<span class="h2">      have</span> hy0 : <span class="h1">0</span> &#x3C; y := hm.trans_le hy.<span class="h1">1</span>
+      rw [norm_mul, norm_neg, norm_cpow_eq_rpow_re_of_pos hy0]
+      simp only [sub_re, neg_re, one_re]
+      exact mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_nonpos hm hy.<span class="h1">1</span> (<span class="h2">by</span> linarith)) (norm_nonneg s))
+    (convex_Icc _ _) (left_mem_Icc.<span class="h1">2</span> (<span class="h2">by</span> linarith)) ⟨h1, h2⟩
+  refine h.trans ?_
+<span class="h2">  have</span> : ‖t - m‖ ≤ <span class="h1">1</span> := <span class="h2">by</span> rw [Real.norm_of_nonneg (<span class="h2">by</span> linarith)]; linarith
+<span class="h2">  have</span> hp : <span class="h1">0</span> ≤ ‖s‖ * m ^ (-s.re - <span class="h1">1</span>) := <span class="h2">by</span> positivity
+  nlinarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-hasDerivAt_cpow" title="Lean lemma, proved here: hasDerivAt_cpow"><code>hasDerivAt_cpow</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>norm_term_le</code></summary>
+<div class="target" id="decl-norm_term_le"><pre class="shiki stmt"><code><span class="h3">/-- The terms fall like `n ^ (-Re s - 1)`. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_term_le</span> (n : ℕ) {s : ℂ} (hs : <span class="h1">0</span> &#x3C; s.re) :
+    ‖term n s‖ ≤ ‖s - <span class="h1">1</span>‖ * ‖s‖ * (n + <span class="h1">1</span> : ℝ) ^ (-s.re - <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><details class="pf"><summary>Lean proof, 24 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_term_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_term_le"><code><span class="h2">  have</span> hm : (<span class="h1">0</span> : ℝ) &#x3C; n + <span class="h1">1</span> := <span class="h2">by</span> positivity
+  set m : ℝ := n + <span class="h1">1</span><span class="h2"> with</span> hmdef
+<span class="h2">  let</span> φ : ℝ → ℂ := <span class="h2">fun</span> t => (s - <span class="h1">1</span>) * ((t : ℂ) - m) * (m : ℂ) ^ (-s) + (t : ℂ) ^ (<span class="h1">1</span> - s)
+<span class="h2">  have</span> hφ : ∀ t ∈ Icc m (m + <span class="h1">1</span>), HasDerivWithinAt φ (-(s - <span class="h1">1</span>) * ((t : ℂ) ^ (-s) - (m : ℂ) ^ (-s))) (Icc m (m + <span class="h1">1</span>)) t := <span class="h2">by</span>
+    intro t ht
+<span class="h2">    have</span> h1 : HasDerivAt (<span class="h2">fun</span> t : ℝ => (s - <span class="h1">1</span>) * ((t : ℂ) - m) * (m : ℂ) ^ (-s)) ((s - <span class="h1">1</span>) * <span class="h1">1</span> * (m : ℂ) ^ (-s)) t :=
+      (((hasDerivAt_id (t : ℂ)).comp_ofReal.sub_const _).const_mul _).mul_const _
+<span class="h2">    have</span> h2 := hasDerivAt_cpow (hm.trans_le ht.<span class="h1">1</span>) (<span class="h1">1</span> - s)
+    rw [<span class="h2">show</span><span class="h1"> 1</span> - s - <span class="h1">1</span> = -s <span class="h2">by</span> ring] at h2
+    convert (h1.add h2).hasDerivWithinAt <span class="h2">using</span><span class="h1"> 1</span>
+    ring
+<span class="h2">  have</span> h := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (C := ‖s - <span class="h1">1</span>‖ * (‖s‖ * m ^ (-s.re - <span class="h1">1</span>))) hφ
+    (<span class="h2">fun</span> t ht => <span class="h2">by</span>
+      rw [norm_mul, norm_neg]
+      exact mul_le_mul_of_nonneg_left (norm_cpow_sub_le hm ht.<span class="h1">1</span> ht.<span class="h1">2</span> hs) (norm_nonneg _))
+    (convex_Icc _ _) (left_mem_Icc.<span class="h1">2</span> (<span class="h2">by</span> linarith)) (right_mem_Icc.<span class="h1">2</span> (<span class="h2">by</span> linarith))
+<span class="h2">  have</span> e : φ (m + <span class="h1">1</span>) - φ m = term n s := <span class="h2">by</span>
+    simp only [φ, term, ← hmdef]
+    push_cast
+    ring
+  rw [e] at h
+  refine h.trans_eq ?_
+  rw [add_sub_cancel_left, norm_one]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-hasDerivAt_cpow" title="Lean lemma, proved here: hasDerivAt_cpow"><code>hasDerivAt_cpow</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_cpow_sub_le" title="Lean lemma, proved here: norm_cpow_sub_le"><code>norm_cpow_sub_le</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Zeta grows slowly <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>For <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>&gt;</mo><mn>1</mn></mrow></math> the differences of powers cancel in a row, and <math><mrow><mn>1</mn><mo>+</mo><mo movablelimits="false">∑</mo><msub><mi>a</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Both sides are analytic for <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, so they agree there too. Hence, for <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow></math> and <math><mrow><mi>s</mi><mo>≠</mo><mn>1</mn></mrow></math>,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mfrac><mn>1</mn><mrow><mi>|</mi><mi>s</mi><mo>−</mo><mn>1</mn><mi>|</mi></mrow></mfrac><mo>+</mo><mi>|</mi><mi>s</mi><mi>|</mi><mrow><munder><mo movablelimits="false">∑</mo><mi>n</mi></munder></mrow><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>δ</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>|\zeta(s)| \le \frac{1}{|s-1|} + |s| \sum_n n^{-\delta-1}.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>one_add_tsum_term_of_one_lt</code></summary>
+<div class="target" id="decl-one_add_tsum_term_of_one_lt"><pre class="shiki stmt"><code><span class="h3">/-- For `Re s > 1` the series is `(s - 1) ζ(s) - 1`. -/</span>
+<span class="h2">theorem</span><span class="h4"> one_add_tsum_term_of_one_lt</span> {s : ℂ} (hs : <span class="h1">1</span> &#x3C; s.re) : <span class="h1">1</span> + ∑' n, term n s = (s - <span class="h1">1</span>) * riemannZeta s := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><details class="pf"><summary>Lean proof, 42 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-one_add_tsum_term_of_one_lt"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of one_add_tsum_term_of_one_lt"><code><span class="h2">  let</span> u : ℕ → ℂ := <span class="h2">fun</span> n => ((n + <span class="h1">1</span> : ℝ) : ℂ) ^ (<span class="h1">1</span> - s)
+<span class="h2">  have</span> hz : HasSum (<span class="h2">fun</span> n : ℕ => (s - <span class="h1">1</span>) * ((n + <span class="h1">1</span> : ℝ) : ℂ) ^ (-s)) ((s - <span class="h1">1</span>) * riemannZeta s) := <span class="h2">by</span>
+    refine HasSum.mul_left _ ?_
+<span class="h2">    have</span> h1 : Summable <span class="h2">fun</span> n : ℕ => <span class="h1">1</span> / ((n : ℂ) + <span class="h1">1</span>) ^ s := <span class="h2">by</span>
+<span class="h2">      have</span> := (summable_nat_add_iff <span class="h1">1</span>).<span class="h1">2</span> (Complex.summable_one_div_nat_cpow.<span class="h1">2</span> hs)
+      simpa <span class="h2">using</span> this
+<span class="h2">    have</span> h2 := h1.hasSum
+    rw [← zeta_eq_tsum_one_div_nat_add_one_cpow hs] at h2
+    refine h2.congr_fun <span class="h2">fun</span> n => ?_
+    push_cast
+    rw [cpow_neg, one_div]
+<span class="h2">  have</span> hu : HasSum (<span class="h2">fun</span> n => u (n + <span class="h1">1</span>) - u n) (-<span class="h1">1</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> hsum : Summable <span class="h2">fun</span> n => u (n + <span class="h1">1</span>) - u n := <span class="h2">by</span>
+      refine ((summable_term (<span class="h2">by</span> linarith : <span class="h1">0</span> &#x3C; s.re)).sub hz.summable).congr <span class="h2">fun</span> n => ?_
+      simp only [term, u]
+      push_cast
+      ring
+<span class="h2">    have</span> ht : Tendsto u atTop (𝓝 <span class="h1">0</span>) := <span class="h2">by</span>
+      rw [tendsto_zero_iff_norm_tendsto_zero]
+<span class="h2">      have</span> e : ∀ n : ℕ, ‖u n‖ = (n + <span class="h1">1</span> : ℝ) ^ (-(s.re - <span class="h1">1</span>)) := <span class="h2">by</span>
+        intro n
+        simp only [u]
+        rw [norm_cpow_eq_rpow_re_of_pos (<span class="h2">by</span> positivity)]
+        simp
+      simp_rw [e]
+      exact (tendsto_rpow_neg_atTop (<span class="h2">by</span> linarith)).comp (tendsto_atTop_add_const_right _ _ tendsto_natCast_atTop_atTop)
+<span class="h2">    have</span> h3 := hsum.hasSum.tendsto_sum_nat
+    simp_rw [Finset.sum_range_sub] at h3
+<span class="h2">    have</span> h4 := tendsto_nhds_unique h3 (ht.sub_const (u <span class="h1">0</span>))
+<span class="h2">    have</span> h5 : u <span class="h1">0</span> = <span class="h1">1</span> := <span class="h2">by</span> simp [u]
+    rw [h5, zero_sub] at h4
+    rw [← h4]
+    exact hsum.hasSum
+<span class="h2">  have</span> h := (hz.add hu).tsum_eq
+<span class="h2">  have</span> e : (<span class="h2">fun</span> n : ℕ => (s - <span class="h1">1</span>) * ((n + <span class="h1">1</span> : ℝ) : ℂ) ^ (-s) + (u (n + <span class="h1">1</span>) - u n)) = <span class="h2">fun</span> n => term n s := <span class="h2">by</span>
+    funext n
+    simp only [term, u]
+    push_cast
+    ring
+  rw [e] at h
+  rw [h]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_term" title="Lean lemma, proved here: summable_term"><code>summable_term</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>one_add_tsum_term</code></summary>
+<div class="target" id="decl-one_add_tsum_term"><pre class="shiki stmt"><code><span class="h3">/-- The same for `Re s > 0`, by analytic continuation. -/</span>
+<span class="h2">theorem</span><span class="h4"> one_add_tsum_term</span> {s : ℂ} (hs : <span class="h1">0</span> &#x3C; s.re) : <span class="h1">1</span> + ∑' n, term n s = riemannZeta₁ s := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><details class="pf"><summary>Lean proof, 35 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-one_add_tsum_term"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of one_add_tsum_term"><code><span class="h2">  let</span> δ := s.re / <span class="h1">2</span>
+<span class="h2">  have</span> hδ : <span class="h1">0</span> &#x3C; δ := <span class="h2">by</span> simp only [δ]; linarith
+<span class="h2">  let</span> R := ‖s‖ + <span class="h1">3</span>
+<span class="h2">  let</span> U : Set ℂ := {z | δ &#x3C; z.re} ∩ Metric.ball <span class="h1">0</span> R
+<span class="h2">  have</span> hUo : IsOpen U := (isOpen_lt continuous_const continuous_re).inter Metric.isOpen_ball
+<span class="h2">  have</span> hUc : Convex ℝ U := (convex_halfSpace_re_gt δ).inter (convex_ball <span class="h1">0</span> R)
+<span class="h2">  have</span> hterm : ∀ n, Differentiable ℂ (term n) := <span class="h2">by</span>
+    intro n
+<span class="h2">    have</span> h1 : ((n + <span class="h1">1</span> : ℝ) : ℂ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> positivity : (n + <span class="h1">1</span> : ℝ) ≠ <span class="h1">0</span>)
+<span class="h2">    have</span> h2 : ((n + <span class="h1">1</span> + <span class="h1">1</span> : ℝ) : ℂ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> positivity : (n + <span class="h1">1</span> + <span class="h1">1</span> : ℝ) ≠ <span class="h1">0</span>)
+    intro z
+    refine ((differentiableAt_id.sub_const <span class="h1">1</span>).mul (differentiableAt_id.neg.const_cpow (.inl h1))).add
+      (((differentiableAt_const <span class="h1">1</span>).sub differentiableAt_id |>.const_cpow (.inl h2)).sub
+        ((differentiableAt_const <span class="h1">1</span>).sub differentiableAt_id |>.const_cpow (.inl h1)))
+<span class="h2">  have</span> hd : DifferentiableOn ℂ (<span class="h2">fun</span> z => <span class="h1">1</span> + ∑' n, term n z) U := <span class="h2">by</span>
+    refine (differentiableOn_const <span class="h1">1</span>).add (differentiableOn_tsum_of_summable_norm
+      ((summable_rpow hδ).mul_left ((R + <span class="h1">1</span>) * R)) (<span class="h2">fun</span> n => (hterm n).differentiableOn) hUo <span class="h2">fun</span> n z hz => ?_)
+<span class="h2">    have</span> hzR : ‖z‖ ≤ R := (mem_ball_zero_iff.<span class="h1">1</span> hz.<span class="h1">2</span>).le
+    refine (norm_term_le_of_le hδ n (le_of_lt hz.<span class="h1">1</span>)).trans ?_
+<span class="h2">    have</span> : ‖z - <span class="h1">1</span>‖ ≤ R + <span class="h1">1</span> := (norm_sub_le _ _).trans (<span class="h2">by</span> simpa <span class="h2">using</span> hzR)
+    gcongr
+<span class="h2">  let</span> P : ℂ := ((<span class="h1">2</span> + s.re : ℝ) : ℂ)
+<span class="h2">  have</span> h2U : P ∈ U := <span class="h2">by</span>
+    refine ⟨?_, ?_⟩
+    · simp only [mem_setOf_eq, P, δ, ofReal_re]; linarith
+    · rw [mem_ball_zero_iff, norm_real, Real.norm_of_nonneg (<span class="h2">by</span> linarith)]
+      linarith [re_le_norm s]
+<span class="h2">  have</span> hev : (<span class="h2">fun</span> z => <span class="h1">1</span> + ∑' n, term n z) =ᶠ[𝓝 P] riemannZeta₁ := <span class="h2">by</span>
+    filter_upwards [(isOpen_lt continuous_const continuous_re).mem_nhds
+      (<span class="h2">by</span> simp only [mem_setOf_eq, P, ofReal_re]; linarith : P ∈ {z : ℂ | (<span class="h1">1</span> : ℝ) &#x3C; z.re})] <span class="h2">with</span> z hz
+<span class="h2">    have</span> hz1 : z ≠ <span class="h1">1</span> := <span class="h2">by</span> rintro rfl; simp at hz
+    rw [one_add_tsum_term_of_one_lt hz, riemannZeta_eq_inv_sub_mul hz1, mul_inv_cancel_left₀ (sub_ne_zero.<span class="h1">2</span> hz1)]
+<span class="h2">  have</span> := (hd.analyticOnNhd hUo).eqOn_of_preconnected_of_eventuallyEq
+    (differentiable_riemannZeta₁.differentiableOn.analyticOnNhd hUo) hUc.isPreconnected h2U hev
+  exact this ⟨<span class="h2">by</span> simp only [mem_setOf_eq, δ]; linarith, <span class="h2">by</span> rw [mem_ball_zero_iff]; simp only [R]; linarith⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_rpow" title="Lean lemma, proved here: summable_rpow"><code>summable_rpow</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_term_le_of_le" title="Lean lemma, proved here: norm_term_le_of_le"><code>norm_term_le_of_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-one_add_tsum_term_of_one_lt" title="Lean lemma, proved here: one_add_tsum_term_of_one_lt"><code>one_add_tsum_term_of_one_lt</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>norm_zeta_le</code></summary>
+<div class="target" id="decl-norm_zeta_le"><pre class="shiki stmt"><code><span class="h3">/-- To the right of `Re s = δ > 0`, zeta grows at most like `|s|`, away from 1. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_zeta_le</span> {δ : ℝ} (hδ : <span class="h1">0</span> &#x3C; δ) {s : ℂ} (hs : δ ≤ s.re) (h1 : s ≠ <span class="h1">1</span>) :
+    ‖riemannZeta s‖ ≤ ‖s - <span class="h1">1</span>‖⁻¹ + ‖s‖ * ∑' n : ℕ, (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_zeta_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_zeta_le"><code><span class="h2">  have</span> hp : <span class="h1">0</span> &#x3C; ‖s - <span class="h1">1</span>‖ := norm_pos_iff.<span class="h1">2</span> (sub_ne_zero.<span class="h1">2</span> h1)
+<span class="h2">  have</span> hb : ‖∑' n, term n s‖ ≤ ‖s - <span class="h1">1</span>‖ * ‖s‖ * ∑' n : ℕ, (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>) := <span class="h2">by</span>
+    rw [← tsum_mul_left]
+    exact tsum_of_norm_bounded ((summable_rpow hδ).mul_left _).hasSum <span class="h2">fun</span> n => norm_term_le_of_le hδ n hs
+  rw [riemannZeta_eq_inv_sub_mul h1, ← one_add_tsum_term (hδ.trans_le hs), norm_mul, norm_inv]
+<span class="h2">  calc</span> ‖s - <span class="h1">1</span>‖⁻¹ * ‖<span class="h1">1</span> + ∑' n, term n s‖
+      ≤ ‖s - <span class="h1">1</span>‖⁻¹ * (<span class="h1">1</span> + ‖s - <span class="h1">1</span>‖ * ‖s‖ * ∑' n : ℕ, (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>)) := <span class="h2">by</span>
+        gcongr
+        exact (norm_add_le _ _).trans (<span class="h2">by</span> simpa <span class="h2">using</span> hb)
+    _ = _ := <span class="h2">by</span> field_simp</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_rpow" title="Lean lemma, proved here: summable_rpow"><code>summable_rpow</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_term_le_of_le" title="Lean lemma, proved here: norm_term_le_of_le"><code>norm_term_le_of_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-one_add_tsum_term" title="Lean lemma, proved here: one_add_tsum_term"><code>one_add_tsum_term</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Zeta is not small at the centre <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>If <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>=</mo><mn>2</mn></mrow></math>, then <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> differs from <math><mn>1</mn></math> by at most <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></msub><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn></mrow></msup><mo>=</mo><mfrac><msup><mi>π</mi><mn>2</mn></msup><mn>6</mn></mfrac><mo>−</mo><mn>1</mn><mo>&lt;</mo><mfrac><mn>2</mn><mn>3</mn></mfrac></mrow></math>. So <math><mrow><mi>|</mi><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≥</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>one_third_le_norm_zeta</code></summary>
+<div class="target" id="decl-one_third_le_norm_zeta"><pre class="shiki stmt"><code><span class="h3">/-- On the line `Re s = 2`, zeta stays away from 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> one_third_le_norm_zeta</span> {s : ℂ} (hs : s.re = <span class="h1">2</span>) : <span class="h1">1</span> / <span class="h1">3</span> ≤ ‖riemannZeta s‖ := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-one_third_le_norm_zeta"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of one_third_le_norm_zeta"><code><span class="h2">  have</span> hs1 : <span class="h1">1</span> &#x3C; s.re := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hsum : Summable <span class="h2">fun</span> n : ℕ => <span class="h1">1</span> / ((n : ℂ) + <span class="h1">1</span>) ^ s := <span class="h2">by</span>
+<span class="h2">    have</span> := (summable_nat_add_iff <span class="h1">1</span>).<span class="h1">2</span> (Complex.summable_one_div_nat_cpow.<span class="h1">2</span> hs1)
+    simpa <span class="h2">using</span> this
+<span class="h2">  have</span> hreal : HasSum (<span class="h2">fun</span> n : ℕ => <span class="h1">1</span> / ((n : ℝ) + <span class="h1">1</span> + <span class="h1">1</span>) ^ <span class="h1">2</span>) (Real.pi ^ <span class="h1">2</span> / <span class="h1">6</span> - <span class="h1">1</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> h := (hasSum_nat_add_iff' <span class="h1">2</span>).<span class="h1">2</span> hasSum_zeta_two
+    norm_num [Finset.sum_range_succ] at h
+    simpa [add_assoc, one_add_one_eq_two] <span class="h2">using</span> h
+  rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs1, hsum.tsum_eq_zero_add]
+<span class="h2">  have</span> tail : ‖∑' n : ℕ, <span class="h1">1</span> / (((n + <span class="h1">1</span> : ℕ) : ℂ) + <span class="h1">1</span>) ^ s‖ ≤ Real.pi ^ <span class="h1">2</span> / <span class="h1">6</span> - <span class="h1">1</span> := <span class="h2">by</span>
+    refine tsum_of_norm_bounded hreal <span class="h2">fun</span> n => le_of_eq ?_
+<span class="h2">    have</span> hp : (<span class="h1">0</span> : ℝ) &#x3C; (n : ℝ) + <span class="h1">1</span> + <span class="h1">1</span> := <span class="h2">by</span> positivity
+<span class="h2">    have</span> e : (((n + <span class="h1">1</span> : ℕ) : ℂ) + <span class="h1">1</span>) = (((n : ℝ) + <span class="h1">1</span> + <span class="h1">1</span> : ℝ) : ℂ) := <span class="h2">by</span> push_cast; ring
+    rw [e, norm_div, norm_one, norm_cpow_eq_rpow_re_of_pos hp, hs, Real.rpow_two]
+<span class="h2">  have</span> hpi : Real.pi ^ <span class="h1">2</span> / <span class="h1">6</span> - <span class="h1">1</span> ≤ <span class="h1">2</span> / <span class="h1">3</span> := <span class="h2">by</span> nlinarith [Real.pi_lt_d2, Real.pi_pos]
+<span class="h2">  have</span> h0 : (<span class="h1">1</span> : ℂ) / (((<span class="h1">0</span> : ℕ) : ℂ) + <span class="h1">1</span>) ^ s = <span class="h1">1</span> := <span class="h2">by</span> simp
+  rw [h0]
+<span class="h2">  have</span> := norm_sub_le_norm_add (<span class="h1">1</span> : ℂ) (∑' n : ℕ, <span class="h1">1</span> / (((n + <span class="h1">1</span> : ℕ) : ℂ) + <span class="h1">1</span>) ^ s)
+  rw [norm_one] at this
+  linarith</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Count with Jensen's bound <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Let <math><mi>f</mi></math> be analytic in a disc of radius <math><mi>R</mi></math>, at most <math><mi>M</mi></math> in size on its edge, and not <math><mn>0</mn></math> at the centre <math><mi>c</mi></math>. Then a smaller disc of radius <math><mi>r</mi></math> holds at most</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>M</mi><mi>/</mi><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>R</mi><mi>/</mi><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></mfrac></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\frac{\log (M/|f(c)|)}{\log (R/r)}</code></pre></details></div>
+<p class="cont">zeros. Mathlib has this for zeros with multiplicity. Counting each zero once can only give less.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>ncard_zeros_le</code></summary>
+<div class="target" id="decl-ncard_zeros_le"><pre class="shiki stmt"><code><span class="h3">/-- Jensen's bound, for the number of different zeros in a set. -/</span>
+<span class="h2">theorem</span><span class="h4"> ncard_zeros_le</span> {f : ℂ → ℂ} {c : ℂ} {r R M : ℝ} (hr : <span class="h1">0</span> &#x3C; r) (hrR : r &#x3C; R) (hM : <span class="h1">1</span> ≤ M)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hc : f c ≠ <span class="h1">0</span>) (hb : ∀ z ∈ sphere c R, ‖f z‖ ≤ M)
+    {Z : Set ℂ} (hZ : Z ⊆ closedBall c r) (h0 : ∀ z ∈ Z, f z = <span class="h1">0</span>) :
+    Z.Finite ∧ (Z.ncard : ℝ) ≤ Real.log (M / ‖f c‖) / Real.log (R / r) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 38 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-ncard_zeros_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of ncard_zeros_le"><code><span class="h2">  have</span> hR : <span class="h1">0</span> &#x3C; R := hr.trans hrR
+<span class="h2">  have</span> hfr : AnalyticOnNhd ℂ f (closedBall c r) := hf.mono (closedBall_subset_closedBall hrR.le)
+<span class="h2">  let</span> D := divisor f (closedBall c r)
+<span class="h2">  have</span> hfin : D.support.Finite := D.finiteSupport (isCompact_closedBall c r)
+<span class="h2">  have</span> hD0 : ∀ z, <span class="h1">0</span> ≤ D z := <span class="h2">fun</span> z => hfr.divisor_nonneg z
+<span class="h2">  have</span> hD1 : ∀ z ∈ Z, <span class="h1">1</span> ≤ D z := <span class="h2">by</span>
+    intro z hz
+<span class="h2">    have</span> hzr := hZ hz
+<span class="h2">    have</span> ha : AnalyticAt ℂ f z := hfr z hzr
+<span class="h2">    have</span> htop : analyticOrderAt f z ≠ ⊤ := <span class="h2">by</span>
+      intro h
+      rw [analyticOrderAt_eq_top] at h
+      exact hc (hfr.eqOn_zero_of_preconnected_of_eventuallyEq_zero (convex_closedBall c r).isPreconnected hzr h
+        (mem_closedBall_self hr.le))
+<span class="h2">    have</span> hne : analyticOrderAt f z ≠ <span class="h1">0</span> := ha.analyticOrderAt_ne_zero.<span class="h1">2</span> (h0 z hz)
+    obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.<span class="h1">1</span> htop
+<span class="h2">    have</span> hn0 : n ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; exact hne (<span class="h2">by</span> rw [← hn]; rfl)
+    simp only [D]
+    rw [divisor_apply hfr.meromorphicOn hzr, ha.meromorphicOrderAt_eq, ← hn]
+    simp
+    omega
+<span class="h2">  have</span> hZs : Z ⊆ D.support := <span class="h2">fun</span> z hz => <span class="h2">by</span>
+<span class="h2">    have</span> := hD1 z hz
+    exact Function.mem_support.<span class="h1">2</span> (<span class="h2">by</span> omega)
+<span class="h2">  have</span> hZf : Z.Finite := hfin.subset hZs
+  refine ⟨hZf, ?_⟩
+<span class="h2">  have</span> key := AnalyticOnNhd.sum_divisor_le (c := c) (r := r) (R := R) (M := M) (f := f) (abs_pos.<span class="h1">2</span> hr.ne')
+    (<span class="h2">by</span> rwa [abs_of_pos hr, abs_of_pos hR]) hM (<span class="h2">by</span> rwa [abs_of_pos hR]) hc (<span class="h2">by</span> rwa [abs_of_pos hR])
+  rw [abs_of_pos hr] at key
+  refine le_trans ?_ key
+<span class="h2">  have</span> hsum : ∑ᶠ u, D u = ∑ u ∈ hfin.toFinset, D u := finsum_eq_sum_of_support_subset _ (<span class="h2">by</span> simp)
+<span class="h2">  have</span> hle : (Z.ncard : ℤ) ≤ ∑ᶠ u, D u := <span class="h2">by</span>
+    rw [hsum, ncard_eq_toFinset_card Z hZf]
+<span class="h2">    calc</span> ((hZf.toFinset.card : ℕ) : ℤ) = ∑ u ∈ hZf.toFinset, (<span class="h1">1</span> : ℤ) := <span class="h2">by</span> simp
+      _ ≤ ∑ u ∈ hZf.toFinset, D u := Finset.sum_le_sum <span class="h2">fun</span> u hu => hD1 u (hZf.mem_toFinset.<span class="h1">1</span> hu)
+      _ ≤ ∑ u ∈ hfin.toFinset, D u :=
+          Finset.sum_le_sum_of_subset_of_nonneg (Finite.toFinset_subset_toFinset.<span class="h1">2</span> hZs) <span class="h2">fun</span> u _ _ => hD0 u
+  exact_mod_cast hle</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Together <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>Take <math><mrow><mi>c</mi><mo>=</mo><mn>2</mn><mo>+</mo><mi>i</mi><mi>T</mi></mrow></math>, <math><mrow><mi>R</mi><mo>=</mo><mfrac><mn>15</mn><mn>8</mn></mfrac></mrow></math> and <math><mrow><mi>r</mi><mo>=</mo><mfrac><mn>7</mn><mn>4</mn></mfrac></mrow></math>. The big disc stays to the right of <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>=</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow></math> and away from <math><mn>1</mn></math>, so there <math><mrow><mi>|</mi><mi>ζ</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math> with <math><mi>M</mi></math> a constant times <math><mi>T</mi></math>. The small disc holds every zero with <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math> and <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>−</mo><mi>T</mi><mi>|</mi><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>, because zeta has no zero with <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn></mrow></math>. The bound is a constant plus <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>T</mi></mrow></math>, over a constant, and that is at most <math><mrow><mi>C</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>T</mi></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>zeta_zeros_near_height</code></summary>
+<div class="target" id="decl-zeta_zeros_near_height"><pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every height `T ≥ 2`: the zeros `s` of the Riemann zeta function with `1/2 ≤ Re s` and</span>
+<span class="h3">`|Im s - T| ≤ 1/2` are finite in number, and there are at most `C log T` of them. Each zero is counted once. -/</span>
+<span class="h2">theorem</span><span class="h4"> zeta_zeros_near_height</span> : ∃ C : ℝ, ∀ T : ℝ, <span class="h1">2</span> ≤ T →
+    {s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.Finite ∧
+      ({s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.ncard : ℝ) ≤ C * Real.log T := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 73 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-zeta_zeros_near_height"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of zeta_zeros_near_height"><code><span class="h2">  let</span> S : ℝ := ∑' n : ℕ, (n + <span class="h1">1</span> : ℝ) ^ (-(<span class="h1">1</span> / <span class="h1">8</span> : ℝ) - <span class="h1">1</span>)
+<span class="h2">  have</span> hS : <span class="h1">0</span> ≤ S := tsum_nonneg <span class="h2">fun</span> n => <span class="h2">by</span> positivity
+<span class="h2">  let</span> A : ℝ := <span class="h1">3</span> * (<span class="h1">4</span> + <span class="h1">3</span> * S)
+<span class="h2">  have</span> hA : <span class="h1">1</span> ≤ A := <span class="h2">by</span> simp only [A]; linarith
+<span class="h2">  let</span> L : ℝ := Real.log ((<span class="h1">15</span> / <span class="h1">8</span>) / (<span class="h1">7</span> / <span class="h1">4</span>))
+<span class="h2">  have</span> hL : <span class="h1">0</span> &#x3C; L := Real.log_pos (<span class="h2">by</span> norm_num)
+  refine ⟨(Real.log A / Real.log <span class="h1">2</span> + <span class="h1">1</span>) / L, <span class="h2">fun</span> T hT => ?_⟩
+<span class="h2">  have</span> hT0 : <span class="h1">0</span> &#x3C; T := <span class="h2">by</span> linarith
+<span class="h2">  let</span> c : ℂ := ⟨<span class="h1">2</span>, T⟩
+<span class="h2">  have</span> hcz : <span class="h1">1</span> / <span class="h1">3</span> ≤ ‖riemannZeta c‖ := one_third_le_norm_zeta rfl
+<span class="h2">  have</span> ball : ∀ z ∈ closedBall c (<span class="h1">15</span> / <span class="h1">8</span>), <span class="h1">1</span> / <span class="h1">8</span> ≤ z.re ∧ <span class="h1">1</span> / <span class="h1">8</span> ≤ z.im ∧ ‖z‖ ≤ <span class="h1">3</span> * T := <span class="h2">by</span>
+    intro z hz
+<span class="h2">    have</span> hz' : ‖z - c‖ ≤ <span class="h1">15</span> / <span class="h1">8</span> := <span class="h2">by</span> simpa [dist_eq_norm] <span class="h2">using</span> hz
+<span class="h2">    have</span> h1 := (abs_le.<span class="h1">1</span> ((abs_re_le_norm (z - c)).trans hz')).<span class="h1">1</span>
+<span class="h2">    have</span> h2 := (abs_le.<span class="h1">1</span> ((abs_im_le_norm (z - c)).trans hz')).<span class="h1">1</span>
+    simp only [sub_re, sub_im, c] at h1 h2
+    refine ⟨<span class="h2">by</span> linarith, <span class="h2">by</span> linarith, ?_⟩
+<span class="h2">    have</span> h3 : ‖c‖ ≤ <span class="h1">2</span> + T := <span class="h2">by</span>
+<span class="h2">      have</span> := norm_le_abs_re_add_abs_im c
+      simpa [c, abs_of_pos hT0] <span class="h2">using</span> this
+<span class="h2">    have</span> h4 : ‖z‖ ≤ ‖z - c‖ + ‖c‖ := <span class="h2">by</span> simpa <span class="h2">using</span> norm_add_le (z - c) c
+    linarith
+<span class="h2">  have</span> hne : ∀ z ∈ closedBall c (<span class="h1">15</span> / <span class="h1">8</span>), z ≠ <span class="h1">1</span> := <span class="h2">by</span>
+    rintro z hz rfl
+<span class="h2">    have</span> := (ball <span class="h1">1</span> hz).<span class="h1">2</span>.<span class="h1">1</span>
+    norm_num at this
+<span class="h2">  have</span> hf : AnalyticOnNhd ℂ riemannZeta (closedBall c (<span class="h1">15</span> / <span class="h1">8</span>)) := <span class="h2">by</span>
+<span class="h2">    have</span> h : AnalyticOnNhd ℂ riemannZeta {<span class="h1">1</span>}ᶜ :=
+      differentiableOn_riemannZeta.analyticOnNhd isOpen_compl_singleton
+    exact h.mono <span class="h2">fun</span> z hz => hne z hz
+<span class="h2">  have</span> hb : ∀ z ∈ sphere c (<span class="h1">15</span> / <span class="h1">8</span>), ‖riemannZeta z‖ ≤ (<span class="h1">4</span> + <span class="h1">3</span> * S) * T := <span class="h2">by</span>
+    intro z hz
+<span class="h2">    have</span> hz' := sphere_subset_closedBall hz
+    obtain ⟨h1, h2, h3⟩ := ball z hz'
+<span class="h2">    have</span> h4 : <span class="h1">1</span> / <span class="h1">8</span> ≤ ‖z - <span class="h1">1</span>‖ := <span class="h2">by</span>
+<span class="h2">      have</span> := abs_im_le_norm (z - <span class="h1">1</span>)
+      simp only [sub_im, one_im, sub_zero] at this
+      exact h2.trans ((le_abs_self _).trans this)
+<span class="h2">    have</span> h5 : ‖z - <span class="h1">1</span>‖⁻¹ ≤ <span class="h1">8</span> := <span class="h2">by</span>
+      rw [inv_le_comm₀ (<span class="h2">by</span> linarith) (<span class="h2">by</span> norm_num)]; linarith
+<span class="h2">    have</span> h6 := norm_zeta_le (<span class="h2">by</span> norm_num : (<span class="h1">0</span> : ℝ) &#x3C; <span class="h1">1</span> / <span class="h1">8</span>) h1 (hne z hz')
+<span class="h2">    have</span> h7 : ‖z‖ * S ≤ <span class="h1">3</span> * T * S := mul_le_mul_of_nonneg_right h3 hS
+    change _ ≤ _ + ‖z‖ * S at h6
+    nlinarith
+<span class="h2">  have</span> hsub : {s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>} ⊆ closedBall c (<span class="h1">7</span> / <span class="h1">4</span>) := <span class="h2">by</span>
+    rintro s ⟨hs0, hs1, hs2⟩
+<span class="h2">    have</span> hs3 : s.re &#x3C; <span class="h1">1</span> := <span class="h2">by</span>
+      by_contra h
+      exact riemannZeta_ne_zero_of_one_le_re (not_lt.<span class="h1">1</span> h) hs0
+    rw [mem_closedBall, dist_eq_norm, ← sq_le_sq₀ (norm_nonneg _) (<span class="h2">by</span> norm_num), Complex.sq_norm, normSq_apply]
+    simp only [sub_re, sub_im, c]
+    obtain ⟨h1, h2⟩ := abs_le.<span class="h1">1</span> hs2
+    nlinarith
+<span class="h2">  have</span> hM : <span class="h1">1</span> ≤ (<span class="h1">4</span> + <span class="h1">3</span> * S) * T := <span class="h2">by</span> nlinarith
+  obtain ⟨hfin, hcount⟩ := ncard_zeros_le (<span class="h2">by</span> norm_num : (<span class="h1">0</span> : ℝ) &#x3C; <span class="h1">7</span> / <span class="h1">4</span>) (<span class="h2">by</span> norm_num) hM hf
+    (<span class="h2">fun</span> h => <span class="h2">by</span> rw [h, norm_zero] at hcz; norm_num at hcz) hb hsub <span class="h2">fun</span> s hs => hs.<span class="h1">1</span>
+  refine ⟨hfin, hcount.trans ?_⟩
+<span class="h2">  have</span> l2 : <span class="h1">0</span> &#x3C; Real.log <span class="h1">2</span> := Real.log_pos (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> lT : Real.log <span class="h1">2</span> ≤ Real.log T := Real.log_le_log (<span class="h2">by</span> norm_num) hT
+<span class="h2">  have</span> hq : Real.log ((<span class="h1">4</span> + <span class="h1">3</span> * S) * T / ‖riemannZeta c‖) ≤ Real.log A + Real.log T := <span class="h2">by</span>
+    rw [← Real.log_mul (<span class="h2">by</span> linarith) hT0.ne']
+<span class="h2">    have</span> hp : <span class="h1">0</span> &#x3C; ‖riemannZeta c‖ := <span class="h2">by</span> linarith
+    refine Real.log_le_log (<span class="h2">by</span> positivity) ?_
+    rw [div_le_iff₀ hp]
+<span class="h2">    have</span> : <span class="h1">0</span> ≤ (<span class="h1">4</span> + <span class="h1">3</span> * S) * T := <span class="h2">by</span> positivity
+    simp only [A]
+    nlinarith
+<span class="h2">  have</span> hA' : Real.log A ≤ Real.log A / Real.log <span class="h1">2</span> * Real.log T := <span class="h2">by</span>
+    rw [div_mul_eq_mul_div, le_div_iff₀ l2]
+    exact mul_le_mul_of_nonneg_left lT (Real.log_nonneg hA)
+<span class="h2">  calc</span> _ ≤ (Real.log A + Real.log T) / L := <span class="h2">by</span> gcongr
+    _ ≤ (Real.log A / Real.log <span class="h1">2</span> * Real.log T + Real.log T) / L := <span class="h2">by</span> gcongr
+    _ = _ := <span class="h2">by</span> ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-one_third_le_norm_zeta" title="Lean lemma, proved here: one_third_le_norm_zeta"><code>one_third_le_norm_zeta</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ncard_zeros_le" title="Lean lemma, proved here: ncard_zeros_le"><code>ncard_zeros_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_zeta_le" title="Lean lemma, proved here: norm_zeta_le"><code>norm_zeta_le</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-ZetaZeros"><p class="small"><a href="/blob/ed33f3501a27dc51e789db15277c1b32877fcb8c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the zeta function has at most `C log T` zeros near height `T`</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Classical (see Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9). Stated for this project, after problem</span>
+<span class="h3">13 in `openspec/changes/millennium-program/plan.md`, here for the zeros on and to the right of the critical line.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ZetaZeros"><p class="small"><a href="/blob/2f2f6acec11632b4feba361bd1d856f39c586d1c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.ZetaZeros.Growth
+<span class="h2">import</span> LeanBoard.Proofs.ZetaZeros.AtTwo
+<span class="h2">import</span> LeanBoard.Proofs.ZetaZeros.Count
+
+<span class="h3">/-!</span>
+<span class="h3"># The zeta function has at most `C log T` zeros near height `T`</span>
+
+<span class="h3">Jensen's bound in a disc round `2 + iT`: zeta is at least 1/3 in size at the centre, and at most a constant times `T`</span>
+<span class="h3">on the edge, which stays to the right of `Re s = 1/8`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Complex Set Metric
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-zeta_zeros_near_height" title="Lean lemma, proved here: zeta_zeros_near_height"><code>zeta_zeros_near_height</code></button>, shown in full in step 5.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details>
+<details class="file"><summary>Lemma one_third_le_norm_zeta <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-AtTwo"><p class="small"><a href="/blob/f849617b4e980126c4bd06cf2d48fb900292ac21.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Complex
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-one_third_le_norm_zeta" title="Lean lemma, proved here: one_third_le_norm_zeta"><code>one_third_le_norm_zeta</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details>
+<details class="file"><summary>Lemma ncard_zeros_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Count"><p class="small"><a href="/blob/1e93b8f11da6c0c46096b2244ea00b098babada6.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Complex Set Metric MeromorphicOn
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ncard_zeros_le" title="Lean lemma, proved here: ncard_zeros_le"><code>ncard_zeros_le</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details>
+<details class="file"><summary>Lemma summable_rpow <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Growth"><p class="small"><a href="/blob/3073dbfbbec39bf2cc4c11422a5b3f00f21ef681.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.ZetaZeros.Term
+
+<span class="h2">open</span> Complex Set Filter Topology
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<details class="decl" open><summary>Lean statement: <code>summable_rpow</code></summary>
+<div class="target" id="decl-summable_rpow"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> summable_rpow</span> {δ : ℝ} (hδ : <span class="h1">0</span> &#x3C; δ) : Summable <span class="h2">fun</span> n : ℕ => (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-summable_rpow"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of summable_rpow"><code><span class="h2">  have</span> h := (summable_nat_add_iff <span class="h1">1</span>).<span class="h1">2</span> (Real.summable_nat_rpow.<span class="h1">2</span> (<span class="h2">by</span> linarith : -δ - <span class="h1">1</span> &#x3C; -<span class="h1">1</span>))
+  simpa <span class="h2">using</span> h</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>norm_term_le_of_le</code></summary>
+<div class="target" id="decl-norm_term_le_of_le"><pre class="shiki stmt"><code><span class="h3">/-- To the right of `Re s = δ` the terms are bounded by those of one convergent series. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_term_le_of_le</span> {δ : ℝ} (hδ : <span class="h1">0</span> &#x3C; δ) (n : ℕ) {s : ℂ} (hs : δ ≤ s.re) :
+    ‖term n s‖ ≤ ‖s - <span class="h1">1</span>‖ * ‖s‖ * (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_term_le_of_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_term_le_of_le"><code>  refine (norm_term_le n (hδ.trans_le hs)).trans ?_
+<span class="h2">  have</span> : (n + <span class="h1">1</span> : ℝ) ^ (-s.re - <span class="h1">1</span>) ≤ (n + <span class="h1">1</span> : ℝ) ^ (-δ - <span class="h1">1</span>) :=
+    Real.rpow_le_rpow_of_exponent_le (<span class="h2">by</span> linarith [Nat.cast_nonneg (α := ℝ) n]) (<span class="h2">by</span> linarith)
+  gcongr</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-norm_term_le" title="Lean lemma, proved here: norm_term_le"><code>norm_term_le</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>summable_term</code></summary>
+<div class="target" id="decl-summable_term"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> summable_term</span> {s : ℂ} (hs : <span class="h1">0</span> &#x3C; s.re) : Summable <span class="h2">fun</span> n => term n s :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-summable_term"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of summable_term"><code>  .of_norm_bounded ((summable_rpow hs).mul_left _) <span class="h2">fun</span> n => norm_term_le n hs</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_rpow" title="Lean lemma, proved here: summable_rpow"><code>summable_rpow</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_term_le" title="Lean lemma, proved here: norm_term_le"><code>norm_term_le</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-one_add_tsum_term_of_one_lt" title="Lean lemma, proved here: one_add_tsum_term_of_one_lt"><code>one_add_tsum_term_of_one_lt</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-one_add_tsum_term" title="Lean lemma, proved here: one_add_tsum_term"><code>one_add_tsum_term</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_zeta_le" title="Lean lemma, proved here: norm_zeta_le"><code>norm_zeta_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details>
+<details class="file"><summary>Lemma hasDerivAt_cpow <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Term"><p class="small"><a href="/blob/901ec30c0509a0ab0d9ec109cf63e720a45ab26b.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Complex Set
+
+<span class="h2">namespace</span> ZetaZeros</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean statement: <code>hasDerivAt_cpow</code></summary>
+<div class="target" id="decl-hasDerivAt_cpow"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> hasDerivAt_cpow</span> {t : ℝ} (ht : <span class="h1">0</span> &#x3C; t) (c : ℂ) :
+    HasDerivAt (<span class="h2">fun</span> y : ℝ => (y : ℂ) ^ c) (c * (t : ℂ) ^ (c - <span class="h1">1</span>)) t := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-hasDerivAt_cpow"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of hasDerivAt_cpow"><code><span class="h2">  have</span> h := (hasDerivAt_id (t : ℂ)).cpow_const (c := c) (ofReal_mem_slitPlane.<span class="h1">2</span> ht)
+  simpa <span class="h2">using</span> h.comp_ofReal</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_cpow_sub_le" title="Lean lemma, proved here: norm_cpow_sub_le"><code>norm_cpow_sub_le</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_term_le" title="Lean lemma, proved here: norm_term_le"><code>norm_term_le</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ZetaZeros</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-hasDerivAt_cpow" role="dialog" aria-labelledby="pv-decl-hasDerivAt_cpow-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-hasDerivAt_cpow" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-hasDerivAt_cpow-h" tabindex="-1" autofocus><code>hasDerivAt_cpow</code></h3>
+<pre class="plain stmt"><code>theorem hasDerivAt_cpow {t : ℝ} (ht : 0 &lt; t) (c : ℂ) :
+    HasDerivAt (fun y : ℝ =&gt; (y : ℂ) ^ c) (c * (t : ℂ) ^ (c - 1)) t := by</code></pre>
+<p><a href="#decl-hasDerivAt_cpow">Full code, in Term.lean</a></p></div>
+<div popover class="pv" id="pv-decl-term" role="dialog" aria-labelledby="pv-decl-term-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-term" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-term-h" tabindex="-1" autofocus><code>term</code></h3>
+<p>One term of a series for <code>(s - 1) ζ(s) - 1</code> that converges for <code>Re s &gt; 0</code>.</p><pre class="plain stmt"><code>noncomputable def term (n : ℕ) (s : ℂ) : ℂ :=
+  (s - 1) * ((n + 1 : ℝ) : ℂ) ^ (-s) + (((n + 1 + 1 : ℝ) : ℂ) ^ (1 - s) - ((n + 1 : ℝ) : ℂ) ^ (1 - s))</code></pre>
+<p><a href="#decl-term">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-norm_cpow_sub_le" role="dialog" aria-labelledby="pv-decl-norm_cpow_sub_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_cpow_sub_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_cpow_sub_le-h" tabindex="-1" autofocus><code>norm_cpow_sub_le</code></h3>
+<p>The power <code>t ^ (-s)</code> changes slowly after <code>m</code>.</p><pre class="plain stmt"><code>theorem norm_cpow_sub_le {m t : ℝ} (hm : 0 &lt; m) (h1 : m ≤ t) (h2 : t ≤ m + 1) {s : ℂ} (hs : 0 &lt; s.re) :
+    ‖(t : ℂ) ^ (-s) - (m : ℂ) ^ (-s)‖ ≤ ‖s‖ * m ^ (-s.re - 1) := by</code></pre>
+<p><a href="#decl-norm_cpow_sub_le">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-summable_term" role="dialog" aria-labelledby="pv-decl-summable_term-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-summable_term" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-summable_term-h" tabindex="-1" autofocus><code>summable_term</code></h3>
+<pre class="plain stmt"><code>theorem summable_term {s : ℂ} (hs : 0 &lt; s.re) : Summable fun n =&gt; term n s :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><p><a href="#decl-summable_term">Full code, in Growth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-summable_rpow" role="dialog" aria-labelledby="pv-decl-summable_rpow-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-summable_rpow" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-summable_rpow-h" tabindex="-1" autofocus><code>summable_rpow</code></h3>
+<pre class="plain stmt"><code>theorem summable_rpow {δ : ℝ} (hδ : 0 &lt; δ) : Summable fun n : ℕ =&gt; (n + 1 : ℝ) ^ (-δ - 1) := by</code></pre>
+<p><a href="#decl-summable_rpow">Full code, in Growth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-norm_term_le_of_le" role="dialog" aria-labelledby="pv-decl-norm_term_le_of_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_term_le_of_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_term_le_of_le-h" tabindex="-1" autofocus><code>norm_term_le_of_le</code></h3>
+<p>To the right of <code>Re s = δ</code> the terms are bounded by those of one convergent series.</p><pre class="plain stmt"><code>theorem norm_term_le_of_le {δ : ℝ} (hδ : 0 &lt; δ) (n : ℕ) {s : ℂ} (hs : δ ≤ s.re) :
+    ‖term n s‖ ≤ ‖s - 1‖ * ‖s‖ * (n + 1 : ℝ) ^ (-δ - 1) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><p><a href="#decl-norm_term_le_of_le">Full code, in Growth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-one_add_tsum_term_of_one_lt" role="dialog" aria-labelledby="pv-decl-one_add_tsum_term_of_one_lt-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-one_add_tsum_term_of_one_lt" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-one_add_tsum_term_of_one_lt-h" tabindex="-1" autofocus><code>one_add_tsum_term_of_one_lt</code></h3>
+<p>For <code>Re s &gt; 1</code> the series is <code>(s - 1) ζ(s) - 1</code>.</p><pre class="plain stmt"><code>theorem one_add_tsum_term_of_one_lt {s : ℂ} (hs : 1 &lt; s.re) : 1 + ∑' n, term n s = (s - 1) * riemannZeta s := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><p><a href="#decl-one_add_tsum_term_of_one_lt">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-one_add_tsum_term" role="dialog" aria-labelledby="pv-decl-one_add_tsum_term-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-one_add_tsum_term" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-one_add_tsum_term-h" tabindex="-1" autofocus><code>one_add_tsum_term</code></h3>
+<p>The same for <code>Re s &gt; 0</code>, by analytic continuation.</p><pre class="plain stmt"><code>theorem one_add_tsum_term {s : ℂ} (hs : 0 &lt; s.re) : 1 + ∑' n, term n s = riemannZeta₁ s := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><p><a href="#decl-one_add_tsum_term">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-one_third_le_norm_zeta" role="dialog" aria-labelledby="pv-decl-one_third_le_norm_zeta-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-one_third_le_norm_zeta" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-one_third_le_norm_zeta-h" tabindex="-1" autofocus><code>one_third_le_norm_zeta</code></h3>
+<p>On the line <code>Re s = 2</code>, zeta stays away from 0.</p><pre class="plain stmt"><code>theorem one_third_le_norm_zeta {s : ℂ} (hs : s.re = 2) : 1 / 3 ≤ ‖riemannZeta s‖ := by</code></pre>
+<p><a href="#decl-one_third_le_norm_zeta">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-ncard_zeros_le" role="dialog" aria-labelledby="pv-decl-ncard_zeros_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ncard_zeros_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ncard_zeros_le-h" tabindex="-1" autofocus><code>ncard_zeros_le</code></h3>
+<p>Jensen's bound, for the number of different zeros in a set.</p><pre class="plain stmt"><code>theorem ncard_zeros_le {f : ℂ → ℂ} {c : ℂ} {r R M : ℝ} (hr : 0 &lt; r) (hrR : r &lt; R) (hM : 1 ≤ M)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hc : f c ≠ 0) (hb : ∀ z ∈ sphere c R, ‖f z‖ ≤ M)
+    {Z : Set ℂ} (hZ : Z ⊆ closedBall c r) (h0 : ∀ z ∈ Z, f z = 0) :
+    Z.Finite ∧ (Z.ncard : ℝ) ≤ Real.log (M / ‖f c‖) / Real.log (R / r) := by</code></pre>
+<p><a href="#decl-ncard_zeros_le">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-norm_zeta_le" role="dialog" aria-labelledby="pv-decl-norm_zeta_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_zeta_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_zeta_le-h" tabindex="-1" autofocus><code>norm_zeta_le</code></h3>
+<p>To the right of <code>Re s = δ &gt; 0</code>, zeta grows at most like <code>|s|</code>, away from 1.</p><pre class="plain stmt"><code>theorem norm_zeta_le {δ : ℝ} (hδ : 0 &lt; δ) {s : ℂ} (hs : δ ≤ s.re) (h1 : s ≠ 1) :
+    ‖riemannZeta s‖ ≤ ‖s - 1‖⁻¹ + ‖s‖ * ∑' n : ℕ, (n + 1 : ℝ) ^ (-δ - 1) := by</code></pre>
+<p><a href="#decl-norm_zeta_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-zeta_zeros_near_height" role="dialog" aria-labelledby="pv-decl-zeta_zeros_near_height-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-zeta_zeros_near_height" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-zeta_zeros_near_height-h" tabindex="-1" autofocus><code>zeta_zeros_near_height</code></h3>
+<p>One constant <code>C</code> works for every height <code>T ≥ 2</code>: the zeros <code>s</code> of the Riemann zeta function with <code>1/2 ≤ Re s</code> and <code>|Im s - T| ≤ 1/2</code> are finite in number, and there are at most <code>C log T</code> of them. Each zero is counted once.</p><pre class="plain stmt"><code>theorem zeta_zeros_near_height : ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T →
+    {s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.Finite ∧
+      ({s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.ncard : ℝ) ≤ C * Real.log T := by</code></pre>
+<p><a href="#decl-zeta_zeros_near_height">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-norm_term_le" role="dialog" aria-labelledby="pv-decl-norm_term_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_term_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_term_le-h" tabindex="-1" autofocus><code>norm_term_le</code></h3>
+<p>The terms fall like <code>n ^ (-Re s - 1)</code>.</p><pre class="plain stmt"><code>theorem norm_term_le (n : ℕ) {s : ℂ} (hs : 0 &lt; s.re) :
+    ‖term n s‖ ≤ ‖s - 1‖ * ‖s‖ * (n + 1 : ℝ) ^ (-s.re - 1) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-term" title="Lean definition: term"><code>term</code></button></p><p><a href="#decl-norm_term_le">Full code, in step 1</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

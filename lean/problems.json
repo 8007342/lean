@@ -486,6 +486,54 @@
           }
         ]
       }
+    },
+    {
+      "id": "smooth-extension",
+      "title": "Smooth functions that settle down can be continued",
+      "status": "statement",
+      "latex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\;\\Longrightarrow\\; f \\text{ extends smoothly past } a",
+      "source": "Classical, with Borel’s lemma; stated in this repository (problem 9 in openspec/changes/millennium-program/plan.md)",
+      "notes": "For functions of one real variable with values in any complete normed space. The continuation is not unique.",
+      "decl": "SmoothExtension.smooth_extension",
+      "module": "SmoothExtension",
+      "plain": "Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment.",
+      "known": "The main step is Émile Borel’s lemma of 1895: a smooth function can have any list of numbers as its derivatives at a point. Constructions of forced flows use this to continue a force past a final time.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "Our plan lists a version for flows inside a public Lean project on the Navier–Stokes equations, as reported by our research notes. We did not read or build it. We did not find Borel’s lemma in Mathlib.",
+        "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "NavierStokesAndEuler",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Known to us from its file list and our notes only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zeta-zeros-near-height",
+      "title": "How many zeros zeta has near a given height",
+      "status": "statement",
+      "latex": "\\#\\{ s : \\zeta(s) = 0,\\ \\operatorname{Re} s \\ge \\tfrac12,\\ |\\operatorname{Im} s - T| \\le \\tfrac12 \\} \\le C \\log T",
+      "source": "Classical (Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9); stated in this repository, after problem 13 in openspec/changes/millennium-program/plan.md",
+      "notes": "For T at least 2, with some constant. It counts the zeros on the critical line and to the right of it, and each zero once, whatever its multiplicity. It says nothing about where in the strip the zeros are.",
+      "decl": "ZetaZeros.zeta_zeros_near_height",
+      "module": "ZetaZeros",
+      "plain": "The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T there are at most about log T zeros.",
+      "known": "A textbook step on the way to counting all zeros up to a height, which Riemann described in 1859 and von Mangoldt proved. It does not touch the Riemann hypothesis itself.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "We did not find it in Mathlib, and have not searched other projects.",
+        "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Jensen’s bound for the number of zeros comes from Mathlib.",
+        "links": [
+          {
+            "label": "Mathlib: Jensen’s formula",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/Complex/JensenFormula.lean",
+            "note": "The bound for the number of zeros in a disc."
+          }
+        ]
+      }
     }
   ]
 }

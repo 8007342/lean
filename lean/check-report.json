@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T07:05:48Z",
+  "checkedAt": "2026-12-22T07:11:55Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -80,8 +80,17 @@
     "LeanBoard/Proofs/PolyaVinogradov/CharDist.lean": "74d3c8c1b76fa1815f8557eadd17f65a1d1f309c20cc90d9e91d90a3bb8bce37",
     "LeanBoard/Proofs/PolyaVinogradov/GeomSum.lean": "ccf4acf8300e63ff9371169dba6c18bc09bd5f03dee8ac79930441834b4e4a87",
     "LeanBoard/Proofs/PolyaVinogradov/HarmonicSum.lean": "c01a2ae7d86ac42d6c6a1b93eea0a0e6b779880fe7e2228e374a83f72e9f5fb0",
+    "LeanBoard/Proofs/SmoothExtension.lean": "6b0a2a1b90987937044075603738fe1c8f7b053a8a45d695682266e5bead222a",
+    "LeanBoard/Proofs/SmoothExtension/Borel.lean": "b4fa5655a486e3a7433663fee796e68490883a40422a88c4ea270d1e4dccbae3",
+    "LeanBoard/Proofs/SmoothExtension/Glue.lean": "91f72ee7ea383be69c24a79aaa6c7d19e9237c6f544eda470fafcdaaac683046",
+    "LeanBoard/Proofs/SmoothExtension/Term.lean": "5831fe9a91494ccd881ff68a9e4682d21f150b6735688af7e9761cbc1da94bb4",
     "LeanBoard/Proofs/SobolevSix.lean": "bc7251ed4ba0a2878209b0533de4532bdb97880ce3f59aac5c22bff502ab962e",
     "LeanBoard/Proofs/SquareBlowup.lean": "3ec6215e2925eb83b58639a87524e303c25f83e03d5a3a685a16bf1e063c70f4",
+    "LeanBoard/Proofs/ZetaZeros.lean": "12e9ada8cdcf84e8a0035a96a89c5e78c8a65694a4e67ec6414f9d1f2ce40465",
+    "LeanBoard/Proofs/ZetaZeros/AtTwo.lean": "16a0291b9a910f22fd926def9e221421ead459b84d84bb486885022ee4553bf4",
+    "LeanBoard/Proofs/ZetaZeros/Count.lean": "05a444ec5ae41ecb9fbb1f1f7bd49e904f526a2bbd63856ff7e726276acc638e",
+    "LeanBoard/Proofs/ZetaZeros/Growth.lean": "2b84f11e5b9b5273f6c7f6926744fd45c1a4d16e8800b424769e70a58dd9977c",
+    "LeanBoard/Proofs/ZetaZeros/Term.lean": "10b94820075968ca0870f157f653e6d1c102da072701688ead5c4e29742016a9",
     "LeanBoard/Statements/ClayDefinitionsSane.lean": "0447843210254cede089f3e8da76db1c8882b485f91052923d3005af40486741",
     "LeanBoard/Statements/EnergyCancellation.lean": "9537e1ecec3b9b659e1a3af8eb82278d2c4d7e75621fbec5ed81e43ef889178a",
     "LeanBoard/Statements/Erdos1084EasyUpperD2.lean": "b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7",
@@ -96,12 +105,14 @@
     "LeanBoard/Statements/NavierStokesScaling.lean": "38e353c3859e96399b4ade71cfef28979791eff884297a63759bbc30500b6965",
     "LeanBoard/Statements/PeriodicUniqueness.lean": "d721964768225cb32061755f25e3c4af65e48c2774443c913ecee42e1a353247",
     "LeanBoard/Statements/PolyaVinogradov.lean": "378208fc5029b8a1fc18e6b6bdc2b541e84e34f0114eddc3aed13e7b08c140df",
+    "LeanBoard/Statements/SmoothExtension.lean": "ba8854999ef31ba9e121c2b4c7add6764c0d372ad8e9b5a02e9209868039a83e",
     "LeanBoard/Statements/SobolevSix.lean": "0ba4a796b92682508197a5f1b4965922f3f05ff9d900dde145a51ba761e16616",
     "LeanBoard/Statements/SquareBlowup.lean": "5ba4be34b88a9aa1a3ab31dd9d15d74df8a0b08896222647864178b445b6f65b",
+    "LeanBoard/Statements/ZetaZeros.lean": "2070362a5d0f5a6776276d32c715523126c1cddd9547e7fbf7e6430e96b02a9c",
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "e1f6597dc099d5a4c391c96d26c27a9ad3ba47aa0bc5b11de289cd5c010706fd",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "2d9f7b9871a310965f4686d6dc03d4663e81a9426e3026a3fe54758abb456560"
+    "statements.lock": "1519a989dfa186519357fe67494ba07a35a11f9e73b5c15471bf9432d62426b5"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -212,6 +223,20 @@
     "mertens-second": {
       "decl": "Mertens.mertens_second",
       "module": "MertensSecond",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "smooth-extension": {
+      "decl": "SmoothExtension.smooth_extension",
+      "module": "SmoothExtension",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "zeta-zeros-near-height": {
+      "decl": "ZetaZeros.zeta_zeros_near_height",
+      "module": "ZetaZeros",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
