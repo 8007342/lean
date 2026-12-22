@@ -141,6 +141,11 @@ fn lake(args: &[&str]) -> Res<()> {
     Err(text.lines().find(|l| l.contains("error") || l.contains("refused")).unwrap_or("lake failed").chars().take(300).collect())
 }
 
+/// Lean or Lake did not run at all. That says nothing about the file, so the index must stay as it is.
+fn setup_fault(e: &str) -> bool {
+    e.starts_with("refused:") || e.starts_with("lake: ")
+}
+
 /// The records of modules that are compiled.
 fn read_records(modules: &[String], tail: &str) -> Res<Vec<String>> {
     let out = dir().join(format!("new-{}.tsv", fnv(&[&modules[0]])));
@@ -167,6 +172,9 @@ fn extract(changed: &[String], all: &HashMap<String, Vec<String>>) -> Res<(Vec<S
     if !needed.is_empty() && lake(&["build"].into_iter().chain(needed.iter().copied()).collect::<Vec<_>>()).is_err() {
         for m in &needed {
             if let Err(e) = lake(&["build", m]) {
+                if setup_fault(&e) {
+                    return Err(format!("not-ready: {e}"));
+                }
                 println!("does not compile, left out: {m}: {e}");
                 failed.insert(m.to_string());
             }
@@ -193,6 +201,7 @@ fn extract(changed: &[String], all: &HashMap<String, Vec<String>>) -> Res<(Vec<S
         for (m, r) in part.iter().zip(results) {
             match r {
                 Ok(l) => lines.extend(l),
+                Err(e) if setup_fault(&e) => return Err(format!("not-ready: {e}")),
                 Err(e) => {
                     println!("does not compile, left out: {m}: {e}");
                     bad.push(m.clone());
@@ -513,6 +522,12 @@ pub fn ids() -> Res<()> {
 
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_setup_fault_is_not_a_broken_file() {
+        assert!(setup_fault("refused:lean:host-toolchain-unavailable remedy=retry"));
+        assert!(!setup_fault("Tail/Unused/X.lean:3:47: error: unknown tactic"));
+    }
 
     #[test]
     fn states() {

@@ -30,7 +30,7 @@ Lists apart are what we built. "One shared list" ranks own and Mathlib entries t
   0.7 ms, mostly to see whether a file changed.
 - **A larger tail:** scanning own entries takes about 0.23 ms for 311, 0.5 ms for 3,110 and 1.7 ms for 31,100 (copies
   of today's), against 8.9 ms for Mathlib. Copies say nothing about precision at that size.
-- **An update:** 0.01 s when nothing changed; 8 to 11 s for one file; 19 to 24 s for all files. Starting Lean and
+- **An update:** 0.01 s when nothing changed; 8 to 12 s for one file; 19 to 24 s for all files. Starting Lean and
   Lake is most of it.
 
 ## What it gives
@@ -71,3 +71,4 @@ ones were as far from Mathlib's questions as today's.
 - Nothing runs `lemma-finder own` by itself yet. Whatever accepts a lemma has to call it.
 - Two entries may have the same name (an open gap and its later proof). The file and the state tell them apart.
 - The age counts from the file's first commit, so a new lemma in an old file looks old.
+- When Lean itself does not start, `lemma-finder own` stops with `not-ready` and leaves the index as it was. Run it again.
