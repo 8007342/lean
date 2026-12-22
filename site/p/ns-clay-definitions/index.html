@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay’s Navier–Stokes statements: tests of the definitions · Lean progress board</title><meta name="description" content="Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#00717a;--ad:#5fd0d8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/" aria-current="page">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif" data-motif="periodic-box"><svg viewBox="0 0 160 100" role="img" aria-label="Four equal boxes side by side and one above the other. The same small arrow stands in each, as in a flow that repeats." focusable="false">
+<rect class="ft" x="26" y="10" width="54" height="40"/>
+<rect class="ft" x="26" y="50" width="54" height="40"/>
+<rect class="ft" x="80" y="10" width="54" height="40"/>
+<rect class="ft" x="80" y="50" width="54" height="40"/>
+<path class="sa" d="M42 30 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M42 70 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M96 30 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M96 70 h22 m-7 -6 l7 6 l-7 6"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Clay’s Navier–Stokes statements: tests of the definitions</h1></div></div>
+<section aria-label="The problem"><p class="lead">Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo>+</mo><mi>f</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\partial_t v + (v\cdot\nabla)v = \nu\Delta v - \nabla p + f,\qquad \operatorname{div} v = 0</code></pre></details>
+<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean">Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: this repository</a> (Apache-2.0)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> The tests are simple and known. Clay added the rule about the pressure as a correction to its problem text.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> The source proves that a constant flow is a periodic solution. We have not found the other tests there.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean">Formal Conjectures, Navier–Stokes</a>. The source of the definitions and of the four statements. Read on 22 December 2026.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Clay asks for a proof of one of <button type="button" class="ref" popovertarget="pv-decl-ClayA" title="Lean definition: ClayA">four statements</button> about the Navier–Stokes equations. We copied them into Lean and proved none of them. These tests check that <button type="button" class="ref" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness">the word &quot;solution&quot;</button> means what it should.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>clay_definitions_sane</code></summary><div class="target" id="statement-ClayDefinitionsSane">
+<pre class="shiki stmt"><code><span class="h3">/-- Five tests of the definitions behind `ClayA` to `ClayD`. They say nothing about whether any of the four</span>
+<span class="h3">is true. -/</span>
+<span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
+    -- rest is a solution on all of space, <span class="h2">from</span> allowed data
+    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (<span class="h1">0</span> : Space n → Space n) ∧
+      ForceConditionDecay (<span class="h1">0</span> : Space n → ℝ → Space n) ∧
+      NavierStokesExistenceAndSmoothnessRn (n := n) nu <span class="h1">0</span><span class="h1"> 0</span><span class="h1"> 0</span><span class="h1"> 0</span>) ∧
+    -- a constant flow is a periodic solution
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (<span class="h2">fun</span> _ : Space n => c) ∧
+      NavierStokesExistenceAndSmoothnessPeriodic nu (<span class="h2">fun</span> _ => c) <span class="h1">0</span> (<span class="h2">fun</span> _ _ => c) (<span class="h2">fun</span> _ _ => <span class="h1">0</span>)) ∧
+    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force
+    (∀ (nu : ℝ) (f : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>),
+      ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (<span class="h2">fun</span> x => x) f v p) ∧
+    -- <span class="h2">with</span> a pressure that is not periodic, a fluid at rest can speed up without any force
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu <span class="h1">0</span><span class="h1"> 0</span>
+      (<span class="h2">fun</span> _ t => t • c) (<span class="h2">fun</span> x _ => -inner ℝ c x)) ∧
+    -- a periodic pressure rules that out
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ <span class="h1">0</span> →
+      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu <span class="h1">0</span><span class="h1"> 0</span> (<span class="h2">fun</span> _ t => t • c) p) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+<div class="target" id="defs-ClayNavierStokes"><details class="decl" open><summary>Lean definition: <code>Space</code></summary>
+<div class="target" id="decl-Space"><pre class="shiki stmt"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>divergence</code></summary>
+<div class="target" id="decl-divergence"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">The divergence $\nabla \cdot v$ of a vector field $v : \mathbb{R}^n \to \mathbb{R}^n$</span>
+<span class="h3">at a point $x$, computed as the trace of the Jacobian matrix.</span>
+
+<span class="h3">In coordinates, $\nabla \cdot v = \sum_i \partial v_i / \partial x_i$.</span>
+
+<span class="h3">If `v` is not differentiable at `x`, then</span>
+<span class="h3">`fderiv` is the zero map, so this definition has the corresponding junk value $0$.</span>
+<span class="h3">-/</span>
+<span class="h2">noncomputable</span>
+<span class="h2">def</span><span class="h4"> divergence</span> (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>IsOnePeriodic</code></summary>
+<div class="target" id="decl-IsOnePeriodic"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">A function $f : \mathbb{R}^n \to \alpha$ is 1-periodic if it is periodic in each</span>
+<span class="h3">coordinate with period $1$, i.e. $f(x + e_i) = f(x)$ for each unit vector $e_i$.</span>
+<span class="h3">This captures functions on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
+  ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>InitialVelocityCondition</code></summary>
+<div class="target" id="decl-InitialVelocityCondition"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">Basic conditions on initial velocity field for the Navier-Stokes equations</span>
+<span class="h3">in $n$-dimensional space.</span>
+
+<span class="h3">The initial velocity must be:</span>
+<span class="h3">- Divergence-free (incompressibility condition: $\nabla \cdot u_0 = 0$)</span>
+<span class="h3">- Smooth ($C^\infty$)</span>
+
+<span class="h3">These conditions apply regardless of spatial dimension.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> InitialVelocityCondition</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 5 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of InitialVelocityCondition"><code><span class="h3">  /-- The initial velocity field is divergence-free (equation 2).</span>
+<span class="h3">      This is the incompressibility constraint for the fluid. -/</span>
+  div_free : ∀ x, divergence u₀ x = <span class="h1">0</span>
+<span class="h3">  /-- The initial velocity field is smooth ($C^\infty$ in all variables). -/</span>
+  smooth : ContDiff ℝ ∞ u₀</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>InitialVelocityConditionDecay</code></summary>
+<div class="target" id="decl-InitialVelocityConditionDecay"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">Initial velocity conditions for the Navier-Stokes problem on all of $\mathbb{R}^n$.</span>
+
+<span class="h3">In addition to being smooth and divergence-free, the velocity must decay</span>
+<span class="h3">faster than any polynomial at spatial infinity (condition 4 in Fefferman's paper).</span>
+
+<span class="h3">This condition ensures the velocity field has finite energy and reasonable</span>
+<span class="h3">behavior as $\lVert x \rVert \to \infty$.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> InitialVelocityConditionDecay</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
+    InitialVelocityCondition u₀ <span class="h2">where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 4 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of InitialVelocityConditionDecay"><code><span class="h3">  /-- All derivatives of u₀ decay faster than any polynomial (condition 4).</span>
+<span class="h3">  For any derivative order $m$ and any decay rate $K$, there exists a constant $C$</span>
+<span class="h3">  such that $\lVert \partial^m u_0(x) \rVert \le C/(1+\lVert x \rVert)^K$. -/</span>
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / (<span class="h1">1</span> + ‖x‖) ^ K</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityCondition" title="Lean definition: InitialVelocityCondition"><code>InitialVelocityCondition</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>InitialVelocityConditionPeriodic</code></summary>
+<div class="target" id="decl-InitialVelocityConditionPeriodic"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">Initial velocity conditions for the periodic Navier-Stokes problem on</span>
+<span class="h3">$\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The velocity must be smooth, divergence-free, and 1-periodic in each coordinate</span>
+<span class="h3">(condition 8, part 1 in Fefferman's paper).</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> InitialVelocityConditionPeriodic</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
+    InitialVelocityCondition u₀ <span class="h2">where</span>
+<span class="h3">  /-- The initial velocity is 1-periodic in each direction (condition 8, part 1). -/</span>
+  isOnePeriodic : IsOnePeriodic u₀</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityCondition" title="Lean definition: InitialVelocityCondition"><code>InitialVelocityCondition</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ForceCondition</code></summary>
+<div class="target" id="decl-ForceCondition"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">The basic smoothness condition on the external forcing term.</span>
+
+<span class="h3">The force $f(x,t)$ must be smooth ($C^\infty$) in both space and time variables</span>
+<span class="h3">for $t \ge 0$.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> ForceCondition</span> (f : Space n → ℝ → Space n) : <span class="h2">Prop</span><span class="h2"> where</span>
+<span class="h3">  /-- The force is smooth on $\mathbb{R}^n \times [0,\infty)$. -/</span>
+  smooth : ContDiffOn ℝ ∞ (↿f) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ForceConditionDecay</code></summary>
+<div class="target" id="decl-ForceConditionDecay"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">Force conditions for the Navier-Stokes problem on all of $\mathbb{R}^n$.</span>
+
+<span class="h3">The force must be smooth and decay faster than any polynomial</span>
+<span class="h3">in both space and time (condition 5 in Fefferman's paper).</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> ForceConditionDecay</span> (f : Space n → ℝ → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span> ForceCondition f <span class="h2">where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 6 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of ForceConditionDecay"><code><span class="h3">  /-- All derivatives of f decay faster than any polynomial in space and time (condition 5).</span>
+<span class="h3">  For any derivative order $m$ and any decay rate $K$, there exists $C$ such that</span>
+<span class="h3">  $\lVert \partial^m_{x,t} f(x,t) \rVert \le C/(1+\lVert x \rVert+t)^K$ for</span>
+<span class="h3">  $t \ge 0$. -/</span>
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>) (x, t)‖ ≤ C / (<span class="h1">1</span> + ‖x‖ + t) ^ K</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceCondition" title="Lean definition: ForceCondition"><code>ForceCondition</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ForceConditionPeriodic</code></summary>
+<div class="target" id="decl-ForceConditionPeriodic"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">Force conditions for the periodic Navier-Stokes problem on</span>
+<span class="h3">$\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The force must be smooth, 1-periodic in space, and decay in time</span>
+<span class="h3">(conditions 8, part 1 and 9 in Fefferman's paper).</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> ForceConditionPeriodic</span> (f : Space n → ℝ → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span> ForceCondition f <span class="h2">where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 5 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of ForceConditionPeriodic"><code><span class="h3">  /-- The force is 1-periodic in space for all times $t \ge 0$ (condition 8, part 1). -/</span>
+  isOnePeriodic : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (f · t)
+<span class="h3">  /-- All derivatives of f decay faster than any polynomial in time (condition 9). -/</span>
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>) (x, t)‖ ≤ C / (<span class="h1">1</span> + t) ^ K</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceCondition" title="Lean definition: ForceCondition"><code>ForceCondition</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>NavierStokesExistenceAndSmoothness</code></summary>
+<div class="target" id="decl-NavierStokesExistenceAndSmoothness"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">A solution (v, p) to the Navier-Stokes equations in n-dimensional space</span>
+<span class="h3">with viscosity $\nu$, initial velocity $u_0$, and external force $f$.</span>
+
+<span class="h3">This structure captures the core requirements for a solution:</span>
+<span class="h3">1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1)</span>
+<span class="h3">2. The velocity remains divergence-free for all time (equation 2)</span>
+<span class="h3">3. The initial condition is satisfied (equation 3)</span>
+<span class="h3">4. The solution is smooth ($C^\infty$) for all time $t \ge 0$ (equations 6, 11)</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothness</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 16 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of NavierStokesExistenceAndSmoothness"><code><span class="h3">  /-- The Navier-Stokes equation (equation 1):</span>
+<span class="h3">  $\partial v/\partial t + (v \cdot \nabla)v = \nu\Delta v - \nabla p + f$. -/</span>
+  navier_stokes : ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    derivWithin (v x ·) (Set.Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t
+<span class="h3">  /-- Incompressibility constraint (equation 2): $\nabla \cdot v = 0$ for all</span>
+<span class="h3">  $x$ and $t \ge 0$. -/</span>
+  div_free : ∀ x, ∀ t ≥ <span class="h1">0</span>, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- Initial condition (equation 3): $v(x,0) = u_0(x)$ for all $x$. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)
+<span class="h3">  /-- The pressure field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>NavierStokesExistenceAndSmoothnessRn</code></summary>
+<div class="target" id="decl-NavierStokesExistenceAndSmoothnessRn"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">A solution to the Navier-Stokes equations on all of $\mathbb{R}^n$ with appropriate</span>
+<span class="h3">decay and energy bounds.</span>
+
+<span class="h3">In addition to the basic solution properties, we require:</span>
+<span class="h3">- The velocity is in $L^2$ at each time $t \ge 0$ (finite kinetic energy)</span>
+<span class="h3">- The total energy remains bounded for all time (condition 7)</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessRn</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
+<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 5 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of NavierStokesExistenceAndSmoothnessRn"><code><span class="h3">  /-- The velocity is square-integrable at each time $t \ge 0$ (condition 7). -/</span>
+  integrable : ∀ t ≥ <span class="h1">0</span>, MemLp (‖v · t‖) <span class="h1">2</span>
+<span class="h3">  /-- The kinetic energy $\int \lVert v(x,t) \rVert^2\,dx$ remains uniformly bounded</span>
+<span class="h3">  for all time (condition 7), where the integral is the Lebesgue integral. -/</span>
+  globally_bounded_energy : ∃ E, ∀ t ≥ <span class="h1">0</span>, (∫ x : Space n, ‖v x t‖ ^ <span class="h1">2</span>) &#x3C; E</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>NavierStokesExistenceAndSmoothnessPeriodic</code></summary>
+<div class="target" id="decl-NavierStokesExistenceAndSmoothnessPeriodic"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/--</span>
+<span class="h3">A solution to the Navier-Stokes equations on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The velocity must be 1-periodic in each spatial direction for all times (condition 10).</span>
+<span class="h3">The pressure is also required to be 1-periodic, following the errata appended to the</span>
+<span class="h3">Clay problem statement.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
+<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 4 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of NavierStokesExistenceAndSmoothnessPeriodic"><code><span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
+  isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
+<span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
+  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre></div></details>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ClayA</code></summary>
+<div class="target" id="decl-ClayA"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- (A) Every allowed starting flow on ℝ³, without force, has a smooth solution of bounded energy for all time. -/</span>
+<span class="h2">def</span><span class="h4"> ClayA</span> : <span class="h2">Prop</span> := ∀ nu > <span class="h1">0</span>, ∀ u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>, InitialVelocityConditionDecay u₀ →
+  ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ <span class="h1">0</span> v p</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ClayB</code></summary>
+<div class="target" id="decl-ClayB"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- (B) The same for periodic flows. -/</span>
+<span class="h2">def</span><span class="h4"> ClayB</span> : <span class="h2">Prop</span> := ∀ nu > <span class="h1">0</span>, ∀ u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>, InitialVelocityConditionPeriodic u₀ →
+  ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ClayC</code></summary>
+<div class="target" id="decl-ClayC"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- (C) For every viscosity, some allowed starting flow and force on ℝ³ have no such solution. -/</span>
+<span class="h2">def</span><span class="h4"> ClayC</span> : <span class="h2">Prop</span> := ∀ nu > <span class="h1">0</span>, ∃ (u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>) (f : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>),
+  InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
+    ¬ ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>ClayD</code></summary>
+<div class="target" id="decl-ClayD"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- (D) The same for periodic flows. -/</span>
+<span class="h2">def</span><span class="h4"> ClayD</span> : <span class="h2">Prop</span> := ∀ nu > <span class="h1">0</span>, ∃ (u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>) (f : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>),
+  InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧
+    ¬ ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionPeriodic" title="Lean definition: ForceConditionPeriodic"><code>ForceConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p></div></details></div></section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Something is a solution, and not everything is <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Rest is a solution: velocity, pressure and force are all <math><mn>0</mn></math>. In a repeating box, a constant flow is one too. The flow <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>x</mi></mrow></math> has divergence <math><mn>3</mn></math>, so no solution can start from it, whatever the force.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>clay_definitions_sane</code></summary>
+<div class="target" id="decl-clay_definitions_sane"><pre class="shiki stmt"><code><span class="h3">/-- Five tests of the definitions behind `ClayA` to `ClayD`. They say nothing about whether any of the four</span>
+<span class="h3">is true. -/</span>
+<span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
+    -- rest is a solution on all of space, <span class="h2">from</span> allowed data
+    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (<span class="h1">0</span> : Space n → Space n) ∧
+      ForceConditionDecay (<span class="h1">0</span> : Space n → ℝ → Space n) ∧
+      NavierStokesExistenceAndSmoothnessRn (n := n) nu <span class="h1">0</span><span class="h1"> 0</span><span class="h1"> 0</span><span class="h1"> 0</span>) ∧
+    -- a constant flow is a periodic solution
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (<span class="h2">fun</span> _ : Space n => c) ∧
+      NavierStokesExistenceAndSmoothnessPeriodic nu (<span class="h2">fun</span> _ => c) <span class="h1">0</span> (<span class="h2">fun</span> _ _ => c) (<span class="h2">fun</span> _ _ => <span class="h1">0</span>)) ∧
+    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force
+    (∀ (nu : ℝ) (f : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>),
+      ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (<span class="h2">fun</span> x => x) f v p) ∧
+    -- <span class="h2">with</span> a pressure that is not periodic, a fluid at rest can speed up without any force
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu <span class="h1">0</span><span class="h1"> 0</span>
+      (<span class="h2">fun</span> _ t => t • c) (<span class="h2">fun</span> x _ => -inner ℝ c x)) ∧
+    -- a periodic pressure rules that out
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ <span class="h1">0</span> →
+      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu <span class="h1">0</span><span class="h1"> 0</span> (<span class="h2">fun</span> _ t => t • c) p) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><details class="pf"><summary>Lean proof, 69 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-clay_definitions_sane"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of clay_definitions_sane"><code><span class="h2">  have</span> hder : ∀ {n : ℕ} (c : Space n) (t : ℝ), <span class="h1">0</span> ≤ t →
+      derivWithin (<span class="h2">fun</span> s : ℝ => s • c) (Ici <span class="h1">0</span>) t = c := <span class="h2">by</span>
+    intro n c t ht
+<span class="h2">    have</span> h := ((hasDerivAt_id t).smul_const c).hasDerivWithinAt (s := Ici <span class="h1">0</span>)
+    simpa <span class="h2">using</span> h.derivWithin (uniqueDiffOn_Ici <span class="h1">0</span> t ht)
+  refine ⟨<span class="h2">fun</span> n nu => ⟨⟨⟨<span class="h2">fun</span> x => <span class="h2">by</span> simp [divergence], contDiff_const⟩, <span class="h2">fun</span> m K => ⟨<span class="h1">0</span>, <span class="h2">fun</span> x => ?_⟩⟩,
+      ⟨⟨contDiffOn_const (c := (<span class="h1">0</span> : Space n))⟩, <span class="h2">fun</span> m K => ⟨<span class="h1">0</span>, <span class="h2">fun</span> x t _ => ?_⟩⟩,
+      ⟨⟨<span class="h2">fun</span> x t _ => ?_, <span class="h2">fun</span> x t _ => ?_, <span class="h2">fun</span> x => rfl, contDiffOn_const (c := (<span class="h1">0</span> : Space n)),
+        contDiffOn_const (c := (<span class="h1">0</span> : ℝ))⟩, <span class="h2">fun</span> t _ => ?_, ⟨<span class="h1">1</span>, <span class="h2">fun</span> t _ => ?_⟩⟩⟩,
+<span class="h2">    fun</span> n nu c => ⟨⟨⟨<span class="h2">fun</span> x => <span class="h2">by</span> simp [divergence], contDiff_const⟩, <span class="h2">fun</span> x i => rfl⟩,
+      ⟨⟨<span class="h2">fun</span> x t _ => ?_, <span class="h2">fun</span> x t _ => ?_, <span class="h2">fun</span> x => rfl, contDiffOn_const, contDiffOn_const⟩,
+<span class="h2">        fun</span> t _ x i => rfl, <span class="h2">fun</span> t _ x i => rfl⟩⟩,
+<span class="h2">    fun</span> nu f => ?_, <span class="h2">fun</span> n nu c => ⟨<span class="h2">fun</span> x t ht => ?_, <span class="h2">fun</span> x t _ => ?_, <span class="h2">fun</span> x => ?_, ?_, ?_⟩,
+<span class="h2">    fun</span> n nu c hc => ?_⟩
+  · simp
+  · <span class="h2">have</span> : (↿(<span class="h1">0</span> : Space n → ℝ → Space n)) = <span class="h1">0</span> := rfl
+    rw [this]; simp
+  · simp [gradient]
+  · simp [divergence]
+  · simp
+  · simp
+  · simp [gradient]
+  · simp [divergence]
+  · rintro ⟨v, p, h⟩
+<span class="h2">    have</span> h1 := h.div_free <span class="h1">0</span><span class="h1"> 0</span> le_rfl
+<span class="h2">    have</span> h2 : (<span class="h2">fun</span> x => v x <span class="h1">0</span>) = <span class="h2">fun</span> x => x := funext h.initial_condition
+    rw [h2] at h1
+    simp [divergence] at h1
+  · <span class="h2">have</span> hg : gradient (<span class="h2">fun</span> x : Space n => -inner ℝ c x) x = -c := <span class="h2">by</span>
+<span class="h2">      have</span> h : HasFDerivAt (<span class="h2">fun</span> x : Space n => -inner ℝ c x) (-(innerSL ℝ c)) x :=
+        ((innerSL ℝ c).hasFDerivAt).neg
+      rw [gradient, h.fderiv, map_neg]
+      congr <span class="h1">1</span>
+      exact (InnerProductSpace.toDual ℝ (Space n)).symm_apply_apply c
+    simp only [hder c t ht, hg]
+    simp
+  · simp [divergence]
+  · simp
+  · exact (contDiff_snd.smul contDiff_const).contDiffOn
+  · exact ((contDiff_const.inner ℝ contDiff_fst).neg).contDiffOn
+  · rintro ⟨p, h⟩
+<span class="h2">    have</span> hps : ContDiff ℝ ∞ (<span class="h2">fun</span> x => p x <span class="h1">0</span>) := <span class="h2">by</span>
+<span class="h2">      have</span> : ContDiff ℝ ∞ (<span class="h2">fun</span> x : Space n => ((x, <span class="h1">0</span>) : Space n × ℝ)) := <span class="h2">by</span> fun_prop
+      exact contDiffOn_univ.mp (h.pressure_smooth.comp this.contDiffOn
+        (<span class="h2">fun</span> x _ => ⟨mem_univ _, <span class="h2">by</span> simp⟩))
+<span class="h2">    have</span> hgr : ∀ x, gradient (<span class="h2">fun</span> x => p x <span class="h1">0</span>) x = -c := <span class="h2">by</span>
+      intro x
+<span class="h2">      have</span> := h.navier_stokes x <span class="h1">0</span> le_rfl
+      simp only [hder c <span class="h1">0</span> le_rfl] at this
+      simp at this
+      rw [this, neg_neg]
+<span class="h2">    have</span> hfd : ∀ x, fderiv ℝ (<span class="h2">fun</span> x => p x <span class="h1">0</span>) x = -(innerSL ℝ c) := <span class="h2">by</span>
+      intro x
+<span class="h2">      have</span> := congrArg (InnerProductSpace.toDual ℝ (Space n)) (hgr x)
+      rw [gradient, LinearIsometryEquiv.apply_symm_apply, map_neg] at this
+      exact this
+<span class="h2">    have</span> hconst := is_const_of_fderiv_eq_zero (𝕜 := ℝ) (f := <span class="h2">fun</span> x => p x <span class="h1">0</span> + innerSL ℝ c x)
+      ((hps.differentiable (<span class="h2">by</span> simp)).add (innerSL ℝ c).differentiable) (<span class="h2">fun</span> x => <span class="h2">by</span>
+<span class="h2">        have</span> := (((hps.differentiable (<span class="h2">by</span> simp)) x).hasFDerivAt.add (innerSL ℝ c).hasFDerivAt).fderiv
+        rw [hfd x, neg_add_cancel] at this
+        exact this)
+    apply hc
+    ext i
+<span class="h2">    have</span> h1 := hconst (<span class="h1">0</span> + EuclideanSpace.single i <span class="h1">1</span>) <span class="h1">0</span>
+<span class="h2">    have</span> h2 := h.isOnePeriodic_pressure <span class="h1">0</span> le_rfl <span class="h1">0</span> i
+    simp only at h1 h2
+    rw [h2, map_add, map_zero, zero_add] at h1
+<span class="h2">    have</span> h3 : (innerSL ℝ c) (EuclideanSpace.single i <span class="h1">1</span>) = <span class="h1">0</span> := <span class="h2">by</span> linarith
+    simpa [EuclideanSpace.inner_single_right] <span class="h2">using</span> h3</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Why the pressure must repeat <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Take the velocity <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>t</mi><mspace width="0.1667em"></mspace><mi>c</mi></mrow></math> for a fixed vector <math><mi>c</mi></math>. The whole fluid speeds up together. The equations then ask for</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>c</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo separator="true">,</mo></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>c = -\nabla p,</code></pre></details></div>
+<p class="cont">and <math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>c</mi><mo>⋅</mo><mi>x</mi></mrow></math> does that with no outside force. So a fluid at rest could start to move by itself.</p>
+<p>This pressure does not repeat from box to box: over one box in direction <math><mi>i</mi></math> it changes by <math><mrow><mo form="prefix" stretchy="false">−</mo><msub><mi>c</mi><mi>i</mi></msub></mrow></math>. If the pressure must repeat, then every <math><msub><mi>c</mi><mi>i</mi></msub></math> is <math><mn>0</mn></math> and the example is gone.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-ClayDefinitionsSane"><p class="small"><a href="/blob/95213c3fedbc7700470a33313ecc8ff04e0efb93.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the definitions of Clay's four statements behave sensibly</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Written for this project (rung 1 of the ladder in `research/lean/millennium-formalisation-status.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace MeasureTheory
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-ClayNavierStokes"><p class="small"><a href="/blob/4382033a3676cf29325f509cd5e06950be612fc0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h3">/-</span>
+<span class="h3">Copyright 2026 The Formal Conjectures Authors.</span>
+
+<span class="h3">Licensed under the Apache License, Version 2.0 (the "License");</span>
+<span class="h3">you may not use this file except in compliance with the License.</span>
+<span class="h3">You may obtain a copy of the License at</span>
+
+<span class="h3">    https://www.apache.org/licenses/LICENSE-2.0</span>
+
+<span class="h3">Unless required by applicable law or agreed to in writing, software</span>
+<span class="h3">distributed under the License is distributed on an "AS IS" BASIS,</span>
+<span class="h3">WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</span>
+<span class="h3">See the License for the specific language governing permissions and</span>
+<span class="h3">limitations under the License.</span>
+<span class="h3">-/</span>
+<span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definitions: Clay's four Navier–Stokes statements</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Copied from google-deepmind/formal-conjectures,</span>
+<span class="h3">`FormalConjectures/Millennium/NavierStokes.lean` at commit `e688457d92e4b8e29c5b1d9929df72c01d00191a`.</span>
+
+<span class="h3">Changed here: `Space n` for `ℝ^n`, no notation for the divergence, the helper theorems left out, and each of the</span>
+<span class="h3">four statements is a proposition with a name (`ClayA` to `ClayD`) instead of a theorem. Nothing here says that</span>
+<span class="h3">any of them is true. Clay asks for a proof of one of them; "one of the four" must not be stated as a single</span>
+<span class="h3">goal, because that is true by logic alone.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace MeasureTheory
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityCondition" title="Lean definition: InitialVelocityCondition"><code>InitialVelocityCondition</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ForceCondition" title="Lean definition: ForceCondition"><code>ForceCondition</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ForceConditionPeriodic" title="Lean definition: ForceConditionPeriodic"><code>ForceConditionPeriodic</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ClayA" title="Lean definition: ClayA"><code>ClayA</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ClayB" title="Lean definition: ClayB"><code>ClayB</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ClayC" title="Lean definition: ClayC"><code>ClayC</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ClayD" title="Lean definition: ClayD"><code>ClayD</code></button>, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ClayDefinitionsSane"><p class="small"><a href="/blob/8d97ca25e7eb0d8777a94f2a07a970aeb4cd61c9.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># The definitions of Clay's four statements behave sensibly</span>
+
+<span class="h3">The last test: with velocity `t c` and no force, the gradient of the pressure must be `-c`. So the pressure</span>
+<span class="h3">changes by `-cᵢ` over one period in direction `i`, and a periodic pressure forces `c = 0`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace MeasureTheory
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-clay_definitions_sane" title="Lean lemma, proved here: clay_definitions_sane"><code>clay_definitions_sane</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-ClayA" role="dialog" aria-labelledby="pv-decl-ClayA-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ClayA" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ClayA-h" tabindex="-1" autofocus><code>ClayA</code></h3>
+<p>(A) Every allowed starting flow on ℝ³, without force, has a smooth solution of bounded energy for all time.</p><pre class="plain stmt"><code>def ClayA : Prop := ∀ nu &gt; 0, ∀ u₀ : Space 3 → Space 3, InitialVelocityConditionDecay u₀ →
+  ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ 0 v p</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button></p><p><a href="#decl-ClayA">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-NavierStokesExistenceAndSmoothness" role="dialog" aria-labelledby="pv-decl-NavierStokesExistenceAndSmoothness-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NavierStokesExistenceAndSmoothness-h" tabindex="-1" autofocus><code>NavierStokesExistenceAndSmoothness</code></h3>
+<p>A solution (v, p) to the Navier-Stokes equations in n-dimensional space with viscosity <math><mi>ν</mi></math>, initial velocity <math><msub><mi>u</mi><mn>0</mn></msub></math>, and external force <math><mi>f</mi></math>. This structure captures the core requirements for a solution: 1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1) 2. The velocity remains divergence-free for all time (equation 2) 3. The initial condition is satisfied (equation 3) 4. The solution is smooth (<math><msup><mi>C</mi><mi class="tml-med-pad">∞</mi></msup></math>) for all time <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> (equations 6, 11)</p><pre class="plain stmt"><code>structure NavierStokesExistenceAndSmoothness
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : Prop where</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p><p><a href="#decl-NavierStokesExistenceAndSmoothness">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-Space" role="dialog" aria-labelledby="pv-decl-Space-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Space" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Space-h" tabindex="-1" autofocus><code>Space</code></h3>
+<p><code>n</code>-dimensional Euclidean space.</p><pre class="plain stmt"><code>abbrev Space (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p><a href="#decl-Space">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-InitialVelocityConditionDecay" role="dialog" aria-labelledby="pv-decl-InitialVelocityConditionDecay-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-InitialVelocityConditionDecay" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-InitialVelocityConditionDecay-h" tabindex="-1" autofocus><code>InitialVelocityConditionDecay</code></h3>
+<p>Initial velocity conditions for the Navier-Stokes problem on all of <math><msup><mi>ℝ</mi><mi>n</mi></msup></math>. In addition to being smooth and divergence-free, the velocity must decay faster than any polynomial at spatial infinity (condition 4 in Fefferman's paper). This condition ensures the velocity field has finite energy and reasonable behavior as <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">‖</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">‖</mo></mrow><mo>→</mo><mi>∞</mi></mrow></math>.</p><pre class="plain stmt"><code>structure InitialVelocityConditionDecay (u₀ : Space n → Space n) : Prop extends
+    InitialVelocityCondition u₀ where
+  /-- All derivatives of u₀ decay faster than any polynomial (condition 4).
+  For any derivative order $m$ and any decay rate $K$, there exists a constant $C$
+  such that $\lVert \partial^m u_0(x) \rVert \le C/(1+\lVert x \rVert)^K$. -/
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / (1 + ‖x‖) ^ K</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityCondition" title="Lean definition: InitialVelocityCondition"><code>InitialVelocityCondition</code></button></p><p><a href="#decl-InitialVelocityConditionDecay">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-InitialVelocityConditionPeriodic" role="dialog" aria-labelledby="pv-decl-InitialVelocityConditionPeriodic-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-InitialVelocityConditionPeriodic" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-InitialVelocityConditionPeriodic-h" tabindex="-1" autofocus><code>InitialVelocityConditionPeriodic</code></h3>
+<p>Initial velocity conditions for the periodic Navier-Stokes problem on <math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mi>/</mi><msup><mi>ℤ</mi><mi>n</mi></msup></mrow></math>. The velocity must be smooth, divergence-free, and 1-periodic in each coordinate (condition 8, part 1 in Fefferman's paper).</p><pre class="plain stmt"><code>structure InitialVelocityConditionPeriodic (u₀ : Space n → Space n) : Prop extends
+    InitialVelocityCondition u₀ where
+  /-- The initial velocity is 1-periodic in each direction (condition 8, part 1). -/
+  isOnePeriodic : IsOnePeriodic u₀</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityCondition" title="Lean definition: InitialVelocityCondition"><code>InitialVelocityCondition</code></button></p><p><a href="#decl-InitialVelocityConditionPeriodic">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ForceConditionDecay" role="dialog" aria-labelledby="pv-decl-ForceConditionDecay-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ForceConditionDecay" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ForceConditionDecay-h" tabindex="-1" autofocus><code>ForceConditionDecay</code></h3>
+<p>Force conditions for the Navier-Stokes problem on all of <math><msup><mi>ℝ</mi><mi>n</mi></msup></math>. The force must be smooth and decay faster than any polynomial in both space and time (condition 5 in Fefferman's paper).</p><pre class="plain stmt"><code>structure ForceConditionDecay (f : Space n → ℝ → Space n) : Prop extends ForceCondition f where
+  /-- All derivatives of f decay faster than any polynomial in space and time (condition 5).
+  For any derivative order $m$ and any decay rate $K$, there exists $C$ such that
+  $\lVert \partial^m_{x,t} f(x,t) \rVert \le C/(1+\lVert x \rVert+t)^K$ for
+  $t \ge 0$. -/
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,
+    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ K</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceCondition" title="Lean definition: ForceCondition"><code>ForceCondition</code></button></p><p><a href="#decl-ForceConditionDecay">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-NavierStokesExistenceAndSmoothnessRn" role="dialog" aria-labelledby="pv-decl-NavierStokesExistenceAndSmoothnessRn-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NavierStokesExistenceAndSmoothnessRn-h" tabindex="-1" autofocus><code>NavierStokesExistenceAndSmoothnessRn</code></h3>
+<p>A solution to the Navier-Stokes equations on all of <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with appropriate decay and energy bounds. In addition to the basic solution properties, we require: - The velocity is in <math><msup><mi>L</mi><mn class="tml-sml-pad">2</mn></msup></math> at each time <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> (finite kinetic energy) - The total energy remains bounded for all time (condition 7)</p><pre class="plain stmt"><code>structure NavierStokesExistenceAndSmoothnessRn
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : Prop
+  extends NavierStokesExistenceAndSmoothness nu u₀ f v p where
+  /-- The velocity is square-integrable at each time $t \ge 0$ (condition 7). -/
+  integrable : ∀ t ≥ 0, MemLp (‖v · t‖) 2
+  /-- The kinetic energy $\int \lVert v(x,t) \rVert^2\,dx$ remains uniformly bounded
+  for all time (condition 7), where the integral is the Lebesgue integral. -/
+  globally_bounded_energy : ∃ E, ∀ t ≥ 0, (∫ x : Space n, ‖v x t‖ ^ 2) &lt; E</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button></p><p><a href="#decl-NavierStokesExistenceAndSmoothnessRn">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" role="dialog" aria-labelledby="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic-h" tabindex="-1" autofocus><code>NavierStokesExistenceAndSmoothnessPeriodic</code></h3>
+<p>A solution to the Navier-Stokes equations on the <math><mi>n</mi></math>-torus <math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mi>/</mi><msup><mi>ℤ</mi><mi>n</mi></msup></mrow></math>. The velocity must be 1-periodic in each spatial direction for all times (condition 10). The pressure is also required to be 1-periodic, following the errata appended to the Clay problem statement.</p><pre class="plain stmt"><code>structure NavierStokesExistenceAndSmoothnessPeriodic
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : Prop
+  extends NavierStokesExistenceAndSmoothness nu u₀ f v p where
+  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/
+  isOnePeriodic_velocity : ∀ t ≥ 0, IsOnePeriodic (v · t)
+  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/
+  isOnePeriodic_pressure : ∀ t ≥ 0, IsOnePeriodic (p · t)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button></p><p><a href="#decl-NavierStokesExistenceAndSmoothnessPeriodic">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-divergence" role="dialog" aria-labelledby="pv-decl-divergence-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-divergence" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-divergence-h" tabindex="-1" autofocus><code>divergence</code></h3>
+<p>The divergence <math><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">⋅</mo><mi>v</mi></mrow></math> of a vector field <math><mrow><mi>v</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow></math> at a point <math><mi>x</mi></math>, computed as the trace of the Jacobian matrix. In coordinates, <math><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">⋅</mo><mi>v</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>. If <code>v</code> is not differentiable at <code>x</code>, then <code>fderiv</code> is the zero map, so this definition has the corresponding junk value <math><mn>0</mn></math>.</p><pre class="plain stmt"><code>def divergence (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-divergence">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-InitialVelocityCondition" role="dialog" aria-labelledby="pv-decl-InitialVelocityCondition-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-InitialVelocityCondition" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-InitialVelocityCondition-h" tabindex="-1" autofocus><code>InitialVelocityCondition</code></h3>
+<p>Basic conditions on initial velocity field for the Navier-Stokes equations in <math><mi>n</mi></math>-dimensional space. The initial velocity must be: - Divergence-free (incompressibility condition: <math><mrow><mo form="prefix" stretchy="false">∇</mo><mo form="prefix" stretchy="false">⋅</mo><msub><mi>u</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>) - Smooth (<math><msup><mi>C</mi><mi class="tml-med-pad">∞</mi></msup></math>) These conditions apply regardless of spatial dimension.</p><pre class="plain stmt"><code>structure InitialVelocityCondition (u₀ : Space n → Space n) : Prop where
+  /-- The initial velocity field is divergence-free (equation 2).
+      This is the incompressibility constraint for the fluid. -/
+  div_free : ∀ x, divergence u₀ x = 0
+  /-- The initial velocity field is smooth ($C^\infty$ in all variables). -/
+  smooth : ContDiff ℝ ∞ u₀</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p><p><a href="#decl-InitialVelocityCondition">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-IsOnePeriodic" role="dialog" aria-labelledby="pv-decl-IsOnePeriodic-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsOnePeriodic" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsOnePeriodic-h" tabindex="-1" autofocus><code>IsOnePeriodic</code></h3>
+<p>A function <math><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mi>α</mi></mrow></math> is 1-periodic if it is periodic in each coordinate with period <math><mn>1</mn></math>, i.e. <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for each unit vector <math><msub><mi>e</mi><mi>i</mi></msub></math>. This captures functions on the <math><mi>n</mi></math>-torus <math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mi>/</mi><msup><mi>ℤ</mi><mi>n</mi></msup></mrow></math>.</p><pre class="plain stmt"><code>def IsOnePeriodic {α : Sort*} (f : Space n → α) : Prop :=
+  ∀ x i, f (x + EuclideanSpace.single i 1) = f x</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-IsOnePeriodic">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ForceCondition" role="dialog" aria-labelledby="pv-decl-ForceCondition-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ForceCondition" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ForceCondition-h" tabindex="-1" autofocus><code>ForceCondition</code></h3>
+<p>The basic smoothness condition on the external forcing term. The force <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> must be smooth (<math><msup><mi>C</mi><mi class="tml-med-pad">∞</mi></msup></math>) in both space and time variables for <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p><pre class="plain stmt"><code>structure ForceCondition (f : Space n → ℝ → Space n) : Prop where
+  /-- The force is smooth on $\mathbb{R}^n \times [0,\infty)$. -/
+  smooth : ContDiffOn ℝ ∞ (↿f) (Set.univ ×ˢ Set.Ici 0)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-ForceCondition">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ForceConditionPeriodic" role="dialog" aria-labelledby="pv-decl-ForceConditionPeriodic-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ForceConditionPeriodic" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ForceConditionPeriodic-h" tabindex="-1" autofocus><code>ForceConditionPeriodic</code></h3>
+<p>Force conditions for the periodic Navier-Stokes problem on <math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mi>/</mi><msup><mi>ℤ</mi><mi>n</mi></msup></mrow></math>. The force must be smooth, 1-periodic in space, and decay in time (conditions 8, part 1 and 9 in Fefferman's paper).</p><pre class="plain stmt"><code>structure ForceConditionPeriodic (f : Space n → ℝ → Space n) : Prop extends ForceCondition f where
+  /-- The force is 1-periodic in space for all times $t \ge 0$ (condition 8, part 1). -/
+  isOnePeriodic : ∀ t ≥ 0, IsOnePeriodic (f · t)
+  /-- All derivatives of f decay faster than any polynomial in time (condition 9). -/
+  decay : ∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,
+    ‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + t) ^ K</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic" title="Lean definition: IsOnePeriodic"><code>IsOnePeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceCondition" title="Lean definition: ForceCondition"><code>ForceCondition</code></button></p><p><a href="#decl-ForceConditionPeriodic">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ClayB" role="dialog" aria-labelledby="pv-decl-ClayB-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ClayB" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ClayB-h" tabindex="-1" autofocus><code>ClayB</code></h3>
+<p>(B) The same for periodic flows.</p><pre class="plain stmt"><code>def ClayB : Prop := ∀ nu &gt; 0, ∀ u₀ : Space 3 → Space 3, InitialVelocityConditionPeriodic u₀ →
+  ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><p><a href="#decl-ClayB">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ClayC" role="dialog" aria-labelledby="pv-decl-ClayC-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ClayC" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ClayC-h" tabindex="-1" autofocus><code>ClayC</code></h3>
+<p>(C) For every viscosity, some allowed starting flow and force on ℝ³ have no such solution.</p><pre class="plain stmt"><code>def ClayC : Prop := ∀ nu &gt; 0, ∃ (u₀ : Space 3 → Space 3) (f : Space 3 → ℝ → Space 3),
+  InitialVelocityConditionDecay u₀ ∧ ForceConditionDecay f ∧
+    ¬ ∃ v p, NavierStokesExistenceAndSmoothnessRn nu u₀ f v p</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button></p><p><a href="#decl-ClayC">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ClayD" role="dialog" aria-labelledby="pv-decl-ClayD-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ClayD" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ClayD-h" tabindex="-1" autofocus><code>ClayD</code></h3>
+<p>(D) The same for periodic flows.</p><pre class="plain stmt"><code>def ClayD : Prop := ∀ nu &gt; 0, ∃ (u₀ : Space 3 → Space 3) (f : Space 3 → ℝ → Space 3),
+  InitialVelocityConditionPeriodic u₀ ∧ ForceConditionPeriodic f ∧
+    ¬ ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionPeriodic" title="Lean definition: ForceConditionPeriodic"><code>ForceConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><p><a href="#decl-ClayD">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-clay_definitions_sane" role="dialog" aria-labelledby="pv-decl-clay_definitions_sane-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-clay_definitions_sane" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-clay_definitions_sane-h" tabindex="-1" autofocus><code>clay_definitions_sane</code></h3>
+<p>Five tests of the definitions behind <code>ClayA</code> to <code>ClayD</code>. They say nothing about whether any of the four is true.</p><pre class="plain stmt"><code>theorem clay_definitions_sane :
+    -- rest is a solution on all of space, from allowed data
+    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (0 : Space n → Space n) ∧
+      ForceConditionDecay (0 : Space n → ℝ → Space n) ∧
+      NavierStokesExistenceAndSmoothnessRn (n := n) nu 0 0 0 0) ∧
+    -- a constant flow is a periodic solution
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (fun _ : Space n =&gt; c) ∧
+      NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ =&gt; c) 0 (fun _ _ =&gt; c) (fun _ _ =&gt; 0)) ∧
+    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force
+    (∀ (nu : ℝ) (f : Space 3 → ℝ → Space 3),
+      ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (fun x =&gt; x) f v p) ∧
+    -- with a pressure that is not periodic, a fluid at rest can speed up without any force
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu 0 0
+      (fun _ t =&gt; t • c) (fun x _ =&gt; -inner ℝ c x)) ∧
+    -- a periodic pressure rules that out
+    (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ 0 →
+      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t =&gt; t • c) p) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionDecay" title="Lean definition: InitialVelocityConditionDecay"><code>InitialVelocityConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ForceConditionDecay" title="Lean definition: ForceConditionDecay"><code>ForceConditionDecay</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness"><code>NavierStokesExistenceAndSmoothness</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessRn" title="Lean definition: NavierStokesExistenceAndSmoothnessRn"><code>NavierStokesExistenceAndSmoothnessRn</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><p><a href="#decl-clay_definitions_sane">Full code, in step 1</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

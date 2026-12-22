@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T03:13:25.388802Z",
+  "generated": "2026-12-22T03:39:53.516705Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -34,7 +34,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -82,7 +82,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -134,7 +134,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -177,7 +177,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -269,7 +269,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -305,7 +305,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -341,7 +341,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -377,7 +377,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     },
     {
@@ -418,7 +418,45 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:12:04Z"
+        "checkedAt": "2026-12-22T03:39:42Z"
+      }
+    },
+    {
+      "id": "ns-clay-definitions",
+      "title": "Clay’s Navier–Stokes statements: tests of the definitions",
+      "status": "proved",
+      "latex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0",
+      "source": "Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: this repository",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+      "licence": "Apache-2.0",
+      "notes": "Clay's four statements (A to D) are copied as named propositions. None of them is proved here. What is proved is five tests of the definitions they use.",
+      "decl": "ClayNavierStokes.clay_definitions_sane",
+      "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
+      "known": "The tests are simple and known. Clay added the rule about the pressure as a correction to its problem text.",
+      "elsewhere": {
+        "formal": "part",
+        "text": "The source proves that a constant flow is a periodic solution. We have not found the other tests there.",
+        "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Formal Conjectures, Navier–Stokes",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+            "note": "The source of the definitions and of the four statements. Read on 22 December 2026."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Defs.ClayNavierStokes\n\n/-!\n# The definitions of Clay's four statements behave sensibly\n\nThe last test: with velocity `t c` and no force, the gradient of the pressure must be `-c`. So the pressure\nchanges by `-cᵢ` over one period in direction `i`, and a periodic pressure forces `c = 0`.\n-/\n\nopen ContDiff Set InnerProductSpace MeasureTheory\nopen scoped Laplacian\n\nnamespace ClayNavierStokes\n\n/-- Five tests of the definitions behind `ClayA` to `ClayD`. They say nothing about whether any of the four\nis true. -/\ntheorem clay_definitions_sane :\n    -- rest is a solution on all of space, from allowed data\n    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (0 : Space n → Space n) ∧\n      ForceConditionDecay (0 : Space n → ℝ → Space n) ∧\n      NavierStokesExistenceAndSmoothnessRn (n := n) nu 0 0 0 0) ∧\n    -- a constant flow is a periodic solution\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (fun _ : Space n => c) ∧\n      NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ => c) 0 (fun _ _ => c) (fun _ _ => 0)) ∧\n    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force\n    (∀ (nu : ℝ) (f : Space 3 → ℝ → Space 3),\n      ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (fun x => x) f v p) ∧\n    -- with a pressure that is not periodic, a fluid at rest can speed up without any force\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu 0 0\n      (fun _ t => t • c) (fun x _ => -inner ℝ c x)) ∧\n    -- a periodic pressure rules that out\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ 0 →\n      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t => t • c) p) := by\n  have hder : ∀ {n : ℕ} (c : Space n) (t : ℝ), 0 ≤ t →\n      derivWithin (fun s : ℝ => s • c) (Ici 0) t = c := by\n    intro n c t ht\n    have h := ((hasDerivAt_id t).smul_const c).hasDerivWithinAt (s := Ici 0)\n    simpa using h.derivWithin (uniqueDiffOn_Ici 0 t ht)\n  refine ⟨fun n nu => ⟨⟨⟨fun x => by simp [divergence], contDiff_const⟩, fun m K => ⟨0, fun x => ?_⟩⟩,\n      ⟨⟨contDiffOn_const (c := (0 : Space n))⟩, fun m K => ⟨0, fun x t _ => ?_⟩⟩,\n      ⟨⟨fun x t _ => ?_, fun x t _ => ?_, fun x => rfl, contDiffOn_const (c := (0 : Space n)),\n        contDiffOn_const (c := (0 : ℝ))⟩, fun t _ => ?_, ⟨1, fun t _ => ?_⟩⟩⟩,\n    fun n nu c => ⟨⟨⟨fun x => by simp [divergence], contDiff_const⟩, fun x i => rfl⟩,\n      ⟨⟨fun x t _ => ?_, fun x t _ => ?_, fun x => rfl, contDiffOn_const, contDiffOn_const⟩,\n        fun t _ x i => rfl, fun t _ x i => rfl⟩⟩,\n    fun nu f => ?_, fun n nu c => ⟨fun x t ht => ?_, fun x t _ => ?_, fun x => ?_, ?_, ?_⟩,\n    fun n nu c hc => ?_⟩\n  · simp\n  · have : (↿(0 : Space n → ℝ → Space n)) = 0 := rfl\n    rw [this]; simp\n  · simp [gradient]\n  · simp [divergence]\n  · simp\n  · simp\n  · simp [gradient]\n  · simp [divergence]\n  · rintro ⟨v, p, h⟩\n    have h1 := h.div_free 0 0 le_rfl\n    have h2 : (fun x => v x 0) = fun x => x := funext h.initial_condition\n    rw [h2] at h1\n    simp [divergence] at h1\n  · have hg : gradient (fun x : Space n => -inner ℝ c x) x = -c := by\n      have h : HasFDerivAt (fun x : Space n => -inner ℝ c x) (-(innerSL ℝ c)) x :=\n        ((innerSL ℝ c).hasFDerivAt).neg\n      rw [gradient, h.fderiv, map_neg]\n      congr 1\n      exact (InnerProductSpace.toDual ℝ (Space n)).symm_apply_apply c\n    simp only [hder c t ht, hg]\n    simp\n  · simp [divergence]\n  · simp\n  · exact (contDiff_snd.smul contDiff_const).contDiffOn\n  · exact ((contDiff_const.inner ℝ contDiff_fst).neg).contDiffOn\n  · rintro ⟨p, h⟩\n    have hps : ContDiff ℝ ∞ (fun x => p x 0) := by\n      have : ContDiff ℝ ∞ (fun x : Space n => ((x, 0) : Space n × ℝ)) := by fun_prop\n      exact contDiffOn_univ.mp (h.pressure_smooth.comp this.contDiffOn\n        (fun x _ => ⟨mem_univ _, by simp⟩))\n    have hgr : ∀ x, gradient (fun x => p x 0) x = -c := by\n      intro x\n      have := h.navier_stokes x 0 le_rfl\n      simp only [hder c 0 le_rfl] at this\n      simp at this\n      rw [this, neg_neg]\n    have hfd : ∀ x, fderiv ℝ (fun x => p x 0) x = -(innerSL ℝ c) := by\n      intro x\n      have := congrArg (InnerProductSpace.toDual ℝ (Space n)) (hgr x)\n      rw [gradient, LinearIsometryEquiv.apply_symm_apply, map_neg] at this\n      exact this\n    have hconst := is_const_of_fderiv_eq_zero (𝕜 := ℝ) (f := fun x => p x 0 + innerSL ℝ c x)\n      ((hps.differentiable (by simp)).add (innerSL ℝ c).differentiable) (fun x => by\n        have := (((hps.differentiable (by simp)) x).hasFDerivAt.add (innerSL ℝ c).hasFDerivAt).fderiv\n        rw [hfd x, neg_add_cancel] at this\n        exact this)\n    apply hc\n    ext i\n    have h1 := hconst (0 + EuclideanSpace.single i 1) 0\n    have h2 := h.isOnePeriodic_pressure 0 le_rfl 0 i\n    simp only at h1 h2\n    rw [h2, map_add, map_zero, zero_add] at h1\n    have h3 : (innerSL ℝ c) (EuclideanSpace.single i 1) = 0 := by linarith\n    simpa [EuclideanSpace.inner_single_right] using h3\n\nend ClayNavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T03:39:42Z"
       }
     }
   ]

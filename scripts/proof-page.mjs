@@ -14,6 +14,8 @@ import { scene } from './characters.mjs';
 export const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
 const SHORT = 12, LONG = 40, PHRASE = 44; // lines of a definition shown whole; lines still coloured; letters in a phrase
 
+const BODY = /(:=| where)$/; // the line after which the body of a definition or structure starts
+
 // ---- reading Lean files --------------------------------------------------------------------------
 const MODS = String.raw`(?:(?:private|protected|noncomputable|local|scoped(?:\[[^\]]*\])?)\s+)*`;
 const DECL = new RegExp(String.raw`^(?:@\[[^\]]*\]\s*)*${MODS}(theorem|lemma|def|abbrev|instance|structure|class|inductive|notation)\b\s*(.*)$`);
@@ -34,7 +36,7 @@ export function declarations(src) {
       if (j < floor) break;
       if (/^(open|set_option|variable) .* in$/.test(L[j])) { start = j; continue; }
       if (j !== start - 1) break;
-      if (/^@\[.*\]$/.test(L[j])) { start = j; continue; }
+      if (/^(@\[.*\]|noncomputable)$/.test(L[j])) { start = j; continue; }
       if (!/-\/$/.test(L[j])) break;
       while (j >= floor && !/^\/-/.test(L[j])) j--;
       if (j < floor || !L[j].startsWith('/--')) break;
@@ -218,7 +220,7 @@ export class ProofPage {
       const n = d.end - d.start;
       let code = this.code(f, d.start, d.end, 'class="shiki stmt"');
       if (n > SHORT) {
-        const cut = d.at + f.lines.slice(d.at, d.end).findIndex((l) => l.endsWith(':=')) + 1;
+        const cut = d.at + f.lines.slice(d.at, d.end).findIndex((l) => BODY.test(l)) + 1;
         if (cut === d.at) throw new Error(`${d.name}: cannot see where its body starts`);
         const rest = d.end - cut;
         code = `${this.code(f, d.start, cut, 'class="shiki stmt"')}
@@ -316,7 +318,7 @@ ${this.prose(r.text)}${link}${r.kind === 'term' ? '' : '<p class="small">Summary
       } else {
         const d = this.all.get(id);
         const f = d.file;
-        const until = d.split ?? (d.end - d.at > SHORT ? d.at + f.lines.slice(d.at, d.end).findIndex((l) => l.endsWith(':=')) + 1 : d.end);
+        const until = d.split ?? (d.end - d.at > SHORT ? d.at + f.lines.slice(d.at, d.end).findIndex((l) => BODY.test(l)) + 1 : d.end);
         what = this.what(d); title = `<code>${esc(this.label(d))}</code>`;
         let doc = '';
         if (d.doc) { try { doc = this.prose(d.doc); } catch { doc = `<p>${esc(d.doc)}</p>`; } }
