@@ -311,6 +311,32 @@
           }
         ]
       }
+    },
+    {
+      "id": "ns-clay-definitions",
+      "title": "Clay’s Navier–Stokes statements: tests of the definitions",
+      "status": "statement",
+      "latex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0",
+      "source": "Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: this repository",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+      "licence": "Apache-2.0",
+      "notes": "Clay's four statements (A to D) are copied as named propositions. None of them is proved here. What is proved is five tests of the definitions they use.",
+      "decl": "ClayNavierStokes.clay_definitions_sane",
+      "module": "ClayDefinitionsSane",
+      "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
+      "known": "The tests are simple and known. Clay added the rule about the pressure as a correction to its problem text.",
+      "elsewhere": {
+        "formal": "part",
+        "text": "The source proves that a constant flow is a periodic solution. We have not found the other tests there.",
+        "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Formal Conjectures, Navier–Stokes",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+            "note": "The source of the definitions and of the four statements. Read on 22 December 2026."
+          }
+        ]
+      }
     }
   ]
 }
