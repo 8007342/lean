@@ -99,7 +99,8 @@ splitting a proof into more files makes the full check slower. The same replay o
 | Retire | `check_proofs.lua`, in the background | `kernel-checked`, the only source of "proved" | 188 s (`leanchecker` 145 s, statements 32 s, the fast replay for comparison 9 s, build 3 s) |
 
 - **Receipts.** The replay writes down every declaration that the kernel holds afterwards. `lean/CheckReceipts.lean`, which shares no code with it,
-  reads the compiled files and compares: 774 lines for the 20 proofs (shared files count once per proof), all accepted, none skipped.
+  reads the compiled files and compares: 774 lines for the 20 proofs (shared files count once per proof), 772 accepted and 2 skipped. The two are
+  helpers that Lean's compiler made in Erdős 835 (`Cert.ctorIdx._impl`, `check._unsafe_rec`); `leanchecker` skips them too, by the same rule.
 - **Fingerprints.** A stored `replayed` is used again only if every compiled file of ours behind the proof and the statement, the tools and the pinned
   versions are the same. Mathlib's own compiled files are not hashed.
 - **Comparison.** Every full run, and `--cheats`, makes the fast replay too. One disagreement makes it fail, and no report is written. The count is
