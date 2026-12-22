@@ -344,6 +344,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     let mut best = 0.0f32;
+    let mut nearest: Vec<(f32, usize)> = vec![];
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
         let t = Instant::now();
         let cached = state.cache.read().unwrap().get(query).cloned();
@@ -370,6 +371,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
             let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
             let top = index.top(&vector, wide);
             span.set("search.vector_us", t.elapsed().as_micros() as u64);
+            nearest = top.iter().take(5).copied().collect();
             best = top.first().map_or(0.0, |h| h.0);
             if mode == "vector" {
                 for h in top.into_iter().filter(|h| h.0 >= floor) {
@@ -423,6 +425,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
         v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
+        v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
         return v;
     }
     json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits })
