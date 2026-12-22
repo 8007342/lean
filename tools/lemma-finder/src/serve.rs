@@ -191,6 +191,15 @@ fn lean_command() -> Command {
     c
 }
 
+/// Lean's own words when Lake thinks that compiled files are missing or old. That is a fault of the setup and says
+/// nothing about the code, so it must never be reported as an error in a proof.
+fn stale_imports(v: &Value) -> Option<String> {
+    v["diagnostics"].as_array()?.iter().find(|d| {
+        d["severity"] == "error" && d["line"] == 1 && d["message"].as_str().is_some_and(|m| m.starts_with("Imports are out of date"))
+    })?;
+    Some("stale-imports: Lake finds no compiled Mathlib. Is lean/.lake still the link to the cache? See tools/lemma-finder/README.md".into())
+}
+
 impl Lean {
     fn start() -> Res<Lean> {
         let mut child = lean_command().spawn().map_err(|e| format!("not-ready: lean-lsp-mcp: {e}"))?;
@@ -212,7 +221,17 @@ impl Lean {
         // Any project file tells lean-lsp-mcp where the Lake project is.
         let file = crate::repo().join("lean/LeanBoard/Statements/ExistsPrimeGe.lean");
         lean.tool("lean_file_outline", json!({ "file_path": file }), 300)?;
-        lean.tool("lean_run_code", json!({ "code": WARM_CODE }), 300)?;
+        let v = lean.tool("lean_run_code", json!({ "code": WARM_CODE }), 300)?;
+        // A Lean that cannot prove this is not ready, whatever the reason: it would call every proof wrong.
+        if let Some(why) = stale_imports(&v) {
+            return Err(why);
+        }
+        if v["timed_out"] == true {
+            return Err("timeout: the warm-up proof did not finish".into());
+        }
+        if let Some(e) = v["diagnostics"].as_array().into_iter().flatten().find(|d| d["severity"] == "error") {
+            return Err(format!("the warm-up proof failed: {}", e["message"].as_str().unwrap_or("?")));
+        }
         Ok(lean)
     }
 
@@ -255,8 +274,11 @@ impl Drop for Lean {
 enum Slot {
     Warming,
     Ready(Lean),
-    Failed(String),
+    Failed(String, Instant),
 }
+
+/// A Lean that failed to start is tried again when someone asks for it, but not more often than this.
+const RETRY_FAILED: Duration = Duration::from_secs(30);
 
 // ---------------------------------------------------------------------------------------------------------
 
@@ -279,7 +301,8 @@ fn warm(state: &Arc<State>, i: usize) {
         Ok(l) => Slot::Ready(l),
         Err(e) => {
             span.set("error", e.chars().take(200).collect::<String>());
-            Slot::Failed(e)
+            eprintln!("lean {i}: {e}");
+            Slot::Failed(e, Instant::now())
         }
     };
     span.set("ok", matches!(slot, Slot::Ready(_)));
@@ -474,7 +497,7 @@ fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(
     lean.last = code.to_string();
     span.set("lean.us", t.elapsed().as_micros() as u64);
     lean.checks += 1;
-    let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.contains("exited")) || lean.checks >= state.recycle;
+    let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.starts_with("stale-imports") || e.contains("exited")) || lean.checks >= state.recycle;
     if restart {
         span.set("lean.recycled", true);
         *g = Slot::Warming;
@@ -494,11 +517,31 @@ fn lean_status(state: &State) -> Value {
             Ok(g) => match &*g {
                 Slot::Warming => "warming",
                 Slot::Ready(_) => "ready",
-                Slot::Failed(e) => if e.contains("timeout") { "failed: timeout" } else { "failed" },
+                Slot::Failed(e, _) if e.contains("timeout") => "failed: timeout",
+                Slot::Failed(e, _) if e.starts_with("stale-imports") => "failed: stale-imports",
+                Slot::Failed(..) => "failed",
             },
         })
         .collect();
     json!(all)
+}
+
+/// Starts the failed Leans again, one at a time, and returns why the last one failed.
+fn retry_failed(state: &Arc<State>) -> Option<String> {
+    let mut why = None;
+    let mut started = false;
+    for (i, m) in state.leans.iter().enumerate() {
+        let Ok(mut g) = m.try_lock() else { continue };
+        let Slot::Failed(e, at) = &*g else { continue };
+        why = Some(e.clone());
+        if !started && at.elapsed() >= RETRY_FAILED {
+            started = true;
+            *g = Slot::Warming;
+            let s = state.clone();
+            std::thread::spawn(move || warm(&s, i));
+        }
+    }
+    why
 }
 
 fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
@@ -508,9 +551,16 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     if let Some(label) = req["label"].as_str().filter(|l| l.len() <= 80 && l.bytes().all(|b| b.is_ascii_alphanumeric() || b"/-_.".contains(&b))) {
         span.set("check.label", label);
     }
-    let r = with_lean(state, code, span, |lean| lean.tool("lean_run_code", json!({ "code": code }), limit));
+    let r = with_lean(state, code, span, |lean| {
+        let v = lean.tool("lean_run_code", json!({ "code": code }), limit)?;
+        stale_imports(&v).map_or(Ok(v), Err)
+    });
+    let failed = retry_failed(state);
     match r {
-        None => refuse("not-ready", &format!("no warm Lean yet: {}", lean_status(state)), Some(20)),
+        None => {
+            let why = failed.map_or(String::new(), |e| format!(" ({e})"));
+            refuse("not-ready", &format!("no warm Lean yet: {}{why}", lean_status(state)), Some(20))
+        }
         Some((_, Err(e))) => {
             span.set("error", e.chars().take(120).collect::<String>());
             refuse(if e.starts_with("timeout") { "timeout" } else { "not-ready" }, &e, Some(20))
@@ -666,4 +716,17 @@ pub fn check_file(file: &str, limit: u64, port: u16) -> Res<()> {
         println!("{file}:{}:{col}: {}: {}", d["line"].as_u64().unwrap_or(0), d["severity"].as_str().unwrap_or("error"), d["message"].as_str().unwrap_or(""));
     }
     std::process::exit(if reply["errors"].as_u64().unwrap_or(1) == 0 { 0 } else { 1 })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stale_imports_are_not_a_proof_error() {
+        let d = |line: u64, m: &str| json!({ "diagnostics": [{ "severity": "error", "line": line, "message": m }] });
+        assert!(stale_imports(&d(1, "Imports are out of date and must be rebuilt; use the \"Restart File\" command in your editor.")).is_some());
+        assert!(stale_imports(&d(1, "unknown module prefix 'Foo'")).is_none());
+        assert!(stale_imports(&d(7, "Imports are out of date")).is_none());
+        assert!(stale_imports(&json!({ "diagnostics": [] })).is_none());
+    }
 }

@@ -5,7 +5,17 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
 
-const HOST: &str = "inference:13305";
+/// `host:port` of the inference service. The host gives a service its address as a URL with an IP address
+/// (TILLANDSIAS_INFERENCE_URL), because a static program cannot resolve names there.
+fn host() -> String {
+    std::env::var("TILLANDSIAS_INFERENCE_URL").ok().and_then(|u| host_of(&u)).unwrap_or_else(|| "inference:13305".into())
+}
+
+fn host_of(url: &str) -> Option<String> {
+    let h = url.strip_prefix("http://")?.split('/').next()?;
+    if h.is_empty() { None } else if h.contains(':') { Some(h.into()) } else { Some(format!("{h}:13305")) }
+}
+
 /// An embedder and how its index is kept. LEMMA_MODEL picks one: `4b` (default) or `8b`.
 pub struct Profile {
     pub model: &'static str,
@@ -55,12 +65,13 @@ fn escape(s: &str, out: &mut String) {
 
 /// HTTP/1.0: the reply is never chunked and ends when the connection closes.
 fn post(body: &str) -> Res<String> {
-    let io = |e: std::io::Error| format!("not-ready: embedding service {HOST}: {e}");
-    let mut s = TcpStream::connect(HOST).map_err(io)?;
+    let host = host();
+    let io = |e: std::io::Error| format!("not-ready: embedding service {host}: {e}");
+    let mut s = TcpStream::connect(&host).map_err(io)?;
     s.set_read_timeout(Some(Duration::from_secs(300))).map_err(io)?;
     write!(
         s,
-        "POST /api/v1/embeddings HTTP/1.0\r\nHost: {HOST}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        "POST /api/v1/embeddings HTTP/1.0\r\nHost: {host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     )
     .map_err(io)?;
@@ -129,4 +140,15 @@ pub fn cosine(a: &[i8], b: &[i8]) -> f32 {
         bb += y * y;
     }
     ab as f32 / ((aa as f32).sqrt() * (bb as f32).sqrt())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn host_from_url() {
+        assert_eq!(super::host_of("http://10.0.42.10:13305/api/v1").as_deref(), Some("10.0.42.10:13305"));
+        assert_eq!(super::host_of("http://10.0.42.10").as_deref(), Some("10.0.42.10:13305"));
+        assert_eq!(super::host_of("https://x"), None);
+        assert_eq!(super::host_of("http://"), None);
+    }
 }

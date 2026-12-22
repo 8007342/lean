@@ -30,7 +30,7 @@ Any reply may instead be `{v, refused, detail, retry_after_s?}`:
 
 | `refused` | Meaning |
 |---|---|
-| `not-ready` | the index is missing or stale, the embedding service or Lean is not answering, or Lean is still warming. `retry_after_s` is advice only. |
+| `not-ready` | the index is missing or stale, the embedding service or Lean is not answering, or Lean is still warming. Also when Lake finds no compiled Mathlib (`detail` has `stale-imports`): that is a fault of the setup, so it is never reported as an error in the code. A failed Lean is tried again on a later `check`, at most every 30 s. `retry_after_s` is advice only. |
 | `no-confident-hit` | nothing above the floor; also gives `best_score`, `floor`, `mathlib_commit` and `nearest`: up to five hits below the floor, `source: "below-floor"`. They are leads for a reader who can judge them, not answers |
 | `timeout` | Lean did not answer in `timeout_s`; the Lean child is restarted |
 | `bad-request`, `bad-version` | the request is wrong |

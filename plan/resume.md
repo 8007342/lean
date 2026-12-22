@@ -14,11 +14,12 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Warm Lean and search run as a service** (2026-12-22): `services.ensure {name: lean-search}`, port 7701, two Leans.
   A check of a real proof file takes 0.1 to 2 s, a trivial one 15 to 30 ms (`plan/bottlenecks.md`). Local Experts answer Mathlib
   questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
-  glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
-- **Tomorrow's forge image** (macuahuitl-fedora, 2026-12-22) brings glibc-static: `lemma-finder` can then be built with
-  `RUSTFLAGS="-C target-feature=+crt-static"` on the gnu target, and `build.rs` can go. **Test the search first:** a static program may
-  not resolve host names, and the embedding service is called by its name. Not possible here: Rust's musl target.
-  A failed queue job will get a log tail, and a removed service will be created again; both are queued on the host's side.
+  glibc is older than the forge's, so it is static (how to build it: `tools/lemma-finder/README.md`).
+- **After every forge restart, check that `lean/.lake` is a link** to the cache. On 2026-12-22 it was missing: Lake cloned the packages
+  into the new checkout, and the warm Lean called every proof wrong. The repair is in `tools/lemma-finder/README.md`. The service now
+  refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
+- **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
+  again (both according to macuahuitl-fedora).
 - **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
 - **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps

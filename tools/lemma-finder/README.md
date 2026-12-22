@@ -5,10 +5,25 @@ It is expert E3 in `openspec/changes/lean-local-experts-runtime/design.md`. Ever
 this computer: Lean lists the declarations, the local embedding service compares meanings.
 
 ```sh
-cargo build --release --manifest-path tools/lemma-finder/Cargo.toml
-F=$CARGO_TARGET_DIR/release/lemma-finder
+T=x86_64-unknown-linux-gnu; F=$CARGO_TARGET_DIR/release/lemma-finder
+RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --target $T --manifest-path tools/lemma-finder/Cargo.toml
+mkdir -p $CARGO_TARGET_DIR/release && cp $CARGO_TARGET_DIR/$T/release/lemma-finder $F.new && mv $F.new $F
 $F search "a prime that divides a product divides a factor" -k 5   # --no-check is faster
 ```
+
+The program is static, because the service runs in the Lean image, whose glibc is older than the forge's. A static program cannot
+resolve names there, so the service takes the embedding address from `TILLANDSIAS_INFERENCE_URL`, which the host sets. The linker's
+warnings about `getaddrinfo` and `getpwuid_r` are expected.
+
+**After a forge restart, look at `lean/.lake` first.** It must be a link to the compiled Mathlib in the cache. If it is a real directory, Lake
+cloned the packages into the new checkout, and every check fails with "Imports are out of date" (`stale-imports` from the service). Then:
+
+```sh
+mv lean/.lake /some/other/place     # 197 MB of package sources; delete it once the link works
+ln -s ~/.cache/tillandsias-project/lean/lake/lean__lean lean/.lake
+```
+
+The service notices by itself, within about a minute.
 
 | Reply starts with | Exit | Meaning |
 |---|---|---|
