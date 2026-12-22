@@ -67,7 +67,7 @@ arms are 64,000 and 39,000. A built-in agent with four tools still uses 24,719, 
    - The local models have no such cost per call. Now that a check takes under a second, repeat their trial with outlines this fine.
 2. **The outline.** With four writers the proving took 51 s. We did not time the outline; do that next. It is the part that nobody shares yet,
    and for new mathematics it is the hard part.
-3. **The kernel replay in the full check**, about 2 min. A file costs 2.6 s more, because each one loads Mathlib again; the first costs
+3. **The kernel replay in the full check** (solved for daily work, see below), about 2 min. A file costs 2.6 s more, because each one loads Mathlib again; the first costs
    4 s, so more processes would be slower. Only releases pay this.
 4. **Setup and surprises**, not in any trace: an old image, a program built for a newer system library, a service container that vanished, queue
    jobs that fail without a log, a draft refused by the command check and sent again. Tonight they cost more than Lean did.
@@ -90,17 +90,31 @@ splitting a proof into more files makes the full check slower. The same replay o
 | The largest, Erdős 835 (13 files) | 36.8 s | 2.0 to 2.1 s, half of it one lemma, `CoreK6Type33` |
 | The cheat `SkipKernel` | rejected | rejected |
 
-**Design, in order**
+**Two stages (approved by the operator and built, 2026-12-22)**
 
-1. **One replay for all proofs.** `check_proofs.lua` calls `ReplayOnce` once for all of them. It uses the same kernel function as `leanchecker` and is
-   stricter in one way: it also replays `Defs`, and builds on constants that the kernel has just checked. Before it may say `proved`: the whole
-   cheat suite through it, the same verdicts as `leanchecker` on every proof, a cheat with the same name in two files, and a yes from the
-   operator, because this is the part that we trust. Releases can keep `leanchecker` as a second opinion.
-2. **The statement check in the same process** (38 s now, 20 loads of Mathlib). It would read the environment that was just replayed. Expected,
-   not measured: the full check in about 15 s.
-3. **Then no cache is needed** for replays. If the board grows to thousands of files: a cache keyed by the hash of the compiled file, its
-   imports and the toolchain. `--changed` already does this per problem.
-4. **The writer**, the real bottleneck of the other loop. More writers on finer lemmas (2.2 times faster for 2.7 times the tokens, one trial), and
+| Stage | Command | Verdict | Time for 20 proofs, one run each |
+|---|---|---|---|
+| Predict | `scripts/warm_check.lua`, while writing | none | 0.1 to 3 s per file |
+| Execute | `check_proofs.lua --fast` | `replayed`: good enough to build on and to merge into `dev` | 41.6 s when everything is new (statements 30 s, replay and receipt 8 s, build 3 s); **3.1 s** when nothing changed |
+| Retire | `check_proofs.lua`, in the background | `kernel-checked`, the only source of "proved" | 188 s (`leanchecker` 145 s, statements 32 s, the fast replay for comparison 9 s, build 3 s) |
+
+- **Receipts.** The replay writes down every declaration that the kernel holds afterwards. `lean/CheckReceipts.lean`, which shares no code with it,
+  reads the compiled files and compares: 774 lines for the 20 proofs (shared files count once per proof), all accepted, none skipped.
+- **Fingerprints.** A stored `replayed` is used again only if every compiled file of ours behind the proof and the statement, the tools and the pinned
+  versions are the same. Mathlib's own compiled files are not hashed.
+- **Comparison.** Every full run, and `--cheats`, makes the fast replay too. One disagreement makes it fail, and no report is written. The count is
+  in `scripts/bottleneck.lua`. So far 24 verdicts compared, none differ. That is an alarm, not a proof.
+- **A trap we found.** Two files may hold a theorem of the same name and type, and Lean's `replay` does not look at the second proof. Lean makes such
+  pairs by itself (`exch.eq_1` in Erdős 835), so they cannot be refused. The second one now goes to the kernel under a name of its own. The new cheat
+  `SameName` has a false second proof, and both replays reject it.
+- **When to run the full check:** once per merged batch, before every release, and after a change of the checker, Lean or Mathlib.
+- A fast run writes only below `lean/.lake/replay/`, never `lean/check-report.json`, and the exporter knows only `kernel-checked` as proved.
+
+**Next**
+
+1. **The statement check in the replay's process.** It is now the largest part of a fast run: 30 of 41.6 s, for 20 loads of Mathlib.
+2. **`--fast` is not incremental inside a proof:** a changed file means that all files of that proof are replayed. At 0.2 to 1.7 s per proof that is fine.
+3. **The writer**, the real bottleneck of the other loop. More writers on finer lemmas (2.2 times faster for 2.7 times the tokens, one trial), and
    smaller edits instead of whole files. To see more, the trace needs spans for the writer: tokens, and time to the first check.
 
 **Queue jobs:** in a queue job every Lean call asks for a container as large as the job's ceiling (19 GB), so several at once are refused

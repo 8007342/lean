@@ -20,10 +20,12 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
 - **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
   again (both according to macuahuitl-fedora).
-- **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
+- **Checks, in two stages** (approved by the operator 2026-12-22; `plan/bottlenecks.md`): while working and before a merge into `dev`,
+  `lua scripts/check_proofs.lua --fast` (3 to 42 s, verdict `replayed`, never "proved"); once per merged batch and before a release, the full check
+  (about 190 s, better in the background) and `--cheats`, with and without `--fast`. If the two replays ever disagree, the full check fails: release
+  nothing until that is understood.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
-- **Next bottleneck, measured 2026-12-22:** the full check loads Mathlib 94 times for the replay. `lean/ReplayOnce.lean` does the replay in 6 s instead of
-  153 s; the design and what must pass before it may be trusted are in `plan/bottlenecks.md`.
+- **Next bottleneck:** in a fast run, the statement check (30 of 42 s, it loads Mathlib once per proof). In the writing of proofs, the writer: 92 %.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
   (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
