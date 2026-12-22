@@ -95,7 +95,7 @@ splitting a proof into more files makes the full check slower. The same replay o
 | Stage | Command | Verdict | Time for 20 proofs, one run each |
 |---|---|---|---|
 | Predict | `scripts/warm_check.lua`, while writing | none | 0.1 to 3 s per file |
-| Execute | `check_proofs.lua --fast` | `replayed`: good enough to build on and to merge into `dev` | 41.6 s when everything is new (statements 30 s, replay and receipt 8 s, build 3 s); **3.1 s** when nothing changed |
+| Execute | `check_proofs.lua --fast` | `replayed`: good enough to build on and to merge into `dev` | 22.5 s when everything is new (statements 10 s, replay and receipt 9 s, build 4 s); **3.1 s** when nothing changed |
 | Retire | `check_proofs.lua`, in the background | `kernel-checked`, the only source of "proved" | 188 s (`leanchecker` 145 s, statements 32 s, the fast replay for comparison 9 s, build 3 s) |
 
 - **Receipts.** The replay writes down every declaration that the kernel holds afterwards. `lean/CheckReceipts.lean`, which shares no code with it,
@@ -113,7 +113,8 @@ splitting a proof into more files makes the full check slower. The same replay o
 
 **Next**
 
-1. **The statement check in the replay's process.** It is now the largest part of a fast run: 30 of 41.6 s, for 20 loads of Mathlib.
+1. **Done: the statement check on one Mathlib** (`lean/CheckStatements.lean`), 30 s to 10 s. `CheckProof.lean` still decides `kernel-checked`, and every
+   full run compares the two: 33 verdicts, 0 disagreements. Left: three processes load Mathlib once each in a fast run.
 2. **`--fast` is not incremental inside a proof:** a changed file means that all files of that proof are replayed. At 0.2 to 1.7 s per proof that is fine.
 3. **The writer**, the real bottleneck of the other loop. More writers on finer lemmas (2.2 times faster for 2.7 times the tokens, one trial), and
    smaller edits instead of whole files. To see more, the trace needs spans for the writer: tokens, and time to the first check.
@@ -135,6 +136,7 @@ splitting a proof into more files makes the full check slower. The same replay o
 | 2026-12-22 | Lean started again for each check | Warm Lean | 3.1 s | 0.1 s (medians, 55 files) | yes |
 | 2026-12-22 | The replay loads Mathlib for each file | One replay for all (`--fast`; `leanchecker` still decides `proved`) | 153 s | 8 s, with receipts | yes |
 | 2026-12-22 | Unchanged proofs checked again | Fingerprints (`--fast`) | 41.6 s | 3.1 s | yes |
+| 2026-12-22 | The statement check loads Mathlib for each proof | One check for all (`--fast`) | 30 s | 10 s; a fast run with everything new 41.6 to 22.5 s | yes |
 | 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
 
 **Open, largest first**
@@ -142,7 +144,6 @@ splitting a proof into more files makes the full check slower. The same replay o
 - **The writer.** Its time could not be seen until now, and the transcripts of the proof runs of last night are gone. The next proof run is the first
   baseline: thinking, writing, Lean, search, and why Lean said no. If "unknown name" leads, better search pays; if "goal not closed" leads,
   finer lemmas and automatic tactics do.
-- **The statement check:** 30 s of a 42 s fast run with everything new, one Mathlib per proof.
 - **Search quality:** a perfect ranker over today's layers stops at 84.1 %, so it needs a second embedder (`plan/mathlib-access.md`).
 
 ## How to measure

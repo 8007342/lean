@@ -21,6 +21,7 @@ npm ci && node --test scripts/build-pages.test.mjs
 node scripts/build-pages.mjs --check            # after an export: run it without --check
 dart run scripts/export_problems.dart --no-lean # without Lean
 # with Lean (first time: cd lean && lake exe cache get):
+lua scripts/check_proofs.lua --fast             # daily: seconds; says "replayed", never "proved"
 lua scripts/check_proofs.lua --cheats           # "All verdicts correct."
 dart run scripts/export_problems.dart           # checks every proof, then exports
 ```

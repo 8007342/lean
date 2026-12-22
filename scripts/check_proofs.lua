@@ -13,9 +13,9 @@
 -- the trusted statement and only the standard axioms (lean/CheckProof.lean), and leanchecker
 -- replays every untrusted module it uses. Needs lake, jq and sha256sum.
 --
--- "replayed" is the verdict of --fast: the same statement and axiom check, and a replay by the same kernel function on
+-- "replayed" is the verdict of --fast: the same questions by lean/CheckStatements.lean, and a replay by the same kernel function on
 -- one loaded Mathlib, with a receipt that lean/CheckReceipts.lean compares with the compiled files. It is a very good
--- prediction and is never "proved". Every full run makes the fast replay too, and fails when the two disagree.
+-- prediction and is never "proved". Every full run makes the fast checks too, and fails when they disagree.
 --
 -- Not covered: building a proof runs its code unsandboxed. This catches careless or over-eager
 -- proofs, not a file written to attack the checker.
@@ -200,6 +200,42 @@ local function fast_replay(items, name)
   return res, receipt
 end
 
+-- The statement and axiom check of all items in one call (lean/CheckStatements.lean). Returns the answers by proof; a
+-- proof without an answer is missing, never passed.
+local function fast_statements(items)
+  local args = {}
+  for i, it in ipairs(items) do args[i] = q(it.decl .. "=" .. it.stmt .. "=" .. it.proof) end
+  local ok, out = finish(start(lean("lake env lean --run CheckStatements.lean " .. table.concat(args, " "),
+    "check.fast_statement", { ["check.proofs"] = #items })))
+  flush()
+  local res = {}
+  if not ok then return res, out end
+  for proof, level, axioms, modules, reason in ("\n" .. out):gmatch("\n([^\t\n]+)\t([^\t\n]+)\t([^\t\n]*)\t([^\t\n]*)\t([^\n]*)") do
+    res[proof] = { level = level, axioms = axioms, modules = modules, reason = reason }
+  end
+  return res, out
+end
+local function sorted(commas)
+  local t = {}
+  for x in commas:gmatch("[^,]+") do t[#t + 1] = x end
+  table.sort(t)
+  return table.concat(t, ",")
+end
+-- Compares them with what CheckProof.lean said: level, axioms, modules and reason.
+local function statement_differences(judged, res)
+  local differ = {}
+  for proof, a in pairs(judged) do
+    local b = res[proof]
+    local function line(x) return table.concat({ x.level, sorted(x.axioms), sorted(x.modules), x.reason }, " | ") end
+    if not b then differ[#differ + 1] = proof .. ": the fast statement check gave no answer"
+    elseif line(a) ~= line(b) then
+      differ[#differ + 1] = proof .. ": CheckProof says " .. line(a) .. ", CheckStatements says " .. line(b)
+    end
+  end
+  table.sort(differ)
+  return differ
+end
+
 -- Compares the verdicts of leanchecker with those of the fast replay. A replay that did not finish is not compared.
 local function differences(items, res)
   local compared, differ = 0, {}
@@ -219,19 +255,31 @@ end
 -- Checks {decl, stmt, proof} items; fills level, axioms, reason. With `fast` the replay is the fast one and a pass is
 -- "replayed". Without it leanchecker decides, the fast replay runs too, and the disagreements are returned.
 local function check(items, fast, name)
-  local replay = {}
-  each(items, function(it)
+  local replay, judged = {}, {}
+  local function take(it, a)
+    it.level, it.axioms, it.reason = a.level, a.axioms, a.reason
+    if it.level == "ok" then
+      it.replay = {}
+      for m in a.modules:gmatch("[^,]+") do it.replay[#it.replay + 1] = q(m) end
+      replay[#replay + 1] = it
+    end
+  end
+  if fast and #items > 0 then
+    local res, text = fast_statements(items)
+    for _, it in ipairs(items) do
+      if not res[it.proof] then die("the statement check failed on " .. it.proof .. ":\n" .. text) end
+      take(it, res[it.proof])
+    end
+  end
+  each(fast and {} or items, function(it)
     return lean(table.concat({ "lake env lean --run CheckProof.lean", q(it.decl), q(it.stmt), q(it.proof) }, " "),
       "check.statement", { ["check.module"] = it.proof })
   end, function(it, ok, out)
-    local modules
-    it.level, it.axioms, modules, it.reason = out:match("^([^\t\n]*)\t([^\t\n]*)\t([^\t\n]*)\t([^\n]*)\n$")
-    if not ok or not it.level then die("the checker failed on " .. it.proof .. ":\n" .. out) end
-    if it.level == "ok" then
-      it.replay = {}
-      for m in modules:gmatch("[^,]+") do it.replay[#it.replay + 1] = q(m) end
-      replay[#replay + 1] = it
-    end
+    local a = {}
+    a.level, a.axioms, a.modules, a.reason = out:match("^([^\t\n]*)\t([^\t\n]*)\t([^\t\n]*)\t([^\n]*)\n$")
+    if not ok or not a.level then die("the checker failed on " .. it.proof .. ":\n" .. out) end
+    judged[it.proof] = a
+    take(it, a)
   end)
   lap("statements and axioms of " .. #items)
   if fast then
@@ -264,15 +312,18 @@ local function check(items, fast, name)
   end)
   lap("kernel replay of " .. #replay)
   local compared, differ = differences(replay, (fast_replay(replay, name)))
-  lap("fast replay of " .. #replay .. ", for comparison")
+  local other = next(judged) and statement_differences(judged, (fast_statements(items))) or {}
+  lap("fast checks of " .. #items .. ", for comparison")
+  io.stderr:write(("fast statement check and CheckProof: %d compared, %d disagree\n"):format(#items, #other))
   io.stderr:write(("fast replay and leanchecker: %d compared, %d disagree, %d not compared\n"):format(compared, #differ, #replay - compared))
   local t = capture("date +%s%N"):match("%d+")
-  span("check.compare", hex(8), root_id, t, t, { ["compare.count"] = compared, ["compare.disagree"] = #differ, ["compare.missing"] = #replay - compared })
-  return differ
+  span("check.compare", hex(8), root_id, t, t, { ["compare.count"] = compared, ["compare.disagree"] = #differ + #other,
+    ["compare.missing"] = #replay - compared, ["compare.statements"] = #items })
+  return table.move(other, 1, #other, #differ + 1, differ)
 end
 local function die_if_differ(differ)
   if #differ > 0 then
-    die("the fast replay and leanchecker DISAGREE. Release nothing until this is understood.\n" .. table.concat(differ, "\n"))
+    die("the fast checks and the trusted ones DISAGREE. Release nothing until this is understood.\n" .. table.concat(differ, "\n"))
   end
 end
 
@@ -328,8 +379,8 @@ end
 -- statement has the same hash (imports are part of a compiled file, so the list of files cannot have changed either), and
 -- the tools and pinned versions are the same. A pass only; anything missing, odd or cut off means: check again.
 -- Mathlib's own files are not hashed: lean-toolchain and lake-manifest.json stand for them.
-local FAST_TOOLS = { "lean-toolchain", "lake-manifest.json", "lakefile.toml", "CheckProof.lean", "ReplayOnce.lean",
-  "CheckReceipts.lean", "../scripts/check_proofs.lua" }
+local FAST_TOOLS = { "lean-toolchain", "lake-manifest.json", "lakefile.toml", "CheckProof.lean", "CheckStatements.lean",
+  "ReplayOnce.lean", "CheckReceipts.lean", "../scripts/check_proofs.lua" }
 local OLEANS = ".lake/build/lib/lean/"
 local function compiled() return hashes(list("find " .. OLEANS .. "LeanBoard -name '*.olean' | LC_ALL=C sort")) end
 local function olean(module) return OLEANS .. module:gsub("%.", "/") .. ".olean" end
@@ -388,7 +439,7 @@ local function problems_command(changed_only, fast)
       .. "review it and run: lua scripts/check_proofs.lua --lock")
   end
   local input_files = list("{ printf '%s\\n' lean-toolchain lake-manifest.json lakefile.toml "
-    .. "CheckProof.lean " .. (fast and "ReplayOnce.lean CheckReceipts.lean " or "") .. "statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
+    .. "CheckProof.lean " .. (fast and "CheckStatements.lean ReplayOnce.lean CheckReceipts.lean " or "") .. "statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
     .. "find LeanBoard -name '*.lean'; } | LC_ALL=C sort")
   local inputs = hashes(input_files)
   capture(lean("lake build", "check.build", { ["check.module"] = "LeanBoard" }))
@@ -556,6 +607,12 @@ local function cheats_command(fast)
   local function differ_of(it, r) local n, d = differences({ it }, { p = r }); return n .. "/" .. #d end
   report("agreement", differ_of(a1, { ok = true }) == "1/0" and differ_of(a2, { ok = false, detail = "" }) == "1/0", "not reported")
   report("disagreement", differ_of(a1, { ok = false, detail = "" }) == "1/1" and differ_of(a2, { ok = true }) == "1/1", "reported")
+  local s1 = { level = "ok", axioms = "a,b", modules = "M", reason = "" }
+  local function s_of(b) return #statement_differences({ p = s1 }, { p = b }) end
+  report("statements, same", s_of({ level = "ok", axioms = "b,a", modules = "M", reason = "" }) == 0, "not reported")
+  report("statements, other axioms", s_of({ level = "ok", axioms = "a", modules = "M", reason = "" }) == 1, "reported")
+  report("statements, other modules", s_of({ level = "ok", axioms = "a,b", modules = "", reason = "" }) == 1, "reported")
+  report("statements, no answer", s_of(nil) == 1, "reported")
   report("unfinished replay", differ_of(a3, { ok = true }) == "0/0" and differ_of(a1, {}) == "0/0", "not compared")
   if fast then
     receipt_tests(receipt, items, report)

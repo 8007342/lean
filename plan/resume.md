@@ -26,7 +26,7 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   nothing until that is understood.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
 - **Each iteration follows the loop in `plan/bottlenecks.md`.** Before a restart: `lua scripts/writer_clock.lua --save`, or the writers' times are lost.
-- **Next bottleneck:** in a fast run, the statement check (30 of 42 s, it loads Mathlib once per proof). In the writing of proofs, the writer: 92 %.
+- **Next bottleneck:** In the writing of proofs, the writer: 92 %.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
   (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
