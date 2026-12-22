@@ -4,11 +4,11 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## State
 
-- **Navier–Stokes ladder:** rungs 2 to 5 are kernel-checked (scaling, blow-up of u' = u², energy cancellation,
-  Ladyzhenskaya in the plane), all written by one cloud agent on 2026-12-22. That meets "3 of 4 proved" of gate 2 in
-  `openspec/changes/millennium-program/plan.md`, although gate 2 also names rung 1, which is still to do. Gate 2's
-  **cost measurements** (30 lemmas, roles against one agent) are not done: no tokens were recorded for these four.
-  Their statements and `Defs/NavierStokes.lean` are ours and **no person has reviewed them**.
+- **Navier–Stokes ladder:** rungs 1 to 5 are kernel-checked (2026-12-22, one cloud agent). Rung 1 copies Clay's (A) to
+  (D) from formal-conjectures as named propositions and proves five tests of their definitions; none of the four is
+  proved. That meets "3 of 4 proved" of gate 2 in `openspec/changes/millennium-program/plan.md`, but gate 2's **cost
+  measurements** (30 lemmas, roles against one agent) are not done, and no tokens were recorded for these.
+  **No person has reviewed** the statements, `Defs/NavierStokes.lean` or `Defs/ClayNavierStokes.lean`.
 - **Warm Lean and search:** the declared service `lean-search` does not start: the host's Lean image refuses
   `lemma-finder` (a gap in Tillandsias row 3040-3hhg; macuahuitl-fedora passed it to yoga). Until it is fixed, run
   `lemma-finder serve --port 7701 --leans 1` in the forge. Do not wrap it in `lake env`. Tell macuahuitl-fedora before
@@ -22,14 +22,15 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   `scripts/check_proofs.lua` and its `--cheats` run as two heavy jobs. macuahuitl-fedora is routing a fix for the
   shared cap.
 - **If a heavy job says `runtime_busy`** (it asks for 47.9 GB, more than is free while models are loaded): submit the
-  check as class `build` with `CHECK_PARALLEL=2`. All 9 problems and the cheats passed that way on 2026-12-22.
+  check as class `build` with `CHECK_PARALLEL=2`. All 10 problems passed that way on 2026-12-22.
+  Unloading models frees graphics memory, not RAM: Lean itself holds the RAM (about 26 GB during a check).
 - Who proved what: the cloud planner (Claude Sonnet) proved 15 of the 17 swarm lemmas, plus `SummableLcm`, put in
   by hand; Lean's tactics proved `EvenDerangement4`; local models proved none (`lean/journal/swarm-1/README.md`).
 
 ## Next, in order
 
-0. **Rung 1 of the ladder:** Clay's (A) to (D) from formal-conjectures (Apache-2.0, keep the notice), each as its own
-   statement, never as one "A or B or C or D", with tests that they are not vacuous. Then gate 4's toolkit.
+0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) is the next Navier–Stokes target: split it into lemmas,
+   record tokens and Lean time per lemma, and use it for gate 2's measurements. It needs the energy cancellation on the torus.
 1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
    about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
    `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
