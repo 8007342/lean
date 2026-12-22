@@ -40,6 +40,25 @@ first. Request fields: `own: false` leaves both lists out, `own_k` (1 to 50, def
 has no own entries. `health` gives `own`: the number of entries, or null. The service sees a new index or an
 edited file by itself.
 
+## Lean as a judge (an addition to v1)
+
+A `search` with **`goal`** also tries the 50 nearest theorems (`goal_k`, 1 to 200) on that goal. `goal` is what follows `example`: binders,
+a colon and the statement, such as `(a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b`. Write `Type*`, not `Type u`. The reply, a refusal too, has more fields:
+
+- **`closes`**: with this lemma alone, and the hypotheses of the goal, Lean proves the goal.
+- **`applies`**: the lemma fits, but something is left to prove. General lemmas such as `absurd` fit almost everything.
+- **`goal_error`**: Lean does not understand the goal, so nothing was tried. **`goal_skipped`**: no warm Lean was idle, or time ran out
+  (`timeout_s`, default 20). Both say nothing about the lemmas.
+
+`hits` stays as it is. The floor does not apply here, since Lean judges. The trial uses only an idle Lean, so it never holds up a check. A lemma in
+neither list may still be useful: it was tried with `exact`, `apply`, `rw` and `symm` only. `prelude` replaces `import Mathlib`. Without
+`query`, the goal is the question, which finds less.
+
+Measured on 60 MathlibQR theorems, with each theorem's own statement as the goal, so **a best case**: Lean understood 32 as they were printed. Among these the
+right lemma was first in 21 by meaning alone and first of `closes` in 26; `closes` had it in 28 and usually held one lemma. Median 0.6 s, 9 of 10 under
+2.1 s, on a busy computer.
+Telemetry: `goal.us`, `goal.tried`, `goal.closes`, `goal.applies`, `goal.understood`, `goal.skipped`.
+
 ## Refusals
 
 Any reply may instead be `{v, refused, detail, retry_after_s?}`:

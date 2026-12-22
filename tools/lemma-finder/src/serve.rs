@@ -397,12 +397,13 @@ fn add_own(state: &State, reply: &mut Value, req: &Value, query: &str, vector: O
     span.set("own.us", t.elapsed().as_micros() as u64);
 }
 
-fn search(state: &State, req: &Value, span: &mut Span) -> Value {
+fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     let (index, names) = match &state.index {
         Ok(x) => (&x.0, &x.1),
         Err(e) => return refuse("not-ready", e, None),
     };
-    let query = req["query"].as_str().unwrap_or("").trim();
+    let goal = req["goal"].as_str().map(str::trim).filter(|g| !g.is_empty());
+    let query = req["query"].as_str().map(str::trim).filter(|q| !q.is_empty()).or(goal).unwrap_or("");
     if query.is_empty() {
         return refuse("bad-request", "query is empty", None);
     }
@@ -515,6 +516,12 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     span.set("search.hits", hits.len() as u64);
+    let judge = |v: &mut Value, span: &mut Span| {
+        if let (Some(goal), Some(vector)) = (goal, &asked) {
+            let n = req["goal_k"].as_u64().unwrap_or(50).clamp(1, 200) as usize;
+            try_goal(state, v, goal, req, &index.top(vector, n), span);
+        }
+    };
     // The full-text mode searches words only, and our own index has none of that.
     let by_name = mode == "name" || (mode == "hybrid" && looks_like_name);
     let own = |v: &mut Value, span: &mut Span| {
@@ -529,11 +536,103 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         v["mathlib_commit"] = state.commit.clone().into();
         v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
         own(&mut v, span);
+        judge(&mut v, span);
         return v;
     }
     let mut v = json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits });
     own(&mut v, span);
+    judge(&mut v, span);
     v
+}
+
+/// The names that can go into Lean text as they are, without quotes.
+fn plain_name(n: &str) -> bool {
+    n.split('.').all(|c| {
+        c.chars().next().is_some_and(|f| f.is_alphabetic() || f == '_') && c.chars().all(|x| x.is_alphanumeric() || "_'!?".contains(x) || ('₀'..='₉').contains(&x))
+    })
+}
+
+/// One `example` per name, all about the same goal, and the line on which each starts. The first, without a name, tells
+/// whether Lean understands the goal at all. An example without a message: the lemma closes the goal. With `sorry`: it
+/// applies and leaves something to prove. With an error: it does not fit.
+fn goal_file(prelude: &str, goal: &str, names: &[&str]) -> (String, Vec<u64>) {
+    let mut code = format!("{}\nset_option autoImplicit false\nset_option maxHeartbeats 20000\n", prelude.trim_end());
+    let mut starts = vec![];
+    let mut add = |tactic: String| {
+        starts.push(code.lines().count() as u64 + 1);
+        code += &format!("example {}\n  := by {tactic}\n", goal.trim());
+    };
+    add("sorry".into());
+    for n in names {
+        let n = format!("_root_.{n}");
+        add(format!(
+            "first | exact {n} | (apply {n} <;> assumption) | (intros; apply {n} <;> assumption) | (symm; apply {n} <;> assumption) | (rw [{n}]; done) | (rw [← {n}]; done) | (apply {n} <;> sorry) | (rw [{n}]; sorry) | (rw [← {n}]; sorry)"
+        ));
+    }
+    (code, starts)
+}
+
+#[test]
+fn a_goal_file_knows_where_each_example_starts() {
+    let (code, starts) = goal_file("import Mathlib\n", "(a : ℕ) :\n    a = a", &["rfl", "Eq.symm"]);
+    let lines: Vec<&str> = code.lines().collect();
+    assert_eq!(starts.len(), 3);
+    assert!(starts.iter().all(|s| lines[*s as usize - 1].starts_with("example (a : ℕ)")));
+    assert!(plain_name("Finset.card_le_card'") && plain_name("Nat.foo₀") && !plain_name("Foo.«term_+_»") && !plain_name("a b"));
+}
+
+/// Tries the best candidates on the caller's goal: Lean judges, so the floor of the vectors does not apply here. It uses
+/// only a Lean that is idle now, so it never holds up a check, and puts what it finds in lists of its own.
+fn try_goal(state: &Arc<State>, reply: &mut Value, goal: &str, req: &Value, ranked: &[(f32, usize)], span: &mut Span) {
+    let Ok((index, _)) = &state.index else { return };
+    let prelude = req["prelude"].as_str().unwrap_or("import Mathlib");
+    let limit = req["timeout_s"].as_u64().unwrap_or(20).clamp(5, 120);
+    let tried: Vec<(f32, usize)> = ranked.iter().filter(|h| plain_name(index.record(h.1).name)).copied().collect();
+    let names: Vec<&str> = tried.iter().map(|h| index.record(h.1).name).collect();
+    let (code, starts) = goal_file(prelude, goal, &names);
+    let t = Instant::now();
+    let r = with_lean(state, &code, true, span, |lean| {
+        let v = lean.tool("lean_run_code", json!({ "code": code }), limit)?;
+        stale_imports(&v).map_or(Ok(v), Err)
+    });
+    span.set("goal.us", t.elapsed().as_micros() as u64);
+    span.set("goal.tried", names.len() as u64);
+    let skipped = match r {
+        None => "no warm Lean is idle".to_string(),
+        Some((_, Err(e))) => e.chars().take(200).collect(),
+        Some((_, Ok(v))) if v["timed_out"] == true => format!("Lean did not finish in {limit} s"),
+        Some((_, Ok(v))) => {
+            let (mut errors, mut open) = (vec![false; starts.len()], vec![false; starts.len()]);
+            for d in v["diagnostics"].as_array().into_iter().flatten() {
+                let line = d["line"].as_u64().unwrap_or(0);
+                // A message before the first example is about the prelude, so about the goal.
+                let i = starts.partition_point(|s| *s <= line).saturating_sub(1);
+                if d["severity"] == "error" {
+                    errors[i] = true;
+                    if i == 0 && reply.get("goal_error").is_none() {
+                        reply["goal_error"] = d["message"].as_str().unwrap_or("?").chars().take(500).collect::<String>().into();
+                    }
+                } else if d["message"].as_str().is_some_and(|m| m.contains("declaration uses") && m.contains("sorry")) {
+                    open[i] = true;
+                }
+            }
+            if errors[0] {
+                span.set("goal.understood", false);
+                return;
+            }
+            let list = |want_open: bool| -> Vec<Value> {
+                (0..tried.len()).filter(|i| !errors[i + 1] && open[i + 1] == want_open).map(|i| hit(index, tried[i], "vector+lean")).collect()
+            };
+            let (closes, applies) = (list(false), list(true));
+            span.set("goal.closes", closes.len() as u64);
+            span.set("goal.applies", applies.len() as u64);
+            reply["closes"] = closes.into();
+            reply["applies"] = applies.into();
+            return;
+        }
+    };
+    span.set("goal.skipped", true);
+    reply["goal_skipped"] = skipped.into();
 }
 
 /// How many bytes the two texts share at their start.
@@ -542,8 +641,9 @@ fn shared_start(a: &str, b: &str) -> usize {
 }
 
 /// Takes a ready Lean, preferring one that is free, and of those the one whose last text starts most like `code`:
-/// it has that part in memory. None when none is ready.
-fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
+/// it has that part in memory. None when none is ready. With `idle`, only a Lean that is free now, and the one whose last
+/// text is the shortest: the least is lost when a writer comes back to it.
+fn with_lean<T>(state: &Arc<State>, code: &str, idle: bool, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
     let t = Instant::now();
     let mut guard = None;
     let mut shared = 0;
@@ -552,24 +652,30 @@ fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(
             if let Slot::Ready(lean) = &*g {
                 let n = shared_start(&lean.last, code);
                 // `>=` on ties would move every new text to the last Lean; an unused Lean wins over a used one.
-                if guard.is_none() || n > shared || (n == shared && lean.last.is_empty()) {
+                let better = match (&guard, idle) {
+                    (None, _) => true,
+                    (Some((_, _, len)), true) => lean.last.len() < *len,
+                    (Some(_), false) => n > shared || (n == shared && lean.last.is_empty()),
+                };
+                if better {
                     shared = n;
-                    guard = Some((i, g));
+                    let len = lean.last.len();
+                    guard = Some((i, g, len));
                 }
             }
         }
     }
-    if guard.is_none() {
+    if guard.is_none() && !idle {
         for (i, m) in state.leans.iter().enumerate() {
             let g = m.lock().unwrap();
             if let Slot::Ready(lean) = &*g {
                 shared = shared_start(&lean.last, code);
-                guard = Some((i, g));
+                guard = Some((i, g, 0));
                 break;
             }
         }
     }
-    let (i, mut g) = guard?;
+    let (i, mut g, _) = guard?;
     span.set("lean.wait_us", t.elapsed().as_micros() as u64);
     span.set("lean.child", i as u64);
     let Slot::Ready(lean) = &mut *g else { unreachable!() };
@@ -633,7 +739,7 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     if let Some(label) = req["label"].as_str().filter(|l| l.len() <= 80 && l.bytes().all(|b| b.is_ascii_alphanumeric() || b"/-_.".contains(&b))) {
         span.set("check.label", label);
     }
-    let r = with_lean(state, code, span, |lean| {
+    let r = with_lean(state, code, false, span, |lean| {
         let v = lean.tool("lean_run_code", json!({ "code": code }), limit)?;
         stale_imports(&v).map_or(Ok(v), Err)
     });
