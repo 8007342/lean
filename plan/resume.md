@@ -9,10 +9,13 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   proved. That meets "3 of 4 proved" of gate 2 in `openspec/changes/millennium-program/plan.md`, but gate 2's **cost
   measurements** (30 lemmas, roles against one agent) are not done, and no tokens were recorded for these.
   **No person has reviewed** the statements, `Defs/NavierStokes.lean` or `Defs/ClayNavierStokes.lean`.
-- **Warm Lean and search:** the declared service `lean-search` does not start: the host's Lean image refuses
-  `lemma-finder` (a gap in Tillandsias row 3040-3hhg; macuahuitl-fedora passed it to yoga). Until it is fixed, run
-  `lemma-finder serve --port 7701 --leans 1` in the forge. Do not wrap it in `lake env`. Tell macuahuitl-fedora before
-  the service takes over the port.
+- **Warm Lean and search, first thing after the restart of 2026-12-22:** the host now has the fix (#2736), so
+  1. Call `services.ensure {name: lean-search}`. Nothing else may use port 7701. If it says `runtime_busy`, ask macuahuitl-fedora.
+  2. Check `health`, one `check` and one `search` (`tools/lemma-finder/PROTOCOL.md`), and note the time until the port answers.
+  3. Run `tillandsias-plan --version`, then `tillandsias-plan experts-retrieve "<a lemma question>"`: the answer should have a
+     `mathlib` key (#2733). Before the restart it had none.
+  4. Report all of it to macuahuitl-fedora and yoga-silverblue.
+  If the service still fails, run `lemma-finder serve --port 7701 --leans 1` in the forge. Do not wrap it in `lake env`.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,
@@ -29,8 +32,9 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) is the next Navier–Stokes target: split it into lemmas,
-   record tokens and Lean time per lemma, and use it for gate 2's measurements. It needs the energy cancellation on the torus.
+0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) has started on `work/4012-uniq`: stated, split into 9
+   lemmas, the assembly and `Gronwall` proved, 8 lemmas open. It is not in `dev`, and not in `lean/problems.json`. Next: prove them,
+   record tokens and Lean time per lemma, and use that for gate 2's measurements.
 1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
    about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
    `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
