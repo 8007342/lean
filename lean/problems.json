@@ -210,6 +210,107 @@
           }
         ]
       }
+    },
+    {
+      "id": "ns-square-blowup",
+      "title": "Toy blow-up: u′ = u²",
+      "status": "statement",
+      "latex": "u' = u^2,\\ u(0) = a > 0 \\implies u(t) = \\frac{a}{1 - a t} \\to \\infty \\text{ as } t \\to \\tfrac1a",
+      "source": "This repository (rung 3 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A first exercise on the road to Navier–Stokes. Textbook result, not a first proof.",
+      "decl": "NavierStokes.square_blowup",
+      "module": "SquareBlowup",
+      "plain": "A quantity grows at a rate equal to its own square. If it starts at a positive value a, it becomes infinite at time 1/a, and not before. No solution lasts longer.",
+      "known": "Every course on differential equations has this example. It is the simplest equation whose solution blows up in finite time.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "The BlowupZoo project says it proves this in Lean (PowerODE.blowup). We have not opened or rebuilt that proof.",
+        "made": "Written here from scratch by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "BlowupZoo",
+            "url": "https://github.com/lean-dojo/BlowupZoo",
+            "note": "A collection of Lean proofs about blow-up, from u′ = u^p to fluids. Its README was read on 20 December 2026."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-scaling",
+      "title": "Navier–Stokes: the scaling law",
+      "status": "statement",
+      "latex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
+      "source": "This repository (rung 2 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical fact, stated for this project for smooth flows without outside force. It is not one of Clay's four statements.",
+      "decl": "NavierStokes.scaling",
+      "module": "NavierStokesScaling",
+      "plain": "Zoom into a flow and speed up time to match: the result obeys the same equations. In the plane the zoomed flow has the same energy. In space it has less, so a bound on the energy says less and less about small scales.",
+      "known": "This symmetry is classical. It is the usual first explanation of why the plane is understood and space is not. It proves nothing about blow-up by itself.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "BlowupZoo has a scaling result for flows with an outside force. We have not searched for this exact statement.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "BlowupZoo",
+            "url": "https://github.com/lean-dojo/BlowupZoo",
+            "note": "A collection of Lean proofs about blow-up, including fluids. Its README was read on 20 December 2026."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-energy-cancellation",
+      "title": "Navier–Stokes: the energy cancellation",
+      "status": "statement",
+      "latex": "\\operatorname{div} u = 0 \\implies \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
+      "source": "This repository (rung 4 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical identity, for once continuously differentiable fields, where v is zero outside a bounded region. Textbook result, not a first proof.",
+      "decl": "NavierStokes.energy_cancellation",
+      "module": "EnergyCancellation",
+      "plain": "A flow that neither compresses nor expands carries things around. Carrying alone changes no total energy: what one place gains, another loses.",
+      "known": "This identity is behind every energy estimate for fluids, in the plane and in space.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "PDEAtlas has files on energy identities for such flows, so a Lean proof probably exists there. We have not checked.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "PDEAtlas",
+            "url": "https://github.com/lean-dojo/PDEAtlas",
+            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-ladyzhenskaya",
+      "title": "Ladyzhenskaya’s inequality in the plane",
+      "status": "statement",
+      "latex": "\\int_{\\mathbb{R}^2} |u|^4 \\le C \\int_{\\mathbb{R}^2} |u|^2 \\int_{\\mathbb{R}^2} |Du|^2",
+      "source": "This repository (rung 5 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical inequality, for once continuously differentiable fields that are zero outside a bounded region. The constant is not the best one.",
+      "decl": "NavierStokes.ladyzhenskaya",
+      "module": "Ladyzhenskaya",
+      "plain": "In the plane, a flow cannot pile up in one spot unless its speed also changes quickly from place to place. The inequality says how much of one costs how much of the other.",
+      "known": "Olga Ladyzhenskaya used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Mathlib has the general Sobolev inequality that we use. We have not searched for this exact statement elsewhere.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Mathlib: SobolevInequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+            "note": "The Gagliardo–Nirenberg–Sobolev inequality, the main tool of the proof here."
+          },
+          {
+            "label": "PDEAtlas",
+            "url": "https://github.com/lean-dojo/PDEAtlas",
+            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+          }
+        ]
+      }
     }
   ]
 }
