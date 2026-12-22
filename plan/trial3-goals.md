@@ -27,6 +27,23 @@ Disclosure: I had read most of these proofs before the script existed. The rule 
 In `swarm-1` the tactic list closed `Erdos835Known/EvenDerangement4` and failed on the other 16 lemmas it was given, so
 that lemma does not count. The remaining lemmas and all gaps have to be run through the tactic list first.
 
+## Does the hammer build here? Yes (2026-12-22, memo)
+
+- LeanHammer v4.37.0 (`3b13fb0`) built in 201 s as one build job, without Mathlib and without clang: the cvc5 binding came
+  precompiled from its GitHub release. Peak memory was not measured; the job stayed under the 11.7 GiB ceiling.
+- With the network cut off and no premises, it closed small goals through Duper and through cvc5 (`smt`). With
+  `disableSmt := true` it runs without cvc5, but cvc5 is still a dependency of the build.
+- Use `lake lean File.lean`. Under `lake env lean`, `smt` crashed because the native library was not loaded.
+- The premise selector has not run. It needs three downloads, which wait for the operator:
+
+| File | Size | Source | Licence |
+|---|---|---|---|
+| `mathlib.db` (v4.37.0) | 925 MB | GitHub, chasenorman/PremiseSelection | repository: MIT; none stated for the file itself |
+| `premise-selector-v4.36.0.gguf` | 166 MB | Hugging Face, chasenorman | **none stated**, and no model card |
+| `llama-premise-v15-bin-ubuntu-vulkan-x64.tar.gz` | 30 MB | GitHub, FrederickPu/llama.cpp, a modified llama.cpp, prebuilt | MIT |
+
+It starts a server on 127.0.0.1 that keeps running after Lean exits, so the trial has to stop it.
+
 ## For the coordinator to decide
 
 1. **Helpers in the same file.** Some files prove small theorems before the planned one. I propose to remove them, because
