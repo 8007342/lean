@@ -81,6 +81,25 @@ pi is irrational (not in the top 100, though grep finds it at once).
 - Short, famous facts without a docstring can be missed. Also try grep or `exact?`.
 - If you can guess the name, grep is about as good and quicker.
 
+## Our own lemmas
+
+`lemma-finder own` keeps a second, small index of what this project proved: `lean/LeanBoard/Proofs`, `lean/LeanBoard/Defs`
+and the long tail in `lean/Tail`, private helpers included. Run it after a lemma is accepted. It reads again only the
+files whose text, imports, toolchain or manifest changed. `search` and the service then show own entries beside the
+Mathlib hits, each with its state. The index belongs to one checkout (`LEMMA_OWN` picks another folder); the Mathlib
+index is not touched. `own list` counts the entries by state, `own ids` lists them, and `eval own [<questions.tsv>]`
+measures what they add and cost (`own.tsv`, `plan/long-tail.md`).
+
+The state is computed at each start and after each change, from what Lean said and from `lean/check-report.json`:
+
+| State | Usable | Meaning |
+|---|---|---|
+| `kernel-checked` | yes | In the files behind a proof that the report calls kernel-checked, and none of those files, the toolchain or the manifest changed since |
+| `compiled` | yes | Lean accepted it without `sorry` and with the standard axioms only; the checker has not confirmed it. Definitions are at most this, since the checker trusts them |
+| `open` | no | It ends in `sorry`, or uses something of ours that does |
+| `refuted` | no | From `lean/Tail/Refuted`: Lean proved that the statement after the `¬` is false |
+| `extra-axioms`, `changed` | no | Rests on another axiom; the file changed since it was read |
+
 ## Serving it warm
 
 `lemma-finder serve --port 7701 [--leans 1]` keeps the index in memory and one or more Lean processes warm

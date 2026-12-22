@@ -99,3 +99,101 @@ pub fn run_file(path: &str) -> Res<()> {
     }
     Ok(())
 }
+
+/// What our own entries add and what they cost. `file` holds more Mathlib questions, as for `run_file`.
+///
+/// Own questions (own.tsv): is the right entry shown, in its list or if both sources were one list? Mathlib questions:
+/// what one shared list would lose, how often an own entry shows up beside the answer, and the time.
+pub fn run_own(file: Option<&str>) -> Res<()> {
+    let floor = embed::profile().floor;
+    let (index, own) = (Index::open()?, crate::own::Own::open()?);
+    let all = own.index.len();
+    let rows: Vec<(&str, Vec<&str>)> = include_str!("../own.tsv")
+        .lines()
+        .filter(|l| !l.starts_with('#'))
+        .filter_map(|l| l.split_once('\t'))
+        .map(|(q, a)| (q, a.split('|').filter(|a| *a != "-").collect()))
+        .collect();
+    let vectors = embed::queries(&rows.iter().map(|r| r.0).collect::<Vec<_>>())?;
+    let (mut n, mut first, mut five, mut one_list, mut absent, mut quiet) = (0, 0, 0, 0, 0, 0);
+    println!("own  shared  score  Mathlib  state  question");
+    for ((q, good), v) in rows.iter().zip(&vectors) {
+        let (usable, leads) = crate::serve::own_vector_hits(&own, v, all, floor);
+        let top = index.top(v, 10);
+        if good.is_empty() {
+            absent += 1;
+            quiet += (usable.is_empty() && leads.is_empty()) as usize;
+            let best = own.index.top(v, 1)[0];
+            println!("  -       -  {:.3}    {:.3}  -  {q}  [{}]", best.0, top[0].0, own.index.record(best.1).name);
+            continue;
+        }
+        n += 1;
+        let is = |h: &(f32, usize)| good.contains(&own.index.record(h.1).name);
+        let place = usable.iter().position(is).or(leads.iter().position(is)).map(|p| p + 1);
+        let hit = usable.iter().chain(&leads).find(|h| is(h));
+        let shared = hit.map(|h| 1 + top.iter().filter(|t| t.0 >= h.0).count() + usable.iter().chain(&leads).filter(|o| o.0 > h.0).count());
+        first += (place == Some(1)) as usize;
+        five += place.is_some_and(|p| p <= 5) as usize;
+        one_list += shared.is_some_and(|p| p <= 10) as usize;
+        let show = |x: Option<usize>| x.map_or("-".into(), |r| r.to_string());
+        println!("{:>3}  {:>6}  {:.3}    {:.3}  {}  {q}", show(place), show(shared), hit.map_or(0.0, |h| h.0), top[0].0,
+            hit.map_or("-", |h| own.states[h.1].name()));
+    }
+    println!("\nown questions: shown {five}/{n} (first in its list {first}), in the top 10 of one shared list {one_list}/{n}; absent topics without own hit {quiet}/{absent}");
+
+    let mut sets: Vec<(&str, Vec<(String, Vec<String>)>)> = vec![];
+    let split = |a: &str| a.split('|').filter(|a| *a != "-").map(str::to_string).collect::<Vec<_>>();
+    sets.push(("eval.tsv", include_str!("../eval.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| {
+        let f: Vec<&str> = l.split('\t').collect();
+        Some((f.first()?.to_string(), split(f.get(1)?)))
+    }).collect()));
+    if let Some(p) = file {
+        let text = std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?;
+        let known: std::collections::HashSet<&str> = index.names().collect();
+        sets.push(("file", text.lines().filter_map(|l| {
+            let f: Vec<&str> = l.split('\t').collect();
+            known.contains(f.get(1)?).then(|| (f[2].to_string(), split(f[1])))
+        }).collect()));
+    }
+    for (label, rows) in sets {
+        let (mut n, mut none, mut refused, mut refused_with) = (0, 0, 0, 0);
+        let (mut one, mut ten, mut one_with, mut ten_with, mut showed, mut entries) = (0, 0, 0, 0, 0, 0);
+        let (mut t_lib, mut t_own) = (vec![], vec![]);
+        for part in rows.chunks(embed::profile().batch) {
+            let vectors = embed::queries(&part.iter().map(|r| r.0.as_str()).collect::<Vec<_>>())?;
+            for ((_, good), v) in part.iter().zip(&vectors) {
+                let t = std::time::Instant::now();
+                let top: Vec<(f32, usize)> = index.top(v, 10).into_iter().filter(|h| h.0 >= floor).collect();
+                t_lib.push(t.elapsed().as_micros() as u64);
+                let t = std::time::Instant::now();
+                let (usable, leads) = crate::serve::own_vector_hits(&own, v, 10, floor);
+                t_own.push(t.elapsed().as_micros() as u64);
+                let shown = usable.len().min(5) + leads.len().min(5);
+                showed += (shown > 0) as usize;
+                entries += shown;
+                if good.is_empty() {
+                    none += 1;
+                    refused += top.is_empty() as usize;
+                    refused_with += (top.is_empty() && shown == 0) as usize;
+                    continue;
+                }
+                n += 1;
+                let Some(p) = top.iter().position(|h| good.iter().any(|g| g == index.record(h.1).name)) else { continue };
+                let pushed = p + usable.iter().chain(&leads).filter(|o| o.0 > top[p].0).count();
+                one += (p == 0) as usize;
+                ten += 1;
+                one_with += (pushed == 0) as usize;
+                ten_with += (pushed < 10) as usize;
+            }
+        }
+        t_lib.sort();
+        t_own.sort();
+        let mid = |t: &[u64]| t[t.len() / 2];
+        println!("\n{label}: {n} questions Mathlib answers, {none} it does not");
+        println!("  Mathlib alone, or own entries in lists of their own: first {one}, top 10 {ten}, refused {refused}/{none}");
+        println!("  one shared list:                                     first {one_with}, top 10 {ten_with}, refused {refused_with}/{none}");
+        println!("  questions with an own entry above the floor: {showed}/{}, {entries} entries in all", n + none);
+        println!("  median scan: Mathlib {} us, own ({all} entries) {} us", mid(&t_lib), mid(&t_own));
+    }
+    Ok(())
+}

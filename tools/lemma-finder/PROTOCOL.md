@@ -24,6 +24,22 @@ caller's OpenTelemetry trace. Every reply carries `span: {trace, id}`, except `b
 A **hit** is `{name, kind, signature, module, line, score, source}`. `kind` is Lean's (`theorem`, `def`, `abbrev`…),
 `signature` is without type binders such as `{α : Type u}`, `source` is `name`, `vector` (later also `bm25`).
 
+## Our own entries (an addition to v1)
+
+A `search` reply, or a `no-confident-hit` refusal, also carries two lists when `lemma-finder own` has been run:
+
+- **`own`**: theorems and definitions of this project that can be used (`kernel-checked`, `compiled`).
+- **`own_leads`**: those that cannot: `open`, `refuted`, `extra-axioms`, `changed`. Each has `usable: false` and a
+  `warning` to show the reader. **Never put one in a proof as a fact.**
+
+`hits`, `refused` and `nearest` stay exactly what they are without the project's entries. A refusal is about Mathlib
+only: read `own` too. An entry is a hit with these fields more: `origin` (`project`), `state`, `usable`, `file`,
+`private`, `importable` (false for a private lemma and for `lean/Tail`: copy those), `age_days` (since the file's
+first commit) and `warning`. Vector hits have the same floor; name hits have none, and with a name query they come
+first. Request fields: `own: false` leaves both lists out, `own_k` (1 to 50, default 5) limits each. `mode: "text"`
+has no own entries. `health` gives `own`: the number of entries, or null. The service sees a new index or an
+edited file by itself.
+
 ## Refusals
 
 Any reply may instead be `{v, refused, detail, retry_after_s?}`:
@@ -66,7 +82,8 @@ One OpenTelemetry span per request, as OTLP JSON (one `resourceSpans` object per
 `~/.cache/tillandsias-project/telemetry/spans-<days since 1970>.jsonl`. Attributes: `request.kind`,
 `search.mode`, `search.k`, `search.query_chars`, `search.name_us`, `search.embed_us`, `search.vector_us`,
 `search.hits`, `lean.wait_us`, `lean.us`, `lean.shared_pct` (how much of the text that Lean already had), `check.label`, `lean.child`, `lean.recycled`, `check.code_lines`, `check.errors`,
-`check.sorry`, `refused`. Spans named `lean.warm` record each Lean start.
+`check.sorry`, `refused`, and for own entries `own.hits`, `own.leads`, `own.state.<state>` (how many), `own.age_days` and `own.ids` (one per
+entry shown; `lemma-finder own ids` says which entry an id is), `own.us`. Spans named `lean.warm` record each Lean start.
 
 ## Measured on the coordinator forge (2026-12-22, one warm Lean)
 
