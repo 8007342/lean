@@ -87,6 +87,31 @@ MathlibQR questions whose declaration is in our index: 891, about 188 declaratio
 - The paper's 0.657 for the 8B alone is close to our 0.667, though the questions and the embedded text are not the same.
 - `eval file` in `tools/lemma-finder` repeats the test. The 8B index may be deleted; it takes 1.4 GB.
 
+### Trial 5 (2026-12-22): Lean Finder, a second embedder. Misses the bar for replacing the 4B, helps as a second layer
+
+`delta-lab-ai/lean-finder` (8B, Apache-2.0, revision `a9e31229`) with its own index for Mathlib v4.28. Only the 200,394 names that both indexes have
+are candidates, and only questions whose answer is among them count, so the figures are higher than in trial 2 and fair to both.
+The questions ran on the processor (`tools/embed-test/`); 24 texts embedded that way match the published vectors (cosine 0.9998 or more).
+
+| MathlibQR, 555 questions, 120 theorems | First | Top 10 | Top 50 |
+|---|---|---|---|
+| 4B, 512 numbers (today) | 43.8 | 78.7 | 89.7 |
+| Lean Finder, all 4096 numbers | 53.7 | 82.9 | 92.4 |
+| Lean Finder, first 1024, int8 | 52.8 | 83.2 | 92.3 |
+| Both, fused by rank | 52.1 | 83.2 | 95.1 |
+| Either one (the ceiling for a judge after them) | | | 96.2 |
+
+- **The bar set before the test was +5 points in the top 10. It got +4.1** (95 % interval +0.2 to +8.3, by theorem). Not reached.
+- What the bar did not ask: first place +9.9 (+4.3 to +15.5), and either top 50 against today +6.5 (+4.2 to +8.9). The second is what counts when Lean
+  judges the candidates (`goal` in `tools/lemma-finder/PROTOCOL.md`).
+- Our own 37 questions agree: first 54 to 73 %, top 10 94.6 to 100 %. Few questions, so a hint only.
+- 1024 numbers as int8 lose nothing here: about 360 MB for our 350,136 records.
+- **What it would cost:** its index has only 200,394 of our 350,134 names, so ours must be embedded once on the GPU, where it does not fit beside the
+  Qwen4-35B-A3B. That is the operator's decision. Unknown: whether the model saw questions like MathlibQR in training.
+
+Also measured on 2026-12-22, on the 891 questions: all 2560 numbers of the 4B to sort its top 50 again gives +3.5 in the top 10 (+0.4 to +6.8, 223 questions);
+word search adds candidates (top 50 of either 84.1 against 82.9) but makes a fused list worse.
+
 ## 4. How it fits the forge
 
 - **Trust does not move.** Warm Lean, the hammer and search are for finding a proof. Only `scripts/check_proofs.lua` accepts

@@ -67,12 +67,96 @@ arms are 64,000 and 39,000. A built-in agent with four tools still uses 24,719, 
    - The local models have no such cost per call. Now that a check takes under a second, repeat their trial with outlines this fine.
 2. **The outline.** With four writers the proving took 51 s. We did not time the outline; do that next. It is the part that nobody shares yet,
    and for new mathematics it is the hard part.
-3. **The kernel replay in the full check**, about 2 min. A file costs 2.6 s more, because each one loads Mathlib again; the first costs
+3. **The kernel replay in the full check** (solved for daily work, see below), about 2 min. A file costs 2.6 s more, because each one loads Mathlib again; the first costs
    4 s, so more processes would be slower. Only releases pay this.
 4. **Setup and surprises**, not in any trace: an old image, a program built for a newer system library, a service container that vanished, queue
    jobs that fail without a log, a draft refused by the command check and sent again. Tonight they cost more than Lean did.
 
+## Measured on 2026-12-22, after the warm Mathlib
+
+**Is Lean the bottleneck? Not while proofs are written. In the full check yes, but for loading Mathlib, not for the mathematics.**
+
+| Loop | Time | Where it goes |
+|---|---|---|
+| Writing proofs (five runs of last night, 528 s from first to last check) | Lean 42 s, 8 % | The other 92 % is the writer: reading, thinking, writing. Waiting for a free Lean: 0 s. A search: 24 ms |
+| Full check of 20 proofs (one timed run) | 194 s | kernel replay 153 s, statements and axioms 38 s, build 3 s |
+
+The replay costs about 3 s **per file** (309 s for 94 files, two at once on average), whatever is in the file: `leanchecker` imports Mathlib again for each. So
+splitting a proof into more files makes the full check slower. The same replay on one loaded Mathlib (`lean/ReplayOnce.lean`, two runs):
+
+| | `leanchecker` | One Mathlib |
+|---|---|---|
+| All 20 proofs | 153 s | **6 s**: 1.9 s loading, 2.1 s replay on 20 threads, the rest is starting |
+| The largest, Erdős 835 (13 files) | 36.8 s | 2.0 to 2.1 s, half of it one lemma, `CoreK6Type33` |
+| The cheat `SkipKernel` | rejected | rejected |
+
+**Two stages (approved by the operator and built, 2026-12-22)**
+
+| Stage | Command | Verdict | Time for 20 proofs, one run each |
+|---|---|---|---|
+| Predict | `scripts/warm_check.lua`, while writing | none | 0.1 to 3 s per file |
+| Execute | `check_proofs.lua --fast` | `replayed`: good enough to build on and to merge into `dev` | 22.5 s when everything is new (statements 10 s, replay and receipt 9 s, build 4 s); **3.1 s** when nothing changed |
+| Retire | `check_proofs.lua`, in the background | `kernel-checked`, the only source of "proved" | 188 s (`leanchecker` 145 s, statements 32 s, the fast replay for comparison 9 s, build 3 s) |
+
+- **Receipts.** The replay writes down every declaration that the kernel holds afterwards. `lean/CheckReceipts.lean`, which shares no code with it,
+  reads the compiled files and compares: 774 lines for the 20 proofs (shared files count once per proof), 772 accepted and 2 skipped. The two are
+  helpers that Lean's compiler made in Erdős 835 (`Cert.ctorIdx._impl`, `check._unsafe_rec`); `leanchecker` skips them too, by the same rule.
+- **Fingerprints.** A stored `replayed` is used again only if every compiled file of ours behind the proof and the statement, the tools and the pinned
+  versions are the same. Mathlib's own compiled files are not hashed.
+- **Comparison.** Every full run, and `--cheats`, makes the fast replay too. One disagreement makes it fail, and no report is written. The count is
+  in `scripts/bottleneck.lua`. So far 24 verdicts compared, none differ. That is an alarm, not a proof.
+- **A trap we found.** Two files may hold a theorem of the same name and type, and Lean's `replay` does not look at the second proof. Lean makes such
+  pairs by itself (`exch.eq_1` in Erdős 835), so they cannot be refused. The second one now goes to the kernel under a name of its own. The new cheat
+  `SameName` has a false second proof, and both replays reject it.
+- **When to run the full check:** once per merged batch, before every release, and after a change of the checker, Lean or Mathlib.
+- A fast run writes only below `lean/.lake/replay/`, never `lean/check-report.json`, and the exporter knows only `kernel-checked` as proved.
+
+**Next**
+
+1. **Done: the statement check on one Mathlib** (`lean/CheckStatements.lean`), 30 s to 10 s. `CheckProof.lean` still decides `kernel-checked`, and every
+   full run compares the two: 33 verdicts, 0 disagreements. Left: three processes load Mathlib once each in a fast run.
+2. **`--fast` is not incremental inside a proof:** a changed file means that all files of that proof are replayed. At 0.2 to 1.7 s per proof that is fine.
+3. **The writer**, the real bottleneck of the other loop. More writers on finer lemmas (2.2 times faster for 2.7 times the tokens, one trial), and
+   smaller edits instead of whole files. To see more, the trace needs spans for the writer: tokens, and time to the first check.
+
+**Queue jobs:** in a queue job every Lean call asks for a container as large as the job's ceiling (19 GB), so several at once are refused
+(`runtime_busy`). That was the unexplained failure of 2026-12-22. Give each call its own size:
+`env TILLANDSIAS_LEAN_MEMORY_MIB=6000 CHECK_PARALLEL=3 lua scripts/check_proofs.lua`. The checker now also waits and tries again.
+
+## The loop: every iteration removes one bottleneck
+
+1. **Measure:** `lua scripts/writer_clock.lua --save`, then `lua scripts/bottleneck.lua`.
+2. **Pick** the largest share. Write down the expected gain **before** building anything.
+3. **Change one thing.** Measure again on the same work.
+4. **Keep it only if the gain is there** and no verdict changed. Otherwise take it out and say so in the table.
+5. **Record it** in the table below, failures too.
+
+| Date | Bottleneck | Change | Before | After | Kept |
+|---|---|---|---|---|---|
+| 2026-12-22 | Lean started again for each check | Warm Lean | 3.1 s | 0.1 s (medians, 55 files) | yes |
+| 2026-12-22 | The replay loads Mathlib for each file | One replay for all (`--fast`; `leanchecker` still decides `proved`) | 153 s | 8 s, with receipts | yes |
+| 2026-12-22 | Unchanged proofs checked again | Fingerprints (`--fast`) | 41.6 s | 3.1 s | yes |
+| 2026-12-22 | The statement check loads Mathlib for each proof | One check for all (`--fast`) | 30 s | 10 s; a fast run with everything new 41.6 to 22.5 s | yes |
+| 2026-12-22 | The right lemma is found but not first | A warm Lean tries the 50 nearest on the goal | first in 21 of 32 | 26 of 32 (a best case), median 0.6 s | yes |
+| 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
+
+**Open, largest first**
+
+- **The writer.** Its time could not be seen until now, and the transcripts of the proof runs of last night are gone. The next proof run is the first
+  baseline: thinking, writing, Lean, search, and why Lean said no. If "unknown name" leads, better search pays; if "goal not closed" leads,
+  finer lemmas and automatic tactics do.
+- **Search quality:** the layers of the ranker are measured. A second embedder, Lean Finder, raises the top 50 of either from 89.7 to 96.2 %, but misses the bar
+  set for the top 10 (`plan/mathlib-access.md`, trial 5). It waits for room on the GPU. Lean as a judge is built (`goal` in a search).
+
 ## How to measure
+
+- **`lua scripts/writer_clock.lua`** splits a writer's time from Claude Code's transcripts and counts the kinds of messages in Lean's answers.
+  **Run it with `--save` before a restart:** the forge does not keep transcripts. It stores counts, times and the names of checked files only.
+  Its first use, on three agents that built tools and proved nothing: thinking 21 %, writing 23 %, Lean 19 %, other commands 37 %.
+  The message counts are rough: a command that only prints such words counts too.
+
+- **`lua scripts/bottleneck.lua`** ranks the last full check, call by call, and sums up the warm Lean and the search. `check_proofs.lua` writes one
+  span per Lean call; `CHECK_TRACE=0` turns that off.
 
 - Check with `lua scripts/warm_check.lua <run> <file>`; it labels the check. Run `lua scripts/warm_check.lua <run> start`
   **before** you start to think, or the first draft is not in the numbers.

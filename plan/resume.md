@@ -14,15 +14,22 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Warm Lean and search run as a service** (2026-12-22): `services.ensure {name: lean-search}`, port 7701, two Leans.
   A check of a real proof file takes 0.1 to 2 s, a trivial one 15 to 30 ms (`plan/bottlenecks.md`). Local Experts answer Mathlib
   questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
-  glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
-- **Tomorrow's forge image** (macuahuitl-fedora, 2026-12-22) brings glibc-static: `lemma-finder` can then be built with
-  `RUSTFLAGS="-C target-feature=+crt-static"` on the gnu target, and `build.rs` can go. **Test the search first:** a static program may
-  not resolve host names, and the embedding service is called by its name. Not possible here: Rust's musl target.
-  A failed queue job will get a log tail, and a removed service will be created again; both are queued on the host's side.
-- **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
+  glibc is older than the forge's, so it is static (how to build it: `tools/lemma-finder/README.md`).
+- **After every forge restart, check that `lean/.lake` is a link** to the cache. On 2026-12-22 it was missing: Lake cloned the packages
+  into the new checkout, and the warm Lean called every proof wrong. The repair is in `tools/lemma-finder/README.md`. The service now
+  refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
+- **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
+  again (both according to macuahuitl-fedora).
+- **Checks, in two stages** (approved by the operator 2026-12-22; `plan/bottlenecks.md`): while working and before a merge into `dev`,
+  `lua scripts/check_proofs.lua --fast` (3 to 42 s, verdict `replayed`, never "proved"); once per merged batch and before a release, the full check
+  (about 190 s, better in the background) and `--cheats`, with and without `--fast`. If the two replays ever disagree, the full check fails: release
+  nothing until that is understood.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
-- **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
-  no output; macuahuitl-fedora is filing that). Run them directly in the forge, side by side: about 3 minutes for both.
+- **Each iteration follows the loop in `plan/bottlenecks.md`.** Before a restart: `lua scripts/writer_clock.lua --save`, or the writers' times are lost.
+- **Next, waiting for the operator:** room on the GPU for one job that embeds our index with Lean Finder (`plan/mathlib-access.md`, trial 5).
+- **Next bottleneck:** in the writing of proofs, the writer: 92 %. The next proof run is the first with `writer_clock.lua`, and should use `goal` in its searches.
+- **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
+  (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,

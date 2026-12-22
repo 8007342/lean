@@ -5,10 +5,25 @@ It is expert E3 in `openspec/changes/lean-local-experts-runtime/design.md`. Ever
 this computer: Lean lists the declarations, the local embedding service compares meanings.
 
 ```sh
-cargo build --release --manifest-path tools/lemma-finder/Cargo.toml
-F=$CARGO_TARGET_DIR/release/lemma-finder
+T=x86_64-unknown-linux-gnu; F=$CARGO_TARGET_DIR/release/lemma-finder
+RUSTFLAGS="-C target-feature=+crt-static" cargo build --release --target $T --manifest-path tools/lemma-finder/Cargo.toml
+mkdir -p $CARGO_TARGET_DIR/release && cp $CARGO_TARGET_DIR/$T/release/lemma-finder $F.new && mv $F.new $F
 $F search "a prime that divides a product divides a factor" -k 5   # --no-check is faster
 ```
+
+The program is static, because the service runs in the Lean image, whose glibc is older than the forge's. A static program cannot
+resolve names there, so the service takes the embedding address from `TILLANDSIAS_INFERENCE_URL`, which the host sets. The linker's
+warnings about `getaddrinfo` and `getpwuid_r` are expected.
+
+**After a forge restart, look at `lean/.lake` first.** It must be a link to the compiled Mathlib in the cache. If it is a real directory, Lake
+cloned the packages into the new checkout, and every check fails with "Imports are out of date" (`stale-imports` from the service). Then:
+
+```sh
+mv lean/.lake /some/other/place     # 197 MB of package sources; delete it once the link works
+ln -s ~/.cache/tillandsias-project/lean/lake/lean__lean lean/.lake
+```
+
+The service notices by itself, within about a minute.
 
 | Reply starts with | Exit | Meaning |
 |---|---|---|
@@ -65,6 +80,25 @@ pi is irrational (not in the top 100, though grep finds it at once).
 - Lean confirms that a name exists, not that the lemma answers the question. Read the signature.
 - Short, famous facts without a docstring can be missed. Also try grep or `exact?`.
 - If you can guess the name, grep is about as good and quicker.
+
+## Our own lemmas
+
+`lemma-finder own` keeps a second, small index of what this project proved: `lean/LeanBoard/Proofs`, `lean/LeanBoard/Defs`
+and the long tail in `lean/Tail`, private helpers included. Run it after a lemma is accepted. It reads again only the
+files whose text, imports, toolchain or manifest changed. `search` and the service then show own entries beside the
+Mathlib hits, each with its state. The index belongs to one checkout (`LEMMA_OWN` picks another folder); the Mathlib
+index is not touched. `own list` counts the entries by state, `own ids` lists them, and `eval own [<questions.tsv>]`
+measures what they add and cost (`own.tsv`, `plan/long-tail.md`).
+
+The state is computed at each start and after each change, from what Lean said and from `lean/check-report.json`:
+
+| State | Usable | Meaning |
+|---|---|---|
+| `kernel-checked` | yes | In the files behind a proof that the report calls kernel-checked, and none of those files, the toolchain or the manifest changed since |
+| `compiled` | yes | Lean accepted it without `sorry` and with the standard axioms only; the checker has not confirmed it. Definitions are at most this, since the checker trusts them |
+| `open` | no | It ends in `sorry`, or uses something of ours that does |
+| `refuted` | no | From `lean/Tail/Refuted`: Lean proved that the statement after the `¬` is false |
+| `extra-axioms`, `changed` | no | Rests on another axiom; the file changed since it was read |
 
 ## Serving it warm
 

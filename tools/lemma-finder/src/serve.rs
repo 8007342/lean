@@ -5,6 +5,7 @@
 //! table that `exact?` builds on its first call. A child is restarted after `--recycle` checks or when it hangs.
 
 use crate::index::{self, Index};
+use crate::own::{Own, State as OwnState};
 use crate::{embed, mathlib_revision, Res};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -191,6 +192,15 @@ fn lean_command() -> Command {
     c
 }
 
+/// Lean's own words when Lake thinks that compiled files are missing or old. That is a fault of the setup and says
+/// nothing about the code, so it must never be reported as an error in a proof.
+fn stale_imports(v: &Value) -> Option<String> {
+    v["diagnostics"].as_array()?.iter().find(|d| {
+        d["severity"] == "error" && d["line"] == 1 && d["message"].as_str().is_some_and(|m| m.starts_with("Imports are out of date"))
+    })?;
+    Some("stale-imports: Lake finds no compiled Mathlib. Is lean/.lake still the link to the cache? See tools/lemma-finder/README.md".into())
+}
+
 impl Lean {
     fn start() -> Res<Lean> {
         let mut child = lean_command().spawn().map_err(|e| format!("not-ready: lean-lsp-mcp: {e}"))?;
@@ -212,7 +222,17 @@ impl Lean {
         // Any project file tells lean-lsp-mcp where the Lake project is.
         let file = crate::repo().join("lean/LeanBoard/Statements/ExistsPrimeGe.lean");
         lean.tool("lean_file_outline", json!({ "file_path": file }), 300)?;
-        lean.tool("lean_run_code", json!({ "code": WARM_CODE }), 300)?;
+        let v = lean.tool("lean_run_code", json!({ "code": WARM_CODE }), 300)?;
+        // A Lean that cannot prove this is not ready, whatever the reason: it would call every proof wrong.
+        if let Some(why) = stale_imports(&v) {
+            return Err(why);
+        }
+        if v["timed_out"] == true {
+            return Err("timeout: the warm-up proof did not finish".into());
+        }
+        if let Some(e) = v["diagnostics"].as_array().into_iter().flatten().find(|d| d["severity"] == "error") {
+            return Err(format!("the warm-up proof failed: {}", e["message"].as_str().unwrap_or("?")));
+        }
         Ok(lean)
     }
 
@@ -255,12 +275,17 @@ impl Drop for Lean {
 enum Slot {
     Warming,
     Ready(Lean),
-    Failed(String),
+    Failed(String, Instant),
 }
+
+/// A Lean that failed to start is tried again when someone asks for it, but not more often than this.
+const RETRY_FAILED: Duration = Duration::from_secs(30);
 
 // ---------------------------------------------------------------------------------------------------------
 
 struct State {
+    /// Our own lemmas, read again when a file changes.
+    own: RwLock<Option<Arc<(Own, Names)>>>,
     index: Result<(Index, Names), String>,
     text: Res<crate::text::Text>,
     commit: String,
@@ -279,7 +304,8 @@ fn warm(state: &Arc<State>, i: usize) {
         Ok(l) => Slot::Ready(l),
         Err(e) => {
             span.set("error", e.chars().take(200).collect::<String>());
-            Slot::Failed(e)
+            eprintln!("lean {i}: {e}");
+            Slot::Failed(e, Instant::now())
         }
     };
     span.set("ok", matches!(slot, Slot::Ready(_)));
@@ -304,12 +330,80 @@ fn hit(index: &Index, (score, i): (f32, usize), source: &str) -> Value {
             "line": r.line.parse::<u64>().unwrap_or(0), "score": (score as f64 * 1000.0).round() / 1000.0, "source": source })
 }
 
-fn search(state: &State, req: &Value, span: &mut Span) -> Value {
+pub fn own_hit(own: &Own, h: (f32, usize), source: &str) -> Value {
+    let mut v = hit(&own.index, h, source);
+    own.label(h.1, &mut v);
+    v
+}
+
+/// At most `k` entries that can be used and `k` that are only leads (open, refuted...), all at or above the floor.
+pub fn own_vector_hits(own: &Own, query: &[i8], k: usize, floor: f32) -> (Vec<(f32, usize)>, Vec<(f32, usize)>) {
+    let all = own.index.top(query, own.index.len()).into_iter().take_while(|h| h.0 >= floor).filter(|h| !own.archived(h.1));
+    let (mut good, mut leads): (Vec<_>, Vec<_>) = all.partition(|h| own.states[h.1].usable());
+    good.truncate(k);
+    leads.truncate(k);
+    (good, leads)
+}
+
+fn own_now(state: &State) -> Option<Arc<(Own, Names)>> {
+    if let Some(o) = state.own.read().unwrap().as_ref().filter(|o| !o.0.stale()) {
+        return Some(o.clone());
+    }
+    let new = Own::open().ok().map(|o| {
+        let names = Names::build(&o.index);
+        Arc::new((o, names))
+    });
+    *state.own.write().unwrap() = new.clone();
+    new
+}
+
+/// Our own entries for a question, in lists of their own: `own` can be used, `own_leads` cannot. `hits` stays what
+/// Mathlib gives, so a caller that knows only protocol v1 as it was sees no difference.
+fn add_own(state: &State, reply: &mut Value, req: &Value, query: &str, vector: Option<&[i8]>, by_name: bool, span: &mut Span) {
+    let t = Instant::now();
+    let Some(both) = own_now(state) else { return };
+    let (own, names) = (&both.0, &both.1);
+    let k = req["own_k"].as_u64().unwrap_or(5).clamp(1, 50) as usize;
+    let mut found: Vec<((f32, usize), &str)> = vec![];
+    if by_name {
+        found.extend(names.search(query, 2 * k).into_iter().filter(|h| !own.archived(h.1)).map(|h| (h, "name")));
+    }
+    if let Some(v) = vector {
+        let (good, leads) = own_vector_hits(own, v, k, embed::profile().floor);
+        for h in good.into_iter().chain(leads) {
+            if !found.iter().any(|f| f.0 .1 == h.1) {
+                found.push((h, "vector"));
+            }
+        }
+    }
+    let (mut good, mut leads): (Vec<_>, Vec<_>) = found.into_iter().partition(|(h, _)| own.states[h.1].usable());
+    good.truncate(k);
+    leads.truncate(k);
+    let shown: Vec<usize> = good.iter().chain(&leads).map(|(h, _)| h.1).collect();
+    let count = |s: OwnState| shown.iter().filter(|i| own.states[**i] == s).count() as u64;
+    span.set("own.hits", good.len() as u64);
+    span.set("own.leads", leads.len() as u64);
+    for s in [OwnState::KernelChecked, OwnState::Compiled, OwnState::Open, OwnState::Refuted, OwnState::ExtraAxioms, OwnState::Changed] {
+        if count(s) > 0 {
+            span.set(&format!("own.state.{}", s.name()), count(s));
+        }
+    }
+    if !shown.is_empty() {
+        span.set("own.age_days", shown.iter().map(|i| own.age_days(*i).to_string()).collect::<Vec<_>>().join(","));
+        span.set("own.ids", shown.iter().map(|i| own.id(*i)).collect::<Vec<_>>().join(","));
+    }
+    reply["own"] = good.into_iter().map(|(h, s)| own_hit(own, h, s)).collect::<Vec<_>>().into();
+    reply["own_leads"] = leads.into_iter().map(|(h, s)| own_hit(own, h, s)).collect::<Vec<_>>().into();
+    span.set("own.us", t.elapsed().as_micros() as u64);
+}
+
+fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     let (index, names) = match &state.index {
         Ok(x) => (&x.0, &x.1),
         Err(e) => return refuse("not-ready", e, None),
     };
-    let query = req["query"].as_str().unwrap_or("").trim();
+    let goal = req["goal"].as_str().map(str::trim).filter(|g| !g.is_empty());
+    let query = req["query"].as_str().map(str::trim).filter(|q| !q.is_empty()).or(goal).unwrap_or("");
     if query.is_empty() {
         return refuse("bad-request", "query is empty", None);
     }
@@ -344,6 +438,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     let mut best = 0.0f32;
+    let mut asked: Option<Vec<i8>> = None;
     let mut nearest: Vec<(f32, usize)> = vec![];
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
         let t = Instant::now();
@@ -367,6 +462,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         span.set("search.embed_us", t.elapsed().as_micros() as u64);
         if !vector.is_empty() {
             let t = Instant::now();
+            asked = Some(vector.clone());
             let floor = embed::profile().floor;
             let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
             let top = index.top(&vector, wide);
@@ -420,15 +516,123 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     span.set("search.hits", hits.len() as u64);
+    let judge = |v: &mut Value, span: &mut Span| {
+        if let (Some(goal), Some(vector)) = (goal, &asked) {
+            let n = req["goal_k"].as_u64().unwrap_or(50).clamp(1, 200) as usize;
+            try_goal(state, v, goal, req, &index.top(vector, n), span);
+        }
+    };
+    // The full-text mode searches words only, and our own index has none of that.
+    let by_name = mode == "name" || (mode == "hybrid" && looks_like_name);
+    let own = |v: &mut Value, span: &mut Span| {
+        if req["own"] != false && mode != "text" {
+            add_own(state, v, req, query, asked.as_deref(), by_name, span);
+        }
+    };
     if hits.is_empty() {
         let mut v = refuse("no-confident-hit", "nothing above the floor", None);
         v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
         v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
         v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
+        own(&mut v, span);
+        judge(&mut v, span);
         return v;
     }
-    json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits })
+    let mut v = json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits });
+    own(&mut v, span);
+    judge(&mut v, span);
+    v
+}
+
+/// The names that can go into Lean text as they are, without quotes.
+fn plain_name(n: &str) -> bool {
+    n.split('.').all(|c| {
+        c.chars().next().is_some_and(|f| f.is_alphabetic() || f == '_') && c.chars().all(|x| x.is_alphanumeric() || "_'!?".contains(x) || ('₀'..='₉').contains(&x))
+    })
+}
+
+/// One `example` per name, all about the same goal, and the line on which each starts. The first, without a name, tells
+/// whether Lean understands the goal at all. An example without a message: the lemma closes the goal. With `sorry`: it
+/// applies and leaves something to prove. With an error: it does not fit.
+fn goal_file(prelude: &str, goal: &str, names: &[&str]) -> (String, Vec<u64>) {
+    let mut code = format!("{}\nset_option autoImplicit false\nset_option maxHeartbeats 20000\n", prelude.trim_end());
+    let mut starts = vec![];
+    let mut add = |tactic: String| {
+        starts.push(code.lines().count() as u64 + 1);
+        code += &format!("example {}\n  := by {tactic}\n", goal.trim());
+    };
+    add("sorry".into());
+    for n in names {
+        let n = format!("_root_.{n}");
+        add(format!(
+            "first | exact {n} | (apply {n} <;> assumption) | (intros; apply {n} <;> assumption) | (symm; apply {n} <;> assumption) | (rw [{n}]; done) | (rw [← {n}]; done) | (apply {n} <;> sorry) | (rw [{n}]; sorry) | (rw [← {n}]; sorry)"
+        ));
+    }
+    (code, starts)
+}
+
+#[test]
+fn a_goal_file_knows_where_each_example_starts() {
+    let (code, starts) = goal_file("import Mathlib\n", "(a : ℕ) :\n    a = a", &["rfl", "Eq.symm"]);
+    let lines: Vec<&str> = code.lines().collect();
+    assert_eq!(starts.len(), 3);
+    assert!(starts.iter().all(|s| lines[*s as usize - 1].starts_with("example (a : ℕ)")));
+    assert!(plain_name("Finset.card_le_card'") && plain_name("Nat.foo₀") && !plain_name("Foo.«term_+_»") && !plain_name("a b"));
+}
+
+/// Tries the best candidates on the caller's goal: Lean judges, so the floor of the vectors does not apply here. It uses
+/// only a Lean that is idle now, so it never holds up a check, and puts what it finds in lists of its own.
+fn try_goal(state: &Arc<State>, reply: &mut Value, goal: &str, req: &Value, ranked: &[(f32, usize)], span: &mut Span) {
+    let Ok((index, _)) = &state.index else { return };
+    let prelude = req["prelude"].as_str().unwrap_or("import Mathlib");
+    let limit = req["timeout_s"].as_u64().unwrap_or(20).clamp(5, 120);
+    let tried: Vec<(f32, usize)> = ranked.iter().filter(|h| plain_name(index.record(h.1).name)).copied().collect();
+    let names: Vec<&str> = tried.iter().map(|h| index.record(h.1).name).collect();
+    let (code, starts) = goal_file(prelude, goal, &names);
+    let t = Instant::now();
+    let r = with_lean(state, &code, true, span, |lean| {
+        let v = lean.tool("lean_run_code", json!({ "code": code }), limit)?;
+        stale_imports(&v).map_or(Ok(v), Err)
+    });
+    span.set("goal.us", t.elapsed().as_micros() as u64);
+    span.set("goal.tried", names.len() as u64);
+    let skipped = match r {
+        None => "no warm Lean is idle".to_string(),
+        Some((_, Err(e))) => e.chars().take(200).collect(),
+        Some((_, Ok(v))) if v["timed_out"] == true => format!("Lean did not finish in {limit} s"),
+        Some((_, Ok(v))) => {
+            let (mut errors, mut open) = (vec![false; starts.len()], vec![false; starts.len()]);
+            for d in v["diagnostics"].as_array().into_iter().flatten() {
+                let line = d["line"].as_u64().unwrap_or(0);
+                // A message before the first example is about the prelude, so about the goal.
+                let i = starts.partition_point(|s| *s <= line).saturating_sub(1);
+                if d["severity"] == "error" {
+                    errors[i] = true;
+                    if i == 0 && reply.get("goal_error").is_none() {
+                        reply["goal_error"] = d["message"].as_str().unwrap_or("?").chars().take(500).collect::<String>().into();
+                    }
+                } else if d["message"].as_str().is_some_and(|m| m.contains("declaration uses") && m.contains("sorry")) {
+                    open[i] = true;
+                }
+            }
+            if errors[0] {
+                span.set("goal.understood", false);
+                return;
+            }
+            let list = |want_open: bool| -> Vec<Value> {
+                (0..tried.len()).filter(|i| !errors[i + 1] && open[i + 1] == want_open).map(|i| hit(index, tried[i], "vector+lean")).collect()
+            };
+            let (closes, applies) = (list(false), list(true));
+            span.set("goal.closes", closes.len() as u64);
+            span.set("goal.applies", applies.len() as u64);
+            reply["closes"] = closes.into();
+            reply["applies"] = applies.into();
+            return;
+        }
+    };
+    span.set("goal.skipped", true);
+    reply["goal_skipped"] = skipped.into();
 }
 
 /// How many bytes the two texts share at their start.
@@ -437,8 +641,9 @@ fn shared_start(a: &str, b: &str) -> usize {
 }
 
 /// Takes a ready Lean, preferring one that is free, and of those the one whose last text starts most like `code`:
-/// it has that part in memory. None when none is ready.
-fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
+/// it has that part in memory. None when none is ready. With `idle`, only a Lean that is free now, and the one whose last
+/// text is the shortest: the least is lost when a writer comes back to it.
+fn with_lean<T>(state: &Arc<State>, code: &str, idle: bool, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
     let t = Instant::now();
     let mut guard = None;
     let mut shared = 0;
@@ -447,24 +652,30 @@ fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(
             if let Slot::Ready(lean) = &*g {
                 let n = shared_start(&lean.last, code);
                 // `>=` on ties would move every new text to the last Lean; an unused Lean wins over a used one.
-                if guard.is_none() || n > shared || (n == shared && lean.last.is_empty()) {
+                let better = match (&guard, idle) {
+                    (None, _) => true,
+                    (Some((_, _, len)), true) => lean.last.len() < *len,
+                    (Some(_), false) => n > shared || (n == shared && lean.last.is_empty()),
+                };
+                if better {
                     shared = n;
-                    guard = Some((i, g));
+                    let len = lean.last.len();
+                    guard = Some((i, g, len));
                 }
             }
         }
     }
-    if guard.is_none() {
+    if guard.is_none() && !idle {
         for (i, m) in state.leans.iter().enumerate() {
             let g = m.lock().unwrap();
             if let Slot::Ready(lean) = &*g {
                 shared = shared_start(&lean.last, code);
-                guard = Some((i, g));
+                guard = Some((i, g, 0));
                 break;
             }
         }
     }
-    let (i, mut g) = guard?;
+    let (i, mut g, _) = guard?;
     span.set("lean.wait_us", t.elapsed().as_micros() as u64);
     span.set("lean.child", i as u64);
     let Slot::Ready(lean) = &mut *g else { unreachable!() };
@@ -474,7 +685,7 @@ fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(
     lean.last = code.to_string();
     span.set("lean.us", t.elapsed().as_micros() as u64);
     lean.checks += 1;
-    let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.contains("exited")) || lean.checks >= state.recycle;
+    let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.starts_with("stale-imports") || e.contains("exited")) || lean.checks >= state.recycle;
     if restart {
         span.set("lean.recycled", true);
         *g = Slot::Warming;
@@ -494,11 +705,31 @@ fn lean_status(state: &State) -> Value {
             Ok(g) => match &*g {
                 Slot::Warming => "warming",
                 Slot::Ready(_) => "ready",
-                Slot::Failed(e) => if e.contains("timeout") { "failed: timeout" } else { "failed" },
+                Slot::Failed(e, _) if e.contains("timeout") => "failed: timeout",
+                Slot::Failed(e, _) if e.starts_with("stale-imports") => "failed: stale-imports",
+                Slot::Failed(..) => "failed",
             },
         })
         .collect();
     json!(all)
+}
+
+/// Starts the failed Leans again, one at a time, and returns why the last one failed.
+fn retry_failed(state: &Arc<State>) -> Option<String> {
+    let mut why = None;
+    let mut started = false;
+    for (i, m) in state.leans.iter().enumerate() {
+        let Ok(mut g) = m.try_lock() else { continue };
+        let Slot::Failed(e, at) = &*g else { continue };
+        why = Some(e.clone());
+        if !started && at.elapsed() >= RETRY_FAILED {
+            started = true;
+            *g = Slot::Warming;
+            let s = state.clone();
+            std::thread::spawn(move || warm(&s, i));
+        }
+    }
+    why
 }
 
 fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
@@ -508,9 +739,16 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     if let Some(label) = req["label"].as_str().filter(|l| l.len() <= 80 && l.bytes().all(|b| b.is_ascii_alphanumeric() || b"/-_.".contains(&b))) {
         span.set("check.label", label);
     }
-    let r = with_lean(state, code, span, |lean| lean.tool("lean_run_code", json!({ "code": code }), limit));
+    let r = with_lean(state, code, false, span, |lean| {
+        let v = lean.tool("lean_run_code", json!({ "code": code }), limit)?;
+        stale_imports(&v).map_or(Ok(v), Err)
+    });
+    let failed = retry_failed(state);
     match r {
-        None => refuse("not-ready", &format!("no warm Lean yet: {}", lean_status(state)), Some(20)),
+        None => {
+            let why = failed.map_or(String::new(), |e| format!(" ({e})"));
+            refuse("not-ready", &format!("no warm Lean yet: {}{why}", lean_status(state)), Some(20))
+        }
         Some((_, Err(e))) => {
             span.set("error", e.chars().take(120).collect::<String>());
             refuse(if e.starts_with("timeout") { "timeout" } else { "not-ready" }, &e, Some(20))
@@ -529,7 +767,7 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
 
 fn health(state: &State) -> Value {
     json!({ "v": VERSION, "mathlib_commit": state.commit, "index": state.index.as_ref().map(|(i, _)| i.len()).map_err(|e| e.clone()),
-            "text": state.text.as_ref().map(|_| "ready").map_err(|e| e.clone()), "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
+            "text": state.text.as_ref().map(|_| "ready").map_err(|e| e.clone()), "own": own_now(state).map(|o| o.0.index.len()), "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
 }
 
 fn answer(state: &Arc<State>, line: &str) -> Value {
@@ -588,6 +826,7 @@ pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
     };
     eprintln!("index: {} in {:.1} s", index.as_ref().map_or_else(|e| e.clone(), |(i, _)| format!("{} records", i.len())), t.elapsed().as_secs_f32());
     let state = Arc::new(State {
+        own: RwLock::new(None),
         text: crate::text::Text::open(&commit),
         index,
         commit,
@@ -666,4 +905,17 @@ pub fn check_file(file: &str, limit: u64, port: u16) -> Res<()> {
         println!("{file}:{}:{col}: {}: {}", d["line"].as_u64().unwrap_or(0), d["severity"].as_str().unwrap_or("error"), d["message"].as_str().unwrap_or(""));
     }
     std::process::exit(if reply["errors"].as_u64().unwrap_or(1) == 0 { 0 } else { 1 })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn stale_imports_are_not_a_proof_error() {
+        let d = |line: u64, m: &str| json!({ "diagnostics": [{ "severity": "error", "line": line, "message": m }] });
+        assert!(stale_imports(&d(1, "Imports are out of date and must be rebuilt; use the \"Restart File\" command in your editor.")).is_some());
+        assert!(stale_imports(&d(1, "unknown module prefix 'Foo'")).is_none());
+        assert!(stale_imports(&d(7, "Imports are out of date")).is_none());
+        assert!(stale_imports(&json!({ "diagnostics": [] })).is_none());
+    }
 }
