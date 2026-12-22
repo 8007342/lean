@@ -3,6 +3,8 @@
 mod embed;
 mod eval;
 mod index;
+mod serve;
+mod text;
 
 use std::path::PathBuf;
 use std::fs::OpenOptions;
@@ -14,7 +16,9 @@ pub type Res<T> = Result<T, String>;
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
        lemma-finder search \"<question>\" [-k 10] [--no-check]
-       lemma-finder eval [dev|held|all]";
+       lemma-finder eval [dev|held|all]
+       lemma-finder text
+       lemma-finder serve [--port 7701] [--leans 1] [--recycle 300]";
 
 pub fn repo() -> PathBuf {
     PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/../.."))
@@ -213,6 +217,27 @@ fn run(args: &[String]) -> Res<()> {
                 return Err("-k must be from 1 to 100".into());
             }
             search(question.ok_or_else(usage)?, k, checked)
+        }
+        Some("text") if rest.is_empty() => {
+            let index = index::Index::open()?;
+            let t = std::time::Instant::now();
+            text::build(&index, &mathlib_revision()?)?;
+            println!("full-text index: {} records in {:.0} s", index.len(), t.elapsed().as_secs_f32());
+            Ok(())
+        }
+        Some("serve") => {
+            let (mut port, mut leans, mut recycle) = (7701u16, 1usize, 300u64);
+            let mut it = rest.iter();
+            while let Some(a) = it.next() {
+                let n = it.next().ok_or_else(usage)?;
+                match a.as_str() {
+                    "--port" => port = n.parse().map_err(|_| usage())?,
+                    "--leans" => leans = n.parse().map_err(|_| usage())?,
+                    "--recycle" => recycle = n.parse().map_err(|_| usage())?,
+                    _ => return Err(usage()),
+                }
+            }
+            serve::run(port, leans.clamp(0, 4), recycle.max(1))
         }
         Some("eval") => eval::run(rest.first().map_or("dev", String::as_str)),
         _ => Err(usage()),
