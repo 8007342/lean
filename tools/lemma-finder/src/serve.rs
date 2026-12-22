@@ -5,6 +5,7 @@
 //! table that `exact?` builds on its first call. A child is restarted after `--recycle` checks or when it hangs.
 
 use crate::index::{self, Index};
+use crate::own::{Own, State as OwnState};
 use crate::{embed, mathlib_revision, Res};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -283,6 +284,8 @@ const RETRY_FAILED: Duration = Duration::from_secs(30);
 // ---------------------------------------------------------------------------------------------------------
 
 struct State {
+    /// Our own lemmas, read again when a file changes.
+    own: RwLock<Option<Arc<(Own, Names)>>>,
     index: Result<(Index, Names), String>,
     text: Res<crate::text::Text>,
     commit: String,
@@ -327,6 +330,73 @@ fn hit(index: &Index, (score, i): (f32, usize), source: &str) -> Value {
             "line": r.line.parse::<u64>().unwrap_or(0), "score": (score as f64 * 1000.0).round() / 1000.0, "source": source })
 }
 
+pub fn own_hit(own: &Own, h: (f32, usize), source: &str) -> Value {
+    let mut v = hit(&own.index, h, source);
+    own.label(h.1, &mut v);
+    v
+}
+
+/// At most `k` entries that can be used and `k` that are only leads (open, refuted...), all at or above the floor.
+pub fn own_vector_hits(own: &Own, query: &[i8], k: usize, floor: f32) -> (Vec<(f32, usize)>, Vec<(f32, usize)>) {
+    let all = own.index.top(query, own.index.len()).into_iter().take_while(|h| h.0 >= floor).filter(|h| !own.archived(h.1));
+    let (mut good, mut leads): (Vec<_>, Vec<_>) = all.partition(|h| own.states[h.1].usable());
+    good.truncate(k);
+    leads.truncate(k);
+    (good, leads)
+}
+
+fn own_now(state: &State) -> Option<Arc<(Own, Names)>> {
+    if let Some(o) = state.own.read().unwrap().as_ref().filter(|o| !o.0.stale()) {
+        return Some(o.clone());
+    }
+    let new = Own::open().ok().map(|o| {
+        let names = Names::build(&o.index);
+        Arc::new((o, names))
+    });
+    *state.own.write().unwrap() = new.clone();
+    new
+}
+
+/// Our own entries for a question, in lists of their own: `own` can be used, `own_leads` cannot. `hits` stays what
+/// Mathlib gives, so a caller that knows only protocol v1 as it was sees no difference.
+fn add_own(state: &State, reply: &mut Value, req: &Value, query: &str, vector: Option<&[i8]>, by_name: bool, span: &mut Span) {
+    let t = Instant::now();
+    let Some(both) = own_now(state) else { return };
+    let (own, names) = (&both.0, &both.1);
+    let k = req["own_k"].as_u64().unwrap_or(5).clamp(1, 50) as usize;
+    let mut found: Vec<((f32, usize), &str)> = vec![];
+    if by_name {
+        found.extend(names.search(query, 2 * k).into_iter().filter(|h| !own.archived(h.1)).map(|h| (h, "name")));
+    }
+    if let Some(v) = vector {
+        let (good, leads) = own_vector_hits(own, v, k, embed::profile().floor);
+        for h in good.into_iter().chain(leads) {
+            if !found.iter().any(|f| f.0 .1 == h.1) {
+                found.push((h, "vector"));
+            }
+        }
+    }
+    let (mut good, mut leads): (Vec<_>, Vec<_>) = found.into_iter().partition(|(h, _)| own.states[h.1].usable());
+    good.truncate(k);
+    leads.truncate(k);
+    let shown: Vec<usize> = good.iter().chain(&leads).map(|(h, _)| h.1).collect();
+    let count = |s: OwnState| shown.iter().filter(|i| own.states[**i] == s).count() as u64;
+    span.set("own.hits", good.len() as u64);
+    span.set("own.leads", leads.len() as u64);
+    for s in [OwnState::KernelChecked, OwnState::Compiled, OwnState::Open, OwnState::Refuted, OwnState::ExtraAxioms, OwnState::Changed] {
+        if count(s) > 0 {
+            span.set(&format!("own.state.{}", s.name()), count(s));
+        }
+    }
+    if !shown.is_empty() {
+        span.set("own.age_days", shown.iter().map(|i| own.age_days(*i).to_string()).collect::<Vec<_>>().join(","));
+        span.set("own.ids", shown.iter().map(|i| own.id(*i)).collect::<Vec<_>>().join(","));
+    }
+    reply["own"] = good.into_iter().map(|(h, s)| own_hit(own, h, s)).collect::<Vec<_>>().into();
+    reply["own_leads"] = leads.into_iter().map(|(h, s)| own_hit(own, h, s)).collect::<Vec<_>>().into();
+    span.set("own.us", t.elapsed().as_micros() as u64);
+}
+
 fn search(state: &State, req: &Value, span: &mut Span) -> Value {
     let (index, names) = match &state.index {
         Ok(x) => (&x.0, &x.1),
@@ -367,6 +437,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     let mut best = 0.0f32;
+    let mut asked: Option<Vec<i8>> = None;
     let mut nearest: Vec<(f32, usize)> = vec![];
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
         let t = Instant::now();
@@ -390,6 +461,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         span.set("search.embed_us", t.elapsed().as_micros() as u64);
         if !vector.is_empty() {
             let t = Instant::now();
+            asked = Some(vector.clone());
             let floor = embed::profile().floor;
             let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
             let top = index.top(&vector, wide);
@@ -443,15 +515,25 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     span.set("search.hits", hits.len() as u64);
+    // The full-text mode searches words only, and our own index has none of that.
+    let by_name = mode == "name" || (mode == "hybrid" && looks_like_name);
+    let own = |v: &mut Value, span: &mut Span| {
+        if req["own"] != false && mode != "text" {
+            add_own(state, v, req, query, asked.as_deref(), by_name, span);
+        }
+    };
     if hits.is_empty() {
         let mut v = refuse("no-confident-hit", "nothing above the floor", None);
         v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
         v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
         v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
+        own(&mut v, span);
         return v;
     }
-    json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits })
+    let mut v = json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits });
+    own(&mut v, span);
+    v
 }
 
 /// How many bytes the two texts share at their start.
@@ -579,7 +661,7 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
 
 fn health(state: &State) -> Value {
     json!({ "v": VERSION, "mathlib_commit": state.commit, "index": state.index.as_ref().map(|(i, _)| i.len()).map_err(|e| e.clone()),
-            "text": state.text.as_ref().map(|_| "ready").map_err(|e| e.clone()), "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
+            "text": state.text.as_ref().map(|_| "ready").map_err(|e| e.clone()), "own": own_now(state).map(|o| o.0.index.len()), "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
 }
 
 fn answer(state: &Arc<State>, line: &str) -> Value {
@@ -638,6 +720,7 @@ pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
     };
     eprintln!("index: {} in {:.1} s", index.as_ref().map_or_else(|e| e.clone(), |(i, _)| format!("{} records", i.len())), t.elapsed().as_secs_f32());
     let state = Arc::new(State {
+        own: RwLock::new(None),
         text: crate::text::Text::open(&commit),
         index,
         commit,
