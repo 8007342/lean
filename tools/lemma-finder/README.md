@@ -71,3 +71,6 @@ pi is irrational (not in the top 100, though grep finds it at once).
 (lean-lsp-mcp children, `exact?` table built at start), and answers `health`, `search` and `check` requests in
 milliseconds. The contract other tools code to, and the measurements, are in `PROTOCOL.md`. In the project's
 service slot it is started from `.tillandsias/config.toml`; inside a forge, run it by hand with `--leans 1`.
+
+`lemma-finder text` builds the full-text index (tantivy, BM25) beside the vectors in about a second (41 MB);
+`serve` then answers `mode: "text"` too. What each mode finds, measured, is at the end of `PROTOCOL.md`.

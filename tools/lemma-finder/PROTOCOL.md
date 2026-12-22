@@ -46,7 +46,12 @@ Any reply may instead be `{v, refused, detail, retry_after_s?}`:
   `Finset.card_le_card`), else the share of the name's parts that the query names, where every part of the
   query must be in the name. A name hit is never a guess, so it has no floor.
 - **`hybrid`:** name hits first when the query looks like a name (no space and a `.`, `_` or capital letter),
-  then vector hits above the floor until `k`. `text` is name parts only until the full-text index (tantivy) lands.
+  then vector hits above the floor until `k`. **`text`** is BM25 over names (cut into words), signatures,
+  docstrings and modules (tantivy, built by `lemma-finder text`); it has no floor, because it matches words,
+  not meaning, and it cannot say that Mathlib lacks something.
+- Experimental, for measurement only: `bm25_weight` (default 0) mixes BM25 into `hybrid` by reciprocal rank
+  fusion, and `bm25_adds: false` lets it only reorder the vector hits. A BM25-only hit has `source: "bm25"`
+  and a BM25 score, not a cosine.
 - **`check` is not the final verdict.** It says what one warm Lean reports. `proved` comes only from
   `scripts/check_proofs.lua` (trusted statement, the three axioms, a kernel replay).
 - Lean stays warm per import line. A request with other imports costs about 4 s while Lean loads them.
@@ -77,3 +82,20 @@ One OpenTelemetry span per request, as OTLP JSON (one `resourceSpans` object per
 must not depend on a live service. The line marked `"when": "constructed …"` was written by hand from the real message, since the embedding
 service could not be stopped for it. A caller should also test a closed port (no service) and a `mathlib_commit` that
 differs from its own manifest.
+
+## Which search, measured (2026-12-22)
+
+Right name in the top 10, through the service, with the floor applied. MathlibQR: the 891 questions from trial 2
+whose declaration is in our index. "Own": `eval.tsv`, 40 questions with an answer and 10 without.
+
+| Mode | MathlibQR top 10 | top 1 | Own top 10 | Own: absent refused | Median time |
+|---|---|---|---|---|---|
+| `vector` | 546 (61.3 %) | 288 | 36 of 40 | 10 of 10 | 43 ms (embedding included) |
+| `hybrid`, BM25 weight 1 | 522 (58.6 %) | 200 | 32 of 40 | 10 of 10 | 21 ms |
+| `hybrid`, BM25 weight 0.3 | 553 (62.1 %) | 251 | | | |
+| `hybrid`, weight 0.3, reorder only | 545 (61.2 %) | 251 | | | |
+| `text` (BM25 alone) | 196 (22.0 %) | 64 | 10 of 40 | 0 of 10 | 4 ms |
+
+So BM25 does not help plain-language questions, and mixing it in costs first places. It stays a separate mode, for
+queries made of Lean words. Without the floor, the vector search finds 622 (69.8 %, trial 2): the floor refuses 69
+questions that have an answer, the price of refusing all 10 absent ones.

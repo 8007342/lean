@@ -259,6 +259,7 @@ enum Slot {
 
 struct State {
     index: Result<(Index, Names), String>,
+    text: Res<crate::text::Text>,
     commit: String,
     leans: Vec<Mutex<Slot>>,
     recycle: u64,
@@ -317,7 +318,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
     span.set("search.query_chars", query.chars().count() as u64);
     let mut hits: Vec<Value> = vec![];
     let mut seen = std::collections::HashSet::new();
-    if mode == "name" || (mode == "hybrid" && looks_like_name) || mode == "text" {
+    if mode == "name" || (mode == "hybrid" && looks_like_name) {
         let t = Instant::now();
         for h in names.search(query, k) {
             if seen.insert(h.1) {
@@ -325,6 +326,19 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
             }
         }
         span.set("search.name_us", t.elapsed().as_micros() as u64);
+    }
+    let bm25 = |n: usize, span: &mut Span| -> Res<Vec<(f32, usize)>> {
+        let text = state.text.as_ref().map_err(|e| e.clone())?;
+        let t = Instant::now();
+        let r = text.search(query, n);
+        span.set("search.bm25_us", t.elapsed().as_micros() as u64);
+        Ok(r)
+    };
+    if mode == "text" {
+        match bm25(k, span) {
+            Ok(r) => r.into_iter().filter(|h| seen.insert(h.1)).for_each(|h| hits.push(hit(index, h, "bm25"))),
+            Err(e) => return refuse("not-ready", &e, None),
+        }
     }
     let mut best = 0.0f32;
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
@@ -350,13 +364,54 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         if !vector.is_empty() {
             let t = Instant::now();
             let floor = embed::profile().floor;
-            for h in index.top(&vector, k) {
-                best = best.max(h.0);
-                if h.0 >= floor && seen.insert(h.1) && hits.len() < k {
-                    hits.push(hit(index, h, "vector"));
+            let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
+            let top = index.top(&vector, wide);
+            span.set("search.vector_us", t.elapsed().as_micros() as u64);
+            best = top.first().map_or(0.0, |h| h.0);
+            if mode == "vector" {
+                for h in top.into_iter().filter(|h| h.0 >= floor) {
+                    if seen.insert(h.1) && hits.len() < k {
+                        hits.push(hit(index, h, "vector"));
+                    }
+                }
+            } else if best >= floor {
+                // Reciprocal rank fusion of the vector and BM25 lists. Only when the vector side is confident:
+                // BM25 always finds some words, so on its own it cannot say that Mathlib lacks something.
+                let mut fused: HashMap<usize, (f64, Option<f32>, Option<f32>)> = HashMap::new();
+                for (r, h) in top.iter().enumerate().filter(|(_, h)| h.0 >= floor) {
+                    let e = fused.entry(h.1).or_default();
+                    e.0 += 1.0 / (60.0 + r as f64);
+                    e.1 = Some(h.0);
+                }
+                // Experimental knobs, to be fixed once measured: the weight of BM25, and whether it may add names.
+                let w = req["bm25_weight"].as_f64().unwrap_or(0.0);
+                let add = req["bm25_adds"].as_bool().unwrap_or(true);
+                let words = if w > 0.0 { bm25(wide, span).unwrap_or_default() } else { vec![] };
+                for (r, h) in words.iter().enumerate() {
+                    if !add && !fused.contains_key(&h.1) {
+                        continue;
+                    }
+                    let e = fused.entry(h.1).or_default();
+                    e.0 += w / (60.0 + r as f64);
+                    e.2 = Some(h.0);
+                }
+                let mut order: Vec<_> = fused.into_iter().collect();
+                order.sort_by(|a, b| b.1 .0.total_cmp(&a.1 .0).then(a.0.cmp(&b.0)));
+                for (i, (_, cos, bm)) in order {
+                    if hits.len() >= k {
+                        break;
+                    }
+                    if seen.insert(i) {
+                        let (score, source) = match (cos, bm) {
+                            (Some(c), Some(_)) => (c, "bm25+vector"),
+                            (Some(c), None) => (c, "vector"),
+                            (None, Some(b)) => (b, "bm25"),
+                            (None, None) => continue,
+                        };
+                        hits.push(hit(index, (score, i), source));
+                    }
                 }
             }
-            span.set("search.vector_us", t.elapsed().as_micros() as u64);
         }
     }
     span.set("search.hits", hits.len() as u64);
@@ -452,7 +507,7 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
 
 fn health(state: &State) -> Value {
     json!({ "v": VERSION, "mathlib_commit": state.commit, "index": state.index.as_ref().map(|(i, _)| i.len()).map_err(|e| e.clone()),
-            "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
+            "text": state.text.as_ref().map(|_| "ready").map_err(|e| e.clone()), "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
 }
 
 fn answer(state: &Arc<State>, line: &str) -> Value {
@@ -511,6 +566,7 @@ pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
     };
     eprintln!("index: {} in {:.1} s", index.as_ref().map_or_else(|e| e.clone(), |(i, _)| format!("{} records", i.len())), t.elapsed().as_secs_f32());
     let state = Arc::new(State {
+        text: crate::text::Text::open(&commit),
         index,
         commit,
         leans: (0..leans).map(|_| Mutex::new(Slot::Warming)).collect(),

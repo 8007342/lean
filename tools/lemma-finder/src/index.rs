@@ -16,7 +16,7 @@ pub struct Record<'a> {
     pub module: &'a str,
     pub line: &'a str,
     pub signature: &'a str,
-    doc: &'a str,
+    pub doc: &'a str,
 }
 
 fn parse(line: &str) -> Record<'_> {
