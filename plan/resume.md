@@ -29,8 +29,9 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) is the next Navier–Stokes target: split it into lemmas,
-   record tokens and Lean time per lemma, and use it for gate 2's measurements. It needs the energy cancellation on the torus.
+0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) has started on `work/4012-uniq`: stated, split into 9
+   lemmas, the assembly and `Gronwall` proved, 8 lemmas open. It is not in `dev`, and not in `lean/problems.json`. Next: prove them,
+   record tokens and Lean time per lemma, and use that for gate 2's measurements.
 1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
    about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
    `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the
