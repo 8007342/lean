@@ -6,7 +6,7 @@ checker's walk is slow, that splitting the replay helps), and each measurement t
 
 ## The run
 
-Seven theorems, 38 lemmas and theorems with their parts, about 1,200 lines. The plan had guessed 3 days to 3 weeks for each of
+Seven theorems, 38 lemmas and theorems with their parts, about 1,200 lines, and Liouville after them. The plan had guessed 3 days to 3 weeks for each of
 the six that it lists (Mertens 2 is an extra).
 
 | Theorem | Lemmas | Checks | Failed | Lean time | First to last check |
@@ -18,6 +18,7 @@ the six that it lists (Mertens 2 is an extra).
 | Mertens 2 | 3 | 3 | 0 | 4.5 s | 65 s |
 | Smooth extension, Borel's lemma | 6 | 7 | 3 | 3.5 s | marked too late |
 | Zeros of zeta near a height | 12 | 5 | 0 | 3.2 s | 106 s |
+| Liouville in n dimensions (after the first release) | 15 | 12 | 7 | 18.5 s | 150 s |
 
 A failed check of a file that only imports a broken one counts too. The theorems are known and the model has surely seen proofs of
 them, so this says how fast the **forge** is, not how hard new mathematics is. Tokens are not in the telemetry: gate 2 of the
@@ -36,21 +37,45 @@ Millennium plan still lacks its cost numbers and the comparison of roles with on
 The new statement check also closed a **hole**: a proof could use a definition of the same name from another `Defs` file. The cheat
 `OtherDefinition` passed the old checker and fails the new one. None of our proofs did this.
 
+## Several writers or one?
+
+After those fixes, 93 to 98 % of the time between checks was writing. So we tried several writers at once, on a zero-free region of zeta:
+one outline with four gaps, the same model, the same tools, the same mathematical hints. Arm B began after arm A had ended and did not see
+its proofs.
+
+| | Four agents, one gap each | One agent, all four |
+|---|---|---|
+| Proved | 4 of 4 | 4 of 4 |
+| Time | **51 s** (the longest; 135 s together) | 114 s |
+| Tokens | 187,333 | **69,471** |
+| Proof | 334 lines | 344 lines |
+
+2.2 times faster for 2.7 times the tokens. This is **one trial** of an easy, known theorem, with good hints: a first number, not a law. The
+time to write the outline is in neither column. Waiting for a free Lean was 0.0 s, so two warm Leans are enough for four writers.
+
+**Why it costs more:** an agent that only answers "ready" uses 30,837 tokens. Four of those are 123,000 of the 187,000. Without them the
+arms are 64,000 and 39,000. A built-in agent with four tools still uses 24,719, so fewer tools save about a fifth.
+
 ## The next bottleneck
 
-1. **Writing, 96 to 98 % of the time between checks.** Lean and search together are under 5 %. Making Lean faster gains almost
-   nothing now. What can: several writers at once on independent lemmas (the outline first, then one writer each). That is the
-   comparison gate 2 asks for, and it is worth doing now, because the shared parts can carry it.
-2. **The kernel replay in the full check**, about 2 min for 16 problems. A file costs 2.6 s more, because each one loads
-   Mathlib again; the first costs 4 s. Splitting it into more processes would be slower. One load for all files would need our own
-   replay program, which is more to trust. Only releases pay this, so it can wait.
-3. **Setup and surprises**, not in any trace: an old image, a library too new for it, a service container that vanished, queue
+1. **What an agent costs before it works: about 31,000 tokens.** One small lemma is about 10,000 to 16,000 tokens of work, so a swarm with one lemma
+   per agent spends most of its budget on arriving. To do:
+   - Give each agent a **bundle** of lemmas that belong together, enough that the work outweighs the start. By the numbers above
+     (an estimate, not a measurement) two agents with two lemmas each would need about 110,000 tokens.
+   - Try the slim agent `tools/agents/lean-prover.md`: copy it to `.claude/agents/` **before** a session starts; it cannot be added to
+     a running one. Measure its "ready" first.
+   - The local models have no such cost per call. Now that a check takes under a second, repeat their trial with outlines this fine.
+2. **The outline.** With four writers the proving took 51 s. We did not time the outline; do that next. It is the part that nobody shares yet,
+   and for new mathematics it is the hard part.
+3. **The kernel replay in the full check**, about 2 min. A file costs 2.6 s more, because each one loads Mathlib again; the first costs
+   4 s, so more processes would be slower. Only releases pay this.
+4. **Setup and surprises**, not in any trace: an old image, a program built for a newer system library, a service container that vanished, queue
    jobs that fail without a log, a draft refused by the command check and sent again. Tonight they cost more than Lean did.
 
 ## How to measure
 
-- Label checks `run/lemma` (`label` in `tools/lemma-finder/PROTOCOL.md`), and send one trivial check labelled `run/start`
+- Check with `lua scripts/warm_check.lua <run> <file>`; it labels the check. Run `lua scripts/warm_check.lua <run> start`
   **before** you start to think, or the first draft is not in the numbers.
 - `lua scripts/lemma_clock.lua <run>` prints checks, failures, Lean time and the time between checks.
 - `check_proofs.lua` prints the seconds of each stage. `/proc/pressure/memory` and `/proc/pressure/io` show thrashing.
-- Still missing: tokens per lemma, and spans for setup.
+- Tokens per agent are in the notice that Claude Code gives when an agent ends. Still missing: tokens in the trace, and spans for setup.

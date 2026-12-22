@@ -558,6 +558,35 @@
           }
         ]
       }
+    },
+    {
+      "id": "zeta-zero-free-region",
+      "title": "A region without zeros of zeta",
+      "status": "statement",
+      "latex": "\\zeta(s) \\ne 0 \\quad\\text{if}\\quad |\\operatorname{Im} s| \\ge 3,\\ \\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9}",
+      "source": "Classical, in a weak form; stated in this repository, on the way to problem 14 in openspec/changes/millennium-program/plan.md",
+      "notes": "With some constant c > 0. The best-known classical region, of de la Vallée-Poussin, has the first power of the logarithm instead of the ninth, and is wider.",
+      "decl": "ZeroFreeRegion.zero_free_region",
+      "module": "ZeroFreeRegion",
+      "plain": "The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves far less: a thin border at the right edge of the strip has no zeros. The border gets thinner with the height.",
+      "known": "Charles-Jean de la Vallée-Poussin proved a wider region in 1899. The width of such a region decides how well primes can be counted. Nobody has found a region of fixed width.",
+      "elsewhere": {
+        "formal": "stronger",
+        "text": "Our plan lists a public Lean project that claims the wider classical region. We know it from its description only, and did not read or build it. Mathlib has the edge of the strip itself.",
+        "made": "Stated and split into four parts by one cloud agent (Claude). The parts were proved twice, by four agents at once and by one agent alone, to compare the two ways. The proof shown is the one by the single agent.",
+        "links": [
+          {
+            "label": "Mathlib: zeta has no zeros on the line Re s = 1",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/LSeries/Nonvanishing.lean",
+            "note": "The inequality with 3, 4 and 1 that the proof starts from."
+          },
+          {
+            "label": "riemann-hypothesis-zero-free-region-lean4",
+            "url": "https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4",
+            "note": "Claims the classical region. Not checked by us."
+          }
+        ]
+      }
     }
   ]
 }
