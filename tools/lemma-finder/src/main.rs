@@ -16,7 +16,7 @@ pub type Res<T> = Result<T, String>;
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
        lemma-finder search \"<question>\" [-k 10] [--no-check]
-       lemma-finder eval [dev|held|all]
+       lemma-finder eval [dev|held|all | file <questions.tsv>]
        lemma-finder text
        lemma-finder ask < request.json
        lemma-finder check FILE [TIMEOUT_S]
@@ -250,6 +250,7 @@ fn run(args: &[String]) -> Res<()> {
             }
             serve::run(port, leans.clamp(0, 4), recycle.max(1))
         }
+        Some("eval") if rest.len() == 2 && rest[0] == "file" => eval::run_file(&rest[1]),
         Some("eval") => eval::run(rest.first().map_or("dev", String::as_str)),
         _ => Err(usage()),
     }
