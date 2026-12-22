@@ -62,7 +62,12 @@ kind we have. **Snapshots of proof states** need a patched Lean, and we do not p
   179 s. Each change of the import line costs about 4 s, so a worker should stay on one lemma or one import line.
 - First measurement, in mixed order: accepted proofs took 4.3 s against 3.2 s, because nearly every file changed the import
   line. The broken copies are not a fair timing, since Lean reuses the unchanged part.
-- Still to do: the client in `scripts/lean_run.lua`, restarts, and memory over a long run.
+- **Client built (2026-12-22):** `lemma-finder serve` keeps Lean warm, and `lemma-finder check FILE` prints what
+  `lean FILE` prints. `scripts/lean_run.lua` uses it first and starts Lean as before when no warm Lean answers (exit
+  75), so the swarm, CentiLEAN and the local prover all use it. On 10 files of the first swarm: same exit code and
+  same errors on all 10, 2.3 s in total against 31.7 s. Restarts: a Lean child is replaced after 300 checks or a
+  timeout. Still to measure: memory over a long run. The first `exact?` in a child costs about 10 s, so the service
+  runs one at start.
 
 ## 4. How it fits the forge
 

@@ -589,3 +589,59 @@ pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
     }
     Ok(())
 }
+
+/// `lemma-finder ask`: one request from stdin to the running service, its reply on stdout. For callers
+/// without sockets, such as Lua. When nothing listens, it prints `{"v":1,"refused":"absent",...}` and exits 1.
+pub fn ask(port: u16) -> Res<()> {
+    let mut input = String::new();
+    std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).map_err(|e| e.to_string())?;
+    let req: Value = serde_json::from_str(&input).map_err(|e| format!("not JSON: {e}"))?;
+    fn absent<T>(port: u16) -> impl Fn(std::io::Error) -> T {
+        move |e| {
+            println!("{}", json!({ "v": VERSION, "refused": "absent", "detail": format!("nothing answers on 127.0.0.1:{port}: {e}") }));
+            std::process::exit(1)
+        }
+    }
+    let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    let mut s = TcpStream::connect_timeout(&addr, Duration::from_secs(1)).unwrap_or_else(absent(port));
+    let _ = s.set_nodelay(true);
+    let _ = s.set_read_timeout(Some(Duration::from_secs(900)));
+    writeln!(s, "{req}").unwrap_or_else(absent(port));
+    let mut line = String::new();
+    BufReader::new(s).read_line(&mut line).unwrap_or_else(absent(port));
+    print!("{line}");
+    Ok(())
+}
+
+/// `lemma-finder check FILE [TIMEOUT_S]`: checks FILE on a warm Lean and prints the messages the way `lean FILE`
+/// does (`FILE:line:column: severity: message`, column from 0). Exit 0 without errors, 1 with errors, and 75
+/// (EX_TEMPFAIL) with the reason on stderr when no warm Lean could check it: the caller then runs Lean itself.
+pub fn check_file(file: &str, limit: u64, port: u16) -> Res<()> {
+    let code = std::fs::read_to_string(file).map_err(|e| format!("{file}: {e}"))?;
+    let tempfail = |why: String| -> ! {
+        eprintln!("warm Lean unavailable: {why}");
+        std::process::exit(75)
+    };
+    let addr = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    let mut s = TcpStream::connect_timeout(&addr, Duration::from_secs(1)).unwrap_or_else(|e| tempfail(e.to_string()));
+    let _ = s.set_nodelay(true);
+    let _ = s.set_read_timeout(Some(Duration::from_secs(limit + 60)));
+    let mut req = json!({ "v": VERSION, "kind": "check", "code": code, "timeout_s": limit });
+    for (key, var) in [("trace", "TRACEPARENT_TRACE"), ("parent", "TRACEPARENT_SPAN")] {
+        if let Ok(v) = std::env::var(var) {
+            req[key] = v.into();
+        }
+    }
+    writeln!(s, "{req}").unwrap_or_else(|e| tempfail(e.to_string()));
+    let mut line = String::new();
+    BufReader::new(s).read_line(&mut line).unwrap_or_else(|e| tempfail(e.to_string()));
+    let reply: Value = serde_json::from_str(&line).unwrap_or_else(|e| tempfail(format!("bad reply: {e}")));
+    if let Some(r) = reply["refused"].as_str() {
+        tempfail(format!("{r}: {}", reply["detail"].as_str().unwrap_or("")));
+    }
+    for d in reply["diagnostics"].as_array().into_iter().flatten() {
+        let col = d["column"].as_u64().unwrap_or(1).saturating_sub(1);
+        println!("{file}:{}:{col}: {}: {}", d["line"].as_u64().unwrap_or(0), d["severity"].as_str().unwrap_or("error"), d["message"].as_str().unwrap_or(""));
+    }
+    std::process::exit(if reply["errors"].as_u64().unwrap_or(1) == 0 { 0 } else { 1 })
+}
