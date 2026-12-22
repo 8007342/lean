@@ -1,0 +1,8 @@
+# Long-lived services of this project (Tillandsias row 3040-3hhg). The host reads this file from the mirror;
+# a forge cannot widen it at runtime. Start with services.ensure {name}; see tools/lemma-finder/PROTOCOL.md.
+[[services]]
+name = "lean-search"
+toolchain = "lean"
+command = ["/home/forge/.cache/tillandsias-project/cargo/target/release/lemma-finder", "serve", "--port", "7701", "--leans", "2"]
+port = 7701
+memory_mib = 16384

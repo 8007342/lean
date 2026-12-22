@@ -1,7 +1,7 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
-import { esc, shell, status, accentStyle, motif, menuGroups, REPO } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, REPO } from './site-lib.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
 const ul = (list) => `<ul>${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
@@ -10,7 +10,8 @@ const DATE = '20 December 2026';
 const short = (p) => p.title.replace(/ \(.*$/, '');
 
 function card(href, title, text, t, st) {
-  return `<article class="card themed" style="${accentStyle(t)}"><div class="motif">${motif(t)}</div>
+  const pic = picture(href.split('/')[2], '(min-width:36rem) 20rem, 100vw', true);
+  return `<article class="card themed" style="${accentStyle(t)}">${pic || `<div class="motif">${motif(t)}</div>`}
 <h3><a class="stretch" href="${href}">${esc(title)}</a></h3>
 <p class="chip s-${st.id}">${esc(st.label)}</p><p>${esc(text)}</p></article>`;
 }
@@ -114,9 +115,9 @@ export function centilean() {
     [run('erdos-269-infinite', 'Erdős 269'), 'Proved and checked', '13 of 13', '0', '0', num(169658)],
     [run('erdos-835', 'Erdős 835'), 'Proved and checked', '10 of 10', '0', '0', num(154521)],
   ];
+  const tree = { motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' };
   const body = `<main id="main">
-<div class="hero"><div class="motif">${motif({ motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' })}</div><div>
-<p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
+${hero('centilean', tree, '<p class="kicker">How we measure progress</p><h1>CentiLEAN</h1>')}
 <p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
@@ -133,6 +134,7 @@ ${paras([
     'But nobody chooses the worst lemma against us. A lemma was true or false before we looked. So a number here is a measure of our own ignorance, not a score against an opponent. Also, two plans can share a lemma, and then one failure sinks both. A chess move never works like that.'])}
 
 <h2 id="state">What we track</h2>
+${drawing('centilean', tree)}
 <p>CentiLEAN is a record of a search, in plain counts. It is not a score. Everything in it is read from Lean or from the journal.</p>
 <div class="scroll"><table><thead><tr><th>What</th><th>In plain words</th></tr></thead><tbody>
 <tr><td><strong>Where the goal stands</strong></td><td>Proved, being worked on, in need of a new plan, or refuted. Only a counterexample to the goal itself can refute it.</td></tr>
@@ -207,7 +209,7 @@ ${ul([
 <tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. The swarm does not use it yet.</td></tr>
 <tr><td><strong>How much memory does Mathlib need?</strong></td><td>4.2 GB for one Lean, but only about 0.15 GB of that is its own. The rest is files that several can share.</td><td>Two or three checks side by side in 16 GB.</td></tr>
 <tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time. Both proofs now pass in 16 GB.</td></tr>
-<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of 40 test questions the right one is among the first ten.</td><td>We are building a second index with a stronger model. It replaces the first only if it does better on a larger public test.</td></tr>
+<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of our 40 test questions, and 622 of 891 public ones, the right one is among the first ten. A model twice the size found 594, and a second model that sorts the results again found 593.</td><td>Keep the smaller model. Its index takes one eighth of the space.</td></tr>
 </tbody></table></div>
 <h3>Why this fits a small fleet</h3>
 ${paras([

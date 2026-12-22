@@ -177,6 +177,11 @@ test('the parser finds every declaration, and no name twice', () => {
     assert.equal(new Set(x.decls.map((d) => d.name)).size, x.decls.length, x.id);
   }
 });
+test('a structure keeps its docstring and the comments of its fields', () => {
+  const [d, e] = declarations('/-- Doc. -/\nstructure S (n : Nat) : Prop where\n  /-- Field. -/\n  a : n = n\n\n/-- Two. -/\nnoncomputable\ndef f : Nat := 1\n');
+  assert.deepEqual([d.name, d.start, d.end, d.doc], ['S', 0, 4, 'Doc.']);
+  assert.deepEqual([e.name, e.start, e.doc], ['f', 5, 'Two.']);
+});
 test('every declaration has one home, with its whole code', () => {
   for (const x of proofPages) for (const d of x.decls) {
     assert.equal(count(x.html, ` id="decl-${d.name}"`), 1, `${x.id}: ${d.name}`);

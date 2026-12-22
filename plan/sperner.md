@@ -1,6 +1,6 @@
 # Sperner's lemma: what exists, and what we could state
 
-Status: research, 2026-12-22, by an AI model (Claude). All draft Lean here is **unchecked**: nothing was compiled.
+Status: research, 2026-12-21, by an AI model (Claude). All draft Lean here is **unchecked**: nothing was compiled.
 "Read" means the statement was read in its source at the commit named. Nobody re-ran the other projects' proofs.
 
 **Links marked † contain proofs or proof outlines.** An agent in the three-arm experiment must not open them.
@@ -75,7 +75,7 @@ Seen in search results only, not opened: a cubical Sperner lemma in
 is the real source of our entry. A maintainer there said that a version for dimension 2 only is not wanted. The proof of
 2026-12-02 is announced in its comments. Mathlib code is Apache-2.0.
 
-| PR | State on 2026-12-22 | Content |
+| PR | State on 2026-12-21 | Content |
 |---|---|---|
 | [42788](https://github.com/leanprover-community/mathlib4/pull/42788)† | open, merge conflict | Definitions for facets and ridges only; no Sperner theorem |
 | [38897](https://github.com/leanprover-community/mathlib4/pull/38897)† | open, waiting for the author | Dimension 1 only |

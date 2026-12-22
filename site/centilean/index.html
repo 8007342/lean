@@ -11,13 +11,28 @@
 <li><details class="grp"><summary>Millennium problems</summary>
 <ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
 <li><details class="grp"><summary>Classics and warm-ups</summary>
-<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li></ul></details></li>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
 <li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
 <li><a href="/centilean/" aria-current="page">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A tree of choices. Each plan is a choice, and each plan needs all of its lemmas." focusable="false">
+<figure class="scene"><img src="/art/centilean-800.webp" srcset="/art/centilean-800.webp 800w, /art/centilean.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A pink axolotl and a small robot sit side by side at a chessboard on a greenhouse terrace. On the other side of the table there is only white fog, and nobody in it."></figure><div class="under"><p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div>
+<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
+<p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
+<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
+
+<h2 id="idea">Where the idea came from</h2>
+<p>Chess engines such as Stockfish report a score in centipawns. A centipawn began as a hundredth of a pawn. Since the engine’s evaluation became a neural network, that stopped working: the score needed for an even chance of winning drifted from 113 in June 2020 to 167 in July 2022.</p>
+<p>Stockfish 15.1 fixed the meaning. Now 100 centipawns means that the engine has an even chance of winning from that position, in games of the engine against itself at a set speed. The scale was fitted to about 340 million positions taken from 5.6 million games.</p>
+<p>Three lessons carry over. A unit named after one thing can lose its meaning, so it must be tied to outcomes. The tie drifts when the evaluator changes, so it must be refitted. And the number describes one player, one opponent and one setting, not the position itself.</p>
+
+<h2 id="game">A proof search is not quite a two-player game</h2>
+<p>A proof can be drawn as a tree. A goal can be reached by several plans, and one working plan is enough. A plan needs all of its lemmas, and one false lemma ends it. In the jargon, goals are “or” nodes and plans are “and” nodes. Chess is the special case where “and” means “the worst of them”.</p>
+<p>But nobody chooses the worst lemma against us. A lemma was true or false before we looked. So a number here is a measure of our own ignorance, not a score against an opponent. Also, two plans can share a lemma, and then one failure sinks both. A chess move never works like that.</p>
+
+<h2 id="state">What we track</h2>
+<figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A tree of choices. Each plan is a choice, and each plan needs all of its lemmas." focusable="false">
 <line class="sl" x1="80.0" y1="12.0" x2="45.0" y2="32.0"/>
 <line class="sa" x1="80.0" y1="12.0" x2="115.0" y2="32.0"/>
 <line class="sl" x1="45.0" y1="32.0" x2="27.5" y2="52.0"/>
@@ -79,22 +94,7 @@
 <circle class="fi" cx="128.1" cy="92.0" r="2.2"/>
 <circle class="fi" cx="136.9" cy="92.0" r="2.2"/>
 <circle class="fi" cx="145.6" cy="92.0" r="2.2"/>
-</svg></div><div>
-<p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div></div>
-<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
-<p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
-<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
-
-<h2 id="idea">Where the idea came from</h2>
-<p>Chess engines such as Stockfish report a score in centipawns. A centipawn began as a hundredth of a pawn. Since the engine’s evaluation became a neural network, that stopped working: the score needed for an even chance of winning drifted from 113 in June 2020 to 167 in July 2022.</p>
-<p>Stockfish 15.1 fixed the meaning. Now 100 centipawns means that the engine has an even chance of winning from that position, in games of the engine against itself at a set speed. The scale was fitted to about 340 million positions taken from 5.6 million games.</p>
-<p>Three lessons carry over. A unit named after one thing can lose its meaning, so it must be tied to outcomes. The tie drifts when the evaluator changes, so it must be refitted. And the number describes one player, one opponent and one setting, not the position itself.</p>
-
-<h2 id="game">A proof search is not quite a two-player game</h2>
-<p>A proof can be drawn as a tree. A goal can be reached by several plans, and one working plan is enough. A plan needs all of its lemmas, and one false lemma ends it. In the jargon, goals are “or” nodes and plans are “and” nodes. Chess is the special case where “and” means “the worst of them”.</p>
-<p>But nobody chooses the worst lemma against us. A lemma was true or false before we looked. So a number here is a measure of our own ignorance, not a score against an opponent. Also, two plans can share a lemma, and then one failure sinks both. A chess move never works like that.</p>
-
-<h2 id="state">What we track</h2>
+</svg></div><figcaption class="small">A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.</figcaption></figure>
 <p>CentiLEAN is a record of a search, in plain counts. It is not a score. Everything in it is read from Lean or from the journal.</p>
 <div class="scroll"><table><thead><tr><th>What</th><th>In plain words</th></tr></thead><tbody>
 <tr><td><strong>Where the goal stands</strong></td><td>Proved, being worked on, in need of a new plan, or refuted. Only a counterexample to the goal itself can refute it.</td></tr>
@@ -178,7 +178,7 @@
 <tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. The swarm does not use it yet.</td></tr>
 <tr><td><strong>How much memory does Mathlib need?</strong></td><td>4.2 GB for one Lean, but only about 0.15 GB of that is its own. The rest is files that several can share.</td><td>Two or three checks side by side in 16 GB.</td></tr>
 <tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time. Both proofs now pass in 16 GB.</td></tr>
-<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of 40 test questions the right one is among the first ten.</td><td>We are building a second index with a stronger model. It replaces the first only if it does better on a larger public test.</td></tr>
+<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of our 40 test questions, and 622 of 891 public ones, the right one is among the first ten. A model twice the size found 594, and a second model that sorts the results again found 593.</td><td>Keep the smaller model. Its index takes one eighth of the space.</td></tr>
 </tbody></table></div>
 <h3>Why this fits a small fleet</h3>
 <p>The work splits by what each computer has. Checking a proof needs memory and no graphics card. Searching needs a graphics card for a short while, and the index is built once for everyone. Planning needs a large model, and that is the part we buy from the cloud, in small amounts.</p>

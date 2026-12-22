@@ -24,6 +24,16 @@ off. Better access helps a prover that can already prove. Trial 5 tests whether 
 - **LeanSearch v2 uses the embedder we chose**, Qwen3-Embedding-8B, and then a reranker. Its question set is public
   (Apache-2.0): 200 declarations, 946 questions; 188 of the 200 are in our index by name. That is a far better test than our 50.
 - Qwen3-Reranker-4B, which its public site uses, is already on our inference service.
+- **What the papers report** (opened 2026-12-21; the figures were extracted by a small model, so check a table before quoting it):
+  - LeanSearch v2 ([2605.13137](https://arxiv.org/html/2605.13137v1)), recall in the top 10 on MathlibQR: 0.657 with the embedder
+    alone, 0.780 with the 8B reranker; LeanFinder 0.698, LeanExplore 0.569. So most of the gain may come from the reranker, and
+    trial 2 must score it separately. It embeds the statement **and** a description in words.
+  - The same paper, Claude Sonnet 4.5 with 8 rounds, 100 FATE-H problems: 4 solved with no search, 14 with standard search, 20 with
+    the reasoning mode. Search can matter a lot for a strong prover. This is not evidence about our small ones.
+  - LeanExplore's benchmark ([2612.00494](https://arxiv.org/html/2612.00494)): 3,200 questions, CC BY 4.0. Its authors build one of the
+    engines compared, and it has no row for a plain embedder. A possible second test set.
+  - Kimina Lean Server ([2504.21230](https://arxiv.org/abs/2504.21230)) claims checks 1.5 to 2 times faster. Our trial 1 is not
+    comparable: different files and a different baseline.
 
 ## 3. The trials
 
@@ -52,7 +62,30 @@ kind we have. **Snapshots of proof states** need a patched Lean, and we do not p
   179 s. Each change of the import line costs about 4 s, so a worker should stay on one lemma or one import line.
 - First measurement, in mixed order: accepted proofs took 4.3 s against 3.2 s, because nearly every file changed the import
   line. The broken copies are not a fair timing, since Lean reuses the unchanged part.
-- Still to do: the client in `scripts/lean_run.lua`, restarts, and memory over a long run.
+- **Client built (2026-12-22):** `lemma-finder serve` keeps Lean warm, and `lemma-finder check FILE` prints what
+  `lean FILE` prints. `scripts/lean_run.lua` uses it first and starts Lean as before when no warm Lean answers (exit
+  75), so the swarm, CentiLEAN and the local prover all use it. On 10 files of the first swarm: same exit code and
+  same errors on all 10, 2.3 s in total against 31.7 s. Restarts: a Lean child is replaced after 300 checks or a
+  timeout. Still to measure: memory over a long run. The first `exact?` in a child costs about 10 s, so the service
+  runs one at start.
+
+### Result of trial 2 (2026-12-21): keep the 4B
+
+MathlibQR questions whose declaration is in our index: 891, about 188 declarations. Right name in the top 10:
+
+| Search | Top 1 | Top 10 | Top 50 | Our 40 questions, top 10 |
+|---|---|---|---|---|
+| **4B, 512 dimensions (kept)** | 33.1 % | **69.8 %** | 82.8 % | 37 |
+| 8B, 4096 dimensions | 32.4 % | 66.7 % | 81.9 % | 38 |
+| 4B, then `bge-reranker-v2-m3` on its top 50 | 35.5 % | 66.6 % | 82.8 % | not run |
+
+- The mark was 5 points better. The 8B is 3.1 points **worse** (95 % interval 0.2 to 6.0, resampling declarations). The reranker is
+  3.2 worse, and that may be chance (interval 6.8 worse to 0.3 better).
+- The planned reranker, Qwen3-Reranker-4B, was **not tested**: the copy on our service is a broken conversion that crashes the
+  model server. A good copy is a new download, so it needs the operator's yes. LeanSearch v2 gained 12 points with a larger
+  one of that family, so this is still the best next try.
+- The paper's 0.657 for the 8B alone is close to our 0.667, though the questions and the embedded text are not the same.
+- `eval file` in `tools/lemma-finder` repeats the test. The 8B index may be deleted; it takes 1.4 GB.
 
 ## 4. How it fits the forge
 

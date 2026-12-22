@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T18:14:44.238706Z",
+  "generated": "2026-12-22T06:24:31.139615Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -34,7 +34,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T16:02:40Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -82,7 +82,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T16:02:40Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -134,7 +134,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T16:02:40Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -177,7 +177,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T16:02:40Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -269,7 +269,235 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-21T16:02:40Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-square-blowup",
+      "title": "Toy blow-up: u′ = u²",
+      "status": "proved",
+      "latex": "u' = u^2,\\ u(0) = a > 0 \\implies u(t) = \\frac{a}{1 - a t} \\to \\infty \\text{ as } t \\to \\tfrac1a",
+      "source": "This repository (rung 3 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A first exercise on the road to Navier–Stokes. Textbook result, not a first proof.",
+      "decl": "NavierStokes.square_blowup",
+      "plain": "A quantity grows at a rate equal to its own square. If it starts at a positive value a, it becomes infinite at time 1/a, and not before. No solution lasts longer.",
+      "known": "Every course on differential equations has this example. It is the simplest equation whose solution blows up in finite time.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "The BlowupZoo project says it proves this in Lean (PowerODE.blowup). We have not opened or rebuilt that proof.",
+        "made": "Written here from scratch by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "BlowupZoo",
+            "url": "https://github.com/lean-dojo/BlowupZoo",
+            "note": "A collection of Lean proofs about blow-up, from u′ = u^p to fluids. Its README was read on 20 December 2026."
+          }
+        ]
+      },
+      "lean": "import Mathlib\n\n/-!\n# `u' = u²` blows up exactly at time `1/u(0)`\n\n`u` never decreases, so it stays positive, and `1/u + t` has derivative 0. So `1/u = 1/a - t`.\n-/\n\nopen Set Filter Topology\n\nnamespace NavierStokes\n\n/-- Let `a > 0`. Every solution of `u' = u²`, `u 0 = a` on `[0, T)` has `T ≤ 1/a` and equals `a / (1 - a t)`.\nThat formula is a solution on `[0, 1/a)`, and it tends to infinity as `t` approaches `1/a`. -/\ntheorem square_blowup (a : ℝ) (ha : 0 < a) :\n    (∀ (T : ℝ) (u : ℝ → ℝ), u 0 = a →\n      (∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ 2) (Ico 0 T) t) →\n        T ≤ 1 / a ∧ ∀ t ∈ Ico 0 T, u t = a / (1 - a * t)) ∧\n    (∀ t ∈ Ico 0 (1 / a), HasDerivAt (fun s => a / (1 - a * s)) ((a / (1 - a * t)) ^ 2) t) ∧\n    Tendsto (fun t => a / (1 - a * t)) (𝓝[<] (1 / a)) atTop := by\n  refine ⟨fun T u h0 hu => ?_, fun t ht => ?_, ?_⟩\n  · have hc : ContinuousOn u (Ico 0 T) := fun t ht => (hu t ht).continuousWithinAt\n    have hpos : ∀ t ∈ Ico 0 T, 0 < u t := by\n      intro t ht\n      have hm : MonotoneOn u (Ico 0 T) := by\n        apply monotoneOn_of_hasDerivWithinAt_nonneg (convex_Ico 0 T) hc (f' := fun t => u t ^ 2)\n        · intro x hx\n          exact (hu x (interior_subset hx)).mono interior_subset\n        · intro x _; positivity\n      have := hm ⟨le_rfl, ht.1.trans_lt ht.2⟩ ht ht.1\n      linarith\n    have key : ∀ t ∈ Ico 0 T, 1 / u t = 1 / a - t := by\n      intro t ht\n      have hd : ∀ x ∈ Ico 0 T, HasDerivWithinAt (fun s => (u s)⁻¹ + s) 0 (Ico 0 T) x := by\n        intro x hx\n        have h := ((hu x hx).inv (hpos x hx).ne').add (hasDerivWithinAt_id x _)\n        have hne := (hpos x hx).ne'\n        refine h.congr_deriv ?_\n        field_simp\n        ring\n      have := (convex_Ico 0 T).is_const_of_fderivWithin_eq_zero (𝕜 := ℝ) (f := fun s => (u s)⁻¹ + s)\n        (fun x hx => (hd x hx).differentiableWithinAt)\n        (fun x hx => by\n          have h1 := (hd x hx).hasFDerivWithinAt.fderivWithin\n            ((uniqueDiffOn_Ico 0 T) x hx)\n          rw [h1]; ext; simp) ht ⟨le_rfl, ht.1.trans_lt ht.2⟩\n      simp only [h0] at this\n      rw [one_div, one_div]; linarith\n    have hlt : ∀ t ∈ Ico 0 T, t < 1 / a := by\n      intro t ht\n      have := key t ht\n      have h2 := one_div_pos.mpr (hpos t ht)\n      linarith\n    refine ⟨?_, fun t ht => ?_⟩\n    · by_contra hT\n      push Not at hT\n      exact lt_irrefl _ (hlt (1 / a) ⟨(one_div_pos.mpr ha).le, hT⟩)\n    · have h1 := key t ht\n      have h2 := hpos t ht\n      have h3 : 1 - a * t ≠ 0 := by\n        have := hlt t ht\n        rw [lt_div_iff₀ ha] at this\n        nlinarith\n      field_simp at h1 ⊢\n      linarith\n  · have h3 : 1 - a * t ≠ 0 := by\n      have := ht.2\n      rw [lt_div_iff₀ ha] at this\n      nlinarith\n    have h := (hasDerivAt_const t a).div (((hasDerivAt_id t).const_mul a).const_sub 1) h3\n    refine h.congr_deriv ?_\n    simp only [id]\n    field_simp\n    ring\n  · have h1 : Tendsto (fun t : ℝ => 1 - a * t) (𝓝[<] (1 / a)) (𝓝[>] 0) := by\n      apply tendsto_nhdsWithin_iff.mpr\n      constructor\n      · have : Tendsto (fun t : ℝ => 1 - a * t) (𝓝 (1 / a)) (𝓝 (1 - a * (1 / a))) := by\n          apply Continuous.tendsto; fun_prop\n        rw [mul_one_div_cancel ha.ne', sub_self] at this\n        exact this.mono_left nhdsWithin_le_nhds\n      · filter_upwards [self_mem_nhdsWithin] with t ht\n        have : t < 1 / a := ht\n        rw [lt_div_iff₀ ha] at this\n        show 0 < 1 - a * t\n        nlinarith\n    simpa [div_eq_mul_inv] using (tendsto_inv_nhdsGT_zero.comp h1).const_mul_atTop ha\n\nend NavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-scaling",
+      "title": "Navier–Stokes: the scaling law",
+      "status": "proved",
+      "latex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
+      "source": "This repository (rung 2 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical fact, stated for this project for smooth flows without outside force. It is not one of Clay's four statements.",
+      "decl": "NavierStokes.scaling",
+      "plain": "Zoom into a flow and speed up time to match: the result obeys the same equations. In the plane the zoomed flow has the same energy. In space it has less, so a bound on the energy says less and less about small scales.",
+      "known": "This symmetry is classical. It is the usual first explanation of why the plane is understood and space is not. It proves nothing about blow-up by itself.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "BlowupZoo has a scaling result for flows with an outside force. We have not searched for this exact statement.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "BlowupZoo",
+            "url": "https://github.com/lean-dojo/BlowupZoo",
+            "note": "A collection of Lean proofs about blow-up, including fluids. Its README was read on 20 December 2026."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Defs.NavierStokes\n\n/-!\n# The scaling law of the Navier–Stokes equations\n\nEvery term of the momentum equation picks up the same factor `l³`. The energy follows from the change of\nvariables `y = lx`. Two checks of the definition come last: rest is a solution, `x ↦ x` is not.\n-/\n\nopen MeasureTheory Set\nopen scoped Laplacian ContDiff\n\nnamespace NavierStokes\n\ntheorem laplacian_comp_smul {n : ℕ} (l : ℝ) (v : Space n → Space n) (hv : ContDiff ℝ 2 v)\n    (x : Space n) : Δ (fun y => v (l • y)) x = l ^ 2 • Δ v (l • x) := by\n  simp only [InnerProductSpace.laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]\n  rw [iteratedFDeriv_comp_const_smul l hv]\n  simp [Finset.smul_sum]\n\ntheorem gradient_comp_smul {n : ℕ} (l : ℝ) (q : Space n → ℝ) (x : Space n) :\n    gradient (fun y => q (l • y)) x = l • gradient q (l • x) := by\n  have : fderiv ℝ (fun y => q (l • y)) x = l • fderiv ℝ q (l • x) := fderiv_comp_smul l\n  simp [gradient, this]\n\n/-- If `(u, p)` solves the unforced equations, so does `l u(l²t, lx)`, `l² p(l²t, lx)`, for every `l > 0`.\nIts energy is `l^(2-n)` times the energy of `u` at time `l²t`: unchanged in the plane, and smaller\nunder zoom (`l > 1`) in space. (If the energy is infinite, Lean writes 0 for both sides.) -/\ntheorem scaling {n : ℕ} {ν l : ℝ} (hl : 0 < l) {u : ℝ → Space n → Space n}\n    {p : ℝ → Space n → ℝ} (h : IsSolution ν u p) :\n    IsSolution ν (fun t x => l • u (l ^ 2 * t) (l • x)) (fun t x => l ^ 2 * p (l ^ 2 * t) (l • x)) ∧\n    ∀ t ≥ 0, ∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2 = l ^ (2 - (n : ℤ)) * ∫ x, ‖u (l ^ 2 * t) x‖ ^ 2 := by\n  have hl2 : 0 < l ^ 2 := by positivity\n  have hmap : ContDiff ℝ ∞ (fun z : ℝ × Space n => ((l ^ 2 * z.1, l • z.2) : ℝ × Space n)) := by\n    fun_prop\n  have hmaps : MapsTo (fun z : ℝ × Space n => ((l ^ 2 * z.1, l • z.2) : ℝ × Space n))\n      (Ici 0 ×ˢ univ) (Ici 0 ×ˢ univ) := by\n    rintro ⟨t, x⟩ ⟨ht, -⟩\n    exact ⟨mul_nonneg hl2.le ht, mem_univ _⟩\n  have hslice : ∀ t ≥ 0, ContDiff ℝ ∞ (u t) := by\n    intro t ht\n    have : ContDiff ℝ ∞ (fun x : Space n => ((t, x) : ℝ × Space n)) := by fun_prop\n    exact contDiffOn_univ.mp (h.smooth_u.comp this.contDiffOn (fun x _ => ⟨ht, mem_univ _⟩))\n  have hf : ∀ (t : ℝ) (ht : 0 ≤ t) (x : Space n),\n      fderiv ℝ (fun y => l • u t (l • y)) x = l ^ 2 • fderiv ℝ (u t) (l • x) := by\n    intro t ht x\n    have e : fderiv ℝ (fun y => u t (l • y)) x = l • fderiv ℝ (u t) (l • x) := fderiv_comp_smul l\n    have hd : DifferentiableAt ℝ (fun y => u t (l • y)) x :=\n      (((hslice t ht).differentiable (by simp)).comp (differentiable_id.const_smul l)) x\n    rw [fderiv_fun_const_smul hd, e, smul_smul, sq]\n  refine ⟨⟨(h.smooth_u.comp hmap.contDiffOn hmaps).const_smul l,\n    contDiffOn_const.mul (h.smooth_p.comp hmap.contDiffOn hmaps), fun t ht x => ?_, fun t ht x => ?_⟩, fun t _ => ?_⟩\n  · have ht' : 0 < l ^ 2 * t := by positivity\n    have hm := h.momentum _ ht' (l • x)\n    have e1 : deriv (fun s => l • u (l ^ 2 * s) (l • x)) t =\n        l ^ 3 • deriv (fun s => u s (l • x)) (l ^ 2 * t) := by\n      have hd : DifferentiableAt ℝ (fun s => u s (l • x)) (l ^ 2 * t) := by\n        have hat : ContDiffAt ℝ ∞ (fun z : ℝ × Space n => u z.1 z.2) (l ^ 2 * t, l • x) :=\n          h.smooth_u.contDiffAt (prod_mem_nhds (Ici_mem_nhds ht') Filter.univ_mem)\n        have : ContDiffAt ℝ ∞ (fun s : ℝ => ((s, l • x) : ℝ × Space n)) (l ^ 2 * t) := by fun_prop\n        exact (ContDiffAt.comp (l ^ 2 * t) hat this).differentiableAt (by simp)\n      have h2 := (hd.hasDerivAt.scomp t (((hasDerivAt_id t).const_mul (l ^ 2)))).const_smul l\n      have := h2.deriv\n      simp only [Function.comp_def] at this\n      refine this.trans ?_\n      rw [smul_smul]; congr 1; ring\n    have e3 : Δ (fun y => l • u (l ^ 2 * t) (l • y)) x = l ^ 3 • Δ (u (l ^ 2 * t)) (l • x) := by\n      have hs2 : ContDiff ℝ 2 (u (l ^ 2 * t)) := (hslice _ ht'.le).of_le (by simp)\n      have := InnerProductSpace.laplacian_smul (𝕜 := ℝ) l (f := fun y => u (l ^ 2 * t) (l • y)) (x := x)\n        (hs2.comp (contDiff_id.const_smul l)).contDiffAt\n      have e : (l • fun y => u (l ^ 2 * t) (l • y)) = fun y => l • u (l ^ 2 * t) (l • y) := rfl\n      rw [e, laplacian_comp_smul l _ hs2, smul_smul] at this\n      rw [this]; congr 1; ring\n    have e4 : gradient (fun y => l ^ 2 * p (l ^ 2 * t) (l • y)) x =\n        l ^ 3 • gradient (p (l ^ 2 * t)) (l • x) := by\n      have hsp : ContDiff ℝ ∞ (p (l ^ 2 * t)) := by\n        have : ContDiff ℝ ∞ (fun x : Space n => ((l ^ 2 * t, x) : ℝ × Space n)) := by fun_prop\n        exact contDiffOn_univ.mp (h.smooth_p.comp this.contDiffOn (fun x _ => ⟨ht'.le, mem_univ _⟩))\n      have hd : DifferentiableAt ℝ (fun y => p (l ^ 2 * t) (l • y)) x :=\n        ((hsp.differentiable (by simp)).comp (differentiable_id.const_smul l)) x\n      have e : fderiv ℝ (fun y => l ^ 2 * p (l ^ 2 * t) (l • y)) x =\n          l ^ 2 • fderiv ℝ (fun y => p (l ^ 2 * t) (l • y)) x := fderiv_const_mul hd _\n      have g := gradient_comp_smul l (p (l ^ 2 * t)) x\n      simp only [gradient] at g ⊢\n      rw [e, map_smul, g, smul_smul]; congr 1\n      try ring\n    rw [e1, hf _ ht'.le, e3, e4]\n    have hx : (l ^ 2 • fderiv ℝ (u (l ^ 2 * t)) (l • x)) (l • u (l ^ 2 * t) (l • x)) =\n        l ^ 3 • fderiv ℝ (u (l ^ 2 * t)) (l • x) (u (l ^ 2 * t) (l • x)) := by\n      change l ^ 2 • fderiv ℝ (u (l ^ 2 * t)) (l • x) (l • u (l ^ 2 * t) (l • x)) = _\n      rw [map_smul, smul_smul]; congr 1\n    rw [hx, ← smul_add, hm, smul_sub, smul_comm ν]\n  · have := h.incompressible (l ^ 2 * t) (mul_nonneg hl2.le ht) (l • x)\n    simp only [divergence] at this ⊢\n    rw [hf _ (mul_nonneg hl2.le ht)]\n    simp [← Finset.mul_sum, this]\n  · have := Measure.integral_comp_smul_of_nonneg volume (fun y => ‖u (l ^ 2 * t) y‖ ^ 2) l (hR := hl.le)\n    simp only [norm_smul, mul_pow, integral_const_mul, this, finrank_euclideanSpace_fin, smul_eq_mul]\n    rw [← mul_assoc, zpow_sub₀ hl.ne']\n    simp [div_eq_mul_inv]\n/-- Not vacuous: the fluid at rest is a solution. -/\ntheorem isSolution_zero {n : ℕ} (ν : ℝ) :\n    IsSolution ν (fun _ _ => (0 : Space n)) (fun _ _ => 0) := by\n  refine ⟨contDiffOn_const, contDiffOn_const, fun t _ x => ?_, fun t _ x => ?_⟩\n  · have h1 : Δ (fun _ : Space n => (0 : Space n)) x = 0 := by simp\n    have h2 : gradient (fun _ : Space n => (0 : ℝ)) x = 0 := by simp [gradient]\n    rw [h1, h2]; simp\n  · simp [divergence]\n\n/-- Not everything is a solution: the flow `x ↦ x` has divergence `n`. -/\ntheorem not_isSolution_id {n : ℕ} (hn : 0 < n) (ν : ℝ) (p : ℝ → Space n → ℝ) :\n    ¬ IsSolution ν (fun _ x => x) p := by\n  intro h\n  have := h.incompressible 0 le_rfl 0\n  simp [divergence] at this\n  omega\nend NavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-energy-cancellation",
+      "title": "Navier–Stokes: the energy cancellation",
+      "status": "proved",
+      "latex": "\\operatorname{div} u = 0 \\implies \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
+      "source": "This repository (rung 4 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical identity, for once continuously differentiable fields, where v is zero outside a bounded region. Textbook result, not a first proof.",
+      "decl": "NavierStokes.energy_cancellation",
+      "plain": "A flow that neither compresses nor expands carries things around. Carrying alone changes no total energy: what one place gains, another loses.",
+      "known": "This identity is behind every energy estimate for fluids, in the plane and in space.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "PDEAtlas has files on energy identities for such flows, so a Lean proof probably exists there. We have not checked.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "PDEAtlas",
+            "url": "https://github.com/lean-dojo/PDEAtlas",
+            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Defs.NavierStokes\n\n/-!\n# the energy cancellation\n\nApply integration by parts to `|v|²` and each component of `u`. The derivatives of `u` add up to its\ndivergence, which is 0.\n-/\n\nopen MeasureTheory\n\nnamespace NavierStokes\n\n/-- Let `u` be a divergence-free `C¹` field and `v` a `C¹` field with compact support. Then the transport\nterm `(u·∇)v` does no work on `v`: `∫ ⟨(u·∇)v, v⟩ = 0`. With `v = u`, the nonlinear term of Navier–Stokes\ndoes not change the energy. -/\ntheorem energy_cancellation {n : ℕ} (u v : Space n → Space n) (hu : ContDiff ℝ 1 u)\n    (hdiv : ∀ x, divergence u x = 0) (hv : ContDiff ℝ 1 v) (hc : HasCompactSupport v) :\n    ∫ x, inner ℝ (fderiv ℝ v x (u x)) (v x) = 0 := by\n  let e : Fin n → Space n := fun i => EuclideanSpace.single i 1\n  let f : Space n → ℝ := fun x => ‖v x‖ ^ 2\n  have hf : ContDiff ℝ 1 f := hv.norm_sq ℝ\n  have hfc : HasCompactSupport f := hc.comp_left (g := fun y => ‖y‖ ^ 2) (by simp)\n  have hui : ∀ i, ContDiff ℝ 1 (fun x => u x i) := fun i => by fun_prop\n  have hfd : ∀ x w, fderiv ℝ f x w = 2 * inner ℝ (fderiv ℝ v x w) (v x) := by\n    intro x w\n    have h := ((hv.differentiable (by simp)) x).hasFDerivAt.norm_sq\n    rw [show f = fun x => ‖v x‖ ^ 2 from rfl, h.fderiv]\n    simp [real_inner_comm]\n  have hsum : ∀ x, u x = ∑ i, u x i • e i := by\n    intro x; ext j; simp [e, Finset.sum_apply, Pi.single_apply]\n  have hcf' : ∀ i, Continuous fun x => fderiv ℝ f x (e i) := fun i =>\n    (hf.continuous_fderiv (by simp)).clm_apply continuous_const\n  have hcu' : ∀ i, Continuous fun x => fderiv ℝ (fun y => u y i) x (e i) := fun i =>\n    ((hui i).continuous_fderiv (by simp)).clm_apply continuous_const\n  have hfc' : ∀ i, HasCompactSupport fun x => fderiv ℝ f x (e i) := fun i =>\n    (hfc.fderiv ℝ).comp_left (g := fun L : Space n →L[ℝ] ℝ => L (e i)) (by simp)\n  have i1 : ∀ i, Integrable fun x => fderiv ℝ f x (e i) * u x i := fun i =>\n    ((hcf' i).mul (hui i).continuous).integrable_of_hasCompactSupport ((hfc' i).mul_right)\n  have i2 : ∀ i, Integrable fun x => f x * fderiv ℝ (fun y => u y i) x (e i) := fun i =>\n    (hf.continuous.mul (hcu' i)).integrable_of_hasCompactSupport hfc.mul_right\n  have i3 : ∀ i, Integrable fun x => f x * u x i := fun i =>\n    (hf.continuous.mul (hui i).continuous).integrable_of_hasCompactSupport hfc.mul_right\n  have parts : ∀ i, ∫ x, f x * fderiv ℝ (fun y => u y i) x (e i) =\n      -∫ x, fderiv ℝ f x (e i) * u x i := fun i =>\n    integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (i1 i) (i2 i) (i3 i)\n      (fun x _ => hf.differentiable (by simp) x) (fun x _ => (hui i).differentiable (by simp) x)\n  have hd : ∀ x, ∑ i, f x * fderiv ℝ (fun y => u y i) x (e i) = 0 := by\n    intro x\n    have h1 : ∀ i, fderiv ℝ (fun y => u y i) x (e i) = fderiv ℝ u x (e i) i := by\n      intro i\n      have h := (((hu.differentiable (by simp)) x).hasFDerivAt)\n      have := ((EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt.comp x h).fderiv\n      exact congrArg (fun L => L (e i)) this\n    rw [← Finset.mul_sum, Finset.sum_congr rfl fun i _ => h1 i]\n    have := hdiv x\n    simp only [divergence] at this\n    rw [show ∑ i, fderiv ℝ u x (e i) i = 0 from this, mul_zero]\n  have key : ∫ x, 2 * inner ℝ (fderiv ℝ v x (u x)) (v x) = 0 := by\n    calc ∫ x, 2 * inner ℝ (fderiv ℝ v x (u x)) (v x)\n        = ∫ x, ∑ i, fderiv ℝ f x (e i) * u x i := by\n          congr 1; ext x\n          rw [← hfd]\n          conv_lhs => rw [hsum x]\n          simp [map_sum, mul_comm]\n      _ = ∑ i, ∫ x, fderiv ℝ f x (e i) * u x i := integral_finsetSum _ fun i _ => i1 i\n      _ = -∫ x, ∑ i, f x * fderiv ℝ (fun y => u y i) x (e i) := by\n          rw [integral_finsetSum _ fun i _ => i2 i, Finset.sum_congr rfl fun i _ => parts i]\n          simp\n      _ = 0 := by simp [hd]\n  rw [integral_const_mul] at key\n  linarith\n\nend NavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-ladyzhenskaya",
+      "title": "Ladyzhenskaya’s inequality in the plane",
+      "status": "proved",
+      "latex": "\\int_{\\mathbb{R}^2} |u|^4 \\le C \\int_{\\mathbb{R}^2} |u|^2 \\int_{\\mathbb{R}^2} |Du|^2",
+      "source": "This repository (rung 5 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "notes": "A classical inequality, for once continuously differentiable fields that are zero outside a bounded region. The constant is not the best one.",
+      "decl": "NavierStokes.ladyzhenskaya",
+      "plain": "In the plane, a flow cannot pile up in one spot unless its speed also changes quickly from place to place. The inequality says how much of one costs how much of the other.",
+      "known": "Olga Ladyzhenskaya used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Mathlib has the general Sobolev inequality that we use. We have not searched for this exact statement elsewhere.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Mathlib: SobolevInequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+            "note": "The Gagliardo–Nirenberg–Sobolev inequality, the main tool of the proof here."
+          },
+          {
+            "label": "PDEAtlas",
+            "url": "https://github.com/lean-dojo/PDEAtlas",
+            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Defs.NavierStokes\n\n/-!\n# Ladyzhenskaya's inequality in the plane\n\nApply Mathlib's Sobolev inequality to `|u|²`, whose derivative is at most `2 |u| |Du|`, then Cauchy–Schwarz.\n-/\n\nopen MeasureTheory\nopen scoped NNReal ENNReal\n\nnamespace NavierStokes\n\n/-- One constant `C` works for every `C¹` field `u` with compact support in the plane:\n`∫ |u|⁴ ≤ C (∫ |u|²) (∫ |Du|²)`. The size of `Du x` is its operator norm. -/\ntheorem ladyzhenskaya : ∃ C : ℝ, ∀ u : Space 2 → Space 2, ContDiff ℝ 1 u → HasCompactSupport u →\n    ∫ x, ‖u x‖ ^ 4 ≤ C * (∫ x, ‖u x‖ ^ 2) * ∫ x, ‖fderiv ℝ u x‖ ^ 2 := by\n  let K : ℝ≥0 := lintegralPowLePowLIntegralFDerivConst (volume : Measure (Space 2)) 2\n  refine ⟨4 * K, fun u hu hc => ?_⟩\n  let f : Space 2 → ℝ := fun x => ‖u x‖ ^ 2\n  have hf : ContDiff ℝ 1 f := hu.norm_sq ℝ\n  have hfc : HasCompactSupport f := hc.comp_left (g := fun y => ‖y‖ ^ 2) (by simp)\n  have hDu : Continuous fun x => fderiv ℝ u x := hu.continuous_fderiv (by simp)\n  have hDc : HasCompactSupport fun x => fderiv ℝ u x := hc.fderiv ℝ\n  have hbd : ∀ x, ‖fderiv ℝ f x‖ₑ ≤ 2 * (‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) := by\n    intro x\n    have h := ((hu.differentiable (by simp)) x).hasFDerivAt.norm_sq\n    have h2 : ‖fderiv ℝ f x‖ ≤ 2 * (‖u x‖ * ‖fderiv ℝ u x‖) := by\n      refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun w => ?_\n      have e : fderiv ℝ f x w = 2 * inner ℝ (u x) (fderiv ℝ u x w) := by\n        rw [show f = fun x => ‖u x‖ ^ 2 from rfl, h.fderiv]; simp\n      rw [e, norm_mul]\n      have a := norm_inner_le_norm (𝕜 := ℝ) (u x) (fderiv ℝ u x w)\n      have b := (fderiv ℝ u x).le_opNorm w\n      have := mul_le_mul_of_nonneg_left b (norm_nonneg (u x))\n      simp only [Real.norm_ofNat]\n      nlinarith\n    have := ENNReal.ofReal_le_ofReal h2\n    rwa [ofReal_norm, ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_mul (norm_nonneg _),\n      ofReal_norm, ofReal_norm, ENNReal.ofReal_ofNat] at this\n  have sob := lintegral_pow_le_pow_lintegral_fderiv (volume : Measure (Space 2)) hf hfc\n    (p := 2) (by simpa using Real.HolderConjugate.two_two)\n  have holder : (∫⁻ x, ‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) ^ 2 ≤\n      (∫⁻ x, ‖u x‖ₑ ^ 2) * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ 2 := by\n    have h := ENNReal.lintegral_mul_le_Lp_mul_Lq volume Real.HolderConjugate.two_two\n      hu.continuous.eNorm.aemeasurable hDu.eNorm.aemeasurable\n    have h' := pow_le_pow_left h 2\n    simp only [Pi.mul_apply, mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at h'\n    simpa using h'\n  have main : ∫⁻ x, ‖u x‖ₑ ^ 4 ≤\n      4 * K * (∫⁻ x, ‖u x‖ₑ ^ 2) * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ 2 := by\n    calc ∫⁻ x, ‖u x‖ₑ ^ 4 = ∫⁻ x, ‖f x‖ₑ ^ (2 : ℝ) := by\n          congr 1; ext x\n          have : ‖f x‖ₑ = ‖u x‖ₑ ^ 2 := by simp [f]\n          rw [this]; norm_cast; rw [← pow_mul]\n      _ ≤ K * (∫⁻ x, ‖fderiv ℝ f x‖ₑ) ^ (2 : ℝ) := sob\n      _ ≤ K * (∫⁻ x, 2 * (‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ)) ^ (2 : ℝ) := by\n          gcongr with x; exact hbd x\n      _ = 4 * K * (∫⁻ x, ‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) ^ 2 := by\n          rw [lintegral_const_mul' _ _ (by simp)]\n          norm_cast; rw [mul_pow]; push_cast; ring\n      _ ≤ _ := by rw [mul_assoc (4 * (K : ℝ≥0∞))]; gcongr\n  have conv : ∀ {G : Type} [NormedAddCommGroup G] (g : Space 2 → G) (k : ℕ), k ≠ 0 → Continuous g →\n      HasCompactSupport g → ∫⁻ x, ‖g x‖ₑ ^ k = ENNReal.ofReal (∫ x, ‖g x‖ ^ k) := by\n    intro G _ g k hk hg hgc\n    rw [ofReal_integral_eq_lintegral_ofReal]\n    · congr 1; ext x; rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]\n    · exact (hg.norm.pow k).integrable_of_hasCompactSupport\n        (hgc.comp_left (g := fun y => ‖y‖ ^ k) (by simp [hk]))\n    · exact Filter.Eventually.of_forall fun x => by positivity\n  rw [conv u 4 (by norm_num) hu.continuous hc, conv u 2 (by norm_num) hu.continuous hc,\n    conv _ 2 (by norm_num) hDu hDc] at main\n  have i1 : 0 ≤ ∫ x, ‖u x‖ ^ 2 := integral_nonneg fun x => by positivity\n  have i2 : 0 ≤ ∫ x, ‖fderiv ℝ u x‖ ^ 2 := integral_nonneg fun x => by positivity\n  rw [← ENNReal.ofReal_le_ofReal_iff (by positivity)]\n  rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),\n    ENNReal.ofReal_mul (by norm_num), ENNReal.ofReal_coe_nnreal]\n  simpa using main\n\nend NavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-clay-definitions",
+      "title": "Clay’s Navier–Stokes statements: tests of the definitions",
+      "status": "proved",
+      "latex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0",
+      "source": "Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: this repository",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+      "licence": "Apache-2.0",
+      "notes": "Clay's four statements (A to D) are copied as named propositions. None of them is proved here. What is proved is five tests of the definitions they use.",
+      "decl": "ClayNavierStokes.clay_definitions_sane",
+      "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
+      "known": "The tests are simple and known. Clay added the rule about the pressure as a correction to its problem text.",
+      "elsewhere": {
+        "formal": "part",
+        "text": "The source proves that a constant flow is a periodic solution. We have not found the other tests there.",
+        "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Formal Conjectures, Navier–Stokes",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+            "note": "The source of the definitions and of the four statements. Read on 22 December 2026."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Defs.ClayNavierStokes\n\n/-!\n# The definitions of Clay's four statements behave sensibly\n\nThe last test: with velocity `t c` and no force, the gradient of the pressure must be `-c`. So the pressure\nchanges by `-cᵢ` over one period in direction `i`, and a periodic pressure forces `c = 0`.\n-/\n\nopen ContDiff Set InnerProductSpace MeasureTheory\nopen scoped Laplacian\n\nnamespace ClayNavierStokes\n\n/-- Five tests of the definitions behind `ClayA` to `ClayD`. They say nothing about whether any of the four\nis true. -/\ntheorem clay_definitions_sane :\n    -- rest is a solution on all of space, from allowed data\n    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (0 : Space n → Space n) ∧\n      ForceConditionDecay (0 : Space n → ℝ → Space n) ∧\n      NavierStokesExistenceAndSmoothnessRn (n := n) nu 0 0 0 0) ∧\n    -- a constant flow is a periodic solution\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (fun _ : Space n => c) ∧\n      NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ => c) 0 (fun _ _ => c) (fun _ _ => 0)) ∧\n    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force\n    (∀ (nu : ℝ) (f : Space 3 → ℝ → Space 3),\n      ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (fun x => x) f v p) ∧\n    -- with a pressure that is not periodic, a fluid at rest can speed up without any force\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu 0 0\n      (fun _ t => t • c) (fun x _ => -inner ℝ c x)) ∧\n    -- a periodic pressure rules that out\n    (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ 0 →\n      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t => t • c) p) := by\n  have hder : ∀ {n : ℕ} (c : Space n) (t : ℝ), 0 ≤ t →\n      derivWithin (fun s : ℝ => s • c) (Ici 0) t = c := by\n    intro n c t ht\n    have h := ((hasDerivAt_id t).smul_const c).hasDerivWithinAt (s := Ici 0)\n    simpa using h.derivWithin (uniqueDiffOn_Ici 0 t ht)\n  refine ⟨fun n nu => ⟨⟨⟨fun x => by simp [divergence], contDiff_const⟩, fun m K => ⟨0, fun x => ?_⟩⟩,\n      ⟨⟨contDiffOn_const (c := (0 : Space n))⟩, fun m K => ⟨0, fun x t _ => ?_⟩⟩,\n      ⟨⟨fun x t _ => ?_, fun x t _ => ?_, fun x => rfl, contDiffOn_const (c := (0 : Space n)),\n        contDiffOn_const (c := (0 : ℝ))⟩, fun t _ => ?_, ⟨1, fun t _ => ?_⟩⟩⟩,\n    fun n nu c => ⟨⟨⟨fun x => by simp [divergence], contDiff_const⟩, fun x i => rfl⟩,\n      ⟨⟨fun x t _ => ?_, fun x t _ => ?_, fun x => rfl, contDiffOn_const, contDiffOn_const⟩,\n        fun t _ x i => rfl, fun t _ x i => rfl⟩⟩,\n    fun nu f => ?_, fun n nu c => ⟨fun x t ht => ?_, fun x t _ => ?_, fun x => ?_, ?_, ?_⟩,\n    fun n nu c hc => ?_⟩\n  · simp\n  · have : (↿(0 : Space n → ℝ → Space n)) = 0 := rfl\n    rw [this]; simp\n  · simp [gradient]\n  · simp [divergence]\n  · simp\n  · simp\n  · simp [gradient]\n  · simp [divergence]\n  · rintro ⟨v, p, h⟩\n    have h1 := h.div_free 0 0 le_rfl\n    have h2 : (fun x => v x 0) = fun x => x := funext h.initial_condition\n    rw [h2] at h1\n    simp [divergence] at h1\n  · have hg : gradient (fun x : Space n => -inner ℝ c x) x = -c := by\n      have h : HasFDerivAt (fun x : Space n => -inner ℝ c x) (-(innerSL ℝ c)) x :=\n        ((innerSL ℝ c).hasFDerivAt).neg\n      rw [gradient, h.fderiv, map_neg]\n      congr 1\n      exact (InnerProductSpace.toDual ℝ (Space n)).symm_apply_apply c\n    simp only [hder c t ht, hg]\n    simp\n  · simp [divergence]\n  · simp\n  · exact (contDiff_snd.smul contDiff_const).contDiffOn\n  · exact ((contDiff_const.inner ℝ contDiff_fst).neg).contDiffOn\n  · rintro ⟨p, h⟩\n    have hps : ContDiff ℝ ∞ (fun x => p x 0) := by\n      have : ContDiff ℝ ∞ (fun x : Space n => ((x, 0) : Space n × ℝ)) := by fun_prop\n      exact contDiffOn_univ.mp (h.pressure_smooth.comp this.contDiffOn\n        (fun x _ => ⟨mem_univ _, by simp⟩))\n    have hgr : ∀ x, gradient (fun x => p x 0) x = -c := by\n      intro x\n      have := h.navier_stokes x 0 le_rfl\n      simp only [hder c 0 le_rfl] at this\n      simp at this\n      rw [this, neg_neg]\n    have hfd : ∀ x, fderiv ℝ (fun x => p x 0) x = -(innerSL ℝ c) := by\n      intro x\n      have := congrArg (InnerProductSpace.toDual ℝ (Space n)) (hgr x)\n      rw [gradient, LinearIsometryEquiv.apply_symm_apply, map_neg] at this\n      exact this\n    have hconst := is_const_of_fderiv_eq_zero (𝕜 := ℝ) (f := fun x => p x 0 + innerSL ℝ c x)\n      ((hps.differentiable (by simp)).add (innerSL ℝ c).differentiable) (fun x => by\n        have := (((hps.differentiable (by simp)) x).hasFDerivAt.add (innerSL ℝ c).hasFDerivAt).fderiv\n        rw [hfd x, neg_add_cancel] at this\n        exact this)\n    apply hc\n    ext i\n    have h1 := hconst (0 + EuclideanSpace.single i 1) 0\n    have h2 := h.isOnePeriodic_pressure 0 le_rfl 0 i\n    simp only at h1 h2\n    rw [h2, map_add, map_zero, zero_add] at h1\n    have h3 : (innerSL ℝ c) (EuclideanSpace.single i 1) = 0 := by linarith\n    simpa [EuclideanSpace.inner_single_right] using h3\n\nend ClayNavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-periodic-uniqueness",
+      "title": "Smooth periodic Navier–Stokes flows are unique",
+      "status": "proved",
+      "latex": "v(\\cdot,0) = w(\\cdot,0) \\;\\Longrightarrow\\; v(\\cdot,t) = w(\\cdot,t) \\text{ for all } t \\ge 0",
+      "source": "This repository (problem 10 in openspec/changes/millennium-program/plan.md)",
+      "notes": "A classical fact, in every dimension and for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures.",
+      "decl": "ClayNavierStokes.periodic_uniqueness",
+      "plain": "Start a fluid in a repeating box and push it in a given way. If it flows smoothly, its motion is fixed: no second smooth motion has the same start and the same push.",
+      "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists in three dimensions is the open question.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "A public Lean project about the Navier–Stokes equations has a file on this. We did not read its proof, and we have not built it.",
+        "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "NavierStokesAndEuler",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Its file PeriodicUniqueness.lean. We know it from the project’s file list only."
+          },
+          {
+            "label": "Mathlib: Grönwall’s inequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/ODE/Gronwall.lean",
+            "note": "The last step of the proof here."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Proofs.PeriodicUniqueness.EnergyDeriv\nimport LeanBoard.Proofs.PeriodicUniqueness.EnergyEstimate\nimport LeanBoard.Proofs.PeriodicUniqueness.GradientBound\nimport LeanBoard.Proofs.PeriodicUniqueness.Gronwall\nimport LeanBoard.Proofs.PeriodicUniqueness.ZeroIntegral\n\n/-!\n# Uniqueness of smooth periodic Navier–Stokes solutions\n\nThe energy `E` of the difference of two solutions has `E' ≤ 2 M E`, where `M` bounds the gradient of one of them.\nSince `E 0 = 0`, Grönwall gives `E = 0`.\n-/\n\nopen ContDiff Set InnerProductSpace MeasureTheory\nopen scoped Laplacian\n\nnamespace ClayNavierStokes\n\nvariable {n : ℕ}\n\n/-- Two smooth periodic solutions with the same viscosity `ν ≥ 0`, the same starting flow and the same force have\nthe same velocity at all times. This holds in every dimension. It does not say that a solution exists. -/\ntheorem periodic_uniqueness {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space n → Space n}\n    {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}\n    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)\n    (hw : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f w q) :\n    ∀ t ≥ 0, ∀ x, v x t = w x t := by\n  intro t ht x\n  obtain ⟨M, -, hM⟩ := exists_fderiv_bound hw.velocity_smooth hw.isOnePeriodic_velocity t\n  let d : Space n → ℝ → Space n := fun x s => v x s - w x s\n  have hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Ici 0) := hv.velocity_smooth.sub hw.velocity_smooth\n  let E : ℝ → ℝ := fun s => ∫ x in box n, ‖d x s‖ ^ 2\n  let E' : ℝ → ℝ := fun s => ∫ x in box n, 2 * inner ℝ (derivWithin (d x ·) (Ici 0) s) (d x s)\n  have hdE : ∀ s ≥ 0, HasDerivWithinAt E (E' s) (Ici 0) s := fun s hs => hasDerivWithinAt_energy hd hs\n  have h0 : E 0 = 0 := by simp [E, d, hv.initial_condition, hw.initial_condition]\n  have hnn : ∀ s, 0 ≤ E s := fun s => integral_nonneg fun x => by positivity\n  have hle : ∀ s ∈ Icc 0 t, E' s ≤ 2 * M * E s := fun s hs => energy_deriv_le hnu hv hw hs.1 (hM s hs)\n  have hE : E t = 0 := eq_zero_of_deriv_le hdE h0 hnn hle t ⟨ht, le_rfl⟩\n  have hmk : ContDiffOn ℝ ∞ (fun x : Space n => ((x, t) : Space n × ℝ)) univ :=\n    (contDiff_id.prodMk contDiff_const).contDiffOn\n  have hc : Continuous (fun x => d x t) := by\n    have h := hd.continuousOn.comp hmk.continuousOn (fun x _ => ⟨mem_univ _, ht⟩)\n    exact continuousOn_univ.mp h\n  have hper : IsOnePeriodic (fun x => d x t) := fun y i => by\n    have h1 := hv.isOnePeriodic_velocity t ht y i\n    have h2 := hw.isOnePeriodic_velocity t ht y i\n    simp only [d] at h1 h2 ⊢\n    rw [h1, h2]\n  exact sub_eq_zero.mp (eq_zero_of_integral_box hc hper hE x)\n\nend ClayNavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     }
   ]

@@ -35,7 +35,8 @@ of vectors (512 dimensions, int8) and 126 MB of text.
 dimensions, kept in full so that a shorter vector can be cut from it). Each has its own folder,
 `lemma-index` and `lemma-index-8b`, and `meta` records the model and the dimensions, so vectors of
 one are never compared with a question of the other. The 8B index can start from a copy of the 4B
-`records.tsv`. It has no floor yet (it refuses nothing) until one is chosen on the development questions.
+`records.tsv`. Its floor of 0.71 was chosen on the development questions. **Use the 4B:** on 891 public questions it is
+slightly better, and its index is one eighth of the size (`plan/mathlib-access.md`, result of trial 2).
 
 ## Evaluation
 
@@ -64,3 +65,16 @@ pi is irrational (not in the top 100, though grep finds it at once).
 - Lean confirms that a name exists, not that the lemma answers the question. Read the signature.
 - Short, famous facts without a docstring can be missed. Also try grep or `exact?`.
 - If you can guess the name, grep is about as good and quicker.
+
+## Serving it warm
+
+`lemma-finder serve --port 7701 [--leans 1]` keeps the index in memory and one or more Lean processes warm
+(lean-lsp-mcp children, `exact?` table built at start), and answers `health`, `search` and `check` requests in
+milliseconds. The contract other tools code to, and the measurements, are in `PROTOCOL.md`. In the project's
+service slot it is started from `.tillandsias/config.toml`; inside a forge, run it by hand with `--leans 1`.
+
+`lemma-finder text` builds the full-text index (tantivy, BM25) beside the vectors in about a second (41 MB);
+`serve` then answers `mode: "text"` too. What each mode finds, measured, is at the end of `PROTOCOL.md`.
+
+`lemma-finder eval file <questions.tsv>` scores any list of `label<TAB>declaration<TAB>question` lines and prints the first 50
+hits of each, which is what a reranker needs.

@@ -12,17 +12,18 @@ const TEXT_FORMAT: u32 = 2;
 
 pub struct Record<'a> {
     pub name: &'a str,
+    pub kind: &'a str,
     pub module: &'a str,
     pub line: &'a str,
     pub signature: &'a str,
-    doc: &'a str,
+    pub doc: &'a str,
 }
 
 fn parse(line: &str) -> Record<'_> {
     let mut f = line.split('\t');
     let mut next = || f.next().unwrap_or("");
     let (name, _kind, module, line) = (next(), next(), next(), next());
-    Record { name, module, line, signature: next(), doc: next() }
+    Record { name, kind: _kind, module, line, signature: next(), doc: next() }
 }
 
 /// Leaves out binders such as `{α β : Type u_1}`: long, and they say nothing.
@@ -149,6 +150,8 @@ pub fn build(minutes: u64) -> Res<()> {
 pub struct Index {
     records: String,
     vectors: Vec<u8>,
+    /// Where each record's line starts, so a record is found at once.
+    starts: Vec<usize>,
 }
 
 impl Index {
@@ -168,7 +171,13 @@ impl Index {
         if vectors.len() != records.lines().count() * profile().dim {
             return Err("not-ready: damaged index, rename `meta` and run `lemma-finder build`".into());
         }
-        Ok(Index { records, vectors })
+        let mut starts = vec![0];
+        starts.extend(records.match_indices('\n').map(|(i, _)| i + 1).filter(|&i| i < records.len()));
+        Ok(Index { records, vectors, starts })
+    }
+
+    pub fn len(&self) -> usize {
+        self.starts.len()
     }
 
     pub fn names(&self) -> impl Iterator<Item = &str> {
@@ -176,7 +185,9 @@ impl Index {
     }
 
     pub fn record(&self, i: usize) -> Record<'_> {
-        parse(self.records.lines().nth(i).unwrap_or(""))
+        let Some(&a) = self.starts.get(i) else { return parse("") };
+        let b = self.starts.get(i + 1).map_or(self.records.len(), |&b| b - 1);
+        parse(&self.records[a..b])
     }
 
     /// The k best (score, record number), best first.

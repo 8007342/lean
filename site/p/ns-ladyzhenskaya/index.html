@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ladyzhenskaya’s inequality in the plane · Lean progress board</title><meta name="description" content="In the plane, a flow cannot pile up in one spot unless its speed also changes quickly from place to place. The inequality says how much of one costs how much of the other. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#6a3fa0;--ad:#c9a8f5"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/" aria-current="page">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A low, wide bump and a tall, narrow one. The tall one has much steeper sides." focusable="false">
+<path class="si" d="M4 90 H156"/>
+<path class="sa" d="M6 90.0 L7 90.0 L8 90.0 L9 90.0 L10 90.0 L11 90.0 L12 90.0 L13 89.9 L14 89.9 L15 89.9 L16 89.9 L17 89.8 L18 89.7 L19 89.6 L20 89.5 L21 89.4 L22 89.2 L23 88.9 L24 88.6 L25 88.3 L26 87.8 L27 87.3 L28 86.6 L29 85.9 L30 85.0 L31 84.0 L32 83.0 L33 81.8 L34 80.4 L35 79.0 L36 77.5 L37 76.0 L38 74.4 L39 72.8 L40 71.2 L41 69.8 L42 68.4 L43 67.1 L44 66.0 L45 65.2 L46 64.5 L47 64.1 L48 64.0 L49 64.1 L50 64.5 L51 65.2 L52 66.0 L53 67.1 L54 68.4 L55 69.8 L56 71.2 L57 72.8 L58 74.4 L59 76.0 L60 77.5 L61 79.0 L62 80.4 L63 81.8 L64 83.0 L65 84.0 L66 85.0 L67 85.9 L68 86.6 L69 87.3 L70 87.8 L71 88.3 L72 88.6 L73 88.9 L74 89.2 L75 89.4 L76 89.5 L77 89.6 L78 89.7 L79 89.8 L80 89.9 L81 89.9 L82 89.9 L83 89.9 L84 90.0 L85 90.0 L86 90.0 L87 90.0 L88 90.0 L89 90.0 L90 90.0"/>
+<path class="sa" d="M101 90.0 L102 90.0 L103 90.0 L104 89.9 L105 89.8 L106 89.6 L107 89.2 L108 88.6 L109 87.5 L110 85.9 L111 83.4 L112 79.9 L113 75.1 L114 68.9 L115 61.3 L116 52.6 L117 43.2 L118 33.7 L119 25.1 L120 18.1 L121 13.6 L122 12.0 L123 13.6 L124 18.1 L125 25.1 L126 33.7 L127 43.2 L128 52.6 L129 61.3 L130 68.9 L131 75.1 L132 79.9 L133 83.4 L134 85.9 L135 87.5 L136 88.6 L137 89.2 L138 89.6 L139 89.8 L140 89.9 L141 90.0 L142 90.0 L143 90.0"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Ladyzhenskaya’s inequality in the plane</h1></div></div>
+<section aria-label="The problem"><p class="lead">In the plane, a flow cannot pile up in one spot unless its speed also changes quickly from place to place. The inequality says how much of one costs how much of the other.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo movablelimits="false">∫</mo><msup><mi>ℝ</mi><mn>2</mn></msup></msub><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>4</mn></msup><mo>≤</mo><mi>C</mi><msub><mo movablelimits="false">∫</mo><msup><mi>ℝ</mi><mn>2</mn></msup></msub><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><msub><mo movablelimits="false">∫</mo><msup><mi>ℝ</mi><mn>2</mn></msup></msub><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\int_{\mathbb{R}^2} |u|^4 \le C \int_{\mathbb{R}^2} |u|^2 \int_{\mathbb{R}^2} |Du|^2</code></pre></details>
+<p class="small">Source: This repository (rung 5 of the ladder in research/lean/millennium-formalisation-status.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Olga Ladyzhenskaya used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Mathlib has the general Sobolev inequality that we use. We have not searched for this exact statement elsewhere.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean">Mathlib: SobolevInequality</a>. The Gagliardo–Nirenberg–Sobolev inequality, the main tool of the proof here.</li>
+<li><a href="https://github.com/lean-dojo/PDEAtlas">PDEAtlas</a>. A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>We want to bound <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>4</mn></msup></mrow></math> in the plane by <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> and <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>ladyzhenskaya</code></summary><div class="target" id="statement-Ladyzhenskaya">
+<pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every `C¹` field `u` with compact support in the plane:</span>
+<span class="h3">`∫ |u|⁴ ≤ C (∫ |u|²) (∫ |Du|²)`. The size of `Du x` is its operator norm. -/</span>
+<span class="h2">theorem</span><span class="h4"> ladyzhenskaya</span> : ∃ C : ℝ, ∀ u : Space <span class="h1">2</span> → Space <span class="h1">2</span>, ContDiff ℝ <span class="h1">1</span> u → HasCompactSupport u →
+    ∫ x, ‖u x‖ ^ <span class="h1">4</span> ≤ C * (∫ x, ‖u x‖ ^ <span class="h1">2</span>) * ∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+<div class="target" id="defs-NavierStokes"><details class="decl" open><summary>Lean definition: <code>Space</code></summary>
+<div class="target" id="decl-Space"><pre class="shiki stmt"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>divergence</code></summary>
+<div class="target" id="decl-divergence"><pre class="shiki stmt"><code><span class="h3">/-- The divergence of a vector field: the sum of the `∂vᵢ/∂xᵢ`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> divergence</span> {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i <span class="h1">1</span>) i</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>IsSolution</code></summary>
+<div class="target" id="decl-IsSolution"><pre class="shiki stmt"><code><span class="h3">/-- The velocity `u` and pressure `p`, smooth up to time 0, solve</span>
+<span class="h3">`∂ₜu + (u·∇)u = νΔu - ∇p`, `div u = 0`. At time 0 the first equation follows by continuity. -/</span>
+<span class="h2">structure</span><span class="h4"> IsSolution</span> {n : ℕ} (ν : ℝ) (u : ℝ → Space n → Space n) (p : ℝ → Space n → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+  smooth_u : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => u z.<span class="h1">1</span> z.<span class="h1">2</span>) (Ici <span class="h1">0</span> ×ˢ univ)
+  smooth_p : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : ℝ × Space n => p z.<span class="h1">1</span> z.<span class="h1">2</span>) (Ici <span class="h1">0</span> ×ˢ univ)
+  momentum : ∀ t > <span class="h1">0</span>, ∀ x, deriv (<span class="h2">fun</span> s => u s x) t + fderiv ℝ (u t) x (u t x) =
+    ν • Δ (u t) x - gradient (p t) x
+  incompressible : ∀ t ≥ <span class="h1">0</span>, ∀ x, divergence (u t) x = <span class="h1">0</span></code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p></div></details></div></section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Use the square of the speed <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Let <math><mrow><mi>f</mi><mo>=</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math>. In the plane, Mathlib's Sobolev inequality says that</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mo movablelimits="false">∫</mo><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup><mo>≤</mo><mi>K</mi><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>f</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\int f^2 \le K \left(\int |Df|\right)^2.</code></pre></details></div>
+
+<p>The derivative of <math><mi>f</mi></math> is at most <math><mrow><mn>2</mn><mspace width="0.1667em"></mspace><mi>|</mi><mi>u</mi><mi>|</mi><mspace width="0.1667em"></mspace><mi>|</mi><mi>D</mi><mi>u</mi><mi>|</mi></mrow></math>. By the Cauchy–Schwarz inequality,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mn>2</mn><mspace width="0.1667em"></mspace><mi>|</mi><mi>u</mi><mi>|</mi><mspace width="0.1667em"></mspace><mi>|</mi><mi>D</mi><mi>u</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>4</mn><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left(\int 2\,|u|\,|Du|\right)^2 \le 4 \int |u|^2 \int |Du|^2.</code></pre></details></div>
+
+<p>Together this is the claim, with <math><mrow><mi>C</mi><mo>=</mo><mn>4</mn><mi>K</mi></mrow></math>. In space the Sobolev inequality has other exponents, and the same argument gives less.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>ladyzhenskaya</code></summary>
+<div class="target" id="decl-ladyzhenskaya"><pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every `C¹` field `u` with compact support in the plane:</span>
+<span class="h3">`∫ |u|⁴ ≤ C (∫ |u|²) (∫ |Du|²)`. The size of `Du x` is its operator norm. -/</span>
+<span class="h2">theorem</span><span class="h4"> ladyzhenskaya</span> : ∃ C : ℝ, ∀ u : Space <span class="h1">2</span> → Space <span class="h1">2</span>, ContDiff ℝ <span class="h1">1</span> u → HasCompactSupport u →
+    ∫ x, ‖u x‖ ^ <span class="h1">4</span> ≤ C * (∫ x, ‖u x‖ ^ <span class="h1">2</span>) * ∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><details class="pf"><summary>Lean proof, 61 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-ladyzhenskaya"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of ladyzhenskaya"><code><span class="h2">  let</span> K : ℝ≥<span class="h1">0</span> := lintegralPowLePowLIntegralFDerivConst (volume : Measure (Space <span class="h1">2</span>)) <span class="h1">2</span>
+  refine ⟨<span class="h1">4</span> * K, <span class="h2">fun</span> u hu hc => ?_⟩
+<span class="h2">  let</span> f : Space <span class="h1">2</span> → ℝ := <span class="h2">fun</span> x => ‖u x‖ ^ <span class="h1">2</span>
+<span class="h2">  have</span> hf : ContDiff ℝ <span class="h1">1</span> f := hu.norm_sq ℝ
+<span class="h2">  have</span> hfc : HasCompactSupport f := hc.comp_left (g := <span class="h2">fun</span> y => ‖y‖ ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+<span class="h2">  have</span> hDu : Continuous <span class="h2">fun</span> x => fderiv ℝ u x := hu.continuous_fderiv (<span class="h2">by</span> simp)
+<span class="h2">  have</span> hDc : HasCompactSupport <span class="h2">fun</span> x => fderiv ℝ u x := hc.fderiv ℝ
+<span class="h2">  have</span> hbd : ∀ x, ‖fderiv ℝ f x‖ₑ ≤ <span class="h1">2</span> * (‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) := <span class="h2">by</span>
+    intro x
+<span class="h2">    have</span> h := ((hu.differentiable (<span class="h2">by</span> simp)) x).hasFDerivAt.norm_sq
+<span class="h2">    have</span> h2 : ‖fderiv ℝ f x‖ ≤ <span class="h1">2</span> * (‖u x‖ * ‖fderiv ℝ u x‖) := <span class="h2">by</span>
+      refine ContinuousLinearMap.opNorm_le_bound _ (<span class="h2">by</span> positivity) <span class="h2">fun</span> w => ?_
+<span class="h2">      have</span> e : fderiv ℝ f x w = <span class="h1">2</span> * inner ℝ (u x) (fderiv ℝ u x w) := <span class="h2">by</span>
+        rw [<span class="h2">show</span> f = <span class="h2">fun</span> x => ‖u x‖ ^ <span class="h1">2</span><span class="h2"> from</span> rfl, h.fderiv]; simp
+      rw [e, norm_mul]
+<span class="h2">      have</span> a := norm_inner_le_norm (𝕜 := ℝ) (u x) (fderiv ℝ u x w)
+<span class="h2">      have</span> b := (fderiv ℝ u x).le_opNorm w
+<span class="h2">      have</span> := mul_le_mul_of_nonneg_left b (norm_nonneg (u x))
+      simp only [Real.norm_ofNat]
+      nlinarith
+<span class="h2">    have</span> := ENNReal.ofReal_le_ofReal h2
+    rwa [ofReal_norm, ENNReal.ofReal_mul (<span class="h2">by</span> norm_num), ENNReal.ofReal_mul (norm_nonneg _),
+      ofReal_norm, ofReal_norm, ENNReal.ofReal_ofNat] at this
+<span class="h2">  have</span> sob := lintegral_pow_le_pow_lintegral_fderiv (volume : Measure (Space <span class="h1">2</span>)) hf hfc
+    (p := <span class="h1">2</span>) (<span class="h2">by</span> simpa <span class="h2">using</span> Real.HolderConjugate.two_two)
+<span class="h2">  have</span> holder : (∫⁻ x, ‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) ^ <span class="h1">2</span> ≤
+      (∫⁻ x, ‖u x‖ₑ ^ <span class="h1">2</span>) * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">    have</span> h := ENNReal.lintegral_mul_le_Lp_mul_Lq volume Real.HolderConjugate.two_two
+      hu.continuous.eNorm.aemeasurable hDu.eNorm.aemeasurable
+<span class="h2">    have</span> h' := pow_le_pow_left h <span class="h1">2</span>
+    simp only [Pi.mul_apply, mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at h'
+    simpa <span class="h2">using</span> h'
+<span class="h2">  have</span> main : ∫⁻ x, ‖u x‖ₑ ^ <span class="h1">4</span> ≤
+<span class="h1">      4</span> * K * (∫⁻ x, ‖u x‖ₑ ^ <span class="h1">2</span>) * ∫⁻ x, ‖fderiv ℝ u x‖ₑ ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">    calc</span> ∫⁻ x, ‖u x‖ₑ ^ <span class="h1">4</span> = ∫⁻ x, ‖f x‖ₑ ^ (<span class="h1">2</span> : ℝ) := <span class="h2">by</span>
+          congr <span class="h1">1</span>; ext x
+<span class="h2">          have</span> : ‖f x‖ₑ = ‖u x‖ₑ ^ <span class="h1">2</span> := <span class="h2">by</span> simp [f]
+          rw [this]; norm_cast; rw [← pow_mul]
+      _ ≤ K * (∫⁻ x, ‖fderiv ℝ f x‖ₑ) ^ (<span class="h1">2</span> : ℝ) := sob
+      _ ≤ K * (∫⁻ x, <span class="h1">2</span> * (‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ)) ^ (<span class="h1">2</span> : ℝ) := <span class="h2">by</span>
+          gcongr <span class="h2">with</span> x; exact hbd x
+      _ = <span class="h1">4</span> * K * (∫⁻ x, ‖u x‖ₑ * ‖fderiv ℝ u x‖ₑ) ^ <span class="h1">2</span> := <span class="h2">by</span>
+          rw [lintegral_const_mul' _ _ (<span class="h2">by</span> simp)]
+          norm_cast; rw [mul_pow]; push_cast; ring
+      _ ≤ _ := <span class="h2">by</span> rw [mul_assoc (<span class="h1">4</span> * (K : ℝ≥<span class="h1">0</span>∞))]; gcongr
+<span class="h2">  have</span> conv : ∀ {G : <span class="h2">Type</span>} [NormedAddCommGroup G] (g : Space <span class="h1">2</span> → G) (k : ℕ), k ≠ <span class="h1">0</span> → Continuous g →
+      HasCompactSupport g → ∫⁻ x, ‖g x‖ₑ ^ k = ENNReal.ofReal (∫ x, ‖g x‖ ^ k) := <span class="h2">by</span>
+    intro G _ g k hk hg hgc
+    rw [ofReal_integral_eq_lintegral_ofReal]
+    · congr <span class="h1">1</span>; ext x; rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
+    · exact (hg.norm.pow k).integrable_of_hasCompactSupport
+        (hgc.comp_left (g := <span class="h2">fun</span> y => ‖y‖ ^ k) (<span class="h2">by</span> simp [hk]))
+    · exact Filter.Eventually.of_forall <span class="h2">fun</span> x => <span class="h2">by</span> positivity
+  rw [conv u <span class="h1">4</span> (<span class="h2">by</span> norm_num) hu.continuous hc, conv u <span class="h1">2</span> (<span class="h2">by</span> norm_num) hu.continuous hc,
+    conv _ <span class="h1">2</span> (<span class="h2">by</span> norm_num) hDu hDc] at main
+<span class="h2">  have</span> i1 : <span class="h1">0</span> ≤ ∫ x, ‖u x‖ ^ <span class="h1">2</span> := integral_nonneg <span class="h2">fun</span> x => <span class="h2">by</span> positivity
+<span class="h2">  have</span> i2 : <span class="h1">0</span> ≤ ∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span> := integral_nonneg <span class="h2">fun</span> x => <span class="h2">by</span> positivity
+  rw [← ENNReal.ofReal_le_ofReal_iff (<span class="h2">by</span> positivity)]
+  rw [ENNReal.ofReal_mul (<span class="h2">by</span> positivity), ENNReal.ofReal_mul (<span class="h2">by</span> positivity),
+    ENNReal.ofReal_mul (<span class="h2">by</span> norm_num), ENNReal.ofReal_coe_nnreal]
+  simpa <span class="h2">using</span> main</code></pre>
+</div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-Ladyzhenskaya"><p class="small"><a href="/blob/55b65caff127fc403acb30af620ff1ad6a7b4915.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Ladyzhenskaya's inequality in the plane</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">A classical fact, stated for this project (rung 5 of the ladder in</span>
+<span class="h3">`research/lean/millennium-formalisation-status.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-NavierStokes"><p class="small"><a href="/blob/db20b7041a5fbfb0f03a139efc8d6762c955a7d2.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definitions: the Navier–Stokes equations without outside force</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project, for smooth flows in</span>
+<span class="h3">`n`-dimensional space and all times `t ≥ 0`. This is not one of Clay's four statements: it asks for no</span>
+<span class="h3">bound on the energy and no decay.</span>
+
+<span class="h3">Lean's derivative is 0 where a function has none, so the equations mean what they should only together</span>
+<span class="h3">with the smoothness fields.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian ContDiff
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsSolution" title="Lean definition: IsSolution"><code>IsSolution</code></button>, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details>
+<details class="file"><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Ladyzhenskaya"><p class="small"><a href="/blob/fbcedfe3c757ebc811581fc188d4124be3eed960.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Ladyzhenskaya's inequality in the plane</span>
+
+<span class="h3">Apply Mathlib's Sobolev inequality to `|u|²`, whose derivative is at most `2 |u| |Du|`, then Cauchy–Schwarz.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory
+<span class="h2">open</span><span class="h2"> scoped</span> NNReal ENNReal
+
+<span class="h2">namespace</span> NavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ladyzhenskaya" title="Lean lemma, proved here: ladyzhenskaya"><code>ladyzhenskaya</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> NavierStokes</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-Space" role="dialog" aria-labelledby="pv-decl-Space-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Space" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Space-h" tabindex="-1" autofocus><code>Space</code></h3>
+<p><code>n</code>-dimensional Euclidean space.</p><pre class="plain stmt"><code>abbrev Space (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p><a href="#decl-Space">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-divergence" role="dialog" aria-labelledby="pv-decl-divergence-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-divergence" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-divergence-h" tabindex="-1" autofocus><code>divergence</code></h3>
+<p>The divergence of a vector field: the sum of the <code>∂vᵢ/∂xᵢ</code>.</p><pre class="plain stmt"><code>noncomputable def divergence {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i 1) i</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-divergence">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-IsSolution" role="dialog" aria-labelledby="pv-decl-IsSolution-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsSolution" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsSolution-h" tabindex="-1" autofocus><code>IsSolution</code></h3>
+<p>The velocity <code>u</code> and pressure <code>p</code>, smooth up to time 0, solve <code>∂ₜu + (u·∇)u = νΔu - ∇p</code>, <code>div u = 0</code>. At time 0 the first equation follows by continuity.</p><pre class="plain stmt"><code>structure IsSolution {n : ℕ} (ν : ℝ) (u : ℝ → Space n → Space n) (p : ℝ → Space n → ℝ) : Prop where
+  smooth_u : ContDiffOn ℝ ∞ (fun z : ℝ × Space n =&gt; u z.1 z.2) (Ici 0 ×ˢ univ)
+  smooth_p : ContDiffOn ℝ ∞ (fun z : ℝ × Space n =&gt; p z.1 z.2) (Ici 0 ×ˢ univ)
+  momentum : ∀ t &gt; 0, ∀ x, deriv (fun s =&gt; u s x) t + fderiv ℝ (u t) x (u t x) =
+    ν • Δ (u t) x - gradient (p t) x
+  incompressible : ∀ t ≥ 0, ∀ x, divergence (u t) x = 0</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-divergence" title="Lean definition: divergence"><code>divergence</code></button></p><p><a href="#decl-IsSolution">Full code, above the steps</a></p></div>
+<div popover class="pv" id="pv-decl-ladyzhenskaya" role="dialog" aria-labelledby="pv-decl-ladyzhenskaya-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ladyzhenskaya" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ladyzhenskaya-h" tabindex="-1" autofocus><code>ladyzhenskaya</code></h3>
+<p>One constant <code>C</code> works for every <code>C¹</code> field <code>u</code> with compact support in the plane: <code>∫ |u|⁴ ≤ C (∫ |u|²) (∫ |Du|²)</code>. The size of <code>Du x</code> is its operator norm.</p><pre class="plain stmt"><code>theorem ladyzhenskaya : ∃ C : ℝ, ∀ u : Space 2 → Space 2, ContDiff ℝ 1 u → HasCompactSupport u →
+    ∫ x, ‖u x‖ ^ 4 ≤ C * (∫ x, ‖u x‖ ^ 2) * ∫ x, ‖fderiv ℝ u x‖ ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button></p><p><a href="#decl-ladyzhenskaya">Full code, in step 1</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
