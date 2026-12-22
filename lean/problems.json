@@ -366,6 +366,174 @@
           }
         ]
       }
+    },
+    {
+      "id": "ns-sobolev-six",
+      "title": "Sobolev’s inequality in space",
+      "status": "statement",
+      "latex": "\\int_{\\mathbb{R}^3} |u|^6 \\le C \\left(\\int_{\\mathbb{R}^3} |Du|^2\\right)^3",
+      "source": "This repository (problem 5 in openspec/changes/millennium-program/plan.md)",
+      "notes": "A classical inequality, for once continuously differentiable fields that are zero outside a bounded region. The constant is not the best one.",
+      "decl": "NavierStokes.sobolev_six",
+      "module": "SobolevSix",
+      "plain": "In space, a flow that is very fast somewhere must also change quickly from place to place. The inequality turns a bound on the changes into a bound on the sharpest peaks.",
+      "known": "Sergei Sobolev’s theorem, a basic tool for the Navier–Stokes equations in space. Mathlib has the general inequality. This is its best-known case, written with plain integrals.",
+      "elsewhere": {
+        "formal": "stronger",
+        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Mathlib: SobolevInequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+            "note": "The Gagliardo–Nirenberg–Sobolev inequality, from which this follows."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mertens-first",
+      "title": "Mertens’ first theorem",
+      "status": "statement",
+      "latex": "\\sum_{p \\le x} \\frac{\\log p}{p} = \\log x + O(1)",
+      "source": "F. Mertens, 1874; stated in this repository (problem 11 in openspec/changes/millennium-program/plan.md)",
+      "notes": "With some constant, not with Mertens’ explicit one. The sum runs over primes.",
+      "decl": "Mertens.mertens_first",
+      "module": "MertensFirst",
+      "plain": "Give every prime p the weight log p divided by p. Add the weights of all primes up to x. The total stays within a fixed distance of log x, however large x is.",
+      "known": "Franz Mertens proved it in 1874, twenty-two years before the prime number theorem. It is textbook material.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "We searched Mathlib’s source for the name and did not find the theorem. We have not searched other projects.",
+        "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Chebyshev’s bound comes from Mathlib.",
+        "links": [
+          {
+            "label": "Mathlib: Chebyshev",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Chebyshev.lean",
+            "note": "Chebyshev’s bounds, and the sum over prime powers that the proof uses."
+          }
+        ]
+      }
+    },
+    {
+      "id": "loomis-whitney",
+      "title": "The Loomis–Whitney inequality in space",
+      "status": "statement",
+      "latex": "\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\right)^2 \\le \\iint f^2 \\iint g^2 \\iint h^2",
+      "source": "L. H. Loomis and H. Whitney, 1949; stated in this repository (problem 7 in openspec/changes/millennium-program/plan.md)",
+      "notes": "For measurable functions with values from 0 to infinity. The inequality for the volume of a body is the case where the functions are 0 or 1.",
+      "decl": "LoomisWhitney.loomis_whitney",
+      "module": "LoomisWhitney",
+      "plain": "Shine a light on a body from three sides and measure the three shadows. The volume of the body, squared, is at most the product of the areas of the shadows. This is the same fact for functions.",
+      "known": "Lynn Loomis and Hassler Whitney published it in 1949, for every dimension. Estimates for the Navier–Stokes equations in space use it.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Mathlib’s proof of the Sobolev inequality uses a related “grid-lines” lemma. We did not find this statement by name in Mathlib, and have not searched other projects.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Mathlib: SobolevInequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+            "note": "Contains the grid-lines lemma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "polya-vinogradov",
+      "title": "The Pólya–Vinogradov inequality",
+      "status": "statement",
+      "latex": "\\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C\\,\\sqrt{q}\\,\\log q",
+      "source": "G. Pólya and I. M. Vinogradov, 1918; stated in this repository (problem 12 in openspec/changes/millennium-program/plan.md)",
+      "notes": "For primitive characters, with some constant. The bound does not depend on the length of the interval.",
+      "decl": "PolyaVinogradov.polya_vinogradov",
+      "module": "PolyaVinogradov",
+      "plain": "A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is.",
+      "known": "George Pólya and Ivan Vinogradov found it independently in 1918. It is textbook material in number theory.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "Our plan lists a version inside the public Lean library for the Riemann hypothesis, as reported by our research notes. We did not read or build it.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. The size of the Gauss sum comes from Mathlib.",
+        "links": [
+          {
+            "label": "Mathlib: Gauss sums of Dirichlet characters",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/DirichletCharacter/GaussSum.lean",
+            "note": "Why the Gauss sum turns a primitive character into its inverse."
+          }
+        ]
+      }
+    },
+    {
+      "id": "mertens-second",
+      "title": "Mertens’ second theorem",
+      "status": "statement",
+      "latex": "\\sum_{p \\le x} \\frac1p = \\log\\log x + M + O\\!\\left(\\frac{1}{\\log x}\\right)",
+      "source": "F. Mertens, 1874; stated in this repository",
+      "notes": "With some constants, not with their values. The sum runs over primes, and x is at least 2.",
+      "decl": "Mertens.mertens_second",
+      "module": "MertensSecond",
+      "plain": "Add up 1/p for all primes p up to x. The total grows without end, but very slowly: like the logarithm of the logarithm of x, plus a fixed number. The error shrinks as x grows.",
+      "known": "Franz Mertens proved it in 1874. The fixed number is now called the Meissel–Mertens constant, about 0.2615.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "Mathlib proves that the sum grows without end. We did not find the rate in Mathlib, and have not searched other projects.",
+        "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. It uses our proof of the first theorem.",
+        "links": [
+          {
+            "label": "Mathlib: the sum of 1/p diverges",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean",
+            "note": "The weaker statement."
+          }
+        ]
+      }
+    },
+    {
+      "id": "smooth-extension",
+      "title": "Smooth functions that settle down can be continued",
+      "status": "statement",
+      "latex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\;\\Longrightarrow\\; f \\text{ extends smoothly past } a",
+      "source": "Classical, with Borel’s lemma; stated in this repository (problem 9 in openspec/changes/millennium-program/plan.md)",
+      "notes": "For functions of one real variable with values in any complete normed space. The continuation is not unique.",
+      "decl": "SmoothExtension.smooth_extension",
+      "module": "SmoothExtension",
+      "plain": "Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment.",
+      "known": "The main step is Émile Borel’s lemma of 1895: a smooth function can have any list of numbers as its derivatives at a point. Constructions of forced flows use this to continue a force past a final time.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "Our plan lists a version for flows inside a public Lean project on the Navier–Stokes equations, as reported by our research notes. We did not read or build it. We did not find Borel’s lemma in Mathlib.",
+        "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "NavierStokesAndEuler",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Known to us from its file list and our notes only."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zeta-zeros-near-height",
+      "title": "How many zeros zeta has near a given height",
+      "status": "statement",
+      "latex": "\\#\\{ s : \\zeta(s) = 0,\\ \\operatorname{Re} s \\ge \\tfrac12,\\ |\\operatorname{Im} s - T| \\le \\tfrac12 \\} \\le C \\log T",
+      "source": "Classical (Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9); stated in this repository, after problem 13 in openspec/changes/millennium-program/plan.md",
+      "notes": "For T at least 2, with some constant. It counts the zeros on the critical line and to the right of it, and each zero once, whatever its multiplicity. It says nothing about where in the strip the zeros are.",
+      "decl": "ZetaZeros.zeta_zeros_near_height",
+      "module": "ZetaZeros",
+      "plain": "The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T there are at most about log T zeros.",
+      "known": "A textbook step on the way to counting all zeros up to a height, which Riemann described in 1859 and von Mangoldt proved. It does not touch the Riemann hypothesis itself.",
+      "elsewhere": {
+        "formal": "unknown",
+        "text": "We did not find it in Mathlib, and have not searched other projects.",
+        "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Jensen’s bound for the number of zeros comes from Mathlib.",
+        "links": [
+          {
+            "label": "Mathlib: Jensen’s formula",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/Complex/JensenFormula.lean",
+            "note": "The bound for the number of zeros in a disc."
+          }
+        ]
+      }
     }
   ]
 }

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pólya–Vinogradov inequality · Lean progress board</title><meta name="description" content="A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#4a4ab0;--ad:#a9a9f5"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/" aria-current="page">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A path of short steps in changing directions that stays inside a dashed circle." focusable="false">
+<circle class="si" cx="80" cy="50" r="42" stroke-dasharray="4 5"/>
+<path class="sa" d="M80 50 L98 50 L107 34 L91 25 L73 25 L58 35 L50 51 L59 67 L77 70 L86 54 L104 57 L113 73 L95 78 L80 68 L64 78"/>
+<circle class="ft" cx="80" cy="50" r="4"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>The Pólya–Vinogradov inequality</h1></div></div>
+<section aria-label="The problem"><p class="lead">A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>M</mi><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></munder></mrow><mi>χ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">|</mo></mrow><mo>≤</mo><mi>C</mi><mspace width="0.1667em"></mspace><msqrt><mi>q</mi></msqrt><mspace width="0.1667em"></mspace><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\left|\sum_{M \le n &lt; N} \chi(n)\right| \le C\,\sqrt{q}\,\log q</code></pre></details>
+<p class="small">Source: G. Pólya and I. M. Vinogradov, 1918; stated in this repository (problem 12 in openspec/changes/millennium-program/plan.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> George Pólya and Ivan Vinogradov found it independently in 1918. It is textbook material in number theory.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. The size of the Gauss sum comes from Mathlib.</p>
+<p><strong>Elsewhere.</strong> Our plan lists a version inside the public Lean library for the Riemann hypothesis, as reported by our research notes. We did not read or build it.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/DirichletCharacter/GaussSum.lean">Mathlib: Gauss sums of Dirichlet characters</a>. Why the Gauss sum turns a primitive character into its inverse.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>χ</mi></math> be a primitive Dirichlet character modulo <math><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow></math>. Write <math><mrow><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>t</mi></mrow></msup></mrow></math>. We want a bound for <math><mrow><mi>S</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>M</mi><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></msub><mi>χ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> that does not depend on <math><mi>M</mi></math> and <math><mi>N</mi></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>polya_vinogradov</code></summary><div class="target" id="statement-PolyaVinogradov">
+<pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every modulus `q > 1`, every primitive Dirichlet character `χ` modulo `q` and every</span>
+<span class="h3">interval: the sum of `χ n` for `M ≤ n &#x3C; N` has absolute value at most `C √q log q`. -/</span>
+<span class="h2">theorem</span><span class="h4"> polya_vinogradov</span> : ∃ C : ℝ, ∀ (q : ℕ) (χ : DirichletCharacter ℂ q), <span class="h1">1</span> &#x3C; q → χ.IsPrimitive →
+    ∀ M N : ℕ, ‖∑ n ∈ Finset.Ico M N, χ (n : ZMod q)‖ ≤ C * √q * Real.log q := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Trade the character for waves <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Let <math><mrow><mi>τ</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>a</mi></msub><mover><mi>χ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the Gauss sum of the inverse character. Because <math><mi>χ</mi></math> is primitive, <math><mrow><mi>χ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>τ</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>a</mi></msub><mover><mi>χ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>n</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>n</mi></math>. Add this up over <math><mi>n</mi></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>S</mi><mspace width="0.1667em"></mspace><mi>τ</mi><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mi>a</mi></munder></mrow><mover><mi>χ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>M</mi><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></munder></mrow><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>n</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>S\,\tau = \sum_{a} \bar\chi(a) \sum_{M \le n &lt; N} e(an/q).</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>gaussSum_mul_sum</code></summary>
+<div class="target" id="decl-gaussSum_mul_sum"><pre class="shiki stmt"><code><span class="h3">/-- The Gauss sum of `χ⁻¹` times the character sum is a sum of geometric sums. -/</span>
+<span class="h2">theorem</span><span class="h4"> gaussSum_mul_sum</span> {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ⁻¹.IsPrimitive) (M N : ℕ) :
+    (∑ n ∈ Ico M N, χ (n : ZMod q)) * gaussSum χ⁻¹ ZMod.stdAddChar =
+      ∑ a : ZMod q, χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-gaussSum_mul_sum"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of gaussSum_mul_sum"><code>  simp_rw [mul_sum]
+  rw [sum_mul, sum_comm]
+  refine sum_congr rfl <span class="h2">fun</span> n _ => ?_
+<span class="h2">  have</span> h := gaussSum_mulShift_of_isPrimitive (ZMod.stdAddChar (N := q)) hχ (n : ZMod q)
+  rw [inv_inv] at h
+  rw [← h, gaussSum]
+  refine sum_congr rfl <span class="h2">fun</span> a _ => ?_
+  rw [AddChar.mulShift_apply, ← nsmul_eq_mul, AddChar.map_nsmul_eq_pow]</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Each wave cancels itself <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>The inner sum is geometric. However long it is, its absolute value is at most <math><mrow><mn>2</mn><mi>/</mi><mi>|</mi><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mn>1</mn><mi>|</mi></mrow></math>. The distance from <math><mrow><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> to <math><mn>1</mn></math> is <math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mi>a</mi><mi>/</mi><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and the sine is at least twice the distance from <math><mrow><mi>a</mi><mi>/</mi><mi>q</mi></mrow></math> to the nearer of <math><mn>0</mn></math> and <math><mn>1</mn></math>. So for <math><mrow><mn>0</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mi>q</mi></mrow></math> the inner sum is at most</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mi>q</mi><mn>2</mn></mfrac><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>+</mo><mfrac><mn>1</mn><mrow><mi>q</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\frac q2 \left(\frac1a + \frac1{q-a}\right).</code></pre></details></div>
+
+<p>For <math><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow></math> the wave does not cancel, but there <math><mrow><mover><mi>χ</mi><mo stretchy="false" class="wbk-acc" style="math-depth:0;">‾</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>norm_geom_sum_Ico_le</code></summary>
+<div class="target" id="decl-norm_geom_sum_Ico_le"><pre class="shiki stmt"><code><span class="h3">/-- A geometric sum on the unit circle is at most `2 / |z - 1|`, however long it is. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_geom_sum_Ico_le</span> {z : ℂ} (hz : ‖z‖ = <span class="h1">1</span>) (h1 : z ≠ <span class="h1">1</span>) (M N : ℕ) :
+    ‖∑ n ∈ Finset.Ico M N, z ^ n‖ ≤ <span class="h1">2</span> / ‖z - <span class="h1">1</span>‖ := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_geom_sum_Ico_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_geom_sum_Ico_le"><code>  rcases le_total M N <span class="h2">with</span> h | h
+  · rw [geom_sum_Ico h1 h, norm_div]
+    gcongr
+<span class="h2">    calc</span> ‖z ^ N - z ^ M‖ ≤ ‖z ^ N‖ + ‖z ^ M‖ := norm_sub_le _ _
+      _ = <span class="h1">2</span> := <span class="h2">by</span> simp [hz]; norm_num
+  · rw [Finset.Ico_eq_empty (<span class="h2">by</span> omega)]
+    simp only [Finset.sum_empty, norm_zero]
+    positivity</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>two_mul_min_le_sin</code></summary>
+<div class="target" id="decl-two_mul_min_le_sin"><pre class="shiki stmt"><code><span class="h3">/-- `sin (π t)` is at least twice the distance from `t` to the nearer of 0 and 1. -/</span>
+<span class="h2">theorem</span><span class="h4"> two_mul_min_le_sin</span> {t : ℝ} (h0 : <span class="h1">0</span> ≤ t) (h1 : t ≤ <span class="h1">1</span>) : <span class="h1">2</span> * min t (<span class="h1">1</span> - t) ≤ sin (π * t) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-two_mul_min_le_sin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of two_mul_min_le_sin"><code><span class="h2">  have</span> half : ∀ s : ℝ, <span class="h1">0</span> ≤ s → s ≤ <span class="h1">1</span> / <span class="h1">2</span> → <span class="h1">2</span> * s ≤ sin (π * s) := <span class="h2">by</span>
+    intro s hs hs'
+<span class="h2">    have</span> h := mul_le_sin (x := π * s) (<span class="h2">by</span> positivity) (<span class="h2">by</span> nlinarith [pi_pos])
+<span class="h2">    have</span> e : <span class="h1">2</span> / π * (π * s) = <span class="h1">2</span> * s := <span class="h2">by</span> field_simp
+    rwa [e] at h
+  rcases le_total t (<span class="h1">1</span> / <span class="h1">2</span>) <span class="h2">with</span> h | h
+  · rw [min_eq_left (<span class="h2">by</span> linarith)]
+    exact half t h0 h
+  · rw [min_eq_right (<span class="h2">by</span> linarith), ← sin_pi_sub, <span class="h2">show</span> π - π * t = π * (<span class="h1">1</span> - t) <span class="h2">by</span> ring]
+    exact half (<span class="h1">1</span> - t) (<span class="h2">by</span> linarith) (<span class="h2">by</span> linarith)</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>two_div_norm_stdAddChar_sub_one_le</code></summary>
+<div class="target" id="decl-two_div_norm_stdAddChar_sub_one_le"><pre class="shiki stmt"><code><span class="h3">/-- The additive character at `a ≠ 0` is far from 1, unless `a` is close to a multiple of `q`. -/</span>
+<span class="h2">theorem</span><span class="h4"> two_div_norm_stdAddChar_sub_one_le</span> {q : ℕ} [NeZero q] {a : ZMod q} (ha : a ≠ <span class="h1">0</span>) :
+    ZMod.stdAddChar a ≠ <span class="h1">1</span> ∧
+<span class="h1">      2</span> / ‖(ZMod.stdAddChar a : ℂ) - <span class="h1">1</span>‖ ≤ q / <span class="h1">2</span> * (<span class="h1">1</span> / (a.val : ℝ) + <span class="h1">1</span> / ((q : ℝ) - a.val)) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 34 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-two_div_norm_stdAddChar_sub_one_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of two_div_norm_stdAddChar_sub_one_le"><code><span class="h2">  have</span> hq : (<span class="h1">0</span> : ℝ) &#x3C; q := <span class="h2">by</span> exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne q)
+<span class="h2">  have</span> hv : (<span class="h1">0</span> : ℝ) &#x3C; a.val := <span class="h2">by</span> exact_mod_cast Nat.pos_of_ne_zero ((ZMod.val_ne_zero a).<span class="h1">2</span> ha)
+<span class="h2">  have</span> hv' : (a.val : ℝ) &#x3C; q := <span class="h2">by</span> exact_mod_cast ZMod.val_lt a
+<span class="h2">  have</span> hw : (<span class="h1">0</span> : ℝ) &#x3C; q - a.val := <span class="h2">by</span> linarith
+<span class="h2">  have</span> e : (ZMod.stdAddChar a : ℂ) = Complex.exp (Complex.I * ((<span class="h1">2</span> * π * (a.val / q) : ℝ) : ℂ)) := <span class="h2">by</span>
+    rw [ZMod.stdAddChar_apply, ZMod.toCircle_apply]
+    congr <span class="h1">1</span>
+    push_cast
+    ring
+<span class="h2">  have</span> s := two_mul_min_le_sin (t := a.val / q) (<span class="h2">by</span> positivity) ((div_le_one hq).<span class="h1">2</span> hv'.le)
+<span class="h2">  have</span> m : <span class="h1">0</span> &#x3C; min ((a.val : ℝ) / q) (<span class="h1">1</span> - a.val / q) := <span class="h2">by</span>
+    refine lt_min (<span class="h2">by</span> positivity) ?_
+    rw [sub_pos, div_lt_one hq]; exact hv'
+<span class="h2">  have</span> hn : ‖(ZMod.stdAddChar a : ℂ) - <span class="h1">1</span>‖ = <span class="h1">2</span> * sin (π * (a.val / q)) := <span class="h2">by</span>
+    rw [e, Complex.norm_exp_I_mul_ofReal_sub_one, <span class="h2">show</span><span class="h1"> 2</span> * π * ((a.val : ℝ) / q) / <span class="h1">2</span> = π * (a.val / q) <span class="h2">by</span> ring,
+      Real.norm_eq_abs, abs_of_nonneg (<span class="h2">by</span> linarith)]
+<span class="h2">  have</span> hpos : <span class="h1">0</span> &#x3C; ‖(ZMod.stdAddChar a : ℂ) - <span class="h1">1</span>‖ := <span class="h2">by</span> rw [hn]; linarith
+  refine ⟨<span class="h2">fun</span> h => <span class="h2">by</span> simp [h] at hpos, ?_⟩
+<span class="h2">  have</span> low : <span class="h1">4</span> * min ((a.val : ℝ) / q) (<span class="h1">1</span> - a.val / q) ≤ ‖(ZMod.stdAddChar a : ℂ) - <span class="h1">1</span>‖ := <span class="h2">by</span> rw [hn]; linarith
+<span class="h2">  calc</span><span class="h1"> 2</span> / ‖(ZMod.stdAddChar a : ℂ) - <span class="h1">1</span>‖ ≤ <span class="h1">2</span> / (<span class="h1">4</span> * min ((a.val : ℝ) / q) (<span class="h1">1</span> - a.val / q)) := <span class="h2">by</span> gcongr
+    _ ≤ q / <span class="h1">2</span> * (<span class="h1">1</span> / (a.val : ℝ) + <span class="h1">1</span> / ((q : ℝ) - a.val)) := <span class="h2">by</span>
+        rcases min_choice ((a.val : ℝ) / q) (<span class="h1">1</span> - a.val / q) <span class="h2">with</span> h | h
+        · rw [h]
+<span class="h2">          have</span> : <span class="h1">2</span> / (<span class="h1">4</span> * ((a.val : ℝ) / q)) = q / <span class="h1">2</span> * (<span class="h1">1</span> / a.val) := <span class="h2">by</span> field_simp; norm_num
+          rw [this]
+          gcongr
+          linarith [one_div_pos.<span class="h1">2</span> hw]
+        · rw [h]
+<span class="h2">          have</span> : <span class="h1">2</span> / (<span class="h1">4</span> * (<span class="h1">1</span> - (a.val : ℝ) / q)) = q / <span class="h1">2</span> * (<span class="h1">1</span> / (q - a.val)) := <span class="h2">by</span>
+<span class="h2">            have</span> : <span class="h1">1</span> - (a.val : ℝ) / q = (q - a.val) / q := <span class="h2">by</span> field_simp
+            rw [this]; field_simp; norm_num
+          rw [this]
+          gcongr
+          linarith [one_div_pos.<span class="h1">2</span> hv]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-two_mul_min_le_sin" title="Lean lemma, proved here: two_mul_min_le_sin"><code>two_mul_min_le_sin</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Add up the waves <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p><math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>a</mi><mo>&lt;</mo><mi>q</mi></mrow></msub><mn>1</mn><mi>/</mi><mi>a</mi></mrow></math> is at most <math><mrow><mn>1</mn><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi></mrow></math>, and the terms <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>q</mi><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> are the same numbers in the other order. So</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mi>S</mi><mspace width="0.1667em"></mspace><mi>τ</mi><mi>|</mi><mo>≤</mo><mi>q</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>|S\,\tau| \le q\,(1 + \log q).</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>sum_one_div_val_le</code></summary>
+<div class="target" id="decl-sum_one_div_val_le"><pre class="shiki stmt"><code><span class="h3">/-- Adding `1/v + 1/(q-v)` over the non-zero residues gives at most `2 (1 + log q)`. -/</span>
+<span class="h2">theorem</span><span class="h4"> sum_one_div_val_le</span> {q : ℕ} [NeZero q] :
+    ∑ a : ZMod q <span class="h2">with</span> a ≠ <span class="h1">0</span>, (<span class="h1">1</span> / (a.val : ℝ) + <span class="h1">1</span> / ((q : ℝ) - a.val)) ≤ <span class="h1">2</span> * (<span class="h1">1</span> + Real.log q) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 40 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sum_one_div_val_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sum_one_div_val_le"><code><span class="h2">  have</span> hq : <span class="h1">0</span> &#x3C; q := Nat.pos_of_ne_zero (NeZero.ne q)
+<span class="h2">  have</span> move : ∑ a : ZMod q <span class="h2">with</span> a ≠ <span class="h1">0</span>, (<span class="h1">1</span> / (a.val : ℝ) + <span class="h1">1</span> / ((q : ℝ) - a.val)) =
+      ∑ v ∈ Ico <span class="h1">1</span> q, (<span class="h1">1</span> / (v : ℝ) + <span class="h1">1</span> / ((q : ℝ) - v)) := <span class="h2">by</span>
+    refine sum_bij (<span class="h2">fun</span> a _ => a.val) ?_ ?_ ?_ ?_
+    · intro a ha
+<span class="h2">      have</span> := (ZMod.val_ne_zero a).<span class="h1">2</span> (mem_filter.<span class="h1">1</span> ha).<span class="h1">2</span>
+      exact mem_Ico.<span class="h1">2</span> ⟨<span class="h2">by</span> omega, ZMod.val_lt a⟩
+    · intro a _ b _ h
+      exact ZMod.val_injective q h
+    · intro v hv
+      obtain ⟨h1, h2⟩ := mem_Ico.<span class="h1">1</span> hv
+<span class="h2">      have</span> e : ((v : ZMod q)).val = v := ZMod.val_cast_of_lt h2
+      refine ⟨v, mem_filter.<span class="h1">2</span> ⟨mem_univ _, <span class="h2">fun</span> h => ?_⟩, e⟩
+      rw [h, ZMod.val_zero] at e
+      omega
+    · intro a _; rfl
+<span class="h2">  have</span> har : ∑ v ∈ Ico <span class="h1">1</span> q, <span class="h1">1</span> / (v : ℝ) ≤ <span class="h1">1</span> + Real.log q := <span class="h2">by</span>
+<span class="h2">    have</span> h := harmonic_le_one_add_log (q - <span class="h1">1</span>)
+    rw [harmonic_eq_sum_Icc] at h
+    push_cast at h
+<span class="h2">    have</span> e : Icc <span class="h1">1</span> (q - <span class="h1">1</span>) = Ico <span class="h1">1</span> q := <span class="h2">by</span> ext; simp; omega
+    rw [e] at h
+    simp_rw [one_div]
+    refine h.trans ?_
+    rcases Nat.eq_or_lt_of_le hq <span class="h2">with</span> h1 | h1
+    · simp [← h1]
+    · <span class="h2">have</span> : (<span class="h1">0</span> : ℝ) &#x3C; ((q - <span class="h1">1</span> : ℕ) : ℝ) := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> omega : <span class="h1">0</span> &#x3C; q - <span class="h1">1</span>)
+<span class="h2">      have</span> h3 : ((q - <span class="h1">1</span> : ℕ) : ℝ) ≤ q := <span class="h2">by</span> exact_mod_cast Nat.sub_le q <span class="h1">1</span>
+      gcongr
+<span class="h2">  have</span> refl : ∑ v ∈ Ico <span class="h1">1</span> q, <span class="h1">1</span> / ((q : ℝ) - v) = ∑ v ∈ Ico <span class="h1">1</span> q, <span class="h1">1</span> / (v : ℝ) := <span class="h2">by</span>
+    refine sum_bij' (<span class="h2">fun</span> v _ => q - v) (<span class="h2">fun</span> v _ => q - v) ?_ ?_ ?_ ?_ ?_
+    · intro v hv; <span class="h2">have</span> := mem_Ico.<span class="h1">1</span> hv; exact mem_Ico.<span class="h1">2</span> ⟨<span class="h2">by</span> omega, <span class="h2">by</span> omega⟩
+    · intro v hv; <span class="h2">have</span> := mem_Ico.<span class="h1">1</span> hv; exact mem_Ico.<span class="h1">2</span> ⟨<span class="h2">by</span> omega, <span class="h2">by</span> omega⟩
+    · intro v hv; <span class="h2">have</span> := mem_Ico.<span class="h1">1</span> hv; omega
+    · intro v hv; <span class="h2">have</span> := mem_Ico.<span class="h1">1</span> hv; omega
+    · intro v hv
+<span class="h2">      have</span> := mem_Ico.<span class="h1">1</span> hv
+      rw [Nat.cast_sub this.<span class="h1">2</span>.le]
+  rw [move, sum_add_distrib, refl]
+  linarith</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Divide by the Gauss sum <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Mathlib knows that <math><mrow><mi>|</mi><mi>τ</mi><mi>|</mi><mo>=</mo><msqrt><mi>q</mi></msqrt></mrow></math>. So <math><mrow><mi>|</mi><mi>S</mi><mi>|</mi><mo>≤</mo><msqrt><mi>q</mi></msqrt><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Since <math><mrow><mi>q</mi><mo>≥</mo><mn>2</mn></mrow></math>, the <math><mn>1</mn></math> is at most <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>q</mi><mi>/</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn></mrow></math>, and one constant is enough.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>norm_sum_le</code></summary>
+<div class="target" id="decl-norm_sum_le"><pre class="shiki stmt"><code><span class="h3">/-- The bound with the constant 1 and `1 + log q`. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_sum_le</span> {q : ℕ} (hq : <span class="h1">1</span> &#x3C; q) {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) (M N : ℕ) :
+    ‖∑ n ∈ Ico M N, χ (n : ZMod q)‖ ≤ √q * (<span class="h1">1</span> + Real.log q) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 33 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_sum_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_sum_le"><code><span class="h2">  haveI</span> : NeZero q := ⟨<span class="h2">by</span> omega⟩
+<span class="h2">  haveI</span> : Fact (<span class="h1">1</span> &#x3C; q) := ⟨hq⟩
+<span class="h2">  have</span> hq0 : (<span class="h1">0</span> : ℝ) &#x3C; q := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> omega : <span class="h1">0</span> &#x3C; q)
+<span class="h2">  have</span> hχ' : χ⁻¹.IsPrimitive := hχ.inv
+<span class="h2">  have</span> big : ‖∑ a : ZMod q, χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n‖ ≤ q * (<span class="h1">1</span> + Real.log q) := <span class="h2">by</span>
+<span class="h2">    have</span> zero : ∑ a : ZMod q, χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n =
+        ∑ a : ZMod q <span class="h2">with</span> a ≠ <span class="h1">0</span>, χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n := <span class="h2">by</span>
+      rw [sum_filter]
+      refine sum_congr rfl <span class="h2">fun</span> a _ => ?_
+      split_ifs <span class="h2">with</span> h
+      · rfl
+      · rw [not_not.<span class="h1">1</span> h, MulChar.map_zero, zero_mul]
+    rw [zero]
+<span class="h2">    calc</span> _ ≤ ∑ a : ZMod q <span class="h2">with</span> a ≠ <span class="h1">0</span>, ‖χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n‖ := _root_.norm_sum_le _ _
+      _ ≤ ∑ a : ZMod q <span class="h2">with</span> a ≠ <span class="h1">0</span>, (q : ℝ) / <span class="h1">2</span> * (<span class="h1">1</span> / (a.val : ℝ) + <span class="h1">1</span> / ((q : ℝ) - a.val)) := <span class="h2">by</span>
+          refine sum_le_sum <span class="h2">fun</span> a ha => ?_
+          obtain ⟨h1, h2⟩ := two_div_norm_stdAddChar_sub_one_le (mem_filter.<span class="h1">1</span> ha).<span class="h1">2</span>
+          rw [norm_mul]
+<span class="h2">          calc</span> _ ≤ <span class="h1">1</span> * ‖∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n‖ := <span class="h2">by</span>
+                gcongr; exact DirichletCharacter.norm_le_one _ _
+            _ ≤ _ := <span class="h2">by</span>
+                rw [one_mul]
+                exact (norm_geom_sum_Ico_le (<span class="h2">by</span> simp [ZMod.stdAddChar_apply]) h1 M N).trans h2
+      _ ≤ q * (<span class="h1">1</span> + Real.log q) := <span class="h2">by</span>
+          rw [← mul_sum]
+<span class="h2">          have</span> := mul_le_mul_of_nonneg_left (sum_one_div_val_le (q := q)) (<span class="h2">by</span> positivity : (<span class="h1">0</span> : ℝ) ≤ q / <span class="h1">2</span>)
+          linarith
+  rw [← gaussSum_mul_sum hχ', norm_mul, DirichletCharacter.norm_gaussSum_stdAddChar hχ'] at big
+<span class="h2">  have</span> hs : <span class="h1">0</span> &#x3C; √(q : ℝ) := Real.sqrt_pos.<span class="h1">2</span> hq0
+  refine le_of_mul_le_mul_right ?_ hs
+<span class="h2">  calc</span> _ ≤ q * (<span class="h1">1</span> + Real.log q) := big
+    _ = √q * √q * (<span class="h1">1</span> + Real.log q) := <span class="h2">by</span> rw [Real.mul_self_sqrt hq0.le]
+    _ = √q * (<span class="h1">1</span> + Real.log q) * √q := <span class="h2">by</span> ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-gaussSum_mul_sum" title="Lean lemma, proved here: gaussSum_mul_sum"><code>gaussSum_mul_sum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-two_div_norm_stdAddChar_sub_one_le" title="Lean lemma, proved here: two_div_norm_stdAddChar_sub_one_le"><code>two_div_norm_stdAddChar_sub_one_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-norm_geom_sum_Ico_le" title="Lean lemma, proved here: norm_geom_sum_Ico_le"><code>norm_geom_sum_Ico_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-sum_one_div_val_le" title="Lean lemma, proved here: sum_one_div_val_le"><code>sum_one_div_val_le</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>polya_vinogradov</code></summary>
+<div class="target" id="decl-polya_vinogradov"><pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every modulus `q > 1`, every primitive Dirichlet character `χ` modulo `q` and every</span>
+<span class="h3">interval: the sum of `χ n` for `M ≤ n &#x3C; N` has absolute value at most `C √q log q`. -/</span>
+<span class="h2">theorem</span><span class="h4"> polya_vinogradov</span> : ∃ C : ℝ, ∀ (q : ℕ) (χ : DirichletCharacter ℂ q), <span class="h1">1</span> &#x3C; q → χ.IsPrimitive →
+    ∀ M N : ℕ, ‖∑ n ∈ Finset.Ico M N, χ (n : ZMod q)‖ ≤ C * √q * Real.log q := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-polya_vinogradov"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of polya_vinogradov"><code>  refine ⟨<span class="h1">1</span> / Real.log <span class="h1">2</span> + <span class="h1">1</span>, <span class="h2">fun</span> q χ hq hχ M N => (norm_sum_le hq hχ M N).trans ?_⟩
+<span class="h2">  have</span> l2 : <span class="h1">0</span> &#x3C; Real.log <span class="h1">2</span> := Real.log_pos (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> h : Real.log <span class="h1">2</span> ≤ Real.log q := Real.log_le_log (<span class="h2">by</span> norm_num) (<span class="h2">by</span> exact_mod_cast hq)
+<span class="h2">  have</span> h1 : <span class="h1">1</span> ≤ <span class="h1">1</span> / Real.log <span class="h1">2</span> * Real.log q := <span class="h2">by</span>
+    rw [one_div, inv_mul_eq_div, le_div_iff₀ l2]; linarith
+<span class="h2">  calc</span> √q * (<span class="h1">1</span> + Real.log q) ≤ √q * (<span class="h1">1</span> / Real.log <span class="h1">2</span> * Real.log q + Real.log q) := <span class="h2">by</span> gcongr
+    _ = _ := <span class="h2">by</span> ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-norm_sum_le" title="Lean lemma, proved here: norm_sum_le"><code>norm_sum_le</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-PolyaVinogradov"><p class="small"><a href="/blob/aad8e78d071f2c324495138a9caa06d2acc011f3.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the Pólya–Vinogradov inequality for primitive characters</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">G. Pólya and I. M. Vinogradov, 1918, with an unspecified constant. Stated for this project (problem 12 in</span>
+<span class="h3">`openspec/changes/millennium-program/plan.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> PolyaVinogradov</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PolyaVinogradov</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-PolyaVinogradov"><p class="small"><a href="/blob/8ab2289eb4ecfe700e6d1c1b46008291649ada95.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.PolyaVinogradov.GeomSum
+<span class="h2">import</span> LeanBoard.Proofs.PolyaVinogradov.CharDist
+<span class="h2">import</span> LeanBoard.Proofs.PolyaVinogradov.HarmonicSum
+
+<span class="h3">/-!</span>
+<span class="h3"># The Pólya–Vinogradov inequality for primitive characters</span>
+
+<span class="h3">The Gauss sum turns `∑ χ n` into a sum of geometric sums, one for each non-zero residue `a`. Each is at most</span>
+<span class="h3">`2 / |e(a/q) - 1|`, and these add up to at most `q (1 + log q)`. The Gauss sum has absolute value `√q`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Finset
+
+<span class="h2">namespace</span> PolyaVinogradov</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-gaussSum_mul_sum" title="Lean lemma, proved here: gaussSum_mul_sum"><code>gaussSum_mul_sum</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_sum_le" title="Lean lemma, proved here: norm_sum_le"><code>norm_sum_le</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-polya_vinogradov" title="Lean lemma, proved here: polya_vinogradov"><code>polya_vinogradov</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PolyaVinogradov</code></pre></div></details>
+<details class="file"><summary>Lemma two_mul_min_le_sin <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-CharDist"><p class="small"><a href="/blob/55ebdeb3a152c1315edfcfa59c969ae3dc9a1f55.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Real
+
+<span class="h2">namespace</span> PolyaVinogradov</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-two_mul_min_le_sin" title="Lean lemma, proved here: two_mul_min_le_sin"><code>two_mul_min_le_sin</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-two_div_norm_stdAddChar_sub_one_le" title="Lean lemma, proved here: two_div_norm_stdAddChar_sub_one_le"><code>two_div_norm_stdAddChar_sub_one_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PolyaVinogradov</code></pre></div></details>
+<details class="file"><summary>Lemma norm_geom_sum_Ico_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-GeomSum"><p class="small"><a href="/blob/67941451f2cd2116a77a8e520c4b3da630d3f65c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">namespace</span> PolyaVinogradov</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_geom_sum_Ico_le" title="Lean lemma, proved here: norm_geom_sum_Ico_le"><code>norm_geom_sum_Ico_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PolyaVinogradov</code></pre></div></details>
+<details class="file"><summary>Lemma sum_one_div_val_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-HarmonicSum"><p class="small"><a href="/blob/9a1d3088c84e25c1d277b2f169c3790b1fda17e7.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Finset
+
+<span class="h2">namespace</span> PolyaVinogradov</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sum_one_div_val_le" title="Lean lemma, proved here: sum_one_div_val_le"><code>sum_one_div_val_le</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PolyaVinogradov</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-two_mul_min_le_sin" role="dialog" aria-labelledby="pv-decl-two_mul_min_le_sin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-two_mul_min_le_sin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-two_mul_min_le_sin-h" tabindex="-1" autofocus><code>two_mul_min_le_sin</code></h3>
+<p><code>sin (π t)</code> is at least twice the distance from <code>t</code> to the nearer of 0 and 1.</p><pre class="plain stmt"><code>theorem two_mul_min_le_sin {t : ℝ} (h0 : 0 ≤ t) (h1 : t ≤ 1) : 2 * min t (1 - t) ≤ sin (π * t) := by</code></pre>
+<p><a href="#decl-two_mul_min_le_sin">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-gaussSum_mul_sum" role="dialog" aria-labelledby="pv-decl-gaussSum_mul_sum-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-gaussSum_mul_sum" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-gaussSum_mul_sum-h" tabindex="-1" autofocus><code>gaussSum_mul_sum</code></h3>
+<p>The Gauss sum of <code>χ⁻¹</code> times the character sum is a sum of geometric sums.</p><pre class="plain stmt"><code>theorem gaussSum_mul_sum {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ⁻¹.IsPrimitive) (M N : ℕ) :
+    (∑ n ∈ Ico M N, χ (n : ZMod q)) * gaussSum χ⁻¹ ZMod.stdAddChar =
+      ∑ a : ZMod q, χ⁻¹ a * ∑ n ∈ Ico M N, (ZMod.stdAddChar a : ℂ) ^ n := by</code></pre>
+<p><a href="#decl-gaussSum_mul_sum">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-two_div_norm_stdAddChar_sub_one_le" role="dialog" aria-labelledby="pv-decl-two_div_norm_stdAddChar_sub_one_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-two_div_norm_stdAddChar_sub_one_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-two_div_norm_stdAddChar_sub_one_le-h" tabindex="-1" autofocus><code>two_div_norm_stdAddChar_sub_one_le</code></h3>
+<p>The additive character at <code>a ≠ 0</code> is far from 1, unless <code>a</code> is close to a multiple of <code>q</code>.</p><pre class="plain stmt"><code>theorem two_div_norm_stdAddChar_sub_one_le {q : ℕ} [NeZero q] {a : ZMod q} (ha : a ≠ 0) :
+    ZMod.stdAddChar a ≠ 1 ∧
+      2 / ‖(ZMod.stdAddChar a : ℂ) - 1‖ ≤ q / 2 * (1 / (a.val : ℝ) + 1 / ((q : ℝ) - a.val)) := by</code></pre>
+<p><a href="#decl-two_div_norm_stdAddChar_sub_one_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-norm_geom_sum_Ico_le" role="dialog" aria-labelledby="pv-decl-norm_geom_sum_Ico_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_geom_sum_Ico_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_geom_sum_Ico_le-h" tabindex="-1" autofocus><code>norm_geom_sum_Ico_le</code></h3>
+<p>A geometric sum on the unit circle is at most <code>2 / |z - 1|</code>, however long it is.</p><pre class="plain stmt"><code>theorem norm_geom_sum_Ico_le {z : ℂ} (hz : ‖z‖ = 1) (h1 : z ≠ 1) (M N : ℕ) :
+    ‖∑ n ∈ Finset.Ico M N, z ^ n‖ ≤ 2 / ‖z - 1‖ := by</code></pre>
+<p><a href="#decl-norm_geom_sum_Ico_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-sum_one_div_val_le" role="dialog" aria-labelledby="pv-decl-sum_one_div_val_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sum_one_div_val_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sum_one_div_val_le-h" tabindex="-1" autofocus><code>sum_one_div_val_le</code></h3>
+<p>Adding <code>1/v + 1/(q-v)</code> over the non-zero residues gives at most <code>2 (1 + log q)</code>.</p><pre class="plain stmt"><code>theorem sum_one_div_val_le {q : ℕ} [NeZero q] :
+    ∑ a : ZMod q with a ≠ 0, (1 / (a.val : ℝ) + 1 / ((q : ℝ) - a.val)) ≤ 2 * (1 + Real.log q) := by</code></pre>
+<p><a href="#decl-sum_one_div_val_le">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-norm_sum_le" role="dialog" aria-labelledby="pv-decl-norm_sum_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_sum_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_sum_le-h" tabindex="-1" autofocus><code>norm_sum_le</code></h3>
+<p>The bound with the constant 1 and <code>1 + log q</code>.</p><pre class="plain stmt"><code>theorem norm_sum_le {q : ℕ} (hq : 1 &lt; q) {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) (M N : ℕ) :
+    ‖∑ n ∈ Ico M N, χ (n : ZMod q)‖ ≤ √q * (1 + Real.log q) := by</code></pre>
+<p><a href="#decl-norm_sum_le">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-polya_vinogradov" role="dialog" aria-labelledby="pv-decl-polya_vinogradov-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-polya_vinogradov" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-polya_vinogradov-h" tabindex="-1" autofocus><code>polya_vinogradov</code></h3>
+<p>One constant <code>C</code> works for every modulus <code>q &gt; 1</code>, every primitive Dirichlet character <code>χ</code> modulo <code>q</code> and every interval: the sum of <code>χ n</code> for <code>M ≤ n &lt; N</code> has absolute value at most <code>C √q log q</code>.</p><pre class="plain stmt"><code>theorem polya_vinogradov : ∃ C : ℝ, ∀ (q : ℕ) (χ : DirichletCharacter ℂ q), 1 &lt; q → χ.IsPrimitive →
+    ∀ M N : ℕ, ‖∑ n ∈ Finset.Ico M N, χ (n : ZMod q)‖ ≤ C * √q * Real.log q := by</code></pre>
+<p><a href="#decl-polya_vinogradov">Full code, in step 4</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

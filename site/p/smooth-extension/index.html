@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smooth functions that settle down can be continued · Lean progress board</title><meta name="description" content="Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#00701a;--ad:#5fd07a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/" aria-current="page">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A solid curve reaches a dashed vertical line. A dashed curve carries it on without a corner." focusable="false">
+<path class="si" d="M92 8 V92" stroke-dasharray="3 4"/>
+<path class="sa" d="M10 78 C36 78 40 24 62 30 S82 58 92 56"/>
+<path class="sa" d="M92 56 C102 54 112 34 124 34 S142 46 152 46" stroke-dasharray="5 5"/>
+<circle class="ft" cx="92" cy="56" r="4"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Smooth functions that settle down can be continued</h1></div></div>
+<section aria-label="The problem"><p class="lead">Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><munder><mi>lim</mi><mrow><mi>x</mi><mo>→</mo><msup><mi>a</mi><mo form="prefix" stretchy="false">−</mo></msup></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mtext> exists for all </mtext><mi>k</mi><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>f</mi><mtext> extends smoothly past </mtext><mi>a</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\lim_{x \to a^-} f^{(k)}(x) \text{ exists for all } k \;\Longrightarrow\; f \text{ extends smoothly past } a</code></pre></details>
+<p class="small">Source: Classical, with Borel’s lemma; stated in this repository (problem 9 in openspec/changes/millennium-program/plan.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> The main step is Émile Borel’s lemma of 1895: a smooth function can have any list of numbers as its derivatives at a point. Constructions of forced flows use this to continue a force past a final time.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Our plan lists a version for flows inside a public Lean project on the Navier–Stokes equations, as reported by our research notes. We did not read or build it. We did not find Borel’s lemma in Mathlib.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/openai/NavierStokesAndEuler">NavierStokesAndEuler</a>. Known to us from its file list and our notes only.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>f</mi></math> be smooth before the point <math><mi>a</mi></math>, and let every derivative <math><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> tend to a limit <math><msub><mi>c</mi><mi>k</mi></msub></math> as <math><mi>x</mi></math> tends to <math><mi>a</mi></math> from below. We build a smooth function <math><mi>b</mi></math> with <math><mrow><msup><mi>b</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mi>k</mi></msub></mrow></math> for all <math><mi>k</mi></math>, and let it take over at <math><mi>a</mi></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>smooth_extension</code></summary><div class="target" id="statement-SmoothExtension">
+<pre class="shiki stmt"><code><span class="h3">/-- Let `f` be smooth before `a`, with values in a complete space, and let every derivative of `f` converge as `x`</span>
+<span class="h3">tends to `a` from below. Then some function that is smooth on the whole line equals `f` before `a`. -/</span>
+<span class="h2">theorem</span><span class="h4"> smooth_extension</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : ℝ → F} {a : ℝ}
+    (hf : ContDiffOn ℝ ∞ f (Iio a)) (h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[&#x3C;] a) (𝓝 l)) :
+    ∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>One term for one derivative <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>The first idea is the Taylor series <math><mrow><msub><mo movablelimits="false">∑</mo><mi>n</mi></msub><mfrac><msub><mi>c</mi><mi>n</mi></msub><mrow><mi>n</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow></mfrac><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math> (with <math><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow></math>), but it need not converge. So we cut each term off. Take a smooth function <math><msub><mi>φ</mi><mi>n</mi></msub></math> that equals <math><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup></math> near <math><mn>0</mn></math> and is <math><mn>0</mn></math> far away, and put</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>t</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>φ</mi><mi>n</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>M</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mrow><msup><mi>M</mi><mi class="tml-med-pad">n</mi></msup><mspace width="0.1667em"></mspace><mi>n</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow></mfrac><mspace width="0.1667em"></mspace><msub><mi>c</mi><mi>n</mi></msub><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>t_n(x) = \frac{\varphi_n(M x)}{M^n\, n!}\, c_n.</code></pre></details></div>
+
+<p>Near <math><mn>0</mn></math> this is still <math><mrow><mfrac><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mrow><mi>n</mi><mo form="postfix" stretchy="false" lspace="0em" rspace="0em">!</mo></mrow></mfrac><msub><mi>c</mi><mi>n</mi></msub></mrow></math>. So its <math><mi>n</mi></math>-th derivative at <math><mn>0</mn></math> is <math><msub><mi>c</mi><mi>n</mi></msub></math>, and all others there are <math><mn>0</mn></math>. For <math><mrow><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow></math> the <math><mi>k</mi></math>-th derivative has the factor <math><mrow><msup><mi>M</mi><mi class="tml-med-pad">k</mi></msup><mi>/</mi><msup><mi>M</mi><mi class="tml-med-pad">n</mi></msup><mo>≤</mo><mn>1</mn><mi>/</mi><mi>M</mi></mrow></math>. With <math><mi>M</mi></math> large enough it is at most <math><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi></mrow></msup></math> everywhere.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_cut_monomial</code></summary>
+<div class="target" id="decl-exists_cut_monomial"><pre class="shiki stmt"><code><span class="h3">/-- For every `n` there is a smooth function with compact support that equals `x ^ n` near 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_cut_monomial</span> (n : ℕ) : ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ φ =ᶠ[𝓝 <span class="h1">0</span>] <span class="h2">fun</span> x => x ^ n := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_cut_monomial"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_cut_monomial"><code><span class="h2">  let</span> χ : ContDiffBump (<span class="h1">0</span> : ℝ) := ⟨<span class="h1">1</span>, <span class="h1">2</span>, one_pos, one_lt_two⟩
+  refine ⟨<span class="h2">fun</span> x => x ^ n * χ x, (contDiff_id.pow n).mul χ.contDiff, χ.hasCompactSupport.mul_left, ?_⟩
+  filter_upwards [χ.eventuallyEq_one] <span class="h2">with</span> x hx
+  simp [hx]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>exists_bound_iteratedDeriv</code></summary>
+<div class="target" id="decl-exists_bound_iteratedDeriv"><pre class="shiki stmt"><code><span class="h3">/-- Each derivative of a smooth function with compact support is bounded. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_bound_iteratedDeriv</span> {φ : ℝ → ℝ} (h : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (k : ℕ) :
+    ∃ B, <span class="h1">0</span> ≤ B ∧ ∀ x, |iteratedDeriv k φ x| ≤ B := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_bound_iteratedDeriv"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_bound_iteratedDeriv"><code>  obtain ⟨B, hB⟩ := (h.continuous_iteratedFDeriv (m := k) (<span class="h2">by</span> exact_mod_cast le_top)).bounded_above_of_compact_support
+    (hc.iteratedFDeriv k)
+  refine ⟨B, (norm_nonneg _).trans (hB <span class="h1">0</span>), <span class="h2">fun</span> x => ?_⟩
+  rw [← Real.norm_eq_abs, ← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
+  exact hB x</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>exists_term</code></summary>
+<div class="target" id="decl-exists_term"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- One term of the series: its `n`-th derivative at 0 is `c`, all others there are 0, and its derivatives of order</span>
+<span class="h3">less than `n` are at most `2⁻ⁿ` everywhere. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_term</span> (n : ℕ) (c : F) : ∃ t : ℝ → F, ContDiff ℝ ∞ t ∧
+    (∀ k &#x3C; n, ∀ x, ‖iteratedDeriv k t x‖ ≤ (<span class="h1">1</span> / <span class="h1">2</span>) ^ n) ∧ (∀ k, ∃ B, ∀ x, ‖iteratedDeriv k t x‖ ≤ B) ∧
+    ∀ k, iteratedDeriv k t <span class="h1">0</span> = <span class="h2">if</span> k = n <span class="h2">then</span> c <span class="h2">else</span><span class="h1"> 0</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 52 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_term"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_term"><code>  obtain ⟨φ, hφ, hc, h0⟩ := exists_cut_monomial n
+  choose B hB0 hB <span class="h2">using</span> exists_bound_iteratedDeriv hφ hc
+<span class="h2">  let</span> S := ∑ k ∈ Finset.range n, B k
+<span class="h2">  have</span> hS : ∀ k &#x3C; n, B k ≤ S := <span class="h2">fun</span> k hk =>
+    Finset.single_le_sum (<span class="h2">fun</span> i _ => hB0 i) (Finset.mem_range.<span class="h1">2</span> hk)
+<span class="h2">  have</span> hS0 : <span class="h1">0</span> ≤ S := Finset.sum_nonneg <span class="h2">fun</span> i _ => hB0 i
+<span class="h2">  let</span> M : ℝ := <span class="h1">1</span> + <span class="h1">2</span> ^ n * (S * ‖c‖)
+<span class="h2">  have</span> hM1 : <span class="h1">1</span> ≤ M := <span class="h2">by</span> simp only [M]; linarith [<span class="h2">show</span><span class="h1"> 0</span> ≤ <span class="h1">2</span> ^ n * (S * ‖c‖) <span class="h2">by</span> positivity]
+<span class="h2">  have</span> hM0 : <span class="h1">0</span> &#x3C; M := <span class="h2">by</span> linarith
+<span class="h2">  let</span> a : ℝ := (M ^ n * n.factorial)⁻¹
+<span class="h2">  have</span> ha : <span class="h1">0</span> &#x3C; a := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hφM : ContDiff ℝ ∞ <span class="h2">fun</span> x => φ (M * x) := hφ.comp (contDiff_const.mul contDiff_id)
+<span class="h2">  have</span> hs : ContDiff ℝ ∞ <span class="h2">fun</span> x => a * φ (M * x) := contDiff_const.mul hφM
+<span class="h2">  have</span> hd : ∀ k x, iteratedDeriv k (<span class="h2">fun</span> x => (a * φ (M * x)) • c) x = (a * (M ^ k * iteratedDeriv k φ (M * x))) • c := <span class="h2">by</span>
+    intro k x
+    rw [iteratedDeriv_smul_const (hs.contDiffAt.of_le (<span class="h2">by</span> exact_mod_cast le_top)), iteratedDeriv_const_mul_field,
+      iteratedDeriv_comp_const_mul (hφ.of_le (<span class="h2">by</span> exact_mod_cast le_top))]
+<span class="h2">  have</span> hn : ∀ k x, ‖iteratedDeriv k (<span class="h2">fun</span> x => (a * φ (M * x)) • c) x‖ ≤ a * (M ^ k * B k) * ‖c‖ := <span class="h2">by</span>
+    intro k x
+    rw [hd, norm_smul, Real.norm_eq_abs, abs_mul, abs_of_pos ha, abs_mul, abs_of_pos (pow_pos hM0 k)]
+    gcongr
+    exact hB k _
+  refine ⟨<span class="h2">fun</span> x => (a * φ (M * x)) • c, hs.smul contDiff_const, <span class="h2">fun</span> k hk x => (hn k x).trans ?_, <span class="h2">fun</span> k => ⟨_, hn k⟩,
+<span class="h2">    fun</span> k => ?_⟩
+  · <span class="h2">have</span> hfac : (<span class="h1">1</span> : ℝ) ≤ n.factorial := <span class="h2">by</span> exact_mod_cast n.factorial_pos
+<span class="h2">    have</span> hpow : M ^ k * M ≤ M ^ n := <span class="h2">by</span> rw [← pow_succ]; exact pow_le_pow_right₀ hM1 hk
+<span class="h2">    have</span> h1 : a * M ^ k ≤ M⁻¹ := <span class="h2">by</span>
+      simp only [a]
+      rw [inv_mul_le_iff₀ (<span class="h2">by</span> positivity), ← div_eq_mul_inv, le_div_iff₀ hM0]
+<span class="h2">      calc</span> M ^ k * M ≤ M ^ n * <span class="h1">1</span> := <span class="h2">by</span> linarith
+        _ ≤ M ^ n * n.factorial := <span class="h2">by</span> gcongr
+<span class="h2">    calc</span> a * (M ^ k * B k) * ‖c‖ = a * M ^ k * (B k * ‖c‖) := <span class="h2">by</span> ring
+      _ ≤ M⁻¹ * (S * ‖c‖) :=
+          mul_le_mul h1 (mul_le_mul_of_nonneg_right (hS k hk) (norm_nonneg c))
+            (mul_nonneg (hB0 k) (norm_nonneg c)) (<span class="h2">by</span> positivity)
+      _ ≤ (<span class="h1">1</span> / <span class="h1">2</span>) ^ n := <span class="h2">by</span>
+          rw [inv_mul_le_iff₀ hM0, one_div, inv_pow, ← div_eq_mul_inv, le_div_iff₀ (<span class="h2">by</span> positivity)]
+          simp only [M]; linarith
+  · <span class="h2">have</span> hloc : (<span class="h2">fun</span> x => (a * φ (M * x)) • c) =ᶠ[𝓝 <span class="h1">0</span>] <span class="h2">fun</span> x => ((n.factorial : ℝ)⁻¹ * x ^ n) • c := <span class="h2">by</span>
+<span class="h2">      have</span> ht : Tendsto (<span class="h2">fun</span> x : ℝ => M * x) (𝓝 <span class="h1">0</span>) (𝓝 <span class="h1">0</span>) := <span class="h2">by</span>
+<span class="h2">        have</span> := (continuous_const_mul M).tendsto (<span class="h1">0</span> : ℝ)
+        rwa [mul_zero] at this
+      filter_upwards [ht.eventually h0] <span class="h2">with</span> x hx
+      rw [hx, mul_pow]
+      congr <span class="h1">1</span>
+      simp only [a]
+      field_simp
+    rw [hloc.iteratedDeriv_eq, iteratedDeriv_smul_const (<span class="h2">by</span> fun_prop), iteratedDeriv_const_mul_field,
+      iteratedDeriv_fun_pow_zero]
+    split_ifs <span class="h2">with</span> h
+    · rw [inv_mul_cancel₀ (<span class="h2">by</span> positivity), one_smul]
+    · simp</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_cut_monomial" title="Lean lemma, proved here: exists_cut_monomial"><code>exists_cut_monomial</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_bound_iteratedDeriv" title="Lean lemma, proved here: exists_bound_iteratedDeriv"><code>exists_bound_iteratedDeriv</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Borel's lemma <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Now <math><mrow><mi>b</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mi>n</mi></msub><msub><mi>t</mi><mi>n</mi></msub></mrow></math> converges, and so does the series of the <math><mi>k</mi></math>-th derivatives for each <math><mi>k</mi></math>: all but the first few terms are at most <math><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>n</mi></mrow></msup></math>. So <math><mi>b</mi></math> is smooth and may be differentiated term by term. At <math><mn>0</mn></math> only the term <math><mrow><mi>n</mi><mo>=</mo><mi>k</mi></mrow></math> is left, and <math><mrow><msup><mi>b</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mi>k</mi></msub></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>borel</code></summary>
+<div class="target" id="decl-borel"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Borel's lemma: any sequence is the sequence of derivatives at 0 of a smooth function. -/</span>
+<span class="h2">theorem</span><span class="h4"> borel</span> (c : ℕ → F) : ∃ b : ℝ → F, ContDiff ℝ ∞ b ∧ ∀ k, iteratedDeriv k b <span class="h1">0</span> = c k := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 21 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-borel"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of borel"><code>  choose t ht hsmall hbdd h0 <span class="h2">using</span><span class="h2"> fun</span> n => exists_term n (c n)
+  choose B hB <span class="h2">using</span> hbdd
+<span class="h2">  let</span> v : ℕ → ℕ → ℝ := <span class="h2">fun</span> k n => <span class="h2">if</span> k &#x3C; n <span class="h2">then</span> (<span class="h1">1</span> / <span class="h1">2</span>) ^ n <span class="h2">else</span> B n k
+<span class="h2">  have</span> hv : ∀ k, Summable (v k) := <span class="h2">by</span>
+    intro k
+    refine summable_geometric_two.congr_cofinite ?_
+    rw [Nat.cofinite_eq_atTop]
+    filter_upwards [eventually_gt_atTop k] <span class="h2">with</span> n hn
+    simp [v, hn]
+<span class="h2">  have</span> hle : ∀ k n x, ‖iteratedFDeriv ℝ k (t n) x‖ ≤ v k n := <span class="h2">by</span>
+    intro k n x
+    rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv]
+    simp only [v]
+    split_ifs <span class="h2">with</span> h
+    · exact hsmall n k h x
+    · exact hB n k x
+  refine ⟨<span class="h2">fun</span> x => ∑' n, t n x, contDiff_tsum (N := ⊤) ht (<span class="h2">fun</span> k _ => hv k) <span class="h2">fun</span> k n x _ => hle k n x, <span class="h2">fun</span> k => ?_⟩
+  rw [iteratedDeriv_eq_iteratedFDeriv, iteratedFDeriv_tsum_apply (N := ⊤) ht (<span class="h2">fun</span> k _ => hv k) (<span class="h2">fun</span> k n x _ => hle k n x)
+    le_top, tsum_eq_single k, ← iteratedDeriv_eq_iteratedFDeriv, h0, if_pos rfl]
+  intro n hn
+  rw [← norm_eq_zero, norm_iteratedFDeriv_eq_norm_iteratedDeriv, h0, if_neg (Ne.symm hn), norm_zero]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_term" title="Lean lemma, proved here: exists_term"><code>exists_term</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Fit the pieces together <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Use <math><mi>f</mi></math> before <math><mi>a</mi></math> and <math><mi>b</mi></math>, moved to <math><mi>a</mi></math>, from there on. Each derivative of the pieces matches at <math><mi>a</mi></math> in the limit. A continuous function whose derivative has a limit at a point is differentiable there, with that limit as its derivative. Apply this to each derivative in turn.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>contDiff_glue</code></summary>
+<div class="target" id="decl-contDiff_glue"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Two smooth pieces with matching derivatives at `a` fit together smoothly. -/</span>
+<span class="h2">theorem</span><span class="h4"> contDiff_glue</span> {f b : ℝ → F} {a : ℝ} (hf : ContDiffOn ℝ ∞ f (Iio a)) (hb : ContDiff ℝ ∞ b)
+    (h : ∀ k, Tendsto (iteratedDeriv k f) (𝓝[&#x3C;] a) (𝓝 (iteratedDeriv k b a))) :
+    ContDiff ℝ ∞ <span class="h2">fun</span> x => <span class="h2">if</span> x &#x3C; a <span class="h2">then</span> f x <span class="h2">else</span> b x := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 45 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiff_glue"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiff_glue"><code><span class="h2">  let</span> G : ℕ → ℝ → F := <span class="h2">fun</span> k x => <span class="h2">if</span> x &#x3C; a <span class="h2">then</span> iteratedDeriv k f x <span class="h2">else</span> iteratedDeriv k b x
+<span class="h2">  have</span> left : ∀ k, ∀ x &#x3C; a, G k =ᶠ[𝓝 x] iteratedDeriv k f := <span class="h2">fun</span> k x hx => <span class="h2">by</span>
+    filter_upwards [Iio_mem_nhds hx] <span class="h2">with</span> y hy
+    exact if_pos hy
+<span class="h2">  have</span> right : ∀ k, ∀ x > a, G k =ᶠ[𝓝 x] iteratedDeriv k b := <span class="h2">fun</span> k x hx => <span class="h2">by</span>
+    filter_upwards [Ioi_mem_nhds hx] <span class="h2">with</span> y hy
+    exact if_neg (not_lt.<span class="h1">2</span> (le_of_lt hy))
+<span class="h2">  have</span> hbd : ∀ k, Differentiable ℝ (iteratedDeriv k b) := <span class="h2">fun</span> k =>
+    hb.differentiable_iteratedDeriv k (<span class="h2">by</span> exact_mod_cast WithTop.coe_lt_top _)
+<span class="h2">  have</span> cont : ∀ k, ContinuousAt (G k) a := <span class="h2">by</span>
+    intro k
+<span class="h2">    have</span> e : G k a = iteratedDeriv k b a := if_neg (lt_irrefl a)
+    rw [continuousAt_iff_continuous_left'_right']
+    constructor
+    · rw [ContinuousWithinAt, e]
+      refine (h k).congr' ?_
+      filter_upwards [self_mem_nhdsWithin] <span class="h2">with</span> y hy
+      exact (if_pos hy).symm
+    · rw [ContinuousWithinAt, e]
+      refine ((hbd k).continuous.tendsto a |>.mono_left nhdsWithin_le_nhds).congr' ?_
+      filter_upwards [self_mem_nhdsWithin] <span class="h2">with</span> y hy
+      exact (if_neg (not_lt.<span class="h1">2</span> (le_of_lt hy))).symm
+<span class="h2">  have</span> off : ∀ k, ∀ x ≠ a, HasDerivAt (G k) (G (k + <span class="h1">1</span>) x) x := <span class="h2">by</span>
+    intro k x hx
+    rcases lt_or_gt_of_ne hx <span class="h2">with</span> hx | hx
+    · <span class="h2">have</span> hfx : ContDiffAt ℝ ∞ f x := hf.contDiffAt (Iio_mem_nhds hx)
+<span class="h2">      have</span> hd : DifferentiableAt ℝ (iteratedDeriv k f) x := <span class="h2">by</span>
+        rw [iteratedDeriv_eq_equiv_comp]
+        exact (LinearIsometryEquiv.differentiableAt _).comp x
+          (hfx.differentiableAt_iteratedFDeriv (<span class="h2">by</span> exact_mod_cast WithTop.coe_lt_top _))
+      rw [(left (k + <span class="h1">1</span>) x hx).eq_of_nhds, iteratedDeriv_succ]
+      exact hd.hasDerivAt.congr_of_eventuallyEq (left k x hx)
+    · rw [(right (k + <span class="h1">1</span>) x hx).eq_of_nhds, iteratedDeriv_succ]
+      exact (hbd k x).hasDerivAt.congr_of_eventuallyEq (right k x hx)
+<span class="h2">  have</span> all : ∀ k x, HasDerivAt (G k) (G (k + <span class="h1">1</span>) x) x := <span class="h2">fun</span> k x =>
+    hasDerivAt_of_hasDerivAt_of_ne' (off k) (cont k) (cont (k + <span class="h1">1</span>)) x
+<span class="h2">  have</span> eq : ∀ k, iteratedDeriv k (G <span class="h1">0</span>) = G k := <span class="h2">by</span>
+    intro k
+    induction k <span class="h2">with</span>
+    | zero => rw [iteratedDeriv_zero]
+    | succ k ih => rw [iteratedDeriv_succ, ih]; exact funext <span class="h2">fun</span> x => (all k x).deriv
+<span class="h2">  have</span> e0 : (<span class="h2">fun</span> x => <span class="h2">if</span> x &#x3C; a <span class="h2">then</span> f x <span class="h2">else</span> b x) = G <span class="h1">0</span> := <span class="h2">by</span> funext x; simp [G]
+  rw [e0]
+  exact contDiff_of_differentiable_iteratedDeriv (n := ⊤) <span class="h2">fun</span> k _ => <span class="h2">by</span>
+    rw [eq k]; exact <span class="h2">fun</span> x => (all k x).differentiableAt</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Together <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>The new function is smooth on the whole line and equals <math><mi>f</mi></math> before <math><mi>a</mi></math>. Many others do too: after <math><mi>a</mi></math> we may add any smooth function that is flat at <math><mi>a</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>smooth_extension</code></summary>
+<div class="target" id="decl-smooth_extension"><pre class="shiki stmt"><code><span class="h3">/-- Let `f` be smooth before `a`, with values in a complete space, and let every derivative of `f` converge as `x`</span>
+<span class="h3">tends to `a` from below. Then some function that is smooth on the whole line equals `f` before `a`. -/</span>
+<span class="h2">theorem</span><span class="h4"> smooth_extension</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : ℝ → F} {a : ℝ}
+    (hf : ContDiffOn ℝ ∞ f (Iio a)) (h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[&#x3C;] a) (𝓝 l)) :
+    ∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-smooth_extension"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of smooth_extension"><code>  choose l hl <span class="h2">using</span> h
+  obtain ⟨b, hb, hbl⟩ := borel l
+<span class="h2">  have</span> hs : ContDiff ℝ ∞ <span class="h2">fun</span> x => b (x - a) := hb.comp (contDiff_id.sub contDiff_const)
+  refine ⟨_, contDiff_glue hf hs <span class="h2">fun</span> k => ?_, <span class="h2">fun</span> x hx => if_pos hx⟩
+  rw [iteratedDeriv_comp_sub_const]
+  simpa [hbl k] <span class="h2">using</span> hl k</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-borel" title="Lean lemma, proved here: borel"><code>borel</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiff_glue" title="Lean lemma, proved here: contDiff_glue"><code>contDiff_glue</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-SmoothExtension"><p class="small"><a href="/blob/1707a89157d810612207d163a04ce9ec71221f14.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: a smooth function whose derivatives all converge at the end extends smoothly</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">A classical consequence of Borel's lemma, stated for this project (problem 9 in</span>
+<span class="h3">`openspec/changes/millennium-program/plan.md`, there with the end at time 1).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Filter Topology ContDiff Set
+
+<span class="h2">namespace</span> SmoothExtension</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SmoothExtension</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-SmoothExtension"><p class="small"><a href="/blob/0804f5c957623634fe2f4f5f461dc00712a51090.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.SmoothExtension.Borel
+<span class="h2">import</span> LeanBoard.Proofs.SmoothExtension.Glue
+
+<span class="h3">/-!</span>
+<span class="h3"># A smooth function whose derivatives all converge at the end extends smoothly</span>
+
+<span class="h3">Borel's lemma gives a smooth function whose derivatives at `a` are the limits. It continues `f` after `a`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Filter Topology ContDiff Set
+
+<span class="h2">namespace</span> SmoothExtension</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-smooth_extension" title="Lean lemma, proved here: smooth_extension"><code>smooth_extension</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SmoothExtension</code></pre></div></details>
+<details class="file"><summary>Lemma borel <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Borel"><p class="small"><a href="/blob/de534daff4363d9ba4cdeceacb71b6e4d1f9152c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.SmoothExtension.Term
+
+<span class="h2">open</span> Filter Topology ContDiff
+
+<span class="h2">namespace</span> SmoothExtension
+
+<span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-borel" title="Lean lemma, proved here: borel"><code>borel</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SmoothExtension</code></pre></div></details>
+<details class="file"><summary>Lemma contDiff_glue <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Glue"><p class="small"><a href="/blob/3b0870147f843f90fb0856d628e8fe9bf797f7a8.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Filter Topology ContDiff Set
+
+<span class="h2">namespace</span> SmoothExtension
+
+<span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-contDiff_glue" title="Lean lemma, proved here: contDiff_glue"><code>contDiff_glue</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SmoothExtension</code></pre></div></details>
+<details class="file"><summary>Lemma exists_cut_monomial <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Term"><p class="small"><a href="/blob/cbb645b219e89d8021200ca29926ab0175f20a8b.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Filter Topology ContDiff
+
+<span class="h2">namespace</span> SmoothExtension</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_cut_monomial" title="Lean lemma, proved here: exists_cut_monomial"><code>exists_cut_monomial</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_bound_iteratedDeriv" title="Lean lemma, proved here: exists_bound_iteratedDeriv"><code>exists_bound_iteratedDeriv</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_term" title="Lean lemma, proved here: exists_term"><code>exists_term</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SmoothExtension</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-exists_cut_monomial" role="dialog" aria-labelledby="pv-decl-exists_cut_monomial-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_cut_monomial" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_cut_monomial-h" tabindex="-1" autofocus><code>exists_cut_monomial</code></h3>
+<p>For every <code>n</code> there is a smooth function with compact support that equals <code>x ^ n</code> near 0.</p><pre class="plain stmt"><code>theorem exists_cut_monomial (n : ℕ) : ∃ φ : ℝ → ℝ, ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ φ =ᶠ[𝓝 0] fun x =&gt; x ^ n := by</code></pre>
+<p><a href="#decl-exists_cut_monomial">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_bound_iteratedDeriv" role="dialog" aria-labelledby="pv-decl-exists_bound_iteratedDeriv-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_bound_iteratedDeriv" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_bound_iteratedDeriv-h" tabindex="-1" autofocus><code>exists_bound_iteratedDeriv</code></h3>
+<p>Each derivative of a smooth function with compact support is bounded.</p><pre class="plain stmt"><code>theorem exists_bound_iteratedDeriv {φ : ℝ → ℝ} (h : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) (k : ℕ) :
+    ∃ B, 0 ≤ B ∧ ∀ x, |iteratedDeriv k φ x| ≤ B := by</code></pre>
+<p><a href="#decl-exists_bound_iteratedDeriv">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_term" role="dialog" aria-labelledby="pv-decl-exists_term-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_term" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_term-h" tabindex="-1" autofocus><code>exists_term</code></h3>
+<p>One term of the series: its <code>n</code>-th derivative at 0 is <code>c</code>, all others there are 0, and its derivatives of order less than <code>n</code> are at most <code>2⁻ⁿ</code> everywhere.</p><pre class="plain stmt"><code>theorem exists_term (n : ℕ) (c : F) : ∃ t : ℝ → F, ContDiff ℝ ∞ t ∧
+    (∀ k &lt; n, ∀ x, ‖iteratedDeriv k t x‖ ≤ (1 / 2) ^ n) ∧ (∀ k, ∃ B, ∀ x, ‖iteratedDeriv k t x‖ ≤ B) ∧
+    ∀ k, iteratedDeriv k t 0 = if k = n then c else 0 := by</code></pre>
+<p><a href="#decl-exists_term">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-borel" role="dialog" aria-labelledby="pv-decl-borel-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-borel" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-borel-h" tabindex="-1" autofocus><code>borel</code></h3>
+<p>Borel's lemma: any sequence is the sequence of derivatives at 0 of a smooth function.</p><pre class="plain stmt"><code>theorem borel (c : ℕ → F) : ∃ b : ℝ → F, ContDiff ℝ ∞ b ∧ ∀ k, iteratedDeriv k b 0 = c k := by</code></pre>
+<p><a href="#decl-borel">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-contDiff_glue" role="dialog" aria-labelledby="pv-decl-contDiff_glue-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiff_glue" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiff_glue-h" tabindex="-1" autofocus><code>contDiff_glue</code></h3>
+<p>Two smooth pieces with matching derivatives at <code>a</code> fit together smoothly.</p><pre class="plain stmt"><code>theorem contDiff_glue {f b : ℝ → F} {a : ℝ} (hf : ContDiffOn ℝ ∞ f (Iio a)) (hb : ContDiff ℝ ∞ b)
+    (h : ∀ k, Tendsto (iteratedDeriv k f) (𝓝[&lt;] a) (𝓝 (iteratedDeriv k b a))) :
+    ContDiff ℝ ∞ fun x =&gt; if x &lt; a then f x else b x := by</code></pre>
+<p><a href="#decl-contDiff_glue">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-smooth_extension" role="dialog" aria-labelledby="pv-decl-smooth_extension-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-smooth_extension" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-smooth_extension-h" tabindex="-1" autofocus><code>smooth_extension</code></h3>
+<p>Let <code>f</code> be smooth before <code>a</code>, with values in a complete space, and let every derivative of <code>f</code> converge as <code>x</code> tends to <code>a</code> from below. Then some function that is smooth on the whole line equals <code>f</code> before <code>a</code>.</p><pre class="plain stmt"><code>theorem smooth_extension {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : ℝ → F} {a : ℝ}
+    (hf : ContDiffOn ℝ ∞ f (Iio a)) (h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[&lt;] a) (𝓝 l)) :
+    ∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a) := by</code></pre>
+<p><a href="#decl-smooth_extension">Full code, in step 4</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

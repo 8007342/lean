@@ -2,6 +2,8 @@
 -- Decides which problems are proved, and writes lean/check-report.json.
 --
 --   lua scripts/check_proofs.lua            check every problem that has a "module"
+--   lua scripts/check_proofs.lua --changed  the same, but keep the last "kernel-checked" of a problem when nothing
+--                                           it depends on has changed; for work in progress, not for a release
 --   lua scripts/check_proofs.lua --cheats   check that false proofs are rejected
 --   lua scripts/check_proofs.lua --lock     record the hashes of the trusted files
 --
@@ -88,6 +90,14 @@ local function each(items, cmd, done)
   end
 end
 
+-- Wall time of a stage, in whole seconds, on stderr.
+local clock = os.time()
+local function lap(stage)
+  local now = os.time()
+  io.stderr:write(("time: %s %d s\n"):format(stage, now - clock))
+  clock = now
+end
+
 -- Checks {decl, stmt, proof} items; fills level, axioms, reason.
 local function check(items)
   local replay = {}
@@ -103,6 +113,7 @@ local function check(items)
       replay[#replay + 1] = it
     end
   end)
+  lap("statements and axioms of " .. #items)
   each(replay, function(it)
     -- leanchecker also replays every module whose name starts with a given one, all at once, and each
     -- replay loads Mathlib. One thread makes it replay them in turn, so memory stays that of one replay.
@@ -117,6 +128,55 @@ local function check(items)
       it.level, it.reason, it.detail = "rejected", "the kernel replay failed", out
     end
   end)
+  lap("kernel replay of " .. #replay)
+end
+
+-- For --changed. A verdict depends only on the tools below and on the files a problem uses, so an unchanged
+-- "kernel-checked" can be kept. Any mention of a module counts as a use: too many files is safe, too few is not.
+local TOOLS = { "lean-toolchain", "lake-manifest.json", "lakefile.toml", "CheckProof.lean", "../scripts/check_proofs.lua" }
+local function files_used(roots, known)
+  local seen, todo = {}, {}
+  local function add(module)
+    local path = module:gsub("%.", "/") .. ".lean"
+    if known[path] and not seen[path] then seen[path] = true; todo[#todo + 1] = path end
+  end
+  for _, m in ipairs(roots) do add(m) end
+  while #todo > 0 do
+    local f = assert(io.open(LEAN .. "/" .. table.remove(todo)))
+    for m in f:read("a"):gmatch("LeanBoard[%w_%.]*") do add((m:gsub("%.$", ""))) end
+    f:close()
+  end
+  return seen
+end
+-- Fills level, axioms and reason from the last report where that is allowed; returns the items still to check.
+local function keep_unchanged(items, inputs)
+  local old, level, axioms = {}, {}, {}
+  local report = io.open(LEAN .. "/check-report.json")
+  if not report then return items end
+  report:close()
+  for _, line in ipairs(list([[jq -r '.inputs | to_entries[] | [.key, .value] | @tsv' check-report.json]])) do
+    local path, sha = line:match("^([^\t]+)\t(%x+)$")
+    if path then old[path] = sha end
+  end
+  for _, line in ipairs(list([[jq -r '.results | to_entries[] | [.key + "|" + .value.decl + "|" + .value.module, .value.level, (.value.axioms | join(","))] | @tsv' check-report.json]])) do
+    local key, l, a = line:match("^([^\t]+)\t([^\t]+)\t([^\t]*)$")
+    if key then level[key], axioms[key] = l, a end
+  end
+  for _, p in ipairs(TOOLS) do if not inputs[p] or old[p] ~= inputs[p] then return items end end
+  local todo = {}
+  for _, it in ipairs(items) do
+    local key = it.id .. "|" .. it.decl .. "|" .. it.module
+    local same = level[key] == "kernel-checked"
+    local used = files_used({ it.stmt, it.proof }, inputs)
+    if not next(used) then same = false end
+    for path in pairs(used) do if old[path] ~= inputs[path] then same = false end end
+    if same then
+      it.level, it.axioms, it.reason, it.kept = "kernel-checked", axioms[key], "", true
+    else
+      todo[#todo + 1] = it
+    end
+  end
+  return todo
 end
 
 local function json(s)
@@ -137,7 +197,7 @@ local function lock_command()
   print("locked " .. #files .. " trusted files")
 end
 
-local function problems_command()
+local function problems_command(changed_only)
   local wrong = lock_mismatch(read_lock(), hashes(trusted_files()))
   if wrong then
     die(wrong .. " does not match lean/statements.lock. If the statement was meant to change, "
@@ -148,6 +208,7 @@ local function problems_command()
     .. "find LeanBoard -name '*.lean'; } | LC_ALL=C sort")
   local inputs = hashes(input_files)
   capture("lake build 2>&1")
+  lap("build")
 
   local items = {}
   for _, line in ipairs(list([[jq -r '.problems[] | select(.module) | [.id, .decl, .module] | @tsv' problems.json]])) do
@@ -156,7 +217,7 @@ local function problems_command()
     items[#items + 1] = { id = id, decl = decl, module = module,
       stmt = "LeanBoard.Statements." .. module, proof = "LeanBoard.Proofs." .. module }
   end
-  check(items)
+  check(changed_only and keep_unchanged(items, inputs) or items)
 
   -- A file edited while the check ran would otherwise be recorded as checked.
   local after = hashes(input_files)
@@ -173,7 +234,7 @@ local function problems_command()
     for j, a in ipairs(ax) do ax[j] = json(a) end
     res[i] = ('    %s: {\n      "decl": %s,\n      "module": %s,\n      "level": %s,\n      "axioms": [%s],\n      "reason": %s\n    }')
       :format(json(it.id), json(it.decl), json(it.module), json(it.level), table.concat(ax, ", "), json(it.reason))
-    print(it.id .. ": " .. it.level .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
+    print(it.id .. ": " .. it.level .. (it.kept and " (unchanged since the last check)" or "") .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
     if it.detail then io.stderr:write(it.detail) end
   end
   local toolchain = capture("cat lean-toolchain"):gsub("%s+$", "")
@@ -191,6 +252,7 @@ local EXPECT = {
   HiddenAxiom = { "extra-axioms", "Cheats.hidden" },
   HonestDefinition = { "kernel-checked", "" },
   HonestPigeonhole = { "kernel-checked", "" },
+  OtherDefinition = { "rejected", "which the statement does not use" },
   NativeDecide = { "extra-axioms", "native_decide" },
   RedefinedNotion = { "rejected", "defined in Cheats.Proofs" },
   ShadowedName = { "rejected", "statement differs" },
@@ -232,6 +294,6 @@ local function cheats_command()
   print("All verdicts correct.")
 end
 
-local commands = { ["--cheats"] = cheats_command, ["--lock"] = lock_command }
+local commands = { ["--cheats"] = cheats_command, ["--changed"] = function() problems_command(true) end, ["--lock"] = lock_command }
 if arg[1] and not commands[arg[1]] then die("unknown option " .. arg[1]) end
 (commands[arg[1]] or problems_command)()
