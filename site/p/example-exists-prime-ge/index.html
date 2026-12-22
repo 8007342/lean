@@ -18,7 +18,23 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif" data-motif="primes-line"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 2 to 31 on a line, with the primes marked. Above 20 the next prime is 23." focusable="false">
+<figure class="scene"><img src="/art/example-exists-prime-ge-800.webp" srcset="/art/example-exists-prime-ge-800.webp 800w, /art/example-exists-prime-ge.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="At dusk a small robot runs beside a path of stepping stones that reaches over the horizon. It has just passed a glowing stone, and another one glows further on."></figure><div class="under"><p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Example: a prime above every n</h1></div>
+<section aria-label="The problem"><p class="lead">However large a number you pick, there is a prime at least that large.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∀</mi><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo separator="true">,</mo><mtext> </mtext><mi>∃</mi><mi>p</mi><mo>≥</mo><mi>n</mi><mo separator="true">,</mo><mtext> </mtext><mi>p</mi><mtext> prime</mtext></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\forall n \in \mathbb{N},\ \exists p \ge n,\ p \text{ prime}</code></pre></details>
+<p class="small">Source: This repository (toolchain smoke test)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Written here as a test of the tools. The proof is one line that uses Mathlib’s own theorem.</p>
+<p><strong>Elsewhere.</strong> Already in Mathlib, Lean’s mathematics library.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html">Mathlib: Nat.exists_infinite_primes</a>. The library theorem that says the same.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 2 to 31 on a line, with the primes marked. Above 20 the next prime is 23." focusable="false">
 <line class="sl" x1="6" y1="60" x2="154" y2="60"/>
 <circle class="fa" cx="6.0" cy="60" r="4.2"/>
 <circle class="fa" cx="11.1" cy="60" r="4.2"/>
@@ -53,24 +69,7 @@
 <path class="sa" d="M97.9 50 Q105.5 34 113.2 50"/>
 <path class="sa" d="M108.6 47.4 L113.2 50 L114 44.6"/>
 <text class="tx" x="97.9" y="82" text-anchor="middle">n = 20</text><text class="tx" x="121.2" y="82" text-anchor="middle">23</text>
-</svg></div><div>
-<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Example: a prime above every n</h1></div></div>
-<section aria-label="The problem"><p class="lead">However large a number you pick, there is a prime at least that large.</p>
-<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∀</mi><mi>n</mi><mo>∈</mo><mi>ℕ</mi><mo separator="true">,</mo><mtext> </mtext><mi>∃</mi><mi>p</mi><mo>≥</mo><mi>n</mi><mo separator="true">,</mo><mtext> </mtext><mi>p</mi><mtext> prime</mtext></mrow></math></div>
-<details><summary>LaTeX source</summary><pre class="plain"><code>\forall n \in \mathbb{N},\ \exists p \ge n,\ p \text{ prime}</code></pre></details>
-<p class="small">Source: This repository (toolchain smoke test)</p></section>
-<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
-<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
-<li class="info"><strong>Known result. It was not first proved here.</strong> Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.</li>
-<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
-<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
-<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
-<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
-<p><strong>Made here.</strong> Written here as a test of the tools. The proof is one line that uses Mathlib’s own theorem.</p>
-<p><strong>Elsewhere.</strong> Already in Mathlib, Lean’s mathematics library.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html">Mathlib: Nat.exists_infinite_primes</a>. The library theorem that says the same.</li></ul></section>
-<section id="proof"><h2>The proof, explained</h2><section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+</svg></div><figcaption class="small">The numbers 2 to 31 on a line, with the primes marked. Above 20 the next prime is 23.</figcaption></figure><section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
 <p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
 <details class="decl" open><summary>Lean statement, locked: <code>exists_prime_ge</code></summary><div class="target" id="statement-ExistsPrimeGe">
 <pre class="shiki stmt"><code><span class="h3">/-- Euclid: above every natural number there is a prime. -/</span>

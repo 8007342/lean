@@ -18,18 +18,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif" data-motif="nested-multiples"><svg viewBox="0 0 160 100" role="img" aria-label="Each box holds the next: the least common multiple of 2, then of 2 and 3, then of 2, 3 and 5, then of 2, 3, 5 and 7, which is 210." focusable="false">
-<rect class="ft" x="6" y="6" width="148" height="88" rx="6"/>
-<text class="tx" x="12" y="19">2</text>
-<rect class="ft" x="15" y="15" width="130" height="70" rx="6"/>
-<text class="tx" x="21" y="28">6</text>
-<rect class="ft" x="24" y="24" width="112" height="52" rx="6"/>
-<text class="tx" x="30" y="37">30</text>
-<rect class="ft" x="33" y="33" width="94" height="34" rx="6"/>
-<text class="tx" x="39" y="46">210</text>
-</svg></div><div>
-<p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Erdős 269: the infinite-P case is irrational</h1></div></div>
+<figure class="scene"><img src="/art/erdos-269-infinite-800.webp" srcset="/art/erdos-269-infinite-800.webp 800w, /art/erdos-269-infinite.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A pink axolotl gathers golden light in a glass jar. Beside it a row of open crates, each big enough to hold the one before it, runs out of the picture into bright light. Over each crate hangs a drop of light, each smaller than the last."></figure><div class="under"><p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Erdős 269: the infinite-P case is irrational</h1></div>
 <section aria-label="The problem"><p class="lead">Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.</p>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>P</mi><mtext> an infinite set of primes</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></munder></mrow><mfrac><mn>1</mn><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></mfrac><mo>∉</mo><mi>ℚ</mi></mrow></math></div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>P \text{ an infinite set of primes} \implies \sum_{n\ge 1} \frac{1}{[a_1,\dots,a_n]} \notin \mathbb{Q}</code></pre></details>
@@ -45,7 +35,16 @@
 <p><strong>Elsewhere.</strong> We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean">Formal Conjectures, problem 269</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026.</li>
 <li><a href="https://www.erdosproblems.com/269">erdosproblems.com, problem 269</a>. The problem’s home page, with its history. Named by the source; we could not open it from this workspace.</li></ul></section>
-<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude (planner and coordinator). No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<section id="proof"><h2>The proof, explained</h2><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Each box holds the next: the least common multiple of 2, then of 2 and 3, then of 2, 3 and 5, then of 2, 3, 5 and 7, which is 210." focusable="false">
+<rect class="ft" x="6" y="6" width="148" height="88" rx="6"/>
+<text class="tx" x="12" y="19">2</text>
+<rect class="ft" x="15" y="15" width="130" height="70" rx="6"/>
+<text class="tx" x="21" y="28">6</text>
+<rect class="ft" x="24" y="24" width="112" height="52" rx="6"/>
+<text class="tx" x="30" y="37">30</text>
+<rect class="ft" x="33" y="33" width="94" height="34" rx="6"/>
+<text class="tx" x="39" y="46">210</text>
+</svg></div><figcaption class="small">Each box holds the next: the least common multiple of 2, then of 2 and 3, then of 2, 3 and 5, then of 2, 3, 5 and 7, which is 210.</figcaption></figure><p class="note">Explanation written by Claude (planner and coordinator). No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Fix an infinite set <math><mi>P</mi></math> of primes. Call a positive integer <button type="button" class="ref" popovertarget="pv-ref-smooth-number" title="Term: Smooth number">smooth</button> if all its prime factors are in <math><mi>P</mi></math>, and <button type="button" class="ref" popovertarget="pv-decl-a" title="Lean definition: a">list the smooth numbers in order</button>: <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn><mo>&lt;</mo><msub><mi>a</mi><mn>2</mn></msub><mo>&lt;</mo><msub><mi>a</mi><mn>3</mn></msub><mo>&lt;</mo><mi>⋯</mi></mrow></math>. Let <math><msub><mi>L</mi><mi>n</mi></msub></math> be <button type="button" class="ref" popovertarget="pv-decl-partialLcm" title="Lean definition: partialLcm">the least common multiple</button> of <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></math>. The claim is that <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></msub><mn>1</mn><mi>/</mi><msub><mi>L</mi><mi>n</mi></msub></mrow></math> is irrational. The sum in Lean has one more term at the start, for the empty list, whose least common multiple counts as <math><mn>1</mn></math>. So it is larger by exactly <math><mn>1</mn></math>, and one sum is irrational exactly when the other is. The case of a finite set <math><mi>P</mi></math> with at least two primes is a different question. <button type="button" class="ref" popovertarget="pv-ref-paper-formal-conjectures-269" title="Paper or source: Formal Conjectures, problem 269">It is open</button>, and nothing here is about it.</p>
 <section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
 <p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>

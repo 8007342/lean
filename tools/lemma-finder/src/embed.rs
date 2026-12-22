@@ -21,9 +21,8 @@ pub struct Profile {
 const SMALL: Profile =
     Profile { model: "Qwen3-Embedding-4B-GGUF", dim: 512, batch: 128, floor: 0.755, folder: "lemma-index" };
 /// Kept at full length, so that a shorter vector can be cut from it without embedding again.
-/// The floor is 0, which refuses nothing, until one is chosen on the finished index.
 const LARGE: Profile =
-    Profile { model: "Qwen3-Embedding-8B-GGUF", dim: 4096, batch: 32, floor: 0.0, folder: "lemma-index-8b" };
+    Profile { model: "Qwen3-Embedding-8B-GGUF", dim: 4096, batch: 32, floor: 0.71, folder: "lemma-index-8b" };
 
 pub fn profile() -> &'static Profile {
     match std::env::var("LEMMA_MODEL").as_deref() {
