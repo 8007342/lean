@@ -4,12 +4,18 @@
 --   lua scripts/check_proofs.lua            check every problem that has a "module"
 --   lua scripts/check_proofs.lua --changed  the same, but keep the last "kernel-checked" of a problem when nothing
 --                                           it depends on has changed; for work in progress, not for a release
---   lua scripts/check_proofs.lua --cheats   check that false proofs are rejected
+--   lua scripts/check_proofs.lua --fast     for daily work: replays with lean/ReplayOnce.lean, keeps what has not changed,
+--                                           and writes lean/.lake/replay/fast-report.tsv, never the committed report
+--   lua scripts/check_proofs.lua --cheats   check that false proofs are rejected; with --fast, by the fast replay
 --   lua scripts/check_proofs.lua --lock     record the hashes of the trusted files
 --
 -- A problem is "kernel-checked" when its trusted files match lean/statements.lock, its proof has
 -- the trusted statement and only the standard axioms (lean/CheckProof.lean), and leanchecker
 -- replays every untrusted module it uses. Needs lake, jq and sha256sum.
+--
+-- "replayed" is the verdict of --fast: the same statement and axiom check, and a replay by the same kernel function on
+-- one loaded Mathlib, with a receipt that lean/CheckReceipts.lean compares with the compiled files. It is a very good
+-- prediction and is never "proved". Every full run makes the fast replay too, and fails when the two disagree.
 --
 -- Not covered: building a proof runs its code unsandboxed. This catches careless or over-eager
 -- proofs, not a file written to attack the checker.
@@ -150,8 +156,69 @@ local function lap(stage)
   clock = now
 end
 
--- Checks {decl, stmt, proof} items; fills level, axioms, reason.
-local function check(items)
+-- The fast replay of {stmt, proof} items: one call for all, then its receipt is compared with the compiled files.
+-- Returns, by proof: ok (true, false, or nil when it did not finish), detail, and the modules behind it.
+local REPLAY = ".lake/replay"
+local function receipt_check(receipt, items, name)
+  local args = {}
+  for i, it in ipairs(items) do args[i] = q(it.proof .. "=" .. it.stmt) end
+  local _, out = finish(start(lean("lake env lean --run CheckReceipts.lean " .. q(receipt) .. " " .. table.concat(args, " "),
+    name, { ["check.proofs"] = #items })))
+  flush()
+  local res = {}
+  for proof, state, modules, reason in ("\n" .. out):gmatch("\n([^\t\n]+)\t([^\t\n]+)\t([^\t\n]*)\t([^\n]*)") do
+    res[proof] = { complete = state == "complete", modules = modules, reason = reason }
+  end
+  return res, out
+end
+local function fast_replay(items, name)
+  local res = {}
+  if #items == 0 then return res end
+  capture("mkdir -p " .. REPLAY)
+  local receipt, args = REPLAY .. "/receipt-" .. name .. ".tsv", {}
+  os.remove(LEAN .. "/" .. receipt) -- an old receipt must not speak for this run
+  for i, it in ipairs(items) do args[i] = q(it.proof) end
+  local _, out = finish(start(lean("lake env lean --run ReplayOnce.lean " .. q(receipt) .. " " .. table.concat(args, " "),
+    "check.fast_replay", { ["check.proofs"] = #items })))
+  flush()
+  local ok = {}
+  for proof, state, reason in ("\n" .. out):gmatch("\n([^\t\n]+)\t([^\t\n]+)\t%d+\t%d+\t([^\n]*)") do
+    if state == "ok" then ok[#ok + 1] = { proof = proof } else res[proof] = { ok = false, detail = reason .. "\n" } end
+  end
+  for _, it in ipairs(items) do
+    for _, o in ipairs(ok) do if o.proof == it.proof then o.stmt = it.stmt end end
+    res[it.proof] = res[it.proof] or { detail = out }
+  end
+  if #ok > 0 then
+    local complete, text = receipt_check(receipt, ok, "check.receipt")
+    for _, o in ipairs(ok) do
+      local c = complete[o.proof]
+      if not c then res[o.proof] = { detail = text }
+      else res[o.proof] = { ok = c.complete, detail = "receipt: " .. c.reason .. "\n", modules = c.modules, receipt = not c.complete } end
+    end
+  end
+  return res, receipt
+end
+
+-- Compares the verdicts of leanchecker with those of the fast replay. A replay that did not finish is not compared.
+local function differences(items, res)
+  local compared, differ = 0, {}
+  for _, it in ipairs(items) do
+    local r = res[it.proof]
+    if it.level ~= "unfinished" and r.ok ~= nil then
+      compared = compared + 1
+      if r.ok ~= (it.level == "kernel-checked") then
+        differ[#differ + 1] = it.proof .. ": leanchecker says " .. it.level .. ", the fast replay says "
+          .. (r.ok and "ok" or "rejected: " .. r.detail)
+      end
+    end
+  end
+  return compared, differ
+end
+
+-- Checks {decl, stmt, proof} items; fills level, axioms, reason. With `fast` the replay is the fast one and a pass is
+-- "replayed". Without it leanchecker decides, the fast replay runs too, and the disagreements are returned.
+local function check(items, fast, name)
   local replay = {}
   each(items, function(it)
     return lean(table.concat({ "lake env lean --run CheckProof.lean", q(it.decl), q(it.stmt), q(it.proof) }, " "),
@@ -167,6 +234,19 @@ local function check(items)
     end
   end)
   lap("statements and axioms of " .. #items)
+  if fast then
+    local res, receipt = fast_replay(replay, name)
+    for _, it in ipairs(replay) do
+      local r = res[it.proof]
+      it.modules = r.modules
+      if r.ok then it.level = "replayed"
+      elseif r.ok == nil then it.level, it.reason, it.detail = "unfinished", "the fast replay did not finish", r.detail
+      elseif r.receipt then it.level, it.reason, it.detail = "rejected", "the receipt of the replay is incomplete", r.detail
+      else it.level, it.reason, it.detail = "rejected", "the kernel replay failed", r.detail end
+    end
+    lap("fast replay of " .. #replay)
+    return {}, receipt
+  end
   each(replay, function(it)
     -- leanchecker also replays every module whose name starts with a given one, all at once, and each
     -- replay loads Mathlib. One thread makes it replay them in turn, so memory stays that of one replay.
@@ -183,6 +263,17 @@ local function check(items)
     end
   end)
   lap("kernel replay of " .. #replay)
+  local compared, differ = differences(replay, (fast_replay(replay, name)))
+  lap("fast replay of " .. #replay .. ", for comparison")
+  io.stderr:write(("fast replay and leanchecker: %d compared, %d disagree, %d not compared\n"):format(compared, #differ, #replay - compared))
+  local t = capture("date +%s%N"):match("%d+")
+  span("check.compare", hex(8), root_id, t, t, { ["compare.count"] = compared, ["compare.disagree"] = #differ, ["compare.missing"] = #replay - compared })
+  return differ
+end
+local function die_if_differ(differ)
+  if #differ > 0 then
+    die("the fast replay and leanchecker DISAGREE. Release nothing until this is understood.\n" .. table.concat(differ, "\n"))
+  end
 end
 
 -- For --changed. A verdict depends only on the tools below and on the files a problem uses, so an unchanged
@@ -233,6 +324,45 @@ local function keep_unchanged(items, inputs)
   return todo
 end
 
+-- Fingerprints for --fast. A stored "replayed" is used again only if every compiled file of ours behind the proof and its
+-- statement has the same hash (imports are part of a compiled file, so the list of files cannot have changed either), and
+-- the tools and pinned versions are the same. A pass only; anything missing, odd or cut off means: check again.
+-- Mathlib's own files are not hashed: lean-toolchain and lake-manifest.json stand for them.
+local FAST_TOOLS = { "lean-toolchain", "lake-manifest.json", "lakefile.toml", "CheckProof.lean", "ReplayOnce.lean",
+  "CheckReceipts.lean", "../scripts/check_proofs.lua" }
+local OLEANS = ".lake/build/lib/lean/"
+local function compiled() return hashes(list("find " .. OLEANS .. "LeanBoard -name '*.olean' | LC_ALL=C sort")) end
+local function olean(module) return OLEANS .. module:gsub("%.", "/") .. ".olean" end
+local function tools_line(it, inputs)
+  local t = { "tools", it.decl, it.stmt, it.proof }
+  for _, p in ipairs(FAST_TOOLS) do
+    if not inputs[p] then return nil end
+    t[#t + 1] = inputs[p]
+  end
+  return table.concat(t, " ")
+end
+local function fingerprint(it, axioms, modules, inputs, files)
+  local tools = tools_line(it, inputs)
+  if not tools then return nil end
+  local lines, has = { tools, "axioms " .. axioms }, {}
+  for m in modules:gmatch("[^,]+") do
+    if not files[olean(m)] then return nil end
+    lines[#lines + 1], has[m] = "file " .. m .. " " .. files[olean(m)], true
+  end
+  if not (has[it.stmt] and has[it.proof]) then return nil end
+  lines[#lines + 1] = "end"
+  return table.concat(lines, "\n") .. "\n"
+end
+-- The axioms of a stored verdict that still holds, or nil.
+local function recall(text, it, inputs, files)
+  local axioms = text:match("^tools [^\n]+\naxioms ([^\n]*)\n")
+  if not axioms then return nil end
+  local modules = {}
+  for m in text:gmatch("\nfile (%S+) %x+") do modules[#modules + 1] = m end
+  if fingerprint(it, axioms, table.concat(modules, ","), inputs, files) == text then return axioms end
+end
+local function fingerprint_file(it) return LEAN .. "/" .. REPLAY .. "/verdict-" .. it.proof:gsub("[^%w%.]", "_") .. ".txt" end
+
 local function json(s)
   return '"' .. s:gsub('[%c"\\]', function(c) return ("\\u%04x"):format(c:byte()) end) .. '"'
 end
@@ -251,14 +381,14 @@ local function lock_command()
   print("locked " .. #files .. " trusted files")
 end
 
-local function problems_command(changed_only)
+local function problems_command(changed_only, fast)
   local wrong = lock_mismatch(read_lock(), hashes(trusted_files()))
   if wrong then
     die(wrong .. " does not match lean/statements.lock. If the statement was meant to change, "
       .. "review it and run: lua scripts/check_proofs.lua --lock")
   end
   local input_files = list("{ printf '%s\\n' lean-toolchain lake-manifest.json lakefile.toml "
-    .. "CheckProof.lean statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
+    .. "CheckProof.lean " .. (fast and "ReplayOnce.lean CheckReceipts.lean " or "") .. "statements.lock LeanBoard.lean ../scripts/check_proofs.lua; "
     .. "find LeanBoard -name '*.lean'; } | LC_ALL=C sort")
   local inputs = hashes(input_files)
   capture(lean("lake build", "check.build", { ["check.module"] = "LeanBoard" }))
@@ -272,12 +402,46 @@ local function problems_command(changed_only)
     items[#items + 1] = { id = id, decl = decl, module = module,
       stmt = "LeanBoard.Statements." .. module, proof = "LeanBoard.Proofs." .. module }
   end
-  check(changed_only and keep_unchanged(items, inputs) or items)
+  local files, todo = fast and compiled(), items
+  if fast then
+    todo = {}
+    for _, it in ipairs(items) do
+      local f = io.open(fingerprint_file(it))
+      local axioms = f and recall(f:read("a"), it, inputs, files)
+      if f then f:close() end
+      if axioms then it.level, it.axioms, it.reason, it.kept = "replayed", axioms, "", true else todo[#todo + 1] = it end
+    end
+    check(todo, true, "fast")
+  else
+    die_if_differ(check(changed_only and keep_unchanged(items, inputs) or items, false, "full"))
+  end
 
   -- A file edited while the check ran would otherwise be recorded as checked.
   local after = hashes(input_files)
   for _, p in ipairs(input_files) do
     if after[p] ~= inputs[p] then die(p .. " changed during the check; run it again") end
+  end
+  if fast then
+    local now, out, open = compiled(), {}, 0
+    for p, sha in pairs(files) do if now[p] ~= sha then die(p .. " changed during the check; run it again") end end
+    for _, it in ipairs(todo) do
+      local text = it.level == "replayed" and it.modules and fingerprint(it, it.axioms, it.modules, inputs, files)
+      if text then
+        local path = fingerprint_file(it)
+        write(path .. ".new", text); os.rename(path .. ".new", path)
+      end
+    end
+    for i, it in ipairs(items) do
+      out[i] = table.concat({ it.id, it.level, it.axioms, it.reason }, "\t") .. "\n"
+      print(it.id .. ": " .. it.level .. (it.kept and " (unchanged since the last fast check)" or "") .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
+      if it.detail then io.stderr:write(it.detail) end
+      if it.level ~= "replayed" then open = open + 1 end
+    end
+    capture("mkdir -p " .. REPLAY)
+    write(LEAN .. "/" .. REPLAY .. "/fast-report.tsv", table.concat(out))
+    print(("%d of %d replayed, %d checked now. Not proved: that needs the full check."):format(#items - open, #items, #todo))
+    if open > 0 then die(open .. " problems were not replayed") end
+    return
   end
 
   local ins, res = {}, {}
@@ -311,13 +475,54 @@ local EXPECT = {
   NativeDecide = { "extra-axioms", "native_decide" },
   RedefinedNotion = { "rejected", "defined in Cheats.Proofs" },
   ShadowedName = { "rejected", "statement differs" },
+  SameName = { "rejected", "kernel replay failed" },
   SkipKernel = { "rejected", "kernel replay failed" },
   Sorry = { "has-sorry", "" },
   UserAxiom = { "extra-axioms", "Cheats.cheat" },
   WeakerConclusion = { "rejected", "statement differs" },
 }
 
-local function cheats_command()
+-- A receipt that lies must be refused: one line dropped, one marked as skipped, one of another content.
+local function receipt_tests(receipt, items, report)
+  local good = {}
+  for _, it in ipairs(items) do if it.level == "replayed" then good[#good + 1] = it end end
+  local it = good[1]
+  local f = assert(io.open(LEAN .. "/" .. receipt))
+  local lines = {}
+  for l in f:lines() do if l:match("^[^\t]*") == it.proof then lines[#lines + 1] = l end end
+  f:close()
+  local bad, last = receipt .. ".changed", #lines
+  local function try(change)
+    local copy = table.move(lines, 1, last, 1, {})
+    change(copy)
+    write(LEAN .. "/" .. bad, table.concat(copy, "\n") .. "\n")
+    local r = receipt_check(bad, { it }, "check.receipt_test")[it.proof]
+    os.remove(LEAN .. "/" .. bad)
+    return r and r.complete
+  end
+  report("receipt, as written", try(function() end) == true, "accepted")
+  report("receipt, dropped declaration", try(function(c) c[last] = nil end) == false, "refused")
+  report("receipt, false skip", try(function(c) c[last] = c[last]:gsub("accepted$", "skipped:unsafe") end) == false, "refused")
+  report("receipt, other content", try(function(c) c[last] = c[last]:gsub("\t%d+\taccepted$", "\t1\taccepted") end) == false, "refused")
+end
+local function fingerprint_tests(report)
+  local it = { decl = "d", stmt = "A.S", proof = "A.P" }
+  local inputs, files = {}, { [olean("A.S")] = "aa", [olean("A.P")] = "bb", [olean("A.Q")] = "cc" }
+  for i, p in ipairs(FAST_TOOLS) do inputs[p] = "0" .. i end
+  local text = fingerprint(it, "propext", "A.S,A.P,A.Q", inputs, files)
+  local function with(t, k, v) local c = {}; for a, b in pairs(t) do c[a] = b end; c[k] = v; return c end
+  report("fingerprint, unchanged", recall(text, it, inputs, files) == "propext", "kept")
+  report("fingerprint, import rebuilt", not recall(text, it, inputs, with(files, olean("A.Q"), "dd")), "checked again")
+  report("fingerprint, import gone", not recall(text, it, inputs, with(files, olean("A.Q"), nil)), "checked again")
+  for _, p in ipairs(FAST_TOOLS) do
+    report("fingerprint, " .. p, not recall(text, it, with(inputs, p, "ff"), files), "checked again")
+  end
+  report("fingerprint, other theorem", not recall(text, with(it, "decl", "e"), inputs, files), "checked again")
+  report("fingerprint, cut off", not recall(text:sub(1, -5), it, inputs, files), "checked again")
+  report("fingerprint, proof not listed", fingerprint(it, "", "A.S,A.Q", inputs, files) == nil, "not stored")
+end
+
+local function cheats_command(fast)
   capture(lean("lake build Cheats", "check.build", { ["check.module"] = "Cheats" }))
   flush()
   local items = {}
@@ -330,7 +535,7 @@ local function cheats_command()
   local expected = 0
   for _ in pairs(EXPECT) do expected = expected + 1 end
   if #items ~= expected then die("the suite has " .. #items .. " cases, expected " .. expected) end
-  check(items)
+  local differ, receipt = check(items, fast, "cheats")
   local bad = 0
   local function report(name, ok, got)
     print((ok and "ok    " or "WRONG ") .. name .. ": " .. got)
@@ -338,6 +543,7 @@ local function cheats_command()
   end
   for _, it in ipairs(items) do
     local want = EXPECT[it.name]
+    if fast and want[1] == "kernel-checked" then want = { "replayed", want[2] } end
     report(it.name, it.level == want[1] and it.reason:find(want[2], 1, true) ~= nil,
       it.level .. (it.reason ~= "" and " (" .. it.reason .. ")" or ""))
   end
@@ -346,13 +552,31 @@ local function cheats_command()
   report("lock, edited file", lock_mismatch(a, { x = "9" }) == "x", "refused")
   report("lock, unlisted file", lock_mismatch(a, b) == "y", "refused")
   report("lock, missing file", lock_mismatch(b, a) == "y", "refused")
+  local a1, a2, a3 = { proof = "p", level = "kernel-checked" }, { proof = "p", level = "rejected" }, { proof = "p", level = "unfinished" }
+  local function differ_of(it, r) local n, d = differences({ it }, { p = r }); return n .. "/" .. #d end
+  report("agreement", differ_of(a1, { ok = true }) == "1/0" and differ_of(a2, { ok = false, detail = "" }) == "1/0", "not reported")
+  report("disagreement", differ_of(a1, { ok = false, detail = "" }) == "1/1" and differ_of(a2, { ok = true }) == "1/1", "reported")
+  report("unfinished replay", differ_of(a3, { ok = true }) == "0/0" and differ_of(a1, {}) == "0/0", "not compared")
+  if fast then
+    receipt_tests(receipt, items, report)
+    fingerprint_tests(report)
+  end
   if bad > 0 then die(bad .. " wrong verdicts") end
+  die_if_differ(differ)
   print("All verdicts correct.")
 end
 
-local commands = { ["--cheats"] = cheats_command, ["--changed"] = function() problems_command(true) end, ["--lock"] = lock_command }
-if arg[1] and not commands[arg[1]] then die("unknown option " .. arg[1]) end
+local mode, fast = nil, false
+for _, a in ipairs(arg) do
+  if a == "--fast" and not fast then fast = true
+  elseif not mode and (a == "--cheats" or a == "--changed" or a == "--lock") then mode = a
+  else die("unknown option " .. a) end
+end
+if fast and mode and mode ~= "--cheats" then die("--fast goes alone or with --cheats") end
 local function now() local p = io.popen("date +%s%N"); local t = p:read("l"); p:close(); return t end
 local began = now()
-;(commands[arg[1]] or problems_command)()
-span("check.run", root_id, nil, began, now(), { ["check.mode"] = ((arg[1] or "full"):gsub("^%-+", "")), ["check.parallel"] = PARALLEL })
+if mode == "--cheats" then cheats_command(fast)
+elseif mode == "--lock" then lock_command()
+else problems_command(mode == "--changed", fast) end
+span("check.run", root_id, nil, began, now(), { ["check.mode"] = (fast and "fast " or "") .. (mode or (fast and "" or "full")):gsub("^%-+", ""),
+  ["check.parallel"] = PARALLEL })

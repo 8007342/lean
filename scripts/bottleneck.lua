@@ -10,16 +10,21 @@ local DIR = os.getenv("TELEMETRY_DIR") or ((os.getenv("HOME") or "") .. "/.cache
 local show = math.tointeger(tonumber(arg[1] or "1")) or 1
 local JQ = [[fromjson? | .resourceSpans[].scopeSpans[].spans[] | (.attributes | map({(.key): (.value | to_entries[0].value)}) | add // {}) as $a
 | [.name, .traceId, .startTimeUnixNano, .endTimeUnixNano, $a["check.module"] // $a["check.mode"] // "-",
-   $a["check.replayed_modules"] // "-", $a["busy.retries"] // "0", $a["lean.wait_us"] // "0", $a["exit"] // "0"] | @tsv]]
+   $a["check.replayed_modules"] // "-", $a["busy.retries"] // "0", $a["lean.wait_us"] // "0", $a["exit"] // "0",
+   $a["compare.count"] // "0", $a["compare.disagree"] // "0", $a["compare.missing"] // "0"] | @tsv]]
 local p = io.popen("cat '" .. DIR .. "'/spans-*.jsonl | jq -Rr '" .. JQ .. "'")
 local runs, order, warm = {}, {}, {}
+local cmp = { runs = 0, count = 0, disagree = 0, missing = 0 }
 for line in p:lines() do
   local c = {}
   for x in (line .. "\t"):gmatch("([^\t]*)\t") do c[#c + 1] = x end
   local s = { name = c[1], t0 = tonumber(c[3]) / 1e9, t1 = tonumber(c[4]) / 1e9, what = c[5], modules = c[6],
     retries = tonumber(c[7]), wait = tonumber(c[8]) / 1e6, exit = c[9] }
   s.s = s.t1 - s.t0
-  if s.name:match("^check%.") then
+  if s.name == "check.compare" then
+    cmp.runs, cmp.count = cmp.runs + 1, cmp.count + tonumber(c[10])
+    cmp.disagree, cmp.missing = cmp.disagree + tonumber(c[11]), cmp.missing + tonumber(c[12])
+  elseif s.name:match("^check%.") then
     local r = runs[c[2]]
     if not r then r = { calls = {} }; runs[c[2]] = r; order[#order + 1] = r end
     if s.name == "check.run" then r.root = s else r.calls[#r.calls + 1] = s end
@@ -39,6 +44,8 @@ for _, name in ipairs({ "lean.warm", "lemma-finder.check", "lemma-finder.search"
       :format(name, w.n, w.s, w.all[(w.n + 1) // 2], w.all[math.max(1, w.n * 9 // 10)], w.wait))
   end
 end
+print(("\nFast replay against leanchecker, all days: %d verdicts compared in %d runs, %d disagreements, %d not compared%s")
+  :format(cmp.count, cmp.runs, cmp.disagree, cmp.missing, cmp.disagree > 0 and "   <-- release nothing until this is understood" or ""))
 for i = math.max(1, #order - show + 1), #order do
   local r = order[i]
   print(("\ncheck_proofs, %s%s"):format(r.root and r.root.what or "?", r.root and (", wall %.1f s"):format(r.root.s) or " (did not finish)"))
