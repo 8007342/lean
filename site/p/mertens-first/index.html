@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mertens’ first theorem · Lean progress board</title><meta name="description" content="Give every prime p the weight log p divided by p. Add the weights of all primes up to x. The total stays within a fixed distance of log x, however large x is. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#a0306e;--ad:#f0a0cc"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/" aria-current="page">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A staircase that climbs one step at each prime, next to the smooth curve of the logarithm. They stay close." focusable="false">
+<path class="sa" d="M10 88 C30 52 80 30 152 18"/>
+<path class="si" d="M10 88 H20 V76 H30 V63 H50 V52 H70 V43 H92 V36 H112 V30 H134 V22 H152"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Mertens’ first theorem</h1></div></div>
+<section aria-label="The problem"><p class="lead">Give every prime p the weight log p divided by p. Add the weights of all primes up to x. The total stays within a fixed distance of log x, however large x is.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow><mi>p</mi></mfrac><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mo>+</mo><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\sum_{p \le x} \frac{\log p}{p} = \log x + O(1)</code></pre></details>
+<p class="small">Source: F. Mertens, 1874; stated in this repository (problem 11 in openspec/changes/millennium-program/plan.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Franz Mertens proved it in 1874, twenty-two years before the prime number theorem. It is textbook material.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Chebyshev’s bound comes from Mathlib.</p>
+<p><strong>Elsewhere.</strong> We searched Mathlib’s source for the name and did not find the theorem. We have not searched other projects.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Chebyshev.lean">Mathlib: Chebyshev</a>. Chebyshev’s bounds, and the sum over prime powers that the proof uses.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Write <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow></math> if <math><mi>d</mi></math> is a power of a prime <math><mi>p</mi></math>, and <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> otherwise. The proof computes <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo form="postfix" stretchy="false">!</mo></mrow></math> in two ways.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>mertens_first</code></summary><div class="target" id="statement-MertensFirst">
+<pre class="shiki stmt"><code><span class="h3">/-- The sum of `log p / p` over the primes `p ≤ x` differs from `log x` by at most a constant, for all `x ≥ 1`. -/</span>
+<span class="h2">theorem</span><span class="h4"> mertens_first</span> : ∃ C : ℝ, ∀ x : ℝ, <span class="h1">1</span> ≤ x →
+    |∑ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, Real.log p / p - Real.log x| ≤ C := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Count each prime power <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Every <math><mi>n</mi></math> satisfies <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>n</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>d</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>n</mi></mrow></msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Add this up for <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>N</mi></mrow></math>. The number <math><mi>d</mi></math> divides <math><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>N</mi><mi>/</mi><mi>d</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></math> of them, so</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo form="postfix" stretchy="false">!</mo><mo>=</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>d</mi><mo>≤</mo><mi>N</mi></mrow></munder></mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">⌊</mo><mfrac><mi>N</mi><mi>d</mi></mfrac><mo fence="true" form="postfix" stretchy="true">⌋</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\log N! = \sum_{d \le N} \Lambda(d) \left\lfloor \frac{N}{d} \right\rfloor.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>sum_log_eq</code></summary>
+<div class="target" id="decl-sum_log_eq"><pre class="shiki stmt"><code><span class="h3">/-- `log 1 + … + log N` counts each `Λ d` once for every multiple of `d` up to `N`. -/</span>
+<span class="h2">theorem</span><span class="h4"> sum_log_eq</span> (N : ℕ) :
+    ∑ n ∈ Ioc <span class="h1">0</span> N, Real.log n = ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d * ((N / d : ℕ) : ℝ) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 11 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sum_log_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sum_log_eq"><code><span class="h2">  have</span> h : ∀ n ∈ Ioc <span class="h1">0</span> N, Real.log n = ∑ d ∈ Ioc <span class="h1">0</span> N, <span class="h2">if</span> d ∣ n <span class="h2">then</span> vonMangoldt d <span class="h2">else</span><span class="h1"> 0</span> := <span class="h2">by</span>
+    intro n hn
+    rw [← vonMangoldt_sum, ← sum_filter]
+    refine sum_congr ?_ <span class="h2">fun</span> _ _ => rfl
+    ext d
+    simp only [Nat.mem_divisors, mem_filter, mem_Ioc] at hn ⊢
+    exact ⟨<span class="h2">fun</span> ⟨h1, _⟩ => ⟨⟨Nat.pos_of_dvd_of_pos h1 hn.<span class="h1">1</span>, (Nat.le_of_dvd hn.<span class="h1">1</span> h1).trans hn.<span class="h1">2</span>⟩, h1⟩,
+<span class="h2">      fun</span> ⟨_, h1⟩ => ⟨h1, hn.<span class="h1">1</span>.ne'⟩⟩
+  rw [sum_congr rfl h, sum_comm]
+  refine sum_congr rfl <span class="h2">fun</span> d _ => ?_
+  rw [← sum_filter, sum_const, Nat.Ioc_filter_dvd_card_eq_div, nsmul_eq_mul, mul_comm]</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Compare with the size of the factorial <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Leaving out the rounding changes each term by at most <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Together that is at most <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>d</mi><mo>≤</mo><mi>N</mi></mrow></msub><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and Chebyshev's bound says that this is at most <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>4</mn><mo>+</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>N</mi></mrow></math>. On the other side,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>N</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo>−</mo><mi>N</mi><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo form="postfix" stretchy="false">!</mo><mo>≤</mo><mi>N</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>N\log N - N \le \log N! \le N \log N.</code></pre></details></div>
+
+<p>Divide by <math><mi>N</mi></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>d</mi><mo>≤</mo><mi>N</mi></mrow></munder></mrow><mfrac><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mi>d</mi></mfrac><mo>−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo fence="true" form="postfix" stretchy="true">|</mo></mrow><mo>≤</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>4</mn><mo>+</mo><mn>4.</mn></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left|\sum_{d \le N} \frac{\Lambda(d)}{d} - \log N\right| \le \log 4 + 4.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>abs_sum_vonMangoldt_div_sub_log_le</code></summary>
+<div class="target" id="decl-abs_sum_vonMangoldt_div_sub_log_le"><pre class="shiki stmt"><code><span class="h3">/-- The sum of `Λ d / d` up to `N` is `log N` up to a constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> abs_sum_vonMangoldt_div_sub_log_le</span> {N : ℕ} (hN : <span class="h1">0</span> &#x3C; N) :
+    |∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d - Real.log N| ≤ Real.log <span class="h1">4</span> + <span class="h1">4</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 26 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-abs_sum_vonMangoldt_div_sub_log_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of abs_sum_vonMangoldt_div_sub_log_le"><code><span class="h2">  have</span> hN' : (<span class="h1">0</span> : ℝ) &#x3C; N := <span class="h2">by</span> exact_mod_cast hN
+<span class="h2">  have</span> hN1 : (<span class="h1">1</span> : ℝ) ≤ N := <span class="h2">by</span> exact_mod_cast hN
+<span class="h2">  have</span> hψ : ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d ≤ (Real.log <span class="h1">4</span> + <span class="h1">4</span>) * N := <span class="h2">by</span>
+<span class="h2">    have</span> := Chebyshev.psi_le_const_mul_self hN'.le
+    rwa [Chebyshev.psi, Nat.floor_natCast] at this
+<span class="h2">  have</span> up : ∑ n ∈ Ioc <span class="h1">0</span> N, Real.log n ≤ N * Real.log N := <span class="h2">by</span>
+    simpa <span class="h2">using</span> Real.sum_log_le' hN1
+<span class="h2">  have</span> low := Real.le_sum_log_nat N
+<span class="h2">  have</span> e : N * ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d = ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d * ((N : ℝ) / d) := <span class="h2">by</span>
+    rw [mul_sum]; exact sum_congr rfl <span class="h2">fun</span> d _ => <span class="h2">by</span> ring
+<span class="h2">  have</span> h1 : ∑ n ∈ Ioc <span class="h1">0</span> N, Real.log n ≤ N * ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d := <span class="h2">by</span>
+    rw [e, sum_log_eq]
+    exact sum_le_sum <span class="h2">fun</span> d _ => mul_le_mul_of_nonneg_left Nat.cast_div_le vonMangoldt_nonneg
+<span class="h2">  have</span> h2 : N * ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d ≤ ∑ n ∈ Ioc <span class="h1">0</span> N, Real.log n + ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d := <span class="h2">by</span>
+    rw [e, sum_log_eq, ← sum_add_distrib]
+    refine sum_le_sum <span class="h2">fun</span> d _ => ?_
+<span class="h2">    have</span> := (Nat.lt_floor_add_one ((N : ℝ) / d)).le
+    rw [Nat.floor_div_eq_div] at this
+    nlinarith [vonMangoldt_nonneg (n := d)]
+<span class="h2">  have</span> l4 : <span class="h1">0</span> ≤ Real.log <span class="h1">4</span> := Real.log_nonneg (<span class="h2">by</span> norm_num)
+  rw [abs_le]
+  constructor
+  · refine le_of_mul_le_mul_left ?_ hN'
+    nlinarith
+  · refine le_of_mul_le_mul_left ?_ hN'
+    nlinarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sum_log_eq" title="Lean lemma, proved here: sum_log_eq"><code>sum_log_eq</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Higher powers do not matter <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>The sum over <math><mi>d</mi></math> holds the primes, which we want, and also <math><mrow><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup><mo separator="true">,</mo><msup><mi>p</mi><mn class="tml-med-pad">3</mn></msup><mo separator="true">,</mo><mi>…</mi></mrow></math>. The powers with exponent <math><mrow><mi>k</mi><mo>+</mo><mn>2</mn></mrow></math> add at most</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mn>1</mn><msup><mn>2</mn><mi>k</mi></msup></mfrac><mrow><munder><mo movablelimits="false">∑</mo><mi>n</mi></munder></mrow><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>n</mi></mrow><msup><mi>n</mi><mn>2</mn></msup></mfrac><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\frac{1}{2^k} \sum_{n} \frac{\log n}{n^2}.</code></pre></details></div>
+
+<p>The series converges, and <math><mrow><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mi>⋯</mi><mo>=</mo><mn>2</mn></mrow></math>. So all higher powers together add at most twice its value.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>summable_log_div_sq</code></summary>
+<div class="target" id="decl-summable_log_div_sq"><pre class="shiki stmt"><code><span class="h3">/-- The series of `log n / n²` converges. -/</span>
+<span class="h2">theorem</span><span class="h4"> summable_log_div_sq</span> : Summable <span class="h2">fun</span> n : ℕ => Real.log n / (n : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 14 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-summable_log_div_sq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of summable_log_div_sq"><code><span class="h2">  have</span> h : Summable <span class="h2">fun</span> n : ℕ => <span class="h1">2</span> * (<span class="h1">1</span> / (n : ℝ) ^ (<span class="h1">3</span> / <span class="h1">2</span> : ℝ)) :=
+    (Real.summable_one_div_nat_rpow.<span class="h1">2</span> (<span class="h2">by</span> norm_num)).mul_left <span class="h1">2</span>
+  refine h.of_nonneg_of_le (<span class="h2">fun</span> n => <span class="h2">by</span> positivity) <span class="h2">fun</span> n => ?_
+  rcases Nat.eq_zero_or_pos n <span class="h2">with</span> rfl | hn
+  · simp
+<span class="h2">  have</span> hn' : (<span class="h1">0</span> : ℝ) &#x3C; n := <span class="h2">by</span> exact_mod_cast hn
+<span class="h2">  have</span> hl := Real.log_le_rpow_div hn'.le (ε := <span class="h1">1</span> / <span class="h1">2</span>) (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> e : (n : ℝ) ^ <span class="h1">2</span> = (n : ℝ) ^ (<span class="h1">3</span> / <span class="h1">2</span> : ℝ) * (n : ℝ) ^ (<span class="h1">1</span> / <span class="h1">2</span> : ℝ) := <span class="h2">by</span>
+    rw [← Real.rpow_add hn', ← Real.rpow_natCast]; norm_num
+<span class="h2">  have</span> p1 : <span class="h1">0</span> &#x3C; (n : ℝ) ^ (<span class="h1">1</span> / <span class="h1">2</span> : ℝ) := <span class="h2">by</span> positivity
+<span class="h2">  have</span> p2 : <span class="h1">0</span> &#x3C; (n : ℝ) ^ (<span class="h1">3</span> / <span class="h1">2</span> : ℝ) := <span class="h2">by</span> positivity
+  rw [e, div_le_iff₀ (<span class="h2">by</span> positivity)]
+<span class="h2">  calc</span> Real.log n ≤ (n : ℝ) ^ (<span class="h1">1</span> / <span class="h1">2</span> : ℝ) / (<span class="h1">1</span> / <span class="h1">2</span>) := hl
+    _ = <span class="h1">2</span> * (<span class="h1">1</span> / (n : ℝ) ^ (<span class="h1">3</span> / <span class="h1">2</span> : ℝ)) * ((n : ℝ) ^ (<span class="h1">3</span> / <span class="h1">2</span> : ℝ) * (n : ℝ) ^ (<span class="h1">1</span> / <span class="h1">2</span> : ℝ)) := <span class="h2">by</span> field_simp</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>sum_prime_pow_le</code></summary>
+<div class="target" id="decl-sum_prime_pow_le"><pre class="shiki stmt"><code><span class="h3">/-- The part of the exponent `k + 2` is at most `2⁻ᵏ` times a constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> sum_prime_pow_le</span> (s : Finset ℕ) (k : ℕ) :
+    ∑ p ∈ s <span class="h2">with</span> p.Prime, vonMangoldt (p ^ (k + <span class="h1">2</span>)) / ((p ^ (k + <span class="h1">2</span>) : ℕ) : ℝ) ≤
+      (<span class="h1">1</span> / <span class="h1">2</span>) ^ k * ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 14 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sum_prime_pow_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sum_prime_pow_le"><code><span class="h2">  calc</span> _ ≤ ∑ p ∈ s <span class="h2">with</span> p.Prime, (<span class="h1">1</span> / <span class="h1">2</span>) ^ k * (Real.log p / (p : ℝ) ^ <span class="h1">2</span>) := <span class="h2">by</span>
+        refine sum_le_sum <span class="h2">fun</span> p hp => ?_
+<span class="h2">        have</span> hp := (mem_filter.<span class="h1">1</span> hp).<span class="h1">2</span>
+<span class="h2">        have</span> h2 : (<span class="h1">2</span> : ℝ) ≤ p := <span class="h2">by</span> exact_mod_cast hp.two_le
+        rw [vonMangoldt_apply_pow (<span class="h2">by</span> omega), vonMangoldt_apply_prime hp]
+<span class="h2">        have</span> h3 : (<span class="h1">1</span> / (p : ℝ)) ^ k ≤ (<span class="h1">1</span> / <span class="h1">2</span>) ^ k := <span class="h2">by</span> gcongr
+<span class="h2">        have</span> e : Real.log p / ((p ^ (k + <span class="h1">2</span>) : ℕ) : ℝ) = (<span class="h1">1</span> / (p : ℝ)) ^ k * (Real.log p / (p : ℝ) ^ <span class="h1">2</span>) := <span class="h2">by</span>
+          push_cast; rw [pow_add, one_div, inv_pow]; field_simp
+        rw [e]
+        gcongr
+    _ = (<span class="h1">1</span> / <span class="h1">2</span>) ^ k * ∑ p ∈ s <span class="h2">with</span> p.Prime, Real.log p / (p : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span> rw [mul_sum]
+    _ ≤ _ := <span class="h2">by</span>
+        gcongr
+        exact summable_log_div_sq.sum_le_tsum _ <span class="h2">fun</span> n _ => <span class="h2">by</span> positivity</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_log_div_sq" title="Lean lemma, proved here: summable_log_div_sq"><code>summable_log_div_sq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>sum_vonMangoldt_div_sub_sum_prime</code></summary>
+<div class="target" id="decl-sum_vonMangoldt_div_sub_sum_prime"><pre class="shiki stmt"><code><span class="h3">/-- Prime powers that are not primes add only a bounded amount. -/</span>
+<span class="h2">theorem</span><span class="h4"> sum_vonMangoldt_div_sub_sum_prime</span> (N : ℕ) :
+<span class="h1">    0</span> ≤ ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d - ∑ p ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> p.Prime, Real.log p / p ∧
+    ∑ d ∈ Ioc <span class="h1">0</span> N, vonMangoldt d / d - ∑ p ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> p.Prime, Real.log p / p ≤
+<span class="h1">      2</span> * ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 29 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sum_vonMangoldt_div_sub_sum_prime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sum_vonMangoldt_div_sub_sum_prime"><code><span class="h2">  let</span> f : ℕ → ℝ := <span class="h2">fun</span> d => vonMangoldt d / d
+<span class="h2">  let</span> M := ⌊Real.log N / Real.log <span class="h1">2</span>⌋₊
+<span class="h2">  have</span> hB : <span class="h1">0</span> ≤ ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> := tsum_nonneg <span class="h2">fun</span> n => <span class="h2">by</span> positivity
+<span class="h2">  have</span> hpp : ∑ d ∈ Ioc <span class="h1">0</span> N, f d = ∑ d ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> IsPrimePow d, f d := <span class="h2">by</span>
+    rw [sum_filter]
+    refine sum_congr rfl <span class="h2">fun</span> d _ => ?_
+    split_ifs <span class="h2">with</span> h
+    · rfl
+    · simp [f, vonMangoldt_eq_zero_iff.<span class="h1">2</span> h]
+<span class="h2">  have</span> hsplit := Chebyshev.sum_PrimePow_eq_sum_sum' f (Nat.cast_nonneg N) (N := M + <span class="h1">1</span>) (Nat.le_succ _)
+  rw [Nat.floor_natCast, ← hpp] at hsplit
+<span class="h2">  have</span> hprime : ∑ p ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> p.Prime, Real.log p / p = ∑ p ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> p.Prime, f p :=
+    sum_congr rfl <span class="h2">fun</span> p hp => <span class="h2">by</span> simp [f, vonMangoldt_apply_prime (mem_filter.<span class="h1">1</span> hp).<span class="h1">2</span>]
+<span class="h2">  have</span> hI : Icc <span class="h1">1</span> (M + <span class="h1">1</span>) = Ico <span class="h1">1</span> (M + <span class="h1">2</span>) := <span class="h2">by</span> ext; simp; omega
+<span class="h2">  have</span> hdiff : ∑ d ∈ Ioc <span class="h1">0</span> N, f d - ∑ p ∈ Ioc <span class="h1">0</span> N <span class="h2">with</span> p.Prime, Real.log p / p =
+      ∑ k ∈ range M, ∑ p ∈ Ioc <span class="h1">0</span> ⌊(N : ℝ) ^ ((<span class="h1">1</span> : ℝ) / (k + <span class="h1">2</span> : ℕ))⌋₊ <span class="h2">with</span> p.Prime, f (p ^ (k + <span class="h1">2</span>)) := <span class="h2">by</span>
+    rw [hsplit, hprime, hI, sum_Ico_eq_sum_range, <span class="h2">show</span> M + <span class="h1">2</span> - <span class="h1">1</span> = M + <span class="h1">1</span><span class="h2"> from</span> rfl, sum_range_succ']
+    simp only [<span class="h2">show</span> ∀ k, <span class="h1">1</span> + (k + <span class="h1">1</span>) = k + <span class="h1">2</span><span class="h2"> from</span><span class="h2"> fun</span> k => <span class="h2">by</span> omega]
+    simp
+  change <span class="h1">0</span> ≤ ∑ d ∈ Ioc <span class="h1">0</span> N, f d - _ ∧ ∑ d ∈ Ioc <span class="h1">0</span> N, f d - _ ≤ _
+  rw [hdiff]
+  refine ⟨sum_nonneg <span class="h2">fun</span> k _ => sum_nonneg <span class="h2">fun</span> p _ => div_nonneg vonMangoldt_nonneg (Nat.cast_nonneg _), ?_⟩
+<span class="h2">  calc</span> _ ≤ ∑ k ∈ range M, (<span class="h1">1</span> / <span class="h1">2</span> : ℝ) ^ k * ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> :=
+        sum_le_sum <span class="h2">fun</span> k _ => sum_prime_pow_le _ k
+    _ = (∑ k ∈ range M, (<span class="h1">1</span> / <span class="h1">2</span> : ℝ) ^ k) * ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span> rw [sum_mul]
+    _ ≤ <span class="h1">2</span> * ∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span> := <span class="h2">by</span>
+        gcongr
+<span class="h2">        have</span> := summable_geometric_two.sum_le_tsum (range M) <span class="h2">fun</span> k _ => <span class="h2">by</span> positivity
+        rwa [tsum_geometric_two] at this</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sum_prime_pow_le" title="Lean lemma, proved here: sum_prime_pow_le"><code>sum_prime_pow_le</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>From whole numbers to all x <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>For <math><mrow><mi>x</mi><mo>≥</mo><mn>1</mn></mrow></math> take <math><mrow><mi>N</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></mrow></math>. The sum over primes is the same for <math><mi>x</mi></math> and for <math><mi>N</mi></math>, and <math><mrow><mi>x</mi><mo>≤</mo><mn>2</mn><mi>N</mi></mrow></math>, so the logarithms differ by at most <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn></mrow></math>. Add the three constants.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>abs_log_floor_sub_log_le</code></summary>
+<div class="target" id="decl-abs_log_floor_sub_log_le"><pre class="shiki stmt"><code><span class="h3">/-- Rounding `x ≥ 1` down changes its logarithm by at most `log 2`. -/</span>
+<span class="h2">theorem</span><span class="h4"> abs_log_floor_sub_log_le</span> {x : ℝ} (hx : <span class="h1">1</span> ≤ x) : |Real.log ⌊x⌋₊ - Real.log x| ≤ Real.log <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-abs_log_floor_sub_log_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of abs_log_floor_sub_log_le"><code><span class="h2">  have</span> h1 : <span class="h1">1</span> ≤ ⌊x⌋₊ := <span class="h2">by</span> simpa
+<span class="h2">  have</span> h1' : (<span class="h1">1</span> : ℝ) ≤ ⌊x⌋₊ := <span class="h2">by</span> exact_mod_cast h1
+<span class="h2">  have</span> h0 : (<span class="h1">0</span> : ℝ) &#x3C; ⌊x⌋₊ := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hle : (⌊x⌋₊ : ℝ) ≤ x := Nat.floor_le (<span class="h2">by</span> linarith)
+<span class="h2">  have</span> hlt := Nat.lt_floor_add_one x
+<span class="h2">  have</span> a := Real.log_le_log h0 hle
+<span class="h2">  have</span> b := Real.log_le_log (<span class="h2">by</span> linarith) (<span class="h2">show</span> x ≤ <span class="h1">2</span> * ⌊x⌋₊ <span class="h2">by</span> linarith)
+  rw [Real.log_mul (<span class="h2">by</span> norm_num) h0.ne'] at b
+  rw [abs_le]
+  constructor &#x3C;;> linarith [Real.log_nonneg (<span class="h2">show</span> (<span class="h1">1</span> : ℝ) ≤ <span class="h1">2</span><span class="h2"> by</span> norm_num)]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>mertens_first</code></summary>
+<div class="target" id="decl-mertens_first"><pre class="shiki stmt"><code><span class="h3">/-- The sum of `log p / p` over the primes `p ≤ x` differs from `log x` by at most a constant, for all `x ≥ 1`. -/</span>
+<span class="h2">theorem</span><span class="h4"> mertens_first</span> : ∃ C : ℝ, ∀ x : ℝ, <span class="h1">1</span> ≤ x →
+    |∑ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, Real.log p / p - Real.log x| ≤ C := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-mertens_first"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of mertens_first"><code>  refine ⟨(Real.log <span class="h1">4</span> + <span class="h1">4</span>) + <span class="h1">2</span> * (∑' n : ℕ, Real.log n / (n : ℝ) ^ <span class="h1">2</span>) + Real.log <span class="h1">2</span>, <span class="h2">fun</span> x hx => ?_⟩
+<span class="h2">  have</span> h1 := abs_sum_vonMangoldt_div_sub_log_le (N := ⌊x⌋₊) (<span class="h2">by</span> simpa [Nat.floor_pos] <span class="h2">using</span> hx)
+  obtain ⟨h2, h3⟩ := sum_vonMangoldt_div_sub_sum_prime ⌊x⌋₊
+<span class="h2">  have</span> h4 := abs_log_floor_sub_log_le hx
+  rw [abs_le] at h1 h4 ⊢
+  constructor &#x3C;;> linarith [h1.<span class="h1">1</span>, h1.<span class="h1">2</span>, h4.<span class="h1">1</span>, h4.<span class="h1">2</span>]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-abs_log_floor_sub_log_le" title="Lean lemma, proved here: abs_log_floor_sub_log_le"><code>abs_log_floor_sub_log_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-sum_vonMangoldt_div_sub_sum_prime" title="Lean lemma, proved here: sum_vonMangoldt_div_sub_sum_prime"><code>sum_vonMangoldt_div_sub_sum_prime</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-abs_sum_vonMangoldt_div_sub_log_le" title="Lean lemma, proved here: abs_sum_vonMangoldt_div_sub_log_le"><code>abs_sum_vonMangoldt_div_sub_log_le</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-MertensFirst"><p class="small"><a href="/blob/cbb4fc5dca5d3a6555574359dc2ad75b1ec02bd1.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Mertens' first theorem</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">F. Mertens, 1874, with an unspecified constant. Stated for this project (problem 11 in</span>
+<span class="h3">`openspec/changes/millennium-program/plan.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-MertensFirst"><p class="small"><a href="/blob/c0a4410f082aa2479e648bed9e05e42485e4e801.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.MertensFirst.MangoldtSum
+<span class="h2">import</span> LeanBoard.Proofs.MertensFirst.HigherPowers
+<span class="h2">import</span> LeanBoard.Proofs.MertensFirst.Floor
+
+<span class="h3">/-!</span>
+<span class="h3"># Mertens' first theorem</span>
+
+<span class="h3">`log N!` counts every `Λ d` about `N / d` times, so `∑ Λ d / d` is `log N` up to a constant. The prime powers that</span>
+<span class="h3">are not primes add only a bounded amount, and so does rounding `x` down to `N`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-mertens_first" title="Lean lemma, proved here: mertens_first"><code>mertens_first</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>Lemma abs_log_floor_sub_log_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Floor"><p class="small"><a href="/blob/1307b51795bd567fa03d02ba14622aed15bac5a9.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-abs_log_floor_sub_log_le" title="Lean lemma, proved here: abs_log_floor_sub_log_le"><code>abs_log_floor_sub_log_le</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>Lemma summable_log_div_sq <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-HigherPowers"><p class="small"><a href="/blob/5e84d581cc3ec8aa5a1874e45de4f8ab8cf985ad.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Finset ArithmeticFunction
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-summable_log_div_sq" title="Lean lemma, proved here: summable_log_div_sq"><code>summable_log_div_sq</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sum_prime_pow_le" title="Lean lemma, proved here: sum_prime_pow_le"><code>sum_prime_pow_le</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sum_vonMangoldt_div_sub_sum_prime" title="Lean lemma, proved here: sum_vonMangoldt_div_sub_sum_prime"><code>sum_vonMangoldt_div_sub_sum_prime</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>Lemma sum_log_eq <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-LogSum"><p class="small"><a href="/blob/743b7f190eb605f860d265d71a5a4639e5f4eab9.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> Finset ArithmeticFunction
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sum_log_eq" title="Lean lemma, proved here: sum_log_eq"><code>sum_log_eq</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>Lemma abs_sum_vonMangoldt_div_sub_log_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-MangoldtSum"><p class="small"><a href="/blob/2ea78df9f5e53ceadd5a28516b4b864fbc33293e.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.MertensFirst.LogSum
+
+<span class="h2">open</span> Finset ArithmeticFunction
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-abs_sum_vonMangoldt_div_sub_log_le" title="Lean lemma, proved here: abs_sum_vonMangoldt_div_sub_log_le"><code>abs_sum_vonMangoldt_div_sub_log_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-sum_log_eq" role="dialog" aria-labelledby="pv-decl-sum_log_eq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sum_log_eq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sum_log_eq-h" tabindex="-1" autofocus><code>sum_log_eq</code></h3>
+<p><code>log 1 + … + log N</code> counts each <code>Λ d</code> once for every multiple of <code>d</code> up to <code>N</code>.</p><pre class="plain stmt"><code>theorem sum_log_eq (N : ℕ) :
+    ∑ n ∈ Ioc 0 N, Real.log n = ∑ d ∈ Ioc 0 N, vonMangoldt d * ((N / d : ℕ) : ℝ) := by</code></pre>
+<p><a href="#decl-sum_log_eq">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-summable_log_div_sq" role="dialog" aria-labelledby="pv-decl-summable_log_div_sq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-summable_log_div_sq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-summable_log_div_sq-h" tabindex="-1" autofocus><code>summable_log_div_sq</code></h3>
+<p>The series of <code>log n / n²</code> converges.</p><pre class="plain stmt"><code>theorem summable_log_div_sq : Summable fun n : ℕ =&gt; Real.log n / (n : ℝ) ^ 2 := by</code></pre>
+<p><a href="#decl-summable_log_div_sq">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-sum_prime_pow_le" role="dialog" aria-labelledby="pv-decl-sum_prime_pow_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sum_prime_pow_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sum_prime_pow_le-h" tabindex="-1" autofocus><code>sum_prime_pow_le</code></h3>
+<p>The part of the exponent <code>k + 2</code> is at most <code>2⁻ᵏ</code> times a constant.</p><pre class="plain stmt"><code>theorem sum_prime_pow_le (s : Finset ℕ) (k : ℕ) :
+    ∑ p ∈ s with p.Prime, vonMangoldt (p ^ (k + 2)) / ((p ^ (k + 2) : ℕ) : ℝ) ≤
+      (1 / 2) ^ k * ∑' n : ℕ, Real.log n / (n : ℝ) ^ 2 := by</code></pre>
+<p><a href="#decl-sum_prime_pow_le">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-abs_log_floor_sub_log_le" role="dialog" aria-labelledby="pv-decl-abs_log_floor_sub_log_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-abs_log_floor_sub_log_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-abs_log_floor_sub_log_le-h" tabindex="-1" autofocus><code>abs_log_floor_sub_log_le</code></h3>
+<p>Rounding <code>x ≥ 1</code> down changes its logarithm by at most <code>log 2</code>.</p><pre class="plain stmt"><code>theorem abs_log_floor_sub_log_le {x : ℝ} (hx : 1 ≤ x) : |Real.log ⌊x⌋₊ - Real.log x| ≤ Real.log 2 := by</code></pre>
+<p><a href="#decl-abs_log_floor_sub_log_le">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-sum_vonMangoldt_div_sub_sum_prime" role="dialog" aria-labelledby="pv-decl-sum_vonMangoldt_div_sub_sum_prime-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sum_vonMangoldt_div_sub_sum_prime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sum_vonMangoldt_div_sub_sum_prime-h" tabindex="-1" autofocus><code>sum_vonMangoldt_div_sub_sum_prime</code></h3>
+<p>Prime powers that are not primes add only a bounded amount.</p><pre class="plain stmt"><code>theorem sum_vonMangoldt_div_sub_sum_prime (N : ℕ) :
+    0 ≤ ∑ d ∈ Ioc 0 N, vonMangoldt d / d - ∑ p ∈ Ioc 0 N with p.Prime, Real.log p / p ∧
+    ∑ d ∈ Ioc 0 N, vonMangoldt d / d - ∑ p ∈ Ioc 0 N with p.Prime, Real.log p / p ≤
+      2 * ∑' n : ℕ, Real.log n / (n : ℝ) ^ 2 := by</code></pre>
+<p><a href="#decl-sum_vonMangoldt_div_sub_sum_prime">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-abs_sum_vonMangoldt_div_sub_log_le" role="dialog" aria-labelledby="pv-decl-abs_sum_vonMangoldt_div_sub_log_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-abs_sum_vonMangoldt_div_sub_log_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-abs_sum_vonMangoldt_div_sub_log_le-h" tabindex="-1" autofocus><code>abs_sum_vonMangoldt_div_sub_log_le</code></h3>
+<p>The sum of <code>Λ d / d</code> up to <code>N</code> is <code>log N</code> up to a constant.</p><pre class="plain stmt"><code>theorem abs_sum_vonMangoldt_div_sub_log_le {N : ℕ} (hN : 0 &lt; N) :
+    |∑ d ∈ Ioc 0 N, vonMangoldt d / d - Real.log N| ≤ Real.log 4 + 4 := by</code></pre>
+<p><a href="#decl-abs_sum_vonMangoldt_div_sub_log_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-mertens_first" role="dialog" aria-labelledby="pv-decl-mertens_first-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-mertens_first" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-mertens_first-h" tabindex="-1" autofocus><code>mertens_first</code></h3>
+<p>The sum of <code>log p / p</code> over the primes <code>p ≤ x</code> differs from <code>log x</code> by at most a constant, for all <code>x ≥ 1</code>.</p><pre class="plain stmt"><code>theorem mertens_first : ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →
+    |∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C := by</code></pre>
+<p><a href="#decl-mertens_first">Full code, in step 4</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

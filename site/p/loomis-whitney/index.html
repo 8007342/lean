@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Loomis–Whitney inequality in space · Lean progress board</title><meta name="description" content="Shine a light on a body from three sides and measure the three shadows. The volume of the body, squared, is at most the product of the areas of the shadows. This is the same fact for functions. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#5f6b00;--ad:#cbd860"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/" aria-current="page">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A cube in a corner, with its shadow on each of the three walls." focusable="false">
+<path class="si" d="M80 60 V6 M80 60 L22 94 M80 60 L138 94"/>
+<path class="ft" d="M34 40 L56 27 V53 L34 66 Z"/>
+<path class="ft" d="M126 40 L104 27 V53 L126 66 Z"/>
+<path class="ft" d="M80 72 L100 83 L80 95 L60 83 Z"/>
+<path class="sa" d="M80 24 L98 34 V54 L80 64 L62 54 V34 Z M80 44 L98 34 M80 44 L62 34 M80 44 V64"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>The Loomis–Whitney inequality in space</h1></div></div>
+<section aria-label="The problem"><p class="lead">Shine a light on a body from three sides and measure the three shadows. The volume of the body, squared, is at most the product of the areas of the shadows. This is the same fact for functions.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∭</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mo movablelimits="false">∬</mo><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\left(\iiint f(x,y)\,g(y,z)\,h(x,z)\right)^2 \le \iint f^2 \iint g^2 \iint h^2</code></pre></details>
+<p class="small">Source: L. H. Loomis and H. Whitney, 1949; stated in this repository (problem 7 in openspec/changes/millennium-program/plan.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Lynn Loomis and Hassler Whitney published it in 1949, for every dimension. Estimates for the Navier–Stokes equations in space use it.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Mathlib’s proof of the Sobolev inequality uses a related “grid-lines” lemma. We did not find this statement by name in Mathlib, and have not searched other projects.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean">Mathlib: SobolevInequality</a>. Contains the grid-lines lemma.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>f</mi></math>, <math><mi>g</mi></math> and <math><mi>h</mi></math> be functions of two variables, with values from <math><mn>0</mn></math> to infinity. We compare the integral of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over space with the three integrals of <math><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup></math>, <math><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup></math> and <math><msup><mi>h</mi><mn>2</mn></msup></math> over planes.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>loomis_whitney</code></summary><div class="target" id="statement-LoomisWhitney">
+<pre class="shiki stmt"><code><span class="h3">/-- Three functions of two variables each, with values in `[0, ∞]`. The square of the integral over space of</span>
+<span class="h3">`f(x, y) g(y, z) h(x, z)` is at most the product of the three plane integrals of the squares. -/</span>
+<span class="h2">theorem</span><span class="h4"> loomis_whitney</span> {f g h : ℝ → ℝ → ℝ≥<span class="h1">0</span>∞} (hf : Measurable (uncurry f)) (hg : Measurable (uncurry g))
+    (hh : Measurable (uncurry h)) :
+    (∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ <span class="h1">2</span> ≤
+      (∫⁻ x, ∫⁻ y, f x y ^ <span class="h1">2</span>) * (∫⁻ y, ∫⁻ z, g y z ^ <span class="h1">2</span>) * ∫⁻ x, ∫⁻ z, h x z ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>The tool <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>The Cauchy–Schwarz inequality, squared:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>a</mi><mspace width="0.1667em"></mspace><mi>b</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mo movablelimits="false">∫</mo><msup><mi>a</mi><mn>2</mn></msup><mo movablelimits="false">∫</mo><msup><mi>b</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left(\int a\,b\right)^2 \le \int a^2 \int b^2.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>sq_lintegral_mul_le</code></summary>
+<div class="target" id="decl-sq_lintegral_mul_le"><pre class="shiki stmt"><code><span class="h3">/-- Cauchy–Schwarz, squared. -/</span>
+<span class="h2">theorem</span><span class="h4"> sq_lintegral_mul_le</span> {α : <span class="h2">Type</span>*} [MeasurableSpace α] (μ : Measure α) {f g : α → ℝ≥<span class="h1">0</span>∞}
+    (hf : Measurable f) (hg : Measurable g) :
+    (∫⁻ a, f a * g a ∂μ) ^ <span class="h1">2</span> ≤ (∫⁻ a, f a ^ <span class="h1">2</span> ∂μ) * ∫⁻ a, g a ^ <span class="h1">2</span> ∂μ := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sq_lintegral_mul_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sq_lintegral_mul_le"><code><span class="h2">  have</span> h := pow_le_pow_left' (ENNReal.lintegral_mul_le_Lp_mul_Lq μ Real.HolderConjugate.two_two
+    hf.aemeasurable hg.aemeasurable) <span class="h1">2</span>
+  simp only [Pi.mul_apply, mul_pow, ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul] at h
+  simpa <span class="h2">using</span> h</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Use it twice <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>First keep <math><mi>x</mi></math> and <math><mi>y</mi></math> fixed and integrate over <math><mi>z</mi></math> only. Put <math><mrow><mi>k</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mo movablelimits="false">∫</mo><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>d</mi><mi>z</mi></mrow></math>. Then</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>k</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mo movablelimits="false">∫</mo><mi>g</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>z</mi><mo movablelimits="false">∫</mo><mi>h</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>z</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>k(x,y)^2 \le \int g(y,z)^2\,dz \int h(x,z)^2\,dz.</code></pre></details></div>
+
+<p>The first factor depends only on <math><mi>y</mi></math> and the second only on <math><mi>x</mi></math>. So the integral of <math><msup><mi>k</mi><mn>2</mn></msup></math> over the plane is at most <math><mrow><mo movablelimits="false">∬</mo><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>h</mi><mn>2</mn></msup></mrow></math>.</p>
+<p>Now integrate over <math><mi>x</mi></math> and <math><mi>y</mi></math>. The integral over space is <math><mrow><mo movablelimits="false">∬</mo><mi>f</mi><mspace width="0.1667em"></mspace><mi>k</mi></mrow></math>, and the second use gives</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∬</mo><mi>f</mi><mspace width="0.1667em"></mspace><mi>k</mi><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mo movablelimits="false">∬</mo><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>k</mi><mn>2</mn></msup><mo>≤</mo><mo movablelimits="false">∬</mo><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo movablelimits="false">∬</mo><msup><mi>h</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left(\iint f\,k\right)^2 \le \iint f^2 \iint k^2 \le \iint f^2 \iint g^2 \iint h^2.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>loomis_whitney</code></summary>
+<div class="target" id="decl-loomis_whitney"><pre class="shiki stmt"><code><span class="h3">/-- Three functions of two variables each, with values in `[0, ∞]`. The square of the integral over space of</span>
+<span class="h3">`f(x, y) g(y, z) h(x, z)` is at most the product of the three plane integrals of the squares. -/</span>
+<span class="h2">theorem</span><span class="h4"> loomis_whitney</span> {f g h : ℝ → ℝ → ℝ≥<span class="h1">0</span>∞} (hf : Measurable (uncurry f)) (hg : Measurable (uncurry g))
+    (hh : Measurable (uncurry h)) :
+    (∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ <span class="h1">2</span> ≤
+      (∫⁻ x, ∫⁻ y, f x y ^ <span class="h1">2</span>) * (∫⁻ y, ∫⁻ z, g y z ^ <span class="h1">2</span>) * ∫⁻ x, ∫⁻ z, h x z ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 26 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-loomis_whitney"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of loomis_whitney"><code><span class="h2">  let</span> k : ℝ × ℝ → ℝ≥<span class="h1">0</span>∞ := <span class="h2">fun</span> p => ∫⁻ z, g p.<span class="h1">2</span> z * h p.<span class="h1">1</span> z
+<span class="h2">  have</span> hg' : Measurable <span class="h2">fun</span> q : (ℝ × ℝ) × ℝ => g q.<span class="h1">1</span>.<span class="h1">2</span> q.<span class="h1">2</span> :=
+    hg.comp ((measurable_snd.comp measurable_fst).prodMk measurable_snd)
+<span class="h2">  have</span> hh' : Measurable <span class="h2">fun</span> q : (ℝ × ℝ) × ℝ => h q.<span class="h1">1</span>.<span class="h1">1</span> q.<span class="h1">2</span> :=
+    hh.comp ((measurable_fst.comp measurable_fst).prodMk measurable_snd)
+<span class="h2">  have</span> hk : Measurable k := (hg'.mul hh').lintegral_prod_right'
+<span class="h2">  have</span> gy : ∀ y, Measurable (g y) := <span class="h2">fun</span> y => hg.comp measurable_prodMk_left
+<span class="h2">  have</span> hx : ∀ x, Measurable (h x) := <span class="h2">fun</span> x => hh.comp measurable_prodMk_left
+<span class="h2">  have</span> e1 : ∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z = ∫⁻ p : ℝ × ℝ, uncurry f p * k p := <span class="h2">by</span>
+    rw [Measure.volume_eq_prod, lintegral_prod (<span class="h2">fun</span> p => uncurry f p * k p) (hf.mul hk).aemeasurable]
+    refine lintegral_congr <span class="h2">fun</span> x => lintegral_congr <span class="h2">fun</span> y => ?_
+    simp only [uncurry, k, mul_assoc]
+    exact lintegral_const_mul _ ((gy y).mul (hx x))
+<span class="h2">  have</span> e2 : ∫⁻ p : ℝ × ℝ, uncurry f p ^ <span class="h1">2</span> = ∫⁻ x, ∫⁻ y, f x y ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [Measure.volume_eq_prod, lintegral_prod _ (hf.pow_const <span class="h1">2</span>).aemeasurable]; rfl
+<span class="h2">  have</span> mg : Measurable <span class="h2">fun</span> y => ∫⁻ z, g y z ^ <span class="h1">2</span> := (hg.pow_const <span class="h1">2</span>).lintegral_prod_right'
+<span class="h2">  have</span> mh : Measurable <span class="h2">fun</span> x => ∫⁻ z, h x z ^ <span class="h1">2</span> := (hh.pow_const <span class="h1">2</span>).lintegral_prod_right'
+<span class="h2">  have</span> e3 : ∫⁻ p : ℝ × ℝ, k p ^ <span class="h1">2</span> ≤ (∫⁻ y, ∫⁻ z, g y z ^ <span class="h1">2</span>) * ∫⁻ x, ∫⁻ z, h x z ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">    calc</span> ∫⁻ p : ℝ × ℝ, k p ^ <span class="h1">2</span> ≤ ∫⁻ p : ℝ × ℝ, (∫⁻ z, h p.<span class="h1">1</span> z ^ <span class="h1">2</span>) * ∫⁻ z, g p.<span class="h1">2</span> z ^ <span class="h1">2</span> :=
+          lintegral_mono <span class="h2">fun</span> p => (sq_lintegral_mul_le volume (gy p.<span class="h1">2</span>) (hx p.<span class="h1">1</span>)).trans_eq (mul_comm _ _)
+      _ = (∫⁻ x, ∫⁻ z, h x z ^ <span class="h1">2</span>) * ∫⁻ y, ∫⁻ z, g y z ^ <span class="h1">2</span> := <span class="h2">by</span>
+          rw [Measure.volume_eq_prod]
+          exact lintegral_prod_mul mh.aemeasurable mg.aemeasurable
+      _ = _ := mul_comm _ _
+  rw [e1, ← e2, mul_assoc]
+  exact (sq_lintegral_mul_le volume hf hk).trans (<span class="h2">by</span> gcongr)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sq_lintegral_mul_le" title="Lean lemma, proved here: sq_lintegral_mul_le"><code>sq_lintegral_mul_le</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Why it speaks of shadows <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Take a body and let <math><mi>f</mi></math>, <math><mi>g</mi></math> and <math><mi>h</mi></math> be <math><mn>1</mn></math> on its three shadows and <math><mn>0</mn></math> elsewhere. At every point of the body all three are <math><mn>1</mn></math>. So the volume of the body is at most the integral on the left, and the integrals on the right are the areas of the shadows.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-LoomisWhitney"><p class="small"><a href="/blob/688dd1444463213cb19a2b6f224a82e04bc9eb1f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the Loomis–Whitney inequality in space, for functions</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">L. H. Loomis and H. Whitney, 1949. Stated for this project (problem 7 in</span>
+<span class="h3">`openspec/changes/millennium-program/plan.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory Function
+<span class="h2">open</span><span class="h2"> scoped</span> ENNReal
+
+<span class="h2">namespace</span> LoomisWhitney</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LoomisWhitney</code></pre></div></details>
+<details class="file"><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-LoomisWhitney"><p class="small"><a href="/blob/f971c1ea9aae70258ed67677ce40490c87968797.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># The Loomis–Whitney inequality in space, for functions</span>
+
+<span class="h3">Cauchy–Schwarz twice: first in `z`, then in `(x, y)`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory Function
+<span class="h2">open</span><span class="h2"> scoped</span> ENNReal
+
+<span class="h2">namespace</span> LoomisWhitney</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sq_lintegral_mul_le" title="Lean lemma, proved here: sq_lintegral_mul_le"><code>sq_lintegral_mul_le</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-loomis_whitney" title="Lean lemma, proved here: loomis_whitney"><code>loomis_whitney</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LoomisWhitney</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-sq_lintegral_mul_le" role="dialog" aria-labelledby="pv-decl-sq_lintegral_mul_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sq_lintegral_mul_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sq_lintegral_mul_le-h" tabindex="-1" autofocus><code>sq_lintegral_mul_le</code></h3>
+<p>Cauchy–Schwarz, squared.</p><pre class="plain stmt"><code>theorem sq_lintegral_mul_le {α : Type*} [MeasurableSpace α] (μ : Measure α) {f g : α → ℝ≥0∞}
+    (hf : Measurable f) (hg : Measurable g) :
+    (∫⁻ a, f a * g a ∂μ) ^ 2 ≤ (∫⁻ a, f a ^ 2 ∂μ) * ∫⁻ a, g a ^ 2 ∂μ := by</code></pre>
+<p><a href="#decl-sq_lintegral_mul_le">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-loomis_whitney" role="dialog" aria-labelledby="pv-decl-loomis_whitney-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-loomis_whitney" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-loomis_whitney-h" tabindex="-1" autofocus><code>loomis_whitney</code></h3>
+<p>Three functions of two variables each, with values in <code>[0, ∞]</code>. The square of the integral over space of <code>f(x, y) g(y, z) h(x, z)</code> is at most the product of the three plane integrals of the squares.</p><pre class="plain stmt"><code>theorem loomis_whitney {f g h : ℝ → ℝ → ℝ≥0∞} (hf : Measurable (uncurry f)) (hg : Measurable (uncurry g))
+    (hh : Measurable (uncurry h)) :
+    (∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ 2 ≤
+      (∫⁻ x, ∫⁻ y, f x y ^ 2) * (∫⁻ y, ∫⁻ z, g y z ^ 2) * ∫⁻ x, ∫⁻ z, h x z ^ 2 := by</code></pre>
+<p><a href="#decl-loomis_whitney">Full code, in step 2</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

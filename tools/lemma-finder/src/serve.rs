@@ -180,6 +180,8 @@ struct Lean {
     replies: Receiver<Value>,
     next: u64,
     checks: u64,
+    /// The text of the last check. Lean elaborates again only what comes after the part that is the same.
+    last: String,
 }
 
 fn lean_command() -> Command {
@@ -204,7 +206,7 @@ impl Lean {
                 }
             }
         });
-        let mut lean = Lean { child, stdin, replies, next: 0, checks: 0 };
+        let mut lean = Lean { child, stdin, replies, next: 0, checks: 0, last: String::new() };
         lean.rpc("initialize", json!({ "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "lemma-finder", "version": "1" } }), 120)?;
         writeln!(lean.stdin, r#"{{"jsonrpc":"2.0","method":"notifications/initialized"}}"#).map_err(|e| e.to_string())?;
         // Any project file tells lean-lsp-mcp where the Lake project is.
@@ -342,6 +344,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         }
     }
     let mut best = 0.0f32;
+    let mut nearest: Vec<(f32, usize)> = vec![];
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
         let t = Instant::now();
         let cached = state.cache.read().unwrap().get(query).cloned();
@@ -368,6 +371,7 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
             let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
             let top = index.top(&vector, wide);
             span.set("search.vector_us", t.elapsed().as_micros() as u64);
+            nearest = top.iter().take(5).copied().collect();
             best = top.first().map_or(0.0, |h| h.0);
             if mode == "vector" {
                 for h in top.into_iter().filter(|h| h.0 >= floor) {
@@ -421,28 +425,40 @@ fn search(state: &State, req: &Value, span: &mut Span) -> Value {
         v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
         v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
+        v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
         return v;
     }
     json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits })
 }
 
-/// Takes a ready Lean, preferring one that is free; None when none is ready.
-fn with_lean<T>(state: &Arc<State>, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
+/// How many bytes the two texts share at their start.
+fn shared_start(a: &str, b: &str) -> usize {
+    a.bytes().zip(b.bytes()).take_while(|(x, y)| x == y).count()
+}
+
+/// Takes a ready Lean, preferring one that is free, and of those the one whose last text starts most like `code`:
+/// it has that part in memory. None when none is ready.
+fn with_lean<T>(state: &Arc<State>, code: &str, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
     let t = Instant::now();
-    let ready = |s: &Slot| matches!(s, Slot::Ready(_));
     let mut guard = None;
+    let mut shared = 0;
     for (i, m) in state.leans.iter().enumerate() {
         if let Ok(g) = m.try_lock() {
-            if ready(&g) {
-                guard = Some((i, g));
-                break;
+            if let Slot::Ready(lean) = &*g {
+                let n = shared_start(&lean.last, code);
+                // `>=` on ties would move every new text to the last Lean; an unused Lean wins over a used one.
+                if guard.is_none() || n > shared || (n == shared && lean.last.is_empty()) {
+                    shared = n;
+                    guard = Some((i, g));
+                }
             }
         }
     }
     if guard.is_none() {
         for (i, m) in state.leans.iter().enumerate() {
             let g = m.lock().unwrap();
-            if ready(&g) {
+            if let Slot::Ready(lean) = &*g {
+                shared = shared_start(&lean.last, code);
                 guard = Some((i, g));
                 break;
             }
@@ -453,7 +469,9 @@ fn with_lean<T>(state: &Arc<State>, span: &mut Span, f: impl FnOnce(&mut Lean) -
     span.set("lean.child", i as u64);
     let Slot::Ready(lean) = &mut *g else { unreachable!() };
     let t = Instant::now();
+    span.set("lean.shared_pct", (shared * 100 / code.len().max(1)) as u64);
     let r = f(lean);
+    lean.last = code.to_string();
     span.set("lean.us", t.elapsed().as_micros() as u64);
     lean.checks += 1;
     let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.contains("exited")) || lean.checks >= state.recycle;
@@ -487,7 +505,10 @@ fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     let Some(code) = req["code"].as_str() else { return refuse("bad-request", "code is missing", None) };
     let limit = req["timeout_s"].as_u64().unwrap_or(120).clamp(5, 600);
     span.set("check.code_lines", code.lines().count() as u64);
-    let r = with_lean(state, span, |lean| lean.tool("lean_run_code", json!({ "code": code }), limit));
+    if let Some(label) = req["label"].as_str().filter(|l| l.len() <= 80 && l.bytes().all(|b| b.is_ascii_alphanumeric() || b"/-_.".contains(&b))) {
+        span.set("check.label", label);
+    }
+    let r = with_lean(state, code, span, |lean| lean.tool("lean_run_code", json!({ "code": code }), limit));
     match r {
         None => refuse("not-ready", &format!("no warm Lean yet: {}", lean_status(state)), Some(20)),
         Some((_, Err(e))) => {
