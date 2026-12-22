@@ -1,0 +1,532 @@
+//! `lemma-finder serve`: one long-lived process that keeps the index and Lean warm. See PROTOCOL.md.
+//!
+//! One JSON request per line in, one JSON reply per line out, on 127.0.0.1 only. Each connection gets a thread.
+//! Lean runs as lean-lsp-mcp children (a pool); each child keeps Mathlib loaded and, after the warm-up, the
+//! table that `exact?` builds on its first call. A child is restarted after `--recycle` checks or when it hangs.
+
+use crate::index::{self, Index};
+use crate::{embed, mathlib_revision, Res};
+use serde_json::{json, Value};
+use std::collections::HashMap;
+use std::io::{BufRead, BufReader, Write};
+use std::net::{TcpListener, TcpStream};
+use std::process::{Child, ChildStdin, Command, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::mpsc::{channel, Receiver, RecvTimeoutError};
+use std::sync::{Arc, Mutex, RwLock};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+pub const VERSION: u64 = 1;
+const WARM_CODE: &str = "import Mathlib\nexample (a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b := by exact?\n";
+
+// ---------------------------------------------------------------------------------------------------------
+// Telemetry: OpenTelemetry spans as OTLP JSON, one `resourceSpans` object per line. Counts and times only:
+// never a question, code or a proof (the operator's rule: forge logs keep no prompts).
+
+static SPAN_SEQ: AtomicU64 = AtomicU64::new(1);
+
+fn now_ns() -> u128 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_nanos())
+}
+
+fn hex_id(bytes: usize) -> String {
+    let seed = now_ns() ^ (std::process::id() as u128) << 64 ^ SPAN_SEQ.fetch_add(1, Ordering::Relaxed) as u128 * 0x9E37_79B9_7F4A_7C15;
+    let mut x = seed as u64 ^ (seed >> 64) as u64;
+    (0..bytes)
+        .map(|_| {
+            x ^= x << 13;
+            x ^= x >> 7;
+            x ^= x << 17;
+            format!("{:02x}", x as u8)
+        })
+        .collect()
+}
+
+pub struct Span {
+    name: String,
+    trace: String,
+    id: String,
+    parent: Option<String>,
+    start: u128,
+    attrs: Vec<(String, Value)>,
+}
+
+impl Span {
+    pub fn new(name: &str, trace: Option<&str>, parent: Option<&str>) -> Span {
+        let ok = |s: &&str, n: usize| s.len() == n && s.chars().all(|c| c.is_ascii_hexdigit());
+        Span {
+            name: name.into(),
+            trace: trace.filter(|t| ok(t, 32)).map_or_else(|| hex_id(16), str::to_string),
+            id: hex_id(8),
+            parent: parent.filter(|p| ok(p, 16)).map(str::to_string),
+            start: now_ns(),
+            attrs: vec![],
+        }
+    }
+    pub fn set(&mut self, key: &str, v: impl Into<Value>) {
+        self.attrs.push((key.into(), v.into()));
+    }
+    fn end(self) {
+        let value = |v: &Value| match v {
+            Value::Bool(b) => json!({ "boolValue": b }),
+            Value::Number(n) if n.is_i64() || n.is_u64() => json!({ "intValue": n.to_string() }),
+            Value::Number(n) => json!({ "doubleValue": n }),
+            other => json!({ "stringValue": other.as_str().map_or_else(|| other.to_string(), str::to_string) }),
+        };
+        let attrs: Vec<Value> = self.attrs.iter().map(|(k, v)| json!({ "key": k, "value": value(v) })).collect();
+        let mut span = json!({
+            "traceId": self.trace, "spanId": self.id, "name": self.name, "kind": 2,
+            "startTimeUnixNano": self.start.to_string(), "endTimeUnixNano": now_ns().to_string(), "attributes": attrs,
+        });
+        if let Some(p) = self.parent {
+            span["parentSpanId"] = p.into();
+        }
+        let line = json!({ "resourceSpans": [{
+            "resource": { "attributes": [{ "key": "service.name", "value": { "stringValue": "lemma-finder" } }] },
+            "scopeSpans": [{ "scope": { "name": "lemma-finder" }, "spans": [span] }],
+        }]});
+        let dir = crate::data_dir().parent().map(|d| d.join("telemetry")).unwrap_or_default();
+        let day = (now_ns() / 86_400_000_000_000) as u64;
+        let _ = std::fs::create_dir_all(&dir);
+        if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join(format!("spans-{day}.jsonl"))) {
+            let _ = writeln!(f, "{line}");
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// The quick index: names cut into parts, kept in memory.
+
+struct Names {
+    exact: HashMap<String, u32>,
+    /// A name's last components (`card_le_card`, `Finset.card_le_card`) to every record that ends that way.
+    tail: HashMap<String, Vec<u32>>,
+    /// Each lower-case part of a name (`card`, `le`, `finset`) to the records whose name has it.
+    parts: HashMap<String, Vec<u32>>,
+    nparts: Vec<u8>,
+}
+
+fn name_parts(s: &str) -> Vec<String> {
+    s.split(|c: char| c == '.' || c == '_' || c.is_whitespace())
+        .filter(|p| !p.is_empty())
+        .map(str::to_lowercase)
+        .collect()
+}
+
+impl Names {
+    fn build(index: &Index) -> Names {
+        let (mut exact, mut tail, mut parts) = (HashMap::new(), HashMap::<String, Vec<u32>>::new(), HashMap::<String, Vec<u32>>::new());
+        let mut nparts = Vec::with_capacity(index.len());
+        for (i, name) in index.names().enumerate() {
+            let i = i as u32;
+            exact.insert(name.to_string(), i);
+            let comps: Vec<&str> = name.split('.').collect();
+            for k in 1..comps.len() {
+                tail.entry(comps[k..].join(".")).or_default().push(i);
+            }
+            let mut ps = name_parts(name);
+            nparts.push(ps.len().min(255) as u8);
+            ps.sort();
+            ps.dedup();
+            for p in ps {
+                parts.entry(p).or_default().push(i);
+            }
+        }
+        Names { exact, tail, parts, nparts }
+    }
+
+    /// Best first, with a score in 0..1: 1 for the exact name, 0.95 for a matching tail, else the share of
+    /// the name's parts that the question names (all of the question's parts must be in the name).
+    fn search(&self, query: &str, k: usize) -> Vec<(f32, usize)> {
+        let q = query.trim();
+        if let Some(&i) = self.exact.get(q) {
+            let mut out = vec![(1.0, i as usize)];
+            out.extend(self.tail.get(q).into_iter().flatten().filter(|&&j| j != i).take(k - 1).map(|&j| (0.95, j as usize)));
+            return out;
+        }
+        if let Some(t) = self.tail.get(q) {
+            let mut out: Vec<(f32, usize)> = t.iter().map(|&j| (0.95, j as usize)).collect();
+            out.sort_by_key(|&(_, j)| self.nparts[j]);
+            out.truncate(k);
+            return out;
+        }
+        let mut qs = name_parts(q);
+        qs.sort();
+        qs.dedup();
+        let mut lists: Vec<&Vec<u32>> = match qs.iter().map(|p| self.parts.get(p)).collect::<Option<Vec<_>>>() {
+            Some(l) if !l.is_empty() => l,
+            _ => return vec![],
+        };
+        lists.sort_by_key(|l| l.len());
+        let mut hits: Vec<u32> = lists[0].clone();
+        for l in &lists[1..] {
+            hits.retain(|x| l.binary_search(x).is_ok());
+        }
+        let mut out: Vec<(f32, usize)> =
+            hits.into_iter().map(|i| (qs.len() as f32 / self.nparts[i as usize].max(1) as f32, i as usize)).collect();
+        out.sort_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+        out.truncate(k);
+        out
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// Warm Lean: a lean-lsp-mcp child spoken to over MCP (JSON-RPC, one message per line).
+
+struct Lean {
+    child: Child,
+    stdin: ChildStdin,
+    replies: Receiver<Value>,
+    next: u64,
+    checks: u64,
+}
+
+fn lean_command() -> Command {
+    let installed = "/opt/lean-lsp-mcp/bin/lean-lsp-mcp";
+    let mut c = Command::new(if std::path::Path::new(installed).exists() { installed } else { "lean-mcp" });
+    c.current_dir(crate::repo().join("lean")).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
+    c
+}
+
+impl Lean {
+    fn start() -> Res<Lean> {
+        let mut child = lean_command().spawn().map_err(|e| format!("not-ready: lean-lsp-mcp: {e}"))?;
+        let stdin = child.stdin.take().ok_or("no stdin")?;
+        let stdout = child.stdout.take().ok_or("no stdout")?;
+        let (tx, replies) = channel();
+        std::thread::spawn(move || {
+            for line in BufReader::new(stdout).lines().map_while(Result::ok) {
+                if let Ok(v) = serde_json::from_str::<Value>(&line) {
+                    if v.get("id").is_some() && tx.send(v).is_err() {
+                        break;
+                    }
+                }
+            }
+        });
+        let mut lean = Lean { child, stdin, replies, next: 0, checks: 0 };
+        lean.rpc("initialize", json!({ "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": { "name": "lemma-finder", "version": "1" } }), 120)?;
+        writeln!(lean.stdin, r#"{{"jsonrpc":"2.0","method":"notifications/initialized"}}"#).map_err(|e| e.to_string())?;
+        // Any project file tells lean-lsp-mcp where the Lake project is.
+        let file = crate::repo().join("lean/LeanBoard/Statements/ExistsPrimeGe.lean");
+        lean.tool("lean_file_outline", json!({ "file_path": file }), 300)?;
+        lean.tool("lean_run_code", json!({ "code": WARM_CODE }), 300)?;
+        Ok(lean)
+    }
+
+    fn rpc(&mut self, method: &str, params: Value, limit_s: u64) -> Res<Value> {
+        self.next += 1;
+        let id = self.next;
+        writeln!(self.stdin, "{}", json!({ "jsonrpc": "2.0", "id": id, "method": method, "params": params }))
+            .map_err(|e| format!("lean child: {e}"))?;
+        let deadline = Instant::now() + Duration::from_secs(limit_s);
+        loop {
+            let left = deadline.saturating_duration_since(Instant::now());
+            match self.replies.recv_timeout(left) {
+                Ok(v) if v["id"] == id => return Ok(v),
+                Ok(_) => continue,
+                Err(RecvTimeoutError::Timeout) => return Err(format!("timeout: Lean did not answer in {limit_s} s")),
+                Err(RecvTimeoutError::Disconnected) => return Err("lean child exited".into()),
+            }
+        }
+    }
+
+    /// The tool's own JSON reply (lean-lsp-mcp puts it as text in the first content item).
+    fn tool(&mut self, name: &str, args: Value, limit_s: u64) -> Res<Value> {
+        let r = self.rpc("tools/call", json!({ "name": name, "arguments": args }), limit_s)?;
+        let text = r["result"]["content"][0]["text"].as_str().unwrap_or("");
+        if r["result"]["isError"] == true || r.get("error").is_some() {
+            let msg = if text.is_empty() { r["error"].to_string() } else { text.to_string() };
+            return Err(format!("lean-lsp-mcp: {}", msg.chars().take(500).collect::<String>()));
+        }
+        Ok(serde_json::from_str(text).unwrap_or_else(|_| json!({ "text": text })))
+    }
+}
+
+impl Drop for Lean {
+    fn drop(&mut self) {
+        let _ = self.child.kill();
+        let _ = self.child.wait();
+    }
+}
+
+enum Slot {
+    Warming,
+    Ready(Lean),
+    Failed(String),
+}
+
+// ---------------------------------------------------------------------------------------------------------
+
+struct State {
+    index: Result<(Index, Names), String>,
+    commit: String,
+    leans: Vec<Mutex<Slot>>,
+    recycle: u64,
+    started: Instant,
+    served: AtomicU64,
+    cache: RwLock<HashMap<String, Vec<i8>>>,
+}
+
+fn warm(state: &Arc<State>, i: usize) {
+    *state.leans[i].lock().unwrap() = Slot::Warming;
+    let mut span = Span::new("lean.warm", None, None);
+    span.set("lean.child", i as u64);
+    let slot = match Lean::start() {
+        Ok(l) => Slot::Ready(l),
+        Err(e) => {
+            span.set("error", e.chars().take(200).collect::<String>());
+            Slot::Failed(e)
+        }
+    };
+    span.set("ok", matches!(slot, Slot::Ready(_)));
+    span.end();
+    *state.leans[i].lock().unwrap() = slot;
+}
+
+fn refuse(reason: &str, detail: &str, retry: Option<u64>) -> Value {
+    let mut v = json!({ "v": VERSION, "refused": reason, "detail": detail });
+    if let Some(s) = retry {
+        v["retry_after_s"] = s.into();
+    }
+    v
+}
+
+fn hit(index: &Index, (score, i): (f32, usize), source: &str) -> Value {
+    let r = index.record(i);
+    json!({ "name": r.name, "kind": r.kind, "signature": index::without_types(r.signature), "module": r.module,
+            "line": r.line.parse::<u64>().unwrap_or(0), "score": (score as f64 * 1000.0).round() / 1000.0, "source": source })
+}
+
+fn search(state: &State, req: &Value, span: &mut Span) -> Value {
+    let (index, names) = match &state.index {
+        Ok(x) => (&x.0, &x.1),
+        Err(e) => return refuse("not-ready", e, None),
+    };
+    let query = req["query"].as_str().unwrap_or("").trim();
+    if query.is_empty() {
+        return refuse("bad-request", "query is empty", None);
+    }
+    let k = req["k"].as_u64().unwrap_or(10).clamp(1, 100) as usize;
+    let looks_like_name = !query.contains(' ') && query.chars().any(|c| c == '.' || c == '_' || c.is_uppercase());
+    let mode = req["mode"].as_str().unwrap_or("hybrid");
+    span.set("search.mode", mode);
+    span.set("search.k", k as u64);
+    span.set("search.query_chars", query.chars().count() as u64);
+    let mut hits: Vec<Value> = vec![];
+    let mut seen = std::collections::HashSet::new();
+    if mode == "name" || (mode == "hybrid" && looks_like_name) || mode == "text" {
+        let t = Instant::now();
+        for h in names.search(query, k) {
+            if seen.insert(h.1) {
+                hits.push(hit(index, h, "name"));
+            }
+        }
+        span.set("search.name_us", t.elapsed().as_micros() as u64);
+    }
+    let mut best = 0.0f32;
+    if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
+        let t = Instant::now();
+        let cached = state.cache.read().unwrap().get(query).cloned();
+        let vector = match cached {
+            Some(v) => v,
+            None => match embed::queries(&[query]) {
+                Ok(mut v) => {
+                    let v = v.remove(0);
+                    let mut c = state.cache.write().unwrap();
+                    if c.len() > 10_000 {
+                        c.clear();
+                    }
+                    c.insert(query.to_string(), v.clone());
+                    v
+                }
+                Err(e) if hits.is_empty() => return refuse("not-ready", &e, Some(30)),
+                Err(_) => vec![],
+            },
+        };
+        span.set("search.embed_us", t.elapsed().as_micros() as u64);
+        if !vector.is_empty() {
+            let t = Instant::now();
+            let floor = embed::profile().floor;
+            for h in index.top(&vector, k) {
+                best = best.max(h.0);
+                if h.0 >= floor && seen.insert(h.1) && hits.len() < k {
+                    hits.push(hit(index, h, "vector"));
+                }
+            }
+            span.set("search.vector_us", t.elapsed().as_micros() as u64);
+        }
+    }
+    span.set("search.hits", hits.len() as u64);
+    if hits.is_empty() {
+        let mut v = refuse("no-confident-hit", "nothing above the floor", None);
+        v["best_score"] = ((best as f64 * 1000.0).round() / 1000.0).into();
+        v["floor"] = embed::profile().floor.into();
+        v["mathlib_commit"] = state.commit.clone().into();
+        return v;
+    }
+    json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits })
+}
+
+/// Takes a ready Lean, preferring one that is free; None when none is ready.
+fn with_lean<T>(state: &Arc<State>, span: &mut Span, f: impl FnOnce(&mut Lean) -> Res<T>) -> Option<(usize, Res<T>)> {
+    let t = Instant::now();
+    let ready = |s: &Slot| matches!(s, Slot::Ready(_));
+    let mut guard = None;
+    for (i, m) in state.leans.iter().enumerate() {
+        if let Ok(g) = m.try_lock() {
+            if ready(&g) {
+                guard = Some((i, g));
+                break;
+            }
+        }
+    }
+    if guard.is_none() {
+        for (i, m) in state.leans.iter().enumerate() {
+            let g = m.lock().unwrap();
+            if ready(&g) {
+                guard = Some((i, g));
+                break;
+            }
+        }
+    }
+    let (i, mut g) = guard?;
+    span.set("lean.wait_us", t.elapsed().as_micros() as u64);
+    span.set("lean.child", i as u64);
+    let Slot::Ready(lean) = &mut *g else { unreachable!() };
+    let t = Instant::now();
+    let r = f(lean);
+    span.set("lean.us", t.elapsed().as_micros() as u64);
+    lean.checks += 1;
+    let restart = r.as_ref().err().is_some_and(|e| e.starts_with("timeout") || e.contains("exited")) || lean.checks >= state.recycle;
+    if restart {
+        span.set("lean.recycled", true);
+        *g = Slot::Warming;
+        drop(g);
+        let s = state.clone();
+        std::thread::spawn(move || warm(&s, i));
+    }
+    Some((i, r))
+}
+
+fn lean_status(state: &State) -> Value {
+    let all: Vec<&str> = state
+        .leans
+        .iter()
+        .map(|m| match m.try_lock() {
+            Err(_) => "busy",
+            Ok(g) => match &*g {
+                Slot::Warming => "warming",
+                Slot::Ready(_) => "ready",
+                Slot::Failed(e) => if e.contains("timeout") { "failed: timeout" } else { "failed" },
+            },
+        })
+        .collect();
+    json!(all)
+}
+
+fn check(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
+    let Some(code) = req["code"].as_str() else { return refuse("bad-request", "code is missing", None) };
+    let limit = req["timeout_s"].as_u64().unwrap_or(120).clamp(5, 600);
+    span.set("check.code_lines", code.lines().count() as u64);
+    let r = with_lean(state, span, |lean| lean.tool("lean_run_code", json!({ "code": code }), limit));
+    match r {
+        None => refuse("not-ready", &format!("no warm Lean yet: {}", lean_status(state)), Some(20)),
+        Some((_, Err(e))) => {
+            span.set("error", e.chars().take(120).collect::<String>());
+            refuse(if e.starts_with("timeout") { "timeout" } else { "not-ready" }, &e, Some(20))
+        }
+        Some((_, Ok(v))) => {
+            let ds = v["diagnostics"].as_array().cloned().unwrap_or_default();
+            let errors = ds.iter().filter(|d| d["severity"] == "error").count();
+            let sorry = ds.iter().any(|d| d["message"].as_str().is_some_and(|m| m.contains("declaration uses") && m.contains("sorry")));
+            span.set("check.errors", errors as u64);
+            span.set("check.sorry", sorry);
+            json!({ "v": VERSION, "ok": errors == 0 && !sorry && v["timed_out"] != true, "errors": errors, "sorry": sorry,
+                    "timed_out": v["timed_out"] == true, "diagnostics": ds })
+        }
+    }
+}
+
+fn health(state: &State) -> Value {
+    json!({ "v": VERSION, "mathlib_commit": state.commit, "index": state.index.as_ref().map(|(i, _)| i.len()).map_err(|e| e.clone()),
+            "leans": lean_status(state), "uptime_s": state.started.elapsed().as_secs(), "served": state.served.load(Ordering::Relaxed) })
+}
+
+fn answer(state: &Arc<State>, line: &str) -> Value {
+    let req: Value = match serde_json::from_str(line) {
+        Ok(v) => v,
+        Err(e) => return refuse("bad-request", &format!("not JSON: {e}"), None),
+    };
+    if req["v"].as_u64().is_some_and(|v| v != VERSION) {
+        return refuse("bad-version", &format!("this service speaks v{VERSION}"), None);
+    }
+    let kind = req["kind"].as_str().unwrap_or("");
+    let mut span = Span::new(&format!("lemma-finder.{kind}"), req["trace"].as_str(), req["parent"].as_str());
+    span.set("request.kind", kind);
+    let mut reply = match kind {
+        "health" => health(state),
+        "search" => search(state, &req, &mut span),
+        "check" => check(state, &req, &mut span),
+        _ => refuse("bad-request", "kind is health, search or check", None),
+    };
+    if let Some(r) = reply.get("refused").and_then(Value::as_str) {
+        span.set("refused", r);
+    }
+    reply["span"] = json!({ "trace": span.trace, "id": span.id });
+    state.served.fetch_add(1, Ordering::Relaxed);
+    span.end();
+    reply
+}
+
+fn client(state: Arc<State>, stream: TcpStream) {
+    let Ok(read) = stream.try_clone() else { return };
+    let mut write = stream;
+    let _ = write.set_nodelay(true);
+    for line in BufReader::new(read).lines() {
+        let Ok(line) = line else { break };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let reply = answer(&state, &line);
+        if writeln!(write, "{reply}").is_err() {
+            break;
+        }
+    }
+}
+
+pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
+    let listener = TcpListener::bind(("127.0.0.1", port)).map_err(|e| format!("port {port}: {e}"))?;
+    eprintln!("lemma-finder serve: listening on 127.0.0.1:{port}, loading the index");
+    let t = Instant::now();
+    let index = Index::open().map(|i| {
+        let n = Names::build(&i);
+        (i, n)
+    });
+    let commit = match (&index, mathlib_revision()) {
+        (_, Ok(c)) => c,
+        (_, Err(e)) => format!("unknown ({e})"),
+    };
+    eprintln!("index: {} in {:.1} s", index.as_ref().map_or_else(|e| e.clone(), |(i, _)| format!("{} records", i.len())), t.elapsed().as_secs_f32());
+    let state = Arc::new(State {
+        index,
+        commit,
+        leans: (0..leans).map(|_| Mutex::new(Slot::Warming)).collect(),
+        recycle,
+        started: Instant::now(),
+        served: AtomicU64::new(0),
+        cache: RwLock::new(HashMap::new()),
+    });
+    for i in 0..leans {
+        let s = state.clone();
+        // One after the other: two Leans loading Mathlib at once peak together.
+        std::thread::spawn(move || {
+            std::thread::sleep(Duration::from_secs(40 * i as u64));
+            warm(&s, i)
+        });
+    }
+    for stream in listener.incoming().flatten() {
+        let s = state.clone();
+        std::thread::spawn(move || client(s, stream));
+    }
+    Ok(())
+}

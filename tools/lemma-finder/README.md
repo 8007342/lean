@@ -64,3 +64,10 @@ pi is irrational (not in the top 100, though grep finds it at once).
 - Lean confirms that a name exists, not that the lemma answers the question. Read the signature.
 - Short, famous facts without a docstring can be missed. Also try grep or `exact?`.
 - If you can guess the name, grep is about as good and quicker.
+
+## Serving it warm
+
+`lemma-finder serve --port 7701 [--leans 1]` keeps the index in memory and one or more Lean processes warm
+(lean-lsp-mcp children, `exact?` table built at start), and answers `health`, `search` and `check` requests in
+milliseconds. The contract other tools code to, and the measurements, are in `PROTOCOL.md`. In the project's
+service slot it is started from `.tillandsias/config.toml`; inside a forge, run it by hand with `--leans 1`.
