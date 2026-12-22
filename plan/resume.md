@@ -15,6 +15,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   A check of a real proof file takes 0.1 to 2 s, a trivial one 15 to 30 ms (`plan/bottlenecks.md`). Local Experts answer Mathlib
   questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
   glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
+- **Tomorrow's forge image** (macuahuitl-fedora, 2026-12-22) brings glibc-static: `lemma-finder` can then be built with
+  `RUSTFLAGS="-C target-feature=+crt-static"` on the gnu target, and `build.rs` can go. **Test the search first:** a static program may
+  not resolve host names, and the embedding service is called by its name. Not possible here: Rust's musl target.
+  A failed queue job will get a log tail, and a removed service will be created again; both are queued on the host's side.
 - **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
 - **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
