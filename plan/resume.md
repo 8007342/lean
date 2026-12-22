@@ -9,13 +9,16 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   proved. That meets "3 of 4 proved" of gate 2 in `openspec/changes/millennium-program/plan.md`, but gate 2's **cost
   measurements** (30 lemmas, roles against one agent) are not done, and no tokens were recorded for these.
   **No person has reviewed** the statements, `Defs/NavierStokes.lean` or `Defs/ClayNavierStokes.lean`.
-- **Warm Lean and search, first thing after the restart of 2026-12-22:** the host now has the fix (#2736), so
-  1. Call `services.ensure {name: lean-search}`. Nothing else may use port 7701. If it says `runtime_busy`, ask macuahuitl-fedora.
-  2. Check `health`, one `check` and one `search` (`tools/lemma-finder/PROTOCOL.md`), and note the time until the port answers.
-  3. Run `tillandsias-plan --version`, then `tillandsias-plan experts-retrieve "<a lemma question>"`: the answer should have a
-     `mathlib` key (#2733). Before the restart it had none.
-  4. Report all of it to macuahuitl-fedora and yoga-silverblue.
-  If the service still fails, run `lemma-finder serve --port 7701 --leans 1` in the forge. Do not wrap it in `lake env`.
+- **Uniqueness of smooth periodic solutions** (problem 10 of that plan) is proved: `ns-periodic-uniqueness`, one cloud agent.
+  No person has reviewed the statement. No tokens were recorded per lemma.
+- **Warm Lean and search run as a service** (2026-12-22): `services.ensure {name: lean-search}`, port 7701, two Leans.
+  A check of a real proof file takes 2.7 s (median of 24); a trivial one 15 to 30 ms. Local Experts answer Mathlib
+  questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
+  glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
+- **Telemetry:** spans written before the service of 2026-12-22 restarts can be garbled (306 of about 7,400 lines), because
+  threads wrote in pieces. Fixed in `serve.rs`; the running service needs a restart to use it. Skip lines that do not parse.
+- **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
+  no output). Run directly in the forge, the check passed in 3 min 21 s.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,
@@ -32,9 +35,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Uniqueness of smooth periodic solutions** (problem 10 of that plan) has started on `work/4012-uniq`: stated, split into 9
-   lemmas, the assembly and `Gronwall` proved, 8 lemmas open. It is not in `dev`, and not in `lean/problems.json`. Next: prove them,
-   record tokens and Lean time per lemma, and use that for gate 2's measurements.
+0. **Sobolev's L^6 inequality on R^3** (problem 5 of that plan; the general form is in Mathlib), then **Mertens' first theorem**
+   (problem 11) as the measured run that gate 2 still needs: 30 or more lemmas, roles against one agent, the same budget. Record
+   for each lemma the time for writing, searching, Lean, waiting, the final check and setup; fix the largest share first.
+   Known next speed-up: each check elaborates its dependencies again, so keep them loaded.
 1. **Mathlib search with the 8B embedder.** `LEMMA_MODEL=8b lemma-finder build` runs as a queue job (started 16:31 UTC,
    about 2.8 hours; it resumes where it stopped). When `lemma-index-8b/meta` exists: run `lemma-finder eval dev` with
    `LEMMA_MODEL=8b`, choose the floor from it, then run `eval held` once, and compare with the 4B (26/27 and 11/13 in the

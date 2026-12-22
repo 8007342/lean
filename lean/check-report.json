@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-22T03:39:42Z",
+  "checkedAt": "2026-12-22T06:24:26Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -56,6 +56,17 @@
     "LeanBoard/Proofs/ExistsPrimeGe.lean": "a12f2e4470142aad98f4203656269b2ee9cb1b3c0423018bad6f829682808e3f",
     "LeanBoard/Proofs/Ladyzhenskaya.lean": "f8141a0254cae3115d3a29ad5018f7ca33f5f00128cf01d77e03a227a09f46b7",
     "LeanBoard/Proofs/NavierStokesScaling.lean": "7d37044c8165c721744f50a2389ac59bbd4efc3e11d0d7115305e922ae8d5b9d",
+    "LeanBoard/Proofs/PeriodicUniqueness.lean": "abde0d5780a0d926e1f5fe2f6a25e9f6e9360524e3bc226b361750419e12fa04",
+    "LeanBoard/Proofs/PeriodicUniqueness/Basic.lean": "c94195f7d9edb388ed1ecb2ca496fd85ac3be59401370f1c9ad2b57c700b8650",
+    "LeanBoard/Proofs/PeriodicUniqueness/EnergyDeriv.lean": "0a82c06007dc8a5f13f0be1e83e23a5aea868381d7b880def34ffaf1738fd4a7",
+    "LeanBoard/Proofs/PeriodicUniqueness/EnergyEstimate.lean": "ea55ff766895793064f947d645f6101a60d6085af9286260b8935ccab9c58254",
+    "LeanBoard/Proofs/PeriodicUniqueness/GradientBound.lean": "31c6a8a38644ff592c2848b2a507ffa0b336703be4b41280d1b750f1fa4950a4",
+    "LeanBoard/Proofs/PeriodicUniqueness/Gronwall.lean": "6559e9245d51537623f48714c6392cd75193b10c23663c2b0825cfe53c6aa4fb",
+    "LeanBoard/Proofs/PeriodicUniqueness/IntegralFDeriv.lean": "0c4ad9d31d019572d9382aa5054779e0fbbfea1cfdc4cc197749cd8ee45bed74",
+    "LeanBoard/Proofs/PeriodicUniqueness/Pressure.lean": "dc9bbcf40a3e72df3054eb725dd2d7dc481ddf033c95900b54b2579847f3a9c7",
+    "LeanBoard/Proofs/PeriodicUniqueness/Transport.lean": "c5130d7a023f3cb40ea63b44d6689b2485baa5f87415661f78105c9b4c7c4df0",
+    "LeanBoard/Proofs/PeriodicUniqueness/Viscous.lean": "a321c1fa8188df4cf3a479c98c5e744a0694f7a9c2dbdc7b66cbfec6d4d29802",
+    "LeanBoard/Proofs/PeriodicUniqueness/ZeroIntegral.lean": "dc93146fe502efb916405627e4f808003108f677ad164e8a3b79339e2a8062b4",
     "LeanBoard/Proofs/SquareBlowup.lean": "3ec6215e2925eb83b58639a87524e303c25f83e03d5a3a685a16bf1e063c70f4",
     "LeanBoard/Statements/ClayDefinitionsSane.lean": "0447843210254cede089f3e8da76db1c8882b485f91052923d3005af40486741",
     "LeanBoard/Statements/EnergyCancellation.lean": "9537e1ecec3b9b659e1a3af8eb82278d2c4d7e75621fbec5ed81e43ef889178a",
@@ -66,11 +77,12 @@
     "LeanBoard/Statements/ExistsPrimeGe.lean": "a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b",
     "LeanBoard/Statements/Ladyzhenskaya.lean": "54b11901ddfcce2385b4d45b3d5332ad830657de0b48a970231b40ee8652678b",
     "LeanBoard/Statements/NavierStokesScaling.lean": "38e353c3859e96399b4ade71cfef28979791eff884297a63759bbc30500b6965",
+    "LeanBoard/Statements/PeriodicUniqueness.lean": "d721964768225cb32061755f25e3c4af65e48c2774443c913ecee42e1a353247",
     "LeanBoard/Statements/SquareBlowup.lean": "5ba4be34b88a9aa1a3ab31dd9d15d74df8a0b08896222647864178b445b6f65b",
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "e1f6597dc099d5a4c391c96d26c27a9ad3ba47aa0bc5b11de289cd5c010706fd",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "03b1d60192b7f958edd59379e7f298a73b10792d4123b886ad4085555a9ff902"
+    "statements.lock": "e1f514f631624d9dfdf290c785af106ab86572a361fefa1517c4925fcb5b5b21"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -139,6 +151,13 @@
     "ns-clay-definitions": {
       "decl": "ClayNavierStokes.clay_definitions_sane",
       "module": "ClayDefinitionsSane",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-periodic-uniqueness": {
+      "decl": "ClayNavierStokes.periodic_uniqueness",
+      "module": "PeriodicUniqueness",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""

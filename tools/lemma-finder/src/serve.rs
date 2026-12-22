@@ -89,7 +89,8 @@ impl Span {
         let day = (now_ns() / 86_400_000_000_000) as u64;
         let _ = std::fs::create_dir_all(&dir);
         if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(dir.join(format!("spans-{day}.jsonl"))) {
-            let _ = writeln!(f, "{line}");
+            // One write per line: `writeln!` makes many small ones, and spans of other threads land in between.
+            let _ = f.write_all(format!("{line}\n").as_bytes());
         }
     }
 }

@@ -13,7 +13,8 @@ def cube (n : ℕ) : Set (Space n) := {x | ∀ i, x i ∈ Icc (0 : ℝ) 1}
 
 variable {n : ℕ} {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem box_subset_cube : box n ⊆ cube n := fun _ hx i => Ico_subset_Icc_self (hx i)
+theorem box_subset_cube : box n ⊆ cube n :=
+  fun _ hx i => Ico_subset_Icc_self (hx i)
 
 theorem measurableSet_box : MeasurableSet (box n) := by
   have : box n = ⋂ i, (fun x : Space n => x i) ⁻¹' Ico (0 : ℝ) 1 := by ext; simp [box]

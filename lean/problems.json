@@ -337,6 +337,35 @@
           }
         ]
       }
+    },
+    {
+      "id": "ns-periodic-uniqueness",
+      "title": "Smooth periodic Navier–Stokes flows are unique",
+      "status": "statement",
+      "latex": "v(\\cdot,0) = w(\\cdot,0) \\;\\Longrightarrow\\; v(\\cdot,t) = w(\\cdot,t) \\text{ for all } t \\ge 0",
+      "source": "This repository (problem 10 in openspec/changes/millennium-program/plan.md)",
+      "notes": "A classical fact, in every dimension and for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures.",
+      "decl": "ClayNavierStokes.periodic_uniqueness",
+      "module": "PeriodicUniqueness",
+      "plain": "Start a fluid in a repeating box and push it in a given way. If it flows smoothly, its motion is fixed: no second smooth motion has the same start and the same push.",
+      "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists in three dimensions is the open question.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "A public Lean project about the Navier–Stokes equations has a file on this. We did not read its proof, and we have not built it.",
+        "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "NavierStokesAndEuler",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Its file PeriodicUniqueness.lean. We know it from the project’s file list only."
+          },
+          {
+            "label": "Mathlib: Grönwall’s inequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/ODE/Gronwall.lean",
+            "note": "The last step of the proof here."
+          }
+        ]
+      }
     }
   ]
 }
