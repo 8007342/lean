@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T03:39:53.516705Z",
+  "generated": "2026-12-22T06:24:31.139615Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -34,7 +34,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -82,7 +82,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -134,7 +134,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -177,7 +177,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -269,7 +269,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -305,7 +305,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -341,7 +341,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -377,7 +377,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -418,7 +418,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     },
     {
@@ -456,7 +456,48 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-22T03:39:42Z"
+        "checkedAt": "2026-12-22T06:24:26Z"
+      }
+    },
+    {
+      "id": "ns-periodic-uniqueness",
+      "title": "Smooth periodic Navier–Stokes flows are unique",
+      "status": "proved",
+      "latex": "v(\\cdot,0) = w(\\cdot,0) \\;\\Longrightarrow\\; v(\\cdot,t) = w(\\cdot,t) \\text{ for all } t \\ge 0",
+      "source": "This repository (problem 10 in openspec/changes/millennium-program/plan.md)",
+      "notes": "A classical fact, in every dimension and for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures.",
+      "decl": "ClayNavierStokes.periodic_uniqueness",
+      "plain": "Start a fluid in a repeating box and push it in a given way. If it flows smoothly, its motion is fixed: no second smooth motion has the same start and the same push.",
+      "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists in three dimensions is the open question.",
+      "elsewhere": {
+        "formal": "exists",
+        "text": "A public Lean project about the Navier–Stokes equations has a file on this. We did not read its proof, and we have not built it.",
+        "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "NavierStokesAndEuler",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Its file PeriodicUniqueness.lean. We know it from the project’s file list only."
+          },
+          {
+            "label": "Mathlib: Grönwall’s inequality",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/ODE/Gronwall.lean",
+            "note": "The last step of the proof here."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Proofs.PeriodicUniqueness.EnergyDeriv\nimport LeanBoard.Proofs.PeriodicUniqueness.EnergyEstimate\nimport LeanBoard.Proofs.PeriodicUniqueness.GradientBound\nimport LeanBoard.Proofs.PeriodicUniqueness.Gronwall\nimport LeanBoard.Proofs.PeriodicUniqueness.ZeroIntegral\n\n/-!\n# Uniqueness of smooth periodic Navier–Stokes solutions\n\nThe energy `E` of the difference of two solutions has `E' ≤ 2 M E`, where `M` bounds the gradient of one of them.\nSince `E 0 = 0`, Grönwall gives `E = 0`.\n-/\n\nopen ContDiff Set InnerProductSpace MeasureTheory\nopen scoped Laplacian\n\nnamespace ClayNavierStokes\n\nvariable {n : ℕ}\n\n/-- Two smooth periodic solutions with the same viscosity `ν ≥ 0`, the same starting flow and the same force have\nthe same velocity at all times. This holds in every dimension. It does not say that a solution exists. -/\ntheorem periodic_uniqueness {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space n → Space n}\n    {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}\n    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)\n    (hw : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f w q) :\n    ∀ t ≥ 0, ∀ x, v x t = w x t := by\n  intro t ht x\n  obtain ⟨M, -, hM⟩ := exists_fderiv_bound hw.velocity_smooth hw.isOnePeriodic_velocity t\n  let d : Space n → ℝ → Space n := fun x s => v x s - w x s\n  have hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Ici 0) := hv.velocity_smooth.sub hw.velocity_smooth\n  let E : ℝ → ℝ := fun s => ∫ x in box n, ‖d x s‖ ^ 2\n  let E' : ℝ → ℝ := fun s => ∫ x in box n, 2 * inner ℝ (derivWithin (d x ·) (Ici 0) s) (d x s)\n  have hdE : ∀ s ≥ 0, HasDerivWithinAt E (E' s) (Ici 0) s := fun s hs => hasDerivWithinAt_energy hd hs\n  have h0 : E 0 = 0 := by simp [E, d, hv.initial_condition, hw.initial_condition]\n  have hnn : ∀ s, 0 ≤ E s := fun s => integral_nonneg fun x => by positivity\n  have hle : ∀ s ∈ Icc 0 t, E' s ≤ 2 * M * E s := fun s hs => energy_deriv_le hnu hv hw hs.1 (hM s hs)\n  have hE : E t = 0 := eq_zero_of_deriv_le hdE h0 hnn hle t ⟨ht, le_rfl⟩\n  have hmk : ContDiffOn ℝ ∞ (fun x : Space n => ((x, t) : Space n × ℝ)) univ :=\n    (contDiff_id.prodMk contDiff_const).contDiffOn\n  have hc : Continuous (fun x => d x t) := by\n    have h := hd.continuousOn.comp hmk.continuousOn (fun x _ => ⟨mem_univ _, ht⟩)\n    exact continuousOn_univ.mp h\n  have hper : IsOnePeriodic (fun x => d x t) := fun y i => by\n    have h1 := hv.isOnePeriodic_velocity t ht y i\n    have h2 := hw.isOnePeriodic_velocity t ht y i\n    simp only [d] at h1 h2 ⊢\n    rw [h1, h2]\n  exact sub_eq_zero.mp (eq_zero_of_integral_box hc hper hE x)\n\nend ClayNavierStokes",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-22T06:24:26Z"
       }
     }
   ]
