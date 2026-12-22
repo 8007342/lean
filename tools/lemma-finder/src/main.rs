@@ -18,6 +18,8 @@ const USAGE: &str = "usage: lemma-finder extract
        lemma-finder search \"<question>\" [-k 10] [--no-check]
        lemma-finder eval [dev|held|all]
        lemma-finder text
+       lemma-finder ask < request.json
+       lemma-finder check FILE [TIMEOUT_S]
        lemma-finder serve [--port 7701] [--leans 1] [--recycle 300]";
 
 pub fn repo() -> PathBuf {
@@ -217,6 +219,15 @@ fn run(args: &[String]) -> Res<()> {
                 return Err("-k must be from 1 to 100".into());
             }
             search(question.ok_or_else(usage)?, k, checked)
+        }
+        Some("check") if !rest.is_empty() && rest.len() <= 2 => {
+            let port = std::env::var("LEMMA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7701);
+            let limit = rest.get(1).map_or(Ok(120), |n| n.parse()).map_err(|_| usage())?;
+            serve::check_file(&rest[0], limit, port)
+        }
+        Some("ask") => {
+            let port = std::env::var("LEMMA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7701);
+            serve::ask(port)
         }
         Some("text") if rest.is_empty() => {
             let index = index::Index::open()?;

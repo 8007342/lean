@@ -15,8 +15,27 @@ local function command(file, limit, prefix)
   return "mkdir -p lean/.lake/tmp-probe && cd lean && " .. prefix .. " timeout " .. (limit + 120) .. " lake env timeout -k 5 " .. limit
     .. " lean '" .. file .. "' > '" .. out .. "' 2>&1 < /dev/null; r=$?; cat '" .. out .. "'; (exit $r)"
 end
+-- A warm Lean first (`lemma-finder serve`, tools/lemma-finder/PROTOCOL.md): the same messages and exit code as
+-- `lean FILE`, in milliseconds instead of seconds. `lemma-finder check` exits 75 when no warm Lean could check the
+-- file (no service, still warming, a timeout); then Lean is started as before. LEAN_WARM=0 turns this off.
+local ROOT = (debug.getinfo(1, "S").source:match("^@(.*)/scripts/[^/]+$")) or "."
+local FINDER = os.getenv("LEMMA_FINDER") or ((os.getenv("CARGO_TARGET_DIR")
+  or ((os.getenv("HOME") or "") .. "/.cache/tillandsias-project/cargo/target")) .. "/release/lemma-finder")
+local function warm(run, file, limit, info)
+  if os.getenv("LEAN_WARM") == "0" or info.warm == false then return nil end
+  local exists = io.open(ROOT .. "/lean/" .. file) or io.open(file)
+  local bin = io.open(FINDER)
+  if not (exists and bin) then return nil end
+  exists:close(); bin:close()
+  local out, rc = run("cd lean && '" .. FINDER .. "' check '" .. file .. "' " .. limit .. " 2>/dev/null")
+  if rc == 0 or rc == 1 then info.warm_used = true; return out, rc end
+  return nil
+end
+
 local function check(run, file, limit, prefix, info)
   info = info or {}
+  local wout, wrc = warm(run, file, limit, info)
+  if wout then return wout, wrc end
   local timeouts = 0
   for try = 1, 8 do
     local out, rc = run(command(file, limit, prefix))
