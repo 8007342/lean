@@ -19,7 +19,7 @@ caller's OpenTelemetry trace. Every reply carries `span: {trace, id}`, except `b
 |---|---|---|
 | `health` | none | `{v, mathlib_commit, index: {Ok: records} or {Err: reason}, leans: ["ready"\|"warming"\|"busy"\|"failed"…], uptime_s, served}` |
 | `search` | `query` (text), `k` (1 to 100, default 10), `mode` (`hybrid` default, `name`, `vector`, `text`) | `{v, mathlib_commit, hits: [hit…]}` |
-| `check` | `code` (a whole Lean file, usually starting `import Mathlib`), `timeout_s` (5 to 600, default 120) | `{v, ok, errors, sorry, timed_out, diagnostics: [{severity, message, …}]}` |
+| `check` | `code` (a whole Lean file, usually starting `import Mathlib`), `timeout_s` (5 to 600, default 120), `label` (optional: `run/lemma`, letters, digits and `/-_.`, for the telemetry only) | `{v, ok, errors, sorry, timed_out, diagnostics: [{severity, message, …}]}` |
 
 A **hit** is `{name, kind, signature, module, line, score, source}`. `kind` is Lean's (`theorem`, `def`, `abbrev`…),
 `signature` is without type binders such as `{α : Type u}`, `source` is `name`, `vector` (later also `bm25`).
@@ -54,6 +54,8 @@ Any reply may instead be `{v, refused, detail, retry_after_s?}`:
   and a BM25 score, not a cosine.
 - **`check` is not the final verdict.** It says what one warm Lean reports. `proved` comes only from
   `scripts/check_proofs.lua` (trusted statement, the three axioms, a kernel replay).
+- **Put what changes last.** A Lean elaborates again only from the first changed line, and a check goes to the free Lean whose
+  last text starts most like the new one. An 844-line text with a new last lemma took 0.09 s, against 4.5 s the first time.
 - Lean stays warm per import line. A request with other imports costs about 4 s while Lean loads them.
 - Nothing is sent anywhere except the question to the local embedding service. Telemetry (below) holds
   counts and times only, never a question, code or a proof.
@@ -63,7 +65,7 @@ Any reply may instead be `{v, refused, detail, retry_after_s?}`:
 One OpenTelemetry span per request, as OTLP JSON (one `resourceSpans` object per line), appended to
 `~/.cache/tillandsias-project/telemetry/spans-<days since 1970>.jsonl`. Attributes: `request.kind`,
 `search.mode`, `search.k`, `search.query_chars`, `search.name_us`, `search.embed_us`, `search.vector_us`,
-`search.hits`, `lean.wait_us`, `lean.us`, `lean.child`, `lean.recycled`, `check.code_lines`, `check.errors`,
+`search.hits`, `lean.wait_us`, `lean.us`, `lean.shared_pct` (how much of the text that Lean already had), `check.label`, `lean.child`, `lean.recycled`, `check.code_lines`, `check.errors`,
 `check.sorry`, `refused`. Spans named `lean.warm` record each Lean start.
 
 ## Measured on the coordinator forge (2026-12-22, one warm Lean)
