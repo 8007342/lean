@@ -35,10 +35,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Read `plan/bottlenecks.md`.** Problems 5, 7, 9, 11, 12 and (for the right half of the strip) 13 of that plan are proved, and
-   Mertens' second theorem. Next: (a) several writers at once on one outline, against one agent, with tokens recorded: the
-   comparison of gate 2; (b) problem 8, Liouville on R^n, which Mathlib lacks; (c) problem 14, the zero-free region, which can
-   use the growth bound in `Proofs/ZetaZeros/Growth.lean`.
+0. **Read `plan/bottlenecks.md`.** Problems 5, 7, 8, 9, 11 and 12 of that plan are proved, 13 for the right half of the strip, 14 in a
+   weak form (ninth power of the logarithm), and Mertens' second theorem. Next: (a) copy `tools/agents/lean-prover.md` to
+   `.claude/agents/`, restart, and measure what it costs before it works; (b) two agents with two lemmas each against the numbers there;
+   (c) the same outline style with local models; (d) problem 14 in full, with the first power of the logarithm.
 1. **Mathlib search: done, the 4B stays.** Neither the 8B index nor a small reranker beat it (`plan/mathlib-access.md`, result of
    trial 2). Local Experts now answer Mathlib questions with it.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.

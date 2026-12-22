@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liouville’s theorem in every dimension · Lean progress board</title><meta name="description" content="A harmonic function is in perfect balance: at every point it is the average of its surroundings, like a steady temperature. If such a function fills all of space and stays between two bounds, it is the same everywhere. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#455a64;--ad:#b0c4ce"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/liouville-space/" aria-current="page">Liouville’s theorem in every dimension<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zero-free-region/">A region without zeros of zeta<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A flat line between two dashed lines, with growing half circles round one point." focusable="false">
+<path class="si" d="M8 18 H152 M8 86 H152" stroke-dasharray="4 5"/>
+<path class="si" d="M66 52 A14 14 0 0 1 94 52 M52 52 A28 28 0 0 1 108 52"/>
+<path class="sa" d="M8 52 H152"/>
+<circle class="ft" cx="80" cy="52" r="4"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Liouville’s theorem in every dimension</h1></div></div>
+<section aria-label="The problem"><p class="lead">A harmonic function is in perfect balance: at every point it is the average of its surroundings, like a steady temperature. If such a function fills all of space and stays between two bounds, it is the same everywhere.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn><mtext> on </mtext><msup><mi>ℝ</mi><mi>n</mi></msup><mo separator="true">,</mo><mtext> </mtext><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>f</mi><mtext> is constant</mtext></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\Delta f = 0 \text{ on } \mathbb{R}^n,\ |f| \le M \;\Longrightarrow\; f \text{ is constant}</code></pre></details>
+<p class="small">Source: Classical; stated in this repository (problem 8 in openspec/changes/millennium-program/plan.md)</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Named after Joseph Liouville. It is textbook material, and it helps to pin down the pressure in the Navier–Stokes equations.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Mathlib has the case of the plane. We did not find the case of n dimensions there, and have not searched other projects.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant#doc">Mathlib: harmonic functions in the plane</a>. The case n = 2.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>f</mi></math> be smooth on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> and <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math>. Usually one averages <math><mi>f</mi></math> over large balls. Here we only integrate by parts, and count powers of the radius <math><mi>R</mi></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>liouville_space</code></summary><div class="target" id="statement-LiouvilleSpace">
+<pre class="shiki stmt"><code><span class="h3">/-- A smooth function on `n`-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
+    (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Derivatives stay harmonic <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Partial derivatives may be taken in any order. So if <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow></math>, then <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>∂</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> too.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean definition: <code>pd</code></summary>
+<div class="target" id="decl-pd"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The partial derivative in direction `i`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> pd</span> (i : Fin n) (g : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  fderiv ℝ g x (EuclideanSpace.single i <span class="h1">1</span>)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>Harm</code></summary>
+<div class="target" id="decl-Harm"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Smooth, with Laplacian 0. -/</span>
+<span class="h2">structure</span><span class="h4"> Harm</span> (g : EuclideanSpace ℝ (Fin n) → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+  smooth : ContDiff ℝ ∞ g
+  sum_eq_zero : ∀ x, ∑ i, pd i (pd i g) x = <span class="h1">0</span></code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>pd_comm</code></summary>
+<div class="target" id="decl-pd_comm"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> pd_comm</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i j : Fin n) :
+    pd i (pd j g) = pd j (pd i g) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-pd_comm"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of pd_comm"><code>  funext x
+  rw [pd_pd_eq hg, pd_pd_eq hg]
+  exact (hg.contDiffAt.isSymmSndFDerivAt (<span class="h2">by</span> simp)) _ _</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-pd_pd_eq" title="Lean lemma, proved here: pd_pd_eq"><code>pd_pd_eq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>laplacian_eq_sum</code></summary>
+<div class="target" id="decl-laplacian_eq_sum"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> laplacian_eq_sum</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (x) :
+    Δ g x = ∑ i, pd i (pd i g) x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-laplacian_eq_sum"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of laplacian_eq_sum"><code>  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis g (EuclideanSpace.basisFun (Fin n) ℝ)]
+  refine Finset.sum_congr rfl <span class="h2">fun</span> i _ => ?_
+  rw [pd_pd_eq hg]
+  simp [iteratedFDeriv_two_apply]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-pd_pd_eq" title="Lean lemma, proved here: pd_pd_eq"><code>pd_pd_eq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>Harm.pd</code></summary>
+<div class="target" id="decl-Harm.pd"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A partial derivative of a harmonic function is harmonic. -/</span>
+<span class="h2">theorem</span><span class="h4"> Harm.pd</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (j : Fin n) : Harm (pd j g) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button></p><details class="pf"><summary>Lean proof, 16 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-Harm.pd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of Harm.pd"><code>  refine ⟨contDiff_pd hg.smooth j, <span class="h2">fun</span> x => ?_⟩
+<span class="h2">  have</span> e : ∀ i, LiouvilleSpace.pd i (LiouvilleSpace.pd i (LiouvilleSpace.pd j g)) =
+      LiouvilleSpace.pd j (LiouvilleSpace.pd i (LiouvilleSpace.pd i g)) := <span class="h2">fun</span> i => <span class="h2">by</span>
+    rw [pd_comm hg.smooth i j, pd_comm (contDiff_pd hg.smooth i) i j]
+  simp_rw [e]
+<span class="h2">  have</span> hd : ∀ i ∈ Finset.univ, DifferentiableAt ℝ (LiouvilleSpace.pd i (LiouvilleSpace.pd i g)) x := <span class="h2">fun</span> i _ =>
+    (contDiff_pd (contDiff_pd hg.smooth i) i).differentiable (<span class="h2">by</span> simp) x
+<span class="h2">  have</span> h0 : (<span class="h2">fun</span> y => ∑ i, LiouvilleSpace.pd i (LiouvilleSpace.pd i g) y) = <span class="h2">fun</span> _ => <span class="h1">0</span> := funext hg.sum_eq_zero
+<span class="h2">  have</span> h1 := fderiv_fun_sum hd
+  rw [h0] at h1
+<span class="h2">  have</span> h2 := congrArg (<span class="h2">fun</span> A => A (EuclideanSpace.single j <span class="h1">1</span>)) h1
+<span class="h2">  have</span> h3 : (∑ i, fderiv ℝ (LiouvilleSpace.pd i (LiouvilleSpace.pd i g)) x) (EuclideanSpace.single j <span class="h1">1</span>) =
+      ∑ i, fderiv ℝ (LiouvilleSpace.pd i (LiouvilleSpace.pd i g)) x (EuclideanSpace.single j <span class="h1">1</span>) := <span class="h2">by</span> simp
+  rw [h3] at h2
+  refine h2.symm.trans ?_
+  simp</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_pd" title="Lean lemma, proved here: contDiff_pd"><code>contDiff_pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-pd_comm" title="Lean lemma, proved here: pd_comm"><code>pd_comm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth.pd" title="Lean lemma, proved here: Growth.pd"><code>Growth.pd</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>The gradient is controlled by the function <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Let <math><mi>φ</mi></math> be smooth and zero outside a bounded region. The integral of <math><mrow><msub><mi>∂</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>φ</mi><mn>2</mn></msup><mi>g</mi><mspace width="0.1667em"></mspace><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is <math><mn>0</mn></math>. Add this up over <math><mi>i</mi></math>, use <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow></math>, and estimate the mixed term by <math><mrow><mn>2</mn><mi>|</mi><mi>a</mi><mi>b</mi><mi>|</mi><mo>≤</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>b</mi><mn>2</mn></msup></mrow></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mo movablelimits="false">∫</mo><msup><mi>φ</mi><mn>2</mn></msup><mi>|</mi><mo form="prefix" stretchy="false">∇</mo><mi>g</mi><msup><mi>|</mi><mn>2</mn></msup><mo>≤</mo><mn>4</mn><mo movablelimits="false">∫</mo><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mi>|</mi><mo form="prefix" stretchy="false">∇</mo><mi>φ</mi><msup><mi>|</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\int \varphi^2 |\nabla g|^2 \le 4 \int g^2 |\nabla \varphi|^2.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>integral_pd_eq_zero</code></summary>
+<div class="target" id="decl-integral_pd_eq_zero"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The derivative of a function with compact support has integral 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> integral_pd_eq_zero</span> {F : EuclideanSpace ℝ (Fin n) → ℝ} (hF : ContDiff ℝ ∞ F) (hc : HasCompactSupport F)
+    (i : Fin n) : ∫ x, pd i F x = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-integral_pd_eq_zero"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of integral_pd_eq_zero"><code><span class="h2">  have</span> hd := hF.differentiable (<span class="h2">by</span> simp)
+<span class="h2">  have</span> ci : Integrable (pd i F) :=
+    (contDiff_pd hF i).continuous.integrable_of_hasCompactSupport (hc.fderiv_apply ℝ _)
+<span class="h2">  have</span> h := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume)
+    (f := <span class="h2">fun</span> _ : EuclideanSpace ℝ (Fin n) => (<span class="h1">1</span> : ℝ)) (g := F) (v := EuclideanSpace.single i <span class="h1">1</span>)
+    (<span class="h2">by</span> simp) (<span class="h2">by</span> simp only [one_mul]; exact ci) (<span class="h2">by</span> simpa <span class="h2">using</span> hF.continuous.integrable_of_hasCompactSupport hc)
+    (<span class="h2">fun</span> x _ => differentiableAt_const _) (<span class="h2">fun</span> x _ => hd x)
+  simpa [pd] <span class="h2">using</span> h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_pd" title="Lean lemma, proved here: contDiff_pd"><code>contDiff_pd</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>caccioppoli</code></summary>
+<div class="target" id="decl-caccioppoli"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Caccioppoli's inequality: inside a cut-off, the gradient of a harmonic function is controlled by the function. -/</span>
+<span class="h2">theorem</span><span class="h4"> caccioppoli</span> {g φ : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
+    ∫ x, φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span> ≤ <span class="h1">4</span> * ∫ x, g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button></p><details class="pf"><summary>Lean proof, 56 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-caccioppoli"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of caccioppoli"><code><span class="h2">  let</span> F : Fin n → EuclideanSpace ℝ (Fin n) → ℝ := <span class="h2">fun</span> i x => φ x ^ <span class="h1">2</span> * (g x * pd i g x)
+<span class="h2">  have</span> hF : ∀ i, ContDiff ℝ ∞ (F i) := <span class="h2">fun</span> i => (hφ.pow <span class="h1">2</span>).mul (hg.smooth.mul (contDiff_pd hg.smooth i))
+<span class="h2">  have</span> hcF : ∀ i, HasCompactSupport (F i) := <span class="h2">fun</span> i => <span class="h2">by</span>
+<span class="h2">    have</span> : HasCompactSupport <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> := hc.comp_left (g := <span class="h2">fun</span> y => y ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+    exact this.mul_right
+<span class="h2">  have</span> hdF : ∀ i x, pd i (F i) x =
+<span class="h1">      2</span> * φ x * pd i φ x * (g x * pd i g x) + φ x ^ <span class="h1">2</span> * (pd i g x ^ <span class="h1">2</span> + g x * pd i (pd i g) x) := <span class="h2">by</span>
+    intro i x
+<span class="h2">    have</span> h1 := (hφ.differentiable (<span class="h2">by</span> simp) x).hasFDerivAt
+<span class="h2">    have</span> h2 := (hg.smooth.differentiable (<span class="h2">by</span> simp) x).hasFDerivAt
+<span class="h2">    have</span> h3 := ((contDiff_pd hg.smooth i).differentiable (<span class="h2">by</span> simp) x).hasFDerivAt
+<span class="h2">    have</span> h := (h1.pow <span class="h1">2</span>).mul (h2.mul h3)
+    change fderiv ℝ (<span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> * (g x * pd i g x)) x _ = _
+    rw [HasFDerivAt.fderiv (f := <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> * (g x * pd i g x)) h]
+    simp [pd]
+    ring
+<span class="h2">  have</span> hsum : ∫ x, ∑ i, pd i (F i) x = <span class="h1">0</span> := <span class="h2">by</span>
+    rw [integral_finsetSum _ <span class="h2">fun</span> i _ => (contDiff_pd (hF i) i).continuous.integrable_of_hasCompactSupport
+      ((hcF i).fderiv_apply ℝ _)]
+    exact Finset.sum_eq_zero <span class="h2">fun</span> i _ => integral_pd_eq_zero (hF i) (hcF i) i
+<span class="h2">  have</span> cφ := hφ.continuous
+<span class="h2">  have</span> cg := hg.smooth.continuous
+<span class="h2">  have</span> cpg : ∀ i, Continuous (pd i g) := <span class="h2">fun</span> i => (contDiff_pd hg.smooth i).continuous
+<span class="h2">  have</span> cpφ : ∀ i, Continuous (pd i φ) := <span class="h2">fun</span> i => (contDiff_pd hφ i).continuous
+<span class="h2">  have</span> iA : Integrable <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span> := <span class="h2">by</span>
+    refine Continuous.integrable_of_hasCompactSupport (<span class="h2">by</span> fun_prop) ?_
+<span class="h2">    have</span> : HasCompactSupport <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> := hc.comp_left (g := <span class="h2">fun</span> y => y ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+    exact this.mul_right
+<span class="h2">  have</span> iB : Integrable <span class="h2">fun</span> x => g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span> := <span class="h2">by</span>
+    refine Continuous.integrable_of_hasCompactSupport (<span class="h2">by</span> fun_prop) ?_
+<span class="h2">    have</span> : HasCompactSupport <span class="h2">fun</span> x => ∑ i, pd i φ x ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">      have</span> h := (hc.fderiv ℝ).comp_left
+        (g := <span class="h2">fun</span> A : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => ∑ i, A (EuclideanSpace.single i <span class="h1">1</span>) ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+      exact h
+    exact this.mul_left
+<span class="h2">  have</span> iS : Integrable <span class="h2">fun</span> x => ∑ i, pd i (F i) x := integrable_finsetSum _ <span class="h2">fun</span> i _ =>
+    (contDiff_pd (hF i) i).continuous.integrable_of_hasCompactSupport ((hcF i).fderiv_apply ℝ _)
+<span class="h2">  have</span> point : ∀ x, <span class="h1">1</span> / <span class="h1">2</span> * (φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span>) - <span class="h1">2</span> * (g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span>) ≤ ∑ i, pd i (F i) x := <span class="h2">by</span>
+    intro x
+<span class="h2">    have</span> h0 : ∑ i, φ x ^ <span class="h1">2</span> * (g x * pd i (pd i g) x) = <span class="h1">0</span> := <span class="h2">by</span>
+      rw [← Finset.mul_sum, ← Finset.mul_sum, hg.sum_eq_zero, mul_zero, mul_zero]
+<span class="h2">    calc</span> _ = ∑ i, (<span class="h1">1</span> / <span class="h1">2</span> * (φ x ^ <span class="h1">2</span> * pd i g x ^ <span class="h1">2</span>) - <span class="h1">2</span> * (g x ^ <span class="h1">2</span> * pd i φ x ^ <span class="h1">2</span>)) := <span class="h2">by</span>
+          simp only [Finset.mul_sum, Finset.sum_sub_distrib]
+      _ ≤ ∑ i, (<span class="h1">2</span> * φ x * pd i φ x * (g x * pd i g x) + φ x ^ <span class="h1">2</span> * pd i g x ^ <span class="h1">2</span>) :=
+          Finset.sum_le_sum <span class="h2">fun</span> i _ => <span class="h2">by</span> nlinarith [sq_nonneg (φ x * pd i g x + <span class="h1">2</span> * (g x * pd i φ x))]
+      _ = ∑ i, pd i (F i) x := <span class="h2">by</span>
+          rw [← add_zero (∑ i, (<span class="h1">2</span> * φ x * pd i φ x * (g x * pd i g x) + φ x ^ <span class="h1">2</span> * pd i g x ^ <span class="h1">2</span>)), ← h0,
+            ← Finset.sum_add_distrib]
+          exact Finset.sum_congr rfl <span class="h2">fun</span> i _ => <span class="h2">by</span> rw [hdF]; ring
+<span class="h2">  have</span> h := integral_mono ((iA.const_mul (<span class="h1">1</span> / <span class="h1">2</span>)).sub (iB.const_mul <span class="h1">2</span>)) iS point
+<span class="h2">  have</span> e : ∫ x, (<span class="h1">1</span> / <span class="h1">2</span> * (φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span>) - <span class="h1">2</span> * (g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span>)) =
+<span class="h1">      1</span> / <span class="h1">2</span> * (∫ x, φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span>) - <span class="h1">2</span> * ∫ x, g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [integral_sub (iA.const_mul _) (iB.const_mul _), integral_const_mul, integral_const_mul]
+<span class="h2">  have</span> h' : <span class="h1">1</span> / <span class="h1">2</span> * (∫ x, φ x ^ <span class="h1">2</span> * ∑ i, pd i g x ^ <span class="h1">2</span>) - <span class="h1">2</span> * ∫ x, g x ^ <span class="h1">2</span> * ∑ i, pd i φ x ^ <span class="h1">2</span> ≤ <span class="h1">0</span> := <span class="h2">by</span>
+    rw [← e, ← hsum]; exact h
+  linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_pd" title="Lean lemma, proved here: contDiff_pd"><code>contDiff_pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-integral_pd_eq_zero" title="Lean lemma, proved here: integral_pd_eq_zero"><code>integral_pd_eq_zero</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Each derivative loses two powers <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Choose <math><mrow><mi>φ</mi><mo>=</mo><mn>1</mn></mrow></math> in the ball <math><msub><mi>B</mi><mi>R</mi></msub></math>, <math><mrow><mi>φ</mi><mo>=</mo><mn>0</mn></mrow></math> outside <math><msub><mi>B</mi><mrow><mn>2</mn><mi>R</mi></mrow></msub></math>, and <math><mrow><mi>|</mi><mo form="prefix" stretchy="false">∇</mo><mi>φ</mi><msup><mi>|</mi><mn>2</mn></msup><mo>≤</mo><mi>L</mi><mi>/</mi><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></mrow></math>. If <math><mrow><msub><mo movablelimits="false">∫</mo><msub><mi>B</mi><mi>R</mi></msub></msub><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo>≤</mo><mi>C</mi><msup><mi>R</mi><mi class="tml-med-pad">a</mi></msup></mrow></math> for all <math><mrow><mi>R</mi><mo>≥</mo><mn>1</mn></mrow></math>, then</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo movablelimits="false">∫</mo><msub><mi>B</mi><mi>R</mi></msub></msub><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mfrac><mrow><mn>4</mn><mi>L</mi></mrow><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></mfrac><mspace width="0.1667em"></mspace><mi>C</mi><mspace width="0.1667em"></mspace><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>R</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>a</mi></msup><mo>=</mo><msup><mi>C</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><msup><mi>R</mi><mrow class="tml-med-pad"><mi>a</mi><mo>−</mo><mn>2</mn></mrow></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\int_{B_R} (\partial_i g)^2 \le \frac{4L}{R^2}\, C\,(2R)^a = C' R^{a-2}.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_cutoff</code></summary>
+<div class="target" id="decl-exists_cutoff"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A cut-off for each radius `R`: 1 in the ball of radius `R`, 0 outside twice that ball, with gradient at most a</span>
+<span class="h3">constant over `R`. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_cutoff</span> (n : ℕ) : ∃ L : ℝ, <span class="h1">0</span> ≤ L ∧ ∀ R : ℝ, <span class="h1">1</span> ≤ R → ∃ φ : EuclideanSpace ℝ (Fin n) → ℝ,
+    ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ (∀ x ∈ closedBall <span class="h1">0</span> R, φ x = <span class="h1">1</span>) ∧
+    (∀ x, ∑ i, pd i φ x ^ <span class="h1">2</span> ≤ L / R ^ <span class="h1">2</span>) ∧ ∀ x ∉ closedBall <span class="h1">0</span> (<span class="h1">2</span> * R), ∑ i, pd i φ x ^ <span class="h1">2</span> = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 43 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_cutoff"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_cutoff"><code><span class="h2">  let</span> Φ : ContDiffBump (<span class="h1">0</span> : EuclideanSpace ℝ (Fin n)) := ⟨<span class="h1">1</span>, <span class="h1">2</span>, one_pos, one_lt_two⟩
+<span class="h2">  have</span> hΦ : ContDiff ℝ ∞ Φ := Φ.contDiff
+<span class="h2">  have</span> cont : Continuous <span class="h2">fun</span> x => ∑ i, pd i Φ x ^ <span class="h1">2</span> :=
+    continuous_finsetSum _ <span class="h2">fun</span> i _ => ((contDiff_pd hΦ i).continuous).pow <span class="h1">2</span>
+<span class="h2">  have</span> comp : HasCompactSupport <span class="h2">fun</span> x => ∑ i, pd i Φ x ^ <span class="h1">2</span> :=
+    (Φ.hasCompactSupport.fderiv ℝ).comp_left
+      (g := <span class="h2">fun</span> A : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ => ∑ i, A (EuclideanSpace.single i <span class="h1">1</span>) ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+  obtain ⟨L, hL⟩ := cont.bounded_above_of_compact_support comp
+  refine ⟨L, (norm_nonneg _).trans (hL <span class="h1">0</span>), <span class="h2">fun</span> R hR => ?_⟩
+<span class="h2">  have</span> hR0 : <span class="h1">0</span> &#x3C; R := <span class="h2">by</span> linarith
+<span class="h2">  let</span> φ : EuclideanSpace ℝ (Fin n) → ℝ := <span class="h2">fun</span> x => Φ (R⁻¹ • x)
+<span class="h2">  have</span> hpd : ∀ i x, pd i φ x = R⁻¹ * pd i Φ (R⁻¹ • x) := <span class="h2">by</span>
+    intro i x
+<span class="h2">    have</span> h1 : HasFDerivAt (<span class="h2">fun</span> x : EuclideanSpace ℝ (Fin n) => R⁻¹ • x)
+        (R⁻¹ • ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin n))) x := (hasFDerivAt_id x).const_smul R⁻¹
+<span class="h2">    have</span> h2 := ((hΦ.differentiable (<span class="h2">by</span> simp) (R⁻¹ • x)).hasFDerivAt).comp x h1
+    change fderiv ℝ (Φ ∘ <span class="h2">fun</span> x => R⁻¹ • x) x _ = _
+    rw [h2.fderiv]
+    simp [pd]
+<span class="h2">  have</span> hs : ∀ x, ∑ i, pd i φ x ^ <span class="h1">2</span> = (∑ i, pd i Φ (R⁻¹ • x) ^ <span class="h1">2</span>) / R ^ <span class="h1">2</span> := <span class="h2">by</span>
+    intro x
+    simp only [hpd, mul_pow, ← Finset.mul_sum]
+    field_simp
+  refine ⟨φ, hΦ.comp (contDiff_const_smul _), ?_, <span class="h2">fun</span> x hx => ?_, <span class="h2">fun</span> x => ?_, <span class="h2">fun</span> x hx => ?_⟩
+  · exact Φ.hasCompactSupport.comp_homeomorph (Homeomorph.smulOfNeZero R⁻¹ (inv_ne_zero hR0.ne'))
+  · refine Φ.one_of_mem_closedBall ?_
+    rw [mem_closedBall_zero_iff] at hx ⊢
+    rw [norm_smul, norm_inv, Real.norm_of_nonneg hR0.le, inv_mul_le_iff₀ hR0]
+    simpa [Φ] <span class="h2">using</span> hx
+  · rw [hs]
+    gcongr
+    exact (le_abs_self _).trans (hL _)
+  · rw [mem_closedBall_zero_iff, not_le] at hx
+    rw [hs]
+<span class="h2">    have</span> hy : <span class="h1">2</span> ≤ dist (R⁻¹ • x) <span class="h1">0</span> := <span class="h2">by</span>
+      rw [dist_zero_right, norm_smul, norm_inv, Real.norm_of_nonneg hR0.le, le_inv_mul_iff₀ hR0]
+      linarith
+<span class="h2">    have</span> hmin : IsLocalMin Φ (R⁻¹ • x) := <span class="h2">by</span>
+      refine Filter.Eventually.of_forall <span class="h2">fun</span> y => ?_
+      rw [Φ.zero_of_le_dist hy]
+      exact Φ.nonneg
+<span class="h2">    have</span> : ∀ i, pd i Φ (R⁻¹ • x) = <span class="h1">0</span> := <span class="h2">fun</span> i => <span class="h2">by</span> rw [pd, hmin.fderiv_eq_zero]; rfl
+    simp [this]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_pd" title="Lean lemma, proved here: contDiff_pd"><code>contDiff_pd</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean definition: <code>Growth</code></summary>
+<div class="target" id="decl-Growth"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The integral of `g ^ 2` over the ball of radius `R` is at most a constant times `R ^ a`. -/</span>
+<span class="h2">def</span><span class="h4"> Growth</span> (a : ℝ) (g : EuclideanSpace ℝ (Fin n) → ℝ) : <span class="h2">Prop</span> :=
+  ∃ C : ℝ, ∀ R : ℝ, <span class="h1">1</span> ≤ R → ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> R, g x ^ <span class="h1">2</span> ≤ C * R ^ a</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>Growth.pd</code></summary>
+<div class="target" id="decl-Growth.pd"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Each derivative of a harmonic function grows more slowly, by two powers of `R`. -/</span>
+<span class="h2">theorem</span><span class="h4"> Growth.pd</span> {a : ℝ} {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (h : Growth a g) (j : Fin n) :
+    Growth (a - <span class="h1">2</span>) (pd j g) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><details class="pf"><summary>Lean proof, 35 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-Growth.pd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of Growth.pd"><code>  obtain ⟨C, hC⟩ := h
+  obtain ⟨L, hL0, hL⟩ := exists_cutoff n
+  refine ⟨<span class="h1">4</span> * L * (C * <span class="h1">2</span> ^ a), <span class="h2">fun</span> R hR => ?_⟩
+<span class="h2">  have</span> hR0 : <span class="h1">0</span> &#x3C; R := <span class="h2">by</span> linarith
+  obtain ⟨φ, hφ, hc, h1, h2, h3⟩ := hL R hR
+<span class="h2">  have</span> cg := hg.smooth.continuous
+<span class="h2">  have</span> cpg : ∀ i, Continuous (LiouvilleSpace.pd i g) := <span class="h2">fun</span> i => (contDiff_pd hg.smooth i).continuous
+<span class="h2">  have</span> cφ := hφ.continuous
+<span class="h2">  have</span> iA : Integrable <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i g x ^ <span class="h1">2</span> := <span class="h2">by</span>
+    refine Continuous.integrable_of_hasCompactSupport (<span class="h2">by</span> fun_prop) ?_
+<span class="h2">    have</span> : HasCompactSupport <span class="h2">fun</span> x => φ x ^ <span class="h1">2</span> := hc.comp_left (g := <span class="h2">fun</span> y => y ^ <span class="h1">2</span>) (<span class="h2">by</span> simp)
+    exact this.mul_right
+<span class="h2">  calc</span> ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> R, LiouvilleSpace.pd j g x ^ <span class="h1">2</span>
+      ≤ ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> R, φ x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i g x ^ <span class="h1">2</span> := <span class="h2">by</span>
+        refine setIntegral_mono_on (integrableOn_sq (cpg j) R) iA.integrableOn measurableSet_closedBall <span class="h2">fun</span> x hx => ?_
+        rw [h1 x hx, one_pow, one_mul]
+        exact Finset.single_le_sum (f := <span class="h2">fun</span> i => LiouvilleSpace.pd i g x ^ <span class="h1">2</span>) (<span class="h2">fun</span> i _ => sq_nonneg _) (Finset.mem_univ j)
+    _ ≤ ∫ x, φ x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i g x ^ <span class="h1">2</span> :=
+        setIntegral_le_integral iA (.of_forall <span class="h2">fun</span> x => <span class="h2">by</span> positivity)
+    _ ≤ <span class="h1">4</span> * ∫ x, g x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i φ x ^ <span class="h1">2</span> := caccioppoli hg hφ hc
+    _ = <span class="h1">4</span> * ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> (<span class="h1">2</span> * R), g x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i φ x ^ <span class="h1">2</span> := <span class="h2">by</span>
+        rw [setIntegral_eq_integral_of_forall_compl_eq_zero <span class="h2">fun</span> x hx => <span class="h2">by</span> rw [h3 x hx, mul_zero]]
+    _ ≤ <span class="h1">4</span> * ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> (<span class="h1">2</span> * R), g x ^ <span class="h1">2</span> * (L / R ^ <span class="h1">2</span>) := <span class="h2">by</span>
+        refine mul_le_mul_of_nonneg_left (setIntegral_mono_on ?_ ((integrableOn_sq cg _).mul_const _)
+          measurableSet_closedBall <span class="h2">fun</span> x _ => mul_le_mul_of_nonneg_left (h2 x) (sq_nonneg _)) (<span class="h2">by</span> norm_num)
+<span class="h2">        have</span> cpφ : ∀ i, Continuous (LiouvilleSpace.pd i φ) := <span class="h2">fun</span> i => (contDiff_pd hφ i).continuous
+        exact (<span class="h2">by</span> fun_prop : Continuous <span class="h2">fun</span> x => g x ^ <span class="h1">2</span> * ∑ i, LiouvilleSpace.pd i φ x ^ <span class="h1">2</span>).continuousOn.integrableOn_compact
+          (isCompact_closedBall _ _)
+    _ = <span class="h1">4</span> * ((∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> (<span class="h1">2</span> * R), g x ^ <span class="h1">2</span>) * (L / R ^ <span class="h1">2</span>)) := <span class="h2">by</span> rw [integral_mul_const]
+    _ ≤ <span class="h1">4</span> * (C * (<span class="h1">2</span> * R) ^ a * (L / R ^ <span class="h1">2</span>)) := <span class="h2">by</span>
+        gcongr
+        exact hC (<span class="h1">2</span> * R) (<span class="h2">by</span> linarith)
+    _ = <span class="h1">4</span> * L * (C * <span class="h1">2</span> ^ a) * R ^ (a - <span class="h1">2</span>) := <span class="h2">by</span>
+        rw [Real.mul_rpow (<span class="h2">by</span> norm_num) hR0.le, Real.rpow_sub hR0, Real.rpow_two]
+        ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_pd" title="Lean lemma, proved here: contDiff_pd"><code>contDiff_pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm.pd" title="Lean lemma, proved here: Harm.pd"><code>Harm.pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-caccioppoli" title="Lean lemma, proved here: caccioppoli"><code>caccioppoli</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_cutoff" title="Lean lemma, proved here: exists_cutoff"><code>exists_cutoff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-integrableOn_sq" title="Lean lemma, proved here: integrableOn_sq"><code>integrableOn_sq</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Growing more slowly than the volume means zero <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Let <math><mi>g</mi></math> be harmonic with <math><mrow><msub><mo movablelimits="false">∫</mo><msub><mi>B</mi><mi>R</mi></msub></msub><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo>≤</mo><mi>C</mi><msup><mi>R</mi><mi class="tml-med-pad">a</mi></msup></mrow></math> and <math><mrow><mi>a</mi><mo>&lt;</mo><mi>n</mi></mrow></math>. If <math><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math>, the integrals tend to <math><mn>0</mn></math>. But they grow with <math><mi>R</mi></math>, so they are <math><mn>0</mn></math>, and <math><mrow><mi>g</mi><mo>=</mo><mn>0</mn></mrow></math>. Otherwise each <math><mrow><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi></mrow></math> has the exponent <math><mrow><mi>a</mi><mo>−</mo><mn>2</mn></mrow></math>. After finitely many such steps the exponent is negative. So, step by step backwards, all <math><mrow><msub><mi>∂</mi><mi>i</mi></msub><mi>g</mi></mrow></math> are <math><mn>0</mn></math> and <math><mi>g</mi></math> is a constant <math><mi>c</mi></math>. Then <math><msup><mi>c</mi><mn class="tml-sml-pad">2</mn></msup></math> times the volume of <math><msub><mi>B</mi><mi>R</mi></msub></math>, which is a constant times <math><msup><mi>R</mi><mi class="tml-med-pad">n</mi></msup></math>, is at most <math><mrow><mi>C</mi><msup><mi>R</mi><mi class="tml-med-pad">a</mi></msup></mrow></math>. Since <math><mrow><mi>a</mi><mo>&lt;</mo><mi>n</mi></mrow></math>, this forces <math><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>Growth.eq_zero_of_neg</code></summary>
+<div class="target" id="decl-Growth.eq_zero_of_neg"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A continuous function whose growth has a negative exponent is 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> Growth.eq_zero_of_neg</span> {a : ℝ} (ha : a &#x3C; <span class="h1">0</span>) {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Continuous g)
+    (h : Growth a g) : ∀ x, g x = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-Growth.eq_zero_of_neg"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of Growth.eq_zero_of_neg"><code>  obtain ⟨C, hC⟩ := h
+<span class="h2">  have</span> hlim : Tendsto (<span class="h2">fun</span> R : ℝ => C * R ^ a) atTop (𝓝 <span class="h1">0</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> := (tendsto_rpow_neg_atTop (neg_pos.<span class="h1">2</span> ha)).const_mul C
+    simpa <span class="h2">using</span> this
+  intro x
+<span class="h2">  let</span> r := ‖x‖ + <span class="h1">1</span>
+<span class="h2">  have</span> hr : <span class="h1">1</span> ≤ r := <span class="h2">by</span> simp only [r]; linarith [norm_nonneg x]
+<span class="h2">  have</span> hle : ∫ y <span class="h2">in</span> closedBall <span class="h1">0</span> r, g y ^ <span class="h1">2</span> ≤ <span class="h1">0</span> := <span class="h2">by</span>
+    refine ge_of_tendsto hlim ?_
+    filter_upwards [eventually_ge_atTop r] <span class="h2">with</span> R hR
+    refine le_trans ?_ (hC R (hr.trans hR))
+    exact setIntegral_mono_set (integrableOn_sq hg R) (.of_forall <span class="h2">fun</span> y => sq_nonneg _)
+      (.of_forall <span class="h2">fun</span> y hy => closedBall_subset_closedBall hR hy)
+<span class="h2">  have</span> h0 : ∫ y <span class="h2">in</span> closedBall <span class="h1">0</span> r, g y ^ <span class="h1">2</span> = <span class="h1">0</span> := le_antisymm hle (integral_nonneg <span class="h2">fun</span> y => sq_nonneg _)
+<span class="h2">  have</span> hae := (setIntegral_eq_zero_iff_of_nonneg_ae (.of_forall <span class="h2">fun</span> y => sq_nonneg _) (integrableOn_sq hg r)).<span class="h1">1</span> h0
+<span class="h2">  have</span> hball : (<span class="h2">fun</span> y => g y ^ <span class="h1">2</span>) =ᵐ[volume.restrict (ball <span class="h1">0</span> r)] <span class="h1">0</span> :=
+    ae_restrict_of_ae_restrict_of_subset ball_subset_closedBall hae
+<span class="h2">  have</span> := Measure.eqOn_open_of_ae_eq hball isOpen_ball (hg.pow <span class="h1">2</span>).continuousOn continuousOn_const
+    (mem_ball_zero_iff.<span class="h1">2</span> (<span class="h2">by</span> simp only [r]; linarith) : x ∈ ball <span class="h1">0</span> r)
+  simpa <span class="h2">using</span> this</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-integrableOn_sq" title="Lean lemma, proved here: integrableOn_sq"><code>integrableOn_sq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>Growth.const_eq_zero</code></summary>
+<div class="target" id="decl-Growth.const_eq_zero"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A constant whose growth is slower than the volume is 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> Growth.const_eq_zero</span> {a : ℝ} (ha : a &#x3C; n) {c : ℝ} (h : Growth a <span class="h2">fun</span> _ : EuclideanSpace ℝ (Fin n) => c) :
+    c = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-Growth.const_eq_zero"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of Growth.const_eq_zero"><code>  obtain ⟨C, hC⟩ := h
+<span class="h2">  let</span> v := (volume (ball (<span class="h1">0</span> : EuclideanSpace ℝ (Fin n)) <span class="h1">1</span>)).toReal
+<span class="h2">  have</span> hv : <span class="h1">0</span> &#x3C; v := ENNReal.toReal_pos (measure_ball_pos _ _ one_pos).ne' measure_ball_lt_top.ne
+<span class="h2">  have</span> hlim : Tendsto (<span class="h2">fun</span> R : ℝ => C * R ^ (a - n)) atTop (𝓝 <span class="h1">0</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> := (tendsto_rpow_neg_atTop (<span class="h2">by</span> linarith : <span class="h1">0</span> &#x3C; n - a)).const_mul C
+    simpa <span class="h2">using</span> this
+<span class="h2">  have</span> hle : v * c ^ <span class="h1">2</span> ≤ <span class="h1">0</span> := <span class="h2">by</span>
+    refine ge_of_tendsto hlim ?_
+    filter_upwards [eventually_ge_atTop <span class="h1">1</span>] <span class="h2">with</span> R hR
+<span class="h2">    have</span> hR0 : <span class="h1">0</span> &#x3C; R := <span class="h2">by</span> linarith
+<span class="h2">    have</span> h1 := hC R hR
+    rw [setIntegral_const, smul_eq_mul, Measure.real, Measure.addHaar_closedBall _ _ hR0.le, ENNReal.toReal_mul,
+      ENNReal.toReal_ofReal (<span class="h2">by</span> positivity), finrank_euclideanSpace_fin] at h1
+    rw [Real.rpow_sub hR0, Real.rpow_natCast, ← mul_div_assoc, le_div_iff₀ (<span class="h2">by</span> positivity)]
+<span class="h2">    calc</span> v * c ^ <span class="h1">2</span> * R ^ n = R ^ n * v * c ^ <span class="h1">2</span> := <span class="h2">by</span> ring
+      _ ≤ C * R ^ a := h1
+<span class="h2">  have</span> : c ^ <span class="h1">2</span> ≤ <span class="h1">0</span> := <span class="h2">by</span>
+    by_contra hlt
+    exact absurd hle (not_le.<span class="h1">2</span> (mul_pos hv (not_le.<span class="h1">1</span> hlt)))
+  exact pow_eq_zero_iff (two_ne_zero) |>.<span class="h1">1</span> (le_antisymm this (sq_nonneg c))</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>eq_const_of_pd</code></summary>
+<div class="target" id="decl-eq_const_of_pd"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- If all partial derivatives are 0, the function is constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> eq_const_of_pd</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (h : ∀ i x, pd i g x = <span class="h1">0</span>) (x y) :
+    g x = g y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-eq_const_of_pd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of eq_const_of_pd"><code>  refine is_const_of_fderiv_eq_zero (hg.differentiable (<span class="h2">by</span> simp)) (<span class="h2">fun</span> z => ?_) x y
+  ext v
+<span class="h2">  have</span> hv : v = ∑ i, v i • EuclideanSpace.single i (<span class="h1">1</span> : ℝ) := <span class="h2">by</span>
+    ext j; simp [Finset.sum_apply, Pi.single_apply]
+  rw [hv, map_sum]
+  refine Finset.sum_eq_zero <span class="h2">fun</span> i _ => ?_
+  rw [map_smul, <span class="h2">show</span> fderiv ℝ g z (EuclideanSpace.single i <span class="h1">1</span>) = <span class="h1">0</span><span class="h2"> from</span> h i z, smul_zero]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>Harm.eq_zero_of_growth</code></summary>
+<div class="target" id="decl-Harm.eq_zero_of_growth"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A harmonic function that grows more slowly than the volume is 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> Harm.eq_zero_of_growth</span> (m : ℕ) : ∀ {a : ℝ}, a &#x3C; n → a &#x3C; <span class="h1">2</span> * m → ∀ {g : EuclideanSpace ℝ (Fin n) → ℝ}, Harm g →
+    Growth a g → ∀ x, g x = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><details class="pf"><summary>Lean proof, 9 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-Harm.eq_zero_of_growth"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of Harm.eq_zero_of_growth"><code>  induction m <span class="h2">with</span>
+  | zero => intro a _ ha g hg h; exact h.eq_zero_of_neg (<span class="h2">by</span> simpa <span class="h2">using</span> ha) hg.smooth.continuous
+  | succ m ih =>
+    intro a han ham g hg h x
+<span class="h2">    have</span> hpd : ∀ i y, LiouvilleSpace.pd i g y = <span class="h1">0</span> := <span class="h2">fun</span> i =>
+      ih (<span class="h2">by</span> linarith) (<span class="h2">by</span> push_cast at ham; linarith) (hg.pd i) (h.pd hg i)
+<span class="h2">    have</span> hconst : g = <span class="h2">fun</span> _ => g x := funext <span class="h2">fun</span> y => eq_const_of_pd hg.smooth hpd y x
+    rw [hconst] at h
+    exact h.const_eq_zero han</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-Harm.pd" title="Lean lemma, proved here: Harm.pd"><code>Harm.pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth.pd" title="Lean lemma, proved here: Growth.pd"><code>Growth.pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth.eq_zero_of_neg" title="Lean lemma, proved here: Growth.eq_zero_of_neg"><code>Growth.eq_zero_of_neg</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth.const_eq_zero" title="Lean lemma, proved here: Growth.const_eq_zero"><code>Growth.const_eq_zero</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-eq_const_of_pd" title="Lean lemma, proved here: eq_const_of_pd"><code>eq_const_of_pd</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Together <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>A bounded <math><mi>f</mi></math> has <math><mrow><msub><mo movablelimits="false">∫</mo><msub><mi>B</mi><mi>R</mi></msub></msub><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup><mo>≤</mo><mi>C</mi><msup><mi>R</mi><mi class="tml-med-pad">n</mi></msup></mrow></math>. So each <math><mrow><msub><mi>∂</mi><mi>i</mi></msub><mi>f</mi></mrow></math> is harmonic with exponent <math><mrow><mi>n</mi><mo>−</mo><mn>2</mn><mo>&lt;</mo><mi>n</mi></mrow></math>, and is <math><mn>0</mn></math>. Hence <math><mi>f</mi></math> is constant.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>liouville_space</code></summary>
+<div class="target" id="decl-liouville_space"><pre class="shiki stmt"><code><span class="h3">/-- A smooth function on `n`-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
+    (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 17 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-liouville_space"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of liouville_space"><code>  obtain ⟨M, hM⟩ := hb
+<span class="h2">  have</span> hh : Harm f := ⟨hf, <span class="h2">fun</span> x => <span class="h2">by</span> rw [← laplacian_eq_sum hf, hΔ]⟩
+<span class="h2">  have</span> hg : Growth n f := <span class="h2">by</span>
+<span class="h2">    let</span> v := (volume (ball (<span class="h1">0</span> : EuclideanSpace ℝ (Fin n)) <span class="h1">1</span>)).toReal
+    refine ⟨v * M ^ <span class="h1">2</span>, <span class="h2">fun</span> R hR => ?_⟩
+<span class="h2">    have</span> hR0 : <span class="h1">0</span> &#x3C; R := <span class="h2">by</span> linarith
+<span class="h2">    calc</span> ∫ x <span class="h2">in</span> closedBall <span class="h1">0</span> R, f x ^ <span class="h1">2</span> ≤ ∫ x <span class="h2">in</span> closedBall (<span class="h1">0</span> : EuclideanSpace ℝ (Fin n)) R, M ^ <span class="h1">2</span> := <span class="h2">by</span>
+          refine setIntegral_mono_on (integrableOn_sq hf.continuous R)
+            (continuousOn_const.integrableOn_compact (isCompact_closedBall _ _)) measurableSet_closedBall <span class="h2">fun</span> x _ => ?_
+          exact sq_le_sq.<span class="h1">2</span> ((hM x).trans (le_abs_self M))
+      _ = v * M ^ <span class="h1">2</span> * R ^ (n : ℝ) := <span class="h2">by</span>
+          rw [setIntegral_const, smul_eq_mul, Measure.real, Measure.addHaar_closedBall _ _ hR0.le, ENNReal.toReal_mul,
+            ENNReal.toReal_ofReal (<span class="h2">by</span> positivity), finrank_euclideanSpace_fin, Real.rpow_natCast]
+          ring
+  refine eq_const_of_pd hf <span class="h2">fun</span> i => ?_
+  exact Harm.eq_zero_of_growth n (<span class="h2">by</span> linarith : (n : ℝ) - <span class="h1">2</span> &#x3C; n)
+    (<span class="h2">by</span> linarith [Nat.cast_nonneg (α := ℝ) n]) (hh.pd i) (hg.pd hh i)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-laplacian_eq_sum" title="Lean lemma, proved here: laplacian_eq_sum"><code>laplacian_eq_sum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm.pd" title="Lean lemma, proved here: Harm.pd"><code>Harm.pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-integrableOn_sq" title="Lean lemma, proved here: integrableOn_sq"><code>integrableOn_sq</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth.pd" title="Lean lemma, proved here: Growth.pd"><code>Growth.pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-eq_const_of_pd" title="Lean lemma, proved here: eq_const_of_pd"><code>eq_const_of_pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm.eq_zero_of_growth" title="Lean lemma, proved here: Harm.eq_zero_of_growth"><code>Harm.eq_zero_of_growth</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-LiouvilleSpace"><p class="small"><a href="/blob/2d0e5a101f1205486048d8bcf6be50e97dee3bf0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Liouville's theorem for harmonic functions on `n`-dimensional space</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Classical. Stated for this project (problem 8 in `openspec/changes/millennium-program/plan.md`). Mathlib has the case of</span>
+<span class="h3">the plane. The function is assumed to be smooth; that harmonic functions always are is another theorem.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> LiouvilleSpace</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-LiouvilleSpace"><p class="small"><a href="/blob/5ec5b457f08b6ca612583a0f5713b0281856600e.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.LiouvilleSpace.Growth
+
+<span class="h3">/-!</span>
+<span class="h3"># Liouville's theorem for harmonic functions on `n`-dimensional space</span>
+
+<span class="h3">Only integration by parts is used. The integral of `f ^ 2` over a ball grows at most like the volume. Each derivative</span>
+<span class="h3">grows more slowly by two powers of the radius, and a harmonic function that grows more slowly than the volume is 0.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff MeasureTheory Metric
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> LiouvilleSpace</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-liouville_space" title="Lean lemma, proved here: liouville_space"><code>liouville_space</code></button>, shown in full in step 5.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details>
+<details class="file"><summary>Lemma contDiff_pd <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Basic"><p class="small"><a href="/blob/d17c896c5980b2a5957e1234db1fb0c2b6ecd7e0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">open</span> ContDiff MeasureTheory InnerProductSpace
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> LiouvilleSpace
+
+<span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean statement: <code>contDiff_pd</code></summary>
+<div class="target" id="decl-contDiff_pd"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> contDiff_pd</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i : Fin n) : ContDiff ℝ ∞ (pd i g) :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiff_pd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiff_pd"><code>  (hg.fderiv_right (m := ∞) (<span class="h2">by</span> simp)).clm_apply contDiff_const</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>pd_pd_eq</code></summary>
+<div class="target" id="decl-pd_pd_eq"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> pd_pd_eq</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i j : Fin n) (x) :
+    pd i (pd j g) x = fderiv ℝ (fderiv ℝ g) x (EuclideanSpace.single i <span class="h1">1</span>) (EuclideanSpace.single j <span class="h1">1</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-pd_pd_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of pd_pd_eq"><code><span class="h2">  have</span> h : DifferentiableAt ℝ (fderiv ℝ g) x := (hg.fderiv_right (m := ∞) (<span class="h2">by</span> simp)).differentiable (<span class="h2">by</span> simp) x
+<span class="h2">  have</span> h1 : HasFDerivAt (pd j g) ((fderiv ℝ (fderiv ℝ g) x).flip (EuclideanSpace.single j <span class="h1">1</span>)) x := <span class="h2">by</span>
+<span class="h2">    have</span> := h.hasFDerivAt.clm_apply (hasFDerivAt_const (EuclideanSpace.single j (<span class="h1">1</span> : ℝ)) x)
+    simp only [ContinuousLinearMap.comp_zero, zero_add] at this
+    exact this
+  rw [pd, h1.fderiv]
+  rfl</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-pd_comm" title="Lean lemma, proved here: pd_comm"><code>pd_comm</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-laplacian_eq_sum" title="Lean lemma, proved here: laplacian_eq_sum"><code>laplacian_eq_sum</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Harm.pd" title="Lean lemma, proved here: Harm.pd"><code>Harm.pd</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-integral_pd_eq_zero" title="Lean lemma, proved here: integral_pd_eq_zero"><code>integral_pd_eq_zero</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details>
+<details class="file"><summary>Lemma caccioppoli <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Caccioppoli"><p class="small"><a href="/blob/1855b3d8d71b08649cfb2bf2a4073606b40f6af0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.LiouvilleSpace.Basic
+
+<span class="h2">open</span> ContDiff MeasureTheory
+
+<span class="h2">namespace</span> LiouvilleSpace
+
+<span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-caccioppoli" title="Lean lemma, proved here: caccioppoli"><code>caccioppoli</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details>
+<details class="file"><summary>Lemma exists_cutoff <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Cutoff"><p class="small"><a href="/blob/fd71c296d2757e671080c5adc7766cb8934f6b22.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.LiouvilleSpace.Basic
+
+<span class="h2">open</span> ContDiff Metric
+
+<span class="h2">namespace</span> LiouvilleSpace
+
+<span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_cutoff" title="Lean lemma, proved here: exists_cutoff"><code>exists_cutoff</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details>
+<details class="file"><summary>Lemma integrableOn_sq <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Growth"><p class="small"><a href="/blob/916105ee28b795257ba86c31daa94629a3c62239.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.LiouvilleSpace.Caccioppoli
+<span class="h2">import</span> LeanBoard.Proofs.LiouvilleSpace.Cutoff
+
+<span class="h2">open</span> ContDiff MeasureTheory Metric Filter Topology
+
+<span class="h2">namespace</span> LiouvilleSpace
+
+<span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button>, shown in full in step 3.</p>
+<details class="decl" open><summary>Lean statement: <code>integrableOn_sq</code></summary>
+<div class="target" id="decl-integrableOn_sq"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> integrableOn_sq</span> {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Continuous g) (R : ℝ) :
+    IntegrableOn (<span class="h2">fun</span> x => g x ^ <span class="h1">2</span>) (closedBall <span class="h1">0</span> R) :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-integrableOn_sq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of integrableOn_sq"><code>  (hg.pow <span class="h1">2</span>).continuousOn.integrableOn_compact (isCompact_closedBall _ _)</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Growth.pd" title="Lean lemma, proved here: Growth.pd"><code>Growth.pd</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Growth.eq_zero_of_neg" title="Lean lemma, proved here: Growth.eq_zero_of_neg"><code>Growth.eq_zero_of_neg</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Growth.const_eq_zero" title="Lean lemma, proved here: Growth.const_eq_zero"><code>Growth.const_eq_zero</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-eq_const_of_pd" title="Lean lemma, proved here: eq_const_of_pd"><code>eq_const_of_pd</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Harm.eq_zero_of_growth" title="Lean lemma, proved here: Harm.eq_zero_of_growth"><code>Harm.eq_zero_of_growth</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LiouvilleSpace</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-pd" role="dialog" aria-labelledby="pv-decl-pd-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-pd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-pd-h" tabindex="-1" autofocus><code>pd</code></h3>
+<p>The partial derivative in direction <code>i</code>.</p><pre class="plain stmt"><code>noncomputable def pd (i : Fin n) (g : EuclideanSpace ℝ (Fin n) → ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  fderiv ℝ g x (EuclideanSpace.single i 1)</code></pre>
+<p><a href="#decl-pd">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-pd_pd_eq" role="dialog" aria-labelledby="pv-decl-pd_pd_eq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-pd_pd_eq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-pd_pd_eq-h" tabindex="-1" autofocus><code>pd_pd_eq</code></h3>
+<pre class="plain stmt"><code>theorem pd_pd_eq {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i j : Fin n) (x) :
+    pd i (pd j g) x = fderiv ℝ (fderiv ℝ g) x (EuclideanSpace.single i 1) (EuclideanSpace.single j 1) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-pd_pd_eq">Full code, in Basic.lean</a></p></div>
+<div popover class="pv" id="pv-decl-Harm" role="dialog" aria-labelledby="pv-decl-Harm-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Harm" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Harm-h" tabindex="-1" autofocus><code>Harm</code></h3>
+<p>Smooth, with Laplacian 0.</p><pre class="plain stmt"><code>structure Harm (g : EuclideanSpace ℝ (Fin n) → ℝ) : Prop where
+  smooth : ContDiff ℝ ∞ g
+  sum_eq_zero : ∀ x, ∑ i, pd i (pd i g) x = 0</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-Harm">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-contDiff_pd" role="dialog" aria-labelledby="pv-decl-contDiff_pd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiff_pd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiff_pd-h" tabindex="-1" autofocus><code>contDiff_pd</code></h3>
+<pre class="plain stmt"><code>theorem contDiff_pd {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i : Fin n) : ContDiff ℝ ∞ (pd i g) :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-contDiff_pd">Full code, in Basic.lean</a></p></div>
+<div popover class="pv" id="pv-decl-pd_comm" role="dialog" aria-labelledby="pv-decl-pd_comm-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-pd_comm" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-pd_comm-h" tabindex="-1" autofocus><code>pd_comm</code></h3>
+<pre class="plain stmt"><code>theorem pd_comm {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (i j : Fin n) :
+    pd i (pd j g) = pd j (pd i g) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-pd_comm">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-Growth.pd" role="dialog" aria-labelledby="pv-decl-Growth.pd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Growth.pd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Growth.pd-h" tabindex="-1" autofocus><code>Growth.pd</code></h3>
+<p>Each derivative of a harmonic function grows more slowly, by two powers of <code>R</code>.</p><pre class="plain stmt"><code>theorem Growth.pd {a : ℝ} {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (h : Growth a g) (j : Fin n) :
+    Growth (a - 2) (pd j g) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><p><a href="#decl-Growth.pd">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-integral_pd_eq_zero" role="dialog" aria-labelledby="pv-decl-integral_pd_eq_zero-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-integral_pd_eq_zero" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-integral_pd_eq_zero-h" tabindex="-1" autofocus><code>integral_pd_eq_zero</code></h3>
+<p>The derivative of a function with compact support has integral 0.</p><pre class="plain stmt"><code>theorem integral_pd_eq_zero {F : EuclideanSpace ℝ (Fin n) → ℝ} (hF : ContDiff ℝ ∞ F) (hc : HasCompactSupport F)
+    (i : Fin n) : ∫ x, pd i F x = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-integral_pd_eq_zero">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-Growth" role="dialog" aria-labelledby="pv-decl-Growth-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Growth" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Growth-h" tabindex="-1" autofocus><code>Growth</code></h3>
+<p>The integral of <code>g ^ 2</code> over the ball of radius <code>R</code> is at most a constant times <code>R ^ a</code>.</p><pre class="plain stmt"><code>def Growth (a : ℝ) (g : EuclideanSpace ℝ (Fin n) → ℝ) : Prop :=
+  ∃ C : ℝ, ∀ R : ℝ, 1 ≤ R → ∫ x in closedBall 0 R, g x ^ 2 ≤ C * R ^ a</code></pre>
+<p><a href="#decl-Growth">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-Harm.pd" role="dialog" aria-labelledby="pv-decl-Harm.pd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Harm.pd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Harm.pd-h" tabindex="-1" autofocus><code>Harm.pd</code></h3>
+<p>A partial derivative of a harmonic function is harmonic.</p><pre class="plain stmt"><code>theorem Harm.pd {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (j : Fin n) : Harm (pd j g) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button></p><p><a href="#decl-Harm.pd">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-caccioppoli" role="dialog" aria-labelledby="pv-decl-caccioppoli-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-caccioppoli" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-caccioppoli-h" tabindex="-1" autofocus><code>caccioppoli</code></h3>
+<p>Caccioppoli's inequality: inside a cut-off, the gradient of a harmonic function is controlled by the function.</p><pre class="plain stmt"><code>theorem caccioppoli {g φ : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Harm g) (hφ : ContDiff ℝ ∞ φ) (hc : HasCompactSupport φ) :
+    ∫ x, φ x ^ 2 * ∑ i, pd i g x ^ 2 ≤ 4 * ∫ x, g x ^ 2 * ∑ i, pd i φ x ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button></p><p><a href="#decl-caccioppoli">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-exists_cutoff" role="dialog" aria-labelledby="pv-decl-exists_cutoff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_cutoff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_cutoff-h" tabindex="-1" autofocus><code>exists_cutoff</code></h3>
+<p>A cut-off for each radius <code>R</code>: 1 in the ball of radius <code>R</code>, 0 outside twice that ball, with gradient at most a constant over <code>R</code>.</p><pre class="plain stmt"><code>theorem exists_cutoff (n : ℕ) : ∃ L : ℝ, 0 ≤ L ∧ ∀ R : ℝ, 1 ≤ R → ∃ φ : EuclideanSpace ℝ (Fin n) → ℝ,
+    ContDiff ℝ ∞ φ ∧ HasCompactSupport φ ∧ (∀ x ∈ closedBall 0 R, φ x = 1) ∧
+    (∀ x, ∑ i, pd i φ x ^ 2 ≤ L / R ^ 2) ∧ ∀ x ∉ closedBall 0 (2 * R), ∑ i, pd i φ x ^ 2 = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-exists_cutoff">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-integrableOn_sq" role="dialog" aria-labelledby="pv-decl-integrableOn_sq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-integrableOn_sq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-integrableOn_sq-h" tabindex="-1" autofocus><code>integrableOn_sq</code></h3>
+<pre class="plain stmt"><code>theorem integrableOn_sq {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Continuous g) (R : ℝ) :
+    IntegrableOn (fun x =&gt; g x ^ 2) (closedBall 0 R) :=</code></pre>
+<p><a href="#decl-integrableOn_sq">Full code, in Growth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-Growth.eq_zero_of_neg" role="dialog" aria-labelledby="pv-decl-Growth.eq_zero_of_neg-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Growth.eq_zero_of_neg" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Growth.eq_zero_of_neg-h" tabindex="-1" autofocus><code>Growth.eq_zero_of_neg</code></h3>
+<p>A continuous function whose growth has a negative exponent is 0.</p><pre class="plain stmt"><code>theorem Growth.eq_zero_of_neg {a : ℝ} (ha : a &lt; 0) {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : Continuous g)
+    (h : Growth a g) : ∀ x, g x = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><p><a href="#decl-Growth.eq_zero_of_neg">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-Growth.const_eq_zero" role="dialog" aria-labelledby="pv-decl-Growth.const_eq_zero-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Growth.const_eq_zero" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Growth.const_eq_zero-h" tabindex="-1" autofocus><code>Growth.const_eq_zero</code></h3>
+<p>A constant whose growth is slower than the volume is 0.</p><pre class="plain stmt"><code>theorem Growth.const_eq_zero {a : ℝ} (ha : a &lt; n) {c : ℝ} (h : Growth a fun _ : EuclideanSpace ℝ (Fin n) =&gt; c) :
+    c = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><p><a href="#decl-Growth.const_eq_zero">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-eq_const_of_pd" role="dialog" aria-labelledby="pv-decl-eq_const_of_pd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-eq_const_of_pd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-eq_const_of_pd-h" tabindex="-1" autofocus><code>eq_const_of_pd</code></h3>
+<p>If all partial derivatives are 0, the function is constant.</p><pre class="plain stmt"><code>theorem eq_const_of_pd {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (h : ∀ i x, pd i g x = 0) (x y) :
+    g x = g y := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-eq_const_of_pd">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-laplacian_eq_sum" role="dialog" aria-labelledby="pv-decl-laplacian_eq_sum-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-laplacian_eq_sum" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-laplacian_eq_sum-h" tabindex="-1" autofocus><code>laplacian_eq_sum</code></h3>
+<pre class="plain stmt"><code>theorem laplacian_eq_sum {g : EuclideanSpace ℝ (Fin n) → ℝ} (hg : ContDiff ℝ ∞ g) (x) :
+    Δ g x = ∑ i, pd i (pd i g) x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-pd" title="Lean definition: pd"><code>pd</code></button></p><p><a href="#decl-laplacian_eq_sum">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-Harm.eq_zero_of_growth" role="dialog" aria-labelledby="pv-decl-Harm.eq_zero_of_growth-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Harm.eq_zero_of_growth" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Harm.eq_zero_of_growth-h" tabindex="-1" autofocus><code>Harm.eq_zero_of_growth</code></h3>
+<p>A harmonic function that grows more slowly than the volume is 0.</p><pre class="plain stmt"><code>theorem Harm.eq_zero_of_growth (m : ℕ) : ∀ {a : ℝ}, a &lt; n → a &lt; 2 * m → ∀ {g : EuclideanSpace ℝ (Fin n) → ℝ}, Harm g →
+    Growth a g → ∀ x, g x = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Harm" title="Lean definition: Harm"><code>Harm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Growth" title="Lean definition: Growth"><code>Growth</code></button></p><p><a href="#decl-Harm.eq_zero_of_growth">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-liouville_space" role="dialog" aria-labelledby="pv-decl-liouville_space-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-liouville_space" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-liouville_space-h" tabindex="-1" autofocus><code>liouville_space</code></h3>
+<p>A smooth function on <code>n</code>-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant.</p><pre class="plain stmt"><code>theorem liouville_space {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = 0)
+    (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y := by</code></pre>
+<p><a href="#decl-liouville_space">Full code, in step 5</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
