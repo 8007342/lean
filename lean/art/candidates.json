@@ -428,7 +428,7 @@
   "alt": "A very tall garden wall full of leaves and white flowers runs out of the top of the picture. Along its right side is a bare strip where nothing grows. The strip gets thinner towards the top, but it is still there. A pink axolotl points at the wall, and a small robot on a stool reaches for the strip.",
   "checked": "8 flowers, all in the green part; no leaf and no flower in the strip. The strip is 140, 107, 72 and 57 pixels wide from the bottom to the top edge: it gets thinner and never ends. The layout draws its edge as c / log t.",
   "faults": "The robot stands beside the strip and does not touch it. The axolotl's gills are smooth, with few frills.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -493,7 +493,7 @@
   "alt": "Five glass jars stand in a row on a workbench, each below a round sieve. Every jar holds fewer golden seeds than the one before, and the last one still holds some. A small robot points at the first jar and a pink axolotl at the last.",
   "checked": "5 sieves and 5 jars. The heaps are 85, 57, 45, 39 and 35 pixels high at their middle, as 1/2, 1/3, 4/15, 8/35 and 16/77 (the products of 1 - 1/p for 2, 3, 5, 7, 11) ask for: each step down is smaller than the last, and no jar is empty. Set by `levels` in lean/art/tools/finish.mjs.",
   "faults": "The robot's face has no smile. The sieves hang above the jars and nothing falls through them.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -522,7 +522,7 @@
   "alt": "In a sunny greenhouse a pink axolotl tests a small wooden block with both hands. Beside it a tower of blocks grows on the workbench. A small robot stands on the tower and points to the next free place.",
   "checked": "17 blocks in five columns of 2, 4, 5, 3 and 3. Each stands on the bench or on another block. One block is in the axolotl's hands and 3 wait. No block carries a mark.",
   "faults": "The axolotl's gills are smooth, with few frills. The robot points at the side of the tallest column, just above the free place.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -551,7 +551,7 @@
   "alt": "A pink axolotl holds out a magnifying glass and a small robot holds out a plain wooden block, as an invitation to look closely. On the shelf behind them eight more plain blocks wait.",
   "checked": "8 blocks on the shelf, 4 on each board, and 1 in the robot's hands. No block carries a tick, a seal, a ribbon or any other mark.",
   "faults": "The robot's hands are small and half hidden behind the block.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -580,7 +580,7 @@
   "alt": "Two baskets stand far apart on a workbench. The left one holds only orange fruits, the right one only teal fruits. A pink axolotl stands between them and compares them, and a small robot points at the right one.",
   "checked": "2 baskets with a wide gap between them. Only orange fruits in the left one, only teal fruits in the right one, none loose and none mixed.",
   "faults": "The axolotl's feet are missing under the bench; the crop leaves that part out. The robot's face has no smile.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -592,6 +592,45 @@
     "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench stand two woven baskets with round handles, far apart from each other. The basket on the left is filled only with round orange fruits. The basket on the right is filled only with round teal fruits. No fruit lies on the bench. Behind the bench between the baskets stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one hand at each basket, comparing them. On the bench between the baskets stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, and points at the right basket. No scroll, no paper, no ruler, no text.",
     "negative_prompt": "text, letters, labels, mixed fruits, loose fruit, leaves on the fruit, third basket, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
     "output": "18aacb750a8b"
+   }
+  ]
+ },
+ {
+  "problem": "graph",
+  "n": 1,
+  "render": "graph-11",
+  "sha256": "52ff0bd10346",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Seven flower pots stand in three rows: four on a bench, two on the floor, one in front. Thick green vines lead from the bench to the middle pots and from there to the front pot. One small robot walks along a vine and another looks on.",
+  "checked": "7 pots and 6 vines: each back pot has one vine to a middle pot, each middle pot one to the front pot. No vine joins two pots of the same row and there is no loop, so every pot is joined to the front one by exactly one way.",
+  "faults": "There are two robots where the layout has one. The walking robot's face has no smile. Other potted plants stand and hang in the background and belong to no vine.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "graph/layout.webp, as PNG 11307579d48e"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. Seven equal terracotta flower pots with small air plants: four on the low wooden bench at the back, two on the floor in the middle, one on the floor in front. Exactly six thick green vines join them, exactly as in picture 2: each back pot has one vine down to a middle pot, and each middle pot has one vine to the front pot. The four pots on the bench are not joined to each other: between them there is only the empty bench. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, walks on the right front vine towards the front pot. No other pots, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "vine between the pots on the bench, garland, seventh vine, extra vines, extra pots, text, letters, scroll, paper, ruler, arrows, extra robots, axolotl, 3d render, grey clay, blurry",
+    "output": "2a5a4a673e92"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 2a5a4a673e92"
+    ],
+    "seed": 11,
+    "prompt": "Remove the big potted plant in the lower left corner; the floor there is plain. Keep everything else exactly the same: the seven flower pots with air plants, the six thick green vines, the two robots, the bench, the greenhouse.",
+    "negative_prompt": "extra vines, garland, plant in the lower left corner, extra robots, text",
+    "output": "52ff0bd10346"
    }
   ]
  }

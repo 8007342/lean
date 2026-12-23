@@ -313,18 +313,23 @@ def graph():
         seen.add(b)
     assert seen == set(pots) and len(edges) == len(pots) - 1, "every pot is joined, by exactly one way"
     R, h = 0.2, 0.26
+    base = {i: 0.4 if i > 2 else 0.0 for i in pots}         # the four behind stand on a low bench
+    S.box("low-bench", (0, 1.2, 0.36), (4.1, 0.62, 0.08), S.WOOD)
+    for lx in (-1.9, -0.65, 0.65, 1.9):
+        S.box(f"lbl{lx}", (lx, 1.0, 0.16), (0.09, 0.09, 0.32), S.WOOD_D)
     for i, (x, y) in pots.items():
-        S.pot(f"p{i}", x, y, 0, R, h)
+        S.pot(f"p{i}", x, y, base[i], R, h)
         for k in range(7):
             a = 2 * math.pi * k / 7
-            tube(f"lf{i}{k}", [(x, y, h), (x + 0.1 * math.cos(a), y + 0.1 * math.sin(a), h + 0.16), (x + 0.2 * math.cos(a), y + 0.2 * math.sin(a), h + 0.17)], 0.022, GREEN, [1, 0.8, 0.2])
+            tube(f"lf{i}{k}", [(x + q * math.cos(a), y + q * math.sin(a), base[i] + h + dz) for q, dz in ((0, 0), (0.1, 0.16), (0.2, 0.17))], 0.022, GREEN, [1, 0.8, 0.2])
     for a, b in edges:                                      # a root arches from pot to pot
         (xa, ya), (xb, yb) = pots[a], pots[b]
         f = lambda t, z: (xa + (xb - xa) * t, ya + (yb - ya) * t, z)
-        tube(f"root{a}{b}", [f(0.12, h), f(0.27, 0.27), f(0.5, 0.17), f(0.73, 0.27), f(0.88, h)], 0.045, GREEN_D)
+        za, zb = base[a], base[b]
+        tube(f"root{a}{b}", [f(0.12, za + h), f(0.27, za + 0.27), f(0.5, 0.17 + zb * 0.75), f(0.73, zb + 0.27), f(0.88, zb + h)], 0.045, GREEN_D)
     x, y = [(pots[0][k] + pots[2][k]) / 2 for k in (0, 1)]
-    mac((x, y, 0.2), 0.5, facing=60, aim_r=(0, 75, 0), aim_l=(0, 75, 0))
-    shot("graph", (0, -3.7, 2.35), (0, 0.2, 0.32), 40)
+    mac((x, y, 0.2), 0.5, facing=28, aim_r=(0, 65, 0), aim_l=(0, 65, 0))
+    shot("graph", (0, -3.7, 2.2), (0, 0.2, 0.42), 40)
 
 
 def meadow(water=None):
@@ -342,7 +347,7 @@ def liouville_space():
         S.cyl(f"post{i}", (x, y, 0.2), 0.05, 0.44, S.WOOD)
         S.cyl(f"ring{i}", (x, y, 0.16), 0.056, 0.05, (0.97, 0.95, 0.9))
     S.box("pier", (-1.1, -1.15, 0.05), (1.5, 0.9, 0.1), S.WOOD)
-    tla((-1.05, -0.95, 0.1), 0.95, facing=42, aim_l=(60, 8, 10), tail=-35)
+    tla((-0.95, -0.95, 0.1), 0.9, facing=42, aim_l=(60, 8, 10), tail=-35)
     S.sphere("pad", (0.55, -0.55, -0.01), (0.27, 0.22, 0.02), GREEN)
     mac((0.55, -0.55, 0.01), 0.42, facing=-20, aim_r=(25, 45, 0), aim_l=(25, 45, 0), mood="curious")
     shot("liouville-space", (0, -4.0, 1.35), (-0.05, 0, 0.42), 40)
@@ -599,8 +604,8 @@ def ns_square_blowup():
     S.cyl("post", (X(1) + 0.05, 0.0, 1.5), 0.04, 3.2, S.WOOD)
     S.pot("pot", X(0), 0, 0, 0.17, 0.2)
     mac((0.95, -0.2, 0), 0.5, facing=-40, aim_r=(120, 5, 15), aim_l=(20, 15, 0), head_tilt=-10)
-    tla((-0.55, -0.75, 0), 1.0, facing=38, aim_l=(90, 5, 10), tail=-35)
-    shot("ns-square-blowup", (0, -4.3, 1.05), (0, 0, 0.92), 42)
+    tla((-1.5, -0.25, 0), 1.0, facing=38, aim_l=(90, 5, 10), tail=-35)
+    shot("ns-square-blowup", (-0.1, -4.3, 1.05), (-0.15, 0, 0.92), 40)
 
 
 def swirl(name, cx, cy, z, R):
@@ -623,8 +628,8 @@ def ns_scaling():
     swirl("big", -0.33, -0.02, TOP, big)
     swirl("small", 0.52, -0.02, TOP, small)
     mac((0.95, -0.15, TOP), 0.42, facing=-55, aim_r=(70, 5, 15), aim_l=(20, 15, 0))
-    tla((-1.02, 0.78, 0.05), 1.2, facing=32, aim_l=(65, 5, 15), tail=-30)
-    shot("ns-scaling", (0, -3.0, 2.15), (0, 0.05, 0.68), 42)
+    tla((-0.98, 0.78, 0.05), 1.15, facing=32, aim_l=(65, 5, 15), tail=-30)
+    shot("ns-scaling", (-0.05, -3.1, 2.15), (-0.08, 0.05, 0.72), 40)
 
 
 def ns_energy_cancellation():
@@ -643,7 +648,7 @@ def ns_energy_cancellation():
             r, u = math.sqrt((i + 0.5) / 14) * 0.85, 2.4 * i
             px, py = a * r * math.cos(u), b * r * math.sin(u)
             S.sphere(f"pet{k}{i}", (x + px * math.cos(th) - py * math.sin(th), y + px * math.sin(th) + py * math.cos(th), 0.026), (0.03, 0.022, 0.008), (0.99, 0.82, 0.85))
-    mac((0.55, -0.72, 0), 0.45, facing=-15, aim_r=(60, 10, 10), aim_l=(20, 15, 0))
+    mac((-0.25, -0.85, 0), 0.42, facing=15, aim_r=(60, 10, 10), aim_l=(20, 15, 0))
     tla((-0.45, 1.05, 0), 1.05, facing=12, aim_l=(60, 8, 10), tail=-30)
     shot("ns-energy-cancellation", (0, -3.4, 2.05), (0, 0.1, 0.32), 42)
 
