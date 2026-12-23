@@ -37,7 +37,8 @@ const pages = (dir = 'site') => readdirSync(join(ROOT, dir)).flatMap((f) => {
   return statSync(join(ROOT, p)).isDirectory() ? pages(p) : p.endsWith('.html') ? [p] : [];
 });
 const menuOf = (html) => html.match(/<details class="menu"[\s\S]*?<\/nav><\/details>/)[0];
-const allIds = [...problems.map((p) => `/p/${p.id}/`), ...programme.problems.map((m) => `/millennium/${m.id}/`)];
+const landmarksData = JSON.parse(read('lean/landmarks.json'));
+const allIds = [...problems.map((p) => `/p/${p.id}/`), ...programme.problems.map((m) => `/millennium/${m.id}/`), ...landmarksData.problems.map((m) => `/known/${m.id}/`)];
 
 test('the menu lists every problem exactly once, in a group, on every page', () => {
   for (const f of pages()) {
@@ -56,11 +57,12 @@ test('every group lists its problems once, in an order chosen by hand', () => {
 });
 test('the menu says in words how far to trust each theorem, and its marks say the same', () => {
   const menu = menuOf(read('site/index.html'));
-  const items = [...menu.matchAll(/<a href="\/(p|millennium)\/([^"/]+)\/">.*?<\/a>/g)];
+  const items = [...menu.matchAll(/<a href="\/(p|millennium|known)\/([^"/]+)\/">.*?<\/a>/g)];
   assert.equal(items.length, allIds.length);
   for (const [i, kind, id] of items) {
     const said = i.match(/([^<>]+)<\/span><\/a>$/)[1];
     if (kind === 'millennium') { assert.equal(said, 'Not proved here'); assert.doesNotMatch(i, /class="mk"/); continue; }
+    if (kind === 'known') { assert.equal(said, 'Proved in Lean elsewhere, not here'); assert.doesNotMatch(i, /class="mk"/); continue; }
     const p = problems.find((x) => x.id === id), checked = p.check?.level === 'kernel-checked';
     assert.equal(said.startsWith('Checked by Lean'), checked, id);
     assert.equal(/not by a person/.test(said), checked && !p.review, id);
@@ -296,5 +298,18 @@ test('every drawing in lean/figures is one figure with a spoken label and a capt
     assert.match(s, /<figcaption>[^<]{10,}/, f);
     assert.ok(!/<script|on[a-z]+=|href=/i.test(s), `${f}: no scripts or links in a drawing`);
     assert.ok(existsSync(join(ROOT, 'tools/figures', f.replace(/\.html$/, '.lua'))), `${f}: tools/figures/${f.replace(/\.html$/, '.lua')}`);
+  }
+});
+
+test('a theorem proved elsewhere says that it is not proved here, has no check marks, and links to our cases of it', () => {
+  for (const m of landmarksData.problems) {
+    const html = read(`site/known/${m.id}/index.html`);
+    assert.match(html, /This theorem is not proved here\./);
+    assert.match(html, /Proved in Lean elsewhere, not here/);
+    assert.doesNotMatch(html, /✓|accepted a proof here|Checked by the Lean kernel/);
+    assert.ok(existsSync(join(ROOT, m.research)), m.research);
+    assert.ok(m.sources.length >= 3 && m.history.length && m.lean.length && m.plan.length);
+    for (const id of m.ours) assert.ok(problems.some((p) => p.id === id) && html.includes(`/p/${id}/`), id);
+    assert.doesNotMatch(html.replace(/This theorem is not proved here\./g, ''), /\bwe (have )?(solved|proved) (it|the theorem|Fermat)/i);
   }
 });

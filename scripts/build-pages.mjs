@@ -12,8 +12,8 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
-import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, STEPS, trustSteps, trustWords } from './site-lib.mjs';
-import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
+import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, landmarks, ELSEWHERE, STEPS, trustSteps, trustWords } from './site-lib.mjs';
+import { landing, centilean, millennium, landmark, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 import { reviewPage } from './site-review.mjs';
 import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
@@ -50,7 +50,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/findings', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/findings', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -256,12 +256,13 @@ ${proof.previews()}
 
 // What the menu says beside each problem: the steps on the way to trust (STEPS in site-lib.mjs), and how many
 // theorems have taken each. A Millennium problem has no steps here.
-export function counts(problems, modules, prog) {
+export function counts(problems, modules, prog, known = landmarks()) {
   const out = {};
   for (const p of problems.map((x) => ({ ...x, module: modules[x.id] }))) out[p.id] = { id: status(p).id, steps: trustSteps(p), text: trustWords(p) };
   const all = Object.values(out);
   out.total = { of: all.length, steps: STEPS.map((_, i) => all.filter((s) => s.steps[i]).length) };
   for (const p of prog.problems) out[p.id] = { id: 'millennium', steps: null, text: status({ millennium: true }).label };
+  for (const p of known.problems) out[p.id] = { id: ELSEWHERE.id, steps: null, text: ELSEWHERE.label };
   return out;
 }
 
@@ -274,8 +275,9 @@ async function main() {
   const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
   const th = themes();
   const prog = programme();
+  const known = landmarks();
   const data = progressData(problems, modules);
-  set({ pages: ['/findings/', '/review/', '/graph/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
+  set({ pages: ['/findings/', '/review/', '/graph/'], problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -284,8 +286,10 @@ async function main() {
     out.set(`site/p/${p.id}/index.html`, page(p, modules[p.id], t));
   }
   for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
+  for (const p of known.problems) out.set(`site/known/${p.id}/index.html`, landmark(p, th.problems[p.id], known, th));
+  const lm = known.problems;
   const listed = problems.map((p) => ({ ...p, module: modules[p.id] }));
-  out.set('site/index.html', landing(listed, th, prog, data));
+  out.set('site/index.html', landing(listed, th, prog, data, lm));
   out.set('site/findings/index.html', findingsPage(listed, th, data, shell));
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));

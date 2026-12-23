@@ -8,7 +8,7 @@
 // shows one map, and the article of the chosen node beside it.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read, esc, day, get, themes, programme, status, origin, picture } from './site-lib.mjs';
+import { ROOT, read, esc, day, get, themes, programme, landmarks, status, origin, picture } from './site-lib.mjs';
 import { declarations, math } from './proof-page.mjs';
 import { createHash } from 'node:crypto';
 
@@ -19,7 +19,7 @@ const plural = (n, w, ws = `${w}s`) => `${n} ${n === 1 ? w : ws}`;
 let made;
 export function build({ problems, modules }) {
   const g = JSON.parse(read('lean/graph.json')), ctx = JSON.parse(read('lean/graph-context.json')), refs = JSON.parse(read('lean/explain/refs.json'));
-  const th = themes(), prog = programme();
+  const th = themes(), prog = programme(), known = landmarks();
   const nodes = new Map(), byKey = new Map();
   const add = (n) => { if (nodes.has(n.id)) throw new Error(`graph: two nodes called ${n.id}`); nodes.set(n.id, Object.assign(n, { uses: [], defs: [], mathlib: [], usedBy: [], context: [], contextOf: [] })); return n; };
   const problemOf = Object.fromEntries(problems.filter((p) => modules[p.id]).map((p) => [modules[p.id], p]));
@@ -89,6 +89,8 @@ export function build({ problems, modules }) {
     if (from?.kind !== 'theorem' || !ctx.kinds[e.how] || !e.why) throw new Error(`lean/graph-context.json: the edge from ${e.from} to ${e.to} needs a theorem of ours, a known "how" and a "why"`);
     const m = prog.problems.find((x) => x.id === e.to);
     if (m && !nodes.has(`context.${m.id}`)) add({ id: `context.${m.id}`, kind: 'context', origin: 'known', title: m.title, href: `/millennium/${m.id}/`, text: m.question, source: 'our page about it', status: 'Millennium problem', millennium: true });
+    const k = known.problems.find((x) => x.id === e.to);
+    if (k && !nodes.has(`context.${k.id}`)) add({ id: `context.${k.id}`, kind: 'context', origin: 'known', title: k.title, href: `/known/${k.id}/`, text: k.question, source: 'our page about it', status: 'Proved elsewhere' });
     const to = nodes.get(`context.${e.to}`) ?? nodes.get(e.to);
     if (!to || to === from) throw new Error(`lean/graph-context.json: no node called ${e.to}`);
     from.context.push({ node: to, how: ctx.kinds[e.how], why: e.why });

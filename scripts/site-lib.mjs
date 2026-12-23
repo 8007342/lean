@@ -26,6 +26,9 @@ export const SURFACES = { light: ['#ffffff', '#f5f6f8'], dark: ['#191919', '#232
 
 export const themes = () => JSON.parse(read('lean/themes.json'));
 export const programme = () => JSON.parse(read('lean/programme.json'));
+// Famous theorems that others have proved, in Lean too, and that are not proved here: one page each at /known/<id>/.
+export const landmarks = () => JSON.parse(read('lean/landmarks.json'));
+export const ELSEWHERE = { id: 'elsewhere', label: 'Proved in Lean elsewhere, not here' };
 
 // Whether a formal proof exists elsewhere, in fixed words ("elsewhere.formal" in lean/problems.json).
 export const FORMAL = {
@@ -111,6 +114,7 @@ export function menuGroups() {
   };
   for (const p of site.problems) put(p.id, `/p/${p.id}/`, p.title);
   for (const p of site.programme.problems) put(p.id, `/millennium/${p.id}/`, p.title);
+  for (const p of site.landmarks?.problems ?? []) put(p.id, `/known/${p.id}/`, p.title);
   return out.filter((g) => g.items.length).map((g) => ({ ...g, items: g.items.sort((a, b) => (a.at === b.at ? 0 : a.at - b.at)).map((x) => x.item) }));
 }
 // What a group's heading says without opening it.
