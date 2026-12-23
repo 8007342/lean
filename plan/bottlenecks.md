@@ -138,6 +138,8 @@ splitting a proof into more files makes the full check slower. The same replay o
 | 2026-12-22 | Unchanged proofs checked again | Fingerprints (`--fast`) | 41.6 s | 3.1 s | yes |
 | 2026-12-22 | The statement check loads Mathlib for each proof | One check for all (`--fast`) | 30 s | 10 s; a fast run with everything new 41.6 to 22.5 s | yes |
 | 2026-12-22 | The right lemma is found but not first | A warm Lean tries the 50 nearest on the goal | first in 21 of 32 | 26 of 32 (a best case), median 0.6 s | yes |
+| 2026-12-23 | Search quality | Lean Finder as a second layer, on the processor | 61.3 % in the top 10, 72 of 891 wrongly refused | 72.2 %, 42 refused; a new question 0.03 to 0.8 s | yes |
+| 2026-12-23 | Candidates for Lean as a judge | Take them from both layers in turns | right lemma first in 26 of 32 | 26 of 32 | yes, it costs nothing more |
 | 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
 
 **Open, largest first**
@@ -145,8 +147,9 @@ splitting a proof into more files makes the full check slower. The same replay o
 - **The writer.** Its time could not be seen until now, and the transcripts of the proof runs of last night are gone. The next proof run is the first
   baseline: thinking, writing, Lean, search, and why Lean said no. If "unknown name" leads, better search pays; if "goal not closed" leads,
   finer lemmas and automatic tactics do.
-- **Search quality:** the layers of the ranker are measured. A second embedder, Lean Finder, raises the top 50 of either from 89.7 to 96.2 %, but misses the bar
-  set for the top 10 (`plan/mathlib-access.md`, trial 5). It waits for room on the GPU. Lean as a judge is built (`goal` in a search).
+- **Search time:** a new question now waits 0.8 s for the second layer (`second.wait_us`). Little beside a writer's minutes; if a proof run shows otherwise, keep
+  the shared start of the questions in memory, or answer with the first layer and send the second after it.
+- **Search quality:** two embedders and Lean as a judge are built (`plan/mathlib-access.md`, trial 5). Whether they help is for the next proof run to show.
 
 ## How to measure
 

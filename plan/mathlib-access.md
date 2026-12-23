@@ -109,6 +109,24 @@ The questions ran on the processor (`tools/embed-test/`); 24 texts embedded that
 - **What it would cost:** its index has only 200,394 of our 350,134 names, so ours must be embedded once on the GPU, where it does not fit beside the
   Qwen4-35B-A3B. That is the operator's decision. Unknown: whether the model saw questions like MathlibQR in training.
 
+**The whole index (2026-12-22 and 23).** macuahuitl embedded all 350,136 records on its GPU, so all 891 questions count:
+
+| MathlibQR, 891 questions, 188 theorems, no floor | First | Top 10 | Top 50 |
+|---|---|---|---|
+| 4B, 512 numbers | 33.2 | 70.0 | 82.9 |
+| Lean Finder, first 1024, int8 | 42.0 | 71.8 | 85.1 |
+| Both, fused by rank | 41.0 | 74.9 | 87.9 |
+| Either one | | | 90.3 |
+
+- **Alone it does not replace the 4B:** top 10 +1.8 (-1.8 to +5.4), far below the bar of +5. **Beside it, it helps:** fused top 10 +4.8 (+2.5 to +7.2).
+- Part of the gain in the top 50 is only a longer list: the 4B's own top 100 has 86.8 %.
+- On the 336 questions whose theorem is **not** in its published index, it alone is no better in the top 10 (-2.4, -8.9 to +4.2); fused still +4.5 (+0.3 to +8.7).
+  It may know the older theorems from training.
+- **Live, with the floor: 546 to 643 of 891 in the top 10, first 288 to 370, wrongly refused 72 to 42**, all 10 absent topics still refused. Much of the gain is
+  fewer refusals. The fusion rule was chosen among eight on these same questions; the eight lie between +7.7 and +11.4, so expect a little less elsewhere.
+- **As candidates for Lean the gain does not show yet:** on 32 goals the right lemma was first of `closes` in 26 with and without it.
+- It runs on the processor, 0.8 s a question, and needs no room on the GPU.
+
 Also measured on 2026-12-22, on the 891 questions: all 2560 numbers of the 4B to sort its top 50 again gives +3.5 in the top 10 (+0.4 to +6.8, 223 questions);
 word search adds candidates (top 50 of either 84.1 against 82.9) but makes a fused list worse.
 

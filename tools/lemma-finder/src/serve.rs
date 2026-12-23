@@ -6,6 +6,7 @@
 
 use crate::index::{self, Index};
 use crate::own::{Own, State as OwnState};
+use crate::second::{self, take_turns, Second};
 use crate::{embed, mathlib_revision, Res};
 use serde_json::{json, Value};
 use std::collections::HashMap;
@@ -294,6 +295,7 @@ struct State {
     started: Instant,
     served: AtomicU64,
     cache: RwLock<HashMap<String, Vec<i8>>>,
+    second: Res<Second>,
 }
 
 fn warm(state: &Arc<State>, i: usize) {
@@ -440,6 +442,14 @@ fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     let mut best = 0.0f32;
     let mut asked: Option<Vec<i8>> = None;
     let mut nearest: Vec<(f32, usize)> = vec![];
+    // The second layer starts now and runs beside the first. A name needs no meaning, so it is not asked for one.
+    let two = mode == "hybrid" && !looks_like_name && req["second"] != false;
+    let beside = two.then(|| {
+        let (state, query, n) = (state.clone(), query.to_string(), (3 * k).max(200));
+        std::thread::spawn(move || state.second.as_ref().map_err(|e| e.clone())?.ask(&query, n))
+    });
+    let mut other: Vec<(f32, usize)> = vec![];
+    let mut lane = Value::Null;
     if mode == "vector" || (mode == "hybrid" && hits.len() < k) {
         let t = Instant::now();
         let cached = state.cache.read().unwrap().get(query).cloned();
@@ -467,19 +477,44 @@ fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
             let wide = if mode == "hybrid" { (3 * k).max(30) } else { k };
             let top = index.top(&vector, wide);
             span.set("search.vector_us", t.elapsed().as_micros() as u64);
-            nearest = top.iter().take(5).copied().collect();
             best = top.first().map_or(0.0, |h| h.0);
+            if let Some(b) = beside {
+                let t = Instant::now();
+                match b.join().unwrap_or_else(|_| Err("it crashed".into())) {
+                    Ok(a) => {
+                        span.set("second.embed_us", a.embed_us);
+                        span.set("second.vector_us", a.vector_us);
+                        span.set("second.cached", a.cached);
+                        lane = json!({ "best": (a.top.first().map_or(0.0, |h| h.0) as f64 * 1000.0).round() / 1000.0, "floor": (second::FLOOR as f64 * 1000.0).round() / 1000.0 });
+                        other = a.top;
+                    }
+                    Err(e) => {
+                        span.set("second.failed", true);
+                        lane = json!({ "skipped": e });
+                    }
+                }
+                // How long the first layer had to wait for the second.
+                span.set("second.wait_us", t.elapsed().as_micros() as u64);
+            }
+            nearest = take_turns(&top, &other, 5);
+            let sure = best >= floor || other.first().is_some_and(|h| h.0 >= second::FLOOR);
             if mode == "vector" {
                 for h in top.into_iter().filter(|h| h.0 >= floor) {
                     if seen.insert(h.1) && hits.len() < k {
                         hits.push(hit(index, h, "vector"));
                     }
                 }
-            } else if best >= floor {
-                // Reciprocal rank fusion of the vector and BM25 lists. Only when the vector side is confident:
+            } else if sure {
+                // Reciprocal rank fusion of the two vector lists and BM25. Only when one vector side is confident:
                 // BM25 always finds some words, so on its own it cannot say that Mathlib lacks something.
-                let mut fused: HashMap<usize, (f64, Option<f32>, Option<f32>)> = HashMap::new();
-                for (r, h) in top.iter().enumerate().filter(|(_, h)| h.0 >= floor) {
+                let mut fused: HashMap<usize, (f64, Option<f32>, Option<f32>, Option<f32>)> = HashMap::new();
+                // With two layers, one being sure is enough for the whole of both lists: measured, trial 5.
+                for (r, h) in other.iter().take(wide).enumerate() {
+                    let e = fused.entry(h.1).or_default();
+                    e.0 += 1.0 / (60.0 + r as f64);
+                    e.3 = Some(h.0);
+                }
+                for (r, h) in top.iter().enumerate().filter(|(_, h)| h.0 >= floor || !other.is_empty()) {
                     let e = fused.entry(h.1).or_default();
                     e.0 += 1.0 / (60.0 + r as f64);
                     e.1 = Some(h.0);
@@ -498,18 +533,15 @@ fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
                 }
                 let mut order: Vec<_> = fused.into_iter().collect();
                 order.sort_by(|a, b| b.1 .0.total_cmp(&a.1 .0).then(a.0.cmp(&b.0)));
-                for (i, (_, cos, bm)) in order {
+                for (i, (_, cos, bm, lf)) in order {
                     if hits.len() >= k {
                         break;
                     }
                     if seen.insert(i) {
-                        let (score, source) = match (cos, bm) {
-                            (Some(c), Some(_)) => (c, "bm25+vector"),
-                            (Some(c), None) => (c, "vector"),
-                            (None, Some(b)) => (b, "bm25"),
-                            (None, None) => continue,
-                        };
-                        hits.push(hit(index, (score, i), source));
+                        let Some(score) = cos.or(lf).or(bm) else { continue };
+                        let from = [(bm, "bm25"), (cos, "vector"), (lf, "lean-finder")];
+                        let source = from.iter().filter(|f| f.0.is_some()).map(|f| f.1).collect::<Vec<_>>().join("+");
+                        hits.push(hit(index, (score, i), &source));
                     }
                 }
             }
@@ -519,7 +551,7 @@ fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
     let judge = |v: &mut Value, span: &mut Span| {
         if let (Some(goal), Some(vector)) = (goal, &asked) {
             let n = req["goal_k"].as_u64().unwrap_or(50).clamp(1, 200) as usize;
-            try_goal(state, v, goal, req, &index.top(vector, n), span);
+            try_goal(state, v, goal, req, &take_turns(&index.top(vector, n), &other, n), span);
         }
     };
     // The full-text mode searches words only, and our own index has none of that.
@@ -535,11 +567,17 @@ fn search(state: &Arc<State>, req: &Value, span: &mut Span) -> Value {
         v["floor"] = ((embed::profile().floor as f64 * 1000.0).round() / 1000.0).into();
         v["mathlib_commit"] = state.commit.clone().into();
         v["nearest"] = nearest.into_iter().map(|h| hit(index, h, "below-floor")).collect::<Vec<_>>().into();
+        if !lane.is_null() {
+            v["second"] = lane;
+        }
         own(&mut v, span);
         judge(&mut v, span);
         return v;
     }
     let mut v = json!({ "v": VERSION, "mathlib_commit": state.commit, "hits": hits });
+    if !lane.is_null() {
+        v["second"] = lane;
+    }
     own(&mut v, span);
     judge(&mut v, span);
     v
@@ -835,6 +873,7 @@ pub fn run(port: u16, leans: usize, recycle: u64) -> Res<()> {
         started: Instant::now(),
         served: AtomicU64::new(0),
         cache: RwLock::new(HashMap::new()),
+        second: Second::open(),
     });
     for i in 0..leans {
         let s = state.clone();

@@ -31,6 +31,18 @@ The service notices by itself, within about a minute.
 | `unsupported:` | 3 | best score is below the floor; Mathlib probably lacks it |
 | `not-ready:` | 1 | no index, an index for another Mathlib, or no Lean or embedding service |
 
+## The second layer: Lean Finder
+
+`delta-lab-ai/lean-finder` runs on the processor as the service `lean-finder`: about 9 GB, most of it the mapped model file. To set it up again:
+
+1. Build llama.cpp (used: `b13235`, commit 6790357) without a GPU, convert the model with its `convert_hf_to_gguf.py --outtype q8_0`, and put the result at
+   `~/.cache/tillandsias-project/models/lean-finder-gguf/lean-finder-Q8_0.gguf`. Q4_K_M is only a little faster and less exact (cosine 0.988 against 0.9995).
+2. Put `llama-server` and the libraries that `ldd` lists into `~/.cache/tillandsias-project/llama/`. The service starts it through the loader in that
+   folder, since the service image has an older glibc and this forge has no static C++ library.
+3. The vectors: `tools/embed-test/ExportTypes.lean` writes the corpus, a GPU embeds it (2.9 hours on macuahuitl), and
+   `lemma-finder import-second <folder>` checks that the rows are our records and stores them as int8. Needed again after each change of Mathlib;
+   until then the layer is skipped.
+
 ## Building the index
 
 Needed after each change of the Mathlib revision in `lean/lake-manifest.json`. Run both through

@@ -4,6 +4,7 @@ mod embed;
 mod eval;
 mod index;
 mod own;
+mod second;
 mod serve;
 mod text;
 
@@ -16,6 +17,7 @@ pub type Res<T> = Result<T, String>;
 
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
+       lemma-finder import-second <folder>
        lemma-finder search \"<question>\" [-k 10] [--no-check]
        lemma-finder eval [dev|held|all | file <questions.tsv> | own [<questions.tsv>]]
        lemma-finder own [list | ids]
@@ -259,6 +261,7 @@ fn run(args: &[String]) -> Res<()> {
             let port = std::env::var("LEMMA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7701);
             serve::ask(port)
         }
+        Some("import-second") if rest.len() == 1 => second::import(std::path::Path::new(&rest[0])),
         Some("own") if rest.is_empty() => own::update(),
         Some("own") if rest == ["list"] => own::list(),
         Some("own") if rest == ["ids"] => own::ids(),

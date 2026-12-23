@@ -67,8 +67,21 @@ fn read_records() -> Res<(String, String)> {
 }
 
 fn identity(revision: &str, records: &str) -> String {
+    identity_for(profile().model, profile().dim, revision, records)
+}
+
+/// What the vectors of another model belong to, for the records as they are now.
+pub fn identity_of(model: &str, dim: usize) -> Res<String> {
+    let (revision, records) = read_records()?;
+    Ok(identity_for(model, dim, &revision, &records))
+}
+
+pub fn record_names() -> Res<Vec<String>> {
+    Ok(read_records()?.1.lines().map(|l| parse(l).name.to_string()).collect())
+}
+
+fn identity_for(model: &str, dim: usize, revision: &str, records: &str) -> String {
     let hash = records.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
-    let (model, dim) = (profile().model, profile().dim);
     format!("mathlib {revision}\nmodel {model}\ndimensions {dim}\ntext-format {TEXT_FORMAT}\nrecords {hash:016x}\n")
 }
 
@@ -222,33 +235,36 @@ impl Index {
 
     /// The k best (score, record number), best first.
     pub fn top(&self, query: &[i8], k: usize) -> Vec<(f32, usize)> {
-        let dim = profile().dim;
-        let vectors: &[u8] = &self.vectors;
-        // Safety: u8 and i8 have the same size and alignment, and every bit pattern is valid.
-        let vectors = unsafe { std::slice::from_raw_parts(vectors.as_ptr() as *const i8, vectors.len()) };
-        let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
-        let size = (vectors.len() / dim).div_ceil(threads).max(1);
-        let mut best: Vec<(f32, usize)> = std::thread::scope(|s| {
-            let jobs: Vec<_> = vectors
-                .chunks(size * dim)
-                .enumerate()
-                .map(|(t, part)| {
-                    s.spawn(move || {
-                        let mut scores: Vec<(f32, usize)> = part
-                            .chunks(dim)
-                            .enumerate()
-                            .map(|(i, v)| (cosine(query, v), t * size + i))
-                            .collect();
-                        scores.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
-                        scores.truncate(k);
-                        scores
-                    })
-                })
-                .collect();
-            jobs.into_iter().flat_map(|j| j.join().unwrap()).collect()
-        });
-        best.sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
-        best.truncate(k);
-        best
+        top_of(&self.vectors, profile().dim, query, k)
     }
+}
+
+/// The k best (score, record number), best first.
+pub fn top_of(vectors: &[u8], dim: usize, query: &[i8], k: usize) -> Vec<(f32, usize)> {
+    // Safety: u8 and i8 have the same size and alignment, and every bit pattern is valid.
+    let vectors = unsafe { std::slice::from_raw_parts(vectors.as_ptr() as *const i8, vectors.len()) };
+    let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
+    let size = (vectors.len() / dim).div_ceil(threads).max(1);
+    let mut best: Vec<(f32, usize)> = std::thread::scope(|s| {
+        let jobs: Vec<_> = vectors
+            .chunks(size * dim)
+            .enumerate()
+            .map(|(t, part)| {
+                s.spawn(move || {
+                    let mut scores: Vec<(f32, usize)> = part
+                        .chunks(dim)
+                        .enumerate()
+                        .map(|(i, v)| (cosine(query, v), t * size + i))
+                        .collect();
+                    scores.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
+                    scores.truncate(k);
+                    scores
+                })
+            })
+            .collect();
+        jobs.into_iter().flat_map(|j| j.join().unwrap()).collect()
+    });
+    best.sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    best.truncate(k);
+    best
 }
