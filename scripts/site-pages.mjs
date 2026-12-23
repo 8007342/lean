@@ -1,7 +1,8 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, REPO } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, origin, REPO } from './site-lib.mjs';
+import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
 const ul = (list) => `<ul>${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
@@ -17,56 +18,67 @@ function card(href, title, text, t, st) {
 }
 
 // ---------------------------------------------------------------------------------------------
-export function landing(problems, th, prog) {
-  const withStatus = problems.map((p) => ({ p, st: status(p) }));
-  const names = (id) => withStatus.filter((x) => x.st.id === id).map((x) => esc(short(x.p)));
-  const list = (a) => (a.length ? a.join('; ') : 'none');
-  const checked = names('checked'), pending = names('pending'), progress = names('progress'), fresh = names('new');
+export function landing(problems, th, prog, data) {
+  const F = findings(), checked = problems.filter((p) => status(p).id === 'checked');
+  const done = Object.fromEntries(data.theorems.map((t) => [t.id, t]));
+  const names = (id) => problems.filter((p) => status(p).id === id).map((p) => esc(short(p)));
+  const pending = names('pending'), progress = names('progress'), fresh = names('new');
   const groups = menuGroups().filter((g) => g.id !== 'millennium');
+  const millennium = th.groups.find((g) => g.id === 'millennium');
   const cards = (g) => problems.filter((p) => th.problems[p.id].group === g.id)
     .map((p) => card(`/p/${p.id}/`, p.title, th.problems[p.id].card, th.problems[p.id], status(p))).join('\n');
   const mill = prog.problems.map((m) => card(`/millennium/${m.id}/`, m.title, m.card, th.problems[m.id], { id: 'millennium', label: 'Not proved here' })).join('\n');
-  const body = `<main id="main" class="wide">
-<section class="intro"><h1>Hard mathematics, proved in the open, one checked step at a time</h1>
-${scene('hello')}
-${paras([
-    'Tillandsias is a platform where many small AI agents work together: some in the cloud, some on one ordinary workstation. Here we point it at mathematics. The agents plan and prove, and Lean, a proof checker, decides what counts.',
-    'We aim high: at all seven Millennium problems. Where others already have a proof or a claim, we want to check it, extend it and explain it. Our furthest target is a second, independent Lean proof of two Navier–Stokes cases. We start small, with known results, so that every part of the method can be tested.',
-    'We publish the way each proof was found as well as the proof: the plan, the dead ends, the cost, and points where anyone can pick up the work. If the method helps us, it should help other researchers too.'])}
-</section>
-<section><h2>How it works</h2>
+  const featured = F.featured.map((f) => { const p = checked.find((x) => x.id === f.id); return p ? [f, resultCard(f, p, th.problems[p.id], done[p.id], F.references[p.id]?.[3])] : null; }).filter(Boolean);
+  const body = `<main id="main" class="wide home">
+<section class="first"><div><h1>Known theorems, proved again in Lean, in the open</h1>
+<p class="lead">Here are ${checked.length} proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. ${noneFound(problems, 'the theorems')}</p>
+<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest and strongest theorems</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Needs human review</strong><span>${unread(problems)}</span></a></nav></div>
+<aside class="claims" aria-labelledby="claims-h"><h2 id="claims-h">What we do not claim</h2><ul>
+<li><strong>No new mathematics is claimed.</strong> Every theorem here was known. What may be new is a proof in Lean.</li>
+<li><strong>${unread(problems)}</strong> Lean checks the proof, not whether the statement says what it should.</li>
+<li><strong>We have proved none of the Millennium problems.</strong></li></ul></aside></section>
+<section class="wordsbox" aria-label="Three words that say where a statement comes from"><p>Three words on this site say where a statement comes from:</p>${legendOrigin()}</section>
+
+<section id="results"><h2>The newest and strongest results</h2>
+<div class="results">${featured.filter(([f]) => f.size).map(([, h]) => h).join('\n')}</div>
+<div class="results three">${featured.filter(([f]) => !f.size).map(([, h]) => h).join('\n')}</div>
+<p class="small">The first two are the newest and strongest. We chose the other three because our search found no Lean proof elsewhere for all or part of them. That does not mean that ours is the first. <a href="/findings/#theorems">All ${checked.length} theorems, with what exists elsewhere</a>.</p>
+${reviewCall(problems)}</section>
+
+<section id="start"><h2>Where to start</h2><div class="paths">
+<div><h3>Ten minutes</h3><ol><li>Open <a href="/p/mertens-third/">Mertens’ third theorem</a> and read the statement in words and in Lean, side by side.</li><li>See <a href="/findings/#glance">our findings at a glance</a>.</li></ol></div>
+<div><h3>One hour</h3><ol><li>Follow the proof of <a href="/p/zeta-classical-zero-free/">the zero-free region</a>. Press a dotted phrase for its definition.</li><li>Read <a href="/findings/">what we found</a>, with the parts that failed and <a href="/findings/#limits">what it does not show</a>.</li><li>Judge <a href="${reviewHref}">one statement</a> in your own field.</li></ol></div>
+<div><h3>Check it yourself</h3><ol><li>Copy the project: <a href="${REPO}">the source is public</a>.</li><li>Run <a href="/findings/#check">two commands</a>. The kernel replays every proof on your computer.</li></ol></div></div></section>
+
+<section class="two"><div><h2>How it works</h2>
 <ol class="how">
-<li><strong>Lock the statement.</strong> We copy a problem from a trusted source into Lean and record its hash, so nobody can quietly change what is being proved.</li>
-<li><strong>Plan.</strong> A large model splits the proof into lemmas. It shows that the theorem follows from them while they are still gaps, marked <code>sorry</code>.</li>
-<li><strong>Prove.</strong> Smaller models each take one lemma and try to close it. Lean compiles every attempt.</li>
-<li><strong>Check.</strong> A script asks the Lean kernel to replay the proof. Only then does a page say that a problem is checked here.</li>
-<li><strong>Record.</strong> Every step is kept, so you can walk back from the result to the start, open any snapshot, and continue from it.</li>
-</ol>
-<p>Tillandsias gives each project its own safe workspace, with the agents, the tools and a queue for heavy jobs. Splitting the work into small, focused jobs is the idea we are testing: each agent needs little context, and a weak one can waste time but cannot get a false proof accepted.</p></section>
+<li><strong>Lock the statement.</strong> We write the theorem in Lean and record its hash, so that nobody can quietly change what is being proved.</li>
+<li><strong>Plan.</strong> A large model splits the proof into lemmas and shows that the theorem follows from them. The gaps are marked <code>sorry</code>.</li>
+<li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
+<li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
+<li><strong>Record.</strong> Plans, dead ends and costs are kept, so that anyone can follow the work or continue it.</li>
+</ol></div><div>${scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
 <section class="two"><div><h2>What works today</h2>
 ${ul([
-    `Checked by the Lean kernel here: ${list(checked)}.`,
-    pending.length ? `Written in full, with the full check still to finish, so not counted as proved: ${list(pending)}.` : '',
-    progress.length ? `In progress, with the statement in Lean and the proof not finished: ${list(progress)}.` : '',
-    fresh.length ? `Not started: ${list(fresh)}.` : '',
-    'Each problem’s page says who wrote the proof, and links the proofs we know of elsewhere.',
-    'One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.'].filter(Boolean))}
+    `${checked.length} theorems are checked by the Lean kernel here, the last time on ${day(checked[0].check.checkedAt)}.`,
+    pending.length ? `Written in full, with the full check still to finish, so not counted as proved: ${pending.join('; ')}.` : '',
+    progress.length ? `In progress, with the statement in Lean and the proof not finished: ${progress.join('; ')}.` : '',
+    fresh.length ? `Not started: ${fresh.join('; ')}.` : '',
+    'A search finds lemmas of Lean’s library by their meaning. <a href="/findings/#search">How good it is, beside others</a>.',
+    '<a href="/progress/">The progress page</a> shows when each proof was finished, who wrote it, and what is slow today.'].filter(Boolean))}
 </div><div><h2>Not yet</h2>
 ${ul([
-    'Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof. <a href="/progress/">The progress page</a> counts who closed each lemma.',
-    'We have not shown that a team of agents is faster or cheaper than one agent. The runs so far are of different problems, so they cannot be compared. A fair test is planned.',
-    'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.',
-    'We have proved none of the Millennium problems.'])}
+    'The better search has not made proving faster. <a href="/findings/#proving">We tested it</a>.',
+    'Local models have not yet contributed to a proof that is shown here. Large cloud models wrote nearly all of them.',
+    'One trial says that several agents are quicker than one and cost more. One trial is not enough.',
+    'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a>, our proposal for recording a search, explains why.'])}
 </div></section>
-<section><h2>The problems</h2>
+<section id="problems"><h2>All problems</h2>
 ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">${esc(g.blurb)}</p><div class="cards">${cards(g)}</div>`).join('\n')}
-<h3 class="grouphead">Millennium problems</h3><p class="small">${esc(th.groups.find((g) => g.id === 'millennium').blurb)} Each page reports what others have claimed, as of ${DATE}.</p>
+<h3 class="grouphead">${esc(millennium?.title ?? 'Millennium problems')}</h3><p class="small">${esc(millennium?.blurb ?? 'We have proved none of them.')} Each page reports what others have claimed, as of ${DATE}.</p>
 <div class="cards">${mill}</div></section>
-<section><h2>How we measure progress</h2>
-<p><a href="/progress/">The progress page</a> shows which lemmas are closed, who closed them, and what the attempts cost.</p>
-<p>A proof search does not end with one number that means “nearly there”. <a href="/centilean/">CentiLEAN</a> is our proposal for what to track instead. It is a proposal under review.</p></section>
 </main><footer class="wide"><p><a href="${REPO}">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>`;
-  return shell({ title: 'Lean progress board', description: 'Hard mathematics proved in the open with small cooperating agents: what Lean has checked here, and how each proof came about.', current: '/', body });
+  return shell({ title: 'Lean progress board', description: `${checked.length} known theorems, proved in Lean by AI agents and checked by the Lean kernel: what is known, what is ours, and what nobody has reviewed yet.`, current: '/', assets: ['/findings.css'], body });
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -115,11 +127,13 @@ export function centilean() {
     [run('erdos-269-infinite', 'Erdős 269'), 'Proved and checked', '13 of 13', '0', '0', num(169658)],
     [run('erdos-835', 'Erdős 835'), 'Proved and checked', '10 of 10', '0', '0', num(154521)],
   ];
+  const X = findings().search.stats.all;
   const tree = { motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' };
   const body = `<main id="main">
 ${hero('centilean', tree, '<p class="kicker">How we measure progress</p><h1>CentiLEAN</h1>')}
 <p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
-<p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
+<p class="lead"><strong>In two sentences.</strong> CentiLEAN is a way to write down how far the search for a proof has come: what is checked, what is open, what turned out to be false, and what it cost. It is a list of plain counts, not a score, and it never shows a chance of success.</p>
+<p>When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
 
 <h2 id="idea">Where the idea came from</h2>
@@ -155,14 +169,14 @@ ${paras([
 <h2 id="chance">Why no chance of success is shown</h2>
 ${paras([
     'Our first version had a chance in it, worked out from the chances of the lemmas. The review showed that its definition and its proof were about different things, so we took it out.',
-    'It can return only as Stockfish does it: as how often whole runs of the same kind really ended in a checked proof. That needs at least 30 finished runs of a kind, with some failures among them. We have four runs, each of a different problem.'])}
+    'It can return only as Stockfish does it: as how often whole runs of the same kind really ended in a checked proof. That needs at least 30 finished runs of a kind, with some failures among them. We have four recorded runs, each of a different problem. The later theorems were proved in one go and were not recorded in this way.'])}
 
 ${scene('fog')}
 <h2 id="blunder">What a blunder is</h2>
 ${paras([
     'A blunder is a lemma that Lean shows to be false. It ends every plan that uses the lemma. It does not end the goal: the page then says “Every plan so far was refuted. The theorem itself has not been refuted. A new plan is needed.”',
     'The lemmas already checked are still true. They wait, unused, until a new plan picks them up, and they are never counted twice.',
-    'None of our plans has been refuted yet. That is not evidence that our planners are good: most lemmas were never attacked.'])}
+    'None of the plans recorded here was refuted. That is not evidence that our planners are good: most lemmas were never attacked.'])}
 
 <h2 id="attack">Attacking our own lemmas</h2>
 <p>The best time to find a false lemma is before anyone tries to prove it. So we measured which attacks work, on 36 false lemmas written to look like honest mistakes, and 14 true ones:</p>
@@ -192,8 +206,8 @@ ${ul([
     'It showed “fewest lemmas left” as progress, although that number can rise when a plan gets better.',
     'It treated the death of a plan as the death of the goal.'])}
 
-<h2 id="example">Our runs so far</h2>
-<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
+<h2 id="example">The four runs we recorded</h2>
+<p>Each of these runs had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
 <div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
 ${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('\n')}
 </tbody></table></div>
@@ -203,13 +217,13 @@ ${ul([
     'The tokens of the session that coordinates the agents are not counted.'])}
 
 <h2 id="machine">How we tuned this for our own computers</h2>
-<p>The first swarm of local models proved none of its 17 lemmas. So before trying again we measured where the time and the memory went. The numbers are from one workstation with a 24 GB graphics card and 64 GB of memory, on 20 and 21 December 2026.</p>
+<p>The first swarm of local models proved none of its 17 lemmas. So before trying again we measured where the time and the memory went. The numbers are from one workstation with a 24 GB graphics card and 64 GB of memory, from 20 to 23 December 2026. ${origin('measured')}</p>
 <div class="scroll"><table><thead><tr><th>Question</th><th>What we measured</th><th>What we do now</th></tr></thead><tbody>
 <tr><td><strong>Was Lean too slow for the models?</strong></td><td>Not for the ones that think first. Two Kimina 8B workers ran for 11 hours in all, and 107 of their 299 replies were cut off before an answer.</td><td>Lean’s own tactics go first, because they cost no tokens. A cloud model plans. Local models get small steps.</td></tr>
-<tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. The swarm does not use it yet.</td></tr>
+<tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. Since 22 December every prover asks it first, and falls back to a new Lean if it does not answer.</td></tr>
 <tr><td><strong>How much memory does Mathlib need?</strong></td><td>4.2 GB for one Lean, but only about 0.15 GB of that is its own. The rest is files that several can share.</td><td>Two or three checks side by side in 16 GB.</td></tr>
-<tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time. Both proofs now pass in 16 GB.</td></tr>
-<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of our 40 test questions, and 622 of 891 public ones, the right one is among the first ten. A model twice the size found 594, and a second model that sorts the results again found 593.</td><td>Keep the smaller model. Its index takes one eighth of the space.</td></tr>
+<tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time, so both proofs pass in 16 GB. While we work, a second replay loads Mathlib once for all files: 8 seconds instead of 153 for the first 20 proofs.</td></tr>
+<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. With one model it had the right one among the first ten for ${X.search.first.n10} of ${X.questions} public questions. With a second model beside it, made for Mathlib, it has ${X.search.both.n10}. A larger general model did not help.</td><td>Keep both. A new question takes 0.8 seconds instead of 0.03. <a href="/findings/#search">The test, and how we compare</a>.</td></tr>
 </tbody></table></div>
 <h3>Why this fits a small fleet</h3>
 ${paras([
@@ -221,7 +235,8 @@ ${ul([
     'We first blamed the memory limit for the failed check. The cause was our own script, which replayed everything at once.',
     'Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts.',
     'Our first test of the loaded Lean made it look slower than a new one. It reloads when the list of imports changes, and our test changed it for almost every file.'])}
-<p><strong>Not shown yet:</strong> that any of this makes us prove more. That is the next test: the same lemmas, with and without the new tools. <a href="${REPO}/blob/main/plan/mathlib-access.md">The plan</a> says in advance what would count as a success.</p>
+<p><strong>Tested since, and not shown:</strong> that a better search makes anyone prove faster. In blind runs on 23 December, four theorems took 234 seconds with it and 238 without, and none of those who had it used it. A loaded Lean does save time: writing is now the slow part. <a href="/findings/#proving">The runs, with our wrong predictions</a>.</p>
+<p><strong>Not tested yet:</strong> whether CentiLEAN’s own rules help. No run has compared the same lemmas with and without them.</p>
 
 <h2 id="resume">How partial progress is resumed</h2>
 ${paras([

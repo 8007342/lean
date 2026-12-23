@@ -1,0 +1,749 @@
+{
+ "about": "Numbers and references of /findings/, and the featured results of the home page. \"source\" is a file of this repository or a URL. Counts of theorems, lemmas and lines, and what exists elsewhere, are read at build time from lean/ and assets/problems.json. \"stats\" is the output of tools/embed-test/stats.lua; a test compares it with the per-question file.",
+ "asOf": "2026-12-23",
+ "featured": [
+  {
+   "id": "zeta-classical-zero-free",
+   "size": "large",
+   "title": "De la Vallée-Poussin’s zero-free region",
+   "statement": "There is a constant $c > 0$ such that $\\zeta(s) \\ne 0$ whenever $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - \\dfrac{c}{\\log |\\operatorname{Im} s|}$.",
+   "known": "Published by de la Vallée-Poussin in 1899. Wider regions are known.",
+   "ours": "A Lean proof, with some constant $c$ that we do not compute.",
+   "why": "The strongest statement about the zeta function that has a proof here.",
+   "outside": [
+    "Zero-free regions (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Riemann_hypothesis#Zero-free_regions"
+   ]
+  },
+  {
+   "id": "mertens-third",
+   "size": "large",
+   "title": "Mertens’ third theorem",
+   "statement": "$\\log x \\displaystyle\\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr)$ tends to a positive number as $x$ grows. The product runs over primes $p$.",
+   "known": "Franz Mertens, 1874, with the value of the limit, $e^{-\\gamma}$.",
+   "ours": "A Lean proof that a positive limit exists. We do not prove its value.",
+   "why": "It rests on our Lean proofs of Mertens’ first and second theorems.",
+   "outside": [
+    "Mertens’ theorems (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+   ]
+  },
+  {
+   "id": "erdos-889-v0-gt-1",
+   "title": "Erdős 889: two new primes",
+   "statement": "For every $n$ except 0, 1, 2, 3, 4, 7, 8 and 16, some $n + k$ with $k \\ge 0$ has at least two prime factors greater than $k$.",
+   "known": "Erdős and Selfridge, 1967. They asked whether the number of such primes grows without bound. That is a different question.",
+   "ours": "A Lean proof of the lower bound only.",
+   "why": "A published theorem that the Erdős problems site cites.",
+   "outside": [
+    "Problem 889 (erdosproblems.com)",
+    "https://www.erdosproblems.com/889"
+   ]
+  },
+  {
+   "id": "erdos-269-infinite",
+   "title": "Erdős 269: the infinite case",
+   "statement": "Take infinitely many primes and list the numbers built only from them, $a_1 < a_2 < \\cdots$. Then $\\sum_n 1 / \\operatorname{lcm}(a_1, \\dots, a_n)$ is irrational.",
+   "known": "Erdős called this case a simple exercise. The case of finitely many primes is the real question, and we do not touch it.",
+   "ours": "A Lean proof of the infinite case.",
+   "why": "Our longest argument in lemmas: 13 of them, planned first and proved one by one.",
+   "outside": [
+    "Problem 269 (erdosproblems.com)",
+    "https://www.erdosproblems.com/269"
+   ]
+  },
+  {
+   "id": "erdos-835",
+   "title": "Erdős 835: 3 ≤ k ≤ 8",
+   "statement": "For $3 \\le k \\le 8$, the $k$-element subsets of $2k$ points cannot be coloured with $k + 1$ colours so that subsets differing by one swap get different colours.",
+   "known": "The six chromatic numbers were known from tables. Whether any $k > 2$ works is the open question.",
+   "ours": "A Lean proof of all six cases. For $k = 4$ and 6, Lean checks a tree of cases that a program found.",
+   "why": "A finite search turned into a proof that the kernel checks.",
+   "outside": [
+    "Problem 835 (erdosproblems.com)",
+    "https://www.erdosproblems.com/835"
+   ]
+  }
+ ],
+ "references": {
+  "example-exists-prime-ge": [
+   "Euclid, about 300 BC",
+   "Euclid’s theorem",
+   "https://en.wikipedia.org/wiki/Euclid%27s_theorem"
+  ],
+  "erdos-1084-easy-upper-d2": [
+   "Called easy by the source; the exact value is by Harborth, 1974",
+   "Erdős problem 1084",
+   "https://www.erdosproblems.com/1084"
+  ],
+  "erdos-889-v0-gt-1": [
+   "Erdős and Selfridge, 1967",
+   "Erdős problem 889",
+   "https://www.erdosproblems.com/889"
+  ],
+  "erdos-269-infinite": [
+   "Erdős, 1988 (“a simple exercise”)",
+   "Erdős problem 269",
+   "https://www.erdosproblems.com/269",
+   "Since that search, the problem’s page links a Lean file that “claims an affirmative proof”. We could not open it on 23 December 2026, so we do not know whether it covers this case."
+  ],
+  "erdos-835": [
+   "Known from tables of chromatic numbers",
+   "Erdős problem 835",
+   "https://www.erdosproblems.com/835"
+  ],
+  "ns-square-blowup": [
+   "Textbook example",
+   "Picard–Lindelöf theorem",
+   "https://en.wikipedia.org/wiki/Picard%E2%80%93Lindel%C3%B6f_theorem"
+  ],
+  "ns-scaling": [
+   "Textbook; no single origin",
+   "Navier–Stokes problem (background only)",
+   "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+  ],
+  "ns-energy-cancellation": [
+   "Textbook; no single origin",
+   "Navier–Stokes problem (background only)",
+   "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+  ],
+  "ns-ladyzhenskaya": [
+   "Olga Ladyzhenskaya, 1958",
+   "Ladyzhenskaya’s inequality",
+   "https://en.wikipedia.org/wiki/Ladyzhenskaya%27s_inequality"
+  ],
+  "ns-clay-definitions": [
+   "Tests of a definition, not a theorem from the literature",
+   "Navier–Stokes problem (background only)",
+   "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+  ],
+  "ns-periodic-uniqueness": [
+   "Textbook; no single origin",
+   "Navier–Stokes problem (background only)",
+   "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"
+  ],
+  "ns-sobolev-six": [
+   "Sergei Sobolev, 1938",
+   "Sobolev inequality",
+   "https://en.wikipedia.org/wiki/Sobolev_inequality"
+  ],
+  "mertens-first": [
+   "Franz Mertens, 1874",
+   "Mertens’ theorems",
+   "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  ],
+  "mertens-second": [
+   "Franz Mertens, 1874",
+   "Mertens’ theorems",
+   "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  ],
+  "mertens-third": [
+   "Franz Mertens, 1874",
+   "Mertens’ theorems",
+   "https://en.wikipedia.org/wiki/Mertens%27_theorems"
+  ],
+  "loomis-whitney": [
+   "Loomis and Whitney, 1949",
+   "Loomis–Whitney inequality",
+   "https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality"
+  ],
+  "polya-vinogradov": [
+   "Pólya and Vinogradov, 1918, independently",
+   "Character sum",
+   "https://en.wikipedia.org/wiki/Character_sum"
+  ],
+  "smooth-extension": [
+   "Émile Borel’s lemma, for the main step",
+   "Borel’s lemma",
+   "https://en.wikipedia.org/wiki/Borel%27s_lemma"
+  ],
+  "zeta-zeros-near-height": [
+   "Textbook step towards the Riemann–von Mangoldt formula, 1905",
+   "Riemann–von Mangoldt formula",
+   "https://en.wikipedia.org/wiki/Riemann%E2%80%93von_Mangoldt_formula"
+  ],
+  "liouville-space": [
+   "Named after Joseph Liouville; textbook",
+   "Harmonic function",
+   "https://en.wikipedia.org/wiki/Harmonic_function#Liouville's_theorem"
+  ],
+  "zeta-zero-free-region": [
+   "Weaker than de la Vallée-Poussin, 1899",
+   "Zero-free regions",
+   "https://en.wikipedia.org/wiki/Riemann_hypothesis#Zero-free_regions"
+  ],
+  "zeta-classical-zero-free": [
+   "C.-J. de la Vallée-Poussin, 1899",
+   "Zero-free regions",
+   "https://en.wikipedia.org/wiki/Riemann_hypothesis#Zero-free_regions"
+  ]
+ },
+ "search": {
+  "benchmark": {
+   "name": "MathlibQR",
+   "questions": 946,
+   "declarations": 200,
+   "shared": {
+    "questions": 810,
+    "declarations": 171
+   },
+   "source": "https://arxiv.org/html/2605.13137v2",
+   "where": "Section 4.1 and Appendix A.1",
+   "data": "https://github.com/frenzymath/LeanSearch-v2"
+  },
+  "example": {
+   "question": "a set with a distance satisfying positivity, symmetry, and the triangle inequality",
+   "answer": "MetricSpace",
+   "source": "https://github.com/frenzymath/LeanSearch-v2",
+   "asked": "2026-12-23",
+   "before": [
+    "PseudoMetric.coe_mk",
+    "Mathlib.Meta.Positivity.evalDist"
+   ],
+   "after": [
+    "MetricSpace",
+    "Dist",
+    "MetricSpace.ofDistTopology",
+    "PseudoMetricSpace.ofPreNNDist",
+    "PseudoEMetricSpace.ofEDist"
+   ]
+  },
+  "index": {
+   "statements": 350136,
+   "source": "plan/mathlib-access.md"
+  },
+  "seconds": {
+   "first": 0.03,
+   "both": 0.8,
+   "source": "tools/lemma-finder/PROTOCOL.md"
+  },
+  "absent": {
+   "refused": 10,
+   "of": 10,
+   "source": "tools/lemma-finder/PROTOCOL.md"
+  },
+  "stats": {
+   "source": "tools/embed-test/mathlibqr-ranks.tsv",
+   "script": "tools/embed-test/stats.lua",
+   "all": {
+    "questions": 891,
+    "declarations": 188,
+    "search": {
+     "first": {
+      "n1": 288,
+      "n10": 546,
+      "refused": 72,
+      "first": [0.3232, 0.2813, 0.3672],
+      "top10": [0.6128, 0.5653, 0.6592],
+      "ndcg10": [0.4715, 0.4314, 0.5132]
+     },
+     "both": {
+      "n1": 370,
+      "n10": 643,
+      "refused": 42,
+      "first": [0.4153, 0.3684, 0.463],
+      "top10": [0.7217, 0.6817, 0.7615],
+      "ndcg10": [0.5634, 0.5235, 0.6039]
+     },
+     "first_raw": {
+      "n1": 296,
+      "n10": 624,
+      "refused": 0,
+      "first": [0.3322, 0.2913, 0.3754],
+      "top10": [0.7003, 0.6575, 0.7408],
+      "ndcg10": [0.5128, 0.4744, 0.551]
+     },
+     "lf_raw": {
+      "n1": 374,
+      "n10": 640,
+      "refused": 0,
+      "first": [0.4198, 0.3742, 0.4664],
+      "top10": [0.7183, 0.6768, 0.7589],
+      "ndcg10": [0.5694, 0.5285, 0.61]
+     },
+     "fused_raw": {
+      "n1": 365,
+      "n10": 667,
+      "refused": 0,
+      "first": [0.4097, 0.3631, 0.4571],
+      "top10": [0.7486, 0.7091, 0.7868],
+      "ndcg10": [0.5756, 0.5364, 0.6147]
+     }
+    },
+    "paired": {
+     "first-both": {
+      "first": {
+       "gained": 113,
+       "lost": 31,
+       "difference": [0.092, 0.0601, 0.1244],
+       "mcnemar": 3.7e-12,
+       "flip": 0.0001
+      },
+      "top10": {
+       "gained": 113,
+       "lost": 16,
+       "difference": [0.1089, 0.0811, 0.1369],
+       "mcnemar": 3.6e-19,
+       "flip": 0.0001
+      }
+     },
+     "first_raw-lf_raw": {
+      "first": {
+       "gained": 160,
+       "lost": 82,
+       "difference": [0.0875, 0.0453, 0.1295],
+       "mcnemar": 6e-7,
+       "flip": 0.0001
+      },
+      "top10": {
+       "gained": 88,
+       "lost": 72,
+       "difference": [0.018, -0.019, 0.0543],
+       "mcnemar": 0.236,
+       "flip": 0.365
+      }
+     },
+     "first_raw-fused_raw": {
+      "first": {
+       "gained": 97,
+       "lost": 28,
+       "difference": [0.0774, 0.048, 0.1067],
+       "mcnemar": 4.2e-10,
+       "flip": 0.0001
+      },
+      "top10": {
+       "gained": 66,
+       "lost": 23,
+       "difference": [0.0483, 0.0248, 0.0717],
+       "mcnemar": 0.0000057,
+       "flip": 0.0001
+      }
+     },
+     "lf_raw-fused_raw": {
+      "first": {
+       "gained": 82,
+       "lost": 91,
+       "difference": [-0.0101, -0.0457, 0.0247],
+       "mcnemar": 0.543,
+       "flip": 0.621
+      },
+      "top10": {
+       "gained": 58,
+       "lost": 31,
+       "difference": [0.0303, 0.0045, 0.0568],
+       "mcnemar": 0.006,
+       "flip": 0.026
+      }
+     }
+    }
+   },
+   "shared": {
+    "questions": 787,
+    "declarations": 166,
+    "search": {
+     "first": {
+      "n1": 256,
+      "n10": 480,
+      "refused": 66,
+      "first": [0.3253, 0.2818, 0.3718],
+      "top10": [0.6099, 0.5617, 0.6591],
+      "ndcg10": [0.4708, 0.4278, 0.5152]
+     },
+     "both": {
+      "n1": 328,
+      "n10": 571,
+      "refused": 37,
+      "first": [0.4168, 0.3666, 0.4684],
+      "top10": [0.7255, 0.6835, 0.7675],
+      "ndcg10": [0.5664, 0.524, 0.6096]
+     },
+     "first_raw": {
+      "n1": 264,
+      "n10": 552,
+      "refused": 0,
+      "first": [0.3355, 0.292, 0.3814],
+      "top10": [0.7014, 0.6573, 0.7449],
+      "ndcg10": [0.5144, 0.4747, 0.5554]
+     },
+     "lf_raw": {
+      "n1": 335,
+      "n10": 568,
+      "refused": 0,
+      "first": [0.4257, 0.377, 0.4753],
+      "top10": [0.7217, 0.6787, 0.7641],
+      "ndcg10": [0.5749, 0.5321, 0.6178]
+     },
+     "fused_raw": {
+      "n1": 328,
+      "n10": 594,
+      "refused": 0,
+      "first": [0.4168, 0.3664, 0.4676],
+      "top10": [0.7548, 0.7134, 0.7946],
+      "ndcg10": [0.5821, 0.5403, 0.6246]
+     }
+    },
+    "paired": {
+     "first-both": {
+      "first": {
+       "gained": 102,
+       "lost": 30,
+       "difference": [0.0915, 0.0575, 0.1269],
+       "mcnemar": 2.3e-10,
+       "flip": 0.0001
+      },
+      "top10": {
+       "gained": 104,
+       "lost": 13,
+       "difference": [0.1156, 0.0862, 0.1467],
+       "mcnemar": 8.5e-19,
+       "flip": 0.0001
+      }
+     },
+     "first_raw-lf_raw": {
+      "first": {
+       "gained": 146,
+       "lost": 75,
+       "difference": [0.0902, 0.0446, 0.1366],
+       "mcnemar": 0.0000021,
+       "flip": 0.0005
+      },
+      "top10": {
+       "gained": 79,
+       "lost": 63,
+       "difference": [0.0203, -0.018, 0.0592],
+       "mcnemar": 0.208,
+       "flip": 0.338
+      }
+     },
+     "first_raw-fused_raw": {
+      "first": {
+       "gained": 91,
+       "lost": 27,
+       "difference": [0.0813, 0.0491, 0.1138],
+       "mcnemar": 2.7e-9,
+       "flip": 0.0001
+      },
+      "top10": {
+       "gained": 59,
+       "lost": 17,
+       "difference": [0.0534, 0.0302, 0.0775],
+       "mcnemar": 0.0000014,
+       "flip": 0.0004
+      }
+     },
+     "lf_raw-fused_raw": {
+      "first": {
+       "gained": 74,
+       "lost": 81,
+       "difference": [-0.0089, -0.0479, 0.0292],
+       "mcnemar": 0.63,
+       "flip": 0.698
+      },
+      "top10": {
+       "gained": 52,
+       "lost": 26,
+       "difference": [0.033, 0.0051, 0.0617],
+       "mcnemar": 0.004,
+       "flip": 0.03
+      }
+     }
+    }
+   }
+  },
+  "others": [
+   {
+    "name": "Lean Finder V2",
+    "top10": 0.893,
+    "first": 0.558,
+    "source": "https://arxiv.org/html/2610.30843",
+    "where": "Table 1",
+    "note": "One 8B embedder, trained on 600,000 short questions made for the purpose."
+   },
+   {
+    "name": "LeanSearch v2, with reranker",
+    "top10": 0.78,
+    "first": 0.47,
+    "source": "https://arxiv.org/html/2605.13137v2",
+    "where": "Table 1",
+    "note": "An 8B embedder and an 8B model that sorts its results again."
+   },
+   {
+    "name": "Claude Code (Sonnet 5), web search",
+    "top10": 0.747,
+    "first": 0.527,
+    "source": "https://arxiv.org/html/2610.30843",
+    "where": "Table 1",
+    "note": "A general agent that may read Mathlib’s web pages but no Lean search engine. Measured by the authors of Lean Finder V2."
+   },
+   {
+    "name": "TheoremGraph, best ranking",
+    "top10": 0.733,
+    "first": 0.391,
+    "source": "https://arxiv.org/html/2606.25363",
+    "where": "Table 6, row F",
+    "note": "Its row E finds more in the first ten (0.775) and fewer first (0.349)."
+   },
+   {
+    "name": "Lean Finder (2025 model)",
+    "top10": 0.698,
+    "first": 0.37,
+    "source": "https://arxiv.org/html/2605.13137v2",
+    "where": "Table 1",
+    "note": "The model of the first paper. We use a later file of the same name."
+   },
+   {
+    "name": "LeanSearch v2, embedder only",
+    "top10": 0.657,
+    "first": 0.34,
+    "source": "https://arxiv.org/html/2605.13137v2",
+    "where": "Table 1",
+    "note": "Without the second sorting."
+   },
+   {
+    "name": "LeanExplore",
+    "top10": 0.569,
+    "first": 0.246,
+    "source": "https://arxiv.org/html/2605.13137v2",
+    "where": "Table 1",
+    "note": "Its public service."
+   }
+  ],
+  "elsewhere": [
+   {
+    "name": "LeanExplore Bench: Lean Finder (hosted)",
+    "value": "83.4 ± 1.2",
+    "metric": "mean reciprocal rank in the first ten, in %",
+    "source": "https://arxiv.org/html/2612.00494",
+    "where": "Table 6",
+    "differs": "2,560 test questions of four kinds, several right answers allowed, asked in November 2026. In the same table: LeanSearch 73.6, LeanExplore 48.4, and 92.5 for Lumen, built by the authors of the benchmark."
+   },
+   {
+    "name": "Lean Finder paper: Lean Finder",
+    "value": "91.4",
+    "metric": "recall in the first ten, in %, on synthetic user questions",
+    "source": "https://arxiv.org/html/2510.15940",
+    "where": "Table 2",
+    "differs": "Questions written by a language model from the theorem itself. LeanSearch has 83.7 there."
+   },
+   {
+    "name": "ReProver (LeanDojo)",
+    "value": "34.7",
+    "metric": "recall in the first ten, in %, random split, Lean 4",
+    "source": "https://arxiv.org/html/2306.15626",
+    "where": "Appendix D, Table B",
+    "differs": "Another task: given a state inside a proof, find the lemmas its next step uses. Not a question in words, and Mathlib of October 2023."
+   },
+   {
+    "name": "Loogle",
+    "value": "none",
+    "metric": "no published recall that we found",
+    "source": "https://loogle.lean-lang.org/",
+    "where": "its own page",
+    "differs": "It finds lemmas by name and by the shape of the formula, not by meaning, so MathlibQR does not fit it."
+   }
+  ],
+  "withProvers": [
+   {
+    "system": "Claude Code (Sonnet 5), 3 runs",
+    "none": "34.0 ± 1.0",
+    "weak": "27.3 ± 0.6 with LeanExplore, 30.7 ± 1.2 with Lean Finder",
+    "strong": "39.3 ± 1.2 with Lean Finder V2",
+    "source": "https://arxiv.org/html/2610.30843",
+    "where": "Table 5, FATE-H, pass rate in %"
+   },
+   {
+    "system": "Claude Sonnet 4.5, 8 rounds",
+    "none": "4 of 100",
+    "weak": "14 of 100 with LeanSearch v2",
+    "strong": "20 of 100 with its reasoning mode",
+    "source": "https://arxiv.org/html/2605.13137v2",
+    "where": "Table 3, FATE-H"
+   }
+  ]
+ },
+ "prove": {
+  "source": "plan/bottlenecks.md",
+  "noise": 16,
+  "predictions": [
+   {
+    "idea": "Offer the UltraRanker to the writer",
+    "predicted": "20 % less time",
+    "got": "234 s instead of 238 s, over four theorems. Nobody who had it searched even once.",
+    "verdict": "failed",
+    "source": "plan/bottlenecks.md"
+   },
+   {
+    "idea": "Tell the writer to search first, for every key step",
+    "predicted": "15 % less time",
+    "got": "168 s instead of 149 s, over two theorems: 13 % slower.",
+    "verdict": "failed",
+    "source": "plan/bottlenecks.md"
+   },
+   {
+    "idea": "Search with an embedder twice the size (8B)",
+    "predicted": "at least 5 points more in the first ten",
+    "got": "3.1 points fewer (0.2 to 6.0 fewer).",
+    "verdict": "failed",
+    "source": "plan/mathlib-access.md"
+   },
+   {
+    "idea": "Replace our embedder with Lean Finder",
+    "predicted": "at least 5 points more in the first ten",
+    "got": "1.8 points more (1.8 fewer to 5.4 more). We keep both, side by side.",
+    "verdict": "failed",
+    "source": "plan/mathlib-access.md"
+   },
+   {
+    "idea": "Let Lean try the found lemmas on the goal, from both searches",
+    "predicted": "nothing written down",
+    "got": "The right lemma came first for 26 of 32 goals, with one search and with two.",
+    "verdict": "no change",
+    "source": "plan/mathlib-access.md"
+   },
+   {
+    "idea": "Name the nearest lemmas when a name is unknown",
+    "predicted": "nothing written down",
+    "got": "133 s instead of 183 s, over two theorems. The hint was used in one of the two, so the size of the gain is not known.",
+    "verdict": "kept",
+    "source": "plan/bottlenecks.md"
+   }
+  ],
+  "runs": {
+   "source": "plan/bottlenecks.md",
+   "arms": {
+    "one": "First search only",
+    "ultra": "UltraRanker offered",
+    "checker": "New checker",
+    "first": "New checker, told to search first"
+   },
+   "rows": [
+    [
+     "ns-sobolev-six",
+     "Sobolev, L⁶",
+     {
+      "one": 28,
+      "ultra": 24
+     }
+    ],
+    [
+     "loomis-whitney",
+     "Loomis–Whitney",
+     {
+      "one": 28,
+      "ultra": 26
+     }
+    ],
+    [
+     "mertens-first",
+     "Mertens 1",
+     {
+      "one": 50,
+      "ultra": 58,
+      "checker": 36
+     }
+    ],
+    [
+     "liouville-space",
+     "Liouville",
+     {
+      "one": 132,
+      "ultra": 126,
+      "checker": 97
+     }
+    ],
+    [
+     "polya-vinogradov",
+     "Pólya–Vinogradov",
+     {
+      "checker": 50,
+      "first": 58
+     }
+    ],
+    [
+     "zeta-zeros-near-height",
+     "Zeros near a height",
+     {
+      "checker": 99,
+      "first": 110
+     }
+    ]
+   ]
+  },
+  "writer": {
+   "source": "plan/bottlenecks.md",
+   "runs": 12,
+   "seconds": 758,
+   "parts": [
+    [
+     "Writing",
+     61
+    ],
+    [
+     "Thinking",
+     29
+    ],
+    [
+     "Lean",
+     10
+    ]
+   ],
+   "tokensPerSecond": 125
+  }
+ },
+ "speed": {
+  "source": "plan/bottlenecks.md",
+  "steps": [
+   {
+    "name": "One check while writing",
+    "before": 3.1,
+    "after": 0.1,
+    "how": "One Lean stays loaded with Mathlib. Medians over 55 files."
+   },
+   {
+    "name": "Statements and axioms, all proofs",
+    "before": 30,
+    "after": 10,
+    "how": "Mathlib is loaded once, not once per proof."
+   },
+   {
+    "name": "Kernel replay, all proofs",
+    "before": 153,
+    "after": 8,
+    "how": "One Mathlib for all files. This is the fast replay."
+   },
+   {
+    "name": "Fast check, nothing changed",
+    "before": 41.6,
+    "after": 3.1,
+    "how": "A result is used again only if every file behind it is the same."
+   }
+  ],
+  "full": {
+   "seconds": 188,
+   "proofs": 20,
+   "minutesNow": 4.5,
+   "replay": 168,
+   "source": "plan/bottlenecks.md"
+  },
+  "compared": {
+   "verdicts": 24,
+   "differ": 0,
+   "source": "plan/bottlenecks.md"
+  },
+  "agents": {
+   "source": "plan/bottlenecks.md",
+   "four": {
+    "seconds": 51,
+    "tokens": 187333
+   },
+   "one": {
+    "seconds": 114,
+    "tokens": 69471
+   },
+   "three": {
+    "seconds": 93,
+    "work": 250
+   }
+  }
+ }
+}
