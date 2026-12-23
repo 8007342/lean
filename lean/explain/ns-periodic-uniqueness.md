@@ -34,4 +34,4 @@ lean: eq_zero_of_deriv_le, eq_zero_of_integral_box, periodic_uniqueness
 
 $E(0) = 0$ and $E' \le 2ME$. Grönwall's inequality gives $E(t) \le E(0)\,e^{2Mt} = 0$. A continuous field with no energy in the box is $0$ in the box, and it repeats, so it is $0$ everywhere. So $v = w$.
 
-This says that there is at most one smooth solution. It does not say that there is one. For three dimensions that is Clay's question.
+This says that there is at most one smooth velocity. The pressure is fixed only up to a function of time. It does not say that there is one. For three dimensions that is Clay's question.

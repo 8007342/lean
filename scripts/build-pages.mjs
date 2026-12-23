@@ -6,15 +6,19 @@
 // The output is committed, because the deploy build has no Lean and may lack the git history that
 // the snapshots come from. Node, not Lua: the maths (Temml) and Lean colouring (Shiki) need it.
 import { scene } from './characters.mjs';
-import { ProofPage, math } from './proof-page.mjs';
+import { ProofPage, math, gitSha } from './proof-page.mjs';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
-import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, STEPS, trustSteps, trustWords } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
+import { reviewPage } from './site-review.mjs';
+import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
+import { graphPage } from './site-graph.mjs';
+import { findingsPage } from './site-findings.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const num = (n) => n.toLocaleString('en-US');
@@ -46,7 +50,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/findings', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -67,6 +71,7 @@ function elsewhere(p) {
 <p><span class="chip f-${e.formal}">${esc(FORMAL[e.formal])}</span></p>
 ${e.made ? `<p><strong>Made here.</strong> ${esc(e.made)}</p>` : ''}
 <p><strong>Elsewhere.</strong> ${esc(e.text)}</p>
+${e.searched ? `<p class="small">Searched on ${day(e.searched)}.</p>` : ''}
 <h3>References</h3><ul class="refs">${e.links.map((l) => `<li>${l.url ? `<a href="${esc(l.url)}">${esc(l.label)}</a>` : `<strong>${esc(l.label)}</strong>`}. ${esc(l.note)}</li>`).join('\n')}</ul></section>`;
 }
 
@@ -94,20 +99,21 @@ const FIGURES = {
 };
 
 function checkIt(p) {
-  return p.check ? `<h3>Check it yourself</h3>
+  return p.check ? `<h3 id="check-it">Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone ${REPO}
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
 lua scripts/check_proofs.lua</code></pre>
 <p class="small">Checked with Lean ${esc(p.check.toolchain?.split(':v').pop() ?? '')} and Mathlib <code>${esc(p.check.mathlibRev?.slice(0, 10) ?? '')}</code>. Axioms: ${esc((p.check.axioms ?? []).join(', '))}.</p>`
-    : `<h3>Build it yourself</h3>
+    : `<h3 id="check-it">Build it yourself</h3>
 <p>The proof is not finished, so there is nothing to check yet. You can build what exists. You need Lean’s <code>elan</code>.</p>
 <pre class="plain"><code>git clone ${REPO}
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; lake build</code></pre>
 <p class="small">Lemmas that still end in <code>sorry</code> are the gaps.</p>`;
 }
 
-const TIER = { 'claude-opus-5-5': [1, 'Large model'], 'claude-sonnet-5-5': [2, 'Medium model'], 'claude-haiku-5-5': [3, 'Small model'] };
+const TIER = { 'claude-opus-5-5': [1, 'Large model'], 'claude-opus-5-6': [1, 'Large model'], 'claude-sonnet-5-5': [2, 'Medium model'], 'claude-haiku-5-5': [3, 'Small model'] };
+const CHECK = { fast: 'Fast replay', full: 'Full check' };
 const secs = (s) => (Date.parse(s.end) - Date.parse(s.start)) / 1000;
 
 function metrics(spans, steps) {
@@ -122,12 +128,12 @@ function metrics(spans, steps) {
   const t1 = Math.max(...spans.map((s) => Date.parse(s.end)));
   const tile = (v, l) => `<div><dt>${l}</dt><dd>${v}</dd></div>`;
   const rows = [plan, ...provers, ...checks];
-  const label = (s) => s === plan ? (provers.length ? 'Plan' : 'Plan and proof') : s.name === 'lean.check' ? (s === checks[0] ? 'First check' : 'Second check')
+  const label = (s) => s === plan ? (provers.length ? 'Plan' : 'Plan and proof') : s.name === 'lean.check' ? CHECK[s.attributes.run] ?? (s === checks[0] ? 'First check' : 'Second check')
     : steps.find((x) => x.lemma === s.attributes.lemma)?.decl ?? `Lemma ${s.attributes.lemma}`;
   const who = (s) => TIER[s.attributes.model] ?? [0, 'Lean, no AI'];
   const tiles = provers.length
-    ? [[`${provers.filter((s) => s.attributes.outcome === 'proved').length} of ${provers.length}`, 'lemma jobs that succeeded'], [num(agents.length), 'agents'], [`${secs(plan)} s`, 'planning'],
-      [`${(Math.max(...provers.map((s) => Date.parse(s.end))) - Math.min(...provers.map((s) => Date.parse(s.start)))) / 1000} s`, 'proving, side by side'], [num(total), 'tokens used by the agents'], [`${tries - provers.length} of ${tries}`, 'compile attempts that failed']]
+    ? [[`${provers.filter((s) => s.attributes.outcome === 'proved').length} of ${provers.length}`, 'lemma jobs that succeeded'], [num(agents.length), agents.length === 1 ? 'agent' : 'agents'], [`${secs(plan)} s`, 'planning'],
+      [`${(Math.max(...provers.map((s) => Date.parse(s.end))) - Math.min(...provers.map((s) => Date.parse(s.start)))) / 1000} s`, 'proving, side by side'], [num(total), `tokens used by the agent${agents.length === 1 ? '' : 's'}`], [`${tries - provers.length} of ${tries}`, 'compile attempts that failed']]
     : [[num(plan.attributes.lemmas), 'lemmas proved'], ['1', 'agent'], [`${secs(plan)} s`, 'planning and proving'], [num(total), 'tokens used by the agent']];
   const pos = (t) => (((Date.parse(t) - t0) / (t1 - t0)) * 100).toFixed(2);
   const kinds = [...new Map(rows.map((s) => [who(s)[0], who(s)])).values()];
@@ -145,6 +151,12 @@ ${rows.map((s) => `<tr><td>${esc(label(s))}</td><td>${who(s)[1]}</td><td>${secs(
 }
 
 const blobs = new Map();
+// The address of a file of this project, as plain text on this site.
+function blobOf(path) {
+  const src = read(path), sha = gitSha(src);
+  blobs.set(sha, src);
+  return `/blob/${sha}.txt`;
+}
 function snapshot(commit, files) {
   const list = git('ls-tree', '-r', commit, '--', 'lean/LeanBoard').trim().split('\n')
     .map((l) => l.match(/^\d+ blob (\w+)\t(.+)$/).slice(1)).filter(([, path]) => path.includes(files));
@@ -170,11 +182,17 @@ function process(p, proof) {
   const byId = Object.fromEntries(steps.map((s) => [s.id, s]));
   const back = (s) => !s.after ? '<p class="links">This is where the run began.</p>'
     : `<p class="links">What led to this: ${s.after.map((a) => `<a href="#step-${a}">${esc(byId[a].lemma ? byId[a].decl : byId[a].title)}</a>`).join(', ')}</p>`;
+  // What Lean said to each draft, and what was changed.
+  const attempts = (list) => `<ol class="attempts">${list.map((a) => `<li><p><strong>${a.ok ? 'Accepted.' : 'Refused.'}</strong> <span class="small">${a.at.slice(11, 19)} UTC</span></p>${a.ok ? '' : `
+<pre class="plain said"><code>${esc(a.said)}</code></pre><p>${esc(a.why)}</p><p><strong>Changed:</strong> ${esc(a.fix)}</p>`}</li>`).join('\n')}</ol>`;
   const item = (s) => {
     const span = s.lemma && spans.find((x) => x.attributes.lemma === s.lemma);
     return `<li id="step-${s.id}"><h3>${esc(s.title)}</h3>
-<p class="small">${esc(s.kind)} · ${s.at.slice(11, 16)} UTC · ${esc(s.who)}${span ? ` · ${secs(span)} s · ${num(span.attributes.tokens_total)} tokens` : ''}</p>
+<p class="small">${esc(s.kind)} · ${day(s.at)}, ${s.at.slice(11, 16)} UTC · ${esc(s.who)}${span ? ` · ${secs(span)} s · ${num(span.attributes.tokens_total)} tokens` : ''}</p>
 <p>${esc(s.text)}</p>
+${s.points ? `<ul>${s.points.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join('')}</ul>` : ''}
+${s.attempts ? `<h4>What Lean said to each draft</h4>${attempts(s.attempts)}` : ''}
+${s.see ? `<p class="links"><a href="${REPO}/commit/${s.see}">See commit ${s.see.slice(0, 7)} on GitHub</a></p>` : ''}
 ${s.decl ? `<p class="links">In Lean: ${proof.name(proof.all.get(s.decl))}</p>` : ''}
 ${s.dropped ? `<details class="dead"><summary>${s.dropped.length} ideas it dropped</summary><ul>${s.dropped.map(([a, b]) => `<li><strong>${esc(a)}.</strong> ${esc(b)}</li>`).join('')}</ul><p>${esc(s.droppedNote)}</p></details>` : ''}
 ${s.commit ? snapshot(s.commit, files) : ''}${back(s)}</li>`;
@@ -191,50 +209,52 @@ ${scene('tracks')}
 function page(p, module, t) {
   const tr = trust({ ...p, module });
   const proof = new ProofPage({ p, module, refs, colour, figures: FIGURES });
+  const source = `<p class="small">Source: ${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}">${esc(p.source)}</a>` : esc(p.source)}${p.licence ? ` (${esc(p.licence)})` : ''}</p>`;
+  const statement = proof.claim(`<h3>In mathematics</h3>
+<div class="formula">${math(p.latex, true)}</div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>${esc(p.latex)}</code></pre></details>
+${source}`);
   const explained = proof.explanation();
   const code = module ? proof.filesSection() + checkIt(p)
     : `<p>The statement has not been brought into this project yet. This is only a pointer to the source.</p>${colour(p.lean)}`;
   const story = process(p, proof);
+  const made = module ? evidence(p, { story: Boolean(story), blob: blobOf }) : '';
   for (const f of proof.files) blobs.set(f.sha, f.src);
   const st = status({ ...p, module });
-  const nav = [['result', 'Result'], ['elsewhere', 'Here and elsewhere'], ['proof', 'Proof'], ['lean', 'Lean files'], ...(story ? [['process', 'How it happened'], ['backwards', 'Backwards']] : [])];
+  const nav = [['result', 'How far to trust it'], ['statement', 'Statement'], ['proof', 'Proof'], ...(made ? [['evidence', 'Evidence']] : []), ...(story ? [['process', 'How it happened']] : []), ['elsewhere', 'Here and elsewhere'], ['lean', 'Lean files']];
   const group = themes().groups.find((g) => g.id === t.group);
   return shell({
     title: `${p.title} · Lean progress board`,
     description: `${p.plain} ${tr.map((x) => x.text).join(' ')}`,
-    current: `/p/${p.id}/`, themed: true, style: accentStyle(t),
+    current: `/p/${p.id}/`, themed: true, style: accentStyle(t), assets: ['/evidence.css', '/graph.css'],
     body: `
 <main id="main">
 ${hero(p.id, t, `<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
 <h1>${esc(p.title)}</h1>`)}
-<section aria-label="The problem"><p class="lead">${esc(p.plain)}</p>
-<div class="formula">${math(p.latex, true)}</div>
-<details><summary>LaTeX source</summary><pre class="plain"><code>${esc(p.latex)}</code></pre></details>
-<p class="small">Source: ${p.sourceUrl ? `<a href="${esc(p.sourceUrl)}">${esc(p.source)}</a>` : esc(p.source)}${p.licence ? ` (${esc(p.licence)})` : ''}</p></section>
+<section aria-label="The result in words"><p class="lead">${esc(p.plain)}</p></section>
 <nav class="onpage" aria-label="On this page">${nav.map(([h, l]) => `<a href="#${h}">${l}</a>`).join('')}</nav>
-<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
-${tr.map((x) => `<li class="${x.ok === true ? 'yes' : x.ok === false ? 'no' : 'info'}"><strong>${esc(x.text)}</strong>${x.more ? ` ${esc(x.more)}` : ''}</li>`).join('\n')}</ul></section>
-${elsewhere(p)}
-<section id="proof"><h2>The proof, explained</h2>${drawing(p.id, t)}${explained}</section>
-<section id="lean"><h2>The Lean files</h2>${code}</section>
+<section id="result"><h2>How far to trust it</h2>
+${trustBox(p, module, tr)}</section>
+<section id="statement"><h2>The statement</h2>
+${statement}</section>
+<section id="proof"><h2>The proof, explained</h2>${graphSlot(p)}${drawing(p.id, t)}${explained}</section>
+${made}
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
+${elsewhere(p)}
+<section id="lean"><h2>The Lean files</h2>${code}</section>
 ${proof.previews()}
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
   });
 }
 
-// What the menu says beside each problem: lemmas that Lean has accepted, of those in the plan.
-export function counts(problems, modules, prog, data) {
+// What the menu says beside each problem: the steps on the way to trust (STEPS in site-lib.mjs), and how many
+// theorems have taken each. A Millennium problem has no steps here.
+export function counts(problems, modules, prog) {
   const out = {};
-  for (const p of problems) {
-    const row = data.rows.find((r) => r.id === p.id);
-    const checked = status(p).id === 'checked';
-    if (row) out[p.id] = { done: row.closed.length, of: row.lemmas.length, text: `${row.closed.length} of ${row.lemmas.length} lemmas${checked ? ', checked' : ''}` };
-    else if (modules[p.id]) out[p.id] = { done: checked ? 1 : 0, of: 1, text: checked ? 'One theorem, checked' : 'One theorem, open' };
-  }
-  const lemmas = data.rows.flatMap((r) => r.lemmas), closed = lemmas.filter((l) => !l.open).length;
-  out.total = { done: closed, of: lemmas.length, text: `${closed} of ${lemmas.length} lemmas in all plans` };
-  for (const p of prog.problems) out[p.id] = { done: 0, of: 0, text: 'No plan here yet' };
+  for (const p of problems.map((x) => ({ ...x, module: modules[x.id] }))) out[p.id] = { id: status(p).id, steps: trustSteps(p), text: trustWords(p) };
+  const all = Object.values(out);
+  out.total = { of: all.length, steps: STEPS.map((_, i) => all.filter((s) => s.steps[i]).length) };
+  for (const p of prog.problems) out[p.id] = { id: 'millennium', steps: null, text: status({ millennium: true }).label };
   return out;
 }
 
@@ -242,12 +262,13 @@ const refs = JSON.parse(read('lean/explain/refs.json'));
 
 async function main() {
   shiki = await createHighlighter(LEAN);
+  await loadHooks();
   const { problems } = JSON.parse(read('assets/problems.json'));
   const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
   const th = themes();
   const prog = programme();
   const data = progressData(problems, modules);
-  set({ problems, themes: th, programme: prog, counts: counts(problems, modules, prog, data) });
+  set({ pages: ['/findings/', '/review/', '/graph/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -256,9 +277,13 @@ async function main() {
     out.set(`site/p/${p.id}/index.html`, page(p, modules[p.id], t));
   }
   for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
-  out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
+  const listed = problems.map((p) => ({ ...p, module: modules[p.id] }));
+  out.set('site/index.html', landing(listed, th, prog, data));
+  out.set('site/findings/index.html', findingsPage(listed, th, data, shell));
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));
+  out.set('site/review/index.html', reviewPage(colour));
+  out.set('site/graph/index.html', graphPage(shell));
   out.set('site/problems/index.html', fallback());
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
@@ -268,7 +293,7 @@ async function main() {
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
     for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
-    for (const [, page, a] of html.matchAll(/href="(\/p\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));

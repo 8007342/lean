@@ -29,7 +29,13 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **The search has a second layer** (2026-12-23): `services.ensure {name: lean-finder}`, port 7702, on the processor. Start it after a restart, or search goes on
   without it. The host reads services from `dev`, not from work branches. Setup: `tools/lemma-finder/README.md`.
 - **Two new theorems** (2026-12-23), kernel-checked, no person has reviewed the statements: `zeta-classical-zero-free` (problem 14 in full) and
-  `mertens-third`. All 22 proofs and the cheats pass. They are in `dev`, not on the site.
+  `mertens-third`. All 22 proofs and the cheats pass.
+- **The site for mathematicians** (2026-12-23): `/findings/` (what we have beside what others have), `/review/` ("Needs quick human review!", questions
+  for each statement, answers through a GitHub issue form), `/graph/` (what rests on what) and a new menu. `plan/prior-art.md` records what exists in Lean
+  elsewhere: 19 of the 22 have the same or a stronger result there, and the Lean proof of the Riemann hypothesis of November 2026 implies both
+  zero-free regions. An AI agent reviewed the site as a hostile referee, and its points are worked in. **No person has reviewed a statement.** A person
+  records a review in `lean/reviews.json`; it counts only while the hashes of the statement and its definitions match.
+- **Pictures:** five are on the site (`work/4026-artw`). The map and the other theorems follow on that branch.
 - **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
   textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
@@ -58,10 +64,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
    trial 2). Local Experts now answer Mathlib questions with it.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
    Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
-   **Pictures** (`plan/art-brief.md`): yoga-silverblue drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
-   lenovinha-silverblue makes drafts of three. The finals are made on macuahuitl once the 8B index is done: Qwen-Image-Edit-2511 in
+   **Pictures** (`plan/art-brief.md`): one computer of the fleet drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
+   another makes drafts of three. The finals are made on the workstation once the 8B index is done: Qwen-Image-Edit-2511 in
    the studio with macron.dev's `art/workflows/qwen-edit-layout.json` (picture 1 the characters, picture 2 the layout).
-   yolanda-windows reviews candidates. The operator chooses.
+   a third reviews candidates. The operator chooses.
 3. **Mathlib access trials** (`plan/mathlib-access.md`): warm Lean passed (client still to be built);
    the 8B index and a small reranker did not help; next LeanHammer, Loogle, then the swarm with them. memo cannot check proofs until its Tillandsias is updated.
 4. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (not `mathlib-sperner`, which has a public proof;

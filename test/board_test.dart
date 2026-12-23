@@ -46,12 +46,13 @@ void main() {
       String level = 'kernel-checked',
       bool fresh = true,
       List<Map<String, dynamic>> reviews = const [],
+      String source = 'theorem x',
     }) => exportProblems(
       problems: [
         {'id': 'x', 'status': 'statement', 'decl': 'D.x', ...problem},
       ],
       report: {
-        'inputs': {file: 'abc'},
+        'inputs': {file: 'abc', 'LeanBoard/Defs/D.lean': 'def'},
         'results': {
           'x': {
             'decl': 'D.x',
@@ -64,7 +65,7 @@ void main() {
       },
       reviews: reviews,
       fresh: fresh,
-      readLean: (_) => 'theorem x',
+      readLean: (_) => source,
     ).single;
 
     test('only a kernel-checked result is proved', () {
@@ -121,6 +122,24 @@ void main() {
       expect(export(reviews: [review('abc')])['review'], isNotNull);
       expect(export(reviews: [review('old')])['review'], isNull);
       expect(export()['review'], isNull);
+    });
+
+    test('a review counts only with the definitions the person read', () {
+      Map<String, dynamic>? read(Map<String, String>? defs) => export(
+        source: 'import LeanBoard.Defs.D\n',
+        reviews: [
+          {
+            'file': file,
+            'sha256': 'abc',
+            'by': 'A person',
+            'date': '2026-12-20',
+            'defs': ?defs,
+          },
+        ],
+      )['review'];
+      expect(read({'LeanBoard/Defs/D.lean': 'def'}), isNotNull);
+      expect(read({'LeanBoard/Defs/D.lean': 'old'}), isNull);
+      expect(read(null), isNull);
     });
   });
 

@@ -5,9 +5,36 @@
   const close = () => { if (menu.open) { menu.open = false; menu.querySelector('summary').focus(); } };
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
-  // Opening one group closes the others, so the menu stays short on a phone.
-  const groups = [...menu.querySelectorAll('details.grp')];
-  for (const g of groups) g.addEventListener('toggle', () => { if (g.open) for (const o of groups) if (o !== g) o.open = false; });
+  // Show where the reader is, in the sidebar and when the menu opens.
+  const nav = menu.querySelector('nav'), here = nav.querySelector('.grp [aria-current]');
+  const showHere = () => { if (here) nav.scrollTop += here.getBoundingClientRect().top - nav.getBoundingClientRect().top - nav.clientHeight / 3; };
+  menu.addEventListener('toggle', () => { if (menu.open) showHere(); });
+  showHere();
+
+  // The filter: every word must occur in the title, the line below it, its state or the name of its group.
+  const box = nav.querySelector('.find'), input = box.querySelector('input'), said = box.querySelector('[role=status]');
+  const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const groups = [...nav.querySelectorAll('.grp')].map((d) => ({ d, name: d.querySelector('summary').firstChild.data, items: [...d.querySelectorAll('li')] }));
+  let before = null; // which groups were open when the reader began to type
+  box.hidden = false;
+  input.addEventListener('input', () => {
+    const words = plain(input.value).split(' ').filter(Boolean);
+    if (words.length && !before) before = groups.map((g) => g.d.open);
+    let n = 0;
+    groups.forEach((g, i) => {
+      let k = 0;
+      for (const li of g.items) {
+        const text = plain(`${g.name} ${li.textContent}`);
+        li.hidden = !words.every((w) => text.includes(w));
+        if (!li.hidden) k++;
+      }
+      n += k;
+      g.d.hidden = !k;
+      if (words.length) g.d.open = true; else if (before) g.d.open = before[i];
+    });
+    if (!words.length) before = null;
+    said.textContent = words.length ? `${n} found` : '';
+  });
 })();
 
 // Proof pages (plan/proofreading-ux.md). Links, code blocks and previews work without this; it adds pinning and comfort.
@@ -33,15 +60,36 @@
   // The side panel. Each entry is a <details>, so any number can be open, and a reader can go back and forth.
   const count = make('span');
   const list = make('div', { className: 'pinlist' });
-  const fold = make('button', { type: 'button', className: 'btn' });
+  const fold = make('button', { type: 'button', className: 'btn', id: 'fold' }); // for the sheet on a phone
   const clear = make('button', { type: 'button', className: 'btn', textContent: 'Unpin all' });
   const panel = make('aside', { id: 'pins', hidden: true }, make('div', { className: 'pinhead' }, count, fold, clear), list);
+  // The left edge of the panel: drag it, or use the arrow keys. CSS keeps the width within limits.
+  const grip = make('div', { className: 'grip', tabIndex: 0 });
+  const wide = () => Math.round(panel.getBoundingClientRect().width);
+  const widen = (px) => {
+    if (px) document.documentElement.style.setProperty('--pinw', `${px}px`);
+    grip.setAttribute('aria-valuenow', Math.round(wide() / innerWidth * 100));
+  };
+  for (const [k, v] of Object.entries({ role: 'separator', 'aria-orientation': 'vertical', 'aria-label': 'Width of the pinned definitions, in percent of the window', 'aria-valuemin': 0, 'aria-valuemax': 100 })) grip.setAttribute(k, v);
+  grip.addEventListener('pointerdown', (e) => { e.preventDefault(); grip.setPointerCapture(e.pointerId); });
+  grip.addEventListener('pointermove', (e) => { if (grip.hasPointerCapture(e.pointerId)) widen(document.documentElement.clientWidth - e.clientX); });
+  grip.addEventListener('keydown', (e) => {
+    const by = { ArrowLeft: 32, ArrowRight: -32 }[e.key];
+    if (by) { e.preventDefault(); widen(wide() + by); }
+  });
+  panel.prepend(grip);
   panel.setAttribute('aria-label', 'Pinned definitions');
   count.setAttribute('role', 'status');
   document.body.append(panel);
   const folded = (yes) => { list.hidden = yes; fold.textContent = yes ? 'Show' : 'Hide'; fold.setAttribute('aria-expanded', !yes); };
   folded(false);
-  const update = () => { panel.hidden = !pins.size; count.textContent = `${pins.size} pinned`; clear.hidden = pins.size < 2; };
+  const update = () => { panel.hidden = !pins.size; count.textContent = `${pins.size} pinned`; clear.hidden = pins.size < 2; widen(); };
+  // The text gets narrower when the panel opens. Keep the phrase where the reader sees it.
+  const still = (el, change) => {
+    const top = el?.getBoundingClientRect().top;
+    change();
+    if (el?.isConnected) scrollBy({ top: el.getBoundingClientRect().top - top, behavior: 'instant' });
+  };
 
   // The content moves into the panel, so nothing is on the page twice.
   const pin = (pv) => {
@@ -56,7 +104,7 @@
     pins.set(pv, entry);
     list.prepend(entry);
     if (isOpen(pv)) pv.hidePopover();
-    folded(false); update();
+    folded(false); still(from.get(pv), update);
     entry.querySelector('summary').focus({ preventScroll: true });
   };
   const unpin = (pv) => {

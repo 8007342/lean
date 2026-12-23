@@ -1,0 +1,97 @@
+{
+  "problem": "zeta-classical-zero-free",
+  "files": "ClassicalZeroFree",
+  "notes": [
+    "The mathematics is from 1899 and is in textbooks. The model may have seen proofs of it. These times say how fast it wrote a known proof in Lean, not how fast it finds new mathematics.",
+    "The minutes of the coordinator are not in the 93 seconds, and its tokens were not counted. It wrote the outline before the agents began.",
+    "The agents waited about two minutes for other runs on the same computer. That is the gap after the plan.",
+    "The statement was written before any proof, but its fingerprint was recorded only afterwards. In the public history the statement and the proof arrive in the same commit.",
+    "Drafts that Lean refused were not kept as files. What Lean said about them is retold here from the agents’ transcripts. The transcripts themselves are not published, because they hold private data of the computer they ran on.",
+    "This was one run. We do not know how much another run would differ."
+  ],
+  "steps": [
+    {
+      "id": "outline", "at": "2026-12-23T00:31:21Z", "kind": "Statement and outline",
+      "title": "The coordinator wrote the statement and split the proof into three parts",
+      "who": "Coordinator (Claude Opus 5.6)",
+      "text": "It first looked for building blocks in Mathlib, the public library of Lean. Then it wrote the statement and the exact Lean claims of each part, with the proofs left open. Lean accepted this outline with its gaps. The reason for the split: with every claim fixed in advance, three agents could work at the same time without waiting for each other.",
+      "points": [
+        ["The idea, which is the classical one", "Suppose zeta has a zero just to the left of the line Re s = 1. Near 1, the pole of zeta pushes −ζ′/ζ up by 3 times 1/(σ − 1). The zero pulls it down by 4 times 1/(σ − β). The inequality 3 + 4 cos θ + cos 2θ ≥ 0 says that the sum cannot be negative, so the zero cannot be too close to the line."],
+        ["Part 1, Landau’s lemma with the zeros kept", "Each zero in a disc lowers the bound for −Re f′/f at the centre."],
+        ["Part 2, three facts about zeta", "The pole at 1, the inequality with 3, 4 and 1, and the size of zeta in a disc."],
+        ["Part 3, the assembly", "Join the other two parts and choose the constants."]
+      ]
+    },
+    {
+      "id": "landau", "after": ["outline"], "at": "2026-12-23T00:35:08Z", "kind": "Part 1 proved", "lemma": 1, "decl": "neg_re_logDeriv_le",
+      "title": "Landau’s lemma",
+      "who": "Agent 1 (Claude Opus 5.6)",
+      "text": "The outline offered two ways. The agent took the second: remove one zero at a time. Each time it divides by a factor for a zero in a slightly smaller disc, the value at the centre grows by a fixed ratio while the bound on the edge stays the same. So this must stop after finitely many zeros, and what is left has a logarithm. It wrote about 230 lines in one go.",
+      "attempts": [
+        { "at": "2026-12-23T00:34:49Z", "ok": false,
+          "said": "Application type mismatch … Did not find an occurrence of the pattern logDeriv (?m * dslope f ρ) c",
+          "why": "Two faults of form, none of mathematics. Lean could not tell which function the maximum principle was meant for. And Mathlib states its rule for the derivative of a logarithm for a product of functions, f * g, while the text had the product of their values, f(z) · g(z).",
+          "fix": "The agent named the function, and restated the goal as a product of functions." },
+        { "at": "2026-12-23T00:34:56Z", "ok": true }
+      ]
+    },
+    {
+      "id": "zeta", "after": ["outline"], "at": "2026-12-23T00:34:45Z", "kind": "Part 2 proved", "lemma": 2, "decl": "three_four_one",
+      "title": "Three facts about zeta",
+      "who": "Agent 2 (Claude Opus 5.6)",
+      "text": "The size of zeta in a disc comes from our earlier work on zeros near a height. The lower bound at the centre comes from the series for 1/ζ with the Möbius function.",
+      "attempts": [
+        { "at": "2026-12-23T00:34:22Z", "ok": false,
+          "said": "Unknown identifier `inv_eq_of_eq_inv` … unsolved goals",
+          "why": "The agent used the name of a lemma that Mathlib does not have. In another place Lean’s simplifier had turned the real logarithm of n into the complex one, and an identity stayed open.",
+          "fix": "It took another lemma, and hid the logarithm behind a letter before simplifying." },
+        { "at": "2026-12-23T00:34:31Z", "ok": false,
+          "said": "Did not find an occurrence of the pattern logDeriv ((fun z => (z - 1)⁻¹) * riemannZeta₁) s",
+          "why": "The same fault of form that agent 1 met: a product of functions against a product of values. Nobody passed the fix from one agent to the other.",
+          "fix": "It restated the goal as a product of functions." },
+        { "at": "2026-12-23T00:34:39Z", "ok": true }
+      ]
+    },
+    {
+      "id": "assembly", "after": ["outline"], "at": "2026-12-23T00:35:08Z", "kind": "Part 3 proved", "lemma": 3, "decl": "classical_zero_free_region",
+      "title": "The assembly, refused three times at the same last step",
+      "who": "Agent 3 (Claude Opus 5.6)",
+      "text": "It worked from the claims of parts 1 and 2 while the other two agents were still proving them. The last step is a linear inequality between about ten quantities. Lean has a procedure for such steps, called linarith.",
+      "attempts": [
+        { "at": "2026-12-23T00:34:30Z", "ok": false,
+          "said": "linarith failed to find a contradiction",
+          "why": "Lean accepted everything except the last inequality.",
+          "fix": "The agent brought the numbers into one form. This did not help." },
+        { "at": "2026-12-23T00:34:43Z", "ok": false,
+          "said": "linarith failed to find a contradiction",
+          "why": "The same failure. Our checking tool cut off long messages, and the lines that mattered were in the part it cut.",
+          "fix": "The agent removed facts that were not needed, so that the rest of the message fitted." },
+        { "at": "2026-12-23T00:34:55Z", "ok": false,
+          "said": "linarith failed to find a contradiction … h1 : … + d / (1 / 4)",
+          "why": "Now the cause was visible. One term stood as d / (1/2)², and the step needed it as 4 · d.",
+          "fix": "One line that says d / (1/2)² = 4 · d." },
+        { "at": "2026-12-23T00:35:03Z", "ok": true }
+      ]
+    },
+    {
+      "id": "fast", "after": ["landau", "zeta", "assembly"], "at": "2026-12-23T00:36:34Z", "kind": "Check",
+      "title": "The fingerprint of the statement was recorded, and a fast replay passed",
+      "who": "Checking program (no AI)",
+      "text": "The fast replay sends every proof to the Lean kernel once. The kernel is the small core of Lean that accepts or refuses a proof. We do not call a theorem proved on this check alone."
+    },
+    {
+      "id": "check", "after": ["fast"], "at": "2026-12-23T00:40:24Z", "kind": "Check",
+      "title": "Lean accepted the whole proof",
+      "who": "The Lean kernel (no AI)",
+      "text": "The full check covers all 22 theorems of this project together. The statement is the recorded one, the proof uses only the three standard axioms, and a second program (leanchecker) replayed all compiled files in the kernel. Our collection of false proofs was then checked too, and every one was refused.",
+      "commit": "65e9b8731c4d0337cc11711397cc4dfb91903c8b"
+    },
+    {
+      "id": "tool", "after": ["assembly"], "at": "2026-12-23T00:42:22Z", "kind": "Change of a tool",
+      "title": "The checking tool now keeps the end of a long message",
+      "who": "Coordinator (Claude Opus 5.6)",
+      "text": "This is the lesson from the second refusal in part 3. The tool now cuts a long message in the middle and keeps its end, where the goal is. For a name that does not exist, it lists the nearest names that do.",
+      "see": "8d64795beba723b08d481f7cf20b644b94fcc4c0"
+    }
+  ]
+}

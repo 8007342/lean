@@ -138,10 +138,17 @@ Map<String, dynamic> _export(
   };
   if (level == 'kernel-checked') q['status'] = 'proved';
 
-  // A review counts only for the exact statement file the person read.
+  // A review counts only for the exact statement the person read, and for the
+  // definitions that give it its meaning: "defs" in the entry, file to hash.
   final file = 'LeanBoard/Statements/$module.lean';
   for (final r in reviews) {
-    if (fresh && r['file'] == file && r['sha256'] == inputs[file]) {
+    if (!fresh || r['file'] != file || r['sha256'] != inputs[file]) continue;
+    final read = r['defs'] as Map<String, dynamic>? ?? const {};
+    final defs = RegExp(
+      r'^import LeanBoard\.Defs\.(\w+)',
+      multiLine: true,
+    ).allMatches(readLean(file)).map((m) => 'LeanBoard/Defs/${m[1]}.lean');
+    if (defs.every((d) => read[d] != null && read[d] == inputs[d])) {
       q['review'] = {'by': r['by'], 'date': r['date']};
     }
   }

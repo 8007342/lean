@@ -1,0 +1,44 @@
+# The page /review/ fills these fields in through the address: scripts/site-review.mjs, FIELDS. Keep the ids the same (a test checks it).
+name: Review of a Lean statement
+description: You have read a statement on https://lean.tlatoani.net/review/ and want to tell us whether it says what we claim.
+title: "Statement review: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reading. **This issue is public, and so is your GitHub name.** You do not need to check the proof, only whether the Lean statement says what we claim in words. "No" and "not sure" are as welcome as "yes".
+  - type: input
+    id: theorem
+    attributes:
+      label: Theorem
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The version of the statement that you read. The page fills this in.
+  - type: textarea
+    id: hash
+    attributes:
+      label: Hash of the statement and its definitions
+      description: A review counts only for exactly this text. The page fills this in.
+    validations:
+      required: true
+  - type: textarea
+    id: answers
+    attributes:
+      label: Your answers
+      description: Write yes, no or not sure after each question. A few words on a "no" help us most.
+    validations:
+      required: true
+  - type: textarea
+    id: remarks
+    attributes:
+      label: Anything else
+      description: Something we should have asked, or a weakness that we did not mention.
+  - type: input
+    id: credit
+    attributes:
+      label: May our public record name you, and how?
+      description: Leave this empty if you do not want to be named there.
