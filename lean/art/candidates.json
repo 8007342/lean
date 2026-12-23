@@ -672,5 +672,44 @@
     "output": "8bcd907daf8a"
    }
   ]
+ },
+ {
+  "problem": "liouville-space",
+  "n": 1,
+  "render": "liouville-space-12",
+  "sha256": "214bd66177a9",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "A wide lake lies perfectly flat up to the hills. A row of posts stands in the water, each with a white ring at the same height above it. A pink axolotl looks on from a pier, and a small robot stands still on a lily pad.",
+  "checked": "6 posts, one of them half hidden behind the axolotl. All rings have the same height above the water in the layout. The water has no ripple, no wave and no ring.",
+  "faults": "One gill touches the left edge. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "liouville-space/layout.webp, as PNG bccfdaa07f92"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, early morning light over a wide calm lake with soft green hills on the horizon. Keep the composition, camera and every object of picture 2 exactly where it is. The water of the lake is perfectly flat and still like glass, with no wave, no ripple and no ring anywhere, everywhere the same teal blue. Six equal round wooden posts stand in the water in a row into the distance, each with one white ring at the same height just above the water. On the left on a wooden pier stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the posts. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on one big round green lily pad in the water with both arms held out. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "waves, ripples, rings in the water, splash, boats, table, text, letters, scroll, paper, ruler, arrows, extra posts, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "57ae0b185f78"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 57ae0b185f78"
+    ],
+    "seed": 12,
+    "prompt": "Remove all white ripple lines and rings in the water around the lily pad. The water is perfectly smooth and flat teal everywhere, like a mirror. Keep everything else exactly the same: the lily pad, the robot on it, the pink axolotl on the wooden pier, the wooden posts with their white rings, the hills, the sky.",
+    "negative_prompt": "ripples, waves, rings in the water, white lines, text",
+    "output": "214bd66177a9"
+   }
+  ]
  }
 ]
