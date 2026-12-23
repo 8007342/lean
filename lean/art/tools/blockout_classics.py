@@ -672,10 +672,125 @@ def ns_energy_cancellation():
     shot("ns-energy-cancellation", (0, -3.4, 2.05), (0, 0.1, 0.32), 42)
 
 
+def zeta_zero_free_region():
+    """A long garden bed on the ground: the zeros (pale pebbles) lie on its middle line; along its right edge a band of
+    raked sand, as wide as c / log t, gets thinner with the height t but never closes, and no pebble lies in it."""
+    meadow()
+    x0, x1, y0, y1 = -0.62, 0.62, -0.6, 16.0
+    width = lambda t: 0.62 / math.log(4.0 + 3.0 * t)        # t = distance along the bed; thinner, never 0
+    ts = [y0 + i * (y1 - y0) / 80 for i in range(81)]
+    ws = [width(t - y0) for t in ts]
+    assert all(b < a for a, b in zip(ws, ws[1:])) and ws[-1] > 0.3 * ws[0], "the band thins very slowly and never closes"
+    S.box("bed-l", (x0 - 0.04, (y0 + y1) / 2, 0.03), (0.08, y1 - y0, 0.06), S.WOOD, bevel=0.01)
+    S.box("bed-r", (x1 + 0.04, (y0 + y1) / 2, 0.03), (0.08, y1 - y0, 0.06), S.WOOD, bevel=0.01)
+    S.box("bed-n", (0, y0 - 0.04, 0.03), (x1 - x0 + 0.16, 0.08, 0.06), S.WOOD, bevel=0.01)
+    poly("soil", [(x0, y0, 0.01), (x1, y0, 0.01), (x1, y1, 0.01), (x0, y1, 0.01)], (0.4, 0.27, 0.17))
+    poly("band", [*[(x1 - w, t, 0.014) for w, t in zip(ws, ts)], (x1, y1, 0.014), (x1, y0, 0.014)], (0.95, 0.88, 0.7))
+    t, gap, zeros = y0 + 0.35, 0.62, []
+    while t < y1 - 0.1:                                      # the zeros come closer slowly, about 2 pi / log t
+        zeros.append(t)
+        gap *= 0.93
+        t += max(gap, 0.34)
+    r = 0.055
+    for i, t in enumerate(zeros):
+        assert 0.0 + r < x1 - width(t - y0) - 0.15, "no pebble in the band or near it"
+        S.sphere(f"zero{i}", (0.0, t, 0.03), (r, r, 0.03), (0.96, 0.95, 0.92))
+    print("zeros", len(zeros), "band", round(ws[0], 2), "->", round(ws[-1], 2))
+    tla((-1.2, 0.0, 0), 1.0, facing=35, aim_l=(75, 10, 25), tail=-35, head_tilt=-6)
+    mac((1.08, 0.35, 0), 0.42, facing=-55, aim_r=(70, 10, 30), aim_l=(20, 15, 0), mood="curious")
+    S.camera((0, -3.0, 1.75), (0, 2.2, 0.15), 32)
+    S.check_inside([(0.0, t, 0.03) for t in zeros if t < 4.5] + [(x1, y0, 0), (x1, 3.0, 0)], what="pebbles and band")
+    shot("zeta-zero-free-region", (0, -3.0, 1.75), (0, 2.2, 0.15), 32)
+
+
+def ns_enstrophy_plane():
+    """Three shallow trays, one moment after another: each is a tiled floor of 2 x 2 equal cells (the flow repeats) with the
+    same swirl in every cell, a Lamb-Oseen vortex whose core grows like sqrt(t) and whose peak falls like 1 / t, so its
+    enstrophy G^2 / (8 pi nu t) only falls. Beside them a tall glass where one swirl is stretched upward and thins."""
+    start()
+    TOP = S.bench(0.55, (2.8, 1.0))
+    G, nu, times = 1.0, 0.004, (1.0, 2.2, 4.0)
+    core = [math.sqrt(4 * nu * t) for t in times]
+    peak = [G / (4 * math.pi * nu * t) for t in times]
+    ens = [G * G / (8 * math.pi * nu * t) for t in times]
+    assert all(b > a for a, b in zip(core, core[1:])) and all(b < a for a, b in zip(peak, peak[1:])), "it spreads and fades"
+    assert all(b < a for a, b in zip(ens, ens[1:])), "the total spin never grows"
+    water, white = (0.3, 0.6, 0.72), (0.98, 0.99, 0.98)
+    cell, swirls = 0.2, []
+    for k, (cx, c, p) in enumerate(zip((-0.74, -0.24, 0.26), core, peak)):
+        S.box(f"tray{k}", (cx, -0.05, TOP + 0.025), (2 * cell + 0.06, 2 * cell + 0.06, 0.05), S.WOOD_D, bevel=0.01)
+        a = p / peak[0]                                      # how white the swirl is: 1, then less
+        col = tuple(w * a + v * (1 - a) for w, v in zip(white, water))
+        for i in range(2):
+            for j in range(2):
+                x, y = cx + (i - 0.5) * cell, -0.05 + (j - 0.5) * cell
+                S.box(f"tile{k}{i}{j}", (x, y, TOP + 0.052), (cell - 0.008, cell - 0.008, 0.006), water, bevel=0)
+                R = min(0.088, 0.045 + 0.4 * c)             # the swirl's reach grows with its core, inside one cell
+                g = lambda t, x=x, y=y, R=R: (x + R * (0.12 + 0.88 * t) * math.cos(11.0 * t), y + R * (0.12 + 0.88 * t) * math.sin(11.0 * t))
+                ribbon(f"sw{k}{i}{j}", g, 0, 1, 0.006 + 0.12 * c, TOP + 0.058, col, n=120, thick=0.004)
+                swirls.append((x, y, TOP + 0.06))
+    assert len(swirls) == 12, "three trays of four equal cells"
+    gx, gy, gh, gr = 0.72, -0.02, 0.62, 0.13                 # the tall glass: one swirl stretched upward
+    S.cyl("glassfoot", (gx, gy, TOP + 0.01), gr, 0.02, GLASS, verts=64)
+    for sx in (-1, 1):
+        S.capsule(f"glassside{sx}", (gx + sx * gr, gy, TOP), (gx + sx * gr, gy, TOP + gh), 0.006, (0.7, 0.85, 0.88))
+    torus("glassrim", (gx, gy, TOP + gh), gr, 0.008, (0.7, 0.85, 0.88))
+    n = 90
+    pts = [(gx + gr * 0.85 * (1 - 0.75 * u) * math.cos(6 * math.pi * u * (1 + u)), gy - 0.02 + gr * 0.85 * (1 - 0.75 * u) * math.sin(6 * math.pi * u * (1 + u)) - 0.03, TOP + 0.05 + 0.5 * u) for u in [i / n for i in range(n + 1)]]
+    tube("stretched", pts, 0.012, (0.25, 0.55, 0.85), taper=[1.4 - 0.9 * i / n for i in range(n + 1)])
+    mac((1.08, -0.15, TOP), 0.42, facing=-50, aim_r=(70, 5, 25), aim_l=(20, 15, 0), mood="curious")
+    tla((-0.55, 0.78, 0.05), 1.2, facing=8, aim_r=(60, 15, 0), aim_l=(45, 10, 0), tail=30, head_tilt=-8)
+    S.camera((0.0, -2.8, 2.05), (0.0, 0.05, 0.62), 36)
+    S.check_inside([s for s in swirls] + [(gx, gy, TOP + 0.3)], what="trays and glass")
+    shot("ns-enstrophy-plane", (0.0, -2.8, 2.05), (0.0, 0.05, 0.62), 36)
+
+
+def fermat_right_triangle():
+    """Three right triangles with whole sides on a squared mat; beside each, a square tile with whole sides, the nearest
+    one, and never of the same area. Tlatoani holds a square tile over the largest triangle: it does not fit."""
+    start()
+    TOP = S.bench(0.55, (2.8, 1.1))
+    u = 0.04
+    tris = ((3, 4, 5), (5, 12, 13), (8, 15, 17))
+    for a, b, c in tris:
+        A = a * b // 2
+        assert a * a + b * b == c * c and a * b % 2 == 0, "a right triangle with whole sides"
+        assert round(math.isqrt(A)) ** 2 != A, "its area is not a square"
+    S.box("mat", (0, -0.05, TOP + 0.004), (2.2, 0.8, 0.008), (0.3, 0.52, 0.42), bevel=0)
+    for i in range(-27, 28):
+        S.box(f"gx{i}", (i * u, -0.05, TOP + 0.009), (0.004, 0.8, 0.002), (0.4, 0.64, 0.54), bevel=0)
+    for j in range(-9, 10):
+        S.box(f"gy{j}", (0, -0.05 + j * u, TOP + 0.009), (2.2, 0.004, 0.002), (0.4, 0.64, 0.54), bevel=0)
+    x, yb, tiles, corners = -0.66, -0.05 - 8 * u, [], []
+    for k, (a, b, c) in enumerate(tris):
+        A = a * b // 2
+        s = min((math.isqrt(A), math.isqrt(A) + 1), key=lambda s: abs(s * s - A))
+        assert s * s != A, "the tile never has the triangle's area"
+        tiles.append((s, A))
+        poly(f"tri{k}", [(x, yb, TOP + 0.012), (x + a * u, yb, TOP + 0.012), (x, yb + b * u, TOP + 0.012)], BLOCK, thick=0.02)
+        corners += [(x, yb, TOP), (x + a * u, yb, TOP), (x, yb + b * u, TOP)]
+        x += a * u + 2 * u
+        if k < 2:                                           # the tile beside it; the third one is in Tlatoani's hands
+            S.box(f"tile{k}", (x + s * u / 2, yb + s * u / 2, TOP + 0.022), (s * u, s * u, 0.02), ORANGE, bevel=0.004)
+            x += s * u + 3 * u
+    print("tiles (side, area of triangle)", tiles)
+    s3 = tiles[2][0]
+    tla((0.5, 0.5, 0.05), 1.2, facing=-12, aim_r=(70, 15, 5), aim_l=(70, 15, 5), tail=30, head_tilt=8)
+    t3 = S.box("tile2", (0, 0, 0), (s3 * u, s3 * u, 0.02), ORANGE, rot=(55, 0, 0), bevel=0.004)
+    bpy.context.view_layer.update()
+    hl, hr = [bpy.data.objects[f"tla-hand{s}"].matrix_world.translation for s in (-1, 1)]
+    t3.location = (hl + hr) / 2 + Vector((0, -0.12, 0.0))
+    mac((1.12, -0.3, TOP), 0.42, facing=-40, aim_r=(60, 5, 25), aim_l=(20, 15, 0), mood="puzzled")
+    S.camera((0.0, -2.75, 2.1), (0.0, 0.0, 0.62), 36)
+    S.check_inside(corners, what="triangles")
+    shot("fermat-right-triangle", (0.0, -2.75, 2.1), (0.0, 0.0, 0.62), 36)
+
+
 SCENES = {k.replace("_", "-"): v for k, v in list(globals().items()) if callable(v) and getattr(v, "__module__", "") == __name__ and k in (
     "zeta_classical_zero_free", "mertens_third", "home", "review", "findings", "graph", "liouville_space", "loomis_whitney",
     "polya_vinogradov", "zeta_zeros_near_height", "mertens_first", "mertens_second", "ns_clay_definitions",
-    "ns_sobolev_six", "ns_ladyzhenskaya", "smooth_extension", "ns_periodic_uniqueness", "ns_square_blowup", "ns_scaling", "ns_energy_cancellation")}
+    "ns_sobolev_six", "ns_ladyzhenskaya", "smooth_extension", "ns_periodic_uniqueness", "ns_square_blowup", "ns_scaling", "ns_energy_cancellation",
+    "zeta_zero_free_region", "ns_enstrophy_plane", "fermat_right_triangle")}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for name in args[1:] or list(SCENES):
