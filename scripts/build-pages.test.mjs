@@ -166,7 +166,7 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    assert.equal((html.match(/<script/g) ?? []).length, 1, `${f}: one script only`);
+    assert.equal((html.match(/<script/g) ?? []).length, f === 'site/graph/index.html' ? 2 : 1, `${f}: one script only, and /graph.js on the graph page`);
   }
   assert.doesNotMatch(read('site/site.css'), /url\(["']?https?:|@import/);
 });

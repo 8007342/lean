@@ -17,6 +17,7 @@ import { landing, centilean, millennium, fallback, notFound } from './site-pages
 import { progressData, progress } from './site-progress.mjs';
 import { reviewPage } from './site-review.mjs';
 import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
+import { graphPage } from './site-graph.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const num = (n) => n.toLocaleString('en-US');
@@ -48,7 +49,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -224,7 +225,7 @@ ${source}`);
   return shell({
     title: `${p.title} · Lean progress board`,
     description: `${p.plain} ${tr.map((x) => x.text).join(' ')}`,
-    current: `/p/${p.id}/`, themed: true, style: accentStyle(t), assets: ['/evidence.css'],
+    current: `/p/${p.id}/`, themed: true, style: accentStyle(t), assets: ['/evidence.css', '/graph.css'],
     body: `
 <main id="main">
 ${hero(p.id, t, `<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
@@ -266,7 +267,7 @@ async function main() {
   const th = themes();
   const prog = programme();
   const data = progressData(problems, modules);
-  set({ pages: ['/review/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
+  set({ pages: ['/review/', '/graph/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -279,6 +280,7 @@ async function main() {
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));
   out.set('site/review/index.html', reviewPage(colour));
+  out.set('site/graph/index.html', graphPage(shell));
   out.set('site/problems/index.html', fallback());
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
@@ -288,7 +290,7 @@ async function main() {
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
     for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
-    for (const [, page, a] of html.matchAll(/href="(\/p\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));
