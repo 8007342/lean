@@ -1,5 +1,8 @@
 # lean
 
+**See the proofs, pictures and explanations at [lean.tlatoani.net](https://lean.tlatoani.net).**
+This repository holds their Lean sources and the code that builds the site.
+
 A mobile-first progress board for Lean 4 formalizations of open (and solved but
 unformalized) problems, served at https://lean.tlatoani.net, and a test bed for
 running Lean projects and their containers.
