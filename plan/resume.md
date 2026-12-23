@@ -1,6 +1,50 @@
 # Where to pick up (2026-12-23)
 
+## Evening of 2026-12-23 (after the restart)
+
+- The restart checklist held: the first Lean call made the `lean/.lake` link by itself (Tillandsias 56.12.23.2), both services started, the agent
+  type `lean-prover` is offered. 19 of 20 sources are open (macuahuitl-fedora); web.archive.org was declined; www.ams.org answers 403 with its
+  own bot check, not the proxy's.
+- **Slim agents measured** (`plan/bottlenecks.md`, "Slim agents"): 7,879 tokens to arrive instead of 30,837. Two slim agents 74,253 tokens, one 48,464.
+- **New: `ns-enstrophy-plane`**, kernel-checked (23 of 23), known, formalised here (Tau Ceti has it on all of the plane for ν > 0). On `dev`, not on `main`.
+- **Fermat** (operator's wish): `research/lean/fermat-last-theorem.md`. Two complete Lean proofs of the whole theorem exist since 2026 (by their
+  own accounts; `anthropics/fermats-last-theorem` checked with comparator and a second kernel). A short proof is not expected by any source.
+  We do the history and Fermat's own descent: `FermatRightTriangle` (x⁴ − y⁴ = z²) is stated and locked; three of four lemmas pass the warm
+  check, `descent_even` is with an agent or open. It has no entry in `problems.json` yet. Next: Germain's case q = 2p + 1, and a history page.
+- The README links to the site in its first lines (operator's wish).
+- Open questions for the operator, unchanged: release to `main` without asking; who reviews statements.
+
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
+
+## First, after the restart
+
+1. `ls -l lean/.lake`: it must be a link (see State). `npm ci`. `services.ensure` for `lean-search` and `lean-finder`.
+2. `lua scripts/check_proofs.lua --fast` should say 22 of 22 replayed.
+3. **Is the agent type `lean-prover` offered?** It is in `.claude/agents/`, tracked since 2026-12-23. If not, find out why before anything else in "Next".
+4. Ask macuahuitl-fedora (`/list-agents`; needs `/remote-control`) for answers to two messages of 2026-12-23: which of 20 blocked sources it opened in the
+   proxy (list below), and where the workflow of the macron.dev animation is.
+
+## What the operator wants (2026-12-23)
+
+- **The machinery is as large a goal as the proofs.** Do not throw cloud tokens at problems. Split the work into small, fast, efficient services, measure each,
+  and remove the largest bottleneck. Budgets and plans are refined as we go. The far goal is the Millennium problems.
+- **Problems:** no need to ask which candidate to try; all of them may be tried, within the point above. Known ones test the machinery, then those
+  without a known public proof.
+- **The frontier stands out.** A visitor must find the latest original results at once; everything else is context that shows the platform can be trusted.
+  The menu needs better, collapsible groups as problems are added.
+- **Frontier pages carry the most detail:** how each step was found and proved, how sure we are of each step, and idea, pictures, graphs, animations, LaTeX and
+  Lean in reading order, with tooltips and definitions pinned in the right dock. As many Tlatoāni and Mācron pictures as needed. Traces and
+  provenance feed these pages.
+- **We have no original theorem.** Proposed labels: *New result* (no proof found anywhere: none), *First formal proof we found* (only `erdos-269-infinite`),
+  *Known, formalised here* (the other 21). Never call something new without a prior-art search and an expert's check.
+
+**Not answered yet, so do not assume:** whether `main` may be released without asking each time (until then stop at `dev`), whether pictures may be published
+without the operator seeing them, how many cloud agents at once (keep to three), who reviews the statements, and a GitHub login for code search.
+
+**Blocked sources asked for:** palomar-registry.org, us.metamath.org, api.openalex.org, api.crossref.org, api.zbmath.org, projecteuclid.org, eudml.org, www.numdam.org,
+www.ams.org, annals.math.princeton.edu, hal.science, dlmf.nist.gov, encyclopediaofmath.org, mathworld.wolfram.com, ncatlab.org, www.lmfdb.org,
+terrytao.wordpress.com, aeb.win.tue.nl, macron.dev, web.archive.org (the host may decline this one). arXiv, zbMATH, OEIS, MathOverflow and
+erdosproblems.com answered a plain request that day.
 
 ## State
 
@@ -17,7 +61,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   glibc is older than the forge's, so it is static (how to build it: `tools/lemma-finder/README.md`).
 - **After every forge restart, check that `lean/.lake` is a link** to the cache. On 2026-12-22 it was missing: Lake cloned the packages
   into the new checkout, and the warm Lean called every proof wrong. The repair is in `tools/lemma-finder/README.md`. The service now
-  refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
+  refuses (`stale-imports`) and recovers once the link is back. Missing again on 2026-12-23. According to macuahuitl-fedora, Tillandsias
+  56.12.23.1 makes the link itself; this forge still ran 56.12.22.1. After the update and a restart, check once more, then drop this point.
+- **The stop of 2026-12-23** was the host's proxy and vault going down, not Lean or memory (according to macuahuitl-fedora). No work was lost.
+  After a restart also run `npm ci` and start both services (`lean-search`, `lean-finder`).
 - **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
   again (both according to macuahuitl-fedora).
 - **Checks, in two stages** (approved by the operator 2026-12-22; `plan/bottlenecks.md`): while working and before a merge into `dev`,
@@ -35,7 +82,7 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   elsewhere: 19 of the 22 have the same or a stronger result there, and the Lean proof of the Riemann hypothesis of November 2026 implies both
   zero-free regions. An AI agent reviewed the site as a hostile referee, and its points are worked in. **No person has reviewed a statement.** A person
   records a review in `lean/reviews.json`; it counts only while the hashes of the statement and its definitions match.
-- **Pictures:** five are on the site (`work/4026-artw`). The map and the other theorems follow on that branch.
+- **Pictures:** the map and 14 more theorems have theirs, released 2026-12-23 04:26 UTC (`b18bbf7`). `work/4026-artw` is merged.
 - **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
   textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
@@ -56,26 +103,23 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 
 ## Next, in order
 
-0. **Read `plan/bottlenecks.md`.** Problems 5, 7, 8, 9, 11 and 12 of that plan are proved, 13 for the right half of the strip, 14 in a
-   weak form (ninth power of the logarithm), and Mertens' second theorem. Next: (a) copy `tools/agents/lean-prover.md` to
-   `.claude/agents/`, restart, and measure what it costs before it works; (b) two agents with two lemmas each against the numbers there;
-   (c) the same outline style with local models; (d) problem 14 in full, with the first power of the logarithm.
-1. **Mathlib search: done, the 4B stays.** Neither the 8B index nor a small reranker beat it (`plan/mathlib-access.md`, result of
-   trial 2). Local Experts now answer Mathlib questions with it.
-2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
-   Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
-   **Pictures** (`plan/art-brief.md`): one computer of the fleet drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
-   another makes drafts of three. The finals are made on the workstation once the 8B index is done: Qwen-Image-Edit-2511 in
-   the studio with macron.dev's `art/workflows/qwen-edit-layout.json` (picture 1 the characters, picture 2 the layout).
-   a third reviews candidates. The operator chooses.
-3. **Mathlib access trials** (`plan/mathlib-access.md`): warm Lean passed (client still to be built);
-   the 8B index and a small reranker did not help; next LeanHammer, Loogle, then the swarm with them. memo cannot check proofs until its Tillandsias is updated.
-4. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (not `mathlib-sperner`, which has a public proof;
-   a new set is still to be chosen). CentiLEAN (`scripts/centilean.lua`) steers the swarm. The claims lister and
-   the outline importer are built (`scripts/claims.lua`).
+0. **Machinery: tokens per proof** (`plan/bottlenecks.md`, "The next bottleneck"). An agent costs about 31,000 tokens before it works; a small lemma is 10,000 to
+   16,000 tokens of work.
+   (a) Measure what `lean-prover` uses to answer "ready", against 30,837 (general) and 24,719 (built-in, four tools).
+   (b) Two agents with two lemmas each, against 187,333 tokens (four agents) and 69,471 (one agent).
+   (c) Tokens per agent in the trace, and time for the outline: both are missing, so the largest cost may be one we do not see.
+   (d) The same fine outlines with the local models, which have no such cost per call. They proved none of the 17 swarm lemmas on 2026-12-20, before the warm Lean.
+1. **What comes after the proof** is the largest share of the time: page texts, the full check, the page builder. Make each a step that runs by itself.
+2. **Menu and home page:** the labels above, frontier first, subgroups that collapse (`lean/themes.json`, `menu` in `scripts/site-lib.mjs`).
+3. **Frontier page, with `erdos-269-infinite` as the pilot.** The pins and tooltips exist (`plan/proofreading-ux.md`); new are the state of trust at each step, the history of
+   each step from `lean/journal/`, and more than one picture. Diagrams are computed from the mathematics, never painted by an image model.
+4. **Candidates:** a list of problems without a known public proof, each with a prior-art search (`plan/prior-art.md`, section 4) before any proving. This is also
+   the test whether search and outlines help where no textbook does. Millennium gaps worth filling: faithful statements for Yang–Mills and Hodge,
+   the classes P and NP, and 2D Navier–Stokes regularity (`plan/roadmap.md`).
+5. **Still open from before:** Firefox, Safari, a screen reader and print for the proof pages; `where` in `refs.json` for papers; LeanHammer and Loogle
+   (`plan/mathlib-access.md`); the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas.
 
 The operator wants frequent commits and pushes to work branches. Only `main` deploys, at milestones, after the gates.
-Pictures come last.
 
 **Branches:** `work/0889-runs` is finished: all of it is in `dev` and `main`. The mirror refuses further pushes to it,
 because the redesign moved `web/` files to `site/`. Start new work on a new `work/` branch from `dev`.

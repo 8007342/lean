@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In the plane, the total spin of a flow never grows · Lean progress board</title><meta name="description" content="The vorticity says how fast the fluid spins at each point. Add up its square over one repeating box: that is the enstrophy. In the plane it can only go down as time passes. Spin is carried along and spread out by friction, but nothing makes it stronger. Known result. It was not first proved here. The Lean kernel accepted a proof here on 23 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#5a3d8a;--ad:#c2a8ef"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/findings/">Findings</a></li>
+<li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 24 read</span></a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 25 known theorems</p><ol><li><span>Statement in Lean</span> <b>24 of 25</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>24 of 24</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>24 of 24</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 24</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:24"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Navier–Stokes equations <span class="gn">5 of 5 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/" aria-current="page"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">1 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner's lemma (Mathlib good first issue)</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-new"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Not started here</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Fermat’s equations <span class="gn">1 of 1 checked</span></summary>
+<ul><li><a href="/p/fermat-right-triangle/"><span class="mn">Fermat’s right-triangle theorem</span> <span class="mc">No right triangle with whole sides has an area that is a square. Fermat’s own proof, by descent.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: a prime at or above every n</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A spiral that winds inward inside a dashed ring: the spinning dies down and never grows." focusable="false">
+<path class="si" d="M80 50 m-38 0 a38 34 0 1 0 76 0 a38 34 0 1 0 -76 0" stroke-dasharray="4 5"/>
+<path class="sa" d="M80 50 m-24 0 a24 21 0 1 1 48 0 a20 18 0 1 1 -40 0 a12 11 0 1 1 24 0"/>
+<circle class="ft" cx="80" cy="50" r="4"/>
+</svg></div><div>
+<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In the plane, the total spin of a flow never grows</h1></div></div>
+<section aria-label="The result in words"><p class="lead">The vorticity says how fast the fluid spins at each point. Add up its square over one repeating box: that is the enstrophy. In the plane it can only go down as time passes. Spin is carried along and spread out by friction, but nothing makes it stronger.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Textbook material, and the reason why flows in the plane stay smooth. In the plane the flow only carries its vorticity along. In space it can also stretch it, and nobody knows whether stretching can make a smooth flow blow up. That is the Millennium problem.</p>
+<p>Check it at: <a href="https://en.wikipedia.org/wiki/Vorticity">Vorticity on Wikipedia</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Stated and split into eight lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.</p>
+<p>Other Lean proofs: Tau Ceti proves that the enstrophy decreases in the plane, in all of the plane rather than in a repeating box, for positive viscosity and for strong solutions, which is a wider class than ours. Ours is for smooth periodic flows and also covers viscosity zero, the Euler equations. BlowupZoo and weighted-enstrophy-identities have balance laws for the enstrophy in space. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 23 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>69353d387d4f085cd334f72e2525aa27ac0d4483ac81dcd0922d179eecd308c2</code></dd></div>
+<div><dt>Fingerprint of the definitions in Vorticity.lean (SHA-256)</dt><dd><code>4f96771711bf41d92e8a682976336e2cb32082f523605f94bc6fe0e02ea2977e</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>23 December 2026, 21:00 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Enstrophy.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/review/#ns-enstrophy-plane">Needs quick human review</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mi>d</mi><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><msub><mo movablelimits="false">∫</mo><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">[</mo><mn>0,1</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow></msub><mi>ω</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mi>ω</mi><mo>=</mo><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\frac{d}{dt} \int_{[0,1)^2} \omega(x,t)^2 \, dx \le 0, \qquad \omega = \partial_1 v_2 - \partial_2 v_1</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Enstrophy.lean">Statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>enstrophy_antitone</code></summary><div class="target" id="statement-Enstrophy">
+<pre class="shiki stmt"><code><span class="h3">/-- For a smooth periodic flow in the plane without outside force, with viscosity `ν ≥ 0`, the integral of the squared</span>
+<span class="h3">vorticity over one period does not grow with time. It does not say that a solution exists. -/</span>
+<span class="h2">theorem</span><span class="h4"> enstrophy_antitone</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {s t : ℝ} (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t) :
+    ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · t) x ^ <span class="h1">2</span> ≤
+      ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · s) x ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Vorticity"><details class="decl" open><summary>Lean definition: <code>vorticity</code></summary>
+<div class="target" id="decl-vorticity"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity `∂₁v₂ - ∂₂v₁` of a flow in the plane: how fast the fluid spins at a point. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> vorticity</span> (v : Space <span class="h1">2</span> → Space <span class="h1">2</span>) (x : Space <span class="h1">2</span>) : ℝ :=
+  fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">1</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span></code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 766 1072" width="766" height="1072" role="group" aria-label="In the plane, the total spin of a flow never grows: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-enstrophy-plane"><path d="M535.4 78C535.4 92 535.4 92 535.4 106"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane" data-b="ns-enstrophy-plane.enstrophy_deriv_nonpos"><path d="M535.4 150C535.4 164 620.8 164 620.8 178"/><path class="ah" d="M620.8 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane" data-b="ns-periodic-uniqueness.hasDerivWithinAt_energy"><path d="M535.4 150C535.4 164 450.8 164 450.8 178"/><path class="ah" d="M450.8 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_vorticity" data-b="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><path d="M388.8 294C388.8 316 114 316 114 338V366C114 380 34.3 380 34.3 394V438C34.3 452 122 452 122 466"/><path class="ah" d="M122 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_vorticity" data-b="ns-enstrophy-plane.vorticity_eq_spin"><path d="M388.8 294C388.8 316 100 316 100 338V366C100 380 140.3 380 140.3 394"/><path class="ah" d="M140.3 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_fderivWithin_joint" data-b="ns-enstrophy-plane.uniqueDiffOn_halfSpace"><path d="M122 510C122 524 278 524 278 538"/><path class="ah" d="M278 538l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq_spin" data-b="ns-enstrophy-plane.spin_apply"><path d="M140.3 422C140.3 444 30 444 30 466V510C30 524 108 524 108 538"/><path class="ah" d="M108 538l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq_spin" data-b="ns-periodic-uniqueness.hasFDerivAt_space"><path d="M140.3 422C140.3 444 214 444 214 466V510C214 524 448 524 448 538"/><path class="ah" d="M448 538l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.vorticity_equation"><path d="M620.8 222C620.8 244 558.8 244 558.8 266"/><path class="ah" d="M558.8 266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.IsOnePeriodic.vorticity"><path d="M620.8 222C620.8 244 218.8 244 218.8 266"/><path class="ah" d="M218.8 266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.contDiffOn_vorticity"><path d="M620.8 222C620.8 244 388.8 244 388.8 266"/><path class="ah" d="M388.8 266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M620.8 222C620.8 244 671.3 244 671.3 266V310C671.3 324 736 324 736 338V366C736 380 736 380 736 394V438C736 452 736 452 736 466V510C736 524 736 524 736 538V582C736 596 736 596 736 610V638C736 652 736 652 736 666V694C736 708 736 708 736 722V766C736 780 731.1 780 731.1 794V838C731.1 852 704.1 852 704.1 866V910C704.1 924 502 924 502 938"/><path class="ah" d="M502 938l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M620.8 222C620.8 244 699.3 244 699.3 266V310C699.3 324 764 324 764 338V366C764 380 764 380 764 394V438C764 452 764 452 764 466V510C764 524 764 524 764 538V582C764 596 764 596 764 610V638C764 652 764 652 764 666V694C764 708 764 708 764 722V766C764 780 759.1 780 759.1 794V838C759.1 852 732.1 852 732.1 866V910C732.1 924 686 924 686 938"/><path class="ah" d="M686 938l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M620.8 222C620.8 244 685.3 244 685.3 266V310C685.3 324 750 324 750 338V366C750 380 750 380 750 394V438C750 452 750 452 750 466V510C750 524 750 524 750 538V582C750 596 750 596 750 610V638C750 652 750 652 750 666V694C750 708 750 708 750 722V766C750 780 745.1 780 745.1 794V838C745.1 852 718.1 852 718.1 866V910C718.1 924 594 924 594 938V998C594 1012 594 1012 594 1026"/><path class="ah" d="M594 1026l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiff_laplacian" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M348 494C348 516 596 516 596 538V582C596 596 518 596 518 610"/><path class="ah" d="M518 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiff_laplacian" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M348 494C348 516 582 516 582 538V582C582 596 348 596 348 610"/><path class="ah" d="M348 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_gradient"><path d="M558.8 294C558.8 316 220 316 220 338"/><path class="ah" d="M220 338l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_laplacian"><path d="M558.8 294C558.8 316 574 316 574 338"/><path class="ah" d="M574 338l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_transport"><path d="M558.8 294C558.8 316 666 316 666 338V366C666 380 588 380 588 394"/><path class="ah" d="M588 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.differentiable_gradient"><path d="M558.8 294C558.8 316 694 316 694 338V366C694 380 694 380 694 394V438C694 452 694 452 694 466V510C694 524 694 524 694 538V582C694 596 694 596 694 610V638C694 652 694 652 694 666V694C694 708 616 708 616 722"/><path class="ah" d="M616 722l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.differentiable_laplacian"><path d="M558.8 294C558.8 316 482 316 482 338V366C482 380 430.3 380 430.3 394V438C430.3 452 242 452 242 466V510C242 524 554 524 554 538V582C554 596 86 596 86 610V638C86 652 128 652 128 666V694C128 708 170 708 170 722V766C170 780 278 780 278 794"/><path class="ah" d="M278 794l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_add"><path d="M558.8 294C558.8 316 708 316 708 338V366C708 380 708 380 708 394V438C708 452 708 452 708 466V510C708 524 708 524 708 538V582C708 596 708 596 708 610V638C708 652 708 652 708 666V694C708 708 708 708 708 722V766C708 780 625.1 780 625.1 794"/><path class="ah" d="M625.1 794l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_const_smul"><path d="M558.8 294C558.8 316 128 316 128 338V366C128 380 48.3 380 48.3 394V438C48.3 452 16 452 16 466V510C16 524 16 524 16 538V582C16 596 16 596 16 610V638C16 652 16 652 16 666V694C16 708 16 708 16 722V766C16 780 16 780 16 794V838C16 852 94 852 94 866"/><path class="ah" d="M94 866l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_derivWithin"><path d="M558.8 294C558.8 316 390 316 390 338"/><path class="ah" d="M390 338l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_sub"><path d="M558.8 294C558.8 316 680 316 680 338V366C680 380 680 380 680 394V438C680 452 680 452 680 466V510C680 524 680 524 680 538V582C680 596 680 596 680 610V638C680 652 680 652 680 666V694C680 708 524 708 524 722V766C524 780 483.1 780 483.1 794V838C483.1 852 442.1 852 442.1 866"/><path class="ah" d="M442.1 866l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-periodic-uniqueness.contDiff_slice"><path d="M558.8 294C558.8 316 722 316 722 338V366C722 380 722 380 722 394V438C722 452 722 452 722 466V510C722 524 722 524 722 538V582C722 596 722 596 722 610V638C722 652 722 652 722 666V694C722 708 722 708 722 722V766C722 780 717.1 780 717.1 794V838C717.1 852 612.1 852 612.1 866"/><path class="ah" d="M612.1 866l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_gradient" data-b="ns-enstrophy-plane.partialD_comm"><path d="M220 366C220 380 402.3 380 402.3 394V438C402.3 452 256 452 256 466V510C256 524 568 524 568 538V582C568 596 178 596 178 610"/><path class="ah" d="M178 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_gradient" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M220 366C220 380 416.3 380 416.3 394V438C416.3 452 518 452 518 466"/><path class="ah" d="M518 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq" data-b="ns-enstrophy-plane.fderiv_apply_comp"><path d="M518 494C518 516 610 516 610 538V582C610 596 610 596 610 610V638C610 652 220 652 220 666"/><path class="ah" d="M220 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.contDiff_laplacian"><path d="M574 366C574 380 482 380 482 394V438C482 452 348 452 348 466"/><path class="ah" d="M348 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_add"><path d="M574 366C574 380 468 380 468 394V438C468 452 610 452 610 466V510C610 524 624 524 624 538V582C624 596 624 596 624 610V638C624 652 390 652 390 666"/><path class="ah" d="M390 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_comm"><path d="M574 366C574 380 402.3 380 402.3 394V438C402.3 452 256 452 256 466V510C256 524 568 524 568 538V582C568 596 178 596 178 610"/><path class="ah" d="M178 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_sub"><path d="M574 366C574 380 496 380 496 394V438C496 452 624 452 624 466V510C624 524 638 524 638 538V582C638 596 638 596 638 610V638C638 652 560 652 560 666"/><path class="ah" d="M560 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M574 366C574 380 416.3 380 416.3 394V438C416.3 452 518 452 518 466"/><path class="ah" d="M518 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M588 422C588 444 666 444 666 466V510C666 524 596 524 596 538V582C596 596 518 596 518 610"/><path class="ah" d="M518 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_add"><path d="M588 422C588 444 610 444 610 466V510C610 524 624 524 624 538V582C624 596 624 596 624 610V638C624 652 390 652 390 666"/><path class="ah" d="M390 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_comm"><path d="M588 422C588 444 256 444 256 466V510C256 524 568 524 568 538V582C568 596 178 596 178 610"/><path class="ah" d="M178 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_mul"><path d="M588 422C588 444 638 444 638 466V510C638 524 652 524 652 538V582C652 596 652 596 652 610V638C652 652 652 652 652 666V694C652 708 262 708 262 722"/><path class="ah" d="M262 722l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_sub"><path d="M588 422C588 444 624 444 624 466V510C624 524 638 524 638 538V582C638 596 638 596 638 610V638C638 652 560 652 560 666"/><path class="ah" d="M560 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M588 422C588 444 518 444 518 466"/><path class="ah" d="M518 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-periodic-uniqueness.divergence_eq_sum"><path d="M588 422C588 444 652 444 652 466V510C652 524 666 524 666 538V582C666 596 666 596 666 610V638C666 652 666 652 666 666V694C666 708 432 708 432 722"/><path class="ah" d="M432 722l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><path d="M310.3 438C310.3 452 122 452 122 466"/><path class="ah" d="M122 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-periodic-uniqueness.hasDerivWithinAt_time"><path d="M310.3 438C310.3 452 228 452 228 466V510C228 524 540 524 540 538V582C540 596 72 596 72 610V638C72 652 84 652 84 666V694C84 708 96 708 96 722V766C96 780 108 780 108 794"/><path class="ah" d="M108 794l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-periodic-uniqueness.hasFDerivAt_space"><path d="M310.3 438C310.3 452 214 452 214 466V510C214 524 448 524 448 538"/><path class="ah" d="M448 538l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_derivWithin" data-b="ns-enstrophy-plane.hasFDerivAt_derivWithin"><path d="M390 366C390 380 310.3 380 310.3 394"/><path class="ah" d="M310.3 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_derivWithin" data-b="ns-enstrophy-plane.vorticity_eq_spin"><path d="M390 366C390 380 140.3 380 140.3 394"/><path class="ah" d="M140.3 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.IsOnePeriodic.vorticity" data-b="ns-periodic-uniqueness.IsOnePeriodic.fderiv"><path d="M218.8 310C218.8 324 86 324 86 338V366C86 380 20.3 380 20.3 394V438C20.3 452 2 452 2 466V510C2 524 2 524 2 538V582C2 596 2 596 2 610V638C2 652 2 652 2 666V694C2 708 2 708 2 722V766C2 780 2 780 2 794V838C2 852 2 852 2 866V910C2 924 80 924 80 938"/><path class="ah" d="M80 938l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="456.4" y="2" width="158" height="76" rx="14"/><text x="535.4" y="21"><tspan x="535.4">Navier–Stokes</tspan><tspan x="535.4" dy="16">existence and</tspan><tspan x="535.4" dy="16">smoothness</tspan><tspan class="sub" x="535.4" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-enstrophy_antitone" class="n theorem" data-n="ns-enstrophy-plane"><rect x="420.4" y="106" width="230" height="44" rx="6"/><text x="535.4" y="125"><tspan x="535.4">In the plane, the total spin of</tspan><tspan x="535.4" dy="16">a flow never grows</tspan></text></a>
+<a href="#decl-contDiffOn_vorticity" class="n lemma" data-n="ns-enstrophy-plane.contDiffOn_vorticity"><rect x="309.8" y="266" width="158" height="28" rx="6"/><text x="388.8" y="285" class="m"><tspan x="388.8">contDiffOn_vorticity</tspan></text></a>
+<a href="#decl-contDiffOn_fderivWithin_joint" class="n lemma" data-n="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><rect x="43" y="466" width="158" height="44" rx="6"/><text x="122" y="485" class="m"><tspan x="122">contDiffOn_</tspan><tspan x="122" dy="16">fderivWithin_joint</tspan></text></a>
+<a href="#decl-uniqueDiffOn_halfSpace" class="n lemma" data-n="ns-enstrophy-plane.uniqueDiffOn_halfSpace"><rect x="199" y="538" width="158" height="44" rx="6"/><text x="278" y="557" class="m"><tspan x="278">uniqueDiffOn_</tspan><tspan x="278" dy="16">halfSpace</tspan></text></a>
+<a href="#decl-vorticity_eq_spin" class="n lemma" data-n="ns-enstrophy-plane.vorticity_eq_spin"><rect x="61.3" y="394" width="158" height="28" rx="6"/><text x="140.3" y="413" class="m"><tspan x="140.3">vorticity_eq_spin</tspan></text></a>
+<a href="#decl-spin_apply" class="n lemma" data-n="ns-enstrophy-plane.spin_apply"><rect x="29" y="538" width="158" height="28" rx="6"/><text x="108" y="557" class="m"><tspan x="108">spin_apply</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasFDerivAt_space" class="n lemma away" data-n="ns-periodic-uniqueness.hasFDerivAt_space"><rect x="369" y="538" width="158" height="44" rx="6"/><text x="448" y="557" class="m"><tspan x="448">hasFDerivAt_space</tspan><tspan class="sub" x="448" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-enstrophy_deriv_nonpos" class="n lemma" data-n="ns-enstrophy-plane.enstrophy_deriv_nonpos"><rect x="541.8" y="178" width="158" height="44" rx="6"/><text x="620.8" y="197" class="m"><tspan x="620.8">enstrophy_deriv_</tspan><tspan x="620.8" dy="16">nonpos</tspan></text></a>
+<a href="#decl-contDiff_laplacian" class="n lemma" data-n="ns-enstrophy-plane.contDiff_laplacian"><rect x="269" y="466" width="158" height="28" rx="6"/><text x="348" y="485" class="m"><tspan x="348">contDiff_laplacian</tspan></text></a>
+<a href="#decl-contDiff_partialD" class="n lemma" data-n="ns-enstrophy-plane.contDiff_partialD"><rect x="439" y="610" width="158" height="28" rx="6"/><text x="518" y="629" class="m"><tspan x="518">contDiff_partialD</tspan></text></a>
+<a href="#decl-laplacian_eq_partialD" class="n lemma" data-n="ns-enstrophy-plane.laplacian_eq_partialD"><rect x="269" y="610" width="158" height="28" rx="6"/><text x="348" y="629" class="m"><tspan x="348">laplacian_eq_partialD</tspan></text></a>
+<a href="#decl-vorticity_equation" class="n lemma" data-n="ns-enstrophy-plane.vorticity_equation"><rect x="479.8" y="266" width="158" height="28" rx="6"/><text x="558.8" y="285" class="m"><tspan x="558.8">vorticity_equation</tspan></text></a>
+<a href="#decl-vorticity_gradient" class="n lemma" data-n="ns-enstrophy-plane.vorticity_gradient"><rect x="141" y="338" width="158" height="28" rx="6"/><text x="220" y="357" class="m"><tspan x="220">vorticity_gradient</tspan></text></a>
+<a href="#decl-partialD_comm" class="n lemma" data-n="ns-enstrophy-plane.partialD_comm"><rect x="99" y="610" width="158" height="28" rx="6"/><text x="178" y="629" class="m"><tspan x="178">partialD_comm</tspan></text></a>
+<a href="#decl-vorticity_eq" class="n lemma" data-n="ns-enstrophy-plane.vorticity_eq"><rect x="439" y="466" width="158" height="28" rx="6"/><text x="518" y="485" class="m"><tspan x="518">vorticity_eq</tspan></text></a>
+<a href="#decl-fderiv_apply_comp" class="n lemma" data-n="ns-enstrophy-plane.fderiv_apply_comp"><rect x="141" y="666" width="158" height="28" rx="6"/><text x="220" y="685" class="m"><tspan x="220">fderiv_apply_comp</tspan></text></a>
+<a href="#decl-vorticity_laplacian" class="n lemma" data-n="ns-enstrophy-plane.vorticity_laplacian"><rect x="495" y="338" width="158" height="28" rx="6"/><text x="574" y="357" class="m"><tspan x="574">vorticity_laplacian</tspan></text></a>
+<a href="#decl-partialD_add" class="n lemma" data-n="ns-enstrophy-plane.partialD_add"><rect x="311" y="666" width="158" height="28" rx="6"/><text x="390" y="685" class="m"><tspan x="390">partialD_add</tspan></text></a>
+<a href="#decl-partialD_sub" class="n lemma" data-n="ns-enstrophy-plane.partialD_sub"><rect x="481" y="666" width="158" height="28" rx="6"/><text x="560" y="685" class="m"><tspan x="560">partialD_sub</tspan></text></a>
+<a href="#decl-vorticity_transport" class="n lemma" data-n="ns-enstrophy-plane.vorticity_transport"><rect x="509" y="394" width="158" height="28" rx="6"/><text x="588" y="413" class="m"><tspan x="588">vorticity_transport</tspan></text></a>
+<a href="#decl-partialD_mul" class="n lemma" data-n="ns-enstrophy-plane.partialD_mul"><rect x="183" y="722" width="158" height="28" rx="6"/><text x="262" y="741" class="m"><tspan x="262">partialD_mul</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-divergence_eq_sum" class="n lemma away" data-n="ns-periodic-uniqueness.divergence_eq_sum"><rect x="353" y="722" width="158" height="44" rx="6"/><text x="432" y="741" class="m"><tspan x="432">divergence_eq_sum</tspan><tspan class="sub" x="432" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-differentiable_gradient" class="n lemma" data-n="ns-enstrophy-plane.differentiable_gradient"><rect x="537" y="722" width="158" height="44" rx="6"/><text x="616" y="741" class="m"><tspan x="616">differentiable_</tspan><tspan x="616" dy="16">gradient</tspan></text></a>
+<a href="#decl-differentiable_laplacian" class="n lemma" data-n="ns-enstrophy-plane.differentiable_laplacian"><rect x="199" y="794" width="158" height="44" rx="6"/><text x="278" y="813" class="m"><tspan x="278">differentiable_</tspan><tspan x="278" dy="16">laplacian</tspan></text></a>
+<a href="#decl-hasFDerivAt_derivWithin" class="n lemma" data-n="ns-enstrophy-plane.hasFDerivAt_derivWithin"><rect x="231.3" y="394" width="158" height="44" rx="6"/><text x="310.3" y="413" class="m"><tspan x="310.3">hasFDerivAt_</tspan><tspan x="310.3" dy="16">derivWithin</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasDerivWithinAt_time" class="n lemma away" data-n="ns-periodic-uniqueness.hasDerivWithinAt_time"><rect x="29" y="794" width="158" height="44" rx="6"/><text x="108" y="813" class="m"><tspan x="108">hasDerivWithinAt_time</tspan><tspan class="sub" x="108" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-vorticity_add" class="n lemma" data-n="ns-enstrophy-plane.vorticity_add"><rect x="546.1" y="794" width="158" height="28" rx="6"/><text x="625.1" y="813" class="m"><tspan x="625.1">vorticity_add</tspan></text></a>
+<a href="#decl-vorticity_const_smul" class="n lemma" data-n="ns-enstrophy-plane.vorticity_const_smul"><rect x="15" y="866" width="158" height="28" rx="6"/><text x="94" y="885" class="m"><tspan x="94">vorticity_const_smul</tspan></text></a>
+<a href="#decl-vorticity_derivWithin" class="n lemma" data-n="ns-enstrophy-plane.vorticity_derivWithin"><rect x="311" y="338" width="158" height="28" rx="6"/><text x="390" y="357" class="m"><tspan x="390">vorticity_derivWithin</tspan></text></a>
+<a href="#decl-vorticity_sub" class="n lemma" data-n="ns-enstrophy-plane.vorticity_sub"><rect x="363.1" y="866" width="158" height="28" rx="6"/><text x="442.1" y="885" class="m"><tspan x="442.1">vorticity_sub</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-contDiff_slice" class="n lemma away" data-n="ns-periodic-uniqueness.contDiff_slice"><rect x="533.1" y="866" width="158" height="44" rx="6"/><text x="612.1" y="885" class="m"><tspan x="612.1">contDiff_slice</tspan><tspan class="sub" x="612.1" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-IsOnePeriodic.vorticity" class="n lemma" data-n="ns-enstrophy-plane.IsOnePeriodic.vorticity"><rect x="139.8" y="266" width="158" height="44" rx="6"/><text x="218.8" y="285" class="m"><tspan x="218.8">IsOnePeriodic</tspan><tspan x="218.8" dy="16">.vorticity</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-IsOnePeriodic.fderiv" class="n lemma away" data-n="ns-periodic-uniqueness.IsOnePeriodic.fderiv"><rect x="1" y="938" width="158" height="44" rx="6"/><text x="80" y="957" class="m"><tspan x="80">IsOnePeriodic.fderiv</tspan><tspan class="sub" x="80" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integrableOn_box" class="n lemma away" data-n="ns-periodic-uniqueness.integrableOn_box"><rect x="423" y="938" width="158" height="44" rx="6"/><text x="502" y="957" class="m"><tspan x="502">integrableOn_box</tspan><tspan class="sub" x="502" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="607" y="938" width="158" height="60" rx="6"/><text x="686" y="957" class="m"><tspan x="686">integral_box_</tspan><tspan x="686" dy="16">transport</tspan><tspan class="sub" x="686" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="515" y="1026" width="158" height="44" rx="6"/><text x="594" y="1045" class="m"><tspan x="594">integral_box_viscous</tspan><tspan class="sub" x="594" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasDerivWithinAt_energy" class="n lemma away" data-n="ns-periodic-uniqueness.hasDerivWithinAt_energy"><rect x="371.8" y="178" width="158" height="60" rx="6"/><text x="450.8" y="197" class="m"><tspan x="450.8">hasDerivWithinAt_</tspan><tspan x="450.8" dy="16">energy</tspan><tspan class="sub" x="450.8" dy="16">from Smooth periodic…</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 598 1416" width="598" height="1416" role="group" aria-label="In the plane, the total spin of a flow never grows: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-enstrophy-plane"><path d="M439 78C439 92 439 92 439 106"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane" data-b="ns-enstrophy-plane.enstrophy_deriv_nonpos"><path d="M439 150C439 164 521 164 521 178"/><path class="ah" d="M521 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane" data-b="ns-periodic-uniqueness.hasDerivWithinAt_energy"><path d="M439 150C439 164 357 164 357 178"/><path class="ah" d="M357 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_vorticity" data-b="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><path d="M225.5 294C225.5 308 84.7 308 84.7 322V366C84.7 380 43.4 380 43.4 394V422C43.4 436 2 436 2 450V494C2 508 91 508 91 522"/><path class="ah" d="M91 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_vorticity" data-b="ns-enstrophy-plane.vorticity_eq_spin"><path d="M225.5 294C225.5 308 70.7 308 70.7 322V366C70.7 380 86 380 86 394V422C86 436 91 436 91 450"/><path class="ah" d="M91 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiffOn_fderivWithin_joint" data-b="ns-enstrophy-plane.uniqueDiffOn_halfSpace"><path d="M91 566C91 580 16 580 16 594V638C16 652 241 652 241 666"/><path class="ah" d="M241 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq_spin" data-b="ns-enstrophy-plane.spin_apply"><path d="M91 478C91 500 2 500 2 522V566C2 580 2 580 2 594V638C2 652 77 652 77 666"/><path class="ah" d="M77 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq_spin" data-b="ns-periodic-uniqueness.hasFDerivAt_space"><path d="M91 478C91 500 180 500 180 522V566C180 580 30 580 30 594V638C30 652 330 652 330 666V710C330 724 105 724 105 738"/><path class="ah" d="M105 738l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.vorticity_equation"><path d="M521 222C521 244 426.2 244 426.2 266"/><path class="ah" d="M426.2 266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.IsOnePeriodic.vorticity"><path d="M521 222C521 244 519.4 244 519.4 266V294C519.4 308 538.7 308 538.7 322V366C538.7 380 554 380 554 394V422C554 436 554 436 554 450V494C554 508 554 508 554 522V566C554 580 479 580 479 594"/><path class="ah" d="M479 594l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-enstrophy-plane.contDiffOn_vorticity"><path d="M521 222C521 244 225.5 244 225.5 266"/><path class="ah" d="M225.5 266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M521 222C521 244 547.4 244 547.4 266V294C547.4 308 566.7 308 566.7 322V366C566.7 380 582 380 582 394V422C582 436 582 436 582 450V494C582 508 582 508 582 522V566C582 580 582 580 582 594V638C582 652 582 652 582 666V710C582 724 582 724 582 738V782C582 796 582 796 582 810V854C582 868 582 868 582 882V910C582 924 582 924 582 938V966C582 980 582 980 582 994V1038C582 1052 582 1052 582 1066V1126C582 1140 580.4 1140 580.4 1154V1182C580.4 1196 559.4 1196 559.4 1210V1254C559.4 1268 507 1268 507 1282"/><path class="ah" d="M507 1282l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M521 222C521 244 533.4 244 533.4 266V294C533.4 308 552.7 308 552.7 322V366C552.7 380 568 380 568 394V422C568 436 568 436 568 450V494C568 508 568 508 568 522V566C568 580 568 580 568 594V638C568 652 568 652 568 666V710C568 724 568 724 568 738V782C568 796 568 796 568 810V854C568 868 568 868 568 882V910C568 924 568 924 568 938V966C568 980 568 980 568 994V1038C568 1052 568 1052 568 1066V1126C568 1140 566.4 1140 566.4 1154V1182C566.4 1196 545.4 1196 545.4 1210V1254C545.4 1268 418 1268 418 1282V1326C418 1340 357 1340 357 1354"/><path class="ah" d="M357 1354l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.enstrophy_deriv_nonpos" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M521 222C521 244 561.4 244 561.4 266V294C561.4 308 580.7 308 580.7 322V366C580.7 380 596 380 596 394V422C596 436 596 436 596 450V494C596 508 596 508 596 522V566C596 580 596 580 596 594V638C596 652 596 652 596 666V710C596 724 596 724 596 738V782C596 796 596 796 596 810V854C596 868 596 868 596 882V910C596 924 596 924 596 938V966C596 980 596 980 596 994V1038C596 1052 596 1052 596 1066V1126C596 1140 596 1140 596 1154V1182C596 1196 596 1196 596 1210V1254C596 1268 596 1268 596 1282V1326C596 1340 521 1340 521 1354"/><path class="ah" d="M521 1354l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiff_laplacian" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M283 550C283 572 72 572 72 594V638C72 652 372 652 372 666V710C372 724 297 724 297 738"/><path class="ah" d="M297 738l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.contDiff_laplacian" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M283 550C283 572 58 572 58 594V638C58 652 358 652 358 666V710C358 724 208 724 208 738V782C208 796 147 796 147 810"/><path class="ah" d="M147 810l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_gradient"><path d="M426.2 294C426.2 308 351.7 308 351.7 322"/><path class="ah" d="M351.7 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_laplacian"><path d="M426.2 294C426.2 308 262.7 308 262.7 322V366C262.7 380 189 380 189 394"/><path class="ah" d="M189 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_transport"><path d="M426.2 294C426.2 308 440.7 308 440.7 322V366C440.7 380 381 380 381 394"/><path class="ah" d="M381 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.differentiable_gradient"><path d="M426.2 294C426.2 308 482.7 308 482.7 322V366C482.7 380 498 380 498 394V422C498 436 498 436 498 450V494C498 508 498 508 498 522V566C498 580 348 580 348 594V638C348 652 498 652 498 666V710C498 724 498 724 498 738V782C498 796 498 796 498 810V854C498 868 487.9 868 487.9 882V910C487.9 924 477.9 924 477.9 938V966C477.9 980 423 980 423 994"/><path class="ah" d="M423 994l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.differentiable_laplacian"><path d="M426.2 294C426.2 308 496.7 308 496.7 322V366C496.7 380 512 380 512 394V422C512 436 512 436 512 450V494C512 508 512 508 512 522V566C512 580 362 580 362 594V638C362 652 512 652 512 666V710C512 724 512 724 512 738V782C512 796 512 796 512 810V854C512 868 512 868 512 882V910C512 924 512 924 512 938V966C512 980 512 980 512 994V1038C512 1052 437 1052 437 1066"/><path class="ah" d="M437 1066l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_add"><path d="M426.2 294C426.2 308 454.7 308 454.7 322V366C454.7 380 470 380 470 394V422C470 436 470 436 470 450V494C470 508 470 508 470 522V566C470 580 320 580 320 594V638C320 652 470 652 470 666V710C470 724 470 724 470 738V782C470 796 470 796 470 810V854C470 868 459.9 868 459.9 882V910C459.9 924 449.9 924 449.9 938V966C449.9 980 320 980 320 994V1038C320 1052 286.4 1052 286.4 1066V1126C286.4 1140 252.7 1140 252.7 1154"/><path class="ah" d="M252.7 1154l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_const_smul"><path d="M426.2 294C426.2 308 510.7 308 510.7 322V366C510.7 380 526 380 526 394V422C526 436 526 436 526 450V494C526 508 526 508 526 522V566C526 580 376 580 376 594V638C376 652 526 652 526 666V710C526 724 526 724 526 738V782C526 796 526 796 526 810V854C526 868 526 868 526 882V910C526 924 526 924 526 938V966C526 980 526 980 526 994V1038C526 1052 526 1052 526 1066V1126C526 1140 449.4 1140 449.4 1154"/><path class="ah" d="M449.4 1154l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_derivWithin"><path d="M426.2 294C426.2 308 173.7 308 173.7 322"/><path class="ah" d="M173.7 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-enstrophy-plane.vorticity_sub"><path d="M426.2 294C426.2 308 468.7 308 468.7 322V366C468.7 380 484 380 484 394V422C484 436 484 436 484 450V494C484 508 484 508 484 522V566C484 580 334 580 334 594V638C334 652 484 652 484 666V710C484 724 484 724 484 738V782C484 796 484 796 484 810V854C484 868 473.9 868 473.9 882V910C473.9 924 463.9 924 463.9 938V966C463.9 980 334 980 334 994V1038C334 1052 337.9 1052 337.9 1066V1126C337.9 1140 341.7 1140 341.7 1154V1182C341.7 1196 278.4 1196 278.4 1210"/><path class="ah" d="M278.4 1210l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_equation" data-b="ns-periodic-uniqueness.contDiff_slice"><path d="M426.2 294C426.2 308 524.7 308 524.7 322V366C524.7 380 540 380 540 394V422C540 436 540 436 540 450V494C540 508 540 508 540 522V566C540 580 390 580 390 594V638C390 652 540 652 540 666V710C540 724 540 724 540 738V782C540 796 540 796 540 810V854C540 868 540 868 540 882V910C540 924 540 924 540 938V966C540 980 540 980 540 994V1038C540 1052 540 1052 540 1066V1126C540 1140 538.4 1140 538.4 1154V1182C538.4 1196 442.4 1196 442.4 1210"/><path class="ah" d="M442.4 1210l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_gradient" data-b="ns-enstrophy-plane.partialD_comm"><path d="M351.7 350C351.7 372 292 372 292 394V422C292 436 400 436 400 450V494C400 508 414 508 414 522V566C414 580 278 580 278 594V638C278 652 428 652 428 666V710C428 724 428 724 428 738V782C428 796 353 796 353 810"/><path class="ah" d="M353 810l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_gradient" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M351.7 350C351.7 372 278 372 278 394V422C278 436 358 436 358 450V494C358 508 372 508 372 522V566C372 580 161 580 161 594"/><path class="ah" d="M161 594l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_eq" data-b="ns-enstrophy-plane.fderiv_apply_comp"><path d="M161 622C161 644 386 644 386 666V710C386 724 386 724 386 738V782C386 796 236 796 236 810V854C236 868 135.5 868 135.5 882"/><path class="ah" d="M135.5 882l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.contDiff_laplacian"><path d="M189 422C189 436 344 436 344 450V494C344 508 283 508 283 522"/><path class="ah" d="M283 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_add"><path d="M189 422C189 436 386 436 386 450V494C386 508 400 508 400 522V566C400 580 264 580 264 594V638C264 652 414 652 414 666V710C414 724 414 724 414 738V782C414 796 264 796 264 810V854C264 868 313.5 868 313.5 882"/><path class="ah" d="M313.5 882l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_comm"><path d="M189 422C189 436 400 436 400 450V494C400 508 414 508 414 522V566C414 580 278 580 278 594V638C278 652 428 652 428 666V710C428 724 428 724 428 738V782C428 796 353 796 353 810"/><path class="ah" d="M353 810l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.partialD_sub"><path d="M189 422C189 436 372 436 372 450V494C372 508 386 508 386 522V566C386 580 250 580 250 594V638C250 652 400 652 400 666V710C400 724 400 724 400 738V782C400 796 250 796 250 810V854C250 868 224.5 868 224.5 882V910C224.5 924 182.9 924 182.9 938"/><path class="ah" d="M182.9 938l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_laplacian" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M189 422C189 436 358 436 358 450V494C358 508 372 508 372 522V566C372 580 161 580 161 594"/><path class="ah" d="M161 594l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M381 422C381 436 428 436 428 450V494C428 508 442 508 442 522V566C442 580 72 580 72 594V638C72 652 372 652 372 666V710C372 724 297 724 297 738"/><path class="ah" d="M297 738l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_add"><path d="M381 422C381 436 386 436 386 450V494C386 508 400 508 400 522V566C400 580 264 580 264 594V638C264 652 414 652 414 666V710C414 724 414 724 414 738V782C414 796 264 796 264 810V854C264 868 313.5 868 313.5 882"/><path class="ah" d="M313.5 882l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_comm"><path d="M381 422C381 436 400 436 400 450V494C400 508 414 508 414 522V566C414 580 278 580 278 594V638C278 652 428 652 428 666V710C428 724 428 724 428 738V782C428 796 353 796 353 810"/><path class="ah" d="M353 810l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_mul"><path d="M381 422C381 436 442 436 442 450V494C442 508 456 508 456 522V566C456 580 306 580 306 594V638C306 652 456 652 456 666V710C456 724 456 724 456 738V782C456 796 456 796 456 810V854C456 868 416.5 868 416.5 882V910C416.5 924 360.9 924 360.9 938"/><path class="ah" d="M360.9 938l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.partialD_sub"><path d="M381 422C381 436 372 436 372 450V494C372 508 386 508 386 522V566C386 580 250 580 250 594V638C250 652 400 652 400 666V710C400 724 400 724 400 738V782C400 796 250 796 250 810V854C250 868 224.5 868 224.5 882V910C224.5 924 182.9 924 182.9 938"/><path class="ah" d="M182.9 938l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-enstrophy-plane.vorticity_eq"><path d="M381 422C381 436 358 436 358 450V494C358 508 372 508 372 522V566C372 580 161 580 161 594"/><path class="ah" d="M161 594l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_transport" data-b="ns-periodic-uniqueness.divergence_eq_sum"><path d="M381 422C381 436 414 436 414 450V494C414 508 428 508 428 522V566C428 580 292 580 292 594V638C292 652 442 652 442 666V710C442 724 442 724 442 738V782C442 796 442 796 442 810V854C442 868 402.5 868 402.5 882V910C402.5 924 271.9 924 271.9 938V966C271.9 980 231 980 231 994"/><path class="ah" d="M231 994l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><path d="M255 494C255 508 91 508 91 522"/><path class="ah" d="M91 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-periodic-uniqueness.hasDerivWithinAt_time"><path d="M255 494C255 508 194 508 194 522V566C194 580 44 580 44 594V638C44 652 344 652 344 666V710C344 724 194 724 194 738V782C194 796 58 796 58 810V854C58 868 46.5 868 46.5 882V910C46.5 924 56.7 924 56.7 938V966C56.7 980 66.8 980 66.8 994V1038C66.8 1052 77 1052 77 1066"/><path class="ah" d="M77 1066l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.hasFDerivAt_derivWithin" data-b="ns-periodic-uniqueness.hasFDerivAt_space"><path d="M255 494C255 508 180 508 180 522V566C180 580 30 580 30 594V638C30 652 330 652 330 666V710C330 724 105 724 105 738"/><path class="ah" d="M105 738l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_derivWithin" data-b="ns-enstrophy-plane.hasFDerivAt_derivWithin"><path d="M173.7 366C173.7 380 100 380 100 394V422C100 436 255 436 255 450"/><path class="ah" d="M255 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.vorticity_derivWithin" data-b="ns-enstrophy-plane.vorticity_eq_spin"><path d="M173.7 366C173.7 380 86 380 86 394V422C86 436 91 436 91 450"/><path class="ah" d="M91 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-enstrophy-plane.IsOnePeriodic.vorticity" data-b="ns-periodic-uniqueness.IsOnePeriodic.fderiv"><path d="M479 638C479 652 554 652 554 666V710C554 724 554 724 554 738V782C554 796 554 796 554 810V854C554 868 554 868 554 882V910C554 924 554 924 554 938V966C554 980 554 980 554 994V1038C554 1052 554 1052 554 1066V1126C554 1140 552.4 1140 552.4 1154V1182C552.4 1196 531.4 1196 531.4 1210V1254C531.4 1268 329 1268 329 1282"/><path class="ah" d="M329 1282l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="363" y="2" width="152" height="76" rx="14"/><text x="439" y="21"><tspan x="439">Navier–Stokes</tspan><tspan x="439" dy="16">existence and</tspan><tspan x="439" dy="16">smoothness</tspan><tspan class="sub" x="439" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-enstrophy_antitone" class="n theorem" data-n="ns-enstrophy-plane"><rect x="324" y="106" width="230" height="44" rx="6"/><text x="439" y="125"><tspan x="439">In the plane, the total spin of</tspan><tspan x="439" dy="16">a flow never grows</tspan></text></a>
+<a href="#decl-contDiffOn_vorticity" class="n lemma" data-n="ns-enstrophy-plane.contDiffOn_vorticity"><rect x="149.5" y="266" width="152" height="28" rx="6"/><text x="225.5" y="285" class="m"><tspan x="225.5">contDiffOn_vorticity</tspan></text></a>
+<a href="#decl-contDiffOn_fderivWithin_joint" class="n lemma" data-n="ns-enstrophy-plane.contDiffOn_fderivWithin_joint"><rect x="15" y="522" width="152" height="44" rx="6"/><text x="91" y="541" class="m"><tspan x="91">contDiffOn_</tspan><tspan x="91" dy="16">fderivWithin_joint</tspan></text></a>
+<a href="#decl-uniqueDiffOn_halfSpace" class="n lemma" data-n="ns-enstrophy-plane.uniqueDiffOn_halfSpace"><rect x="165" y="666" width="152" height="44" rx="6"/><text x="241" y="685" class="m"><tspan x="241">uniqueDiffOn_</tspan><tspan x="241" dy="16">halfSpace</tspan></text></a>
+<a href="#decl-vorticity_eq_spin" class="n lemma" data-n="ns-enstrophy-plane.vorticity_eq_spin"><rect x="15" y="450" width="152" height="28" rx="6"/><text x="91" y="469" class="m"><tspan x="91">vorticity_eq_spin</tspan></text></a>
+<a href="#decl-spin_apply" class="n lemma" data-n="ns-enstrophy-plane.spin_apply"><rect x="1" y="666" width="152" height="28" rx="6"/><text x="77" y="685" class="m"><tspan x="77">spin_apply</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasFDerivAt_space" class="n lemma away" data-n="ns-periodic-uniqueness.hasFDerivAt_space"><rect x="29" y="738" width="152" height="44" rx="6"/><text x="105" y="757" class="m"><tspan x="105">hasFDerivAt_space</tspan><tspan class="sub" x="105" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-enstrophy_deriv_nonpos" class="n lemma" data-n="ns-enstrophy-plane.enstrophy_deriv_nonpos"><rect x="445" y="178" width="152" height="44" rx="6"/><text x="521" y="197" class="m"><tspan x="521">enstrophy_deriv_</tspan><tspan x="521" dy="16">nonpos</tspan></text></a>
+<a href="#decl-contDiff_laplacian" class="n lemma" data-n="ns-enstrophy-plane.contDiff_laplacian"><rect x="207" y="522" width="152" height="28" rx="6"/><text x="283" y="541" class="m"><tspan x="283">contDiff_laplacian</tspan></text></a>
+<a href="#decl-contDiff_partialD" class="n lemma" data-n="ns-enstrophy-plane.contDiff_partialD"><rect x="221" y="738" width="152" height="28" rx="6"/><text x="297" y="757" class="m"><tspan x="297">contDiff_partialD</tspan></text></a>
+<a href="#decl-laplacian_eq_partialD" class="n lemma" data-n="ns-enstrophy-plane.laplacian_eq_partialD"><rect x="71" y="810" width="152" height="44" rx="6"/><text x="147" y="829" class="m"><tspan x="147">laplacian_eq_</tspan><tspan x="147" dy="16">partialD</tspan></text></a>
+<a href="#decl-vorticity_equation" class="n lemma" data-n="ns-enstrophy-plane.vorticity_equation"><rect x="350.2" y="266" width="152" height="28" rx="6"/><text x="426.2" y="285" class="m"><tspan x="426.2">vorticity_equation</tspan></text></a>
+<a href="#decl-vorticity_gradient" class="n lemma" data-n="ns-enstrophy-plane.vorticity_gradient"><rect x="275.7" y="322" width="152" height="28" rx="6"/><text x="351.7" y="341" class="m"><tspan x="351.7">vorticity_gradient</tspan></text></a>
+<a href="#decl-partialD_comm" class="n lemma" data-n="ns-enstrophy-plane.partialD_comm"><rect x="277" y="810" width="152" height="28" rx="6"/><text x="353" y="829" class="m"><tspan x="353">partialD_comm</tspan></text></a>
+<a href="#decl-vorticity_eq" class="n lemma" data-n="ns-enstrophy-plane.vorticity_eq"><rect x="85" y="594" width="152" height="28" rx="6"/><text x="161" y="613" class="m"><tspan x="161">vorticity_eq</tspan></text></a>
+<a href="#decl-fderiv_apply_comp" class="n lemma" data-n="ns-enstrophy-plane.fderiv_apply_comp"><rect x="59.5" y="882" width="152" height="28" rx="6"/><text x="135.5" y="901" class="m"><tspan x="135.5">fderiv_apply_comp</tspan></text></a>
+<a href="#decl-vorticity_laplacian" class="n lemma" data-n="ns-enstrophy-plane.vorticity_laplacian"><rect x="113" y="394" width="152" height="28" rx="6"/><text x="189" y="413" class="m"><tspan x="189">vorticity_laplacian</tspan></text></a>
+<a href="#decl-partialD_add" class="n lemma" data-n="ns-enstrophy-plane.partialD_add"><rect x="237.5" y="882" width="152" height="28" rx="6"/><text x="313.5" y="901" class="m"><tspan x="313.5">partialD_add</tspan></text></a>
+<a href="#decl-partialD_sub" class="n lemma" data-n="ns-enstrophy-plane.partialD_sub"><rect x="106.9" y="938" width="152" height="28" rx="6"/><text x="182.9" y="957" class="m"><tspan x="182.9">partialD_sub</tspan></text></a>
+<a href="#decl-vorticity_transport" class="n lemma" data-n="ns-enstrophy-plane.vorticity_transport"><rect x="305" y="394" width="152" height="28" rx="6"/><text x="381" y="413" class="m"><tspan x="381">vorticity_transport</tspan></text></a>
+<a href="#decl-partialD_mul" class="n lemma" data-n="ns-enstrophy-plane.partialD_mul"><rect x="284.9" y="938" width="152" height="28" rx="6"/><text x="360.9" y="957" class="m"><tspan x="360.9">partialD_mul</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-divergence_eq_sum" class="n lemma away" data-n="ns-periodic-uniqueness.divergence_eq_sum"><rect x="155" y="994" width="152" height="44" rx="6"/><text x="231" y="1013" class="m"><tspan x="231">divergence_eq_sum</tspan><tspan class="sub" x="231" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-differentiable_gradient" class="n lemma" data-n="ns-enstrophy-plane.differentiable_gradient"><rect x="347" y="994" width="152" height="44" rx="6"/><text x="423" y="1013" class="m"><tspan x="423">differentiable_</tspan><tspan x="423" dy="16">gradient</tspan></text></a>
+<a href="#decl-differentiable_laplacian" class="n lemma" data-n="ns-enstrophy-plane.differentiable_laplacian"><rect x="361" y="1066" width="152" height="44" rx="6"/><text x="437" y="1085" class="m"><tspan x="437">differentiable_</tspan><tspan x="437" dy="16">laplacian</tspan></text></a>
+<a href="#decl-hasFDerivAt_derivWithin" class="n lemma" data-n="ns-enstrophy-plane.hasFDerivAt_derivWithin"><rect x="179" y="450" width="152" height="44" rx="6"/><text x="255" y="469" class="m"><tspan x="255">hasFDerivAt_</tspan><tspan x="255" dy="16">derivWithin</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasDerivWithinAt_time" class="n lemma away" data-n="ns-periodic-uniqueness.hasDerivWithinAt_time"><rect x="1" y="1066" width="152" height="60" rx="6"/><text x="77" y="1085" class="m"><tspan x="77">hasDerivWithinAt_</tspan><tspan x="77" dy="16">time</tspan><tspan class="sub" x="77" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-vorticity_add" class="n lemma" data-n="ns-enstrophy-plane.vorticity_add"><rect x="176.7" y="1154" width="152" height="28" rx="6"/><text x="252.7" y="1173" class="m"><tspan x="252.7">vorticity_add</tspan></text></a>
+<a href="#decl-vorticity_const_smul" class="n lemma" data-n="ns-enstrophy-plane.vorticity_const_smul"><rect x="373.4" y="1154" width="152" height="28" rx="6"/><text x="449.4" y="1173" class="m"><tspan x="449.4">vorticity_const_smul</tspan></text></a>
+<a href="#decl-vorticity_derivWithin" class="n lemma" data-n="ns-enstrophy-plane.vorticity_derivWithin"><rect x="97.7" y="322" width="152" height="44" rx="6"/><text x="173.7" y="341" class="m"><tspan x="173.7">vorticity_</tspan><tspan x="173.7" dy="16">derivWithin</tspan></text></a>
+<a href="#decl-vorticity_sub" class="n lemma" data-n="ns-enstrophy-plane.vorticity_sub"><rect x="202.4" y="1210" width="152" height="28" rx="6"/><text x="278.4" y="1229" class="m"><tspan x="278.4">vorticity_sub</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-contDiff_slice" class="n lemma away" data-n="ns-periodic-uniqueness.contDiff_slice"><rect x="366.4" y="1210" width="152" height="44" rx="6"/><text x="442.4" y="1229" class="m"><tspan x="442.4">contDiff_slice</tspan><tspan class="sub" x="442.4" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-IsOnePeriodic.vorticity" class="n lemma" data-n="ns-enstrophy-plane.IsOnePeriodic.vorticity"><rect x="403" y="594" width="152" height="44" rx="6"/><text x="479" y="613" class="m"><tspan x="479">IsOnePeriodic</tspan><tspan x="479" dy="16">.vorticity</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-IsOnePeriodic.fderiv" class="n lemma away" data-n="ns-periodic-uniqueness.IsOnePeriodic.fderiv"><rect x="253" y="1282" width="152" height="44" rx="6"/><text x="329" y="1301" class="m"><tspan x="329">IsOnePeriodic.fderiv</tspan><tspan class="sub" x="329" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integrableOn_box" class="n lemma away" data-n="ns-periodic-uniqueness.integrableOn_box"><rect x="431" y="1282" width="152" height="44" rx="6"/><text x="507" y="1301" class="m"><tspan x="507">integrableOn_box</tspan><tspan class="sub" x="507" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="281" y="1354" width="152" height="60" rx="6"/><text x="357" y="1373" class="m"><tspan x="357">integral_box_</tspan><tspan x="357" dy="16">transport</tspan><tspan class="sub" x="357" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="445" y="1354" width="152" height="44" rx="6"/><text x="521" y="1373" class="m"><tspan x="521">integral_box_viscous</tspan><tspan class="sub" x="521" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-hasDerivWithinAt_energy" class="n lemma away" data-n="ns-periodic-uniqueness.hasDerivWithinAt_energy"><rect x="281" y="178" width="152" height="60" rx="6"/><text x="357" y="197" class="m"><tspan x="357">hasDerivWithinAt_</tspan><tspan x="357" dy="16">energy</tspan><tspan class="sub" x="357" dy="16">from Smooth periodic…</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (27 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-enstrophy-plane">Walk through the whole graph</a>, with 3 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>v</mi></math> be a smooth flow in the plane that repeats in a box, with no outside force and viscosity <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. Its vorticity</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ω</mi><mo>=</mo><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\omega = \partial_1 v_2 - \partial_2 v_1</code></pre></details></div>
+<p class="cont">says how fast the fluid spins at each point. We show that the enstrophy <math><mrow><msub><mo movablelimits="false">∫</mo><mi>B</mi></msub><msup><mi>ω</mi><mn>2</mn></msup></mrow></math> over one box <math><mi>B</mi></math> never grows.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>The curl of each term <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Take the curl of the equation <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi></mrow></math>. The curl of a gradient is <math><mn>0</mn></math>, so the pressure drops out. The curl of <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi></mrow></math> is <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>ω</mi></mrow></math>. The curl of <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi></mrow></math> is <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>ω</mi></mrow></math> plus a term that is the divergence of <math><mi>v</mi></math> times <math><mi>ω</mi></math>, and the divergence is <math><mn>0</mn></math>. In space there is one more term, <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ω</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi></mrow></math>, which stretches the vorticity. In the plane it does not exist.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>vorticity_gradient</code></summary>
+<div class="target" id="decl-vorticity_gradient"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A gradient does not spin. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_gradient</span> {p : Space <span class="h1">2</span> → ℝ} (hp : ContDiff ℝ <span class="h1">2</span> p) (x : Space <span class="h1">2</span>) :
+    vorticity (gradient p) x = <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_gradient"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_gradient"><code><span class="h2">  have</span> hD : ContDiff ℝ <span class="h1">1</span> (fderiv ℝ p) := hp.fderiv_right (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> hg : ContDiff ℝ <span class="h1">1</span> (gradient p) := (toDual ℝ (Space <span class="h1">2</span>)).symm.contDiff.comp hD
+<span class="h2">  have</span> hi : ∀ i, (<span class="h2">fun</span> y => gradient p y i) = partialD i p := <span class="h2">by</span>
+    intro i
+    funext y
+<span class="h2">    have</span> h : inner ℝ (gradient p y) (EuclideanSpace.single i (<span class="h1">1</span> : ℝ)) =
+        fderiv ℝ p y (EuclideanSpace.single i <span class="h1">1</span>) := <span class="h2">by</span> simp only [gradient, toDual_symm_apply]
+    rw [EuclideanSpace.inner_single_right, one_mul] at h
+    exact h
+  rw [vorticity_eq hg]
+  simp only [hi]
+  rw [partialD_comm hp <span class="h1">0</span><span class="h1"> 1</span>, sub_self]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD_comm" title="Lean lemma, proved here: partialD_comm"><code>partialD_comm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_eq" title="Lean lemma, proved here: vorticity_eq"><code>vorticity_eq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_laplacian</code></summary>
+<div class="target" id="decl-vorticity_laplacian"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The vorticity of the Laplacian is the Laplacian of the vorticity. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_laplacian</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : ContDiff ℝ <span class="h1">3</span> v) (x : Space <span class="h1">2</span>) :
+    vorticity (Δ v) x = Δ (vorticity v) x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 22 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_laplacian"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_laplacian"><code><span class="h2">  have</span> hc : ∀ i, ContDiff ℝ <span class="h1">3</span><span class="h2"> fun</span> y => v y i := <span class="h2">fun</span> i => <span class="h2">by</span> fun_prop
+<span class="h2">  have</span> h1 : ∀ i j, ContDiff ℝ <span class="h1">2</span> (partialD j <span class="h2">fun</span> y => v y i) := <span class="h2">fun</span> i j =>
+    contDiff_partialD (hc i) (<span class="h2">by</span> norm_num) j
+<span class="h2">  have</span> h2 : ∀ i j k, ContDiff ℝ <span class="h1">1</span> (partialD k (partialD j <span class="h2">fun</span> y => v y i)) := <span class="h2">fun</span> i j k =>
+    contDiff_partialD (h1 i j) (<span class="h2">by</span> norm_num) k
+<span class="h2">  have</span> hL : ∀ i, (<span class="h2">fun</span> y => Δ v y i) = <span class="h2">fun</span> y => partialD <span class="h1">0</span> (partialD <span class="h1">0</span><span class="h2"> fun</span> y => v y i) y +
+      partialD <span class="h1">1</span> (partialD <span class="h1">1</span><span class="h2"> fun</span> y => v y i) y := <span class="h2">by</span>
+    intro i
+    rw [← laplacian_eq_partialD ((hc i).of_le (<span class="h2">by</span> norm_num))]
+    funext y
+    exact ((hv.contDiffAt.of_le (<span class="h2">by</span> norm_num)).laplacian_CLM_comp_left
+      (l := (EuclideanSpace.proj i : Space <span class="h1">2</span> →L[ℝ] ℝ))).symm
+<span class="h2">  have</span> h12 : ∀ i j, ContDiff ℝ <span class="h1">1</span> (partialD j <span class="h2">fun</span> y => v y i) := <span class="h2">fun</span> i j => (h1 i j).of_le (<span class="h2">by</span> norm_num)
+  rw [vorticity_eq (contDiff_laplacian hv (<span class="h2">by</span> norm_num)), vorticity_eq (hv.of_le (<span class="h2">by</span> norm_num)),
+    laplacian_eq_partialD ((h1 <span class="h1">1</span><span class="h1"> 0</span>).sub (h1 <span class="h1">0</span><span class="h1"> 1</span>))]
+  simp only [hL]
+  rw [partialD_add (h2 _ _ _) (h2 _ _ _), partialD_add (h2 _ _ _) (h2 _ _ _),
+    partialD_sub (h12 _ _) (h12 _ _), partialD_sub (h12 _ _) (h12 _ _),
+    partialD_sub (h2 _ _ _) (h2 _ _ _), partialD_sub (h2 _ _ _) (h2 _ _ _),
+    partialD_comm (h1 <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span><span class="h1"> 1</span>, partialD_comm ((hc <span class="h1">1</span>).of_le (<span class="h2">by</span> norm_num)) <span class="h1">0</span><span class="h1"> 1</span>,
+    partialD_comm (h1 <span class="h1">0</span><span class="h1"> 0</span>) <span class="h1">1</span><span class="h1"> 0</span>, partialD_comm ((hc <span class="h1">0</span>).of_le (<span class="h2">by</span> norm_num)) <span class="h1">1</span><span class="h1"> 0</span>]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_partialD" title="Lean lemma, proved here: contDiff_partialD"><code>contDiff_partialD</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_comm" title="Lean lemma, proved here: partialD_comm"><code>partialD_comm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_add" title="Lean lemma, proved here: partialD_add"><code>partialD_add</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_sub" title="Lean lemma, proved here: partialD_sub"><code>partialD_sub</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_eq" title="Lean lemma, proved here: vorticity_eq"><code>vorticity_eq</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-laplacian_eq_partialD" title="Lean lemma, proved here: laplacian_eq_partialD"><code>laplacian_eq_partialD</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiff_laplacian" title="Lean lemma, proved here: contDiff_laplacian"><code>contDiff_laplacian</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_transport</code></summary>
+<div class="target" id="decl-vorticity_transport"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- In the plane a divergence-free flow only carries its vorticity along; nothing stretches it. This fails in space. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_transport</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : ContDiff ℝ <span class="h1">2</span> v) (hdiv : ∀ x, divergence v x = <span class="h1">0</span>)
+    (x : Space <span class="h1">2</span>) : vorticity (<span class="h2">fun</span> y => fderiv ℝ v y (v y)) x = fderiv ℝ (vorticity v) x (v x) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 23 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_transport"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_transport"><code><span class="h2">  have</span> hv1 : ContDiff ℝ <span class="h1">1</span> v := hv.of_le (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> hc : ∀ i, ContDiff ℝ <span class="h1">2</span><span class="h2"> fun</span> y => v y i := <span class="h2">fun</span> i => <span class="h2">by</span> fun_prop
+<span class="h2">  have</span> hc1 : ∀ i, ContDiff ℝ <span class="h1">1</span><span class="h2"> fun</span> y => v y i := <span class="h2">fun</span> i => <span class="h2">by</span> fun_prop
+<span class="h2">  have</span> h1 : ∀ i j, ContDiff ℝ <span class="h1">1</span> (partialD j <span class="h2">fun</span> y => v y i) := <span class="h2">fun</span> i j =>
+    contDiff_partialD (hc i) (<span class="h2">by</span> norm_num) j
+<span class="h2">  have</span> two : ∀ (g : Space <span class="h1">2</span> → ℝ) y w, fderiv ℝ g y w = w <span class="h1">0</span> * partialD <span class="h1">0</span> g y + w <span class="h1">1</span> * partialD <span class="h1">1</span> g y := <span class="h2">by</span>
+    intro g y w
+<span class="h2">    have</span> hw : w = w <span class="h1">0</span> • EuclideanSpace.single <span class="h1">0</span> (<span class="h1">1</span> : ℝ) + w <span class="h1">1</span> • EuclideanSpace.single <span class="h1">1</span> (<span class="h1">1</span> : ℝ) := <span class="h2">by</span>
+      ext j; fin_cases j &#x3C;;> simp
+    conv_lhs => rw [hw]
+    simp [partialD]
+<span class="h2">  have</span> hT : ContDiff ℝ <span class="h1">1</span><span class="h2"> fun</span> y => fderiv ℝ v y (v y) := (hv.fderiv_right (<span class="h2">by</span> norm_num)).clm_apply hv1
+<span class="h2">  have</span> hd := hdiv x
+  rw [divergence_eq_sum, Fin.sum_univ_two, fderiv_apply_comp hv1, fderiv_apply_comp hv1] at hd
+  change partialD <span class="h1">0</span> (<span class="h2">fun</span> y => v y <span class="h1">0</span>) x + partialD <span class="h1">1</span> (<span class="h2">fun</span> y => v y <span class="h1">1</span>) x = <span class="h1">0</span> at hd
+  rw [vorticity_eq hT, vorticity_eq hv1, two]
+  simp only [fderiv_apply_comp hv1, two]
+  rw [partialD_add ((hc1 <span class="h1">0</span>).mul (h1 <span class="h1">1</span><span class="h1"> 0</span>)) ((hc1 <span class="h1">1</span>).mul (h1 <span class="h1">1</span><span class="h1"> 1</span>)),
+    partialD_add ((hc1 <span class="h1">0</span>).mul (h1 <span class="h1">0</span><span class="h1"> 0</span>)) ((hc1 <span class="h1">1</span>).mul (h1 <span class="h1">0</span><span class="h1"> 1</span>)),
+    partialD_sub (h1 _ _) (h1 _ _), partialD_sub (h1 _ _) (h1 _ _)]
+  simp only [partialD_mul (hc1 _) (h1 _ _)]
+  rw [partialD_comm (hc <span class="h1">1</span>) <span class="h1">0</span><span class="h1"> 1</span>, partialD_comm (hc <span class="h1">0</span>) <span class="h1">1</span><span class="h1"> 0</span>]
+  linear_combination (partialD <span class="h1">0</span> (<span class="h2">fun</span> y => v y <span class="h1">1</span>) x - partialD <span class="h1">1</span> (<span class="h2">fun</span> y => v y <span class="h1">0</span>) x) * hd</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_partialD" title="Lean lemma, proved here: contDiff_partialD"><code>contDiff_partialD</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_comm" title="Lean lemma, proved here: partialD_comm"><code>partialD_comm</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_add" title="Lean lemma, proved here: partialD_add"><code>partialD_add</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_sub" title="Lean lemma, proved here: partialD_sub"><code>partialD_sub</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD_mul" title="Lean lemma, proved here: partialD_mul"><code>partialD_mul</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-fderiv_apply_comp" title="Lean lemma, proved here: fderiv_apply_comp"><code>fderiv_apply_comp</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_eq" title="Lean lemma, proved here: vorticity_eq"><code>vorticity_eq</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>The vorticity equation <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Space and time derivatives may be exchanged, because <math><mi>v</mi></math> is smooth. So</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ω</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>ω</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>ω</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\partial_t\omega + (v\cdot\nabla)\omega = \nu\Delta\omega.</code></pre></details></div>
+<p class="cont">The vorticity is carried along by the flow and spread out by friction. It is smooth and repeats like <math><mi>v</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>contDiffOn_vorticity</code></summary>
+<div class="target" id="decl-contDiffOn_vorticity"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity of a smooth flow is smooth in space and time together. -/</span>
+<span class="h2">theorem</span><span class="h4"> contDiffOn_vorticity</span> {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici <span class="h1">0</span>)) :
+    ContDiffOn ℝ ∞ (↿<span class="h2">fun</span> (x : Space <span class="h1">2</span>) (t : ℝ) => vorticity (v · t) x) (univ ×ˢ Ici <span class="h1">0</span>) :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiffOn_vorticity"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiffOn_vorticity"><code>  (spin.contDiff.comp_contDiffOn (contDiffOn_fderivWithin_joint hv)).congr
+<span class="h2">    fun</span> z hz => vorticity_eq_spin hv z.<span class="h1">1</span> hz.<span class="h1">2</span></code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity_eq_spin" title="Lean lemma, proved here: vorticity_eq_spin"><code>vorticity_eq_spin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_fderivWithin_joint" title="Lean lemma, proved here: contDiffOn_fderivWithin_joint"><code>contDiffOn_fderivWithin_joint</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>IsOnePeriodic.vorticity</code></summary>
+<div class="target" id="decl-IsOnePeriodic.vorticity"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity of a periodic flow is periodic. -/</span>
+<span class="h2">theorem</span><span class="h4"> IsOnePeriodic.vorticity</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : IsOnePeriodic v) :
+    IsOnePeriodic (vorticity v) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-IsOnePeriodic.vorticity"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of IsOnePeriodic.vorticity"><code>  intro x i
+  simp only [ClayNavierStokes.vorticity, hv.fderiv x i]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_derivWithin</code></summary>
+<div class="target" id="decl-vorticity_derivWithin"><pre class="shiki stmt"><code><span class="h3">/-- Space and time derivatives may be exchanged: the vorticity of `∂ₜv` is `∂ₜ` of the vorticity. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_derivWithin</span> {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici <span class="h1">0</span>))
+    {t : ℝ} (ht : <span class="h1">0</span> ≤ t) (x : Space <span class="h1">2</span>) :
+    vorticity (<span class="h2">fun</span> y => derivWithin (v y ·) (Ici <span class="h1">0</span>) t) x =
+      derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x) (Ici <span class="h1">0</span>) t := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 13 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_derivWithin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_derivWithin"><code><span class="h2">  have</span> h := hasDerivWithinAt_time (u := <span class="h2">fun</span> y s => fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>) (y, s))
+    (contDiffOn_fderivWithin_joint hv) x ht
+<span class="h2">  have</span> hs : HasDerivWithinAt (<span class="h2">fun</span> s => vorticity (v · s) x) _ (Ici <span class="h1">0</span>) t :=
+    (spin.hasFDerivAt.comp_hasDerivWithinAt t h).congr (<span class="h2">fun</span> s hs => vorticity_eq_spin hv x hs)
+      (vorticity_eq_spin hv x ht)
+<span class="h2">  have</span> hmem : ((x, t) : Space <span class="h1">2</span> × ℝ) ∈ halfSpace <span class="h1">2</span> := ⟨mem_univ _, ht⟩
+<span class="h2">  have</span> hcl : ((x, t) : Space <span class="h1">2</span> × ℝ) ∈ closure (interior (halfSpace <span class="h1">2</span>)) := <span class="h2">by</span>
+    rw [interior_prod_eq, closure_prod_eq, interior_univ, closure_univ, interior_Ici, closure_Ioi]
+    exact hmem
+<span class="h2">  have</span> sym : IsSymmSndFDerivWithinAt ℝ (↿v) (halfSpace <span class="h1">2</span>) (x, t) :=
+    (hv (x, t) hmem).isSymmSndFDerivWithinAt (<span class="h2">by</span> simp) (uniqueDiffOn_halfSpace <span class="h1">2</span>) hcl hmem
+  rw [hs.derivWithin (uniqueDiffOn_Ici <span class="h1">0</span> t ht), vorticity, (hasFDerivAt_derivWithin hv ht x).fderiv, spin_apply]
+  exact congrArg₂ (<span class="h2">fun</span> a b : Space <span class="h1">2</span> => a <span class="h1">1</span> - b <span class="h1">0</span>) (sym _ _) (sym _ _)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-hasFDerivAt_derivWithin" title="Lean lemma, proved here: hasFDerivAt_derivWithin"><code>hasFDerivAt_derivWithin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-spin_apply" title="Lean lemma, proved here: spin_apply"><code>spin_apply</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-uniqueDiffOn_halfSpace" title="Lean lemma, proved here: uniqueDiffOn_halfSpace"><code>uniqueDiffOn_halfSpace</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_eq_spin" title="Lean lemma, proved here: vorticity_eq_spin"><code>vorticity_eq_spin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_fderivWithin_joint" title="Lean lemma, proved here: contDiffOn_fderivWithin_joint"><code>contDiffOn_fderivWithin_joint</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_equation</code></summary>
+<div class="target" id="decl-vorticity_equation"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity equation in the plane: `∂ₜω + v·∇ω = νΔω`. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_equation</span> {nu : ℝ} {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {t : ℝ} (ht : <span class="h1">0</span> ≤ t) (x : Space <span class="h1">2</span>) :
+    derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x) (Ici <span class="h1">0</span>) t + fderiv ℝ (vorticity (v · t)) x (v x t) =
+      nu * Δ (vorticity (v · t)) x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_equation"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_equation"><code><span class="h2">  have</span> sv : ContDiff ℝ ∞ (v · t) := contDiff_slice hv.velocity_smooth ht
+<span class="h2">  have</span> sp : ContDiff ℝ ∞ (p · t) := contDiff_slice hv.pressure_smooth ht
+<span class="h2">  have</span> dt : DifferentiableAt ℝ (<span class="h2">fun</span> y => fderiv ℝ (v · t) y (v y t)) x :=
+    (((sv.fderiv_right (m := <span class="h1">1</span>) (<span class="h2">by</span> simp)).differentiable one_ne_zero) x).clm_apply
+      (sv.differentiable (<span class="h2">by</span> simp) x)
+<span class="h2">  have</span> dl := differentiable_laplacian sv x
+<span class="h2">  have</span> e : (<span class="h2">fun</span> y => derivWithin (v y ·) (Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) y (v y t)) =
+<span class="h2">      fun</span> y => nu • Δ (v · t) y - gradient (p · t) y := <span class="h2">by</span>
+    funext y
+    simpa <span class="h2">using</span> hv.navier_stokes y t ht
+<span class="h2">  have</span> key := congrArg (vorticity · x) e
+  simp only at key
+  rw [vorticity_add (hasFDerivAt_derivWithin hv.velocity_smooth ht x).differentiableAt dt,
+    vorticity_sub (a := <span class="h2">fun</span> y => nu • Δ (v · t) y) (dl.const_smul nu) (differentiable_gradient sp x),
+    vorticity_const_smul nu dl,
+    vorticity_derivWithin hv.velocity_smooth ht,
+    vorticity_transport (contDiff_infty.<span class="h1">1</span> sv <span class="h1">2</span>) (<span class="h2">fun</span> y => hv.div_free y t ht),
+    vorticity_laplacian (contDiff_infty.<span class="h1">1</span> sv <span class="h1">3</span>),
+    vorticity_gradient (contDiff_infty.<span class="h1">1</span> sp <span class="h1">2</span>), sub_zero] at key
+  exact key</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity_gradient" title="Lean lemma, proved here: vorticity_gradient"><code>vorticity_gradient</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_laplacian" title="Lean lemma, proved here: vorticity_laplacian"><code>vorticity_laplacian</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_transport" title="Lean lemma, proved here: vorticity_transport"><code>vorticity_transport</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_add" title="Lean lemma, proved here: vorticity_add"><code>vorticity_add</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_sub" title="Lean lemma, proved here: vorticity_sub"><code>vorticity_sub</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_const_smul" title="Lean lemma, proved here: vorticity_const_smul"><code>vorticity_const_smul</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-hasFDerivAt_derivWithin" title="Lean lemma, proved here: hasFDerivAt_derivWithin"><code>hasFDerivAt_derivWithin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_derivWithin" title="Lean lemma, proved here: vorticity_derivWithin"><code>vorticity_derivWithin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-differentiable_laplacian" title="Lean lemma, proved here: differentiable_laplacian"><code>differentiable_laplacian</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-differentiable_gradient" title="Lean lemma, proved here: differentiable_gradient"><code>differentiable_gradient</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>The enstrophy goes down <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Multiply by <math><mrow><mn>2</mn><mi>ω</mi></mrow></math> and integrate over the box. Being carried along by a flow without divergence adds nothing, and friction only takes away, as in the proof of uniqueness. So the derivative of <math><mrow><msub><mo movablelimits="false">∫</mo><mi>B</mi></msub><msup><mi>ω</mi><mn>2</mn></msup></mrow></math> is at most <math><mn>0</mn></math>, and the enstrophy does not increase.</p>
+<p>This bounds the gradient of <math><mi>v</mi></math> in the mean at all times. Together with other estimates it is the first step of the proof that flows in the plane stay smooth. Those steps are not proved here.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>enstrophy_deriv_nonpos</code></summary>
+<div class="target" id="decl-enstrophy_deriv_nonpos"><pre class="shiki stmt"><code><span class="h3">/-- The enstrophy does not grow: transport moves it, viscosity removes it. -/</span>
+<span class="h2">theorem</span><span class="h4"> enstrophy_deriv_nonpos</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {t : ℝ} (ht : <span class="h1">0</span> ≤ t) :
+    ∫ x <span class="h2">in</span> box <span class="h1">2</span>, <span class="h1">2</span> * inner ℝ
+      (derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x • (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span> : Space <span class="h1">2</span>)) (Ici <span class="h1">0</span>) t)
+      (vorticity (v · t) x • (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span> : Space <span class="h1">2</span>)) ≤ <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 36 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-enstrophy_deriv_nonpos"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of enstrophy_deriv_nonpos"><code><span class="h2">  let</span> e : Space <span class="h1">2</span> := EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>
+<span class="h2">  let</span> w : Space <span class="h1">2</span> → ℝ := vorticity (v · t)
+<span class="h2">  let</span> W : Space <span class="h1">2</span> → Space <span class="h1">2</span> := <span class="h2">fun</span> x => w x • e
+<span class="h2">  have</span> sv : ContDiff ℝ ∞ (v · t) := contDiff_slice hv.velocity_smooth ht
+<span class="h2">  have</span> hj := contDiffOn_vorticity hv.velocity_smooth
+<span class="h2">  have</span> sw : ContDiff ℝ ∞ w := contDiff_slice hj ht
+<span class="h2">  have</span> sW : ContDiff ℝ ∞ W := sw.smul contDiff_const
+<span class="h2">  have</span> pv := hv.isOnePeriodic_velocity t ht
+<span class="h2">  have</span> pW : IsOnePeriodic W := <span class="h2">fun</span> x i => congrArg (· • e) (pv.vorticity x i)
+<span class="h2">  have</span> hfd : ∀ x y, fderiv ℝ W x y = fderiv ℝ w x y • e := <span class="h2">fun</span> x y => <span class="h2">by</span>
+    rw [((sw.differentiable (<span class="h2">by</span> simp) x).hasFDerivAt.smul_const e).fderiv]
+    simp
+<span class="h2">  have</span> hlap : ∀ x, Δ W x = Δ w x • e := <span class="h2">fun</span> x =>
+    (sw.contDiffAt.of_le (<span class="h2">by</span> simp)).laplacian_CLM_comp_left (l := ContinuousLinearMap.toSpanSingleton ℝ e)
+<span class="h2">  have</span> hdt : ∀ x, derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x • e) (Ici <span class="h1">0</span>) t =
+      nu • Δ W x - fderiv ℝ W x (v x t) := <span class="h2">by</span>
+    intro x
+<span class="h2">    have</span> h := (hasDerivWithinAt_time hj x ht).differentiableWithinAt.hasDerivWithinAt
+    rw [(h.smul_const e).derivWithin (uniqueDiffOn_Ici <span class="h1">0</span> t ht), hfd, hlap, smul_smul, ← sub_smul]
+    exact congrArg (· • e) (eq_sub_of_add_eq (vorticity_equation hv ht x))
+<span class="h2">  have</span> cL : Continuous <span class="h2">fun</span> x => inner ℝ (Δ W x) (W x) :=
+    (contDiff_laplacian (m := <span class="h1">0</span>) sW (<span class="h2">by</span> simp)).continuous.inner sW.continuous
+<span class="h2">  have</span> cT : Continuous <span class="h2">fun</span> x => inner ℝ (fderiv ℝ W x (v x t)) (W x) :=
+    ((sW.continuous_fderiv (<span class="h2">by</span> simp)).clm_apply sv.continuous).inner sW.continuous
+<span class="h2">  have</span> iL := integral_box_viscous (sW.of_le (<span class="h2">by</span> simp)) pW
+<span class="h2">  have</span> iT := integral_box_transport (sv.of_le (<span class="h2">by</span> simp)) (sW.of_le (<span class="h2">by</span> simp)) pv pW <span class="h2">fun</span> x => hv.div_free x t ht
+<span class="h2">  have</span> hpt : ∀ x, <span class="h1">2</span> * inner ℝ (derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x • e) (Ici <span class="h1">0</span>) t) (W x) =
+<span class="h1">      2</span> * nu * inner ℝ (Δ W x) (W x) - <span class="h1">2</span> * inner ℝ (fderiv ℝ W x (v x t)) (W x) := <span class="h2">by</span>
+    intro x
+    rw [hdt, inner_sub_left, real_inner_smul_left]
+    ring
+  change ∫ x <span class="h2">in</span> box <span class="h1">2</span>, <span class="h1">2</span> * inner ℝ (derivWithin (<span class="h2">fun</span> s => vorticity (v · s) x • e) (Ici <span class="h1">0</span>) t) (W x) ≤ <span class="h1">0</span>
+  simp_rw [hpt]
+  rw [integral_sub (integrableOn_box (cL.const_mul _)) (integrableOn_box (cT.const_mul _)),
+    integral_const_mul, integral_const_mul, iT, mul_zero, sub_zero]
+  exact mul_nonpos_of_nonneg_of_nonpos (<span class="h2">by</span> positivity) iL</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_laplacian" title="Lean lemma, proved here: contDiff_laplacian"><code>contDiff_laplacian</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_equation" title="Lean lemma, proved here: vorticity_equation"><code>vorticity_equation</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_vorticity" title="Lean lemma, proved here: contDiffOn_vorticity"><code>contDiffOn_vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>enstrophy_antitone</code></summary>
+<div class="target" id="decl-enstrophy_antitone"><pre class="shiki stmt"><code><span class="h3">/-- For a smooth periodic flow in the plane without outside force, with viscosity `ν ≥ 0`, the integral of the squared</span>
+<span class="h3">vorticity over one period does not grow with time. It does not say that a solution exists. -/</span>
+<span class="h2">theorem</span><span class="h4"> enstrophy_antitone</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {s t : ℝ} (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t) :
+    ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · t) x ^ <span class="h1">2</span> ≤
+      ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · s) x ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 15 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-enstrophy_antitone"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of enstrophy_antitone"><code><span class="h2">  let</span> d : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span> := <span class="h2">fun</span> x r => vorticity (v · r) x • EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>
+<span class="h2">  have</span> hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Ici <span class="h1">0</span>) :=
+    (contDiffOn_vorticity hv.velocity_smooth).smul contDiffOn_const
+<span class="h2">  have</span> hE := <span class="h2">fun</span> r (hr : r ∈ Ici (<span class="h1">0</span> : ℝ)) => hasDerivWithinAt_energy hd hr
+<span class="h2">  have</span> anti : AntitoneOn (<span class="h2">fun</span> r => ∫ x <span class="h2">in</span> box <span class="h1">2</span>, ‖d x r‖ ^ <span class="h1">2</span>) (Ici <span class="h1">0</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> hat : ∀ r ∈ interior (Ici (<span class="h1">0</span> : ℝ)), HasDerivAt (<span class="h2">fun</span> r => ∫ x <span class="h2">in</span> box <span class="h1">2</span>, ‖d x r‖ ^ <span class="h1">2</span>) _ r :=
+<span class="h2">      fun</span> r hr => (hE r (interior_subset hr)).hasDerivAt (mem_interior_iff_mem_nhds.<span class="h1">1</span> hr)
+    refine antitoneOn_of_deriv_nonpos (convex_Ici <span class="h1">0</span>) (<span class="h2">fun</span> r hr => (hE r hr).continuousWithinAt)
+      (<span class="h2">fun</span> r hr => (hat r hr).differentiableAt.differentiableWithinAt) <span class="h2">fun</span> r hr => ?_
+    rw [(hat r hr).deriv]
+    exact enstrophy_deriv_nonpos hnu hv (interior_subset hr)
+<span class="h2">  have</span> hn : ∀ x r, ‖d x r‖ ^ <span class="h1">2</span> = vorticity (v · r) x ^ <span class="h1">2</span> := <span class="h2">fun</span> x r => <span class="h2">by</span> simp [d, norm_smul]
+<span class="h2">  have</span> h := anti hs (hs.trans hst) hst
+  simp only [hn] at h
+  exact h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-enstrophy_deriv_nonpos" title="Lean lemma, proved here: enstrophy_deriv_nonpos"><code>enstrophy_deriv_nonpos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_vorticity" title="Lean lemma, proved here: contDiffOn_vorticity"><code>contDiffOn_vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>23 December 2026, 20:37 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/dfff80904eece6aab038c4cd7fc830724176130f">dfff809</a></td></tr>
+<tr><td>23 December 2026, 20:40 UTC</td><td>The proof, without gaps</td><td><a href="https://github.com/8007342/lean/commit/3d49988a949eaaf6f635655c9b9087729eea4416">3d49988</a></td></tr>
+<tr><td>23 December 2026, 20:47 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/84f1e13b125ef5adb21a10f5cd4f95ff0aeabb23">84f1e13</a></td></tr>
+<tr><td>23 December 2026, 20:48 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/84f1e13b125ef5adb21a10f5cd4f95ff0aeabb23">84f1e13</a></td></tr>
+</tbody></table></div>
+<p>The statement is older than the proof in the history. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The statement and an outline of eight lemmas were committed first, all eight open. Two agents of the slim type lean-prover then proved four lemmas each, at the same time, without waiting for each other. They used 40,799 and 58,927 tokens, 4 checks each, and 65 s and 90 s. Lean took 10 s and 13 s of that. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/plan/bottlenecks.md">plan/bottlenecks.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The time the coordinator took to write the statement and the outline.</li>
+<li>The tokens of the coordinator.</li>
+<li>The drafts that Lean refused, as files.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated and split into eight lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Tau Ceti proves that the enstrophy decreases in the plane, in all of the plane rather than in a repeating box, for positive viscosity and for strong solutions, which is a wider class than ours. Ours is for smooth periodic flows and also covers viscosity zero, the Euler equations. BlowupZoo and weighted-enstrophy-identities have balance laws for the enstrophy in space.</p>
+<p class="small">Searched on 23 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/TauCetiProject/TauCeti/blob/ab545a05a8/TauCeti/Analysis/PDE/Incompressible/Enstrophy.lean#L718">Tau Ceti: decay of the enstrophy in the plane</a>. For strong solutions on all of the plane, with ν &gt; 0. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/BenFrohman/weighted-enstrophy-identities/blob/919ef908e0/WeightedEnstrophy/Smooth.lean#L115">weighted-enstrophy-identities</a>. The balance of the enstrophy in space, on the three-dimensional torus. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/lean-dojo/BlowupZoo/blob/4b2cf4d4bf/NavierStokes/Regularity/Enstrophy.lean#L156">BlowupZoo: the balance of the Dirichlet energy</a>. In space, for compactly supported slices. We read the statement in the source and did not build it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Vorticity">Vorticity on Wikipedia</a>. The definition, and the vorticity equation in the plane. Read in part.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-Enstrophy"><p class="small"><a href="/blob/943f8996e2f9c7858ba6b9c429a7acc869af801c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Vorticity
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: in the plane, the enstrophy of a smooth periodic flow never grows</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">A classical fact, stated for this project: a step towards global regularity in the plane</span>
+<span class="h3">(rung 11 in `research/lean/millennium-formalisation-status.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> MeasureTheory
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-Vorticity"><p class="small"><a href="/blob/97b0ea9a411498450ebc12b38be2b47dc7bb1f90.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Definition: the vorticity of a flow in the plane</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project.</span>
+<span class="h3">Lean's derivative is 0 where a function has none, so this means what it should only for differentiable flows.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Enstrophy"><p class="small"><a href="/blob/02007d3cb04ed91fc364e52009f090c7961292c9.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.Enstrophy.Equation
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.EnergyDeriv
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Transport
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Viscous
+
+<span class="h2">open</span> MeasureTheory Set ContDiff InnerProductSpace
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-enstrophy_deriv_nonpos" title="Lean lemma, proved here: enstrophy_deriv_nonpos"><code>enstrophy_deriv_nonpos</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-enstrophy_antitone" title="Lean lemma, proved here: enstrophy_antitone"><code>enstrophy_antitone</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma contDiff_partialD <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Curl"><p class="small"><a href="/blob/77ec42f8c4bbd757afebea6fb0ab4021cb9d2ded.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Vorticity
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.IntegralFDeriv
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes
+
+<span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre>
+<details class="decl" open><summary>Lean definition: <code>partialD</code></summary>
+<div class="target" id="decl-partialD"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The partial derivative in direction `j` of a function on the plane. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> partialD</span> (j : Fin <span class="h1">2</span>) (g : Space <span class="h1">2</span> → F) (x : Space <span class="h1">2</span>) : F :=
+  fderiv ℝ g x (EuclideanSpace.single j <span class="h1">1</span>)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>contDiff_partialD</code></summary>
+<div class="target" id="decl-contDiff_partialD"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> contDiff_partialD</span> {m k : ℕ∞ω} {g : Space <span class="h1">2</span> → F} (hg : ContDiff ℝ k g) (h : m + <span class="h1">1</span> ≤ k) (j : Fin <span class="h1">2</span>) :
+    ContDiff ℝ m (partialD j g) :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiff_partialD"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiff_partialD"><code>  (hg.fderiv_right h).clm_apply contDiff_const</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>partialD_comm</code></summary>
+<div class="target" id="decl-partialD_comm"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Second partial derivatives commute. -/</span>
+<span class="h2">theorem</span><span class="h4"> partialD_comm</span> {g : Space <span class="h1">2</span> → F} (hg : ContDiff ℝ <span class="h1">2</span> g) (i j : Fin <span class="h1">2</span>) :
+    partialD i (partialD j g) = partialD j (partialD i g) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_comm"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_comm"><code><span class="h2">  have</span> hD : ContDiff ℝ <span class="h1">1</span> (fderiv ℝ g) := hg.fderiv_right (<span class="h2">by</span> norm_num)
+<span class="h2">  have</span> key : ∀ i j x, partialD i (partialD j g) x =
+      fderiv ℝ (fderiv ℝ g) x (EuclideanSpace.single i <span class="h1">1</span>) (EuclideanSpace.single j <span class="h1">1</span>) := <span class="h2">by</span>
+    intro i j x
+<span class="h2">    have</span> h1 := (hD.differentiable one_ne_zero x).hasFDerivAt.clm_apply
+      (hasFDerivAt_const (EuclideanSpace.single j (<span class="h1">1</span> : ℝ) : Space <span class="h1">2</span>) x)
+    change fderiv ℝ (<span class="h2">fun</span> y => fderiv ℝ g y (EuclideanSpace.single j <span class="h1">1</span>)) x _ = _
+    rw [h1.fderiv]
+    simp
+  funext x
+  rw [key, key]
+  exact (hg.contDiffAt.isSymmSndFDerivAt (<span class="h2">by</span> simp)) _ _</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>partialD_add</code></summary>
+<div class="target" id="decl-partialD_add"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> partialD_add</span> {f g : Space <span class="h1">2</span> → F} (hf : ContDiff ℝ <span class="h1">1</span> f) (hg : ContDiff ℝ <span class="h1">1</span> g) (j : Fin <span class="h1">2</span>) :
+    partialD j (<span class="h2">fun</span> y => f y + g y) = <span class="h2">fun</span> y => partialD j f y + partialD j g y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_add"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_add"><code>  funext x
+  simp [partialD, fderiv_fun_add (hf.differentiable one_ne_zero x) (hg.differentiable one_ne_zero x)]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>partialD_sub</code></summary>
+<div class="target" id="decl-partialD_sub"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> partialD_sub</span> {f g : Space <span class="h1">2</span> → F} (hf : ContDiff ℝ <span class="h1">1</span> f) (hg : ContDiff ℝ <span class="h1">1</span> g) (j : Fin <span class="h1">2</span>) :
+    partialD j (<span class="h2">fun</span> y => f y - g y) = <span class="h2">fun</span> y => partialD j f y - partialD j g y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_sub"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_sub"><code>  funext x
+  simp [partialD, fderiv_fun_sub (hf.differentiable one_ne_zero x) (hg.differentiable one_ne_zero x)]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>partialD_mul</code></summary>
+<div class="target" id="decl-partialD_mul"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> partialD_mul</span> {f g : Space <span class="h1">2</span> → ℝ} (hf : ContDiff ℝ <span class="h1">1</span> f) (hg : ContDiff ℝ <span class="h1">1</span> g) (j : Fin <span class="h1">2</span>) (x : Space <span class="h1">2</span>) :
+    partialD j (<span class="h2">fun</span> y => f y * g y) x = partialD j f x * g x + f x * partialD j g x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_mul"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_mul"><code>  simp [partialD, fderiv_fun_mul (hf.differentiable one_ne_zero x) (hg.differentiable one_ne_zero x)]
+  ring</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>fderiv_apply_comp</code></summary>
+<div class="target" id="decl-fderiv_apply_comp"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A component of the derivative is the derivative of the component. -/</span>
+<span class="h2">theorem</span><span class="h4"> fderiv_apply_comp</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : ContDiff ℝ <span class="h1">1</span> v) (x w : Space <span class="h1">2</span>) (i : Fin <span class="h1">2</span>) :
+    fderiv ℝ v x w i = fderiv ℝ (<span class="h2">fun</span> y => v y i) x w := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-fderiv_apply_comp"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of fderiv_apply_comp"><code><span class="h2">  have</span> := ((EuclideanSpace.proj i : Space <span class="h1">2</span> →L[ℝ] ℝ).hasFDerivAt.comp x
+    (hv.differentiable one_ne_zero x).hasFDerivAt).fderiv
+  exact (congrArg (<span class="h2">fun</span> A => A w) this).symm</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_eq</code></summary>
+<div class="target" id="decl-vorticity_eq"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> vorticity_eq</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : ContDiff ℝ <span class="h1">1</span> v) :
+    vorticity v = <span class="h2">fun</span> x => partialD <span class="h1">0</span> (<span class="h2">fun</span> y => v y <span class="h1">1</span>) x - partialD <span class="h1">1</span> (<span class="h2">fun</span> y => v y <span class="h1">0</span>) x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_eq"><code>  funext x
+  simp only [vorticity, partialD, fderiv_apply_comp hv]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-fderiv_apply_comp" title="Lean lemma, proved here: fderiv_apply_comp"><code>fderiv_apply_comp</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>laplacian_eq_partialD</code></summary>
+<div class="target" id="decl-laplacian_eq_partialD"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h3">/-- The Laplacian in the plane in coordinates. -/</span>
+<span class="h2">theorem</span><span class="h4"> laplacian_eq_partialD</span> {g : Space <span class="h1">2</span> → F} (hg : ContDiff ℝ <span class="h1">2</span> g) :
+    Δ g = <span class="h2">fun</span> x => partialD <span class="h1">0</span> (partialD <span class="h1">0</span> g) x + partialD <span class="h1">1</span> (partialD <span class="h1">1</span> g) x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-laplacian_eq_partialD"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of laplacian_eq_partialD"><code><span class="h2">  have</span> hD : ContDiff ℝ <span class="h1">1</span> (fderiv ℝ g) := hg.fderiv_right (<span class="h2">by</span> norm_num)
+  funext x
+  rw [laplacian_eq_iteratedFDeriv_orthonormalBasis g (EuclideanSpace.basisFun (Fin <span class="h1">2</span>) ℝ)]
+<span class="h2">  have</span> key : ∀ i, partialD i (partialD i g) x =
+      fderiv ℝ (fderiv ℝ g) x (EuclideanSpace.single i <span class="h1">1</span>) (EuclideanSpace.single i <span class="h1">1</span>) := <span class="h2">by</span>
+    intro i
+<span class="h2">    have</span> h1 := (hD.differentiable one_ne_zero x).hasFDerivAt.clm_apply
+      (hasFDerivAt_const (EuclideanSpace.single i (<span class="h1">1</span> : ℝ) : Space <span class="h1">2</span>) x)
+    change fderiv ℝ (<span class="h2">fun</span> y => fderiv ℝ g y (EuclideanSpace.single i <span class="h1">1</span>)) x _ = _
+    rw [h1.fderiv]
+    simp
+  simp [iteratedFDeriv_two_apply, key]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>contDiff_laplacian</code></summary>
+<div class="target" id="decl-contDiff_laplacian"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F]</code></pre><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> contDiff_laplacian</span> {m k : ℕ∞ω} {g : Space <span class="h1">2</span> → F} (hg : ContDiff ℝ k g) (h : m + <span class="h1">1</span> + <span class="h1">1</span> ≤ k) :
+    ContDiff ℝ m (Δ g) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiff_laplacian"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiff_laplacian"><code><span class="h2">  have</span> h2 : (<span class="h1">2</span> : ℕ∞ω) ≤ k := le_trans (<span class="h2">by</span> rw [add_assoc, one_add_one_eq_two]; exact le_add_self) h
+  rw [laplacian_eq_partialD (hg.of_le h2)]
+  exact (contDiff_partialD (contDiff_partialD hg h <span class="h1">0</span>) le_rfl <span class="h1">0</span>).add
+    (contDiff_partialD (contDiff_partialD hg h <span class="h1">1</span>) le_rfl <span class="h1">1</span>)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiff_partialD" title="Lean lemma, proved here: contDiff_partialD"><code>contDiff_partialD</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-laplacian_eq_partialD" title="Lean lemma, proved here: laplacian_eq_partialD"><code>laplacian_eq_partialD</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_gradient" title="Lean lemma, proved here: vorticity_gradient"><code>vorticity_gradient</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_laplacian" title="Lean lemma, proved here: vorticity_laplacian"><code>vorticity_laplacian</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_transport" title="Lean lemma, proved here: vorticity_transport"><code>vorticity_transport</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma vorticity_add <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Equation"><p class="small"><a href="/blob/377cb9f578e119c6a6fa4202af355917d6e055f4.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.Enstrophy.Smooth
+<span class="h2">import</span> LeanBoard.Proofs.Enstrophy.Curl
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<details class="decl" open><summary>Lean statement: <code>vorticity_add</code></summary>
+<div class="target" id="decl-vorticity_add"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> vorticity_add</span> {a b : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {x : Space <span class="h1">2</span>} (ha : DifferentiableAt ℝ a x)
+    (hb : DifferentiableAt ℝ b x) : vorticity (<span class="h2">fun</span> y => a y + b y) x = vorticity a x + vorticity b x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_add"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_add"><code>  simp only [vorticity, fderiv_fun_add ha hb, _root_.add_apply, PiLp.add_apply]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_sub</code></summary>
+<div class="target" id="decl-vorticity_sub"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> vorticity_sub</span> {a b : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {x : Space <span class="h1">2</span>} (ha : DifferentiableAt ℝ a x)
+    (hb : DifferentiableAt ℝ b x) : vorticity (<span class="h2">fun</span> y => a y - b y) x = vorticity a x - vorticity b x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_sub"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_sub"><code>  simp only [vorticity, fderiv_fun_sub ha hb, _root_.sub_apply, PiLp.sub_apply]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_const_smul</code></summary>
+<div class="target" id="decl-vorticity_const_smul"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> vorticity_const_smul</span> {a : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {x : Space <span class="h1">2</span>} (c : ℝ) (ha : DifferentiableAt ℝ a x) :
+    vorticity (<span class="h2">fun</span> y => c • a y) x = c * vorticity a x := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_const_smul"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_const_smul"><code>  simp only [vorticity, fderiv_fun_const_smul ha, _root_.smul_apply, PiLp.smul_apply, smul_eq_mul]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>hasFDerivAt_derivWithin</code></summary>
+<div class="target" id="decl-hasFDerivAt_derivWithin"><pre class="shiki stmt"><code><span class="h3">/-- The space derivative of `∂ₜv`, read off the second joint derivative. -/</span>
+<span class="h2">theorem</span><span class="h4"> hasFDerivAt_derivWithin</span> {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici <span class="h1">0</span>))
+    {t : ℝ} (ht : <span class="h1">0</span> ≤ t) (x : Space <span class="h1">2</span>) :
+    HasFDerivAt (<span class="h2">fun</span> y => derivWithin (v y ·) (Ici <span class="h1">0</span>) t)
+      ((ContinuousLinearMap.apply ℝ (Space <span class="h1">2</span>) ((<span class="h1">0</span>, <span class="h1">1</span>) : Space <span class="h1">2</span> × ℝ)).comp
+        ((fderivWithin ℝ (fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>)) (halfSpace <span class="h1">2</span>) (x, t)).comp
+          (.inl ℝ (Space <span class="h1">2</span>) ℝ))) x := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-hasFDerivAt_derivWithin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of hasFDerivAt_derivWithin"><code><span class="h2">  have</span> h := hasFDerivAt_space (u := <span class="h2">fun</span> y s => fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>) (y, s))
+    (contDiffOn_fderivWithin_joint hv) x ht
+<span class="h2">  have</span> e : (<span class="h2">fun</span> y => derivWithin (v y ·) (Ici <span class="h1">0</span>) t) =
+<span class="h2">      fun</span> y => ContinuousLinearMap.apply ℝ (Space <span class="h1">2</span>) ((<span class="h1">0</span>, <span class="h1">1</span>) : Space <span class="h1">2</span> × ℝ)
+        (fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>) (y, t)) :=
+    funext <span class="h2">fun</span> y => (hasDerivWithinAt_time hv y ht).derivWithin (uniqueDiffOn_Ici <span class="h1">0</span> t ht)
+  rw [e]
+  exact (ContinuousLinearMap.hasFDerivAt _).comp x h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_fderivWithin_joint" title="Lean lemma, proved here: contDiffOn_fderivWithin_joint"><code>contDiffOn_fderivWithin_joint</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_derivWithin" title="Lean lemma, proved here: vorticity_derivWithin"><code>vorticity_derivWithin</code></button>, shown in full in step 2.</p>
+<details class="decl" open><summary>Lean statement: <code>differentiable_laplacian</code></summary>
+<div class="target" id="decl-differentiable_laplacian"><pre class="shiki stmt"><code><span class="h3">/-- The Laplacian of a smooth field is differentiable. -/</span>
+<span class="h2">theorem</span><span class="h4"> differentiable_laplacian</span> {v : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hv : ContDiff ℝ ∞ v) : Differentiable ℝ (Δ v) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-differentiable_laplacian"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of differentiable_laplacian"><code>  rw [laplacian_eq_iteratedFDeriv_stdOrthonormalBasis]
+<span class="h2">  have</span> h : Differentiable ℝ (iteratedFDeriv ℝ <span class="h1">2</span> v) :=
+    ((contDiff_infty.<span class="h1">1</span> hv <span class="h1">3</span>).iteratedFDeriv_right (m := <span class="h1">1</span>) (i := <span class="h1">2</span>) (<span class="h2">by</span> norm_num)).differentiable one_ne_zero
+  fun_prop</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>differentiable_gradient</code></summary>
+<div class="target" id="decl-differentiable_gradient"><pre class="shiki stmt"><code><span class="h3">/-- The gradient of a smooth function is differentiable. -/</span>
+<span class="h2">theorem</span><span class="h4"> differentiable_gradient</span> {p : Space <span class="h1">2</span> → ℝ} (hp : ContDiff ℝ ∞ p) : Differentiable ℝ (gradient p) :=</code></pre>
+<details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-differentiable_gradient"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of differentiable_gradient"><code>  (toDual ℝ (Space <span class="h1">2</span>)).symm.toContinuousLinearEquiv.differentiable.comp
+    ((hp.fderiv_right (m := <span class="h1">1</span>) (<span class="h2">by</span> simp)).differentiable one_ne_zero)</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_equation" title="Lean lemma, proved here: vorticity_equation"><code>vorticity_equation</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma spin_apply <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Smooth"><p class="small"><a href="/blob/06351e8428fffa8674d9373e46e8ef7aa17da8f7.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Vorticity
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Basic
+
+<span class="h2">open</span> ContDiff Set
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<details class="decl" open><summary>Lean definition: <code>spin</code></summary>
+<div class="target" id="decl-spin"><pre class="shiki stmt"><code><span class="h3">/-- Reads the vorticity off the joint derivative in space and time. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> spin</span> : (Space <span class="h1">2</span> × ℝ →L[ℝ] Space <span class="h1">2</span>) →L[ℝ] ℝ :=
+  (EuclideanSpace.proj <span class="h1">1</span> : Space <span class="h1">2</span> →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.apply ℝ (Space <span class="h1">2</span>) ((EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>, <span class="h1">0</span>) : Space <span class="h1">2</span> × ℝ)) -
+    (EuclideanSpace.proj <span class="h1">0</span> : Space <span class="h1">2</span> →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.apply ℝ (Space <span class="h1">2</span>) ((EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>, <span class="h1">0</span>) : Space <span class="h1">2</span> × ℝ))</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>spin_apply</code></summary>
+<div class="target" id="decl-spin_apply"><div id="code-spin_apply"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> spin_apply</span> (A : Space <span class="h1">2</span> × ℝ →L[ℝ] Space <span class="h1">2</span>) :
+    spin A = A (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>, <span class="h1">0</span>) <span class="h1">1</span> - A (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>, <span class="h1">0</span>) <span class="h1">0</span> := rfl</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-spin" title="Lean definition: spin"><code>spin</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>uniqueDiffOn_halfSpace</code></summary>
+<div class="target" id="decl-uniqueDiffOn_halfSpace"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> uniqueDiffOn_halfSpace</span> (n : ℕ) : UniqueDiffOn ℝ (halfSpace n) :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-uniqueDiffOn_halfSpace"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of uniqueDiffOn_halfSpace"><code>  uniqueDiffOn_univ.prod (uniqueDiffOn_Ici <span class="h1">0</span>)</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_eq_spin</code></summary>
+<div class="target" id="decl-vorticity_eq_spin"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> vorticity_eq_spin</span> {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici <span class="h1">0</span>))
+    (x : Space <span class="h1">2</span>) {t : ℝ} (ht : <span class="h1">0</span> ≤ t) :
+    vorticity (v · t) x = spin (fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>) (x, t)) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-spin" title="Lean definition: spin"><code>spin</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_eq_spin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_eq_spin"><code>  rw [vorticity, (hasFDerivAt_space hv x ht).fderiv, spin_apply]
+  rfl</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-spin_apply" title="Lean lemma, proved here: spin_apply"><code>spin_apply</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>contDiffOn_fderivWithin_joint</code></summary>
+<div class="target" id="decl-contDiffOn_fderivWithin_joint"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> contDiffOn_fderivWithin_joint</span> {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici <span class="h1">0</span>)) :
+    ContDiffOn ℝ ∞ (fderivWithin ℝ (↿v) (halfSpace <span class="h1">2</span>)) (halfSpace <span class="h1">2</span>) :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-contDiffOn_fderivWithin_joint"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of contDiffOn_fderivWithin_joint"><code>  hv.fderivWithin (uniqueDiffOn_halfSpace <span class="h1">2</span>) (<span class="h2">by</span> simp)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-uniqueDiffOn_halfSpace" title="Lean lemma, proved here: uniqueDiffOn_halfSpace"><code>uniqueDiffOn_halfSpace</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-contDiffOn_vorticity" title="Lean lemma, proved here: contDiffOn_vorticity"><code>contDiffOn_vorticity</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsOnePeriodic.vorticity" title="Lean lemma, proved here: IsOnePeriodic.vorticity"><code>IsOnePeriodic.vorticity</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-vorticity" role="dialog" aria-labelledby="pv-decl-vorticity-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity-h" tabindex="-1" autofocus><code>vorticity</code></h3>
+<p>The vorticity <code>∂₁v₂ - ∂₂v₁</code> of a flow in the plane: how fast the fluid spins at a point.</p><pre class="plain stmt"><code>noncomputable def vorticity (v : Space 2 → Space 2) (x : Space 2) : ℝ :=
+  fderiv ℝ v x (EuclideanSpace.single 0 1) 1 - fderiv ℝ v x (EuclideanSpace.single 1 1) 0</code></pre>
+<p><a href="#decl-vorticity">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_comm" role="dialog" aria-labelledby="pv-decl-partialD_comm-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_comm" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_comm-h" tabindex="-1" autofocus><code>partialD_comm</code></h3>
+<p>Second partial derivatives commute.</p><pre class="plain stmt"><code>theorem partialD_comm {g : Space 2 → F} (hg : ContDiff ℝ 2 g) (i j : Fin 2) :
+    partialD i (partialD j g) = partialD j (partialD i g) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-partialD_comm">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_eq" role="dialog" aria-labelledby="pv-decl-vorticity_eq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_eq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_eq-h" tabindex="-1" autofocus><code>vorticity_eq</code></h3>
+<pre class="plain stmt"><code>theorem vorticity_eq {v : Space 2 → Space 2} (hv : ContDiff ℝ 1 v) :
+    vorticity v = fun x =&gt; partialD 0 (fun y =&gt; v y 1) x - partialD 1 (fun y =&gt; v y 0) x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-vorticity_eq">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-contDiff_partialD" role="dialog" aria-labelledby="pv-decl-contDiff_partialD-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiff_partialD" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiff_partialD-h" tabindex="-1" autofocus><code>contDiff_partialD</code></h3>
+<pre class="plain stmt"><code>theorem contDiff_partialD {m k : ℕ∞ω} {g : Space 2 → F} (hg : ContDiff ℝ k g) (h : m + 1 ≤ k) (j : Fin 2) :
+    ContDiff ℝ m (partialD j g) :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-contDiff_partialD">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_add" role="dialog" aria-labelledby="pv-decl-partialD_add-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_add" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_add-h" tabindex="-1" autofocus><code>partialD_add</code></h3>
+<pre class="plain stmt"><code>theorem partialD_add {f g : Space 2 → F} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) (j : Fin 2) :
+    partialD j (fun y =&gt; f y + g y) = fun y =&gt; partialD j f y + partialD j g y := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-partialD_add">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_sub" role="dialog" aria-labelledby="pv-decl-partialD_sub-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_sub" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_sub-h" tabindex="-1" autofocus><code>partialD_sub</code></h3>
+<pre class="plain stmt"><code>theorem partialD_sub {f g : Space 2 → F} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) (j : Fin 2) :
+    partialD j (fun y =&gt; f y - g y) = fun y =&gt; partialD j f y - partialD j g y := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-partialD_sub">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-laplacian_eq_partialD" role="dialog" aria-labelledby="pv-decl-laplacian_eq_partialD-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-laplacian_eq_partialD" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-laplacian_eq_partialD-h" tabindex="-1" autofocus><code>laplacian_eq_partialD</code></h3>
+<p>The Laplacian in the plane in coordinates.</p><pre class="plain stmt"><code>theorem laplacian_eq_partialD {g : Space 2 → F} (hg : ContDiff ℝ 2 g) :
+    Δ g = fun x =&gt; partialD 0 (partialD 0 g) x + partialD 1 (partialD 1 g) x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-laplacian_eq_partialD">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-contDiff_laplacian" role="dialog" aria-labelledby="pv-decl-contDiff_laplacian-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiff_laplacian" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiff_laplacian-h" tabindex="-1" autofocus><code>contDiff_laplacian</code></h3>
+<pre class="plain stmt"><code>theorem contDiff_laplacian {m k : ℕ∞ω} {g : Space 2 → F} (hg : ContDiff ℝ k g) (h : m + 1 + 1 ≤ k) :
+    ContDiff ℝ m (Δ g) := by</code></pre>
+<p><a href="#decl-contDiff_laplacian">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_mul" role="dialog" aria-labelledby="pv-decl-partialD_mul-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_mul" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_mul-h" tabindex="-1" autofocus><code>partialD_mul</code></h3>
+<pre class="plain stmt"><code>theorem partialD_mul {f g : Space 2 → ℝ} (hf : ContDiff ℝ 1 f) (hg : ContDiff ℝ 1 g) (j : Fin 2) (x : Space 2) :
+    partialD j (fun y =&gt; f y * g y) x = partialD j f x * g x + f x * partialD j g x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD" title="Lean definition: partialD"><code>partialD</code></button></p><p><a href="#decl-partialD_mul">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-fderiv_apply_comp" role="dialog" aria-labelledby="pv-decl-fderiv_apply_comp-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-fderiv_apply_comp" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-fderiv_apply_comp-h" tabindex="-1" autofocus><code>fderiv_apply_comp</code></h3>
+<p>A component of the derivative is the derivative of the component.</p><pre class="plain stmt"><code>theorem fderiv_apply_comp {v : Space 2 → Space 2} (hv : ContDiff ℝ 1 v) (x w : Space 2) (i : Fin 2) :
+    fderiv ℝ v x w i = fderiv ℝ (fun y =&gt; v y i) x w := by</code></pre>
+<p><a href="#decl-fderiv_apply_comp">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_eq_spin" role="dialog" aria-labelledby="pv-decl-vorticity_eq_spin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_eq_spin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_eq_spin-h" tabindex="-1" autofocus><code>vorticity_eq_spin</code></h3>
+<pre class="plain stmt"><code>theorem vorticity_eq_spin {v : Space 2 → ℝ → Space 2} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici 0))
+    (x : Space 2) {t : ℝ} (ht : 0 ≤ t) :
+    vorticity (v · t) x = spin (fderivWithin ℝ (↿v) (halfSpace 2) (x, t)) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-spin" title="Lean definition: spin"><code>spin</code></button></p><p><a href="#decl-vorticity_eq_spin">Full code, in Smooth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-contDiffOn_fderivWithin_joint" role="dialog" aria-labelledby="pv-decl-contDiffOn_fderivWithin_joint-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiffOn_fderivWithin_joint" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiffOn_fderivWithin_joint-h" tabindex="-1" autofocus><code>contDiffOn_fderivWithin_joint</code></h3>
+<pre class="plain stmt"><code>theorem contDiffOn_fderivWithin_joint {v : Space 2 → ℝ → Space 2} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici 0)) :
+    ContDiffOn ℝ ∞ (fderivWithin ℝ (↿v) (halfSpace 2)) (halfSpace 2) :=</code></pre>
+<p><a href="#decl-contDiffOn_fderivWithin_joint">Full code, in Smooth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-hasFDerivAt_derivWithin" role="dialog" aria-labelledby="pv-decl-hasFDerivAt_derivWithin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-hasFDerivAt_derivWithin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-hasFDerivAt_derivWithin-h" tabindex="-1" autofocus><code>hasFDerivAt_derivWithin</code></h3>
+<p>The space derivative of <code>∂ₜv</code>, read off the second joint derivative.</p><pre class="plain stmt"><code>theorem hasFDerivAt_derivWithin {v : Space 2 → ℝ → Space 2} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici 0))
+    {t : ℝ} (ht : 0 ≤ t) (x : Space 2) :
+    HasFDerivAt (fun y =&gt; derivWithin (v y ·) (Ici 0) t)
+      ((ContinuousLinearMap.apply ℝ (Space 2) ((0, 1) : Space 2 × ℝ)).comp
+        ((fderivWithin ℝ (fderivWithin ℝ (↿v) (halfSpace 2)) (halfSpace 2) (x, t)).comp
+          (.inl ℝ (Space 2) ℝ))) x := by</code></pre>
+<p><a href="#decl-hasFDerivAt_derivWithin">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-spin_apply" role="dialog" aria-labelledby="pv-decl-spin_apply-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-spin_apply" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-spin_apply-h" tabindex="-1" autofocus><code>spin_apply</code></h3>
+<pre class="plain stmt"><code>theorem spin_apply (A : Space 2 × ℝ →L[ℝ] Space 2) :
+    spin A = A (EuclideanSpace.single 0 1, 0) 1 - A (EuclideanSpace.single 1 1, 0) 0 := rfl</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-spin" title="Lean definition: spin"><code>spin</code></button></p><p><a href="#decl-spin_apply">Full code, in Smooth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-uniqueDiffOn_halfSpace" role="dialog" aria-labelledby="pv-decl-uniqueDiffOn_halfSpace-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-uniqueDiffOn_halfSpace" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-uniqueDiffOn_halfSpace-h" tabindex="-1" autofocus><code>uniqueDiffOn_halfSpace</code></h3>
+<pre class="plain stmt"><code>theorem uniqueDiffOn_halfSpace (n : ℕ) : UniqueDiffOn ℝ (halfSpace n) :=</code></pre>
+<p><a href="#decl-uniqueDiffOn_halfSpace">Full code, in Smooth.lean</a></p></div>
+<div popover class="pv" id="pv-decl-IsOnePeriodic.vorticity" role="dialog" aria-labelledby="pv-decl-IsOnePeriodic.vorticity-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsOnePeriodic.vorticity" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsOnePeriodic.vorticity-h" tabindex="-1" autofocus><code>IsOnePeriodic.vorticity</code></h3>
+<p>The vorticity of a periodic flow is periodic.</p><pre class="plain stmt"><code>theorem IsOnePeriodic.vorticity {v : Space 2 → Space 2} (hv : IsOnePeriodic v) :
+    IsOnePeriodic (vorticity v) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-IsOnePeriodic.vorticity">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_gradient" role="dialog" aria-labelledby="pv-decl-vorticity_gradient-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_gradient" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_gradient-h" tabindex="-1" autofocus><code>vorticity_gradient</code></h3>
+<p>A gradient does not spin.</p><pre class="plain stmt"><code>theorem vorticity_gradient {p : Space 2 → ℝ} (hp : ContDiff ℝ 2 p) (x : Space 2) :
+    vorticity (gradient p) x = 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_gradient">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_laplacian" role="dialog" aria-labelledby="pv-decl-vorticity_laplacian-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_laplacian" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_laplacian-h" tabindex="-1" autofocus><code>vorticity_laplacian</code></h3>
+<p>The vorticity of the Laplacian is the Laplacian of the vorticity.</p><pre class="plain stmt"><code>theorem vorticity_laplacian {v : Space 2 → Space 2} (hv : ContDiff ℝ 3 v) (x : Space 2) :
+    vorticity (Δ v) x = Δ (vorticity v) x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_laplacian">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_transport" role="dialog" aria-labelledby="pv-decl-vorticity_transport-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_transport" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_transport-h" tabindex="-1" autofocus><code>vorticity_transport</code></h3>
+<p>In the plane a divergence-free flow only carries its vorticity along; nothing stretches it. This fails in space.</p><pre class="plain stmt"><code>theorem vorticity_transport {v : Space 2 → Space 2} (hv : ContDiff ℝ 2 v) (hdiv : ∀ x, divergence v x = 0)
+    (x : Space 2) : vorticity (fun y =&gt; fderiv ℝ v y (v y)) x = fderiv ℝ (vorticity v) x (v x) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_transport">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_add" role="dialog" aria-labelledby="pv-decl-vorticity_add-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_add" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_add-h" tabindex="-1" autofocus><code>vorticity_add</code></h3>
+<pre class="plain stmt"><code>theorem vorticity_add {a b : Space 2 → Space 2} {x : Space 2} (ha : DifferentiableAt ℝ a x)
+    (hb : DifferentiableAt ℝ b x) : vorticity (fun y =&gt; a y + b y) x = vorticity a x + vorticity b x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_add">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_sub" role="dialog" aria-labelledby="pv-decl-vorticity_sub-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_sub" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_sub-h" tabindex="-1" autofocus><code>vorticity_sub</code></h3>
+<pre class="plain stmt"><code>theorem vorticity_sub {a b : Space 2 → Space 2} {x : Space 2} (ha : DifferentiableAt ℝ a x)
+    (hb : DifferentiableAt ℝ b x) : vorticity (fun y =&gt; a y - b y) x = vorticity a x - vorticity b x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_sub">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_const_smul" role="dialog" aria-labelledby="pv-decl-vorticity_const_smul-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_const_smul" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_const_smul-h" tabindex="-1" autofocus><code>vorticity_const_smul</code></h3>
+<pre class="plain stmt"><code>theorem vorticity_const_smul {a : Space 2 → Space 2} {x : Space 2} (c : ℝ) (ha : DifferentiableAt ℝ a x) :
+    vorticity (fun y =&gt; c • a y) x = c * vorticity a x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_const_smul">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_derivWithin" role="dialog" aria-labelledby="pv-decl-vorticity_derivWithin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_derivWithin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_derivWithin-h" tabindex="-1" autofocus><code>vorticity_derivWithin</code></h3>
+<p>Space and time derivatives may be exchanged: the vorticity of <code>∂ₜv</code> is <code>∂ₜ</code> of the vorticity.</p><pre class="plain stmt"><code>theorem vorticity_derivWithin {v : Space 2 → ℝ → Space 2} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici 0))
+    {t : ℝ} (ht : 0 ≤ t) (x : Space 2) :
+    vorticity (fun y =&gt; derivWithin (v y ·) (Ici 0) t) x =
+      derivWithin (fun s =&gt; vorticity (v · s) x) (Ici 0) t := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_derivWithin">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-differentiable_laplacian" role="dialog" aria-labelledby="pv-decl-differentiable_laplacian-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-differentiable_laplacian" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-differentiable_laplacian-h" tabindex="-1" autofocus><code>differentiable_laplacian</code></h3>
+<p>The Laplacian of a smooth field is differentiable.</p><pre class="plain stmt"><code>theorem differentiable_laplacian {v : Space 2 → Space 2} (hv : ContDiff ℝ ∞ v) : Differentiable ℝ (Δ v) := by</code></pre>
+<p><a href="#decl-differentiable_laplacian">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-differentiable_gradient" role="dialog" aria-labelledby="pv-decl-differentiable_gradient-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-differentiable_gradient" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-differentiable_gradient-h" tabindex="-1" autofocus><code>differentiable_gradient</code></h3>
+<p>The gradient of a smooth function is differentiable.</p><pre class="plain stmt"><code>theorem differentiable_gradient {p : Space 2 → ℝ} (hp : ContDiff ℝ ∞ p) : Differentiable ℝ (gradient p) :=</code></pre>
+<p><a href="#decl-differentiable_gradient">Full code, in Equation.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_equation" role="dialog" aria-labelledby="pv-decl-vorticity_equation-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_equation" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_equation-h" tabindex="-1" autofocus><code>vorticity_equation</code></h3>
+<p>The vorticity equation in the plane: <code>∂ₜω + v·∇ω = νΔω</code>.</p><pre class="plain stmt"><code>theorem vorticity_equation {nu : ℝ} {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) {t : ℝ} (ht : 0 ≤ t) (x : Space 2) :
+    derivWithin (fun s =&gt; vorticity (v · s) x) (Ici 0) t + fderiv ℝ (vorticity (v · t)) x (v x t) =
+      nu * Δ (vorticity (v · t)) x := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_equation">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-contDiffOn_vorticity" role="dialog" aria-labelledby="pv-decl-contDiffOn_vorticity-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-contDiffOn_vorticity" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-contDiffOn_vorticity-h" tabindex="-1" autofocus><code>contDiffOn_vorticity</code></h3>
+<p>The vorticity of a smooth flow is smooth in space and time together.</p><pre class="plain stmt"><code>theorem contDiffOn_vorticity {v : Space 2 → ℝ → Space 2} (hv : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Ici 0)) :
+    ContDiffOn ℝ ∞ (↿fun (x : Space 2) (t : ℝ) =&gt; vorticity (v · t) x) (univ ×ˢ Ici 0) :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-contDiffOn_vorticity">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-enstrophy_deriv_nonpos" role="dialog" aria-labelledby="pv-decl-enstrophy_deriv_nonpos-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-enstrophy_deriv_nonpos" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-enstrophy_deriv_nonpos-h" tabindex="-1" autofocus><code>enstrophy_deriv_nonpos</code></h3>
+<p>The enstrophy does not grow: transport moves it, viscosity removes it.</p><pre class="plain stmt"><code>theorem enstrophy_deriv_nonpos {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space 2 → Space 2}
+    {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) {t : ℝ} (ht : 0 ≤ t) :
+    ∫ x in box 2, 2 * inner ℝ
+      (derivWithin (fun s =&gt; vorticity (v · s) x • (EuclideanSpace.single 0 1 : Space 2)) (Ici 0) t)
+      (vorticity (v · t) x • (EuclideanSpace.single 0 1 : Space 2)) ≤ 0 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-enstrophy_deriv_nonpos">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-enstrophy_antitone" role="dialog" aria-labelledby="pv-decl-enstrophy_antitone-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-enstrophy_antitone" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-enstrophy_antitone-h" tabindex="-1" autofocus><code>enstrophy_antitone</code></h3>
+<p>For a smooth periodic flow in the plane without outside force, with viscosity <code>ν ≥ 0</code>, the integral of the squared vorticity over one period does not grow with time. It does not say that a solution exists.</p><pre class="plain stmt"><code>theorem enstrophy_antitone {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space 2 → Space 2}
+    {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    ∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · t) x ^ 2 ≤
+      ∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · s) x ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-enstrophy_antitone">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-partialD" role="dialog" aria-labelledby="pv-decl-partialD-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD-h" tabindex="-1" autofocus><code>partialD</code></h3>
+<p>The partial derivative in direction <code>j</code> of a function on the plane.</p><pre class="plain stmt"><code>noncomputable def partialD (j : Fin 2) (g : Space 2 → F) (x : Space 2) : F :=
+  fderiv ℝ g x (EuclideanSpace.single j 1)</code></pre>
+<p><a href="#decl-partialD">Full code, in Curl.lean</a></p></div>
+<div popover class="pv" id="pv-decl-spin" role="dialog" aria-labelledby="pv-decl-spin-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-spin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-spin-h" tabindex="-1" autofocus><code>spin</code></h3>
+<p>Reads the vorticity off the joint derivative in space and time.</p><pre class="plain stmt"><code>noncomputable def spin : (Space 2 × ℝ →L[ℝ] Space 2) →L[ℝ] ℝ :=
+  (EuclideanSpace.proj 1 : Space 2 →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.apply ℝ (Space 2) ((EuclideanSpace.single 0 1, 0) : Space 2 × ℝ)) -
+    (EuclideanSpace.proj 0 : Space 2 →L[ℝ] ℝ).comp
+      (ContinuousLinearMap.apply ℝ (Space 2) ((EuclideanSpace.single 1 1, 0) : Space 2 × ℝ))</code></pre>
+<p><a href="#decl-spin">Full code, in Smooth.lean</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

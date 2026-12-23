@@ -875,6 +875,53 @@
    ]
   },
   {
+   "id": "ns-enstrophy-plane",
+   "subject": "Fluid dynamics",
+   "know": "the Navier–Stokes equations in the plane",
+   "words": "Let $\\nu \\ge 0$ and let $(v,p)$ be a smooth solution of the Navier–Stokes equations on $\\mathbb{R}^2 \\times [0,\\infty)$ without force, periodic in space with period 1 in each coordinate, pressure included. Let $\\omega = \\partial_1 v_2 - \\partial_2 v_1$. Then $t \\mapsto \\int_{[0,1)^2} \\omega(x,t)^2\\,dx$ does not increase on $[0,\\infty)$.",
+   "tex": "0 \\le s \\le t \\;\\Longrightarrow\\; \\int_{[0,1)^2} \\omega(x,t)^2\\,dx \\le \\int_{[0,1)^2} \\omega(x,s)^2\\,dx",
+   "lines": [
+    [
+     "theorem enstrophy_antitone {nu : ℝ} (hnu : 0 ≤ nu)",
+     "Let $\\nu \\ge 0$."
+    ],
+    [
+     "{u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}",
+     "$u_0$ is the start, $v$ the velocity and $p$ the pressure, in the plane. The place comes first, then time."
+    ],
+    [
+     "(hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)",
+     "$(v,p)$ is a periodic solution with this start and the force $0$."
+    ],
+    [
+     "{s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :",
+     "Two times $0 \\le s \\le t$."
+    ],
+    [
+     "∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · t) x ^ 2 ≤",
+     "The integral of $\\omega^2$ over the box $[0,1)^2$ at time $t$ is at most"
+    ],
+    [
+     "∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · s) x ^ 2",
+     "the same integral at time $s$."
+    ]
+   ],
+   "traps": [
+    "`vorticity` is defined here, with Lean’s derivative, which is 0 where a function has none. The solution is smooth, so that case does not arise.",
+    "For $t < 0$ nothing is claimed."
+   ],
+   "weak": [
+    "Only smooth solutions, with a periodic pressure, and no force.",
+    "It does not say that a solution exists, nor that it stays smooth: that needs more estimates, which are not proved here.",
+    "It is false in space, where vorticity can be stretched."
+   ],
+   "questions": [
+    "Is the derivative of the second coordinate in the first direction, minus that of the first in the second, the vorticity you expect?",
+    "Is the unit box a fair stand-in for the torus?",
+    "Is it right to include viscosity zero, the Euler equations?"
+   ]
+  },
+  {
    "id": "ns-clay-definitions",
    "subject": "Fluid dynamics",
    "know": "the Navier–Stokes equations; Clay’s problem text helps",
@@ -952,6 +999,35 @@
     "Is the number itself allowed as the prime, and do the words say so?",
     "Was this page clear enough to show you how a review works?"
    ]
+  },
+  {
+   "id": "fermat-right-triangle",
+   "subject": "Number theory",
+   "know": "divisibility and Pythagorean triples",
+   "words": "There are no integers $x, y, z$, all nonzero, with $x^4 - y^4 = z^2$.",
+   "tex": "x, y, z \\in \\mathbb{Z} \\setminus \\{0\\} \\;\\Longrightarrow\\; x^4 - y^4 \\ne z^2",
+   "lines": [
+    [
+     "theorem not_fourth_sub_fourth_eq_sq {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :",
+     "For integers $x$, $y$, $z$, none of them $0$,"
+    ],
+    [
+     "x ^ 4 - y ^ 4 ≠ z ^ 2",
+     "$x^4 - y^4$ is not $z^2$."
+    ]
+   ],
+   "traps": [
+    "The integers include negative numbers. Signs do not matter here, since only even powers appear."
+   ],
+   "weak": [
+    "It is one equation. It says nothing about Fermat’s Last Theorem for other exponents.",
+    "The condition on x is implied by the others, so it is harmless but not needed."
+   ],
+   "questions": [
+    "Is it right to ask that all three numbers be nonzero?",
+    "Is this the theorem you know as Fermat’s right-triangle theorem?",
+    "Should the statement also give the triangle form?"
+   ]
   }
  ],
  "definitions": {
@@ -980,6 +1056,7 @@
   "Erdos1084:Metric.IsSeparated'": "Any two different points of `s` are at distance at least $\\varepsilon$. `edist` is the distance, as a number from 0 to infinity.",
   "Erdos1084:notation-EuclideanSpace": "Allows `ℝ^ d` for $d$-dimensional Euclidean space, with the usual distance.",
   "Erdos1084:f": "The supremum (`⨆`) of the number of unit distances, over all finite sets `s` with $n$ points and distances at least 1.",
-  "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy."
+  "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy.",
+  "Vorticity:vorticity": "$\\partial_1 v_2 - \\partial_2 v_1$: the derivative of the second coordinate of $v$ in the first direction, minus that of the first coordinate in the second direction. If $v$ has no derivative, this is 0."
  }
 }
