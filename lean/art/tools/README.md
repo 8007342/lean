@@ -18,6 +18,10 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
 - `turnaround.py`: renders both figures from four sides; run it after every change to `figures.py`.
 - `scene.py`: the shared parts of every block-out: greenhouse, bench, pots, camera, the middle-60 % check, and the clay and depth passes (1600x1000, lossless).
 - `blockout_erdos_1084.py`, `blockout_erdos_835.py`, `blockout_centilean.py`: one scene each; every count the mathematics needs is asserted.
+- `blockout_classics.py`: the scenes of the classical theorems, the Navier–Stokes pages and the pages `home`, `review`,
+  `findings` and `graph`, one function each, with the counts asserted. `blender-python lean/art/tools/blockout_classics.py
+  <folder> <scene ...>` renders the colour pass, which `lean/art/workflows/qwen-edit-layout.json` paints. The layout of each
+  chosen picture is `lean/art/<problem>/layout.webp`; the prompts and seeds are in `lean/art/candidates.json`.
 
 
 ## Status of the figures: working models, not canon
