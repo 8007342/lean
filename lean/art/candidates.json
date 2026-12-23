@@ -740,5 +740,44 @@
     "output": "a7612a76f2f7"
    }
   ]
+ },
+ {
+  "problem": "zeta-zeros-near-height",
+  "n": 1,
+  "render": "zeta-zeros-near-height-13",
+  "sha256": "981004496ba9",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Round yellow lamps sit one above the other on a tall pole that runs out of the picture. They come a little closer together the higher they are. A teal frame holds just three of them. A small robot on a stool and a pink axolotl point at the pole.",
+  "checked": "3 lamps inside the frame, none on its edge, and 8 lamps in all. The gaps between them are 126, 109, 97, 88, 83 and 76 pixels from the bottom up: they shrink slowly and no two lamps touch.",
+  "faults": "The sleeves have a stitched line instead of the stepped trim. The pole has a small step near the floor. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "zeta-zeros-near-height/layout.webp, as PNG 118c56af48f9"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. In the middle one tall wooden pole runs out of the top of the picture. On the pole sit round golden yellow lamps, one above the other, exactly at the places of picture 2, a little closer together the higher they are. In front of the upper part of the pole is one thin teal wooden square frame, and exactly three lamps are inside this frame; no lamp touches the frame. On the right on a tall wooden stool stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the frame. On the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the pole. No table, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "table, text, letters, scroll, paper, ruler, arrows, extra lamps, lamps beside the pole, second frame, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "35282ec8f1ff"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 35282ec8f1ff"
+    ],
+    "seed": 13,
+    "prompt": "Remove the two yellow lamps that hang on cords inside the teal frame, the one left of the wooden pole and the one right of the wooden pole, with their cords. We see only the green trees and the sky there. Give the robot a small cyan smile on its screen. Keep everything else exactly the same: the round yellow lamps on the wooden pole, the teal frame, the pink axolotl, the robot on the stool, the greenhouse.",
+    "negative_prompt": "hanging lamps, cords, lamps beside the pole, text",
+    "output": "981004496ba9"
+   }
+  ]
  }
 ]
