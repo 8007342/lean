@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mertens’ third theorem · Lean progress board</title><meta name="description" content="Cross out every second number, then every third of what is left, then every fifth, and so on through the primes up to x. The share that survives is the product of 1 - 1/p. It shrinks like one over the logarithm of x. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 23, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#5f6b00;--ad:#cbd860"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/liouville-space/">Liouville’s theorem in every dimension<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zero-free-region/">A region without zeros of zeta<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-third/" aria-current="page">Mertens’ third theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-classical-zero-free/">De la Vallée-Poussin’s zero-free region<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Six bars above a line. Each is lower than the one before, by less and less." focusable="false">
+<path class="si" d="M12 90 H150"/>
+<path class="ft" d="M16 90 V14 H30 V90 Z M38 90 V44 H52 V90 Z M60 90 V56 H74 V90 Z M82 90 V63 H96 V90 Z M104 90 V67 H118 V90 Z M126 90 V70 H140 V90 Z"/>
+<path class="sa" d="M16 14 H30 M38 44 H52 M60 56 H74 M82 63 H96 M104 67 H118 M126 70 H140"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Mertens’ third theorem</h1></div></div>
+<section aria-label="The problem"><p class="lead">Cross out every second number, then every third of what is left, then every fifth, and so on through the primes up to x. The share that survives is the product of 1 - 1/p. It shrinks like one over the logarithm of x.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mrow><munder><mo movablelimits="false">∏</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo stretchy="false">⟶</mo><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\log x \prod_{p \le x} \Bigl(1 - \frac1p\Bigr) \longrightarrow c &gt; 0</code></pre></details>
+<p class="small">Source: F. Mertens, 1874; stated in this repository</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Franz Mertens proved it in 1874, with the value of the constant: e to the power of minus Euler’s constant, about 0.5615. We prove only that there is such a positive number.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 23, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated by one cloud agent (Claude) and proved by another. It uses our proof of the second theorem.</p>
+<p><strong>Elsewhere.</strong> We did not find it in Mathlib, and have not searched other projects.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean">Mathlib: the sum of 1/p diverges</a>. It follows from this that the product tends to 0, without a rate.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>A product is easier to study through its logarithm. Taking logarithms turns the product over primes into a sum, and the second theorem already knows most of that sum.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>mertens_third</code></summary><div class="target" id="statement-MertensThird">
+<pre class="shiki stmt"><code><span class="h3">/-- The product of `1 - 1 / p` over the primes `p ≤ x`, times `log x`, tends to a positive number as `x` grows. -/</span>
+<span class="h2">theorem</span><span class="h4"> mertens_third</span> : ∃ c : ℝ, <span class="h1">0</span> &#x3C; c ∧
+    Tendsto (<span class="h2">fun</span> x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, (<span class="h1">1</span> - <span class="h1">1</span> / (p : ℝ))) atTop (𝓝 c) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Split the logarithm <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>For every prime <math><mi>p</mi></math>,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>+</mo><msub><mi>r</mi><mi>p</mi></msub><mo separator="true">,</mo><mspace width="2em"></mspace><msub><mi>r</mi><mi>p</mi></msub><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\log\left(1 - \frac1p\right) = -\frac1p + r_p, \qquad r_p = \log\left(1 - \frac1p\right) + \frac1p.</code></pre></details></div>
+
+<p>The series of the logarithm shows <math><mrow><mi>|</mi><msub><mi>r</mi><mi>p</mi></msub><mi>|</mi><mo>≤</mo><mn>2</mn><mi>/</mi><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup></mrow></math>. The sum of <math><mrow><mn>1</mn><mi>/</mi><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup></mrow></math> is finite, so <math><mrow><msub><mo movablelimits="false">∑</mo><mi>p</mi></msub><msub><mi>r</mi><mi>p</mi></msub></mrow></math> converges to some number <math><mi>S</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean definition: <code>logCorr</code></summary>
+<div class="target" id="decl-logCorr"><pre class="shiki stmt"><code><span class="h3">/-- The correction term `log (1 - 1 / p) + 1 / p` at a prime, and zero elsewhere. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> logCorr</span> (k : ℕ) : ℝ := <span class="h2">if</span> k.Prime <span class="h2">then</span> Real.log (<span class="h1">1</span> - <span class="h1">1</span> / (k : ℝ)) + <span class="h1">1</span> / (k : ℝ) <span class="h2">else</span><span class="h1"> 0</span></code></pre>
+</div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Together <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>The second theorem says <math><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></msub><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mo>+</mo><mi>M</mi><mo>+</mo><mi>o</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Therefore</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mrow><munder><mo movablelimits="false">∏</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mo>−</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mfrac><mn>1</mn><mi>p</mi></mfrac><mo>+</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><msub><mi>r</mi><mi>p</mi></msub><mo stretchy="false">⟶</mo><mi>S</mi><mo>−</mo><mi>M</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\log\Bigl(\log x \prod_{p \le x} \Bigl(1 - \frac1p\Bigr)\Bigr) = \log\log x - \sum_{p \le x} \frac1p + \sum_{p \le x} r_p \longrightarrow S - M.</code></pre></details></div>
+
+<p>The two double logarithms cancel. So the product times <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> tends to <math><mrow><mi>c</mi><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mi>S</mi><mo>−</mo><mi>M</mi></mrow></msup></mrow></math>, which is positive because it is an exponential. That <math><mrow><mi>c</mi><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>γ</mi></mrow></msup></mrow></math> is a further theorem, and this proof does not show it.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>mertens_third</code></summary>
+<div class="target" id="decl-mertens_third"><pre class="shiki stmt"><code><span class="h3">/-- The product of `1 - 1 / p` over the primes `p ≤ x`, times `log x`, tends to a positive number as `x` grows. -/</span>
+<span class="h2">theorem</span><span class="h4"> mertens_third</span> : ∃ c : ℝ, <span class="h1">0</span> &#x3C; c ∧
+    Tendsto (<span class="h2">fun</span> x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, (<span class="h1">1</span> - <span class="h1">1</span> / (p : ℝ))) atTop (𝓝 c) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 18 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-mertens_third"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of mertens_third"><code>  obtain ⟨M, C, hM⟩ := mertens_second
+<span class="h2">  have</span> h1 : Tendsto (<span class="h2">fun</span> x : ℝ => ∑ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, <span class="h1">1</span> / (p : ℝ) - Real.log (Real.log x) - M)
+      atTop (𝓝 <span class="h1">0</span>) :=
+    squeeze_zero_norm' ((eventually_ge_atTop <span class="h1">2</span>).mono hM) (Real.tendsto_log_atTop.const_div_atTop C)
+  refine ⟨Real.exp (∑' k, logCorr k - <span class="h1">0</span> - M), Real.exp_pos _, ?_⟩
+  refine ((Real.continuous_exp.tendsto _).comp ((tendsto_sum_logCorr.sub h1).sub_const M)).congr' ?_
+  filter_upwards [eventually_ge_atTop <span class="h1">2</span>] <span class="h2">with</span> x hx
+<span class="h2">  have</span> hpos : ∀ p ∈ (Finset.Ioc <span class="h1">0</span> ⌊x⌋₊).filter Nat.Prime, <span class="h1">0</span> &#x3C; <span class="h1">1</span> - <span class="h1">1</span> / (p : ℝ) := <span class="h2">by</span>
+    intro p hp
+<span class="h2">    have</span> h2 : (<span class="h1">1</span> : ℝ) &#x3C; p := <span class="h2">by</span> exact_mod_cast (Finset.mem_filter.<span class="h1">1</span> hp).<span class="h1">2</span>.one_lt
+    rw [sub_pos, div_lt_one (<span class="h2">by</span> linarith)]
+    exact h2
+<span class="h2">  have</span> hl : <span class="h1">0</span> &#x3C; Real.log x := Real.log_pos (<span class="h2">by</span> linarith)
+  rw [← Real.exp_log (mul_pos hl (Finset.prod_pos hpos)),
+    Real.log_mul hl.ne' (Finset.prod_pos hpos).ne', Real.log_prod <span class="h2">fun</span> p hp => (hpos p hp).ne']
+  simp only [Function.comp_apply, Finset.sum_add_distrib]
+  congr <span class="h1">1</span>
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-tendsto_sum_logCorr" title="Lean lemma, proved here: tendsto_sum_logCorr"><code>tendsto_sum_logCorr</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-MertensThird"><p class="small"><a href="/blob/69d7ef6971dbd225dc3c29a0da7c870d71e16b11.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Mertens' third theorem</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">F. Mertens, 1874, with an unspecified constant (it is `exp (-γ)`, with Euler's constant `γ`). Stated for this project,</span>
+<span class="h3">after problem 11 in `openspec/changes/millennium-program/plan.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Filter Topology
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details>
+<details class="file"><summary>The proof <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-MertensThird"><p class="small"><a href="/blob/95d5e9cdc5e338af1e44fd982ade679e8ab91622.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.MertensSecond
+
+
+<span class="h2">open</span> Filter Topology
+
+<span class="h2">namespace</span> Mertens</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean statement: <code>abs_logCorr_le</code></summary>
+<div class="target" id="decl-abs_logCorr_le"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> abs_logCorr_le</span> (k : ℕ) : |logCorr k| ≤ <span class="h1">2</span> * (<span class="h1">1</span> / (k : ℝ) ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><details class="pf"><summary>Lean proof, 16 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-abs_logCorr_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of abs_logCorr_le"><code>  unfold logCorr
+  split_ifs <span class="h2">with</span> hk
+  · <span class="h2">have</span> h2 : (<span class="h1">2</span> : ℝ) ≤ k := <span class="h2">by</span> exact_mod_cast hk.two_le
+<span class="h2">    have</span> hx0 : <span class="h1">0</span> &#x3C; <span class="h1">1</span> / (k : ℝ) := <span class="h2">by</span> positivity
+<span class="h2">    have</span> hx : <span class="h1">1</span> / (k : ℝ) ≤ <span class="h1">1</span> / <span class="h1">2</span> := one_div_le_one_div_of_le (<span class="h2">by</span> norm_num) h2
+<span class="h2">    have</span> h := Real.abs_log_sub_add_sum_range_le (x := <span class="h1">1</span> / (k : ℝ)) (<span class="h2">by</span> rw [abs_of_pos hx0]; linarith) <span class="h1">1</span>
+    rw [abs_of_pos hx0] at h
+<span class="h2">    have</span> e : <span class="h1">1</span> / (k : ℝ) ^ <span class="h1">2</span> = (<span class="h1">1</span> / (k : ℝ)) ^ <span class="h1">2</span> := <span class="h2">by</span> rw [one_div_pow]
+    rw [e]
+    generalize <span class="h1">1</span> / (k : ℝ) = y at *
+<span class="h2">    have</span> h' : |Real.log (<span class="h1">1</span> - y) + y| ≤ y ^ <span class="h1">2</span> / (<span class="h1">1</span> - y) := <span class="h2">by</span> simpa [add_comm] <span class="h2">using</span> h
+    refine h'.trans ?_
+    rw [div_le_iff₀ (<span class="h2">by</span> linarith)]
+    nlinarith [sq_nonneg y]
+  · rw [abs_zero]
+    positivity</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>summable_logCorr</code></summary>
+<div class="target" id="decl-summable_logCorr"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> summable_logCorr</span> : Summable logCorr :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-summable_logCorr"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of summable_logCorr"><code>  Summable.of_norm_bounded ((Real.summable_one_div_nat_pow.<span class="h1">2</span> (<span class="h2">by</span> norm_num)).mul_left <span class="h1">2</span>) abs_logCorr_le</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-abs_logCorr_le" title="Lean lemma, proved here: abs_logCorr_le"><code>abs_logCorr_le</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>tendsto_sum_logCorr</code></summary>
+<div class="target" id="decl-tendsto_sum_logCorr"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> tendsto_sum_logCorr</span> :
+    Tendsto (<span class="h2">fun</span> x : ℝ => ∑ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, (Real.log (<span class="h1">1</span> - <span class="h1">1</span> / (p : ℝ)) + <span class="h1">1</span> / (p : ℝ)))
+      atTop (𝓝 (∑' k, logCorr k)) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><details class="pf"><summary>Lean proof, 13 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-tendsto_sum_logCorr"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of tendsto_sum_logCorr"><code><span class="h2">  have</span> h := (summable_logCorr.hasSum.tendsto_sum_nat.comp (tendsto_add_atTop_nat <span class="h1">1</span>)).comp
+    (tendsto_nat_floor_atTop (α := ℝ))
+  refine h.congr <span class="h2">fun</span> x => ?_
+  rw [Finset.sum_filter]
+  change ∑ k ∈ Finset.range (⌊x⌋₊ + <span class="h1">1</span>), logCorr k = ∑ k ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊, logCorr k
+  symm
+  refine Finset.sum_subset (<span class="h2">fun</span> k hk => ?_) (<span class="h2">fun</span> k hk hk' => ?_)
+  · simp only [Finset.mem_Ioc, Finset.mem_range] at *
+    omega
+  · <span class="h2">have</span> : k = <span class="h1">0</span> := <span class="h2">by</span>
+      simp only [Finset.mem_Ioc, Finset.mem_range] at *
+      omega
+    simp [this, logCorr, Nat.not_prime_zero]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-summable_logCorr" title="Lean lemma, proved here: summable_logCorr"><code>summable_logCorr</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-mertens_third" title="Lean lemma, proved here: mertens_third"><code>mertens_third</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Mertens</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-tendsto_sum_logCorr" role="dialog" aria-labelledby="pv-decl-tendsto_sum_logCorr-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-tendsto_sum_logCorr" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-tendsto_sum_logCorr-h" tabindex="-1" autofocus><code>tendsto_sum_logCorr</code></h3>
+<pre class="plain stmt"><code>lemma tendsto_sum_logCorr :
+    Tendsto (fun x : ℝ =&gt; ∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (Real.log (1 - 1 / (p : ℝ)) + 1 / (p : ℝ)))
+      atTop (𝓝 (∑' k, logCorr k)) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><p><a href="#decl-tendsto_sum_logCorr">Full code, in MertensThird.lean</a></p></div>
+<div popover class="pv" id="pv-decl-logCorr" role="dialog" aria-labelledby="pv-decl-logCorr-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-logCorr" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-logCorr-h" tabindex="-1" autofocus><code>logCorr</code></h3>
+<p>The correction term <code>log (1 - 1 / p) + 1 / p</code> at a prime, and zero elsewhere.</p><pre class="plain stmt"><code>noncomputable def logCorr (k : ℕ) : ℝ := if k.Prime then Real.log (1 - 1 / (k : ℝ)) + 1 / (k : ℝ) else 0</code></pre>
+<p><a href="#decl-logCorr">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-abs_logCorr_le" role="dialog" aria-labelledby="pv-decl-abs_logCorr_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-abs_logCorr_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-abs_logCorr_le-h" tabindex="-1" autofocus><code>abs_logCorr_le</code></h3>
+<pre class="plain stmt"><code>lemma abs_logCorr_le (k : ℕ) : |logCorr k| ≤ 2 * (1 / (k : ℝ) ^ 2) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><p><a href="#decl-abs_logCorr_le">Full code, in MertensThird.lean</a></p></div>
+<div popover class="pv" id="pv-decl-summable_logCorr" role="dialog" aria-labelledby="pv-decl-summable_logCorr-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-summable_logCorr" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-summable_logCorr-h" tabindex="-1" autofocus><code>summable_logCorr</code></h3>
+<pre class="plain stmt"><code>lemma summable_logCorr : Summable logCorr :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-logCorr" title="Lean definition: logCorr"><code>logCorr</code></button></p><p><a href="#decl-summable_logCorr">Full code, in MertensThird.lean</a></p></div>
+<div popover class="pv" id="pv-decl-mertens_third" role="dialog" aria-labelledby="pv-decl-mertens_third-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-mertens_third" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-mertens_third-h" tabindex="-1" autofocus><code>mertens_third</code></h3>
+<p>The product of <code>1 - 1 / p</code> over the primes <code>p ≤ x</code>, times <code>log x</code>, tends to a positive number as <code>x</code> grows.</p><pre class="plain stmt"><code>theorem mertens_third : ∃ c : ℝ, 0 &lt; c ∧
+    Tendsto (fun x : ℝ =&gt; Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))) atTop (𝓝 c) := by</code></pre>
+<p><a href="#decl-mertens_third">Full code, in step 2</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

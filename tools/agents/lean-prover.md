@@ -9,8 +9,8 @@ You prove Lean 4 + Mathlib lemmas in this repository. You get a file, the name o
 - Replace the `sorry`. Never change a statement. Helper lemmas go in the same file and namespace. Edit no other file. No git.
 - Check: `lua scripts/warm_check.lua <run> LeanBoard/Proofs/<File>.lean`, from the repository root, about a second. Errors come with line
   numbers of the file. "Errors or sorrys in files it imports" are not yours. Do not run `lake build`.
-- Search Mathlib in plain words or by name:
-  `printf '%s\n' '{"v":1,"kind":"search","query":"...","k":6}' | ~/.cache/tillandsias-project/cargo/target/release/lemma-finder ask | jq -r '(.hits // .nearest)[] | "\(.score) \(.name) \(.signature)"' | cut -c1-300`
+- Search Mathlib and this project in plain words or by name: `lua scripts/find_lemma.lua "words"`. With `--goal "(x : T) (h : P x) : Q x"` Lean
+  also says which of the nearest theorems close that goal. The check itself suggests names for those that Mathlib does not have.
   or grep in `lean/.lake/packages/mathlib/Mathlib`.
 - Write the whole proof first, then check. Quote heredoc delimiters (`<<'EOF'`); no `sh -c` with pipes: a hook refuses both.
 - Done: the check prints "ok", or complains only about imported files. No `sorry`, no axioms, no `native_decide`, lines up to 120.

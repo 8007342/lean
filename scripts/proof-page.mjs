@@ -27,6 +27,7 @@ export function declarations(src) {
   const out = [];
   let floor = 0;
   for (let i = 0; i < L.length; i++) {
+    if (L[i].startsWith('/-!')) { while (i < L.length && !/-\/\s*$/.test(L[i])) i++; continue; } // a comment about the file
     const m = L[i].match(DECL);
     if (!m) continue;
     let start = i;
@@ -49,7 +50,9 @@ export function declarations(src) {
     const name = kind === 'notation' ? `notation-${m[2].match(/=>\s*(\S+)/)[1]}` : m[2].match(/^[^\s({[:]+/)[0].replace(/^\w+\.variants\./, '');
     const d = { kind, name, start, at: i, end };
     if (kind === 'theorem' || kind === 'lemma') {
-      const s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
+      let s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
+      // A proof on the line of its statement cannot be folded: all of it is shown with the statement.
+      if (s < 0 && / := \S/.test(L[end - 1])) s = end - i - 1;
       if (s < 0) throw new Error(`${name}: cannot see where its proof starts`);
       d.split = i + s + 1;
     }
@@ -235,6 +238,9 @@ ${defs.replace('in this statement', 'it uses')}</div></details>`;
     const proof = f.lines.slice(d.split, d.end);
     const used = named(proof.join('\n'), this.all, d.name, true).filter((x) => x.split !== undefined);
     const notes = f.role === 'lemma' && /^\/-!/m.test(f.src) && d.home !== 'file' ? `<p class="small"><a href="#lean-${f.id}">Notes in the file</a></p>` : '';
+    if (!proof.length) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
+<div class="target" id="${id}">${context}<div id="code-${esc(d.name)}">${this.code(f, d.start, d.split, 'class="shiki stmt"')}</div>
+${defs}<p class="small">The proof is on the same line. ${this.mark()}</p>${notes}</div></details>`;
     return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
 <div class="target" id="${id}">${context}${this.code(f, d.start, d.split, 'class="shiki stmt"')}
 ${defs}<details class="pf"><summary>Lean proof, ${plural(proof.length, 'line')} ${this.mark()}</summary>
