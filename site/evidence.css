@@ -11,8 +11,8 @@
 .beside .inlean{margin-top:0}
 .beside h3,#statement>.inlean>h3{margin-top:.8rem}
 .beside .formula{font-size:1.05rem}
-/* Side by side only where a formula fits without scrolling: wider than the text, and never under the pinned notes. */
-@media (min-width:74rem){body:not(:has(#pins:not([hidden]))) .beside{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:66rem;margin-left:-11.1rem}}
+/* Side by side only where a formula fits without scrolling: wider than the text, and never under the pinned notes. From 80rem the menu takes 19rem at the left. */
+@media (min-width:74rem) and (max-width:79.99rem),(min-width:88rem){body:not(:has(#pins:not([hidden]))) .beside{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:66rem;margin-left:-11.1rem}}
 .dates code{overflow-wrap:anywhere}
 #evidence h4,#process h4{margin:1.1rem 0 .3rem;font-size:1rem}
 #evidence td{vertical-align:top}
