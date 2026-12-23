@@ -466,6 +466,47 @@
       }
     },
     {
+      "id": "ns-enstrophy-plane",
+      "title": "In the plane, the total spin of a flow never grows",
+      "status": "statement",
+      "latex": "\\frac{d}{dt} \\int_{[0,1)^2} \\omega(x,t)^2 \\, dx \\le 0, \\qquad \\omega = \\partial_1 v_2 - \\partial_2 v_1",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Enstrophy.lean",
+      "notes": "A classical fact about smooth periodic flows in the plane without outside force, for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures; the vorticity is defined here.",
+      "decl": "ClayNavierStokes.enstrophy_antitone",
+      "module": "Enstrophy",
+      "plain": "The vorticity says how fast the fluid spins at each point. Add up its square over one repeating box: that is the enstrophy. In the plane it can only go down as time passes. Spin is carried along and spread out by friction, but nothing makes it stronger.",
+      "known": "Textbook material, and the reason why flows in the plane stay smooth. In the plane the flow only carries its vorticity along. In space it can also stretch it, and nobody knows whether stretching can make a smooth flow blow up. That is the Millennium problem.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "Tau Ceti proves that the enstrophy decreases in the plane, in all of the plane rather than in a repeating box, for positive viscosity and for strong solutions, which is a wider class than ours. Ours is for smooth periodic flows and also covers viscosity zero, the Euler equations. BlowupZoo and weighted-enstrophy-identities have balance laws for the enstrophy in space.",
+        "made": "Stated and split into eight lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "Tau Ceti: decay of the enstrophy in the plane",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/ab545a05a8/TauCeti/Analysis/PDE/Incompressible/Enstrophy.lean#L718",
+            "note": "For strong solutions on all of the plane, with ν > 0. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "weighted-enstrophy-identities",
+            "url": "https://github.com/BenFrohman/weighted-enstrophy-identities/blob/919ef908e0/WeightedEnstrophy/Smooth.lean#L115",
+            "note": "The balance of the enstrophy in space, on the three-dimensional torus. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "BlowupZoo: the balance of the Dirichlet energy",
+            "url": "https://github.com/lean-dojo/BlowupZoo/blob/4b2cf4d4bf/NavierStokes/Regularity/Enstrophy.lean#L156",
+            "note": "In space, for compactly supported slices. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Vorticity on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vorticity",
+            "note": "The definition, and the vorticity equation in the plane. Read in part."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-sobolev-six",
       "title": "Sobolev’s inequality in space",
       "status": "statement",

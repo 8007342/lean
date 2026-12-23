@@ -144,6 +144,9 @@ splitting a proof into more files makes the full check slower. The same replay o
 | 2026-12-23 | Search quality | Lean Finder as a second layer, on the processor | 61.3 % in the top 10, 72 of 891 wrongly refused | 72.2 %, 42 refused; a new question 0.03 to 0.8 s | yes |
 | 2026-12-23 | Candidates for Lean as a judge | Take them from both layers in turns | right lemma first in 26 of 32 | 26 of 32 | yes, it costs nothing more |
 | 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
+| 2026-12-23 | What an agent costs before it works | The slim agent `lean-prover` (four tools, a short brief) | 30,837 tokens to say "ready" | **7,879**. Predicted: about 20,000 | yes |
+| 2026-12-23 | Tokens per proof, several writers | Two slim agents with two lemmas each, same outline and hints as the four-agent arm | 187,333 tokens, 51 s (four general agents) | **74,253**, 78 s. Predicted: 57,000 | yes |
+| 2026-12-23 | Tokens per proof, one writer | One slim agent, all four lemmas | 69,471 tokens, 114 s | **48,464**, 118 s. Predicted: 47,000 | yes |
 
 **Open, largest first**
 
@@ -194,3 +197,23 @@ New: Mertens 3 in 35 s (one agent), and de la Vallée-Poussin's zero-free region
 - `lua scripts/lemma_clock.lua <run>` prints checks, failures, Lean time and the time between checks.
 - `check_proofs.lua` prints the seconds of each stage. `/proc/pressure/memory` and `/proc/pressure/io` show thrashing.
 - Tokens per agent are in the notice that Claude Code gives when an agent ends. Still missing: tokens in the trace, and spans for setup.
+
+## Slim agents (2026-12-23, after the restart)
+
+The same blind trial as "Several writers or one?": the four gaps of the ninth-power zero-free region, the outline of `1612c17`, the same hints,
+folders in `~/.cache/tillandsias-project/blind/ZeroFree-c` and `-d`. No transcript opened a project proof. Both arms check "ok" with the
+statement unchanged.
+
+| | Two slim agents, two lemmas each | One slim agent, all four | Before: four general agents | Before: one general agent |
+|---|---|---|---|---|
+| Tokens | 74,253 | 48,464 | 187,333 | 69,471 |
+| Time | 78 s (the longer one) | 118 s | 51 s | 114 s |
+| Checks | 2 + 12 | 10 | | |
+
+- **Arriving got four times cheaper** (30,837 to 7,879). Now the work is the larger share: two agents cost 1.5 times one, not 2.7 times.
+- **Splitting by file order costs waiting.** In arm C the second agent needed a lemma of the first, waited, and checked against a stub it wrote
+  itself. Give each agent lemmas whose statements are fixed in the outline, and tell it not to wait: the enstrophy run below did so and nobody waited.
+- **A first new problem with slim agents:** enstrophy in the plane (`ns-enstrophy-plane`), an outline of eight gaps written by the main session,
+  proved by two slim agents at once: 40,799 and 58,927 tokens, 65 s and 90 s, 8 checks, 372 lines. Time to write the outline was not measured:
+  it is still the missing number (point 2 of "The next bottleneck").
+- One trial each, on known mathematics. Not a law.
