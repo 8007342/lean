@@ -1,7 +1,7 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, REPO } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
@@ -18,7 +18,7 @@ function card(href, title, text, t, st) {
 }
 
 // ---------------------------------------------------------------------------------------------
-export function landing(problems, th, prog, data) {
+export function landing(problems, th, prog, data, known = []) {
   const F = findings(), checked = problems.filter((p) => status(p).id === 'checked');
   const done = Object.fromEntries(data.theorems.map((t) => [t.id, t]));
   const names = (id) => problems.filter((p) => status(p).id === id).map((p) => esc(short(p)));
@@ -26,7 +26,8 @@ export function landing(problems, th, prog, data) {
   const groups = menuGroups().filter((g) => g.id !== 'millennium');
   const millennium = th.groups.find((g) => g.id === 'millennium');
   const cards = (g) => problems.filter((p) => th.problems[p.id].group === g.id)
-    .map((p) => card(`/p/${p.id}/`, p.title, th.problems[p.id].card, th.problems[p.id], status(p))).join('\n');
+    .map((p) => card(`/p/${p.id}/`, p.title, th.problems[p.id].card, th.problems[p.id], status(p)))
+    .concat(known.filter((m) => th.problems[m.id].group === g.id).map((m) => card(`/known/${m.id}/`, m.title, th.problems[m.id].card, th.problems[m.id], ELSEWHERE))).join('\n');
   const mill = prog.problems.map((m) => card(`/millennium/${m.id}/`, m.title, m.card, th.problems[m.id], { id: 'millennium', label: 'Not proved here' })).join('\n');
   const featured = F.featured.map((f) => { const p = checked.find((x) => x.id === f.id); return p ? [f, resultCard(f, p, th.problems[p.id], done[p.id], F.references[p.id]?.[3])] : null; }).filter(Boolean);
   const body = `<main id="main" class="wide home">
@@ -100,6 +101,26 @@ export function millennium(m, t, prog) {
 <ul>${m.sources.map(([title, url]) => `<li><a href="${esc(url)}">${esc(title)}</a></li>`).join('')}</ul>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${DATE}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
+}
+
+// A famous theorem that others have proved, and in Lean too, but not this project (lean/landmarks.json).
+export function landmark(m, t, lm, th) {
+  const group = th.groups.find((g) => g.id === t.group);
+  const body = `<main id="main">
+<div class="hero"><div class="motif">${motif(t)}</div><div>
+<p class="kicker">${esc(group.title)} · <span class="chip s-elsewhere">${ELSEWHERE.label}</span></p>
+<h1>${esc(m.title)}</h1></div></div>
+<p class="note"><strong>This theorem is not proved here.</strong> Others have proved it, and in Lean too. This page reports what they did, as our research notes recorded it on ${day(lm.asOf)}, and what we do with it. It has no check marks, because we did not check those proofs.</p>
+<h2 id="question">The theorem</h2><p class="lead">${esc(m.question)}</p>
+<h2 id="history">How it was proved</h2>${ul(m.history.map(esc))}
+<h2 id="lean">In Lean</h2>${ul(m.lean.map(esc))}
+<h2 id="here">What we do here</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}
+${m.ours.length ? `<ul>${m.ours.map((id) => `<li><a href="/p/${esc(id)}/">${esc(th.problems[id]?.card ?? id)}</a></li>`).join('')}</ul>` : ''}
+<h2 id="sources">Sources</h2>
+<p class="small">${esc(m.sourcesNote)}</p>
+<ul>${m.sources.map(([title, url, note]) => `<li><a href="${esc(url)}">${esc(title)}</a>. ${esc(note)}</li>`).join('')}</ul>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
+  return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} Proved elsewhere, in Lean too; not proved here.`, current: `/known/${m.id}/`, themed: true, style: accentStyle(t), body });
 }
 
 // ---------------------------------------------------------------------------------------------

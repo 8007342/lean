@@ -1,0 +1,43 @@
+{
+  "about": "Famous theorems that others have proved, in Lean too, and that are not proved here. One page each at /known/<id>/ (landmark() in scripts/site-pages.mjs). The facts come from the research file named in each entry; a fact that the file marks as seen only on Wikipedia says so.",
+  "asOf": "2026-12-23",
+  "problems": [
+    {
+      "id": "fermat-last-theorem",
+      "title": "Fermat’s Last Theorem",
+      "card": "No two cubes add up to a cube, and so on for every power above two. Proved in 1995, and in Lean in 2026, elsewhere.",
+      "research": "research/lean/fermat-last-theorem.md",
+      "question": "For every whole number n of 3 or more, there are no positive whole numbers a, b and c with aⁿ + bⁿ = cⁿ. For n = 2 there are many, such as 3² + 4² = 5².",
+      "history": [
+        "Around 1637 Pierre de Fermat wrote in the margin of his copy of Diophantus’ Arithmetica, in Bachet’s Latin edition of 1621, beside the problem of splitting a square into two squares: “I have discovered a truly marvelous proof of this, which this margin is too narrow to contain.” His son printed the note in an edition of 1670. Date, wording and edition are as Wikipedia gives them; we have not seen a scan of either book.",
+        "Fermat left a proof of only one case. His argument by infinite descent shows that no right triangle with whole sides has an area that is a square, and that gives the exponent 4.",
+        "Historians doubt that Fermat had a proof of the whole theorem. He set the cases 3 and 4 as challenges to others, but never the general case, and he never mentioned the general proof again. Wirth, who studied Fermat’s notes closely, leaves the question open.",
+        "Euler proved the exponent 3 in 1770, with a gap that he had filled elsewhere. Legendre and Dirichlet proved 5 around 1825, Lamé proved 7 in 1839. Sophie Germain found a criterion for the “first case”, where the exponent divides none of the three numbers. Kummer proved the theorem for all regular primes.",
+        "Andrew Wiles announced a proof in 1993. A gap was found and closed with Richard Taylor, and both papers appeared in the Annals of Mathematics in 1995. The proof goes through elliptic curves and modular forms, by way of results of Frey, Serre and Ribet."
+      ],
+      "lean": [
+        "Mathlib, the main library of Lean, states the theorem as FermatLastTheorem and proves the exponents 3 and 4.",
+        "In September 2026 Anthropic released a complete Lean proof that follows the route of Frey, Serre, Ribet, Wiles and Taylor–Wiles, about 13.5 million lines. Its own README says that it uses only Lean’s three standard axioms, that the comparator tool checked it against a statement written with Mathlib alone, and that a second, independent kernel accepted it. We read the README and did not build it.",
+        "OpenAI’s proof, by way of a result on the Beal equation, has a trimmed port of about 176,000 lines. We read its main file and did not build it.",
+        "The project at Imperial College London, led by Kevin Buzzard, formalises a modern proof for people to read and reuse. At its commit of 21 December 2026 it still depends on results that it marks as known in the 1980s and on unfinished steps.",
+        "Other Lean projects prove the theorem for regular primes, for every exponent up to 100 except 37, 59, 67 and 74, and Sophie Germain’s criterion. We read their statements and built none of them."
+      ],
+      "plan": [
+        "We will not write a third proof of the whole theorem. It would take a vast amount of computing, and two checked proofs exist. No source we read expects a short proof.",
+        "We prove the classical cases, each with a step-by-step explanation and drawings, so that people can read them and our agents learn from them. First Fermat’s own descent, next Sophie Germain’s theorem when 2p + 1 is prime, then the exponent 5 in that case.",
+        "Proved here so far:"
+      ],
+      "ours": ["fermat-right-triangle"],
+      "sourcesNote": "Read on 23 December 2026 for our research notes, research/lean/fermat-last-theorem.md, which say for each fact whether we opened the source or only saw it on Wikipedia.",
+      "sources": [
+        ["Fermat’s Last Theorem on Wikipedia", "https://en.wikipedia.org/wiki/Fermat%27s_Last_Theorem", "History, the margin note and its translation, and the cases. Read in part."],
+        ["Wirth, on Fermat’s notes", "https://arxiv.org/abs/0902.3623", "The note, the 1670 edition and Fermat’s one surviving descent. Read in part."],
+        ["Fermat’s Last Theorem in Lean 4", "https://github.com/anthropics/fermats-last-theorem/blob/6e837e7/README.md", "The complete proof of September 2026. README read; not built."],
+        ["OpenAI’s proofs, trimmed and ported", "https://github.com/b-mehta/OpenAIproofs/tree/3a83dd7", "Includes a proof of Fermat’s Last Theorem. Main file read; not built."],
+        ["The Imperial College FLT project", "https://github.com/ImperialCollegeLondon/FLT/tree/86225c8", "An ongoing formalisation of a modern proof. README and outline read."],
+        ["Mathlib: the statement and the exponents 3 and 4", "https://github.com/leanprover-community/mathlib4/tree/v4.37.1/Mathlib/NumberTheory/FLT", "Read in our copy of Mathlib."],
+        ["flt-regular", "https://github.com/leanprover-community/flt-regular/tree/9f051cb", "The theorem for regular primes. Statement read; not built."]
+      ]
+    }
+  ]
+}
