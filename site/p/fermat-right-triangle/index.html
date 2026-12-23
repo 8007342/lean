@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fermat’s right-triangle theorem · Lean progress board</title><meta name="description" content="Take a right triangle whose three sides are whole numbers, like 3, 4 and 5. Its area is never a perfect square. Fermat proved it by showing that any such triangle would give a smaller one, and so on for ever, which whole numbers cannot do. Known result. It was not first proved here. The Lean kernel accepted a proof here on 23 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#7a4a12;--ad:#e8b980"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/findings/">Findings</a></li>
+<li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 24 read</span></a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 25 known theorems</p><ol><li><span>Statement in Lean</span> <b>24 of 25</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>24 of 24</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>24 of 24</b><span class="mb" aria-hidden="true"><i style="flex:24"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 24</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:24"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Navier–Stokes equations <span class="gn">5 of 5 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">1 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner's lemma (Mathlib good first issue)</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-new"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Not started here</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Fermat’s equations <span class="gn">1 of 1 checked</span></summary>
+<ul><li><a href="/p/fermat-right-triangle/" aria-current="page"><span class="mn">Fermat’s right-triangle theorem</span> <span class="mc">No right triangle with whole sides has an area that is a square. Fermat’s own proof, by descent.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: a prime at or above every n</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A right triangle with a dashed square inside it: the two areas can never be equal." focusable="false">
+<path class="sa" d="M30 82 H126 V18 Z"/>
+<path class="si" d="M58 82 V54 H86 V82" stroke-dasharray="4 4"/>
+<path class="si" d="M116 82 V72 H126"/>
+<circle class="ft" cx="72" cy="68" r="3"/>
+</svg></div><div>
+<p class="kicker">Fermat’s equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Fermat’s right-triangle theorem</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Take a right triangle whose three sides are whole numbers, like 3, 4 and 5. Its area is never a perfect square. Fermat proved it by showing that any such triangle would give a smaller one, and so on for ever, which whole numbers cannot do.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Fermat wrote this proof in the margin of his copy of Diophantus’ Arithmetica. His son printed the notes in 1670. It is the only proof that Fermat left of any case of his Last Theorem, and it covers the exponent 4. In the same margins he claimed a proof for every exponent; historians doubt that he had one. The whole theorem was proved by Wiles and Taylor in 1994 and 1995, and complete Lean proofs of it were published in 2026.</p>
+<p>Check it at: <a href="https://en.wikipedia.org/wiki/Fermat%27s_right_triangle_theorem">Fermat’s right triangle theorem on Wikipedia</a>; <a href="https://arxiv.org/abs/0902.3623">Wirth, on Fermat’s notes</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Stated and split into four lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.</p>
+<p>Other Lean proofs: FormalCommons/congruent-numbers proves the same theorem in its triangle form: no right triangle with integer sides has a square area, and 1 and 2 are not congruent numbers. Mathlib has the closely related a⁴ + b⁴ ≠ c², which gives the exponent 4, and the whole of Fermat’s Last Theorem has two Lean proofs elsewhere. We found no Lean proof of the form x⁴ − y⁴ = z², but it is the same theorem. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 23 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>8fad106471865c846c9e08583d5495071a99ba0b0935c7ec57a00a3b2d40fd0b</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>23 December 2026, 21:00 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FermatRightTriangle.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/review/#fermat-right-triangle">Needs quick human review</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><msup><mi>y</mi><mn class="tml-sml-pad">4</mn></msup><mo>=</mo><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>x</mi><mi>y</mi><mi>z</mi><mo>=</mo><mn>0</mn><mspace width="2em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo>∈</mo><mi>ℤ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>x^4 - y^4 = z^2 \;\Longrightarrow\; xyz = 0 \qquad (x, y, z \in \mathbb{Z})</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FermatRightTriangle.lean">P. de Fermat, printed 1670; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>not_fourth_sub_fourth_eq_sq</code></summary><div class="target" id="statement-FermatRightTriangle">
+<pre class="shiki stmt"><code><span class="h3">/-- There are no nonzero integers `x`, `y`, `z` with `x⁴ - y⁴ = z²`. -/</span>
+<span class="h2">theorem</span><span class="h4"> not_fourth_sub_fourth_eq_sq</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) :
+    x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> ≠ z ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+</section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 500 216" width="500" height="216" role="group" aria-label="Fermat’s right-triangle theorem: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.exists_coprime"><path d="M250 30C250 44 250 44 250 58"/><path class="ah" d="M250 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.descent_even"><path d="M250 30C250 44 80 44 80 58"/><path class="ah" d="M80 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.descent_odd"><path d="M250 30C250 44 420 44 420 58"/><path class="ah" d="M420 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.descent_even" data-b="fermat-right-triangle.even_desc_last"><path d="M80 86C80 100 80 100 80 114"/><path class="ah" d="M80 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.descent_even" data-b="fermat-right-triangle.even_desc_split"><path d="M80 86C80 100 250 100 250 114"/><path class="ah" d="M250 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.even_desc_last" data-b="fermat-right-triangle.even_desc_odd_of_coprime"><path d="M80 142C80 156 80 156 80 170"/><path class="ah" d="M80 170l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.even_desc_split" data-b="fermat-right-triangle.even_desc_cop_pm"><path d="M250 142C250 156 250 156 250 170"/><path class="ah" d="M250 170l-4 -7h8z"/></g>
+<a href="#decl-not_fourth_sub_fourth_eq_sq" class="n theorem" data-n="fermat-right-triangle"><rect x="135" y="2" width="230" height="28" rx="6"/><text x="250" y="21"><tspan x="250">Fermat’s right-triangle theorem</tspan></text></a>
+<a href="#decl-exists_coprime" class="n lemma" data-n="fermat-right-triangle.exists_coprime"><rect x="171" y="58" width="158" height="28" rx="6"/><text x="250" y="77" class="m"><tspan x="250">exists_coprime</tspan></text></a>
+<a href="#decl-descent_even" class="n lemma" data-n="fermat-right-triangle.descent_even"><rect x="1" y="58" width="158" height="28" rx="6"/><text x="80" y="77" class="m"><tspan x="80">descent_even</tspan></text></a>
+<a href="#decl-even_desc_last" class="n lemma" data-n="fermat-right-triangle.even_desc_last"><rect x="1" y="114" width="158" height="28" rx="6"/><text x="80" y="133" class="m"><tspan x="80">even_desc_last</tspan></text></a>
+<a href="#decl-even_desc_odd_of_coprime" class="n lemma" data-n="fermat-right-triangle.even_desc_odd_of_coprime"><rect x="1" y="170" width="158" height="44" rx="6"/><text x="80" y="189" class="m"><tspan x="80">even_desc_odd_of_</tspan><tspan x="80" dy="16">coprime</tspan></text></a>
+<a href="#decl-even_desc_split" class="n lemma" data-n="fermat-right-triangle.even_desc_split"><rect x="171" y="114" width="158" height="28" rx="6"/><text x="250" y="133" class="m"><tspan x="250">even_desc_split</tspan></text></a>
+<a href="#decl-even_desc_cop_pm" class="n lemma" data-n="fermat-right-triangle.even_desc_cop_pm"><rect x="171" y="170" width="158" height="28" rx="6"/><text x="250" y="189" class="m"><tspan x="250">even_desc_cop_pm</tspan></text></a>
+<a href="#decl-descent_odd" class="n lemma" data-n="fermat-right-triangle.descent_odd"><rect x="341" y="58" width="158" height="28" rx="6"/><text x="420" y="77" class="m"><tspan x="420">descent_odd</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 332 272" width="332" height="272" role="group" aria-label="Fermat’s right-triangle theorem: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.exists_coprime"><path d="M216 30C216 44 241 44 241 58"/><path class="ah" d="M241 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.descent_even"><path d="M216 30C216 44 77 44 77 58"/><path class="ah" d="M77 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle" data-b="fermat-right-triangle.descent_odd"><path d="M216 30C216 44 330 44 330 58V86C330 100 330 100 330 114V142C330 156 330 156 330 170V214C330 228 255 228 255 242"/><path class="ah" d="M255 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.descent_even" data-b="fermat-right-triangle.even_desc_last"><path d="M77 86C77 100 77 100 77 114"/><path class="ah" d="M77 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.descent_even" data-b="fermat-right-triangle.even_desc_split"><path d="M77 86C77 100 241 100 241 114"/><path class="ah" d="M241 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.even_desc_last" data-b="fermat-right-triangle.even_desc_odd_of_coprime"><path d="M77 142C77 156 77 156 77 170"/><path class="ah" d="M77 170l-4 -7h8z"/></g>
+<g class="e logic" data-a="fermat-right-triangle.even_desc_split" data-b="fermat-right-triangle.even_desc_cop_pm"><path d="M241 142C241 156 241 156 241 170"/><path class="ah" d="M241 170l-4 -7h8z"/></g>
+<a href="#decl-not_fourth_sub_fourth_eq_sq" class="n theorem" data-n="fermat-right-triangle"><rect x="101" y="2" width="230" height="28" rx="6"/><text x="216" y="21"><tspan x="216">Fermat’s right-triangle theorem</tspan></text></a>
+<a href="#decl-exists_coprime" class="n lemma" data-n="fermat-right-triangle.exists_coprime"><rect x="165" y="58" width="152" height="28" rx="6"/><text x="241" y="77" class="m"><tspan x="241">exists_coprime</tspan></text></a>
+<a href="#decl-descent_even" class="n lemma" data-n="fermat-right-triangle.descent_even"><rect x="1" y="58" width="152" height="28" rx="6"/><text x="77" y="77" class="m"><tspan x="77">descent_even</tspan></text></a>
+<a href="#decl-even_desc_last" class="n lemma" data-n="fermat-right-triangle.even_desc_last"><rect x="1" y="114" width="152" height="28" rx="6"/><text x="77" y="133" class="m"><tspan x="77">even_desc_last</tspan></text></a>
+<a href="#decl-even_desc_odd_of_coprime" class="n lemma" data-n="fermat-right-triangle.even_desc_odd_of_coprime"><rect x="1" y="170" width="152" height="44" rx="6"/><text x="77" y="189" class="m"><tspan x="77">even_desc_odd_of_</tspan><tspan x="77" dy="16">coprime</tspan></text></a>
+<a href="#decl-even_desc_split" class="n lemma" data-n="fermat-right-triangle.even_desc_split"><rect x="165" y="114" width="152" height="28" rx="6"/><text x="241" y="133" class="m"><tspan x="241">even_desc_split</tspan></text></a>
+<a href="#decl-even_desc_cop_pm" class="n lemma" data-n="fermat-right-triangle.even_desc_cop_pm"><rect x="165" y="170" width="152" height="28" rx="6"/><text x="241" y="189" class="m"><tspan x="241">even_desc_cop_pm</tspan></text></a>
+<a href="#decl-descent_odd" class="n lemma" data-n="fermat-right-triangle.descent_odd"><rect x="179" y="242" width="152" height="28" rx="6"/><text x="255" y="261" class="m"><tspan x="255">descent_odd</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (7 lemmas). <a href="/graph/#fermat-right-triangle">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Suppose <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><msup><mi>y</mi><mn class="tml-sml-pad">4</mn></msup><mo>=</mo><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math> with nonzero integers. We find another solution with a smaller <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>. Whole numbers cannot get smaller for ever, so there is no solution. This is Fermat’s infinite descent.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Make x and y coprime <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Divide <math><mi>x</mi></math> and <math><mi>y</mi></math> by their greatest common divisor <math><mi>d</mi></math>. Then <math><msup><mi>d</mi><mn class="tml-lrg-pad">4</mn></msup></math> divides <math><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup></math>, so <math><msup><mi>d</mi><mn class="tml-lrg-pad">2</mn></msup></math> divides <math><mi>z</mi></math>, and we get a solution with <math><mi>x</mi></math> and <math><mi>y</mi></math> coprime and <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math> no larger.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_coprime</code></summary>
+<div class="target" id="decl-exists_coprime"><pre class="shiki stmt"><code><span class="h3">/-- A solution in nonzero integers gives one with `x` and `y` coprime and `|x|` no larger: divide by their gcd. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_coprime</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) (h : x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> = z ^ <span class="h1">2</span>) :
+    ∃ x' y' z' : ℤ, x' ≠ <span class="h1">0</span> ∧ y' ≠ <span class="h1">0</span> ∧ z' ≠ <span class="h1">0</span> ∧ IsCoprime x' y' ∧ x'.natAbs ≤ x.natAbs ∧
+      x' ^ <span class="h1">4</span> - y' ^ <span class="h1">4</span> = z' ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_coprime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_coprime"><code>  obtain ⟨g, a, b, hg, hab, rfl, rfl⟩ := Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left y hx)
+<span class="h2">  have</span> hd : (g : ℤ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast hg.ne'
+<span class="h2">  have</span> hdvd : ((g : ℤ) ^ <span class="h1">2</span>) ^ <span class="h1">2</span> ∣ z ^ <span class="h1">2</span> := ⟨a ^ <span class="h1">4</span> - b ^ <span class="h1">4</span>, <span class="h2">by</span> rw [← h]; ring⟩
+  obtain ⟨c, rfl⟩ := (Int.pow_dvd_pow_iff two_ne_zero).<span class="h1">1</span> hdvd
+  refine ⟨a, b, c, ?_, ?_, ?_, Int.isCoprime_iff_gcd_eq_one.<span class="h1">2</span> hab, ?_, ?_⟩
+  · rintro rfl; simp at hx
+  · rintro rfl; simp at hy
+  · rintro rfl; simp at hz
+  · rw [Int.natAbs_mul, Int.natAbs_natCast]
+    exact Nat.le_mul_of_pos_right _ hg
+  · <span class="h2">have</span> : (g : ℤ) ^ <span class="h1">4</span> * (a ^ <span class="h1">4</span> - b ^ <span class="h1">4</span>) = (g : ℤ) ^ <span class="h1">4</span> * c ^ <span class="h1">2</span> := <span class="h2">by</span> linear_combination h
+    exact mul_left_cancel₀ (pow_ne_zero <span class="h1">4</span> hd) this</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>When y is odd <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Read the equation as <math><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math>. This is a right triangle with whole sides and no common factor, so by the formula for Pythagorean triples <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math> and <math><mrow><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math>. Multiply the two:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>m</mi><mn>4</mn></msup><mo>−</mo><msup><mi>n</mi><mn>4</mn></msup><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo separator="true">,</mo></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>m^4 - n^4 = (xy)^2,</code></pre></details></div>
+<p class="cont">and <math><mrow><mi>|</mi><mi>m</mi><mi>|</mi><mo>&lt;</mo><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>, because <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math> with <math><mrow><mi>n</mi><mo>≠</mo><mn>0</mn></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>descent_odd</code></summary>
+<div class="target" id="decl-descent_odd"><pre class="shiki stmt"><code><span class="h3">/-- Descent when `y` is odd: `(x²)² = (y²)² + z²` is a primitive Pythagorean triple, so `x² = m² + n²` and</span>
+<span class="h3">`y² = m² - n²`, and then `m⁴ - n⁴ = (xy)²` with `0 &#x3C; |m| &#x3C; |x|`. -/</span>
+<span class="h2">theorem</span><span class="h4"> descent_odd</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) (hc : IsCoprime x y) (hodd : Odd y)
+    (h : x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> = z ^ <span class="h1">2</span>) :
+    ∃ x' y' z' : ℤ, x' ≠ <span class="h1">0</span> ∧ y' ≠ <span class="h1">0</span> ∧ z' ≠ <span class="h1">0</span> ∧ x'.natAbs &#x3C; x.natAbs ∧ x' ^ <span class="h1">4</span> - y' ^ <span class="h1">4</span> = z' ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-descent_odd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of descent_odd"><code><span class="h2">  have</span> hc4 : IsCoprime (y ^ <span class="h1">4</span>) (x ^ <span class="h1">4</span>) := hc.symm.pow
+<span class="h2">  have</span> h1 : IsCoprime ((y ^ <span class="h1">2</span>) ^ <span class="h1">2</span>) (z ^ <span class="h1">2</span>) := <span class="h2">by</span>
+    rw [← h]
+<span class="h2">    have</span> := hc4.add_mul_left_right (-<span class="h1">1</span>)
+    convert this <span class="h2">using</span><span class="h1"> 1</span> &#x3C;;> ring
+<span class="h2">  have</span> h2 : IsCoprime (y ^ <span class="h1">2</span>) z := (IsCoprime.pow_iff two_pos two_pos).<span class="h1">1</span> h1
+<span class="h2">  have</span> hpt : PythagoreanTriple (y ^ <span class="h1">2</span>) z (x ^ <span class="h1">2</span>) := <span class="h2">by</span>
+    unfold PythagoreanTriple; linear_combination (-<span class="h1">1</span> : ℤ) * h
+<span class="h2">  have</span> hpar : y ^ <span class="h1">2</span> % <span class="h1">2</span> = <span class="h1">1</span> := Int.odd_iff.<span class="h1">1</span> (hodd.pow)
+<span class="h2">  have</span> hpos : <span class="h1">0</span> &#x3C; x ^ <span class="h1">2</span> := <span class="h2">by</span> positivity
+  obtain ⟨m, n, hy2, hz2, hx2, -, -, -⟩ :=
+    PythagoreanTriple.coprime_classification' hpt (Int.isCoprime_iff_gcd_eq_one.<span class="h1">1</span> h2) hpar hpos
+<span class="h2">  have</span> hn : n ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hz; rw [hz2]; ring
+<span class="h2">  have</span> hm : m ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hz; rw [hz2]; ring
+  refine ⟨m, n, x * y, hm, hn, mul_ne_zero hx hy, ?_, ?_⟩
+  · rw [Int.natAbs_lt_iff_sq_lt, hx2]
+<span class="h2">    have</span> : <span class="h1">0</span> &#x3C; n ^ <span class="h1">2</span> := <span class="h2">by</span> positivity
+    linarith
+  · <span class="h2">have</span> : (x * y) ^ <span class="h1">2</span> = x ^ <span class="h1">2</span> * y ^ <span class="h1">2</span> := <span class="h2">by</span> ring
+    rw [this, hx2, hy2]; ring</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>When y is even <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Now <math><mi>z</mi></math> is the odd side: <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>m</mi><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>2</mn></msup></mrow></math> and <math><mrow><msup><mi>y</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><mn>2</mn><mi>m</mi><mi>n</mi></mrow></math>, with <math><mi>m</mi></math> and <math><mi>n</mi></math> coprime. So one of them is twice a square, <math><mrow><mn>2</mn><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math>, and the other a square, <math><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></math>. Then <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>v</mi><mn class="tml-sml-pad">4</mn></msup><mo>+</mo><mn>4</mn><msup><mi>u</mi><mn class="tml-sml-pad">4</mn></msup></mrow></math> is another triangle: <math><mrow><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup><mo>−</mo><msup><mi>q</mi><mn class="tml-med-pad">2</mn></msup></mrow></math> and <math><mrow><msup><mi>u</mi><mn class="tml-sml-pad">2</mn></msup><mo>=</mo><mi>p</mi><mi>q</mi></mrow></math>. Since <math><mi>p</mi></math> and <math><mi>q</mi></math> are coprime, both are squares, <math><mrow><mi>p</mi><mo>=</mo><msup><mi>r</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math> and <math><mrow><mi>q</mi><mo>=</mo><msup><mi>s</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math>, and</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>r</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><msup><mi>s</mi><mn class="tml-sml-pad">4</mn></msup><mo>=</mo><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup><mo separator="true">,</mo></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>r^4 - s^4 = v^2,</code></pre></details></div>
+<p class="cont">with <math><mrow><mi>|</mi><mi>r</mi><mi>|</mi><mo>≤</mo><mi>p</mi><mo>&lt;</mo><msup><mi>p</mi><mn class="tml-med-pad">2</mn></msup><mo>+</mo><msup><mi>q</mi><mn class="tml-med-pad">2</mn></msup><mo>=</mo><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>descent_even</code></summary>
+<div class="target" id="decl-descent_even"><pre class="shiki stmt"><code><span class="h3">/-- Descent when `y` is even: `x² = m² + n²` and `y² = 2mn` with `m`, `n` coprime, so one of them is `2u²` and the other</span>
+<span class="h3">`v²`; then `x² = v⁴ + 4u⁴` is a primitive triple, `v² = p² - q²`, `u² = pq`, `p = r²`, `q = s²`, and `r⁴ - s⁴ = v²`</span>
+<span class="h3">with `0 &#x3C; |r| &#x3C; |x|`. -/</span>
+<span class="h2">theorem</span><span class="h4"> descent_even</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) (hc : IsCoprime x y) (heven : Even y)
+    (h : x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> = z ^ <span class="h1">2</span>) :
+    ∃ x' y' z' : ℤ, x' ≠ <span class="h1">0</span> ∧ y' ≠ <span class="h1">0</span> ∧ z' ≠ <span class="h1">0</span> ∧ x'.natAbs &#x3C; x.natAbs ∧ x' ^ <span class="h1">4</span> - y' ^ <span class="h1">4</span> = z' ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 44 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-descent_even"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of descent_even"><code>  obtain ⟨X, hXd⟩ : ∃ X : ℤ, X = x.natAbs := ⟨_, rfl⟩
+<span class="h2">  have</span> hX : <span class="h1">0</span> &#x3C; X := <span class="h2">by</span><span class="h2"> have</span> := Int.natAbs_pos.mpr hx; omega
+<span class="h2">  have</span> hX2 : X ^ <span class="h1">2</span> = x ^ <span class="h1">2</span> := <span class="h2">by</span> rw [hXd]; exact Int.natAbs_sq x
+<span class="h2">  have</span> hX4 : x ^ <span class="h1">4</span> = X ^ <span class="h1">4</span> := <span class="h2">by</span>
+<span class="h2">    have</span> : X ^ <span class="h1">4</span> = (X ^ <span class="h1">2</span>) ^ <span class="h1">2</span> := <span class="h2">by</span> ring
+    rw [this, hX2]; ring
+<span class="h2">  have</span> hcz : IsCoprime z (y ^ <span class="h1">2</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> h1 : IsCoprime (x ^ <span class="h1">4</span>) (y ^ <span class="h1">2</span>) := hc.pow
+<span class="h2">    have</span> h2 := h1.add_mul_right_left (-(y ^ <span class="h1">2</span>))
+    rw [<span class="h2">show</span> x ^ <span class="h1">4</span> + -(y ^ <span class="h1">2</span>) * y ^ <span class="h1">2</span> = z * z <span class="h2">by</span> linear_combination h] at h2
+    exact h2.of_mul_left_left
+<span class="h2">  have</span> hy2 : (<span class="h1">2</span> : ℤ) ∣ y ^ <span class="h1">2</span> := dvd_pow (even_iff_two_dvd.mp heven) two_ne_zero
+<span class="h2">  have</span> hz2 : z % <span class="h1">2</span> = <span class="h1">1</span> := even_desc_odd_of_coprime hcz hy2
+<span class="h2">  have</span> ht : PythagoreanTriple z (y ^ <span class="h1">2</span>) (X ^ <span class="h1">2</span>) := <span class="h2">by</span>
+    unfold PythagoreanTriple; linear_combination -h + hX4
+  obtain ⟨m, n, h1, h2, h3, h4, h5, h6⟩ :=
+    ht.coprime_classification' (Int.isCoprime_iff_gcd_eq_one.mp hcz) hz2 (<span class="h2">by</span> positivity)
+  obtain ⟨w, hw⟩ := heven
+<span class="h2">  have</span> hw0 : w ≠ <span class="h1">0</span> := <span class="h2">by</span> omega
+<span class="h2">  have</span> hmn : m * n = <span class="h1">2</span> * w ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [hw] at h2
+    apply mul_left_cancel₀ (two_ne_zero : (<span class="h1">2</span> : ℤ) ≠ <span class="h1">0</span>)
+    linear_combination -h2
+<span class="h2">  have</span> hmnc : IsCoprime m n := Int.isCoprime_iff_gcd_eq_one.mpr h4
+<span class="h2">  have</span> key : ∃ u v : ℤ, u ≠ <span class="h1">0</span> ∧ v ≠ <span class="h1">0</span> ∧ X ^ <span class="h1">2</span> = <span class="h1">4</span> * u ^ <span class="h1">4</span> + v ^ <span class="h1">4</span> ∧ IsCoprime (<span class="h1">2</span> * u ^ <span class="h1">2</span>) (v ^ <span class="h1">2</span>) := <span class="h2">by</span>
+    rcases h5 <span class="h2">with</span> ⟨hm, -⟩ | ⟨-, hn⟩
+    · obtain ⟨m', hm'⟩ := Int.dvd_of_emod_eq_zero hm
+      subst hm'
+<span class="h2">      have</span> e : n * m' = w ^ <span class="h1">2</span> := <span class="h2">by</span>
+        apply mul_left_cancel₀ (two_ne_zero : (<span class="h1">2</span> : ℤ) ≠ <span class="h1">0</span>)
+        linear_combination hmn
+      obtain ⟨u, v, hu, hv, ha, hb, hcp⟩ := even_desc_split hmnc.symm e hw0
+      exact ⟨u, v, hu, hv, <span class="h2">by</span> linear_combination h3 + <span class="h1">4</span> * hb + ha, hcp⟩
+    · obtain ⟨n', hn'⟩ := Int.dvd_of_emod_eq_zero hn
+      subst hn'
+<span class="h2">      have</span> e : m * n' = w ^ <span class="h1">2</span> := <span class="h2">by</span>
+        apply mul_left_cancel₀ (two_ne_zero : (<span class="h1">2</span> : ℤ) ≠ <span class="h1">0</span>)
+        linear_combination hmn
+      obtain ⟨u, v, hu, hv, ha, hb, hcp⟩ := even_desc_split hmnc e hw0
+      exact ⟨u, v, hu, hv, <span class="h2">by</span> linear_combination h3 + <span class="h1">4</span> * hb + ha, hcp⟩
+  obtain ⟨u, v, hu, hv, hXe, hcp⟩ := key
+  obtain ⟨r, s, t, hr, hs, ht, hlt, he⟩ := even_desc_last hX hu hv hXe hcp
+  refine ⟨r, s, t, hr, hs, ht, ?_, he⟩
+  omega</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-even_desc_odd_of_coprime" title="Lean lemma, proved here: even_desc_odd_of_coprime"><code>even_desc_odd_of_coprime</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-even_desc_split" title="Lean lemma, proved here: even_desc_split"><code>even_desc_split</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-even_desc_last" title="Lean lemma, proved here: even_desc_last"><code>even_desc_last</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>The descent <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Take a solution with the smallest <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>. The first step makes <math><mi>x</mi></math> and <math><mi>y</mi></math> coprime without making <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math> larger, and one of the two cases gives a solution with <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math> smaller still. That is impossible, so there is no solution.</p>
+<p>The theorem says that no right triangle with whole sides has an area that is a square. With <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> excluded, it also gives the exponent 4 of Fermat’s Last Theorem.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>not_fourth_sub_fourth_eq_sq</code></summary>
+<div class="target" id="decl-not_fourth_sub_fourth_eq_sq"><pre class="shiki stmt"><code><span class="h3">/-- There are no nonzero integers `x`, `y`, `z` with `x⁴ - y⁴ = z²`. -/</span>
+<span class="h2">theorem</span><span class="h4"> not_fourth_sub_fourth_eq_sq</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) :
+    x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> ≠ z ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_fourth_sub_fourth_eq_sq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_fourth_sub_fourth_eq_sq"><code><span class="h2">  suffices</span> H : ∀ k : ℕ, ∀ x y z : ℤ, x.natAbs = k → x ≠ <span class="h1">0</span> → y ≠ <span class="h1">0</span> → z ≠ <span class="h1">0</span> → x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> ≠ z ^ <span class="h1">2</span><span class="h2"> from</span>
+    H _ x y z rfl hx hy hz
+  intro k
+  induction k <span class="h2">using</span> Nat.strong_induction_on <span class="h2">with</span>
+  | _ k ih =>
+    intro x y z hk hx hy hz h
+    obtain ⟨x', y', z', hx', hy', hz', hc, hle, h'⟩ := exists_coprime hx hy hz h
+    rcases Int.even_or_odd y' <span class="h2">with</span> he | ho
+    · obtain ⟨a, b, c, ha, hb, hc', hlt, hh⟩ := descent_even hx' hy' hz' hc he h'
+      exact ih _ (<span class="h2">by</span> omega) a b c rfl ha hb hc' hh
+    · obtain ⟨a, b, c, ha, hb, hc', hlt, hh⟩ := descent_odd hx' hy' hz' hc ho h'
+      exact ih _ (<span class="h2">by</span> omega) a b c rfl ha hb hc' hh</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_coprime" title="Lean lemma, proved here: exists_coprime"><code>exists_coprime</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-descent_even" title="Lean lemma, proved here: descent_even"><code>descent_even</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-descent_odd" title="Lean lemma, proved here: descent_odd"><code>descent_odd</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>23 December 2026, 20:52 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/d4bbc7115e8e7c9fc526e192c487596efd02b459">d4bbc71</a></td></tr>
+<tr><td>23 December 2026, 20:53 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/3c1f490aa97385226524ff52c93160649cc30962">3c1f490</a></td></tr>
+<tr><td>23 December 2026, 20:53 UTC</td><td>No gaps of its own left in the main proof, <code>Coprime</code>, <code>OddDescent</code></td><td><a href="https://github.com/8007342/lean/commit/e6afc510a242400bc024acc247a76269c58e48f8">e6afc51</a></td></tr>
+<tr><td>23 December 2026, 20:54 UTC</td><td>No gaps of its own left in <code>EvenDescent</code></td><td><a href="https://github.com/8007342/lean/commit/0fe6a06fcf913d4b1c41e90e6076fdc9792a411d">0fe6a06</a></td></tr>
+<tr><td>23 December 2026, 21:00 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/50506b64f000683d743e7ebdc172d5fe28311262">50506b6</a></td></tr>
+</tbody></table></div>
+<p>The statement is older than the proof in the history. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The statement and an outline of four lemmas were committed and the statement locked before any proof. Two agents of the slim type lean-prover then proved them at the same time: one the coprime step, the odd case and the assembly (23,979 tokens, 59 s), the other the even case (35,747 tokens, 119 s). Each lemma passed its first check. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/plan/bottlenecks.md">plan/bottlenecks.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The time the coordinator took to write the statement and the outline.</li>
+<li>The tokens of the coordinator.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated and split into four lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> FormalCommons/congruent-numbers proves the same theorem in its triangle form: no right triangle with integer sides has a square area, and 1 and 2 are not congruent numbers. Mathlib has the closely related a⁴ + b⁴ ≠ c², which gives the exponent 4, and the whole of Fermat’s Last Theorem has two Lean proofs elsewhere. We found no Lean proof of the form x⁴ − y⁴ = z², but it is the same theorem.</p>
+<p class="small">Searched on 23 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/FormalCommons/congruent-numbers/blob/3b1222ba55/CongruentNumbers/Fermat.lean#L178">FormalCommons: Fermat’s right triangle theorem</a>. The triangle form, by Conrad’s descent. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/FLT/Four.lean#L259">Mathlib: a⁴ + b⁴ is never a square</a>. The related equation, and the exponent 4 of Fermat’s Last Theorem. Our proof follows its bookkeeping.</li>
+<li><a href="https://github.com/anthropics/fermats-last-theorem/blob/6e837e7/README.md">Fermat’s Last Theorem in Lean 4</a>. A complete proof of the whole theorem, released in September 2026. We read the README and did not build it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Fermat%27s_right_triangle_theorem">Fermat’s right triangle theorem on Wikipedia</a>. The theorem, its history and its equivalent forms. Read in part.</li>
+<li><a href="https://arxiv.org/abs/0902.3623">Wirth, on Fermat’s notes</a>. Names the note and the 1670 edition. Read in part.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-FermatRightTriangle"><p class="small"><a href="/blob/e6711751c0e44f3157bc23a274751eef95e28619.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Fermat's right-triangle theorem, `x⁴ - y⁴ = z²` has no solution in nonzero integers</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Fermat proved it by infinite descent, in a note on Diophantus' Arithmetica printed in 1670. It is equivalent to: no</span>
+<span class="h3">right triangle with whole sides has an area that is a square. Stated for this project</span>
+<span class="h3">(`research/lean/fermat-last-theorem.md`, section 4).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> FermatRightTriangle</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> FermatRightTriangle</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-FermatRightTriangle"><p class="small"><a href="/blob/44803a5de1875f2bfcecc660d84b4fba226d5144.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.FermatRightTriangle.Coprime
+<span class="h2">import</span> LeanBoard.Proofs.FermatRightTriangle.OddDescent
+<span class="h2">import</span> LeanBoard.Proofs.FermatRightTriangle.EvenDescent
+
+<span class="h2">namespace</span> FermatRightTriangle</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-not_fourth_sub_fourth_eq_sq" title="Lean lemma, proved here: not_fourth_sub_fourth_eq_sq"><code>not_fourth_sub_fourth_eq_sq</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> FermatRightTriangle</code></pre></div></details>
+<details class="file"><summary>Lemma exists_coprime <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Coprime"><p class="small"><a href="/blob/89ecd6689966ee223dfa8c0680e094bde8cf781c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">namespace</span> FermatRightTriangle</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_coprime" title="Lean lemma, proved here: exists_coprime"><code>exists_coprime</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> FermatRightTriangle</code></pre></div></details>
+<details class="file"><summary>Lemma even_desc_odd_of_coprime <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-EvenDescent"><p class="small"><a href="/blob/d19967f25ca306a5bfa6ff4f39b940f5f7038dfd.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">namespace</span> FermatRightTriangle</code></pre>
+<details class="decl" open><summary>Lean statement: <code>even_desc_odd_of_coprime</code></summary>
+<div class="target" id="decl-even_desc_odd_of_coprime"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> even_desc_odd_of_coprime</span> {a b : ℤ} (h : IsCoprime a b) (hb : <span class="h1">2</span> ∣ b) : a % <span class="h1">2</span> = <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-even_desc_odd_of_coprime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of even_desc_odd_of_coprime"><code>  rcases Int.emod_two_eq_zero_or_one a <span class="h2">with</span> ha | ha
+  · exfalso
+<span class="h2">    have</span> hu := h.isUnit_of_dvd' (Int.dvd_of_emod_eq_zero ha) hb
+    rcases Int.isUnit_iff.mp hu <span class="h2">with</span> h2 | h2 &#x3C;;> norm_num at h2
+  · exact ha</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>even_desc_cop_pm</code></summary>
+<div class="target" id="decl-even_desc_cop_pm"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> even_desc_cop_pm</span> {a b c d : ℤ} (h : IsCoprime a b) (ha : a = c ∨ a = -c) (hb : b = d ∨ b = -d) :
+    IsCoprime c d := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-even_desc_cop_pm"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of even_desc_cop_pm"><code>  rcases ha <span class="h2">with</span> rfl | rfl &#x3C;;> rcases hb <span class="h2">with</span> rfl | rfl &#x3C;;>
+    simp_all [IsCoprime.neg_left_iff, IsCoprime.neg_right_iff]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>even_desc_split</code></summary>
+<div class="target" id="decl-even_desc_split"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> even_desc_split</span> {a b w : ℤ} (h : IsCoprime a (<span class="h1">2</span> * b)) (hw : a * b = w ^ <span class="h1">2</span>) (hw0 : w ≠ <span class="h1">0</span>) :
+    ∃ u v : ℤ, u ≠ <span class="h1">0</span> ∧ v ≠ <span class="h1">0</span> ∧ a ^ <span class="h1">2</span> = v ^ <span class="h1">4</span> ∧ b ^ <span class="h1">2</span> = u ^ <span class="h1">4</span> ∧ IsCoprime (<span class="h1">2</span> * u ^ <span class="h1">2</span>) (v ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 16 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-even_desc_split"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of even_desc_split"><code><span class="h2">  have</span> hab : IsCoprime a b := h.of_mul_right_right
+<span class="h2">  have</span> hw2 : w ^ <span class="h1">2</span> ≠ <span class="h1">0</span> := pow_ne_zero <span class="h1">2</span> hw0
+  obtain ⟨v, hv⟩ := Int.sq_of_gcd_eq_one (Int.isCoprime_iff_gcd_eq_one.mp hab) hw
+  obtain ⟨u, hu⟩ := Int.sq_of_gcd_eq_one (Int.isCoprime_iff_gcd_eq_one.mp hab.symm)
+    (<span class="h2">by</span> rw [mul_comm]; exact hw)
+<span class="h2">  have</span> ha0 : a ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hw2; rw [← hw]; ring
+<span class="h2">  have</span> hb0 : b ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hw2; rw [← hw]; ring
+  refine ⟨u, v, ?_, ?_, ?_, ?_, ?_⟩
+  · rintro rfl; rcases hu <span class="h2">with</span> hu | hu &#x3C;;> simp at hu &#x3C;;> exact hb0 hu
+  · rintro rfl; rcases hv <span class="h2">with</span> hv | hv &#x3C;;> simp at hv &#x3C;;> exact ha0 hv
+  · rcases hv <span class="h2">with</span> rfl | rfl &#x3C;;> ring
+  · rcases hu <span class="h2">with</span> rfl | rfl &#x3C;;> ring
+  · refine (even_desc_cop_pm h hv ?_).symm
+    rcases hu <span class="h2">with</span> rfl | rfl
+    · left; rfl
+    · right; ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-even_desc_cop_pm" title="Lean lemma, proved here: even_desc_cop_pm"><code>even_desc_cop_pm</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>even_desc_last</code></summary>
+<div class="target" id="decl-even_desc_last"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> even_desc_last</span> {X u v : ℤ} (hX : <span class="h1">0</span> &#x3C; X) (hu : u ≠ <span class="h1">0</span>) (hv : v ≠ <span class="h1">0</span>)
+    (hXe : X ^ <span class="h1">2</span> = <span class="h1">4</span> * u ^ <span class="h1">4</span> + v ^ <span class="h1">4</span>) (hc : IsCoprime (<span class="h1">2</span> * u ^ <span class="h1">2</span>) (v ^ <span class="h1">2</span>)) :
+    ∃ r s t : ℤ, r ≠ <span class="h1">0</span> ∧ s ≠ <span class="h1">0</span> ∧ t ≠ <span class="h1">0</span> ∧ (r.natAbs : ℤ) &#x3C; X ∧ r ^ <span class="h1">4</span> - s ^ <span class="h1">4</span> = t ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 26 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-even_desc_last"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of even_desc_last"><code><span class="h2">  have</span> ht : PythagoreanTriple (v ^ <span class="h1">2</span>) (<span class="h1">2</span> * u ^ <span class="h1">2</span>) X := <span class="h2">by</span>
+    unfold PythagoreanTriple; linear_combination -hXe
+<span class="h2">  have</span> hodd : v ^ <span class="h1">2</span> % <span class="h1">2</span> = <span class="h1">1</span> := even_desc_odd_of_coprime hc.symm (dvd_mul_right <span class="h1">2</span> _)
+  obtain ⟨p, q, h1, h2, h3, h4, -, h6⟩ :=
+    ht.coprime_classification' (Int.isCoprime_iff_gcd_eq_one.mp hc.symm) hodd hX
+<span class="h2">  have</span> hpq : p * q = u ^ <span class="h1">2</span> := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hu2 : u ^ <span class="h1">2</span> ≠ <span class="h1">0</span> := pow_ne_zero <span class="h1">2</span> hu
+<span class="h2">  have</span> hp0 : p ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hu2; rw [← hpq, zero_mul]
+<span class="h2">  have</span> hq0 : q ≠ <span class="h1">0</span> := <span class="h2">by</span> rintro rfl; apply hu2; rw [← hpq, mul_zero]
+  obtain ⟨r, hr⟩ := Int.sq_of_gcd_eq_one h4 hpq
+<span class="h2">  have</span> hp : p = r ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rcases hr <span class="h2">with</span> hr | hr
+    · exact hr
+    · exfalso; apply hp0; nlinarith [sq_nonneg r]
+  obtain ⟨s, hs⟩ := Int.sq_of_gcd_eq_one (<span class="h2">by</span> rw [Int.gcd_comm]; exact h4)
+    (<span class="h2">by</span> rw [mul_comm]; exact hpq)
+  refine ⟨r, s, v, ?_, ?_, hv, ?_, ?_⟩
+  · rintro rfl; apply hp0; rw [hp]; ring
+  · rintro rfl; rcases hs <span class="h2">with</span> hs | hs &#x3C;;> simp at hs &#x3C;;> exact hq0 hs
+  · <span class="h2">calc</span> (r.natAbs : ℤ) ≤ r ^ <span class="h1">2</span> := Int.natAbs_le_self_sq r
+      _ = p := hp.symm
+      _ ≤ p ^ <span class="h1">2</span> := Int.le_self_sq p
+      _ &#x3C; p ^ <span class="h1">2</span> + q ^ <span class="h1">2</span> := lt_add_of_pos_right _ (sq_pos_of_ne_zero hq0)
+      _ = X := h3.symm
+  · rw [hp] at h1
+    rcases hs <span class="h2">with</span> rfl | rfl &#x3C;;> linear_combination -h1</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-even_desc_odd_of_coprime" title="Lean lemma, proved here: even_desc_odd_of_coprime"><code>even_desc_odd_of_coprime</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-descent_even" title="Lean lemma, proved here: descent_even"><code>descent_even</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> FermatRightTriangle</code></pre></div></details>
+<details class="file"><summary>Lemma descent_odd <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-OddDescent"><p class="small"><a href="/blob/ed60c62187f069f64c716965e9c1b65a9525f788.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h2">namespace</span> FermatRightTriangle</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-descent_odd" title="Lean lemma, proved here: descent_odd"><code>descent_odd</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> FermatRightTriangle</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-even_desc_odd_of_coprime" role="dialog" aria-labelledby="pv-decl-even_desc_odd_of_coprime-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-even_desc_odd_of_coprime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-even_desc_odd_of_coprime-h" tabindex="-1" autofocus><code>even_desc_odd_of_coprime</code></h3>
+<pre class="plain stmt"><code>theorem even_desc_odd_of_coprime {a b : ℤ} (h : IsCoprime a b) (hb : 2 ∣ b) : a % 2 = 1 := by</code></pre>
+<p><a href="#decl-even_desc_odd_of_coprime">Full code, in EvenDescent.lean</a></p></div>
+<div popover class="pv" id="pv-decl-even_desc_split" role="dialog" aria-labelledby="pv-decl-even_desc_split-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-even_desc_split" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-even_desc_split-h" tabindex="-1" autofocus><code>even_desc_split</code></h3>
+<pre class="plain stmt"><code>theorem even_desc_split {a b w : ℤ} (h : IsCoprime a (2 * b)) (hw : a * b = w ^ 2) (hw0 : w ≠ 0) :
+    ∃ u v : ℤ, u ≠ 0 ∧ v ≠ 0 ∧ a ^ 2 = v ^ 4 ∧ b ^ 2 = u ^ 4 ∧ IsCoprime (2 * u ^ 2) (v ^ 2) := by</code></pre>
+<p><a href="#decl-even_desc_split">Full code, in EvenDescent.lean</a></p></div>
+<div popover class="pv" id="pv-decl-even_desc_last" role="dialog" aria-labelledby="pv-decl-even_desc_last-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-even_desc_last" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-even_desc_last-h" tabindex="-1" autofocus><code>even_desc_last</code></h3>
+<pre class="plain stmt"><code>theorem even_desc_last {X u v : ℤ} (hX : 0 &lt; X) (hu : u ≠ 0) (hv : v ≠ 0)
+    (hXe : X ^ 2 = 4 * u ^ 4 + v ^ 4) (hc : IsCoprime (2 * u ^ 2) (v ^ 2)) :
+    ∃ r s t : ℤ, r ≠ 0 ∧ s ≠ 0 ∧ t ≠ 0 ∧ (r.natAbs : ℤ) &lt; X ∧ r ^ 4 - s ^ 4 = t ^ 2 := by</code></pre>
+<p><a href="#decl-even_desc_last">Full code, in EvenDescent.lean</a></p></div>
+<div popover class="pv" id="pv-decl-exists_coprime" role="dialog" aria-labelledby="pv-decl-exists_coprime-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_coprime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_coprime-h" tabindex="-1" autofocus><code>exists_coprime</code></h3>
+<p>A solution in nonzero integers gives one with <code>x</code> and <code>y</code> coprime and <code>|x|</code> no larger: divide by their gcd.</p><pre class="plain stmt"><code>theorem exists_coprime {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    ∃ x' y' z' : ℤ, x' ≠ 0 ∧ y' ≠ 0 ∧ z' ≠ 0 ∧ IsCoprime x' y' ∧ x'.natAbs ≤ x.natAbs ∧
+      x' ^ 4 - y' ^ 4 = z' ^ 2 := by</code></pre>
+<p><a href="#decl-exists_coprime">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-descent_even" role="dialog" aria-labelledby="pv-decl-descent_even-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-descent_even" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-descent_even-h" tabindex="-1" autofocus><code>descent_even</code></h3>
+<p>Descent when <code>y</code> is even: <code>x² = m² + n²</code> and <code>y² = 2mn</code> with <code>m</code>, <code>n</code> coprime, so one of them is <code>2u²</code> and the other <code>v²</code>; then <code>x² = v⁴ + 4u⁴</code> is a primitive triple, <code>v² = p² - q²</code>, <code>u² = pq</code>, <code>p = r²</code>, <code>q = s²</code>, and <code>r⁴ - s⁴ = v²</code> with <code>0 &lt; |r| &lt; |x|</code>.</p><pre class="plain stmt"><code>theorem descent_even {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hc : IsCoprime x y) (heven : Even y)
+    (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    ∃ x' y' z' : ℤ, x' ≠ 0 ∧ y' ≠ 0 ∧ z' ≠ 0 ∧ x'.natAbs &lt; x.natAbs ∧ x' ^ 4 - y' ^ 4 = z' ^ 2 := by</code></pre>
+<p><a href="#decl-descent_even">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-descent_odd" role="dialog" aria-labelledby="pv-decl-descent_odd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-descent_odd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-descent_odd-h" tabindex="-1" autofocus><code>descent_odd</code></h3>
+<p>Descent when <code>y</code> is odd: <code>(x²)² = (y²)² + z²</code> is a primitive Pythagorean triple, so <code>x² = m² + n²</code> and <code>y² = m² - n²</code>, and then <code>m⁴ - n⁴ = (xy)²</code> with <code>0 &lt; |m| &lt; |x|</code>.</p><pre class="plain stmt"><code>theorem descent_odd {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (hc : IsCoprime x y) (hodd : Odd y)
+    (h : x ^ 4 - y ^ 4 = z ^ 2) :
+    ∃ x' y' z' : ℤ, x' ≠ 0 ∧ y' ≠ 0 ∧ z' ≠ 0 ∧ x'.natAbs &lt; x.natAbs ∧ x' ^ 4 - y' ^ 4 = z' ^ 2 := by</code></pre>
+<p><a href="#decl-descent_odd">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-not_fourth_sub_fourth_eq_sq" role="dialog" aria-labelledby="pv-decl-not_fourth_sub_fourth_eq_sq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_fourth_sub_fourth_eq_sq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_fourth_sub_fourth_eq_sq-h" tabindex="-1" autofocus><code>not_fourth_sub_fourth_eq_sq</code></h3>
+<p>There are no nonzero integers <code>x</code>, <code>y</code>, <code>z</code> with <code>x⁴ - y⁴ = z²</code>.</p><pre class="plain stmt"><code>theorem not_fourth_sub_fourth_eq_sq {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :
+    x ^ 4 - y ^ 4 ≠ z ^ 2 := by</code></pre>
+<p><a href="#decl-not_fourth_sub_fourth_eq_sq">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-even_desc_cop_pm" role="dialog" aria-labelledby="pv-decl-even_desc_cop_pm-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-even_desc_cop_pm" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-even_desc_cop_pm-h" tabindex="-1" autofocus><code>even_desc_cop_pm</code></h3>
+<pre class="plain stmt"><code>theorem even_desc_cop_pm {a b c d : ℤ} (h : IsCoprime a b) (ha : a = c ∨ a = -c) (hb : b = d ∨ b = -d) :
+    IsCoprime c d := by</code></pre>
+<p><a href="#decl-even_desc_cop_pm">Full code, in EvenDescent.lean</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
