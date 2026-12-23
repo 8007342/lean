@@ -15,7 +15,9 @@ in our modules and are walked like ours. An equation lemma that Lean made in our
 library (`Nat.gcd.eq_1`) counts as that constant.
 
 Allowlist: one fully qualified name per line, `prefix A.B.` for every name that starts so, `include <file>` for
-another list (relative to this one), `allow plumbing` for the plumbing below, `#` for a comment. Prints `ok: N constants, all allowed` and exits 0, or one
+another list (relative to this one), `allow plumbing` for the plumbing below, `leaf M.` for a library of ours that is trusted by its statements
+(declarations in modules whose name starts with `M.` are allowed and not entered: a person checks each statement
+against its source, and its proof may use any of Mathlib), `#` for a comment. Prints `ok: N constants, all allowed` and exits 0, or one
 line per forbidden constant with the declaration of ours that uses it first, and exits 1. Exit 2: bad input.
 
 Plumbing (allowed only if the list says `allow plumbing`): what Lean needs to find `+`, `*`, `≤` and `∣` on a type and
@@ -34,6 +36,7 @@ structure Allow where
   names : NameSet := {}
   prefixes : Array String := #[]
   plumbing : Bool := false
+  leaves : Array String := #[]
 
 def Allow.has (a : Allow) (c : Name) : Bool :=
   a.names.contains c || (let s := c.toString (escape := false); a.prefixes.any (s.startsWith ·))
@@ -47,6 +50,7 @@ partial def readAllow (path : System.FilePath) (acc : Allow) (depth : Nat := 0) 
     match line.splitOn " " |>.filter (· ≠ "") with
     | ["prefix", p] => a := { a with prefixes := a.prefixes.push p }
     | ["allow", "plumbing"] => a := { a with plumbing := true }
+    | ["leaf", m] => a := { a with leaves := a.leaves.push m }
     | ["include", f] => a ← readAllow ((path.parent.getD ".") / f) a (depth + 1)
     | [n] => a := { a with names := a.names.insert n.toName }
     | _ => throw <| IO.userError s!"{path}: cannot read the line `{raw}`"
@@ -103,7 +107,9 @@ unsafe def main : List String → IO UInt32
     let roots := (env.header.moduleData[idx.toNat]!).constNames.filter fun c =>
       only.isEmpty || only.any fun o => o.isPrefixOf (privateToUserName? c |>.getD c)
     if roots.isEmpty then IO.eprintln s!"error: no declaration of {mod} starts with {only}"; return 2
-    let ours (c : Name) : Bool := ourRoot.isPrefixOf (moduleOf env c)
+    let leaf (c : Name) : Bool :=
+      let m := (moduleOf env c).toString (escape := false); allow.leaves.any (m.startsWith ·)
+    let ours (c : Name) : Bool := ourRoot.isPrefixOf (moduleOf env c) && !leaf c
     -- Breadth first, in declaration order, so that "first" means the nearest use.
     let mut seen : NameSet := {}
     let mut queue : Array (Name × Name) := roots.map fun r => (r, r)
@@ -112,6 +118,7 @@ unsafe def main : List String → IO UInt32
     let mut foreign : Array Name := #[]
     let mut bad : Array (Name × Name) := #[]
     let mut plumbed := 0
+    let mut fromLib := 0
     while head < queue.size do
       let (c, user) := queue[head]!
       head := head + 1
@@ -131,13 +138,14 @@ unsafe def main : List String → IO UInt32
           unless seen.contains d do queue := queue.push (d, user')
       else
         foreign := foreign.push c
-        if allow.has c then pure ()
+        if leaf c then fromLib := fromLib + 1
+        else if allow.has c then pure ()
         else if allow.plumbing && isPlumbing env c then plumbed := plumbed + 1
         else bad := bad.push (c, user)
     if bad.isEmpty then
-      IO.println s!"ok: {foreign.size} constants, all allowed ({plumbed} of them plumbing; {walked} declarations of ours walked)"
+      IO.println s!"ok: {foreign.size} constants, all allowed ({plumbed} of them plumbing, {fromLib} from the library; {walked} declarations of ours walked)"
       return 0
-    IO.println s!"forbidden: {bad.size} of {foreign.size} constants ({plumbed} allowed as plumbing; {walked} declarations of ours walked)"
+    IO.println s!"forbidden: {bad.size} of {foreign.size} constants ({plumbed} allowed as plumbing, {fromLib} from the library; {walked} declarations of ours walked)"
     for (c, u) in bad.qsort (fun a b => a.1.toString < b.1.toString) do
       IO.println s!"  {c}\tused by {shown u}"
     return 1

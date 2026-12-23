@@ -161,5 +161,57 @@ instMulZeroClassOfSemiring
 MulZeroClass.toZero
 Zero.toOfNat0
 
+# linarith, nlinarith and linear_combination: they add and scale hypotheses, like ring. Their lemmas live here.
+prefix Mathlib.Tactic.Linarith.
+prefix Mathlib.Tactic.LinearCombination.
+# simp's own small facts about True and False, and the cast of 0.
+not_false_eq_true
+not_true_eq_false
+OfNat.ofNat_ne_zero._simp_1
+Nat.cast_zero
+Nat.cast_inj._simp_1
+
 # ---------------------------------------------------------------- ERA
-# The mathematics of 1637, from research/lean/fermat-era-library.md. Empty until that list is written.
+# The mathematics of 1637, from research/lean/fermat-era-library.md.
+
+# The library: each statement with its book and proposition, read by a person. Not entered by the checker.
+leaf LeanBoard.FermatEra.Library.
+
+# Even and odd numbers (Euclid VII, definitions 6 to 9; IX.21 to IX.34).
+Even
+Odd
+Odd.pow
+Even.pow_nonneg
+even_iff_two_dvd
+even_two_mul
+
+# Numbers prime to one another (Euclid VII, definition 12; VII.21 to VII.29). 'IsCoprime a b' says a·u + b·v = 1
+# for some u, v: Bachet, Problèmes plaisans (2nd ed., 1624), proves that such u, v exist for numbers prime to one another.
+IsCoprime
+prefix IsCoprime.
+IsUnit
+
+# The rules of signs and of order, and cancelling (Diophantus I, definition 9; Viète). Each is a line of school
+# arithmetic: a square is not negative, a product of nonzero numbers is nonzero, a·b = a·c with a ≠ 0 gives b = c.
+mul_comm
+neg_zero
+neg_eq_zero
+neg_neg_of_pos
+sub_eq_zero_of_eq
+mul_ne_zero
+mul_left_cancel₀
+pow_ne_zero
+pow_pos
+zero_pow
+sq_nonneg
+sq_pos_of_ne_zero
+two_ne_zero
+two_pos
+dvd_mul_right
+dvd_pow
+lt_add_of_pos_right
+lt_of_le_of_ne'
+lt_of_not_ge
+LT.lt.ne'
+Nat.le_mul_of_pos_right
+Nat.le_of_not_lt
