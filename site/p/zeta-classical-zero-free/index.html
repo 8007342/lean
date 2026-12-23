@@ -31,15 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A vertical strip with dots on its middle line. Along the right edge a shaded border gets thinner towards the top, but slowly." focusable="false">
-<path class="ft" d="M116 96 V4 H105 C103 30 98 60 88 96 Z"/>
-<path class="si" d="M44 4 V96 M116 4 V96"/>
-<path class="si" d="M80 4 V96" stroke-dasharray="3 5"/>
-<path class="sa" d="M105 4 C103 30 98 60 88 96"/>
-<circle class="sa" cx="80" cy="82" r="3"/><circle class="sa" cx="80" cy="58" r="3"/><circle class="sa" cx="80" cy="40" r="3"/><circle class="sa" cx="80" cy="26" r="3"/><circle class="sa" cx="80" cy="13" r="3"/>
-</svg></div><div>
-<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>De la Vallée-Poussin’s zero-free region</h1></div></div>
+<figure class="scene"><img src="/art/zeta-classical-zero-free-800.webp" srcset="/art/zeta-classical-zero-free-800.webp 800w, /art/zeta-classical-zero-free.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A very tall garden wall full of leaves and white flowers runs out of the top of the picture. Along its right side is a bare strip where nothing grows. The strip gets thinner towards the top, but it is still there. A pink axolotl points at the wall, and a small robot on a stool reaches for the strip."></figure><div class="under"><p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>De la Vallée-Poussin’s zero-free region</h1></div>
 <section aria-label="The result in words"><p class="lead">The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves that a border at the right edge of the strip has no zeros. The border gets thinner with the height, but only as slowly as a logarithm grows.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#process">How it happened</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -170,7 +163,13 @@
 <a href="#decl-norm_logDeriv_le_of_ne_zero" class="n lemma" data-n="zeta-classical-zero-free.norm_logDeriv_le_of_ne_zero"><rect x="116.4" y="1338" width="152" height="44" rx="6"/><text x="192.4" y="1357" class="m"><tspan x="192.4">norm_logDeriv_le_of_</tspan><tspan x="192.4" dy="16">ne_zero</tspan></text></a>
 <a href="#decl-re_add_im_mul_I_aux" class="n lemma" data-n="zeta-classical-zero-free.re_add_im_mul_I_aux"><rect x="155" y="1410" width="152" height="28" rx="6"/><text x="231" y="1429" class="m"><tspan x="231">re_add_im_mul_I_aux</tspan></text></a>
 <a href="#decl-real_contradiction" class="n lemma" data-n="zeta-classical-zero-free.real_contradiction"><rect x="169" y="1466" width="152" height="28" rx="6"/><text x="245" y="1485" class="m"><tspan x="245">real_contradiction</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (20 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#zeta-classical-zero-free">Walk through the whole graph</a>, with 22 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (20 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#zeta-classical-zero-free">Walk through the whole graph</a>, with 22 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A vertical strip with dots on its middle line. Along the right edge a shaded border gets thinner towards the top, but slowly." focusable="false">
+<path class="ft" d="M116 96 V4 H105 C103 30 98 60 88 96 Z"/>
+<path class="si" d="M44 4 V96 M116 4 V96"/>
+<path class="si" d="M80 4 V96" stroke-dasharray="3 5"/>
+<path class="sa" d="M105 4 C103 30 98 60 88 96"/>
+<circle class="sa" cx="80" cy="82" r="3"/><circle class="sa" cx="80" cy="58" r="3"/><circle class="sa" cx="80" cy="40" r="3"/><circle class="sa" cx="80" cy="26" r="3"/><circle class="sa" cx="80" cy="13" r="3"/>
+</svg></div><figcaption class="small">A vertical strip with dots on its middle line. Along the right edge a shaded border gets thinner towards the top, but slowly.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Suppose zeta has a zero <math><mrow><mi>β</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math> very close to the line <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math>. We look at <math><mrow><mo form="prefix" stretchy="false">−</mo><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>/</mi><mi>ζ</mi></mrow></math> just to the right of the line. The pole of zeta at <math><mn>1</mn></math> pushes it up, and the zero pushes it down. An inequality for cosines says that the zero cannot win, so it cannot be too close. Write <math><mrow><mi>L</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>t</mi><mi>|</mi></mrow></math>.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>A disc without zeros <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

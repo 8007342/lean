@@ -31,13 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Six bars above a line. Each is lower than the one before, by less and less." focusable="false">
-<path class="si" d="M12 90 H150"/>
-<path class="ft" d="M16 90 V14 H30 V90 Z M38 90 V44 H52 V90 Z M60 90 V56 H74 V90 Z M82 90 V63 H96 V90 Z M104 90 V67 H118 V90 Z M126 90 V70 H140 V90 Z"/>
-<path class="sa" d="M16 14 H30 M38 44 H52 M60 56 H74 M82 63 H96 M104 67 H118 M126 70 H140"/>
-</svg></div><div>
-<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Mertens’ third theorem, without the value of its constant</h1></div></div>
+<figure class="scene"><img src="/art/mertens-third-800.webp" srcset="/art/mertens-third-800.webp 800w, /art/mertens-third.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Five glass jars stand in a row on a workbench, each below a round sieve. Every jar holds fewer golden seeds than the one before, and the last one still holds some. A small robot points at the first jar and a pink axolotl at the last."></figure><div class="under"><p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Mertens’ third theorem, without the value of its constant</h1></div>
 <section aria-label="The result in words"><p class="lead">Cross out every second number, then every third of what is left, then every fifth, and so on through the primes up to x. The share that survives is the product of 1 - 1/p. It shrinks like one over the logarithm of x.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#process">How it happened</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -91,7 +86,11 @@
 <a href="#decl-tendsto_sum_logCorr" class="n lemma" data-n="mertens-third.tendsto_sum_logCorr"><rect x="1" y="74" width="152" height="28" rx="6"/><text x="77" y="93" class="m"><tspan x="77">tendsto_sum_logCorr</tspan></text></a>
 <a href="#decl-summable_logCorr" class="n lemma" data-n="mertens-third.summable_logCorr"><rect x="1" y="162" width="152" height="28" rx="6"/><text x="77" y="181" class="m"><tspan x="77">summable_logCorr</tspan></text></a>
 <a href="#decl-abs_logCorr_le" class="n lemma" data-n="mertens-third.abs_logCorr_le"><rect x="1" y="218" width="152" height="28" rx="6"/><text x="77" y="237" class="m"><tspan x="77">abs_logCorr_le</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (3 lemmas). <a href="/graph/#mertens-third">Walk through the whole graph</a>, with 3 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (3 lemmas). <a href="/graph/#mertens-third">Walk through the whole graph</a>, with 3 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Six bars above a line. Each is lower than the one before, by less and less." focusable="false">
+<path class="si" d="M12 90 H150"/>
+<path class="ft" d="M16 90 V14 H30 V90 Z M38 90 V44 H52 V90 Z M60 90 V56 H74 V90 Z M82 90 V63 H96 V90 Z M104 90 V67 H118 V90 Z M126 90 V70 H140 V90 Z"/>
+<path class="sa" d="M16 14 H30 M38 44 H52 M60 56 H74 M82 63 H96 M104 67 H118 M126 70 H140"/>
+</svg></div><figcaption class="small">Six bars above a line. Each is lower than the one before, by less and less.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>A product is easier to study through its logarithm. Taking logarithms turns the product over primes into a sum, and the second theorem already knows most of that sum.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Split the logarithm <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
