@@ -25,3 +25,7 @@ ok("Real.sqrt is refused", code == 1 and out:find("Real.sqrt\tused by " .. M .. 
 ok("nothing allowed is reported", not out:find("\n  Eq\t", 1, true) and not out:find("Nat.Prime", 1, true), out)
 out, code = E.check(M, cwd .. "/lean/FermatEra/allowlist.txt", { M .. ".Ok" }, false)
 ok("the base alone refuses Nat.Prime", code == 1 and out:find("Nat.Prime\tused by", 1, true), out)
+out, code = E.check(M, list, { M .. ".Bad" }, false)
+ok("plumbing lets instances of ℝ through, never ℝ itself",
+  code == 1 and out:find("allowed as plumbing", 1, true) and out:find("\n  Real\tused by", 1, true)
+    and not out:find("Real.instField", 1, true), out)
