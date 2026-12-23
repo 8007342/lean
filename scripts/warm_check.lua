@@ -5,6 +5,7 @@
 --   lua scripts/warm_check.lua <run> start                   marks the start of a run for scripts/lemma_clock.lua
 --
 -- Prints the errors and `sorry`s of each file with the line numbers of that file, and only counts those of its imports.
+-- For a name that Lean does not know it adds the nearest names of Mathlib: most such names were renamed.
 -- Exit 0: every file is fine; 1: some are not; 75: no warm Lean answered. This is not the verdict:
 -- `proved` comes only from scripts/check_proofs.lua.
 local ROOT = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
@@ -17,6 +18,25 @@ end
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local function json(s)
   return '"' .. s:gsub('[%c"\\]', function(c) return ("\\u%04x"):format(c:byte()) end) .. '"'
+end
+-- The nearest names to one that Lean does not know, from the same service; nothing when it does not answer.
+local asked, MOST = {}, 6
+local function suggest(name)
+  if asked[name] or MOST == 0 then return "" end
+  asked[name], MOST = true, MOST - 1
+  local file = os.tmpname()
+  local f = assert(io.open(file, "w"))
+  f:write('{"v":1,"kind":"search","k":4,"second":false,"own":false,"query":', json(name), "}\n"); f:close()
+  local p = io.popen(q(FINDER) .. " ask < " .. q(file) .. " 2>/dev/null | jq -r " ..
+    q([=[(.hits // .nearest // [])[] | "      \(.name)  \(.signature | gsub("\\[[^\\]]*\\] ?"; "") | gsub("\\s+"; " ") | .[0:220])"]=]) .. " 2>/dev/null")
+  local out = p:read("a"); p:close(); os.remove(file)
+  return out ~= "" and "\n    nearest names to " .. name .. ":\n" .. out:gsub("%s+$", "") or ""
+end
+-- A long message without its middle: what is wrong comes first and the goal comes last.
+local function shorten(m)
+  if #m <= 1500 then return m end
+  local a, b = utf8.offset(m, 0, 500), utf8.offset(m, 0, #m - 900)
+  return m:sub(1, a - 1) .. "\n    [...]\n" .. m:sub(b)
 end
 -- One request; returns the reply as tab-separated lines made by jq.
 local function ask(code, label, filter)
@@ -67,7 +87,10 @@ for i = 2, #arg do
     elseif a and tonumber(b) then
       local n = tonumber(b) - first
       if n < 1 then elsewhere = elsewhere + 1
-      else lines[#lines + 1] = ("  %s line %d: %s"):format(a, n, (c:gsub("\1", "\n    "):sub(1, 700))) end
+      else
+        local unknown = a == "error" and c:match("^[Uu]nknown %a+ [`'‘“\"]*([%w_%.'₀-₉]+)[`]")
+        lines[#lines + 1] = ("  %s line %d: %s%s"):format(a, n, shorten((c:gsub("\1", "\n    "))), unknown and suggest(unknown) or "")
+      end
     end
   end
   if ok == nil then print(arg[i] .. ": no answer: " .. out:sub(1, 300)); os.exit(75) end

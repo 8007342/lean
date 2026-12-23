@@ -23,7 +23,7 @@ def txt: if type == "string" then . elif type == "array" then ([.[] | .text? // 
 def cmd: (.input.command? // "") | if type == "array" then join(" ") else tostring end;
 def kind: cmd as $c
   | if (.name | startswith("mcp__lean__")) or ($c | test("warm_check|check_proofs|lake (env|build|exe)|lemma-finder check")) then "lean"
-    elif ($c | test("lemma-finder (ask|search)|\"kind\":\"search\"")) or (.name | test("experts_retrieve")) then "search"
+    elif ($c | test("find_lemma|lemma-finder (ask|search)|\"kind\":\"search\"")) or (.name | test("experts_retrieve")) then "search"
     elif (.name | test("^(Read|Edit|Write|NotebookEdit)$")) then "files" else "other" end;
 def lbl: cmd | (capture("warm_check\\.lua +(?<r>[A-Za-z0-9_-]+) +(?<f>[A-Za-z0-9_/.]+)") | "\(.r)/\(.f | sub("\\.lean$"; "") | split("/") | last)") // "-";
 def count($re): [scan($re)] | length;
