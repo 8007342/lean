@@ -1,0 +1,24 @@
+/* The evidence on a theorem page (scripts/site-evidence.mjs): the box on trust, the statement in two columns, and the record. */
+.box>li{padding:.9rem 0 .9rem 1.8rem}
+.box h3{margin:0 0 .2rem}
+.box .origin{margin-right:.3rem;font-weight:600}
+.box p{margin:.35rem 0}
+.facts{margin:.6rem 0;display:grid;gap:.5rem}
+.facts dt{color:var(--soft);font-size:.88rem}
+.facts dd{margin:0;overflow-wrap:anywhere}
+.beside{display:grid;grid-template-columns:minmax(0,1fr);gap:0 2rem}
+.beside>div{min-width:0}
+.beside .inlean{margin-top:0}
+.beside h3,#statement>.inlean>h3{margin-top:.8rem}
+.beside .formula{font-size:1.05rem}
+/* Side by side only where a formula fits without scrolling: wider than the text, and never under the pinned notes. */
+@media (min-width:74rem){body:not(:has(#pins:not([hidden]))) .beside{grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:66rem;margin-left:-11.1rem}}
+.dates code{overflow-wrap:anywhere}
+#evidence h4,#process h4{margin:1.1rem 0 .3rem;font-size:1rem}
+#evidence td{vertical-align:top}
+.attempts{margin:.4rem 0 .8rem;padding-left:1.4rem;border-left:3px solid var(--line)}
+.attempts>li{margin:.6rem 0 .9rem;padding-left:.2rem}
+.attempts p{margin:.3rem 0}
+.said{white-space:pre-wrap;overflow-wrap:anywhere;margin:.4rem 0;padding:.6rem .8rem}
+#evidence td:first-child{white-space:nowrap}
+@media (max-width:34rem){#evidence .dates td:first-child{white-space:normal}}

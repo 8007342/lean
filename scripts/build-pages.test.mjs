@@ -197,7 +197,7 @@ test('every declaration has one home, with its whole code', () => {
 });
 test('the Lean named in a step is in the text, open, with its proof closed', () => {
   for (const x of proofPages.filter((y) => y.md)) {
-    const proof = section(x.html, 'proof');
+    const proof = section(x.html, 'statement') + section(x.html, 'proof'); // definitions stand with the statement
     for (const [, names] of x.md.matchAll(/^lean: (.+)$/gm)) for (const n of names.split(', ')) assert.match(proof, new RegExp(` id="decl-${n.replace(/\./g, '\\.')}"`), `${x.id}: ${n}`);
     assert.doesNotMatch(proof, /<details class="decl">/);
     assert.doesNotMatch(x.html, /<details class="pf" open/);
