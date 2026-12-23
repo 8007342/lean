@@ -313,18 +313,23 @@ def graph():
         seen.add(b)
     assert seen == set(pots) and len(edges) == len(pots) - 1, "every pot is joined, by exactly one way"
     R, h = 0.2, 0.26
+    base = {i: 0.4 if i > 2 else 0.0 for i in pots}         # the four behind stand on a low bench
+    S.box("low-bench", (0, 1.2, 0.36), (4.1, 0.62, 0.08), S.WOOD)
+    for lx in (-1.9, -0.65, 0.65, 1.9):
+        S.box(f"lbl{lx}", (lx, 1.0, 0.16), (0.09, 0.09, 0.32), S.WOOD_D)
     for i, (x, y) in pots.items():
-        S.pot(f"p{i}", x, y, 0, R, h)
+        S.pot(f"p{i}", x, y, base[i], R, h)
         for k in range(7):
             a = 2 * math.pi * k / 7
-            tube(f"lf{i}{k}", [(x, y, h), (x + 0.1 * math.cos(a), y + 0.1 * math.sin(a), h + 0.16), (x + 0.2 * math.cos(a), y + 0.2 * math.sin(a), h + 0.17)], 0.022, GREEN, [1, 0.8, 0.2])
+            tube(f"lf{i}{k}", [(x + q * math.cos(a), y + q * math.sin(a), base[i] + h + dz) for q, dz in ((0, 0), (0.1, 0.16), (0.2, 0.17))], 0.022, GREEN, [1, 0.8, 0.2])
     for a, b in edges:                                      # a root arches from pot to pot
         (xa, ya), (xb, yb) = pots[a], pots[b]
         f = lambda t, z: (xa + (xb - xa) * t, ya + (yb - ya) * t, z)
-        tube(f"root{a}{b}", [f(0.12, h), f(0.27, 0.27), f(0.5, 0.17), f(0.73, 0.27), f(0.88, h)], 0.045, GREEN_D)
+        za, zb = base[a], base[b]
+        tube(f"root{a}{b}", [f(0.12, za + h), f(0.27, za + 0.27), f(0.5, 0.17 + zb * 0.75), f(0.73, zb + 0.27), f(0.88, zb + h)], 0.045, GREEN_D)
     x, y = [(pots[0][k] + pots[2][k]) / 2 for k in (0, 1)]
-    mac((x, y, 0.2), 0.5, facing=60, aim_r=(0, 75, 0), aim_l=(0, 75, 0))
-    shot("graph", (0, -3.7, 2.35), (0, 0.2, 0.32), 40)
+    mac((x, y, 0.2), 0.5, facing=28, aim_r=(0, 65, 0), aim_l=(0, 65, 0))
+    shot("graph", (0, -3.7, 2.2), (0, 0.2, 0.42), 40)
 
 
 def meadow(water=None):
@@ -342,7 +347,7 @@ def liouville_space():
         S.cyl(f"post{i}", (x, y, 0.2), 0.05, 0.44, S.WOOD)
         S.cyl(f"ring{i}", (x, y, 0.16), 0.056, 0.05, (0.97, 0.95, 0.9))
     S.box("pier", (-1.1, -1.15, 0.05), (1.5, 0.9, 0.1), S.WOOD)
-    tla((-1.05, -0.95, 0.1), 0.95, facing=42, aim_l=(60, 8, 10), tail=-35)
+    tla((-0.95, -0.95, 0.1), 0.9, facing=42, aim_l=(60, 8, 10), tail=-35)
     S.sphere("pad", (0.55, -0.55, -0.01), (0.27, 0.22, 0.02), GREEN)
     mac((0.55, -0.55, 0.01), 0.42, facing=-20, aim_r=(25, 45, 0), aim_l=(25, 45, 0), mood="curious")
     shot("liouville-space", (0, -4.0, 1.35), (-0.05, 0, 0.42), 40)
@@ -376,30 +381,48 @@ def loomis_whitney():
 
 
 def polya_vinogradov():
-    start(False)
-    S.box("sand", (0, 0, -0.03), (20, 20, 0.02), (0.9, 0.82, 0.62), bevel=0)
-    q, log, v = 11, {}, 1
-    for k in range(10):                                     # the character mod 11 that sends 2 to a fifth of a turn
+    """A stretch of a character, not a whole period: over a period the walk retraces its steps or passes its start halfway.
+    The board faces the camera squarely, so all steps have the same length in the picture too."""
+    start()
+    q, log, v = 61, {}, 1
+    for k in range(q - 1):                                  # the cubic character mod 61 that sends 2 to a third of a turn
         log[v] = k
         v = v * 2 % q
-    P, step = [(0.0, 0.0)], 0.42
-    for m in range(1, 11):
-        a = 4 * math.pi * log[m] / 10                       # its square: an even one, so the walk does not retrace its steps
-        P.append((P[-1][0] + step * math.cos(a), P[-1][1] + step * math.sin(a)))
-    assert math.hypot(*P[-1]) < 1e-9, "after a full turn the walk is back at its start"
-    R = max(math.hypot(*p) for p in P) + 0.2
-    assert all(math.hypot(*p) < R for p in P), "the walk stays inside the ring"
-    print("ring", R, "steps", [round(math.hypot(*p) / step, 2) for p in P])
-    torus("ring", (0, 0, 0.02), R, 0.03, S.WOOD_D)
-    for i, (a, b) in enumerate(zip(P, P[1:])):
-        d = Vector((b[0] - a[0], b[1] - a[1], 0))
-        u, w = d.normalized(), Vector((-d.y, d.x, 0)).normalized()
-        A, B = Vector((*a, 0.012 + 0.001 * i)), Vector((*b, 0.012 + 0.001 * i))
-        poly(f"st{i}", [A + u * 0.03 + w * 0.02, B - u * 0.1 + w * 0.02, B - u * 0.1 + w * 0.055, B - u * 0.02, B - u * 0.1 - w * 0.055, B - u * 0.1 - w * 0.02, A + u * 0.03 - w * 0.02], TEAL, 0.012)
-    S.sphere("start", (0, 0, 0.02), (0.05, 0.05, 0.03), ORANGE)
-    mac((0.12, -0.72 * R, 0.01), 0.36, facing=-10, aim_r=(20, 40, 0), aim_l=(20, 40, 0))
-    tla((-R - 0.38, 0.05, 0), 0.95, facing=50, aim_l=(60, 8, 10), tail=-30)
-    shot("polya-vinogradov", (-0.12, -3.0, 2.7), (-0.18, 0.05, 0.2), 38)
+    assert len(log) == q - 1
+    P = [(0.0, 0.0)]
+    for m in range(4, 13):                                  # its values at 4, 5, ..., 12 add up to 0
+        a = 2 * math.pi * log[m] / 3
+        P.append((P[-1][0] + math.cos(a), P[-1][1] + math.sin(a)))
+    n = len(P) - 1
+    assert n == 9 and math.hypot(*P[n]) < 1e-9, "the walk ends where it began"
+
+    def away(a, b, c, d):                                   # the distance of two steps that do not follow each other
+        return min(math.dist([a[0] + (b[0] - a[0]) * i / 20, a[1] + (b[1] - a[1]) * i / 20],
+                             [c[0] + (d[0] - c[0]) * k / 20, c[1] + (d[1] - c[1]) * k / 20]) for i in range(21) for k in range(21))
+    assert all(away(P[i], P[i + 1], P[k], P[k + 1]) > 0.8 for i in range(n) for k in range(i + 2, n) if (i, k) != (0, n - 1)), "one simple loop"
+    mx, mz = -0.75, 0.43                                    # the middle of the loop
+    ring = max(math.dist(p, (mx, mz)) for p in P) + 0.35
+    assert all(math.dist(p, (mx, mz)) < ring for p in P), "the walk stays inside the ring"
+    R, cx, cz, y = 0.8, 0.3, 0.98, 0.3
+    step = R / ring
+    at = lambda x, z, d: (cx + step * (x - mx), y - d, cz + step * (z - mz))
+    S.cyl("board", (cx, y + 0.04, cz), R + 0.03, 0.06, (0.95, 0.88, 0.7), verts=96).rotation_euler = (math.pi / 2, 0, 0)
+    torus("ring", (cx, y, cz), R, 0.032, S.WOOD_D, rot=(90, 0, 0))
+    for e in (-1, 1):
+        S.box(f"foot{e}", (cx + 0.45 * e, y + 0.1, 0.12), (0.09, 0.3, 0.36), S.WOOD_D)
+    for i, (a, b) in enumerate(zip(P, P[1:])):              # each head touches the next tail; where two follow in a line, they overlap by a hair
+        u = (b[0] - a[0], b[1] - a[1])
+        before = (a[0] - P[i - 1][0], a[1] - P[i - 1][1]) if i else (0, 0)
+        t0 = -0.05 if math.dist(u, before) < 1e-9 else 0
+        pt = lambda t, w: at(a[0] + u[0] * t - u[1] * w, a[1] + u[1] * t + u[0] * w, 0.012 + 0.002 * i)
+        poly(f"st{i}", [pt(t0, 0.05), pt(0.72, 0.05), pt(0.72, 0.15), pt(1, 0), pt(0.72, -0.15), pt(0.72, -0.05), pt(t0, -0.05)], TEAL, 0.0015)
+    S.sphere("start", at(0, 0, 0.04), (0.045, 0.02, 0.045), ORANGE)
+    S.cyl("stool", (1.45, 0.1, 0.4), 0.2, 0.05, S.WOOD, verts=48)
+    for e in (-1, 1):
+        S.capsule(f"leg{e}", (1.45 + 0.17 * e, 0.1, 0), (1.45 + 0.12 * e, 0.1, 0.4), 0.022, S.WOOD)
+    mac((1.45, 0.05, 0.43), 0.46, facing=-35, aim_r=(75, 5, 15), aim_l=(20, 15, 0))
+    tla((-1.2, 0.0, 0), 1.2, facing=32, aim_l=(75, 5, 15), tail=-30)
+    shot("polya-vinogradov", (0.05, -4.2, 0.98), (0.05, 0, 0.98), 40)
 
 
 def zeta_zeros_near_height():
@@ -507,17 +530,20 @@ def heap(name, x, y, A, w, color, z=0.0):
 
 
 def ns_sobolev_six():
+    """The bound is on the whole of |u|^6, not on the highest speed: a thin spike may be as high as it likes. No lid, no rope."""
     start()
     TOP = S.bench(0.5, (2.6, 0.9))
-    A, Z = 0.42, 0.62
-    assert Z > A + 0.1, "the whole heap stays below the rope"
-    heap("heap", 0.1, 0, A, 0.16, SAND, TOP)
-    for x in (-0.55, 0.88):
-        S.cyl(f"post{x}", (x, 0, TOP + 0.35), 0.03, 0.7, S.WOOD)
-    S.capsule("rope", (-0.55, 0, TOP + Z), (0.88, 0, TOP + Z), 0.014, (0.8, 0.25, 0.35))
-    mac((0.6, -0.22, TOP), 0.42, facing=-35, aim_r=(110, 5, 15), aim_l=(20, 15, 0), mood="curious")
-    tla((-1.22, 0.45, 0.05), 1.15, facing=35, aim_l=(75, 5, 15), tail=-30)
-    shot("ns-sobolev-six", (-0.1, -3.5, 1.35), (-0.15, 0, 0.83), 40)
+    A, w, R, H = 1.2, 0.029, 0.115, 0.22
+    assert 2 * math.pi * A * w * w < math.pi * (0.9 * R) ** 2 * H, "all the sand of the spike fits into the cup"
+    assert A > 5 * H and TOP + A > 1.3, "the spike is far higher than the cup, and higher than Tlatoani"
+    heap("spike", 0.08, 0, A, w, SAND, TOP)
+    cx, cy = 0.42, -0.2
+    S.cyl("cup", (cx, cy, TOP + H / 2), R, H, TEAL, verts=48)
+    S.cyl("cupin", (cx, cy, TOP + H), 0.9 * R, 0.006, (0.12, 0.3, 0.32), verts=48)
+    torus("cuprim", (cx, cy, TOP + H), 0.95 * R, 0.01, TEAL)
+    mac((0.72, -0.2, TOP), 0.46, facing=-30, aim_r=(55, 5, 15), aim_l=(20, 15, 0), mood="curious")
+    tla((-0.95, 0.45, 0.0), 1.15, facing=35, aim_l=(95, 5, 15), tail=-30, head_tilt=-8)
+    shot("ns-sobolev-six", (-0.05, -3.9, 1.5), (-0.05, 0, 0.98), 40)
 
 
 def ns_ladyzhenskaya():
@@ -557,17 +583,15 @@ def ribbon(name, f, t0, t1, w, z, color, n=60, thick=0.03):
 
 def smooth_extension():
     meadow()
-    f = lambda t: (t, 0.32 * math.sin(1.5 * t + 0.4) + 0.12)
-    ribbon("old", f, -1.75, 0.35, 0.34, 0.02, STONE)        # one analytic curve: the new part goes on without a corner
-    ribbon("new", f, 0.36, 2.3, 0.34, 0.02, (0.96, 0.86, 0.62))
-    x, y = f(0.355)
-    for e in (-1, 1):
-        S.cyl(f"gate{e}", (x, y + e * 0.34, 0.4), 0.035, 0.8, S.WOOD)
-    S.capsule("bar", (x, y - 0.34, 0.8), (x, y + 0.34, 0.8), 0.03, S.WOOD)
-    px, py = f(0.8)
-    mac((px, py, 0.04), 0.45, facing=75, aim_r=(20, 30, 0), aim_l=(-20, 30, 0))
-    tla((-0.75, 0.75, 0), 1.1, facing=20, aim_l=(65, 8, 10), tail=-30)
-    shot("smooth-extension", (0, -3.6, 1.6), (0.0, 0.1, 0.45), 45)
+    f = lambda t: (t, 0.32 * math.sin(1.5 * t + 0.4) + 0.02)
+    cut, w = 0.0, 0.36                                     # one ribbon of one analytic curve, which only changes its colour
+    ribbon("old", f, -2.3, cut, w, 0.02, STONE)
+    ribbon("new", f, cut, 2.4, w, 0.02, (0.96, 0.86, 0.62))
+    ribbon("line", f, cut - 0.012, cut + 0.012, w, 0.026, S.WOOD_D, n=2)
+    px, py = f(1.05)
+    mac((px, py, 0.03), 0.42, facing=60, aim_r=(20, 30, 0), aim_l=(-20, 30, 0))
+    tla((-0.75, 0.75, 0), 1.05, facing=25, aim_l=(65, 8, 10), tail=-30)
+    shot("smooth-extension", (0, -3.3, 2.0), (0.0, 0.12, 0.38), 45)
 
 
 def ns_periodic_uniqueness():
@@ -599,8 +623,8 @@ def ns_square_blowup():
     S.cyl("post", (X(1) + 0.05, 0.0, 1.5), 0.04, 3.2, S.WOOD)
     S.pot("pot", X(0), 0, 0, 0.17, 0.2)
     mac((0.95, -0.2, 0), 0.5, facing=-40, aim_r=(120, 5, 15), aim_l=(20, 15, 0), head_tilt=-10)
-    tla((-0.55, -0.75, 0), 1.0, facing=38, aim_l=(90, 5, 10), tail=-35)
-    shot("ns-square-blowup", (0, -4.3, 1.05), (0, 0, 0.92), 42)
+    tla((-1.5, -0.25, 0), 1.0, facing=38, aim_l=(90, 5, 10), tail=-35)
+    shot("ns-square-blowup", (-0.1, -4.3, 1.05), (-0.15, 0, 0.92), 40)
 
 
 def swirl(name, cx, cy, z, R):
@@ -623,8 +647,8 @@ def ns_scaling():
     swirl("big", -0.33, -0.02, TOP, big)
     swirl("small", 0.52, -0.02, TOP, small)
     mac((0.95, -0.15, TOP), 0.42, facing=-55, aim_r=(70, 5, 15), aim_l=(20, 15, 0))
-    tla((-1.02, 0.78, 0.05), 1.2, facing=32, aim_l=(65, 5, 15), tail=-30)
-    shot("ns-scaling", (0, -3.0, 2.15), (0, 0.05, 0.68), 42)
+    tla((-0.98, 0.78, 0.05), 1.15, facing=32, aim_l=(65, 5, 15), tail=-30)
+    shot("ns-scaling", (-0.05, -3.1, 2.15), (-0.08, 0.05, 0.72), 40)
 
 
 def ns_energy_cancellation():
@@ -643,7 +667,7 @@ def ns_energy_cancellation():
             r, u = math.sqrt((i + 0.5) / 14) * 0.85, 2.4 * i
             px, py = a * r * math.cos(u), b * r * math.sin(u)
             S.sphere(f"pet{k}{i}", (x + px * math.cos(th) - py * math.sin(th), y + px * math.sin(th) + py * math.cos(th), 0.026), (0.03, 0.022, 0.008), (0.99, 0.82, 0.85))
-    mac((0.55, -0.72, 0), 0.45, facing=-15, aim_r=(60, 10, 10), aim_l=(20, 15, 0))
+    mac((-0.25, -0.85, 0), 0.42, facing=15, aim_r=(60, 10, 10), aim_l=(20, 15, 0))
     tla((-0.45, 1.05, 0), 1.05, facing=12, aim_l=(60, 8, 10), tail=-30)
     shot("ns-energy-cancellation", (0, -3.4, 2.05), (0, 0.1, 0.32), 42)
 

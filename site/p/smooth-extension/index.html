@@ -31,14 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A solid curve reaches a dashed vertical line. A dashed curve carries it on without a corner." focusable="false">
-<path class="si" d="M92 8 V92" stroke-dasharray="3 4"/>
-<path class="sa" d="M10 78 C36 78 40 24 62 30 S82 58 92 56"/>
-<path class="sa" d="M92 56 C102 54 112 34 124 34 S142 46 152 46" stroke-dasharray="5 5"/>
-<circle class="ft" cx="92" cy="56" r="4"/>
-</svg></div><div>
-<p class="kicker">Inequalities and analysis · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Smooth functions that settle down can be continued</h1></div></div>
+<figure class="scene"><img src="/art/smooth-extension-800.webp" srcset="/art/smooth-extension-800.webp 800w, /art/smooth-extension.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="One garden path runs through the whole picture in a smooth bend. A thin dark line crosses it. Before the line the path is grey, after it yellow, and it goes on with the same width, in the same direction and with the same bend. A small robot walks on along the yellow part, and a pink axolotl points at the path."></figure><div class="under"><p class="kicker">Inequalities and analysis · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Smooth functions that settle down can be continued</h1></div>
 <section aria-label="The result in words"><p class="lead">Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -102,7 +96,12 @@
 <a href="#decl-exists_bound_iteratedDeriv" class="n lemma" data-n="smooth-extension.exists_bound_iteratedDeriv"><rect x="1" y="258" width="152" height="44" rx="6"/><text x="77" y="277" class="m"><tspan x="77">exists_bound_</tspan><tspan x="77" dy="16">iteratedDeriv</tspan></text></a>
 <a href="#decl-exists_cut_monomial" class="n lemma" data-n="smooth-extension.exists_cut_monomial"><rect x="165" y="258" width="152" height="28" rx="6"/><text x="241" y="277" class="m"><tspan x="241">exists_cut_monomial</tspan></text></a>
 <a href="#decl-contDiff_glue" class="n lemma" data-n="smooth-extension.contDiff_glue"><rect x="165" y="146" width="152" height="28" rx="6"/><text x="241" y="165" class="m"><tspan x="241">contDiff_glue</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (5 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#smooth-extension">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (5 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#smooth-extension">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A solid curve reaches a dashed vertical line. A dashed curve carries it on without a corner." focusable="false">
+<path class="si" d="M92 8 V92" stroke-dasharray="3 4"/>
+<path class="sa" d="M10 78 C36 78 40 24 62 30 S82 58 92 56"/>
+<path class="sa" d="M92 56 C102 54 112 34 124 34 S142 46 152 46" stroke-dasharray="5 5"/>
+<circle class="ft" cx="92" cy="56" r="4"/>
+</svg></div><figcaption class="small">A solid curve reaches a dashed vertical line. A dashed curve carries it on without a corner.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>f</mi></math> be smooth before the point <math><mi>a</mi></math>, and let every derivative <math><mrow><msup><mi>f</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> tend to a limit <math><msub><mi>c</mi><mi>k</mi></msub></math> as <math><mi>x</mi></math> tends to <math><mi>a</mi></math> from below. We build a smooth function <math><mi>b</mi></math> with <math><mrow><msup><mi>b</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>c</mi><mi>k</mi></msub></mrow></math> for all <math><mi>k</mi></math>, and let it take over at <math><mi>a</mi></math>.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>One term for one derivative <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

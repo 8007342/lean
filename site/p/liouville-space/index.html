@@ -31,14 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A flat line between two dashed lines, with growing half circles round one point." focusable="false">
-<path class="si" d="M8 18 H152 M8 86 H152" stroke-dasharray="4 5"/>
-<path class="si" d="M66 52 A14 14 0 0 1 94 52 M52 52 A28 28 0 0 1 108 52"/>
-<path class="sa" d="M8 52 H152"/>
-<circle class="ft" cx="80" cy="52" r="4"/>
-</svg></div><div>
-<p class="kicker">Inequalities and analysis · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Liouville’s theorem in every dimension</h1></div></div>
+<figure class="scene"><img src="/art/liouville-space-800.webp" srcset="/art/liouville-space-800.webp 800w, /art/liouville-space.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A wide lake lies perfectly flat up to the hills. A row of posts stands in the water, each with a white ring at the same height above it. A pink axolotl looks on from a pier, and a small robot stands still on a lily pad."></figure><div class="under"><p class="kicker">Inequalities and analysis · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Liouville’s theorem in every dimension</h1></div>
 <section aria-label="The result in words"><p class="lead">A harmonic function is in perfect balance: at every point it is the average of its surroundings, like a steady temperature. If such a function fills all of space and stays between two bounds, it is the same everywhere.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -144,7 +138,12 @@
 <a href="#decl-Growth.const_eq_zero" class="n lemma" data-n="liouville-space.Growth.const_eq_zero"><rect x="1" y="882" width="152" height="28" rx="6"/><text x="77" y="901" class="m"><tspan x="77">Growth.const_eq_zero</tspan></text></a>
 <a href="#decl-Growth.eq_zero_of_neg" class="n lemma" data-n="liouville-space.Growth.eq_zero_of_neg"><rect x="15" y="642" width="152" height="44" rx="6"/><text x="91" y="661" class="m"><tspan x="91">Growth.eq_zero_of_</tspan><tspan x="91" dy="16">neg</tspan></text></a>
 <a href="#decl-eq_const_of_pd" class="n lemma" data-n="liouville-space.eq_const_of_pd"><rect x="104" y="938" width="152" height="28" rx="6"/><text x="180" y="957" class="m"><tspan x="180">eq_const_of_pd</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (14 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#liouville-space">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (14 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#liouville-space">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A flat line between two dashed lines, with growing half circles round one point." focusable="false">
+<path class="si" d="M8 18 H152 M8 86 H152" stroke-dasharray="4 5"/>
+<path class="si" d="M66 52 A14 14 0 0 1 94 52 M52 52 A28 28 0 0 1 108 52"/>
+<path class="sa" d="M8 52 H152"/>
+<circle class="ft" cx="80" cy="52" r="4"/>
+</svg></div><figcaption class="small">A flat line between two dashed lines, with growing half circles round one point.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>f</mi></math> be smooth on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> and <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math>. Usually one averages <math><mi>f</mi></math> over large balls. Here we only integrate by parts, and count powers of the radius <math><mi>R</mi></math>.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Derivatives stay harmonic <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

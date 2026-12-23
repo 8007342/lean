@@ -428,7 +428,7 @@
   "alt": "A very tall garden wall full of leaves and white flowers runs out of the top of the picture. Along its right side is a bare strip where nothing grows. The strip gets thinner towards the top, but it is still there. A pink axolotl points at the wall, and a small robot on a stool reaches for the strip.",
   "checked": "8 flowers, all in the green part; no leaf and no flower in the strip. The strip is 140, 107, 72 and 57 pixels wide from the bottom to the top edge: it gets thinner and never ends. The layout draws its edge as c / log t.",
   "faults": "The robot stands beside the strip and does not touch it. The axolotl's gills are smooth, with few frills.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -493,7 +493,7 @@
   "alt": "Five glass jars stand in a row on a workbench, each below a round sieve. Every jar holds fewer golden seeds than the one before, and the last one still holds some. A small robot points at the first jar and a pink axolotl at the last.",
   "checked": "5 sieves and 5 jars. The heaps are 85, 57, 45, 39 and 35 pixels high at their middle, as 1/2, 1/3, 4/15, 8/35 and 16/77 (the products of 1 - 1/p for 2, 3, 5, 7, 11) ask for: each step down is smaller than the last, and no jar is empty. Set by `levels` in lean/art/tools/finish.mjs.",
   "faults": "The robot's face has no smile. The sieves hang above the jars and nothing falls through them.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -522,7 +522,7 @@
   "alt": "In a sunny greenhouse a pink axolotl tests a small wooden block with both hands. Beside it a tower of blocks grows on the workbench. A small robot stands on the tower and points to the next free place.",
   "checked": "17 blocks in five columns of 2, 4, 5, 3 and 3. Each stands on the bench or on another block. One block is in the axolotl's hands and 3 wait. No block carries a mark.",
   "faults": "The axolotl's gills are smooth, with few frills. The robot points at the side of the tallest column, just above the free place.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -551,7 +551,7 @@
   "alt": "A pink axolotl holds out a magnifying glass and a small robot holds out a plain wooden block, as an invitation to look closely. On the shelf behind them eight more plain blocks wait.",
   "checked": "8 blocks on the shelf, 4 on each board, and 1 in the robot's hands. No block carries a tick, a seal, a ribbon or any other mark.",
   "faults": "The robot's hands are small and half hidden behind the block.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -580,7 +580,7 @@
   "alt": "Two baskets stand far apart on a workbench. The left one holds only orange fruits, the right one only teal fruits. A pink axolotl stands between them and compares them, and a small robot points at the right one.",
   "checked": "2 baskets with a wide gap between them. Only orange fruits in the left one, only teal fruits in the right one, none loose and none mixed.",
   "faults": "The axolotl's feet are missing under the bench; the crop leaves that part out. The robot's face has no smile.",
-  "chosen": "by an agent, on the operator's order of 2026-12-22; not canon",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
@@ -592,6 +592,512 @@
     "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench stand two woven baskets with round handles, far apart from each other. The basket on the left is filled only with round orange fruits. The basket on the right is filled only with round teal fruits. No fruit lies on the bench. Behind the bench between the baskets stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one hand at each basket, comparing them. On the bench between the baskets stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, and points at the right basket. No scroll, no paper, no ruler, no text.",
     "negative_prompt": "text, letters, labels, mixed fruits, loose fruit, leaves on the fruit, third basket, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
     "output": "18aacb750a8b"
+   }
+  ]
+ },
+ {
+  "problem": "graph",
+  "n": 1,
+  "render": "graph-11",
+  "sha256": "52ff0bd10346",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Seven flower pots stand in three rows: four on a bench, two on the floor, one in front. Thick green vines lead from the bench to the middle pots and from there to the front pot. One small robot walks along a vine and another looks on.",
+  "checked": "7 pots and 6 vines: each back pot has one vine to a middle pot, each middle pot one to the front pot. No vine joins two pots of the same row and there is no loop, so every pot is joined to the front one by exactly one way.",
+  "faults": "There are two robots where the layout has one. The walking robot's face has no smile. Other potted plants stand and hang in the background and belong to no vine.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "graph/layout.webp, as PNG 11307579d48e"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. Seven equal terracotta flower pots with small air plants: four on the low wooden bench at the back, two on the floor in the middle, one on the floor in front. Exactly six thick green vines join them, exactly as in picture 2: each back pot has one vine down to a middle pot, and each middle pot has one vine to the front pot. The four pots on the bench are not joined to each other: between them there is only the empty bench. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, walks on the right front vine towards the front pot. No other pots, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "vine between the pots on the bench, garland, seventh vine, extra vines, extra pots, text, letters, scroll, paper, ruler, arrows, extra robots, axolotl, 3d render, grey clay, blurry",
+    "output": "2a5a4a673e92"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 2a5a4a673e92"
+    ],
+    "seed": 11,
+    "prompt": "Remove the big potted plant in the lower left corner; the floor there is plain. Keep everything else exactly the same: the seven flower pots with air plants, the six thick green vines, the two robots, the bench, the greenhouse.",
+    "negative_prompt": "extra vines, garland, plant in the lower left corner, extra robots, text",
+    "output": "52ff0bd10346"
+   }
+  ]
+ },
+ {
+  "problem": "loomis-whitney",
+  "n": 1,
+  "render": "loomis-whitney-7",
+  "sha256": "8bcd907daf8a",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "A body made of orange blocks hangs in a corner of three white boards. It throws one dark shadow on each board. A small robot and a pink axolotl point at the shadows.",
+  "checked": "Eight blocks in the layout: 7 can be seen and 1 is hidden behind them. The shadows are 4, 6 and 5 squares large, and 8 times 8 = 64 is at most 4 times 6 times 5 = 120. The outlines of the shadows are those of the layout.",
+  "faults": "The axolotl's pointing hand has no fingers and one gill touches the right edge. The shadow on the floor shows two seams. The robot holds up something like a small stick. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "loomis-whitney/layout.webp, as PNG 8e0bbfdd6f47"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams and soft green trees behind the white walls. Keep the composition, camera and every object of picture 2 exactly where it is. A body built from orange cubes hangs on one thin string in the corner of two plain cream walls and a plain cream floor. On the left wall, on the back wall and on the floor lies one flat dark blue-grey shadow each, exactly the three stepped shapes of picture 2 with sharp straight edges. There are no other shadows on the walls and the floor. On the left on the floor stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing up at the left shadow. On the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the floor shadow. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "text, letters, soft shadows on the walls, extra shadows, extra cubes, windows in the walls, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "9a4b12de1b36"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 9a4b12de1b36"
+    ],
+    "seed": 7,
+    "prompt": "Remove the small dark blue blot on the floor in front of the axolotl's hand, to the right of the big blue shape on the floor. The floor there is plain cream. Keep everything else exactly the same: the axolotl, the robot, the orange cubes, the three big blue-grey shapes on the walls and on the floor, the greenhouse.",
+    "negative_prompt": "blot, stain, puddle, text",
+    "output": "8bcd907daf8a"
+   }
+  ]
+ },
+ {
+  "problem": "liouville-space",
+  "n": 1,
+  "render": "liouville-space-12",
+  "sha256": "214bd66177a9",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "A wide lake lies perfectly flat up to the hills. A row of posts stands in the water, each with a white ring at the same height above it. A pink axolotl looks on from a pier, and a small robot stands still on a lily pad.",
+  "checked": "6 posts, one of them half hidden behind the axolotl. All rings have the same height above the water in the layout. The water has no ripple, no wave and no ring.",
+  "faults": "One gill touches the left edge. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "liouville-space/layout.webp, as PNG bccfdaa07f92"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, early morning light over a wide calm lake with soft green hills on the horizon. Keep the composition, camera and every object of picture 2 exactly where it is. The water of the lake is perfectly flat and still like glass, with no wave, no ripple and no ring anywhere, everywhere the same teal blue. Six equal round wooden posts stand in the water in a row into the distance, each with one white ring at the same height just above the water. On the left on a wooden pier stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the posts. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on one big round green lily pad in the water with both arms held out. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "waves, ripples, rings in the water, splash, boats, table, text, letters, scroll, paper, ruler, arrows, extra posts, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "57ae0b185f78"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 57ae0b185f78"
+    ],
+    "seed": 12,
+    "prompt": "Remove all white ripple lines and rings in the water around the lily pad. The water is perfectly smooth and flat teal everywhere, like a mirror. Keep everything else exactly the same: the lily pad, the robot on it, the pink axolotl on the wooden pier, the wooden posts with their white rings, the hills, the sky.",
+    "negative_prompt": "ripples, waves, rings in the water, white lines, text",
+    "output": "214bd66177a9"
+   }
+  ]
+ },
+ {
+  "problem": "polya-vinogradov",
+  "n": 1,
+  "render": "polya-vinogradov-501",
+  "sha256": "328ab58302ba",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "Nine teal arrows of the same length lie head to tail on a big round board with a rim of rope. They wander about in one loop, away from an orange ball and back to it, and stay well inside the rim. A pink axolotl and a small robot stand beside the board and point at it.",
+  "checked": "9 arrows, one for each value of a character at 4, 5, ..., 12: the cubic character mod 61 that sends 2 to a third of a turn. These nine values add up to 0, so the walk closes. It is a stretch and not a whole period, because over a period such a walk retraces its steps or passes its start halfway. The layout asserts that the loop closes, does not touch or cross itself and stays inside the ring. The board faces the camera, so equal steps look equal: 120 to 130 pixels, read by hand from a close-up. Every head touches the next tail, and no figure covers an arrow.",
+  "faults": "The orange ball hides the tail of the first arrow and the tip of the last one. The sleeves have a stitched line and a plain trim. One gill touches the left edge. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "polya-vinogradov/layout.webp, as PNG 764c4e291b1d"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. In the middle stands one big round pale wooden board with a rim of thick brown rope, seen exactly from the front. On the board exactly nine flat teal arrows of the same length lie head to tail, exactly at the places of picture 2; they form one closed loop that starts and ends at the one small orange ball, and every arrow head touches the tail of the next arrow, without any gap. Nothing else is on the board. On the right on a round wooden stool stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the board. On the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the board. Nobody covers the board. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "clock, numbers, text, letters, extra arrows, gaps between the arrows, crossing arrows, scroll, paper, ruler, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "328ab58302ba"
+   }
+  ]
+ },
+ {
+  "problem": "zeta-zeros-near-height",
+  "n": 1,
+  "render": "zeta-zeros-near-height-13",
+  "sha256": "981004496ba9",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Round yellow lamps sit one above the other on a tall pole that runs out of the picture. They come a little closer together the higher they are. A teal frame holds just three of them. A small robot on a stool and a pink axolotl point at the pole.",
+  "checked": "3 lamps inside the frame, none on its edge, and 8 lamps in all. The gaps between them are 126, 109, 97, 88, 83 and 76 pixels from the bottom up: they shrink slowly and no two lamps touch.",
+  "faults": "The sleeves have a stitched line instead of the stepped trim. The pole has a small step near the floor. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "zeta-zeros-near-height/layout.webp, as PNG 118c56af48f9"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. In the middle one tall wooden pole runs out of the top of the picture. On the pole sit round golden yellow lamps, one above the other, exactly at the places of picture 2, a little closer together the higher they are. In front of the upper part of the pole is one thin teal wooden square frame, and exactly three lamps are inside this frame; no lamp touches the frame. On the right on a tall wooden stool stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the frame. On the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the pole. No table, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "table, text, letters, scroll, paper, ruler, arrows, extra lamps, lamps beside the pole, second frame, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "35282ec8f1ff"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 35282ec8f1ff"
+    ],
+    "seed": 13,
+    "prompt": "Remove the two yellow lamps that hang on cords inside the teal frame, the one left of the wooden pole and the one right of the wooden pole, with their cords. We see only the green trees and the sky there. Give the robot a small cyan smile on its screen. Keep everything else exactly the same: the round yellow lamps on the wooden pole, the teal frame, the pink axolotl, the robot on the stool, the greenhouse.",
+    "negative_prompt": "hanging lamps, cords, lamps beside the pole, text",
+    "output": "981004496ba9"
+   }
+  ]
+ },
+ {
+  "problem": "mertens-first",
+  "n": 1,
+  "render": "mertens-first-502",
+  "sha256": "bab0619d0aa3",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "A stone staircase climbs to the right, with high steps and low steps, wide ones and narrow ones. A smooth red handrail follows it all the way and never gets far from it. A small robot climbs the stairs and a pink axolotl points at them.",
+  "checked": "8 blocks. In the layout they start at the primes 2, 3, 5, 7, 11, 13, 17 and 19, each step up is log p / p high, and the rail is the curve log x. The rail stays above the stairs everywhere, at a bounded distance.",
+  "faults": "The axolotl's pointing hand is a fist. A flower pot stands before the seventh and eighth block. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "mertens-first/layout.webp, as PNG e1d93409c9a7"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden with round leafy green trees and bushes behind, terracotta pots with air plants, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. In the middle a staircase of eight smooth stone blocks climbs to the right, grey and sand-coloured blocks in turn, some wide and some narrow, every block exactly as high and as wide as in picture 2. Above the stairs one smooth red handrail on thin wooden posts rises in one even curve, steep at first and then flatter, never touching the stairs, exactly as in picture 2. The small cream robot exactly as drawn in picture 1, with a dark screen face, cyan eyes and one antenna, climbs the stairs to the right and stands on the fifth block. On the left on the grass stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail, small pink hands with four fingers; it points at the stairs. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "table, text, letters, scroll, paper, ruler, arrows, extra stairs, second handrail, plants on the stairs, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "bab0619d0aa3"
+   }
+  ]
+ },
+ {
+  "problem": "mertens-second",
+  "n": 1,
+  "render": "mertens-second-15",
+  "sha256": "7cc47feb7e86",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "A stone staircase climbs to the right and out of the picture. The first steps are high, and every further step is lower than the one before, but it never stops climbing. A small robot climbs it and a pink axolotl points at the first step.",
+  "checked": "10 blocks, the last one cut by the edge. In the layout the steps are 1/2, 1/3, 1/5, 1/7 and so on up to 1/29 high. In the picture every block is higher than the one before, and the rises shrink from 72 pixels to about 14.",
+  "faults": "The colours of the blocks do not alternate evenly. The trim on the sleeves is a row of small marks. Gills touch the left edge. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "mertens-second/layout.webp, as PNG 9ef061a3e105"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden with round leafy green trees and bushes behind, terracotta pots with air plants, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. A staircase of smooth stone blocks climbs from the left to the right and runs out of the picture at the right edge, grey and sand-coloured blocks in turn, all equally wide. The first step up is high, and every next step up is lower than the one before, but each one still goes up a little, exactly as in picture 2. The small cream robot exactly as drawn in picture 1, with a round plain back, a dark screen face, cyan eyes and one antenna, climbs to the right and stands on the fifth block. On the left on the grass stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the first step. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "robot with a tail, table, text, letters, scroll, paper, ruler, arrows, equal steps, plants on the stairs, handrail, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "0cd3fca78b5b"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 0cd3fca78b5b"
+    ],
+    "seed": 15,
+    "prompt": "Remove the terracotta flower pot with its plant that stands behind the top of the axolotl's head. Only green bushes are there. Keep everything else exactly the same: the pink axolotl with its smooth round head, the robot, all stone blocks with the same heights, the other flower pot beside the stairs, the garden and the trees.",
+    "negative_prompt": "pot on the head, hat, crown, tail on the robot, text",
+    "output": "7cc47feb7e86"
+   }
+  ]
+ },
+ {
+  "problem": "ns-clay-definitions",
+  "n": 1,
+  "render": "ns-clay-definitions-501",
+  "sha256": "709fc21d7efe",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "A wooden box has four equal compartments, and in each of them lies the same teal arrow, at the same place and in the same direction. A pink axolotl and a small robot point at the box.",
+  "checked": "4 compartments and 4 arrows, all with the same place, size and direction: a steady uniform flow in a repeating box.",
+  "faults": "The robot's face has no smile. The axolotl's tail is hidden behind the bench. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-clay-definitions/layout.webp, as PNG 2d1d5ad12db6"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench stands one wooden shelf box with exactly four equal square compartments, two above and two below. Each compartment has a plain pale blue back wall, and in each compartment is one identical small teal wooden arrow that points up to the right, always at the same place, the same size and the same direction, exactly as in picture 2. Nothing else is in the compartments. On the right on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the box. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar; it points at the box. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "text, letters, plants in the box, different arrows, curved arrows, glowing arrows, extra compartments, scroll, paper, ruler, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "709fc21d7efe"
+   }
+  ]
+ },
+ {
+  "problem": "ns-sobolev-six",
+  "n": 1,
+  "render": "ns-sobolev-six-501",
+  "sha256": "9e00ec9f80f2",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "A very thin spike of sand rises from a workbench, high above the head of a pink axolotl who points at it. Because it is so thin, it holds little sand: all of it would fit into the small teal cup beside it. A small robot stands there with a hand on the cup.",
+  "checked": "One spike and one empty cup. In the layout the spike is more than five times as high as the cup, and its volume is smaller than the room inside the cup; an estimate from the finished picture agrees. Nothing hangs over the point as a lid or a limit: the theorem bounds the integral of |u|^6 and not the highest speed.",
+  "faults": "The spike has a small skirt of loose sand that the layout does not have. The robot's face has no smile. The axolotl's tail is hidden behind the bench. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-sobolev-six/layout.webp, as PNG f755e2f5773d"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants at the left, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench stands exactly one very thin, very tall spike of pale sand with a fine point, much taller than the axolotl, exactly as high and as thin as in picture 2, with free air above its point. Beside it stands one small round empty teal cup without a handle, open at the top. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on the bench to the right of the cup with one hand on it. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar; it points at the spike. No rope, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "rope, bar, lid, second heap, wide heap, sand in the cup, plant in the cup, post touching the spike, candle, flame, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "9e00ec9f80f2"
+   }
+  ]
+ },
+ {
+  "problem": "ns-ladyzhenskaya",
+  "n": 1,
+  "render": "ns-ladyzhenskaya-501",
+  "sha256": "dea3752554bc",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "Two heaps of sand lie on a workbench. One is low and wide with gentle sides, the other narrow and very tall with steep sides. A pink axolotl points at the low one and a small robot at the tall one.",
+  "checked": "2 heaps. In the layout they hold the same sand: the tall one is four times as high and half as wide, so its sides are eight times as steep.",
+  "faults": "The tall heap has a sharper tip than sand could have. The axolotl's tail is hidden behind the bench. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-ladyzhenskaya/layout.webp, as PNG c21d1b4d56aa"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench lie exactly two smooth heaps of pale sand, apart from each other: the left heap is very low, wide and flat with gentle sides, the right heap is narrow and very tall with steep sides, exactly as in picture 2. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on the bench to the right of the tall heap and points up at it. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar; it points at the low heap. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "text, letters, third heap, equal heaps, pots on the bench, rope, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "dea3752554bc"
+   }
+  ]
+ },
+ {
+  "problem": "smooth-extension",
+  "n": 1,
+  "render": "smooth-extension-501",
+  "sha256": "75fbec23bae1",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "One garden path runs through the whole picture in a smooth bend. A thin dark line crosses it. Before the line the path is grey, after it yellow, and it goes on with the same width, in the same direction and with the same bend. A small robot walks on along the yellow part, and a pink axolotl points at the path.",
+  "checked": "One ribbon along one smooth curve, which only changes its colour. Measured on the render, with straight lines fitted to 40 pixels of edge on each side: at the join the upper edges meet at heights 535.2 and 534.3 and the lower ones at 621.6 and 621.6; the slopes are 0.20 and 0.19 above, 0.26 and 0.20 below, where the path bends. The path is 102, 101 and 99 pixels wide (measured straight down) just before, at and just after the join.",
+  "faults": "The robot is seen from the side, so its face hardly shows, and its front hand ends in a thin tip. The sleeves have a stitched line instead of the stepped trim. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "smooth-extension/layout.webp, as PNG 6b99b543aa6c"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden meadow with leafy bushes and terracotta pots with air plants at the upper edge, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. One single smooth paved garden path runs from the left edge to the right edge, exactly as in picture 2: it has the same width everywhere and two clean, unbroken, curved edges. The path only changes its colour: left of one thin dark line across the path it is smooth light grey, right of the line it is smooth pale yellow. The edges run on straight through the line without a step, a corner or a change of width. Green grass lies above and below the whole path. The small cream robot, seen from the side, with its one dark screen face on the right side of its head, one antenna and a round plain back, walks to the right on the yellow part. On the grass above the path stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the path. No gate, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "gate, post, stones, slabs, cracks, sand area, second path, wide path, step in the path, two screens on the robot, robot with a tail, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "75fbec23bae1"
+   }
+  ]
+ },
+ {
+  "problem": "ns-periodic-uniqueness",
+  "n": 1,
+  "render": "ns-periodic-uniqueness-502",
+  "sha256": "acc4dfe661c1",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "Two wooden boards lie side by side on a workbench. Each has the same winding groove with the same yellow mark at its start, and in each a teal ball has come to the same place. A pink axolotl holds both boards and a small robot points at one.",
+  "checked": "2 boards with the same groove, the same start and the ball at the same place.",
+  "faults": "The robot's face has no smile. A hand of the axolotl touches the left yellow mark.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-periodic-uniqueness/layout.webp, as PNG 5a8965680490"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. One plain rectangular wooden workbench with four legs; its top is exactly as large as in picture 2, and the axolotl stands behind its back edge. On the workbench lie exactly two identical flat wooden boards side by side. In each board is carved one dark winding groove with the same shape, one round yellow start mark at its far end, and one teal ball that lies in the groove at the same place. The two boards look exactly alike, as copies. On the right on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the right board. Behind the bench in the middle stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one hand at each board. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "second table, table behind the axolotl, different grooves, third board, extra balls, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "acc4dfe661c1"
+   }
+  ]
+ },
+ {
+  "problem": "ns-square-blowup",
+  "n": 1,
+  "render": "ns-square-blowup-16",
+  "sha256": "6866699cb409",
+  "cut": [
+   0.09,
+   0,
+   0.025,
+   0
+  ],
+  "x": 0,
+  "alt": "A vine grows out of a pot, first almost flat, then steeper and steeper, until it shoots straight up and out of the picture. It comes close to a tall wooden pole but does not reach it. A pink axolotl and a small robot point at them.",
+  "checked": "One vine and one pole. The vine is steeper at every point than before, and it leaves the picture at the top without touching the pole. In the layout it follows u = 1/(1 - t), and the pole stands at t = 1.",
+  "faults": "The crop at the top removes a leaf that touched the pole. The axolotl's gills are cut by the left edge, and the sleeves have rows of small marks. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-square-blowup/layout.webp, as PNG 2034857c523e"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden with soft green hills, a few bushes and small flowers far behind, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. From one terracotta pot grows one single green vine with leaves to the right, almost flat at first, then steeper and steeper, until it shoots straight up and leaves the picture at the top edge, exactly as in picture 2. Close to the right of the vine stands one tall straight wooden pole that also leaves the picture at the top edge; the vine comes nearer and nearer to the pole but never touches it and never crosses it. To the right of the pole on the grass stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the pole. On the left on the grass stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the vine. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "vine around the pole, vine touching the pole, second vine, trees in front, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "2c813d0a04fe"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 2c813d0a04fe"
+    ],
+    "seed": 16,
+    "prompt": "Remove all leaves and the thin twig at the top of the wooden pole and to the right of the pole. The wooden pole is bare from the bottom to the top edge, with only pale yellow sky to its right and a strip of pale sky between the pole and the green vine. Keep everything else exactly the same: the one green vine that rises out of the pot, the pot, the pink axolotl, the robot, the meadow, the hills.",
+    "negative_prompt": "leaves on the pole, twigs on the pole, second vine, tree, text",
+    "output": "6866699cb409"
+   }
+  ]
+ },
+ {
+  "problem": "ns-scaling",
+  "n": 1,
+  "render": "ns-scaling-503",
+  "sha256": "75fe85fb63e9",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "A big and a small round plate lie on a workbench. The same white spiral with three arms is painted on both: the small plate is a copy of the big one. A pink axolotl points at the big one and a small robot at the small one.",
+  "checked": "2 plates, 435 and 217 pixels wide: the small one is half as wide. Both spirals have 3 arms that turn the same way and start at the same angles.",
+  "faults": "The end of one arm on the small spiral is slightly crooked. The robot's face has no smile. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-scaling/layout.webp, as PNG c1b41dcf62e2"
+    ],
+    "seed": 503,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench lie exactly two flat round terracotta plates painted blue, one big and one small, half as wide. On each plate the same white spiral with three curved arms is painted, exactly as in picture 2; the small plate is an exact smaller copy of the big plate. The plates are flat and dry, nothing stands on them. On the right on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the small plate. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar; it points at the big plate. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "hooks, handles, bowls, water, dashes, different spirals, third plate, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "75fe85fb63e9"
+   }
+  ]
+ },
+ {
+  "problem": "ns-energy-cancellation",
+  "n": 1,
+  "render": "ns-energy-cancellation-17",
+  "sha256": "2278aace957c",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Three pink patches of petals drift down a stream. The first is round, the second longer and thinner, the third very long and very thin. A pink axolotl on the far bank points at them, and a small robot stands on the near bank.",
+  "checked": "3 patches with 14 white petals each. In the layout all three have the same area on the water. Seen at a slant, the longer ones look a little smaller (0.89 and 0.84 of the first).",
+  "faults": "The robot stands with its back to the stream. The sleeves have no trim. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-energy-cancellation/layout.webp, as PNG 31d0a63dbc93"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden meadow with leafy bushes, terracotta pots with air plants at the upper edge, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. A smooth blue stream flows across the picture from the left edge to the right edge. On the water drift exactly three flat pink patches, exactly as in picture 2: the left one is round, the middle one is longer and thinner, the right one is very long and very thin; each carries the same small white petals at the places of picture 2. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on the near bank in front. On the far bank stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail, small pink hands with four fingers; it points at the patches. No bridge, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "fourth patch, lily pads, fish, bridge, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "67ce0d48719d"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 67ce0d48719d"
+    ],
+    "seed": 17,
+    "prompt": "Remove the small pink tail behind the robot on the near bank: only blue water and green grass are there. Keep everything else exactly the same: the robot, the pink axolotl on the far bank, the blue stream, the three pink patches with all their white petals, the meadow, the bushes, the flower pots.",
+    "negative_prompt": "tail on the robot, text",
+    "output": "2278aace957c"
    }
   ]
  }
