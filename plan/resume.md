@@ -1,4 +1,4 @@
-# Where to pick up (2026-12-22)
+# Where to pick up (2026-12-23)
 
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
@@ -26,7 +26,8 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   nothing until that is understood.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
 - **Each iteration follows the loop in `plan/bottlenecks.md`.** Before a restart: `lua scripts/writer_clock.lua --save`, or the writers' times are lost.
-- **Next, waiting for the operator:** room on the GPU for one job that embeds our index with Lean Finder (`plan/mathlib-access.md`, trial 5).
+- **The search has a second layer** (2026-12-23): `services.ensure {name: lean-finder}`, port 7702, on the processor. Start it after a restart, or search goes on
+  without it. The host reads services from `dev`, not from work branches. Setup: `tools/lemma-finder/README.md`.
 - **Next bottleneck:** in the writing of proofs, the writer: 92 %. The next proof run is the first with `writer_clock.lua`, and should use `goal` in its searches.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
   (Queue jobs). Directly in the forge, the full check takes about 3 minutes.

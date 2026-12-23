@@ -12,9 +12,10 @@ local show = math.tointeger(tonumber(arg[1] or "1")) or 1
 local JQ = [[fromjson? | .resourceSpans[].scopeSpans[].spans[] | (.attributes | map({(.key): (.value | to_entries[0].value)}) | add // {}) as $a
 | [.name, .traceId, .startTimeUnixNano, .endTimeUnixNano, $a["check.module"] // $a["check.mode"] // "-",
    $a["check.replayed_modules"] // "-", $a["busy.retries"] // "0", $a["lean.wait_us"] // "0", $a["exit"] // "0",
-   $a["compare.count"] // "0", $a["compare.disagree"] // "0", $a["compare.missing"] // "0"] | @tsv]]
+   $a["compare.count"] // "0", $a["compare.disagree"] // "0", $a["compare.missing"] // "0", $a["second.wait_us"] // "-", ($a["second.failed"] // false | tostring)] | @tsv]]
 local p = io.popen("cat '" .. DIR .. "'/spans-*.jsonl | jq -Rr '" .. JQ .. "'")
 local runs, order, warm = {}, {}, {}
+local second = { all = {}, failed = 0 }
 local cmp = { runs = 0, count = 0, disagree = 0, missing = 0 }
 for line in p:lines() do
   local c = {}
@@ -33,6 +34,8 @@ for line in p:lines() do
     local w = warm[s.name] or { n = 0, s = 0, wait = 0, all = {} }
     warm[s.name] = w
     w.n, w.s, w.wait, w.all[#w.all + 1] = w.n + 1, w.s + s.s, w.wait + s.wait, s.s
+    if tonumber(c[13]) then second.all[#second.all + 1] = tonumber(c[13]) / 1e6 end
+    if c[14] == "true" then second.failed = second.failed + 1 end
   end
 end
 p:close()
@@ -44,6 +47,12 @@ for _, name in ipairs({ "lean.warm", "lemma-finder.check", "lemma-finder.search"
     print(("  %-22s %6d calls %8.1f s   median %7.3f s   9 of 10 under %7.3f s   waiting for a free Lean %.1f s")
       :format(name, w.n, w.s, w.all[(w.n + 1) // 2], w.all[math.max(1, w.n * 9 // 10)], w.wait))
   end
+end
+if #second.all > 0 then
+  table.sort(second.all)
+  local n = #second.all
+  print(("  second search layer: %d questions waited for it, median %.3f s, 9 of 10 under %.3f s; it did not answer %d")
+    :format(n, second.all[(n + 1) // 2], second.all[math.max(1, n * 9 // 10)], second.failed))
 end
 print(("\nFast replay against leanchecker, all days: %d verdicts compared in %d runs, %d disagreements, %d not compared%s")
   :format(cmp.count, cmp.runs, cmp.disagree, cmp.missing, cmp.disagree > 0 and "   <-- release nothing until this is understood" or ""))

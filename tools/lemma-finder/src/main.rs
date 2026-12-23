@@ -17,6 +17,7 @@ pub type Res<T> = Result<T, String>;
 
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
+       lemma-finder import-second <folder>
        lemma-finder search \"<question>\" [-k 10] [--no-check]
        lemma-finder eval [dev|held|all | file <questions.tsv> | own [<questions.tsv>]]
        lemma-finder own [list | ids]

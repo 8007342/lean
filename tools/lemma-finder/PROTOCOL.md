@@ -40,9 +40,20 @@ first. Request fields: `own: false` leaves both lists out, `own_k` (1 to 50, def
 has no own entries. `health` gives `own`: the number of entries, or null. The service sees a new index or an
 edited file by itself.
 
+## The second layer (an addition to v1)
+
+A `hybrid` search in words also asks **Lean Finder**, another embedder, beside the first (service `lean-finder`, port 7702, on the processor). The two
+lists are fused by rank. One layer above its floor (0.755 for both) is enough for an answer, and then `hits` may hold entries whose own score is below it.
+
+- `source` names every layer that found the hit: `vector`, `lean-finder` or `vector+lean-finder`. `score` is the first layer's, or Lean Finder's when only that
+  one found it, so scores do not fall evenly down the list. **The order counts, not the score.**
+- **`second`** in the reply: `{best, floor}`, or `{skipped: reason}` when the service or its vectors are missing. Search then answers as before.
+- `second: false` in the request leaves it out: 0.03 s instead of 0.8 s for a new question. Queries that look like a name never ask it.
+- Telemetry: `second.embed_us`, `second.vector_us`, `second.wait_us` (how long the first layer waited), `second.cached`, `second.failed`.
+
 ## Lean as a judge (an addition to v1)
 
-A `search` with **`goal`** also tries the 50 nearest theorems (`goal_k`, 1 to 200) on that goal. `goal` is what follows `example`: binders,
+A `search` with **`goal`** also tries the 50 nearest theorems of both layers, taken in turns, (`goal_k`, 1 to 200) on that goal. `goal` is what follows `example`: binders,
 a colon and the statement, such as `(a b : ℕ) (h : a ∣ b) (hb : 0 < b) : a ≤ b`. Write `Type*`, not `Type u`. The reply, a refusal too, has more fields:
 
 - **`closes`**: with this lemma alone, and the hypotheses of the goal, Lean proves the goal.
@@ -133,6 +144,7 @@ whose declaration is in our index. "Own": `eval.tsv`, 40 questions with an answe
 | `hybrid`, BM25 weight 0.3 | 553 (62.1 %) | 251 | | | |
 | `hybrid`, weight 0.3, reorder only | 545 (61.2 %) | 251 | | | |
 | `text` (BM25 alone) | 196 (22.0 %) | 64 | 10 of 40 | 0 of 10 | 4 ms |
+| **`hybrid` with Lean Finder** (the default) | **643 (72.2 %)** | **370** | 38 of 40 | 10 of 10 | 794 ms, 9 of 10 under 1.1 s |
 
 So BM25 does not help plain-language questions, and mixing it in costs first places. It stays a separate mode, for
 queries made of Lean words. Without the floor, the vector search finds 622 (69.8 %, trial 2): the floor refuses 69
