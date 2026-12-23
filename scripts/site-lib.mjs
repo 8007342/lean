@@ -7,7 +7,9 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const REPO = 'https://github.com/8007342/lean';
 export const read = (p) => readFileSync(join(ROOT, p), 'utf8');
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-export const day = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Not toLocaleDateString: a Node without British language data writes American dates, and then the pages differ between computers.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const day = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
 
 // Contrast ratio of two #rrggbb colours (WCAG 2).
 export function contrast(a, b) {
