@@ -116,7 +116,24 @@
 <p>With <math><mrow><mi>p</mi><mo>=</mo><mn>2</mn></mrow></math> this gives <math><mrow><mfrac><mn>1</mn><mi>q</mi></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></math>, so <math><mrow><mi>q</mi><mo>=</mo><mn>6</mn></mrow></math>:</p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>6</mn></mrow></msup><mo>≤</mo><mi>K</mi><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left(\int |u|^6\right)^{1/6} \le K \left(\int |Du|^2\right)^{1/2}.</code></pre></details></div>
 
-<p>Raise both sides to the sixth power. The left side becomes <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> and the right side <math><mrow><msup><mi>K</mi><mn class="tml-sml-pad">6</mn></msup><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>3</mn></msup></mrow></math>, so <math><mrow><mi>C</mi><mo>=</mo><msup><mi>K</mi><mn class="tml-sml-pad">6</mn></msup></mrow></math> works.</p>
+<p>Raise both sides to the sixth power. The left side becomes <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> and the right side <math><mrow><msup><mi>K</mi><mn class="tml-sml-pad">6</mn></msup><msup><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mn>3</mn></msup></mrow></math>, so <math><mrow><mi>C</mi><mo>=</mo><msup><mi>K</mi><mn class="tml-sml-pad">6</mn></msup></mrow></math> works.</p><figure><svg viewBox="0 0 320 200" role="img" aria-label="Axes for 1 over p across and 1 over q up, each from 0 to 1. The allowed exponents lie on the straight line 1 over q equals 1 over p minus 1 third, which starts at 1 over p equal to 1 third and rises with slope 1. The point 1 over p equal to one half, 1 over q equal to one sixth is marked: p is 2 and q is 6.">
+<g class="arrow"><path d="M50.0 170.0 H308.0"/><path d="M50.0 170.0 V12.0"/></g>
+<g class="arrow"><path d="M133.3 170.0 L300.0 70.0"/></g>
+<g class="arrow dashed"><path d="M175.0 170.0 V145.0 H50.0"/></g>
+<g class="dot"><circle cx="175.0" cy="145.0" r="5"/></g>
+<text x="50.0" y="186.0" text-anchor="middle">0</text>
+<text x="133.3" y="186.0" text-anchor="middle">1/3</text>
+<text x="175.0" y="186.0" text-anchor="middle">1/2</text>
+<text x="300.0" y="186.0" text-anchor="middle">1</text>
+<text x="44.0" y="149.0" text-anchor="end">1/6</text>
+<text x="44.0" y="24.0" text-anchor="end">1</text>
+<text x="44.0" y="74.0" text-anchor="end">2/3</text>
+<text x="308.0" y="164.0" text-anchor="end">1/p</text>
+<text x="56.0" y="14.0" text-anchor="start">1/q</text>
+<text x="167.0" y="135.0" text-anchor="end">p = 2, q = 6</text>
+<text x="245.0" y="89.0" text-anchor="end">1/q = 1/p − 1/3</text>
+</svg>
+<figcaption>In space, Mathlib’s inequality holds on this line of exponents. Measuring the derivative with p = 2 lands on 1/q = 1/6, so q = 6.</figcaption></figure>
 <div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
 <details class="decl" open><summary>Lean statement: <code>sobolev_six</code></summary>
 <div class="target" id="decl-sobolev_six"><pre class="shiki stmt"><code><span class="h3">/-- One constant `C` works for every `C¹` field `u` with compact support in space:</span>
@@ -150,7 +167,22 @@
   rwa [p1, mul_pow, p2] at h6</code></pre>
 </div></details></div></details></div></li>
 <li class="pstep" id="proof-2"><h3>Why the number six <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
-<p>Zoom into a flow: replace <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> by <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>λ</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Then <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> is divided by <math><msup><mi>λ</mi><mn>3</mn></msup></math>, and <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> by <math><mi>λ</mi></math>. Both sides of the inequality change by the same factor <math><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow></msup></math>. With any other exponent than <math><mn>6</mn></math> the factors would differ, and zooming far enough would break the inequality.</p>
+<p>Zoom into a flow: replace <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> by <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>λ</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Then <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> is divided by <math><msup><mi>λ</mi><mn>3</mn></msup></math>, and <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> by <math><mi>λ</mi></math>. Both sides of the inequality change by the same factor <math><msup><mi>λ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>3</mn></mrow></msup></math>. With any other exponent than <math><mn>6</mn></math> the factors would differ, and zooming far enough would break the inequality.</p><figure><svg viewBox="0 0 320 200" role="img" aria-label="Three curves against the zoom factor lambda, from one quarter to four on doubling steps. For q equal to 6 the ratio of the integral of u to the sixth to the cube of the integral of the squared gradient stays level. For q equal to 4 it halves with each doubling of lambda, and for q equal to 8 it doubles.">
+<g class="arrow"><path d="M30.0 172.0 H276.0"/></g><g class="arrow dashed"><path d="M150.0 24 V172.0"/></g>
+<g class="arrow dashed"><path d="M30.0 60.0 L45.0 64.5 L60.0 69.0 L75.0 73.5 L90.0 78.0 L105.0 82.5 L120.0 87.0 L135.0 91.5 L150.0 96.0 L165.0 100.5 L180.0 105.0 L195.0 109.5 L210.0 114.0 L225.0 118.5 L240.0 123.0 L255.0 127.5 L270.0 132.0"/></g>
+<g class="arrow"><path d="M30.0 96.0 L45.0 96.0 L60.0 96.0 L75.0 96.0 L90.0 96.0 L105.0 96.0 L120.0 96.0 L135.0 96.0 L150.0 96.0 L165.0 96.0 L180.0 96.0 L195.0 96.0 L210.0 96.0 L225.0 96.0 L240.0 96.0 L255.0 96.0 L270.0 96.0"/></g>
+<g class="arrow dashed"><path d="M30.0 132.0 L45.0 127.5 L60.0 123.0 L75.0 118.5 L90.0 114.0 L105.0 109.5 L120.0 105.0 L135.0 100.5 L150.0 96.0 L165.0 91.5 L180.0 87.0 L195.0 82.5 L210.0 78.0 L225.0 73.5 L240.0 69.0 L255.0 64.5 L270.0 60.0"/></g>
+<text x="274.0" y="136.0" text-anchor="start">q = 4</text>
+<text x="274.0" y="100.0" text-anchor="start">q = 6</text>
+<text x="274.0" y="64.0" text-anchor="start">q = 8</text>
+<text x="30.0" y="188.0" text-anchor="middle">1/4</text>
+<text x="90.0" y="188.0" text-anchor="middle">1/2</text>
+<text x="150.0" y="188.0" text-anchor="middle">1</text>
+<text x="210.0" y="188.0" text-anchor="middle">2</text>
+<text x="270.0" y="188.0" text-anchor="middle">4</text>
+<text x="276.0" y="166.0" text-anchor="end">λ</text>
+</svg>
+<figcaption>The ratio of the two sides for u(λx), where u = (1 − |x|²)² in the unit ball, computed for each λ and compared with λ = 1 (doubling scales). Only with the exponent 6 does zooming leave it unchanged.</figcaption></figure>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
 <section id="evidence"><h2>How we got here: the evidence</h2>
 <h3 id="dates">Dates on record</h3>

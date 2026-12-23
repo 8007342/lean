@@ -4,6 +4,7 @@ Mathlib knows that zeta has no zero on the line $\operatorname{Re} s = 1$. We ma
 
 ## Zeta is at most a logarithm
 lean: rpow_step, tsum_tail_le, sum_term, norm_zeta_le_sum, norm_zeta_le_log
+figure: zeta-zero-free-region-log
 
 Take the first $N \approx |t|$ terms of the series $\sum n^{-s}$ as they are, and compare only the rest with an integral. This gives
 $$|\zeta(s)| \le \sum_{n \le N} n^{-\sigma} + \frac{N^{1-\sigma}}{|s-1|} + |s| \sum_{n \ge N} n^{-\sigma-1},$$
@@ -16,6 +17,7 @@ Cauchy's estimate bounds the derivative by the size of $\zeta$ on a circle, divi
 
 ## To the right of the line zeta is not small
 lean: one_le_zeta_product, lower_bound
+figure: zeta-zero-free-region-cosine
 
 For every angle, $3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$. Applied to the prime factors of zeta, this gives for $\sigma > 1$
 $$\zeta(\sigma)^3\, |\zeta(\sigma + it)|^4\, |\zeta(\sigma + 2it)| \ge 1.$$
@@ -24,6 +26,7 @@ The first factor is at most a constant over $(\sigma - 1)^3$, and the last at mo
 
 ## Together
 lean: zero_free_region
+figure: zeta-zero-free-region-product
 
 Suppose $\zeta(\beta + it) = 0$ with $1 - c/L^9 \le \beta < 1$. Let $\sigma = 1 + a/L^9$ with $c \le a$. From $\beta$ to $\sigma$ zeta can grow only as its derivative allows:
 $$|\zeta(\sigma + it)| \le B L^2 (\sigma - \beta) \le \frac{2aB}{L^7}.$$

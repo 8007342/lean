@@ -4,6 +4,7 @@ Let $u$ be a flow with no divergence, and let $v$ be a field that is zero outsid
 
 ## Write the work as a derivative
 lean: energy_cancellation
+figure: ns-energy-cancellation-balance
 
 The product rule gives
 $$2\,\langle (u\cdot\nabla)v,\, v\rangle = u\cdot\nabla |v|^2.$$

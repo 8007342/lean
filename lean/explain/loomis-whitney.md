@@ -20,4 +20,5 @@ Now integrate over $x$ and $y$. The integral over space is $\iint f\,k$, and the
 $$\left(\iint f\,k\right)^2 \le \iint f^2 \iint k^2 \le \iint f^2 \iint g^2 \iint h^2.$$
 
 ## Why it speaks of shadows
+figure: loomis-whitney-shadows
 Take a body and let $f$, $g$ and $h$ be $1$ on its three shadows and $0$ elsewhere. At every point of the body all three are $1$. So the volume of the body is at most the integral on the left, and the integrals on the right are the areas of the shadows.
