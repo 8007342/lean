@@ -33,3 +33,12 @@ general case with that library alone. Research: `research/lean/fermat-last-theor
 ## Budget
 
 At most three cloud agents at once. The trial of the general case: one agent, 200,000 tokens, then stop and report.
+
+## State (2026-12-23 evening)
+
+- **Barrier done:** `schur-fermat-mod-p`, kernel-checked and released.
+- **Checker built:** `lua scripts/era_check.lua [--allow <list>] <module>`, about 4 s; `lua scripts/era_check.test.lua`, 9 tests.
+  **Known limit:** the base list allows all of `Int.` and the internal lemmas of `omega`, `ring` and `norm_num`, because `omega`'s
+  lemmas change from goal to goal. A proof may therefore use `Int.` lemmas directly. Narrow this once the era list exists: allow
+  `Int.` only through those tactics, or list the `Int.` lemmas a 1637 reader had. Only direct uses are checked, not Mathlib's own proofs.
+- **Next:** the era list (`research/lean/fermat-era-library.md`), the library, then the calibration on the exponent 4.
