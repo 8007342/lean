@@ -34,7 +34,7 @@ export function landing(problems, th, prog, data) {
 <p class="lead">Here are ${checked.length} proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. They range from one-line uses of Lean’s library to proofs of about 1,000 lines. ${noneFound(problems)}</p>
 <nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest, and three more</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Needs human review</strong><span>${unread(problems)}</span></a></nav></div>
 <aside class="claims" aria-labelledby="claims-h"><h2 id="claims-h">What we do not claim</h2><ul>
-<li><strong>No new mathematics is claimed.</strong> Every theorem here was known. What may be new is a proof in Lean.</li>
+<li><strong>No new mathematics is claimed.</strong> Every theorem here was known. Most of them already have a Lean proof elsewhere.</li>
 <li><strong>${unread(problems)}</strong> Lean checks the proof, not whether the statement says what it should.</li>
 <li><strong>We have proved none of the Millennium problems.</strong></li></ul></aside></section>
 <section class="wordsbox" aria-label="Three words that say where a statement comes from"><p>Three words on this site say where a statement comes from:</p>${legendOrigin()}</section>
@@ -57,7 +57,7 @@ ${reviewCall(problems)}</section>
 <li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
 <li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
 <li><strong>Record.</strong> Plans, dead ends and costs are kept, so that anyone can follow the work or continue it.</li>
-</ol></div><div>${scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
+</ol></div><div>${picture('home', '(min-width:60rem) 30rem, 100vw', true) ? `<figure class="scene">${picture('home', '(min-width:60rem) 30rem, 100vw', true)}<figcaption>Tlatoāni checks each block before it goes in. Mācron builds with it.</figcaption></figure>` : scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
 <section class="two"><div><h2>What works today</h2>
 ${ul([
     `${checked.length} theorems are checked by the Lean kernel here, the last time on ${day(checked[0].check.checkedAt)}.`,

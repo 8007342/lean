@@ -111,6 +111,7 @@ ${rows.map(([, n, v]) => arms.map(([k, , c], i) => `<div class="crow${i ? ' next
   const body = `<main id="main" class="wide find">
 <header class="fhead"><p class="kicker">Findings, as of ${day(F.asOf)}</p><h1>What we found, and how it compares</h1>
 <p class="lead">Two things are on this site: Lean proofs of ${checked.length} known theorems, and measurements of the tools that helped to write them. This page puts each beside what others have done, and says where we are behind.</p></header>
+${picture('findings', '(min-width:60rem) 40rem, 100vw') ? `<figure class="scene fpic">${picture('findings', '(min-width:60rem) 40rem, 100vw')}<figcaption>Two baskets: what others have, and what is ours. We keep them apart.</figcaption></figure>` : ''}
 <div class="note"><p><strong>No new mathematics is claimed.</strong> Every theorem here was known. <strong>${unread(problems)}</strong> No Millennium problem is proved here. Each number of ours comes from a small number of runs on one computer.</p>
 ${legendOrigin()}</div>
 <nav class="onpage" aria-label="On this page"><a href="#glance">At a glance</a><a href="#theorems">Theorems</a><a href="#search">Search</a><a href="#proving">Does it help to prove?</a><a href="#speed">Speed</a><a href="#limits">What this does not show</a><a href="#check">Check us</a></nav>

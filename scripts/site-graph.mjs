@@ -8,7 +8,7 @@
 // shows one map, and the article of the chosen node beside it.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read, esc, day, get, themes, programme, status, origin } from './site-lib.mjs';
+import { ROOT, read, esc, day, get, themes, programme, status, origin, picture } from './site-lib.mjs';
 import { declarations, math } from './proof-page.mjs';
 import { createHash } from 'node:crypto';
 
@@ -408,6 +408,7 @@ export function graphPage(shell) {
     description: `A map of ${theorems.length} known theorems with Lean proofs written here: which lemmas and which Mathlib theorems each proof uses, and which famous problems they belong to.`,
     body: `
 <main id="main" class="wide graph">
+${picture('graph', '(min-width:60rem) 40rem, 100vw') ? `<figure class="scene gpic">${picture('graph', '(min-width:60rem) 40rem, 100vw')}</figure>` : ''}
 <h1>What rests on what</h1>
 <p class="lead">${checked === theorems.length ? `${theorems.length} theorems have` : `${checked} of ${theorems.length} theorems have`} a Lean proof here that the Lean kernel checked, with ${lemmas} lemmas. Choose one to see what its proof stands on.</p>
 <p class="note">All of them are known mathematics, and no person has reviewed the Lean statements yet. The Riemann hypothesis and the Navier–Stokes problem appear only as context. Nothing here proves them, or part of them.</p>
