@@ -16,7 +16,8 @@ namespace LeanBoard.FermatEra.Library
 
 /-! ## Infinite descent -/
 
-/-- **Descent** (Fermat, observation on Diophantus VI.26; the method of Euclid VII.31): if every positive whole
+/-- **Descent** (Fermat, Observation XLV, Œuvres I pp. 340–341: "non possunt dari infiniti in integris illo
+minores"; the method of Euclid VII.31, stated nowhere before 1637 as a principle): if every positive whole
 number with a property gives a smaller positive whole number with it, no positive whole number has it. -/
 theorem descent (P : ℕ → Prop) (h : ∀ n, 0 < n → P n → ∃ m, 0 < m ∧ m < n ∧ P m) : ∀ n, 0 < n → ¬ P n := by
   intro n
@@ -43,19 +44,20 @@ theorem euclid_VII_2_reduce {a b : ℤ} (h : a ≠ 0) :
   obtain ⟨g, a', b', hg, hc, ha, hb⟩ := Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left b h)
   exact ⟨g, a', b', by exact_mod_cast hg, ha.trans (mul_comm _ _), hb.trans (mul_comm _ _), hc⟩
 
-/-- **Euclid VII.24 and VII.27** (powers of numbers prime to one another are prime to one another). -/
+/-- **Euclid VII.27** (squares and cubes of numbers prime to one another are prime to one another), for every
+power by the same argument (VII.24 to VII.26). -/
 theorem euclid_VII_27 {a b : ℤ} (m n : ℕ) (h : Int.gcd a b = 1) : Int.gcd (a ^ m) (b ^ n) = 1 :=
   Int.isCoprime_iff_gcd_eq_one.mp ((Int.isCoprime_iff_gcd_eq_one.mpr h).pow)
 
-/-- **Squares of numbers prime to one another** (a number prime to another is prime to its square): if two numbers
-prime to one another multiply to a square, each is a square, up to sign. -/
+/-- If two numbers prime to one another multiply to a square, each is a square, up to sign. **Not a proposition of
+Euclid**: it follows from IX.2 (they are similar plane numbers), VIII.1 and the Porism to VIII.2. -/
 theorem coprime_mul_eq_sq {a b c : ℤ} (h : Int.gcd a b = 1) (heq : a * b = c ^ 2) :
     ∃ d, a = d ^ 2 ∨ a = -d ^ 2 :=
   Int.sq_of_gcd_eq_one h heq
 
 /-! ## Euclid, book IX: even and odd -/
 
-/-- **Euclid IX.21 to IX.34** in one line each: every number is even or odd. -/
+/-- Every number is even or odd (Euclid VII, definitions 6 and 7; the rules for them are IX.21 to IX.34). -/
 theorem even_or_odd (a : ℤ) : a % 2 = 0 ∨ a % 2 = 1 := Int.emod_two_eq_zero_or_one a
 
 /-- **Euclid IX.20**: there are more primes than any given multitude of primes. -/
@@ -67,7 +69,7 @@ theorem euclid_IX_20 (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := Nat.exists_infini
 theorem euclid_X_29_lemma (m n : ℤ) : (m ^ 2 - n ^ 2) ^ 2 + (2 * m * n) ^ 2 = (m ^ 2 + n ^ 2) ^ 2 := by ring
 
 /-- **Every primitive right triangle comes from two numbers** (the converse of the lemma above; Fermat uses it in his
-observation on Diophantus VI.26): if `x² + y² = z²` with `x`, `y` prime to one another, `x` odd and `z` positive,
+Observation XLV; **not found as a statement before 1637**, so a reviewer decides whether it stays): if `x² + y² = z²` with `x`, `y` prime to one another, `x` odd and `z` positive,
 then `x = m² − n²`, `y = 2mn`, `z = m² + n²` for some `m ≥ 0`, `n` prime to one another, one even and one odd. -/
 theorem right_triangle_from_two_numbers {x y z : ℤ} (h : x ^ 2 + y ^ 2 = z ^ 2) (hc : Int.gcd x y = 1)
     (hx : x % 2 = 1) (hz : 0 < z) :
