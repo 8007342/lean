@@ -224,7 +224,27 @@
 <p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-even_desc_odd_of_coprime" title="Lean lemma, proved here: even_desc_odd_of_coprime"><code>even_desc_odd_of_coprime</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-even_desc_split" title="Lean lemma, proved here: even_desc_split"><code>even_desc_split</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-even_desc_last" title="Lean lemma, proved here: even_desc_last"><code>even_desc_last</code></button></p></div></details></div></details></div></li>
 <li class="pstep" id="proof-4"><h3>The descent <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
 <p>Take a solution with the smallest <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>. The first step makes <math><mi>x</mi></math> and <math><mi>y</mi></math> coprime without making <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math> larger, and one of the two cases gives a solution with <math><mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math> smaller still. That is impossible, so there is no solution.</p>
-<p>The theorem says that no right triangle with whole sides has an area that is a square. With <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> excluded, it also gives the exponent 4 of Fermat’s Last Theorem.</p>
+<p>The theorem says that no right triangle with whole sides has an area that is a square. With <math><mrow><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math> excluded, it also gives the exponent 4 of Fermat’s Last Theorem.</p><figure><svg viewBox="0 0 320 236" role="img" aria-label="Six right triangles with whole sides, each drawn in its own shape and scaled to fit the same box: 3, 4, 5 with area 6; 5, 12, 13 with area 30; 8, 15, 17 with area 60; 7, 24, 25 with area 84; 9, 40, 41 with area 180; 20, 21, 29 with area 210. Each area lies strictly between two consecutive squares.">
+<path class="s1" d="M18.0 76.0 L88.0 76.0 L18.0 23.5 Z"/><g class="arrow"><path d="M18.0 76.0 L88.0 76.0 L18.0 23.5 Z"/></g>
+<text x="18.0" y="92.0" text-anchor="start">3, 4, 5</text>
+<text x="18.0" y="108.0" text-anchor="start">2² &lt; 6 &lt; 3²</text>
+<path class="s2" d="M120.0 76.0 L190.0 76.0 L120.0 46.8 Z"/><g class="arrow"><path d="M120.0 76.0 L190.0 76.0 L120.0 46.8 Z"/></g>
+<text x="120.0" y="92.0" text-anchor="start">5, 12, 13</text>
+<text x="120.0" y="108.0" text-anchor="start">5² &lt; 30 &lt; 6²</text>
+<path class="s3" d="M222.0 76.0 L292.0 76.0 L222.0 38.7 Z"/><g class="arrow"><path d="M222.0 76.0 L292.0 76.0 L222.0 38.7 Z"/></g>
+<text x="222.0" y="92.0" text-anchor="start">8, 15, 17</text>
+<text x="222.0" y="108.0" text-anchor="start">7² &lt; 60 &lt; 8²</text>
+<path class="s1" d="M18.0 188.0 L88.0 188.0 L18.0 167.6 Z"/><g class="arrow"><path d="M18.0 188.0 L88.0 188.0 L18.0 167.6 Z"/></g>
+<text x="18.0" y="204.0" text-anchor="start">7, 24, 25</text>
+<text x="18.0" y="220.0" text-anchor="start">9² &lt; 84 &lt; 10²</text>
+<path class="s2" d="M120.0 188.0 L190.0 188.0 L120.0 172.2 Z"/><g class="arrow"><path d="M120.0 188.0 L190.0 188.0 L120.0 172.2 Z"/></g>
+<text x="120.0" y="204.0" text-anchor="start">9, 40, 41</text>
+<text x="120.0" y="220.0" text-anchor="start">13² &lt; 180 &lt; 14²</text>
+<path class="s3" d="M222.0 188.0 L285.0 188.0 L222.0 128.0 Z"/><g class="arrow"><path d="M222.0 188.0 L285.0 188.0 L222.0 128.0 Z"/></g>
+<text x="222.0" y="204.0" text-anchor="start">20, 21, 29</text>
+<text x="222.0" y="220.0" text-anchor="start">14² &lt; 210 &lt; 15²</text>
+</svg>
+<figcaption>The six right triangles with whole sides and no common factor that have the smallest areas, each in its true shape but not to scale, with its area between two squares. The script that draws them checks all 1593 such triangles with hypotenuse below 10000: none has a square area.</figcaption></figure>
 <div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
 <details class="decl" open><summary>Lean statement: <code>not_fourth_sub_fourth_eq_sq</code></summary>
 <div class="target" id="decl-not_fourth_sub_fourth_eq_sq"><pre class="shiki stmt"><code><span class="h3">/-- There are no nonzero integers `x`, `y`, `z` with `x⁴ - y⁴ = z²`. -/</span>

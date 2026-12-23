@@ -145,6 +145,7 @@ export class ProofPage {
       const take = (key) => { const m = body.match(new RegExp(`^${key}: (.+)$`, 'm')); if (m) body = body.replace(m[0], ''); return m?.[1]; };
       const names = (take('lean') ?? '').split(', ').filter(Boolean);
       const figure = take('figure');
+      if (figure && this.figures && !this.figures[figure]) throw new Error(`${path}: no figure called ${figure} (lean/figures/${figure}.html)`);
       for (const n of names) {
         const d = this.all.get(n);
         if (!d) throw new Error(`${path}: no Lean declaration called ${n}`);

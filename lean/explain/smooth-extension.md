@@ -4,6 +4,7 @@ Let $f$ be smooth before the point $a$, and let every derivative $f^{(k)}(x)$ te
 
 ## One term for one derivative
 lean: exists_cut_monomial, exists_bound_iteratedDeriv, exists_term
+figure: smooth-extension-terms
 
 The first idea is the Taylor series $\sum_n \frac{c_n}{n!}x^n$ (with $a = 0$), but it need not converge. So we cut each term off. Take a smooth function $\varphi_n$ that equals $x^n$ near $0$ and is $0$ far away, and put
 $$t_n(x) = \frac{\varphi_n(M x)}{M^n\, n!}\, c_n.$$
@@ -22,5 +23,6 @@ Use $f$ before $a$ and $b$, moved to $a$, from there on. Each derivative of the 
 
 ## Together
 lean: smooth_extension
+figure: smooth-extension-glue
 
 The new function is smooth on the whole line and equals $f$ before $a$. Many others do too: after $a$ we may add any smooth function that is flat at $a$.

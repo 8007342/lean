@@ -23,6 +23,7 @@ with $|r| \le p < p^2 + q^2 = |x|$.
 
 ## The descent
 lean: not_fourth_sub_fourth_eq_sq
+figure: fermat-right-triangle-areas
 
 Take a solution with the smallest $|x|$. The first step makes $x$ and $y$ coprime without making $|x|$ larger, and one of the two cases gives a solution with $|x|$ smaller still. That is impossible, so there is no solution.
 

@@ -286,3 +286,15 @@ test('the check mark stands on proofs only, never on a statement, a step or a pr
     assert.ok(x.html.length < 400000, x.id);
   }
 });
+
+test('every drawing in lean/figures is one figure with a spoken label and a caption, made by a script in tools/figures', () => {
+  const dir = join(ROOT, 'lean/figures');
+  for (const f of readdirSync(dir).filter((x) => x.endsWith('.html'))) {
+    const s = readFileSync(join(dir, f), 'utf8').trim();
+    assert.match(s, /^<figure[ >][\s\S]*<\/figure>$/, f);
+    assert.match(s, /<svg [^>]*role="img"[^>]*aria-label="[^"]{20,}"/, f);
+    assert.match(s, /<figcaption>[^<]{10,}/, f);
+    assert.ok(!/<script|on[a-z]+=|href=/i.test(s), `${f}: no scripts or links in a drawing`);
+    assert.ok(existsSync(join(ROOT, 'tools/figures', f.replace(/\.html$/, '.lua'))), `${f}: tools/figures/${f.replace(/\.html$/, '.lua')}`);
+  }
+});

@@ -4,6 +4,7 @@ We want to bound $\int |u|^4$ in the plane by $\int |u|^2$ and $\int |Du|^2$.
 
 ## Use the square of the speed
 lean: ladyzhenskaya
+figure: ns-ladyzhenskaya-scaling
 
 Let $f = |u|^2$. In the plane, Mathlib's Sobolev inequality says that
 $$\int f^2 \le K \left(\int |Df|\right)^2.$$
