@@ -31,12 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A staircase that climbs one step at each prime, next to the smooth curve of the logarithm. They stay close." focusable="false">
-<path class="sa" d="M10 88 C30 52 80 30 152 18"/>
-<path class="si" d="M10 88 H20 V76 H30 V63 H50 V52 H70 V43 H92 V36 H112 V30 H134 V22 H152"/>
-</svg></div><div>
-<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Mertens’ first theorem</h1></div></div>
+<figure class="scene"><img src="/art/mertens-first-800.webp" srcset="/art/mertens-first-800.webp 800w, /art/mertens-first.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A stone staircase climbs to the right, with high steps and low steps, wide ones and narrow ones. A smooth red handrail follows it all the way and never gets far from it. A small robot climbs the stairs and a pink axolotl points at them."></figure><div class="under"><p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Mertens’ first theorem</h1></div>
 <section aria-label="The result in words"><p class="lead">Give every prime p the weight log p divided by p. Add the weights of all primes up to x. The total stays within a fixed distance of log x, however large x is.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -102,7 +98,10 @@
 <a href="#decl-summable_log_div_sq" class="n lemma" data-n="mertens-first.summable_log_div_sq"><rect x="1" y="290" width="152" height="28" rx="6"/><text x="77" y="309" class="m"><tspan x="77">summable_log_div_sq</tspan></text></a>
 <a href="#decl-abs_sum_vonMangoldt_div_sub_log_le" class="n lemma" data-n="mertens-first.abs_sum_vonMangoldt_div_sub_log_le"><rect x="165" y="146" width="152" height="44" rx="6"/><text x="241" y="165" class="m"><tspan x="241">abs_sum_vonMangoldt_</tspan><tspan x="241" dy="16">div_sub_log_le</tspan></text></a>
 <a href="#decl-sum_log_eq" class="n lemma" data-n="mertens-first.sum_log_eq"><rect x="165" y="290" width="152" height="28" rx="6"/><text x="241" y="309" class="m"><tspan x="241">sum_log_eq</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (6 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#mertens-first">Walk through the whole graph</a>, with 10 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (6 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#mertens-first">Walk through the whole graph</a>, with 10 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A staircase that climbs one step at each prime, next to the smooth curve of the logarithm. They stay close." focusable="false">
+<path class="sa" d="M10 88 C30 52 80 30 152 18"/>
+<path class="si" d="M10 88 H20 V76 H30 V63 H50 V52 H70 V43 H92 V36 H112 V30 H134 V22 H152"/>
+</svg></div><figcaption class="small">A staircase that climbs one step at each prime, next to the smooth curve of the logarithm. They stay close.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Write <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow></math> if <math><mi>d</mi></math> is a power of a prime <math><mi>p</mi></math>, and <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> otherwise. The proof computes <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>N</mi><mo form="postfix" stretchy="false">!</mo></mrow></math> in two ways.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Count each prime power <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

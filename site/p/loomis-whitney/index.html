@@ -31,15 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A cube in a corner, with its shadow on each of the three walls." focusable="false">
-<path class="si" d="M80 60 V6 M80 60 L22 94 M80 60 L138 94"/>
-<path class="ft" d="M34 40 L56 27 V53 L34 66 Z"/>
-<path class="ft" d="M126 40 L104 27 V53 L126 66 Z"/>
-<path class="ft" d="M80 72 L100 83 L80 95 L60 83 Z"/>
-<path class="sa" d="M80 24 L98 34 V54 L80 64 L62 54 V34 Z M80 44 L98 34 M80 44 L62 34 M80 44 V64"/>
-</svg></div><div>
-<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>The Loomis–Whitney inequality in space</h1></div></div>
+<figure class="scene"><img src="/art/loomis-whitney-800.webp" srcset="/art/loomis-whitney-800.webp 800w, /art/loomis-whitney.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A body made of orange blocks hangs in a corner of three white boards. It throws one dark shadow on each board. A small robot and a pink axolotl point at the shadows."></figure><div class="under"><p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>The Loomis–Whitney inequality in space</h1></div>
 <section aria-label="The result in words"><p class="lead">Shine a light on a body from three sides and measure the three shadows. The volume of the body, squared, is at most the product of the areas of the shadows. This is the same fact for functions.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -88,7 +81,13 @@
 <a href="/p/ns-sobolev-six/" class="n theorem away" data-n="ns-sobolev-six"><rect x="40" y="2" width="152" height="60" rx="6"/><text x="116" y="21"><tspan x="116">Sobolev’s inequality</tspan><tspan x="116" dy="16">in space</tspan><tspan class="sub" x="116" dy="16">Formalised here</tspan></text></a>
 <a href="#decl-loomis_whitney" class="n theorem" data-n="loomis-whitney"><rect x="1" y="90" width="230" height="44" rx="6"/><text x="116" y="109"><tspan x="116">The Loomis–Whitney inequality</tspan><tspan x="116" dy="16">in space</tspan></text></a>
 <a href="#decl-sq_lintegral_mul_le" class="n lemma" data-n="loomis-whitney.sq_lintegral_mul_le"><rect x="40" y="162" width="152" height="28" rx="6"/><text x="116" y="181" class="m"><tspan x="116">sq_lintegral_mul_le</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (1 lemma). <span class="key context"></span> is context, not proof. <a href="/graph/#loomis-whitney">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (1 lemma). <span class="key context"></span> is context, not proof. <a href="/graph/#loomis-whitney">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A cube in a corner, with its shadow on each of the three walls." focusable="false">
+<path class="si" d="M80 60 V6 M80 60 L22 94 M80 60 L138 94"/>
+<path class="ft" d="M34 40 L56 27 V53 L34 66 Z"/>
+<path class="ft" d="M126 40 L104 27 V53 L126 66 Z"/>
+<path class="ft" d="M80 72 L100 83 L80 95 L60 83 Z"/>
+<path class="sa" d="M80 24 L98 34 V54 L80 64 L62 54 V34 Z M80 44 L98 34 M80 44 L62 34 M80 44 V64"/>
+</svg></div><figcaption class="small">A cube in a corner, with its shadow on each of the three walls.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>f</mi></math>, <math><mi>g</mi></math> and <math><mi>h</mi></math> be functions of two variables, with values from <math><mn>0</mn></math> to infinity. We compare the integral of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>g</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over space with the three integrals of <math><msup><mi>f</mi><mn class="tml-lrg-pad">2</mn></msup></math>, <math><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup></math> and <math><msup><mi>h</mi><mn>2</mn></msup></math> over planes.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>The tool <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
