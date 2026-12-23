@@ -4,6 +4,7 @@ A quantity $u$ starts at $a > 0$ and grows at the rate $u' = u^2$.
 
 ## Turn it upside down
 lean: square_blowup
+figure: ns-square-blowup-reciprocal
 
 The quantity never decreases, because $u^2 \ge 0$. So it stays positive and we may look at $1/u$. Its rate of change is
 $$\left(\frac1u\right)' = -\frac{u'}{u^2} = -1.$$

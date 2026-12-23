@@ -18,6 +18,7 @@ $$|\zeta(s)| \le \frac{1}{|s-1|} + |s| \sum_n n^{-\delta-1}.$$
 
 ## Zeta is not small at the centre
 lean: one_third_le_norm_zeta
+figure: zeta-zeros-near-height-centre
 
 If $\operatorname{Re} s = 2$, then $\zeta(s)$ differs from $1$ by at most $\sum_{n \ge 2} n^{-2} = \frac{\pi^2}{6} - 1 < \frac23$. So $|\zeta(s)| \ge \frac13$.
 
@@ -30,5 +31,6 @@ zeros. Mathlib has this for zeros with multiplicity. Counting each zero once can
 
 ## Together
 lean: zeta_zeros_near_height
+figure: zeta-zeros-near-height-discs
 
 Take $c = 2 + iT$, $R = \frac{15}{8}$ and $r = \frac74$. The big disc stays to the right of $\operatorname{Re} s = \frac18$ and away from $1$, so there $|\zeta| \le M$ with $M$ a constant times $T$. The small disc holds every zero with $\operatorname{Re} s \ge \frac12$ and $|\operatorname{Im} s - T| \le \frac12$, because zeta has no zero with $\operatorname{Re} s \ge 1$. The bound is a constant plus $\log T$, over a constant, and that is at most $C \log T$.

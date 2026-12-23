@@ -8,6 +8,7 @@ lean: clay_definitions_sane
 Rest is a solution: velocity, pressure and force are all $0$. In a repeating box, a constant flow is one too. The flow $v(x) = x$ has divergence $3$, so no solution can start from it, whatever the force.
 
 ## Why the pressure must repeat
+figure: ns-clay-definitions-pressure
 Take the velocity $v(x,t) = t\,c$ for a fixed vector $c$. The whole fluid speeds up together. The equations then ask for
 $$c = -\nabla p,$$
 and $p(x) = -c\cdot x$ does that with no outside force. So a fluid at rest could start to move by itself.

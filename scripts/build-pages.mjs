@@ -75,6 +75,8 @@ ${e.searched ? `<p class="small">Searched on ${day(e.searched)}.</p>` : ''}
 <h3>References</h3><ul class="refs">${e.links.map((l) => `<li>${l.url ? `<a href="${esc(l.url)}">${esc(l.label)}</a>` : `<strong>${esc(l.label)}</strong>`}. ${esc(l.note)}</li>`).join('\n')}</ul></section>`;
 }
 
+// Drawings for the steps of a proof, by name: those below, and one file per drawing in lean/figures/<name>.html, each a
+// whole <figure> with an aria-label and a caption, computed from the mathematics and never painted by an image model.
 const FIGURES = {
   zones: `<figure><svg viewBox="0 0 320 150" role="img" aria-label="A number line cut into three zones. From p to p prime each term is at most 1 over p. From p prime to C times p each term is at most 1 over p times p prime. Beyond C times p the terms fall like 1 over m squared.">
 <rect class="s1" x="30" y="30" width="80" height="80"/><rect class="s2" x="110" y="82" width="90" height="28"/><path class="s3" d="M200 90 C225 101 255 106 300 107 L300 110 L200 110 Z"/>
@@ -97,6 +99,11 @@ const FIGURES = {
 <text x="160" y="180" text-anchor="middle">p</text><text x="290" y="164">0°</text><text x="224" y="50">60°</text><text x="96" y="50" text-anchor="end">120°</text><text x="30" y="164" text-anchor="end">180°</text></svg>
 <figcaption>At most one arrow fits in each slice.</figcaption></figure>`,
 };
+for (const f of readdirSync(join(ROOT, 'lean/figures')).filter((x) => x.endsWith('.html')).sort()) {
+  const name = f.slice(0, -5);
+  if (FIGURES[name]) throw new Error(`lean/figures/${f}: the name ${name} is taken`);
+  FIGURES[name] = read(`lean/figures/${f}`).trim();
+}
 
 function checkIt(p) {
   return p.check ? `<h3 id="check-it">Check it yourself</h3>
