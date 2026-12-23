@@ -111,11 +111,20 @@ ${groups}
 </ul></nav></details>`;
 }
 
-export function shell({ title, description, body, current = '', style = '', themed = false }) {
+// Where a statement on this site comes from. The same three words, everywhere, so that a reader never has to guess.
+export const ORIGIN = {
+  known: { label: 'Known', text: 'Published elsewhere, by others. Follow the link to check it.' },
+  here: { label: 'Formalised here', text: 'A known theorem. The Lean proof was written in this project.' },
+  measured: { label: 'Measured here', text: 'A number from our own runs. Nobody else has repeated it.' },
+};
+export const origin = (id) => `<span class="origin o-${id}" title="${esc(ORIGIN[id].text)}">${esc(ORIGIN[id].label)}</span>`;
+
+// `assets`: more files for one page, such as ['/findings.css', '/graph.js'].
+export function shell({ title, description, body, current = '', style = '', themed = false, assets = [] }) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>${assets.map((a) => (a.endsWith('.css') ? `<link rel="stylesheet" href="${a}">` : `<script defer src="${a}"></script>`)).join('')}</head>
 <body${themed ? ` class="themed" style="${esc(style)}"` : ''}><a class="skip" href="#main">Skip to the content</a>
 <header class="top">${menu(current)}<a class="brand" href="/">Lean progress board</a></header>
 ${body}
