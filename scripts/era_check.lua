@@ -25,6 +25,8 @@ function M.read_allow(path, acc, depth)
     local words = {}
     for w in line:gmatch("%S+") do words[#words + 1] = w end
     if #words == 2 and words[1] == "prefix" then acc.prefixes[#acc.prefixes + 1] = words[2]
+    elseif #words == 2 and words[1] == "allow" and words[2] == "plumbing" then acc.plumbing = true
+    elseif #words == 2 and words[1] == "leaf" then acc.leaves = acc.leaves or {}; acc.leaves[#acc.leaves + 1] = words[2]
     elseif #words == 2 and words[1] == "include" then
       M.read_allow((path:match("^(.*)/[^/]*$") or ".") .. "/" .. words[2], acc, depth + 1)
     elseif #words == 1 then acc.names[words[1]] = true
