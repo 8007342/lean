@@ -1013,5 +1013,45 @@
     "output": "acc4dfe661c1"
    }
   ]
+ },
+ {
+  "problem": "ns-square-blowup",
+  "n": 1,
+  "render": "ns-square-blowup-16",
+  "sha256": "6866699cb409",
+  "cut": [
+   0.09,
+   0,
+   0.025,
+   0
+  ],
+  "x": 0,
+  "alt": "A vine grows out of a pot, first almost flat, then steeper and steeper, until it shoots straight up and out of the picture. It comes close to a tall wooden pole but does not reach it. A pink axolotl and a small robot point at them.",
+  "checked": "One vine and one pole. The vine is steeper at every point than before, and it leaves the picture at the top without touching the pole. In the layout it follows u = 1/(1 - t), and the pole stands at t = 1.",
+  "faults": "The crop at the top removes a leaf that touched the pole. The axolotl's gills are cut by the left edge, and the sleeves have rows of small marks. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-square-blowup/layout.webp, as PNG 2034857c523e"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden with soft green hills, a few bushes and small flowers far behind, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. From one terracotta pot grows one single green vine with leaves to the right, almost flat at first, then steeper and steeper, until it shoots straight up and leaves the picture at the top edge, exactly as in picture 2. Close to the right of the vine stands one tall straight wooden pole that also leaves the picture at the top edge; the vine comes nearer and nearer to the pole but never touches it and never crosses it. To the right of the pole on the grass stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the pole. On the left on the grass stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the vine. No table, no greenhouse, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "vine around the pole, vine touching the pole, second vine, trees in front, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "2c813d0a04fe"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 2c813d0a04fe"
+    ],
+    "seed": 16,
+    "prompt": "Remove all leaves and the thin twig at the top of the wooden pole and to the right of the pole. The wooden pole is bare from the bottom to the top edge, with only pale yellow sky to its right and a strip of pale sky between the pole and the green vine. Keep everything else exactly the same: the one green vine that rises out of the pot, the pot, the pink axolotl, the robot, the meadow, the hills.",
+    "negative_prompt": "leaves on the pole, twigs on the pole, second vine, tree, text",
+    "output": "6866699cb409"
+   }
+  ]
  }
 ]
