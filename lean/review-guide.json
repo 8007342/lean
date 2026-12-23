@@ -1,0 +1,985 @@
+{
+ "about": "The texts of the page /review/ (scripts/site-review.mjs). theorems: in the order of the page, one for every theorem with a proof here. lines: every piece of the Lean statement with its reading; joined, they must be the whole statement (a test checks it). definitions: a reading for each definition, by file and name. $…$ is LaTeX, `…` is code, **…** is bold. The questions go into a GitHub issue, so they are plain text. Who has read a statement is in lean/reviews.json, never here.",
+ "glossary": [
+  [
+   "`theorem name (x : ℝ) (h : 0 < x) : claim`",
+   "A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon."
+  ],
+  [
+   "`x : ℝ`",
+   "“$x$ is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers."
+  ],
+  [
+   "`∀ x, …` and `∃ x, …`",
+   "“For every $x$” and “there is an $x$”. The order matters, as on paper."
+  ],
+  [
+   "`A → B → C`",
+   "“If $A$ and $B$, then $C$.” Read each arrow as one more hypothesis."
+  ],
+  [
+   "`f x`",
+   "$f(x)$. Lean writes no brackets around an argument. A power is taken last: `Real.log t ^ 9` is $(\\log t)^9$."
+  ],
+  [
+   "`fun x => …`",
+   "The function $x \\mapsto \\dots$"
+  ],
+  [
+   "`(p : ℝ)`, with $p$ a natural number",
+   "The same number, now seen as a real number."
+  ],
+  [
+   "`:= by sorry`",
+   "The end of every statement file, on purpose. The file fixes the claim; the proof is in another file."
+  ]
+ ],
+ "junk": [
+  "Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s $\\log x$ for negative $x$ is $\\log |x|$. The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.",
+  "This is where a Lean statement can go wrong without anybody noticing. Under each theorem we list the cases that matter there."
+ ],
+ "theorems": [
+  {
+   "id": "zeta-classical-zero-free",
+   "subject": "Analytic number theory",
+   "know": "the Riemann zeta function and its critical strip",
+   "words": "There is a constant $c > 0$ such that $\\zeta(s) \\neq 0$ for every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - c / \\log |\\operatorname{Im} s|$.",
+   "tex": "\\exists\\, c > 0\\ \\ \\forall s \\in \\mathbb{C}:\\quad |\\operatorname{Im} s| \\ge 3,\\ \\ \\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|} \\;\\Longrightarrow\\; \\zeta(s) \\neq 0",
+   "lines": [
+    [
+     "theorem classical_zero_free_region :",
+     "The name. There are no hypotheses."
+    ],
+    [
+     "∃ c : ℝ, 0 < c ∧",
+     "There is a real $c > 0$. It is chosen first, so it is the same for every $s$."
+    ],
+    [
+     "∀ s : ℂ, 3 ≤ |s.im| →",
+     "For every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ …"
+    ],
+    [
+     "1 - c / Real.log |s.im| ≤ s.re →",
+     "… and $\\operatorname{Re} s \\ge 1 - c/\\log|\\operatorname{Im} s|$. The edge itself is included."
+    ],
+    [
+     "riemannZeta s ≠ 0",
+     "… $\\zeta(s)$ is not 0. `riemannZeta` is Mathlib’s zeta function, continued to the whole plane."
+    ]
+   ],
+   "traps": [
+    "The logarithm is never close to 0 here: $\\log 3 > 1$. So the division is safe.",
+    "Lean gives $\\zeta$ a value at its pole $s = 1$. It plays no part, because $|\\operatorname{Im} s| \\ge 3$."
+   ],
+   "weak": [
+    "The constant $c$ has no value. The proof shows only that one exists. Explicit constants are known.",
+    "It says nothing about $|\\operatorname{Im} s| < 3$.",
+    "It is not the best region. Vinogradov and Korobov (1958) have a wider one for large heights."
+   ],
+   "questions": [
+    "Is this the region that you know as the classical zero-free region of de la Vallée-Poussin?",
+    "Is c chosen before s, so that one constant serves all heights?",
+    "Is it fair to use his name although c has no value here?",
+    "Is the restriction |Im s| ≥ 3 harmless, and do our words make it clear enough?"
+   ]
+  },
+  {
+   "id": "erdos-889-v0-gt-1",
+   "subject": "Elementary number theory",
+   "know": "prime factors, nothing more",
+   "words": "For a natural number $n$ and $k \\ge 0$, let $v(n,k)$ be the number of primes that divide $n+k$ and divide none of $n, n+1, \\dots, n+k-1$. Let $v_0(n) = \\sup_k v(n,k)$. Then $v_0(n) > 1$ for every $n$ outside $\\{0,1,2,3,4,7,8,16\\}$.",
+   "tex": "v_0(n) = \\sup_{k \\ge 0} \\#\\{\\,p \\mid n+k \\;:\\; p \\nmid n+i \\text{ for } 0 \\le i < k\\,\\} > 1 \\qquad (n \\notin \\{0,1,2,3,4,7,8,16\\})",
+   "lines": [
+    [
+     "theorem erdos_889.variants.v0_gt_1 :",
+     "The name, as in the source."
+    ],
+    [
+     "∀ n : ℕ,",
+     "For every natural number $n$ …"
+    ],
+    [
+     "n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) →",
+     "… that is not one of these eight …"
+    ],
+    [
+     "1 < v₀ n",
+     "… $v_0(n)$ is more than 1. The value may be infinite in Lean; the definition is below."
+    ]
+   ],
+   "traps": [
+    "`¬ p ∣ n + i` means that $p$ does not divide the sum $n + i$. It is not “$p$ divides $n$, plus $i$”."
+   ],
+   "weak": [
+    "The theorem does not say that the eight numbers are real exceptions, although the comment in the source reads that way. They are: if two new primes divide $n+k$, both are larger than $k$, so $n \\ge k^2+2k+2$, and few cases are left. We worked these out with a short program, not in Lean.",
+    "The real question of Erdős and Selfridge is whether $v_0(n)$ tends to infinity. This says nothing about it.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures. We did not write them."
+   ],
+   "questions": [
+    "Do v(n, k) and v₀(n) in Lean match the definitions in words?",
+    "Is the range of i right: from 0 to k − 1, so that n itself counts as an earlier number?",
+    "Is this the statement that Erdős and Selfridge proved in 1967, as far as you know?",
+    "Do our words make it clear that only one direction is proved?"
+   ]
+  },
+  {
+   "id": "mertens-third",
+   "subject": "Analytic number theory",
+   "know": "sums and products over primes",
+   "words": "The product of $1 - 1/p$ over the primes $p \\le x$, times $\\log x$, tends to some positive number as the real number $x$ tends to infinity.",
+   "tex": "\\exists\\, c > 0:\\quad \\lim_{x \\to \\infty} \\log x \\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr) = c",
+   "lines": [
+    [
+     "theorem mertens_third :",
+     "The name. There are no hypotheses."
+    ],
+    [
+     "∃ c : ℝ, 0 < c ∧",
+     "There is a real number $c > 0$ …"
+    ],
+    [
+     "Tendsto (fun x : ℝ =>",
+     "… to which this function of the real number $x$ tends:"
+    ],
+    [
+     "Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime,",
+     "$\\log x$ times the product over the primes $p$ with $0 < p \\le \\lfloor x \\rfloor$. `Ioc` is an interval open on the left and closed on the right."
+    ],
+    [
+     "(1 - 1 / (p : ℝ)))",
+     "Each factor is $1 - 1/p$, computed in the real numbers."
+    ],
+    [
+     "atTop (𝓝 c)",
+     "As $x \\to \\infty$, the limit is $c$."
+    ]
+   ],
+   "traps": [
+    "Without `(p : ℝ)` the division would be the whole-number one, and $1/p$ would be 0. It is there."
+   ],
+   "weak": [
+    "**The value of $c$ is missing.** Mertens’ theorem says $c = e^{-\\gamma}$, with Euler’s constant $\\gamma$. We prove only that a positive limit exists. You may think that it should not carry his name.",
+    "It gives no speed of convergence."
+   ],
+   "questions": [
+    "Is the product taken over exactly the primes p ≤ x?",
+    "Is the statement true and meaningful as it stands, without the value of c?",
+    "Is it fair to call this “Mertens’ third theorem” if we say beside it that the value e^(−γ) is missing?"
+   ]
+  },
+  {
+   "id": "erdos-269-infinite",
+   "subject": "Number theory, irrationality",
+   "know": "least common multiples and series",
+   "words": "Let $P$ be an infinite set of primes. Let $a_0 < a_1 < \\dots$ be all positive integers whose prime factors all lie in $P$, with $a_0 = 1$. Then $\\sum_{n \\ge 0} 1/\\operatorname{lcm}(a_0, \\dots, a_{n-1})$ is irrational, where the term $n = 0$ is 1.",
+   "tex": "P \\text{ infinite} \\;\\Longrightarrow\\; 1 + \\sum_{n \\ge 1} \\frac{1}{\\operatorname{lcm}(a_0, \\dots, a_{n-1})} \\notin \\mathbb{Q}",
+   "lines": [
+    [
+     "theorem erdos_269.variants.infinite (P : Set ℕ)",
+     "Let $P$ be a set of natural numbers …"
+    ],
+    [
+     "(h : ∀ p ∈ P, p.Prime)",
+     "… all of them prime …"
+    ],
+    [
+     "(h_inf : P.Infinite) :",
+     "… and infinitely many."
+    ],
+    [
+     "Irrational (series P)",
+     "Then the sum defined below is irrational."
+    ]
+   ],
+   "traps": [
+    "**The sum has one term more than Erdős’s.** It starts at $n = 0$, where Lean’s term is $1/1 = 1$. The comment in the source says that it starts at 1. A whole number more or less does not change whether the sum is irrational. We checked this identity in Lean.",
+    "Lean gives a series that does not converge the sum 0. That cannot hide anything here, because 0 is rational.",
+    "`Nat.nth` would give 0 after the end of a finite list. The list is infinite."
+   ],
+   "weak": [
+    "Erdős’s open question is about finite sets with at least two primes. This is the other case, and the source marks it as solved.",
+    "The definitions, and the extra term, are copied from Google DeepMind’s formal-conjectures. We did not write them."
+   ],
+   "questions": [
+    "Is the list a₀, a₁, … the one that is meant, with 1 in it?",
+    "Do you agree that the extra first term, equal to 1, does no harm?",
+    "Is this what the infinite case of Erdős’s problem 269 should say?"
+   ]
+  },
+  {
+   "id": "zeta-zeros-near-height",
+   "subject": "Analytic number theory",
+   "know": "the Riemann zeta function and its critical strip",
+   "words": "There is a constant $C$ such that for every real $T \\ge 2$, the set of zeros $s$ of $\\zeta$ with $\\operatorname{Re} s \\ge 1/2$ and $|\\operatorname{Im} s - T| \\le 1/2$ is finite and has at most $C \\log T$ elements. A multiple zero counts once.",
+   "tex": "\\exists\\, C\\ \\ \\forall\\, T \\ge 2:\\quad \\#\\bigl\\{ s : \\zeta(s) = 0,\\ \\operatorname{Re} s \\ge \\tfrac12,\\ |\\operatorname{Im} s - T| \\le \\tfrac12 \\bigr\\} \\le C \\log T",
+   "lines": [
+    [
+     "theorem zeta_zeros_near_height :",
+     "The name. There are no hypotheses."
+    ],
+    [
+     "∃ C : ℝ, ∀ T : ℝ, 2 ≤ T →",
+     "One constant $C$ serves every real height $T \\ge 2$."
+    ],
+    [
+     "{s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.Finite ∧",
+     "The set of zeros with $\\operatorname{Re} s \\ge 1/2$ and $\\operatorname{Im} s$ within $1/2$ of $T$ is finite, and …"
+    ],
+    [
+     "({s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.ncard : ℝ)",
+     "… the number of its elements (`ncard`), as a real number, …"
+    ],
+    [
+     "≤ C * Real.log T",
+     "… is at most $C \\log T$."
+    ]
+   ],
+   "traps": [
+    "`ncard` of an infinite set is 0 in Lean, which would make the bound empty. That is why the statement says first that the set is finite.",
+    "$1/2$ is a real number here, not a whole-number division that gives 0. We checked it in Lean."
+   ],
+   "weak": [
+    "**Zeros are counted without multiplicity.** The usual theorem counts them with multiplicity, and is stronger.",
+    "Only zeros on and to the right of the critical line are counted. The others follow from the functional equation, but that is not in the statement.",
+    "The constant $C$ has no value. Our short text on the theorem’s page says “at most about $\\log T$ zeros”, which is looser than it should be."
+   ],
+   "questions": [
+    "Is the window right: Re s ≥ 1/2 and Im s within 1/2 of T?",
+    "Is it clear enough that each zero counts once, whatever its multiplicity?",
+    "Is “at most C log T zeros near height T” a fair name for this?",
+    "Is T ≥ 2 a sensible start?"
+   ]
+  },
+  {
+   "id": "mertens-second",
+   "subject": "Analytic number theory",
+   "know": "sums over primes",
+   "words": "There are real numbers $M$ and $C$ such that for every real $x \\ge 2$, the sum of $1/p$ over the primes $p \\le x$ differs from $\\log\\log x + M$ by at most $C/\\log x$.",
+   "tex": "\\exists\\, M, C\\ \\ \\forall x \\ge 2:\\quad \\Bigl|\\sum_{p \\le x} \\frac1p - \\log\\log x - M\\Bigr| \\le \\frac{C}{\\log x}",
+   "lines": [
+    [
+     "theorem mertens_second :",
+     "The name. There are no hypotheses."
+    ],
+    [
+     "∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →",
+     "Two real constants $M$ and $C$ serve every real $x \\ge 2$."
+    ],
+    [
+     "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (p : ℝ)",
+     "The sum of $1/p$ over the primes $p$ with $0 < p \\le \\lfloor x \\rfloor$ …"
+    ],
+    [
+     "- Real.log (Real.log x) - M|",
+     "… minus $\\log\\log x$, minus $M$, in absolute value …"
+    ],
+    [
+     "≤ C / Real.log x",
+     "… is at most $C/\\log x$."
+    ]
+   ],
+   "traps": [
+    "Where does the sum end? In Lean it ends before the first minus sign: $\\log\\log x$ and $M$ are taken away once, not once for each prime. We checked this in Lean.",
+    "At $x = 2$, $\\log\\log x$ is negative but defined, and $\\log x$ is not 0."
+   ],
+   "weak": [
+    "$M$ is not identified. Its value, about 0.2615, and its formula with Euler’s constant are known.",
+    "$C$ has no value."
+   ],
+   "questions": [
+    "Is the sum taken over exactly the primes p ≤ x?",
+    "Is M chosen before x, so that it is a constant?",
+    "Is this Mertens’ second theorem as you know it, apart from the values of the constants?"
+   ]
+  },
+  {
+   "id": "erdos-835",
+   "subject": "Combinatorics, graph colouring",
+   "know": "the chromatic number of a graph",
+   "words": "The Johnson graph $J(2k,k)$ has the $k$-element subsets of a $2k$-element set as its vertices, and joins two of them if they share exactly $k-1$ elements. For $k = 3, 4, 5, 6, 7, 8$ its chromatic number is greater than $k+1$.",
+   "tex": "\\chi\\bigl(J(2k,k)\\bigr) > k+1 \\qquad (3 \\le k \\le 8)",
+   "lines": [
+    [
+     "theorem johnsonGraph_2k_k_chromaticNumber_known_cases",
+     "The name, as in the source."
+    ],
+    [
+     "(k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 8) :",
+     "Let $k$ be a natural number with $3 \\le k \\le 8$."
+    ],
+    [
+     "J(2 * k, k).chromaticNumber > k + 1",
+     "The chromatic number of $J(2k,k)$ is more than $k+1$."
+    ]
+   ],
+   "traps": [
+    "The condition is $|s \\cap t| + 1 = k$ and not $|s \\cap t| = k - 1$, because $0 - 1$ is 0 for natural numbers in Lean.",
+    "`chromaticNumber` may be infinite in Lean. For a finite graph it is finite. We checked that for this one in Lean."
+   ],
+   "weak": [
+    "These are six finite cases. The general question is open.",
+    "Erdős asked about colouring the $k$-subsets so that every $(k+1)$-subset sees all $k+1$ colours. That is the same as a proper colouring of this graph with $k+1$ colours, by a short argument that is not in the statement.",
+    "The cases $k = 3, 5, 7, 8$ have a Lean proof elsewhere. Part of our proof for $k = 4$ and $6$ is a large search tree, which Lean checks.",
+    "The definition is copied from Google DeepMind’s formal-conjectures. We did not write it."
+   ],
+   "questions": [
+    "Is this the Johnson graph J(2k, k)?",
+    "Does “chromatic number greater than k + 1” answer Erdős’s question with “no” for these k?",
+    "Is the short argument that links the two forms of the question correct?"
+   ]
+  },
+  {
+   "id": "mertens-first",
+   "subject": "Analytic number theory",
+   "know": "sums over primes",
+   "words": "There is a constant $C$ such that for every real $x \\ge 1$, the sum of $(\\log p)/p$ over the primes $p \\le x$ differs from $\\log x$ by at most $C$.",
+   "tex": "\\exists\\, C\\ \\ \\forall x \\ge 1:\\quad \\Bigl|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\Bigr| \\le C",
+   "lines": [
+    [
+     "theorem mertens_first :",
+     "The name. There are no hypotheses."
+    ],
+    [
+     "∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →",
+     "One constant $C$ serves every real $x \\ge 1$."
+    ],
+    [
+     "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p",
+     "The sum of $(\\log p)/p$ over the primes $p$ with $0 < p \\le \\lfloor x \\rfloor$ …"
+    ],
+    [
+     "- Real.log x| ≤ C",
+     "… minus $\\log x$, in absolute value, is at most $C$."
+    ]
+   ],
+   "traps": [
+    "The sum ends before the minus sign: $\\log x$ is taken away once. We checked this in Lean.",
+    "`Real.log p / p` is a division of real numbers, although $p$ is a natural number."
+   ],
+   "weak": [
+    "$C$ has no value. Mertens gave one."
+   ],
+   "questions": [
+    "Is the sum taken over exactly the primes p ≤ x?",
+    "Is C chosen before x?",
+    "Is this Mertens’ first theorem as you know it, apart from the value of the constant?"
+   ]
+  },
+  {
+   "id": "polya-vinogradov",
+   "subject": "Analytic number theory",
+   "know": "Dirichlet characters",
+   "words": "There is a constant $C$ such that for every $q > 1$, every primitive Dirichlet character $\\chi$ modulo $q$ and all natural numbers $M, N$, $\\bigl|\\sum_{M \\le n < N} \\chi(n)\\bigr| \\le C \\sqrt q \\log q$.",
+   "tex": "\\exists\\, C\\ \\ \\forall q > 1\\ \\ \\forall \\chi \\text{ primitive mod } q\\ \\ \\forall M, N:\\quad \\Bigl|\\sum_{M \\le n < N} \\chi(n)\\Bigr| \\le C \\sqrt{q}\\, \\log q",
+   "lines": [
+    [
+     "theorem polya_vinogradov : ∃ C : ℝ,",
+     "There is one constant $C$ …"
+    ],
+    [
+     "∀ (q : ℕ) (χ : DirichletCharacter ℂ q), 1 < q → χ.IsPrimitive →",
+     "… for every $q > 1$ and every primitive complex Dirichlet character $\\chi$ modulo $q$ …"
+    ],
+    [
+     "∀ M N : ℕ, ‖∑ n ∈ Finset.Ico M N,",
+     "… and all natural $M$, $N$: the absolute value of the sum over $M \\le n < N$ …"
+    ],
+    [
+     "χ (n : ZMod q)‖",
+     "… of $\\chi(n)$, where $n$ is first reduced modulo $q$ …"
+    ],
+    [
+     "≤ C * √q * Real.log q",
+     "… is at most $C \\sqrt q \\log q$."
+    ]
+   ],
+   "traps": [
+    "If $N \\le M$ the sum is empty and equal to 0. The bound is then trivially true, as it should be.",
+    "A primitive character modulo $q > 1$ is never the trivial character, for which the bound would fail."
+   ],
+   "weak": [
+    "Only primitive characters. The theorem holds for all characters that are not principal, and is often stated so.",
+    "$C$ has no value. Good explicit constants are known.",
+    "The interval starts at a natural number. Negative $n$ follow because $\\chi$ repeats, but that is not in the statement."
+   ],
+   "questions": [
+    "Is C chosen before q and χ, so that it depends on neither?",
+    "Is it fair to give the theorem this name for primitive characters only?",
+    "Do the interval and the bound look right to you?"
+   ]
+  },
+  {
+   "id": "zeta-zero-free-region",
+   "subject": "Analytic number theory",
+   "know": "the Riemann zeta function and its critical strip",
+   "words": "There is a constant $c > 0$ such that $\\zeta(s) \\neq 0$ for every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - c / (\\log |\\operatorname{Im} s|)^9$.",
+   "tex": "\\exists\\, c > 0\\ \\ \\forall s \\in \\mathbb{C}:\\quad |\\operatorname{Im} s| \\ge 3,\\ \\ \\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9} \\;\\Longrightarrow\\; \\zeta(s) \\neq 0",
+   "lines": [
+    [
+     "theorem zero_free_region : ∃ c : ℝ, 0 < c ∧",
+     "There is a real $c > 0$, the same for every $s$."
+    ],
+    [
+     "∀ s : ℂ, 3 ≤ |s.im| →",
+     "For every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ …"
+    ],
+    [
+     "1 - c / Real.log |s.im| ^ 9 ≤ s.re →",
+     "… and $\\operatorname{Re} s \\ge 1 - c/(\\log|\\operatorname{Im} s|)^9$ …"
+    ],
+    [
+     "riemannZeta s ≠ 0",
+     "… $\\zeta(s)$ is not 0."
+    ]
+   ],
+   "traps": [
+    "The ninth power is of the logarithm, not of $|\\operatorname{Im} s|$. We checked this in Lean."
+   ],
+   "weak": [
+    "**It is weaker than our other region**, the one of de la Vallée-Poussin, and follows from it in a few lines. We checked that in Lean. It is here because it was proved first.",
+    "The constant $c$ has no value, and $|\\operatorname{Im} s| < 3$ is left out."
+   ],
+   "questions": [
+    "Do the words and the Lean statement say the same?",
+    "Is c chosen before s?",
+    "Do our words make it clear enough that this is a weak form?"
+   ]
+  },
+  {
+   "id": "erdos-1084-easy-upper-d2",
+   "subject": "Discrete geometry",
+   "know": "points and distances in the plane",
+   "words": "Let $f_2(n)$ be the largest number of pairs at distance exactly 1 among $n$ points in the plane whose distances are all at least 1. Then $f_2(n) < 3n$ for every $n \\ge 1$.",
+   "tex": "f_2(n) = \\max_{\\substack{S \\subset \\mathbb{R}^2,\\ |S| = n \\\\ |x-y| \\ge 1 \\text{ for } x \\ne y}} \\#\\bigl\\{\\{x,y\\} \\subset S : |x-y| = 1\\bigr\\} < 3n \\qquad (n \\ge 1)",
+   "lines": [
+    [
+     "theorem erdos_1084.variants.easy_upper_d2",
+     "The name, as in the source. A line above it says that $n$ is a natural number."
+    ],
+    [
+     "(hn : n ≠ 0) :",
+     "Suppose that $n$ is not 0."
+    ],
+    [
+     "f 2 n < 3 * n",
+     "Then $f_2(n) < 3n$. The 2 is the dimension."
+    ]
+   ],
+   "traps": [
+    "**In Lean, the supremum of an unbounded set of natural numbers is 0**, and the bound would then be true for a bad reason. Here $n$ points have at most $\\binom{n+1}{2}$ pairs, so the supremum is a real maximum. We checked in Lean that $f$ is at least the count of every allowed set."
+   ],
+   "weak": [
+    "It is the easy bound. Harborth found the exact value, $\\lfloor 3n - \\sqrt{12n-3} \\rfloor$, in 1974, and a stronger bound than ours has a Lean proof elsewhere.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures. We did not write them."
+   ],
+   "questions": [
+    "Does unitDistNum count each unordered pair at distance 1 exactly once?",
+    "Is the condition “distances at least 1” expressed correctly?",
+    "Is f 2 n the quantity f₂(n) of Erdős’s problem 1084?"
+   ]
+  },
+  {
+   "id": "liouville-space",
+   "subject": "Analysis, harmonic functions",
+   "know": "the Laplacian",
+   "words": "Let $f$ be a smooth real function on $\\mathbb{R}^n$ with $\\Delta f = 0$ everywhere, and let $|f| \\le M$ for some $M$. Then $f$ is constant. This holds for every $n$.",
+   "tex": "f \\in C^\\infty(\\mathbb{R}^n, \\mathbb{R}),\\ \\ \\Delta f = 0,\\ \\ \\sup |f| < \\infty \\;\\Longrightarrow\\; f(x) = f(y) \\text{ for all } x, y",
+   "lines": [
+    [
+     "theorem liouville_space {n : ℕ}",
+     "Let $n$ be a natural number. Zero is allowed."
+    ],
+    [
+     "{f : EuclideanSpace ℝ (Fin n) → ℝ}",
+     "Let $f$ be a real function on $\\mathbb{R}^n$ with its usual distance."
+    ],
+    [
+     "(hf : ContDiff ℝ ∞ f)",
+     "Suppose that $f$ is smooth: it has derivatives of every order. `∞` does not mean analytic."
+    ],
+    [
+     "(hΔ : ∀ x, Δ f x = 0)",
+     "Suppose that $\\Delta f = 0$ at every point."
+    ],
+    [
+     "(hb : ∃ M, ∀ x, |f x| ≤ M) :",
+     "Suppose that one number $M$ bounds $|f|$ everywhere."
+    ],
+    [
+     "∀ x y, f x = f y",
+     "Then $f$ has the same value at any two points."
+    ]
+   ],
+   "traps": [
+    "Lean’s Laplacian would be 0 for some functions without second derivatives. The smoothness hypothesis rules those out."
+   ],
+   "weak": [
+    "Smoothness is assumed. That a harmonic function is smooth is another theorem, not proved here.",
+    "A bound on one side is enough for the theorem to hold. We assume a bound on both.",
+    "Only functions with real values."
+   ],
+   "questions": [
+    "Is this Liouville’s theorem for harmonic functions as you know it?",
+    "Is the assumption that f is smooth acceptable, given that we say so?",
+    "Is the order of “there is M” and “for all x” right?"
+   ]
+  },
+  {
+   "id": "loomis-whitney",
+   "subject": "Analysis, measure theory",
+   "know": "Lebesgue integrals",
+   "words": "Let $f, g, h$ be measurable functions on the plane with values in $[0,\\infty]$. Then the square of $\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx$ is at most $\\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2$.",
+   "tex": "\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx\\right)^2 \\le \\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2",
+   "lines": [
+    [
+     "theorem loomis_whitney {f g h : ℝ → ℝ → ℝ≥0∞}",
+     "Let $f, g, h$ be functions of two real variables with values in $[0,\\infty]$."
+    ],
+    [
+     "(hf : Measurable (uncurry f)) (hg : Measurable (uncurry g)) (hh : Measurable (uncurry h)) :",
+     "Suppose that each is measurable as a function on the plane. `uncurry` turns a function of $x$ and then $y$ into one of the pair $(x,y)$."
+    ],
+    [
+     "(∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ 2 ≤",
+     "The triple integral of the product, squared, is at most … (`∫⁻` is the Lebesgue integral of a function with values in $[0,\\infty]$. It always exists.)"
+    ],
+    [
+     "(∫⁻ x, ∫⁻ y, f x y ^ 2) * (∫⁻ y, ∫⁻ z, g y z ^ 2) *",
+     "… the integral of $f^2$ times that of $g^2$ …"
+    ],
+    [
+     "∫⁻ x, ∫⁻ z, h x z ^ 2",
+     "… times that of $h^2$."
+    ]
+   ],
+   "traps": [
+    "$0 \\cdot \\infty = 0$ here, as is usual in measure theory. If one factor on the right is 0, one of the functions is 0 almost everywhere, and the left side is 0 too."
+   ],
+   "weak": [
+    "Only dimension 3. Loomis and Whitney proved it in every dimension.",
+    "Our words on the theorem’s page speak of a body and its three shadows. The Lean statement speaks only of functions. The body is the case where they take the values 0 and 1."
+   ],
+   "questions": [
+    "Are the variables paired as they should be: (x, y), (y, z) and (x, z)?",
+    "Are the powers right: 2 on the left, and squares inside the integrals on the right?",
+    "Does the inequality for a body and its shadows follow, as we say?"
+   ]
+  },
+  {
+   "id": "ns-sobolev-six",
+   "subject": "Analysis, Sobolev inequalities",
+   "know": "integrals and derivatives in space",
+   "words": "There is a constant $C$ such that $\\int |u|^6 \\le C \\bigl(\\int |Du|^2\\bigr)^3$ for every $C^1$ field $u : \\mathbb{R}^3 \\to \\mathbb{R}^3$ with compact support.",
+   "tex": "\\exists\\, C\\ \\ \\forall u \\in C^1_c(\\mathbb{R}^3, \\mathbb{R}^3):\\quad \\int |u|^6 \\le C \\left(\\int |Du|^2\\right)^3",
+   "lines": [
+    [
+     "theorem sobolev_six : ∃ C : ℝ,",
+     "There is one constant $C$ …"
+    ],
+    [
+     "∀ u : Space 3 → Space 3, ContDiff ℝ 1 u → HasCompactSupport u →",
+     "… for every field $u$ on $\\mathbb{R}^3$ that is once continuously differentiable and zero outside a bounded region:"
+    ],
+    [
+     "∫ x, ‖u x‖ ^ 6 ≤",
+     "the integral of $|u|^6$ is at most …"
+    ],
+    [
+     "C * (∫ x, ‖fderiv ℝ u x‖ ^ 2) ^ 3",
+     "… $C$ times the cube of the integral of $|Du|^2$. `fderiv` is the derivative, a linear map."
+    ]
+   ],
+   "traps": [
+    "An integral that does not exist would be 0 in Lean. Here both functions are continuous and zero outside a bounded region, so both integrals exist.",
+    "The size of $Du(x)$ is its operator norm, not the square root of the sum of the squares of its entries. The two differ by at most a fixed factor, which $C$ absorbs."
+   ],
+   "weak": [
+    "The fields are once continuously differentiable and zero outside a bounded region. The step to Sobolev spaces, by density, is not in the statement.",
+    "$C$ has no value. The best one is known.",
+    "Mathlib already has a more general inequality. Our proof only translates it."
+   ],
+   "questions": [
+    "Are the powers 6, 2 and 3 right in dimension 3?",
+    "Is C chosen before u?",
+    "Is “Sobolev’s inequality” a fair name, given that only smooth-enough fields with compact support are covered?"
+   ]
+  },
+  {
+   "id": "ns-ladyzhenskaya",
+   "subject": "Analysis, Sobolev inequalities",
+   "know": "integrals and derivatives in the plane",
+   "words": "There is a constant $C$ such that $\\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2$ for every $C^1$ field $u : \\mathbb{R}^2 \\to \\mathbb{R}^2$ with compact support.",
+   "tex": "\\exists\\, C\\ \\ \\forall u \\in C^1_c(\\mathbb{R}^2, \\mathbb{R}^2):\\quad \\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2",
+   "lines": [
+    [
+     "theorem ladyzhenskaya : ∃ C : ℝ,",
+     "There is one constant $C$ …"
+    ],
+    [
+     "∀ u : Space 2 → Space 2, ContDiff ℝ 1 u → HasCompactSupport u →",
+     "… for every field $u$ on the plane that is once continuously differentiable and zero outside a bounded region:"
+    ],
+    [
+     "∫ x, ‖u x‖ ^ 4 ≤",
+     "the integral of $|u|^4$ is at most …"
+    ],
+    [
+     "C * (∫ x, ‖u x‖ ^ 2) *",
+     "… $C$ times the integral of $|u|^2$ …"
+    ],
+    [
+     "∫ x, ‖fderiv ℝ u x‖ ^ 2",
+     "… times the integral of $|Du|^2$. `fderiv` is the derivative, a linear map."
+    ]
+   ],
+   "traps": [
+    "An integral ends at the “≤” sign, or at its closing bracket. We checked in Lean that the formula is grouped as we read it here.",
+    "An integral that does not exist would be 0 in Lean. Here all three functions are continuous and zero outside a bounded region, so the integrals exist.",
+    "The size of $Du(x)$ is its operator norm, not the square root of the sum of the squares of its entries. The two differ by at most a fixed factor, which $C$ absorbs."
+   ],
+   "weak": [
+    "The fields are once continuously differentiable and zero outside a bounded region. The step to Sobolev spaces, by density, is not in the statement.",
+    "$C$ has no value."
+   ],
+   "questions": [
+    "Is this Ladyzhenskaya’s inequality in the plane, with the right powers?",
+    "Is C chosen before u?",
+    "Is anything lost that matters by using the operator norm of Du?"
+   ]
+  },
+  {
+   "id": "ns-energy-cancellation",
+   "subject": "Fluid dynamics",
+   "know": "divergence, and integration by parts",
+   "words": "Let $u$ be a $C^1$ field on $\\mathbb{R}^n$ with $\\operatorname{div} u = 0$, and $v$ a $C^1$ field with compact support. Then $\\int \\langle (u \\cdot \\nabla) v, v \\rangle\\, dx = 0$.",
+   "tex": "u, v \\in C^1(\\mathbb{R}^n,\\mathbb{R}^n),\\ \\ \\operatorname{div} u = 0,\\ \\ v \\text{ of compact support} \\;\\Longrightarrow\\; \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
+   "lines": [
+    [
+     "theorem energy_cancellation {n : ℕ} (u v : Space n → Space n)",
+     "Let $u$ and $v$ be vector fields on $\\mathbb{R}^n$."
+    ],
+    [
+     "(hu : ContDiff ℝ 1 u)",
+     "$u$ is once continuously differentiable."
+    ],
+    [
+     "(hdiv : ∀ x, divergence u x = 0)",
+     "The divergence of $u$ is 0 everywhere."
+    ],
+    [
+     "(hv : ContDiff ℝ 1 v) (hc : HasCompactSupport v) :",
+     "$v$ is once continuously differentiable and zero outside a bounded region."
+    ],
+    [
+     "∫ x, inner ℝ (fderiv ℝ v x (u x)) (v x) = 0",
+     "The derivative of $v$ at $x$ in the direction $u(x)$ is $(u \\cdot \\nabla)v$. Its inner product with $v$ has integral 0."
+    ]
+   ],
+   "traps": [
+    "Lean gives 0 to an integral that does not exist, which would make this true for a bad reason. Here the function is continuous and zero outside a bounded region, so the integral exists."
+   ],
+   "weak": [
+    "Only $v$ with compact support. For $v = u$ this covers flows that are zero outside a bounded region, not the finite-energy flows for which the identity is mostly used.",
+    "The formula on the theorem’s page leaves out the smoothness and the compact support. A note beside it has them."
+   ],
+   "questions": [
+    "Is fderiv ℝ v x (u x) the term (u·∇)v?",
+    "Is the restriction to compact support stated clearly enough?",
+    "Is it fair to say that the nonlinear term does not change the energy, on the basis of this statement?"
+   ]
+  },
+  {
+   "id": "smooth-extension",
+   "subject": "Real analysis",
+   "know": "derivatives of every order",
+   "words": "Let $F$ be a complete normed space and let $f : \\mathbb{R} \\to F$ be smooth on $(-\\infty, a)$. If $f^{(k)}(x)$ has a limit as $x \\to a$ from below, for every $k \\ge 0$, then some smooth $g : \\mathbb{R} \\to F$ equals $f$ on $(-\\infty, a)$.",
+   "tex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\ge 0 \\;\\Longrightarrow\\; \\exists\\, g \\in C^\\infty(\\mathbb{R}, F):\\ g = f \\text{ on } (-\\infty, a)",
+   "lines": [
+    [
+     "theorem smooth_extension {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]",
+     "Let $F$ be a complete real normed space, that is, a Banach space."
+    ],
+    [
+     "{f : ℝ → F} {a : ℝ}",
+     "Let $f$ be a function from the real line to $F$, and $a$ a real number."
+    ],
+    [
+     "(hf : ContDiffOn ℝ ∞ f (Iio a))",
+     "Suppose that $f$ is smooth on `Iio a`, the open half-line $x < a$."
+    ],
+    [
+     "(h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[<] a) (𝓝 l)) :",
+     "Suppose that for every $k = 0, 1, 2, \\dots$ the $k$-th derivative tends to some limit $l$ as $x$ tends to $a$ from below."
+    ],
+    [
+     "∃ g : ℝ → F, ContDiff ℝ ∞ g ∧",
+     "Then there is a function $g$ that is smooth on the whole line …"
+    ],
+    [
+     "EqOn g f (Iio a)",
+     "… and equals $f$ for $x < a$."
+    ]
+   ],
+   "traps": [
+    "In Lean, $f$ has some value at every $x \\ge a$. Those values are not used: every hypothesis looks only at $x < a$, and $g$ need not equal $f$ at $a$."
+   ],
+   "weak": [
+    "One real variable only. For flows one needs a version with space variables too.",
+    "Nothing is said about $g$ beyond $a$, and $g$ is not unique."
+   ],
+   "questions": [
+    "Is the case k = 0, the limit of f itself, included as it should be?",
+    "Is the conclusion strong enough to be called “f extends smoothly past a”?",
+    "Do you see a case where the hypotheses hold in Lean but not on paper?"
+   ]
+  },
+  {
+   "id": "ns-square-blowup",
+   "subject": "Ordinary differential equations",
+   "know": "a first course on differential equations",
+   "words": "Let $a > 0$. (1) If $u(0) = a$ and $u' = u^2$ on $[0,T)$, then $T \\le 1/a$ and $u(t) = a/(1-at)$ on $[0,T)$. (2) That formula solves the equation on $[0,1/a)$. (3) It tends to $+\\infty$ as $t \\to 1/a$ from below.",
+   "tex": "u' = u^2,\\ u(0) = a > 0 \\;\\Longrightarrow\\; T \\le \\tfrac1a,\\quad u(t) = \\frac{a}{1-at} \\to \\infty \\ \\text{ as } t \\to \\tfrac1a^{-}",
+   "lines": [
+    [
+     "theorem square_blowup (a : ℝ) (ha : 0 < a) :",
+     "Let $a > 0$."
+    ],
+    [
+     "(∀ (T : ℝ) (u : ℝ → ℝ), u 0 = a →",
+     "Part 1. For every $T$ and every function $u$ with $u(0) = a$ …"
+    ],
+    [
+     "(∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ 2) (Ico 0 T) t) →",
+     "… that has derivative $u(t)^2$ at every $t \\in [0,T)$, one-sided at 0, …"
+    ],
+    [
+     "T ≤ 1 / a ∧ ∀ t ∈ Ico 0 T, u t = a / (1 - a * t)) ∧",
+     "… $T \\le 1/a$, and $u$ is given by the formula on $[0,T)$. And:"
+    ],
+    [
+     "(∀ t ∈ Ico 0 (1 / a), HasDerivAt (fun s => a / (1 - a * s)) ((a / (1 - a * t)) ^ 2) t) ∧",
+     "Part 2. For $t \\in [0,1/a)$ the formula has the derivative $u(t)^2$. And:"
+    ],
+    [
+     "Tendsto (fun t => a / (1 - a * t)) (𝓝[<] (1 / a)) atTop",
+     "Part 3. The formula tends to $+\\infty$ as $t$ tends to $1/a$ from below."
+    ]
+   ],
+   "traps": [
+    "`HasDerivWithinAt` says that the derivative exists and has this value. The “0 where there is none” rule plays no part.",
+    "If $T \\le 0$ the interval $[0,T)$ is empty and part 1 says only $T \\le 1/a$, which is true.",
+    "At $t = 1/a$ Lean’s formula gives $a/0 = 0$. No part of the statement uses that value."
+   ],
+   "weak": [
+    "A textbook example. It proves nothing about the Navier–Stokes equations, although we list it on the way there.",
+    "Only $a > 0$, and only times from 0 on."
+   ],
+   "questions": [
+    "Do the three parts together say “the solution blows up exactly at time 1/a”?",
+    "Is a one-sided derivative at time 0 the right notion here?",
+    "Is anything missing that a textbook would include?"
+   ]
+  },
+  {
+   "id": "ns-scaling",
+   "subject": "Fluid dynamics",
+   "know": "the Navier–Stokes equations",
+   "words": "Let $(u,p)$ be a smooth solution of the unforced Navier–Stokes equations on $\\mathbb{R}^n$ for $t \\ge 0$, and let $\\ell > 0$. Then $\\ell\\,u(\\ell^2 t, \\ell x)$ with $\\ell^2 p(\\ell^2 t, \\ell x)$ is one too, with the same $\\nu$. For every $t \\ge 0$ its energy at time $t$ is $\\ell^{2-n}$ times the energy of $u$ at time $\\ell^2 t$.",
+   "tex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\quad p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
+   "lines": [
+    [
+     "theorem scaling {n : ℕ} {ν l : ℝ} (hl : 0 < l)",
+     "Let $n$ be a natural number, $\\nu$ and $\\ell$ real, $\\ell > 0$."
+    ],
+    [
+     "{u : ℝ → Space n → Space n} {p : ℝ → Space n → ℝ}",
+     "$u$ is a velocity and $p$ a pressure. Time comes first here, then the place."
+    ],
+    [
+     "(h : IsSolution ν u p) :",
+     "Suppose that $(u,p)$ is a solution, as defined below."
+    ],
+    [
+     "IsSolution ν (fun t x => l • u (l ^ 2 * t) (l • x)) (fun t x => l ^ 2 * p (l ^ 2 * t) (l • x)) ∧",
+     "Then the zoomed pair is a solution with the same $\\nu$. `•` multiplies a vector by a number. And:"
+    ],
+    [
+     "∀ t ≥ 0, ∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2 =",
+     "for every $t \\ge 0$, the integral of the square of the zoomed velocity …"
+    ],
+    [
+     "l ^ (2 - (n : ℤ)) * ∫ x, ‖u (l ^ 2 * t) x‖ ^ 2",
+     "… is $\\ell^{2-n}$ times that of $u$ at time $\\ell^2 t$."
+    ]
+   ],
+   "traps": [
+    "$2-n$ is computed in the integers (`(n : ℤ)`), so it is $-1$ in space. In the natural numbers it would be 0.",
+    "If the energy is infinite, Lean writes 0 for both integrals, and the second part then says $0 = 0$."
+   ],
+   "weak": [
+    "It says nothing about blow-up, and nothing about whether solutions exist.",
+    "Our words on the theorem’s page say that in space the zoomed flow has less energy. That is so for $\\ell > 1$ only.",
+    "Any real $\\nu$ is allowed, even a negative one.",
+    "The definition of a solution was written for this project. It is not Clay’s."
+   ],
+   "questions": [
+    "Are the powers of ℓ right for velocity, pressure, time and energy?",
+    "Is IsSolution a fair definition of a smooth solution without force?",
+    "Is it acceptable that the momentum equation is asked for t > 0 only, since smoothness gives t = 0?"
+   ]
+  },
+  {
+   "id": "ns-periodic-uniqueness",
+   "subject": "Fluid dynamics",
+   "know": "the Navier–Stokes equations",
+   "words": "Let $\\nu \\ge 0$. Let $(v,p)$ and $(w,q)$ be smooth solutions of the Navier–Stokes equations on $\\mathbb{R}^n \\times [0,\\infty)$, periodic in space with period 1 in each coordinate, pressures included, with the same $\\nu$, the same force and the same start. Then $v = w$ for all $t \\ge 0$.",
+   "tex": "v(\\cdot,0) = w(\\cdot,0) = u_0 \\;\\Longrightarrow\\; v(x,t) = w(x,t) \\quad \\text{for all } x \\in \\mathbb{R}^n,\\ t \\ge 0",
+   "lines": [
+    [
+     "theorem periodic_uniqueness {nu : ℝ} (hnu : 0 ≤ nu)",
+     "Let $\\nu \\ge 0$. A line above it says that $n$ is any natural number."
+    ],
+    [
+     "{u₀ : Space n → Space n} {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}",
+     "$u_0$ is the start, $f$ the force, $v$ and $w$ two velocities, $p$ and $q$ two pressures. The place comes first here, then time."
+    ],
+    [
+     "(hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)",
+     "$(v,p)$ is a periodic solution with this start and force, as defined below."
+    ],
+    [
+     "(hw : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f w q) :",
+     "So is $(w,q)$, with the same $u_0$ and $f$."
+    ],
+    [
+     "∀ t ≥ 0, ∀ x, v x t = w x t",
+     "Then the two velocities agree at every $x$ and every $t \\ge 0$."
+    ]
+   ],
+   "traps": [
+    "For $t < 0$ nothing is claimed. Lean’s functions have values there, but they have no meaning.",
+    "Despite the long name, `NavierStokesExistenceAndSmoothnessPeriodic` is only the condition of being a solution. The theorem does not say that one exists."
+   ],
+   "weak": [
+    "Only smooth solutions, with a periodic pressure. Uniqueness of weak solutions is a different and much harder question.",
+    "It says nothing about the two pressures. They agree up to a function of time.",
+    "If no solution exists for some start and force, the theorem says nothing about them.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures, with small changes that are listed in the file."
+   ],
+   "questions": [
+    "Does the definition of a periodic solution match the one that you would use?",
+    "Is it right that the pressure must be periodic too?",
+    "Is ν = 0, the Euler equations, rightly included?",
+    "Do our words make it clear that existence is not proved?"
+   ]
+  },
+  {
+   "id": "ns-clay-definitions",
+   "subject": "Fluid dynamics",
+   "know": "the Navier–Stokes equations; Clay’s problem text helps",
+   "words": "Five tests of a definition of “solution” that was written for Clay’s Navier–Stokes problem. (1) The fluid at rest is a solution on all of space, with bounded energy. (2) A constant flow is a periodic solution. (3) The flow $x \\mapsto x$ in space starts no solution, whatever the force. (4) If the pressure need not be periodic, the flow $t\\,c$ with pressure $-\\langle c, x\\rangle$ starts at rest and speeds up without force. (5) With a periodic pressure that cannot happen, for $c \\ne 0$.",
+   "tex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
+   "lines": [
+    [
+     "theorem clay_definitions_sane :",
+     "The name. The claim is five statements joined by “and” (`∧`)."
+    ],
+    [
+     "-- rest is a solution on all of space, from allowed data (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (0 : Space n → Space n) ∧ ForceConditionDecay (0 : Space n → ℝ → Space n) ∧",
+     "Test 1. In every dimension and for every real $\\nu$, the start 0 and the force 0 satisfy Clay’s conditions of decay, and …"
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessRn (n := n) nu 0 0 0 0) ∧",
+     "… velocity 0 with pressure 0 is a solution of bounded energy. The four zeros are start, force, velocity and pressure."
+    ],
+    [
+     "-- a constant flow is a periodic solution (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (fun _ : Space n => c) ∧ NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ => c) 0 (fun _ _ => c) (fun _ _ => 0)) ∧",
+     "Test 2. The constant start $c$ is allowed, and the constant flow $c$ with pressure 0 is a periodic solution without force."
+    ],
+    [
+     "-- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force (∀ (nu : ℝ) (f : Space 3 → ℝ → Space 3), ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (fun x => x) f v p) ∧",
+     "Test 3. In dimension 3, no velocity and pressure solve the equations with the start $u_0(x) = x$."
+    ],
+    [
+     "-- with a pressure that is not periodic, a fluid at rest can speed up without any force (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu 0 0 (fun _ t => t • c) (fun x _ => -inner ℝ c x)) ∧",
+     "Test 4. $v(x,t) = t\\,c$ with $p(x,t) = -\\langle c, x \\rangle$ solves the equations with start 0 and force 0. Nothing is asked about periods here."
+    ],
+    [
+     "-- a periodic pressure rules that out (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ 0 → ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t => t • c) p)",
+     "Test 5. For $c \\neq 0$ no periodic pressure makes $t\\,c$ a solution."
+    ]
+   ],
+   "traps": [
+    "Test 3 is true for a simple reason: the divergence of $x \\mapsto x$ is 3, and a solution must have divergence 0 at the start. It tests that this condition is really there.",
+    "`fun _ t => t • c` takes a place, ignores it, and gives $t$ times $c$."
+   ],
+   "weak": [
+    "**This proves none of Clay’s four statements, and it is no step towards one.**",
+    "Five tests cannot show that the definitions say what Clay means. They only rule out some mistakes. Your reading of the definitions is worth more than the theorem.",
+    "The condition of being a solution does not ask that the force is smooth. Clay’s statements ask for that separately.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures, with small changes that are listed in the file."
+   ],
+   "questions": [
+    "Do the definitions of a solution, on all of space and periodic, match Clay’s problem text as far as you know it?",
+    "Are the conditions on the start and on the force (smoothness and decay) right?",
+    "Do the five tests say what our words say?",
+    "Is there a sixth test that you would want to see?"
+   ]
+  },
+  {
+   "id": "example-exists-prime-ge",
+   "subject": "Elementary number theory, a warm-up",
+   "know": "what a prime is",
+   "words": "For every natural number $n$ there is a prime $p \\ge n$.",
+   "tex": "\\forall n \\in \\mathbb{N}\\ \\ \\exists\\, p \\ge n:\\quad p \\text{ is prime}",
+   "lines": [
+    [
+     "theorem exists_prime_ge (n : ℕ) :",
+     "Let $n$ be a natural number."
+    ],
+    [
+     "∃ p, n ≤ p ∧ p.Prime",
+     "Then there is a $p$ with $n \\le p$, and $p$ is prime. Lean works out by itself that $p$ is a natural number."
+    ]
+   ],
+   "traps": [],
+   "weak": [
+    "The title says “above every $n$”, but the statement says “at least $n$”. Take $n+1$ in place of $n$ to get the title.",
+    "It is already in Mathlib. We use it to test our tools."
+   ],
+   "questions": [
+    "Do the words and the Lean statement say the same?",
+    "Does the title promise more than the statement gives, in a way that matters?",
+    "Was this page clear enough to show you how a review works?"
+   ]
+  }
+ ],
+ "definitions": {
+  "NavierStokes:Space": "$\\mathbb{R}^n$ with its usual distance.",
+  "NavierStokes:divergence": "The sum over $i$ of the $i$-th coordinate of the derivative of $v$ in the direction $e_i$, that is, $\\sum_i \\partial v_i / \\partial x_i$.",
+  "ClayNavierStokes:Space": "$\\mathbb{R}^n$ with its usual distance.",
+  "ClayNavierStokes:divergence": "The trace of the derivative, that is, $\\sum_i \\partial v_i / \\partial x_i$. If $v$ has no derivative, this is 0. Everywhere below, $v$ is also asked to be smooth.",
+  "ClayNavierStokes:IsOnePeriodic": "$f(x + e_i) = f(x)$ for every $x$ and every coordinate direction $e_i$.",
+  "ClayNavierStokes:InitialVelocityCondition": "The start $u_0$ has divergence 0 and is smooth.",
+  "ClayNavierStokes:InitialVelocityConditionDecay": "Also, every derivative of $u_0$ decays faster than any power: for all $m$ and $K$ there is $C$ with $|D^m u_0(x)| \\le C/(1+|x|)^K$. The word `extends` means “and all the conditions of”.",
+  "ClayNavierStokes:InitialVelocityConditionPeriodic": "Also, $u_0$ is periodic.",
+  "ClayNavierStokes:ForceCondition": "The force is smooth on $\\mathbb{R}^n \\times [0,\\infty)$. `↿f` is $f$ as a function of the pair $(x,t)$.",
+  "ClayNavierStokes:ForceConditionDecay": "Also, every derivative of the force, in space and time, is at most $C/(1+|x|+t)^K$ for $t \\ge 0$, with $C$ depending on the order and on $K$.",
+  "ClayNavierStokes:NavierStokesExistenceAndSmoothness": "$(v,p)$ is a solution: for all $x$ and $t \\ge 0$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f$ and $\\operatorname{div} v = 0$; $v(x,0) = u_0(x)$; and $v$ and $p$ are smooth on $\\mathbb{R}^n \\times [0,\\infty)$. `derivWithin … (Set.Ici 0)` is the time derivative, one-sided at $t = 0$.",
+  "ClayNavierStokes:NavierStokesExistenceAndSmoothnessRn": "Also, at each time $v$ is square-integrable (`MemLp … 2`), and one number $E$ bounds the integral of $|v|^2$ at all times.",
+  "ClayNavierStokes:NavierStokesExistenceAndSmoothnessPeriodic": "Also, $v$ and $p$ are periodic in space at every time $t \\ge 0$.",
+  "Erdos889:v": "`(n + k).primeFactors` is the set of primes that divide $n+k$, each once. `filter` keeps those $p$ that divide no $n+i$ with $i$ in `range k`, which is $0, 1, \\dots, k-1$. `card` counts them. For $k = 0$ nothing is excluded, so $v(n,0)$ is the number of primes that divide $n$.",
+  "Erdos889:v₀": "The supremum of $v(n,k)$ over all natural $k$. It lives in `ℕ∞`, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.",
+  "Erdos269:HasPrimeFactorsIn": "$n > 0$, and every prime that divides $n$ is in $P$. The number 1 qualifies.",
+  "Erdos269:a": "`Nat.nth` lists the numbers with this property in increasing order, counting from 0. So $a_0 = 1$.",
+  "Erdos269:partialLcm": "The least common multiple of $a_0, \\dots, a_{n-1}$. `range n` is $0, \\dots, n-1$. For $n = 0$ the list is empty, and Lean’s value is 1.",
+  "Erdos269:series": "The sum of $1/\\operatorname{lcm}(a_0,\\dots,a_{n-1})$ over all $n = 0, 1, 2, \\dots$",
+  "Johnson:johnson": "The vertices are the subsets `s` of an $n$-element set (`Fin n`) with $k$ elements. `#` counts elements. Two subsets are joined if $|s \\cap t| + 1 = k$. The other two lines prove that the relation is symmetric and that no vertex is joined to itself.",
+  "Johnson:notation-johnson": "Allows `J(n, k)` as a way to write `johnson n k`.",
+  "Erdos1084:unitDistNum": "`s.sym2` is the set of unordered pairs from `s`, including each point paired with itself. The filter keeps the pairs at distance exactly 1, so a point paired with itself, at distance 0, drops out. `#` counts.",
+  "Erdos1084:Metric.IsSeparated'": "Any two different points of `s` are at distance at least $\\varepsilon$. `edist` is the distance, as a number from 0 to infinity.",
+  "Erdos1084:notation-EuclideanSpace": "Allows `ℝ^ d` for $d$-dimensional Euclidean space, with the usual distance.",
+  "Erdos1084:f": "The supremum (`⨆`) of the number of unit distances, over all finite sets `s` with $n$ points and distances at least 1.",
+  "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy."
+ }
+}
