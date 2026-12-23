@@ -1053,5 +1053,34 @@
     "output": "6866699cb409"
    }
   ]
+ },
+ {
+  "problem": "ns-scaling",
+  "n": 1,
+  "render": "ns-scaling-503",
+  "sha256": "75fe85fb63e9",
+  "cut": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "alt": "A big and a small round plate lie on a workbench. The same white spiral with three arms is painted on both: the small plate is a copy of the big one. A pink axolotl points at the big one and a small robot at the small one.",
+  "checked": "2 plates, 435 and 217 pixels wide: the small one is half as wide. Both spirals have 3 arms that turn the same way and start at the same angles.",
+  "faults": "The end of one arm on the small spiral is slightly crooked. The robot's face has no smile. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-scaling/layout.webp, as PNG c1b41dcf62e2"
+    ],
+    "seed": 503,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams, hanging glass globes with air plants, soft green trees outside. Keep the composition, camera and every object of picture 2 exactly where it is. On a wooden workbench lie exactly two flat round terracotta plates painted blue, one big and one small, half as wide. On each plate the same white spiral with three curved arms is painted, exactly as in picture 2; the small plate is an exact smaller copy of the big plate. The plates are flat and dry, nothing stands on them. On the right on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing at the small plate. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar; it points at the big plate. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "hooks, handles, bowls, water, dashes, different spirals, third plate, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "75fe85fb63e9"
+   }
+  ]
  }
 ]
