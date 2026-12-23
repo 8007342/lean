@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lean progress board</title><meta name="description" content="Hard mathematics proved in the open with small cooperating agents: what Lean has checked here, and how each proof came about.">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<title>Lean progress board</title><meta name="description" content="22 known theorems, proved in Lean by AI agents and checked by the Lean kernel: what is known, what is ours, and what nobody has reviewed yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/findings.css"></head>
 <body><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li><a href="/" aria-current="page">Home</a></li>
+<li><a href="/findings/">Findings</a></li>
 <li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 22 read</span></a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
 <li class="way"><p>How far to trust 23 known theorems</p><ol><li><span>Statement in Lean</span> <b>22 of 23</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 22</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:22"></span></span></li></ol></li>
@@ -28,9 +29,90 @@
 <li><a href="/centilean/">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
-<main id="main" class="wide">
-<section class="intro"><h1>Hard mathematics, proved in the open, one checked step at a time</h1>
-<figure class="cast"><svg viewBox="0 0 420 236" role="img" aria-label="Tlatoāni, a pink axolotl, looks with interest at a wobbly tower of blocks. Mācron, a tiny robot, stands on top and reaches up with one more."><path d="M10 226 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/><g transform="translate(382 226) scale(0.9)"><g fill="none" stroke="#7FA06A" stroke-width="5" stroke-linecap="round"><path d="M0 0 Q-6 -24 -26 -30 M0 0 Q-2 -30 -12 -44 M0 0 Q2 -32 8 -48 M0 0 Q6 -26 24 -36 M0 0 Q12 -14 32 -14 M0 0 Q-12 -12 -32 -10"/></g><path d="M-2 -10 Q0 -26 4 -34" stroke="#EC6F7B" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="translate(14 0) scale(0.98)"><path class="tail" d="M138 188 C178 196 202 170 190 128 C216 160 208 216 140 214 Z" fill="#F7B4AB" stroke="#EE9C97" stroke-width="2"/>
+<main id="main" class="wide home">
+<section class="first"><div><h1>Known theorems, proved again in Lean, in the open</h1>
+<p class="lead">Here are 22 proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. For two of the theorems we found no other Lean proof when we searched on 21 December 2026.</p>
+<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest and strongest theorems</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="/review/"><strong>Needs human review</strong><span>No person has read any of these Lean statements yet.</span></a></nav></div>
+<aside class="claims" aria-labelledby="claims-h"><h2 id="claims-h">What we do not claim</h2><ul>
+<li><strong>No new mathematics is claimed.</strong> Every theorem here was known. What may be new is a proof in Lean.</li>
+<li><strong>No person has read any of these Lean statements yet.</strong> Lean checks the proof, not whether the statement says what it should.</li>
+<li><strong>We have proved none of the Millennium problems.</strong></li></ul></aside></section>
+<section class="wordsbox" aria-label="Three words that say where a statement comes from"><p>Three words on this site say where a statement comes from:</p><dl class="words"><div><dt><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span></dt><dd>Published elsewhere, by others. Follow the link to check it.</dd></div><div><dt><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span></dt><dd>A known theorem. The Lean proof was written in this project.</dd></div><div><dt><span class="origin o-measured" title="A number from our own runs. Nobody else has repeated it.">Measured here</span></dt><dd>A number from our own runs. Nobody else has repeated it.</dd></div></dl></section>
+
+<section id="results"><h2>The newest and strongest results</h2>
+<div class="results"><article class="result themed big" style="--a:#6b3fa0;--ad:#c4a3f0">
+<div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A vertical strip with dots on its middle line. Along the right edge a shaded border gets thinner towards the top, but slowly." focusable="false">
+<path class="ft" d="M116 96 V4 H105 C103 30 98 60 88 96 Z"/>
+<path class="si" d="M44 4 V96 M116 4 V96"/>
+<path class="si" d="M80 4 V96" stroke-dasharray="3 5"/>
+<path class="sa" d="M105 4 C103 30 98 60 88 96"/>
+<circle class="sa" cx="80" cy="82" r="3"/><circle class="sa" cx="80" cy="58" r="3"/><circle class="sa" cx="80" cy="40" r="3"/><circle class="sa" cx="80" cy="26" r="3"/><circle class="sa" cx="80" cy="13" r="3"/>
+</svg></div>
+<div class="rbody"><h3><a href="/p/zeta-classical-zero-free/">De la Vallée-Poussin’s zero-free region</a></h3>
+<p class="st">There is a constant <math><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow></math> such that <math><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math> whenever <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mi>|</mi><mo>≥</mo><mn>3</mn></mrow></math> and <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mi>c</mi><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mi>|</mi></mrow></mfrac></mstyle></mrow></math>.</p>
+<p><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> Published by de la Vallée-Poussin in 1899. Wider regions are known.</p>
+<p><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> A Lean proof, with some constant <math><mi>c</mi></math> that we do not compute. Finished on 23 December 2026. </p>
+<p><strong>In Lean elsewhere:</strong> Not searched yet.</p>
+<p class="small">The strongest statement about the zeta function that has a proof here.</p>
+<p class="rlinks"><a href="/p/zeta-classical-zero-free/">The proof, explained<span class="vh">: De la Vallée-Poussin’s zero-free region</span></a> <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis#Zero-free_regions">Zero-free regions (Wikipedia)</a> <a class="chip s-pending" href="/review/#zeta-classical-zero-free">Needs quick human review</a></p></div></article>
+<article class="result themed big" style="--a:#5f6b00;--ad:#cbd860">
+<div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Six bars above a line. Each is lower than the one before, by less and less." focusable="false">
+<path class="si" d="M12 90 H150"/>
+<path class="ft" d="M16 90 V14 H30 V90 Z M38 90 V44 H52 V90 Z M60 90 V56 H74 V90 Z M82 90 V63 H96 V90 Z M104 90 V67 H118 V90 Z M126 90 V70 H140 V90 Z"/>
+<path class="sa" d="M16 14 H30 M38 44 H52 M60 56 H74 M82 63 H96 M104 67 H118 M126 70 H140"/>
+</svg></div>
+<div class="rbody"><h3><a href="/p/mertens-third/">Mertens’ third theorem</a></h3>
+<p class="st"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi><mstyle scriptlevel="0" displaystyle="true"><mrow><munder><mo movablelimits="false">∏</mo><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></munder></mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>p</mi></mfrac><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow></mstyle></mrow></math> tends to a positive number as <math><mi>x</mi></math> grows. The product runs over primes <math><mi>p</mi></math>.</p>
+<p><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> Franz Mertens, 1874, with the value of the limit, <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>γ</mi></mrow></msup></math>.</p>
+<p><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> A Lean proof that a positive limit exists. We do not prove its value. Finished on 23 December 2026. </p>
+<p><strong>In Lean elsewhere:</strong> Not searched yet.</p>
+<p class="small">It rests on our Lean proofs of Mertens’ first and second theorems.</p>
+<p class="rlinks"><a href="/p/mertens-third/">The proof, explained<span class="vh">: Mertens’ third theorem</span></a> <a href="https://en.wikipedia.org/wiki/Mertens%27_theorems">Mertens’ theorems (Wikipedia)</a> <a class="chip s-pending" href="/review/#mertens-third">Needs quick human review</a></p></div></article></div>
+<div class="results three"><article class="result themed" style="--a:#9a4a00;--ad:#f0b060">
+<img src="/art/erdos-889-v0-gt-1-800.webp" srcset="/art/erdos-889-v0-gt-1-800.webp 800w, /art/erdos-889-v0-gt-1.webp 1600w" sizes="(min-width:50rem) 21rem, 100vw" width="1600" height="1000" alt="A small robot with a basket crosses a pond on stepping stones. The next stone holds two seeds, one yellow and one blue. The other stones hold one seed or none." loading="lazy">
+<div class="rbody"><h3><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes</a></h3>
+<p class="st">For every <math><mi>n</mi></math> except 0, 1, 2, 3, 4, 7, 8 and 16, some <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> with <math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math> has at least two prime factors greater than <math><mi>k</mi></math>.</p>
+<p><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> Erdős and Selfridge, 1967. They asked whether the number of such primes grows without bound. That is a different question.</p>
+<p><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> A Lean proof of the lower bound only. Finished on 20 December 2026. </p>
+<p><strong>In Lean elsewhere:</strong> No other Lean proof found.</p>
+<p class="small">A published theorem that the Erdős problems site cites.</p>
+<p class="rlinks"><a href="/p/erdos-889-v0-gt-1/">The proof, explained<span class="vh">: Erdős 889: two new primes</span></a> <a href="https://www.erdosproblems.com/889">Problem 889 (erdosproblems.com)</a> <a class="chip s-pending" href="/review/#erdos-889-v0-gt-1">Needs quick human review</a></p></div></article>
+<article class="result themed" style="--a:#00701a;--ad:#5fd07a">
+<img src="/art/erdos-269-infinite-800.webp" srcset="/art/erdos-269-infinite-800.webp 800w, /art/erdos-269-infinite.webp 1600w" sizes="(min-width:50rem) 21rem, 100vw" width="1600" height="1000" alt="A pink axolotl gathers golden light in a glass jar. Beside it a row of open crates, each big enough to hold the one before it, runs out of the picture into bright light. Over each crate hangs a drop of light, each smaller than the last." loading="lazy">
+<div class="rbody"><h3><a href="/p/erdos-269-infinite/">Erdős 269: the infinite case</a></h3>
+<p class="st">Take infinitely many primes and list the numbers built only from them, <math><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>&lt;</mo><msub><mi>a</mi><mn>2</mn></msub><mo>&lt;</mo><mi>⋯</mi></mrow></math>. Then <math><mrow><msub><mo movablelimits="false">∑</mo><mi>n</mi></msub><mn>1</mn><mi>/</mi><mspace width="0.1667em"></mspace><mi>lcm</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>a</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is irrational.</p>
+<p><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> Erdős called this case a simple exercise. The case of finitely many primes is the real question, and we do not touch it.</p>
+<p><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> A Lean proof of the infinite case. Finished on 21 December 2026. </p>
+<p><strong>In Lean elsewhere:</strong> No other Lean proof found. Since that search, the problem’s page links a Lean file that “claims an affirmative proof”. We could not open it on 23 December 2026, so we do not know whether it covers this case.</p>
+<p class="small">Our longest argument in lemmas: 13 of them, planned first and proved one by one.</p>
+<p class="rlinks"><a href="/p/erdos-269-infinite/">The proof, explained<span class="vh">: Erdős 269: the infinite case</span></a> <a href="https://www.erdosproblems.com/269">Problem 269 (erdosproblems.com)</a> <a class="chip s-pending" href="/review/#erdos-269-infinite">Needs quick human review</a></p></div></article>
+<article class="result themed" style="--a:#6b3fa0;--ad:#c4a3f0">
+<img src="/art/erdos-835-800.webp" srcset="/art/erdos-835-800.webp 800w, /art/erdos-835.webp 1600w" sizes="(min-width:50rem) 21rem, 100vw" width="1600" height="1000" alt="Five seed trays lie on a workbench, each with six seeds and a ribbon of its own colour. A small robot holds up a sixth tray without a ribbon, and a pink axolotl wonders what to do." loading="lazy">
+<div class="rbody"><h3><a href="/p/erdos-835/">Erdős 835: 3 ≤ k ≤ 8</a></h3>
+<p class="st">For <math><mrow><mn>3</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mn>8</mn></mrow></math>, the <math><mi>k</mi></math>-element subsets of <math><mrow><mn>2</mn><mi>k</mi></mrow></math> points cannot be coloured with <math><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> colours so that subsets differing by one swap get different colours.</p>
+<p><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> The six chromatic numbers were known from tables. Whether any <math><mrow><mi>k</mi><mo>&gt;</mo><mn>2</mn></mrow></math> works is the open question.</p>
+<p><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> A Lean proof of all six cases. For <math><mrow><mi>k</mi><mo>=</mo><mn>4</mn></mrow></math> and 6, Lean checks a tree of cases that a program found. Finished on 20 December 2026. </p>
+<p><strong>In Lean elsewhere:</strong> Partly proved in Lean elsewhere.</p>
+<p class="small">A finite search turned into a proof that the kernel checks.</p>
+<p class="rlinks"><a href="/p/erdos-835/">The proof, explained<span class="vh">: Erdős 835: 3 ≤ k ≤ 8</span></a> <a href="https://www.erdosproblems.com/835">Problem 835 (erdosproblems.com)</a> <a class="chip s-pending" href="/review/#erdos-835">Needs quick human review</a></p></div></article></div>
+<p class="small">The first two are the newest and strongest. We chose the other three because our search found no Lean proof elsewhere for all or part of them. That does not mean that ours is the first. <a href="/findings/#theorems">All 22 theorems, with what exists elsewhere</a>.</p>
+<aside class="call" aria-labelledby="call-h"><div><h2 id="call-h">Needs quick human review</h2>
+<p><strong>No person has read any of these Lean statements yet.</strong> Lean checks that a proof fits its statement. It cannot check that the statement says what the theorem means. If you know one of these theorems, a few minutes of your reading are worth more than another run of our machines.</p></div>
+<p><a class="go" href="/review/">Review a statement</a></p></aside></section>
+
+<section id="start"><h2>Where to start</h2><div class="paths">
+<div><h3>Ten minutes</h3><ol><li>Open <a href="/p/mertens-third/">Mertens’ third theorem</a> and read the statement in words and in Lean, side by side.</li><li>See <a href="/findings/#glance">our findings at a glance</a>.</li></ol></div>
+<div><h3>One hour</h3><ol><li>Follow the proof of <a href="/p/zeta-classical-zero-free/">the zero-free region</a>. Press a dotted phrase for its definition.</li><li>Read <a href="/findings/">what we found</a>, with the parts that failed and <a href="/findings/#limits">what it does not show</a>.</li><li>Judge <a href="/review/">one statement</a> in your own field.</li></ol></div>
+<div><h3>Check it yourself</h3><ol><li>Copy the project: <a href="https://github.com/8007342/lean">the source is public</a>.</li><li>Run <a href="/findings/#check">two commands</a>. The kernel replays every proof on your computer.</li></ol></div></div></section>
+
+<section class="two"><div><h2>How it works</h2>
+<ol class="how">
+<li><strong>Lock the statement.</strong> We write the theorem in Lean and record its hash, so that nobody can quietly change what is being proved.</li>
+<li><strong>Plan.</strong> A large model splits the proof into lemmas and shows that the theorem follows from them. The gaps are marked <code>sorry</code>.</li>
+<li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
+<li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
+<li><strong>Record.</strong> Plans, dead ends and costs are kept, so that anyone can follow the work or continue it.</li>
+</ol></div><div><figure class="cast"><svg viewBox="0 0 420 236" role="img" aria-label="Tlatoāni, a pink axolotl, looks with interest at a wobbly tower of blocks. Mācron, a tiny robot, stands on top and reaches up with one more."><path d="M10 226 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/><g transform="translate(382 226) scale(0.9)"><g fill="none" stroke="#7FA06A" stroke-width="5" stroke-linecap="round"><path d="M0 0 Q-6 -24 -26 -30 M0 0 Q-2 -30 -12 -44 M0 0 Q2 -32 8 -48 M0 0 Q6 -26 24 -36 M0 0 Q12 -14 32 -14 M0 0 Q-12 -12 -32 -10"/></g><path d="M-2 -10 Q0 -26 4 -34" stroke="#EC6F7B" stroke-width="4" fill="none" stroke-linecap="round"/></g><g transform="translate(14 0) scale(0.98)"><path class="tail" d="M138 188 C178 196 202 170 190 128 C216 160 208 216 140 214 Z" fill="#F7B4AB" stroke="#EE9C97" stroke-width="2"/>
 <g fill="#F7B4AB"><ellipse cx="80" cy="221" rx="17" ry="9"/><ellipse cx="122" cy="221" rx="17" ry="9"/></g>
 <path d="M68 118 C58 146 50 182 50 216 L152 216 C152 182 144 146 134 118 Q100 138 68 118 Z" fill="#EFE0C4"/>
 <path d="M68 118 C62 134 57 152 54 172 L86 172 L101 146 L116 172 L148 172 C146 152 140 134 134 118 L101 146 Z" fill="#276D69"/>
@@ -51,26 +133,13 @@
 <g fill="#276D69"><circle cx="16" cy="109" r="6"/><circle cx="86" cy="55" r="6"/><circle cx="12" cy="49" r="6"/><circle cx="88" cy="49" r="6"/></g>
 <rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
 <rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
-<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><rect x="318" y="36" width="26" height="22" rx="4" fill="#62D6D1" stroke="#276D69" stroke-width="2"/></g></svg><figcaption>Tlatoāni built the platform and can’t resist looking in. Mācron is helping. Mostly.</figcaption></figure>
-<p>Tillandsias is a platform where many small AI agents work together: some in the cloud, some on one ordinary workstation. Here we point it at mathematics. The agents plan and prove, and Lean, a proof checker, decides what counts.</p>
-<p>We aim high: at all seven Millennium problems. Where others already have a proof or a claim, we want to check it, extend it and explain it. Our furthest target is a second, independent Lean proof of two Navier–Stokes cases. We start small, with known results, so that every part of the method can be tested.</p>
-<p>We publish the way each proof was found as well as the proof: the plan, the dead ends, the cost, and points where anyone can pick up the work. If the method helps us, it should help other researchers too.</p>
-</section>
-<section><h2>How it works</h2>
-<ol class="how">
-<li><strong>Lock the statement.</strong> We copy a problem from a trusted source into Lean and record its hash, so nobody can quietly change what is being proved.</li>
-<li><strong>Plan.</strong> A large model splits the proof into lemmas. It shows that the theorem follows from them while they are still gaps, marked <code>sorry</code>.</li>
-<li><strong>Prove.</strong> Smaller models each take one lemma and try to close it. Lean compiles every attempt.</li>
-<li><strong>Check.</strong> A script asks the Lean kernel to replay the proof. Only then does a page say that a problem is checked here.</li>
-<li><strong>Record.</strong> Every step is kept, so you can walk back from the result to the start, open any snapshot, and continue from it.</li>
-</ol>
-<p>Tillandsias gives each project its own safe workspace, with the agents, the tools and a queue for heavy jobs. Splitting the work into small, focused jobs is the idea we are testing: each agent needs little context, and a weak one can waste time but cannot get a false proof accepted.</p></section>
+<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><rect x="318" y="36" width="26" height="22" rx="4" fill="#62D6D1" stroke="#276D69" stroke-width="2"/></g></svg><figcaption>Tlatoāni built the platform and can’t resist looking in. Mācron is helping. Mostly.</figcaption></figure><p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
 <section class="two"><div><h2>What works today</h2>
-<ul><li>Checked by the Lean kernel here: Example: a prime at or above every n; Erdős 1084: easy upper bound in the plane; Erdős 889: two new primes; Erdős 269: the infinite-P case is irrational; Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8; Toy blow-up: u′ = u²; Navier–Stokes: the scaling law; Navier–Stokes: the energy cancellation; Ladyzhenskaya’s inequality in the plane; Clay’s Navier–Stokes statements: tests of the definitions; Smooth periodic Navier–Stokes flows are unique; Sobolev’s inequality in space; Mertens’ first theorem; The Loomis–Whitney inequality in space; The Pólya–Vinogradov inequality; Mertens’ second theorem; Smooth functions that settle down can be continued; How many zeros zeta has near a given height; Liouville’s theorem in every dimension; A region without zeros of zeta; Mertens’ third theorem, without the value of its constant; De la Vallée-Poussin’s zero-free region.</li><li>Not started: Sperner's lemma.</li><li>Each problem’s page says who wrote the proof, and links the proofs we know of elsewhere.</li><li>One agent can plan and prove a theorem alone, and a planner can share the lemmas out to smaller provers. Every run is recorded.</li></ul>
+<ul><li>22 theorems are checked by the Lean kernel here, the last time on 23 December 2026.</li><li>Not started: Sperner's lemma.</li><li>A search finds lemmas of Lean’s library by their meaning. <a href="/findings/#search">How good it is, beside others</a>.</li><li><a href="/progress/">The progress page</a> shows when each proof was finished, who wrote it, and what is slow today.</li></ul>
 </div><div><h2>Not yet</h2>
-<ul><li>Local models and Local Experts, small tools on the same computer that look things up for the agents, have not yet contributed to a proof. <a href="/progress/">The progress page</a> counts who closed each lemma.</li><li>We have not shown that a team of agents is faster or cheaper than one agent. The runs so far are of different problems, so they cannot be compared. A fair test is planned.</li><li>No page shows a chance of success. <a href="/centilean/">CentiLEAN</a> explains why.</li><li>We have proved none of the Millennium problems.</li></ul>
+<ul><li>The better search has not made proving faster. <a href="/findings/#proving">We tested it</a>.</li><li>Local models have not yet contributed to a proof that is shown here. Large cloud models wrote nearly all of them.</li><li>One trial says that several agents are quicker than one and cost more. One trial is not enough.</li><li>No page shows a chance of success. <a href="/centilean/">CentiLEAN</a>, our proposal for recording a search, explains why.</li></ul>
 </div></section>
-<section><h2>The problems</h2>
+<section id="problems"><h2>All problems</h2>
 <h3 class="grouphead">Primes and the zeta function</h3><p class="small">How the primes are spread, and where the zeros of the zeta function cannot be.</p><div class="cards"><article class="card themed" style="--a:#a0306e;--ad:#f0a0cc"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A staircase that climbs one step at each prime, next to the smooth curve of the logarithm. They stay close." focusable="false">
 <path class="sa" d="M10 88 C30 52 80 30 152 18"/>
 <path class="si" d="M10 88 H20 V76 H30 V63 H50 V52 H70 V43 H92 V36 H112 V30 H134 V22 H152"/>
@@ -409,8 +478,5 @@
 </svg></div>
 <h3><a class="stretch" href="/millennium/poincare/">The Poincaré conjecture</a></h3>
 <p class="chip s-millennium">Not proved here</p><p>The one Millennium problem that is solved.</p></article></div></section>
-<section><h2>How we measure progress</h2>
-<p><a href="/progress/">The progress page</a> shows which lemmas are closed, who closed them, and what the attempts cost.</p>
-<p>A proof search does not end with one number that means “nearly there”. <a href="/centilean/">CentiLEAN</a> is our proposal for what to track instead. It is a proposal under review.</p></section>
 </main><footer class="wide"><p><a href="https://github.com/8007342/lean">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>
 </body></html>

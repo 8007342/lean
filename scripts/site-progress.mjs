@@ -1,11 +1,13 @@
-// The progress page (/progress/): what is closed, who closed it, and what the attempts cost.
+// The progress page (/progress/): what is finished, who did it, what the attempts cost, and what is slow today.
 // Every number is read from the repository at build time: the lemma files and their git history,
 // lean/journal/swarm-1/attempts.jsonl, lean/journal/local-models-1 and lean/journal/local-models-lenovinha.
 // Nothing here may call a whole problem proved: that comes only from the check (status() in site-lib.mjs).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, REPO, FORMAL, read, esc, day as fullDay, status, accentStyle } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, status, accentStyle, origin } from './site-lib.mjs';
+import { declarations } from './proof-page.mjs';
+import { day as fullDay } from './site-findings.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const jsonl = (p) => read(p).trim().split('\n').filter(Boolean).map((l) => JSON.parse(l));
@@ -19,7 +21,7 @@ export const KINDS = {
   lean: { k: 2, label: 'Lean’s own tactics, no model', short: 'Lean’s tactics' },
   local: { k: 3, label: 'Local models', short: 'local models' },
 };
-// The problems on this page, in the order of the runs.
+// The first four problems, whose lemmas went to different workers one by one. The later theorems were each proved in one go.
 const PROBLEMS = ['erdos-1084-easy-upper-d2', 'erdos-889-v0-gt-1', 'erdos-269-infinite', 'erdos-835'];
 const SWARM = 'lean/journal/swarm-1/attempts.jsonl';
 
@@ -104,9 +106,24 @@ export function progressData(problems, modules) {
         || existsSync(join(ROOT, d, 'steps.json')) && JSON.parse(read(`${d}/steps.json`)).problem === r.id);
     return { name: r.short, kind: 'cloud', tokens: dir ? sum(jsonl(`${dir}/spans.jsonl`), (s) => s.attributes.tokens_total) : 0 };
   });
+  // Every theorem with a proof here: its size, and the first commit in which none of its files had a gap.
+  const theorems = problems.filter((p) => status({ ...p, module: modules[p.id] }).id === 'checked').map((p) => {
+    const m = modules[p.id], dir = `lean/LeanBoard/Proofs/${m}`;
+    const files = [`${dir}.lean`, ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.lean')).map((f) => `${dir}/${f}`) : [])];
+    const closed = files.map((f) => {
+      const commits = git('log', '--reverse', '--format=%H %cI', '--', f).trim().split('\n').map((l) => l.split(' '));
+      return commits.find(([c]) => { const s = blob(c, f); return s !== null && !open(s); });
+    });
+    const [commit, at] = closed.reduce((a, b) => (Date.parse(b[1]) > Date.parse(a[1]) ? b : a));
+    const srcs = files.map(read);
+    return { id: p.id, title: p.title, made: p.elsewhere.made, checkedAt: p.check.checkedAt, commit, at: new Date(at).toISOString(), files: files.length,
+      lines: srcs.reduce((a, s) => a + s.trimEnd().split('\n').length, 0),
+      lemmas: srcs.reduce((a, s) => a + declarations(s).filter((d) => d.kind === 'theorem' || d.kind === 'lemma').length, 0) };
+  }).sort((a, b) => a.at.localeCompare(b.at) || a.title.localeCompare(b.title));
+  const checkCommit = git('log', '-1', '--format=%H', '--', 'lean/check-report.json').trim();
   const latest = [...rows.flatMap((r) => r.closed.map((l) => l.at)), ...swarm.map((r) => r.at)].sort().pop();
   const latestClosed = rows.flatMap((r) => r.closed.map((l) => l.at)).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
-  return { rows, latestClosed, swarmWorkers, workstation, laptop, firstRuns, latest, swarmLemmas: new Set(swarm.map((r) => r.lemma).filter((l) => !l.startsWith('sub/'))).size };
+  return { rows, theorems, checkCommit, latestClosed, swarmWorkers, workstation, laptop, firstRuns, latest, swarmLemmas: new Set(swarm.map((r) => r.lemma).filter((l) => !l.startsWith('sub/'))).size };
 }
 
 // ---- pieces --------------------------------------------------------------------------------------
@@ -182,6 +199,21 @@ ${steps.filter((s) => s.at).map((s) => {
 ${legend(used)}`;
 }
 
+// Theorems finished, counted up over the days. A static step line; the table has every theorem.
+function finished(list) {
+  const W = 640, H = 210, L = 30, R = 16, T = 18, B = 30;
+  const t0 = Date.parse(`${list[0].at.slice(0, 10)}T00:00:00Z`), t1 = Math.ceil(Date.parse(list.at(-1).at) / 864e5) * 864e5;
+  const x = (t) => L + ((t - t0) / (t1 - t0)) * (W - L - R), top = Math.ceil(list.length / 5) * 5, y = (v) => T + (1 - v / top) * (H - T - B);
+  const at = [...new Set(list.map((l) => l.at))].map((a) => ({ a, t: Date.parse(a), here: list.filter((l) => l.at === a), n: list.filter((l) => l.at <= a).length }));
+  const days = []; for (let d = t0; d < t1; d += 864e5) days.push(d);
+  return `<div class="scroll"><svg class="tl wide" viewBox="0 0 ${W} ${H}" role="img" aria-label="Theorems finished from ${fullDay(list[0].at)} to ${fullDay(list.at(-1).at)}, counted up to ${list.length}. The table below has every theorem.">
+${[0, 5, 10, 15, 20, 25].filter((v) => v <= top).map((v) => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')}
+${days.map((d) => `<line class="grid" x1="${x(d)}" x2="${x(d)}" y1="${T}" y2="${H - B}"/><text x="${x(d + 432e5)}" y="${H - B + 18}" text-anchor="middle">${new Date(d).getUTCDate()} December</text>`).join('')}
+<path class="line c1" d="M${L} ${y(0)}${at.map((s) => `H${x(s.t).toFixed(1)}V${y(s.n).toFixed(1)}`).join('')}"/>
+${at.map((s) => `<circle class="pt c1" tabindex="0" cx="${x(s.t).toFixed(1)}" cy="${y(s.n).toFixed(1)}" r="4"><title>${esc(`${fullDay(s.a)}, ${hhmm(s.a)} UTC: ${s.here.map((l) => l.title).join('; ')}. ${s.n} in all.`)}</title></circle>`).join('\n')}
+<text class="end" x="${x(at.at(-1).t) - 9}" y="${y(list.length) - 4}" text-anchor="end">${list.length}</text></svg></div>`;
+}
+
 // ---- the page ------------------------------------------------------------------------------------
 
 export function progress(d, shell) {
@@ -191,7 +223,8 @@ export function progress(d, shell) {
   const swarmLocal = d.swarmWorkers.filter((w) => w.kind === 'local');
   const localAttempts = sum(swarmLocal, (w) => w.attempts), localAccepted = sum(swarmLocal, (w) => w.accepted);
   const firstRun = closed.filter((l) => l.how.includes('first run')).length, planner = closed.filter((l) => l.how.startsWith('Cloud planner')).length;
-  const day = fullDay(d.latest);
+  const F = JSON.parse(read('lean/findings.json')), done = d.theorems;
+  const end = [d.latest, done.at(-1).at].sort((a, b) => Date.parse(a) - Date.parse(b)).pop(), day = fullDay(end);
   const tile = (v, l) => `<div><dt>${l}</dt><dd>${v}</dd></div>`;
   const ws = d.workstation, lap = d.laptop;
   const wsLemmas = ws.reduce((a, w) => a + w.lemmas, 0);
@@ -206,11 +239,34 @@ export function progress(d, shell) {
 
   const body = `<main id="main">
 <div class="hero"><div class="motif">${read('lean/motifs/choice-tree.svg').replace(/^<svg [^>]*>/, '<svg viewBox="0 0 160 100" role="img" aria-label="A tree of choices: a goal, its plans, and the lemmas each plan needs." focusable="false">').trim()}</div><div>
-<p class="kicker">Progress</p><h1>What is closed, and who closed it</h1></div></div>
-<p class="lead">Four Erdős problems are in Lean here. Each proof is split into lemmas. This page counts which lemmas Lean has accepted, who wrote each accepted proof, and what the attempts cost.</p>
-<p class="small">Data up to ${day}, ${hhmm(d.latest)} UTC, read from the repository when the site was built: the lemma files and their history, and the journals.</p>
-<nav class="onpage" aria-label="On this page"><a href="#problems">Problems</a><a href="#elsewhere">Here and elsewhere</a><a href="#time">Over time</a><a href="#workers">Attempts</a><a href="#tokens">Tokens</a><a href="#cutoff">Cut off</a><a href="#learned">What we learned</a></nav>
+<p class="kicker">Progress</p><h1>What is finished, and who did it</h1></div></div>
+<p class="lead">${done.length} known theorems have a Lean proof here that the kernel replayed. This page says when each was finished and who wrote it. Then it says what is slow today, and looks closely at the first four, where different models worked lemma by lemma.</p>
+<p class="small">${origin('measured')} All counts and times on this page are our own. <a href="/findings/">What we found, and how it compares</a> puts the results beside the work of others.</p>
+<p class="small">Data up to ${day}, ${hhmm(end)} UTC, read from the repository when the site was built: the lemma files and their history, and the journals.</p>
+<nav class="onpage" aria-label="On this page"><a href="#finished">All theorems</a><a href="#slow">What is slow today</a><a href="#problems">The first four</a><a href="#elsewhere">Here and elsewhere</a><a href="#time">Over time</a><a href="#workers">Attempts</a><a href="#tokens">Tokens</a><a href="#cutoff">Cut off</a><a href="#learned">What we learned</a></nav>
 
+<h2 id="finished">All theorems, and when they were finished</h2>
+<p>Between ${fullDay(done[0].at)} and ${fullDay(done.at(-1).at)}. Together the proofs have ${num(sum(done, (t) => t.lines))} lines and ${num(sum(done, (t) => t.lemmas))} lemmas and theorems. The curve says how fast known mathematics can be written down again. It does not say how fast new mathematics could be found.</p>
+${finished(done)}
+<details><summary>Every theorem, with its date and its author</summary><div class="scroll"><table><thead><tr><th>Theorem</th><th>Finished (UTC)</th><th>Lines</th><th>Lemmas and theorems</th><th>How it was made</th><th>Commit</th></tr></thead><tbody>
+${[...done].reverse().map((t) => `<tr><td><a href="/p/${t.id}/">${esc(t.title)}</a></td><td>${new Date(t.at).getUTCDate()} December, ${hhmm(t.at)}</td><td>${num(t.lines)}</td><td>${t.lemmas}</td><td>${esc(t.made)}</td><td><a href="${REPO}/commit/${t.commit}">${t.commit.slice(0, 7)}</a></td></tr>`).join('\n')}
+</tbody></table></div></details>
+<p class="small">“Finished” is the time of the first commit in which no file of the proof has a gap. Several theorems were often committed together, so the steps are higher than the work was sudden. The full check of all of them was last run on ${fullDay(done[0].checkedAt)}.</p>
+
+<h2 id="slow">What is slow today</h2>
+<p>We time every step, and then work on the largest share. While a proof is written, Lean is no longer the slow part. In ${F.prove.writer.runs} timed runs the agent spent ${F.prove.writer.parts.map(([l, v]) => `${v} % on ${{ Writing: 'writing', Thinking: 'thinking', Lean: 'waiting for Lean' }[l]}`).join(', ')}.</p>
+<div class="split thick" role="img" aria-label="${F.prove.writer.parts.map(([l, v]) => `${l} ${v} %`).join(', ')}.">${F.prove.writer.parts.map(([, v], i) => `<span class="k${i + 1}" style="flex:${v}"></span>`).join('')}</div>
+<p class="legend">${F.prove.writer.parts.map(([l, v], i) => `<span><i class="k${i + 1}"></i>${l}, ${v} %</span>`).join('')}</p>
+<ul>
+<li><strong>Writing.</strong> The model writes about ${F.prove.writer.tokensPerSecond} tokens a second whatever it does, so the time is the length of the proof. Several agents on separate parts are faster and cost more tokens.</li>
+<li><strong>What comes after the proof.</strong> The proof of de la Vallée-Poussin’s region took about a minute and a half with three agents. The full check of all proofs, with the false ones that it must refuse, then took about ${F.speed.full.minutesNow} minutes.</li>
+<li><strong>Not search.</strong> A better search for lemmas finds more of them and has not made a proof faster. <a href="/findings/#proving">The blind runs, with the predictions that failed</a>.</li>
+<li><strong>What cannot be hurried.</strong> A person has to read the statements.</li>
+</ul>
+<p class="small">These are single runs on one computer. The numbers and how they were taken: <a href="${REPO}/blob/main/plan/bottlenecks.md">plan/bottlenecks.md</a>.</p>
+
+<h2 id="problems">The first four problems, lemma by lemma</h2>
+<p>Four Erdős problems came first, on 20 and 21 December. Each proof was split into lemmas, and cloud models, local models and Lean’s own tactics worked on them. Everything from here to the end of the page is about those two days.</p>
 <dl class="tiles">
 ${tile(`${closed.length} of ${all.length}`, 'lemmas closed')}
 ${tile(num(by('cloud')), 'closed by cloud models')}
@@ -219,7 +275,7 @@ ${tile(num(by('local')), 'closed by local models')}
 ${tile(`${localAccepted} of ${num(localAttempts)}`, 'local-model attempts in the swarm that Lean accepted')}
 </dl>
 
-<h2 id="problems">Each problem</h2>
+<h3>Each problem</h3>
 <p>A problem counts as proved only when the checker has replayed the whole proof in the Lean kernel. Closing every lemma is not enough.</p>
 ${legend(Object.keys(KINDS))}
 <div class="probs">
@@ -233,7 +289,7 @@ ${all.map((l) => `<tr><td><code>${esc(l.name)}</code></td><td>${l.open ? 'open' 
 <p class="small">“Closed” means the lemma’s file has no gap left and Lean accepted it with the trusted statement and the three standard axioms. The time is that of the first commit without a gap. In the first runs, a cloud planner (Claude Opus) wrote the plan and cloud provers (Claude Opus, Sonnet or Haiku) closed lemmas; some lemmas were closed in the plan itself.</p>
 
 <h2 id="elsewhere">Made here, and what exists elsewhere</h2>
-<p>All four results were known before, on paper. What we made here is the Lean proof. This table says whether we know of another Lean proof. Each problem’s page has the references.</p>
+<p>All four results were known before, on paper. What we made here is the Lean proof. This table says whether we know of another Lean proof. <a href="/findings/#theorems">The same for all theorems</a>.</p>
 <div class="scroll"><table><thead><tr><th>Problem</th><th>Made here by</th><th>Lean proofs elsewhere</th></tr></thead><tbody>
 ${d.rows.map((r) => `<tr><td><a href="/p/${r.id}/#elsewhere">${esc(r.short)}</a></td><td>${Object.keys(KINDS).map((k) => [k, r.closed.filter((l) => l.kind === k).length]).filter(([, c]) => c).map(([k, c]) => `${KINDS[k].short} (${c} ${c === 1 ? 'lemma' : 'lemmas'})`).join(', ')}</td><td><strong>${esc(FORMAL[r.elsewhere.formal])}.</strong> ${esc(r.elsewhere.text)}</td></tr>`).join('\n')}
 </tbody></table></div>
@@ -292,16 +348,17 @@ ${cut.map((w) => `<tr><td>${esc(w.name)}</td><td>${esc(w.model)}</td><td>${num(w
 <li>Not recorded per reply, so not in the chart: in the workstation comparison, 14 of Ternary-Bonsai 27B’s 18 attempts used exactly the tokens of three replies cut off at 16,000; on the laptop, about half of Pythagoras-Prover 4B’s replies at 4,000 tokens, and some of Goedel-Prover V2 8B’s at 8,000, were cut off. Ternary-Bonsai 8B was taken out of the swarm after all ten of its trial replies were cut off.</li>
 </ul>
 
-<section class="learned" id="learned"><h2>What we learned</h2>
+<section class="learned" id="learned"><h2>What we learned in those two days</h2>
 <ul>
 <li><strong>The harness works.</strong> Lean checks every answer, the harness writes the proof into the file so no model can change the statement, every accepted proof is credited to whoever wrote it, and answers that cheat or still have gaps are refused.</li>
 <li><strong>Small local models alone rarely close research-level lemmas.</strong> On the ${d.swarmLemmas} open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other ${planner}.</li>
 <li><strong>Splitting a lemma into smaller gap lemmas is in place.</strong> A worker may hand in an outline; Lean checks it, each gap becomes a lemma any worker can take, and the pieces are checked again when put together.</li>
 <li><strong>A first version of CentiLEAN’s search rules now chooses what the swarm works on.</strong> It started when only a few lemmas were left, so this run cannot show whether it helps. It also held back <code>SummableLcm</code>, whose proof was right, because our own out-of-date files had made it fail too often. <a href="/centilean/">Read the proposal</a>.</li>
 <li><strong>A check that runs out of memory may be asking for too much at once.</strong> The full check of Erdős 269 and 835 was stopped at 16 GiB, and we first blamed the limit. In fact our checker had the kernel replay every file of a proof at the same time, each with its own copy of Mathlib. Replaying them in turn fits in the same 16 GiB.</li>
+<li><strong>Since then</strong>, one loaded Lean serves all checks, and cloud agents write whole proofs with it. No local model has contributed to a theorem since.</li>
 </ul></section>
 
 <p class="small">Raw data: <a href="${REPO}/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="${REPO}/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="${REPO}/tree/main/lean/journal/local-models-lenovinha">the laptop run</a>.</p>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
-  return shell({ title: 'Progress · Lean progress board', description: `${closed.length} of ${all.length} lemmas closed across four Erdős problems: who closed them, what the attempts cost, and what we learned.`, current: '/progress/', themed: true, style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
+  return shell({ title: 'Progress · Lean progress board', description: `When each of ${done.length} known theorems was proved in Lean here, who wrote the proofs, what the attempts cost, and what is slow today.`, current: '/progress/', themed: true, assets: ['/findings.css'], style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
 }

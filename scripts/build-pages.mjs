@@ -18,6 +18,7 @@ import { progressData, progress } from './site-progress.mjs';
 import { reviewPage } from './site-review.mjs';
 import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
 import { graphPage } from './site-graph.mjs';
+import { findingsPage } from './site-findings.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const num = (n) => n.toLocaleString('en-US');
@@ -49,7 +50,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/findings', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -267,7 +268,7 @@ async function main() {
   const th = themes();
   const prog = programme();
   const data = progressData(problems, modules);
-  set({ pages: ['/review/', '/graph/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
+  set({ pages: ['/findings/', '/review/', '/graph/'], problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -276,7 +277,9 @@ async function main() {
     out.set(`site/p/${p.id}/index.html`, page(p, modules[p.id], t));
   }
   for (const p of prog.problems) out.set(`site/millennium/${p.id}/index.html`, millennium(p, th.problems[p.id], prog));
-  out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
+  const listed = problems.map((p) => ({ ...p, module: modules[p.id] }));
+  out.set('site/index.html', landing(listed, th, prog, data));
+  out.set('site/findings/index.html', findingsPage(listed, th, data, shell));
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));
   out.set('site/review/index.html', reviewPage(colour));

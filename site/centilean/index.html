@@ -6,6 +6,7 @@
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li><a href="/">Home</a></li>
+<li><a href="/findings/">Findings</a></li>
 <li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 22 read</span></a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
 <li class="way"><p>How far to trust 23 known theorems</p><ol><li><span>Statement in Lean</span> <b>22 of 23</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 22</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:22"></span></span></li></ol></li>
@@ -31,7 +32,8 @@
 <main id="main">
 <figure class="scene"><img src="/art/centilean-800.webp" srcset="/art/centilean-800.webp 800w, /art/centilean.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A pink axolotl and a small robot sit side by side at a chessboard on a greenhouse terrace. On the other side of the table there is only white fog, and nobody in it."></figure><div class="under"><p class="kicker">How we measure progress</p><h1>CentiLEAN</h1></div>
 <p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
-<p class="lead">When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
+<p class="lead"><strong>In two sentences.</strong> CentiLEAN is a way to write down how far the search for a proof has come: what is checked, what is open, what turned out to be false, and what it cost. It is a list of plain counts, not a score, and it never shows a chance of success.</p>
+<p>When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
 
 <h2 id="idea">Where the idea came from</h2>
@@ -125,7 +127,7 @@
 
 <h2 id="chance">Why no chance of success is shown</h2>
 <p>Our first version had a chance in it, worked out from the chances of the lemmas. The review showed that its definition and its proof were about different things, so we took it out.</p>
-<p>It can return only as Stockfish does it: as how often whole runs of the same kind really ended in a checked proof. That needs at least 30 finished runs of a kind, with some failures among them. We have four runs, each of a different problem.</p>
+<p>It can return only as Stockfish does it: as how often whole runs of the same kind really ended in a checked proof. That needs at least 30 finished runs of a kind, with some failures among them. We have four recorded runs, each of a different problem. The later theorems were proved in one go and were not recorded in this way.</p>
 
 <figure class="cast"><svg viewBox="0 0 420 216" role="img" aria-label="Tlatoāni sits at a chessboard, puzzled. The other side of the table is a bank of fog. Mācron pokes the fog with a stick."><path d="M10 206 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/><g transform="translate(6 14) scale(0.86)"><path class="tail" d="M138 188 C178 196 202 170 190 128 C216 160 208 216 140 214 Z" fill="#F7B4AB" stroke="#EE9C97" stroke-width="2"/>
 <g fill="#F7B4AB"><ellipse cx="80" cy="221" rx="17" ry="9"/><ellipse cx="122" cy="221" rx="17" ry="9"/></g>
@@ -152,7 +154,7 @@
 <h2 id="blunder">What a blunder is</h2>
 <p>A blunder is a lemma that Lean shows to be false. It ends every plan that uses the lemma. It does not end the goal: the page then says “Every plan so far was refuted. The theorem itself has not been refuted. A new plan is needed.”</p>
 <p>The lemmas already checked are still true. They wait, unused, until a new plan picks them up, and they are never counted twice.</p>
-<p>None of our plans has been refuted yet. That is not evidence that our planners are good: most lemmas were never attacked.</p>
+<p>None of the plans recorded here was refuted. That is not evidence that our planners are good: most lemmas were never attacked.</p>
 
 <h2 id="attack">Attacking our own lemmas</h2>
 <p>The best time to find a false lemma is before anyone tries to prove it. So we measured which attacks work, on 36 false lemmas written to look like honest mistakes, and 14 true ones:</p>
@@ -173,8 +175,8 @@
 <p>An agent that had no part in the design tried to break it on 20 December 2026. The proved rules held, but the measure had real gaps, and this page describes the repaired version:</p>
 <ul><li>It did not record effort or past blunders, so a fresh start and a third rescue attempt looked the same.</li><li>Its rule for choosing the next lemma had no memory, and could pick the same failed lemma for ever.</li><li>It showed “fewest lemmas left” as progress, although that number can rise when a plan gets better.</li><li>It treated the death of a plan as the death of the goal.</li></ul>
 
-<h2 id="example">Our runs so far</h2>
-<p>Every run so far had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
+<h2 id="example">The four runs we recorded</h2>
+<p>Each of these runs had one plan, so a single false lemma would have sent it back to planning. The counts below are from 21 December 2026. The tokens are those of the first cloud runs only; <a href="/progress/">the progress page</a> has the rest.</p>
 <div class="scroll"><table><thead><tr><th>Run</th><th>Where it stands</th><th>Lemmas checked</th><th>Open</th><th>Blunders</th><th>Tokens used</th></tr></thead><tbody>
 <tr><td><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084</a></td><td>Proved and checked</td><td>5 of 5</td><td>0</td><td>0</td><td>265,403</td></tr>
 <tr><td><a href="/p/erdos-889-v0-gt-1/">Erdős 889</a></td><td>Proved and checked</td><td>5 of 5</td><td>0</td><td>0</td><td>58,629</td></tr>
@@ -184,13 +186,13 @@
 <ul><li>Erdős 1084 at 08:45:26 shows why counts need care. Four of five lemmas were checked, which looks nearly done. Had the fifth been false, a new plan would have been needed, with those four waiting unused.</li><li>In Erdős 835, proving one lemma made three others valid at once: they were large checked searches that rested on it.</li><li>The tokens of the session that coordinates the agents are not counted.</li></ul>
 
 <h2 id="machine">How we tuned this for our own computers</h2>
-<p>The first swarm of local models proved none of its 17 lemmas. So before trying again we measured where the time and the memory went. The numbers are from one workstation with a 24 GB graphics card and 64 GB of memory, on 20 and 21 December 2026.</p>
+<p>The first swarm of local models proved none of its 17 lemmas. So before trying again we measured where the time and the memory went. The numbers are from one workstation with a 24 GB graphics card and 64 GB of memory, from 20 to 23 December 2026. <span class="origin o-measured" title="A number from our own runs. Nobody else has repeated it.">Measured here</span></p>
 <div class="scroll"><table><thead><tr><th>Question</th><th>What we measured</th><th>What we do now</th></tr></thead><tbody>
 <tr><td><strong>Was Lean too slow for the models?</strong></td><td>Not for the ones that think first. Two Kimina 8B workers ran for 11 hours in all, and 107 of their 299 replies were cut off before an answer.</td><td>Lean’s own tactics go first, because they cost no tokens. A cloud model plans. Local models get small steps.</td></tr>
-<tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. The swarm does not use it yet.</td></tr>
+<tr><td><strong>What does one check cost?</strong></td><td>A new Lean needs about 3 seconds, nearly all of it to start and load Mathlib, the library of known results. BFS-Prover, which works in tiny steps, paid this 1,413 times.</td><td>Keep one Lean running. On 55 files it gave the same verdicts as a new Lean each time, in 0.09 seconds instead of 3.1 for a typical file. Since 22 December every prover asks it first, and falls back to a new Lean if it does not answer.</td></tr>
 <tr><td><strong>How much memory does Mathlib need?</strong></td><td>4.2 GB for one Lean, but only about 0.15 GB of that is its own. The rest is files that several can share.</td><td>Two or three checks side by side in 16 GB.</td></tr>
-<tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time. Both proofs now pass in 16 GB.</td></tr>
-<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. For 37 of our 40 test questions, and 622 of 891 public ones, the right one is among the first ten. A model twice the size found 594, and a second model that sorts the results again found 593.</td><td>Keep the smaller model. Its index takes one eighth of the space.</td></tr>
+<tr><td><strong>Why did the last check of two proofs die?</strong></td><td>The kernel replayed every file of a proof at once, and ran out of memory even at 47 GB.</td><td>One file at a time, so both proofs pass in 16 GB. While we work, a second replay loads Mathlib once for all files: 8 seconds instead of 153 for the first 20 proofs.</td></tr>
+<tr><td><strong>Can a model find a lemma whose name it does not know?</strong></td><td>Our search covers 350,136 Mathlib statements. With one model it had the right one among the first ten for 546 of 891 public questions. With a second model beside it, made for Mathlib, it has 643. A larger general model did not help.</td><td>Keep both. A new question takes 0.8 seconds instead of 0.03. <a href="/findings/#search">The test, and how we compare</a>.</td></tr>
 </tbody></table></div>
 <h3>Why this fits a small fleet</h3>
 <p>The work splits by what each computer has. Checking a proof needs memory and no graphics card. Searching needs a graphics card for a short while, and the index is built once for everyone. Planning needs a large model, and that is the part we buy from the cloud, in small amounts.</p>
@@ -198,7 +200,8 @@
 <p>CentiLEAN gains from it too. Trying to refute a lemma means many small checks, and at a tenth of a second each we can afford that for every step of a plan before a model is paid to prove it.</p>
 <h3>What we got wrong</h3>
 <ul><li>We first blamed the memory limit for the failed check. The cause was our own script, which replayed everything at once.</li><li>Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts.</li><li>Our first test of the loaded Lean made it look slower than a new one. It reloads when the list of imports changes, and our test changed it for almost every file.</li></ul>
-<p><strong>Not shown yet:</strong> that any of this makes us prove more. That is the next test: the same lemmas, with and without the new tools. <a href="https://github.com/8007342/lean/blob/main/plan/mathlib-access.md">The plan</a> says in advance what would count as a success.</p>
+<p><strong>Tested since, and not shown:</strong> that a better search makes anyone prove faster. In blind runs on 23 December, four theorems took 234 seconds with it and 238 without, and none of those who had it used it. A loaded Lean does save time: writing is now the slow part. <a href="/findings/#proving">The runs, with our wrong predictions</a>.</p>
+<p><strong>Not tested yet:</strong> whether CentiLEAN’s own rules help. No run has compared the same lemmas with and without them.</p>
 
 <h2 id="resume">How partial progress is resumed</h2>
 <p>A snapshot is a git commit, pushed, in which the proof file compiles with its gaps marked <code>sorry</code> and still states the locked theorem. Nothing larger is stored. The goals, the tree of lemmas and Lean’s state are worked out again from the files, which takes about a quarter of a minute.</p>
