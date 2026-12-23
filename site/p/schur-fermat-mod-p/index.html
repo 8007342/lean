@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schur’s theorem: Fermat’s equation modulo a prime · Lean progress board</title><meta name="description" content="A tempting way to prove Fermat’s Last Theorem is to look only at remainders: show that the equation has no solution in the remainders modulo some prime. This theorem shuts that door. For every exponent, all large primes have such solutions in remainders. So whatever proves Fermat must look at the whole numbers themselves. Known result. It was not first proved here. The Lean kernel accepted a proof here on 23 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#7a4a12;--ad:#e8b980"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><a href="/findings/">Findings</a></li>
+<li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 25 read</span></a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 26 known theorems</p><ol><li><span>Statement in Lean</span> <b>25 of 26</b><span class="mb" aria-hidden="true"><i style="flex:25"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>25 of 25</b><span class="mb" aria-hidden="true"><i style="flex:25"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>25 of 25</b><span class="mb" aria-hidden="true"><i style="flex:25"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 25</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:25"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Navier–Stokes equations <span class="gn">5 of 5 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">1 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner's lemma (Mathlib good first issue)</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-new"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Not started here</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Fermat’s equations <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/known/fermat-last-theorem/"><span class="mn">Fermat’s Last Theorem</span> <span class="mc">No two cubes add up to a cube, and so on for every power above two. Proved in 1995, and in Lean in 2026, elsewhere.</span> <span class="ms m-elsewhere">Proved in Lean elsewhere, not here</span></a></li><li><a href="/p/fermat-right-triangle/"><span class="mn">Fermat’s right-triangle theorem</span> <span class="mc">No right triangle with whole sides has an area that is a square. Fermat’s own proof, by descent.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/schur-fermat-mod-p/" aria-current="page"><span class="mn">Schur’s theorem: Fermat’s equation modulo a prime</span> <span class="mc">Fermat’s equation has solutions in remainders for every large prime. So remainders alone can never prove Fermat.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: a prime at or above every n</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three points on a dashed clock face, joined into a triangle: three remainders that satisfy the equation." focusable="false">
+<circle class="si" cx="80" cy="50" r="36" stroke-dasharray="3 4"/>
+<path class="sa" d="M80 14 L111 68 L49 68 Z"/>
+<circle class="ft" cx="80" cy="14" r="4"/><circle class="ft" cx="111" cy="68" r="4"/><circle class="ft" cx="49" cy="68" r="4"/>
+</svg></div><div>
+<p class="kicker">Fermat’s equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Schur’s theorem: Fermat’s equation modulo a prime</h1></div></div>
+<section aria-label="The result in words"><p class="lead">A tempting way to prove Fermat’s Last Theorem is to look only at remainders: show that the equation has no solution in the remainders modulo some prime. This theorem shuts that door. For every exponent, all large primes have such solutions in remainders. So whatever proves Fermat must look at the whole numbers themselves.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Issai Schur proved it in 1916, as an application of his colouring theorem: colour the numbers 1 to N with a few colours, and some x, y and x + y get the same colour. It is the standard reason why Fermat’s Last Theorem cannot be proved by congruences alone. For some primes there is no such solution, for example modulo 7 for the exponent 3, so the bound matters.</p>
+<p>Check it at: <a href="https://en.wikipedia.org/wiki/Schur%27s_theorem">Schur’s theorem on Wikipedia</a>; <a href="https://lean.tlatoani.net/known/fermat-last-theorem/">Our page on Fermat’s Last Theorem</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Stated by one cloud agent (Claude). The Ramsey step was proved by a slim agent (about 19,000 tokens, 46 s), the rest by the same cloud agent, with the warm Lean server of this project.</p>
+<p>Other Lean proofs: Schur’s colouring theorem, the main step, is proved in Lean in schur-538, and our definitions of the triangle Ramsey property follow it (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 23 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>cdf1a41126866d1bc498f1a65b4229b75db8751701c7ed0e014ff650ca6347e1</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>23 December 2026, 21:47 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SchurFermat.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/review/#schur-fermat-mod-p">Needs quick human review</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∀</mi><mi>n</mi><mo>≥</mo><mn>1</mn><mtext> </mtext><mi>∃</mi><mi>N</mi><mtext> </mtext><mi>∀</mi><mi>p</mi><mo>&gt;</mo><mi>N</mi><mtext> prime</mtext><mo lspace="0.2222em" rspace="0.2222em">:</mo><mtext> </mtext><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup><mo>≡</mo><msup><mi>z</mi><mi class="tml-sml-pad">n</mi></msup><mo></mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mtext> with </mtext><mi>p</mi><mo>∤</mo><mi>x</mi><mi>y</mi><mi>z</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\forall n \ge 1\ \exists N\ \forall p &gt; N \text{ prime}:\ x^n + y^n \equiv z^n \pmod p \text{ with } p \nmid xyz</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SchurFermat.lean">I. Schur, Jahresbericht der DMV 25 (1916); statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>exists_nonzero_fermat_mod_prime</code></summary><div class="target" id="statement-SchurFermat">
+<pre class="shiki stmt"><code><span class="h3">/-- For every `n ≥ 1` there is `N` such that for every prime `p > N` there are nonzero</span>
+<span class="h3">`x y z : ZMod p` with `x ^ n + y ^ n = z ^ n`. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_nonzero_fermat_mod_prime</span> (n : ℕ) (hn : <span class="h1">1</span> ≤ n) :
+    ∃ N : ℕ, ∀ p : ℕ, p.Prime → N &#x3C; p →
+      ∃ x y z : ZMod p, x ≠ <span class="h1">0</span> ∧ y ≠ <span class="h1">0</span> ∧ z ≠ <span class="h1">0</span> ∧ x ^ n + y ^ n = z ^ n := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+</section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 330 264" width="330" height="264" role="group" aria-label="Schur’s theorem: Fermat’s equation modulo a prime: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.fermat-last-theorem" data-b="schur-fermat-mod-p"><path d="M165 62C165 76 165 76 165 90"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p" data-b="schur-fermat-mod-p.fermat_of_triangleRamsey"><path d="M165 134C165 148 80 148 80 162"/><path class="ah" d="M80 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p" data-b="schur-fermat-mod-p.triangleRamsey_ramseyBound"><path d="M165 134C165 148 250 148 250 162"/><path class="ah" d="M250 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p.fermat_of_triangleRamsey" data-b="schur-fermat-mod-p.cast_ne_zero_of_lt"><path d="M80 206C80 220 80 220 80 234"/><path class="ah" d="M80 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p.triangleRamsey_ramseyBound" data-b="schur-fermat-mod-p.ramseyBound_ge_two"><path d="M250 206C250 220 250 220 250 234"/><path class="ah" d="M250 234l-4 -7h8z"/></g>
+<a href="/graph/#context.fermat-last-theorem" class="n context" data-n="context.fermat-last-theorem"><rect x="86" y="2" width="158" height="60" rx="14"/><text x="165" y="21"><tspan x="165">Fermat’s Last</tspan><tspan x="165" dy="16">Theorem</tspan><tspan class="sub" x="165" dy="16">Proved elsewhere</tspan></text></a>
+<a href="#decl-exists_nonzero_fermat_mod_prime" class="n theorem" data-n="schur-fermat-mod-p"><rect x="50" y="90" width="230" height="44" rx="6"/><text x="165" y="109"><tspan x="165">Schur’s theorem: Fermat’s</tspan><tspan x="165" dy="16">equation modulo a prime</tspan></text></a>
+<a href="#decl-fermat_of_triangleRamsey" class="n lemma" data-n="schur-fermat-mod-p.fermat_of_triangleRamsey"><rect x="1" y="162" width="158" height="44" rx="6"/><text x="80" y="181" class="m"><tspan x="80">fermat_of_</tspan><tspan x="80" dy="16">triangleRamsey</tspan></text></a>
+<a href="#decl-cast_ne_zero_of_lt" class="n lemma" data-n="schur-fermat-mod-p.cast_ne_zero_of_lt"><rect x="1" y="234" width="158" height="28" rx="6"/><text x="80" y="253" class="m"><tspan x="80">cast_ne_zero_of_lt</tspan></text></a>
+<a href="#decl-triangleRamsey_ramseyBound" class="n lemma" data-n="schur-fermat-mod-p.triangleRamsey_ramseyBound"><rect x="171" y="162" width="158" height="44" rx="6"/><text x="250" y="181" class="m"><tspan x="250">triangleRamsey_</tspan><tspan x="250" dy="16">ramseyBound</tspan></text></a>
+<a href="#decl-ramseyBound_ge_two" class="n lemma" data-n="schur-fermat-mod-p.ramseyBound_ge_two"><rect x="171" y="234" width="158" height="28" rx="6"/><text x="250" y="253" class="m"><tspan x="250">ramseyBound_ge_two</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 318 264" width="318" height="264" role="group" aria-label="Schur’s theorem: Fermat’s equation modulo a prime: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.fermat-last-theorem" data-b="schur-fermat-mod-p"><path d="M159 62C159 76 159 76 159 90"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p" data-b="schur-fermat-mod-p.fermat_of_triangleRamsey"><path d="M159 134C159 148 77 148 77 162"/><path class="ah" d="M77 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p" data-b="schur-fermat-mod-p.triangleRamsey_ramseyBound"><path d="M159 134C159 148 241 148 241 162"/><path class="ah" d="M241 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p.fermat_of_triangleRamsey" data-b="schur-fermat-mod-p.cast_ne_zero_of_lt"><path d="M77 206C77 220 77 220 77 234"/><path class="ah" d="M77 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="schur-fermat-mod-p.triangleRamsey_ramseyBound" data-b="schur-fermat-mod-p.ramseyBound_ge_two"><path d="M241 206C241 220 241 220 241 234"/><path class="ah" d="M241 234l-4 -7h8z"/></g>
+<a href="/graph/#context.fermat-last-theorem" class="n context" data-n="context.fermat-last-theorem"><rect x="83" y="2" width="152" height="60" rx="14"/><text x="159" y="21"><tspan x="159">Fermat’s Last</tspan><tspan x="159" dy="16">Theorem</tspan><tspan class="sub" x="159" dy="16">Proved elsewhere</tspan></text></a>
+<a href="#decl-exists_nonzero_fermat_mod_prime" class="n theorem" data-n="schur-fermat-mod-p"><rect x="44" y="90" width="230" height="44" rx="6"/><text x="159" y="109"><tspan x="159">Schur’s theorem: Fermat’s</tspan><tspan x="159" dy="16">equation modulo a prime</tspan></text></a>
+<a href="#decl-fermat_of_triangleRamsey" class="n lemma" data-n="schur-fermat-mod-p.fermat_of_triangleRamsey"><rect x="1" y="162" width="152" height="44" rx="6"/><text x="77" y="181" class="m"><tspan x="77">fermat_of_</tspan><tspan x="77" dy="16">triangleRamsey</tspan></text></a>
+<a href="#decl-cast_ne_zero_of_lt" class="n lemma" data-n="schur-fermat-mod-p.cast_ne_zero_of_lt"><rect x="1" y="234" width="152" height="28" rx="6"/><text x="77" y="253" class="m"><tspan x="77">cast_ne_zero_of_lt</tspan></text></a>
+<a href="#decl-triangleRamsey_ramseyBound" class="n lemma" data-n="schur-fermat-mod-p.triangleRamsey_ramseyBound"><rect x="165" y="162" width="152" height="44" rx="6"/><text x="241" y="181" class="m"><tspan x="241">triangleRamsey_</tspan><tspan x="241" dy="16">ramseyBound</tspan></text></a>
+<a href="#decl-ramseyBound_ge_two" class="n lemma" data-n="schur-fermat-mod-p.ramseyBound_ge_two"><rect x="165" y="234" width="152" height="28" rx="6"/><text x="241" y="253" class="m"><tspan x="241">ramseyBound_ge_two</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (4 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#schur-fermat-mod-p">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Fix an exponent <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. We show that every large enough prime <math><mi>p</mi></math> has remainders <math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math>, none of them <math><mn>0</mn></math>, with <math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup><mo>≡</mo><msup><mi>z</mi><mi class="tml-sml-pad">n</mi></msup><mo></mo><mspace width="0.4444em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The idea is Schur’s: colour the remainders by which “kind” of <math><mi>n</mi></math>-th power they are, and find one colour that contains a sum.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Triangles of one colour <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Join every two of many points by a line, and colour each line with one of <math><mi>k</mi></math> colours. If there are enough points, some three points are joined by three lines of one colour. Take one point: it has many lines, so by the pigeonhole principle many of them share a colour <math><mi>a</mi></math>. If two of their other ends are joined in colour <math><mi>a</mi></math>, that is the triangle. If not, those ends use only <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math> colours among themselves, and we repeat. The number of points needed, <math><mrow><mi>R</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, grows like <math><mrow><mi>k</mi><mo form="postfix" stretchy="false">!</mo></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean definition: <code>TriangleRamsey</code></summary>
+<div class="target" id="decl-TriangleRamsey"><pre class="shiki stmt"><code><span class="h3">/-- Every colouring of the pairs of `N` points with at most `k` colours has a monochromatic triangle. -/</span>
+<span class="h2">def</span><span class="h4"> TriangleRamsey</span> (k N : ℕ) : <span class="h2">Prop</span> :=
+  ∀ (V K : Finset ℕ) (c : ℕ → ℕ → ℕ), K.card ≤ k → N ≤ V.card →
+    (∀ x ∈ V, ∀ y ∈ V, x &#x3C; y → c x y ∈ K) →
+    ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V, x &#x3C; y ∧ y &#x3C; z ∧ c x y = c y z ∧ c x y = c x z</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>ramseyBound</code></summary>
+<div class="target" id="decl-ramseyBound"><pre class="shiki stmt"><code><span class="h3">/-- The pigeonhole bound. -/</span>
+<span class="h2">def</span><span class="h4"> ramseyBound</span> : ℕ → ℕ
+  | <span class="h1">0</span> => <span class="h1">2</span>
+  | k + <span class="h1">1</span> => (k + <span class="h1">1</span>) * (ramseyBound k - <span class="h1">1</span>) + <span class="h1">2</span></code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>ramseyBound_ge_two</code></summary>
+<div class="target" id="decl-ramseyBound_ge_two"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> ramseyBound_ge_two</span> : ∀ k, <span class="h1">2</span> ≤ ramseyBound k</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-ramseyBound" title="Lean definition: ramseyBound"><code>ramseyBound</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-ramseyBound_ge_two"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of ramseyBound_ge_two"><code>  | <span class="h1">0</span> => le_refl _
+  | k + <span class="h1">1</span> => <span class="h2">by</span> simp only [ramseyBound]; omega</code></pre>
+<p class="small"><a href="#lean-Ramsey">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>triangleRamsey_ramseyBound</code></summary>
+<div class="target" id="decl-triangleRamsey_ramseyBound"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> triangleRamsey_ramseyBound</span> (k : ℕ) : TriangleRamsey k (ramseyBound k) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-TriangleRamsey" title="Lean definition: TriangleRamsey"><code>TriangleRamsey</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ramseyBound" title="Lean definition: ramseyBound"><code>ramseyBound</code></button></p><details class="pf"><summary>Lean proof, 39 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-triangleRamsey_ramseyBound"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of triangleRamsey_ramseyBound"><code>  induction k <span class="h2">with</span>
+  | zero =>
+    intro V K c hK hV hc
+<span class="h2">    have</span> hK0 : K = ∅ := Finset.card_eq_zero.mp (<span class="h2">by</span> omega)
+    obtain ⟨x, hx, y, hy, hxy⟩ := (Finset.one_lt_card (s := V)).mp (<span class="h2">by</span> simp only [ramseyBound] at hV; omega)
+    rcases lt_or_gt_of_ne hxy <span class="h2">with</span> h | h
+    · <span class="h2">have</span> := hc x hx y hy h
+      simp [hK0] at this
+    · <span class="h2">have</span> := hc y hy x hx h
+      simp [hK0] at this
+  | succ k ih =>
+    intro V K c hK hV hc
+<span class="h2">    have</span> h2 := ramseyBound_ge_two k
+<span class="h2">    have</span> hVne : V.Nonempty := Finset.card_pos.mp (<span class="h2">by</span> simp only [ramseyBound] at hV; omega)
+<span class="h2">    have</span> hx₀ := V.min'_mem hVne
+<span class="h2">    have</span> hW : (V.erase (V.min' hVne)).card = V.card - <span class="h1">1</span> := Finset.card_erase_of_mem hx₀
+<span class="h2">    have</span> hmaps : ∀ y ∈ V.erase (V.min' hVne), c (V.min' hVne) y ∈ K := <span class="h2">fun</span> y hy =>
+      hc _ hx₀ _ (Finset.mem_of_mem_erase hy) (V.min'_lt_of_mem_erase_min' hVne hy)
+<span class="h2">    have</span> hlt : K.card * (ramseyBound k - <span class="h1">1</span>) &#x3C; (V.erase (V.min' hVne)).card := <span class="h2">by</span>
+      rw [hW]
+      simp only [ramseyBound] at hV
+<span class="h2">      calc</span> K.card * (ramseyBound k - <span class="h1">1</span>) ≤ (k + <span class="h1">1</span>) * (ramseyBound k - <span class="h1">1</span>) := Nat.mul_le_mul_right _ hK
+        _ &#x3C; _ := <span class="h2">by</span> omega
+    obtain ⟨a, haK, ha⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to hmaps hlt
+    by_cases hex : ∃ y ∈ (V.erase (V.min' hVne)).filter (<span class="h2">fun</span> y => c (V.min' hVne) y = a),
+        ∃ z ∈ (V.erase (V.min' hVne)).filter (<span class="h2">fun</span> y => c (V.min' hVne) y = a), y &#x3C; z ∧ c y z = a
+    · obtain ⟨y, hy, z, hz, hyz, hc'⟩ := hex
+      rw [Finset.mem_filter] at hy hz
+      refine ⟨_, hx₀, y, Finset.mem_of_mem_erase hy.<span class="h1">1</span>, z, Finset.mem_of_mem_erase hz.<span class="h1">1</span>,
+        V.min'_lt_of_mem_erase_min' hVne hy.<span class="h1">1</span>, hyz, ?_, ?_⟩
+      · rw [hy.<span class="h1">2</span>, hc']
+      · rw [hy.<span class="h1">2</span>, hz.<span class="h1">2</span>]
+    · push_neg at hex
+<span class="h2">      have</span> hFV : (V.erase (V.min' hVne)).filter (<span class="h2">fun</span> y => c (V.min' hVne) y = a) ⊆ V :=
+<span class="h2">        fun</span> y hy => Finset.mem_of_mem_erase (Finset.mem_of_mem_filter _ hy)
+      obtain ⟨x, hx, y, hy, z, hz, h3⟩ := ih _ (K.erase a) c
+        (<span class="h2">by</span> rw [Finset.card_erase_of_mem haK]; omega) (<span class="h2">by</span> omega)
+        (<span class="h2">fun</span> y hy z hz hyz => Finset.mem_erase.mpr ⟨hex y hy z hz hyz, hc y (hFV hy) z (hFV hz) hyz⟩)
+      exact ⟨x, hFV hx, y, hFV hy, z, hFV hz, h3⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-ramseyBound_ge_two" title="Lean lemma, proved here: ramseyBound_ge_two"><code>ramseyBound_ge_two</code></button></p><p class="small"><a href="#lean-Ramsey">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>From triangles to sums <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Colour each nonzero remainder <math><mi>d</mi></math> modulo <math><mi>p</mi></math> by its “kind”: write <math><mrow><mi>d</mi><mo>=</mo><msup><mi>g</mi><mi class="tml-sml-pad">e</mi></msup></mrow></math> for a fixed generator <math><mi>g</mi></math>, and use <math><mi>e</mi></math> modulo <math><mi>n</mi></math> as the colour, so <math><mi>n</mi></math> colours. Two remainders of one colour differ by a factor that is an <math><mi>n</mi></math>-th power. Now take the points <math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></math> and colour the line between <math><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></math> by the colour of <math><mrow><mi>j</mi><mo>−</mo><mi>i</mi></mrow></math>. A triangle <math><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi><mo>&lt;</mo><mi>l</mi></mrow></math> of one colour gives <math><mrow><mi>a</mi><mo>=</mo><mi>j</mi><mo>−</mo><mi>i</mi></mrow></math>, <math><mrow><mi>b</mi><mo>=</mo><mi>l</mi><mo>−</mo><mi>j</mi></mrow></math> and <math><mrow><mi>a</mi><mo>+</mo><mi>b</mi><mo>=</mo><mi>l</mi><mo>−</mo><mi>i</mi></mrow></math>, all of one colour, all nonzero since <math><mrow><mi>p</mi><mo>&gt;</mo><mi>l</mi><mo>−</mo><mi>i</mi></mrow></math>. Write them as <math><mrow><msup><mi>g</mi><mi class="tml-sml-pad">r</mi></msup><msup><mi>u</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math>, <math><mrow><msup><mi>g</mi><mi class="tml-sml-pad">r</mi></msup><msup><mi>v</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math>, <math><mrow><msup><mi>g</mi><mi class="tml-sml-pad">r</mi></msup><msup><mi>w</mi><mi class="tml-med-pad">n</mi></msup></mrow></math> and cancel <math><msup><mi>g</mi><mi class="tml-sml-pad">r</mi></msup></math>: then <math><mrow><msup><mi>u</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>v</mi><mi class="tml-sml-pad">n</mi></msup><mo>=</mo><msup><mi>w</mi><mi class="tml-med-pad">n</mi></msup></mrow></math> with <math><mrow><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo separator="true">,</mo><mi>w</mi></mrow></math> nonzero.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>cast_ne_zero_of_lt</code></summary>
+<div class="target" id="decl-cast_ne_zero_of_lt"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> cast_ne_zero_of_lt</span> {p d : ℕ} (h0 : <span class="h1">0</span> &#x3C; d) (hd : d &#x3C; p) : (d : ZMod p) ≠ <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-cast_ne_zero_of_lt"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of cast_ne_zero_of_lt"><code>  rw [Ne, ZMod.natCast_eq_zero_iff]
+  intro h
+  exact absurd (Nat.le_of_dvd h0 h) (<span class="h2">by</span> omega)</code></pre>
+<p class="small"><a href="#lean-Cosets">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>fermat_of_triangleRamsey</code></summary>
+<div class="target" id="decl-fermat_of_triangleRamsey"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> fermat_of_triangleRamsey</span> {n N p : ℕ} [Fact p.Prime] (hn : <span class="h1">1</span> ≤ n)
+    (hR : TriangleRamsey n N) (hp : N &#x3C; p) :
+    ∃ x y z : ZMod p, x ≠ <span class="h1">0</span> ∧ y ≠ <span class="h1">0</span> ∧ z ≠ <span class="h1">0</span> ∧ x ^ n + y ^ n = z ^ n := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-TriangleRamsey" title="Lean definition: TriangleRamsey"><code>TriangleRamsey</code></button></p><details class="pf"><summary>Lean proof, 32 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-fermat_of_triangleRamsey"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of fermat_of_triangleRamsey"><code>  classical
+  obtain ⟨g, hg⟩ := IsCyclic.exists_monoid_generator (α := (ZMod p)ˣ)
+<span class="h2">  have</span> hlog : ∀ u : (ZMod p)ˣ, ∃ e : ℕ, g ^ e = u := <span class="h2">fun</span> u => <span class="h2">by</span>
+    obtain ⟨e, he⟩ := (Submonoid.mem_powers_iff _ _).<span class="h1">1</span> (hg u)
+    exact ⟨e, he⟩
+<span class="h2">  let</span> lg : ℕ → ℕ := <span class="h2">fun</span> d =>
+<span class="h2">    if</span> h : (d : ZMod p) ≠ <span class="h1">0</span><span class="h2"> then</span> Classical.choose (hlog (Units.mk0 _ h)) <span class="h2">else</span><span class="h1"> 0</span>
+<span class="h2">  have</span> hlg : ∀ d : ℕ, (h : (d : ZMod p) ≠ <span class="h1">0</span>) → ((g ^ lg d : (ZMod p)ˣ) : ZMod p) = d := <span class="h2">by</span>
+    intro d h
+    simp only [lg, dif_pos h]
+    rw [Classical.choose_spec (hlog (Units.mk0 _ h))]
+    rfl
+<span class="h2">  have</span> hdec : ∀ d : ℕ, (d : ZMod p) ≠ <span class="h1">0</span> →
+      (d : ZMod p) = ((g ^ (lg d % n) : (ZMod p)ˣ) : ZMod p) *
+        ((g ^ (lg d / n) : (ZMod p)ˣ) : ZMod p) ^ n := <span class="h2">by</span>
+    intro d h
+    rw [← hlg d h, ← Units.val_pow_eq_pow_val, ← Units.val_mul, ← pow_mul, ← pow_add]
+    congr <span class="h1">2</span>
+<span class="h2">    have</span> := Nat.mod_add_div (lg d) n
+    linarith [mul_comm n (lg d / n)]
+  obtain ⟨x, hx, y, hy, z, hz, hxy, hyz, h1, h2⟩ :=
+    hR (Finset.range p) (Finset.range n) (<span class="h2">fun</span> x y => lg (y - x) % n) (<span class="h2">by</span> simp) (<span class="h2">by</span> simp; omega)
+      (<span class="h2">fun</span> x _ y _ _ => <span class="h2">by</span> simp; exact Nat.mod_lt _ (<span class="h2">by</span> omega))
+  simp only [Finset.mem_range] at hx hy hz
+<span class="h2">  have</span> ha := cast_ne_zero_of_lt (p := p) (d := y - x) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega)
+<span class="h2">  have</span> hb := cast_ne_zero_of_lt (p := p) (d := z - y) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega)
+<span class="h2">  have</span> hc := cast_ne_zero_of_lt (p := p) (d := z - x) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega)
+<span class="h2">  have</span> hsum : ((y - x : ℕ) : ZMod p) + ((z - y : ℕ) : ZMod p) = ((z - x : ℕ) : ZMod p) := <span class="h2">by</span>
+    rw [← Nat.cast_add]; congr <span class="h1">1</span>; omega
+  rw [hdec _ ha, hdec _ hb, hdec _ hc, ← h1, ← h2, ← mul_add] at hsum
+  exact ⟨_, _, _, Units.ne_zero _, Units.ne_zero _, Units.ne_zero _,
+    mul_left_cancel₀ (Units.ne_zero _) hsum⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-cast_ne_zero_of_lt" title="Lean lemma, proved here: cast_ne_zero_of_lt"><code>cast_ne_zero_of_lt</code></button></p><p class="small"><a href="#lean-Cosets">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>The theorem <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Take <math><mrow><mi>N</mi><mo>=</mo><mi>R</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Every prime above <math><mi>N</mi></math> has enough points for a triangle of one colour, and so a nonzero solution.</p>
+<p>This is why Fermat’s Last Theorem cannot be proved by remainders alone: for each exponent, from some prime on, the remainders always have solutions. Any proof must use something about whole numbers that remainders do not see.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_nonzero_fermat_mod_prime</code></summary>
+<div class="target" id="decl-exists_nonzero_fermat_mod_prime"><pre class="shiki stmt"><code><span class="h3">/-- For every `n ≥ 1` there is `N` such that for every prime `p > N` there are nonzero</span>
+<span class="h3">`x y z : ZMod p` with `x ^ n + y ^ n = z ^ n`. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_nonzero_fermat_mod_prime</span> (n : ℕ) (hn : <span class="h1">1</span> ≤ n) :
+    ∃ N : ℕ, ∀ p : ℕ, p.Prime → N &#x3C; p →
+      ∃ x y z : ZMod p, x ≠ <span class="h1">0</span> ∧ y ≠ <span class="h1">0</span> ∧ z ≠ <span class="h1">0</span> ∧ x ^ n + y ^ n = z ^ n := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_nonzero_fermat_mod_prime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_nonzero_fermat_mod_prime"><code>  refine ⟨ramseyBound n, <span class="h2">fun</span> p hp hNp => ?_⟩
+<span class="h2">  haveI</span> := Fact.mk hp
+  exact fermat_of_triangleRamsey hn (triangleRamsey_ramseyBound n) hNp</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-fermat_of_triangleRamsey" title="Lean lemma, proved here: fermat_of_triangleRamsey"><code>fermat_of_triangleRamsey</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-triangleRamsey_ramseyBound" title="Lean lemma, proved here: triangleRamsey_ramseyBound"><code>triangleRamsey_ramseyBound</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>23 December 2026, 21:47 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/707d0e50431611a2c6844bdade1c4a25d1d1a75f">707d0e5</a></td></tr>
+<tr><td>23 December 2026, 21:47 UTC</td><td>The statement, as it is today, with its fingerprint, and the whole proof</td><td><a href="https://github.com/8007342/lean/commit/707d0e50431611a2c6844bdade1c4a25d1d1a75f">707d0e5</a></td></tr>
+</tbody></table></div>
+<p>The statement and the whole proof arrive in the same commit. So the history cannot show that the statement was fixed before the proof. The check ran on the files just before they were committed, so its time is the earlier one. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The statement and an outline were written by one cloud agent, which checked by computation that the statement is not trivial: for the exponent 3 there is no nonzero solution modulo 7 or 13, and there is one modulo 19. A slim agent proved the Ramsey step in about 46 s with about 19,000 tokens; the cloud agent proved the rest. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/schur-barrier.md">research/lean/schur-barrier.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and time of the cloud agent.</li>
+<li>The drafts that Lean refused, as files.</li>
+<li>The statement was locked after the proof was written, not before.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated by one cloud agent (Claude). The Ramsey step was proved by a slim agent (about 19,000 tokens, 46 s), the rest by the same cloud agent, with the warm Lean server of this project.</p>
+<p><strong>Elsewhere.</strong> Schur’s colouring theorem, the main step, is proved in Lean in schur-538, and our definitions of the triangle Ramsey property follow it (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see.</p>
+<p class="small">Searched on 23 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/mysticflounder/schur-538/tree/14666b32e8">schur-538: Schur’s colouring theorem</a>. The colouring form for every number of colours, and bounds on Schur numbers. CC BY 4.0. We read the statements and did not build it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Schur%27s_theorem">Schur’s theorem on Wikipedia</a>. Both forms, and the paper of 1916. Read in part.</li>
+<li><a href="https://lean.tlatoani.net/known/fermat-last-theorem/">Our page on Fermat’s Last Theorem</a>. Why the theorem needed more than remainders.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-SchurFermat"><p class="small"><a href="/blob/ea9d06c702f9bd611fc101f4b985f9ffe3b3b357.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Schur's theorem (1916), Fermat's equation has nonzero solutions modulo every large prime</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">I. Schur, "Über die Kongruenz xᵐ + yᵐ ≡ zᵐ (mod p)", Jahresbericht der DMV 25 (1916), 114–117.</span>
+<span class="h3">For every exponent `n ≥ 1` there is a bound `N` such that for every prime `p > N` the congruence</span>
+<span class="h3">`xⁿ + yⁿ ≡ zⁿ (mod p)` has a solution with `p ∤ xyz`. So no argument by remainders modulo primes alone</span>
+<span class="h3">can prove Fermat's Last Theorem. Stated for this project (`research/lean/schur-barrier.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> SchurFermat</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SchurFermat</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-SchurFermat"><p class="small"><a href="/blob/477be641eb83e7c5022fdbe2bcfb3de144935b98.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.SchurFermat.Ramsey
+<span class="h2">import</span> LeanBoard.Proofs.SchurFermat.Cosets
+
+<span class="h2">namespace</span> SchurFermat</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_nonzero_fermat_mod_prime" title="Lean lemma, proved here: exists_nonzero_fermat_mod_prime"><code>exists_nonzero_fermat_mod_prime</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SchurFermat</code></pre></div></details>
+<details class="file"><summary>Lemma cast_ne_zero_of_lt <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Cosets"><p class="small"><a href="/blob/8a95509354beb95350b13d9e2e7eb0c975c44aab.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.SchurFermat.Ramsey
+
+<span class="h3">/-!</span>
+<span class="h3">Paper proof (Schur's colouring). Let `g` generate the cyclic group `(ZMod p)ˣ`. Write each nonzero</span>
+<span class="h3">residue `d` as `g ^ e` and colour `d` by `e % n`: at most `n` colours, constant on each coset of the</span>
+<span class="h3">`n`-th powers, since `g ^ e = g ^ (e % n) * (g ^ (e / n)) ^ n`. Colour the pair `x &#x3C; y` of `0, …, p-1` by</span>
+<span class="h3">the colour of `y - x`, which is between `1` and `p - 1`, so nonzero mod `p`. A monochromatic triangle</span>
+<span class="h3">`x &#x3C; y &#x3C; z` gives `a = y - x`, `b = z - y`, `a + b = z - x`, all `g ^ r` times an `n`-th power `u ^ n`,</span>
+<span class="h3">`v ^ n`, `w ^ n` of units; cancel `g ^ r`.</span>
+<span class="h3">Mathlib: `IsCyclic.exists_monoid_generator`, `Submonoid.mem_powers_iff`, `ZMod.natCast_self_eq_zero`,</span>
+<span class="h3">`ZMod.natCast_eq_zero_iff`, `Nat.div_add_mod`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> SchurFermat</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-cast_ne_zero_of_lt" title="Lean lemma, proved here: cast_ne_zero_of_lt"><code>cast_ne_zero_of_lt</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-fermat_of_triangleRamsey" title="Lean lemma, proved here: fermat_of_triangleRamsey"><code>fermat_of_triangleRamsey</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SchurFermat</code></pre></div></details>
+<details class="file"><summary>Lemma ramseyBound_ge_two <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Ramsey"><p class="small"><a href="/blob/a060d42b631eb2fe6c43fbc073fc5da618c42ebc.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3">Paper proof (Ramsey for triangles, many colours). `ramseyBound 0 = 2`,</span>
+<span class="h3">`ramseyBound (k+1) = (k+1) (ramseyBound k - 1) + 2`. Let `V` have at least `ramseyBound (k+1)` points,</span>
+<span class="h3">every pair `x &#x3C; y` coloured `c x y` in `K`, `#K ≤ k+1`. Take the least point `x₀`; the other points are</span>
+<span class="h3">at least `(k+1)(ramseyBound k - 1) + 1`, so by pigeonhole one colour `a ∈ K` joins `x₀` to a set `F` of at</span>
+<span class="h3">least `ramseyBound k` of them. If two points `y &#x3C; z` of `F` have `c y z = a`, then `x₀, y, z` is a</span>
+<span class="h3">monochromatic triangle. Otherwise the pairs of `F` use only `K.erase a`, with `k` colours: induction.</span>
+<span class="h3">Mathlib: `Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to`, `Finset.min'`, `Finset.one_lt_card`.</span>
+
+<span class="h3">The definitions `TriangleRamsey` and `ramseyBound` follow those of mysticflounder/schur-538</span>
+<span class="h3">(https://github.com/mysticflounder/schur-538, commit 14666b3), licensed CC BY 4.0. The proof here is our own.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> SchurFermat</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-TriangleRamsey" title="Lean definition: TriangleRamsey"><code>TriangleRamsey</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ramseyBound" title="Lean definition: ramseyBound"><code>ramseyBound</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-ramseyBound_ge_two" title="Lean lemma, proved here: ramseyBound_ge_two"><code>ramseyBound_ge_two</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-triangleRamsey_ramseyBound" title="Lean lemma, proved here: triangleRamsey_ramseyBound"><code>triangleRamsey_ramseyBound</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> SchurFermat</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-ramseyBound" role="dialog" aria-labelledby="pv-decl-ramseyBound-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ramseyBound" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ramseyBound-h" tabindex="-1" autofocus><code>ramseyBound</code></h3>
+<p>The pigeonhole bound.</p><pre class="plain stmt"><code>def ramseyBound : ℕ → ℕ
+  | 0 =&gt; 2
+  | k + 1 =&gt; (k + 1) * (ramseyBound k - 1) + 2</code></pre>
+<p><a href="#decl-ramseyBound">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-TriangleRamsey" role="dialog" aria-labelledby="pv-decl-TriangleRamsey-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-TriangleRamsey" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-TriangleRamsey-h" tabindex="-1" autofocus><code>TriangleRamsey</code></h3>
+<p>Every colouring of the pairs of <code>N</code> points with at most <code>k</code> colours has a monochromatic triangle.</p><pre class="plain stmt"><code>def TriangleRamsey (k N : ℕ) : Prop :=
+  ∀ (V K : Finset ℕ) (c : ℕ → ℕ → ℕ), K.card ≤ k → N ≤ V.card →
+    (∀ x ∈ V, ∀ y ∈ V, x &lt; y → c x y ∈ K) →
+    ∃ x ∈ V, ∃ y ∈ V, ∃ z ∈ V, x &lt; y ∧ y &lt; z ∧ c x y = c y z ∧ c x y = c x z</code></pre>
+<p><a href="#decl-TriangleRamsey">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-ramseyBound_ge_two" role="dialog" aria-labelledby="pv-decl-ramseyBound_ge_two-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ramseyBound_ge_two" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ramseyBound_ge_two-h" tabindex="-1" autofocus><code>ramseyBound_ge_two</code></h3>
+<pre class="plain stmt"><code>theorem ramseyBound_ge_two : ∀ k, 2 ≤ ramseyBound k</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-ramseyBound" title="Lean definition: ramseyBound"><code>ramseyBound</code></button></p><p><a href="#decl-ramseyBound_ge_two">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-cast_ne_zero_of_lt" role="dialog" aria-labelledby="pv-decl-cast_ne_zero_of_lt-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-cast_ne_zero_of_lt" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-cast_ne_zero_of_lt-h" tabindex="-1" autofocus><code>cast_ne_zero_of_lt</code></h3>
+<pre class="plain stmt"><code>theorem cast_ne_zero_of_lt {p d : ℕ} (h0 : 0 &lt; d) (hd : d &lt; p) : (d : ZMod p) ≠ 0 := by</code></pre>
+<p><a href="#decl-cast_ne_zero_of_lt">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-fermat_of_triangleRamsey" role="dialog" aria-labelledby="pv-decl-fermat_of_triangleRamsey-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-fermat_of_triangleRamsey" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-fermat_of_triangleRamsey-h" tabindex="-1" autofocus><code>fermat_of_triangleRamsey</code></h3>
+<pre class="plain stmt"><code>theorem fermat_of_triangleRamsey {n N p : ℕ} [Fact p.Prime] (hn : 1 ≤ n)
+    (hR : TriangleRamsey n N) (hp : N &lt; p) :
+    ∃ x y z : ZMod p, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ n + y ^ n = z ^ n := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-TriangleRamsey" title="Lean definition: TriangleRamsey"><code>TriangleRamsey</code></button></p><p><a href="#decl-fermat_of_triangleRamsey">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-triangleRamsey_ramseyBound" role="dialog" aria-labelledby="pv-decl-triangleRamsey_ramseyBound-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-triangleRamsey_ramseyBound" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-triangleRamsey_ramseyBound-h" tabindex="-1" autofocus><code>triangleRamsey_ramseyBound</code></h3>
+<pre class="plain stmt"><code>theorem triangleRamsey_ramseyBound (k : ℕ) : TriangleRamsey k (ramseyBound k) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-TriangleRamsey" title="Lean definition: TriangleRamsey"><code>TriangleRamsey</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-ramseyBound" title="Lean definition: ramseyBound"><code>ramseyBound</code></button></p><p><a href="#decl-triangleRamsey_ramseyBound">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_nonzero_fermat_mod_prime" role="dialog" aria-labelledby="pv-decl-exists_nonzero_fermat_mod_prime-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_nonzero_fermat_mod_prime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_nonzero_fermat_mod_prime-h" tabindex="-1" autofocus><code>exists_nonzero_fermat_mod_prime</code></h3>
+<p>For every <code>n ≥ 1</code> there is <code>N</code> such that for every prime <code>p &gt; N</code> there are nonzero <code>x y z : ZMod p</code> with <code>x ^ n + y ^ n = z ^ n</code>.</p><pre class="plain stmt"><code>theorem exists_nonzero_fermat_mod_prime (n : ℕ) (hn : 1 ≤ n) :
+    ∃ N : ℕ, ∀ p : ℕ, p.Prime → N &lt; p →
+      ∃ x y z : ZMod p, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ n + y ^ n = z ^ n := by</code></pre>
+<p><a href="#decl-exists_nonzero_fermat_mod_prime">Full code, in step 3</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

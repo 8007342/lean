@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T21:00:47Z",
+  "checkedAt": "2026-12-23T21:47:15Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -14,6 +14,7 @@
     "LeanBoard/Defs/Johnson.lean": "a50e93f736904a22b2cf170c292b0247d9317ba42f4a4a6ea7fe39bfb19259b9",
     "LeanBoard/Defs/NavierStokes.lean": "812fffabb24feca79c5ddbeeded36d8bc685e1cbb241e706d4877a7e02d857f9",
     "LeanBoard/Defs/Vorticity.lean": "4f96771711bf41d92e8a682976336e2cb32082f523605f94bc6fe0e02ea2977e",
+    "LeanBoard/FermatEra/CheckTest.lean": "a598180cef7b73fe916f0ed2c85b4bbf6d1192e5b09de761804ff8379162c920",
     "LeanBoard/Proofs/ClassicalZeroFree.lean": "84a641394c1bcb0788860883523f0c7c47900d880dba4bdd61c8e18c325898a1",
     "LeanBoard/Proofs/ClassicalZeroFree/Local.lean": "ea5a0a6f4ba51369b74d55ed08d9ffc263137a67ff9da2408b7597d96794830c",
     "LeanBoard/Proofs/ClassicalZeroFree/Zeta.lean": "4fc6f063cf818914c18a3b1adddcfd90bb9ff674029873aa5b90460f8eff53d7",
@@ -98,6 +99,9 @@
     "LeanBoard/Proofs/PolyaVinogradov/CharDist.lean": "74d3c8c1b76fa1815f8557eadd17f65a1d1f309c20cc90d9e91d90a3bb8bce37",
     "LeanBoard/Proofs/PolyaVinogradov/GeomSum.lean": "ccf4acf8300e63ff9371169dba6c18bc09bd5f03dee8ac79930441834b4e4a87",
     "LeanBoard/Proofs/PolyaVinogradov/HarmonicSum.lean": "c01a2ae7d86ac42d6c6a1b93eea0a0e6b779880fe7e2228e374a83f72e9f5fb0",
+    "LeanBoard/Proofs/SchurFermat.lean": "2ff27ac50a91369bc84bc876c5293cbc517d5360e6af93c653be130f52993f2f",
+    "LeanBoard/Proofs/SchurFermat/Cosets.lean": "0906f831fe0c8a4e596e3263aa38beb0173bf6333e5563cdd746f4fb9c04c199",
+    "LeanBoard/Proofs/SchurFermat/Ramsey.lean": "bfac922c250e94d83ea3b278fb4a61b3374a98f3b829031c71a0e32269cf19d4",
     "LeanBoard/Proofs/SmoothExtension.lean": "6b0a2a1b90987937044075603738fe1c8f7b053a8a45d695682266e5bead222a",
     "LeanBoard/Proofs/SmoothExtension/Borel.lean": "b4fa5655a486e3a7433663fee796e68490883a40422a88c4ea270d1e4dccbae3",
     "LeanBoard/Proofs/SmoothExtension/Glue.lean": "91f72ee7ea383be69c24a79aaa6c7d19e9237c6f544eda470fafcdaaac683046",
@@ -132,15 +136,16 @@
     "LeanBoard/Statements/NavierStokesScaling.lean": "38e353c3859e96399b4ade71cfef28979791eff884297a63759bbc30500b6965",
     "LeanBoard/Statements/PeriodicUniqueness.lean": "d721964768225cb32061755f25e3c4af65e48c2774443c913ecee42e1a353247",
     "LeanBoard/Statements/PolyaVinogradov.lean": "378208fc5029b8a1fc18e6b6bdc2b541e84e34f0114eddc3aed13e7b08c140df",
+    "LeanBoard/Statements/SchurFermat.lean": "cdf1a41126866d1bc498f1a65b4229b75db8751701c7ed0e014ff650ca6347e1",
     "LeanBoard/Statements/SmoothExtension.lean": "ba8854999ef31ba9e121c2b4c7add6764c0d372ad8e9b5a02e9209868039a83e",
     "LeanBoard/Statements/SobolevSix.lean": "0ba4a796b92682508197a5f1b4965922f3f05ff9d900dde145a51ba761e16616",
     "LeanBoard/Statements/SquareBlowup.lean": "5ba4be34b88a9aa1a3ab31dd9d15d74df8a0b08896222647864178b445b6f65b",
     "LeanBoard/Statements/ZeroFreeRegion.lean": "b71186bd014dc2ceb5e972f95cd898d89fbf5f369c4afb2407c1ad378d443473",
     "LeanBoard/Statements/ZetaZeros.lean": "2070362a5d0f5a6776276d32c715523126c1cddd9547e7fbf7e6430e96b02a9c",
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
-    "lakefile.toml": "e1f6597dc099d5a4c391c96d26c27a9ad3ba47aa0bc5b11de289cd5c010706fd",
+    "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "ed70dc66decaf0a6dfce3f8294a7cc5508b8ae03c75bfc4ced7e814f81ac8108"
+    "statements.lock": "ebf44ade80d5f58b60a0cb830fe6efd23be344d7d312f7ae07ba3370d6a5d79e"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -307,6 +312,13 @@
     "fermat-right-triangle": {
       "decl": "FermatRightTriangle.not_fourth_sub_fourth_eq_sq",
       "module": "FermatRightTriangle",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "schur-fermat-mod-p": {
+      "decl": "SchurFermat.exists_nonzero_fermat_mod_prime",
+      "module": "SchurFermat",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""

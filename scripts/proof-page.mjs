@@ -53,6 +53,8 @@ export function declarations(src) {
       let s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
       // A proof on the line of its statement cannot be folded: all of it is shown with the statement.
       if (s < 0 && / := \S/.test(L[end - 1])) s = end - i - 1;
+      // A proof by pattern matching starts at its first `| case =>` line.
+      if (s < 0) { const c = L.slice(i, end).findIndex((l) => /^\s*\|.*=>/.test(l)); if (c > 0) s = c - 1; }
       if (s < 0) throw new Error(`${name}: cannot see where its proof starts`);
       d.split = i + s + 1;
     }

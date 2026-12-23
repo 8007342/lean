@@ -6,10 +6,12 @@
 --
 -- --goal: what follows `example`. An idle Lean then tries the nearest theorems on it and says which close it.
 -- -k N: how many hits (default 8). --no-own: Mathlib only. --one-layer: without the second embedder; for comparisons.
+-- --allow FILE: print only names on that allowlist (lean/FermatEra/allowlist.txt format; ours always pass) and say
+-- how many were dropped; the service is asked as before, so ask with a larger -k.
 -- Exit 0: something found; 1: nothing; 75: no service. Request fields: tools/lemma-finder/PROTOCOL.md.
 local FINDER = os.getenv("LEMMA_FINDER") or ((os.getenv("CARGO_TARGET_DIR")
   or ((os.getenv("HOME") or "") .. "/.cache/tillandsias-project/cargo/target")) .. "/release/lemma-finder")
-local query, goal, k, own, second
+local query, goal, k, own, second, allow
 local i = 1
 while arg[i] do
   local a = arg[i]
@@ -17,12 +19,13 @@ while arg[i] do
   elseif a == "-k" then i = i + 1; k = math.tointeger(tonumber(arg[i] or ""))
   elseif a == "--no-own" then own = "false"
   elseif a == "--one-layer" then second = "false"
+  elseif a == "--allow" then i = i + 1; allow = arg[i]; if not allow then query = nil; break end
   elseif not query and a:sub(1, 1) ~= "-" then query = a
   else query = nil; break end
   i = i + 1
 end
 if not (query or goal) or (k and (k < 1 or k > 100)) then
-  io.stderr:write('usage: find_lemma.lua "<words or a name>" [--goal "(x : T) : P x"] [-k 8] [--no-own] [--one-layer]\n'); os.exit(2)
+  io.stderr:write('usage: find_lemma.lua "<words or a name>" [--goal "(x : T) : P x"] [-k 8] [--no-own] [--one-layer] [--allow <file>]\n'); os.exit(2)
 end
 local function q(s) return "'" .. s:gsub("'", "'\\''") .. "'" end
 local function json(s) return '"' .. s:gsub('[%c"\\]', function(c) return ("\\u%04x"):format(c:byte()) end) .. '"' end
@@ -44,5 +47,15 @@ f:close()
 local p = io.popen(q(FINDER) .. " ask < " .. q(name) .. " 2>&1 | jq -r " .. q(FILTER) .. " 2>&1")
 local out = p:read("a"); p:close(); os.remove(name)
 if out == "" or out:match("^refused\t") then print("no answer: " .. out:gsub("^refused\t", "")); os.exit(75) end
+if allow then
+  local allowed = dofile((arg[0]:match("^(.*)/[^/]+$") or ".") .. "/era_check.lua").read_allow(allow)
+  local kept, dropped = {}, 0
+  for line in out:gmatch("[^\n]*\n?") do
+    local name = line:match("^  (%S+)")
+    if name and not allowed(name) then dropped = dropped + 1 else kept[#kept + 1] = line end
+  end
+  out = table.concat(kept) .. (dropped > 0 and ("(" .. dropped .. " not on " .. allow .. ", left out)\n") or "")
+end
 io.write(out)
+if allow and not out:find("\n  %S") and not out:find("^  %S") then os.exit(1) end
 os.exit(out:find("Mathlib seems to lack this", 1, true) and not out:find("Ours:", 1, true) and not out:find("These close", 1, true) and 1 or 0)
