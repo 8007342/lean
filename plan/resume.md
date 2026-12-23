@@ -29,7 +29,13 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **The search has a second layer** (2026-12-23): `services.ensure {name: lean-finder}`, port 7702, on the processor. Start it after a restart, or search goes on
   without it. The host reads services from `dev`, not from work branches. Setup: `tools/lemma-finder/README.md`.
 - **Two new theorems** (2026-12-23), kernel-checked, no person has reviewed the statements: `zeta-classical-zero-free` (problem 14 in full) and
-  `mertens-third`. All 22 proofs and the cheats pass. They are in `dev`, not on the site.
+  `mertens-third`. All 22 proofs and the cheats pass.
+- **The site for mathematicians** (2026-12-23): `/findings/` (what we have beside what others have), `/review/` ("Needs quick human review!", questions
+  for each statement, answers through a GitHub issue form), `/graph/` (what rests on what) and a new menu. `plan/prior-art.md` records what exists in Lean
+  elsewhere: 19 of the 22 have the same or a stronger result there, and the Lean proof of the Riemann hypothesis of November 2026 implies both
+  zero-free regions. An AI agent reviewed the site as a hostile referee, and its points are worked in. **No person has reviewed a statement.** A person
+  records a review in `lean/reviews.json`; it counts only while the hashes of the statement and its definitions match.
+- **Pictures:** five are on the site (`work/4026-artw`). The map and the other theorems follow on that branch.
 - **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
   textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
