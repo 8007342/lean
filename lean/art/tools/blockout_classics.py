@@ -512,17 +512,20 @@ def heap(name, x, y, A, w, color, z=0.0):
 
 
 def ns_sobolev_six():
+    """The bound is on the whole of |u|^6, not on the highest speed: a thin spike may be as high as it likes. No lid, no rope."""
     start()
     TOP = S.bench(0.5, (2.6, 0.9))
-    A, Z = 0.42, 0.62
-    assert Z > A + 0.1, "the whole heap stays below the rope"
-    heap("heap", 0.1, 0, A, 0.16, SAND, TOP)
-    for x in (-0.55, 0.88):
-        S.cyl(f"post{x}", (x, 0, TOP + 0.35), 0.03, 0.7, S.WOOD)
-    S.capsule("rope", (-0.55, 0, TOP + Z), (0.88, 0, TOP + Z), 0.014, (0.8, 0.25, 0.35))
-    mac((0.6, -0.22, TOP), 0.42, facing=-35, aim_r=(110, 5, 15), aim_l=(20, 15, 0), mood="curious")
-    tla((-1.22, 0.45, 0.05), 1.15, facing=35, aim_l=(75, 5, 15), tail=-30)
-    shot("ns-sobolev-six", (-0.1, -3.5, 1.35), (-0.15, 0, 0.83), 40)
+    A, w, R, H = 1.2, 0.029, 0.115, 0.22
+    assert 2 * math.pi * A * w * w < math.pi * (0.9 * R) ** 2 * H, "all the sand of the spike fits into the cup"
+    assert A > 5 * H and TOP + A > 1.3, "the spike is far higher than the cup, and higher than Tlatoani"
+    heap("spike", 0.08, 0, A, w, SAND, TOP)
+    cx, cy = 0.42, -0.2
+    S.cyl("cup", (cx, cy, TOP + H / 2), R, H, TEAL, verts=48)
+    S.cyl("cupin", (cx, cy, TOP + H), 0.9 * R, 0.006, (0.12, 0.3, 0.32), verts=48)
+    torus("cuprim", (cx, cy, TOP + H), 0.95 * R, 0.01, TEAL)
+    mac((0.72, -0.2, TOP), 0.46, facing=-30, aim_r=(55, 5, 15), aim_l=(20, 15, 0), mood="curious")
+    tla((-0.95, 0.45, 0.0), 1.15, facing=35, aim_l=(95, 5, 15), tail=-30, head_tilt=-8)
+    shot("ns-sobolev-six", (-0.05, -3.9, 1.5), (-0.05, 0, 0.98), 40)
 
 
 def ns_ladyzhenskaya():
