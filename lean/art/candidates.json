@@ -938,50 +938,29 @@
  {
   "problem": "smooth-extension",
   "n": 1,
-  "render": "smooth-extension-19",
-  "sha256": "97fabe08fdaa",
+  "render": "smooth-extension-501",
+  "sha256": "75fbec23bae1",
   "cut": [
    0,
-   0.01,
+   0,
    0,
    0
   ],
-  "alt": "A garden path of grey stones comes to a wooden gate and goes on behind it as a path of yellow sand, in the same direction and without a bend or a step. A small robot walks on along the new part, and a pink axolotl points the way.",
-  "checked": "One path from the left edge to the right edge. At the gate both parts have the same width and the same direction. The colour changes at the gate and nowhere else.",
-  "faults": "The robot is seen from the side, so its face hardly shows. The sleeves have a stitched line above the trim. The grass below the path has two shades. The axolotl's gills are smooth, with few frills.",
+  "alt": "One garden path runs through the whole picture in a smooth bend. A thin dark line crosses it. Before the line the path is grey, after it yellow, and it goes on with the same width, in the same direction and with the same bend. A small robot walks on along the yellow part, and a pink axolotl points at the path.",
+  "checked": "One ribbon along one smooth curve, which only changes its colour. Measured on the render, with straight lines fitted to 40 pixels of edge on each side: at the join the upper edges meet at heights 535.2 and 534.3 and the lower ones at 621.6 and 621.6; the slopes are 0.20 and 0.19 above, 0.26 and 0.20 below, where the path bends. The path is 102, 101 and 99 pixels wide (measured straight down) just before, at and just after the join.",
+  "faults": "The robot is seen from the side, so its face hardly shows, and its front hand ends in a thin tip. The sleeves have a stitched line instead of the stepped trim. The axolotl's gills are smooth, with few frills.",
   "chosen": "by an agent; the operator asked for the pictures; not canon",
   "steps": [
    {
     "workflow": "lean/art/workflows/qwen-edit-layout.json",
     "inputs": [
      "Quote-Anchors-Hold.png 72fe39ab0051",
-     "smooth-extension/layout.webp, as PNG fb263274e960"
+     "smooth-extension/layout.webp, as PNG 6b99b543aa6c"
     ],
     "seed": 501,
-    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, a sunny green garden meadow with small flowers and a few bushes at the upper edge. Keep the composition, camera and every object of picture 2 exactly where it is. One narrow garden path of the same width everywhere runs from the left edge to the right edge in one smooth curve, exactly as in picture 2, with green grass above it and green grass below it along its whole length. On the left up to the wooden gate the path is grey stone, and from the gate on to the right edge it is pale yellow sand. The gate is an open wooden frame of two posts and a beam exactly where the colour changes. The small cream robot, seen from the side, with its one dark screen face on the right side of its head, one antenna and a round plain back, walks to the right on the sandy part. On the left on the grass stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the gate. No scroll, no paper, no ruler, no text.",
-    "negative_prompt": "two screens on the robot, second face, robot with a tail, wide path, sand area, second path, fork, stairs, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
-    "output": "29b14dc1ca91"
-   },
-   {
-    "workflow": "lean/art/workflows/qwen-edit-layout.json",
-    "inputs": [
-     "Quote-Anchors-Hold.png 72fe39ab0051",
-     "output 29b14dc1ca91"
-    ],
-    "seed": 602,
-    "prompt": "Keep picture 2: the same narrow path with the same edges, grey stone on the left of the gate and yellow sand on the right of it, the same wooden gate, the same robot seen from the side, the same pink axolotl with its face, its smile, its six smooth gills and its pose. Change only the surroundings and the finish so that they match the style of picture 1: a lush sunny garden with leafy bushes and terracotta pots with air plants at the upper edge, small flowers in the grass, warm sunlight and soft shadows. The sleeves end in a plain teal trim.",
-    "negative_prompt": "stitches, letters, text, wide path, second path, stones in the sand, table, scroll, paper, ruler, arrows, mustache, crown, fur, second tail, extra robots, blurry",
-    "output": "ea326cc843f0"
-   },
-   {
-    "workflow": "lean/art/workflows/qwen-edit.json",
-    "inputs": [
-     "output ea326cc843f0"
-    ],
-    "seed": 19,
-    "prompt": "Turn the yellow sand area below the narrow path in the lower right part of the picture into green grass, so that there is green grass below the whole path up to the right edge. Only the narrow curved path behind the robot stays yellow sand. Keep everything else exactly the same: the narrow path with its edges, the grey stones, the wooden gate, the robot, the pink axolotl, the bush, the flowers, the flower pots.",
-    "negative_prompt": "sand area, second path, wide path, text",
-    "output": "97fabe08fdaa"
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden meadow with leafy bushes and terracotta pots with air plants at the upper edge, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. One single smooth paved garden path runs from the left edge to the right edge, exactly as in picture 2: it has the same width everywhere and two clean, unbroken, curved edges. The path only changes its colour: left of one thin dark line across the path it is smooth light grey, right of the line it is smooth pale yellow. The edges run on straight through the line without a step, a corner or a change of width. Green grass lies above and below the whole path. The small cream robot, seen from the side, with its one dark screen face on the right side of its head, one antenna and a round plain back, walks to the right on the yellow part. On the grass above the path stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, small pink hands with four fingers; it points at the path. No gate, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "gate, post, stones, slabs, cracks, sand area, second path, wide path, step in the path, two screens on the robot, robot with a tail, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "75fbec23bae1"
    }
   ]
  },
