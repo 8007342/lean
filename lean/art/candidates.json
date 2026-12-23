@@ -1082,5 +1082,44 @@
     "output": "75fe85fb63e9"
    }
   ]
+ },
+ {
+  "problem": "ns-energy-cancellation",
+  "n": 1,
+  "render": "ns-energy-cancellation-17",
+  "sha256": "2278aace957c",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "Three pink patches of petals drift down a stream. The first is round, the second longer and thinner, the third very long and very thin. A pink axolotl on the far bank points at them, and a small robot stands on the near bank.",
+  "checked": "3 patches with 14 white petals each. In the layout all three have the same area on the water. Seen at a slant, the longer ones look a little smaller (0.89 and 0.84 of the first).",
+  "faults": "The robot stands with its back to the stream. The sleeves have no trim. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "ns-energy-cancellation/layout.webp, as PNG 31d0a63dbc93"
+    ],
+    "seed": 502,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, a lush sunny garden meadow with leafy bushes, terracotta pots with air plants at the upper edge, small flowers in the grass, warm sunlight and soft shadows. Keep the composition, camera and every object of picture 2 exactly where it is. A smooth blue stream flows across the picture from the left edge to the right edge. On the water drift exactly three flat pink patches, exactly as in picture 2: the left one is round, the middle one is longer and thinner, the right one is very long and very thin; each carries the same small white petals at the places of picture 2. The small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, stands on the near bank in front. On the far bank stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail, small pink hands with four fingers; it points at the patches. No bridge, no scroll, no paper, no ruler, no text.",
+    "negative_prompt": "fourth patch, lily pads, fish, bridge, table, text, letters, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "67ce0d48719d"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 67ce0d48719d"
+    ],
+    "seed": 17,
+    "prompt": "Remove the small pink tail behind the robot on the near bank: only blue water and green grass are there. Keep everything else exactly the same: the robot, the pink axolotl on the far bank, the blue stream, the three pink patches with all their white petals, the meadow, the bushes, the flower pots.",
+    "negative_prompt": "tail on the robot, text",
+    "output": "2278aace957c"
+   }
+  ]
  }
 ]
