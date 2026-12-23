@@ -67,7 +67,7 @@ test('the link to a new issue fills in fields that the template has, and stays s
 });
 test('beside every button stands that an issue is public, and the page has no form', () => {
   assert.equal(page.split('An issue is public').length - 1, proved.length);
-  assert.doesNotMatch(page, /<(form|input|textarea)\b|mailto:/);
+  assert.doesNotMatch(page.slice(page.indexOf('<main')), /<(form|input|textarea)\b|mailto:/); // the menu above it has a box to filter by name
 });
 test('the page says that no person has reviewed, while that is so, and claims nothing new', () => {
   if (!reviewCount().read) assert.match(page, /No person has reviewed any of these statements/);
