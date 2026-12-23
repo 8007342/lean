@@ -31,14 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="One path leaves a starting point. Two dashed paths from the same point break off: they do not happen." focusable="false">
-<path class="si" d="M24 68 Q34 22 62 40" stroke-dasharray="3 4"/>
-<path class="si" d="M24 68 Q52 92 74 72" stroke-dasharray="3 4"/>
-<path class="sa" d="M24 68 C58 60 70 30 98 40 S130 62 144 34"/>
-<circle class="ft" cx="24" cy="68" r="7"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Smooth periodic Navier–Stokes flows are unique</h1></div></div>
+<figure class="scene"><img src="/art/ns-periodic-uniqueness-800.webp" srcset="/art/ns-periodic-uniqueness-800.webp 800w, /art/ns-periodic-uniqueness.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Two wooden boards lie side by side on a workbench. Each has the same winding groove with the same yellow mark at its start, and in each a teal ball has come to the same place. A pink axolotl holds both boards and a small robot points at one."></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Smooth periodic Navier–Stokes flows are unique</h1></div>
 <section aria-label="The result in words"><p class="lead">Start a fluid in a repeating box and push it in a given way. If it flows smoothly, its motion is fixed: no second smooth motion has the same start and the same push.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -418,7 +412,12 @@
 <a href="#decl-hasFDerivAt_space" class="n lemma" data-n="ns-periodic-uniqueness.hasFDerivAt_space"><rect x="57" y="538" width="152" height="28" rx="6"/><text x="133" y="557" class="m"><tspan x="133">hasFDerivAt_space</tspan></text></a>
 <a href="#decl-eq_zero_of_deriv_le" class="n lemma" data-n="ns-periodic-uniqueness.eq_zero_of_deriv_le"><rect x="1" y="906" width="152" height="28" rx="6"/><text x="77" y="925" class="m"><tspan x="77">eq_zero_of_deriv_le</tspan></text></a>
 <a href="#decl-eq_zero_of_integral_box" class="n lemma" data-n="ns-periodic-uniqueness.eq_zero_of_integral_box"><rect x="347" y="394" width="152" height="44" rx="6"/><text x="423" y="413" class="m"><tspan x="423">eq_zero_of_integral_</tspan><tspan x="423" dy="16">box</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (24 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-periodic-uniqueness">Walk through the whole graph</a>, with 7 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (24 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-periodic-uniqueness">Walk through the whole graph</a>, with 7 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="One path leaves a starting point. Two dashed paths from the same point break off: they do not happen." focusable="false">
+<path class="si" d="M24 68 Q34 22 62 40" stroke-dasharray="3 4"/>
+<path class="si" d="M24 68 Q52 92 74 72" stroke-dasharray="3 4"/>
+<path class="sa" d="M24 68 C58 60 70 30 98 40 S130 62 144 34"/>
+<circle class="ft" cx="24" cy="68" r="7"/>
+</svg></div><figcaption class="small">One path leaves a starting point. Two dashed paths from the same point break off: they do not happen.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>v</mi></math> and <math><mi>w</mi></math> be two smooth solutions of the Navier–Stokes equations in a repeating box, with the same starting flow, the same force and the same viscosity <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. Their pressures <math><mi>p</mi></math> and <math><mi>q</mi></math> may differ. Look at the difference <math><mrow><mi>d</mi><mo>=</mo><mi>v</mi><mo>−</mo><mi>w</mi></mrow></math>. It is <math><mn>0</mn></math> at time <math><mn>0</mn></math>. We show that it stays <math><mn>0</mn></math>, by following its energy over one box <math><mi>B</mi></math>,</p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>E</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∫</mo><mi>B</mi></msub><mi>|</mi><mi>d</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>E(t) = \int_B |d(x,t)|^2\,dx.</code></pre></details></div>
 

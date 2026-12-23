@@ -31,12 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A curve that climbs quickly at first and then ever more slowly, without a ceiling." focusable="false">
-<path class="si" d="M14 8 V90 H152"/>
-<path class="sa" d="M16 88 C20 52 34 42 60 36 S120 28 152 25"/>
-</svg></div><div>
-<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Mertens’ second theorem</h1></div></div>
+<figure class="scene"><img src="/art/mertens-second-800.webp" srcset="/art/mertens-second-800.webp 800w, /art/mertens-second.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A stone staircase climbs to the right and out of the picture. The first steps are high, and every further step is lower than the one before, but it never stops climbing. A small robot climbs it and a pink axolotl points at the first step."></figure><div class="under"><p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Mertens’ second theorem</h1></div>
 <section aria-label="The result in words"><p class="lead">Add up 1/p for all primes p up to x. The total grows without end, but very slowly: like the logarithm of the logarithm of x, plus a fixed number. The error shrinks as x grows.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -91,7 +87,10 @@
 <a href="/p/mertens-first/" class="n theorem away" data-n="mertens-first"><rect x="1" y="146" width="152" height="60" rx="6"/><text x="77" y="165"><tspan x="77">Mertens’ first</tspan><tspan x="77" dy="16">theorem</tspan><tspan class="sub" x="77" dy="16">has its own map</tspan></text></a>
 <a href="#decl-exists_limit_of_tail_le" class="n lemma" data-n="mertens-second.exists_limit_of_tail_le"><rect x="165" y="146" width="152" height="44" rx="6"/><text x="241" y="165" class="m"><tspan x="241">exists_limit_of_</tspan><tspan x="241" dy="16">tail_le</tspan></text></a>
 <a href="#decl-abs_sum_div_log_sub_le" class="n lemma" data-n="mertens-second.abs_sum_div_log_sub_le"><rect x="179" y="234" width="152" height="44" rx="6"/><text x="255" y="253" class="m"><tspan x="255">abs_sum_div_log_sub_</tspan><tspan x="255" dy="16">le</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (2 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#mertens-second">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (2 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#mertens-second">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A curve that climbs quickly at first and then ever more slowly, without a ceiling." focusable="false">
+<path class="si" d="M14 8 V90 H152"/>
+<path class="sa" d="M16 88 C20 52 34 42 60 36 S120 28 152 25"/>
+</svg></div><figcaption class="small">A curve that climbs quickly at first and then ever more slowly, without a ceiling.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>The first theorem says that <math><mrow><mi>A</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>p</mi><mo>≤</mo><mi>t</mi></mrow></msub><mfrac><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow><mi>p</mi></mfrac></mrow></math> is <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi></mrow></math> up to a constant <math><mi>K</mi></math>. We divide each term by <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>p</mi></mrow></math> to reach <math><mrow><mo movablelimits="false">∑</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></math>.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Sum by parts <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

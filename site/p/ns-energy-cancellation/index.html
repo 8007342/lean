@@ -31,14 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two curved streams that carry a patch from left to right. The patch changes its shape and keeps its area." focusable="false">
-<path class="sa fl" d="M4 20 C50 20 90 34 156 34"/>
-<path class="sa fl" d="M4 80 C50 80 90 66 156 66"/>
-<ellipse class="ft" cx="34" cy="50" rx="13" ry="20"/>
-<ellipse class="ft" cx="118" cy="50" rx="26" ry="10"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Navier–Stokes: the energy cancellation</h1></div></div>
+<figure class="scene"><img src="/art/ns-energy-cancellation-800.webp" srcset="/art/ns-energy-cancellation-800.webp 800w, /art/ns-energy-cancellation.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Three pink patches of petals drift down a stream. The first is round, the second longer and thinner, the third very long and very thin. A pink axolotl on the far bank points at them, and a small robot stands on the near bank."></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Navier–Stokes: the energy cancellation</h1></div>
 <section aria-label="The result in words"><p class="lead">A flow that neither compresses nor expands carries things around. Carrying alone changes no total energy: what one place gains, another loses.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -108,7 +102,12 @@
 <a href="/graph/#context.plane-flows" class="n context" data-n="context.plane-flows"><rect x="1" y="2" width="152" height="60" rx="14"/><text x="77" y="21"><tspan x="77">Navier–Stokes in the</tspan><tspan x="77" dy="16">plane</tspan><tspan class="sub" x="77" dy="16">1958</tspan></text></a>
 <a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="165" y="2" width="152" height="76" rx="14"/><text x="241" y="21"><tspan x="241">Navier–Stokes</tspan><tspan x="241" dy="16">existence and</tspan><tspan x="241" dy="16">smoothness</tspan><tspan class="sub" x="241" dy="16">Millennium problem</tspan></text></a>
 <a href="#decl-energy_cancellation" class="n theorem" data-n="ns-energy-cancellation"><rect x="44" y="106" width="230" height="44" rx="6"/><text x="159" y="125"><tspan x="159">Navier–Stokes: the energy</tspan><tspan x="159" dy="16">cancellation</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (0 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-energy-cancellation">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (0 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-energy-cancellation">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two curved streams that carry a patch from left to right. The patch changes its shape and keeps its area." focusable="false">
+<path class="sa fl" d="M4 20 C50 20 90 34 156 34"/>
+<path class="sa fl" d="M4 80 C50 80 90 66 156 66"/>
+<ellipse class="ft" cx="34" cy="50" rx="13" ry="20"/>
+<ellipse class="ft" cx="118" cy="50" rx="26" ry="10"/>
+</svg></div><figcaption class="small">Two curved streams that carry a patch from left to right. The patch changes its shape and keeps its area.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>u</mi></math> be a flow with no divergence, and let <math><mi>v</mi></math> be a field that is zero outside a bounded region. The term <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi></mrow></math> says how <math><mi>u</mi></math> carries <math><mi>v</mi></math> along.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Write the work as a derivative <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
