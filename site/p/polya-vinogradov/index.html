@@ -31,13 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A path of short steps in changing directions that stays inside a dashed circle." focusable="false">
-<circle class="si" cx="80" cy="50" r="42" stroke-dasharray="4 5"/>
-<path class="sa" d="M80 50 L98 50 L107 34 L91 25 L73 25 L58 35 L50 51 L59 67 L77 70 L86 54 L104 57 L113 73 L95 78 L80 68 L64 78"/>
-<circle class="ft" cx="80" cy="50" r="4"/>
-</svg></div><div>
-<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>The Pólya–Vinogradov inequality</h1></div></div>
+<figure class="scene"><img src="/art/polya-vinogradov-800.webp" srcset="/art/polya-vinogradov-800.webp 800w, /art/polya-vinogradov.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Ten equal arrows lie on the sand, each starting where the last one ends. They wander about and come back to the orange ball where they began, all inside a big ring of rope. A pink axolotl points at them and a small robot stands inside the ring."></figure><div class="under"><p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>The Pólya–Vinogradov inequality</h1></div>
 <section aria-label="The result in words"><p class="lead">A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Take a primitive one: its pattern does not come from a shorter one. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -104,7 +99,11 @@
 <a href="#decl-norm_geom_sum_Ico_le" class="n lemma" data-n="polya-vinogradov.norm_geom_sum_Ico_le"><rect x="165" y="202" width="152" height="28" rx="6"/><text x="241" y="221" class="m"><tspan x="241">norm_geom_sum_Ico_le</tspan></text></a>
 <a href="#decl-sum_one_div_val_le" class="n lemma" data-n="polya-vinogradov.sum_one_div_val_le"><rect x="179" y="290" width="152" height="28" rx="6"/><text x="255" y="309" class="m"><tspan x="255">sum_one_div_val_le</tspan></text></a>
 <a href="#decl-gaussSum_mul_sum" class="n lemma" data-n="polya-vinogradov.gaussSum_mul_sum"><rect x="193" y="346" width="152" height="28" rx="6"/><text x="269" y="365" class="m"><tspan x="269">gaussSum_mul_sum</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (6 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#polya-vinogradov">Walk through the whole graph</a>, with 9 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (6 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#polya-vinogradov">Walk through the whole graph</a>, with 9 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A path of short steps in changing directions that stays inside a dashed circle." focusable="false">
+<circle class="si" cx="80" cy="50" r="42" stroke-dasharray="4 5"/>
+<path class="sa" d="M80 50 L98 50 L107 34 L91 25 L73 25 L58 35 L50 51 L59 67 L77 70 L86 54 L104 57 L113 73 L95 78 L80 68 L64 78"/>
+<circle class="ft" cx="80" cy="50" r="4"/>
+</svg></div><figcaption class="small">A path of short steps in changing directions that stays inside a dashed circle.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>χ</mi></math> be a primitive Dirichlet character modulo <math><mrow><mi>q</mi><mo>&gt;</mo><mn>1</mn></mrow></math>. Write <math><mrow><mi>e</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>t</mi></mrow></msup></mrow></math>. We want a bound for <math><mrow><mi>S</mi><mo>=</mo><msub><mo movablelimits="false">∑</mo><mrow><mi>M</mi><mo>≤</mo><mi>n</mi><mo>&lt;</mo><mi>N</mi></mrow></msub><mi>χ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> that does not depend on <math><mi>M</mi></math> and <math><mi>N</mi></math>.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Trade the character for waves <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>

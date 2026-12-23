@@ -31,18 +31,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Four equal boxes side by side and one above the other. The same small arrow stands in each, as in a flow that repeats." focusable="false">
-<rect class="ft" x="26" y="10" width="54" height="40"/>
-<rect class="ft" x="26" y="50" width="54" height="40"/>
-<rect class="ft" x="80" y="10" width="54" height="40"/>
-<rect class="ft" x="80" y="50" width="54" height="40"/>
-<path class="sa" d="M42 30 h22 m-7 -6 l7 6 l-7 6"/>
-<path class="sa" d="M42 70 h22 m-7 -6 l7 6 l-7 6"/>
-<path class="sa" d="M96 30 h22 m-7 -6 l7 6 l-7 6"/>
-<path class="sa" d="M96 70 h22 m-7 -6 l7 6 l-7 6"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Clay’s Navier–Stokes statements: tests of the definitions</h1></div></div>
+<figure class="scene"><img src="/art/ns-clay-definitions-800.webp" srcset="/art/ns-clay-definitions-800.webp 800w, /art/ns-clay-definitions.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A wooden box has four equal compartments, and in each of them lies the same teal arrow, at the same place and in the same direction. A pink axolotl and a small robot point at the box."></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Clay’s Navier–Stokes statements: tests of the definitions</h1></div>
 <section aria-label="The result in words"><p class="lead">Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -306,7 +296,16 @@
 <g><g class="e context" data-a="context.navier-stokes" data-b="ns-clay-definitions"><path d="M116 78C116 92 116 92 116 106"/></g>
 <a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="40" y="2" width="152" height="76" rx="14"/><text x="116" y="21"><tspan x="116">Navier–Stokes</tspan><tspan x="116" dy="16">existence and</tspan><tspan x="116" dy="16">smoothness</tspan><tspan class="sub" x="116" dy="16">Millennium problem</tspan></text></a>
 <a href="#decl-clay_definitions_sane" class="n theorem" data-n="ns-clay-definitions"><rect x="1" y="106" width="230" height="60" rx="6"/><text x="116" y="125"><tspan x="116">Clay’s Navier–Stokes</tspan><tspan x="116" dy="16">statements: tests of the</tspan><tspan x="116" dy="16">definitions</tspan></text></a></g></svg></div>
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (0 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-clay-definitions">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (0 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-clay-definitions">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Four equal boxes side by side and one above the other. The same small arrow stands in each, as in a flow that repeats." focusable="false">
+<rect class="ft" x="26" y="10" width="54" height="40"/>
+<rect class="ft" x="26" y="50" width="54" height="40"/>
+<rect class="ft" x="80" y="10" width="54" height="40"/>
+<rect class="ft" x="80" y="50" width="54" height="40"/>
+<path class="sa" d="M42 30 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M42 70 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M96 30 h22 m-7 -6 l7 6 l-7 6"/>
+<path class="sa" d="M96 70 h22 m-7 -6 l7 6 l-7 6"/>
+</svg></div><figcaption class="small">Four equal boxes side by side and one above the other. The same small arrow stands in each, as in a flow that repeats.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Clay asks for a proof of one of <button type="button" class="ref" popovertarget="pv-decl-ClayA" title="Lean definition: ClayA">four statements</button> about the Navier–Stokes equations. We copied them into Lean and proved none of them. These tests check that <button type="button" class="ref" popovertarget="pv-decl-NavierStokesExistenceAndSmoothness" title="Lean definition: NavierStokesExistenceAndSmoothness">the word &quot;solution&quot;</button> means what it should.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Something is a solution, and not everything is <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
