@@ -72,13 +72,31 @@ export function hero(key, t, text) {
 // The drawing, further down, for a page whose top is a picture.
 export const drawing = (key, t) => (pictures()[key] ? `<figure class="drawing"><div class="motif">${motif(t)}</div><figcaption class="small">${esc(t.caption)}</figcaption></figure>` : '');
 
-// Everything the menu lists. set() is called once, with the problems of this build.
+// Everything the menu lists. set() is called once, with the problems of this build. Its `pages` lists the pages of
+// EXTRA that this build makes: the menu links only those, so it never leads to a page that is not there.
 let site = null;
 export const set = (s) => { site = s; };
 export const get = () => site;
+const EXTRA = [['/findings/', 'Findings'], ['/review/', 'Needs quick human review!'], ['/graph/', 'Map of the theorems']];
 
-// The entries of the menu: [group, [[href, title, count]]]. Titles and groups are plain data from lean/themes.json.
-// A count is { done, of, text }: lemmas Lean has accepted, of those in the plan. It says nothing about difficulty.
+// The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
+// It says nothing about difficulty, and a Millennium problem has no marks, so it cannot look nearly done.
+export const STEPS = ['Statement in Lean', 'Proof without gaps', 'Replayed by the Lean kernel', 'Statement read by a person'];
+export function trustSteps(p) {
+  const level = p.check?.level, checked = level === 'kernel-checked';
+  return [Boolean(level || p.module), checked || level === 'unfinished', checked, Boolean(p.review)];
+}
+export function trustWords(p) {
+  const [stated, , checked, read] = trustSteps(p);
+  if (checked) return read ? 'Checked by Lean, and read by a person' : 'Checked by Lean, not by a person';
+  if (p.check?.level === 'unfinished') return 'Proof written, kernel replay not finished';
+  if (p.check?.level === 'stale') return 'Files changed, to be checked again';
+  if (p.check && p.check.level !== 'has-sorry') return 'The check did not accept the proof';
+  return stated ? 'Statement in Lean, proof not finished' : 'Not started here';
+}
+
+// The groups of the menu, each with its items [href, title, state, card]. Titles, groups and order are plain data from
+// lean/themes.json. A state is { id, steps, text }, from counts() in build-pages.mjs.
 export function menuGroups() {
   const { groups } = site.themes;
   const out = groups.map((g) => ({ ...g, items: [] }));
@@ -86,28 +104,42 @@ export function menuGroups() {
     const t = site.themes.problems[id];
     const g = out.find((x) => x.id === t?.group);
     if (!g) throw new Error(`${id}: no group in lean/themes.json (known groups: ${groups.map((x) => x.id).join(', ')})`);
-    g.items.push([href, title, site.counts?.[id] ?? { done: 0, of: 0, text: 'No plan yet' }]);
+    const at = g.order?.indexOf(id) ?? -1;
+    g.items.push({ at: at < 0 ? Infinity : at, item: [href, title, site.counts?.[id] ?? { id: 'new', steps: null, text: 'Not started here' }, t.card] });
   };
   for (const p of site.problems) put(p.id, `/p/${p.id}/`, p.title);
   for (const p of site.programme.problems) put(p.id, `/millennium/${p.id}/`, p.title);
-  return out.filter((g) => g.items.length);
+  return out.filter((g) => g.items.length).map((g) => ({ ...g, items: g.items.sort((a, b) => (a.at === b.at ? 0 : a.at - b.at)).map((x) => x.item) }));
+}
+// What a group's heading says without opening it.
+export function groupCount(g) {
+  const own = g.items.filter(([, , s]) => s.steps);
+  return own.length ? `${own.filter(([, , s]) => s.steps[2]).length} of ${own.length} checked` : 'none proved here';
 }
 
-// The bar is for the eye; the words beside it say the same.
-const meter = (c) => `<span class="mb" aria-hidden="true">${c.of ? `<i style="flex:${c.done}"></i><span style="flex:${c.of - c.done}"></span>` : ''}</span><span class="mt">${esc(c.text)}</span>`;
+// The marks are for the eye; the words beside them say the same.
+const marks = (s) => `<span class="ms m-${s.id}">${s.steps ? `<span class="mk" aria-hidden="true">${s.steps.map((x) => (x ? '<i class="on"></i>' : '<i></i>')).join('')}</span>` : ''}${esc(s.text)}</span>`;
 
 export function menu(current) {
-  const link = (href, label, count) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${esc(label)}${count ? meter(count) : ''}</a>`;
-  const total = site.counts?.total;
-  const groups = menuGroups().map((g) => `<li><details class="grp"${g.items.some(([h]) => h === current) ? ' open' : ''}><summary>${esc(g.title)}</summary>
-<ul>${g.items.map(([h, t, c]) => `<li>${link(h, t, c)}</li>`).join('')}</ul></details></li>`).join('\n');
+  const at = (href) => (href === current ? ' aria-current="page"' : '');
+  const link = (href, label) => `<li><a href="${href}"${at(href)}>${esc(label)}</a></li>`;
+  const item = ([href, title, state, card]) => `<li><a href="${href}"${at(href)}><span class="mn">${esc(title)}</span> <span class="mc">${esc(card)}</span> ${marks(state)}</a></li>`;
+  const groups = menuGroups().map((g) => `<li><details class="grp"${g.items.some(([h]) => h === current) ? ' open' : ''}><summary>${esc(g.title)} <span class="gn">${groupCount(g)}</span></summary>
+<ul>${g.items.map(item).join('')}</ul></details></li>`).join('\n');
+  const { steps = [0, 0, 0, 0], of = 0 } = site.counts?.total ?? {};
+  // Every step after the first is counted among the statements that are in Lean here.
+  const outOf = (i) => (i ? steps[0] : of);
+  const review = `<li class="ask"><a href="/review/"${at('/review/')}>${EXTRA[1][1]} <span class="gn">${steps[3]} of ${steps[0]} read</span></a></li>`;
   return `<details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
-<li>${link('/', 'Home')}</li>
+${link('/', 'Home')}
+${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === '/review/' ? review : link(h, l))).join('\n')}
+<li class="way"><p>How far to trust ${of} known theorems</p><ol>${STEPS.map((s, i) => `<li${steps[i] ? '' : ' class="none"'}><span>${s}</span> <b>${steps[i]} of ${outOf(i)}</b><span class="mb" aria-hidden="true"><i style="flex:${steps[i]}"></i><span style="flex:${outOf(i) - steps[i]}"></span></span></li>`).join('')}</ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
 ${groups}
-<li>${link('/progress/', 'Progress', total)}</li>
-<li>${link('/centilean/', 'CentiLEAN')}</li>
-<li>${link('/board/', 'Live board')}</li>
+${link('/progress/', 'Progress')}
+${link('/centilean/', 'CentiLEAN')}
+${link('/board/', 'Live board')}
 </ul></nav></details>`;
 }
 

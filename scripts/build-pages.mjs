@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
-import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, STEPS, trustSteps, trustWords } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 
@@ -223,18 +223,14 @@ ${proof.previews()}
   });
 }
 
-// What the menu says beside each problem: lemmas that Lean has accepted, of those in the plan.
-export function counts(problems, modules, prog, data) {
+// What the menu says beside each problem: the steps on the way to trust (STEPS in site-lib.mjs), and how many
+// theorems have taken each. A Millennium problem has no steps here.
+export function counts(problems, modules, prog) {
   const out = {};
-  for (const p of problems) {
-    const row = data.rows.find((r) => r.id === p.id);
-    const checked = status(p).id === 'checked';
-    if (row) out[p.id] = { done: row.closed.length, of: row.lemmas.length, text: `${row.closed.length} of ${row.lemmas.length} lemmas${checked ? ', checked' : ''}` };
-    else if (modules[p.id]) out[p.id] = { done: checked ? 1 : 0, of: 1, text: checked ? 'One theorem, checked' : 'One theorem, open' };
-  }
-  const lemmas = data.rows.flatMap((r) => r.lemmas), closed = lemmas.filter((l) => !l.open).length;
-  out.total = { done: closed, of: lemmas.length, text: `${closed} of ${lemmas.length} lemmas in all plans` };
-  for (const p of prog.problems) out[p.id] = { done: 0, of: 0, text: 'No plan here yet' };
+  for (const p of problems.map((x) => ({ ...x, module: modules[x.id] }))) out[p.id] = { id: status(p).id, steps: trustSteps(p), text: trustWords(p) };
+  const all = Object.values(out);
+  out.total = { of: all.length, steps: STEPS.map((_, i) => all.filter((s) => s.steps[i]).length) };
+  for (const p of prog.problems) out[p.id] = { id: 'millennium', steps: null, text: status({ millennium: true }).label };
   return out;
 }
 
@@ -247,7 +243,7 @@ async function main() {
   const th = themes();
   const prog = programme();
   const data = progressData(problems, modules);
-  set({ problems, themes: th, programme: prog, counts: counts(problems, modules, prog, data) });
+  set({ problems, themes: th, programme: prog, counts: counts(problems, modules, prog) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
