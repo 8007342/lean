@@ -356,7 +356,7 @@ function article(n) {
   }
   const rest = n.mathlibAll - n.mathlib.length;
   const users = [...n.usedBy].sort((a, b) => (a.kind === 'theorem' ? 0 : 1) - (b.kind === 'theorem' ? 0 : 1));
-  return `<article class="gn" id="${esc(n.id)}" data-kind="${n.kind}"><p class="small">${kind}</p>
+  return `<article class="gnode" id="${esc(n.id)}" data-kind="${n.kind}"><p class="small">${kind}</p>
 <h3 tabindex="-1">${face(n)}</h3><p>${origin(n.origin)} ${state}</p>
 ${said}${lean}<p class="glinks">${links.join(' ')}</p>
 ${row('Its proof uses', n.uses.map((m) => to(m, n)))}${n.data ? row('And from Mathlib', [...n.mathlib.map((m) => to(m)), ...(rest > 0 ? [`<span class="small">${n.mathlib.length ? `${rest} more, not named here` : `${plural(rest, 'theorem')}, none of them named here`}</span>`] : [])]) : ''}${row('Definitions it uses', n.defs.map((m) => to(m)))}

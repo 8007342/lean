@@ -47,16 +47,16 @@
 
 .gmap{border-top:1px solid var(--line);padding-top:.4rem;margin-top:1.6rem}
 .gmap>h3{font-size:1.2rem;margin:.6rem 0 .2rem}
-.gtree ul,.gn ul{padding-left:1.2rem;margin:.2rem 0}
-.gtree li,.gn li{margin:.25rem 0;overflow-wrap:anywhere}
-.gn{border-top:1px solid var(--line);padding:.4rem 0 1rem;overflow-wrap:anywhere}
-.gn h3{margin:.1rem 0 .4rem;font-size:1.15rem;outline:none}
-.gn h4{margin:1rem 0 .2rem;font-size:.95rem}
-.gn>p{margin:.4rem 0}
-.gn ul{font-size:.95rem}
-.gn pre{font-size:12.5px}
+.gtree ul,.gnode ul{padding-left:1.2rem;margin:.2rem 0}
+.gtree li,.gnode li{margin:.25rem 0;overflow-wrap:anywhere}
+.gnode{border-top:1px solid var(--line);padding:.4rem 0 1rem;overflow-wrap:anywhere}
+.gnode h3{margin:.1rem 0 .4rem;font-size:1.15rem;outline:none}
+.gnode h4{margin:1rem 0 .2rem;font-size:.95rem}
+.gnode>p{margin:.4rem 0}
+.gnode ul{font-size:.95rem}
+.gnode pre{font-size:12.5px}
 .glinks{display:flex;flex-wrap:wrap;gap:.2rem 1.1rem}
-.gn:target{background:var(--wash);box-shadow:0 0 0 .6rem var(--wash)}
+.gnode:target{background:var(--wash);box-shadow:0 0 0 .6rem var(--wash)}
 .gbar{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem 1.4rem;margin:.6rem 0 0}
 .gbar p{margin:0}
 @media (pointer:coarse){.gbar p{display:none}}
@@ -66,8 +66,8 @@
 .live .gall,.live .nojs{display:none}
 .walking .lead{display:none}
 .live .gmap{border:0;margin:0}
-.live .gpanel .gn{border:0;padding-top:.2rem}
-.live .gpanel .gn:target{background:none;box-shadow:none}
+.live .gpanel .gnode{border:0;padding-top:.2rem}
+.live .gpanel .gnode:target{background:none;box-shadow:none}
 @media (min-width:60rem){
 .live.walking{max-width:80rem}
 .live .gcols{display:grid;grid-template-columns:minmax(0,1fr) 23rem;gap:0 1.8rem;align-items:start}
@@ -75,7 +75,7 @@
 .live .gpanel pre{background:var(--bg)!important}}
 @media (max-width:59.99rem){
 .live .gpanel{position:sticky;bottom:0;z-index:5;max-height:40dvh;overflow-y:auto;margin:0 -1.1rem;padding:.3rem 1.1rem calc(.6rem + env(safe-area-inset-bottom));background:var(--pop);border-top:2px solid var(--line);box-shadow:var(--shade)}
-.live .gn{padding-bottom:.4rem}}
+.live .gnode{padding-bottom:.4rem}}
 @media (max-width:47.99rem){.wide.gscroll{display:none}.narrow{display:block}}
 @media (forced-colors:active){.n.on rect{forced-color-adjust:none;fill:Highlight}.n.on text,.n.on .sub{forced-color-adjust:none;fill:HighlightText}}
 @media print{.gpanel,.gbar,.narrow{display:none!important}}

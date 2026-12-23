@@ -14,7 +14,7 @@
 
   function choose(id) {
     const el = id ? document.getElementById(id) : null;
-    const art = el?.classList.contains('gn') ? el : null;
+    const art = el?.classList.contains('gnode') ? el : null;
     if (el && !art && el.id !== 'overview' && map) return; // a link to the notes below
     if (chosen && chosen !== art) { gap.replaceWith(chosen); chosen = null; }
     const was = document.activeElement, first = map === null;
