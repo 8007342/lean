@@ -17,7 +17,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   glibc is older than the forge's, so it is static (how to build it: `tools/lemma-finder/README.md`).
 - **After every forge restart, check that `lean/.lake` is a link** to the cache. On 2026-12-22 it was missing: Lake cloned the packages
   into the new checkout, and the warm Lean called every proof wrong. The repair is in `tools/lemma-finder/README.md`. The service now
-  refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
+  refuses (`stale-imports`) and recovers once the link is back. Missing again on 2026-12-23. According to macuahuitl-fedora, Tillandsias
+  56.12.23.1 makes the link itself; this forge still ran 56.12.22.1. After the update and a restart, check once more, then drop this point.
+- **The stop of 2026-12-23** was the host's proxy and vault going down, not Lean or memory (according to macuahuitl-fedora). No work was lost.
+  After a restart also run `npm ci` and start both services (`lean-search`, `lean-finder`).
 - **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
   again (both according to macuahuitl-fedora).
 - **Checks, in two stages** (approved by the operator 2026-12-22; `plan/bottlenecks.md`): while working and before a merge into `dev`,
@@ -35,7 +38,7 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
   elsewhere: 19 of the 22 have the same or a stronger result there, and the Lean proof of the Riemann hypothesis of November 2026 implies both
   zero-free regions. An AI agent reviewed the site as a hostile referee, and its points are worked in. **No person has reviewed a statement.** A person
   records a review in `lean/reviews.json`; it counts only while the hashes of the statement and its definitions match.
-- **Pictures:** five are on the site (`work/4026-artw`). The map and the other theorems follow on that branch.
+- **Pictures:** the map and 14 more theorems have theirs, released 2026-12-23 04:26 UTC (`b18bbf7`). `work/4026-artw` is merged.
 - **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
   textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
