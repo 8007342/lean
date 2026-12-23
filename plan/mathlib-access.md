@@ -43,9 +43,9 @@ imports removed from reach, so a tool cannot find the answer in the project.
 | | Trial | Where | Test | Keep it if | Stop if |
 |---|---|---|---|---|---|
 | 1 | **Warm Lean** through `lean-mcp`, as a new way to check in `scripts/lean_run.lua` | coordinator forge | Replay stored swarm answers and all solved lemmas both ways, plus the cheat suite's files | same verdict on every file, and the median BFS-Prover check at least 3 times faster | one wrong "accepted" that we cannot explain |
-| 2 | **8B index**, then **8B + reranker 4B** | coordinator forge, GPU of macuahuitl | the 188 known declarations of MathlibQR, and our 50 questions; the 4B index is the baseline | recall in the top 10 beats the 4B by 5 points or more on MathlibQR, and it does not lose on our 40 | less than that: keep the 4B, which is smaller |
+| 2 | **8B index**, then **8B + reranker 4B** | coordinator forge, GPU of the workstation | the 188 known declarations of MathlibQR, and our 50 questions; the 4B index is the baseline | recall in the top 10 beats the 4B by 5 points or more on MathlibQR, and it does not lose on our 40 | less than that: keep the 4B, which is smaller |
 | 3 | **LeanHammer**, and its premise selector alone | memo, in a separate Lake project on v4.37.0 | solved lemmas and their small gaps, 60 s each, against our tactic list | it closes at least 3 goals that the tactic list does not, and those proofs compile **without** the hammer | it does not build in one session, or needs more than 11 GiB |
-| 4 | **Loogle**, run locally | macuahuitl, its own container | 20 questions by shape taken from our proofs, next to the winner of trial 2 | it finds at least 4 lemmas the index misses in its top 10 | the index covers it |
+| 4 | **Loogle**, run locally | the workstation, its own container | 20 questions by shape taken from our proofs, next to the winner of trial 2 | it finds at least 4 lemmas the index misses in its top 10 | the index covers it |
 | 5 | **All that passed, in the swarm** | both forges | the same lemmas, budget and model, with and without the new tools | more lemmas closed for the same Lean time and tokens | no difference: say so, and spend the effort on the models |
 
 **Order:** 1 and 2 first and side by side (one needs Lean, the other the GPU), 3 at the same time on memo, then 4, then 5.
@@ -87,6 +87,49 @@ MathlibQR questions whose declaration is in our index: 891, about 188 declaratio
 - The paper's 0.657 for the 8B alone is close to our 0.667, though the questions and the embedded text are not the same.
 - `eval file` in `tools/lemma-finder` repeats the test. The 8B index may be deleted; it takes 1.4 GB.
 
+### Trial 5 (2026-12-22): Lean Finder, a second embedder. Misses the bar for replacing the 4B, helps as a second layer
+
+`delta-lab-ai/lean-finder` (8B, Apache-2.0, revision `a9e31229`) with its own index for Mathlib v4.28. Only the 200,394 names that both indexes have
+are candidates, and only questions whose answer is among them count, so the figures are higher than in trial 2 and fair to both.
+The questions ran on the processor (`tools/embed-test/`); 24 texts embedded that way match the published vectors (cosine 0.9998 or more).
+
+| MathlibQR, 555 questions, 120 theorems | First | Top 10 | Top 50 |
+|---|---|---|---|
+| 4B, 512 numbers (today) | 43.8 | 78.7 | 89.7 |
+| Lean Finder, all 4096 numbers | 53.7 | 82.9 | 92.4 |
+| Lean Finder, first 1024, int8 | 52.8 | 83.2 | 92.3 |
+| Both, fused by rank | 52.1 | 83.2 | 95.1 |
+| Either one (the ceiling for a judge after them) | | | 96.2 |
+
+- **The bar set before the test was +5 points in the top 10. It got +4.1** (95 % interval +0.2 to +8.3, by theorem). Not reached.
+- What the bar did not ask: first place +9.9 (+4.3 to +15.5), and either top 50 against today +6.5 (+4.2 to +8.9). The second is what counts when Lean
+  judges the candidates (`goal` in `tools/lemma-finder/PROTOCOL.md`).
+- Our own 37 questions agree: first 54 to 73 %, top 10 94.6 to 100 %. Few questions, so a hint only.
+- 1024 numbers as int8 lose nothing here: about 360 MB for our 350,136 records.
+- **What it would cost:** its index has only 200,394 of our 350,134 names, so ours must be embedded once on the GPU, where it does not fit beside the
+  Qwen4-35B-A3B. That is the operator's decision. Unknown: whether the model saw questions like MathlibQR in training.
+
+**The whole index (2026-12-22 and 23).** Our workstation embedded all 350,136 records on its GPU, so all 891 questions count:
+
+| MathlibQR, 891 questions, 188 theorems, no floor | First | Top 10 | Top 50 |
+|---|---|---|---|
+| 4B, 512 numbers | 33.2 | 70.0 | 82.9 |
+| Lean Finder, first 1024, int8 | 42.0 | 71.8 | 85.1 |
+| Both, fused by rank | 41.0 | 74.9 | 87.9 |
+| Either one | | | 90.3 |
+
+- **Alone it does not replace the 4B:** top 10 +1.8 (-1.8 to +5.4), far below the bar of +5. **Beside it, it helps:** fused top 10 +4.8 (+2.5 to +7.2).
+- Part of the gain in the top 50 is only a longer list: the 4B's own top 100 has 86.8 %.
+- On the 336 questions whose theorem is **not** in its published index, it alone is no better in the top 10 (-2.4, -8.9 to +4.2); fused still +4.5 (+0.3 to +8.7).
+  It may know the older theorems from training.
+- **Live, with the floor: 546 to 643 of 891 in the top 10, first 288 to 370, wrongly refused 72 to 42**, all 10 absent topics still refused. Much of the gain is
+  fewer refusals. The fusion rule was chosen among eight on these same questions; the eight lie between +7.7 and +11.4, so expect a little less elsewhere.
+- **As candidates for Lean the gain does not show yet:** on 32 goals the right lemma was first of `closes` in 26 with and without it.
+- It runs on the processor, 0.8 s a question, and needs no room on the GPU.
+
+Also measured on 2026-12-22, on the 891 questions: all 2560 numbers of the 4B to sort its top 50 again gives +3.5 in the top 10 (+0.4 to +6.8, 223 questions);
+word search adds candidates (top 50 of either 84.1 against 82.9) but makes a fused list worse.
+
 ## 4. How it fits the forge
 
 - **Trust does not move.** Warm Lean, the hammer and search are for finding a proof. Only `scripts/check_proofs.lua` accepts
@@ -95,7 +138,7 @@ MathlibQR questions whose declaration is in our index: 891, about 188 declaratio
   project, and only finished proof text crosses over. If its proofs need its own library, that text does not count.
 - **Memory.** One Lean with Mathlib peaks at 4.2 GB. Here, normal calls share 16 GiB, so one warm Lean leaves room for about two
   other checks. memo reports about 11.7 GiB per job (calculated, not yet tried). Loogle's documented 13 GiB to
-  build its index and 7 GiB to run fit neither, so it needs its own container on macuahuitl.
+  build its index and 7 GiB to run fit neither, so it needs its own container on the workstation.
 - **A long-lived process needs rules.** Restart after a set number of checks or when memory passes a limit; one caller at a
   time; if it dies, the check did not happen and is repeated, as in `lean_run.lua` now.
 - **Local Experts.** The winner of trial 2 becomes the Mathlib tier (their row 3024-zimc): our vectors, with embedder, dimensions and Mathlib

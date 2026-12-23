@@ -5,7 +5,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:4rem}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+/* Room kept free beside the text: --side for the menu, --dock for the pinned definitions. */
+:root{--side:0px;--dock:0px}
+body{margin:0;padding:0 var(--dock) 0 var(--side);background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-wrap:break-word}
 main,footer{max-width:46rem;margin:0 auto;padding:0 1.1rem}
 main.wide,footer.wide{max-width:66rem}
 h1{font-size:1.75rem;line-height:1.2;margin:.4rem 0 1rem;text-wrap:balance}
@@ -78,7 +80,7 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 /* Menu, top bar */
 .skip{position:absolute;left:-99rem;top:0;background:var(--bg);padding:.5rem 1rem;z-index:30}
 .skip:focus{left:0}
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;height:3.2rem;padding:0 .6rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;margin:0 calc(-1*var(--dock)) 0 calc(-1*var(--side));display:flex;align-items:center;gap:1rem;height:3.2rem;padding:0 .6rem;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{color:var(--ink);font-weight:600;text-decoration:none}
 .menu>summary{display:flex;align-items:center;gap:.55rem;min-height:2.75rem;padding:0 .7rem;border-radius:6px;cursor:pointer;list-style:none;font-weight:600}
 .menu>summary::-webkit-details-marker,.grp>summary::-webkit-details-marker{display:none}
@@ -87,21 +89,49 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .menu[open]>summary .burger{background:linear-gradient(45deg,transparent 45%,currentColor 45% 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
 .menu nav{position:fixed;top:3.2rem;left:0;bottom:0;width:min(21rem,88vw);overflow-y:auto;background:var(--bg);border-right:1px solid var(--line);padding:.6rem .6rem 2rem;box-shadow:0 8px 24px rgb(0 0 0/.18)}
 .menu ul{list-style:none;margin:0;padding:0}
-.menu nav>ul>li>a,.grp>summary{display:block;padding:.6rem .7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer;list-style:none}
+.menu nav>ul>li>a,.grp>summary{display:block;padding:.5rem .7rem;line-height:1.35;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer;list-style:none}
 .menu nav a:hover,.grp>summary:hover{background:var(--wash)}
-.grp>summary::after{content:"+";float:right;color:var(--soft)}
+.grp>summary{position:relative;padding-right:2rem}
+.grp>summary::after{content:"+";position:absolute;right:.7rem;top:.5rem;color:var(--soft)}
+.grp{margin:.1rem 0}
+.gn{display:block;color:var(--soft);font-size:.82rem;font-weight:400}
 .grp[open]>summary::after{content:"−"}
-.grp ul{padding:0 0 .4rem .7rem}
-.grp li a{display:block;padding:.45rem .7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
+.grp ul{padding:0 0 .4rem .2rem}
+.grp li a{display:block;padding:.45rem .2rem .45rem .7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
 .menu a[aria-current=page]{background:var(--wash);box-shadow:inset 3px 0 var(--link)}
 @media (prefers-reduced-motion:no-preference){.menu[open] nav{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(-1.5rem);opacity:0}}}
 
-/* Beside each problem in the menu: lemmas accepted, of those in the plan. An empty dashed track means there is no plan. */
-.mb{display:flex;height:6px;margin:.35rem 0 .15rem;border-radius:3px;background:var(--line);overflow:hidden}
-.mb:empty{height:0;background:none;border-top:2px dashed var(--line);border-radius:0;margin:.5rem 0 .3rem}
+/* In the menu: how many theorems have taken each step on the way to trust, and four marks for each theorem. */
+.way{margin:.5rem .1rem;padding:.6rem;border:1px solid var(--line);border-radius:8px;font-size:.82rem;line-height:1.35}
+.way p{margin:0 0 .4rem;font-weight:600}
+.menu .way ol{list-style:none;margin:0;padding:0}
+.way ol li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 .5rem;padding:.15rem 0}
+.way b{font-weight:600;font-variant-numeric:tabular-nums}
+.mb{display:flex;flex:0 0 100%;height:5px;margin:.15rem 0;border-radius:3px;background:var(--line);overflow:hidden}
 .mb i{background:var(--yes)}
-.mt{display:block;color:var(--soft);font-size:.8rem;font-weight:400}
-@media (forced-colors:active){.mb i{forced-color-adjust:none;background:CanvasText}}
+.way .none{color:var(--no);font-weight:600}
+.way .none .mb{background:none;border:1px dashed currentColor}
+.menu nav>ul>.ask>a{margin:.2rem 0;border:1px solid var(--no);background:color-mix(in srgb,var(--no) 9%,var(--bg))}
+.ask .gn{color:var(--no);font-weight:600}
+.find{padding:.4rem .7rem;font-size:.85rem}
+.find label{display:block;font-weight:600}
+.find input{width:100%;min-height:2.5rem;margin:.2rem 0;padding:0 .6rem;font:inherit;font-size:1rem;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:6px}
+.mc,.ms{display:block;color:var(--soft);font-size:.82rem}
+.mn{font-weight:500}
+.ms{color:var(--ink);font-size:.78rem}
+.m-checked{color:var(--yes)}.m-progress,.m-pending{color:var(--no)}
+.mk{display:inline-flex;gap:2px;margin-right:.45rem}
+.mk i{width:.55rem;height:.55rem;border:1.5px solid currentColor;border-radius:2px}
+.mk i:last-child:not(.on){border-color:var(--no);border-style:dashed}
+.mk .on{background:currentColor}
+@media (forced-colors:active){.mb i,.mk .on{forced-color-adjust:none;background:CanvasText}}
+/* On a wide window the menu stays open at the left. Without ::details-content it stays behind its button. */
+@supports selector(::details-content){@media screen and (min-width:80rem){
+:root{--side:19rem}
+.menu>summary{display:none}
+.menu::details-content{content-visibility:visible}
+.menu nav{width:var(--side);box-shadow:none;animation:none!important}
+.brand{margin-left:.7rem}}}
 
 /* Problem heads and cards */
 .hero{display:grid;grid-template-columns:minmax(9rem,13rem) 1fr;gap:1.2rem;align-items:center;margin:1.4rem 0 .6rem}
@@ -122,6 +152,8 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 @media (prefers-reduced-motion:no-preference){.motif .fl{stroke-dasharray:7 7;animation:drift 5s linear infinite}@keyframes drift{to{stroke-dashoffset:-28}}}
 .kicker{margin:0;color:var(--soft);font-size:.92rem}
 .chip{display:inline-block;padding:.05rem .55rem;border-radius:99px;font-size:.82rem;font-weight:600;border:1px solid currentColor}
+.origin{display:inline-block;padding:.05rem .5rem;border-radius:4px;font-size:.8rem;font-weight:600;border:1px solid currentColor;white-space:nowrap}
+.o-known{color:var(--link)}.o-here{color:var(--yes)}.o-measured{color:var(--no)}
 .f-none,.f-part,.f-stronger,.f-exists,.f-unknown{color:var(--ink)}
 .s-checked{color:var(--yes)}.s-progress,.s-pending{color:var(--no)}.s-new,.s-millennium,.s-stale,.s-rejected{color:var(--soft)}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:1rem;margin:.8rem 0 1.6rem}
@@ -227,23 +259,32 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .pvbar{display:flex;align-items:center;gap:.5rem;position:sticky;top:-.6rem;background:var(--pop);padding:.3rem 0}
 .pvbar .small{margin-right:auto}
 @media (min-width:48rem){
-@supports (position-area:bottom){.pv{inset:auto;position-area:bottom span-right;position-try-fallbacks:flip-block,flip-inline,flip-block flip-inline;width:min(34rem,92vw);max-height:60vh;margin:.3rem 0;border-radius:10px}}
+@supports (position-area:bottom){/* Beside the menu and the pinned definitions, never over them: the insets keep both free. */
+.pv{inset:auto calc(var(--dock) + .5rem) auto calc(var(--side) + .5rem);position-area:bottom;position-try-fallbacks:--above;position-try-order:most-height;width:min(34rem,calc(100vw - var(--side) - var(--dock) - 2.5rem));max-height:min(60vh,100% - .6rem);margin:.3rem 0;border-radius:10px}
+@position-try --above{position-area:top;top:3.2rem;bottom:0}}
 }
-/* Pinned previews (site.js): a panel on the right where there is room, else a sheet at the bottom that folds away. */
-#pins{position:fixed;inset:auto 0 0 0;z-index:15;max-height:42dvh;overflow:auto;padding:0 1.1rem;background:var(--pop);border-top:2px solid var(--ac,var(--link));box-shadow:var(--shade)}
+/* Pinned previews (site.js): a panel on the right from 48rem, else a sheet at the bottom that folds away. */
+#pins{position:fixed;inset:auto 0 0 0;z-index:15;max-height:42dvh;overflow:auto;padding:0 1.1rem;background:var(--pop);border-top:2px solid var(--ac,var(--link));box-shadow:var(--shade);overscroll-behavior:contain}
 .pinhead{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.5rem;padding:.4rem 0;background:var(--pop);font-weight:600}
 .pinhead span{margin-right:auto}
 .pinlist details{margin:0;border-top:1px solid var(--line);padding-bottom:.2rem}
 .pinlist details[open]{padding-bottom:.8rem}
 .pinlist summary{min-height:2.75rem;padding:.6rem 0;overflow-wrap:anywhere}
 .pintitle{font-weight:600}
-body:has(#pins:not([hidden])){padding-bottom:44dvh}
-@media (min-width:70rem){
-#pins{inset:3.2rem 0 0 auto;width:23rem;max-height:none;border-top:0;border-left:1px solid var(--line);box-shadow:none}
-body:has(#pins:not([hidden])){padding:0 23rem 0 0}
-body:has(#pins:not([hidden])) .top{margin-right:-23rem}}
+.grip{display:none}
+@media screen and (max-width:47.99rem){body:has(#pins:not([hidden])){padding-bottom:44dvh}}
+@media screen and (min-width:48rem){
+/* --pinw is set when the reader moves the edge. The text keeps at least 28rem. */
+:root:has(#pins:not([hidden])){--dock:clamp(16rem,var(--pinw,min(30vw,25rem)),max(16rem,100vw - var(--side) - 28rem))}
+#pins{inset:3.2rem 0 0 auto;width:var(--dock);max-height:none;border-top:0;border-left:1px solid var(--line);box-shadow:none}
+.grip{display:block;position:fixed;z-index:16;top:3.2rem;bottom:0;right:calc(var(--dock) - .4rem);width:.8rem;cursor:col-resize;touch-action:none}
+.grip::after{content:"";position:absolute;inset:calc(50% - 1.5rem) .25rem auto;height:3rem;border-radius:3px;background:var(--soft)}
+.grip:hover,.grip:focus-visible{background:color-mix(in srgb,var(--link) 30%,transparent)}
+#fold{display:none}
+.pinlist[hidden]{display:block!important}}
 @media print{
 :root{color-scheme:light;--bg:#fff;--ink:#000;--soft:#444;--line:#ccc;--wash:#fff}
+body{padding:0}
 .top,.onpage,.skip,#pins,.pvbar .btn,.btn,.self,.hint,.tex{display:none!important}
 summary{list-style:none}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}

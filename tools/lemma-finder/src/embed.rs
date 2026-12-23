@@ -5,7 +5,17 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
 
-const HOST: &str = "inference:13305";
+/// `host:port` of the inference service. The host gives a service its address as a URL with an IP address
+/// (TILLANDSIAS_INFERENCE_URL), because a static program cannot resolve names there.
+fn host() -> String {
+    std::env::var("TILLANDSIAS_INFERENCE_URL").ok().and_then(|u| host_of(&u)).unwrap_or_else(|| "inference:13305".into())
+}
+
+fn host_of(url: &str) -> Option<String> {
+    let h = url.strip_prefix("http://")?.split('/').next()?;
+    if h.is_empty() { None } else if h.contains(':') { Some(h.into()) } else { Some(format!("{h}:13305")) }
+}
+
 /// An embedder and how its index is kept. LEMMA_MODEL picks one: `4b` (default) or `8b`.
 pub struct Profile {
     pub model: &'static str,
@@ -54,13 +64,13 @@ fn escape(s: &str, out: &mut String) {
 }
 
 /// HTTP/1.0: the reply is never chunked and ends when the connection closes.
-fn post(body: &str) -> Res<String> {
-    let io = |e: std::io::Error| format!("not-ready: embedding service {HOST}: {e}");
-    let mut s = TcpStream::connect(HOST).map_err(io)?;
-    s.set_read_timeout(Some(Duration::from_secs(300))).map_err(io)?;
+fn post(host: &str, path: &str, limit: Duration, body: &str) -> Res<String> {
+    let io = |e: std::io::Error| format!("not-ready: embedding service {host}: {e}");
+    let mut s = TcpStream::connect(host).map_err(io)?;
+    s.set_read_timeout(Some(limit)).map_err(io)?;
     write!(
         s,
-        "POST /api/v1/embeddings HTTP/1.0\r\nHost: {HOST}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+        "POST {path} HTTP/1.0\r\nHost: {host}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
         body.len()
     )
     .map_err(io)?;
@@ -75,10 +85,10 @@ fn post(body: &str) -> Res<String> {
     Ok(body.to_string())
 }
 
-/// Shorten to the profile's length and scale so that the largest entry is 127. Lengths differ, so `cosine`
+/// Shorten to `dim` and scale so that the largest entry is 127. Lengths differ, so `cosine`
 /// divides by them: that is the "normalise again" that shortened vectors need.
-fn quantise(v: &[f32]) -> Res<Vector> {
-    let v = v.get(..profile().dim).ok_or("embedding is too short")?;
+pub fn quantise(v: &[f32], dim: usize) -> Res<Vector> {
+    let v = v.get(..dim).ok_or("embedding is too short")?;
     let max = v.iter().fold(0f32, |m, x| m.max(x.abs()));
     if !(max > 0.0 && max.is_finite()) {
         return Err("embedding is zero or not a number".into());
@@ -87,7 +97,11 @@ fn quantise(v: &[f32]) -> Res<Vector> {
 }
 
 pub fn embed(texts: &[String]) -> Res<Vec<Vector>> {
-    let mut body = format!("{{\"model\":\"{}\",\"input\":[", profile().model);
+    embed_at(&host(), "/api/v1/embeddings", profile().model, profile().dim, Duration::from_secs(300), texts)
+}
+
+pub fn embed_at(host: &str, path: &str, model: &str, dim: usize, limit: Duration, texts: &[String]) -> Res<Vec<Vector>> {
+    let mut body = format!("{{\"model\":\"{model}\",\"input\":[");
     for (i, t) in texts.iter().enumerate() {
         if i > 0 {
             body.push(',');
@@ -95,7 +109,7 @@ pub fn embed(texts: &[String]) -> Res<Vec<Vector>> {
         escape(t, &mut body);
     }
     body.push_str("]}");
-    let reply = post(&body)?;
+    let reply = post(host, path, limit, &body)?;
     let mut out: Vec<Option<Vector>> = vec![None; texts.len()];
     let bad = || "unexpected reply from the embedding service".to_string();
     // Each item is {"embedding":[...],"index":n,...}; the keys hold no nested objects.
@@ -105,13 +119,13 @@ pub fn embed(texts: &[String]) -> Res<Vec<Vector>> {
         let list = &list[..list.find(']').ok_or_else(bad)?];
         let v: Vec<f32> = list
             .split(',')
-            .take(profile().dim)
+            .take(dim)
             .map(|x| x.trim().parse().map_err(|_| bad()))
             .collect::<Res<_>>()?;
         let digits = after("\"index\":").ok_or_else(bad)?;
         let end = digits.find(|c: char| !c.is_ascii_digit()).unwrap_or(digits.len());
         let i: usize = digits[..end].parse().map_err(|_| bad())?;
-        *out.get_mut(i).ok_or_else(bad)? = Some(quantise(&v)?);
+        *out.get_mut(i).ok_or_else(bad)? = Some(quantise(&v, dim)?);
     }
     out.into_iter().map(|v| v.ok_or_else(bad)).collect()
 }
@@ -129,4 +143,15 @@ pub fn cosine(a: &[i8], b: &[i8]) -> f32 {
         bb += y * y;
     }
     ab as f32 / ((aa as f32).sqrt() * (bb as f32).sqrt())
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn host_from_url() {
+        assert_eq!(super::host_of("http://10.0.42.10:13305/api/v1").as_deref(), Some("10.0.42.10:13305"));
+        assert_eq!(super::host_of("http://10.0.42.10").as_deref(), Some("10.0.42.10:13305"));
+        assert_eq!(super::host_of("https://x"), None);
+        assert_eq!(super::host_of("http://"), None);
+    }
 }

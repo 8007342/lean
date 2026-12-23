@@ -5,6 +5,7 @@ use crate::embed::{self, cosine, profile, Vector};
 use crate::{data_dir, mathlib_revision, Res};
 use std::fs::{self, OpenOptions};
 use std::io::Write;
+use std::path::Path;
 use std::time::{Duration, Instant};
 
 /// Raise this when `document` changes: old vectors then no longer count.
@@ -19,7 +20,7 @@ pub struct Record<'a> {
     pub doc: &'a str,
 }
 
-fn parse(line: &str) -> Record<'_> {
+pub fn parse(line: &str) -> Record<'_> {
     let mut f = line.split('\t');
     let mut next = || f.next().unwrap_or("");
     let (name, _kind, module, line) = (next(), next(), next(), next());
@@ -47,7 +48,7 @@ pub fn without_types(signature: &str) -> String {
 }
 
 /// What gets embedded: the signature, which starts with the name, and the docstring.
-fn document(r: &Record) -> String {
+pub fn document(r: &Record) -> String {
     let signature = without_types(r.signature);
     if r.doc.is_empty() { signature } else { format!("{signature}\n{}", r.doc) }
 }
@@ -66,14 +67,27 @@ fn read_records() -> Res<(String, String)> {
 }
 
 fn identity(revision: &str, records: &str) -> String {
+    identity_for(profile().model, profile().dim, revision, records)
+}
+
+/// What the vectors of another model belong to, for the records as they are now.
+pub fn identity_of(model: &str, dim: usize) -> Res<String> {
+    let (revision, records) = read_records()?;
+    Ok(identity_for(model, dim, &revision, &records))
+}
+
+pub fn record_names() -> Res<Vec<String>> {
+    Ok(read_records()?.1.lines().map(|l| parse(l).name.to_string()).collect())
+}
+
+fn identity_for(model: &str, dim: usize, revision: &str, records: &str) -> String {
     let hash = records.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3));
-    let (model, dim) = (profile().model, profile().dim);
     format!("mathlib {revision}\nmodel {model}\ndimensions {dim}\ntext-format {TEXT_FORMAT}\nrecords {hash:016x}\n")
 }
 
 /// Embeds a batch. Too long a text fails the whole batch, so a failed batch is halved, and a
 /// single failing text is cut short.
-fn embed_all(texts: &[String], cut: &mut usize) -> Res<Vec<Vector>> {
+pub fn embed_all(texts: &[String], cut: &mut usize) -> Res<Vec<Vector>> {
     match embed::embed(texts) {
         Ok(v) => Ok(v),
         Err(e) if !e.contains("said 4") && !e.contains("said 5") => Err(e),
@@ -176,6 +190,35 @@ impl Index {
         Ok(Index { records, vectors, starts })
     }
 
+    /// What the vectors of our own index belong to. No Mathlib revision: its entries carry that in their keys.
+    pub fn own_identity(records: &str) -> String {
+        identity("-", records)
+    }
+
+    /// Our own index (own.rs), from its folder.
+    pub fn read(dir: &Path) -> Res<Index> {
+        let e = |e: std::io::Error| e.to_string();
+        let records = fs::read_to_string(dir.join("records.tsv")).map_err(e)?;
+        let vectors = fs::read(dir.join("vectors.i8")).map_err(e)?;
+        if fs::read_to_string(dir.join("meta")).map_err(e)? != Index::own_identity(&records)
+            || vectors.len() != records.lines().count() * profile().dim
+        {
+            return Err("not-ready: damaged index".into());
+        }
+        let mut starts = vec![0];
+        starts.extend(records.match_indices('\n').map(|(i, _)| i + 1));
+        Ok(Index { records, vectors, starts })
+    }
+
+    pub fn lines(&self) -> impl Iterator<Item = &str> {
+        self.records.lines()
+    }
+
+    pub fn vector(&self, i: usize) -> Vector {
+        let dim = profile().dim;
+        self.vectors[i * dim..(i + 1) * dim].iter().map(|x| *x as i8).collect()
+    }
+
     pub fn len(&self) -> usize {
         self.starts.len()
     }
@@ -187,38 +230,41 @@ impl Index {
     pub fn record(&self, i: usize) -> Record<'_> {
         let Some(&a) = self.starts.get(i) else { return parse("") };
         let b = self.starts.get(i + 1).map_or(self.records.len(), |&b| b - 1);
-        parse(&self.records[a..b])
+        parse(self.records[a..b].trim_end_matches('\n'))
     }
 
     /// The k best (score, record number), best first.
     pub fn top(&self, query: &[i8], k: usize) -> Vec<(f32, usize)> {
-        let dim = profile().dim;
-        let vectors: &[u8] = &self.vectors;
-        // Safety: u8 and i8 have the same size and alignment, and every bit pattern is valid.
-        let vectors = unsafe { std::slice::from_raw_parts(vectors.as_ptr() as *const i8, vectors.len()) };
-        let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
-        let size = (vectors.len() / dim).div_ceil(threads).max(1);
-        let mut best: Vec<(f32, usize)> = std::thread::scope(|s| {
-            let jobs: Vec<_> = vectors
-                .chunks(size * dim)
-                .enumerate()
-                .map(|(t, part)| {
-                    s.spawn(move || {
-                        let mut scores: Vec<(f32, usize)> = part
-                            .chunks(dim)
-                            .enumerate()
-                            .map(|(i, v)| (cosine(query, v), t * size + i))
-                            .collect();
-                        scores.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
-                        scores.truncate(k);
-                        scores
-                    })
-                })
-                .collect();
-            jobs.into_iter().flat_map(|j| j.join().unwrap()).collect()
-        });
-        best.sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
-        best.truncate(k);
-        best
+        top_of(&self.vectors, profile().dim, query, k)
     }
+}
+
+/// The k best (score, record number), best first.
+pub fn top_of(vectors: &[u8], dim: usize, query: &[i8], k: usize) -> Vec<(f32, usize)> {
+    // Safety: u8 and i8 have the same size and alignment, and every bit pattern is valid.
+    let vectors = unsafe { std::slice::from_raw_parts(vectors.as_ptr() as *const i8, vectors.len()) };
+    let threads = std::thread::available_parallelism().map_or(4, |n| n.get().min(8));
+    let size = (vectors.len() / dim).div_ceil(threads).max(1);
+    let mut best: Vec<(f32, usize)> = std::thread::scope(|s| {
+        let jobs: Vec<_> = vectors
+            .chunks(size * dim)
+            .enumerate()
+            .map(|(t, part)| {
+                s.spawn(move || {
+                    let mut scores: Vec<(f32, usize)> = part
+                        .chunks(dim)
+                        .enumerate()
+                        .map(|(i, v)| (cosine(query, v), t * size + i))
+                        .collect();
+                    scores.sort_unstable_by(|a, b| b.0.total_cmp(&a.0));
+                    scores.truncate(k);
+                    scores
+                })
+            })
+            .collect();
+        jobs.into_iter().flat_map(|j| j.join().unwrap()).collect()
+    });
+    best.sort_unstable_by(|a, b| b.0.total_cmp(&a.0).then(a.1.cmp(&b.1)));
+    best.truncate(k);
+    best
 }

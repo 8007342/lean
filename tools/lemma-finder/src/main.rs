@@ -3,6 +3,8 @@
 mod embed;
 mod eval;
 mod index;
+mod own;
+mod second;
 mod serve;
 mod text;
 
@@ -15,8 +17,10 @@ pub type Res<T> = Result<T, String>;
 
 const USAGE: &str = "usage: lemma-finder extract
        lemma-finder build [--minutes 25]
+       lemma-finder import-second <folder>
        lemma-finder search \"<question>\" [-k 10] [--no-check]
-       lemma-finder eval [dev|held|all | file <questions.tsv>]
+       lemma-finder eval [dev|held|all | file <questions.tsv> | own [<questions.tsv>]]
+       lemma-finder own [list | ids]
        lemma-finder text
        lemma-finder ask < request.json
        lemma-finder check FILE [TIMEOUT_S]
@@ -150,14 +154,41 @@ fn clip(s: &str, max: usize) -> String {
     }
 }
 
+/// Our own entries above the floor, as the service gives them. Empty when there is no index of them.
+fn own_hits(query: &[i8], k: usize, floor: f32) -> Vec<serde_json::Value> {
+    let Ok(own) = own::Own::open() else { return vec![] };
+    let (good, leads) = serve::own_vector_hits(&own, query, k, floor);
+    good.into_iter().chain(leads).map(|h| serve::own_hit(&own, h, "vector")).collect()
+}
+
+fn print_own(hits: &[serde_json::Value]) {
+    if !hits.is_empty() {
+        println!("\nFrom this project (not in Mathlib):");
+    }
+    for h in hits {
+        let s = |k: &str| h[k].as_str().unwrap_or("").to_string();
+        println!("{}  {}:{}  {:.3}  {}", s("name"), s("file"), h["line"], h["score"].as_f64().unwrap_or(0.0), s("state"));
+        if h["warning"].is_string() {
+            println!("    {}", s("warning"));
+        }
+        println!("    {}", clip(&s("signature"), 400));
+    }
+}
+
 fn search(question: &str, k: usize, checked: bool) -> Res<()> {
     let index = index::Index::open()?;
     let query = embed::queries(&[question])?.remove(0);
     let hits = index.top(&query, k);
     let floor = embed::profile().floor;
     let best = hits.first().map_or(0.0, |h| h.0);
+    let own = own_hits(&query, k.min(5), floor);
     if best < floor {
-        return Err(format!("unsupported: nothing close enough (best score {best:.3}, floor {floor})"));
+        if own.is_empty() {
+            return Err(format!("unsupported: nothing close enough (best score {best:.3}, floor {floor})"));
+        }
+        println!("Mathlib: nothing close enough (best score {best:.3}, floor {floor})");
+        print_own(&own);
+        return Ok(());
     }
     let records: Vec<_> = hits.iter().map(|h| index.record(h.1)).collect();
     let signatures = if checked {
@@ -186,6 +217,7 @@ fn search(question: &str, k: usize, checked: bool) -> Res<()> {
     if !checked {
         println!("unchecked: Lean has not confirmed these names");
     }
+    print_own(&own);
     Ok(())
 }
 
@@ -229,6 +261,11 @@ fn run(args: &[String]) -> Res<()> {
             let port = std::env::var("LEMMA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7701);
             serve::ask(port)
         }
+        Some("import-second") if rest.len() == 1 => second::import(std::path::Path::new(&rest[0])),
+        Some("own") if rest.is_empty() => own::update(),
+        Some("own") if rest == ["list"] => own::list(),
+        Some("own") if rest == ["ids"] => own::ids(),
+        Some("eval") if rest.len() < 3 && rest.first().is_some_and(|a| a == "own") => eval::run_own(rest.get(1).map(String::as_str)),
         Some("text") if rest.is_empty() => {
             let index = index::Index::open()?;
             let t = std::time::Instant::now();

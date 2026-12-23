@@ -27,6 +27,7 @@ export function declarations(src) {
   const out = [];
   let floor = 0;
   for (let i = 0; i < L.length; i++) {
+    if (L[i].startsWith('/-!')) { while (i < L.length && !/-\/\s*$/.test(L[i])) i++; continue; } // a comment about the file
     const m = L[i].match(DECL);
     if (!m) continue;
     let start = i;
@@ -49,7 +50,9 @@ export function declarations(src) {
     const name = kind === 'notation' ? `notation-${m[2].match(/=>\s*(\S+)/)[1]}` : m[2].match(/^[^\s({[:]+/)[0].replace(/^\w+\.variants\./, '');
     const d = { kind, name, start, at: i, end };
     if (kind === 'theorem' || kind === 'lemma') {
-      const s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
+      let s = L.slice(i, end).findIndex((l) => /:=(\s*by)?$/.test(l));
+      // A proof on the line of its statement cannot be folded: all of it is shown with the statement.
+      if (s < 0 && / := \S/.test(L[end - 1])) s = end - i - 1;
       if (s < 0) throw new Error(`${name}: cannot see where its proof starts`);
       d.split = i + s + 1;
     }
@@ -63,7 +66,7 @@ export function declarations(src) {
   return out;
 }
 
-const gitSha = (text) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest('hex');
+export const gitSha = (text) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest('hex');
 
 // Every Lean file of a problem, in the order of the page.
 function leanFiles(module) {
@@ -206,7 +209,7 @@ export class ProofPage {
       : this.level === 'unfinished' ? '<span class="open">Full check pending</span>' : '<span class="open">Not accepted yet</span>';
   }
   code(f, a, b, attrs = 'class="shiki"') { return `<pre ${attrs}><code>${f.html.slice(a, b).join('\n')}</code></pre>`; }
-  where(d) { return d.home === 'claim' ? 'above the steps' : d.home === 'file' ? `in ${d.file.id}.lean` : `in step ${d.home}`; }
+  where(d) { return d.home === 'claim' ? 'with the statement' : d.home === 'file' ? `in ${d.file.id}.lean` : `in step ${d.home}`; }
   uses(d) { return named(d.file.lines.slice(d.at, d.split ?? d.end).join('\n'), this.all, d.name, false); }
 
   // The one full copy of a declaration.
@@ -235,6 +238,9 @@ ${defs.replace('in this statement', 'it uses')}</div></details>`;
     const proof = f.lines.slice(d.split, d.end);
     const used = named(proof.join('\n'), this.all, d.name, true).filter((x) => x.split !== undefined);
     const notes = f.role === 'lemma' && /^\/-!/m.test(f.src) && d.home !== 'file' ? `<p class="small"><a href="#lean-${f.id}">Notes in the file</a></p>` : '';
+    if (!proof.length) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
+<div class="target" id="${id}">${context}<div id="code-${esc(d.name)}">${this.code(f, d.start, d.split, 'class="shiki stmt"')}</div>
+${defs}<p class="small">The proof is on the same line. ${this.mark()}</p>${notes}</div></details>`;
     return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
 <div class="target" id="${id}">${context}${this.code(f, d.start, d.split, 'class="shiki stmt"')}
 ${defs}<details class="pf"><summary>Lean proof, ${plural(proof.length, 'line')} ${this.mark()}</summary>
@@ -243,22 +249,27 @@ ${chip('The proof uses:', used.map((x) => this.name(x)))}${notes}</div></details
   }
 
   // ---- sections ----
-  claim() {
+  // The statement: the formula beside the Lean text, then the definitions that the Lean text uses. `formula` is HTML.
+  claim(formula) {
     const [stmt] = this.files;
+    if (!stmt) return formula;
     const t = stmt.decls[0];
     const defs = this.files.filter((f) => f.role === 'defs');
     const context = stmt.lines.findIndex((l) => /^variable /.test(l));
     const own = named(stmt.lines.slice(t.at, t.split).join('\n'), this.all, t.name, false).filter((x) => x.split === undefined);
-    return `<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
-<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+    return `<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div>${formula}</div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
 <details class="decl" open><summary>Lean statement, locked: <code>${esc(t.name)}</code></summary><div class="target" id="statement-${stmt.id}">
 ${context < 0 ? '' : this.code(stmt, context, context + 1, 'class="shiki stmt ctx"')}${this.code(stmt, t.start, t.end, 'class="shiki stmt"')}
-${chip('Definitions in this statement:', own.map((x) => this.name(x)))}<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
-${defs.map((f) => `<div class="target" id="defs-${f.id}">${f.decls.map((d) => this.block(d)).join('\n')}</div>`).join('\n')}</section>`;
+${chip('Definitions in this statement:', own.map((x) => this.name(x)))}<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+${defs.length ? `<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+${defs.map((f) => `<div class="target" id="defs-${f.id}">${f.decls.map((d) => this.block(d)).join('\n')}</div>`).join('\n')}</div>` : ''}`;
   }
 
   explanation() {
-    if (!this.steps) return `${this.module ? this.claim() : ''}${scene('building')}<p>No explanation has been written yet.</p>`;
+    if (!this.steps) return `${scene('building')}<p>No explanation has been written yet.</p>`;
     const seen = new Set();
     const step = (s) => {
       const lean = s.names.map((n) => {
@@ -272,7 +283,6 @@ ${this.prose(s.body)}${s.figure ? this.figures[s.figure] : ''}
     };
     return `<p class="note">Explanation written by ${esc(this.by)}. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 ${this.prose(this.intro)}
-${this.claim()}
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof">${this.steps.map(step).join('\n')}</ol>`;
   }
@@ -285,13 +295,13 @@ ${this.claim()}
       const plain = (a, b) => { while (a < b && !f.lines[a]) a++; while (b > a && !f.lines[b - 1]) b--; if (a < b) parts.push(this.code(f, a, b, 'class="shiki stmt"')); };
       for (const d of f.decls) {
         plain(at, d.start);
-        if (f.role === 'stmt') parts.push('<p class="small">The locked statement, shown in full above the steps.</p>');
+        if (f.role === 'stmt') parts.push('<p class="small">The locked statement, shown in full with the formula above.</p>');
         else parts.push(d.home === 'file' ? this.block(d) : `<p class="small">${this.name(d)}, shown in full ${this.where(d)}.</p>`);
         at = d.end;
       }
       plain(at, f.lines.length);
       const lemma = f.decls.find((d) => d.split !== undefined && !/^private /.test(f.lines[d.at]));
-      const title = { stmt: 'The statement, locked before the proof began', defs: 'The definitions it uses', main: this.files.some((x) => x.role === 'lemma') ? 'The main proof, which joins the lemmas' : 'The proof',
+      const title = { stmt: 'The statement, in its own locked file', defs: 'The definitions it uses', main: this.files.some((x) => x.role === 'lemma') ? 'The main proof, which joins the lemmas' : 'The proof',
         lemma: lemma ? `Lemma ${lemma.name}` : `${f.id}.lean` }[f.role];
       const open = f.role === 'main' && !this.steps;
       return `<details class="file"${open ? ' open' : ''}><summary>${esc(title)} ${f.role === 'main' || f.role === 'lemma' ? this.mark() : ''}</summary>

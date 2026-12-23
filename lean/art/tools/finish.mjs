@@ -1,6 +1,6 @@
 // Turns a studio render into a candidate: crops the flawed edge, keeps 16:10, adds an exact overlay if one is given,
 // and writes 1600 x 1000 WebP below 250 KB. The recipe of every candidate is in candidates.json beside the pictures.
-//   node lean/art/tools/finish.mjs <folder with the renders>      renders are named <sha256, first 12>.png or by "render"
+//   node lean/art/tools/finish.mjs <folder with the renders> [problem ...]      only these problems, or all; renders are named <sha256, first 12>.png or by "render"
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -49,6 +49,19 @@ export function antenna({ x, y, h, r }) {
 <circle cx="${x}" cy="${y - h}" r="${r}" fill="#4fdfe6" stroke="#2a1b12" stroke-width="${r * 0.2}"/><ellipse cx="${x - r * 0.3}" cy="${y - h - r * 0.35}" rx="${r * 0.28}" ry="${r * 0.2}" fill="#e9ffff"/>`;
 }
 
+// The seeds in the jars of mertens-third: the image model kept the order of the levels, not their sizes. Moves each heap down
+// by `down` pixels inside its glass, so that its height is `first` times the product of (1 - 1/p), relative to the first jar.
+export async function levels(source, { x, half, tops, base, down }) {
+  const parts = [];
+  for (const [i, cx] of x.entries()) {
+    const d = down[i], left = cx - half, width = 2 * half, top = tops[i] - 5;
+    if (!d) continue;
+    parts.push({ input: await sharp(source).extract({ left, top: top - 6, width, height: 6 }).resize(width, d + 6, { fit: 'fill' }).png().toBuffer(), left, top: top - 6 });
+    parts.push({ input: await sharp(source).extract({ left, top, width, height: base - d - top }).png().toBuffer(), left, top: top + d });
+  }
+  return sharp(source).composite(parts).png().toBuffer();
+}
+
 const svg = (W, H, body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${body}</svg>`);
 
 const list = JSON.parse(readFileSync(join(ART, 'candidates.json'), 'utf8'));
@@ -59,11 +72,12 @@ if (globalThis.process.argv[3] === 'stage') {
   await sharp(join(from, 'stage-3.png')).composite([{ input: svg(W, H, crates(c.crates, W, H).svg) }]).png().toFile(join(from, 'stage-crates.png'));
   globalThis.process.exit();
 }
-for (const c of list) {
+const only = globalThis.process.argv.slice(3);
+for (const c of list.filter((x) => !only.length || only.includes(x.problem))) {
   const source = readFileSync(join(from, `${c.render}.png`));
   const sha = createHash('sha256').update(source).digest('hex').slice(0, 12);
   if (sha !== c.sha256) throw new Error(`${c.render}: sha256 is ${sha}, the recipe says ${c.sha256}`);
-  let img = sharp(source);
+  let img = sharp(c.levels ? await levels(source, c.levels) : source);
   const { width: W, height: H } = await img.metadata();
   // Exact overlays. The crates are only measured here; `stage` below draws them for the last pass of the image model.
   let over = '';

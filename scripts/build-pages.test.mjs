@@ -1,7 +1,7 @@
 // node --test scripts/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { trust } from './build-pages.mjs';
+import { counts, trust } from './build-pages.mjs';
 
 const levels = [undefined, 'kernel-checked', 'has-sorry', 'extra-axioms', 'rejected', 'unfinished', 'stale'];
 const all = levels.flatMap((level) => [undefined, { date: '2026-12-20' }].map((review) => ({
@@ -24,7 +24,7 @@ test('no page overclaims', () => {
 
 // ---- the site as generated (run `node scripts/build-pages.mjs` first) ----
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { contrast, SURFACES, ROOT } from './site-lib.mjs';
+import { contrast, SURFACES, ROOT, set, menu as menuMade, trustSteps, trustWords } from './site-lib.mjs';
 import { join } from 'node:path';
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -43,26 +43,58 @@ test('the menu lists every problem exactly once, in a group, on every page', () 
   for (const f of pages()) {
     const menu = menuOf(read(f));
     for (const href of allIds) assert.equal(menu.split(`href="${href}"`).length - 1, 1, `${f}: ${href}`);
-    for (const g of ['Erdős problems', 'Millennium problems', 'Classics and warm-ups']) assert.match(menu, new RegExp(`<summary>${g}</summary>`));
+    for (const g of themes.groups) assert.ok(menu.includes(`<summary>${g.title} <span class="gn">`), `${f}: ${g.title}`);
     assert.match(menu, /href="\/"/); assert.match(menu, /href="\/centilean\/"/); assert.match(menu, /href="\/board\/"/);
   }
 });
-test('the menu says how far each problem is, in words beside the bar, and shows no bar without a plan', () => {
+test('every group lists its problems once, in an order chosen by hand', () => {
+  assert.deepEqual(themes.groups.flatMap((g) => g.order).sort(), allIds.map((h) => h.split('/')[2]).sort());
+  for (const g of themes.groups) for (const id of g.order) assert.equal(themes.problems[id].group, g.id, id);
   const menu = menuOf(read('site/index.html'));
-  const items = [...menu.matchAll(/<a href="\/(?:p|millennium)\/[^"]+">.*?<\/a>/g)].map((m) => m[0]);
+  const at = ['mertens-first', 'mertens-second', 'mertens-third'].map((id) => menu.indexOf(`/p/${id}/`));
+  assert.deepEqual(at, [...at].sort((x, y) => x - y));
+});
+test('the menu says in words how far to trust each theorem, and its marks say the same', () => {
+  const menu = menuOf(read('site/index.html'));
+  const items = [...menu.matchAll(/<a href="\/(p|millennium)\/([^"/]+)\/">.*?<\/a>/g)];
   assert.equal(items.length, allIds.length);
-  for (const i of items) {
-    assert.match(i, /<span class="mt">[^<]+<\/span>/);
-    const [, done, of] = i.match(/(\d+) of (\d+) lemmas/) ?? [];
-    if (of) assert.ok(i.includes(`flex:${done}"`) && i.includes(`flex:${of - done}"`), i);
-    if (/No plan/.test(i)) assert.match(i, /<span class="mb" aria-hidden="true"><\/span>/);
-    if (i.includes('/millennium/')) assert.match(i, /No plan here yet/);
+  for (const [i, kind, id] of items) {
+    const said = i.match(/([^<>]+)<\/span><\/a>$/)[1];
+    if (kind === 'millennium') { assert.equal(said, 'Not proved here'); assert.doesNotMatch(i, /class="mk"/); continue; }
+    const p = problems.find((x) => x.id === id), checked = p.check?.level === 'kernel-checked';
+    assert.equal(said.startsWith('Checked by Lean'), checked, id);
+    assert.equal(/not by a person/.test(said), checked && !p.review, id);
+    const on = [...i.match(/class="mk" aria-hidden="true">(.*?)<\/span>/)[1].matchAll(/<i( class="on")?><\/i>/g)].map((m) => Boolean(m[1]));
+    assert.deepEqual(on, trustSteps({ ...p, module: modules[id] }), id);
   }
+});
+test('the steps to trust are counted from the checks, and no step is skipped over', () => {
+  const at = (level, review) => trustSteps({ module: 'M', check: level && { level }, review });
+  assert.deepEqual(at('kernel-checked'), [true, true, true, false]);
+  assert.deepEqual(at('kernel-checked', { date: 'd' }), [true, true, true, true]);
+  assert.deepEqual(at('unfinished'), [true, true, false, false]);
+  for (const l of [undefined, 'has-sorry', 'extra-axioms', 'rejected', 'stale']) assert.deepEqual(at(l), [true, false, false, false], l);
+  assert.deepEqual(trustSteps({}), [false, false, false, false]);
+  for (const l of levels) assert.equal(trustWords({ module: 'M', check: l && { level: l } }).startsWith('Checked by Lean'), l === 'kernel-checked');
+  const menu = menuOf(read('site/index.html')), n = (f) => problems.filter(f).length;
+  assert.ok(menu.includes(`<span>Replayed by the Lean kernel</span> <b>${n((p) => p.check?.level === 'kernel-checked')} of ${n((p) => modules[p.id])}</b>`));
+  assert.ok(menu.includes(`<span>Statement read by a person</span> <b>${n((p) => p.review)} of ${n((p) => modules[p.id])}</b>`));
+  assert.match(menu, /Millennium problems <span class="gn">none proved here</);
+});
+test('Findings, the review page and the map are in the menu only when the build makes them, right after Home', () => {
+  const make = (pages) => { set({ problems, themes, programme, pages, counts: counts(problems, modules, programme) }); return [...menuMade('/').matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]); };
+  assert.equal(make(undefined)[1].startsWith('/p/'), true);
+  assert.deepEqual(make(['/graph/', '/review/', '/findings/']).slice(0, 4), ['/', '/findings/', '/review/', '/graph/']);
+  make(['/review/']);
+  const read = problems.filter((p) => p.review).length;
+  assert.ok(menuMade('/').includes(`Needs quick human review! <span class="gn">${read} of ${problems.filter((p) => modules[p.id]).length} read</span>`));
+  assert.deepEqual(make(['/findings/']).slice(-3), ['/progress/', '/centilean/', '/board/']);
 });
 test('the menu needs no script: it is made of details elements', () => {
   const menu = menuOf(read('site/index.html'));
   assert.match(menu, /^<details class="menu"/);
-  assert.equal((menu.match(/<details class="grp"/g) ?? []).length, 3);
+  assert.equal((menu.match(/<details class="grp"/g) ?? []).length, themes.groups.length);
+  assert.match(menu, /<li class="find" hidden>/); // the filter needs a script, which shows it
 });
 test('every problem has a group, a motif and colours with contrast of at least 4.5', () => {
   const ids = new Set(themes.groups.map((g) => g.id));
@@ -134,7 +166,7 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    assert.equal((html.match(/<script/g) ?? []).length, 1, `${f}: one script only`);
+    assert.equal((html.match(/<script/g) ?? []).length, f === 'site/graph/index.html' ? 2 : 1, `${f}: one script only, and /graph.js on the graph page`);
   }
   assert.doesNotMatch(read('site/site.css'), /url\(["']?https?:|@import/);
 });
@@ -172,7 +204,7 @@ const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S
 test('the parser finds every declaration, and no name twice', () => {
   const n = Object.fromEntries(proofPages.map((x) => [x.id, x.decls.length]));
   for (const x of proofPages) {
-    const words = x.files.map((f) => (read(f).match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
+    const words = x.files.map((f) => (read(f).replace(/^\/-![\s\S]*?-\//gm, '').match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
     assert.equal(n[x.id], words, x.id);
     assert.equal(new Set(x.decls.map((d) => d.name)).size, x.decls.length, x.id);
   }
@@ -181,6 +213,10 @@ test('a structure keeps its docstring and the comments of its fields', () => {
   const [d, e] = declarations('/-- Doc. -/\nstructure S (n : Nat) : Prop where\n  /-- Field. -/\n  a : n = n\n\n/-- Two. -/\nnoncomputable\ndef f : Nat := 1\n');
   assert.deepEqual([d.name, d.start, d.end, d.doc], ['S', 0, 4, 'Doc.']);
   assert.deepEqual([e.name, e.start, e.doc], ['f', 5, 'Two.']);
+});
+test('a proof on the line of its statement is read, and a comment about the file is not', () => {
+  const src = '/-!\n# File\n\ntheorem of Borel says so.\n-/\nlemma a (x : Nat) : x = x := by simp\n\nlemma b : 1 = 1 := by\n  rfl\n';
+  assert.deepEqual(declarations(src).map((d) => [d.name, d.at, d.split, d.end]), [['a', 5, 6, 6], ['b', 7, 8, 9]]);
 });
 test('every declaration has one home, with its whole code', () => {
   for (const x of proofPages) for (const d of x.decls) {
@@ -193,7 +229,7 @@ test('every declaration has one home, with its whole code', () => {
 });
 test('the Lean named in a step is in the text, open, with its proof closed', () => {
   for (const x of proofPages.filter((y) => y.md)) {
-    const proof = section(x.html, 'proof');
+    const proof = section(x.html, 'statement') + section(x.html, 'proof'); // definitions stand with the statement
     for (const [, names] of x.md.matchAll(/^lean: (.+)$/gm)) for (const n of names.split(', ')) assert.match(proof, new RegExp(` id="decl-${n.replace(/\./g, '\\.')}"`), `${x.id}: ${n}`);
     assert.doesNotMatch(proof, /<details class="decl">/);
     assert.doesNotMatch(x.html, /<details class="pf" open/);

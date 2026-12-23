@@ -1,18 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erdős 889: two new primes (Erdős–Selfridge 1967) · Lean progress board</title><meta name="description" content="Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<title>Erdős 889: two new primes (Erdős–Selfridge 1967) · Lean progress board</title><meta name="description" content="Start at n and look at n itself and the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once. Known result. It was not first proved here. The Lean kernel accepted a proof here on 23 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
 <body class="themed" style="--a:#9a4a00;--ad:#f0b060"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li><a href="/">Home</a></li>
-<li><details class="grp" open><summary>Erdős problems</summary>
-<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/" aria-current="page">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
-<li><details class="grp"><summary>Millennium problems</summary>
-<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
-<li><details class="grp"><summary>Classics and warm-ups</summary>
-<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/liouville-space/">Liouville’s theorem in every dimension<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zero-free-region/">A region without zeros of zeta<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
-<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 22 read</span></a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 23 known theorems</p><ol><li><span>Statement in Lean</span> <b>22 of 23</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 22</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:22"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Navier–Stokes equations <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/" aria-current="page"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">1 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner's lemma (Mathlib good first issue)</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-new"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Not started here</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: a prime at or above every n</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
 <li><a href="/centilean/">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
@@ -20,24 +33,89 @@
 <main id="main">
 <figure class="scene"><img src="/art/erdos-889-v0-gt-1-800.webp" srcset="/art/erdos-889-v0-gt-1-800.webp 800w, /art/erdos-889-v0-gt-1.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A small robot with a basket crosses a pond on stepping stones. The next stone holds two seeds, one yellow and one blue. The other stones hold one seed or none."></figure><div class="under"><p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
 <h1>Erdős 889: two new primes (Erdős–Selfridge 1967)</h1></div>
-<section aria-label="The problem"><p class="lead">Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.</p>
+<section aria-label="The result in words"><p class="lead">Start at n and look at n itself and the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#process">How it happened</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Erdős and Selfridge proved this in 1967, according to the source.</p>
+<p>Check it at: <a href="https://www.erdosproblems.com/889">erdosproblems.com, problem 889</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.</p>
+<p>Other Lean proofs: The same statement, with the same definitions, has a Lean proof by another author (synsis), offered to Formal Conjectures in a pull request that is still open. We read the statement and found no gap (“sorry”) in the file, but did not build it. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 23 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>64942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1</code></dd></div>
+<div><dt>Fingerprint of the definitions in Erdos889.lean (SHA-256)</dt><dd><code>e66bc6400d0a90c3e56b26e518e027adca5eff49d5b5eea34bd0ac7ee168e22a</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>23 December 2026, 00:40 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Erdos889V0Gt1.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/review/#erdos-889-v0-gt-1">Needs quick human review</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn><mspace width="1em"></mspace><mtext>for all </mtext><mi>n</mi><mo>∉</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1,2,3,4,7,8,16</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math></div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>v_0(n) &gt; 1 \quad \text{for all } n \notin \{0,1,2,3,4,7,8,16\}</code></pre></details>
-<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean">google-deepmind/formal-conjectures, Erdős Problem #889</a> (Apache-2.0)</p></section>
-<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a><a href="#process">How it happened</a><a href="#backwards">Backwards</a></nav>
-<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
-<li class="info"><strong>Known result. It was not first proved here.</strong> Erdős and Selfridge proved this in 1967. The source links no formal proof of it.</li>
-<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
-<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
-<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
-<p><span class="chip f-none">No other Lean proof found</span></p>
-<p><strong>Made here.</strong> Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.</p>
-<p><strong>Elsewhere.</strong> We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.</p>
-<h3>References</h3><ul class="refs"><li><strong>Erdős and Selfridge, 1967</strong>. The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics, pages 428–430. Cited from the source; we have not read it.</li>
-<li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean">Formal Conjectures, problem 889</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026.</li>
-<li><a href="https://github.com/KitaKen1/erdos-889-capital-v1-finite">KitaKen1/erdos-889-capital-v1-finite</a>. Kenta Kitamura’s Lean proof of a different, related statement about the same problem. We have not rebuilt it.</li>
-<li><a href="https://www.erdosproblems.com/889">erdosproblems.com, problem 889</a>. The problem’s home page, with its history. Named by the source; we could not open it from this workspace.</li></ul></section>
-<section id="proof"><h2>The proof, explained</h2><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 10 to 17. A dot marks a prime that no earlier number in the row had. The number 10 brings two, 2 and 5." focusable="false">
+<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/889.lean">google-deepmind/formal-conjectures, Erdős Problem #889</a> (Apache-2.0)</p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>v0_gt_1</code></summary><div class="target" id="statement-Erdos889V0Gt1">
+<pre class="shiki stmt"><code><span class="h3">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span>
+<span class="h2">theorem</span><span class="h4"> erdos_889.variants.v0_gt_1</span> :
+    ∀ n : ℕ, n ∉ ({<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">2</span>, <span class="h1">3</span>, <span class="h1">4</span>, <span class="h1">7</span>, <span class="h1">8</span>, <span class="h1">16</span>} : Finset ℕ) → <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Erdos889"><details class="decl" open><summary>Lean definition: <code>v</code></summary>
+<div class="target" id="decl-v"><pre class="shiki stmt"><code><span class="h3">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span>
+<span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
+  ((n + k).primeFactors.filter (<span class="h2">fun</span> p =>
+    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>v₀</code></summary>
+<div class="target" id="decl-v₀"><pre class="shiki stmt"><code><span class="h3">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> v₀</span> (n : ℕ) : ℕ∞ :=
+  ⨆ k, (v n k : ℕ∞)</code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 500 352" width="500" height="352" role="group" aria-label="Erdős 889: two new primes (Erdős–Selfridge 1967): what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.erdos-889" data-b="erdos-889-v0-gt-1"><path d="M250 46C250 60 250 60 250 74"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.exists_two_primes_dvd_two_pow_even_sub_one"><path d="M250 118C250 132 250 132 250 146"/><path class="ah" d="M250 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.eq_two_pow_or_two_primes_of_even"><path d="M250 118C250 132 420 132 420 146"/><path class="ah" d="M420 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.one_lt_v₀_of_dvd"><path d="M250 118C250 132 80 132 80 146"/><path class="ah" d="M80 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.one_lt_v₀_of_two_primes"><path d="M80 174C80 204 250 204 250 234"/><path class="ah" d="M250 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one"><path d="M80 174C80 204 80 204 80 234"/><path class="ah" d="M80 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.three_dvd_two_pow_add_one"><path d="M80 174C80 204 420 204 420 234"/><path class="ah" d="M420 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one" data-b="erdos-889-v0-gt-1.two_pow_add_one_ne_three_pow"><path d="M80 278C80 292 80 292 80 306"/><path class="ah" d="M80 306l-4 -7h8z"/></g>
+<a href="/graph/#context.erdos-889" class="n context" data-n="context.erdos-889"><rect x="171" y="2" width="158" height="44" rx="14"/><text x="250" y="21"><tspan x="250">Erdős problem 889</tspan><tspan class="sub" x="250" dy="16">open in the source</tspan></text></a>
+<a href="#decl-v0_gt_1" class="n theorem" data-n="erdos-889-v0-gt-1"><rect x="135" y="74" width="230" height="44" rx="6"/><text x="250" y="93"><tspan x="250">Erdős 889: two new primes</tspan><tspan x="250" dy="16">(Erdős–Selfridge 1967)</tspan></text></a>
+<a href="#decl-one_lt_v₀_of_two_primes" class="n lemma" data-n="erdos-889-v0-gt-1.one_lt_v₀_of_two_primes"><rect x="171" y="234" width="158" height="44" rx="6"/><text x="250" y="253" class="m"><tspan x="250">one_lt_v₀_of_two_</tspan><tspan x="250" dy="16">primes</tspan></text></a>
+<a href="#decl-exists_two_primes_dvd_two_pow_even_sub_one" class="n lemma" data-n="erdos-889-v0-gt-1.exists_two_primes_dvd_two_pow_even_sub_one"><rect x="171" y="146" width="158" height="60" rx="6"/><text x="250" y="165" class="m"><tspan x="250">exists_two_primes_</tspan><tspan x="250" dy="16">dvd_two_pow_even_sub_</tspan><tspan x="250" dy="16">one</tspan></text></a>
+<a href="#decl-eq_two_pow_or_two_primes_of_even" class="n lemma" data-n="erdos-889-v0-gt-1.eq_two_pow_or_two_primes_of_even"><rect x="341" y="146" width="158" height="44" rx="6"/><text x="420" y="165" class="m"><tspan x="420">eq_two_pow_or_two_</tspan><tspan x="420" dy="16">primes_of_even</tspan></text></a>
+<a href="#decl-one_lt_v₀_of_dvd" class="n lemma" data-n="erdos-889-v0-gt-1.one_lt_v₀_of_dvd"><rect x="1" y="146" width="158" height="28" rx="6"/><text x="80" y="165" class="m"><tspan x="80">one_lt_v₀_of_dvd</tspan></text></a>
+<a href="#decl-exists_prime_dvd_two_pow_add_one" class="n lemma" data-n="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one"><rect x="1" y="234" width="158" height="44" rx="6"/><text x="80" y="253" class="m"><tspan x="80">exists_prime_dvd_two_</tspan><tspan x="80" dy="16">pow_add_one</tspan></text></a>
+<a href="#decl-two_pow_add_one_ne_three_pow" class="n lemma" data-n="erdos-889-v0-gt-1.two_pow_add_one_ne_three_pow"><rect x="1" y="306" width="158" height="44" rx="6"/><text x="80" y="325" class="m"><tspan x="80">two_pow_add_one_ne_</tspan><tspan x="80" dy="16">three_pow</tspan></text></a>
+<a href="#decl-three_dvd_two_pow_add_one" class="n lemma" data-n="erdos-889-v0-gt-1.three_dvd_two_pow_add_one"><rect x="341" y="234" width="158" height="44" rx="6"/><text x="420" y="253" class="m"><tspan x="420">three_dvd_two_pow_</tspan><tspan x="420" dy="16">add_one</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 346 424" width="346" height="424" role="group" aria-label="Erdős 889: two new primes (Erdős–Selfridge 1967): what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.erdos-889" data-b="erdos-889-v0-gt-1"><path d="M230 46C230 60 230 60 230 74"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.exists_two_primes_dvd_two_pow_even_sub_one"><path d="M230 118C230 132 255 132 255 146"/><path class="ah" d="M255 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.eq_two_pow_or_two_primes_of_even"><path d="M230 118C230 132 344 132 344 146V206C344 220 344 220 344 234V278C344 292 269 292 269 306"/><path class="ah" d="M269 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1" data-b="erdos-889-v0-gt-1.one_lt_v₀_of_dvd"><path d="M230 118C230 132 91 132 91 146"/><path class="ah" d="M91 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.one_lt_v₀_of_two_primes"><path d="M91 174C91 204 241 204 241 234"/><path class="ah" d="M241 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one"><path d="M91 174C91 204 77 204 77 234"/><path class="ah" d="M77 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.one_lt_v₀_of_dvd" data-b="erdos-889-v0-gt-1.three_dvd_two_pow_add_one"><path d="M91 174C91 204 330 204 330 234V278C330 292 180 292 180 306V350C180 364 180 364 180 378"/><path class="ah" d="M180 378l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one" data-b="erdos-889-v0-gt-1.two_pow_add_one_ne_three_pow"><path d="M77 278C77 292 77 292 77 306"/><path class="ah" d="M77 306l-4 -7h8z"/></g>
+<a href="/graph/#context.erdos-889" class="n context" data-n="context.erdos-889"><rect x="154" y="2" width="152" height="44" rx="14"/><text x="230" y="21"><tspan x="230">Erdős problem 889</tspan><tspan class="sub" x="230" dy="16">open in the source</tspan></text></a>
+<a href="#decl-v0_gt_1" class="n theorem" data-n="erdos-889-v0-gt-1"><rect x="115" y="74" width="230" height="44" rx="6"/><text x="230" y="93"><tspan x="230">Erdős 889: two new primes</tspan><tspan x="230" dy="16">(Erdős–Selfridge 1967)</tspan></text></a>
+<a href="#decl-one_lt_v₀_of_two_primes" class="n lemma" data-n="erdos-889-v0-gt-1.one_lt_v₀_of_two_primes"><rect x="165" y="234" width="152" height="44" rx="6"/><text x="241" y="253" class="m"><tspan x="241">one_lt_v₀_of_two_</tspan><tspan x="241" dy="16">primes</tspan></text></a>
+<a href="#decl-exists_two_primes_dvd_two_pow_even_sub_one" class="n lemma" data-n="erdos-889-v0-gt-1.exists_two_primes_dvd_two_pow_even_sub_one"><rect x="179" y="146" width="152" height="60" rx="6"/><text x="255" y="165" class="m"><tspan x="255">exists_two_primes_</tspan><tspan x="255" dy="16">dvd_two_pow_even_</tspan><tspan x="255" dy="16">sub_one</tspan></text></a>
+<a href="#decl-eq_two_pow_or_two_primes_of_even" class="n lemma" data-n="erdos-889-v0-gt-1.eq_two_pow_or_two_primes_of_even"><rect x="193" y="306" width="152" height="44" rx="6"/><text x="269" y="325" class="m"><tspan x="269">eq_two_pow_or_two_</tspan><tspan x="269" dy="16">primes_of_even</tspan></text></a>
+<a href="#decl-one_lt_v₀_of_dvd" class="n lemma" data-n="erdos-889-v0-gt-1.one_lt_v₀_of_dvd"><rect x="15" y="146" width="152" height="28" rx="6"/><text x="91" y="165" class="m"><tspan x="91">one_lt_v₀_of_dvd</tspan></text></a>
+<a href="#decl-exists_prime_dvd_two_pow_add_one" class="n lemma" data-n="erdos-889-v0-gt-1.exists_prime_dvd_two_pow_add_one"><rect x="1" y="234" width="152" height="44" rx="6"/><text x="77" y="253" class="m"><tspan x="77">exists_prime_dvd_</tspan><tspan x="77" dy="16">two_pow_add_one</tspan></text></a>
+<a href="#decl-two_pow_add_one_ne_three_pow" class="n lemma" data-n="erdos-889-v0-gt-1.two_pow_add_one_ne_three_pow"><rect x="1" y="306" width="152" height="44" rx="6"/><text x="77" y="325" class="m"><tspan x="77">two_pow_add_one_ne_</tspan><tspan x="77" dy="16">three_pow</tspan></text></a>
+<a href="#decl-three_dvd_two_pow_add_one" class="n lemma" data-n="erdos-889-v0-gt-1.three_dvd_two_pow_add_one"><rect x="104" y="378" width="152" height="44" rx="6"/><text x="180" y="397" class="m"><tspan x="180">three_dvd_two_pow_</tspan><tspan x="180" dy="16">add_one</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (7 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#erdos-889-v0-gt-1">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 10 to 17. A dot marks a prime that no earlier number in the row had. The number 10 brings two, 2 and 5." focusable="false">
 <rect class="sl" x="1" y="66" width="18" height="18" rx="3"/><text class="tx" x="10" y="79" text-anchor="middle">10</text>
 <circle class="fa" cx="10" cy="54" r="6.5"/><text class="tb" x="10" y="56.6" text-anchor="middle">2</text>
 <circle class="fa" cx="10" cy="39" r="6.5"/><text class="tb" x="10" y="41.6" text-anchor="middle">5</text>
@@ -55,25 +133,6 @@
 <circle class="fa" cx="150" cy="54" r="6.5"/><text class="tb" x="150" y="56.6" text-anchor="middle">17</text>
 </svg></div><figcaption class="small">The numbers 10 to 17. A dot marks a prime that no earlier number in the row had. The number 10 brings two, 2 and 5.</figcaption></figure><p class="note">Explanation written by Claude (planner and coordinator). No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>For a number <math><mi>n</mi></math> and a step <math><mi>k</mi></math>, count the primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> but none of <math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>. Call them <button type="button" class="ref" popovertarget="pv-decl-v" title="Lean definition: v">the new primes</button> of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>. We look for a step <math><mi>k</mi></math> with <button type="button" class="ref" popovertarget="pv-decl-v₀" title="Lean definition: v₀">at least two new primes</button>.</p>
-<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
-<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
-<details class="decl" open><summary>Lean statement, locked: <code>v0_gt_1</code></summary><div class="target" id="statement-Erdos889V0Gt1">
-<pre class="shiki stmt"><code><span class="h3">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span>
-<span class="h2">theorem</span><span class="h4"> erdos_889.variants.v0_gt_1</span> :
-    ∀ n : ℕ, n ∉ ({<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">2</span>, <span class="h1">3</span>, <span class="h1">4</span>, <span class="h1">7</span>, <span class="h1">8</span>, <span class="h1">16</span>} : Finset ℕ) → <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
-<div class="target" id="defs-Erdos889"><details class="decl" open><summary>Lean definition: <code>v</code></summary>
-<div class="target" id="decl-v"><pre class="shiki stmt"><code><span class="h3">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span>
-<span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
-  ((n + k).primeFactors.filter (<span class="h2">fun</span> p =>
-    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
-</div></details>
-<details class="decl" open><summary>Lean definition: <code>v₀</code></summary>
-<div class="target" id="decl-v₀"><pre class="shiki stmt"><code><span class="h3">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> v₀</span> (n : ℕ) : ℕ∞ :=
-  ⨆ k, (v n k : ℕ∞)</code></pre>
-</div></details></div></section>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Large primes are always new <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
 <p>Let <math><mi>p</mi></math> be a prime factor of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> with <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. If <math><mi>p</mi></math> also divided <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> for some <math><mrow><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow></math>, it would divide the difference <math><mrow><mi>k</mi><mo>−</mo><mi>i</mi></mrow></math>, which lies between <math><mn>1</mn></math> and <math><mi>k</mi></math>. That is impossible, because <math><mrow><mi>p</mi><mo>&gt;</mo><mi>k</mi></mrow></math>. So it is enough to find a step <math><mi>k</mi></math> for which <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> has two different prime factors larger than <math><mi>k</mi></math>.</p><figure class="cast"><svg viewBox="0 0 420 170" role="img" aria-label="Mācron walks along a row of stepping stones with a basket and gasps as two glowing orbs arrive at once. Tlatoāni peeks over the edge."><g transform="translate(268 62) scale(0.62)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
@@ -237,8 +296,119 @@
           (<span class="h2">by</span> rw [← ha])
     · exact one_lt_v₀_of_two_primes (k := <span class="h1">1</span>) (<span class="h2">by</span> omega) hp hq hpq hp.one_lt hq.one_lt hpn hqn</code></pre>
 <p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_dvd" title="Lean lemma, proved here: one_lt_v₀_of_dvd"><code>one_lt_v₀_of_dvd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-one_lt_v₀_of_two_primes" title="Lean lemma, proved here: one_lt_v₀_of_two_primes"><code>one_lt_v₀_of_two_primes</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_two_primes_dvd_two_pow_even_sub_one" title="Lean lemma, proved here: exists_two_primes_dvd_two_pow_even_sub_one"><code>exists_two_primes_dvd_two_pow_even_sub_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-eq_two_pow_or_two_primes_of_even" title="Lean lemma, proved here: eq_two_pow_or_two_primes_of_even"><code>eq_two_pow_or_two_primes_of_even</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>20 December 2026, 09:48 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/81d04bb4bdc60d0419e786f31238b11f4b863ee1">81d04bb</a></td></tr>
+<tr><td>20 December 2026, 09:51 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/50481b118edb33713241b21b520dd9cdd450c3cf">50481b1</a></td></tr>
+<tr><td>20 December 2026, 09:52 UTC</td><td>No gaps of its own left in <code>Bridge</code>, <code>EvenExponent</code>, <code>NeThreePow</code>, <code>OtherPrime</code>, <code>Split</code></td><td><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">b6ba0af</a></td></tr>
+<tr><td>20 December 2026, 10:20 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/599f100b4c461a6ec997732f1294d9c8767aa680">599f100</a></td></tr>
+</tbody></table></div>
+<p>The statement is older than the proof in the history. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+
+<p>The run is told step by step <a href="#process">below</a>.</p>
+
+</section>
+<section id="process"><h2>How it happened</h2><dl class="tiles">
+<div><dt>lemmas proved</dt><dd>5</dd></div><div><dt>agent</dt><dd>1</dd></div><div><dt>planning and proving</dt><dd>117 s</dd></div><div><dt>tokens used by the agent</dt><dd>58,629</dd></div>
+</dl>
+<h3>When each step ran</h3>
+<p class="legend"><span><i class="k1"></i>Large model</span><span><i class="k0"></i>Lean, no AI</span></p>
+<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
+<div class="row"><span class="name">Plan and proof</span><span class="track"><span class="bar k1" tabindex="0" style="left:0.00%;width:61.58%"><span class="tip">Plan and proof: 117 s, 58,629 tokens</span></span></span><span class="val">117 s</span></div>
+<div class="row"><span class="name">First check</span><span class="track"><span class="bar k0" tabindex="0" style="left:75.26%;width:24.74%"><span class="tip">First check: 47 s</span></span></span><span class="val">47 s</span></div>
+<div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>190 s</span></span><span class="val"></span></div></div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
+<tr><td>Plan and proof</td><td>Large model</td><td>117</td><td>58,629</td><td>–</td></tr>
+<tr><td>First check</td><td>Lean, no AI</td><td>47</td><td>–</td><td>–</td></tr>
+</tbody></table></div></details>
+<h3>What these numbers do not show</h3><ul><li>The rules and limits of this run were published before it started.</li><li>One agent planned the proof and proved every lemma, so no other provers were needed.</li><li>This was one run of one problem. It cannot be compared directly with the team run on Erdős 1084, which is a different problem.</li><li>The agent had no web access and was told not to look for existing proofs. It may still have seen one in training.</li><li>The tokens of the session that coordinated the work are not counted.</li></ul>
+<h2 id="backwards">Backwards, from the result to the start</h2>
+<figure class="cast"><svg viewBox="0 0 420 150" role="img" aria-label="Mācron walks backwards along a line of small footprints, studying them. Tlatoāni peeks from below."><g fill="#276D69" opacity=".6"><ellipse cx="30" cy="138" rx="8" ry="4.5" opacity="0.35"/><ellipse cx="66" cy="128" rx="8" ry="4.5" opacity="0.5"/><ellipse cx="102" cy="138" rx="8" ry="4.5" opacity="0.6499999999999999"/><ellipse cx="138" cy="128" rx="8" ry="4.5" opacity="0.7999999999999999"/><ellipse cx="174" cy="138" rx="8" ry="4.5" opacity="0.95"/></g><g transform="translate(186 20) scale(0.86)"><path d="M50 24 V14" stroke="#276D69" stroke-width="3"/><circle class="orb" cx="50" cy="9" r="5.5" fill="#62D6D1"/>
+<g fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"><rect x="33" y="104" width="12" height="17" rx="5"/><rect x="55" y="104" width="12" height="17" rx="5"/></g><g fill="#276D69"><rect x="29" y="119" width="18" height="9" rx="4.5"/><rect x="53" y="119" width="18" height="9" rx="4.5"/></g>
+<g fill="none" stroke-linecap="round"><path d="M31 86 Q16 92 16 106" stroke="#E9DABD" stroke-width="10"/><path d="M69 86 Q86 78 86 58" stroke="#E9DABD" stroke-width="10"/><path d="M81 73 L88 69" stroke="#276D69" stroke-width="4"/></g>
+<g fill="#276D69"><circle cx="16" cy="109" r="6"/><circle cx="86" cy="55" r="6"/><circle cx="12" cy="49" r="6"/><circle cx="88" cy="49" r="6"/></g>
+<rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
+<rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
+<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><circle cx="272" cy="50" r="17" fill="#62D6D1" fill-opacity=".25" stroke="#276D69" stroke-width="4"/><path d="M262 64 L258 72" stroke="#276D69" stroke-width="5" stroke-linecap="round"/><g transform="translate(288 64) scale(0.6)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
+<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
+<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g><g transform="translate(200 0) scale(-1 1)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
+<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
+<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g></g>
+<ellipse cx="100" cy="82" rx="58" ry="46" fill="#F7B4AB"/>
+<g fill="#EE9C97" opacity=".55"><circle cx="92" cy="46" r="3"/><circle cx="104" cy="43" r="4"/><circle cx="114" cy="50" r="2.6"/><circle cx="80" cy="53" r="2.2"/><circle cx="124" cy="58" r="2"/></g>
+<g fill="#EC6F7B" opacity=".45"><ellipse cx="61" cy="99" rx="8" ry="5"/><ellipse cx="139" cy="99" rx="8" ry="5"/></g>
+<g fill="#23201F"><g class="blink"><circle cx="78" cy="82" r="10.5"/><circle cx="122" cy="82" r="10.5"/></g><g fill="#fff"><circle cx="81.5" cy="78" r="3.4"/><circle cx="125.5" cy="78" r="3.4"/><circle cx="75" cy="86" r="1.5"/><circle cx="119" cy="86" r="1.5"/></g></g><g fill="none" stroke="#23201F" stroke-width="3" stroke-linecap="round"><path d="M91 102 Q103 108 112 98"/></g></g><path d="M10 146 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/></svg><figcaption>Every step leaves a footprint. Mācron checks them all, in reverse.</figcaption></figure>
+<p>The latest step comes first. Follow “What led to this” to go back one step.</p>
+<ol class="steps" reversed><li id="step-check"><h3>Lean accepted the whole proof</h3>
+<p class="small">Check · 20 December 2026, 09:52 UTC · The Lean kernel (no AI)</p>
+<p>The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again.</p>
+
+
+
+
+
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>No gaps were left.</p>
+<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/3a989168d0bd1be9181a3180df708fbeaf2cf177.txt">Proofs/Erdos889V0Gt1/Bridge.lean</a></li><li><a href="/blob/5bfbd360e56f7a17994b75ca335b94a84aa8bb20.txt">Proofs/Erdos889V0Gt1/EvenExponent.lean</a></li><li><a href="/blob/8c535f34c30bbd22aa2db110d01d7b41749ea241.txt">Proofs/Erdos889V0Gt1/NeThreePow.lean</a></li><li><a href="/blob/6db916a8c7da643116f783a7a320bfeec853b6ca.txt">Proofs/Erdos889V0Gt1/OtherPrime.lean</a></li><li><a href="/blob/86768c8f758f84b55b1e0b9e22652ad533a7f0e5.txt">Proofs/Erdos889V0Gt1/Split.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt b6ba0af</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">See commit b6ba0af on GitHub</a></p></details><p class="links">What led to this: <a href="#step-proof">The same agent had already proved all five lemmas</a></p></li>
+<li id="step-proof"><h3>The same agent had already proved all five lemmas</h3>
+<p class="small">Lemmas proved · 20 December 2026, 09:51 UTC · Planner (Claude Opus 5.5)</p>
+<p>It proved them privately to be sure they were true. The coordinator put those proofs in place unchanged, apart from one lemma's name.</p>
+
+
+
+
+
+<p class="links">What led to this: <a href="#step-plan">One agent found a proof and split it into five lemmas</a></p></li>
+<li id="step-plan"><h3>One agent found a proof and split it into five lemmas</h3>
+<p class="small">Plan · 20 December 2026, 09:50 UTC · Planner (Claude Opus 5.5)</p>
+<p>Only the steps k = 0, 1 and 2 are needed. It tested every lemma by computation before handing over.</p>
+
+
+
+
+<details class="dead"><summary>2 ideas it dropped</summary><ul><li><strong>Treat n and n + 1 both as prime powers.</strong> It leads to equations such as 2^a + 1 = q^b. Splitting on whether the exponent is even or odd avoids them.</li><li><strong>Look at larger steps k.</strong> It was not needed: for n below 5,000 the steps 0, 1 and 2 already leave only the eight exceptions.</li></ul><p>These were dropped during planning.</p></details>
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>5 lemmas still had gaps.</p>
+<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/d4474a6fe430bf143cec7f088a44d41800cc2eed.txt">Proofs/Erdos889V0Gt1/Bridge.lean</a></li><li><a href="/blob/ee9983344d477808a824d5d34e58fd4487acba1b.txt">Proofs/Erdos889V0Gt1/EvenExponent.lean</a></li><li><a href="/blob/ae1be84e203c0bd3aa22a25ad6280046540172ac.txt">Proofs/Erdos889V0Gt1/NeThreePow.lean</a></li><li><a href="/blob/065391af0deb2c1e6a7f3d81ec67a49cdbdceba6.txt">Proofs/Erdos889V0Gt1/OtherPrime.lean</a></li><li><a href="/blob/ddc634cf68aa28994134bb17ee286e50626342f9.txt">Proofs/Erdos889V0Gt1/Split.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt 50481b1</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/50481b118edb33713241b21b520dd9cdd450c3cf">See commit 50481b1 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-statement">The statement was copied from its source and locked</a></p></li>
+<li id="step-statement"><h3>The statement was copied from its source and locked</h3>
+<p class="small">Statement · 20 December 2026, 09:48 UTC · Coordinator (Claude Opus 5.5)</p>
+<p>The run began from the bare statement. As a test of the copy, a computation over the numbers below 40 found exactly the eight exceptions it names.</p>
+
+
+
+
+
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>1 lemmas still had gaps.</p>
+<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/a6b9b5456f9cbe1d7a3ad9b2fbbf4e17f124966e.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt 81d04bb</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/81d04bb4bdc60d0419e786f31238b11f4b863ee1">See commit 81d04bb on GitHub</a></p></details><p class="links">This is where the run began.</p></li></ol>
+<p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-889">the journal, with its trace</a>.</p></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.</p>
+<p><strong>Elsewhere.</strong> The same statement, with the same definitions, has a Lean proof by another author (synsis), offered to Formal Conjectures in a pull request that is still open. We read the statement and found no gap (“sorry”) in the file, but did not build it.</p>
+<p class="small">Searched on 23 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><strong>Erdős and Selfridge, 1967</strong>. The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics 11 (1967), pages 428–430. We found its record but could not open the paper, so we have not read it.</li>
+<li><a href="https://github.com/synsis/CanonLeanBridge/blob/abec48c8a19250194827a873812ae167a5926d34/proofs/Erdos889_V0Gt1/Bridge_Erdos889_V0Gt1.lean">CanonLeanBridge: Erdős 889</a>. The other Lean proof, in one file. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/google-deepmind/formal-conjectures/pull/9619">Formal Conjectures, pull request 9619</a>. Asks the source to link that proof. Open on 23 December 2026.</li>
+<li><a href="https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/889.lean">Formal Conjectures, problem 889</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026.</li>
+<li><a href="https://github.com/KitaKen1/erdos-889-capital-v1-finite/tree/44d38dd7f618dbaa0b08fb976c0378b4897021cd">KitaKen1/erdos-889-capital-v1-finite</a>. Kenta Kitamura’s Lean proof of a different, related statement. We read the statement in the source and did not build it.</li>
+<li><a href="https://www.erdosproblems.com/889">erdosproblems.com, problem 889</a>. The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
-<details class="file"><summary>The statement, locked before the proof began </summary>
+<details class="file"><summary>The statement, in its own locked file </summary>
 <div class="target" id="file-statement-Erdos889V0Gt1"><p class="small"><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos889
 
@@ -251,7 +421,7 @@
 <span class="h3">-/</span>
 
 <span class="h2">namespace</span> Erdos889</code></pre>
-<p class="small">The locked statement, shown in full above the steps.</p>
+<p class="small">The locked statement, shown in full with the formula above.</p>
 <pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
 <details class="file"><summary>The definitions it uses </summary>
 <div class="target" id="file-defs-Erdos889"><p class="small"><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">The whole file as plain text</a></p>
@@ -283,8 +453,8 @@
 <span class="h2">open</span> Finset
 
 <span class="h2">namespace</span> Erdos889</code></pre>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v" title="Lean definition: v"><code>v</code></button>, shown in full above the steps.</p>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v" title="Lean definition: v"><code>v</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-v₀" title="Lean definition: v₀"><code>v₀</code></button>, shown in full with the statement.</p>
 <pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details>
 <details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
 <div class="target" id="lean-Erdos889V0Gt1"><p class="small"><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">The whole file as plain text</a></p>
@@ -407,100 +577,26 @@
 
 <span class="h2">namespace</span> Erdos889</code></pre>
 <p class="small"><button type="button" class="ref code" popovertarget="pv-decl-eq_two_pow_or_two_primes_of_even" title="Lean lemma, proved here: eq_two_pow_or_two_primes_of_even"><code>eq_two_pow_or_two_primes_of_even</code></button>, shown in full in step 2.</p>
-<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details><h3>Check it yourself</h3>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos889</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
 lua scripts/check_proofs.lua</code></pre>
 <p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
-<section id="process"><h2>How it happened</h2><dl class="tiles">
-<div><dt>lemmas proved</dt><dd>5</dd></div><div><dt>agent</dt><dd>1</dd></div><div><dt>planning and proving</dt><dd>117 s</dd></div><div><dt>tokens used by the agent</dt><dd>58,629</dd></div>
-</dl>
-<h3>When each step ran</h3>
-<p class="legend"><span><i class="k1"></i>Large model</span><span><i class="k0"></i>Lean, no AI</span></p>
-<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
-<div class="row"><span class="name">Plan and proof</span><span class="track"><span class="bar k1" tabindex="0" style="left:0.00%;width:61.58%"><span class="tip">Plan and proof: 117 s, 58,629 tokens</span></span></span><span class="val">117 s</span></div>
-<div class="row"><span class="name">First check</span><span class="track"><span class="bar k0" tabindex="0" style="left:75.26%;width:24.74%"><span class="tip">First check: 47 s</span></span></span><span class="val">47 s</span></div>
-<div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>190 s</span></span><span class="val"></span></div></div>
-<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
-<tr><td>Plan and proof</td><td>Large model</td><td>117</td><td>58,629</td><td>–</td></tr>
-<tr><td>First check</td><td>Lean, no AI</td><td>47</td><td>–</td><td>–</td></tr>
-</tbody></table></div></details>
-<h3>What these numbers do not show</h3><ul><li>The rules and limits of this run were published before it started.</li><li>One agent planned the proof and proved every lemma, so no other provers were needed.</li><li>This was one run of one problem. It cannot be compared directly with the team run on Erdős 1084, which is a different problem.</li><li>The agent had no web access and was told not to look for existing proofs. It may still have seen one in training.</li><li>The tokens of the session that coordinated the work are not counted.</li></ul>
-<h2 id="backwards">Backwards, from the result to the start</h2>
-<figure class="cast"><svg viewBox="0 0 420 150" role="img" aria-label="Mācron walks backwards along a line of small footprints, studying them. Tlatoāni peeks from below."><g fill="#276D69" opacity=".6"><ellipse cx="30" cy="138" rx="8" ry="4.5" opacity="0.35"/><ellipse cx="66" cy="128" rx="8" ry="4.5" opacity="0.5"/><ellipse cx="102" cy="138" rx="8" ry="4.5" opacity="0.6499999999999999"/><ellipse cx="138" cy="128" rx="8" ry="4.5" opacity="0.7999999999999999"/><ellipse cx="174" cy="138" rx="8" ry="4.5" opacity="0.95"/></g><g transform="translate(186 20) scale(0.86)"><path d="M50 24 V14" stroke="#276D69" stroke-width="3"/><circle class="orb" cx="50" cy="9" r="5.5" fill="#62D6D1"/>
-<g fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"><rect x="33" y="104" width="12" height="17" rx="5"/><rect x="55" y="104" width="12" height="17" rx="5"/></g><g fill="#276D69"><rect x="29" y="119" width="18" height="9" rx="4.5"/><rect x="53" y="119" width="18" height="9" rx="4.5"/></g>
-<g fill="none" stroke-linecap="round"><path d="M31 86 Q16 92 16 106" stroke="#E9DABD" stroke-width="10"/><path d="M69 86 Q86 78 86 58" stroke="#E9DABD" stroke-width="10"/><path d="M81 73 L88 69" stroke="#276D69" stroke-width="4"/></g>
-<g fill="#276D69"><circle cx="16" cy="109" r="6"/><circle cx="86" cy="55" r="6"/><circle cx="12" cy="49" r="6"/><circle cx="88" cy="49" r="6"/></g>
-<rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
-<rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
-<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><circle cx="272" cy="50" r="17" fill="#62D6D1" fill-opacity=".25" stroke="#276D69" stroke-width="4"/><path d="M262 64 L258 72" stroke="#276D69" stroke-width="5" stroke-linecap="round"/><g transform="translate(288 64) scale(0.6)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
-<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
-<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g><g transform="translate(200 0) scale(-1 1)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
-<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
-<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g></g>
-<ellipse cx="100" cy="82" rx="58" ry="46" fill="#F7B4AB"/>
-<g fill="#EE9C97" opacity=".55"><circle cx="92" cy="46" r="3"/><circle cx="104" cy="43" r="4"/><circle cx="114" cy="50" r="2.6"/><circle cx="80" cy="53" r="2.2"/><circle cx="124" cy="58" r="2"/></g>
-<g fill="#EC6F7B" opacity=".45"><ellipse cx="61" cy="99" rx="8" ry="5"/><ellipse cx="139" cy="99" rx="8" ry="5"/></g>
-<g fill="#23201F"><g class="blink"><circle cx="78" cy="82" r="10.5"/><circle cx="122" cy="82" r="10.5"/></g><g fill="#fff"><circle cx="81.5" cy="78" r="3.4"/><circle cx="125.5" cy="78" r="3.4"/><circle cx="75" cy="86" r="1.5"/><circle cx="119" cy="86" r="1.5"/></g></g><g fill="none" stroke="#23201F" stroke-width="3" stroke-linecap="round"><path d="M91 102 Q103 108 112 98"/></g></g><path d="M10 146 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/></svg><figcaption>Every step leaves a footprint. Mācron checks them all, in reverse.</figcaption></figure>
-<p>The latest step comes first. Follow “What led to this” to go back one step.</p>
-<ol class="steps" reversed><li id="step-check"><h3>Lean accepted the whole proof</h3>
-<p class="small">Check · 09:52 UTC · The Lean kernel (no AI)</p>
-<p>The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again.</p>
-
-
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>No gaps were left.</p>
-<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/3a989168d0bd1be9181a3180df708fbeaf2cf177.txt">Proofs/Erdos889V0Gt1/Bridge.lean</a></li><li><a href="/blob/5bfbd360e56f7a17994b75ca335b94a84aa8bb20.txt">Proofs/Erdos889V0Gt1/EvenExponent.lean</a></li><li><a href="/blob/8c535f34c30bbd22aa2db110d01d7b41749ea241.txt">Proofs/Erdos889V0Gt1/NeThreePow.lean</a></li><li><a href="/blob/6db916a8c7da643116f783a7a320bfeec853b6ca.txt">Proofs/Erdos889V0Gt1/OtherPrime.lean</a></li><li><a href="/blob/86768c8f758f84b55b1e0b9e22652ad533a7f0e5.txt">Proofs/Erdos889V0Gt1/Split.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt b6ba0af</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/b6ba0af004b898cd6febca7382b9a9f7f2c6241d">See commit b6ba0af on GitHub</a></p></details><p class="links">What led to this: <a href="#step-proof">The same agent had already proved all five lemmas</a></p></li>
-<li id="step-proof"><h3>The same agent had already proved all five lemmas</h3>
-<p class="small">Lemmas proved · 09:51 UTC · Planner (Claude Opus 5.5)</p>
-<p>It proved them privately to be sure they were true. The coordinator put those proofs in place unchanged, apart from one lemma's name.</p>
-
-
-<p class="links">What led to this: <a href="#step-plan">One agent found a proof and split it into five lemmas</a></p></li>
-<li id="step-plan"><h3>One agent found a proof and split it into five lemmas</h3>
-<p class="small">Plan · 09:50 UTC · Planner (Claude Opus 5.5)</p>
-<p>Only the steps k = 0, 1 and 2 are needed. It tested every lemma by computation before handing over.</p>
-
-<details class="dead"><summary>2 ideas it dropped</summary><ul><li><strong>Treat n and n + 1 both as prime powers.</strong> It leads to equations such as 2^a + 1 = q^b. Splitting on whether the exponent is even or odd avoids them.</li><li><strong>Look at larger steps k.</strong> It was not needed: for n below 5,000 the steps 0, 1 and 2 already leave only the eight exceptions.</li></ul><p>These were dropped during planning.</p></details>
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>5 lemmas still had gaps.</p>
-<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/fc14d6b7775f6745f06e3eed5397f4a606c80504.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/d4474a6fe430bf143cec7f088a44d41800cc2eed.txt">Proofs/Erdos889V0Gt1/Bridge.lean</a></li><li><a href="/blob/ee9983344d477808a824d5d34e58fd4487acba1b.txt">Proofs/Erdos889V0Gt1/EvenExponent.lean</a></li><li><a href="/blob/ae1be84e203c0bd3aa22a25ad6280046540172ac.txt">Proofs/Erdos889V0Gt1/NeThreePow.lean</a></li><li><a href="/blob/065391af0deb2c1e6a7f3d81ec67a49cdbdceba6.txt">Proofs/Erdos889V0Gt1/OtherPrime.lean</a></li><li><a href="/blob/ddc634cf68aa28994134bb17ee286e50626342f9.txt">Proofs/Erdos889V0Gt1/Split.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt 50481b1</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/50481b118edb33713241b21b520dd9cdd450c3cf">See commit 50481b1 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-statement">The statement was copied from its source and locked</a></p></li>
-<li id="step-statement"><h3>The statement was copied from its source and locked</h3>
-<p class="small">Statement · 09:48 UTC · Coordinator (Claude Opus 5.5)</p>
-<p>The run began from the bare statement. As a test of the copy, a computation over the numbers below 40 found exactly the eight exceptions it names.</p>
-
-
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>1 lemmas still had gaps.</p>
-<ul><li><a href="/blob/cef877f629bdddcb8ea03b1fdf43a34f03d0f4e4.txt">Defs/Erdos889.lean</a></li><li><a href="/blob/a6b9b5456f9cbe1d7a3ad9b2fbbf4e17f124966e.txt">Proofs/Erdos889V0Gt1.lean</a></li><li><a href="/blob/4f37e213a6ec877bdd111ad30a270cafb02c8aaa.txt">Statements/Erdos889V0Gt1.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt 81d04bb</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/81d04bb4bdc60d0419e786f31238b11f4b863ee1">See commit 81d04bb on GitHub</a></p></details><p class="links">This is where the run began.</p></li></ol>
-<p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-889">the journal, with its trace</a>.</p></section>
 <section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-v₀" role="dialog" aria-labelledby="pv-decl-v₀-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v₀" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-v₀-h" tabindex="-1" autofocus><code>v₀</code></h3>
+<p><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the supremum of <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for all <math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p><pre class="plain stmt"><code>noncomputable def v₀ (n : ℕ) : ℕ∞ :=
+  ⨆ k, (v n k : ℕ∞)</code></pre>
+<p><a href="#decl-v₀">Full code, with the statement</a></p></div>
 <div popover class="pv" id="pv-decl-v" role="dialog" aria-labelledby="pv-decl-v-h"><div class="pvbar"><span class="small">Lean definition</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-v-h" tabindex="-1" autofocus><code>v</code></h3>
 <p><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> counts the prime factors of <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> which do not divide <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> for all <math><mrow><mn>0</mn><mo>≤</mo><mi>i</mi><mo>&lt;</mo><mi>k</mi></mrow></math>.</p><pre class="plain stmt"><code>def v (n k : ℕ) : ℕ :=
   ((n + k).primeFactors.filter (fun p =&gt;
     ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
-<p><a href="#decl-v">Full code, above the steps</a></p></div>
-<div popover class="pv" id="pv-decl-v₀" role="dialog" aria-labelledby="pv-decl-v₀-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-v₀" popovertargetaction="hide">Close</button></div>
-<h3 id="pv-decl-v₀-h" tabindex="-1" autofocus><code>v₀</code></h3>
-<p><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the supremum of <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for all <math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p><pre class="plain stmt"><code>noncomputable def v₀ (n : ℕ) : ℕ∞ :=
-  ⨆ k, (v n k : ℕ∞)</code></pre>
-<p><a href="#decl-v₀">Full code, above the steps</a></p></div>
+<p><a href="#decl-v">Full code, with the statement</a></p></div>
 <div popover class="pv" id="pv-ref-power-of-two-or-odd-prime" role="dialog" aria-labelledby="pv-ref-power-of-two-or-odd-prime-h"><div class="pvbar"><span class="small">In Mathlib</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-power-of-two-or-odd-prime" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-power-of-two-or-odd-prime-h" tabindex="-1" autofocus>Power of two, or an odd prime factor</h3>

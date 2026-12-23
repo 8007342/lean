@@ -1,0 +1,52 @@
+{
+  "problem": "mertens-third",
+  "files": "MertensThird",
+  "notes": [
+    "The mathematics is from 1874 and is in textbooks. The model may have seen proofs of it.",
+    "Most of the work was done before: this proof stands on our proof of the second theorem, made on 22 December 2026.",
+    "The minutes and tokens of the coordinator, who wrote the statement and the idea of the proof, are not counted.",
+    "The statement was written before the proof, but its fingerprint was recorded only afterwards. In the public history the two arrive in the same commit.",
+    "The draft that Lean refused was not kept as a file. What Lean said about it is retold here from the agent’s transcript, which is not published.",
+    "This was one run. We do not know how much another run would differ."
+  ],
+  "steps": [
+    {
+      "id": "outline", "at": "2026-12-23T00:33:14Z", "kind": "Statement and outline",
+      "title": "The coordinator wrote the statement and the idea of the proof",
+      "who": "Coordinator (Claude Opus 5.6)",
+      "text": "The second theorem was already proved here, so one agent was enough. The statement says that there is a constant, not what it is.",
+      "points": [
+        ["The idea", "Take the logarithm of the product. It becomes minus the sum of 1/p, plus a second sum of log(1 − 1/p) + 1/p."],
+        ["The first sum", "Mertens’ second theorem gives it."],
+        ["The second sum", "It converges absolutely, because its terms are at most a constant times 1/p²."],
+        ["The end", "Take the exponential. The limit is positive because it is an exponential."]
+      ]
+    },
+    {
+      "id": "proof", "after": ["outline"], "at": "2026-12-23T00:34:21Z", "kind": "Proof", "lemma": 1, "decl": "mertens_third",
+      "title": "One agent followed the outline",
+      "who": "One agent (Claude Opus 5.6)",
+      "text": "It looked into Mathlib once and wrote the whole file.",
+      "attempts": [
+        { "at": "2026-12-23T00:34:09Z", "ok": false,
+          "said": "typeclass instance problem is stuck AddCommMonoid ?m",
+          "why": "A fault of form. The agent used a lemma that compares two sums, but the sums were hidden inside a composed function, and Lean could not tell what was being added.",
+          "fix": "One line that writes both sums out." },
+        { "at": "2026-12-23T00:34:16Z", "ok": true }
+      ]
+    },
+    {
+      "id": "fast", "after": ["proof"], "at": "2026-12-23T00:36:34Z", "kind": "Check",
+      "title": "The fingerprint of the statement was recorded, and a fast replay passed",
+      "who": "Checking program (no AI)",
+      "text": "The fast replay sends every proof to the Lean kernel once. The kernel is the small core of Lean that accepts or refuses a proof. We do not call a theorem proved on this check alone."
+    },
+    {
+      "id": "check", "after": ["fast"], "at": "2026-12-23T00:40:24Z", "kind": "Check",
+      "title": "Lean accepted the whole proof",
+      "who": "The Lean kernel (no AI)",
+      "text": "The full check covers all 22 theorems of this project together. The statement is the recorded one, the proof uses only the three standard axioms, and a second program (leanchecker) replayed all compiled files in the kernel.",
+      "commit": "65e9b8731c4d0337cc11711397cc4dfb91903c8b"
+    }
+  ]
+}

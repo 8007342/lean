@@ -1,4 +1,4 @@
-# Where to pick up (2026-12-22)
+# Where to pick up (2026-12-23)
 
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
@@ -14,11 +14,32 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Warm Lean and search run as a service** (2026-12-22): `services.ensure {name: lean-search}`, port 7701, two Leans.
   A check of a real proof file takes 0.1 to 2 s, a trivial one 15 to 30 ms (`plan/bottlenecks.md`). Local Experts answer Mathlib
   questions through it (`mathlib` key; from outside the project pass `--root`). The binary runs in the Lean image, whose
-  glibc is older than the forge's: see `tools/lemma-finder/build.rs`.
-- **Checks:** while working, `lua scripts/check_proofs.lua --changed`; before a release, the full check and `--cheats`.
+  glibc is older than the forge's, so it is static (how to build it: `tools/lemma-finder/README.md`).
+- **After every forge restart, check that `lean/.lake` is a link** to the cache. On 2026-12-22 it was missing: Lake cloned the packages
+  into the new checkout, and the warm Lean called every proof wrong. The repair is in `tools/lemma-finder/README.md`. The service now
+  refuses (`stale-imports`) and recovers once the link is back. macuahuitl-fedora knows; the host should make the link itself.
+- **New in the forge image of 2026-12-22 16:57:** glibc-static (used), a log tail for failed queue jobs, and removed services are created
+  again (both according to macuahuitl-fedora).
+- **Checks, in two stages** (approved by the operator 2026-12-22; `plan/bottlenecks.md`): while working and before a merge into `dev`,
+  `lua scripts/check_proofs.lua --fast` (3 to 42 s, verdict `replayed`, never "proved"); once per merged batch and before a release, the full check
+  (about 190 s, better in the background) and `--cheats`, with and without `--fast`. If the two replays ever disagree, the full check fails: release
+  nothing until that is understood.
 - **Telemetry:** 306 lines from before 2026-12-22 06:50 UTC are garbled; `scripts/lemma_clock.lua` skips them.
-- **Two build-class queue jobs at once failed** (`check_proofs.lua` and `--cheats`, exit 1, cause not found: the queue keeps
-  no output; macuahuitl-fedora is filing that). Run them directly in the forge, side by side: about 3 minutes for both.
+- **Each iteration follows the loop in `plan/bottlenecks.md`.** Before a restart: `lua scripts/writer_clock.lua --save`, or the writers' times are lost.
+- **The search has a second layer** (2026-12-23): `services.ensure {name: lean-finder}`, port 7702, on the processor. Start it after a restart, or search goes on
+  without it. The host reads services from `dev`, not from work branches. Setup: `tools/lemma-finder/README.md`.
+- **Two new theorems** (2026-12-23), kernel-checked, no person has reviewed the statements: `zeta-classical-zero-free` (problem 14 in full) and
+  `mertens-third`. All 22 proofs and the cheats pass.
+- **The site for mathematicians** (2026-12-23): `/findings/` (what we have beside what others have), `/review/` ("Needs quick human review!", questions
+  for each statement, answers through a GitHub issue form), `/graph/` (what rests on what) and a new menu. `plan/prior-art.md` records what exists in Lean
+  elsewhere: 19 of the 22 have the same or a stronger result there, and the Lean proof of the Riemann hypothesis of November 2026 implies both
+  zero-free regions. An AI agent reviewed the site as a hostile referee, and its points are worked in. **No person has reviewed a statement.** A person
+  records a review in `lean/reviews.json`; it counts only while the hashes of the statement and its definitions match.
+- **Pictures:** five are on the site (`work/4026-artw`). The map and the other theorems follow on that branch.
+- **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
+  textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
+- **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
+  (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the
   cheat suite passes.
 - The replays of 269 and 835 were killed because `leanchecker M` also replays every module whose name starts with `M`,
@@ -43,10 +64,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
    trial 2). Local Experts now answer Mathlib questions with it.
 2. **Proof pages** (`plan/proofreading-ux.md`): released 2026-12-21. Still to try: Firefox, Safari, a screen reader, print.
    Optional ideas are in its section 12. `refs.json` can still gain `where` (theorem or page) for papers.
-   **Pictures** (`plan/art-brief.md`): yoga-silverblue drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
-   lenovinha-silverblue makes drafts of three. The finals are made on macuahuitl once the 8B index is done: Qwen-Image-Edit-2511 in
+   **Pictures** (`plan/art-brief.md`): one computer of the fleet drew exact layouts for six scenes (`work/3031-blko`, reviewed, to be merged).
+   another makes drafts of three. The finals are made on the workstation once the 8B index is done: Qwen-Image-Edit-2511 in
    the studio with macron.dev's `art/workflows/qwen-edit-layout.json` (picture 1 the characters, picture 2 the layout).
-   yolanda-windows reviews candidates. The operator chooses.
+   a third reviews candidates. The operator chooses.
 3. **Mathlib access trials** (`plan/mathlib-access.md`): warm Lean passed (client still to be built);
    the 8B index and a small reranker did not help; next LeanHammer, Loogle, then the swarm with them. memo cannot check proofs until its Tillandsias is updated.
 4. Then the three-arm experiment of `plan/cloud-and-local.md` on fresh lemmas (not `mathlib-sperner`, which has a public proof;

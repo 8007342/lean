@@ -1,18 +1,31 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Erdős 1084: easy upper bound in the plane · Lean progress board</title><meta name="description" content="Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 22, 2026. No human has proof-read this yet.">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<title>Erdős 1084: easy upper bound in the plane · Lean progress board</title><meta name="description" content="Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs. Known result. It was not first proved here. The Lean kernel accepted a proof here on 23 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
 <body class="themed" style="--a:#0b5cad;--ad:#7db8f7"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li><a href="/">Home</a></li>
-<li><details class="grp" open><summary>Erdős problems</summary>
-<ul><li><a href="/p/erdos-1084-easy-upper-d2/" aria-current="page">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
-<li><details class="grp"><summary>Millennium problems</summary>
-<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
-<li><details class="grp"><summary>Classics and warm-ups</summary>
-<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/liouville-space/">Liouville’s theorem in every dimension<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zero-free-region/">A region without zeros of zeta<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
-<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li class="ask"><a href="/review/">Needs quick human review! <span class="gn">0 of 22 read</span></a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 23 known theorems</p><ol><li><span>Statement in Lean</span> <b>22 of 23</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:1"></span></span></li><li><span>Proof without gaps</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>22 of 22</b><span class="mb" aria-hidden="true"><i style="flex:22"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 22</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:22"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Navier–Stokes equations <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/" aria-current="page"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">1 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner's lemma (Mathlib good first issue)</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-new"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Not started here</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: a prime at or above every n</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
 <li><a href="/centilean/">CentiLEAN</a></li>
 <li><a href="/board/">Live board</a></li>
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
@@ -20,23 +33,114 @@
 <main id="main">
 <figure class="scene"><img src="/art/erdos-1084-easy-upper-d2-800.webp" srcset="/art/erdos-1084-easy-upper-d2-800.webp 800w, /art/erdos-1084-easy-upper-d2.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="In a sunny greenhouse a pink axolotl touches seven flower pots standing close together on a workbench, one in the middle and six around it. A small robot tries to add one more pot, but the ring is full."></figure><div class="under"><p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
 <h1>Erdős 1084: easy upper bound in the plane</h1></div>
-<section aria-label="The problem"><p class="lead">Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.</p>
+<section aria-label="The result in words"><p class="lead">Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#process">How it happened</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> The source calls this bound easy to check. It also names Heiko Harborth, who found the exact maximum in 1974, and links a Lean proof of a bound between the two.</p>
+<p>Check it at: <a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011">PALOMAR-2026-12-13-000011</a>; <a href="https://www.erdosproblems.com/1084">erdosproblems.com, problem 1084</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.</p>
+<p>Other Lean proofs: The source links a Lean proof of a stronger bound, 3n − c√n. For this exact statement it links none, and we found none. Pull requests of March 2026 marked it as proved, but they contain no proof. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 23 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>b5c9107eb3ebc8c6a548c68f711546f46b8f3cc993bb067f232d3370020be8b7</code></dd></div>
+<div><dt>Fingerprint of the definitions in Erdos1084.lean (SHA-256)</dt><dd><code>e629aad6cf244509db784b50ac0148a0f78bd73f4f288b1ebba5c9c010ba16de</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>23 December 2026, 00:40 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Erdos1084EasyUpperD2.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/review/#erdos-1084-easy-upper-d2">Needs quick human review</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
 <div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>f</mi><mn>2</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&lt;</mo><mn>3</mn><mi>n</mi><mspace width="1em"></mspace><mtext>for </mtext><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math></div>
 <details><summary>LaTeX source</summary><pre class="plain"><code>f_2(n) &lt; 3n \quad \text{for } n \ge 1</code></pre></details>
-<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean">google-deepmind/formal-conjectures, Erdős Problem #1084</a> (Apache-2.0)</p></section>
-<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a><a href="#process">How it happened</a><a href="#backwards">Backwards</a></nav>
-<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
-<li class="info"><strong>Known result. It was not first proved here.</strong> The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof.</li>
-<li class="yes"><strong>The Lean kernel accepted a proof here on December 22, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
-<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
-<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
-<p><span class="chip f-stronger">A stronger result is proved in Lean elsewhere</span></p>
-<p><strong>Made here.</strong> Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.</p>
-<p><strong>Elsewhere.</strong> A stronger bound has a Lean proof elsewhere. For this exact statement the source links none.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean">Formal Conjectures, problem 1084</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026.</li>
-<li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011">PALOMAR-2026-12-13-000011</a>. A Lean proof of the stronger bound 3n − c√n, linked by the source. We have not opened or rebuilt it.</li>
-<li><a href="https://www.erdosproblems.com/1084">erdosproblems.com, problem 1084</a>. The problem’s home page, with its history. Named by the source; we could not open it from this workspace.</li></ul></section>
-<section id="proof"><h2>The proof, explained</h2><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Seven points, each with a circle of width 1. Two circles touch exactly when their points are 1 apart. Here there are 12 such pairs, fewer than 3 times 7." focusable="false">
+<p class="small">Source: <a href="https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/1084.lean">google-deepmind/formal-conjectures, Erdős Problem #1084</a> (Apache-2.0)</p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>easy_upper_d2</code></summary><div class="target" id="statement-Erdos1084EasyUpperD2">
+<pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- It is easy to check that $f_2(n) &#x3C; 3n$. -/</span>
+<span class="h2">theorem</span><span class="h4"> erdos_1084.variants.easy_upper_d2</span> (hn : n ≠ <span class="h1">0</span>) : f <span class="h1">2</span> n &#x3C; <span class="h1">3</span> * n := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Erdos1084"><details class="decl" open><summary>Lean definition: <code>unitDistNum</code></summary>
+<div class="target" id="decl-unitDistNum"><pre class="shiki stmt"><code><span class="h3">/-- The number of pairs of points of a finite set `s` in a metric space that are distance 1 apart.</span>
+<span class="h3">-/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> unitDistNum</span> {X : <span class="h2">Type</span>*} [MetricSpace X] (s : Finset X) : ℕ :=
+  #{p ∈ s.sym2 | dist p.out.<span class="h1">1</span> p.out.<span class="h1">2</span> = <span class="h1">1</span>}</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>Metric.IsSeparated'</code></summary>
+<div class="target" id="decl-Metric.IsSeparated'"><pre class="shiki stmt"><code><span class="h3">/-- A set `s` is `≥ ε`-separated if its elements are pairwise at distance greater or equal to</span>
+<span class="h3">`ε` from each other. -/</span>
+<span class="h2">def</span><span class="h4"> Metric.IsSeparated'</span> {X : <span class="h2">Type</span>*} [PseudoEMetricSpace X] (ε : ℝ≥<span class="h1">0</span>∞) (s : Set X) : <span class="h2">Prop</span> :=
+  s.Pairwise (ε ≤ edist · ·)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean notation: <code>ℝ^…</code></summary>
+<div class="target" id="decl-notation-EuclideanSpace"><pre class="shiki stmt"><code><span class="h2">@[inherit_doc]</span><span class="h2"> scoped</span>[EuclideanGeometry] <span class="h2">notation</span><span class="h5"> "ℝ^"</span> n:<span class="h1">65</span> => EuclideanSpace ℝ (Fin n)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>f</code></summary>
+<div class="target" id="decl-f"><pre class="shiki stmt"><code><span class="h3">/-- The maximal number of pairs of points which are distance 1 apart that a set of `n` 1-separated</span>
+<span class="h3">points in `ℝ^d` make. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> f</span> (d n : ℕ) : ℕ :=
+  ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' <span class="h1">1</span> (s : Set (ℝ^ d))), unitDistNum s</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p></div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 684 288" width="684" height="288" role="group" aria-label="Erdős 1084: easy upper bound in the plane: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.erdos-1084" data-b="erdos-1084-easy-upper-d2"><path d="M404.4 46C404.4 60 404.4 60 404.4 74"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.unitDistNum_le_sum"><path d="M404.4 118C404.4 132 250 132 250 146"/><path class="ah" d="M250 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.exists_top"><path d="M404.4 118C404.4 132 420 132 420 146"/><path class="ah" d="M420 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.f_le_of_forall"><path d="M404.4 118C404.4 132 590 132 590 146"/><path class="ah" d="M590 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.above_total"><path d="M404.4 118C404.4 132 682 132 682 146V174C682 188 604 188 604 202"/><path class="ah" d="M604 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.card_above_le_three"><path d="M404.4 118C404.4 132 80 132 80 146"/><path class="ah" d="M80 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.dist_lt_one_of_inner"><path d="M80 174C80 188 250 188 250 202"/><path class="ah" d="M250 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.sector_inner"><path d="M80 174C80 188 80 188 80 202"/><path class="ah" d="M80 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.above_coords"><path d="M80 174C80 188 420 188 420 202"/><path class="ah" d="M420 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.coords_of_dist"><path d="M80 174C80 188 512 188 512 202V230C512 244 512 244 512 258"/><path class="ah" d="M512 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.sector_inner" data-b="erdos-1084-easy-upper-d2.left_aux"><path d="M80 230C80 244 80 244 80 258"/><path class="ah" d="M80 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.sector_inner" data-b="erdos-1084-easy-upper-d2.right_aux"><path d="M80 230C80 244 250 244 250 258"/><path class="ah" d="M250 258l-4 -7h8z"/></g>
+<a href="/graph/#context.erdos-1084" class="n context" data-n="context.erdos-1084"><rect x="325.4" y="2" width="158" height="44" rx="14"/><text x="404.4" y="21"><tspan x="404.4">Erdős problem 1084</tspan><tspan class="sub" x="404.4" dy="16">open in the source</tspan></text></a>
+<a href="#decl-easy_upper_d2" class="n theorem" data-n="erdos-1084-easy-upper-d2"><rect x="289.4" y="74" width="230" height="44" rx="6"/><text x="404.4" y="93"><tspan x="404.4">Erdős 1084: easy upper bound in</tspan><tspan x="404.4" dy="16">the plane</tspan></text></a>
+<a href="#decl-unitDistNum_le_sum" class="n lemma" data-n="erdos-1084-easy-upper-d2.unitDistNum_le_sum"><rect x="171" y="146" width="158" height="28" rx="6"/><text x="250" y="165" class="m"><tspan x="250">unitDistNum_le_sum</tspan></text></a>
+<a href="#decl-exists_top" class="n lemma" data-n="erdos-1084-easy-upper-d2.exists_top"><rect x="341" y="146" width="158" height="28" rx="6"/><text x="420" y="165" class="m"><tspan x="420">exists_top</tspan></text></a>
+<a href="#decl-f_le_of_forall" class="n lemma" data-n="erdos-1084-easy-upper-d2.f_le_of_forall"><rect x="511" y="146" width="158" height="28" rx="6"/><text x="590" y="165" class="m"><tspan x="590">f_le_of_forall</tspan></text></a>
+<a href="#decl-above_total" class="n lemma" data-n="erdos-1084-easy-upper-d2.above_total"><rect x="525" y="202" width="158" height="28" rx="6"/><text x="604" y="221" class="m"><tspan x="604">above_total</tspan></text></a>
+<a href="#decl-card_above_le_three" class="n lemma" data-n="erdos-1084-easy-upper-d2.card_above_le_three"><rect x="1" y="146" width="158" height="28" rx="6"/><text x="80" y="165" class="m"><tspan x="80">card_above_le_three</tspan></text></a>
+<a href="#decl-dist_lt_one_of_inner" class="n lemma" data-n="erdos-1084-easy-upper-d2.dist_lt_one_of_inner"><rect x="171" y="202" width="158" height="28" rx="6"/><text x="250" y="221" class="m"><tspan x="250">dist_lt_one_of_inner</tspan></text></a>
+<a href="#decl-sector_inner" class="n lemma" data-n="erdos-1084-easy-upper-d2.sector_inner"><rect x="1" y="202" width="158" height="28" rx="6"/><text x="80" y="221" class="m"><tspan x="80">sector_inner</tspan></text></a>
+<a href="#decl-left_aux" class="n lemma" data-n="erdos-1084-easy-upper-d2.left_aux"><rect x="1" y="258" width="158" height="28" rx="6"/><text x="80" y="277" class="m"><tspan x="80">left_aux</tspan></text></a>
+<a href="#decl-right_aux" class="n lemma" data-n="erdos-1084-easy-upper-d2.right_aux"><rect x="171" y="258" width="158" height="28" rx="6"/><text x="250" y="277" class="m"><tspan x="250">right_aux</tspan></text></a>
+<a href="#decl-above_coords" class="n lemma" data-n="erdos-1084-easy-upper-d2.above_coords"><rect x="341" y="202" width="158" height="28" rx="6"/><text x="420" y="221" class="m"><tspan x="420">above_coords</tspan></text></a>
+<a href="#decl-coords_of_dist" class="n lemma" data-n="erdos-1084-easy-upper-d2.coords_of_dist"><rect x="433" y="258" width="158" height="28" rx="6"/><text x="512" y="277" class="m"><tspan x="512">coords_of_dist</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 266 736" width="266" height="736" role="group" aria-label="Erdős 1084: easy upper bound in the plane: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.erdos-1084" data-b="erdos-1084-easy-upper-d2"><path d="M150 46C150 60 150 60 150 74"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.unitDistNum_le_sum"><path d="M150 118C150 132 183.3 132 183.3 146V174C183.3 188 208 188 208 202V230C208 244 147 244 147 258"/><path class="ah" d="M147 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.exists_top"><path d="M150 118C150 132 197.3 132 197.3 146V174C197.3 188 222 188 222 202V230C222 244 236 244 236 258V286C236 300 161 300 161 314"/><path class="ah" d="M161 314l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.f_le_of_forall"><path d="M150 118C150 132 211.3 132 211.3 146V174C211.3 188 236 188 236 202V230C236 244 250 244 250 258V286C250 300 250 300 250 314V342C250 356 175 356 175 370"/><path class="ah" d="M175 370l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.above_total"><path d="M150 118C150 132 225.3 132 225.3 146V174C225.3 188 250 188 250 202V230C250 244 264 244 264 258V286C264 300 264 300 264 314V342C264 356 264 356 264 370V398C264 412 189 412 189 426"/><path class="ah" d="M189 426l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2" data-b="erdos-1084-easy-upper-d2.card_above_le_three"><path d="M150 118C150 132 94.3 132 94.3 146"/><path class="ah" d="M94.3 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.dist_lt_one_of_inner"><path d="M94.3 174C94.3 188 166 188 166 202V230C166 244 30 244 30 258V286C30 300 44 300 44 314V342C44 356 58 356 58 370V398C58 412 72 412 72 426V454C72 468 105 468 105 482"/><path class="ah" d="M105 482l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.sector_inner"><path d="M94.3 174C94.3 188 77 188 77 202"/><path class="ah" d="M77 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.above_coords"><path d="M94.3 174C94.3 188 180 188 180 202V230C180 244 44 244 44 258V286C44 300 58 300 58 314V342C58 356 72 356 72 370V398C72 412 86 412 86 426V454C86 468 194 468 194 482V510C194 524 208.7 524 208.7 538V566C208.7 580 223.4 580 223.4 594V622C223.4 636 175 636 175 650"/><path class="ah" d="M175 650l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.card_above_le_three" data-b="erdos-1084-easy-upper-d2.coords_of_dist"><path d="M94.3 174C94.3 188 194 188 194 202V230C194 244 58 244 58 258V286C58 300 72 300 72 314V342C72 356 86 356 86 370V398C86 412 100 412 100 426V454C100 468 208 468 208 482V510C208 524 226.7 524 226.7 538V566C226.7 580 245.3 580 245.3 594V622C245.3 636 264 636 264 650V678C264 692 189 692 189 706"/><path class="ah" d="M189 706l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.sector_inner" data-b="erdos-1084-easy-upper-d2.left_aux"><path d="M77 230C77 244 2 244 2 258V286C2 300 2 300 2 314V342C2 356 2 356 2 370V398C2 412 2 412 2 426V454C2 468 2 468 2 482V510C2 524 77 524 77 538"/><path class="ah" d="M77 538l-4 -7h8z"/></g>
+<g class="e logic" data-a="erdos-1084-easy-upper-d2.sector_inner" data-b="erdos-1084-easy-upper-d2.right_aux"><path d="M77 230C77 244 16 244 16 258V286C16 300 16 300 16 314V342C16 356 16 356 16 370V398C16 412 16 412 16 426V454C16 468 16 468 16 482V510C16 524 166 524 166 538V566C166 580 134.4 580 134.4 594"/><path class="ah" d="M134.4 594l-4 -7h8z"/></g>
+<a href="/graph/#context.erdos-1084" class="n context" data-n="context.erdos-1084"><rect x="74" y="2" width="152" height="44" rx="14"/><text x="150" y="21"><tspan x="150">Erdős problem 1084</tspan><tspan class="sub" x="150" dy="16">open in the source</tspan></text></a>
+<a href="#decl-easy_upper_d2" class="n theorem" data-n="erdos-1084-easy-upper-d2"><rect x="35" y="74" width="230" height="44" rx="6"/><text x="150" y="93"><tspan x="150">Erdős 1084: easy upper bound in</tspan><tspan x="150" dy="16">the plane</tspan></text></a>
+<a href="#decl-unitDistNum_le_sum" class="n lemma" data-n="erdos-1084-easy-upper-d2.unitDistNum_le_sum"><rect x="71" y="258" width="152" height="28" rx="6"/><text x="147" y="277" class="m"><tspan x="147">unitDistNum_le_sum</tspan></text></a>
+<a href="#decl-exists_top" class="n lemma" data-n="erdos-1084-easy-upper-d2.exists_top"><rect x="85" y="314" width="152" height="28" rx="6"/><text x="161" y="333" class="m"><tspan x="161">exists_top</tspan></text></a>
+<a href="#decl-f_le_of_forall" class="n lemma" data-n="erdos-1084-easy-upper-d2.f_le_of_forall"><rect x="99" y="370" width="152" height="28" rx="6"/><text x="175" y="389" class="m"><tspan x="175">f_le_of_forall</tspan></text></a>
+<a href="#decl-above_total" class="n lemma" data-n="erdos-1084-easy-upper-d2.above_total"><rect x="113" y="426" width="152" height="28" rx="6"/><text x="189" y="445" class="m"><tspan x="189">above_total</tspan></text></a>
+<a href="#decl-card_above_le_three" class="n lemma" data-n="erdos-1084-easy-upper-d2.card_above_le_three"><rect x="18.3" y="146" width="152" height="28" rx="6"/><text x="94.3" y="165" class="m"><tspan x="94.3">card_above_le_three</tspan></text></a>
+<a href="#decl-dist_lt_one_of_inner" class="n lemma" data-n="erdos-1084-easy-upper-d2.dist_lt_one_of_inner"><rect x="29" y="482" width="152" height="28" rx="6"/><text x="105" y="501" class="m"><tspan x="105">dist_lt_one_of_inner</tspan></text></a>
+<a href="#decl-sector_inner" class="n lemma" data-n="erdos-1084-easy-upper-d2.sector_inner"><rect x="1" y="202" width="152" height="28" rx="6"/><text x="77" y="221" class="m"><tspan x="77">sector_inner</tspan></text></a>
+<a href="#decl-left_aux" class="n lemma" data-n="erdos-1084-easy-upper-d2.left_aux"><rect x="1" y="538" width="152" height="28" rx="6"/><text x="77" y="557" class="m"><tspan x="77">left_aux</tspan></text></a>
+<a href="#decl-right_aux" class="n lemma" data-n="erdos-1084-easy-upper-d2.right_aux"><rect x="58.4" y="594" width="152" height="28" rx="6"/><text x="134.4" y="613" class="m"><tspan x="134.4">right_aux</tspan></text></a>
+<a href="#decl-above_coords" class="n lemma" data-n="erdos-1084-easy-upper-d2.above_coords"><rect x="99" y="650" width="152" height="28" rx="6"/><text x="175" y="669" class="m"><tspan x="175">above_coords</tspan></text></a>
+<a href="#decl-coords_of_dist" class="n lemma" data-n="erdos-1084-easy-upper-d2.coords_of_dist"><rect x="113" y="706" width="152" height="28" rx="6"/><text x="189" y="725" class="m"><tspan x="189">coords_of_dist</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (11 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#erdos-1084-easy-upper-d2">Walk through the whole graph</a>, with 5 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Seven points, each with a circle of width 1. Two circles touch exactly when their points are 1 apart. Here there are 12 such pairs, fewer than 3 times 7." focusable="false">
 <circle class="ft" cx="80.0" cy="50.0" r="14"/>
 <circle class="ft" cx="108.0" cy="50.0" r="14"/>
 <circle class="ft" cx="94.0" cy="25.8" r="14"/>
@@ -65,34 +169,6 @@
 <circle class="fi" cx="94.0" cy="74.2" r="2.6"/>
 </svg></div><figcaption class="small">Seven points, each with a circle of width 1. Two circles touch exactly when their points are 1 apart. Here there are 12 such pairs, fewer than 3 times 7.</figcaption></figure><p class="note">Explanation written by Claude (planner and coordinator). No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Let <math><mi>S</mi></math> be a set of <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math> points in the plane, with every two of them at distance at least <math><mn>1</mn></math>. <button type="button" class="ref" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum">We count the pairs</button> at distance exactly <math><mn>1</mn></math>.</p>
-<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
-<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
-<details class="decl" open><summary>Lean statement, locked: <code>easy_upper_d2</code></summary><div class="target" id="statement-Erdos1084EasyUpperD2">
-<pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- It is easy to check that $f_2(n) &#x3C; 3n$. -/</span>
-<span class="h2">theorem</span><span class="h4"> erdos_1084.variants.easy_upper_d2</span> (hn : n ≠ <span class="h1">0</span>) : f <span class="h1">2</span> n &#x3C; <span class="h1">3</span> * n := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
-<div class="target" id="defs-Erdos1084"><details class="decl" open><summary>Lean definition: <code>unitDistNum</code></summary>
-<div class="target" id="decl-unitDistNum"><pre class="shiki stmt"><code><span class="h3">/-- The number of pairs of points of a finite set `s` in a metric space that are distance 1 apart.</span>
-<span class="h3">-/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> unitDistNum</span> {X : <span class="h2">Type</span>*} [MetricSpace X] (s : Finset X) : ℕ :=
-  #{p ∈ s.sym2 | dist p.out.<span class="h1">1</span> p.out.<span class="h1">2</span> = <span class="h1">1</span>}</code></pre>
-</div></details>
-<details class="decl" open><summary>Lean definition: <code>Metric.IsSeparated'</code></summary>
-<div class="target" id="decl-Metric.IsSeparated'"><pre class="shiki stmt"><code><span class="h3">/-- A set `s` is `≥ ε`-separated if its elements are pairwise at distance greater or equal to</span>
-<span class="h3">`ε` from each other. -/</span>
-<span class="h2">def</span><span class="h4"> Metric.IsSeparated'</span> {X : <span class="h2">Type</span>*} [PseudoEMetricSpace X] (ε : ℝ≥<span class="h1">0</span>∞) (s : Set X) : <span class="h2">Prop</span> :=
-  s.Pairwise (ε ≤ edist · ·)</code></pre>
-</div></details>
-<details class="decl" open><summary>Lean notation: <code>ℝ^…</code></summary>
-<div class="target" id="decl-notation-EuclideanSpace"><pre class="shiki stmt"><code><span class="h2">@[inherit_doc]</span><span class="h2"> scoped</span>[EuclideanGeometry] <span class="h2">notation</span><span class="h5"> "ℝ^"</span> n:<span class="h1">65</span> => EuclideanSpace ℝ (Fin n)</code></pre>
-</div></details>
-<details class="decl" open><summary>Lean definition: <code>f</code></summary>
-<div class="target" id="decl-f"><pre class="shiki stmt"><code><span class="h3">/-- The maximal number of pairs of points which are distance 1 apart that a set of `n` 1-separated</span>
-<span class="h3">points in `ℝ^d` make. -/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> f</span> (d n : ℕ) : ℕ :=
-  ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' <span class="h1">1</span> (s : Set (ℝ^ d))), unitDistNum s</code></pre>
-<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p></div></details></div></section>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Point every pair upwards <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
 <p><button type="button" class="ref" popovertarget="pv-decl-Above" title="Lean definition: Above">Draw an arrow</button> along each pair, from the lower point to the higher one. If the two points are level, draw it from left to right. <button type="button" class="ref" popovertarget="pv-ref-surjection-count" title="In Mathlib: Counting by a map that hits everything">Every pair gets an arrow</button>. So if <math><mrow><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the number of arrows that leave the point <math><mi>p</mi></math>, then</p>
@@ -339,8 +415,174 @@
     exact Finset.sum_le_card_nsmul _ _ <span class="h1">3</span><span class="h2"> fun</span> q _ => card_above_le_three hs q
   omega</code></pre>
 <p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-above_total" title="Lean lemma, proved here: above_total"><code>above_total</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-card_above_le_three" title="Lean lemma, proved here: card_above_le_three"><code>card_above_le_three</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum_le_sum" title="Lean lemma, proved here: unitDistNum_le_sum"><code>unitDistNum_le_sum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_top" title="Lean lemma, proved here: exists_top"><code>exists_top</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-f_le_of_forall" title="Lean lemma, proved here: f_le_of_forall"><code>f_le_of_forall</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>20 December 2026, 08:42 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/063218684778309258a0967f2beb854ecd1cb74d">0632186</a></td></tr>
+<tr><td>20 December 2026, 08:44 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/26d9b950da6673e5be43c96e39d27b023acbd732">26d9b95</a></td></tr>
+<tr><td>20 December 2026, 08:47 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+<tr><td>20 December 2026, 08:48 UTC</td><td>No gaps of its own left in <code>CountByOrientation</code>, <code>DistOfInner</code>, <code>ExistsTop</code>, <code>FLe</code>, <code>SectorInner</code></td><td><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">6d536c8</a></td></tr>
+</tbody></table></div>
+<p>The statement is older than the proof in the history. The check ran on the files just before they were committed, so its time is the earlier one. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+
+<p>The run is told step by step <a href="#process">below</a>.</p>
+
+</section>
+<section id="process"><h2>How it happened</h2><dl class="tiles">
+<div><dt>lemma jobs that succeeded</dt><dd>5 of 5</dd></div><div><dt>agents</dt><dd>6</dd></div><div><dt>planning</dt><dd>97 s</dd></div><div><dt>proving, side by side</dt><dd>45 s</dd></div><div><dt>tokens used by the agents</dt><dd>265,403</dd></div><div><dt>compile attempts that failed</dt><dd>3 of 8</dd></div>
+</dl>
+<h3>When each step ran</h3>
+<p class="legend"><span><i class="k1"></i>Large model</span><span><i class="k2"></i>Medium model</span><span><i class="k3"></i>Small model</span><span><i class="k0"></i>Lean, no AI</span></p>
+<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
+<div class="row"><span class="name">Plan</span><span class="track"><span class="bar k1" tabindex="0" style="left:0.00%;width:33.22%"><span class="tip">Plan: 97 s, 55,806 tokens</span></span></span><span class="val">97 s</span></div>
+<div class="row"><span class="name">sector_inner</span><span class="track"><span class="bar k2" tabindex="0" style="left:41.44%;width:15.41%"><span class="tip">sector_inner: 45 s, 43,626 tokens</span></span></span><span class="val">45 s</span></div>
+<div class="row"><span class="name">dist_lt_one_of_inner</span><span class="track"><span class="bar k3" tabindex="0" style="left:44.86%;width:8.22%"><span class="tip">dist_lt_one_of_inner: 24 s, 41,600 tokens</span></span></span><span class="val">24 s</span></div>
+<div class="row"><span class="name">unitDistNum_le_sum</span><span class="track"><span class="bar k2" tabindex="0" style="left:43.84%;width:8.90%"><span class="tip">unitDistNum_le_sum: 26 s, 42,530 tokens</span></span></span><span class="val">26 s</span></div>
+<div class="row"><span class="name">exists_top</span><span class="track"><span class="bar k3" tabindex="0" style="left:43.84%;width:8.90%"><span class="tip">exists_top: 26 s, 40,937 tokens</span></span></span><span class="val">26 s</span></div>
+<div class="row"><span class="name">f_le_of_forall</span><span class="track"><span class="bar k3" tabindex="0" style="left:47.26%;width:5.82%"><span class="tip">f_le_of_forall: 17 s, 40,904 tokens</span></span></span><span class="val">17 s</span></div>
+<div class="row"><span class="name">First check</span><span class="track"><span class="bar k0" tabindex="0" style="left:62.67%;width:17.47%"><span class="tip">First check: 51 s</span></span></span><span class="val">51 s</span></div>
+<div class="row"><span class="name">Second check</span><span class="track"><span class="bar k0" tabindex="0" style="left:88.01%;width:11.99%"><span class="tip">Second check: 35 s</span></span></span><span class="val">35 s</span></div>
+<div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>292 s</span></span><span class="val"></span></div></div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
+<tr><td>Plan</td><td>Large model</td><td>97</td><td>55,806</td><td>–</td></tr>
+<tr><td>sector_inner</td><td>Medium model</td><td>45</td><td>43,626</td><td>2</td></tr>
+<tr><td>dist_lt_one_of_inner</td><td>Small model</td><td>24</td><td>41,600</td><td>1</td></tr>
+<tr><td>unitDistNum_le_sum</td><td>Medium model</td><td>26</td><td>42,530</td><td>3</td></tr>
+<tr><td>exists_top</td><td>Small model</td><td>26</td><td>40,937</td><td>1</td></tr>
+<tr><td>f_le_of_forall</td><td>Small model</td><td>17</td><td>40,904</td><td>1</td></tr>
+<tr><td>First check</td><td>Lean, no AI</td><td>51</td><td>–</td><td>–</td></tr>
+<tr><td>Second check</td><td>Lean, no AI</td><td>35</td><td>–</td><td>–</td></tr>
+</tbody></table></div></details>
+<h3>What these numbers do not show</h3><ul><li>This was one run of one easy theorem. There is no single-agent run to compare it with, so it does not show that a team is faster or cheaper.</li><li>The tokens of the session that coordinated the agents are not counted.</li><li>The agents were told not to look for existing proofs. They may still have seen one in training.</li><li>Start times are worked out from each agent's reported duration, so they are accurate to a few seconds. Model versions are the current ones for the tiers we asked for.</li></ul>
+<h2 id="backwards">Backwards, from the result to the start</h2>
+<figure class="cast"><svg viewBox="0 0 420 150" role="img" aria-label="Mācron walks backwards along a line of small footprints, studying them. Tlatoāni peeks from below."><g fill="#276D69" opacity=".6"><ellipse cx="30" cy="138" rx="8" ry="4.5" opacity="0.35"/><ellipse cx="66" cy="128" rx="8" ry="4.5" opacity="0.5"/><ellipse cx="102" cy="138" rx="8" ry="4.5" opacity="0.6499999999999999"/><ellipse cx="138" cy="128" rx="8" ry="4.5" opacity="0.7999999999999999"/><ellipse cx="174" cy="138" rx="8" ry="4.5" opacity="0.95"/></g><g transform="translate(186 20) scale(0.86)"><path d="M50 24 V14" stroke="#276D69" stroke-width="3"/><circle class="orb" cx="50" cy="9" r="5.5" fill="#62D6D1"/>
+<g fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"><rect x="33" y="104" width="12" height="17" rx="5"/><rect x="55" y="104" width="12" height="17" rx="5"/></g><g fill="#276D69"><rect x="29" y="119" width="18" height="9" rx="4.5"/><rect x="53" y="119" width="18" height="9" rx="4.5"/></g>
+<g fill="none" stroke-linecap="round"><path d="M31 86 Q16 92 16 106" stroke="#E9DABD" stroke-width="10"/><path d="M69 86 Q86 78 86 58" stroke="#E9DABD" stroke-width="10"/><path d="M81 73 L88 69" stroke="#276D69" stroke-width="4"/></g>
+<g fill="#276D69"><circle cx="16" cy="109" r="6"/><circle cx="86" cy="55" r="6"/><circle cx="12" cy="49" r="6"/><circle cx="88" cy="49" r="6"/></g>
+<rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
+<rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
+<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><circle cx="272" cy="50" r="17" fill="#62D6D1" fill-opacity=".25" stroke="#276D69" stroke-width="4"/><path d="M262 64 L258 72" stroke="#276D69" stroke-width="5" stroke-linecap="round"/><g transform="translate(288 64) scale(0.6)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
+<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
+<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g><g transform="translate(200 0) scale(-1 1)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
+<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
+<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g></g>
+<ellipse cx="100" cy="82" rx="58" ry="46" fill="#F7B4AB"/>
+<g fill="#EE9C97" opacity=".55"><circle cx="92" cy="46" r="3"/><circle cx="104" cy="43" r="4"/><circle cx="114" cy="50" r="2.6"/><circle cx="80" cy="53" r="2.2"/><circle cx="124" cy="58" r="2"/></g>
+<g fill="#EC6F7B" opacity=".45"><ellipse cx="61" cy="99" rx="8" ry="5"/><ellipse cx="139" cy="99" rx="8" ry="5"/></g>
+<g fill="#23201F"><g class="blink"><circle cx="78" cy="82" r="10.5"/><circle cx="122" cy="82" r="10.5"/></g><g fill="#fff"><circle cx="81.5" cy="78" r="3.4"/><circle cx="125.5" cy="78" r="3.4"/><circle cx="75" cy="86" r="1.5"/><circle cx="119" cy="86" r="1.5"/></g></g><g fill="none" stroke="#23201F" stroke-width="3" stroke-linecap="round"><path d="M91 102 Q103 108 112 98"/></g></g><path d="M10 146 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/></svg><figcaption>Every step leaves a footprint. Mācron checks them all, in reverse.</figcaption></figure>
+<p>The latest step comes first. Follow “What led to this” to go back one step.</p>
+<ol class="steps" reversed><li id="step-recheck"><h3>The checker was tightened, and the proof passed again</h3>
+<p class="small">Check · 20 December 2026, 08:47 UTC · The Lean kernel (no AI)</p>
+<p>The report now names the exact theorem and file it checked. While preparing this page, an agent also noticed that the formula had left out “for n ≥ 1”. It was added. The Lean statement always had it.</p>
+
+
+
+
+
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>No gaps were left.</p>
+<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/9bcc971533f8c5264844e3ecea3330004ef9c072.txt">Proofs/Erdos1084EasyUpperD2.lean</a></li><li><a href="/blob/e24b10dd9ae24c21e210de02f4af4713573d05ac.txt">Proofs/Erdos1084EasyUpperD2/CountByOrientation.lean</a></li><li><a href="/blob/0bdcc542e07e852f8b7a94f6539bbcd63158ca6b.txt">Proofs/Erdos1084EasyUpperD2/DistOfInner.lean</a></li><li><a href="/blob/e29dc62948088fc5d169880f298d5362f7e967ac.txt">Proofs/Erdos1084EasyUpperD2/ExistsTop.lean</a></li><li><a href="/blob/91ee200f6b038320d9178b04c7caaa16d0f00e70.txt">Proofs/Erdos1084EasyUpperD2/FLe.lean</a></li><li><a href="/blob/43968c387796d2527e7383d89c0b9f2d72cd183b.txt">Proofs/Erdos1084EasyUpperD2/SectorInner.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt 6d536c8</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">See commit 6d536c8 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-check">Lean accepted the whole proof</a></p></li>
+<li id="step-check"><h3>Lean accepted the whole proof</h3>
+<p class="small">Check · 20 December 2026, 08:46 UTC · The Lean kernel (no AI)</p>
+<p>The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again.</p>
+
+
+
+
+
+<p class="links">What led to this: <a href="#step-lemma1">sector_inner</a>, <a href="#step-lemma2">dist_lt_one_of_inner</a>, <a href="#step-lemma3">unitDistNum_le_sum</a>, <a href="#step-lemma4">exists_top</a>, <a href="#step-lemma5">f_le_of_forall</a></p></li>
+<li id="step-lemma5"><h3>A bound for every set bounds the maximum</h3>
+<p class="small">Lemma proved · 20 December 2026, 08:45 UTC · Prover (Claude Haiku 5.5) · 17 s · 40,904 tokens</p>
+<p>Proved at the first attempt.</p>
+
+
+
+<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-f_le_of_forall" title="Lean lemma, proved here: f_le_of_forall"><code>f_le_of_forall</code></button></p>
+
+<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
+<li id="step-lemma4"><h3>There is always a top point</h3>
+<p class="small">Lemma proved · 20 December 2026, 08:45 UTC · Prover (Claude Haiku 5.5) · 26 s · 40,937 tokens</p>
+<p>Proved at the first attempt.</p>
+
+
+
+<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-exists_top" title="Lean lemma, proved here: exists_top"><code>exists_top</code></button></p>
+
+<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
+<li id="step-lemma3"><h3>Counting arrows counts every pair</h3>
+<p class="small">Lemma proved · 20 December 2026, 08:45 UTC · Prover (Claude Sonnet 5.5) · 26 s · 42,530 tokens</p>
+<p>Two attempts failed on details: one argument had to be given explicitly, and the reversed pair had to be unfolded by hand. The third worked.</p>
+
+
+
+<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum_le_sum" title="Lean lemma, proved here: unitDistNum_le_sum"><code>unitDistNum_le_sum</code></button></p>
+
+<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
+<li id="step-lemma2"><h3>Similar directions mean closer than 1</h3>
+<p class="small">Lemma proved · 20 December 2026, 08:45 UTC · Prover (Claude Haiku 5.5) · 24 s · 41,600 tokens</p>
+<p>Proved at the first attempt.</p>
+
+
+
+<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-dist_lt_one_of_inner" title="Lean lemma, proved here: dist_lt_one_of_inner"><code>dist_lt_one_of_inner</code></button></p>
+
+<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
+<li id="step-lemma1"><h3>Two arrows in the same slice point in similar directions</h3>
+<p class="small">Lemma proved · 20 December 2026, 08:45 UTC · Prover (Claude Sonnet 5.5) · 45 s · 43,626 tokens</p>
+<p>The first attempt failed in the middle slice: Lean's arithmetic tactic could not multiply two square-root bounds. Arguing by contradiction with squares worked.</p>
+
+
+
+<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-sector_inner" title="Lean lemma, proved here: sector_inner"><code>sector_inner</code></button></p>
+
+<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
+<li id="step-plan"><h3>The planner split the theorem into five lemmas</h3>
+<p class="small">Plan · 20 December 2026, 08:44 UTC · Planner (Claude Opus 5.5)</p>
+<p>It chose to point every pair upwards. It also proved that the five lemmas are enough: the theorem compiled with only the lemmas missing.</p>
+
+
+
+
+<details class="dead"><summary>4 ideas it dropped</summary><ul><li><strong>Allow six neighbours per point, then halve.</strong> It needs double counting, and a separate argument for the strict inequality.</li><li><strong>Remove an extreme point and use induction.</strong> It needs the same three-neighbour bound, with more bookkeeping.</li><li><strong>Work with angles.</strong> It creates extra cases that coordinates avoid.</li><li><strong>Prove first that a largest count exists.</strong> It turned out to be unnecessary.</li></ul><p>These were ruled out on paper. Nobody tried them in Lean.</p></details>
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>5 lemmas still had gaps.</p>
+<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/9bcc971533f8c5264844e3ecea3330004ef9c072.txt">Proofs/Erdos1084EasyUpperD2.lean</a></li><li><a href="/blob/6bc58374f491d8c38e24462e3d5989d9caa5ffb3.txt">Proofs/Erdos1084EasyUpperD2/CountByOrientation.lean</a></li><li><a href="/blob/96f44b4b552d1099ebd7c17505ee5a780f253659.txt">Proofs/Erdos1084EasyUpperD2/DistOfInner.lean</a></li><li><a href="/blob/f7839636b6617021884d586ec21c943d5a46a8ce.txt">Proofs/Erdos1084EasyUpperD2/ExistsTop.lean</a></li><li><a href="/blob/ea22d2029949030a47afd5c8d190c036f8c126a4.txt">Proofs/Erdos1084EasyUpperD2/FLe.lean</a></li><li><a href="/blob/c5a49c891ca40daf662803f8fc8104589d7cc535.txt">Proofs/Erdos1084EasyUpperD2/SectorInner.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt 26d9b95</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/26d9b950da6673e5be43c96e39d27b023acbd732">See commit 26d9b95 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-statement">The statement was copied from its source and locked</a></p></li>
+<li id="step-statement"><h3>The statement was copied from its source and locked</h3>
+<p class="small">Statement · 20 December 2026, 08:42 UTC · Coordinator (Claude Opus 5.5)</p>
+<p>The definitions and the theorem come from formal-conjectures. Their hashes were recorded, so a proof attempt cannot quietly change what is being proved.</p>
+
+
+
+
+
+<details class="snap"><summary>Open the proof as it was here</summary>
+<p>There was no proof yet.</p>
+<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
+<p>To continue from this point:</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
+git switch -c my-attempt 0632186</code></pre>
+<p><a href="https://github.com/8007342/lean/commit/063218684778309258a0967f2beb854ecd1cb74d">See commit 0632186 on GitHub</a></p></details><p class="links">This is where the run began.</p></li></ol>
+<p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-1084">the journal, with its trace</a>.</p></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-stronger">A stronger result is proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.</p>
+<p><strong>Elsewhere.</strong> The source links a Lean proof of a stronger bound, 3n − c√n. For this exact statement it links none, and we found none. Pull requests of March 2026 marked it as proved, but they contain no proof.</p>
+<p class="small">Searched on 23 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/1084.lean">Formal Conjectures, problem 1084</a>. The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026.</li>
+<li><a href="https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011">PALOMAR-2026-12-13-000011</a>. A Lean proof of the stronger bound 3n − c√n, as linked by the source. We could not open the page from here, so we have not read it.</li>
+<li><a href="https://www.erdosproblems.com/1084">erdosproblems.com, problem 1084</a>. The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it.</li>
+<li><a href="https://github.com/jaredwilder/erdos1084-harborth">jaredwilder/erdos1084-harborth</a>. Work towards the exact maximum. Its upper bound still has gaps in some files. We read the README and searched the files.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
-<details class="file"><summary>The statement, locked before the proof began </summary>
+<details class="file"><summary>The statement, in its own locked file </summary>
 <div class="target" id="file-statement-Erdos1084EasyUpperD2"><p class="small"><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Erdos1084
 
@@ -361,7 +603,7 @@
 <span class="h2">namespace</span> Erdos1084
 
 <span class="h2">variable</span> {n : ℕ}</code></pre>
-<p class="small">The locked statement, shown in full above the steps.</p>
+<p class="small">The locked statement, shown in full with the formula above.</p>
 <pre class="shiki stmt"><code><span class="h2">end</span> Erdos1084</code></pre></div></details>
 <details class="file"><summary>The definitions it uses </summary>
 <div class="target" id="file-defs-Erdos1084"><p class="small"><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">The whole file as plain text</a></p>
@@ -397,14 +639,14 @@
 <span class="h3">-/</span>
 
 <span class="h2">open</span><span class="h2"> scoped</span> Finset ENNReal</code></pre>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, shown in full above the steps.</p>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, shown in full above the steps.</p>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button>, shown in full with the statement.</p>
 <pre class="shiki stmt"><code><span class="h2">namespace</span> Erdos1084
 
 <span class="h2">open</span> Metric
 <span class="h2">open</span><span class="h2"> scoped</span> EuclideanGeometry</code></pre>
-<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button>, shown in full above the steps.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-f" title="Lean definition: f"><code>f</code></button>, shown in full with the statement.</p>
 <pre class="shiki stmt"><code><span class="h2">end</span> Erdos1084</code></pre></div></details>
 <details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
 <div class="target" id="lean-Erdos1084EasyUpperD2"><p class="small"><a href="/blob/9bcc971533f8c5264844e3ecea3330004ef9c072.txt">The whole file as plain text</a></p>
@@ -577,152 +819,36 @@
     mul_pos (<span class="h2">show</span><span class="h1"> 0</span> &#x3C; <span class="h1">1</span> + a <span class="h2">by</span> linarith) (<span class="h2">show</span><span class="h1"> 0</span> &#x3C; <span class="h1">1</span> / <span class="h1">2</span> - (c - a) + <span class="h1">1</span><span class="h2"> by</span> linarith)]</code></pre>
 </div></details></div></details>
 <p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sector_inner" title="Lean lemma, proved here: sector_inner"><code>sector_inner</code></button>, shown in full in step 2.</p>
-<pre class="shiki stmt"><code><span class="h2">end</span> Erdos1084</code></pre></div></details><h3>Check it yourself</h3>
+<pre class="shiki stmt"><code><span class="h2">end</span> Erdos1084</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
 <p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
 <pre class="plain"><code>git clone https://github.com/8007342/lean
 cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
 lua scripts/check_proofs.lua</code></pre>
 <p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
-<section id="process"><h2>How it happened</h2><dl class="tiles">
-<div><dt>lemma jobs that succeeded</dt><dd>5 of 5</dd></div><div><dt>agents</dt><dd>6</dd></div><div><dt>planning</dt><dd>97 s</dd></div><div><dt>proving, side by side</dt><dd>45 s</dd></div><div><dt>tokens used by the agents</dt><dd>265,403</dd></div><div><dt>compile attempts that failed</dt><dd>3 of 8</dd></div>
-</dl>
-<h3>When each step ran</h3>
-<p class="legend"><span><i class="k1"></i>Large model</span><span><i class="k2"></i>Medium model</span><span><i class="k3"></i>Small model</span><span><i class="k0"></i>Lean, no AI</span></p>
-<div class="chart" role="img" aria-label="Timeline of the steps in this run. The table below has the same data.">
-<div class="row"><span class="name">Plan</span><span class="track"><span class="bar k1" tabindex="0" style="left:0.00%;width:33.22%"><span class="tip">Plan: 97 s, 55,806 tokens</span></span></span><span class="val">97 s</span></div>
-<div class="row"><span class="name">sector_inner</span><span class="track"><span class="bar k2" tabindex="0" style="left:41.44%;width:15.41%"><span class="tip">sector_inner: 45 s, 43,626 tokens</span></span></span><span class="val">45 s</span></div>
-<div class="row"><span class="name">dist_lt_one_of_inner</span><span class="track"><span class="bar k3" tabindex="0" style="left:44.86%;width:8.22%"><span class="tip">dist_lt_one_of_inner: 24 s, 41,600 tokens</span></span></span><span class="val">24 s</span></div>
-<div class="row"><span class="name">unitDistNum_le_sum</span><span class="track"><span class="bar k2" tabindex="0" style="left:43.84%;width:8.90%"><span class="tip">unitDistNum_le_sum: 26 s, 42,530 tokens</span></span></span><span class="val">26 s</span></div>
-<div class="row"><span class="name">exists_top</span><span class="track"><span class="bar k3" tabindex="0" style="left:43.84%;width:8.90%"><span class="tip">exists_top: 26 s, 40,937 tokens</span></span></span><span class="val">26 s</span></div>
-<div class="row"><span class="name">f_le_of_forall</span><span class="track"><span class="bar k3" tabindex="0" style="left:47.26%;width:5.82%"><span class="tip">f_le_of_forall: 17 s, 40,904 tokens</span></span></span><span class="val">17 s</span></div>
-<div class="row"><span class="name">First check</span><span class="track"><span class="bar k0" tabindex="0" style="left:62.67%;width:17.47%"><span class="tip">First check: 51 s</span></span></span><span class="val">51 s</span></div>
-<div class="row"><span class="name">Second check</span><span class="track"><span class="bar k0" tabindex="0" style="left:88.01%;width:11.99%"><span class="tip">Second check: 35 s</span></span></span><span class="val">35 s</span></div>
-<div class="row axis"><span class="name"></span><span class="track"><span>0 s</span><span>292 s</span></span><span class="val"></span></div></div>
-<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead><tr><th>Step</th><th>Done by</th><th>Seconds</th><th>Tokens</th><th>Compile attempts</th></tr></thead><tbody>
-<tr><td>Plan</td><td>Large model</td><td>97</td><td>55,806</td><td>–</td></tr>
-<tr><td>sector_inner</td><td>Medium model</td><td>45</td><td>43,626</td><td>2</td></tr>
-<tr><td>dist_lt_one_of_inner</td><td>Small model</td><td>24</td><td>41,600</td><td>1</td></tr>
-<tr><td>unitDistNum_le_sum</td><td>Medium model</td><td>26</td><td>42,530</td><td>3</td></tr>
-<tr><td>exists_top</td><td>Small model</td><td>26</td><td>40,937</td><td>1</td></tr>
-<tr><td>f_le_of_forall</td><td>Small model</td><td>17</td><td>40,904</td><td>1</td></tr>
-<tr><td>First check</td><td>Lean, no AI</td><td>51</td><td>–</td><td>–</td></tr>
-<tr><td>Second check</td><td>Lean, no AI</td><td>35</td><td>–</td><td>–</td></tr>
-</tbody></table></div></details>
-<h3>What these numbers do not show</h3><ul><li>This was one run of one easy theorem. There is no single-agent run to compare it with, so it does not show that a team is faster or cheaper.</li><li>The tokens of the session that coordinated the agents are not counted.</li><li>The agents were told not to look for existing proofs. They may still have seen one in training.</li><li>Start times are worked out from each agent's reported duration, so they are accurate to a few seconds. Model versions are the current ones for the tiers we asked for.</li></ul>
-<h2 id="backwards">Backwards, from the result to the start</h2>
-<figure class="cast"><svg viewBox="0 0 420 150" role="img" aria-label="Mācron walks backwards along a line of small footprints, studying them. Tlatoāni peeks from below."><g fill="#276D69" opacity=".6"><ellipse cx="30" cy="138" rx="8" ry="4.5" opacity="0.35"/><ellipse cx="66" cy="128" rx="8" ry="4.5" opacity="0.5"/><ellipse cx="102" cy="138" rx="8" ry="4.5" opacity="0.6499999999999999"/><ellipse cx="138" cy="128" rx="8" ry="4.5" opacity="0.7999999999999999"/><ellipse cx="174" cy="138" rx="8" ry="4.5" opacity="0.95"/></g><g transform="translate(186 20) scale(0.86)"><path d="M50 24 V14" stroke="#276D69" stroke-width="3"/><circle class="orb" cx="50" cy="9" r="5.5" fill="#62D6D1"/>
-<g fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"><rect x="33" y="104" width="12" height="17" rx="5"/><rect x="55" y="104" width="12" height="17" rx="5"/></g><g fill="#276D69"><rect x="29" y="119" width="18" height="9" rx="4.5"/><rect x="53" y="119" width="18" height="9" rx="4.5"/></g>
-<g fill="none" stroke-linecap="round"><path d="M31 86 Q16 92 16 106" stroke="#E9DABD" stroke-width="10"/><path d="M69 86 Q86 78 86 58" stroke="#E9DABD" stroke-width="10"/><path d="M81 73 L88 69" stroke="#276D69" stroke-width="4"/></g>
-<g fill="#276D69"><circle cx="16" cy="109" r="6"/><circle cx="86" cy="55" r="6"/><circle cx="12" cy="49" r="6"/><circle cx="88" cy="49" r="6"/></g>
-<rect x="31" y="76" width="38" height="32" rx="11" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><path d="M38 99 H62" stroke="#276D69" stroke-width="4" stroke-linecap="round"/>
-<rect x="13" y="24" width="74" height="52" rx="16" fill="#E9DABD" stroke="#B9A682" stroke-width="1.5"/><rect x="21" y="31" width="58" height="37" rx="10" fill="#102B2E"/>
-<g class="blink" fill="none" stroke="#62D6D1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M34 45 l9 5 -9 5 M66 45 l-9 5 9 5"/></g></g><circle cx="272" cy="50" r="17" fill="#62D6D1" fill-opacity=".25" stroke="#276D69" stroke-width="4"/><path d="M262 64 L258 72" stroke="#276D69" stroke-width="5" stroke-linecap="round"/><g transform="translate(288 64) scale(0.6)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
-<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
-<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g><g transform="translate(200 0) scale(-1 1)"><g class="sway"><g fill="#F7B4AB" stroke="#EC6F7B" stroke-width="5" stroke-linecap="round" stroke-dasharray=".1 6.4">
-<path d="M60 58 C44 48 28 34 22 14 C38 18 58 32 70 48 Z"/><path d="M48 80 C30 76 12 68 2 54 C20 50 42 58 54 68 Z"/><path d="M48 98 C32 104 16 106 3 100 C14 88 34 84 50 88 Z"/></g>
-<g fill="none" stroke="#D9566A" stroke-width="4" stroke-linecap="round"><path d="M58 52 C46 43 36 32 30 22"/><path d="M44 74 C30 70 20 64 12 58"/><path d="M42 94 C30 97 20 98 12 97"/></g></g></g>
-<ellipse cx="100" cy="82" rx="58" ry="46" fill="#F7B4AB"/>
-<g fill="#EE9C97" opacity=".55"><circle cx="92" cy="46" r="3"/><circle cx="104" cy="43" r="4"/><circle cx="114" cy="50" r="2.6"/><circle cx="80" cy="53" r="2.2"/><circle cx="124" cy="58" r="2"/></g>
-<g fill="#EC6F7B" opacity=".45"><ellipse cx="61" cy="99" rx="8" ry="5"/><ellipse cx="139" cy="99" rx="8" ry="5"/></g>
-<g fill="#23201F"><g class="blink"><circle cx="78" cy="82" r="10.5"/><circle cx="122" cy="82" r="10.5"/></g><g fill="#fff"><circle cx="81.5" cy="78" r="3.4"/><circle cx="125.5" cy="78" r="3.4"/><circle cx="75" cy="86" r="1.5"/><circle cx="119" cy="86" r="1.5"/></g></g><g fill="none" stroke="#23201F" stroke-width="3" stroke-linecap="round"><path d="M91 102 Q103 108 112 98"/></g></g><path d="M10 146 H410" stroke="currentColor" opacity=".22" stroke-width="2" stroke-linecap="round"/></svg><figcaption>Every step leaves a footprint. Mācron checks them all, in reverse.</figcaption></figure>
-<p>The latest step comes first. Follow “What led to this” to go back one step.</p>
-<ol class="steps" reversed><li id="step-recheck"><h3>The checker was tightened, and the proof passed again</h3>
-<p class="small">Check · 08:47 UTC · The Lean kernel (no AI)</p>
-<p>The report now names the exact theorem and file it checked. While preparing this page, an agent also noticed that the formula had left out “for n ≥ 1”. It was added. The Lean statement always had it.</p>
-
-
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>No gaps were left.</p>
-<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/9bcc971533f8c5264844e3ecea3330004ef9c072.txt">Proofs/Erdos1084EasyUpperD2.lean</a></li><li><a href="/blob/e24b10dd9ae24c21e210de02f4af4713573d05ac.txt">Proofs/Erdos1084EasyUpperD2/CountByOrientation.lean</a></li><li><a href="/blob/0bdcc542e07e852f8b7a94f6539bbcd63158ca6b.txt">Proofs/Erdos1084EasyUpperD2/DistOfInner.lean</a></li><li><a href="/blob/e29dc62948088fc5d169880f298d5362f7e967ac.txt">Proofs/Erdos1084EasyUpperD2/ExistsTop.lean</a></li><li><a href="/blob/91ee200f6b038320d9178b04c7caaa16d0f00e70.txt">Proofs/Erdos1084EasyUpperD2/FLe.lean</a></li><li><a href="/blob/43968c387796d2527e7383d89c0b9f2d72cd183b.txt">Proofs/Erdos1084EasyUpperD2/SectorInner.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt 6d536c8</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/6d536c896907335b2e401a5cfff3d850bb55c741">See commit 6d536c8 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-check">Lean accepted the whole proof</a></p></li>
-<li id="step-check"><h3>Lean accepted the whole proof</h3>
-<p class="small">Check · 08:46 UTC · The Lean kernel (no AI)</p>
-<p>The statement matched the locked one, only the three standard axioms were used, and the kernel checked all six proof files again.</p>
-
-
-<p class="links">What led to this: <a href="#step-lemma1">sector_inner</a>, <a href="#step-lemma2">dist_lt_one_of_inner</a>, <a href="#step-lemma3">unitDistNum_le_sum</a>, <a href="#step-lemma4">exists_top</a>, <a href="#step-lemma5">f_le_of_forall</a></p></li>
-<li id="step-lemma5"><h3>A bound for every set bounds the maximum</h3>
-<p class="small">Lemma proved · 08:45 UTC · Prover (Claude Haiku 5.5) · 17 s · 40,904 tokens</p>
-<p>Proved at the first attempt.</p>
-<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-f_le_of_forall" title="Lean lemma, proved here: f_le_of_forall"><code>f_le_of_forall</code></button></p>
-
-<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
-<li id="step-lemma4"><h3>There is always a top point</h3>
-<p class="small">Lemma proved · 08:45 UTC · Prover (Claude Haiku 5.5) · 26 s · 40,937 tokens</p>
-<p>Proved at the first attempt.</p>
-<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-exists_top" title="Lean lemma, proved here: exists_top"><code>exists_top</code></button></p>
-
-<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
-<li id="step-lemma3"><h3>Counting arrows counts every pair</h3>
-<p class="small">Lemma proved · 08:45 UTC · Prover (Claude Sonnet 5.5) · 26 s · 42,530 tokens</p>
-<p>Two attempts failed on details: one argument had to be given explicitly, and the reversed pair had to be unfolded by hand. The third worked.</p>
-<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum_le_sum" title="Lean lemma, proved here: unitDistNum_le_sum"><code>unitDistNum_le_sum</code></button></p>
-
-<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
-<li id="step-lemma2"><h3>Similar directions mean closer than 1</h3>
-<p class="small">Lemma proved · 08:45 UTC · Prover (Claude Haiku 5.5) · 24 s · 41,600 tokens</p>
-<p>Proved at the first attempt.</p>
-<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-dist_lt_one_of_inner" title="Lean lemma, proved here: dist_lt_one_of_inner"><code>dist_lt_one_of_inner</code></button></p>
-
-<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
-<li id="step-lemma1"><h3>Two arrows in the same slice point in similar directions</h3>
-<p class="small">Lemma proved · 08:45 UTC · Prover (Claude Sonnet 5.5) · 45 s · 43,626 tokens</p>
-<p>The first attempt failed in the middle slice: Lean's arithmetic tactic could not multiply two square-root bounds. Arguing by contradiction with squares worked.</p>
-<p class="links">In Lean: <button type="button" class="ref code" popovertarget="pv-decl-sector_inner" title="Lean lemma, proved here: sector_inner"><code>sector_inner</code></button></p>
-
-<p class="links">What led to this: <a href="#step-plan">The planner split the theorem into five lemmas</a></p></li>
-<li id="step-plan"><h3>The planner split the theorem into five lemmas</h3>
-<p class="small">Plan · 08:44 UTC · Planner (Claude Opus 5.5)</p>
-<p>It chose to point every pair upwards. It also proved that the five lemmas are enough: the theorem compiled with only the lemmas missing.</p>
-
-<details class="dead"><summary>4 ideas it dropped</summary><ul><li><strong>Allow six neighbours per point, then halve.</strong> It needs double counting, and a separate argument for the strict inequality.</li><li><strong>Remove an extreme point and use induction.</strong> It needs the same three-neighbour bound, with more bookkeeping.</li><li><strong>Work with angles.</strong> It creates extra cases that coordinates avoid.</li><li><strong>Prove first that a largest count exists.</strong> It turned out to be unnecessary.</li></ul><p>These were ruled out on paper. Nobody tried them in Lean.</p></details>
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>5 lemmas still had gaps.</p>
-<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/9bcc971533f8c5264844e3ecea3330004ef9c072.txt">Proofs/Erdos1084EasyUpperD2.lean</a></li><li><a href="/blob/6bc58374f491d8c38e24462e3d5989d9caa5ffb3.txt">Proofs/Erdos1084EasyUpperD2/CountByOrientation.lean</a></li><li><a href="/blob/96f44b4b552d1099ebd7c17505ee5a780f253659.txt">Proofs/Erdos1084EasyUpperD2/DistOfInner.lean</a></li><li><a href="/blob/f7839636b6617021884d586ec21c943d5a46a8ce.txt">Proofs/Erdos1084EasyUpperD2/ExistsTop.lean</a></li><li><a href="/blob/ea22d2029949030a47afd5c8d190c036f8c126a4.txt">Proofs/Erdos1084EasyUpperD2/FLe.lean</a></li><li><a href="/blob/c5a49c891ca40daf662803f8fc8104589d7cc535.txt">Proofs/Erdos1084EasyUpperD2/SectorInner.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt 26d9b95</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/26d9b950da6673e5be43c96e39d27b023acbd732">See commit 26d9b95 on GitHub</a></p></details><p class="links">What led to this: <a href="#step-statement">The statement was copied from its source and locked</a></p></li>
-<li id="step-statement"><h3>The statement was copied from its source and locked</h3>
-<p class="small">Statement · 08:42 UTC · Coordinator (Claude Opus 5.5)</p>
-<p>The definitions and the theorem come from formal-conjectures. Their hashes were recorded, so a proof attempt cannot quietly change what is being proved.</p>
-
-
-<details class="snap"><summary>Open the proof as it was here</summary>
-<p>There was no proof yet.</p>
-<ul><li><a href="/blob/beb351d2d3eba2da525520b2e174a86bd6c8e972.txt">Defs/Erdos1084.lean</a></li><li><a href="/blob/5be85b02e2689713a4de9ce5d165ae9d845baebb.txt">Statements/Erdos1084EasyUpperD2.lean</a></li></ul>
-<p>To continue from this point:</p>
-<pre class="plain"><code>git clone https://github.com/8007342/lean &amp;&amp; cd lean
-git switch -c my-attempt 0632186</code></pre>
-<p><a href="https://github.com/8007342/lean/commit/063218684778309258a0967f2beb854ecd1cb74d">See commit 0632186 on GitHub</a></p></details><p class="links">This is where the run began.</p></li></ol>
-<p class="small">Raw data: <a href="https://github.com/8007342/lean/tree/main/lean/journal/erdos-1084">the journal, with its trace</a>.</p></section>
 <section id="refs"><h2>References and definitions</h2>
-<div popover class="pv" id="pv-decl-unitDistNum" role="dialog" aria-labelledby="pv-decl-unitDistNum-h"><div class="pvbar"><span class="small">Lean definition</span>
-<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum" popovertargetaction="hide">Close</button></div>
-<h3 id="pv-decl-unitDistNum-h" tabindex="-1" autofocus><code>unitDistNum</code></h3>
-<p>The number of pairs of points of a finite set <code>s</code> in a metric space that are distance 1 apart.</p><pre class="plain stmt"><code>noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
-  #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}</code></pre>
-<p><a href="#decl-unitDistNum">Full code, above the steps</a></p></div>
 <div popover class="pv" id="pv-decl-f" role="dialog" aria-labelledby="pv-decl-f-h"><div class="pvbar"><span class="small">Lean definition</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-f" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-f-h" tabindex="-1" autofocus><code>f</code></h3>
 <p>The maximal number of pairs of points which are distance 1 apart that a set of <code>n</code> 1-separated points in <code>ℝ^d</code> make.</p><pre class="plain stmt"><code>noncomputable def f (d n : ℕ) : ℕ :=
   ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' 1 (s : Set (ℝ^ d))), unitDistNum s</code></pre>
-<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-f">Full code, above the steps</a></p></div>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-unitDistNum" title="Lean definition: unitDistNum"><code>unitDistNum</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Metric.IsSeparated'" title="Lean definition: Metric.IsSeparated'"><code>Metric.IsSeparated'</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-notation-EuclideanSpace" title="Lean notation: ℝ^…"><code>ℝ^…</code></button></p><p><a href="#decl-f">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-unitDistNum" role="dialog" aria-labelledby="pv-decl-unitDistNum-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-unitDistNum" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-unitDistNum-h" tabindex="-1" autofocus><code>unitDistNum</code></h3>
+<p>The number of pairs of points of a finite set <code>s</code> in a metric space that are distance 1 apart.</p><pre class="plain stmt"><code>noncomputable def unitDistNum {X : Type*} [MetricSpace X] (s : Finset X) : ℕ :=
+  #{p ∈ s.sym2 | dist p.out.1 p.out.2 = 1}</code></pre>
+<p><a href="#decl-unitDistNum">Full code, with the statement</a></p></div>
 <div popover class="pv" id="pv-decl-Metric.IsSeparated'" role="dialog" aria-labelledby="pv-decl-Metric.IsSeparated'-h"><div class="pvbar"><span class="small">Lean definition</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Metric.IsSeparated'" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-Metric.IsSeparated'-h" tabindex="-1" autofocus><code>Metric.IsSeparated'</code></h3>
 <p>A set <code>s</code> is <code>≥ ε</code>-separated if its elements are pairwise at distance greater or equal to <code>ε</code> from each other.</p><pre class="plain stmt"><code>def Metric.IsSeparated' {X : Type*} [PseudoEMetricSpace X] (ε : ℝ≥0∞) (s : Set X) : Prop :=
   s.Pairwise (ε ≤ edist · ·)</code></pre>
-<p><a href="#decl-Metric.IsSeparated'">Full code, above the steps</a></p></div>
+<p><a href="#decl-Metric.IsSeparated'">Full code, with the statement</a></p></div>
 <div popover class="pv" id="pv-decl-notation-EuclideanSpace" role="dialog" aria-labelledby="pv-decl-notation-EuclideanSpace-h"><div class="pvbar"><span class="small">Lean notation</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-notation-EuclideanSpace" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-notation-EuclideanSpace-h" tabindex="-1" autofocus><code>ℝ^…</code></h3>
 <pre class="plain stmt"><code>@[inherit_doc] scoped[EuclideanGeometry] notation &quot;ℝ^&quot; n:65 =&gt; EuclideanSpace ℝ (Fin n)</code></pre>
-<p><a href="#decl-notation-EuclideanSpace">Full code, above the steps</a></p></div>
+<p><a href="#decl-notation-EuclideanSpace">Full code, with the statement</a></p></div>
 <div popover class="pv" id="pv-decl-Above" role="dialog" aria-labelledby="pv-decl-Above-h"><div class="pvbar"><span class="small">Lean definition</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Above" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-Above-h" tabindex="-1" autofocus><code>Above</code></h3>
