@@ -28,7 +28,10 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Each iteration follows the loop in `plan/bottlenecks.md`.** Before a restart: `lua scripts/writer_clock.lua --save`, or the writers' times are lost.
 - **The search has a second layer** (2026-12-23): `services.ensure {name: lean-finder}`, port 7702, on the processor. Start it after a restart, or search goes on
   without it. The host reads services from `dev`, not from work branches. Setup: `tools/lemma-finder/README.md`.
-- **Next bottleneck:** in the writing of proofs, the writer: 92 %. The next proof run is the first with `writer_clock.lua`, and should use `goal` in its searches.
+- **Two new theorems** (2026-12-23), kernel-checked, no person has reviewed the statements: `zeta-classical-zero-free` (problem 14 in full) and
+  `mertens-third`. All 22 proofs and the cheats pass. They are in `dev`, not on the site.
+- **Next bottleneck** (`plan/bottlenecks.md`, blind runs): while proving, the length of the proof; over all, what comes after the proof. Search did not matter on
+  textbook theorems. **Next test:** a problem without a textbook proof, where search and outlines may count.
 - **Two build-class queue jobs at once failed** on 2026-12-22 because every Lean call asked for 19 GB. The recipe is in `plan/bottlenecks.md`
   (Queue jobs). Directly in the forge, the full check takes about 3 minutes.
 - **Erdős 1084, 889, 269 and 835:** all kernel-checked (`lean/check-report.json`, 2026-12-21 16:02 UTC), and the

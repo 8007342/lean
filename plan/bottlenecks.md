@@ -138,18 +138,46 @@ splitting a proof into more files makes the full check slower. The same replay o
 | 2026-12-22 | Unchanged proofs checked again | Fingerprints (`--fast`) | 41.6 s | 3.1 s | yes |
 | 2026-12-22 | The statement check loads Mathlib for each proof | One check for all (`--fast`) | 30 s | 10 s; a fast run with everything new 41.6 to 22.5 s | yes |
 | 2026-12-22 | The right lemma is found but not first | A warm Lean tries the 50 nearest on the goal | first in 21 of 32 | 26 of 32 (a best case), median 0.6 s | yes |
+| 2026-12-23 | Writing: names that Mathlib has renamed | The checker lists the nearest names and keeps the goal of a long message | 2 problems, 183 s (mean of two runs each) | 133 s, one run each; the suggestion was used in 1 of the 2 | yes, but the size of the gain is not known |
+| 2026-12-23 | Writing | UltraRanker and `goal` offered to the writer | 4 problems, 238 s | 234 s: **nobody who had it searched**. Predicted: 20 % less | the tool stays, no gain here |
+| 2026-12-23 | Writing | Told to search for every key step first | 2 problems, 149 s | 168 s. Predicted: 15 % less | no |
 | 2026-12-23 | Search quality | Lean Finder as a second layer, on the processor | 61.3 % in the top 10, 72 of 891 wrongly refused | 72.2 %, 42 refused; a new question 0.03 to 0.8 s | yes |
 | 2026-12-23 | Candidates for Lean as a judge | Take them from both layers in turns | right lemma first in 26 of 32 | 26 of 32 | yes, it costs nothing more |
 | 2026-12-22 | Search quality | Mix word search into the vectors | 70.0 % in the top 10 | 70.3 % at best, fewer first places | no |
 
 **Open, largest first**
 
-- **The writer.** Its time could not be seen until now, and the transcripts of the proof runs of last night are gone. The next proof run is the first
-  baseline: thinking, writing, Lean, search, and why Lean said no. If "unknown name" leads, better search pays; if "goal not closed" leads,
-  finer lemmas and automatic tactics do.
-- **Search time:** a new question now waits 0.8 s for the second layer (`second.wait_us`). Little beside a writer's minutes; if a proof run shows otherwise, keep
+- **What comes after the proof.** De la Vallée-Poussin's region: the proof took 1.5 minutes with three agents, and the commit came 9 minutes after they started.
+  The rest was the full check and the cheats (4.5 minutes, 168 s of it `leanchecker`), the texts for the page, and two faults in the page builder.
+- **The writer, while proving:** see the next section. Its time is the length of the proof, so shorter proofs and more hands are what is left.
+- **Search time:** several questions in one command run one after the other, 0.8 s each: 8 s for eleven. Asking them together would save most of it.
+  A new question now waits 0.8 s for the second layer (`second.wait_us`). Little beside a writer's minutes; if a proof run shows otherwise, keep
   the shared start of the questions in memory, or answer with the first layer and send the second after it.
 - **Search quality:** two embedders and Lean as a judge are built (`plan/mathlib-access.md`, trial 5). Whether they help is for the next proof run to show.
+
+## Blind runs (2026-12-23): the first look inside the writer
+
+Solved problems were proved again by agents that saw only the statement (`tools/blind-test/`). All 14 proofs passed: same statement, three axioms,
+and no transcript opens the project. Then two new theorems, in the same evening.
+
+| Problem | One layer | UltraRanker | New checker | New checker, search first |
+|---|---|---|---|---|
+| Sobolev, L⁶ | 28 s | 24 s | | |
+| Loomis–Whitney | 28 s | 26 s | | |
+| Mertens 1 | 50 s | 58 s | 36 s | |
+| Liouville in n dimensions | 132 s | 126 s | 97 s | |
+| Pólya–Vinogradov | | | 50 s | 58 s |
+| Zeros of zeta near a height | | | 99 s | 110 s |
+
+New: Mertens 3 in 35 s (one agent), and de la Vallée-Poussin's zero-free region in 93 s (three agents, 250 s of work together, after an outline of about a minute).
+
+- **Where the time goes** (the first 12 runs, 758 s): writing 61 %, thinking 29 %, Lean 10 %, search 0 %. A run needs 1 to 5 checks.
+- **The model writes about 125 tokens a second whatever it does, so time is the length of the proof.** That is why three agents on three parts took 93 s
+  instead of 250 s.
+- **Search is not the bottleneck on known mathematics.** The model knows these lemmas by name and uses `grep` for the details. What it does not know is what was
+  renamed since. So the help belongs in the checker's answer, where nobody has to ask for it.
+- **What this does not show:** one run per cell, and two runs of the same thing differ by up to 16 %. All these theorems are in textbooks, and the model may know
+  proofs of them. On mathematics that nobody has written down, search and outlines may matter far more. That is the next thing to test.
 
 ## How to measure
 
