@@ -381,30 +381,48 @@ def loomis_whitney():
 
 
 def polya_vinogradov():
-    start(False)
-    S.box("sand", (0, 0, -0.03), (20, 20, 0.02), (0.9, 0.82, 0.62), bevel=0)
-    q, log, v = 11, {}, 1
-    for k in range(10):                                     # the character mod 11 that sends 2 to a fifth of a turn
+    """A stretch of a character, not a whole period: over a period the walk retraces its steps or passes its start halfway.
+    The board faces the camera squarely, so all steps have the same length in the picture too."""
+    start()
+    q, log, v = 61, {}, 1
+    for k in range(q - 1):                                  # the cubic character mod 61 that sends 2 to a third of a turn
         log[v] = k
         v = v * 2 % q
-    P, step = [(0.0, 0.0)], 0.42
-    for m in range(1, 11):
-        a = 4 * math.pi * log[m] / 10                       # its square: an even one, so the walk does not retrace its steps
-        P.append((P[-1][0] + step * math.cos(a), P[-1][1] + step * math.sin(a)))
-    assert math.hypot(*P[-1]) < 1e-9, "after a full turn the walk is back at its start"
-    R = max(math.hypot(*p) for p in P) + 0.2
-    assert all(math.hypot(*p) < R for p in P), "the walk stays inside the ring"
-    print("ring", R, "steps", [round(math.hypot(*p) / step, 2) for p in P])
-    torus("ring", (0, 0, 0.02), R, 0.03, S.WOOD_D)
-    for i, (a, b) in enumerate(zip(P, P[1:])):
-        d = Vector((b[0] - a[0], b[1] - a[1], 0))
-        u, w = d.normalized(), Vector((-d.y, d.x, 0)).normalized()
-        A, B = Vector((*a, 0.012 + 0.001 * i)), Vector((*b, 0.012 + 0.001 * i))
-        poly(f"st{i}", [A + u * 0.03 + w * 0.02, B - u * 0.1 + w * 0.02, B - u * 0.1 + w * 0.055, B - u * 0.02, B - u * 0.1 - w * 0.055, B - u * 0.1 - w * 0.02, A + u * 0.03 - w * 0.02], TEAL, 0.012)
-    S.sphere("start", (0, 0, 0.02), (0.05, 0.05, 0.03), ORANGE)
-    mac((0.12, -0.72 * R, 0.01), 0.36, facing=-10, aim_r=(20, 40, 0), aim_l=(20, 40, 0))
-    tla((-R - 0.38, 0.05, 0), 0.95, facing=50, aim_l=(60, 8, 10), tail=-30)
-    shot("polya-vinogradov", (-0.12, -3.0, 2.7), (-0.18, 0.05, 0.2), 38)
+    assert len(log) == q - 1
+    P = [(0.0, 0.0)]
+    for m in range(4, 13):                                  # its values at 4, 5, ..., 12 add up to 0
+        a = 2 * math.pi * log[m] / 3
+        P.append((P[-1][0] + math.cos(a), P[-1][1] + math.sin(a)))
+    n = len(P) - 1
+    assert n == 9 and math.hypot(*P[n]) < 1e-9, "the walk ends where it began"
+
+    def away(a, b, c, d):                                   # the distance of two steps that do not follow each other
+        return min(math.dist([a[0] + (b[0] - a[0]) * i / 20, a[1] + (b[1] - a[1]) * i / 20],
+                             [c[0] + (d[0] - c[0]) * k / 20, c[1] + (d[1] - c[1]) * k / 20]) for i in range(21) for k in range(21))
+    assert all(away(P[i], P[i + 1], P[k], P[k + 1]) > 0.8 for i in range(n) for k in range(i + 2, n) if (i, k) != (0, n - 1)), "one simple loop"
+    mx, mz = -0.75, 0.43                                    # the middle of the loop
+    ring = max(math.dist(p, (mx, mz)) for p in P) + 0.35
+    assert all(math.dist(p, (mx, mz)) < ring for p in P), "the walk stays inside the ring"
+    R, cx, cz, y = 0.8, 0.3, 0.98, 0.3
+    step = R / ring
+    at = lambda x, z, d: (cx + step * (x - mx), y - d, cz + step * (z - mz))
+    S.cyl("board", (cx, y + 0.04, cz), R + 0.03, 0.06, (0.95, 0.88, 0.7), verts=96).rotation_euler = (math.pi / 2, 0, 0)
+    torus("ring", (cx, y, cz), R, 0.032, S.WOOD_D, rot=(90, 0, 0))
+    for e in (-1, 1):
+        S.box(f"foot{e}", (cx + 0.45 * e, y + 0.1, 0.12), (0.09, 0.3, 0.36), S.WOOD_D)
+    for i, (a, b) in enumerate(zip(P, P[1:])):              # each head touches the next tail; where two follow in a line, they overlap by a hair
+        u = (b[0] - a[0], b[1] - a[1])
+        before = (a[0] - P[i - 1][0], a[1] - P[i - 1][1]) if i else (0, 0)
+        t0 = -0.05 if math.dist(u, before) < 1e-9 else 0
+        pt = lambda t, w: at(a[0] + u[0] * t - u[1] * w, a[1] + u[1] * t + u[0] * w, 0.012 + 0.002 * i)
+        poly(f"st{i}", [pt(t0, 0.05), pt(0.72, 0.05), pt(0.72, 0.15), pt(1, 0), pt(0.72, -0.15), pt(0.72, -0.05), pt(t0, -0.05)], TEAL, 0.0015)
+    S.sphere("start", at(0, 0, 0.04), (0.045, 0.02, 0.045), ORANGE)
+    S.cyl("stool", (1.45, 0.1, 0.4), 0.2, 0.05, S.WOOD, verts=48)
+    for e in (-1, 1):
+        S.capsule(f"leg{e}", (1.45 + 0.17 * e, 0.1, 0), (1.45 + 0.12 * e, 0.1, 0.4), 0.022, S.WOOD)
+    mac((1.45, 0.05, 0.43), 0.46, facing=-35, aim_r=(75, 5, 15), aim_l=(20, 15, 0))
+    tla((-1.2, 0.0, 0), 1.2, facing=32, aim_l=(75, 5, 15), tail=-30)
+    shot("polya-vinogradov", (0.05, -4.2, 0.98), (0.05, 0, 0.98), 40)
 
 
 def zeta_zeros_near_height():
@@ -565,17 +583,15 @@ def ribbon(name, f, t0, t1, w, z, color, n=60, thick=0.03):
 
 def smooth_extension():
     meadow()
-    f = lambda t: (t, 0.32 * math.sin(1.5 * t + 0.4) + 0.12)
-    ribbon("old", f, -1.75, 0.35, 0.34, 0.02, STONE)        # one analytic curve: the new part goes on without a corner
-    ribbon("new", f, 0.36, 2.3, 0.34, 0.02, (0.96, 0.86, 0.62))
-    x, y = f(0.355)
-    for e in (-1, 1):
-        S.cyl(f"gate{e}", (x, y + e * 0.34, 0.4), 0.035, 0.8, S.WOOD)
-    S.capsule("bar", (x, y - 0.34, 0.8), (x, y + 0.34, 0.8), 0.03, S.WOOD)
-    px, py = f(0.8)
-    mac((px, py, 0.04), 0.45, facing=75, aim_r=(20, 30, 0), aim_l=(-20, 30, 0))
-    tla((-0.75, 0.75, 0), 1.1, facing=20, aim_l=(65, 8, 10), tail=-30)
-    shot("smooth-extension", (0, -3.6, 1.6), (0.0, 0.1, 0.45), 45)
+    f = lambda t: (t, 0.32 * math.sin(1.5 * t + 0.4) + 0.02)
+    cut, w = 0.0, 0.36                                     # one ribbon of one analytic curve, which only changes its colour
+    ribbon("old", f, -2.3, cut, w, 0.02, STONE)
+    ribbon("new", f, cut, 2.4, w, 0.02, (0.96, 0.86, 0.62))
+    ribbon("line", f, cut - 0.012, cut + 0.012, w, 0.026, S.WOOD_D, n=2)
+    px, py = f(1.05)
+    mac((px, py, 0.03), 0.42, facing=60, aim_r=(20, 30, 0), aim_l=(-20, 30, 0))
+    tla((-0.75, 0.75, 0), 1.05, facing=25, aim_l=(65, 8, 10), tail=-30)
+    shot("smooth-extension", (0, -3.3, 2.0), (0.0, 0.12, 0.38), 45)
 
 
 def ns_periodic_uniqueness():
