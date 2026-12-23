@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-23T20:47:02Z",
+  "checkedAt": "2026-12-23T21:00:47Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -62,6 +62,10 @@
     "LeanBoard/Proofs/Erdos889V0Gt1/OtherPrime.lean": "ffb3ac0a6ce68503bfe4b400789902cf281f2d57541c28545d14528b11a37150",
     "LeanBoard/Proofs/Erdos889V0Gt1/Split.lean": "f93e59d4cf40806a2e33bd4dcdefe7092734aa60e29220cdd83ac34bbc3bf91a",
     "LeanBoard/Proofs/ExistsPrimeGe.lean": "a12f2e4470142aad98f4203656269b2ee9cb1b3c0423018bad6f829682808e3f",
+    "LeanBoard/Proofs/FermatRightTriangle.lean": "8b4456402e8323680b02374408dc9bc75a52fb975d11aa36962e0abb7d715403",
+    "LeanBoard/Proofs/FermatRightTriangle/Coprime.lean": "ac39769afb7649c03ab36f1136a90ea99276895aeab230ed6d0353c87799ea5f",
+    "LeanBoard/Proofs/FermatRightTriangle/EvenDescent.lean": "f6ab49baa48d88b928c6786c93366ddd9b1ac57373dc819fe7d2a2e014cee6f4",
+    "LeanBoard/Proofs/FermatRightTriangle/OddDescent.lean": "fb3230e3d5215785224e4bcbd35e6f8de795d4e29e46c3be66bd79865d4675e6",
     "LeanBoard/Proofs/Ladyzhenskaya.lean": "f8141a0254cae3115d3a29ad5018f7ca33f5f00128cf01d77e03a227a09f46b7",
     "LeanBoard/Proofs/LiouvilleSpace.lean": "fc60738977b9d530611527ef275ba1780017d29dd162403e6dfa357e8204b13f",
     "LeanBoard/Proofs/LiouvilleSpace/Basic.lean": "3750ffae79a1072dce1df477285656d2f99b404d6c0c0b2cb0cf828b57b9df08",
@@ -118,6 +122,7 @@
     "LeanBoard/Statements/Erdos835Known.lean": "e49c8dc11425ea74361b6f344a27d35d8eed21d3534b98559835b1d1f9867d0c",
     "LeanBoard/Statements/Erdos889V0Gt1.lean": "64942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1",
     "LeanBoard/Statements/ExistsPrimeGe.lean": "a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b",
+    "LeanBoard/Statements/FermatRightTriangle.lean": "8fad106471865c846c9e08583d5495071a99ba0b0935c7ec57a00a3b2d40fd0b",
     "LeanBoard/Statements/Ladyzhenskaya.lean": "54b11901ddfcce2385b4d45b3d5332ad830657de0b48a970231b40ee8652678b",
     "LeanBoard/Statements/LiouvilleSpace.lean": "81f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf",
     "LeanBoard/Statements/LoomisWhitney.lean": "2299359c27c3bb75bf921c35d65eb7134fd5cc4d29db7f35f5152e8cbeba3ce1",
@@ -135,7 +140,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "e1f6597dc099d5a4c391c96d26c27a9ad3ba47aa0bc5b11de289cd5c010706fd",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "5921aecd7b262835d315238b941a28198cd8083b4945f629473cca2547fac1e0"
+    "statements.lock": "ed70dc66decaf0a6dfce3f8294a7cc5508b8ae03c75bfc4ced7e814f81ac8108"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -295,6 +300,13 @@
     "zeta-classical-zero-free": {
       "decl": "ClassicalZeroFree.classical_zero_free_region",
       "module": "ClassicalZeroFree",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "fermat-right-triangle": {
+      "decl": "FermatRightTriangle.not_fourth_sub_fourth_eq_sq",
+      "module": "FermatRightTriangle",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""

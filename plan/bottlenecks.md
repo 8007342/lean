@@ -217,3 +217,6 @@ statement unchanged.
   proved by two slim agents at once: 40,799 and 58,927 tokens, 65 s and 90 s, 8 checks, 372 lines. Time to write the outline was not measured:
   it is still the missing number (point 2 of "The next bottleneck").
 - One trial each, on known mathematics. Not a law.
+- **Fermat's right-triangle theorem** (`fermat-right-triangle`), the same way: statement locked, four gaps, two slim agents at once. 23,979 tokens and 59 s
+  (three lemmas), 35,747 tokens and 119 s (the even descent). Every lemma passed its first check; 193 lines. Fermat's proof is in textbooks,
+  and Mathlib's `Four.lean` was a close model.

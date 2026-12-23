@@ -1,5 +1,19 @@
 # Where to pick up (2026-12-23)
 
+## Evening of 2026-12-23 (after the restart)
+
+- The restart checklist held: the first Lean call made the `lean/.lake` link by itself (Tillandsias 56.12.23.2), both services started, the agent
+  type `lean-prover` is offered. 19 of 20 sources are open (macuahuitl-fedora); web.archive.org was declined; www.ams.org answers 403 with its
+  own bot check, not the proxy's.
+- **Slim agents measured** (`plan/bottlenecks.md`, "Slim agents"): 7,879 tokens to arrive instead of 30,837. Two slim agents 74,253 tokens, one 48,464.
+- **New: `ns-enstrophy-plane`**, kernel-checked (23 of 23), known, formalised here (Tau Ceti has it on all of the plane for ν > 0). On `dev`, not on `main`.
+- **Fermat** (operator's wish): `research/lean/fermat-last-theorem.md`. Two complete Lean proofs of the whole theorem exist since 2026 (by their
+  own accounts; `anthropics/fermats-last-theorem` checked with comparator and a second kernel). A short proof is not expected by any source.
+  We do the history and Fermat's own descent: `FermatRightTriangle` (x⁴ − y⁴ = z²) is stated and locked; three of four lemmas pass the warm
+  check, `descent_even` is with an agent or open. It has no entry in `problems.json` yet. Next: Germain's case q = 2p + 1, and a history page.
+- The README links to the site in its first lines (operator's wish).
+- Open questions for the operator, unchanged: release to `main` without asking; who reviews statements.
+
 Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadmap.md`.
 
 ## First, after the restart
