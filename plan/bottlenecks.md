@@ -1,6 +1,6 @@
 # Bottlenecks: what was slow, how we know, what we did
 
-Night of 2026-12-22, one cloud agent (Claude) on macuahuitl. The method: solve known theorems, time every step, fix the largest
+Night of 2026-12-22, one cloud agent (Claude) on our workstation. The method: solve known theorems, time every step, fix the largest
 share, measure again. **Three of our five guesses about a cause were wrong** (that Lean redoes unchanged text, that the
 checker's walk is slow, that splitting the replay helps), and each measurement took minutes. So measure before you build.
 
@@ -176,7 +176,7 @@ New: Mertens 3 in 35 s (one agent), and de la Vallée-Poussin's zero-free region
   instead of 250 s.
 - **Search is not the bottleneck on known mathematics.** The model knows these lemmas by name and uses `grep` for the details. What it does not know is what was
   renamed since. So the help belongs in the checker's answer, where nobody has to ask for it.
-- **What this does not show:** one run per cell, and two runs of the same thing differ by up to 16 %. All these theorems are in textbooks, and the model may know
+- **What this does not show:** one run per cell. The four pairs in which nobody used the new tool differ by 5 to 17 %, and four pairs are too few to say how large chance differences can be. All these theorems are in textbooks, and the model may know
   proofs of them. On mathematics that nobody has written down, search and outlines may matter far more. That is the next thing to test.
 
 ## How to measure

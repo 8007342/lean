@@ -16,11 +16,12 @@ const num = (n) => n.toLocaleString('en-US');
 const pct = (x) => `${(100 * x).toFixed(1)} %`;
 const pts = (x) => `${x < 0 ? '−' : '+'}${Math.abs(100 * x).toFixed(1)}`;
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-// "For two of them we found no other Lean proof in our search of 21 December 2026." The dates are those in the entries themselves.
-export function noneFound(problems, them) {
-  const list = problems.filter((p) => status(p).id === 'checked' && p.elsewhere.formal === 'none');
-  const dates = [...new Set(list.map((p) => p.elsewhere.text.match(/\bon (\d+ \w+ \d{4})/)?.[1]).filter(Boolean))];
-  return list.length ? `For ${word(list.length)} of ${them} we found no other Lean proof${dates.length ? ` when we searched on ${dates.join(' and ')}` : ''}.` : '';
+// How many of the checked theorems have a Lean proof elsewhere, and for how many we found none.
+export function noneFound(problems) {
+  const list = problems.filter((p) => status(p).id === 'checked');
+  const n = (...k) => list.filter((p) => k.includes(p.elsewhere.formal)).length;
+  const none = n('none');
+  return `For ${n('exists', 'stronger')} of them the same result, or a stronger one, is proved in Lean elsewhere.${none ? ` For ${word(none)} we found no other Lean proof.` : ''}`;
 }
 export const word = (n) => words[n] ?? num(n);
 const upper = (s) => s[0].toUpperCase() + s.slice(1);
@@ -37,7 +38,7 @@ export const badge = (id) => review?.reviewBadge?.(id) ?? '';
 export function reviewed(problems) { return problems.filter((p) => p.check && p.review).length; }
 export function unread(problems) {
   const n = reviewed(problems), all = problems.filter((p) => status(p).id === 'checked').length;
-  return n ? `A person has reviewed ${word(n)} of the ${all} Lean statements.` : 'No person has read any of these Lean statements yet.';
+  return n ? `A person has reviewed ${word(n)} of the ${all} Lean statements.` : 'No person has reviewed these Lean statements for this project yet.';
 }
 export const reviewCall = (problems) => `<aside class="call" aria-labelledby="call-h"><div><h2 id="call-h">Needs quick human review</h2>
 <p><strong>${unread(problems)}</strong> Lean checks that a proof fits its statement. It cannot check that the statement says what the theorem means. If you know one of these theorems, a few minutes of your reading are worth more than another run of our machines.</p></div>
@@ -115,17 +116,17 @@ ${legendOrigin()}</div>
 <nav class="onpage" aria-label="On this page"><a href="#glance">At a glance</a><a href="#theorems">Theorems</a><a href="#search">Search</a><a href="#proving">Does it help to prove?</a><a href="#speed">Speed</a><a href="#limits">What this does not show</a><a href="#check">Check us</a></nav>
 
 <section id="glance"><h2>At a glance</h2><div class="glance">
-<div><p class="big">${checked.length}</p><p><strong>known theorems have a Lean proof here</strong> that the Lean kernel replayed. ${noneFound(problems, 'them')} ${origin('here')}</p><p><a href="#theorems">The table</a></p></div>
-<div><p class="big">${a1.n10} → ${a2.n10}</p><p><strong>questions of ${all.questions} for which our search shows the right lemma</strong> in its first ten, since we added a second model. ${origin('measured')} The best published system is well ahead. ${origin('known')}</p><p><a href="#search">The comparison</a></p></div>
-<div><p class="big">238 → 234 s</p><p><strong>to prove four theorems, without and with that better search.</strong> That is no gain: two equal runs differ by up to ${P.noise} %. ${origin('measured')}</p><p><a href="#proving">What failed</a></p></div>
-<div><p class="big">${V.steps[2].before} → ${V.steps[2].after} s</p><p><strong>to replay the proofs in the kernel</strong> while we work. The slow, independent check still decides what counts as proved. ${origin('measured')}</p><p><a href="#speed">Before and after</a></p></div>
+<div><p class="big">${checked.length}</p><p><strong>known theorems have a Lean proof here</strong> that the Lean kernel replayed. ${noneFound(problems)} ${origin('here')}</p><p><a href="#theorems">The table</a></p></div>
+<div><p class="big">${a1.n10} → ${a2.n10}</p><p><strong>questions of ${all.questions} for which our search shows the right lemma</strong> in its first ten, since we added a second model. ${origin('measured')} Without the rule that lets the search refuse, it is 624 → 667. The best published system is well ahead. ${origin('known')}</p><p><a href="#search">The comparison</a></p></div>
+<div><p class="big">238 → 234 s</p><p><strong>to prove four theorems, without and with that better search on offer.</strong> No agent used it, so this says nothing about its effect. ${origin('measured')}</p><p><a href="#proving">What failed</a></p></div>
+<div><p class="big">${V.steps[2].before} → ${V.steps[2].after} s</p><p><strong>to replay the proofs in the kernel</strong> while we work. The slow check still decides what counts as proved. ${origin('measured')}</p><p><a href="#speed">Before and after</a></p></div>
 </div></section>
 
 <section id="theorems"><h2>The theorems</h2>
 <p>${origin('known')} for the mathematics, ${origin('here')} for the Lean proof. <em>Lean</em> is a language in which a computer can check a proof. Its <em>kernel</em> is the small program that decides. <em>Mathlib</em> is Lean’s common library of mathematics, and our proofs build on it. Together they have ${num(lines)} lines and ${num(lemmas)} lemmas and theorems.</p>
 <div class="cmp" role="img" aria-label="Lean proofs elsewhere: ${esc(kinds.map((k) => `${FORMAL[k]}: ${by(k).length}`).join('; '))}."><p class="ctitle">Is there a Lean proof elsewhere? ${checked.length} theorems</p>
 ${kinds.map((k) => `<div class="crow long"><span class="name">${esc(FORMAL[k])}</span><span class="ctrack"><span class="hb k1" style="width:${(100 * by(k).length / checked.length).toFixed(1)}%"></span></span><span class="val">${by(k).length}</span></div>`).join('\n')}</div>
-<p class="small">“No other Lean proof found” is the result of a search on the date given in each row. It does not mean that ours was the first. A year in the table is that of the theorem. The reference beside it is a page for a general reader, most often on Wikipedia, that we opened on ${day(F.asOf)}, and not always the original paper.</p>
+<p class="small">We searched on 23 December 2026. For proofs elsewhere we read the statement and looked for gaps in the source, but built none of them. “No other Lean proof found” does not mean that ours was the first. ${src('plan/prior-art.md', 'How we searched, and where we could not')}. A year in the table is that of the theorem. The reference beside it is a page for a general reader, most often on Wikipedia, that we opened on ${day(F.asOf)}, and not always the original paper.</p>
 ${reviewCall(problems)}
 ${kinds.map((k) => `<h3>${esc(FORMAL[k])} <span class="count">${by(k).length}</span></h3>
 ${table(['Theorem', 'The known result', 'In Lean elsewhere', 'Our proof'], by(k).map(row), 'theorems')}`).join('\n')}
@@ -153,7 +154,7 @@ ${table(['', 'First search', 'UltraRanker', 'Difference, 95 % interval', 'Paired
 <p><strong>Why the true gain is probably smaller.</strong> The rule that merges the two lists was chosen among eight on these same questions. Part of the gain comes from fewer refusals: the search refuses to answer when nothing is close enough. Without that rule, the first ten hold the right lemma for ${all.search.first_raw.n10} questions before and ${all.search.fused_raw.n10} after, a gain of ${(100 * all.paired['first_raw-fused_raw'].top10.difference[0]).toFixed(1)} points and not ${(100 * pair.top10.difference[0]).toFixed(1)}. And Lean Finder may have met some of these theorems in its training.</p>
 
 <h3>Beside the published numbers</h3>
-<p>The authors compare systems on ${S.benchmark.shared.questions} of the questions, those whose answer every system has. We can ask ${sh.questions} of these. <strong>We are behind the best.</strong> Lean Finder V2 finds the right lemma in its first ten for ${pct(S.others[0].top10)} of the questions, and we do for ${pct(ours[0].top10)}. LeanSearch v2 with its second sorting is ahead too. What ours has is that it runs on one computer of our own beside a warm Lean.</p>
+<p>The authors compare systems on ${S.benchmark.shared.questions} of the questions, those whose answer every system has. We can ask ${sh.questions} of these. <strong>We are behind the best.</strong> Lean Finder V2 finds the right lemma in its first ten for ${pct(S.others[0].top10)} of the questions, and we do for ${pct(ours[0].top10)}. LeanSearch v2 with its second sorting is ahead too. Ours runs on one computer of our own. Others may do that too.</p>
 <div class="pairc">${recallChart('Right lemma in the first ten', cmp, 'top10')}${recallChart('Right lemma in first place', cmp, 'first')}</div>
 <p class="legend"><span><i class="k1"></i>${origin('measured')}, on ${sh.questions} questions, with the 95 % interval as a thin line</span><span><i class="k0"></i>${origin('known')}, on ${S.benchmark.shared.questions} questions</span></p>
 ${more('The same numbers as a table, with their sources', table(['System', 'First ten', 'First place', 'Source', 'About it'], [...cmp].sort((p, q) => q.top10 - p.top10).map((r) => [r.ours ? `<strong>${esc(r.name)}</strong>` : esc(r.name), pct(r.top10), pct(r.first), r.ours ? `${origin('measured')} ${src(X.source, 'our ranks')}` : src(r.source, `arXiv ${r.source.match(/\d{4}\.\d{5}/)[0]}, ${r.where}`), r.ours ? `Interval for the first ten: ${pct(r.ci.top10[0])} to ${pct(r.ci.top10[1])}.` : esc(r.note)])))}
@@ -170,21 +171,21 @@ ${table(['System and test', 'Result', 'What was measured', 'Why it is not compar
 
 <section id="proving"><h2>Does it help to prove?</h2>
 <p class="lead"><strong>Not that we can show.</strong> It is shown that the better search finds more lemmas. It is not shown that anyone proves faster with it.</p>
-<p>An <em>agent</em> is a language model that works by itself with tools. We gave agents only the statement of a theorem that we had already proved, and let them prove it again without our proof. All 14 proofs of these blind runs were correct. We had written down what we expected of four changes. All ${word(failed)} expectations failed.</p>
+<p>An <em>agent</em> is a language model that works by itself with tools. We gave agents only the statement of a theorem that we had already proved, and let them prove it again without our proof. Lean accepted all 14 proofs of these blind runs. We did not replay them with <code>leanchecker</code>. We had written down what we expected of four changes. All ${word(failed)} expectations failed.</p>
 ${table(['What we tried', 'What we expected', `What happened ${origin('measured')}`, 'Result'], P.predictions.map((p) => [`<strong>${esc(p.idea)}</strong>`, esc(upper(p.predicted)), `${esc(p.got)} <span class="small">${src(p.source, 'Source')}</span>`, `<span class="verdict v-${p.verdict.replace(' ', '-')}">${esc(upper(p.verdict))}</span>`]), 'preds')}
 <div class="pairc">${blindChart('Better search offered: seconds per theorem', ['one', 'ultra'])}${blindChart('Told to search first: seconds per theorem', ['checker', 'first'])}</div>
-<p class="small">One run for each bar. Two runs of the same thing differ by up to ${P.noise} %, so no bar here is longer than its neighbour beyond doubt.</p>
+<p class="small">One run for each bar. In four pairs of runs that differed only in a tool nobody used, the times differed by 5 to 17 %. That is too few to say how large chance differences can be. So no bar here is longer than its neighbour beyond doubt.</p>
 ${more('The same numbers as a table', table(['Theorem', ...Object.values(blind.arms).map(esc)], blind.rows.map(([id, n, v]) => [`<a href="/p/${id}/">${esc(n)}</a>`, ...Object.keys(blind.arms).map((k) => (v[k] === undefined ? 'not run' : `${v[k]} s`))])))}
 <h3>Why search did not matter here</h3>
 <div class="cmp"><p class="ctitle">Where the time went in the first ${P.writer.runs} runs, ${P.writer.seconds} s in all</p>
 ${parts('Share of the time', P.writer.parts.map(([l, v], i) => [l, v, `k${i + 1}`]), ' %')}</div>
-<p>${origin('measured')} Searching took so little time that it rounds to 0 %. The agents knew these lemmas by name, because the theorems are in textbooks. The model writes about ${P.writer.tokensPerSecond} tokens a second whatever it does (a token is a word or a piece of one), so the time is the length of the proof. On mathematics that nobody has written down this may be different. We have not tested it.</p>
+<p>${origin('measured')} Asking the search took so little time that it rounds to 0 %. The agents knew most lemmas by name, probably because the theorems are in textbooks, and looked up details with a plain text search. The model writes about ${P.writer.tokensPerSecond} tokens a second whatever it does (a token is a word or a piece of one), so the time is the length of the proof. On mathematics that nobody has written down this may be different. We have not tested it.</p>
 <h3>What others report ${origin('known')}</h3>
 <p>Two papers let an agent prove harder problems, with and without search. There, weak search can hurt and good search can help. We saw no help, on theorems that are easier. Their model, their problems and their budget are different, so the numbers cannot be put beside ours.</p>
 ${table(['Agent', 'No search tool', 'With some search tools', 'With the best one', 'Source'], S.withProvers.map((w) => [esc(w.system), esc(w.none), esc(w.weak), `<strong>${esc(w.strong)}</strong>`, src(w.source, `arXiv ${w.source.match(/\d{4}\.\d{5}/)[0]}, ${w.where}`)]))}</section>
 
 <section id="speed"><h2>Speed: checking in two steps</h2>
-<p>${origin('measured')} Lean was slow for a dull reason: each check loaded Mathlib again. Now one Lean stays loaded while an agent writes. Then comes a fast replay of the whole proof in the kernel, good enough to build on. The slow, independent replay with Lean’s own <code>leanchecker</code> comes last, and <strong>only it may call a theorem proved</strong>.</p>
+<p>${origin('measured')} Lean was slow for a dull reason: each check loaded Mathlib again. Now one Lean stays loaded while an agent writes. Then comes a fast replay of the whole proof in the kernel, good enough to build on. The slow replay with Lean’s own <code>leanchecker</code>, a separate program that uses the same kernel, comes last, and <strong>only it may call a theorem proved</strong>.</p>
 <div class="cmp dumb" role="img" aria-label="Seconds before and after. ${esc(V.steps.map((s) => `${s.name}: ${s.before} to ${s.after} seconds`).join('; '))}."><p class="ctitle">Seconds, before and after. Each line on the scale is ten times the one before.</p><p class="legend"><span><i class="k0 dot"></i>Before</span><span><i class="k1 dot"></i>After</span></p>
 ${V.steps.map((s) => `<div class="crow"><span class="name">${esc(s.name)}</span><span class="ctrack">${[0.1, 1, 10, 100].map((g) => `<i class="gl" style="left:${x(g)}%"></i>`).join('')}<i class="bridge" style="left:${x(s.after)}%;width:${(x(s.before) - x(s.after)).toFixed(1)}%"></i><i class="pt k0" style="left:${x(s.before)}%"></i><i class="pt k1" style="left:${x(s.after)}%"></i></span><span class="val">${s.before} → ${s.after}</span></div>`).join('\n')}
 <div class="crow scale" aria-hidden="true"><span class="name"></span><span class="ctrack">${[0.1, 1, 10, 100].map((g) => `<span style="left:${x(g)}%">${g} s</span>`).join('')}</span><span class="val"></span></div></div>
@@ -200,11 +201,12 @@ ${table(['Run', 'Time', 'Tokens'], [
 <section id="limits"><h2>What this does not show</h2><ul class="limits">
 <li><strong>Nothing new in mathematics.</strong> All ${checked.length} theorems were known, many of them for a century or more.</li>
 <li><strong>Not that the statements are right.</strong> ${unread(problems)} An error there would leave a correct proof of the wrong theorem. <a href="${reviewHref}">You can help</a>.</li>
-<li><strong>Not that ours came first.</strong> We searched for other Lean proofs for some theorems and less for others. Each page says how far.</li>
+<li><strong>Not that ours came first.</strong> Most of these theorems already had a Lean proof elsewhere, or a stronger one.</li>
 <li><strong>Not that agents can do new mathematics.</strong> These theorems are in books, and the model has very likely read proofs of them. We cannot separate memory from reasoning.</li>
-<li><strong>Single runs.</strong> Most times on this page are one run. Two equal runs differed by up to ${P.noise} %. We show intervals only for the search, where we have the answer to every question.</li>
+<li><strong>Single runs.</strong> Most times on this page are one run. In four pairs of runs that differed only in a tool nobody used, the times differed by 5 to 17 %. That is too few to say how large chance differences can be. We show intervals only for the search, where we have the answer to every question.</li>
 <li><strong>One computer, one family of models.</strong> Everything was measured on one workstation, and the proofs were written with Claude models. Others may see other numbers.</li>
 <li><strong>We tested ourselves.</strong> The people and agents who built the search also measured it, and chose its settings on the test questions.</li>
+<li><strong>No independent checker.</strong> Both replays use Lean’s own kernel. No checker written by others has been run on these proofs.</li>
 <li><strong>Trust in Lean remains.</strong> The proofs depend on Lean’s kernel, on Mathlib’s definitions, and on our definitions where a statement uses them.</li></ul></section>
 
 <section id="check"><h2>How to check us</h2>

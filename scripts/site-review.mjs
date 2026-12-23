@@ -110,7 +110,7 @@ ${t.traps.length ? `<h4>Where Lean could mislead you here</h4>${list(t.traps)}` 
 <div class="ask"><h4>Our questions</h4><p>Yes, no, or not sure:</p><ol>${t.questions.map((q) => `<li>${esc(q)}</li>`).join('\n')}</ol>
 <p><a class="btn go" href="${esc(issueUrl(t, p, v))}" target="_blank" rel="noopener">Answer on GitHub (new tab)</a></p>
 <p class="small"><strong>An issue is public</strong>, and so is your GitHub name. The questions are filled in for you. You need a GitHub account, and nothing is sent until you press GitHub’s own button.</p>
-<details><summary>No GitHub account? Copy this text</summary><p>Click the text to select all of it, copy it, write your answers in, and send it to the person who gave you this link.</p>
+<details><summary>No GitHub account? Copy this text</summary><p>Click the text to select all of it, copy it, write your answers in, and send it to the person who gave you this link. If nobody did, please use GitHub.</p>
 <pre class="plain take" tabindex="0" role="group" aria-label="The questions as plain text">${esc(plainText(t, p, v))}</pre></details></div>
 <p class="small">Your answer counts for this text only: ${code.files.map((x) => `<a href="${REPO}/blob/${v.commit}/lean/${x}">${esc(x.split('/').pop())}</a>, hash <code title="${f.lock[x]}">${f.lock[x].slice(0, 12)}…</code>`).join('; ')}. <a href="/p/${esc(t.id)}/">The proof, explained</a>. <a href="#list">Back to the list</a>.</p></div></details>`;
 }
@@ -138,7 +138,7 @@ ${pic ? `<figure class="scene">${pic}</figure>` : ''}
 <section id="how"><h2>How it works</h2><ol>
 <li>Pick a theorem from your field. One is a real help.</li>
 <li>Read our claim in words, then the Lean statement. We explain every piece of it.</li>
-<li>Answer three to six questions with yes, no or not sure.</li></ol>
+<li>Answer three or four questions with yes, no or not sure.</li></ol>
 <p>You do <strong>not</strong> need to check the proof, install anything or learn Lean. Checking the proof line by line is Lean’s part.</p></section>
 
 <section id="list"><h2>The list</h2><p>In the order that we would like them read. The first are short or matter most to us. Your own field comes before our order.</p>
@@ -152,7 +152,7 @@ ${pic ? `<figure class="scene">${pic}</figure>` : ''}
 ${ts.map(([t, p], i) => entry(t, p, i, colour, f, g, th)).join('\n')}</section>
 
 <section id="limits"><h2>Our limits, said plainly</h2><ul>
-<li><strong>There is no new mathematics here.</strong> All ${n.of} theorems were known. New, at most, is a proof in Lean, and other people may have written one before us. Our searches for earlier ones were short, for some theorems we made none beyond Lean’s own library, and we may have missed some.</li>
+<li><strong>There is no new mathematics here.</strong> All ${n.of} theorems were known. For nearly all of them, other people have a Lean proof of the same or a stronger result. <a href="${REPO}/blob/main/plan/prior-art.md">What we found, and where we could not look</a>.</li>
 <li><strong>${n.read ? `A person has read ${n.read} of the ${n.of} statements` : 'No person has reviewed any of these statements'}.</strong> AI models wrote most of them, and copied the others from a public collection. They also wrote the words, the readings and the lists of weaknesses on this page. Those can be wrong too.</li>
 <li><strong>The proofs were written by AI models</strong>, and many are hard to read. We do not offer them as good exposition.</li>
 <li><strong>The models may have learnt these proofs from books.</strong> The proofs are no evidence that a model can find something new.</li>

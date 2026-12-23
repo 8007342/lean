@@ -1,6 +1,6 @@
 // The progress page (/progress/): what is finished, who did it, what the attempts cost, and what is slow today.
 // Every number is read from the repository at build time: the lemma files and their git history,
-// lean/journal/swarm-1/attempts.jsonl, lean/journal/local-models-1 and lean/journal/local-models-lenovinha.
+// lean/journal/swarm-1/attempts.jsonl, lean/journal/local-models-1 and lean/journal/local-models-laptop.
 // Nothing here may call a whole problem proved: that comes only from the check (status() in site-lib.mjs).
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
@@ -98,7 +98,7 @@ export function progressData(problems, modules) {
     tokens: sum(rs, (r) => r.tokens),
   }));
   const workstation = comparison(lm1);
-  const laptop = comparison([...tally(jsonl('lean/journal/local-models-lenovinha/results.jsonl'), (r) => r.model).values()]);
+  const laptop = comparison([...tally(jsonl('lean/journal/local-models-laptop/results.jsonl'), (r) => r.model).values()]);
   // Tokens of the cloud models in the first runs, from each run's trace.
   const firstRuns = rows.map((r) => {
     const dir = readdirSync(join(ROOT, 'lean/journal')).map((d) => `lean/journal/${d}`)
@@ -351,14 +351,14 @@ ${cut.map((w) => `<tr><td>${esc(w.name)}</td><td>${esc(w.model)}</td><td>${num(w
 <section class="learned" id="learned"><h2>What we learned in those two days</h2>
 <ul>
 <li><strong>The harness works.</strong> Lean checks every answer, the harness writes the proof into the file so no model can change the statement, every accepted proof is credited to whoever wrote it, and answers that cheat or still have gaps are refused.</li>
-<li><strong>Small local models alone rarely close research-level lemmas.</strong> On the ${d.swarmLemmas} open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other ${planner}.</li>
+<li><strong>Small local models alone rarely closed the lemmas of these four known results.</strong> On the ${d.swarmLemmas} open lemmas they closed none, and one small piece of a lemma. Lean’s own tactics closed one lemma, and a cloud planner closed the other ${planner}.</li>
 <li><strong>Splitting a lemma into smaller gap lemmas is in place.</strong> A worker may hand in an outline; Lean checks it, each gap becomes a lemma any worker can take, and the pieces are checked again when put together.</li>
 <li><strong>A first version of CentiLEAN’s search rules now chooses what the swarm works on.</strong> It started when only a few lemmas were left, so this run cannot show whether it helps. It also held back <code>SummableLcm</code>, whose proof was right, because our own out-of-date files had made it fail too often. <a href="/centilean/">Read the proposal</a>.</li>
 <li><strong>A check that runs out of memory may be asking for too much at once.</strong> The full check of Erdős 269 and 835 was stopped at 16 GiB, and we first blamed the limit. In fact our checker had the kernel replay every file of a proof at the same time, each with its own copy of Mathlib. Replaying them in turn fits in the same 16 GiB.</li>
 <li><strong>Since then</strong>, one loaded Lean serves all checks, and cloud agents write whole proofs with it. No local model has contributed to a theorem since.</li>
 </ul></section>
 
-<p class="small">Raw data: <a href="${REPO}/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="${REPO}/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="${REPO}/tree/main/lean/journal/local-models-lenovinha">the laptop run</a>.</p>
+<p class="small">Raw data: <a href="${REPO}/tree/main/lean/journal/swarm-1">the swarm’s journal</a>, <a href="${REPO}/tree/main/lean/journal/local-models-1">the workstation comparison</a>, <a href="${REPO}/tree/main/lean/journal/local-models-laptop">the laptop run</a>.</p>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: 'Progress · Lean progress board', description: `When each of ${done.length} known theorems was proved in Lean here, who wrote the proofs, what the attempts cost, and what is slow today.`, current: '/progress/', themed: true, assets: ['/findings.css'], style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
 }

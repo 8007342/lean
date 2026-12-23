@@ -180,7 +180,7 @@ ${runs.map((x) => `<li><strong>${esc(x.name)}: ${x.different ? 'another way' : '
 <h4>What this does not show</h4><ul>
 <li><strong>Nothing about the statement.</strong> Every agent was given the same Lean statement. If it does not say what you mean, all these proofs prove the wrong thing.</li>
 <li><strong>Nothing about new mathematics.</strong> The theorem is in textbooks, and the model may know proofs of it from there. Two runs of one model are not two independent mathematicians.</li>
-<li><strong>Little about speed.</strong> Each run was done once, and two runs of the same thing differed by up to 16 %. The agents did not all have the same tools: ${esc(r.tools)}</li>
+<li><strong>Little about speed.</strong> Each run was done once. In four pairs of runs that differed only in a tool nobody used, the times differed by 5 to 17 %. That is too few to say how large chance differences can be. The agents did not all have the same tools: ${esc(r.tools)}</li>
 <li><strong>One check less than ours.</strong> Lean’s kernel accepted these proofs when they were compiled, but we did not replay them with leanchecker.</li></ul>`;
 }
 

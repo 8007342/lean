@@ -46,7 +46,7 @@ test('what is not claimed stands on the findings and on the home page', () => {
   for (const h of [page, home]) {
     const t = text(h);
     assert.ok(t.includes('No new mathematics is claimed.'));
-    if (!problems.some((p) => p.review)) assert.ok(t.includes('No person has read any of these Lean statements yet.'));
+    if (!problems.some((p) => p.review)) assert.ok(t.includes('No person has reviewed these Lean statements for this project yet.'));
     for (const w of ['Known', 'Formalised here', 'Measured here']) assert.ok(t.includes(w), w);
     assert.doesNotMatch(t, /breakthrough|state[- ]of[- ]the[- ]art|\bthe first (Lean )?(proof|formalisation) of\b|we solved|revolution/i);
   }

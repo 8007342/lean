@@ -31,28 +31,28 @@ export function landing(problems, th, prog, data) {
   const featured = F.featured.map((f) => { const p = checked.find((x) => x.id === f.id); return p ? [f, resultCard(f, p, th.problems[p.id], done[p.id], F.references[p.id]?.[3])] : null; }).filter(Boolean);
   const body = `<main id="main" class="wide home">
 <section class="first"><div><h1>Known theorems, proved again in Lean, in the open</h1>
-<p class="lead">Here are ${checked.length} proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. ${noneFound(problems, 'the theorems')}</p>
-<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest and strongest theorems</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Needs human review</strong><span>${unread(problems)}</span></a></nav></div>
+<p class="lead">Here are ${checked.length} proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. They range from one-line uses of Lean’s library to proofs of about 1,000 lines. ${noneFound(problems)}</p>
+<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest, and three more</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Needs human review</strong><span>${unread(problems)}</span></a></nav></div>
 <aside class="claims" aria-labelledby="claims-h"><h2 id="claims-h">What we do not claim</h2><ul>
 <li><strong>No new mathematics is claimed.</strong> Every theorem here was known. What may be new is a proof in Lean.</li>
 <li><strong>${unread(problems)}</strong> Lean checks the proof, not whether the statement says what it should.</li>
 <li><strong>We have proved none of the Millennium problems.</strong></li></ul></aside></section>
 <section class="wordsbox" aria-label="Three words that say where a statement comes from"><p>Three words on this site say where a statement comes from:</p>${legendOrigin()}</section>
 
-<section id="results"><h2>The newest and strongest results</h2>
+<section id="results"><h2>The newest results, and three more</h2>
 <div class="results">${featured.filter(([f]) => f.size).map(([, h]) => h).join('\n')}</div>
 <div class="results three">${featured.filter(([f]) => !f.size).map(([, h]) => h).join('\n')}</div>
-<p class="small">The first two are the newest and strongest. We chose the other three because our search found no Lean proof elsewhere for all or part of them. That does not mean that ours is the first. <a href="/findings/#theorems">All ${checked.length} theorems, with what exists elsewhere</a>.</p>
+<p class="small">The first two are the newest. The other three are known parts of questions by Paul Erdős. We do not claim to be the first with any of them. <a href="/findings/#theorems">All ${checked.length} theorems, with what exists elsewhere</a>.</p>
 ${reviewCall(problems)}</section>
 
 <section id="start"><h2>Where to start</h2><div class="paths">
 <div><h3>Ten minutes</h3><ol><li>Open <a href="/p/mertens-third/">Mertens’ third theorem</a> and read the statement in words and in Lean, side by side.</li><li>See <a href="/findings/#glance">our findings at a glance</a>.</li></ol></div>
 <div><h3>One hour</h3><ol><li>Follow the proof of <a href="/p/zeta-classical-zero-free/">the zero-free region</a>. Press a dotted phrase for its definition.</li><li>Read <a href="/findings/">what we found</a>, with the parts that failed and <a href="/findings/#limits">what it does not show</a>.</li><li>Judge <a href="${reviewHref}">one statement</a> in your own field.</li></ol></div>
-<div><h3>Check it yourself</h3><ol><li>Copy the project: <a href="${REPO}">the source is public</a>.</li><li>Run <a href="/findings/#check">two commands</a>. The kernel replays every proof on your computer.</li></ol></div></div></section>
+<div><h3>Check it yourself</h3><ol><li>Copy the project: <a href="${REPO}">the source is public</a>.</li><li>Run <a href="/findings/#check">a few commands</a>. The kernel replays every proof on your computer.</li></ol></div></div></section>
 
 <section class="two"><div><h2>How it works</h2>
 <ol class="how">
-<li><strong>Lock the statement.</strong> We write the theorem in Lean and record its hash, so that nobody can quietly change what is being proved.</li>
+<li><strong>Lock the statement.</strong> We write the theorem in Lean and record its hash (a fingerprint of the file), so that later changes show. For most theorems here the statement and the proof were published together, so the history cannot show which came first.</li>
 <li><strong>Plan.</strong> A large model splits the proof into lemmas and shows that the theorem follows from them. The gaps are marked <code>sorry</code>.</li>
 <li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
 <li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
@@ -68,7 +68,7 @@ ${ul([
     '<a href="/progress/">The progress page</a> shows when each proof was finished, who wrote it, and what is slow today.'].filter(Boolean))}
 </div><div><h2>Not yet</h2>
 ${ul([
-    'The better search has not made proving faster. <a href="/findings/#proving">We tested it</a>.',
+    'We have not shown that the better search makes proving faster. <a href="/findings/#proving">When we offered it, no agent used it</a>.',
     'Local models have not yet contributed to a proof that is shown here. Large cloud models wrote nearly all of them.',
     'One trial says that several agents are quicker than one and cost more. One trial is not enough.',
     'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a>, our proposal for recording a search, explains why.'])}
@@ -131,7 +131,7 @@ export function centilean() {
   const tree = { motif: 'choice-tree', caption: 'A tree of choices. Each plan is a choice, and each plan needs all of its lemmas.' };
   const body = `<main id="main">
 ${hero('centilean', tree, '<p class="kicker">How we measure progress</p><h1>CentiLEAN</h1>')}
-<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an independent review</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
+<p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an AI agent that had no part in the design</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead"><strong>In two sentences.</strong> CentiLEAN is a way to write down how far the search for a proof has come: what is checked, what is open, what turned out to be false, and what it cost. It is a list of plain counts, not a score, and it never shows a chance of success.</p>
 <p>When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
 <nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>

@@ -7,19 +7,31 @@
       "latex": "\\forall n \\in \\mathbb{N},\\ \\exists p \\ge n,\\ p \\text{ prime}",
       "decl": "LeanBoard.exists_prime_ge",
       "source": "This repository (toolchain smoke test)",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ExistsPrimeGe.lean",
       "notes": "Proved in LeanBoard/Proofs/ExistsPrimeGe.lean.",
       "module": "ExistsPrimeGe",
       "plain": "However large a number you pick, there is a prime at least that large.",
       "known": "Euclid proved this about 2,300 years ago, and it is already in Mathlib. It is here to test the tools.",
       "elsewhere": {
         "formal": "exists",
-        "text": "Already in Mathlib, Lean’s mathematics library.",
+        "searched": "2026-12-23",
+        "text": "Already in Mathlib, Lean’s mathematics library, with the same statement.",
         "made": "Written here as a test of the tools. The proof is one line that uses Mathlib’s own theorem.",
         "links": [
           {
             "label": "Mathlib: Nat.exists_infinite_primes",
             "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html",
             "note": "The library theorem that says the same."
+          },
+          {
+            "label": "Mathlib source, version 4.37.1",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Data/Nat/Prime/Infinite.lean",
+            "note": "The theorem and its proof. Read."
+          },
+          {
+            "label": "Euclid’s theorem on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Euclid%27s_theorem",
+            "note": "Elements, book IX, proposition 20, and later proofs. Opened; we did not check the details."
           }
         ]
       }
@@ -30,32 +42,38 @@
       "status": "statement",
       "latex": "f_2(n) < 3n \\quad \\text{for } n \\ge 1",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #1084",
-      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/1084.lean",
       "licence": "Apache-2.0",
       "notes": "Proved here by a planner and five smaller provers, as a test of cooperating agents. This is a known result, not a first proof: a stronger bound, 3n - c√n, already has a Lean proof registered elsewhere (PALOMAR-2026-12-13-000011). How this proof came about: lean/journal/erdos-1084.",
       "decl": "Erdos1084.erdos_1084.variants.easy_upper_d2",
       "module": "Erdos1084EasyUpperD2",
       "plain": "Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.",
-      "known": "The source calls this bound easy to check. It also links a Lean proof of a stronger bound, registered elsewhere as PALOMAR-2026-12-13-000011. We have not opened or rebuilt that proof.",
+      "known": "The source calls this bound easy to check. It also names Heiko Harborth, who found the exact maximum in 1974, and links a Lean proof of a bound between the two.",
       "elsewhere": {
         "formal": "stronger",
-        "text": "A stronger bound has a Lean proof elsewhere. For this exact statement the source links none.",
+        "searched": "2026-12-23",
+        "text": "The source links a Lean proof of a stronger bound, 3n − c√n. For this exact statement it links none, and we found none. Pull requests of March 2026 marked it as proved, but they contain no proof.",
         "made": "Written here from the bare statement: one large cloud model (Claude) planned, and five smaller cloud agents proved the lemmas. They had no web access.",
         "links": [
           {
             "label": "Formal Conjectures, problem 1084",
-            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean",
-            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/1084.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026."
           },
           {
             "label": "PALOMAR-2026-12-13-000011",
             "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000011",
-            "note": "A Lean proof of the stronger bound 3n − c√n, linked by the source. We have not opened or rebuilt it."
+            "note": "A Lean proof of the stronger bound 3n − c√n, as linked by the source. We could not open the page from here, so we have not read it."
           },
           {
             "label": "erdosproblems.com, problem 1084",
             "url": "https://www.erdosproblems.com/1084",
-            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+            "note": "The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it."
+          },
+          {
+            "label": "jaredwilder/erdos1084-harborth",
+            "url": "https://github.com/jaredwilder/erdos1084-harborth",
+            "note": "Work towards the exact maximum. Its upper bound still has gaps in some files. We read the README and searched the files."
           }
         ]
       }
@@ -66,36 +84,47 @@
       "status": "statement",
       "latex": "v_0(n) > 1 \\quad \\text{for all } n \\notin \\{0,1,2,3,4,7,8,16\\}",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #889",
-      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/889.lean",
       "licence": "Apache-2.0",
       "notes": "Known since 1967. Proved here from the bare statement by one agent.",
-      "plain": "Start at n and look at the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
-      "known": "Erdős and Selfridge proved this in 1967. The source links no formal proof of it.",
+      "plain": "Start at n and look at n itself and the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.",
+      "known": "Erdős and Selfridge proved this in 1967, according to the source.",
       "module": "Erdos889V0Gt1",
       "decl": "Erdos889.erdos_889.variants.v0_gt_1",
       "elsewhere": {
-        "formal": "none",
-        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "The same statement, with the same definitions, has a Lean proof by another author (synsis), offered to Formal Conjectures in a pull request that is still open. We read the statement and found no gap (“sorry”) in the file, but did not build it.",
         "made": "Written here from the bare statement by one cloud agent (Claude), which planned and proved it alone. It had no web access.",
         "links": [
           {
             "label": "Erdős and Selfridge, 1967",
-            "note": "The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics, pages 428–430. Cited from the source; we have not read it."
+            "note": "The original proof: “Some problems on the prime factors of consecutive integers”, Illinois Journal of Mathematics 11 (1967), pages 428–430. We found its record but could not open the paper, so we have not read it."
+          },
+          {
+            "label": "CanonLeanBridge: Erdős 889",
+            "url": "https://github.com/synsis/CanonLeanBridge/blob/abec48c8a19250194827a873812ae167a5926d34/proofs/Erdos889_V0Gt1/Bridge_Erdos889_V0Gt1.lean",
+            "note": "The other Lean proof, in one file. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Formal Conjectures, pull request 9619",
+            "url": "https://github.com/google-deepmind/formal-conjectures/pull/9619",
+            "note": "Asks the source to link that proof. Open on 23 December 2026."
           },
           {
             "label": "Formal Conjectures, problem 889",
-            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean",
-            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/889.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026."
           },
           {
             "label": "KitaKen1/erdos-889-capital-v1-finite",
-            "url": "https://github.com/KitaKen1/erdos-889-capital-v1-finite",
-            "note": "Kenta Kitamura’s Lean proof of a different, related statement about the same problem. We have not rebuilt it."
+            "url": "https://github.com/KitaKen1/erdos-889-capital-v1-finite/tree/44d38dd7f618dbaa0b08fb976c0378b4897021cd",
+            "note": "Kenta Kitamura’s Lean proof of a different, related statement. We read the statement in the source and did not build it."
           },
           {
             "label": "erdosproblems.com, problem 889",
             "url": "https://www.erdosproblems.com/889",
-            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+            "note": "The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it."
           }
         ]
       }
@@ -106,27 +135,38 @@
       "status": "statement",
       "latex": "P \\text{ an infinite set of primes} \\implies \\sum_{n\\ge 1} \\frac{1}{[a_1,\\dots,a_n]} \\notin \\mathbb{Q}",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
-      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/269.lean",
       "licence": "Apache-2.0",
       "notes": "Marked as solved upstream. Every lemma is proved here, and the full kernel check passes.",
       "plain": "Take an infinite set of primes, and list in order every number built only from those primes. Add up 1 over the least common multiple of the first n numbers on the list, for every n. The total is never a fraction.",
-      "known": "The source marks this case as solved. The case of finitely many primes, at least two, is still open there.",
+      "known": "The source marks this case as solved. The case of finitely many primes, at least two, is marked open in the source. Since December 2026 the problem’s page links a Lean file that claims to settle it. We could not open that file.",
       "module": "Erdos269Infinite",
       "decl": "Erdos269.erdos_269.variants.infinite",
       "elsewhere": {
         "formal": "none",
-        "text": "We found no other Lean proof of this statement: the source links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "searched": "2026-12-23",
+        "text": "We found no other Lean proof of this statement in our search of 23 December 2026. Two pull requests of March 2026 marked it as proved, but they contain no proof. A project on the same problem treats three primes, which is a different case.",
         "made": "Written here from the bare statement. A cloud model (Claude) planned it, and cloud agents proved all 13 lemmas. Lean checked every step on our own computer. Local models tried and proved none of the lemmas.",
         "links": [
           {
             "label": "Formal Conjectures, problem 269",
-            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean",
-            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/269.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026."
+          },
+          {
+            "label": "plectis-erdos-lean",
+            "url": "https://github.com/wcook04/plectis-erdos-lean/tree/5411c40344eeb0371a5f34eafc9b22f6b4499017",
+            "note": "Lean results on the case of finitely many primes. We searched its files and did not find the case of infinitely many."
+          },
+          {
+            "label": "Database of the Erdős problems",
+            "url": "https://github.com/teorth/erdosproblems",
+            "note": "The public data behind erdosproblems.com. It lists no formal proof for this problem. Read on 23 December 2026."
           },
           {
             "label": "erdosproblems.com, problem 269",
             "url": "https://www.erdosproblems.com/269",
-            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+            "note": "The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it."
           }
         ]
       }
@@ -138,18 +178,19 @@
       "latex": "\\text{Every Sperner colouring of a triangulated simplex has a fully coloured cell.}",
       "lean": "-- Not yet stated. Mathlib issue labelled \"good first issue\":\n-- https://github.com/leanprover-community/mathlib4/issues?q=is%3Aissue+Sperner",
       "source": "leanprover-community/mathlib4, good first issue",
-      "sourceUrl": "https://github.com/leanprover-community/mathlib4/issues?q=is%3Aissue+Sperner",
+      "sourceUrl": "https://github.com/leanprover-community/mathlib4/issues/25231",
       "licence": "Apache-2.0",
       "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use.",
       "plain": "Cut a triangle into smaller triangles and colour the corners with three colours, following a simple rule along the edges. Some small triangle then has all three colours. The same holds in every dimension.",
       "known": "This is a classical result by Emanuel Sperner, from 1928.",
       "elsewhere": {
         "formal": "exists",
+        "searched": "2026-12-23",
         "text": "The general statement was proved in Lean 4 on 2 December 2026, outside Mathlib. We read the statement and found no gap in its library, but we have not rebuilt it. Other Lean projects prove special cases. Mathlib itself has only an open request.",
         "links": [
           {
             "label": "sperner-lean",
-            "url": "https://github.com/Solpin-manai/sperner-lean",
+            "url": "https://github.com/Solpin-manai/sperner-lean/tree/9655203178f602a8ea7ced836a4db1ef86af0caf",
             "note": "Any finite triangulation of the standard simplex, in any dimension."
           },
           {
@@ -171,7 +212,7 @@
       "status": "statement",
       "latex": "\\chi\\big(J(2k,k)\\big) > k+1 \\quad \\text{for } 3 \\le k \\le 8",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #835",
-      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/ErdosProblems/835.lean",
       "licence": "Apache-2.0",
       "notes": "Marked as known upstream. Every lemma is proved here, and the full kernel check passes.",
       "plain": "Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.",
@@ -180,33 +221,44 @@
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
       "elsewhere": {
         "formal": "part",
-        "text": "The source links a Lean proof that covers k = 3, 5, 7 and 8, as part of a more general result. For k = 4 and k = 6 it links none, and a web search on 21 December 2026 found none. There may be one we missed.",
+        "searched": "2026-12-23",
+        "text": "A Lean proof elsewhere covers every k > 2 where k + 1 is not prime: here k = 3, 5, 7 and 8. For k = 4 and k = 6 we found no other Lean proof in our search of 23 December 2026. Pull requests of March 2026 marked all six as proved, but they contain no proof.",
         "made": "Written here from the bare statement. A cloud model (Claude) planned it, a search program found the case trees for k = 4 and 6, and Lean checks those trees. Cloud agents proved the remaining lemmas except one, which Lean’s own tactics closed. Local models proved none of the lemmas.",
         "links": [
           {
+            "label": "stokes/erdos835-palomar",
+            "url": "https://github.com/stokes/erdos835-palomar/tree/3a8d4cb348203b172c050917eaf1fa03679f002f",
+            "note": "The Lean proof for k + 1 not prime. We read the statement in the source and did not build it."
+          },
+          {
             "label": "Formal Conjectures, problem 835",
-            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean",
-            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 21 December 2026."
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/ErdosProblems/835.lean",
+            "note": "The source of the Lean statement. It lists formal proofs that people have linked. Read on 23 December 2026."
           },
           {
             "label": "PALOMAR-2026-11-01-000008",
             "url": "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-01-000008",
-            "note": "A Lean proof for every odd k > 2 and every k > 2 with k + 1 composite, linked by the source. That includes 3, 5, 7 and 8. We have not opened or rebuilt it."
+            "note": "The registry entry that the source links for the same result. We could not open it from here."
           },
           {
             "label": "Ma and Tang, A note on Erdős Problem #835",
-            "url": "https://github.com/QuanyuTang/erdos-problem-835",
-            "note": "Their proof on paper for every k > 2 where k + 1 is not prime."
+            "url": "https://github.com/QuanyuTang/erdos-problem-835/tree/7f131832bab5abfc903014ddb61efff21d56ae01",
+            "note": "Their proof on paper for every k > 2 where k + 1 is not prime. We know the result from the source and the Lean project."
+          },
+          {
+            "label": "Table of chromatic numbers of Johnson graphs",
+            "url": "https://jaanos.github.io/tables/graphs/Johnson.html",
+            "note": "Gives 6, 6 and 8 for k = 3, 4 and 5, and 8 or 9 for k = 6. It stops there. Read on 23 December 2026."
           },
           {
             "label": "Brouwer, Johnson graphs",
             "url": "https://aeb.win.tue.nl/graphs/Johnson.html",
-            "note": "The source cites this page for the six known cases. We could not open it from this workspace."
+            "note": "The source cites this page for the six known cases. We could not open it from here."
           },
           {
             "label": "erdosproblems.com, problem 835",
             "url": "https://www.erdosproblems.com/835",
-            "note": "The problem’s home page, with its history. Named by the source; we could not open it from this workspace."
+            "note": "The problem’s home page, with its history. It answers, but refuses automated reading, so we did not read it."
           }
         ]
       }
@@ -216,7 +268,8 @@
       "title": "Toy blow-up: u′ = u²",
       "status": "statement",
       "latex": "u' = u^2,\\ u(0) = a > 0 \\implies u(t) = \\frac{a}{1 - a t} \\to \\infty \\text{ as } t \\to \\tfrac1a",
-      "source": "This repository (rung 3 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SquareBlowup.lean",
       "notes": "A first exercise on the road to Navier–Stokes. Textbook result, not a first proof.",
       "decl": "NavierStokes.square_blowup",
       "module": "SquareBlowup",
@@ -224,13 +277,14 @@
       "known": "Every course on differential equations has this example. It is the simplest equation whose solution blows up in finite time.",
       "elsewhere": {
         "formal": "exists",
-        "text": "The BlowupZoo project says it proves this in Lean (PowerODE.blowup). We have not opened or rebuilt that proof.",
+        "searched": "2026-12-23",
+        "text": "BlowupZoo proves more in Lean: u′ = u^p for every real p > 1, with the formula, the blow-up time, and the fact that every solution stops before it. Our case is p = 2.",
         "made": "Written here from scratch by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
-            "label": "BlowupZoo",
-            "url": "https://github.com/lean-dojo/BlowupZoo",
-            "note": "A collection of Lean proofs about blow-up, from u′ = u^p to fluids. Its README was read on 20 December 2026."
+            "label": "BlowupZoo: PowerODE.blowup",
+            "url": "https://github.com/lean-dojo/BlowupZoo/blob/1345df2c00b722db6dff6637e4653dbc3e3f56f7/PowerODE/Blowup.lean",
+            "note": "The general theorem. We read the statement in the source and did not build it."
           }
         ]
       }
@@ -239,22 +293,29 @@
       "id": "ns-scaling",
       "title": "Navier–Stokes: the scaling law",
       "status": "statement",
-      "latex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
-      "source": "This repository (rung 2 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "latex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\quad p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x)\\quad (\\ell > 0),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NavierStokesScaling.lean",
       "notes": "A classical fact, stated for this project for smooth flows without outside force. It is not one of Clay's four statements.",
       "decl": "NavierStokes.scaling",
       "module": "NavierStokesScaling",
       "plain": "Zoom into a flow and speed up time to match: the result obeys the same equations. In the plane the zoomed flow has the same energy. In space, zooming in leaves it with less, so a bound on the energy says less and less about small scales.",
       "known": "This symmetry is classical. It is the usual first explanation of why the plane is understood and space is not. It proves nothing about blow-up by itself.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "BlowupZoo has a scaling result for flows with an outside force. We have not searched for this exact statement.",
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
-            "label": "BlowupZoo",
-            "url": "https://github.com/lean-dojo/BlowupZoo",
-            "note": "A collection of Lean proofs about blow-up, including fluids. Its README was read on 20 December 2026."
+            "label": "BlowupZoo: Scaling",
+            "url": "https://github.com/lean-dojo/BlowupZoo/blob/1345df2c00b722db6dff6637e4653dbc3e3f56f7/NavierStokes/Relax/Scaling.lean#L616",
+            "note": "The three-dimensional law. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Navier–Stokes existence and smoothness on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness",
+            "note": "Background on the problem and on the claims of 2026. Read in part."
           }
         ]
       }
@@ -263,22 +324,29 @@
       "id": "ns-energy-cancellation",
       "title": "Navier–Stokes: the energy cancellation",
       "status": "statement",
-      "latex": "\\operatorname{div} u = 0 \\implies \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
-      "source": "This repository (rung 4 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "latex": "u, v \\in C^1,\\ v \\text{ compactly supported},\\ \\operatorname{div} u = 0 \\implies \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/EnergyCancellation.lean",
       "notes": "A classical identity, for once continuously differentiable fields, where v is zero outside a bounded region. Textbook result, not a first proof.",
       "decl": "NavierStokes.energy_cancellation",
       "module": "EnergyCancellation",
       "plain": "A flow that neither compresses nor expands carries things around. Carrying alone changes no total energy: what one place gains, another loses.",
       "known": "This identity is behind every energy estimate for fluids, in the plane and in space.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "PDEAtlas has files on energy identities for such flows, so a Lean proof probably exists there. We have not checked.",
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "PDEAtlas proves it in Lean under the same conditions, for functions with values in any inner product space, so slightly more generally. Tau Ceti proves it for flows with weak derivatives, in dimensions 2 to 4.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
-            "label": "PDEAtlas",
-            "url": "https://github.com/lean-dojo/PDEAtlas",
-            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+            "label": "PDEAtlas: integral_inner_advection_eq_zero",
+            "url": "https://github.com/lean-dojo/PDEAtlas/blob/31093401370ba22116568624ad96f6999631386e/PDE/Analysis/Integration/InnerProductByParts.lean",
+            "note": "The same theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Tau Ceti: the convective term",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/Analysis/PDE/Incompressible/Convective/Solenoidal.lean#L121",
+            "note": "The version for weak derivatives. We read the statement in the source and did not build it."
           }
         ]
       }
@@ -287,16 +355,18 @@
       "id": "ns-ladyzhenskaya",
       "title": "Ladyzhenskaya’s inequality in the plane",
       "status": "statement",
-      "latex": "\\int_{\\mathbb{R}^2} |u|^4 \\le C \\int_{\\mathbb{R}^2} |u|^2 \\int_{\\mathbb{R}^2} |Du|^2",
-      "source": "This repository (rung 5 of the ladder in research/lean/millennium-formalisation-status.md)",
+      "latex": "u \\in C^1_c(\\mathbb{R}^2; \\mathbb{R}^2) \\implies \\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Ladyzhenskaya.lean",
       "notes": "A classical inequality, for once continuously differentiable fields that are zero outside a bounded region. The constant is not the best one.",
       "decl": "NavierStokes.ladyzhenskaya",
       "module": "Ladyzhenskaya",
       "plain": "In the plane, a flow cannot pile up in one spot unless its speed also changes quickly from place to place. The inequality says how much of one costs how much of the other.",
-      "known": "Olga Ladyzhenskaya used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.",
+      "known": "Olga Ladyzhenskaya introduced it in 1958 and used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "Mathlib has the general Sobolev inequality that we use. We have not searched for this exact statement elsewhere.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Tau Ceti proves it in Lean with the constant 1, under the same conditions, and also for flows with weak derivatives. We prove only that some constant works. PDEAtlas and BlowupZoo have the version in space.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -305,9 +375,19 @@
             "note": "The Gagliardo–Nirenberg–Sobolev inequality, the main tool of the proof here."
           },
           {
-            "label": "PDEAtlas",
-            "url": "https://github.com/lean-dojo/PDEAtlas",
-            "note": "A Lean collection of results on partial differential equations. Its file list was read on 20 December 2026; we did not search it statement by statement."
+            "label": "Tau Ceti: Ladyzhenskaya’s inequality",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/Analysis/Sobolev/Ladyzhenskaya/Basic.lean#L192",
+            "note": "The inequality in the plane, with constant 1. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "BlowupZoo: Ladyzhenskaya’s inequality in space",
+            "url": "https://github.com/lean-dojo/BlowupZoo/blob/1345df2c00b722db6dff6637e4653dbc3e3f56f7/NavierStokes/Regularity/Ladyzhenskaya.lean",
+            "note": "The three-dimensional version. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Ladyzhenskaya’s inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Ladyzhenskaya%27s_inequality",
+            "note": "Both versions, with the 1958 paper: Doklady Akademii Nauk SSSR 123, pages 427–429. We read the article, not the paper."
           }
         ]
       }
@@ -317,23 +397,34 @@
       "title": "Clay’s Navier–Stokes statements: tests of the definitions",
       "status": "statement",
       "latex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0",
-      "source": "Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: this repository",
-      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
+      "source": "Definitions: google-deepmind/formal-conjectures, Millennium/NavierStokes. Tests: written for this project",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e688457d92e4b8e29c5b1d9929df72c01d00191a/FormalConjectures/Millennium/NavierStokes.lean",
       "licence": "Apache-2.0",
       "notes": "Clay's four statements (A to D) are copied as named propositions. None of them is proved here. What is proved is five tests of the definitions they use.",
       "decl": "ClayNavierStokes.clay_definitions_sane",
       "module": "ClayDefinitionsSane",
       "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
-      "known": "The tests are simple and known. Clay added the rule about the pressure as a correction to its problem text.",
+      "known": "The tests are simple checks written for this project. We know of no source that states them all. Clay added the rule about the pressure as a correction to its problem text. For the two statements with an outside force, Lean proofs have been public since September 2026.",
       "elsewhere": {
         "formal": "part",
-        "text": "The source proves that a constant flow is a periodic solution. We have not found the other tests there.",
+        "searched": "2026-12-23",
+        "text": "The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. We found the other tests in no Lean project. A HOL Light project has its own tests, on its own definitions.",
         "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
             "label": "Formal Conjectures, Navier–Stokes",
-            "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/NavierStokes.lean",
-            "note": "The source of the definitions and of the four statements. Read on 22 December 2026."
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Millennium/NavierStokes.lean",
+            "note": "The source of the definitions and of the four statements. It links Lean proofs for the two with an outside force. Read on 23 December 2026."
+          },
+          {
+            "label": "Clay’s problem text",
+            "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
+            "note": "Charles Fefferman’s official description. Its errata add that the pressure must be periodic. We read that part."
+          },
+          {
+            "label": "HOL Light: statement tests",
+            "url": "https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/ns_statement_sanity.ml",
+            "note": "Tests such as the fluid at rest and the Taylor–Green vortex. We read the beginning of the file."
           }
         ]
       }
@@ -343,26 +434,33 @@
       "title": "Smooth periodic Navier–Stokes flows are unique",
       "status": "statement",
       "latex": "v(\\cdot,0) = w(\\cdot,0) \\;\\Longrightarrow\\; v(\\cdot,t) = w(\\cdot,t) \\text{ for all } t \\ge 0",
-      "source": "This repository (problem 10 in openspec/changes/millennium-program/plan.md)",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PeriodicUniqueness.lean",
       "notes": "A classical fact, in every dimension and for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures.",
       "decl": "ClayNavierStokes.periodic_uniqueness",
       "module": "PeriodicUniqueness",
       "plain": "Start a fluid in a repeating box and push it in a given way. If it flows smoothly, its motion is fixed: no second smooth motion has the same start and the same push.",
-      "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists in three dimensions is the open question.",
+      "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists is another question. With an outside force it can fail, by a Lean proof of September 2026. Without one, a proof that it can fail was announced in November 2026 and is not confirmed.",
       "elsewhere": {
         "formal": "exists",
-        "text": "A public Lean project about the Navier–Stokes equations has a file on this. We did not read its proof, and we have not built it.",
+        "searched": "2026-12-23",
+        "text": "NavierStokesAndEuler proves it in Lean in three dimensions, for positive viscosity and on any finite stretch of time. That gives all times too. Ours covers every dimension and also viscosity zero.",
         "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
         "links": [
-          {
-            "label": "NavierStokesAndEuler",
-            "url": "https://github.com/openai/NavierStokesAndEuler",
-            "note": "Its file PeriodicUniqueness.lean. We know it from the project’s file list only."
-          },
           {
             "label": "Mathlib: Grönwall’s inequality",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/ODE/Gronwall.lean",
             "note": "The last step of the proof here."
+          },
+          {
+            "label": "NavierStokesAndEuler: uniqueness",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicViscosityUniqueness.lean#L65",
+            "note": "The three-dimensional theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Navier–Stokes existence and smoothness on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness",
+            "note": "The question of existence, and the claims of 2026. Read in part."
           }
         ]
       }
@@ -371,22 +469,39 @@
       "id": "ns-sobolev-six",
       "title": "Sobolev’s inequality in space",
       "status": "statement",
-      "latex": "\\int_{\\mathbb{R}^3} |u|^6 \\le C \\left(\\int_{\\mathbb{R}^3} |Du|^2\\right)^3",
-      "source": "This repository (problem 5 in openspec/changes/millennium-program/plan.md)",
+      "latex": "u \\in C^1_c(\\mathbb{R}^3; \\mathbb{R}^3) \\implies \\int |u|^6 \\le C \\left(\\int |Du|^2\\right)^3",
+      "source": "Statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SobolevSix.lean",
       "notes": "A classical inequality, for once continuously differentiable fields that are zero outside a bounded region. The constant is not the best one.",
       "decl": "NavierStokes.sobolev_six",
       "module": "SobolevSix",
-      "plain": "In space, a flow that is very fast somewhere must also change quickly from place to place. The inequality turns a bound on the changes into a bound on the sharpest peaks.",
+      "plain": "In space, a flow that is fast over a large volume must also change quickly from place to place. The inequality turns a bound on the changes into a bound on the average of the sixth power of the speed. It does not bound the highest speed: a very thin peak may be as high as you like.",
       "known": "Sergei Sobolev’s theorem, a basic tool for the Navier–Stokes equations in space. Mathlib has the general inequality. This is its best-known case, written with plain integrals.",
       "elsewhere": {
         "formal": "stronger",
-        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it.",
+        "searched": "2026-12-23",
+        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. NavierStokesAndEuler has a version without compact support, and a HOL Light project has it with constant 4.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
             "label": "Mathlib: SobolevInequality",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
             "note": "The Gagliardo–Nirenberg–Sobolev inequality, from which this follows."
+          },
+          {
+            "label": "NavierStokesAndEuler: Sobolev in space",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/R3/SmoothSobolevL6.lean",
+            "note": "Needs only that the function itself is square integrable. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "HOL Light: NSR_SOBOLEV_L6",
+            "url": "https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/nsr_sobolev.ml",
+            "note": "For test functions, with an explicit constant. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Sobolev inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sobolev_inequality",
+            "note": "The general statement. Opened; we did not check the details."
           }
         ]
       }
@@ -396,21 +511,58 @@
       "title": "Mertens’ first theorem",
       "status": "statement",
       "latex": "\\sum_{p \\le x} \\frac{\\log p}{p} = \\log x + O(1)",
-      "source": "F. Mertens, 1874; stated in this repository (problem 11 in openspec/changes/millennium-program/plan.md)",
+      "source": "F. Mertens, 1874; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/MertensFirst.lean",
       "notes": "With some constant, not with Mertens’ explicit one. The sum runs over primes.",
       "decl": "Mertens.mertens_first",
       "module": "MertensFirst",
       "plain": "Give every prime p the weight log p divided by p. Add the weights of all primes up to x. The total stays within a fixed distance of log x, however large x is.",
       "known": "Franz Mertens proved it in 1874, twenty-two years before the prime number theorem. It is textbook material.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "We searched Mathlib’s source for the name and did not find the theorem. We have not searched other projects.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Several Lean projects prove more: they give an explicit constant, while we prove only that one exists. Tau Ceti and PrimeNumberTheoremAnd have log 4 + 4, and an open Mathlib pull request has 3. It has long been proved in Isabelle (constant 2), HOL Light (24) and Metamath.",
         "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Chebyshev’s bound comes from Mathlib.",
         "links": [
           {
             "label": "Mathlib: Chebyshev",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Chebyshev.lean",
             "note": "Chebyshev’s bounds, and the sum over prime powers that the proof uses."
+          },
+          {
+            "label": "Tau Ceti: Mertens’ first and second theorems",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/Chebyshev/Mertens/Basic.lean",
+            "note": "See abs_sum_primesLE_log_div_sub_log_le. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mathlib pull request 41394",
+            "url": "https://github.com/leanprover-community/mathlib4/pull/41394",
+            "note": "All three theorems, by Terence Tao and others. Open, not merged. We read the statements and found no gap (“sorry”) in its files."
+          },
+          {
+            "label": "PrimeNumberTheoremAnd: Mertens",
+            "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/Mertens.lean",
+            "note": "All three theorems, at the last version that had this file. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: Mertens’ first and second theorems",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Prime_Number_Theorem/Mertens_Theorems.thy",
+            "note": "Manuel Eberl’s Archive of Formal Proofs entry, with explicit constants 2 and 4. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "HOL Light: MERTENS",
+            "url": "https://github.com/jrh13/hol-light/blob/a2a2741e6cb8cb6e1c1cc1170e877b31132d3f89/Examples/mangoldt.ml",
+            "note": "The sum minus log n is at most 24, for whole numbers n. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mertens’ theorems on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mertens%27_theorems",
+            "note": "The three theorems, with Mertens’ paper: J. reine angew. Math. 78 (1874), pages 46–62. We read the article, not the paper."
+          },
+          {
+            "label": "Villarino, Mertens’ Proof of Mertens’ Theorem",
+            "url": "https://arxiv.org/abs/math/0504289",
+            "note": "A modern account of the original proof and its error bounds. We read the abstract only."
           }
         ]
       }
@@ -420,21 +572,38 @@
       "title": "The Loomis–Whitney inequality in space",
       "status": "statement",
       "latex": "\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\right)^2 \\le \\iint f^2 \\iint g^2 \\iint h^2",
-      "source": "L. H. Loomis and H. Whitney, 1949; stated in this repository (problem 7 in openspec/changes/millennium-program/plan.md)",
+      "source": "L. H. Loomis and H. Whitney, 1949; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LoomisWhitney.lean",
       "notes": "For measurable functions with values from 0 to infinity. The inequality for the volume of a body is the case where the functions are 0 or 1.",
       "decl": "LoomisWhitney.loomis_whitney",
       "module": "LoomisWhitney",
       "plain": "Shine a light on a body from three sides and measure the three shadows. The volume of the body, squared, is at most the product of the areas of the shadows. This is the same fact for functions.",
       "known": "Lynn Loomis and Hassler Whitney published it in 1949, for every dimension. Estimates for the Navier–Stokes equations in space use it.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "Mathlib’s proof of the Sobolev inequality uses a related “grid-lines” lemma. We did not find this statement by name in Mathlib, and have not searched other projects.",
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "BlowupZoo proves the same inequality in Lean: put f², g² and h² for its three functions and square both sides. A HOL Light project has it for continuous functions on a cube. We found it in no Mathlib version or pull request.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
             "label": "Mathlib: SobolevInequality",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
             "note": "Contains the grid-lines lemma."
+          },
+          {
+            "label": "BlowupZoo: tripleSliceBound",
+            "url": "https://github.com/lean-dojo/BlowupZoo/blob/1345df2c00b722db6dff6637e4653dbc3e3f56f7/NavierStokes/Unforced/CertCell/TripleSlice.lean",
+            "note": "For measurable functions, written with square roots. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "HOL Light: NSR_LOOMIS_WHITNEY",
+            "url": "https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/nsr_sobolev.ml",
+            "note": "For continuous functions on a cube. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Loomis–Whitney inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality",
+            "note": "The statement in every dimension, with the paper: Bulletin of the AMS 55 (1949), pages 961–962. We read the article, not the paper."
           }
         ]
       }
@@ -443,22 +612,44 @@
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
-      "latex": "\\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C\\,\\sqrt{q}\\,\\log q",
-      "source": "G. Pólya and I. M. Vinogradov, 1918; stated in this repository (problem 12 in openspec/changes/millennium-program/plan.md)",
+      "latex": "\\chi \\text{ primitive modulo } q > 1 \\implies \\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C\\,\\sqrt{q}\\,\\log q",
+      "source": "G. Pólya and I. M. Vinogradov, 1918; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PolyaVinogradov.lean",
       "notes": "For primitive characters, with some constant. The bound does not depend on the length of the interval.",
       "decl": "PolyaVinogradov.polya_vinogradov",
       "module": "PolyaVinogradov",
-      "plain": "A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is.",
+      "plain": "A Dirichlet character gives each whole number a value on the unit circle, or 0, in a pattern that repeats after q steps. Take a primitive one: its pattern does not come from a shorter one. Add the values over any stretch of numbers. They cancel so well that the total stays small, however long the stretch is.",
       "known": "George Pólya and Ivan Vinogradov found it independently in 1918. It is textbook material in number theory.",
       "elsewhere": {
-        "formal": "exists",
-        "text": "Our plan lists a version inside the public Lean library for the Riemann hypothesis, as reported by our research notes. We did not read or build it.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Tau Ceti and the public Lean projects on the Riemann hypothesis prove more: an explicit bound, √q (1 + log q), and twice that for every character except the trivial one. We treat primitive characters only, with some constant. Isabelle has both cases too.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. The size of the Gauss sum comes from Mathlib.",
         "links": [
           {
             "label": "Mathlib: Gauss sums of Dirichlet characters",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/DirichletCharacter/GaussSum.lean",
             "note": "Why the Gauss sum turns a primitive character into its inverse."
+          },
+          {
+            "label": "Tau Ceti: Pólya–Vinogradov",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/DirichletCharacter/PolyaVinogradov.lean#L132",
+            "note": "Primitive characters, and then all but the trivial one. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "grh-lean: PolyaVinogradov",
+            "url": "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Analytic/PolyaVinogradov.lean",
+            "note": "The same two cases. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: Pólya–Vinogradov",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Gauss_Sums/Polya_Vinogradov.thy",
+            "note": "In the Archive of Formal Proofs. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Pólya–Vinogradov inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/P%C3%B3lya%E2%80%93Vinogradov_inequality",
+            "note": "The statement, the history and better constants. It cites Davenport, Multiplicative Number Theory, pages 135–137. We read the article only."
           }
         ]
       }
@@ -468,21 +659,53 @@
       "title": "Mertens’ second theorem",
       "status": "statement",
       "latex": "\\sum_{p \\le x} \\frac1p = \\log\\log x + M + O\\!\\left(\\frac{1}{\\log x}\\right)",
-      "source": "F. Mertens, 1874; stated in this repository",
+      "source": "F. Mertens, 1874; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/MertensSecond.lean",
       "notes": "With some constants, not with their values. The sum runs over primes, and x is at least 2.",
       "decl": "Mertens.mertens_second",
       "module": "MertensSecond",
       "plain": "Add up 1/p for all primes p up to x. The total grows without end, but very slowly: like the logarithm of the logarithm of x, plus a fixed number. The error shrinks as x grows.",
       "known": "Franz Mertens proved it in 1874. The fixed number is now called the Meissel–Mertens constant, about 0.2615.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "Mathlib proves that the sum grows without end. We did not find the rate in Mathlib, and have not searched other projects.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Several Lean projects prove more: they say which number M is and give an explicit error. We prove only that some M and some constant work. Isabelle has it with error 4/log x.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. It uses our proof of the first theorem.",
         "links": [
           {
             "label": "Mathlib: the sum of 1/p diverges",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean",
             "note": "The weaker statement."
+          },
+          {
+            "label": "Tau Ceti: Mertens’ theorems",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/Mertens/Basic.lean#L265",
+            "note": "With M given by a series and Euler’s constant. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mathlib pull request 41394",
+            "url": "https://github.com/leanprover-community/mathlib4/pull/41394",
+            "note": "All three theorems, by Terence Tao and others. Open, not merged. We read the statements and found no gap (“sorry”) in its files."
+          },
+          {
+            "label": "PrimeNumberTheoremAnd: Mertens",
+            "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/Mertens.lean",
+            "note": "All three theorems, at the last version that had this file. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: Mertens’ first and second theorems",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Prime_Number_Theorem/Mertens_Theorems.thy",
+            "note": "Manuel Eberl’s Archive of Formal Proofs entry, with explicit constants 2 and 4. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mertens’ theorems on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mertens%27_theorems",
+            "note": "The three theorems, with Mertens’ paper: J. reine angew. Math. 78 (1874), pages 46–62. We read the article, not the paper."
+          },
+          {
+            "label": "Villarino, Mertens’ Proof of Mertens’ Theorem",
+            "url": "https://arxiv.org/abs/math/0504289",
+            "note": "A modern account of the original proof and its error bounds. We read the abstract only."
           }
         ]
       }
@@ -492,21 +715,37 @@
       "title": "Smooth functions that settle down can be continued",
       "status": "statement",
       "latex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\;\\Longrightarrow\\; f \\text{ extends smoothly past } a",
-      "source": "Classical, with Borel’s lemma; stated in this repository (problem 9 in openspec/changes/millennium-program/plan.md)",
+      "source": "Classical, with Borel’s lemma; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SmoothExtension.lean",
       "notes": "For functions of one real variable with values in any complete normed space. The continuation is not unique.",
       "decl": "SmoothExtension.smooth_extension",
       "module": "SmoothExtension",
       "plain": "Watch a smooth motion up to some moment. If its position, its speed, its acceleration and so on all settle down to definite values, then the motion can go on smoothly after that moment.",
-      "known": "The main step is Émile Borel’s lemma of 1895: a smooth function can have any list of numbers as its derivatives at a point. Constructions of forced flows use this to continue a force past a final time.",
+      "known": "The main step is known as Émile Borel’s lemma, from 1895: a smooth function can have any list of numbers as its derivatives at a point. Giuseppe Peano already had a proof in 1884, according to a later study. Constructions of forced flows use it to continue a force past a final time.",
       "elsewhere": {
         "formal": "exists",
-        "text": "Our plan lists a version for flows inside a public Lean project on the Navier–Stokes equations, as reported by our research notes. We did not read or build it. We did not find Borel’s lemma in Mathlib.",
+        "searched": "2026-12-23",
+        "text": "NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree.",
         "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
-            "label": "NavierStokesAndEuler",
-            "url": "https://github.com/openai/NavierStokesAndEuler",
-            "note": "Known to us from its file list and our notes only."
+            "label": "NavierStokesAndEuler: extension past the end",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/GenericEndpointExtension.lean#L830",
+            "note": "The extension theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "NavierStokesAndEuler: Borel’s lemma",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/BorelExtension.lean#L365",
+            "note": "For values in a normed space. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Borel’s lemma on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Borel%27s_lemma",
+            "note": "The statement and a proof. It cites Hörmander, The Analysis of Linear Partial Differential Operators I, page 16. We read the article only."
+          },
+          {
+            "label": "Besenyei, Peano’s Unnoticed Proof of Borel’s Theorem",
+            "note": "American Mathematical Monthly, January 2014. The study about Peano. We know it from search results, and have not read it."
           }
         ]
       }
@@ -516,21 +755,43 @@
       "title": "How many zeros zeta has near a given height",
       "status": "statement",
       "latex": "\\#\\{ s : \\zeta(s) = 0,\\ \\operatorname{Re} s \\ge \\tfrac12,\\ |\\operatorname{Im} s - T| \\le \\tfrac12 \\} \\le C \\log T",
-      "source": "Classical (Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9); stated in this repository, after problem 13 in openspec/changes/millennium-program/plan.md",
+      "source": "Classical (Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ZetaZeros.lean",
       "notes": "For T at least 2, with some constant. It counts the zeros on the critical line and to the right of it, and each zero once, whatever its multiplicity. It says nothing about where in the strip the zeros are.",
       "decl": "ZetaZeros.zeta_zeros_near_height",
       "module": "ZetaZeros",
-      "plain": "The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T there are at most a constant times log T zeros.",
-      "known": "A textbook step on the way to counting all zeros up to a height, which Riemann described in 1859 and von Mangoldt proved. It does not touch the Riemann hypothesis itself.",
+      "plain": "The zeros of the zeta function form an endless ladder. This says that the ladder never gets crowded: near height T, in the middle of the strip and to the right of it, there are at most a constant times log T different zeros.",
+      "known": "A textbook step on the way to counting all zeros up to a height. Riemann described that count in 1859, and von Mangoldt proved it in 1905. It does not touch the Riemann hypothesis itself.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "We did not find it in Mathlib, and have not searched other projects.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Several Lean projects prove more. They count the zeros in the whole strip, and a multiple zero several times. We count only those with real part at least 1/2, each once. Tau Ceti has it for all primitive Dirichlet L-functions with one constant.",
         "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project. Jensen’s bound for the number of zeros comes from Mathlib.",
         "links": [
           {
             "label": "Mathlib: Jensen’s formula",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/Complex/JensenFormula.lean",
             "note": "The bound for the number of zeros in a disc."
+          },
+          {
+            "label": "Tau Ceti: zeros near a height",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/LFunctions/Zeros/Counting/Dirichlet.lean#L43",
+            "note": "For primitive characters; the zeta function is the case of modulus 1. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "IEANTN: zeta_local_zero_count",
+            "url": "https://github.com/teorth/IEANTN/blob/c5279c561371cb0aa5775c2025407b7fd5c7252c/Solutions/Schoenfeld1976Numerics.v1/Proof/Zeta23/RvM/LocalCount.lean#L270",
+            "note": "For zeta itself. Its comment names Titchmarsh, Theorem 9.2, as the textbook source. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Riemann–von Mangoldt formula on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Riemann%E2%80%93von_Mangoldt_formula",
+            "note": "The count of all zeros up to a height. Read."
+          },
+          {
+            "label": "Hasanalizade, Shen and Wong, Counting zeros of the Riemann zeta function",
+            "url": "https://arxiv.org/abs/2107.06506",
+            "note": "An explicit error for that count. We read the abstract only."
           }
         ]
       }
@@ -539,22 +800,39 @@
       "id": "liouville-space",
       "title": "Liouville’s theorem in every dimension",
       "status": "statement",
-      "latex": "\\Delta f = 0 \\text{ on } \\mathbb{R}^n,\\ |f| \\le M \\;\\Longrightarrow\\; f \\text{ is constant}",
-      "source": "Classical; stated in this repository (problem 8 in openspec/changes/millennium-program/plan.md)",
+      "latex": "f \\in C^\\infty(\\mathbb{R}^n; \\mathbb{R}),\\ \\Delta f = 0,\\ |f| \\le M \\;\\Longrightarrow\\; f \\text{ is constant}",
+      "source": "Classical; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LiouvilleSpace.lean",
       "notes": "The function is assumed to be smooth. Harmonic functions always are, but that is another theorem and is not proved here.",
       "decl": "LiouvilleSpace.liouville_space",
       "module": "LiouvilleSpace",
       "plain": "A harmonic function is in perfect balance: at every point it is the average of its surroundings, like a steady temperature. If such a function fills all of space and stays between two bounds, it is the same everywhere.",
       "known": "Named after Joseph Liouville. It is textbook material, and it helps to pin down the pressure in the Navier–Stokes equations.",
       "elsewhere": {
-        "formal": "part",
-        "text": "Mathlib has the case of the plane. We did not find the case of n dimensions there, and have not searched other projects.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Tau Ceti proves it in Lean in every dimension, for functions with values in any normed space. PDEAtlas has it for real functions in dimension 1 and up. Both ask for two derivatives only, while we assume a smooth function. Mathlib has the plane.",
         "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
             "label": "Mathlib: harmonic functions in the plane",
-            "url": "https://leanprover-community.github.io/mathlib4_docs/find/?pattern=InnerProductSpace.bounded_harmonic_on_complex_plane_is_constant#doc",
-            "note": "The case n = 2."
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/Analysis/Complex/Harmonic/Liouville.lean",
+            "note": "The case n = 2. Read."
+          },
+          {
+            "label": "Tau Ceti: Liouville’s theorem",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/Analysis/InnerProductSpace/Harmonic/Decay.lean#L473",
+            "note": "The general version. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "PDEAtlas: Liouville’s theorem",
+            "url": "https://github.com/lean-dojo/PDEAtlas/blob/31093401370ba22116568624ad96f6999631386e/PDE/Elliptic/Classical/Harmonic/DerivativeEstimates.lean#L186",
+            "note": "For real functions on n-dimensional space. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Harmonic functions on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Harmonic_function",
+            "note": "Says that a bound on one side is enough, and cites Edward Nelson’s short proof (Proceedings of the AMS 12, 1961, page 995). We read the article only."
           }
         ]
       }
@@ -564,15 +842,17 @@
       "title": "A region without zeros of zeta",
       "status": "statement",
       "latex": "\\zeta(s) \\ne 0 \\quad\\text{if}\\quad |\\operatorname{Im} s| \\ge 3,\\ \\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9}",
-      "source": "Classical, in a weak form; stated in this repository, on the way to problem 14 in openspec/changes/millennium-program/plan.md",
+      "source": "Classical, in a weak form; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ZeroFreeRegion.lean",
       "notes": "With some constant c > 0. The best-known classical region, of de la Vallée-Poussin, has the first power of the logarithm instead of the ninth, and is wider.",
       "decl": "ZeroFreeRegion.zero_free_region",
       "module": "ZeroFreeRegion",
       "plain": "The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves far less: a thin border at the right edge of the strip has no zeros. The border gets thinner with the height.",
-      "known": "Charles-Jean de la Vallée-Poussin proved a wider region in 1899. The width of such a region decides how well primes can be counted. Nobody has found a region of fixed width.",
+      "known": "Charles-Jean de la Vallée-Poussin proved a wider region in 1899. The width of such a region decides how well primes can be counted. Before November 2026 no region of fixed width was known. Then Levent Alpöge released a Lean proof of the Riemann hypothesis, and the Lean FRO and the Mathlib Initiative certify it. It implies this theorem. Our proof is the classical one and does not use it. As of December 2026 no journal has published a proof written for people.",
       "elsewhere": {
         "formal": "stronger",
-        "text": "Our plan lists a public Lean project that claims the wider classical region. We know it from its description only, and did not read or build it. Mathlib has the edge of the strip itself.",
+        "searched": "2026-12-23",
+        "text": "The wider classical region, with the first power of the logarithm, is proved in Lean in Tau Ceti, strongpnt and other projects, and in Isabelle. It is also proved on this site. A Lean proof of the Riemann hypothesis itself, released in November 2026, is stronger than both.",
         "made": "Stated and split into four parts by one cloud agent (Claude). The parts were proved twice, by four agents at once and by one agent alone, to compare the two ways. The proof shown is the one by the single agent.",
         "links": [
           {
@@ -581,9 +861,44 @@
             "note": "The inequality with 3, 4 and 1 that the proof starts from."
           },
           {
+            "label": "Tau Ceti: the classical zero-free region",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/LFunctions/Zeros/ZeroFreeRegion/RiemannZeta.lean#L134",
+            "note": "For all heights, away from the pole at 1. We read the statement in the source and did not build it."
+          },
+          {
             "label": "riemann-hypothesis-zero-free-region-lean4",
-            "url": "https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4",
-            "note": "Claims the classical region. Not checked by us."
+            "url": "https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4/blob/fd17e0b62208011e5ea4737cf2f13f55837b56cf/Lean/smallest-verified/Solution.lean#L149",
+            "note": "The classical region. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "strongpnt: zerofree",
+            "url": "https://github.com/math-inc/strongpnt/blob/2f5835c322314f55f1026ec2f139d704b7c45c69/StrongPNT/PNT4_ZeroFreeRegion.lean#L3316",
+            "note": "The classical region, on the way to the strong prime number theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: zero-free region",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/PNT_with_Remainder/Zeta_Zerofree.thy",
+            "note": "The classical region with an explicit constant. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Lean FRO and Mathlib Initiative on the Riemann hypothesis",
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "note": "Their statement of 21 November 2026: the Lean proof passes their checks. Read in full."
+          },
+          {
+            "label": "Lean proof of the Riemann hypothesis",
+            "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/cd181234705059a5719c24808d66945e79a23cab/src/Main.lean",
+            "note": "The main statements. We read this file, not the proof behind it, and did not build it."
+          },
+          {
+            "label": "The Riemann hypothesis proof on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+            "note": "What has been checked and what has not, as of December 2026. We read most of it."
+          },
+          {
+            "label": "Riemann zeta function on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Riemann_zeta_function",
+            "note": "The best zero-free regions known, with constants. Read in part."
           }
         ]
       }
@@ -593,21 +908,47 @@
       "title": "Mertens’ third theorem, without the value of its constant",
       "status": "statement",
       "latex": "\\log x \\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr) \\longrightarrow c > 0",
-      "source": "F. Mertens, 1874; stated in this repository",
+      "source": "F. Mertens, 1874; statement written for this project",
       "notes": "With some positive constant c, not with its value. The product runs over primes, and x grows without end.",
       "decl": "Mertens.mertens_third",
       "module": "MertensThird",
       "plain": "Cross out every second number, then every third of what is left, then every fifth, and so on through the primes up to x. The share that survives is the product of 1 - 1/p. It shrinks like one over the logarithm of x.",
       "known": "Franz Mertens proved it in 1874, with the value of the constant: e to the power of minus Euler’s constant, about 0.5615. We prove only that there is such a positive number.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "We did not find it in Mathlib, and have not searched other projects.",
+        "formal": "stronger",
+        "searched": "2026-12-23",
+        "text": "Several Lean projects prove more: that the number is e to the power of minus Euler’s constant, and how fast the product approaches it. We prove only that there is such a positive number. Isabelle has the rate, with the constant given by a sum over primes.",
         "made": "Stated by one cloud agent (Claude) and proved by another. It uses our proof of the second theorem.",
         "links": [
           {
             "label": "Mathlib: the sum of 1/p diverges",
             "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean",
             "note": "It follows from this that the product tends to 0, without a rate."
+          },
+          {
+            "label": "Tau Ceti: Mertens’ third theorem",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/Mertens/Basic.lean#L856",
+            "note": "The limit, with its value. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mathlib pull request 41394",
+            "url": "https://github.com/leanprover-community/mathlib4/pull/41394",
+            "note": "All three theorems, by Terence Tao and others. Open, not merged. We read the statements and found no gap (“sorry”) in its files."
+          },
+          {
+            "label": "PrimeNumberTheoremAnd: Mertens",
+            "url": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/Mertens.lean",
+            "note": "All three theorems, at the last version that had this file. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: Mertens’ third theorem",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Prime_Distribution_Elementary/PNT_Consequences.thy",
+            "note": "In the Archive of Formal Proofs. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Mertens’ theorems on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mertens%27_theorems",
+            "note": "The three theorems, with Mertens’ paper: J. reine angew. Math. 78 (1874), pages 46–62. We read the article, not the paper."
           }
         ]
       }
@@ -617,15 +958,16 @@
       "title": "De la Vallée-Poussin’s zero-free region",
       "status": "statement",
       "latex": "\\zeta(s) \\ne 0 \\quad\\text{if}\\quad |\\operatorname{Im} s| \\ge 3,\\ \\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|}",
-      "source": "C.-J. de la Vallée-Poussin, 1899; stated in this repository, problem 14 in openspec/changes/millennium-program/plan.md",
+      "source": "C.-J. de la Vallée-Poussin, 1899; statement written for this project",
       "notes": "With some constant c > 0, not with a value. It contains our earlier region, which has the ninth power of the logarithm, up to the constant.",
       "decl": "ClassicalZeroFree.classical_zero_free_region",
       "module": "ClassicalZeroFree",
       "plain": "The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves that a border at the right edge of the strip has no zeros. The border gets thinner with the height, but only as slowly as a logarithm grows.",
-      "known": "Charles-Jean de la Vallée-Poussin proved it in 1899. Slightly wider regions are known since the work of Vinogradov and Korobov in 1958. Nobody has found a region of fixed width.",
+      "known": "Charles-Jean de la Vallée-Poussin proved it in 1899. Slightly wider regions are known since the work of Vinogradov and Korobov in 1958. Before November 2026 no region of fixed width was known. Then Levent Alpöge released a Lean proof of the Riemann hypothesis, and the Lean FRO and the Mathlib Initiative certify it. It implies this theorem. Our proof is the classical one and does not use it. As of December 2026 no journal has published a proof written for people.",
       "elsewhere": {
-        "formal": "unknown",
-        "text": "A public Lean project claims this region. We know it from its description only, and did not read or build it. Mathlib has the edge of the strip itself.",
+        "formal": "exists",
+        "searched": "2026-12-23",
+        "text": "Tau Ceti, strongpnt and other Lean projects prove the same region, up to the constant, and Tau Ceti covers all heights. Isabelle has it with an explicit constant. A Lean proof of the Riemann hypothesis itself, released in November 2026, is far stronger.",
         "made": "Stated and split into parts by one cloud agent (Claude), and proved by three others at the same time.",
         "links": [
           {
@@ -634,9 +976,49 @@
             "note": "The case at the edge of the strip."
           },
           {
+            "label": "Tau Ceti: the classical zero-free region",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/LFunctions/Zeros/ZeroFreeRegion/RiemannZeta.lean#L134",
+            "note": "For all heights, away from the pole at 1. We read the statement in the source and did not build it."
+          },
+          {
             "label": "riemann-hypothesis-zero-free-region-lean4",
-            "url": "https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4",
-            "note": "Claims the classical region. Not checked by us."
+            "url": "https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4/blob/fd17e0b62208011e5ea4737cf2f13f55837b56cf/Lean/smallest-verified/Solution.lean#L149",
+            "note": "The classical region. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "strongpnt: zerofree",
+            "url": "https://github.com/math-inc/strongpnt/blob/2f5835c322314f55f1026ec2f139d704b7c45c69/StrongPNT/PNT4_ZeroFreeRegion.lean#L3316",
+            "note": "The classical region, on the way to the strong prime number theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Isabelle: zero-free region",
+            "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/PNT_with_Remainder/Zeta_Zerofree.thy",
+            "note": "The classical region with an explicit constant. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Lean FRO and Mathlib Initiative on the Riemann hypothesis",
+            "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+            "note": "Their statement of 21 November 2026: the Lean proof passes their checks. Read in full."
+          },
+          {
+            "label": "Lean proof of the Riemann hypothesis",
+            "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/cd181234705059a5719c24808d66945e79a23cab/src/Main.lean",
+            "note": "The main statements. We read this file, not the proof behind it, and did not build it."
+          },
+          {
+            "label": "The Riemann hypothesis proof on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis",
+            "note": "What has been checked and what has not, as of December 2026. We read most of it."
+          },
+          {
+            "label": "Broucke and Révész, on zero-free regions",
+            "url": "https://arxiv.org/abs/2611.03356",
+            "note": "Its introduction states the theorem of 1899. We read the parts on history."
+          },
+          {
+            "label": "Riemann zeta function on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Riemann_zeta_function",
+            "note": "The best zero-free regions known, with constants. Read in part."
           }
         ]
       }

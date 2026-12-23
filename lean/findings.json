@@ -7,9 +7,9 @@
    "size": "large",
    "title": "De la Vallée-Poussin’s zero-free region",
    "statement": "There is a constant $c > 0$ such that $\\zeta(s) \\ne 0$ whenever $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - \\dfrac{c}{\\log |\\operatorname{Im} s|}$.",
-   "known": "Published by de la Vallée-Poussin in 1899. Wider regions are known.",
+   "known": "Published by de la Vallée-Poussin in 1899. Wider regions are known. A Lean proof of the Riemann hypothesis, released in November 2026 by others, implies this and far more.",
    "ours": "A Lean proof, with some constant $c$ that we do not compute.",
-   "why": "The strongest statement about the zeta function that has a proof here.",
+   "why": "The strongest statement about the zeta function that has a proof here. Our proof is the classical one.",
    "outside": [
     "Zero-free regions (Wikipedia)",
     "https://en.wikipedia.org/wiki/Riemann_hypothesis#Zero-free_regions"
@@ -18,7 +18,7 @@
   {
    "id": "mertens-third",
    "size": "large",
-   "title": "Mertens’ third theorem",
+   "title": "Mertens’ third theorem, without its constant",
    "statement": "$\\log x \\displaystyle\\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr)$ tends to a positive number as $x$ grows. The product runs over primes $p$.",
    "known": "Franz Mertens, 1874, with the value of the limit, $e^{-\\gamma}$.",
    "ours": "A Lean proof that a positive limit exists. We do not prove its value.",
@@ -31,7 +31,7 @@
   {
    "id": "erdos-889-v0-gt-1",
    "title": "Erdős 889: two new primes",
-   "statement": "For every $n$ except 0, 1, 2, 3, 4, 7, 8 and 16, some $n + k$ with $k \\ge 0$ has at least two prime factors greater than $k$.",
+   "statement": "For every $n$ except 0, 1, 2, 3, 4, 7, 8 and 16, some $n + k$ with $k \\ge 0$ has at least two different prime factors greater than $k$.",
    "known": "Erdős and Selfridge, 1967. They asked whether the number of such primes grows without bound. That is a different question.",
    "ours": "A Lean proof of the lower bound only.",
    "why": "A published theorem that the Erdős problems site cites.",
@@ -46,7 +46,7 @@
    "statement": "Take infinitely many primes and list the numbers built only from them, $a_1 < a_2 < \\cdots$. Then $\\sum_n 1 / \\operatorname{lcm}(a_1, \\dots, a_n)$ is irrational.",
    "known": "Erdős called this case a simple exercise. The case of finitely many primes is the real question, and we do not touch it.",
    "ours": "A Lean proof of the infinite case.",
-   "why": "Our longest argument in lemmas: 13 of them, planned first and proved one by one.",
+   "why": "It was planned as 13 lemmas, which were then proved one by one.",
    "outside": [
     "Problem 269 (erdosproblems.com)",
     "https://www.erdosproblems.com/269"
@@ -56,7 +56,7 @@
    "id": "erdos-835",
    "title": "Erdős 835: 3 ≤ k ≤ 8",
    "statement": "For $3 \\le k \\le 8$, the $k$-element subsets of $2k$ points cannot be coloured with $k + 1$ colours so that subsets differing by one swap get different colours.",
-   "known": "The six chromatic numbers were known from tables. Whether any $k > 2$ works is the open question.",
+   "known": "Known from published lower bounds. For k = 6, 7 and 8 the exact number of colours is not known, as far as we could find. Whether any $k > 2$ works is the open question.",
    "ours": "A Lean proof of all six cases. For $k = 4$ and 6, Lean checks a tree of cases that a program found.",
    "why": "A finite search turned into a proof that the kernel checks.",
    "outside": [
@@ -88,7 +88,7 @@
    "Since that search, the problem’s page links a Lean file that “claims an affirmative proof”. We could not open it on 23 December 2026, so we do not know whether it covers this case."
   ],
   "erdos-835": [
-   "Known from tables of chromatic numbers",
+   "Known from published lower bounds for chromatic numbers",
    "Erdős problem 835",
    "https://www.erdosproblems.com/835"
   ],
@@ -546,7 +546,7 @@
    {
     "system": "Claude Code (Sonnet 5), 3 runs",
     "none": "34.0 ± 1.0",
-    "weak": "27.3 ± 0.6 with LeanExplore, 30.7 ± 1.2 with Lean Finder",
+    "weak": "27.3 ± 0.6 with LeanExplore, 36.0 ± 1.0 with LeanSearch V2, 30.7 ± 1.2 with Lean Finder",
     "strong": "39.3 ± 1.2 with Lean Finder V2",
     "source": "https://arxiv.org/html/2610.30843",
     "where": "Table 5, FATE-H, pass rate in %"
@@ -554,7 +554,7 @@
    {
     "system": "Claude Sonnet 4.5, 8 rounds",
     "none": "4 of 100",
-    "weak": "14 of 100 with LeanSearch v2",
+    "weak": "14 of 100 with LeanSearch v2, 16 of 100 with a general retriever",
     "strong": "20 of 100 with its reasoning mode",
     "source": "https://arxiv.org/html/2605.13137v2",
     "where": "Table 3, FATE-H"
@@ -603,7 +603,7 @@
    {
     "idea": "Name the nearest lemmas when a name is unknown",
     "predicted": "nothing written down",
-    "got": "133 s instead of 183 s, over two theorems. The hint was used in one of the two, so the size of the gain is not known.",
+    "got": "133 s instead of 183 s (the mean of two earlier runs of each), over two theorems. The hint was used in one of the two, so the size of the gain is not known.",
     "verdict": "kept",
     "source": "plan/bottlenecks.md"
    }
