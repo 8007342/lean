@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De la Vallée-Poussin’s zero-free region · Lean progress board</title><meta name="description" content="The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves that a border at the right edge of the strip has no zeros. The border gets thinner with the height, but only as slowly as a logarithm grows. Known result. It was not first proved here. The Lean kernel accepted a proof here on December 23, 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script></head>
+<body class="themed" style="--a:#6b3fa0;--ad:#c4a3f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li><details class="grp"><summary>Erdős problems</summary>
+<ul><li><a href="/p/erdos-1084-easy-upper-d2/">Erdős 1084: easy upper bound in the plane<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-889-v0-gt-1/">Erdős 889: two new primes (Erdős–Selfridge 1967)<span class="mb" aria-hidden="true"><i style="flex:5"></i><span style="flex:0"></span></span><span class="mt">5 of 5 lemmas, checked</span></a></li><li><a href="/p/erdos-269-infinite/">Erdős 269: the infinite-P case is irrational<span class="mb" aria-hidden="true"><i style="flex:13"></i><span style="flex:0"></span></span><span class="mt">13 of 13 lemmas, checked</span></a></li><li><a href="/p/erdos-835/">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8<span class="mb" aria-hidden="true"><i style="flex:10"></i><span style="flex:0"></span></span><span class="mt">10 of 10 lemmas, checked</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems</summary>
+<ul><li><a href="/millennium/navier-stokes/">Navier–Stokes existence and smoothness<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/riemann/">The Riemann hypothesis<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/bsd/">Birch and Swinnerton-Dyer conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/yang-mills/">Yang–Mills existence and mass gap<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/hodge/">The Hodge conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/p-vs-np/">P versus NP<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li><li><a href="/millennium/poincare/">The Poincaré conjecture<span class="mb" aria-hidden="true"></span><span class="mt">No plan here yet</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Classics and warm-ups</summary>
+<ul><li><a href="/p/example-exists-prime-ge/">Example: a prime above every n<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mathlib-sperner/">Sperner's lemma (Mathlib good first issue)<span class="mb" aria-hidden="true"></span><span class="mt">No plan yet</span></a></li><li><a href="/p/ns-square-blowup/">Toy blow-up: u′ = u²<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-scaling/">Navier–Stokes: the scaling law<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-energy-cancellation/">Navier–Stokes: the energy cancellation<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-ladyzhenskaya/">Ladyzhenskaya’s inequality in the plane<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-clay-definitions/">Clay’s Navier–Stokes statements: tests of the definitions<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-periodic-uniqueness/">Smooth periodic Navier–Stokes flows are unique<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/ns-sobolev-six/">Sobolev’s inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-first/">Mertens’ first theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/loomis-whitney/">The Loomis–Whitney inequality in space<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/polya-vinogradov/">The Pólya–Vinogradov inequality<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-second/">Mertens’ second theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/smooth-extension/">Smooth functions that settle down can be continued<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zeros-near-height/">How many zeros zeta has near a given height<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/liouville-space/">Liouville’s theorem in every dimension<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-zero-free-region/">A region without zeros of zeta<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/mertens-third/">Mertens’ third theorem<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li><li><a href="/p/zeta-classical-zero-free/" aria-current="page">De la Vallée-Poussin’s zero-free region<span class="mb" aria-hidden="true"><i style="flex:1"></i><span style="flex:0"></span></span><span class="mt">One theorem, checked</span></a></li></ul></details></li>
+<li><a href="/progress/">Progress<span class="mb" aria-hidden="true"><i style="flex:33"></i><span style="flex:0"></span></span><span class="mt">33 of 33 lemmas in all plans</span></a></li>
+<li><a href="/centilean/">CentiLEAN</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A vertical strip with dots on its middle line. Along the right edge a shaded border gets thinner towards the top, but slowly." focusable="false">
+<path class="ft" d="M116 96 V4 H105 C103 30 98 60 88 96 Z"/>
+<path class="si" d="M44 4 V96 M116 4 V96"/>
+<path class="si" d="M80 4 V96" stroke-dasharray="3 5"/>
+<path class="sa" d="M105 4 C103 30 98 60 88 96"/>
+<circle class="sa" cx="80" cy="82" r="3"/><circle class="sa" cx="80" cy="58" r="3"/><circle class="sa" cx="80" cy="40" r="3"/><circle class="sa" cx="80" cy="26" r="3"/><circle class="sa" cx="80" cy="13" r="3"/>
+</svg></div><div>
+<p class="kicker">Classics and warm-ups · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>De la Vallée-Poussin’s zero-free region</h1></div></div>
+<section aria-label="The problem"><p class="lead">The Riemann hypothesis says that the interesting zeros of zeta lie on one line, in the middle of a strip. This proves that a border at the right edge of the strip has no zeros. The border gets thinner with the height, but only as slowly as a logarithm grows.</p>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ζ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mn>0</mn><mspace width="1em"></mspace><mtext>if</mtext><mspace width="1em"></mspace><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mi>|</mi><mo>≥</mo><mn>3</mn><mo separator="true">,</mo><mtext> </mtext><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn><mo>−</mo><mfrac><mi>c</mi><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mi>|</mi></mrow></mfrac></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\zeta(s) \ne 0 \quad\text{if}\quad |\operatorname{Im} s| \ge 3,\ \operatorname{Re} s \ge 1 - \frac{c}{\log |\operatorname{Im} s|}</code></pre></details>
+<p class="small">Source: C.-J. de la Vallée-Poussin, 1899; stated in this repository, problem 14 in openspec/changes/millennium-program/plan.md</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">Result</a><a href="#elsewhere">Here and elsewhere</a><a href="#proof">Proof</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>The result, and how far to trust it</h2><ul class="trust">
+<li class="info"><strong>Known result. It was not first proved here.</strong> Charles-Jean de la Vallée-Poussin proved it in 1899. Slightly wider regions are known since the work of Vinogradov and Korobov in 1958. Nobody has found a region of fixed width.</li>
+<li class="yes"><strong>The Lean kernel accepted a proof here on December 23, 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</li>
+<li class="no"><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</li></ul></section>
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-unknown">Not searched yet</span></p>
+<p><strong>Made here.</strong> Stated and split into parts by one cloud agent (Claude), and proved by three others at the same time.</p>
+<p><strong>Elsewhere.</strong> A public Lean project claims this region. We know it from its description only, and did not read or build it. Mathlib has the edge of the strip itself.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/LSeries/Nonvanishing.lean">Mathlib: zeta has no zeros on the line Re s = 1</a>. The case at the edge of the strip.</li>
+<li><a href="https://github.com/YinkaiYu/riemann-hypothesis-zero-free-region-lean4">riemann-hypothesis-zero-free-region-lean4</a>. Claims the classical region. Not checked by us.</li></ul></section>
+<section id="proof"><h2>The proof, explained</h2><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Suppose zeta has a zero <math><mrow><mi>β</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math> very close to the line <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>=</mo><mn>1</mn></mrow></math>. We look at <math><mrow><mo form="prefix" stretchy="false">−</mo><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>/</mi><mi>ζ</mi></mrow></math> just to the right of the line. The pole of zeta at <math><mn>1</mn></math> pushes it up, and the zero pushes it down. An inequality for cosines says that the zero cannot win, so it cannot be too close. Write <math><mrow><mi>L</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>t</mi><mi>|</mi></mrow></math>.</p>
+<section class="inlean claim" aria-labelledby="claim"><h3 id="claim">The claim in Lean</h3>
+<p>This was fixed before the proof began. If it does not say what the problem says, the proof proves something else.</p>
+<details class="decl" open><summary>Lean statement, locked: <code>classical_zero_free_region</code></summary><div class="target" id="statement-ClassicalZeroFree">
+<pre class="shiki stmt"><code><span class="h3">/-- There is `c > 0` such that the Riemann zeta function has no zero `s` with `|Im s| ≥ 3` and</span>
+<span class="h3">`Re s ≥ 1 - c / log |Im s|`. -/</span>
+<span class="h2">theorem</span><span class="h4"> classical_zero_free_region</span> : ∃ c : ℝ, <span class="h1">0</span> &#x3C; c ∧ ∀ s : ℂ, <span class="h1">3</span> ≤ |s.im| → <span class="h1">1</span> - c / Real.log |s.im| ≤ s.re →
+    riemannZeta s ≠ <span class="h1">0</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details>
+</section>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>A disc without zeros <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Let <math><mi>f</mi></math> be analytic, without zeros and at most <math><mi>M</mi></math> in size on a disc of radius <math><mi>R</mi></math> round <math><mi>c</mi></math>. Then <math><mrow><mi>f</mi><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>e</mi><mi class="tml-sml-pad">h</mi></msup></mrow></math> with <math><mrow><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>, and the real part of <math><mi>h</mi></math> is at most <math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>M</mi><mi>/</mi><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Schwarz's lemma turns this into a bound for the derivative:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" stretchy="true">|</mo><mfrac><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mi>f</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="true">|</mo></mrow><mo>=</mo><mi>|</mi><msup><mi>h</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mfrac><mn>2</mn><mi>R</mi></mfrac><mspace width="0.1667em"></mspace><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mi>M</mi><mrow><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></mfrac><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\left|\frac{f'}{f}(c)\right| = |h'(c)| \le \frac{2}{R}\,\log\frac{M}{|f(c)|}.</code></pre></details></div>
+
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>norm_logDeriv_le_of_ne_zero</code></summary>
+<div class="target" id="decl-norm_logDeriv_le_of_ne_zero"><pre class="shiki stmt"><code><span class="h3">/-- Borel–Carathéodory for the logarithm of a function without zeros. -/</span>
+<span class="h2">theorem</span><span class="h4"> norm_logDeriv_le_of_ne_zero</span> {f : ℂ → ℂ} {c : ℂ} {r M : ℝ} (hr : <span class="h1">0</span> &#x3C; r)
+    (hf : DifferentiableOn ℂ f (ball c r)) (h0 : ∀ z ∈ ball c r, f z ≠ <span class="h1">0</span>) (hM : ∀ z ∈ ball c r, ‖f z‖ ≤ M) :
+    ‖logDeriv f c‖ ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / r := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 59 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-norm_logDeriv_le_of_ne_zero"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of norm_logDeriv_le_of_ne_zero"><code><span class="h2">  have</span> hcb : c ∈ ball c r := mem_ball_self hr
+<span class="h2">  have</span> hfc : <span class="h1">0</span> &#x3C; ‖f c‖ := norm_pos_iff.<span class="h1">2</span> (h0 c hcb)
+<span class="h2">  have</span> hd : DifferentiableOn ℂ (logDeriv f) (ball c r) := (hf.deriv isOpen_ball).div hf h0
+  obtain ⟨h, hhc, hh⟩ := hd.isExactOn_ball.with_val_at c <span class="h1">0</span>
+<span class="h2">  have</span> hconst : ∀ z ∈ ball c r, f z * exp (-h z) = f c := <span class="h2">by</span>
+    intro z hz
+<span class="h2">    have</span> hder : ∀ x ∈ ball c r, HasDerivAt (<span class="h2">fun</span> z => f z * exp (-h z)) <span class="h1">0</span> x := <span class="h2">by</span>
+      intro x hx
+<span class="h2">      have</span> h1 := (hf.differentiableAt (isOpen_ball.mem_nhds hx)).hasDerivAt
+      refine (h1.mul (hh x hx).neg.cexp).congr_deriv ?_
+<span class="h2">      have</span> := h0 x hx
+      rw [logDeriv_apply]
+      field_simp
+      ring
+<span class="h2">    have</span> := (convex_ball c r).norm_image_sub_le_of_norm_hasDerivWithin_le (C := <span class="h1">0</span>)
+      (<span class="h2">fun</span> x hx => (hder x hx).hasDerivWithinAt) (<span class="h2">by</span> simp) hcb hz
+    simpa [hhc, sub_eq_zero] <span class="h2">using</span> this
+<span class="h2">  have</span> hre : ∀ z ∈ ball c r, (h z).re ≤ Real.log (M / ‖f c‖) := <span class="h2">by</span>
+    intro z hz
+<span class="h2">    have</span> hfz : f z = f c * exp (h z) := <span class="h2">by</span>
+      rw [← hconst z hz, mul_assoc, ← Complex.exp_add]; simp
+<span class="h2">    have</span> h2 := hM z hz
+    rw [hfz, norm_mul, Complex.norm_exp] at h2
+<span class="h2">    have</span> h3 : Real.exp (h z).re ≤ M / ‖f c‖ := <span class="h2">by</span>
+      rw [le_div_iff₀ hfc]; linarith
+    exact (Real.le_log_iff_exp_le ((Real.exp_pos _).trans_le h3)).<span class="h1">2</span> h3
+<span class="h2">  have</span> hL0 : <span class="h1">0</span> ≤ Real.log (M / ‖f c‖) := <span class="h2">by</span> simpa [hhc] <span class="h2">using</span> hre c hcb
+<span class="h2">  have</span> key : ∀ L : ℝ, Real.log (M / ‖f c‖) &#x3C; L → ‖logDeriv f c‖ ≤ <span class="h1">2</span> * L / r := <span class="h2">by</span>
+    intro L hL
+<span class="h2">    have</span> hLpos : <span class="h1">0</span> &#x3C; L := hL0.trans_lt hL
+<span class="h2">    have</span> hne : ∀ z ∈ ball c r, <span class="h1">2</span> * (L : ℂ) - h z ≠ <span class="h1">0</span> := <span class="h2">by</span>
+      intro z hz he
+<span class="h2">      have</span> := congrArg Complex.re he
+      simp at this
+      linarith [hre z hz]
+<span class="h2">    have</span> hhd : DifferentiableOn ℂ h (ball c r) :=
+<span class="h2">      fun</span> z hz => (hh z hz).differentiableAt.differentiableWithinAt
+<span class="h2">    have</span> hw := norm_deriv_le_div_of_mapsTo_ball (f := <span class="h2">fun</span> z => h z / (<span class="h1">2</span> * (L : ℂ) - h z)) (c := c) (R₂ := <span class="h1">1</span>)
+      (hhd.div (hhd.const_sub _) hne) (<span class="h2">by</span>
+        intro z hz
+        simp only [hhc, zero_div, mem_closedBall, dist_zero_right, norm_div]
+        refine div_le_one_of_le₀ ?_ (norm_nonneg _)
+        rw [← sq_le_sq₀ (<span class="h2">by</span> positivity) (<span class="h2">by</span> positivity), Complex.sq_norm, Complex.sq_norm, normSq_apply, normSq_apply]
+<span class="h2">        have</span> := hre z hz
+        simp
+        nlinarith) hr
+<span class="h2">    have</span> hdw : HasDerivAt (<span class="h2">fun</span> z => h z / (<span class="h1">2</span> * (L : ℂ) - h z)) (logDeriv f c / (<span class="h1">2</span> * L)) c := <span class="h2">by</span>
+      refine ((hh c hcb).div ((hh c hcb).const_sub _) (hne c hcb)).congr_deriv ?_
+<span class="h2">      have</span> : (L : ℂ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast hLpos.ne'
+      simp only [hhc]
+      field_simp
+      ring
+    rw [hdw.deriv, norm_div, norm_mul, Complex.norm_real, Real.norm_of_nonneg hLpos.le, Complex.norm_ofNat,
+      div_le_iff₀ (<span class="h2">by</span> positivity)] at hw
+<span class="h2">    calc</span> _ ≤ _ := hw
+      _ = _ := <span class="h2">by</span> ring
+  refine le_of_forall_pos_le_add <span class="h2">fun</span> ε hε => ?_
+  refine (key (Real.log (M / ‖f c‖) + ε * r / <span class="h1">2</span>) (<span class="h2">by</span> linarith [mul_pos hε hr])).trans (le_of_eq ?_)
+  field_simp</code></pre>
+<p class="small"><a href="#lean-Local">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Take the zeros out, one at a time <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>If <math><mi>f</mi></math> has a zero <math><mi>ρ</mi></math> in the disc, divide by the factor that vanishes at <math><mi>ρ</mi></math> and has size <math><mn>1</mn></math> on the circle. The quotient is still at most <math><mi>M</mi></math>. At the centre, the division takes</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mn>1</mn><mrow><mi>c</mi><mo>−</mo><mi>ρ</mi></mrow></mfrac><mo>−</mo><mfrac><mrow><mover accent="true" class="tml-overline"><mrow><mi>c</mi><mo>−</mo><mi>ρ</mi></mrow><mo stretchy="true">‾</mo></mover></mrow><msup><mi>R</mi><mn class="tml-med-pad">2</mn></msup></mfrac></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\frac{1}{c - \rho} - \frac{\overline{c - \rho}}{R^2}</code></pre></details></div>
+<p class="cont">out of <math><mrow><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mi>/</mi><mi>f</mi></mrow></math>. Its real part is not negative when <math><mi>ρ</mi></math> lies to the left of <math><mi>c</mi></math>. So each zero we know lowers the bound of <math><mrow><mo form="prefix" stretchy="false">−</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><msup><mi>f</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-lrg-pad">′</mo></msup><mi>f</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and the others may be left out.</p>
+<p>The process stops: each division by a zero in a smaller disc of radius <math><mi>r</mi></math> makes the value at the centre larger by at least the factor <math><mrow><mi>R</mi><mi>/</mi><mi>r</mi></mrow></math>, but that value never exceeds <math><mi>M</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_div_blaschke</code></summary>
+<div class="target" id="decl-exists_div_blaschke"><pre class="shiki stmt"><code><span class="h3">/-- Divide `f` by the Blaschke factor of one zero. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_div_blaschke</span> {f : ℂ → ℂ} {c ρ : ℂ} {R M : ℝ} (hR : <span class="h1">0</span> &#x3C; R) (hf : AnalyticOnNhd ℂ f (closedBall c R))
+    (hc : f c ≠ <span class="h1">0</span>) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M) (hρ : ρ ∈ ball c R) (hfρ : f ρ = <span class="h1">0</span>) :
+    ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (closedBall c R) ∧ (∀ z ∈ closedBall c R, ‖g z‖ ≤ M) ∧
+      (∀ z ∈ closedBall c R, g z = <span class="h1">0</span> → f z = <span class="h1">0</span>) ∧ (∀ z, z ≠ ρ → f z = <span class="h1">0</span> → g z = <span class="h1">0</span>) ∧
+      ‖g c‖ * ‖c - ρ‖ = ‖f c‖ * R ∧
+      (logDeriv f c).re = (logDeriv g c).re + (((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 66 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_div_blaschke"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_div_blaschke"><code><span class="h2">  have</span> hRC : (R : ℂ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast hR.ne'
+<span class="h2">  have</span> hcρ : c - ρ ≠ <span class="h1">0</span> := <span class="h2">by</span>
+    intro h; rw [sub_eq_zero] at h; exact hc (h ▸ hfρ)
+<span class="h2">  have</span> hcb : c ∈ closedBall c R := mem_closedBall_self hR.le
+<span class="h2">  have</span> hfe : ∀ z, f z = (z - ρ) * dslope f ρ z := <span class="h2">fun</span> z => <span class="h2">by</span>
+    simpa <span class="h2">using</span> (sub_smul_dslope_of_zero hfρ z).symm
+  set u : ℂ → ℂ := <span class="h2">fun</span> z => (R ^ <span class="h1">2</span> - (starRingEnd ℂ) (ρ - c) * (z - c)) / R <span class="h2">with</span> hu
+<span class="h2">  have</span> hud : ∀ z, HasDerivAt u (-(starRingEnd ℂ) (ρ - c) / R) z := <span class="h2">by</span>
+    intro z
+    refine (((((hasDerivAt_id z).sub_const c).const_mul ((starRingEnd ℂ) (ρ - c))).const_sub
+      ((R : ℂ) ^ <span class="h1">2</span>)).div_const (R : ℂ)).congr_deriv (<span class="h2">by</span> ring)
+<span class="h2">  have</span> hu0 : ∀ z ∈ closedBall c R, u z ≠ <span class="h1">0</span> := <span class="h2">by</span>
+    intro z hz h
+    rw [hu] at h
+    simp only [div_eq_zero_iff, hRC, or_false, sub_eq_zero] at h
+<span class="h2">    have</span> h1 := congrArg norm h
+    rw [norm_mul, norm_pow, Complex.norm_real, Complex.norm_conj, Real.norm_of_nonneg hR.le] at h1
+    rw [mem_closedBall, dist_eq_norm] at hz
+    rw [mem_ball, dist_eq_norm] at hρ
+    nlinarith [norm_nonneg (ρ - c), norm_nonneg (z - c)]
+<span class="h2">  have</span> huc : u c = R := <span class="h2">by</span> simp only [hu, sub_self, mul_zero, sub_zero]; field_simp
+<span class="h2">  have</span> hds : AnalyticOnNhd ℂ (dslope f ρ) (closedBall c R) := hf.dslope ρ
+<span class="h2">  have</span> hua : AnalyticOnNhd ℂ u (closedBall c R) := <span class="h2">by</span>
+    intro z _
+<span class="h2">    have</span> : Differentiable ℂ u := <span class="h2">fun</span> z => (hud z).differentiableAt
+    exact this.analyticAt z
+<span class="h2">  have</span> hga := hds.mul hua
+<span class="h2">  have</span> hdc : dslope f ρ c ≠ <span class="h1">0</span> := <span class="h2">fun</span> h => hc (<span class="h2">by</span> rw [hfe, h, mul_zero])
+  refine ⟨<span class="h2">fun</span> z => dslope f ρ z * u z, hga, ?_, ?_, ?_, ?_, ?_⟩
+  · intro z hz
+    rw [← closure_ball c hR.ne'] at hz
+    refine norm_le_of_forall_mem_frontier_norm_le (f := <span class="h2">fun</span> z => dslope f ρ z * u z) isBounded_ball
+      (DifferentiableOn.diffContOnCl ?_) ?_ hz
+    · rw [closure_ball c hR.ne']; exact hga.differentiableOn
+    · intro w hw
+      rw [frontier_ball c hR.ne'] at hw
+      refine le_trans (le_of_eq ?_) (hM w (sphere_subset_closedBall hw))
+      rw [hfe w, norm_mul, norm_mul, mul_comm]
+      congr <span class="h1">1</span>
+      rw [mem_sphere, dist_eq_norm] at hw
+<span class="h2">      have</span> h1 : (R : ℂ) ^ <span class="h1">2</span> = (starRingEnd ℂ) (w - c) * (w - c) := <span class="h2">by</span>
+        rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, hw]; push_cast; ring
+<span class="h2">      have</span> h2 : u w = (starRingEnd ℂ) (w - ρ) * (w - c) / R := <span class="h2">by</span>
+        simp only [hu]; rw [h1]; simp only [map_sub]; ring
+      rw [h2, norm_div, norm_mul, Complex.norm_conj, hw, Complex.norm_real, Real.norm_of_nonneg hR.le]
+      field_simp
+  · intro z hz h
+    rw [hfe, (mul_eq_zero.<span class="h1">1</span> h).resolve_right (hu0 z hz), mul_zero]
+  · intro z hz h
+    rw [hfe] at h
+    simp [(mul_eq_zero.<span class="h1">1</span> h).resolve_left (sub_ne_zero.<span class="h1">2</span> hz)]
+  · simp only
+    rw [huc, hfe c, norm_mul, norm_mul, Complex.norm_real, Real.norm_of_nonneg hR.le]; ring
+  · <span class="h2">have</span> e1 : logDeriv f c = (c - ρ)⁻¹ + logDeriv (dslope f ρ) c := <span class="h2">by</span>
+<span class="h2">      have</span> : f = <span class="h2">fun</span> z => (z - ρ) * dslope f ρ z := funext hfe
+      conv_lhs => rw [this]
+      change logDeriv ((<span class="h2">fun</span> z => z - ρ) * dslope f ρ) c = _
+      rw [logDeriv_mul (f := <span class="h2">fun</span> z => z - ρ) c hcρ hdc (<span class="h2">by</span> fun_prop) (hds c hcb).differentiableAt]
+      simp [logDeriv_apply]
+    change _ = (logDeriv (dslope f ρ * u) c).re + _
+    rw [e1, logDeriv_mul c hdc (hu0 c hcb) (hds c hcb).differentiableAt (hud c).differentiableAt,
+      logDeriv_apply u, (hud c).deriv, huc]
+<span class="h2">    have</span> e2 : (-(starRingEnd ℂ) (ρ - c) / (R : ℂ) / R) = (((R ^ <span class="h1">2</span>)⁻¹ : ℝ) : ℂ) * (starRingEnd ℂ) (c - ρ) := <span class="h2">by</span>
+      push_cast; simp only [map_sub]; field_simp; ring
+    rw [e2, add_re, add_re, re_ofReal_mul, conj_re, sub_re]
+    ring</code></pre>
+<p class="small"><a href="#lean-Local">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>blaschke_term_nonneg</code></summary>
+<div class="target" id="decl-blaschke_term_nonneg"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> blaschke_term_nonneg</span> {c ρ : ℂ} {R : ℝ} (hρ : ρ ∈ ball c R) (h : ρ.re ≤ c.re) :
+<span class="h1">    0</span> ≤ ((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-blaschke_term_nonneg"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of blaschke_term_nonneg"><code>  rw [mem_ball', dist_eq_norm] at hρ
+  rcases eq_or_ne (c - ρ) <span class="h1">0</span><span class="h2"> with</span> h0 | h0
+  · <span class="h2">have</span> := congrArg Complex.re h0
+    rw [sub_re, zero_re] at this
+    simp [h0, this]
+  · <span class="h2">have</span> hp := norm_pos_iff.<span class="h1">2</span> h0
+    rw [inv_re, sub_re, sub_nonneg, Complex.normSq_eq_norm_sq]
+    exact div_le_div_of_nonneg_left (<span class="h2">by</span> linarith) (<span class="h2">by</span> positivity) (<span class="h2">by</span> gcongr)</code></pre>
+<p class="small"><a href="#lean-Local">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>neg_re_logDeriv_le_aux</code></summary>
+<div class="target" id="decl-neg_re_logDeriv_le_aux"><pre class="shiki stmt"><code><span class="h3">/-- The bound with the radius `r &#x3C; R`. Each division multiplies the size at the centre by at least `R / r`, so there</span>
+<span class="h3">are at most `n` of them. -/</span>
+<span class="h2">theorem</span><span class="h4"> neg_re_logDeriv_le_aux</span> {c : ℂ} {r R M : ℝ} (hr : <span class="h1">0</span> &#x3C; r) (hrR : r &#x3C; R) (n : ℕ) :
+    ∀ f : ℂ → ℂ, AnalyticOnNhd ℂ f (closedBall c R) → f c ≠ <span class="h1">0</span> → (∀ z ∈ closedBall c R, ‖f z‖ ≤ M) →
+      (∀ z ∈ closedBall c R, f z = <span class="h1">0</span> → z.re ≤ c.re) → M &#x3C; ‖f c‖ * (R / r) ^ n →
+      -(logDeriv f c).re ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / r := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 29 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-neg_re_logDeriv_le_aux"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of neg_re_logDeriv_le_aux"><code><span class="h2">  have</span> hR := hr.trans hrR
+<span class="h2">  have</span> hcb : c ∈ closedBall c R := mem_closedBall_self hR.le
+  induction n <span class="h2">with</span>
+  | zero => intro f _ _ hM _ h; linarith [hM c hcb, pow_zero (R / r), mul_one ‖f c‖]
+  | succ n ih =>
+    intro f hf hc hM hleft hn
+<span class="h2">    have</span> hsub : ball c r ⊆ closedBall c R := (ball_subset_ball hrR.le).trans ball_subset_closedBall
+    by_cases hz : ∃ ρ ∈ ball c r, f ρ = <span class="h1">0</span>
+    · obtain ⟨ρ, hρ, hfρ⟩ := hz
+<span class="h2">      have</span> hρR := ball_subset_ball hrR.le hρ
+      obtain ⟨g, hg, hgM, hgf, -, hgc, hlog⟩ := exists_div_blaschke hR hf hc hM hρR hfρ
+<span class="h2">      have</span> hgc0 : g c ≠ <span class="h1">0</span> := <span class="h2">fun</span> h => hc (hgf c hcb h)
+<span class="h2">      have</span> hfp := norm_pos_iff.<span class="h1">2</span> hc
+<span class="h2">      have</span> hle : ‖f c‖ * (R / r) ≤ ‖g c‖ := <span class="h2">by</span>
+        rw [mem_ball', dist_eq_norm] at hρ
+        rw [← mul_div_assoc, ← hgc, div_le_iff₀ hr]
+        gcongr
+<span class="h2">      have</span> hle' : ‖f c‖ ≤ ‖g c‖ :=
+        (le_mul_of_one_le_right hfp.le ((one_le_div hr).<span class="h1">2</span> hrR.le)).trans hle
+<span class="h2">      have</span> h1 := ih g hg hgc0 hgM (<span class="h2">fun</span> z hz h => hleft z hz (hgf z hz h)) (hn.trans_le (<span class="h2">by</span>
+        rw [pow_succ', ← mul_assoc]; gcongr))
+<span class="h2">      have</span> h2 := blaschke_term_nonneg hρR (hleft ρ (hsub hρ) hfρ)
+<span class="h2">      have</span> h3 : <span class="h1">2</span> * Real.log (M / ‖g c‖) / r ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / r := <span class="h2">by</span>
+<span class="h2">        have</span> := log_div_anti hfp hle' (hgM c hcb)
+        gcongr
+      linarith
+    · push Not at hz
+<span class="h2">      have</span> h1 := norm_logDeriv_le_of_ne_zero hr (hf.differentiableOn.mono hsub) hz (<span class="h2">fun</span> z hz => hM z (hsub hz))
+      linarith [neg_le_abs (logDeriv f c).re, abs_re_le_norm (logDeriv f c)]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-norm_logDeriv_le_of_ne_zero" title="Lean lemma, proved here: norm_logDeriv_le_of_ne_zero"><code>norm_logDeriv_le_of_ne_zero</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_div_blaschke" title="Lean lemma, proved here: exists_div_blaschke"><code>exists_div_blaschke</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-blaschke_term_nonneg" title="Lean lemma, proved here: blaschke_term_nonneg"><code>blaschke_term_nonneg</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-log_div_anti" title="Lean lemma, proved here: log_div_anti"><code>log_div_anti</code></button></p><p class="small"><a href="#lean-Local">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>neg_re_logDeriv_le</code></summary>
+<div class="target" id="decl-neg_re_logDeriv_le"><pre class="shiki stmt"><code><span class="h3">/-- Let `f` be analytic and at most `M` in size on a disc round `c`, with no zero to the right of `c`. Then every</span>
+<span class="h3">finite set of zeros in the open disc lowers the bound of `-Re (f' / f) c`. -/</span>
+<span class="h2">theorem</span><span class="h4"> neg_re_logDeriv_le</span> {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : <span class="h1">0</span> &#x3C; R) (hf : AnalyticOnNhd ℂ f (closedBall c R))
+    (hc : f c ≠ <span class="h1">0</span>) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M) (hleft : ∀ z ∈ closedBall c R, f z = <span class="h1">0</span> → z.re ≤ c.re)
+    (Z : Finset ℂ) (hZ : ∀ ρ ∈ Z, ρ ∈ ball c R ∧ f ρ = <span class="h1">0</span>) :
+    -(logDeriv f c).re ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / R - ∑ ρ ∈ Z, (((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 22 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-neg_re_logDeriv_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of neg_re_logDeriv_le"><code>  classical
+<span class="h2">  have</span> hcb : c ∈ closedBall c R := mem_closedBall_self hR.le
+  induction Z <span class="h2">using</span> Finset.induction_on generalizing f <span class="h2">with</span>
+  | empty => simpa <span class="h2">using</span> neg_re_logDeriv_le_empty hR hf hc hM hleft
+  | insert ρ Z hρZ ih =>
+    obtain ⟨hρ, hfρ⟩ := hZ ρ (Finset.mem_insert_self _ _)
+    obtain ⟨g, hg, hgM, hgf, hfg, hgc, hlog⟩ := exists_div_blaschke hR hf hc hM hρ hfρ
+<span class="h2">    have</span> hgc0 : g c ≠ <span class="h1">0</span> := <span class="h2">fun</span> h => hc (hgf c hcb h)
+<span class="h2">    have</span> hfp := norm_pos_iff.<span class="h1">2</span> hc
+<span class="h2">    have</span> hle : ‖f c‖ ≤ ‖g c‖ := <span class="h2">by</span>
+      rw [mem_ball', dist_eq_norm] at hρ
+      refine le_of_mul_le_mul_right ?_ hR
+      rw [← hgc]
+      gcongr
+<span class="h2">    have</span> h1 := ih hg hgc0 hgM (<span class="h2">fun</span> z hz h => hleft z hz (hgf z hz h)) (<span class="h2">fun</span> z hz =>
+      ⟨(hZ z (Finset.mem_insert_of_mem hz)).<span class="h1">1</span>,
+        hfg z (<span class="h2">fun</span> h => hρZ (h ▸ hz)) (hZ z (Finset.mem_insert_of_mem hz)).<span class="h1">2</span>⟩)
+<span class="h2">    have</span> h3 : <span class="h1">2</span> * Real.log (M / ‖g c‖) / R ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / R := <span class="h2">by</span>
+<span class="h2">      have</span> := log_div_anti hfp hle (hgM c hcb)
+      gcongr
+    rw [Finset.sum_insert hρZ]
+    linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_div_blaschke" title="Lean lemma, proved here: exists_div_blaschke"><code>exists_div_blaschke</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-log_div_anti" title="Lean lemma, proved here: log_div_anti"><code>log_div_anti</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_le_empty" title="Lean lemma, proved here: neg_re_logDeriv_le_empty"><code>neg_re_logDeriv_le_empty</code></button></p><p class="small"><a href="#lean-Local">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Three facts about zeta <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>- Near <math><mn>1</mn></math>, <math><mrow><mo form="prefix" stretchy="false">−</mo><mfrac><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>ζ</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mfrac><mn>1</mn><mrow><mi>σ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>C</mi></mrow></math>, because the pole is simple.
+- For <math><mrow><mi>σ</mi><mo>&gt;</mo><mn>1</mn></mrow></math>, <math><mrow><mo form="prefix" stretchy="false">−</mo><mfrac><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>ζ</mi></mfrac></mrow></math> is the sum of <math><mrow><mrow><mi mathvariant="normal">Λ</mi><mspace></mspace></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><msup><mi>n</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>s</mi></mrow></msup></mrow></math>. As <math><mrow><mn>3</mn><mo>+</mo><mn>4</mn><mrow><mspace width="0.1667em"></mspace><mi>cos</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>θ</mi><mo>+</mo><mrow><mi>cos</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>θ</mi><mo>=</mo><mn>2</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mrow><mi>cos</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>θ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>≥</mo><mn>0</mn></mrow></math>,</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn><mspace width="0.1667em"></mspace><mfrac><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>ζ</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mn>4</mn><mspace width="0.1667em"></mspace><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>ζ</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><msup><mi>ζ</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mi>ζ</mi></mfrac><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo>+</mo><mn>2</mn><mi>i</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mn>0.</mn></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>-3\,\frac{\zeta'}{\zeta}(\sigma) - 4 \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + it) - \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + 2it) \ge 0.</code></pre></details></div>
+<p class="cont">- In a disc of radius <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> round <math><mrow><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math>, zeta is at most <math><mrow><mi>C</mi><mi>|</mi><mi>t</mi><mi>|</mi></mrow></math>. At the centre it is at least <math><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>σ</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mi>C</mi></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>neg_re_logDeriv_zeta_le_pole</code></summary>
+<div class="target" id="decl-neg_re_logDeriv_zeta_le_pole"><pre class="shiki stmt"><code><span class="h3">/-- The pole of zeta at 1 is simple, so near 1 the logarithmic derivative is `-1 / (σ - 1)` up to a constant. -/</span>
+<span class="h2">theorem</span><span class="h4"> neg_re_logDeriv_zeta_le_pole</span> : ∃ C : ℝ, <span class="h1">0</span> &#x3C; C ∧ ∀ σ : ℝ, <span class="h1">1</span> &#x3C; σ → σ ≤ <span class="h1">2</span> →
+    -(logDeriv riemannZeta (σ : ℂ)).re ≤ <span class="h1">1</span> / (σ - <span class="h1">1</span>) + C := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 14 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-neg_re_logDeriv_zeta_le_pole"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of neg_re_logDeriv_zeta_le_pole"><code><span class="h2">  have</span> hc : ContinuousOn (<span class="h2">fun</span> σ : ℝ => logDeriv riemannZeta₁ (σ : ℂ)) (Set.Icc <span class="h1">1</span><span class="h1"> 2</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> hd : Continuous (deriv riemannZeta₁) :=
+      (differentiable_riemannZeta₁.contDiff (n := <span class="h1">1</span>)).continuous_deriv le_rfl
+    exact (hd.comp continuous_ofReal).continuousOn.div
+      (differentiable_riemannZeta₁.continuous.comp continuous_ofReal).continuousOn
+<span class="h2">      fun</span> σ hσ => zeta₁_ne_zero (<span class="h2">by</span> simpa <span class="h2">using</span> hσ.<span class="h1">1</span>)
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn hc
+  refine ⟨|C| + <span class="h1">1</span>, <span class="h2">by</span> positivity, <span class="h2">fun</span> σ h1 h2 => ?_⟩
+<span class="h2">  have</span> hb := (abs_re_le_norm _).trans (hC σ ⟨h1.le, h2⟩)
+<span class="h2">  have</span> hne : (σ : ℂ) ≠ <span class="h1">1</span> := <span class="h2">by</span> exact_mod_cast h1.ne'
+<span class="h2">  have</span> hre : ((σ : ℂ) - <span class="h1">1</span>)⁻¹.re = <span class="h1">1</span> / (σ - <span class="h1">1</span>) := <span class="h2">by</span>
+    rw [← ofReal_one, ← ofReal_sub, ← ofReal_inv, ofReal_re, one_div]
+  rw [logDeriv_zeta_eq (<span class="h2">by</span> simpa <span class="h2">using</span> h1.le) hne, add_re, neg_re, hre]
+  linarith [neg_abs_le (logDeriv riemannZeta₁ (σ : ℂ)).re, le_abs_self C]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-zeta₁_ne_zero" title="Lean lemma, proved here: zeta₁_ne_zero"><code>zeta₁_ne_zero</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-logDeriv_zeta_eq" title="Lean lemma, proved here: logDeriv_zeta_eq"><code>logDeriv_zeta_eq</code></button></p><p class="small"><a href="#lean-Zeta">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>three_four_one</code></summary>
+<div class="target" id="decl-three_four_one"><pre class="shiki stmt"><code><span class="h3">/-- The inequality `3 + 4 cos θ + cos 2θ ≥ 0`, summed over the prime powers. -/</span>
+<span class="h2">theorem</span><span class="h4"> three_four_one</span> {σ : ℝ} (hσ : <span class="h1">1</span> &#x3C; σ) (t : ℝ) :
+<span class="h1">    0</span> ≤ <span class="h1">3</span> * -(logDeriv riemannZeta (σ : ℂ)).re + <span class="h1">4</span> * -(logDeriv riemannZeta (σ + t * I)).re +
+      -(logDeriv riemannZeta (σ + (<span class="h1">2</span> * t : ℝ) * I)).re := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_four_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_four_one"><code><span class="h2">  have</span> h0 := hasSum_logDeriv hσ <span class="h1">0</span>
+  rw [ofReal_zero, zero_mul, add_zero] at h0
+  refine (((h0.mul_left <span class="h1">3</span>).add ((hasSum_logDeriv hσ t).mul_left <span class="h1">4</span>)).add (hasSum_logDeriv hσ (<span class="h1">2</span> * t))).nonneg
+<span class="h2">    fun</span> n => ?_
+<span class="h2">  have</span> ha : <span class="h1">0</span> ≤ ArithmeticFunction.vonMangoldt n * Real.exp (-(σ * Real.log n)) :=
+    mul_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.exp_pos _).le
+  rw [zero_mul, Real.cos_zero, mul_assoc <span class="h1">2</span> t, Real.cos_two_mul]
+  nlinarith [mul_nonneg ha (sq_nonneg (<span class="h1">1</span> + Real.cos (t * Real.log n)))]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-hasSum_logDeriv" title="Lean lemma, proved here: hasSum_logDeriv"><code>hasSum_logDeriv</code></button></p><p class="small"><a href="#lean-Zeta">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>inv_norm_zeta_le</code></summary>
+<div class="target" id="decl-inv_norm_zeta_le"><pre class="shiki stmt"><code><span class="h2">open</span> ArithmeticFunction <span class="h2">in</span>
+<span class="h3">/-- `1 / |ζ(s)| ≤ ζ(σ)`, from the series of the Möbius function. -/</span>
+<span class="h2">theorem</span><span class="h4"> inv_norm_zeta_le</span> {s : ℂ} (hs : <span class="h1">1</span> &#x3C; s.re) : ‖riemannZeta s‖⁻¹ ≤ ‖riemannZeta (s.re : ℂ)‖ := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 17 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-inv_norm_zeta_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of inv_norm_zeta_le"><code><span class="h2">  have</span> hsum : Summable <span class="h2">fun</span> n : ℕ => <span class="h1">1</span> / (n : ℝ) ^ s.re := Real.summable_one_div_nat_rpow.<span class="h1">2</span> hs
+<span class="h2">  have</span> e : riemannZeta (s.re : ℂ) = ((∑' n : ℕ, <span class="h1">1</span> / (n : ℝ) ^ s.re : ℝ) : ℂ) := <span class="h2">by</span>
+    rw [zeta_eq_tsum_one_div_nat_cpow (<span class="h2">by</span> simpa <span class="h2">using</span> hs), ofReal_tsum]
+    refine tsum_congr <span class="h2">fun</span> n => ?_
+    rw [ofReal_div, ofReal_one, ofReal_cpow n.cast_nonneg, ofReal_natCast]
+<span class="h2">  have</span> hμ : (riemannZeta s)⁻¹ = LSeries (<span class="h2">fun</span> n => (moebius n : ℂ)) s := <span class="h2">by</span>
+<span class="h2">    have</span> h := LSeries_zeta_mul_Lseries_moebius hs
+    rw [LSeries_zeta_eq_riemannZeta hs] at h
+    exact inv_eq_of_mul_eq_one_right h
+  rw [← norm_inv, hμ, e, norm_real, Real.norm_of_nonneg (tsum_nonneg <span class="h2">fun</span> n => <span class="h2">by</span> positivity)]
+  refine tsum_of_norm_bounded hsum.hasSum <span class="h2">fun</span> n => ?_
+  rw [LSeries.norm_term_eq]
+  split_ifs <span class="h2">with</span> hn
+  · positivity
+  · gcongr
+    rw [norm_intCast]
+    exact_mod_cast abs_moebius_le_one</code></pre>
+<p class="small"><a href="#lean-Zeta">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>zeta_in_disc</code></summary>
+<div class="target" id="decl-zeta_in_disc"><pre class="shiki stmt"><code><span class="h3">/-- In a disc of radius 1/2 round `s`, to the right of `Re s = 1`, zeta is at most a constant times the height, and</span>
+<span class="h3">at the centre it is not too small. -/</span>
+<span class="h2">theorem</span><span class="h4"> zeta_in_disc</span> : ∃ C : ℝ, <span class="h1">1</span> ≤ C ∧ ∀ s : ℂ, <span class="h1">3</span> ≤ |s.im| → <span class="h1">1</span> &#x3C; s.re → s.re ≤ <span class="h1">2</span> →
+    (∀ z ∈ closedBall s (<span class="h1">1</span> / <span class="h1">2</span>), z ≠ <span class="h1">1</span> ∧ ‖riemannZeta z‖ ≤ C * |s.im|) ∧ (s.re - <span class="h1">1</span>) / C ≤ ‖riemannZeta s‖ := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 44 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-zeta_in_disc"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of zeta_in_disc"><code>  obtain ⟨K, hK⟩ : ∃ K, K = ∑' n : ℕ, (n + <span class="h1">1</span> : ℝ) ^ (-(<span class="h1">1</span> / <span class="h1">2</span>) - <span class="h1">1</span> : ℝ) := ⟨_, rfl⟩
+<span class="h2">  have</span> hK0 : <span class="h1">0</span> ≤ K := hK ▸ tsum_nonneg <span class="h2">fun</span> n => <span class="h2">by</span> positivity
+  refine ⟨<span class="h1">1</span> + <span class="h1">2</span> * K, <span class="h2">by</span> linarith, <span class="h2">fun</span> s ht h1 h2 => ⟨<span class="h2">fun</span> z hz => ?_, ?_⟩⟩
+  · rw [mem_closedBall, dist_eq] at hz
+<span class="h2">    have</span> hr := abs_le.<span class="h1">1</span> ((abs_re_le_norm _).trans hz)
+<span class="h2">    have</span> hi := (abs_im_le_norm _).trans hz
+    rw [sub_re] at hr
+    rw [sub_im] at hi
+<span class="h2">    have</span> hi1 : |s.im| ≤ |z.im| + <span class="h1">1</span> / <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">      have</span> := abs_sub_abs_le_abs_sub s.im z.im
+      rw [abs_sub_comm] at this
+      linarith
+<span class="h2">    have</span> hi2 : |z.im| ≤ |s.im| + <span class="h1">1</span> / <span class="h1">2</span> := <span class="h2">by</span> linarith [abs_sub_abs_le_abs_sub z.im s.im]
+<span class="h2">    have</span> hne : z ≠ <span class="h1">1</span> := <span class="h2">by</span>
+      rintro rfl
+      simp at hi1
+      linarith
+    refine ⟨hne, ?_⟩
+<span class="h2">    have</span> h3 := ZetaZeros.norm_zeta_le (<span class="h2">by</span> norm_num : (<span class="h1">0</span> : ℝ) &#x3C; <span class="h1">1</span> / <span class="h1">2</span>) (<span class="h2">by</span> linarith : <span class="h1">1</span> / <span class="h1">2</span> ≤ z.re) hne
+    rw [← hK] at h3
+<span class="h2">    have</span> h4 : ‖z - <span class="h1">1</span>‖⁻¹ ≤ <span class="h1">1</span> := <span class="h2">by</span>
+      apply inv_le_one_of_one_le₀
+<span class="h2">      have</span> := abs_im_le_norm (z - <span class="h1">1</span>)
+      rw [sub_im, one_im, sub_zero] at this
+      linarith
+<span class="h2">    have</span> h5 : ‖z‖ ≤ <span class="h1">2</span> * |s.im| := <span class="h2">by</span>
+<span class="h2">      have</span> := norm_le_abs_re_add_abs_im z
+      rw [abs_of_pos (<span class="h2">by</span> linarith : <span class="h1">0</span> &#x3C; z.re)] at this
+      linarith
+    nlinarith [mul_le_mul_of_nonneg_right h5 hK0]
+  · <span class="h2">have</span> hx : <span class="h1">0</span> &#x3C; s.re - <span class="h1">1</span> := <span class="h2">by</span> linarith
+<span class="h2">    have</span> hne : (s.re : ℂ) ≠ <span class="h1">1</span> := <span class="h2">by</span> exact_mod_cast h1.ne'
+<span class="h2">    have</span> h3 := ZetaZeros.norm_zeta_le (<span class="h2">by</span> norm_num : (<span class="h1">0</span> : ℝ) &#x3C; <span class="h1">1</span> / <span class="h1">2</span>)
+      (<span class="h2">by</span> rw [ofReal_re]; linarith : <span class="h1">1</span> / <span class="h1">2</span> ≤ (s.re : ℂ).re) hne
+    rw [← hK, ← ofReal_one, ← ofReal_sub, norm_real, norm_real, Real.norm_of_nonneg hx.le,
+      Real.norm_of_nonneg (<span class="h2">by</span> linarith)] at h3
+<span class="h2">    have</span> h4 : (s.re - <span class="h1">1</span>)⁻¹ + s.re * K ≤ (<span class="h1">1</span> + <span class="h1">2</span> * K) / (s.re - <span class="h1">1</span>) := <span class="h2">by</span>
+      rw [le_div_iff₀ hx, add_mul, inv_mul_cancel₀ hx.ne']
+<span class="h2">      have</span> : s.re * K * (s.re - <span class="h1">1</span>) ≤ <span class="h1">2</span> * K * <span class="h1">1</span> := <span class="h2">by</span> gcongr; linarith
+      linarith
+<span class="h2">    have</span> h5 := (inv_norm_zeta_le h1).trans (<span class="h2">by</span> simpa <span class="h2">using</span> h3.trans h4)
+<span class="h2">    have</span> h6 : <span class="h1">0</span> &#x3C; ‖riemannZeta s‖ := norm_pos_iff.<span class="h1">2</span> (riemannZeta_ne_zero_of_one_lt_re h1)
+    rw [← inv_div]
+    exact inv_le_of_inv_le₀ h6 h5</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-inv_norm_zeta_le" title="Lean lemma, proved here: inv_norm_zeta_le"><code>inv_norm_zeta_le</code></button></p><p class="small"><a href="#lean-Zeta">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Together <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Let <math><mrow><mi>σ</mi><mo>=</mo><mn>1</mn><mo>+</mo><mi>a</mi><mi>/</mi><mi>L</mi></mrow></math>. The disc round <math><mrow><mi>σ</mi><mo>+</mo><mi>i</mi><mi>t</mi></mrow></math> contains the zero, and the disc round <math><mrow><mi>σ</mi><mo>+</mo><mn>2</mn><mi>i</mi><mi>t</mi></mrow></math> needs none. With the third fact, both bounds are a constant times <math><mrow><mi>L</mi><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mn>1</mn><mi>a</mi></mfrac></mrow></math>. Put into the inequality, this gives</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mfrac><mn>4</mn><mrow><mi>σ</mi><mo>−</mo><mi>β</mi></mrow></mfrac><mo>≤</mo><mfrac><mn>3</mn><mrow><mi>σ</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>+</mo><mi>K</mi><mo>+</mo><mn>40</mn><mi>L</mi><mo>+</mo><mn>20</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mo>=</mo><mfrac><mrow><mn>3</mn><mi>L</mi></mrow><mi>a</mi></mfrac><mo>+</mo><mi>K</mi><mo>+</mo><mn>40</mn><mi>L</mi><mo>+</mo><mn>20</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mfrac><mn>1</mn><mi>a</mi></mfrac><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\frac{4}{\sigma - \beta} \le \frac{3}{\sigma - 1} + K + 40L + 20\log\frac1a = \frac{3L}{a} + K + 40L + 20\log\frac1a.</code></pre></details></div>
+
+<p>For a small <math><mi>a</mi></math>, the last three terms are at most <math><mfrac><mi>L</mi><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math>. If <math><mi>β</mi></math> were at least <math><mrow><mn>1</mn><mo>−</mo><mfrac><mi>a</mi><mrow><mn>8</mn><mi>L</mi></mrow></mfrac></mrow></math>, then <math><mrow><mi>σ</mi><mo>−</mo><mi>β</mi><mo>≤</mo><mfrac><mrow><mn>9</mn><mi>a</mi></mrow><mrow><mn>8</mn><mi>L</mi></mrow></mfrac></mrow></math>, and the left side would be at least <math><mrow><mfrac><mn>32</mn><mn>9</mn></mfrac><mo>⋅</mo><mfrac><mi>L</mi><mi>a</mi></mfrac></mrow></math>. But <math><mrow><mfrac><mn>32</mn><mn>9</mn></mfrac><mo>&gt;</mo><mfrac><mn>7</mn><mn>2</mn></mfrac></mrow></math>, a contradiction. So the region is free of zeros with <math><mrow><mi>c</mi><mo>=</mo><mi>a</mi><mi>/</mi><mn>8</mn></mrow></math>. The four beats the three: that is the whole secret.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_small</code></summary>
+<div class="target" id="decl-exists_small"><pre class="shiki stmt"><code><span class="h3">/-- A small constant beats a constant and a logarithm. -/</span>
+<span class="h2">lemma</span><span class="h4"> exists_small</span> (K : ℝ) (hK : <span class="h1">0</span> ≤ K) :
+    ∃ a : ℝ, <span class="h1">0</span> &#x3C; a ∧ a ≤ <span class="h1">1</span> / <span class="h1">8</span> ∧ a * (K + <span class="h1">40</span>) + <span class="h1">20</span> * (a * Real.log (<span class="h1">1</span> / a)) ≤ <span class="h1">1</span> / <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 17 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_small"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_small"><code>  obtain ⟨b, hb⟩ : ∃ b : ℝ, b = <span class="h1">1</span> / (<span class="h1">2</span> * (K + <span class="h1">80</span>)) := ⟨_, rfl⟩
+<span class="h2">  have</span> hb0 : <span class="h1">0</span> &#x3C; b := <span class="h2">by</span> rw [hb]; positivity
+<span class="h2">  have</span> hbK : b * (K + <span class="h1">80</span>) = <span class="h1">1</span> / <span class="h1">2</span> := <span class="h2">by</span> rw [hb]; field_simp
+<span class="h2">  have</span> hb1 : b ≤ <span class="h1">1</span> / <span class="h1">160</span> := <span class="h2">by</span> nlinarith [mul_nonneg hb0.le hK]
+<span class="h2">  have</span> hlog : Real.log (<span class="h1">1</span> / b ^ <span class="h1">2</span>) ≤ <span class="h1">2</span> * (<span class="h1">1</span> / b) := <span class="h2">by</span>
+<span class="h2">    have</span> h := Real.log_le_self (x := <span class="h1">1</span> / b) (<span class="h2">by</span> positivity)
+<span class="h2">    have</span> h2 : Real.log (<span class="h1">1</span> / b ^ <span class="h1">2</span>) = <span class="h1">2</span> * Real.log (<span class="h1">1</span> / b) := <span class="h2">by</span>
+      rw [← one_div_pow, Real.log_pow]; norm_num
+    linarith
+<span class="h2">  have</span> h3 : b ^ <span class="h1">2</span> * Real.log (<span class="h1">1</span> / b ^ <span class="h1">2</span>) ≤ <span class="h1">2</span> * b := <span class="h2">by</span>
+<span class="h2">    calc</span> b ^ <span class="h1">2</span> * Real.log (<span class="h1">1</span> / b ^ <span class="h1">2</span>) ≤ b ^ <span class="h1">2</span> * (<span class="h1">2</span> * (<span class="h1">1</span> / b)) := <span class="h2">by</span> gcongr
+      _ = <span class="h1">2</span> * b := <span class="h2">by</span> field_simp
+  refine ⟨b ^ <span class="h1">2</span>, <span class="h2">by</span> positivity, <span class="h2">by</span> nlinarith, ?_⟩
+<span class="h2">  have</span> h4 : b ^ <span class="h1">2</span> * (K + <span class="h1">40</span>) ≤ b * (K + <span class="h1">40</span>) := <span class="h2">by</span>
+    apply mul_le_mul_of_nonneg_right _ (<span class="h2">by</span> linarith)
+    nlinarith
+  linarith</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>real_contradiction</code></summary>
+<div class="target" id="decl-real_contradiction"><pre class="shiki stmt"><code><span class="h3">/-- The part of the argument that is about real numbers only. -/</span>
+<span class="h2">lemma</span><span class="h4"> real_contradiction</span> {K a L d : ℝ} (hK : <span class="h1">0</span> ≤ K) (ha : <span class="h1">0</span> &#x3C; a) (hL : <span class="h1">1</span> ≤ L) (hd : <span class="h1">0</span> &#x3C; d)
+    (hsmall : a * (K + <span class="h1">40</span>) + <span class="h1">20</span> * (a * Real.log (<span class="h1">1</span> / a)) ≤ <span class="h1">1</span> / <span class="h1">2</span>) (ha8 : a ≤ <span class="h1">1</span> / <span class="h1">8</span>)
+    (hdle : d ≤ <span class="h1">9</span> / <span class="h1">8</span> * (a / L)) (h : <span class="h1">4</span> / d ≤ <span class="h1">3</span> * (L / a) + K + <span class="h1">40</span> * L + <span class="h1">20</span> * Real.log (<span class="h1">1</span> / a)) : False := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-real_contradiction"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of real_contradiction"><code><span class="h2">  have</span> hL0 : <span class="h1">0</span> &#x3C; L := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hq : <span class="h1">0</span> &#x3C; L / a := <span class="h2">by</span> positivity
+<span class="h2">  have</span> h1 : <span class="h1">32</span> / <span class="h1">9</span> * (L / a) ≤ <span class="h1">4</span> / d := <span class="h2">by</span>
+<span class="h2">    calc</span><span class="h1"> 32</span> / <span class="h1">9</span> * (L / a) = <span class="h1">4</span> / (<span class="h1">9</span> / <span class="h1">8</span> * (a / L)) := <span class="h2">by</span> field_simp; norm_num
+      _ ≤ <span class="h1">4</span> / d := <span class="h2">by</span> gcongr
+<span class="h2">  have</span> hlog : <span class="h1">0</span> ≤ Real.log (<span class="h1">1</span> / a) := Real.log_nonneg (<span class="h2">by</span> rw [le_div_iff₀ ha]; linarith)
+<span class="h2">  have</span> h2 : K + <span class="h1">40</span> * L + <span class="h1">20</span> * Real.log (<span class="h1">1</span> / a) ≤ <span class="h1">1</span> / <span class="h1">2</span> * (L / a) := <span class="h2">by</span>
+<span class="h2">    calc</span> K + <span class="h1">40</span> * L + <span class="h1">20</span> * Real.log (<span class="h1">1</span> / a) ≤ (K + <span class="h1">40</span> + <span class="h1">20</span> * Real.log (<span class="h1">1</span> / a)) * L := <span class="h2">by</span>
+          nlinarith [mul_nonneg hK (sub_nonneg.<span class="h1">2</span> hL), mul_nonneg hlog (sub_nonneg.<span class="h1">2</span> hL)]
+      _ = (a * (K + <span class="h1">40</span>) + <span class="h1">20</span> * (a * Real.log (<span class="h1">1</span> / a))) * (L / a) := <span class="h2">by</span> field_simp
+      _ ≤ <span class="h1">1</span> / <span class="h1">2</span> * (L / a) := <span class="h2">by</span> gcongr
+  linarith</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>neg_re_logDeriv_zeta_le</code></summary>
+<div class="target" id="decl-neg_re_logDeriv_zeta_le"><pre class="shiki stmt"><code><span class="h3">/-- The local lemma for zeta in a disc of radius 1/2. -/</span>
+<span class="h2">lemma</span><span class="h4"> neg_re_logDeriv_zeta_le</span> {C : ℝ} (hC : <span class="h1">1</span> ≤ C) {s : ℂ} (h3 : <span class="h1">3</span> ≤ |s.im|) (h1 : <span class="h1">1</span> &#x3C; s.re)
+    (hdisc : (∀ z ∈ closedBall s (<span class="h1">1</span> / <span class="h1">2</span>), z ≠ <span class="h1">1</span> ∧ ‖riemannZeta z‖ ≤ C * |s.im|) ∧
+      (s.re - <span class="h1">1</span>) / C ≤ ‖riemannZeta s‖)
+    (Z : Finset ℂ) (hZ : ∀ ρ ∈ Z, ρ ∈ ball s (<span class="h1">1</span> / <span class="h1">2</span>) ∧ riemannZeta ρ = <span class="h1">0</span>) :
+    -(logDeriv riemannZeta s).re ≤ <span class="h1">4</span> * Real.log (C * |s.im| / ((s.re - <span class="h1">1</span>) / C)) -
+      ∑ ρ ∈ Z, (((s - ρ)⁻¹).re - (s.re - ρ.re) / (<span class="h1">1</span> / <span class="h1">2</span>) ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 19 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-neg_re_logDeriv_zeta_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of neg_re_logDeriv_zeta_le"><code><span class="h2">  have</span> hC0 : <span class="h1">0</span> &#x3C; C := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hx : <span class="h1">0</span> &#x3C; s.re - <span class="h1">1</span> := <span class="h2">by</span> linarith
+<span class="h2">  have</span> ht : <span class="h1">0</span> &#x3C; |s.im| := <span class="h2">by</span> linarith
+<span class="h2">  have</span> han : AnalyticOnNhd ℂ riemannZeta (closedBall s (<span class="h1">1</span> / <span class="h1">2</span>)) := <span class="h2">by</span>
+<span class="h2">    have</span> : DifferentiableOn ℂ riemannZeta {<span class="h1">1</span>}ᶜ := <span class="h2">fun</span> z hz ↦
+      (differentiableAt_riemannZeta hz).differentiableWithinAt
+    exact (this.analyticOnNhd isOpen_compl_singleton).mono <span class="h2">fun</span> z hz ↦ (hdisc.<span class="h1">1</span> z hz).<span class="h1">1</span>
+<span class="h2">  have</span> hmain := neg_re_logDeriv_le (<span class="h2">by</span> norm_num : (<span class="h1">0</span> : ℝ) &#x3C; <span class="h1">1</span> / <span class="h1">2</span>) han
+    (riemannZeta_ne_zero_of_one_le_re h1.le) (<span class="h2">fun</span> z hz ↦ (hdisc.<span class="h1">1</span> z hz).<span class="h1">2</span>)
+    (<span class="h2">fun</span> z _ h0 ↦ <span class="h2">by</span>
+      by_contra hlt
+      exact riemannZeta_ne_zero_of_one_le_re (<span class="h2">by</span> linarith) h0) Z hZ
+<span class="h2">  have</span> hpos : <span class="h1">0</span> &#x3C; (s.re - <span class="h1">1</span>) / C := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hn : <span class="h1">0</span> &#x3C; ‖riemannZeta s‖ := hpos.trans_le hdisc.<span class="h1">2</span>
+<span class="h2">  have</span> hlog : Real.log (C * |s.im| / ‖riemannZeta s‖) ≤ Real.log (C * |s.im| / ((s.re - <span class="h1">1</span>) / C)) := <span class="h2">by</span>
+    apply Real.log_le_log (<span class="h2">by</span> positivity)
+    gcongr
+    exact hdisc.<span class="h1">2</span>
+  linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_le" title="Lean lemma, proved here: neg_re_logDeriv_le"><code>neg_re_logDeriv_le</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>log_bound</code></summary>
+<div class="target" id="decl-log_bound"><pre class="shiki stmt"><code><span class="h3">/-- The logarithm that comes out of the local lemma. -/</span>
+<span class="h2">lemma</span><span class="h4"> log_bound</span> {C a L T : ℝ} (hC : <span class="h1">1</span> ≤ C) (ha : <span class="h1">0</span> &#x3C; a) (hL : <span class="h1">1</span> ≤ L) (hT : <span class="h1">0</span> &#x3C; T) :
+    Real.log (C * T / (a / L / C)) ≤ <span class="h1">2</span> * Real.log C + Real.log T + L + Real.log (<span class="h1">1</span> / a) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-log_bound"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of log_bound"><code><span class="h2">  have</span> hC0 : <span class="h1">0</span> &#x3C; C := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hL0 : <span class="h1">0</span> &#x3C; L := <span class="h2">by</span> linarith
+<span class="h2">  have</span> h : C * T / (a / L / C) = C * C * T * L * (<span class="h1">1</span> / a) := <span class="h2">by</span> field_simp
+  rw [h, Real.log_mul (<span class="h2">by</span> positivity) (<span class="h2">by</span> positivity), Real.log_mul (<span class="h2">by</span> positivity) (<span class="h2">by</span> positivity),
+    Real.log_mul (<span class="h2">by</span> positivity) (<span class="h2">by</span> positivity), Real.log_mul (<span class="h2">by</span> positivity) (<span class="h2">by</span> positivity)]
+  linarith [Real.log_le_self hL0.le]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>classical_zero_free_region</code></summary>
+<div class="target" id="decl-classical_zero_free_region"><pre class="shiki stmt"><code><span class="h3">/-- There is `c > 0` such that the Riemann zeta function has no zero `s` with `|Im s| ≥ 3` and</span>
+<span class="h3">`Re s ≥ 1 - c / log |Im s|`. -/</span>
+<span class="h2">theorem</span><span class="h4"> classical_zero_free_region</span> : ∃ c : ℝ, <span class="h1">0</span> &#x3C; c ∧ ∀ s : ℂ, <span class="h1">3</span> ≤ |s.im| → <span class="h1">1</span> - c / Real.log |s.im| ≤ s.re →
+    riemannZeta s ≠ <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 62 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-classical_zero_free_region"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of classical_zero_free_region"><code>  obtain ⟨C₀, hC₀, hpole⟩ := neg_re_logDeriv_zeta_le_pole
+  obtain ⟨C, hC, hdisc⟩ := zeta_in_disc
+<span class="h2">  have</span> hlC : <span class="h1">0</span> ≤ Real.log C := Real.log_nonneg hC
+<span class="h2">  have</span> hK : <span class="h1">0</span> ≤ <span class="h1">3</span> * C₀ + <span class="h1">40</span> * Real.log C + <span class="h1">12</span> := <span class="h2">by</span> positivity
+  obtain ⟨a, ha, ha8, hsmall⟩ := exists_small _ hK
+  refine ⟨a / <span class="h1">8</span>, <span class="h2">by</span> positivity, <span class="h2">fun</span> s ht hβ h0 ↦ ?_⟩
+<span class="h2">  have</span> hβ1 : s.re &#x3C; <span class="h1">1</span> := <span class="h2">by</span>
+    by_contra h
+    exact riemannZeta_ne_zero_of_one_le_re (not_lt.<span class="h1">1</span> h) h0
+<span class="h2">  have</span> ht0 : <span class="h1">0</span> &#x3C; |s.im| := <span class="h2">by</span> linarith
+  obtain ⟨L, hLdef⟩ : ∃ L, L = Real.log |s.im| := ⟨_, rfl⟩
+<span class="h2">  have</span> hL : <span class="h1">1</span> ≤ L := <span class="h2">by</span>
+    rw [hLdef, Real.le_log_iff_exp_le ht0]
+    linarith [Real.exp_one_lt_d9]
+  rw [← hLdef] at hβ
+<span class="h2">  have</span> hL0 : <span class="h1">0</span> &#x3C; L := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hx : <span class="h1">0</span> &#x3C; a / L := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hx8 : a / L ≤ <span class="h1">1</span> / <span class="h1">8</span> := (div_le_self ha.le hL).trans ha8
+<span class="h2">  have</span> hc : a / <span class="h1">8</span> / L = a / L / <span class="h1">8</span> := <span class="h2">by</span> ring
+  rw [hc] at hβ
+  obtain ⟨d, hd⟩ : ∃ d, d = <span class="h1">1</span> + a / L - s.re := ⟨_, rfl⟩
+<span class="h2">  have</span> hd0 : <span class="h1">0</span> &#x3C; d := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hσ : <span class="h1">1</span> &#x3C; <span class="h1">1</span> + a / L := <span class="h2">by</span> linarith
+<span class="h2">  have</span> h341 := three_four_one hσ s.im
+<span class="h2">  have</span> hp := hpole (<span class="h1">1</span> + a / L) hσ (<span class="h2">by</span> linarith)
+  -- the two centres
+  obtain ⟨u, hu⟩ : ∃ u : ℂ, u = ((<span class="h1">1</span> + a / L : ℝ) : ℂ) + s.im * I := ⟨_, rfl⟩
+  obtain ⟨v, hv⟩ : ∃ v : ℂ, v = ((<span class="h1">1</span> + a / L : ℝ) : ℂ) + (<span class="h1">2</span> * s.im : ℝ) * I := ⟨_, rfl⟩
+  rw [← hu, ← hv] at h341
+<span class="h2">  have</span> hure : u.re = <span class="h1">1</span> + a / L := <span class="h2">by</span> rw [hu, re_add_im_mul_I_aux]
+<span class="h2">  have</span> huim : u.im = s.im := <span class="h2">by</span> rw [hu, im_add_im_mul_I_aux]
+<span class="h2">  have</span> hvre : v.re = <span class="h1">1</span> + a / L := <span class="h2">by</span> rw [hv, re_add_im_mul_I_aux]
+<span class="h2">  have</span> hvim : |v.im| = <span class="h1">2</span> * |s.im| := <span class="h2">by</span> rw [hv, im_add_im_mul_I_aux, abs_mul, abs_two]
+<span class="h2">  have</span> hus : u - s = (d : ℂ) := <span class="h2">by</span>
+    apply Complex.ext
+    · rw [sub_re, hure, ofReal_re, hd]
+    · rw [sub_im, huim, ofReal_im, sub_self]
+<span class="h2">  have</span> h1 := neg_re_logDeriv_zeta_le hC (s := u) (<span class="h2">by</span> rwa [huim]) (<span class="h2">by</span> rwa [hure])
+    (hdisc u (<span class="h2">by</span> rwa [huim]) (<span class="h2">by</span> rwa [hure]) (<span class="h2">by</span> rw [hure]; linarith)) {s} (<span class="h2">by</span>
+      intro ρ hρ
+      rw [Finset.mem_singleton] at hρ
+      subst hρ
+      refine ⟨?_, h0⟩
+      rw [mem_ball', dist_eq_norm, hus, norm_real, Real.norm_of_nonneg hd0.le]
+      linarith)
+<span class="h2">  have</span> h2 := neg_re_logDeriv_zeta_le hC (s := v) (<span class="h2">by</span> rw [hvim]; linarith) (<span class="h2">by</span> rwa [hvre])
+    (hdisc v (<span class="h2">by</span> rw [hvim]; linarith) (<span class="h2">by</span> rwa [hvre]) (<span class="h2">by</span> rw [hvre]; linarith)) ∅ (<span class="h2">by</span> simp)
+  rw [Finset.sum_singleton, hus, ← ofReal_inv, ofReal_re, hure, huim, ← hd, add_sub_cancel_left] at h1
+  rw [Finset.sum_empty, hvre, hvim, add_sub_cancel_left] at h2
+  rw [add_sub_cancel_left, one_div_div] at hp
+<span class="h2">  have</span> l1 := log_bound hC ha hL ht0
+<span class="h2">  have</span> l2 := log_bound hC ha hL (T := <span class="h1">2</span> * |s.im|) (<span class="h2">by</span> linarith)
+  rw [Real.log_mul two_ne_zero ht0.ne'] at l2
+  rw [← hLdef] at l1 l2
+<span class="h2">  have</span> hlog2 := Real.log_two_lt_d9
+  refine real_contradiction hK ha hL hd0 hsmall ha8 (<span class="h2">by</span> linarith) ?_
+  rw [div_eq_mul_inv]
+<span class="h2">  have</span> hd1 : d ≤ <span class="h1">9</span> / <span class="h1">64</span> := <span class="h2">by</span> linarith
+<span class="h2">  have</span> e1 : <span class="h1">0</span> ≤ <span class="h1">3</span> * (L / a + C₀) + <span class="h1">4</span> * -(logDeriv riemannZeta u).re + -(logDeriv riemannZeta v).re := <span class="h2">by</span> linarith
+<span class="h2">  have</span> e2 : d / (<span class="h1">1</span> / <span class="h1">2</span>) ^ <span class="h1">2</span> = <span class="h1">4</span> * d := <span class="h2">by</span> ring
+  rw [e2] at h1
+  linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_small" title="Lean lemma, proved here: exists_small"><code>exists_small</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-real_contradiction" title="Lean lemma, proved here: real_contradiction"><code>real_contradiction</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_zeta_le" title="Lean lemma, proved here: neg_re_logDeriv_zeta_le"><code>neg_re_logDeriv_zeta_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-log_bound" title="Lean lemma, proved here: log_bound"><code>log_bound</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-re_add_im_mul_I_aux" title="Lean lemma, proved here: re_add_im_mul_I_aux"><code>re_add_im_mul_I_aux</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-im_add_im_mul_I_aux" title="Lean lemma, proved here: im_add_im_mul_I_aux"><code>im_add_im_mul_I_aux</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_zeta_le_pole" title="Lean lemma, proved here: neg_re_logDeriv_zeta_le_pole"><code>neg_re_logDeriv_zeta_le_pole</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-three_four_one" title="Lean lemma, proved here: three_four_one"><code>three_four_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-zeta_in_disc" title="Lean lemma, proved here: zeta_in_disc"><code>zeta_in_disc</code></button></p></div></details></div></details></div></li></ol></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, locked before the proof began </summary>
+<div class="target" id="file-statement-ClassicalZeroFree"><p class="small"><a href="/blob/9961d38763485f88546c00b04d8878cd1707050e.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: the zero-free region of de la Vallée-Poussin</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">C.-J. de la Vallée-Poussin, 1899, with an unspecified constant. Stated for this project (problem 14 in</span>
+<span class="h3">`openspec/changes/millennium-program/plan.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ClassicalZeroFree</code></pre>
+<p class="small">The locked statement, shown in full above the steps.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClassicalZeroFree</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ClassicalZeroFree"><p class="small"><a href="/blob/a4ac7d2277097dd9cc3342168577e8a9d96252f6.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.ClassicalZeroFree.Local
+<span class="h2">import</span> LeanBoard.Proofs.ClassicalZeroFree.Zeta
+
+<span class="h3">/-!</span>
+<span class="h3"># The zero-free region of de la Vallée-Poussin</span>
+
+<span class="h3">Suppose `β + it` is a zero. At `σ = 1 + a / log t` the pole at 1 gives `3 / (σ - 1)`, the zero takes away `4 / (σ - β)`, and</span>
+<span class="h3">everything</span>
+<span class="h3">else is at most a constant times `log t`. The sum is not negative, so `β` cannot be too close to 1.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Complex Metric
+
+<span class="h2">namespace</span> ClassicalZeroFree</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_small" title="Lean lemma, proved here: exists_small"><code>exists_small</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-real_contradiction" title="Lean lemma, proved here: real_contradiction"><code>real_contradiction</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_zeta_le" title="Lean lemma, proved here: neg_re_logDeriv_zeta_le"><code>neg_re_logDeriv_zeta_le</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-log_bound" title="Lean lemma, proved here: log_bound"><code>log_bound</code></button>, shown in full in step 4.</p>
+<details class="decl" open><summary>Lean statement: <code>re_add_im_mul_I_aux</code></summary>
+<div class="target" id="decl-re_add_im_mul_I_aux"><div id="code-re_add_im_mul_I_aux"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> re_add_im_mul_I_aux</span> (x y : ℝ) : ((x : ℂ) + y * I).re = x := <span class="h2">by</span> simp</code></pre></div>
+<p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>im_add_im_mul_I_aux</code></summary>
+<div class="target" id="decl-im_add_im_mul_I_aux"><div id="code-im_add_im_mul_I_aux"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> im_add_im_mul_I_aux</span> (x y : ℝ) : ((x : ℂ) + y * I).im = y := <span class="h2">by</span> simp</code></pre></div>
+<p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-classical_zero_free_region" title="Lean lemma, proved here: classical_zero_free_region"><code>classical_zero_free_region</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClassicalZeroFree</code></pre></div></details>
+<details class="file"><summary>Lemma norm_logDeriv_le_of_ne_zero <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Local"><p class="small"><a href="/blob/47f66ab44b94dd61222601a6aec316248542a196.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Zeros push the logarithmic derivative (Landau's lemma, with the zeros kept)</span>
+
+<span class="h3">Divide `f` by one Blaschke factor for each zero in the disc. What is left has no zeros, so it has a logarithm, and the</span>
+<span class="h3">theorem of Borel and Carathéodory bounds the derivative of that logarithm at the centre. Each Blaschke factor adds</span>
+<span class="h3">`1 / (c - ρ) - conj (c - ρ) / R ^ 2`, whose real part is not negative when `ρ` is to the left of the centre.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Complex Metric
+
+<span class="h2">namespace</span> ClassicalZeroFree</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-norm_logDeriv_le_of_ne_zero" title="Lean lemma, proved here: norm_logDeriv_le_of_ne_zero"><code>norm_logDeriv_le_of_ne_zero</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_div_blaschke" title="Lean lemma, proved here: exists_div_blaschke"><code>exists_div_blaschke</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-blaschke_term_nonneg" title="Lean lemma, proved here: blaschke_term_nonneg"><code>blaschke_term_nonneg</code></button>, shown in full in step 2.</p>
+<details class="decl" open><summary>Lean statement: <code>log_div_anti</code></summary>
+<div class="target" id="decl-log_div_anti"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> log_div_anti</span> {M a b : ℝ} (ha : <span class="h1">0</span> &#x3C; a) (hab : a ≤ b) (hbM : b ≤ M) : Real.log (M / b) ≤ Real.log (M / a) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-log_div_anti"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of log_div_anti"><code><span class="h2">  have</span> hb := ha.trans_le hab
+<span class="h2">  have</span> hM := hb.trans_le hbM
+  exact Real.log_le_log (<span class="h2">by</span> positivity) (<span class="h2">by</span> gcongr)</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_le_aux" title="Lean lemma, proved here: neg_re_logDeriv_le_aux"><code>neg_re_logDeriv_le_aux</code></button>, shown in full in step 2.</p>
+<details class="decl" open><summary>Lean statement: <code>neg_re_logDeriv_le_empty</code></summary>
+<div class="target" id="decl-neg_re_logDeriv_le_empty"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> neg_re_logDeriv_le_empty</span> {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : <span class="h1">0</span> &#x3C; R)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hc : f c ≠ <span class="h1">0</span>) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M)
+    (hleft : ∀ z ∈ closedBall c R, f z = <span class="h1">0</span> → z.re ≤ c.re) :
+    -(logDeriv f c).re ≤ <span class="h1">2</span> * Real.log (M / ‖f c‖) / R := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 9 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-neg_re_logDeriv_le_empty"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of neg_re_logDeriv_le_empty"><code><span class="h2">  have</span> ht : Filter.Tendsto (<span class="h2">fun</span> r : ℝ => <span class="h1">2</span> * Real.log (M / ‖f c‖) / r) (nhdsWithin R (Set.Iio R))
+      (nhds (<span class="h1">2</span> * Real.log (M / ‖f c‖) / R)) :=
+    (tendsto_const_nhds.div Filter.tendsto_id hR.ne').mono_left nhdsWithin_le_nhds
+  refine ge_of_tendsto ht ?_
+  filter_upwards [Ioo_mem_nhdsLT hR] <span class="h2">with</span> r hr
+<span class="h2">  have</span> hfp := norm_pos_iff.<span class="h1">2</span> hc
+  obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt (M / ‖f c‖) ((one_lt_div hr.<span class="h1">1</span>).<span class="h1">2</span> hr.<span class="h1">2</span>)
+  refine neg_re_logDeriv_le_aux hr.<span class="h1">1</span> hr.<span class="h1">2</span> n f hf hc hM hleft ?_
+  rwa [div_lt_iff₀' hfp] at hn</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_le_aux" title="Lean lemma, proved here: neg_re_logDeriv_le_aux"><code>neg_re_logDeriv_le_aux</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_le" title="Lean lemma, proved here: neg_re_logDeriv_le"><code>neg_re_logDeriv_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClassicalZeroFree</code></pre></div></details>
+<details class="file"><summary>Lemma zeta₁_ne_zero <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Zeta"><p class="small"><a href="/blob/48c682b951043b0b427982792bdc59e0d7374a3f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Proofs.ZetaZeros.Growth
+
+<span class="h3">/-!</span>
+<span class="h3"># What is needed about zeta</span>
+
+<span class="h3">The pole at 1, the inequality with 3, 4 and 1 for the logarithmic derivative, and the size of zeta in a disc.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Complex Metric
+
+<span class="h2">namespace</span> ClassicalZeroFree</code></pre>
+<details class="decl" open><summary>Lean statement: <code>zeta₁_ne_zero</code></summary>
+<div class="target" id="decl-zeta₁_ne_zero"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> zeta₁_ne_zero</span> {s : ℂ} (hs : <span class="h1">1</span> ≤ s.re) : riemannZeta₁ s ≠ <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-zeta₁_ne_zero"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of zeta₁_ne_zero"><code>  by_cases h : s = <span class="h1">1</span>
+  · simp [h]
+  · intro h0
+    apply riemannZeta_ne_zero_of_one_le_re hs
+    rw [riemannZeta_eq_inv_sub_mul h, h0, mul_zero]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>logDeriv_zeta_eq</code></summary>
+<div class="target" id="decl-logDeriv_zeta_eq"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> logDeriv_zeta_eq</span> {s : ℂ} (hs : <span class="h1">1</span> ≤ s.re) (h1 : s ≠ <span class="h1">1</span>) :
+    logDeriv riemannZeta s = -(s - <span class="h1">1</span>)⁻¹ + logDeriv riemannZeta₁ s := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 11 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-logDeriv_zeta_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of logDeriv_zeta_eq"><code><span class="h2">  have</span> hs1 : s - <span class="h1">1</span> ≠ <span class="h1">0</span> := sub_ne_zero.<span class="h1">2</span> h1
+<span class="h2">  have</span> he : riemannZeta =ᶠ[nhds s] <span class="h2">fun</span> z => (z - <span class="h1">1</span>)⁻¹ * riemannZeta₁ z := <span class="h2">by</span>
+    filter_upwards [isOpen_ne.mem_nhds h1] <span class="h2">with</span> z hz <span class="h2">using</span> riemannZeta_eq_inv_sub_mul hz
+<span class="h2">  have</span> hd : HasDerivAt (<span class="h2">fun</span> z : ℂ => (z - <span class="h1">1</span>)⁻¹) (-<span class="h1">1</span> / (s - <span class="h1">1</span>) ^ <span class="h1">2</span>) s :=
+    ((hasDerivAt_id s).sub_const <span class="h1">1</span>).fun_inv hs1
+  rw [logDeriv_apply, he.deriv_eq, he.eq_of_nhds, ← logDeriv_apply (<span class="h2">fun</span> z => (z - <span class="h1">1</span>)⁻¹ * riemannZeta₁ z)]
+  change logDeriv ((<span class="h2">fun</span> z : ℂ => (z - <span class="h1">1</span>)⁻¹) * riemannZeta₁) s = _
+  rw [logDeriv_mul (f := <span class="h2">fun</span> z : ℂ => (z - <span class="h1">1</span>)⁻¹) s (inv_ne_zero hs1) (zeta₁_ne_zero hs) hd.differentiableAt
+      (differentiable_riemannZeta₁ s),
+    logDeriv_apply (<span class="h2">fun</span> z : ℂ => (z - <span class="h1">1</span>)⁻¹), hd.deriv]
+  field_simp</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-zeta₁_ne_zero" title="Lean lemma, proved here: zeta₁_ne_zero"><code>zeta₁_ne_zero</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-neg_re_logDeriv_zeta_le_pole" title="Lean lemma, proved here: neg_re_logDeriv_zeta_le_pole"><code>neg_re_logDeriv_zeta_le_pole</code></button>, shown in full in step 3.</p>
+<details class="decl" open><summary>Lean statement: <code>hasSum_logDeriv</code></summary>
+<div class="target" id="decl-hasSum_logDeriv"><pre class="shiki stmt"><code><span class="h2">open</span> ArithmeticFunction <span class="h2">in</span>
+<span class="h2">theorem</span><span class="h4"> hasSum_logDeriv</span> {σ : ℝ} (hσ : <span class="h1">1</span> &#x3C; σ) (t : ℝ) :
+    HasSum (<span class="h2">fun</span> n : ℕ => vonMangoldt n * Real.exp (-(σ * Real.log n)) * Real.cos (t * Real.log n))
+      (-(logDeriv riemannZeta (σ + t * I)).re) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 16 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-hasSum_logDeriv"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of hasSum_logDeriv"><code><span class="h2">  have</span> hs : <span class="h1">1</span> &#x3C; (σ + t * I : ℂ).re := <span class="h2">by</span> simpa <span class="h2">using</span> hσ
+<span class="h2">  have</span> h := Complex.hasSum_re (LSeriesSummable_vonMangoldt hs).hasSum
+<span class="h2">  have</span> e : (∑' n, LSeries.term (<span class="h2">fun</span> n => (vonMangoldt n : ℂ)) (σ + t * I) n).re =
+      -(logDeriv riemannZeta (σ + t * I)).re := <span class="h2">by</span>
+<span class="h2">    have</span> := LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs
+    rw [LSeries] at this
+    rw [this, logDeriv_apply, neg_div, neg_re]
+  rw [e] at h
+  refine h.congr_fun <span class="h2">fun</span> n => ?_
+  rcases eq_or_ne n <span class="h1">0</span><span class="h2"> with</span> rfl | hn
+  · simp
+  · <span class="h2">have</span> hn' : (n : ℂ) ≠ <span class="h1">0</span> := <span class="h2">by</span> exact_mod_cast hn
+    rw [LSeries.term_of_ne_zero hn, div_eq_mul_inv, ← cpow_neg, cpow_def_of_ne_zero hn', re_ofReal_mul, exp_re,
+      ← natCast_log, mul_assoc]
+    generalize Real.log n = L
+    simp [mul_comm]</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-three_four_one" title="Lean lemma, proved here: three_four_one"><code>three_four_one</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-inv_norm_zeta_le" title="Lean lemma, proved here: inv_norm_zeta_le"><code>inv_norm_zeta_le</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-zeta_in_disc" title="Lean lemma, proved here: zeta_in_disc"><code>zeta_in_disc</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClassicalZeroFree</code></pre></div></details><h3>Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-norm_logDeriv_le_of_ne_zero" role="dialog" aria-labelledby="pv-decl-norm_logDeriv_le_of_ne_zero-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-norm_logDeriv_le_of_ne_zero" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-norm_logDeriv_le_of_ne_zero-h" tabindex="-1" autofocus><code>norm_logDeriv_le_of_ne_zero</code></h3>
+<p>Borel–Carathéodory for the logarithm of a function without zeros.</p><pre class="plain stmt"><code>theorem norm_logDeriv_le_of_ne_zero {f : ℂ → ℂ} {c : ℂ} {r M : ℝ} (hr : 0 &lt; r)
+    (hf : DifferentiableOn ℂ f (ball c r)) (h0 : ∀ z ∈ ball c r, f z ≠ 0) (hM : ∀ z ∈ ball c r, ‖f z‖ ≤ M) :
+    ‖logDeriv f c‖ ≤ 2 * Real.log (M / ‖f c‖) / r := by</code></pre>
+<p><a href="#decl-norm_logDeriv_le_of_ne_zero">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_div_blaschke" role="dialog" aria-labelledby="pv-decl-exists_div_blaschke-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_div_blaschke" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_div_blaschke-h" tabindex="-1" autofocus><code>exists_div_blaschke</code></h3>
+<p>Divide <code>f</code> by the Blaschke factor of one zero.</p><pre class="plain stmt"><code>theorem exists_div_blaschke {f : ℂ → ℂ} {c ρ : ℂ} {R M : ℝ} (hR : 0 &lt; R) (hf : AnalyticOnNhd ℂ f (closedBall c R))
+    (hc : f c ≠ 0) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M) (hρ : ρ ∈ ball c R) (hfρ : f ρ = 0) :
+    ∃ g : ℂ → ℂ, AnalyticOnNhd ℂ g (closedBall c R) ∧ (∀ z ∈ closedBall c R, ‖g z‖ ≤ M) ∧
+      (∀ z ∈ closedBall c R, g z = 0 → f z = 0) ∧ (∀ z, z ≠ ρ → f z = 0 → g z = 0) ∧
+      ‖g c‖ * ‖c - ρ‖ = ‖f c‖ * R ∧
+      (logDeriv f c).re = (logDeriv g c).re + (((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ 2) := by</code></pre>
+<p><a href="#decl-exists_div_blaschke">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-blaschke_term_nonneg" role="dialog" aria-labelledby="pv-decl-blaschke_term_nonneg-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-blaschke_term_nonneg" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-blaschke_term_nonneg-h" tabindex="-1" autofocus><code>blaschke_term_nonneg</code></h3>
+<pre class="plain stmt"><code>theorem blaschke_term_nonneg {c ρ : ℂ} {R : ℝ} (hρ : ρ ∈ ball c R) (h : ρ.re ≤ c.re) :
+    0 ≤ ((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ 2 := by</code></pre>
+<p><a href="#decl-blaschke_term_nonneg">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-log_div_anti" role="dialog" aria-labelledby="pv-decl-log_div_anti-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-log_div_anti" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-log_div_anti-h" tabindex="-1" autofocus><code>log_div_anti</code></h3>
+<pre class="plain stmt"><code>theorem log_div_anti {M a b : ℝ} (ha : 0 &lt; a) (hab : a ≤ b) (hbM : b ≤ M) : Real.log (M / b) ≤ Real.log (M / a) := by</code></pre>
+<p><a href="#decl-log_div_anti">Full code, in Local.lean</a></p></div>
+<div popover class="pv" id="pv-decl-neg_re_logDeriv_le_empty" role="dialog" aria-labelledby="pv-decl-neg_re_logDeriv_le_empty-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-neg_re_logDeriv_le_empty" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-neg_re_logDeriv_le_empty-h" tabindex="-1" autofocus><code>neg_re_logDeriv_le_empty</code></h3>
+<pre class="plain stmt"><code>theorem neg_re_logDeriv_le_empty {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 &lt; R)
+    (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hc : f c ≠ 0) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M)
+    (hleft : ∀ z ∈ closedBall c R, f z = 0 → z.re ≤ c.re) :
+    -(logDeriv f c).re ≤ 2 * Real.log (M / ‖f c‖) / R := by</code></pre>
+<p><a href="#decl-neg_re_logDeriv_le_empty">Full code, in Local.lean</a></p></div>
+<div popover class="pv" id="pv-decl-zeta₁_ne_zero" role="dialog" aria-labelledby="pv-decl-zeta₁_ne_zero-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-zeta₁_ne_zero" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-zeta₁_ne_zero-h" tabindex="-1" autofocus><code>zeta₁_ne_zero</code></h3>
+<pre class="plain stmt"><code>theorem zeta₁_ne_zero {s : ℂ} (hs : 1 ≤ s.re) : riemannZeta₁ s ≠ 0 := by</code></pre>
+<p><a href="#decl-zeta₁_ne_zero">Full code, in Zeta.lean</a></p></div>
+<div popover class="pv" id="pv-decl-logDeriv_zeta_eq" role="dialog" aria-labelledby="pv-decl-logDeriv_zeta_eq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-logDeriv_zeta_eq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-logDeriv_zeta_eq-h" tabindex="-1" autofocus><code>logDeriv_zeta_eq</code></h3>
+<pre class="plain stmt"><code>theorem logDeriv_zeta_eq {s : ℂ} (hs : 1 ≤ s.re) (h1 : s ≠ 1) :
+    logDeriv riemannZeta s = -(s - 1)⁻¹ + logDeriv riemannZeta₁ s := by</code></pre>
+<p><a href="#decl-logDeriv_zeta_eq">Full code, in Zeta.lean</a></p></div>
+<div popover class="pv" id="pv-decl-hasSum_logDeriv" role="dialog" aria-labelledby="pv-decl-hasSum_logDeriv-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-hasSum_logDeriv" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-hasSum_logDeriv-h" tabindex="-1" autofocus><code>hasSum_logDeriv</code></h3>
+<pre class="plain stmt"><code>theorem hasSum_logDeriv {σ : ℝ} (hσ : 1 &lt; σ) (t : ℝ) :
+    HasSum (fun n : ℕ =&gt; vonMangoldt n * Real.exp (-(σ * Real.log n)) * Real.cos (t * Real.log n))
+      (-(logDeriv riemannZeta (σ + t * I)).re) := by</code></pre>
+<p><a href="#decl-hasSum_logDeriv">Full code, in Zeta.lean</a></p></div>
+<div popover class="pv" id="pv-decl-inv_norm_zeta_le" role="dialog" aria-labelledby="pv-decl-inv_norm_zeta_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-inv_norm_zeta_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-inv_norm_zeta_le-h" tabindex="-1" autofocus><code>inv_norm_zeta_le</code></h3>
+<p><code>1 / |ζ(s)| ≤ ζ(σ)</code>, from the series of the Möbius function.</p><pre class="plain stmt"><code>theorem inv_norm_zeta_le {s : ℂ} (hs : 1 &lt; s.re) : ‖riemannZeta s‖⁻¹ ≤ ‖riemannZeta (s.re : ℂ)‖ := by</code></pre>
+<p><a href="#decl-inv_norm_zeta_le">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-neg_re_logDeriv_le" role="dialog" aria-labelledby="pv-decl-neg_re_logDeriv_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-neg_re_logDeriv_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-neg_re_logDeriv_le-h" tabindex="-1" autofocus><code>neg_re_logDeriv_le</code></h3>
+<p>Let <code>f</code> be analytic and at most <code>M</code> in size on a disc round <code>c</code>, with no zero to the right of <code>c</code>. Then every finite set of zeros in the open disc lowers the bound of <code>-Re (f' / f) c</code>.</p><pre class="plain stmt"><code>theorem neg_re_logDeriv_le {f : ℂ → ℂ} {c : ℂ} {R M : ℝ} (hR : 0 &lt; R) (hf : AnalyticOnNhd ℂ f (closedBall c R))
+    (hc : f c ≠ 0) (hM : ∀ z ∈ closedBall c R, ‖f z‖ ≤ M) (hleft : ∀ z ∈ closedBall c R, f z = 0 → z.re ≤ c.re)
+    (Z : Finset ℂ) (hZ : ∀ ρ ∈ Z, ρ ∈ ball c R ∧ f ρ = 0) :
+    -(logDeriv f c).re ≤ 2 * Real.log (M / ‖f c‖) / R - ∑ ρ ∈ Z, (((c - ρ)⁻¹).re - (c.re - ρ.re) / R ^ 2) := by</code></pre>
+<p><a href="#decl-neg_re_logDeriv_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-exists_small" role="dialog" aria-labelledby="pv-decl-exists_small-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_small" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_small-h" tabindex="-1" autofocus><code>exists_small</code></h3>
+<p>A small constant beats a constant and a logarithm.</p><pre class="plain stmt"><code>lemma exists_small (K : ℝ) (hK : 0 ≤ K) :
+    ∃ a : ℝ, 0 &lt; a ∧ a ≤ 1 / 8 ∧ a * (K + 40) + 20 * (a * Real.log (1 / a)) ≤ 1 / 2 := by</code></pre>
+<p><a href="#decl-exists_small">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-real_contradiction" role="dialog" aria-labelledby="pv-decl-real_contradiction-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-real_contradiction" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-real_contradiction-h" tabindex="-1" autofocus><code>real_contradiction</code></h3>
+<p>The part of the argument that is about real numbers only.</p><pre class="plain stmt"><code>lemma real_contradiction {K a L d : ℝ} (hK : 0 ≤ K) (ha : 0 &lt; a) (hL : 1 ≤ L) (hd : 0 &lt; d)
+    (hsmall : a * (K + 40) + 20 * (a * Real.log (1 / a)) ≤ 1 / 2) (ha8 : a ≤ 1 / 8)
+    (hdle : d ≤ 9 / 8 * (a / L)) (h : 4 / d ≤ 3 * (L / a) + K + 40 * L + 20 * Real.log (1 / a)) : False := by</code></pre>
+<p><a href="#decl-real_contradiction">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-neg_re_logDeriv_zeta_le" role="dialog" aria-labelledby="pv-decl-neg_re_logDeriv_zeta_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-neg_re_logDeriv_zeta_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-neg_re_logDeriv_zeta_le-h" tabindex="-1" autofocus><code>neg_re_logDeriv_zeta_le</code></h3>
+<p>The local lemma for zeta in a disc of radius 1/2.</p><pre class="plain stmt"><code>lemma neg_re_logDeriv_zeta_le {C : ℝ} (hC : 1 ≤ C) {s : ℂ} (h3 : 3 ≤ |s.im|) (h1 : 1 &lt; s.re)
+    (hdisc : (∀ z ∈ closedBall s (1 / 2), z ≠ 1 ∧ ‖riemannZeta z‖ ≤ C * |s.im|) ∧
+      (s.re - 1) / C ≤ ‖riemannZeta s‖)
+    (Z : Finset ℂ) (hZ : ∀ ρ ∈ Z, ρ ∈ ball s (1 / 2) ∧ riemannZeta ρ = 0) :
+    -(logDeriv riemannZeta s).re ≤ 4 * Real.log (C * |s.im| / ((s.re - 1) / C)) -
+      ∑ ρ ∈ Z, (((s - ρ)⁻¹).re - (s.re - ρ.re) / (1 / 2) ^ 2) := by</code></pre>
+<p><a href="#decl-neg_re_logDeriv_zeta_le">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-log_bound" role="dialog" aria-labelledby="pv-decl-log_bound-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-log_bound" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-log_bound-h" tabindex="-1" autofocus><code>log_bound</code></h3>
+<p>The logarithm that comes out of the local lemma.</p><pre class="plain stmt"><code>lemma log_bound {C a L T : ℝ} (hC : 1 ≤ C) (ha : 0 &lt; a) (hL : 1 ≤ L) (hT : 0 &lt; T) :
+    Real.log (C * T / (a / L / C)) ≤ 2 * Real.log C + Real.log T + L + Real.log (1 / a) := by</code></pre>
+<p><a href="#decl-log_bound">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-re_add_im_mul_I_aux" role="dialog" aria-labelledby="pv-decl-re_add_im_mul_I_aux-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-re_add_im_mul_I_aux" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-re_add_im_mul_I_aux-h" tabindex="-1" autofocus><code>re_add_im_mul_I_aux</code></h3>
+<pre class="plain stmt"><code>lemma re_add_im_mul_I_aux (x y : ℝ) : ((x : ℂ) + y * I).re = x := by simp</code></pre>
+<p><a href="#decl-re_add_im_mul_I_aux">Full code, in ClassicalZeroFree.lean</a></p></div>
+<div popover class="pv" id="pv-decl-im_add_im_mul_I_aux" role="dialog" aria-labelledby="pv-decl-im_add_im_mul_I_aux-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-im_add_im_mul_I_aux" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-im_add_im_mul_I_aux-h" tabindex="-1" autofocus><code>im_add_im_mul_I_aux</code></h3>
+<pre class="plain stmt"><code>lemma im_add_im_mul_I_aux (x y : ℝ) : ((x : ℂ) + y * I).im = y := by simp</code></pre>
+<p><a href="#decl-im_add_im_mul_I_aux">Full code, in ClassicalZeroFree.lean</a></p></div>
+<div popover class="pv" id="pv-decl-neg_re_logDeriv_zeta_le_pole" role="dialog" aria-labelledby="pv-decl-neg_re_logDeriv_zeta_le_pole-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-neg_re_logDeriv_zeta_le_pole" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-neg_re_logDeriv_zeta_le_pole-h" tabindex="-1" autofocus><code>neg_re_logDeriv_zeta_le_pole</code></h3>
+<p>The pole of zeta at 1 is simple, so near 1 the logarithmic derivative is <code>-1 / (σ - 1)</code> up to a constant.</p><pre class="plain stmt"><code>theorem neg_re_logDeriv_zeta_le_pole : ∃ C : ℝ, 0 &lt; C ∧ ∀ σ : ℝ, 1 &lt; σ → σ ≤ 2 →
+    -(logDeriv riemannZeta (σ : ℂ)).re ≤ 1 / (σ - 1) + C := by</code></pre>
+<p><a href="#decl-neg_re_logDeriv_zeta_le_pole">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-three_four_one" role="dialog" aria-labelledby="pv-decl-three_four_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-three_four_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-three_four_one-h" tabindex="-1" autofocus><code>three_four_one</code></h3>
+<p>The inequality <code>3 + 4 cos θ + cos 2θ ≥ 0</code>, summed over the prime powers.</p><pre class="plain stmt"><code>theorem three_four_one {σ : ℝ} (hσ : 1 &lt; σ) (t : ℝ) :
+    0 ≤ 3 * -(logDeriv riemannZeta (σ : ℂ)).re + 4 * -(logDeriv riemannZeta (σ + t * I)).re +
+      -(logDeriv riemannZeta (σ + (2 * t : ℝ) * I)).re := by</code></pre>
+<p><a href="#decl-three_four_one">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-zeta_in_disc" role="dialog" aria-labelledby="pv-decl-zeta_in_disc-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-zeta_in_disc" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-zeta_in_disc-h" tabindex="-1" autofocus><code>zeta_in_disc</code></h3>
+<p>In a disc of radius 1/2 round <code>s</code>, to the right of <code>Re s = 1</code>, zeta is at most a constant times the height, and at the centre it is not too small.</p><pre class="plain stmt"><code>theorem zeta_in_disc : ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℂ, 3 ≤ |s.im| → 1 &lt; s.re → s.re ≤ 2 →
+    (∀ z ∈ closedBall s (1 / 2), z ≠ 1 ∧ ‖riemannZeta z‖ ≤ C * |s.im|) ∧ (s.re - 1) / C ≤ ‖riemannZeta s‖ := by</code></pre>
+<p><a href="#decl-zeta_in_disc">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-classical_zero_free_region" role="dialog" aria-labelledby="pv-decl-classical_zero_free_region-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-classical_zero_free_region" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-classical_zero_free_region-h" tabindex="-1" autofocus><code>classical_zero_free_region</code></h3>
+<p>There is <code>c &gt; 0</code> such that the Riemann zeta function has no zero <code>s</code> with <code>|Im s| ≥ 3</code> and <code>Re s ≥ 1 - c / log |Im s|</code>.</p><pre class="plain stmt"><code>theorem classical_zero_free_region : ∃ c : ℝ, 0 &lt; c ∧ ∀ s : ℂ, 3 ≤ |s.im| → 1 - c / Real.log |s.im| ≤ s.re →
+    riemannZeta s ≠ 0 := by</code></pre>
+<p><a href="#decl-classical_zero_free_region">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-neg_re_logDeriv_le_aux" role="dialog" aria-labelledby="pv-decl-neg_re_logDeriv_le_aux-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-neg_re_logDeriv_le_aux" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-neg_re_logDeriv_le_aux-h" tabindex="-1" autofocus><code>neg_re_logDeriv_le_aux</code></h3>
+<p>The bound with the radius <code>r &lt; R</code>. Each division multiplies the size at the centre by at least <code>R / r</code>, so there are at most <code>n</code> of them.</p><pre class="plain stmt"><code>theorem neg_re_logDeriv_le_aux {c : ℂ} {r R M : ℝ} (hr : 0 &lt; r) (hrR : r &lt; R) (n : ℕ) :
+    ∀ f : ℂ → ℂ, AnalyticOnNhd ℂ f (closedBall c R) → f c ≠ 0 → (∀ z ∈ closedBall c R, ‖f z‖ ≤ M) →
+      (∀ z ∈ closedBall c R, f z = 0 → z.re ≤ c.re) → M &lt; ‖f c‖ * (R / r) ^ n →
+      -(logDeriv f c).re ≤ 2 * Real.log (M / ‖f c‖) / r := by</code></pre>
+<p><a href="#decl-neg_re_logDeriv_le_aux">Full code, in step 2</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

@@ -172,7 +172,7 @@ const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S
 test('the parser finds every declaration, and no name twice', () => {
   const n = Object.fromEntries(proofPages.map((x) => [x.id, x.decls.length]));
   for (const x of proofPages) {
-    const words = x.files.map((f) => (read(f).match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
+    const words = x.files.map((f) => (read(f).replace(/^\/-![\s\S]*?-\//gm, '').match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
     assert.equal(n[x.id], words, x.id);
     assert.equal(new Set(x.decls.map((d) => d.name)).size, x.decls.length, x.id);
   }
@@ -181,6 +181,10 @@ test('a structure keeps its docstring and the comments of its fields', () => {
   const [d, e] = declarations('/-- Doc. -/\nstructure S (n : Nat) : Prop where\n  /-- Field. -/\n  a : n = n\n\n/-- Two. -/\nnoncomputable\ndef f : Nat := 1\n');
   assert.deepEqual([d.name, d.start, d.end, d.doc], ['S', 0, 4, 'Doc.']);
   assert.deepEqual([e.name, e.start, e.doc], ['f', 5, 'Two.']);
+});
+test('a proof on the line of its statement is read, and a comment about the file is not', () => {
+  const src = '/-!\n# File\n\ntheorem of Borel says so.\n-/\nlemma a (x : Nat) : x = x := by simp\n\nlemma b : 1 = 1 := by\n  rfl\n';
+  assert.deepEqual(declarations(src).map((d) => [d.name, d.at, d.split, d.end]), [['a', 5, 6, 6], ['b', 7, 8, 9]]);
 });
 test('every declaration has one home, with its whole code', () => {
   for (const x of proofPages) for (const d of x.decls) {
