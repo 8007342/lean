@@ -15,6 +15,7 @@ import { createHighlighter } from 'shiki';
 import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme } from './site-lib.mjs';
 import { landing, centilean, millennium, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
+import { graphPage } from './site-graph.mjs';
 
 const git = (...a) => execFileSync('git', ['-C', ROOT, ...a], { encoding: 'utf8' });
 const num = (n) => n.toLocaleString('en-US');
@@ -46,7 +47,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/centilean', 'site/progress', 'site/graph', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -259,6 +260,7 @@ async function main() {
   out.set('site/index.html', landing(problems.map((p) => ({ ...p, module: modules[p.id] })), th, prog));
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));
+  out.set('site/graph/index.html', graphPage(shell));
   out.set('site/problems/index.html', fallback());
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
@@ -268,7 +270,7 @@ async function main() {
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
     for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
-    for (const [, page, a] of html.matchAll(/href="(\/p\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));
