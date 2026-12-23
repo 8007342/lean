@@ -1109,6 +1109,42 @@
           }
         ]
       }
+    },
+    {
+      "id": "schur-fermat-mod-p",
+      "title": "Schur’s theorem: Fermat’s equation modulo a prime",
+      "status": "statement",
+      "latex": "\\forall n \\ge 1\\ \\exists N\\ \\forall p > N \\text{ prime}:\\ x^n + y^n \\equiv z^n \\pmod p \\text{ with } p \\nmid xyz",
+      "source": "I. Schur, Jahresbericht der DMV 25 (1916); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SchurFermat.lean",
+      "notes": "For every exponent n of 1 or more, all large enough primes p have nonzero remainders x, y, z with xⁿ + yⁿ = zⁿ modulo p. The bound N is not computed in the statement; the proof gives a crude one.",
+      "decl": "SchurFermat.exists_nonzero_fermat_mod_prime",
+      "module": "SchurFermat",
+      "plain": "A tempting way to prove Fermat’s Last Theorem is to look only at remainders: show that the equation has no solution in the remainders modulo some prime. This theorem shuts that door. For every exponent, all large primes have such solutions in remainders. So whatever proves Fermat must look at the whole numbers themselves.",
+      "known": "Issai Schur proved it in 1916, as an application of his colouring theorem: colour the numbers 1 to N with a few colours, and some x, y and x + y get the same colour. It is the standard reason why Fermat’s Last Theorem cannot be proved by congruences alone. For some primes there is no such solution, for example modulo 7 for the exponent 3, so the bound matters.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-23",
+        "text": "Schur’s colouring theorem, the main step, is proved in Lean in schur-538, and our definitions of the triangle Ramsey property follow it (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see.",
+        "made": "Stated by one cloud agent (Claude). The Ramsey step was proved by a slim agent (about 19,000 tokens, 46 s), the rest by the same cloud agent, with the warm Lean server of this project.",
+        "links": [
+          {
+            "label": "schur-538: Schur’s colouring theorem",
+            "url": "https://github.com/mysticflounder/schur-538/tree/14666b32e8",
+            "note": "The colouring form for every number of colours, and bounds on Schur numbers. CC BY 4.0. We read the statements and did not build it."
+          },
+          {
+            "label": "Schur’s theorem on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Schur%27s_theorem",
+            "note": "Both forms, and the paper of 1916. Read in part."
+          },
+          {
+            "label": "Our page on Fermat’s Last Theorem",
+            "url": "https://lean.tlatoani.net/known/fermat-last-theorem/",
+            "note": "Why the theorem needed more than remainders."
+          }
+        ]
+      }
     }
   ]
 }

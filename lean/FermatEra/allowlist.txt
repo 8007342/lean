@@ -1,0 +1,161 @@
+# What a Fermat-era proof may use: read by lean/EraCheck.lean (run it with lua scripts/era_check.lua).
+#
+# One fully qualified name per line; `prefix A.B.` allows every name that starts with `A.B.`; `include <file>`
+# reads another list, relative to this file; `#` starts a comment. Names of ours (modules under LeanBoard.) and the
+# names Lean makes for them (match_1, _proof_1, eq_1, _auxLemma) are always allowed and are not listed here.
+#
+# Two parts. The BASE, below, is what every proof needs to be written down at all, plus the bookkeeping of the
+# tactics: logic, the natural numbers with + * - / % ^ < ≤ ∣, and the helper lemmas that omega, ring, norm_num,
+# decide and simp leave in the proof term. Keep it short; each group says why it is here. The ERA part, at the
+# end, is the mathematics of the period, one statement at a time, with its source (research/lean/fermat-era-library.md).
+
+# ---------------------------------------------------------------- BASE
+
+# Logic: equality, the connectives, the three standard axioms.
+Eq
+Eq.refl
+Eq.symm
+Eq.trans
+Eq.mp
+Eq.mpr
+Eq.subst
+Eq.ndrec
+rfl
+congr
+congrArg
+congrFun
+congrFun'
+id
+True
+True.intro
+False
+False.elim
+absurd
+Not
+And
+And.intro
+And.left
+And.right
+Or
+Or.inl
+Or.inr
+Or.elim
+Iff
+Iff.intro
+Iff.mp
+Iff.mpr
+Exists
+Exists.intro
+propext
+Quot.sound
+Classical.choice
+Classical.em
+Classical.byContradiction
+Decidable.byContradiction
+
+# simp: the rewriting steps it closes goals with. They say only `a = a` is true, and the like.
+eq_self
+eq_true
+eq_false
+of_eq_true
+of_eq_false
+iff_self
+implies_congr
+ne_eq
+
+# decide: it evaluates a Boolean and keeps the evaluation; Bool, Option and List are its data.
+Decidable
+Decidable.decide
+of_decide_eq_true
+instDecidableEqBool
+instDecidableEqNat
+Nat.decEq
+Bool
+Bool.true
+Bool.false
+Option.none
+Option.some
+List.nil
+List.cons
+
+# The natural numbers and the notation for + * - / % ^ < ≤ ∣ on them.
+Nat
+Nat.zero
+Nat.succ
+OfNat.ofNat
+instOfNatNat
+instOfNat
+HAdd.hAdd
+HMul.hMul
+HSub.hSub
+HDiv.hDiv
+HMod.hMod
+HPow.hPow
+instHAdd
+instHMul
+instHSub
+instHDiv
+instHMod
+instHPow
+instAddNat
+instMulNat
+instSubNat
+instDivNat
+Nat.instMod
+instPowNat
+instNatPowNat
+Monoid.npow
+LT.lt
+LE.le
+GT.gt
+GE.ge
+instLTNat
+instLENat
+Dvd.dvd
+Nat.instDvd
+Ne
+
+# omega: it moves the goal to the integers and refutes a list of linear constraints. Its lemmas are under
+# Lean.Omega; on the way it uses core facts about Int (Int.emod_def, Int.sub_nonneg_of_le, ...), which change from
+# goal to goal, so all of Int is allowed. A proof may then use Int directly too; the period had subtraction, so
+# that is accepted, and a reviewer reads what Int does in a proof.
+prefix Lean.Omega.
+Int
+prefix Int.
+Nat.cast
+instNatCastInt
+Neg.neg
+Nat.lt_or_gt_of_ne
+le_of_le_of_eq
+
+# ring and norm_num: ring normalises in any commutative semiring, norm_num computes numerals. Their lemmas are
+# general and live under these prefixes. The class projections (Semiring.toMonoid, ...) are how they find + and
+# * on ℕ; they name no numbers of their own, and the ring they act on is checked by its instance (Nat.inst...).
+prefix Mathlib.Tactic.Ring.
+prefix Mathlib.Meta.NormNum.
+prefix Mathlib.Tactic.NormNum.
+Nat.rawCast
+Nat.instCommSemiring
+Nat.instSemiring
+Nat.instMonoid
+Nat.instAddMonoidWithOne
+Nat.instAtLeastTwoHAddOfNat
+Nat.instNeZeroSucc
+instOfNatAtLeastTwo
+AddCommMonoidWithOne.toAddMonoidWithOne
+AddMonoidWithOne.toNatCast
+NonAssocSemiring.toAddCommMonoidWithOne
+CommSemiring.toSemiring
+Semiring.toMonoid
+Semiring.toNonAssocSemiring
+Monoid.toNPow
+NPow.toPow
+Distrib.toAdd
+Distrib.toMul
+instDistribOfSemiring
+instMulZeroClassOfSemiring
+MulZeroClass.toZero
+Zero.toOfNat0
+
+# ---------------------------------------------------------------- ERA
+# The mathematics of 1637, from research/lean/fermat-era-library.md. Empty until that list is written.

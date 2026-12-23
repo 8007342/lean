@@ -1028,6 +1028,39 @@
     "Is this the theorem you know as Fermat’s right-triangle theorem?",
     "Should the statement also give the triangle form?"
    ]
+  },
+  {
+   "id": "schur-fermat-mod-p",
+   "subject": "Number theory and combinatorics",
+   "know": "congruences modulo a prime",
+   "words": "For every natural number $n \\ge 1$ there is $N$ such that for every prime $p > N$ there are $x, y, z$ in $\\mathbb{Z}/p\\mathbb{Z}$, all nonzero, with $x^n + y^n = z^n$.",
+   "tex": "\\forall n \\ge 1\\ \\exists N\\ \\forall p \\text{ prime},\\ p > N \\Rightarrow \\exists x, y, z \\in (\\mathbb{Z}/p)^\\times:\\ x^n + y^n = z^n",
+   "lines": [
+    [
+     "theorem exists_nonzero_fermat_mod_prime (n : ℕ) (hn : 1 ≤ n) :",
+     "For every natural number $n \\ge 1$,"
+    ],
+    [
+     "∃ N : ℕ, ∀ p : ℕ, p.Prime → N < p →",
+     "there is $N$ such that for every prime $p > N$"
+    ],
+    [
+     "∃ x y z : ZMod p, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ n + y ^ n = z ^ n",
+     "there are remainders $x, y, z$ modulo $p$, none of them $0$, with $x^n + y^n = z^n$ modulo $p$."
+    ]
+   ],
+   "traps": [
+    "`ZMod p` is the integers modulo p. Without the three conditions that x, y and z are not 0 the statement would be trivially true, with x = 0 and y = z = 1."
+   ],
+   "weak": [
+    "The bound N is not given in the statement. The proof gives a crude one, about n factorial.",
+    "Only primes, not prime powers."
+   ],
+   "questions": [
+    "Is this the theorem of Schur that you know about Fermat’s congruence?",
+    "Is asking for x, y and z nonzero modulo p the right condition, rather than p not dividing xyz in whole numbers?",
+    "Is the claim that this blocks every proof by congruences fair as we state it on the page?"
+   ]
   }
  ],
  "definitions": {
