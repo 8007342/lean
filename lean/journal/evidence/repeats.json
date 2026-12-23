@@ -1,0 +1,214 @@
+{
+ "ns-sobolev-six": {
+  "tools": "one could search Mathlib with a plain search, the other also with our newer search, UltraRanker, which it did not use.",
+  "ours": {
+   "checks": 2,
+   "refused": 1,
+   "lines": 43,
+   "way": "Mathlib’s Gagliardo–Nirenberg–Sobolev inequality with the exponents 2 and 6, then the sixth power."
+  },
+  "runs": [
+   {
+    "name": "Run A",
+    "file": "SobolevSix-a.lean",
+    "seconds": 28,
+    "checks": 2,
+    "refused": 1,
+    "lines": 41,
+    "different": false,
+    "way": "It first proves how a norm turns into an integral for a whole-number power."
+   },
+   {
+    "name": "Run B",
+    "file": "SobolevSix-b.lean",
+    "seconds": 24,
+    "checks": 2,
+    "refused": 1,
+    "lines": 37,
+    "different": false,
+    "way": "The bookkeeping with powers is shorter."
+   }
+  ],
+  "summary": "All three proofs rest on the same theorem of Mathlib. So they are not independent of each other, and they show little more than that the step from Mathlib to this statement is short."
+ },
+ "loomis-whitney": {
+  "tools": "one could search Mathlib with a plain search, the other also with our newer search, UltraRanker, which it did not use.",
+  "ours": {
+   "checks": 2,
+   "refused": 1,
+   "lines": 56,
+   "way": "The Cauchy–Schwarz inequality in z, then once more over the whole (x, y) plane."
+  },
+  "runs": [
+   {
+    "name": "Run A",
+    "file": "LoomisWhitney-a.lean",
+    "seconds": 28,
+    "checks": 2,
+    "refused": 1,
+    "lines": 54,
+    "different": false,
+    "way": "Cauchy–Schwarz in z, then over the plane."
+   },
+   {
+    "name": "Run B",
+    "file": "LoomisWhitney-b.lean",
+    "seconds": 26,
+    "checks": 2,
+    "refused": 1,
+    "lines": 58,
+    "different": true,
+    "way": "Cauchy–Schwarz three times, for one variable after the other: z, then y, then x. It never turns two integrals into one over the plane."
+   }
+  ],
+  "summary": "Run B reaches the same Lean statement without the plane integral that our proof needs. Two ways that meet in one statement are better evidence than one way repeated."
+ },
+ "mertens-first": {
+  "tools": "the first had a plain search of Mathlib, the second also our newer search, UltraRanker, which it did not use, and the third had UltraRanker and a checking tool that suggests names for unknown ones.",
+  "ours": {
+   "checks": 7,
+   "refused": 2,
+   "lines": 179,
+   "way": "It counts all prime powers with von Mangoldt’s function Λ, using log N! = Σ Λ(d)⌊N/d⌋. Then it bounds the powers that are not primes."
+  },
+  "runs": [
+   {
+    "name": "Run A",
+    "file": "MertensFirst-a.lean",
+    "seconds": 50,
+    "checks": 2,
+    "refused": 1,
+    "lines": 126,
+    "different": true,
+    "way": "No Λ. It splits n! into primes, and bounds how often each prime p divides n!: at least n/p − 1 times and at most n/(p − 1) times."
+   },
+   {
+    "name": "Run B",
+    "file": "MertensFirst-b.lean",
+    "seconds": 58,
+    "checks": 2,
+    "refused": 1,
+    "lines": 124,
+    "different": true,
+    "way": "No Λ. The same idea as run A, with other bounds for the small terms."
+   },
+   {
+    "name": "Run C",
+    "file": "MertensFirst-c.lean",
+    "seconds": 36,
+    "checks": 1,
+    "refused": 0,
+    "lines": 88,
+    "different": false,
+    "way": "It uses Λ, but takes the bound for the prime powers from Mathlib instead of proving it."
+   }
+  ],
+  "summary": "Runs A and B work directly with the primes that divide n!, and our proof works with all prime powers at once. Both need Chebyshev’s bound, which comes from Mathlib."
+ },
+ "liouville-space": {
+  "tools": "the first had a plain search of Mathlib, the second also our newer search, UltraRanker, which it did not use, and the third had UltraRanker and a checking tool that suggests names for unknown ones.",
+  "ours": {
+   "checks": 12,
+   "refused": 7,
+   "lines": 368,
+   "way": "Only integration by parts. The integral of f² over a ball grows like the volume, each derivative grows more slowly, and in the end a derivative must be 0."
+  },
+  "runs": [
+   {
+    "name": "Run A",
+    "file": "LiouvilleSpace-a.lean",
+    "seconds": 132,
+    "checks": 4,
+    "refused": 3,
+    "lines": 267,
+    "different": true,
+    "way": "A mean value property: the average of f around a point, with the weight 1 − |y|², does not depend on the radius. For a large radius two points have nearly the same average."
+   },
+   {
+    "name": "Run B",
+    "file": "LiouvilleSpace-b.lean",
+    "seconds": 126,
+    "checks": 4,
+    "refused": 3,
+    "lines": 237,
+    "different": true,
+    "way": "The mean value property with the same weight."
+   },
+   {
+    "name": "Run C",
+    "file": "LiouvilleSpace-c.lean",
+    "seconds": 97,
+    "checks": 2,
+    "refused": 1,
+    "lines": 224,
+    "different": true,
+    "way": "The mean value property with the same weight."
+   }
+  ],
+  "summary": "The three agents chose the way of many textbooks, by averages over balls. Our proof avoids averages. The two ways share the integration by parts, and nothing after it."
+ },
+ "polya-vinogradov": {
+  "tools": "both had the checking tool that suggests names, and the second was told to search Mathlib before each key step.",
+  "ours": {
+   "checks": 5,
+   "refused": 1,
+   "lines": 205,
+   "way": "The Gauss sum turns the character sum into geometric sums. These add up to a harmonic sum, which gives the logarithm."
+  },
+  "runs": [
+   {
+    "name": "Run D",
+    "file": "PolyaVinogradov-d.lean",
+    "seconds": 50,
+    "checks": 2,
+    "refused": 1,
+    "lines": 124,
+    "different": false,
+    "way": "The same steps, with another lower bound for the sine: sin πx ≥ 2x(1 − x)."
+   },
+   {
+    "name": "Run E",
+    "file": "PolyaVinogradov-e.lean",
+    "seconds": 58,
+    "checks": 2,
+    "refused": 1,
+    "lines": 134,
+    "different": false,
+    "way": "Gauss sum, geometric sums, harmonic sum. The sine is bounded on each half of the interval."
+   }
+  ],
+  "summary": "All three proofs take the way of the textbooks, and the size of the Gauss sum comes from Mathlib in each. They differ in small estimates only."
+ },
+ "zeta-zeros-near-height": {
+  "tools": "both had the checking tool that suggests names, and the second was told to search Mathlib before each key step.",
+  "ours": {
+   "checks": 5,
+   "refused": 0,
+   "lines": 356,
+   "way": "Jensen’s bound counts the zeros in a disc round 2 + iT. The growth of zeta comes from a series of terms, one for each interval from n to n + 1."
+  },
+  "runs": [
+   {
+    "name": "Run D",
+    "file": "ZetaZeros-d.lean",
+    "seconds": 99,
+    "checks": 2,
+    "refused": 1,
+    "lines": 267,
+    "different": true,
+    "way": "Jensen’s bound too, but the growth comes from one integral with the fractional part of t: (s − 1)ζ(s) = s − s(s − 1)∫{t}t^(−s−1) dt."
+   },
+   {
+    "name": "Run E",
+    "file": "ZetaZeros-e.lean",
+    "seconds": 110,
+    "checks": 2,
+    "refused": 1,
+    "lines": 282,
+    "different": false,
+    "way": "Jensen’s bound, and the growth from a series of terms. It works with (s − 1)ζ(s), which has no pole."
+   }
+  ],
+  "summary": "All three count zeros with Jensen’s bound from Mathlib. Only run D differs in one main step: the bound for the growth of zeta inside the disc."
+ }
+}

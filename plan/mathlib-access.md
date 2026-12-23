@@ -43,9 +43,9 @@ imports removed from reach, so a tool cannot find the answer in the project.
 | | Trial | Where | Test | Keep it if | Stop if |
 |---|---|---|---|---|---|
 | 1 | **Warm Lean** through `lean-mcp`, as a new way to check in `scripts/lean_run.lua` | coordinator forge | Replay stored swarm answers and all solved lemmas both ways, plus the cheat suite's files | same verdict on every file, and the median BFS-Prover check at least 3 times faster | one wrong "accepted" that we cannot explain |
-| 2 | **8B index**, then **8B + reranker 4B** | coordinator forge, GPU of macuahuitl | the 188 known declarations of MathlibQR, and our 50 questions; the 4B index is the baseline | recall in the top 10 beats the 4B by 5 points or more on MathlibQR, and it does not lose on our 40 | less than that: keep the 4B, which is smaller |
+| 2 | **8B index**, then **8B + reranker 4B** | coordinator forge, GPU of the workstation | the 188 known declarations of MathlibQR, and our 50 questions; the 4B index is the baseline | recall in the top 10 beats the 4B by 5 points or more on MathlibQR, and it does not lose on our 40 | less than that: keep the 4B, which is smaller |
 | 3 | **LeanHammer**, and its premise selector alone | memo, in a separate Lake project on v4.37.0 | solved lemmas and their small gaps, 60 s each, against our tactic list | it closes at least 3 goals that the tactic list does not, and those proofs compile **without** the hammer | it does not build in one session, or needs more than 11 GiB |
-| 4 | **Loogle**, run locally | macuahuitl, its own container | 20 questions by shape taken from our proofs, next to the winner of trial 2 | it finds at least 4 lemmas the index misses in its top 10 | the index covers it |
+| 4 | **Loogle**, run locally | the workstation, its own container | 20 questions by shape taken from our proofs, next to the winner of trial 2 | it finds at least 4 lemmas the index misses in its top 10 | the index covers it |
 | 5 | **All that passed, in the swarm** | both forges | the same lemmas, budget and model, with and without the new tools | more lemmas closed for the same Lean time and tokens | no difference: say so, and spend the effort on the models |
 
 **Order:** 1 and 2 first and side by side (one needs Lean, the other the GPU), 3 at the same time on memo, then 4, then 5.
@@ -109,7 +109,7 @@ The questions ran on the processor (`tools/embed-test/`); 24 texts embedded that
 - **What it would cost:** its index has only 200,394 of our 350,134 names, so ours must be embedded once on the GPU, where it does not fit beside the
   Qwen4-35B-A3B. That is the operator's decision. Unknown: whether the model saw questions like MathlibQR in training.
 
-**The whole index (2026-12-22 and 23).** macuahuitl embedded all 350,136 records on its GPU, so all 891 questions count:
+**The whole index (2026-12-22 and 23).** Our workstation embedded all 350,136 records on its GPU, so all 891 questions count:
 
 | MathlibQR, 891 questions, 188 theorems, no floor | First | Top 10 | Top 50 |
 |---|---|---|---|
@@ -138,7 +138,7 @@ word search adds candidates (top 50 of either 84.1 against 82.9) but makes a fus
   project, and only finished proof text crosses over. If its proofs need its own library, that text does not count.
 - **Memory.** One Lean with Mathlib peaks at 4.2 GB. Here, normal calls share 16 GiB, so one warm Lean leaves room for about two
   other checks. memo reports about 11.7 GiB per job (calculated, not yet tried). Loogle's documented 13 GiB to
-  build its index and 7 GiB to run fit neither, so it needs its own container on macuahuitl.
+  build its index and 7 GiB to run fit neither, so it needs its own container on the workstation.
 - **A long-lived process needs rules.** Restart after a set number of checks or when memory passes a limit; one caller at a
   time; if it dies, the check did not happen and is repeated, as in `lean_run.lua` now.
 - **Local Experts.** The winner of trial 2 becomes the Mathlib tier (their row 3024-zimc): our vectors, with embedder, dimensions and Mathlib

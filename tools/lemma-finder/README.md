@@ -39,7 +39,7 @@ The service notices by itself, within about a minute.
    `~/.cache/tillandsias-project/models/lean-finder-gguf/lean-finder-Q8_0.gguf`. Q4_K_M is only a little faster and less exact (cosine 0.988 against 0.9995).
 2. Put `llama-server` and the libraries that `ldd` lists into `~/.cache/tillandsias-project/llama/`. The service starts it through the loader in that
    folder, since the service image has an older glibc and this forge has no static C++ library.
-3. The vectors: `tools/embed-test/ExportTypes.lean` writes the corpus, a GPU embeds it (2.9 hours on macuahuitl), and
+3. The vectors: `tools/embed-test/ExportTypes.lean` writes the corpus, a GPU embeds it (2.9 hours on our workstation), and
    `lemma-finder import-second <folder>` checks that the rows are our records and stores them as int8. Needed again after each change of Mathlib;
    until then the layer is skipped.
 
