@@ -1,7 +1,7 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, REPO } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, REPO } from './site-lib.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
 const ul = (list) => `<ul>${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
@@ -95,7 +95,7 @@ export function fallback() {
   const groups = menuGroups();
   const body = `<main id="main"><h1>All problems</h1>
 <p class="lead">The list lives in the menu at the top left of every page, and as cards on the <a href="/">home page</a>. This page is a plain copy. It works without JavaScript.</p>
-${groups.map((g) => `<h2>${esc(g.title)}</h2><ul>${g.items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>`).join('\n')}
+${groups.map((g) => `<h2>${esc(g.title)}</h2><p class="small">${esc(g.blurb)} Here: ${groupCount(g)}.</p><ul>${g.items.map(([h, t, s, c]) => `<li><a href="${h}">${esc(t)}</a>. ${esc(c)} <span class="small">${esc(s.text)}.</span></li>`).join('')}</ul>`).join('\n')}
 </main>`;
   return shell({ title: 'All problems · Lean progress board', description: 'A plain list of every problem on the Lean progress board.', current: '/problems/', body });
 }

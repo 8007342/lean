@@ -4,8 +4,20 @@ Status: built 2026-12-21 in `scripts/proof-page.mjs`, `site/site.css` and `site/
 Tried in Chromium at 360 px and 1280 px, light and dark. Not tried: Firefox, Safari, a screen reader, print preview.
 Built differently from the text below: a marked phrase also has a tooltip (`title`) that names its target; code
 colours are classes, not inline styles; a preview of a declaration lists the definitions it uses. Since then
-(the operator's request): any number of previews can be pinned. They move into one panel, on the right from 70rem and at the
+(the operator's request): any number of previews can be pinned. They move into one panel, on the right from 48rem and at the
 bottom below that. The newest is open and the others are folded; this replaces "one at a time" below.
+
+**Room on the page (2026-12-23).** Two CSS variables on `:root` keep room beside the text: `--side` for the menu, which
+stays open as a sidebar from 80rem, and `--dock` for the pinned panel. The body, the top bar and the previews all use them,
+so a preview is placed between the two and never over them; it opens on the side of the phrase, above or below, that has more
+room. The panel is 30 % of the window, from 16rem to 25rem. The reader can drag its left edge, or focus it and
+use the left and right arrow keys; the text keeps at least 28rem where the window allows it. The width is not remembered. When the panel opens, the script
+keeps the pinned phrase at the same height. A browser without `::details-content` keeps the menu behind its button.
+
+**The menu.** Groups follow the mathematics, and `order` in `lean/themes.json` gives the order inside a group. A
+heading says how many of its theorems are checked. Four marks show the steps to trust: statement in Lean, proof
+without gaps, kernel replay, statement read by a person. The words beside them say the same. No step is a measure
+of difficulty, and a Millennium problem has no marks.
 
 The reader is a mathematician, often new to Lean, who checks two things: does the prose argument hold, and does
 each Lean statement say what the prose claims. One rule settles most choices here:
