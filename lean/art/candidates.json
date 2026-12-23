@@ -633,5 +633,44 @@
     "output": "52ff0bd10346"
    }
   ]
+ },
+ {
+  "problem": "loomis-whitney",
+  "n": 1,
+  "render": "loomis-whitney-7",
+  "sha256": "8bcd907daf8a",
+  "cut": [
+   0,
+   0.01,
+   0,
+   0
+  ],
+  "alt": "A body made of orange blocks hangs in a corner of three white boards. It throws one dark shadow on each board. A small robot and a pink axolotl point at the shadows.",
+  "checked": "Eight blocks in the layout: 7 can be seen and 1 is hidden behind them. The shadows are 4, 6 and 5 squares large, and 8 times 8 = 64 is at most 4 times 6 times 5 = 120. The outlines of the shadows are those of the layout.",
+  "faults": "The axolotl's pointing hand has no fingers and one gill touches the right edge. The shadow on the floor shows two seams. The robot holds up something like a small stick. The axolotl's gills are smooth, with few frills.",
+  "chosen": "by an agent; the operator asked for the pictures; not canon",
+  "steps": [
+   {
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "inputs": [
+     "Quote-Anchors-Hold.png 72fe39ab0051",
+     "loomis-whitney/layout.webp, as PNG 8e0bbfdd6f47"
+    ],
+    "seed": 501,
+    "prompt": "Redraw picture 2 as a finished warm 2D cartoon illustration in exactly the style of picture 1: clean dark ink outlines, soft cel shading, sunny greenhouse with wooden beams and soft green trees behind the white walls. Keep the composition, camera and every object of picture 2 exactly where it is. A body built from orange cubes hangs on one thin string in the corner of two plain cream walls and a plain cream floor. On the left wall, on the back wall and on the floor lies one flat dark blue-grey shadow each, exactly the three stepped shapes of picture 2 with sharp straight edges. There are no other shadows on the walls and the floor. On the left on the floor stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, pointing up at the left shadow. On the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, loose cream tunic with teal stepped trim and a V-shaped teal collar, one pink tail; it points at the floor shadow. No scroll, no paper, no ruler, no text.",
+    "negative_prompt": "text, letters, soft shadows on the walls, extra shadows, extra cubes, windows in the walls, scroll, paper, ruler, arrows, mustache, crown, second tail, extra robots, 3d render, grey clay, blurry",
+    "output": "9a4b12de1b36"
+   },
+   {
+    "workflow": "lean/art/workflows/qwen-edit.json",
+    "inputs": [
+     "output 9a4b12de1b36"
+    ],
+    "seed": 7,
+    "prompt": "Remove the small dark blue blot on the floor in front of the axolotl's hand, to the right of the big blue shape on the floor. The floor there is plain cream. Keep everything else exactly the same: the axolotl, the robot, the orange cubes, the three big blue-grey shapes on the walls and on the floor, the greenhouse.",
+    "negative_prompt": "blot, stain, puddle, text",
+    "output": "8bcd907daf8a"
+   }
+  ]
  }
 ]
