@@ -6,3 +6,12 @@ toolchain = "lean"
 command = ["/home/forge/.cache/tillandsias-project/cargo/target/release/lemma-finder", "serve", "--port", "7701", "--leans", "2"]
 port = 7701
 memory_mib = 16384
+
+# Lean Finder, the second layer of the search, on the processor. Its folder holds llama-server and its own system
+# libraries, started through its own loader, since the service image has an older glibc (tools/lemma-finder/README.md).
+[[services]]
+name = "lean-finder"
+toolchain = "lean"
+command = ["/home/forge/.cache/tillandsias-project/llama/ld-linux-x86-64.so.2", "--library-path", "/home/forge/.cache/tillandsias-project/llama", "/home/forge/.cache/tillandsias-project/llama/llama-server", "-m", "/home/forge/.cache/tillandsias-project/models/lean-finder-gguf/lean-finder-Q8_0.gguf", "--embeddings", "--pooling", "last", "-t", "12", "-tb", "12", "-c", "4096", "-b", "2048", "-ub", "2048", "-np", "1", "--host", "127.0.0.1", "--port", "7702"]
+port = 7702
+memory_mib = 12288

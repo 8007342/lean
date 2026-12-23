@@ -4,6 +4,7 @@ mod embed;
 mod eval;
 mod index;
 mod own;
+mod second;
 mod serve;
 mod text;
 
@@ -259,6 +260,7 @@ fn run(args: &[String]) -> Res<()> {
             let port = std::env::var("LEMMA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7701);
             serve::ask(port)
         }
+        Some("import-second") if rest.len() == 1 => second::import(std::path::Path::new(&rest[0])),
         Some("own") if rest.is_empty() => own::update(),
         Some("own") if rest == ["list"] => own::list(),
         Some("own") if rest == ["ids"] => own::ids(),
