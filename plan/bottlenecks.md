@@ -62,8 +62,8 @@ arms are 64,000 and 39,000. A built-in agent with four tools still uses 24,719, 
    per agent spends most of its budget on arriving. To do:
    - Give each agent a **bundle** of lemmas that belong together, enough that the work outweighs the start. By the numbers above
      (an estimate, not a measurement) two agents with two lemmas each would need about 110,000 tokens.
-   - Try the slim agent `tools/agents/lean-prover.md`: copy it to `.claude/agents/` **before** a session starts; it cannot be added to
-     a running one. Measure its "ready" first.
+   - Try the slim agent `.claude/agents/lean-prover.md`. It is in git, so every session started after 2026-12-23 has it.
+     Measure its "ready" first.
    - The local models have no such cost per call. Now that a check takes under a second, repeat their trial with outlines this fine.
 2. **The outline.** With four writers the proving took 51 s. We did not time the outline; do that next. It is the part that nobody shares yet,
    and for new mathematics it is the hard part.
