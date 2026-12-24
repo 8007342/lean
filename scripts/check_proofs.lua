@@ -78,6 +78,12 @@ local function lean(cmd, name, attrs)
     .. "if [ $rc = 69 ] && [ $n -lt 20 ] && grep -q runtime_busy %s.out; then n=$((n+1)); sleep 15; else break; fi; done; "
     .. "echo $s $e $rc $n >%s; cat %s.out; rm -f %s.out; exit $rc )"):format(cmd, t, t, t, t, t)
 end
+-- True when the output says that Lean did not run at all (the host refused or could not start it): no verdict.
+local function not_run(out)
+  out = out or ""
+  return out:find("runtime_busy", 1, true) ~= nil or out:find("runtime_unavailable", 1, true) ~= nil
+    or out:find("refused:lean:", 1, true) ~= nil or out:find("host-toolchain-unavailable", 1, true) ~= nil
+end
 -- Writes the spans of the calls that have ended.
 local function flush()
   for _, x in ipairs(stamps) do
@@ -303,6 +309,10 @@ local function check(items, fast, name)
   end, function(it, ok, out, stopped)
     if ok then
       it.level = "kernel-checked"
+    elseif not_run(out) then
+      -- Not a verdict either: Lean never ran on this host (no memory, or no toolchain container). Counting this as a
+      -- rejection made the release gate of 2026-12-24 report two kernel-checked proofs as rejected.
+      it.level, it.reason, it.detail = "unfinished", "Lean could not run on this host, so there is no verdict", out
     elseif stopped then
       -- Not a verdict on the proof: the replay was stopped before it finished.
       it.level, it.reason, it.detail = "unfinished", "the kernel replay was stopped before it finished, often for lack of memory", out
