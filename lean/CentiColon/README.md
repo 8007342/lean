@@ -58,8 +58,9 @@ sit below each other.
   cannot decide between them.
 - The hypotheses of `cycle_bound` (no regression, progress within `K`) are about the project.
   Nothing establishes them.
-- The 64 of `Refiner::refine` is the parameter `n`. The 65-rule case is Derived and has not
-  been run (operator question 4).
+- The 64 of `Refiner::refine` is the parameter `n`. The 65-rule case, first Derived from the code, was
+  confirmed on 2026-12-24 by an executed test in the Tillandsias repository (`Unstable { bound: 64 }` for a
+  65-rule chain) and fixed there in PR #2787 (the bound is now `rules.len() + 1`). The formalization found it.
 
 ## A-choices each result needs
 

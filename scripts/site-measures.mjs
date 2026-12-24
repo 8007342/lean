@@ -40,6 +40,7 @@ ${list(C.proved)}
 <h2 id="refuted">What Lean refutes</h2>
 <p>Each of these is a naive claim, and a state of two to five obligations where it fails, compiled and checked.</p>
 ${list(C.refuted)}
+<p><strong>A defect found by the proof.</strong> ${esc(C.found)}</p>
 <h2 id="assumed">What it has to assume</h2>
 ${list(C.assumed)}
 <h2 id="measured">How it went when it was used</h2>
