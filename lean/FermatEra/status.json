@@ -1,0 +1,235 @@
+{
+  "asOf": "2026-12-24",
+  "calibration": {
+    "constants": 409,
+    "library": 2,
+    "module": "LeanBoard.FermatEra.Calibration.Four",
+    "original_forbidden": 3,
+    "passes": true,
+    "plumbing": 105
+  },
+  "commit": "64eb288",
+  "fidelity": {
+    "accepted": true,
+    "checks": 30,
+    "statements": 10
+  },
+  "judges": {
+    "items": 39,
+    "rows": [
+      {
+        "abstain": 0,
+        "alarms": [
+          "vii31-gold",
+          "vii31-two",
+          "ix20-gold",
+          "vii27-gold",
+          "sq-gold",
+          "x29-gold",
+          "evenodd-gold"
+        ],
+        "caught": 24,
+        "faithful": 15,
+        "judge": "back-Qwen4-35B-A3B-GGUF-nothink",
+        "kind": "model",
+        "passed": 8,
+        "seconds": 966,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 0,
+        "alarms": [
+          "vii31-gold",
+          "vii31-two",
+          "ix20-gold",
+          "vii27-gold",
+          "sq-gold",
+          "sq-nat",
+          "vii2-gold"
+        ],
+        "caught": 23,
+        "faithful": 15,
+        "judge": "criticlean-user.CriticLean-14B",
+        "kind": "model",
+        "passed": 8,
+        "seconds": 2624,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 0,
+        "alarms": [
+          "vii31-gold",
+          "vii31-two",
+          "ix20-gold",
+          "sq-gold",
+          "sq-nat",
+          "vii2-gold"
+        ],
+        "caught": 22,
+        "faithful": 15,
+        "judge": "criticlean-user.CriticLean-8B",
+        "kind": "model",
+        "passed": 9,
+        "seconds": 711,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 0,
+        "alarms": [
+          "vii31-two",
+          "sq-gold",
+          "sq-nat",
+          "vii2-gold"
+        ],
+        "caught": 23,
+        "faithful": 15,
+        "judge": "direct-Qwen4-35B-A3B-GGUF-nothink",
+        "kind": "model",
+        "passed": 11,
+        "seconds": 550,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 0,
+        "alarms": [],
+        "caught": 24,
+        "faithful": 15,
+        "judge": "ext-claude-sonnet",
+        "kind": "cloud",
+        "passed": 15,
+        "seconds": 0,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 35,
+        "alarms": [],
+        "caught": 4,
+        "faithful": 15,
+        "judge": "refute",
+        "kind": "lean",
+        "passed": 15,
+        "seconds": 68,
+        "unfaithful": 24
+      },
+      {
+        "abstain": 34,
+        "alarms": [
+          "evenodd-gold"
+        ],
+        "caught": 4,
+        "faithful": 15,
+        "judge": "trivial",
+        "kind": "lean",
+        "passed": 14,
+        "seconds": 2,
+        "unfaithful": 24
+      }
+    ],
+    "vote": {
+      "alarms": [
+        "vii31-two",
+        "sq-gold"
+      ],
+      "caught": 23,
+      "faithful": 15,
+      "missed": [
+        "x29-zero"
+      ],
+      "models": 4,
+      "passed": 13,
+      "unfaithful": 24
+    }
+  },
+  "library": [
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "descent",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "**Descent** (Fermat, Observation XLV, Œuvres I pp. 340–341: \"non possunt dari infiniti in integris illo minores\"; the method of Euclid VII.31, stated nowhere before 1637 as a principle): if every positive whole number with a property gives a smaller positive whole number with it, no positive whole number has it."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 2,
+      "name": "euclid_VII_30",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "**Euclid VII.30**: if a prime measures the product of two numbers, it measures one of them."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "euclid_VII_31",
+      "needed": 1,
+      "nonvacuous": 1,
+      "says": "**Euclid VII.31**: every number greater than one is measured by some prime."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "euclid_VII_2_reduce",
+      "needed": 1,
+      "nonvacuous": 1,
+      "says": "Common measure (**Euclid VII.2**, with the greatest common measure written `Int.gcd`): dividing two numbers, not both zero, by their greatest common measure leaves two numbers prime to one another."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "euclid_VII_27",
+      "needed": 1,
+      "nonvacuous": 1,
+      "says": "**Euclid VII.27** (squares and cubes of numbers prime to one another are prime to one another), for every power by the same argument (VII.24 to VII.26)."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 2,
+      "name": "coprime_mul_eq_sq",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "If two numbers prime to one another multiply to a square, each is a square, up to sign. **Not a proposition of Euclid**: it follows from IX.2 (they are similar plane numbers), VIII.1 and the Porism to VIII.2."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 0,
+      "name": "even_or_odd",
+      "needed": 0,
+      "nonvacuous": 0,
+      "says": "Every number is even or odd (Euclid VII, definitions 6 and 7; the rules for them are IX.21 to IX.34)."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 0,
+      "name": "euclid_IX_20",
+      "needed": 0,
+      "nonvacuous": 0,
+      "says": "**Euclid IX.20**: there are more primes than any given multitude of primes."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 0,
+      "name": "euclid_X_29_lemma",
+      "needed": 0,
+      "nonvacuous": 0,
+      "says": "**Euclid X, lemma 1 before proposition 29** (and Diophantus II.8): from two numbers, a right triangle."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 4,
+      "name": "right_triangle_from_two_numbers",
+      "needed": 4,
+      "nonvacuous": 1,
+      "says": "**Every primitive right triangle comes from two numbers** (the converse of the lemma above; Fermat uses it in his Observation XLV; **not found as a statement before 1637**, so a reviewer decides whether it stays): if `x² + y² = z²` with `x`, `y` prime to one another, `x` odd and `z` positive, then `x = m² − n²`, `y = 2mn`, `z = m² + n²` for some `m ≥ 0`, `n` prime to one another, one even and one odd."
+    }
+  ]
+}

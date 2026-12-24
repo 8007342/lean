@@ -216,41 +216,51 @@ local function run(names)
   end
 end
 
-local function report()
+-- Every judge's score on the set, the vote and the union, as data (for `report` and scripts/fermat_status.lua).
+function M.summary()
   local items = M.items(assert(read(SET), "no set"))
+  local out = { items = #items, rows = {} }
   local all, complete = {}, {}
-  print(string.format("%-34s %-9s %-9s %-8s %-8s  %s", "judge", "caught", "passed", "abstain", "seconds", "false alarms / missed"))
-  local names = {}
-  for f in sh("ls " .. q(TMP)):gmatch("results%-([%w_.-]+)%.tsv") do names[#names + 1] = f end
-  for _, j in ipairs(names) do
-    local r, info = load(j, true)
-    if next(info) then
-      local s = M.score(items, r)
-      local n = 0
-      for _ in pairs(info) do n = n + 1 end
-      if n < #items then j = j .. " (partial: " .. n .. ")" end
-      local model = j:match("^direct%-") or j:match("^back%-") or j:match("^criticlean%-")
-      if model and n == #items then complete[#complete + 1] = r end
-      local secs = 0
-      for _, i in pairs(info) do secs = secs + (i.secs or 0) end
-      print(string.format("%-34s %3d of %-3d %3d of %-3d %-8d %-8.1f  alarms: %s; missed: %s", j, s.caught, s.unfaithful, s.passed,
-        s.faithful, s.abstain, secs, table.concat(s.alarms, " "), #s.missed .. ""))
-      if not j:find("^ext%-") then for id, v in pairs(r) do if v == "unfaithful" then all[id] = "unfaithful" end end end
+  for f in sh("ls " .. q(TMP)):gmatch("results%-([%w_.-]+)%.tsv") do
+    local r, info = load(f, true)
+    local n, secs = 0, 0
+    for _, i in pairs(info) do n = n + 1; secs = secs + (i.secs or 0) end
+    if n > 0 then
+      local row = M.score(items, r)
+      row.judge, row.judged, row.seconds, row.partial = f, n, secs, n < #items
+      row.kind = f:match("^ext%-") and "cloud" or (f == "refute" or f == "trivial") and "lean" or "model"
+      out.rows[#out.rows + 1] = row
+      if row.kind == "model" and not row.partial then complete[#complete + 1] = r end
+      if row.kind ~= "cloud" then for id, v in pairs(r) do if v == "unfaithful" then all[id] = "unfaithful" end end end
+      if f == "refute" then out.refuted = r end
     end
   end
   -- The vote: a Lean refutation, or every complete local model judge, says unfaithful.
-  local vote, refuted = {}, load("refute", true)
+  local vote = {}
   for _, it in ipairs(items) do
     local k = 0
     for _, r in ipairs(complete) do if r[it.id] == "unfaithful" then k = k + 1 end end
-    if refuted[it.id] == "unfaithful" or (#complete > 0 and k == #complete) then vote[it.id] = "unfaithful" end
+    if (out.refuted or {})[it.id] == "unfaithful" or (#complete > 0 and k == #complete) then vote[it.id] = "unfaithful" end
   end
-  local v = M.score(items, vote)
-  print(string.format("%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s", "vote (refute, or all " .. #complete .. " models)",
-    v.caught, v.unfaithful, v.passed, v.faithful, "", "", table.concat(v.alarms, " "), table.concat(v.missed, " ")))
-  local s = M.score(items, all)
-  print(string.format("%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s", "any (local only; ext- not counted)", s.caught, s.unfaithful, s.passed, s.faithful,
-    "", "", table.concat(s.alarms, " "), table.concat(s.missed, " ")))
+  out.vote = M.score(items, vote); out.vote.models = #complete
+  out.any = M.score(items, all)
+  out.refuted = nil
+  return out
+end
+
+local function report()
+  local S = M.summary()
+  local line = "%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s"
+  print(string.format("%-34s %-9s %-9s %-8s %-8s  %s", "judge", "caught", "passed", "abstain", "seconds", "false alarms / missed"))
+  for _, r in ipairs(S.rows) do
+    print(string.format(line, r.judge .. (r.partial and (" (partial: " .. r.judged .. ")") or ""), r.caught, r.unfaithful, r.passed,
+      r.faithful, tostring(r.abstain), string.format("%.1f", r.seconds), table.concat(r.alarms, " "), #r.missed .. ""))
+  end
+  local v, a = S.vote, S.any
+  print(string.format(line, "vote (refute, or all " .. v.models .. " models)", v.caught, v.unfaithful, v.passed, v.faithful, "", "",
+    table.concat(v.alarms, " "), table.concat(v.missed, " ")))
+  print(string.format(line, "any (local only; ext- not counted)", a.caught, a.unfaithful, a.passed, a.faithful, "", "",
+    table.concat(a.alarms, " "), table.concat(a.missed, " ")))
 end
 
 local function self_test()

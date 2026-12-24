@@ -58,7 +58,7 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
 - **Sources done** (`research/lean/fermat-era-library.md`). Two library statements are not propositions of the period as such (coprime
   factors of a square; the converse of Euclid X lemma 1); the operator accepts unproved or later claims if they are marked, as CentiLEAN does.
 - **Fidelity, by Lean** (`LeanBoard/FermatEra/Fidelity/Books.lean`, `lua scripts/fidelity.lua`): each library statement is shown
-  non-vacuous, each hypothesis needed by a counterexample, and its book's example derived; 33 checks, 0.5 s warm. An equivalence with a
+  non-vacuous, each hypothesis needed by a counterexample, and its book's example derived; 30 checks, 0.5 s warm. An equivalence with a
   Mathlib twin says nothing about a proved statement, so there is none; twins matter for the unproved targets.
 - **Fidelity, by judges** (`scripts/judge.lua`, `lean/FermatEra/judge/results.md`): 39 statements with known answers. Local model judges
   (Qwen4-35B-A3B, CriticLean 8B and 14B) catch 22 to 24 of 24 mistakes but flag 4 to 7 of 15 faithful statements; all four together, or a
