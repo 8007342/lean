@@ -1,6 +1,7 @@
 // The pages that are not one problem's page: home, CentiLEAN, the Millennium pages, the plain list, 404.
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
+import { centileanTop, centileanAround } from './site-measures.mjs';
 import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
@@ -155,9 +156,10 @@ ${hero('centilean', tree, '<p class="kicker">How we measure progress</p><h1>Cent
 <p class="note"><strong>This is a proposal under review.</strong> The first version was <a href="#review">taken apart by an AI agent that had no part in the design</a> and repaired. The repaired version has not been reviewed again, and only a first small version is built. The numbers on this page are real.</p>
 <p class="lead"><strong>In two sentences.</strong> CentiLEAN is a way to write down how far the search for a proof has come: what is checked, what is open, what turned out to be false, and what it cost. It is a list of plain counts, not a score, and it never shows a chance of success.</p>
 <p>When a person or a team of agents works on a proof, “how far along are we?” has no simple answer. CentiLEAN is our attempt to say what we know, what we guess, and which is which.</p>
-<nav class="onpage" aria-label="On this page"><a href="#idea">The idea</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
+<nav class="onpage" aria-label="On this page"><a href="#for">What it is for</a><a href="#origin">Where it comes from</a><a href="#engine">The engine</a><a href="#idea">The centipawn</a><a href="#game">Not a game</a><a href="#state">What we track</a><a href="#chance">No chance shown</a><a href="#blunder">Blunders</a><a href="#attack">Attacks</a><a href="#proved">What is proved</a><a href="#review">How it failed</a><a href="#example">Our runs</a><a href="#machine">Our machines</a><a href="#resume">Resume</a></nav>
+${centileanTop()}
 
-<h2 id="idea">Where the idea came from</h2>
+<h2 id="idea">The centipawn, in detail</h2>
 ${paras([
     'Chess engines such as Stockfish report a score in centipawns. A centipawn began as a hundredth of a pawn. Since the engine’s evaluation became a neural network, that stopped working: the score needed for an even chance of winning drifted from 113 in June 2020 to 167 in July 2022.',
     'Stockfish 15.1 fixed the meaning. Now 100 centipawns means that the engine has an even chance of winning from that position, in games of the engine against itself at a set speed. The scale was fitted to about 340 million positions taken from 5.6 million games.',
@@ -271,6 +273,7 @@ ${paras([
     'The first command fetches the project and the second starts your own branch at the snapshot. The third downloads prebuilt Mathlib and builds, and the last asks the checker which proofs the kernel accepts. The lemmas that still say <code>sorry</code> are what is left to do.',
     'Branches that hold snapshots are merged, never squashed or rebased, because that would destroy the snapshots. Before anything from a run is staged, <code>lua scripts/journal.lua lint</code> must pass: it refuses private data.',
     'A first small version, <code>scripts/centilean.lua</code>, has chosen the order of work in our local swarm since the evening of 20 December. Before the parts of a new plan become lemmas, it tries small numbers against them. On seven lemmas made up as a test, it caught all five false ones and flagged neither true one. It has not been shown to help on a real problem: the lemmas open at the time were about sets of primes and real numbers, which small numbers cannot test.'])}
+${centileanAround()}
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: 'CentiLEAN · Lean progress board', description: 'A proposal for recording the search for a proof: what is checked, what is open, what went wrong and what it cost. No chance of success is shown. Under review.', current: '/centilean/', themed: true, style: accentStyle({ accent: '#455a64', accentDark: '#b0c4ce' }), body });
 }

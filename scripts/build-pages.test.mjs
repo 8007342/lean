@@ -90,7 +90,7 @@ test('Findings, the review page and the map are in the menu only when the build 
   make(['/review/']);
   const read = problems.filter((p) => p.review).length;
   assert.ok(menuMade('/').includes(`Needs quick human review! <span class="gn">${read} of ${problems.filter((p) => modules[p.id]).length} read</span>`));
-  assert.deepEqual(make(['/findings/']).slice(-3), ['/progress/', '/centilean/', '/board/']);
+  assert.deepEqual(make(['/findings/']).slice(-2), ['/progress/', '/board/']); // CentiLEAN lives in the group "How we measure progress"
 });
 test('the menu needs no script: it is made of details elements', () => {
   const menu = menuOf(read('site/index.html'));
