@@ -27,7 +27,11 @@ function words(prompt) {
   return `${s} The axolotl is {tlatoani}. The robot is {macron}.`.replace(/\s*No [^.]*text[^.]*\.\s*/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-const keys = Object.keys(chosen).filter((k) => !k.startsWith('fermat-margin'));
+// Left out: pictures made by the pipeline already, and pictures that are an edit of a canon picture of macron.dev
+// (qwen-edit.json from the canon itself, such as centilean), which already have the reference art's richness.
+const fromCanon = (k) => cands.find((x) => x.problem === k && x.n === chosen[k].candidate)?.steps?.every((st) => /qwen-edit\.json$/.test(st.workflow));
+const CANON_EDITS = new Set(['centilean']); // its picture is the canon picture "Chess Tlatoāni vs Mācron", edited
+const keys = Object.keys(chosen).filter((k) => !String(chosen[k].candidate).startsWith('hq:') && !fromCanon(k) && !CANON_EDITS.has(k));
 const scenes = keys.map((k) => {
   const c = cands.find((x) => x.problem === k && x.n === chosen[k].candidate);
   if (!c) throw new Error(`${k}: no chosen candidate in candidates.json`);
