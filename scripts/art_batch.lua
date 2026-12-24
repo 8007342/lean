@@ -157,11 +157,13 @@ local function collect(path, done)
       local sc = scenes[j.scene]
       local to = ROOT .. "/lean/art/" .. sc.key .. "/hq"
       sh("mkdir -p " .. q(to))
-      local full, small = to .. "/" .. id .. "-3200.webp", to .. "/" .. id .. ".webp"
-      assert(select(2, sh("magick " .. q(png) .. " -quality 90 " .. q(full))) == 0, "cannot convert " .. png)
-      sh("magick " .. q(png) .. " -resize 1600x1000 -quality 88 " .. q(small))
+      -- Explore renders keep only 1600x1000 (about 250 KB); a final keeps the full 3200x2000 too, for the site's large size.
+      local final = j.steps == M.final.steps
+      local full, small = final and (to .. "/" .. id .. "-3200.webp") or nil, to .. "/" .. id .. ".webp"
+      if full then assert(select(2, sh("magick " .. q(png) .. " -quality 90 " .. q(full))) == 0, "cannot convert " .. png) end
+      assert(select(2, sh("magick " .. q(png) .. " -resize 1600x1000 -quality 88 " .. q(small))) == 0, "cannot convert " .. png)
       rec[#rec + 1] = { id = id, key = sc.key, scene = j.scene, alt = sc.alt, chosen = false, faults = "not yet reviewed",
-        file = small:sub(#ROOT + 2), full = full:sub(#ROOT + 2), output_sha = sha12(png),
+        file = small:sub(#ROOT + 2), full = full and full:sub(#ROOT + 2) or nil, output_sha = sha12(png),
         steps = { { workflow = j.workflow, seed = j.seed, sampler_steps = j.steps, prompt = j.overrides.prompt,
           negative_prompt = j.overrides.negative_prompt, inputs = { "canon " .. M.canon.file .. " " .. j.canon_sha,
             M.blockout .. " " .. j.scene .. " " .. j.layout_sha } } } }

@@ -37,6 +37,16 @@ Tlatoāni and Mācron everywhere, rich and detailed like the macron.dev referenc
 Faults of the first test, fixed in the shared figure: smooth paddle gills (now a feathery fringe, canon 5) and a kimono collar (the
 prompts now ask for the canon's straight tunic with a stepped teal border, and refuse "kimono, wrap collar").
 
+## The first batch (2026-12-24, one window of 2 h 10 min)
+
+- 18 explore renders (257 s each) and 6 finals (423 s each), on cuda, no failures, one ticket at a time; a tray restart on the host
+  in the middle cost nothing. Count 3 with consecutive seeds made one ticket per scene.
+- **The 40-step final is not always better.** Two of six finals grew faults their 24-step versions of the same seed did not have:
+  a robot antenna on Tlatoāni (judges), and a two-headed Mācron and cyan eyes on Tlatoāni (observations). So every final is
+  reviewed against its explore render, and the better one is offered. Reviews: `lean/art/fermat-margin/candidates-hq.json`.
+- Recommended to the operator: overview 1638-40, library 1639-40, checker 1638-40, descent 1637-40, judges 1638-24,
+  observations 1638-24. None is chosen until the operator chooses.
+
 ## The plan
 
 1. **Fermat's margin**: 6 scenes, `lean/art/batch/fermat-margin.json`, 18 explore jobs (78 min), then 6 finals (42 min).
