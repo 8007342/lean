@@ -135,6 +135,32 @@ function judge.back(it)
   return M.verdict(reply), (t1 + t2) .. " tokens"
 end
 
+-- CriticLean's critic (arXiv 2507.06181, Appendix G), as we reconstructed its template from the paper: the critic
+-- returns one JSON object whose "is_assistant_correct" is "Correct" or "Incorrect". JUDGE_MODEL=user.CriticLean-8B.
+function judge.criticlean(it)
+  local reply, tokens = chat({ { "user", [[Role: Lean & Formal Verification Expert.
+Goal: determine whether the Lean theorem statement is an exact and faithful formalization of the mathematical problem.
+Do not evaluate or consider the answer or the proof; the proof is omitted.
+
+Mathematical problem:
+]] .. it.source .. [[
+
+
+Lean 4 code:
+```lean
+]] .. it.lean .. [[ := by sorry
+```
+
+Work in five stages: (1) analyse the mathematical assertion; (2) analyse the Lean statement, ignoring the proof;
+(3) verify them against each other: semantic alignment, preserved constraints, types, syntax, nothing missing or
+unjustified; (4) give a final judgement; (5) confirm its accuracy.
+Answer with exactly one JSON object: {"reasons": "<the five stages>", "is_assistant_correct": "[Correct/Incorrect]"}]] } }, 8000)
+  if not reply then return nil, "no answer" end
+  local v = reply:match('"is_assistant_correct"%s*:%s*"%[?(%a+)%]?"')
+  v = v == "Correct" and "faithful" or v == "Incorrect" and "unfaithful" or nil
+  return v, tokens .. " tokens"
+end
+
 -- Scoring: unfaithful caught (true positives), faithful passed (true negatives), abstentions.
 function M.score(items, results)
   local s = { caught = 0, unfaithful = 0, passed = 0, faithful = 0, abstain = 0, alarms = {}, missed = {} }
@@ -153,7 +179,7 @@ function M.score(items, results)
 end
 
 local function cache_file(j)
-  local suffix = (j == "direct" or j == "back") and ("-" .. TAG) or ""
+  local suffix = (j == "direct" or j == "back" or j == "criticlean") and ("-" .. TAG) or ""
   return TMP .. "/results-" .. j .. suffix .. ".tsv"
 end
 local function load(j, exact)
@@ -176,6 +202,10 @@ local function run(names)
       if not info[it.id] then
         local t = clock()
         local v, note = judge[j](it)
+        if note == "no answer" or note == "no translation" then
+          -- The model was not there: record nothing, so that a later run judges this item.
+          f:close(); print(j .. ": the model did not answer; stopped, " .. done .. " judged"); os.exit(3)
+        end
         f:write(it.id, "\t", v or "-", "\t", string.format("%.2f", clock() - t), "\t", (note or ""):gsub("[\t\n]", " "), "\n"); f:flush()
         done = done + 1
         io.write(string.format("%-8s %-16s %-10s %6.1f s  %s\n", j, it.id, v or "abstain", clock() - t, note or ""))
@@ -188,7 +218,7 @@ end
 
 local function report()
   local items = M.items(assert(read(SET), "no set"))
-  local all = {}
+  local all, complete = {}, {}
   print(string.format("%-34s %-9s %-9s %-8s %-8s  %s", "judge", "caught", "passed", "abstain", "seconds", "false alarms / missed"))
   local names = {}
   for f in sh("ls " .. q(TMP)):gmatch("results%-([%w_.-]+)%.tsv") do names[#names + 1] = f end
@@ -196,6 +226,11 @@ local function report()
     local r, info = load(j, true)
     if next(info) then
       local s = M.score(items, r)
+      local n = 0
+      for _ in pairs(info) do n = n + 1 end
+      if n < #items then j = j .. " (partial: " .. n .. ")" end
+      local model = j:match("^direct%-") or j:match("^back%-") or j:match("^criticlean%-")
+      if model and n == #items then complete[#complete + 1] = r end
       local secs = 0
       for _, i in pairs(info) do secs = secs + (i.secs or 0) end
       print(string.format("%-34s %3d of %-3d %3d of %-3d %-8d %-8.1f  alarms: %s; missed: %s", j, s.caught, s.unfaithful, s.passed,
@@ -203,6 +238,16 @@ local function report()
       if not j:find("^ext%-") then for id, v in pairs(r) do if v == "unfaithful" then all[id] = "unfaithful" end end end
     end
   end
+  -- The vote: a Lean refutation, or every complete local model judge, says unfaithful.
+  local vote, refuted = {}, load("refute", true)
+  for _, it in ipairs(items) do
+    local k = 0
+    for _, r in ipairs(complete) do if r[it.id] == "unfaithful" then k = k + 1 end end
+    if refuted[it.id] == "unfaithful" or (#complete > 0 and k == #complete) then vote[it.id] = "unfaithful" end
+  end
+  local v = M.score(items, vote)
+  print(string.format("%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s", "vote (refute, or all " .. #complete .. " models)",
+    v.caught, v.unfaithful, v.passed, v.faithful, "", "", table.concat(v.alarms, " "), table.concat(v.missed, " ")))
   local s = M.score(items, all)
   print(string.format("%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s", "any (local only; ext- not counted)", s.caught, s.unfaithful, s.passed, s.faithful,
     "", "", table.concat(s.alarms, " "), table.concat(s.missed, " ")))
@@ -212,6 +257,7 @@ local function self_test()
   local its = M.items('{"id":"a","label":"faithful","source":"S \\"q\\"","lean":"theorem t : 1 = 1","why":"w"}\n'
     .. '{"id":"b","label":"unfaithful","source":"S","lean":"theorem t : 1 = 2","why":"w"}\n')
   assert(#its == 2 and its[1].source == 'S "q"' and its[2].lean == "theorem t : 1 = 2", "items")
+  assert(('{"is_assistant_correct": "Incorrect"}'):match('"is_assistant_correct"%s*:%s*"%[?(%a+)%]?"') == "Incorrect", "critic")
   assert(M.verdict("so...\nVERDICT: UNFAITHFUL") == "unfaithful" and M.verdict("**Verdict:** Faithful") == "faithful"
     and M.verdict("VERDICT: **FAITHFUL**") == "faithful" and M.verdict("no") == nil, "verdict")
   local s = M.score(its, { a = "unfaithful", b = "unfaithful" })

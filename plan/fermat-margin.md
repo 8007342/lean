@@ -55,4 +55,15 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
 - **Still open:** `prefix Int.` is still allowed. The proof uses 28 `Int.` lemmas directly. All are bookkeeping of signs and absolute
   values except `Int.sq_of_gcd_eq_one` and `Int.exists_gcd_one'`, which the library now states. Narrow it to a named list. The
   search (`find_lemma.lua`) does not yet offer only listed names.
-- **Next:** the sources (`research/lean/fermat-era-library.md`), narrowing `Int.`, the search filter, then the agent calibration.
+- **Sources done** (`research/lean/fermat-era-library.md`). Two library statements are not propositions of the period as such (coprime
+  factors of a square; the converse of Euclid X lemma 1); the operator accepts unproved or later claims if they are marked, as CentiLEAN does.
+- **Fidelity, by Lean** (`LeanBoard/FermatEra/Fidelity/Books.lean`, `lua scripts/fidelity.lua`): each library statement is shown
+  non-vacuous, each hypothesis needed by a counterexample, and its book's example derived; 33 checks, 0.5 s warm. An equivalence with a
+  Mathlib twin says nothing about a proved statement, so there is none; twins matter for the unproved targets.
+- **Fidelity, by judges** (`scripts/judge.lua`, `lean/FermatEra/judge/results.md`): 39 statements with known answers. Local model judges
+  (Qwen4-35B-A3B, CriticLean 8B and 14B) catch 22 to 24 of 24 mistakes but flag 4 to 7 of 15 faithful statements; all four together, or a
+  Lean refutation, catch 23 and flag 2. A blind cloud judge (Claude Sonnet) was perfect, on mistakes Claude wrote. The operator chose:
+  no models of our own; try every existing judge.
+- **Fermat's observations** (`research/lean/fermat-observations.md`): all 48, with pages, 7 Mathlib twins, 8 ranked candidates for the board.
+- **Next:** a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
+  hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.
