@@ -50,7 +50,7 @@ const scenes = keys.map((k) => {
 });
 const per = Math.ceil(scenes.length / 5);
 for (let i = 0; i * per < scenes.length; i++) {
-  const m = { ...base, about: `Window ${i + 1} of the site's pictures again with the art pipeline: ${base.about}`, blockout: 'lean/art/tools/blockout_classics.py', scenes: scenes.slice(i * per, (i + 1) * per) };
+  const m = { ...base, negative: `${base.negative}, picture frame, border, torn paper edge`, about: `Window ${i + 1} of the site's pictures again with the art pipeline: ${base.about}`, blockout: 'lean/art/tools/blockout_classics.py', scenes: scenes.slice(i * per, (i + 1) * per) };
   writeFileSync(join(ART, `batch/site-${i + 1}.json`), `${JSON.stringify(m, null, 2)}\n`);
   console.log(`site-${i + 1}: ${m.scenes.map((s) => s.scene).join(', ')}`);
 }

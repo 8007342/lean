@@ -191,6 +191,7 @@ local function collect(path, done)
       table.insert(sheets[j.scene], small)
     end
   end
+  sh("mkdir -p " .. q(ROOT .. "/lean/art/" .. name))
   write(recp, encode(rec) .. "\n")
   for scene, files in pairs(sheets) do
     local args = {}
