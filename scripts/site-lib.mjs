@@ -82,7 +82,7 @@ export const drawing = (key, t) => (pictures()[key] ? `<figure class="drawing"><
 let site = null;
 export const set = (s) => { site = s; };
 export const get = () => site;
-export const WORKBENCHES = ['lean/fermat-margin.json'];
+export const WORKBENCHES = ['lean/measures.json', 'lean/fermat-margin.json'];
 const EXTRA = [['/findings/', 'Findings'], ['/review/', 'Needs quick human review!'], ['/graph/', 'Map of the theorems']];
 
 // The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
@@ -150,7 +150,6 @@ ${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === '/review
 ${groups}
 ${benches}
 ${link('/progress/', 'Progress')}
-${link('/centilean/', 'CentiLEAN')}
 ${link('/board/', 'Live board')}
 </ul></nav></details>`;
 }
