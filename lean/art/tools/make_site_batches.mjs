@@ -12,7 +12,8 @@ const base = JSON.parse(readFileSync(join(ART, 'batch/fermat-margin.json'), 'utf
 const chosen = JSON.parse(readFileSync(join(ART, 'pictures.json'), 'utf8'));
 const cands = JSON.parse(readFileSync(join(ART, 'candidates.json'), 'utf8'));
 const classics = readFileSync(join(ART, 'tools/blockout_classics.py'), 'utf8');
-const OWN = { 'erdos-1084-easy-upper-d2': 'lean/art/tools/blockout_erdos_1084.py', 'erdos-835': 'lean/art/tools/blockout_erdos_835.py', centilean: 'lean/art/tools/blockout_centilean.py' };
+// erdos-1084 and erdos-835 are drawn by blockout_classics.py since 2026-12-24 (their own scripts painted flat).
+const OWN = { centilean: 'lean/art/tools/blockout_centilean.py' };
 // Centilean's chosen picture was an edit that removed things from a canon picture; its scene is written anew from its alt text.
 const WORDS = {
   centilean: 'Setting: {setting}. At a round wooden table with a teal runner sits {tlatoani}, puzzled and calm, before a chessboard with a few old wooden pieces. The other side of the table is empty: thick soft white fog drifts there instead of an opponent. Beside the board stands {macron}, poking the fog with a long thin stick.',
