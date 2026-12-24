@@ -120,12 +120,46 @@ Nat.instDvd
 Ne
 
 # omega: it moves the goal to the integers and refutes a list of linear constraints. Its lemmas are under
-# Lean.Omega; on the way it uses core facts about Int (Int.emod_def, Int.sub_nonneg_of_le, ...), which change from
-# goal to goal, so all of Int is allowed. A proof may then use Int directly too; the period had subtraction, so
-# that is accepted, and a reviewer reads what Int does in a proof.
+# Lean.Omega. The integers themselves, and their bookkeeping, are named one by one below (2026-12-24; until then all of
+# Int. was allowed). The two Int lemmas that are mathematics of the period, Int.sq_of_gcd_eq_one and Int.exists_gcd_one',
+# are NOT here: a proof uses the library's coprime_mul_eq_sq and euclid_VII_2_measure, whose statements a person reads.
+# A new proof that needs another Int name fails the check: add it here only if it is signs, order, absolute value,
+# remainder or casting, with a line saying so.
 prefix Lean.Omega.
 Int
-prefix Int.
+# the numbers and their casts
+Int.ofNat
+Int.negOfNat
+Int.rawCast
+Int.natCast_emod
+# order and signs
+Int.add_one_le_iff
+Int.add_one_le_of_lt
+Int.lt_or_gt_of_ne
+Int.sub_eq_zero_of_eq
+Int.sub_nonneg_of_le
+Int.le_self_sq
+# absolute value
+Int.natAbs
+Int.natAbs_mul
+Int.natAbs_natCast
+Int.natAbs_pos
+Int.natAbs_sq
+Int.natAbs_le_self_sq
+Int.natAbs_lt_iff_sq_lt
+# remainders, even and odd (Euclid VII definitions 6 and 7)
+Int.emod_def
+Int.emod_two_eq_zero_or_one
+Int.dvd_of_emod_eq_zero
+Int.even_or_odd
+Int.odd_iff
+# the greatest common measure (Euclid VII.2) and numbers prime to one another (VII definition 12)
+Int.gcd
+Int.gcd_comm
+Int.gcd_pos_of_ne_zero_left
+Int.isCoprime_iff_gcd_eq_one
+Int.isUnit_iff
+Int.pow_dvd_pow_iff
 Nat.cast
 instNatCastInt
 Neg.neg

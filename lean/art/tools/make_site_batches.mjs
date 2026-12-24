@@ -24,7 +24,11 @@ function words(prompt) {
   const cut = s.search(/exactly where (it is|they are)\.\s*/);
   if (cut >= 0) s = s.slice(s.indexOf('.', cut) + 1).trim();
   else s = s.replace(/^(Turn|Redraw)[^.]*?style of picture 1[^.]*\.\s*/, '').replace(/^clean dark ink outlines, soft cel shading\.\s*/, '');
-  return `${s} The axolotl is {tlatoani}. The robot is {macron}.`.replace(/\s*No [^.]*text[^.]*\.\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  // Keep the old exclusions ("No axolotl, no table"): only the words about text go, the manifest adds its own.
+  s = s.replace(/,?\s*no (text|letters|labels|numbers)\b/gi, '').replace(/\bNo (text|letters|labels|numbers)\b[^.]*\./g, '');
+  const shown = (w) => new RegExp(w, 'i').test(s.replace(new RegExp(`\\bno ${w}s?\\b`, 'gi'), ''));
+  const who = (shown('axolotl') ? ' The axolotl is {tlatoani}.' : '') + (shown('robot') ? ' The robot is {macron}.' : '');
+  return `${s}${who}`.replace(/\s+/g, ' ').trim();
 }
 
 // Left out: pictures made by the pipeline already, and pictures that are an edit of a canon picture of macron.dev

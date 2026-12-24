@@ -44,6 +44,12 @@ theorem euclid_VII_2_reduce {a b : ℤ} (h : a ≠ 0) :
   obtain ⟨g, a', b', hg, hc, ha, hb⟩ := Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left b h)
   exact ⟨g, a', b', by exact_mod_cast hg, ha.trans (mul_comm _ _), hb.trans (mul_comm _ _), hc⟩
 
+/-- **Euclid VII.2**, the measure as a whole number: two numbers, the first not zero, have a greatest common measure
+`g > 0`, and dividing both by it leaves two numbers prime to one another. -/
+theorem euclid_VII_2_measure {a b : ℤ} (h : a ≠ 0) :
+    ∃ (g : ℕ) (a' b' : ℤ), 0 < g ∧ Int.gcd a' b' = 1 ∧ a = a' * g ∧ b = b' * g :=
+  Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left b h)
+
 /-- **Euclid VII.27** (squares and cubes of numbers prime to one another are prime to one another), for every
 power by the same argument (VII.24 to VII.26). -/
 theorem euclid_VII_27 {a b : ℤ} (m n : ℕ) (h : Int.gcd a b = 1) : Int.gcd (a ^ m) (b ^ n) = 1 :=

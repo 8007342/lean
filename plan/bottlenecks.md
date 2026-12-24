@@ -154,6 +154,11 @@ splitting a proof into more files makes the full check slower. The same replay o
 
 **Open, largest first**
 
+- **The warm Lean serves stale imports after a dependency is rebuilt** (found 2026-12-24). After an edit to
+  `FermatEra/Library/Books.lean` and `lake build`, `lua scripts/fidelity.lua` still got "Imports are out of date" and an unknown
+  name, in 0.0 s, from the warm Lean; `services.stop` and `services.ensure` for `lean-search` cleared it. A warm check after a
+  rebuilt import must reload, or report itself stale and fall back to a cold Lean.
+
 - **What comes after the proof.** De la Vallée-Poussin's region: the proof took 1.5 minutes with three agents, and the commit came 9 minutes after they started.
   The rest was the full check and the cheats (4.5 minutes, 168 s of it `leanchecker`), the texts for the page, and two faults in the page builder.
 - **The writer, while proving:** see the next section. Its time is the length of the proof, so shorter proofs and more hands are what is left.

@@ -52,7 +52,9 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
 - **Calibration, first half:** `Calibration/Four.lean` is our proof of x⁴ − y⁴ = z² translated by hand to the library. It passes
   (409 constants: 105 plumbing, 2 from the library), so the library is large enough for the exponent 4. The second half is not done:
   an agent that proves it with the library alone, without seeing our proof.
-- **Still open:** `prefix Int.` is still allowed. The proof uses 28 `Int.` lemmas directly. All are bookkeeping of signs and absolute
+- **Narrowed (2026-12-24):** `prefix Int.` is gone; 28 `Int.` names are listed one by one, and `Int.sq_of_gcd_eq_one` and
+  `Int.exists_gcd_one'` are left to the library (`coprime_mul_eq_sq`, the new `euclid_VII_2_measure`). The calibration still passes.
+- **Was open:** `prefix Int.` was still allowed. The proof uses 28 `Int.` lemmas directly. All are bookkeeping of signs and absolute
   values except `Int.sq_of_gcd_eq_one` and `Int.exists_gcd_one'`, which the library now states. Narrow it to a named list. The
   search (`find_lemma.lua`) does not yet offer only listed names.
 - **Sources done** (`research/lean/fermat-era-library.md`). Two library statements are not propositions of the period as such (coprime
