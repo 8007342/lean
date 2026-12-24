@@ -19,7 +19,7 @@ open LeanBoard.FermatEra.Library
 theorem exists_coprime {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) (h : x ^ 4 - y ^ 4 = z ^ 2) :
     ∃ x' y' z' : ℤ, x' ≠ 0 ∧ y' ≠ 0 ∧ z' ≠ 0 ∧ IsCoprime x' y' ∧ x'.natAbs ≤ x.natAbs ∧
       x' ^ 4 - y' ^ 4 = z' ^ 2 := by
-  obtain ⟨g, a, b, hg, hab, rfl, rfl⟩ := Int.exists_gcd_one' (Int.gcd_pos_of_ne_zero_left y hx)
+  obtain ⟨g, a, b, hg, hab, rfl, rfl⟩ := euclid_VII_2_measure (b := y) hx
   have hd : (g : ℤ) ≠ 0 := by exact_mod_cast hg.ne'
   have hdvd : ((g : ℤ) ^ 2) ^ 2 ∣ z ^ 2 := ⟨a ^ 4 - b ^ 4, by rw [← h]; ring⟩
   obtain ⟨c, rfl⟩ := (Int.pow_dvd_pow_iff two_ne_zero).1 hdvd
@@ -75,8 +75,8 @@ theorem even_desc_split {a b w : ℤ} (h : IsCoprime a (2 * b)) (hw : a * b = w 
     ∃ u v : ℤ, u ≠ 0 ∧ v ≠ 0 ∧ a ^ 2 = v ^ 4 ∧ b ^ 2 = u ^ 4 ∧ IsCoprime (2 * u ^ 2) (v ^ 2) := by
   have hab : IsCoprime a b := h.of_mul_right_right
   have hw2 : w ^ 2 ≠ 0 := pow_ne_zero 2 hw0
-  obtain ⟨v, hv⟩ := Int.sq_of_gcd_eq_one (Int.isCoprime_iff_gcd_eq_one.mp hab) hw
-  obtain ⟨u, hu⟩ := Int.sq_of_gcd_eq_one (Int.isCoprime_iff_gcd_eq_one.mp hab.symm)
+  obtain ⟨v, hv⟩ := coprime_mul_eq_sq (Int.isCoprime_iff_gcd_eq_one.mp hab) hw
+  obtain ⟨u, hu⟩ := coprime_mul_eq_sq (Int.isCoprime_iff_gcd_eq_one.mp hab.symm)
     (by rw [mul_comm]; exact hw)
   have ha0 : a ≠ 0 := by rintro rfl; apply hw2; rw [← hw]; ring
   have hb0 : b ≠ 0 := by rintro rfl; apply hw2; rw [← hw]; ring
@@ -101,12 +101,12 @@ theorem even_desc_last {X u v : ℤ} (hX : 0 < X) (hu : u ≠ 0) (hv : v ≠ 0)
   have hu2 : u ^ 2 ≠ 0 := pow_ne_zero 2 hu
   have hp0 : p ≠ 0 := by rintro rfl; apply hu2; rw [← hpq, zero_mul]
   have hq0 : q ≠ 0 := by rintro rfl; apply hu2; rw [← hpq, mul_zero]
-  obtain ⟨r, hr⟩ := Int.sq_of_gcd_eq_one h4 hpq
+  obtain ⟨r, hr⟩ := coprime_mul_eq_sq h4 hpq
   have hp : p = r ^ 2 := by
     rcases hr with hr | hr
     · exact hr
     · exfalso; apply hp0; nlinarith [sq_nonneg r]
-  obtain ⟨s, hs⟩ := Int.sq_of_gcd_eq_one (by rw [Int.gcd_comm]; exact h4)
+  obtain ⟨s, hs⟩ := coprime_mul_eq_sq (by rw [Int.gcd_comm]; exact h4)
     (by rw [mul_comm]; exact hpq)
   refine ⟨r, s, v, ?_, ?_, hv, ?_, ?_⟩
   · rintro rfl; apply hp0; rw [hp]; ring

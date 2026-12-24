@@ -47,6 +47,7 @@ namespace nonvacuous
 theorem euclid_VII_30 : ∃ p a b : ℤ, Prime p ∧ p ∣ a * b := ⟨2, 2, 1, Int.prime_two, by decide⟩
 theorem euclid_VII_31 : ∃ a : ℕ, a ≠ 1 := ⟨6, by decide⟩
 theorem euclid_VII_2_reduce : ∃ a : ℤ, a ≠ 0 := ⟨1, one_ne_zero⟩
+theorem euclid_VII_2_measure : ∃ a : ℤ, a ≠ 0 := ⟨1, one_ne_zero⟩
 theorem euclid_VII_27 : ∃ a b : ℤ, Int.gcd a b = 1 := ⟨2, 3, by decide⟩
 theorem coprime_mul_eq_sq : ∃ a b c : ℤ, Int.gcd a b = 1 ∧ a * b = c ^ 2 := ⟨4, 9, 6, by decide, by norm_num⟩
 end nonvacuous
@@ -68,6 +69,15 @@ theorem euclid_VII_2_reduce_ne_zero :
   obtain ⟨g, a', b', hg, ha, hb, hc⟩ := h 0 0
   have h1 : a' = 0 := by rcases mul_eq_zero.mp ha.symm with h | h <;> [omega; exact h]
   have h2 : b' = 0 := by rcases mul_eq_zero.mp hb.symm with h | h <;> [omega; exact h]
+  subst h1 h2; simp at hc
+/-- Without `a ≠ 0`: 0 and 0 have no measure leaving two numbers prime to one another. -/
+theorem euclid_VII_2_measure_ne_zero :
+    ¬ ∀ a b : ℤ, ∃ (g : ℕ) (a' b' : ℤ), 0 < g ∧ Int.gcd a' b' = 1 ∧ a = a' * g ∧ b = b' * g := by
+  intro h
+  obtain ⟨g, a', b', hg, hc, ha, hb⟩ := h 0 0
+  have hg' : (g : ℤ) ≠ 0 := by exact_mod_cast hg.ne'
+  have h1 : a' = 0 := by rcases mul_eq_zero.mp ha.symm with h | h <;> [exact h; exact absurd h hg']
+  have h2 : b' = 0 := by rcases mul_eq_zero.mp hb.symm with h | h <;> [exact h; exact absurd h hg']
   subst h1 h2; simp at hc
 /-- Without `gcd a b = 1`: 2 and 2 are not prime to one another. -/
 theorem euclid_VII_27_coprime : ¬ ∀ a b : ℤ, ∀ m n : ℕ, Int.gcd (a ^ m) (b ^ n) = 1 :=
@@ -96,6 +106,9 @@ theorem euclid_VII_30 : (3 : ℤ) ∣ 6 ∨ (3 : ℤ) ∣ 5 := Library.euclid_VI
 /-- VII.2 on 12 and 18: measure 6, leaving 2 and 3. -/
 theorem euclid_VII_2_reduce : ∃ g a' b' : ℤ, 0 < g ∧ (12 : ℤ) = g * a' ∧ (18 : ℤ) = g * b' ∧ Int.gcd a' b' = 1 :=
   Library.euclid_VII_2_reduce (by norm_num)
+/-- VII.2 on 12 and 18 again, the measure as a whole number: 6, leaving 2 and 3. -/
+theorem euclid_VII_2_measure : ∃ (g : ℕ) (a' b' : ℤ), 0 < g ∧ Int.gcd a' b' = 1 ∧ (12 : ℤ) = a' * g ∧ (18 : ℤ) = b' * g :=
+  Library.euclid_VII_2_measure (by norm_num)
 /-- VII.31 on 91: some prime measures it (7). -/
 theorem euclid_VII_31 : ∃ p, p.Prime ∧ p ∣ 91 := Library.euclid_VII_31 (by norm_num)
 /-- VII.27 on 2 and 3: their square and cube, 4 and 27, are prime to one another. -/
