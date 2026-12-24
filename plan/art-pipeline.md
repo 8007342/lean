@@ -47,6 +47,17 @@ prompts now ask for the canon's straight tunic with a stepped teal border, and r
 - Recommended to the operator: overview 1638-40, library 1639-40, checker 1638-40, descent 1637-40, judges 1638-24,
   observations 1638-24. None is chosen until the operator chooses.
 
+## Window 1 of the site (2026-12-24)
+
+- 15 explore renders and 2 finals. Good: erdos-889 (the pond) and the warm-up path. Not better than the current pictures:
+  erdos-1084 and erdos-835. Their old block-out scripts build an empty grey room with the old figures, and the painter copies
+  the emptiness (flat, over-yellow walls). **The layout's set dressing decides the richness.** Port both scenes to the shared
+  greenhouse (`C.start()`) before the next try. erdos-269: beautiful, but the drops grow with the crates; its exact drops
+  need `finish.mjs` again, as for the current picture.
+- A parchment-like border appeared in the outdoor scenes; later windows refuse "picture frame, border, torn paper edge".
+- The batch generator once deleted an old exclusion ("No axolotl, no table, no text." went because it mentioned text) and
+  added both characters to every scene. Fixed: old exclusions stay, and a character is described only where it appears.
+
 ## The plan
 
 1. **Fermat's margin**: 6 scenes, `lean/art/batch/fermat-margin.json`, 18 explore jobs (78 min), then 6 finals (42 min).
