@@ -533,7 +533,7 @@ instance (s : State) : Decidable (FullyClosed s) := inferInstanceAs (Decidable (
 
 /-- D6. `refine n` applies `step` at most `n + 1` times and reports whether it saw a fixed
 point (`true`, the repo's `Fixed`) or not (`false`, `Unstable`). C7: the repo's `n` is the
-constant 64 (Derived, not run); here it is a parameter. -/
+constant 64 (confirmed too small by a test, fixed in #2787 to `rules.len() + 1`); here it is a parameter. -/
 def refine : Nat → List Rule → State → State × Bool
   | 0, rules, s => (s, decide (step rules s = s))
   | n + 1, rules, s => if step rules s = s then (s, true) else refine n rules (step rules s)
@@ -711,10 +711,11 @@ theorem refine_chain_false (m : Nat) :
     simp only [refine, step_chain, ite_eq_right (chainSt_ne m j (by omega))]
     exact ih (j + 1) (by omega)
 
-/-- C7 (Derived for the repo; proved here in general): a chain of `n + 1` rules on `n + 1`
+/-- C7 (proved here in general; confirmed in the repo): a chain of `n + 1` rules on `n + 1`
 open obligations is not reported fixed by `refine n`, although `refine (n + 1)` reports it
-fixed. With `n = 64` this is the 65-rule case of the document; run it in the repo before
-citing it (operator question 4). -/
+fixed. With `n = 64` this is the 65-rule case of the document. Confirmed on 2026-12-24 by an
+executed test in the Tillandsias repository (a 65-rule chain gave `Unstable { bound: 64 }`, not
+`Fixed { steps: 65 }`) and fixed there in PR #2787: the bound became `rules.len() + 1`. -/
 theorem chain_not_finished (n : Nat) :
     (refine n (chainRules (n + 1)) (chainSt (n + 1) 0)).2 = false ∧
     (refine (n + 1) (chainRules (n + 1)) (chainSt (n + 1) 0)).2 = true :=
