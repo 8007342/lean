@@ -109,9 +109,29 @@ local function prepare(path, mode, picks)
   -- Blender runs in its own container, which sees the checkout but not /work: render there, then copy.
   local tmp = ROOT .. "/lean/.lake/tmp-art/" .. name
   sh("mkdir -p " .. q(dir .. "/layouts") .. " " .. q(tmp))
-  local out, code = sh("blender-python " .. q(M.blockout) .. " " .. q(tmp))
-  if code ~= 0 then io.stderr:write(out); error("the block-out failed") end
-  sh("cp " .. q(tmp) .. "/*.png " .. q(dir .. "/layouts/"))
+  -- A scene's layout comes from the manifest's block-out script (scenes by name), from its own script (`blockout`, which
+  -- writes clay.png), or from a file kept in lean/art (`layout`, for pictures whose layout has no script).
+  local named = {}
+  for _, sc in ipairs(M.scenes) do
+    if sc.layout then
+      assert(select(2, sh("magick " .. q(ROOT .. "/" .. sc.layout) .. " " .. q(dir .. "/layouts/" .. sc.scene .. ".png"))) == 0, "cannot copy " .. sc.layout)
+    elseif sc.blockout then
+      local own = tmp .. "/" .. sc.scene
+      sh("mkdir -p " .. q(own))
+      local out, code = sh("blender-python " .. q(sc.blockout) .. " " .. q(own))
+      if code ~= 0 then io.stderr:write(out); error("the block-out of " .. sc.scene .. " failed") end
+      sh("cp " .. q(own .. "/clay.png") .. " " .. q(dir .. "/layouts/" .. sc.scene .. ".png"))
+    else named[#named + 1] = q(sc.blockout_scene or sc.scene) end
+  end
+  if #named > 0 then
+    local out, code = sh("blender-python " .. q(M.blockout) .. " " .. q(tmp) .. " " .. table.concat(named, " "))
+    if code ~= 0 then io.stderr:write(out); error("the block-out failed") end
+    for _, sc in ipairs(M.scenes) do
+      if not sc.layout and not sc.blockout then
+        sh("cp " .. q(tmp .. "/" .. (sc.blockout_scene or sc.scene) .. ".png") .. " " .. q(dir .. "/layouts/" .. sc.scene .. ".png"))
+      end
+    end
+  end
   local canon = dir .. "/canon.png"
   if not read(canon) then
     local _, c = sh("curl -sfL --max-time 120 -o " .. q(canon) .. " " .. q(M.canon.url))
