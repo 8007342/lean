@@ -68,7 +68,7 @@ end
 
 local function lint()
   local bad, files = 0, 0
-  local list = io.popen("cd " .. q(ROOT) .. " && find lean/journal lean/explain lean/themes.json lean/programme.json lean/motifs site -type f ! -name '*.woff2' ! -name '*.png' 2>/dev/null | sort")
+  local list = io.popen("cd " .. q(ROOT) .. " && find lean/journal lean/explain lean/themes.json lean/programme.json lean/motifs site -type f ! -name '*.woff2' ! -name '*.png' ! -name '*.webp' ! -name '*.jpg' 2>/dev/null | sort")
   for path in list:lines() do
     files = files + 1
     local n = 0
