@@ -72,6 +72,13 @@ def tla(loc, height=1.2, facing=0, aim_r=None, aim_l=None, tail=0, **pose):
             g = objs[f"tla-gill{side}{k}"]
             F.rod(f"tla-g{side}{k}", g, (0, 0, 0), (side * ln, 0, 0.02), 0.03, 0.012, F.CORAL)
             F.blob(f"tla-l{side}{k}", g, (side * ln * 0.62, 0.004, 0.015), (ln * 0.62, 0.02, 0.078), F.CORAL)
+            for i in range(4):                                  # a soft fringe along both edges, like barbs of a feather (canon 5)
+                t = 0.35 + 0.15 * i
+                edge = 0.078 * math.sqrt(max(0.0, 1 - ((t - 0.62) / 0.62) ** 2))   # the leaf's half-height at t
+                for up in (-1, 1):
+                    p0 = (side * ln * t, 0.006, 0.015 + up * edge * 0.7)
+                    p1 = (side * ln * (t + 0.16), 0.006, 0.015 + up * (edge * 0.7 + 0.035))
+                    F.rod(f"tla-fr{side}{k}{i}{up}", g, p0, p1, 0.016, 0.005, F.CORAL)
         F.rod(f"tla-brow{side}", head, (side * 0.125, -0.27, 0.135), (side * 0.185, -0.255, 0.125), 0.011, 0.009, (0.55, 0.25, 0.25))
     for i in range(12):                                     # a wide, calm smile
         a, b = [(-0.085 + 0.17 * k / 12) for k in (i, i + 1)]
