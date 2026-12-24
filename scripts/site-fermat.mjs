@@ -72,6 +72,12 @@ ${paras(L.caveats)}
 ${asOf()}`);
 }
 
+// Fermat's descent, beside the calibration: the picture if the operator chose one (lean/art/pictures.json), else nothing.
+function descentPicture() {
+  const pic = picture('fermat-margin-descent', '(min-width:50rem) 40rem, 100vw', true);
+  return pic ? `<figure class="scene">${pic}<figcaption class="small">Infinite descent: every step is smaller than the one above it, so the staircase reaches the floor.</figcaption></figure>` : '';
+}
+
 export function checker() {
   const W = fermatWords(), C = W.checker, c = fermatStatus().calibration;
   return page('/fermat-margin/checker/', 'A checker that refuses modern mathematics', C.lead, `${top(at('/fermat-margin/checker/'), W.title, 'A checker that refuses modern mathematics')}
@@ -80,6 +86,7 @@ export function checker() {
 <dl>${C.parts.map((p) => `<dt>${esc(p.name)}</dt><dd>${esc(p.text)}</dd>`).join('')}</dl>
 <h2 id="calibration">The calibration: Fermat’s own case</h2>
 <p>Fermat proved that x⁴ − y⁴ is never a square, by infinite descent: a solution would give a smaller one, and so on for ever, which whole numbers cannot do. That gives the exponent 4. Our Lean proof of it used ${c.original_forbidden} modern pieces: Mathlib’s Pythagorean triples and its strong induction. Rewritten to use the library’s right triangles and descent, it ${c.passes ? 'passes' : '<strong>does not pass</strong>'}: ${c.constants} pieces in all, ${c.plumbing} of them plumbing and ${c.library} from the library.</p>
+${descentPicture()}
 <p>That shows the library is large enough for the exponent 4. It does not show that a prover finds the proof with the library alone: that test, by an agent that has not seen our proof, is next.</p>
 <h2 id="limits">Its limits</h2>
 ${paras(C.limits)}
