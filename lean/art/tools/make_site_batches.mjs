@@ -41,6 +41,10 @@ const scenes = keys.map((k) => {
   const c = cands.find((x) => x.problem === k && x.n === chosen[k].candidate);
   if (!c) throw new Error(`${k}: no chosen candidate in candidates.json`);
   const sc = { scene: k, key: k, alt: c.alt, prompt: WORDS[k] ?? words(c.steps[0].prompt) };
+  // An indoor scene names its setting, or the painter fills the background with the canon picture's parchment tone
+  // (window 2, 2026-12-24). Indoor: drawn by blockout_classics.py after start(), which builds the greenhouse.
+  const body = classics.split(`def ${k.replace(/-/g, '_')}(`)[1]?.split('\ndef ')[0];
+  if (body && /\bstart\(\)/.test(body) && !sc.prompt.startsWith('Setting:')) sc.prompt = `Setting: {setting}. ${sc.prompt}`;
   if (OWN[k]) sc.blockout = OWN[k];
   else if (!classics.includes(`def ${k.replace(/-/g, '_')}(`)) {
     const f = ['layout.png', 'layout.webp'].map((n) => `lean/art/${k}/${n}`).find((p) => existsSync(join(ART, '../..', p)));

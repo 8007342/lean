@@ -10,6 +10,8 @@
 --       done.tsv: one line per finished job, `job-id<TAB>output png`. Copies each render to lean/art/<key>/hq/ as WebP
 --       (1600x1000 and the full 3200x2000), records it in lean/art/<group>/candidates-hq.json with every input, and lays
 --       out a contact sheet per scene. Nothing is chosen: the operator chooses (lean/art/tools/choose.mjs).
+--   lua scripts/art_batch.lua wait <manifest> <scene> <steps> <count> <first seed> <submitted at, unix s>
+--       waits for that ticket's renders in the studio folder and appends them to done.tsv
 --   lua scripts/art_batch.lua --self-test
 local ROOT = (arg and arg[0] or ""):match("^(.*)/scripts/[^/]+$") or "."
 if not ROOT:match("^/") then local p = io.popen("cd '" .. ROOT .. "' && pwd"); ROOT = p:read("l"); p:close() end
@@ -173,6 +175,16 @@ local function collect(path, done)
   for l in assert(read(done), "no " .. done):gmatch("[^\n]+") do
     local id, png = l:match("^(%S+)\t(%S+)$")
     local j = id and jobs[id]
+    if id and not j then
+      -- A job that was submitted but not staged (a final chosen after exploring): its record comes from the manifest.
+      local scene, seed, steps = id:match("^(.+)%-(%d+)%-(%d+)$")
+      local sc = scene and scenes[scene]
+      if sc then
+        local layout, canon = dir .. "/layouts/" .. scene .. ".png", dir .. "/canon.png"
+        j = { id = id, scene = scene, seed = tonumber(seed), steps = tonumber(steps), workflow = M.workflow,
+          overrides = { prompt = prompt(M, sc), negative_prompt = M.negative }, layout_sha = sha12(layout), canon_sha = sha12(canon) }
+      end
+    end
     if j and not have[id] then
       local sc = scenes[j.scene]
       local to = ROOT .. "/lean/art/" .. sc.key .. "/hq"
@@ -201,6 +213,30 @@ local function collect(path, done)
   print(string.format("collected into %s; contact sheets in %s/sheet-<scene>.jpg", recp:sub(#ROOT + 2), dir))
 end
 
+-- Waits for the studio's output of one ticket and records it in done.tsv: the newest job folder made after `after`
+-- (seconds since 1970) that holds `count` renders with their provenance. Seeds are seed, seed + 1, ... as the studio runs them.
+local function wait(path, scene, steps, count, seed, after)
+  local dir, studio = STAGE .. "/" .. name_of(path), "/work/tmp/imagegen/studio"
+  while true do
+    for d in sh("ls -t " .. q(studio)):gmatch("[^\n]+") do
+      local ms = tonumber(d:match("^st%-(%d+)%-"))
+      if ms and ms / 1000 >= after then
+        local n = select(2, sh("ls " .. q(studio .. "/" .. d)):gsub("provenance%.json", ""))
+        if n >= count then
+          local f = assert(io.open(dir .. "/done.tsv", "a"))
+          for k = 0, count - 1 do
+            f:write(string.format("%s-%d-%d\t%s/%s/%04d_00001_.png\n", scene, seed + k, steps, studio, d, k))
+          end
+          f:close()
+          print("recorded " .. count .. " renders of " .. scene .. " from " .. d)
+          return
+        end
+      end
+    end
+    sh("sleep 15")
+  end
+end
+
 local function self_test()
   local M = decode('{"style":"S.","setting":"a room","tlatoani":"T","macron":"m","x":[1,2.5,true],"u":"\\u00e9"}')
   assert(M.x[2] == 2.5 and M.x[3] == true and M.u == "é", "decode")
@@ -218,4 +254,5 @@ elseif cmd == "prepare" and arg[2] then
   for i = 4, #arg do local s, n = arg[i]:match("^(.-)=(%d+)$"); if s then picks[s] = tonumber(n) end end
   prepare(arg[2], arg[3], picks)
 elseif cmd == "collect" and arg[2] and arg[3] then collect(arg[2], arg[3])
+elseif cmd == "wait" and arg[7] then wait(arg[2], arg[3], tonumber(arg[4]), tonumber(arg[5]), tonumber(arg[6]), tonumber(arg[7]))
 else io.stderr:write("usage: art_batch.lua prepare <manifest> [explore|final] [scene=seed ...] | collect <manifest> <done.tsv> | --self-test\n"); os.exit(2) end
