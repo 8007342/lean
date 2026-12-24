@@ -73,6 +73,9 @@ local function main()
   if n then cal.constants, cal.plumbing, cal.library = tonumber(n), tonumber(pl), tonumber(fl) end
   local before, bcode = sh("lua scripts/era_check.lua --no-build LeanBoard.Proofs.FermatRightTriangle")
   cal.original_forbidden = bcode == 1 and tonumber(before:match("forbidden: (%d+) of")) or 0
+  local bout, bcode = sh("lua scripts/era_check.lua LeanBoard.FermatEra.Calibration.Blind")
+  local bn = bout:match("ok: (%d+) constants, all allowed")
+  cal.blind = { passes = bcode == 0, constants = bn and tonumber(bn) or nil, module = "LeanBoard.FermatEra.Calibration.Blind" }
   local S = J.summary()
   local judges = {}
   for _, r in ipairs(S.rows) do

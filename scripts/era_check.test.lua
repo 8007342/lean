@@ -35,3 +35,5 @@ ok("the exponent 4 passes with the library, which is not entered",
 out, code = E.check("LeanBoard.Proofs.FermatRightTriangle", cwd .. "/lean/FermatEra/allowlist.txt", {}, false)
 ok("the same proof without the library is refused",
   code == 1 and out:find("PythagoreanTriple.coprime_classification'\tused by", 1, true), out)
+out, code = E.check("LeanBoard.FermatEra.Calibration.Blind", cwd .. "/lean/FermatEra/allowlist.txt", {}, false)
+ok("the blind proof of the exponent 4 passes with the library", code == 0 and out:find("from the library", 1, true), out)
