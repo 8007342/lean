@@ -67,5 +67,11 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   Lean refutation, catch 23 and flag 2. A blind cloud judge (Claude Sonnet) was perfect, on mistakes Claude wrote. The operator chose:
   no models of our own; try every existing judge.
 - **Fermat's observations** (`research/lean/fermat-observations.md`): all 48, with pages, 7 Mathlib twins, 8 ranked candidates for the board.
-- **Next:** a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
+- **Calibration, second half: passed (2026-12-24).** A slim agent (lean-prover, about 72k tokens, 20 tool calls, 8 minutes)
+  that was not allowed to read our proofs wrote `Calibration/Blind.lean` (216 lines) from the statement, the library and the
+  allowlist alone; era check: 344 constants, all allowed, 5 from the library; standard axioms. Nothing was missing from the
+  library. Lessons for the list: `nlinarith` leaves `mul_nonneg_of_nonpos_of_nonpos` and `Function.swap`; `linarith` on `≤`
+  goals leaves `le_of_not_gt`; `linear_combination` on `(2a+1)^4` leaves `Nat.pow`.
+- **Next:** the trial on the general case (part 5: one agent, 200,000 tokens, then stop and report), with the operator's go;
+  a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
   hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.

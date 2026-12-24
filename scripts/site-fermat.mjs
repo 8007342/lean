@@ -47,6 +47,7 @@ ${steps}
 <ul>
 <li>The library: <strong>${S.library.length}</strong> statements; Lean accepts <strong>${S.fidelity.checks}</strong> checks of their fidelity${S.fidelity.accepted ? '' : ' <strong>(not all accepted)</strong>'}.</li>
 <li>The calibration ${c.passes ? 'passes' : '<strong>fails</strong>'} the checker: ${c.constants} pieces of Lean and Mathlib, all allowed. The same proof before the library: ${c.original_forbidden} forbidden.</li>
+<li>The blind proof, by an agent that never saw ours, ${c.blind?.passes ? `passes too: ${c.blind.constants} pieces, all allowed` : '<strong>does not pass</strong>'}.</li>
 <li>The judges together catch <strong>${v.caught} of ${v.unfaithful}</strong> planted mistakes and wrongly flag <strong>${v.faithful - v.passed} of ${v.faithful}</strong> faithful statements.</li>
 </ul>
 ${asOf()}`);
@@ -87,7 +88,7 @@ export function checker() {
 <h2 id="calibration">The calibration: Fermat’s own case</h2>
 <p>Fermat proved that x⁴ − y⁴ is never a square, by infinite descent: a solution would give a smaller one, and so on for ever, which whole numbers cannot do. That gives the exponent 4. Our Lean proof of it used ${c.original_forbidden} modern pieces: Mathlib’s Pythagorean triples and its strong induction. Rewritten to use the library’s right triangles and descent, it ${c.passes ? 'passes' : '<strong>does not pass</strong>'}: ${c.constants} pieces in all, ${c.plumbing} of them plumbing and ${c.library} from the library.</p>
 ${descentPicture()}
-<p>That shows the library is large enough for the exponent 4. It does not show that a prover finds the proof with the library alone: that test, by an agent that has not seen our proof, is next.</p>
+<p>Then the blind test. An agent that had not seen our proof was given the statement, the library, the list of the period and the checker, and nothing else. It wrote a new proof of 216 lines, by Fermat's descent, which passes: 344 pieces, 103 of them plumbing and 5 from the library, and only the three standard axioms. It found nothing missing from the library. What it learned about the list: <code>nlinarith</code> leaves lemmas of a later age behind it, and <code>linarith</code> is safe only for strict inequalities and equalities. The proof is <code>lean/LeanBoard/FermatEra/Calibration/Blind.lean</code>.</p>
 <h2 id="limits">Its limits</h2>
 ${paras(C.limits)}
 <p class="small">The checker is <code>lean/EraCheck.lean</code> with <code>scripts/era_check.lua</code>; its list is <code>lean/FermatEra/allowlist.txt</code>; its tests are <code>lua scripts/era_check.test.lua</code>.</p>
