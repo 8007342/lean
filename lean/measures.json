@@ -1,0 +1,76 @@
+{
+  "title": "How we measure progress",
+  "card": "CentiCOLON for code, CentiLEAN for lemmas",
+  "pages": [
+    { "href": "/centicolon/", "title": "CentiCOLON: what is still owed, in code" },
+    { "href": "/centilean/", "title": "CentiLEAN: what is still owed, in a proof" },
+    { "href": "/measures/statement-to-tool/", "title": "From a statement to a working thing" }
+  ],
+  "centicolon": {
+    "lead": "CentiCOLON is a count of named work that is still open. It comes from the Tillandsias methodology, the way of working on which the forges that run this project were built. In its own words, it measures auditable obligation closure, not confidence, effort, or proof of correctness. We wrote its model in Lean, to find out exactly what that count can promise, and what it cannot.",
+    "what": [
+      "A project is written down as obligations: requirements, invariants and signals, each with a stable name and a weight. Each obligation climbs a ladder of evidence, from absent through declared, traced, tested both ways and seen at run time, to an evidence bundle. An obligation counts as closed when it stands at or above its bar.",
+      "The residual is the weight of the obligations not yet closed. It is reported together with what was earned and the total, because a single number hides whether 40 means 40 of 50 or 40 of 4000.",
+      "A refinement step adds evidence and never removes it. Repeating it reaches a state that further steps no longer change: a fixed point. A fixed point means stable under the checks we have, not complete: the identity is stable too.",
+      "What the methodology did not predict enters as an unknown event, which opens a new obligation. That is the escape hatch that keeps today's completeness from being mistaken for truth."
+    ],
+    "proved": [
+      "The arithmetic: earned plus residual is the total; the residual is zero exactly when every obligation is closed, provided every weight is positive.",
+      "The order: inside one fixed set of obligations, more evidence never lowers the score. The state of a project is a finite lattice of height six times the number of obligations.",
+      "The refinement: a monotone, inflationary step on a finite lattice stops within its height and reaches the least fixed point above where it started (the finite form of Knaster–Tarski and Kleene).",
+      "The price of finishing: if nothing regresses and the residual falls at least once in every K cycles while it is positive, it reaches zero within K times its starting value. Both conditions are hypotheses about the project, not consequences of the model."
+    ],
+    "refuted": [
+      "Idempotent is not enough. A step that is idempotent need not be monotone or inflationary, and then stabilisation is not guaranteed. The methodology states idempotence; the model needs the other two.",
+      "Not falling is not finishing: a residual of 10 that never rises is consistent with every rule, forever.",
+      "The score can move without any work: splitting a closed obligation in two raises what is earned; adding easy obligations raises the percentage while an old gap stays open.",
+      "A check that did not run did not pass; a criterion the unfixed state already meets carries no information; an empty population makes every universal check true. Each is a small compiled counterexample.",
+      "Two different projects can close the same obligations and score the same: the residual is not a distance between programs."
+    ],
+    "found": "The model also found a real defect. Lean shows that a chain of n + 1 rules is not finished by n refinement steps; the runtime stopped at a fixed 64. A test of a 65-rule chain then failed on the runtime exactly as predicted, and the bound was fixed to the number of rules plus one.",
+    "assumed": [
+      "That a passing check means its property holds, and that each record is what its check really returned. Lean cannot see the world; these are hypotheses in every theorem that needs them.",
+      "That the obligations say what the specification meant. Unknown unknowns are invisible to any count."
+    ],
+    "measured": [
+      "In its first era (May to August 2026) the residual of the Tillandsias repository went from 380 of 700 to 100 of 990, but it rose 144 times while its total stayed the same: not a steady descent.",
+      "In its second era (from September 2026) the residual equalled the total in every sample, from 1409 to 1574: it grew only because obligations were added, and nothing was yet counted as closed.",
+      "It misled in recorded ways: a grade of zero that meant nothing had been measured was charted as a headline; one pass credited many scenarios; a later pass on one platform hid an earlier failure on another. Each was found, fixed and kept in the record.",
+      "Its published guarantee was retracted on 28 September 2026: it operationalises declared evidence debt; it does not yet establish enforced monotonic reduction. By its makers' own reading, the score mostly drove fixes to its own instrument."
+    ],
+    "uses": "Here, in this project, the obligations are the lemmas of a proof, and the checker is Lean's kernel: CentiLEAN is CentiCOLON where a closed obligation is a lemma Lean has accepted. That is the one place where the hypothesis that a pass means the property holds is true by construction."
+  },
+  "centilean": {
+    "lead": "CentiLEAN is CentiCOLON applied to the search for a proof: the obligations are lemmas, closing one means that Lean's kernel accepted it, and the record says what is proved, what is open, what turned out to be false, and what it cost. It decides which lemma to try next, when a plan is dead, and when to stop.",
+    "origin": [
+      "It comes from the numeric methods of the Tillandsias methodology, through CentiCOLON. There the obligations are requirements of code and a check is a test, which can pass while the property fails. In a proof the check is the kernel, so a closed lemma is closed for good.",
+      "What CentiLEAN adds is the shape of a proof search. A goal can be reached by several plans, and one working plan is enough; a plan needs all of its lemmas, and one false lemma ends it. Goals are “or” nodes and plans are “and” nodes, as in a game tree."
+    ],
+    "uses": [
+      "Choosing the next lemma: the open lemma with the least estimate plus failed attempts, so a lemma that keeps failing loses its place, and no plan starves.",
+      "Before a prover is paid: a refuter searches small cases for a counterexample. A refuted lemma ends its plan, not the goal; the goal then needs a new plan.",
+      "Counting honestly: work is counted once per lemma, whoever reuses it; a refutation that Lean did not confirm is only a suspect; and no chance of success is ever shown."
+    ],
+    "engine": [
+      "A chess engine like Stockfish has two parts: an evaluation of a position, today a small neural network (NNUE), and a search that looks moves ahead and backs the values up the tree. Its centipawn was once a hundredth of a pawn; since the evaluation became a network, 100 centipawns has been re-anchored to an outcome: an even chance of winning, fitted on millions of games.",
+      "A proof search has the same two parts. The evaluation is the estimate of how hard a lemma is, from a model or from the closeness of search hits. The search decides which lemma to open next and backs results up the AND/OR tree. Iterative deepening becomes a growing budget per lemma; quiescence becomes attacking a lemma with cheap automation before estimating it; the transposition table becomes results kept by the hash of a statement.",
+      "Where the analogy breaks is just as useful. Nobody chooses our worst lemma against us: it was true or false before we looked, so the number measures our ignorance, not an opponent. There is no pass move. And a value learned from millions of games needs millions of outcomes, which a proof search does not have, so CentiLEAN shows counts and never a probability."
+    ]
+  },
+  "statement": {
+    "lead": "Proof search and making a program have the same shape. A statement comes in, “every large prime admits a solution modulo p” or “a real-time trading platform”; it is split into parts that each must hold; each part is attempted, checked and kept, or refuted and replanned. CentiLEAN tracks that for lemmas, CentiCOLON for code.",
+    "loop": [
+      "Write the statement as obligations: the lemmas of a plan, or the requirements, invariants and signals of a specification.",
+      "Attack each one cheaply first: a refuter for a lemma, a negative test for a requirement. A refuted obligation ends its plan, not the goal.",
+      "Attempt the rest; keep only what the checker accepts; record every attempt, refusal and retraction.",
+      "Repeat until the residual is zero, or the budget is spent, or a plan must change. An unknown event opens a new obligation instead of hiding."
+    ],
+    "proves": "Lean proves that this loop ends with nothing owed if two things hold: nothing regresses, and the residual falls at least once every K rounds while it is positive. Then it ends within K times the starting residual.",
+    "doesnot": [
+      "That the progress premise holds for a given project, prover or model. It is the whole difficulty: the measured history of CentiCOLON shows residuals that plateau and grow.",
+      "That the obligations capture what “working” means. For a proof, Lean's kernel closes that gap. For code, a test can pass while the property fails, and an obligation nobody wrote down is never counted.",
+      "That a vague statement can be reduced to a working tool by following the method alone. It gives the structure in which that can happen and be checked; the work, and the judgement of what to require, remain."
+    ],
+    "here": "On this site the method is used on proofs: every result on the board is a goal that CentiLEAN tracked, and every “proved” is a lemma Lean's kernel accepted."
+  }
+}

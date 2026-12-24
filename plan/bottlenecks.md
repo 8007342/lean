@@ -147,8 +147,17 @@ splitting a proof into more files makes the full check slower. The same replay o
 | 2026-12-23 | What an agent costs before it works | The slim agent `lean-prover` (four tools, a short brief) | 30,837 tokens to say "ready" | **7,879**. Predicted: about 20,000 | yes |
 | 2026-12-23 | Tokens per proof, several writers | Two slim agents with two lemmas each, same outline and hints as the four-agent arm | 187,333 tokens, 51 s (four general agents) | **74,253**, 78 s. Predicted: 57,000 | yes |
 | 2026-12-23 | Tokens per proof, one writer | One slim agent, all four lemmas | 69,471 tokens, 114 s | **48,464**, 118 s. Predicted: 47,000 | yes |
+| 2026-12-23 | Judging fidelity, local model (`scripts/judge.lua`) | Qwen4-35B-A3B without its thinking phase (`JUDGE_THINK=0`) | 52 s an item; 5 of 9 judged right | **14 s**; on all 39: 23 of 24 caught, 4 of 15 false alarms | yes, but it alarms too often |
+| 2026-12-23 | Judging fidelity, two model judges | Both at once on the one GPU | 14 s an item, one judge | 30 s an item each: no gain | no; run them in turn |
+| 2026-12-23 | Refuter misses (CentiLEAN) | 120 instances instead of 24 | 3 of 24 caught, 12 s | 4 of 24, 68 s; most small instances fail the hypotheses (`Prime 0`) | an option (`REFUTE_LIMIT`); next: instances where the hypotheses hold |
+| 2026-12-24 | CriticLean-14B on the host GPU | Context 8,192 instead of 32,768 (the KV cache had pushed layers to the processor) | 7 tokens/s | **19 tokens/s**, about 35 s an item | yes |
 
 **Open, largest first**
+
+- **The warm Lean serves stale imports after a dependency is rebuilt** (found 2026-12-24). After an edit to
+  `FermatEra/Library/Books.lean` and `lake build`, `lua scripts/fidelity.lua` still got "Imports are out of date" and an unknown
+  name, in 0.0 s, from the warm Lean; `services.stop` and `services.ensure` for `lean-search` cleared it. A warm check after a
+  rebuilt import must reload, or report itself stale and fall back to a cold Lean.
 
 - **What comes after the proof.** De la Vallée-Poussin's region: the proof took 1.5 minutes with three agents, and the commit came 9 minutes after they started.
   The rest was the full check and the cheats (4.5 minutes, 168 s of it `leanchecker`), the texts for the page, and two faults in the page builder.

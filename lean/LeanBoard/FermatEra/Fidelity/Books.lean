@@ -1,0 +1,180 @@
+import LeanBoard.FermatEra.Library.Books
+import LeanBoard.FermatEra.Calibration.Four
+
+/-!
+# Fidelity checks for the Fermat-era library
+
+Does each statement of `LeanBoard.FermatEra.Library` say what its book says? Lean cannot read the book, and an
+equivalence with a Mathlib twin says nothing about a proved statement (any two true statements are equivalent). Three
+checks do carry information, one namespace each:
+
+- `nonvacuous`: the hypotheses can all hold at once, so the statement is not true for want of cases.
+- `needed`: dropping one hypothesis makes the statement false, shown by a counterexample, as the book needs it too.
+- `book`: the book's own example, or a classic one, follows from our statement.
+
+What is left is for a person and the model judges (`plan/fermat-margin.md`): whether the statement is too weak, or
+says something the book does not. `scripts/fidelity.lua` runs this file and prints a table.
+-/
+
+namespace LeanBoard.FermatEra.Fidelity
+
+open LeanBoard.FermatEra.Library
+
+/-! ## Infinite descent -/
+
+namespace nonvacuous
+theorem descent : ∃ P : ℕ → Prop, ∀ n, 0 < n → P n → ∃ m, 0 < m ∧ m < n ∧ P m := ⟨fun _ => False, by simp⟩
+end nonvacuous
+
+namespace needed
+/-- Without `0 < n`: `P n := n = 0` descends vacuously, yet `P 0` holds. -/
+theorem descent_pos : ¬ ∀ P : ℕ → Prop, (∀ n, 0 < n → P n → ∃ m, 0 < m ∧ m < n ∧ P m) → ∀ n, ¬ P n :=
+  fun h => h (fun n => n = 0) (fun _ hn hP => by omega) 0 rfl
+/-- Without `0 < m` in the step: every `n` descends to `0`, and `P := True` holds everywhere. -/
+theorem descent_step_pos : ¬ ∀ P : ℕ → Prop, (∀ n, 0 < n → P n → ∃ m, m < n ∧ P m) → ∀ n, 0 < n → ¬ P n :=
+  fun h => h (fun _ => True) (fun _ hn _ => ⟨0, hn, trivial⟩) 1 one_pos trivial
+end needed
+
+namespace book
+/-- Fermat's own use, Observation XLV: no x⁴ − y⁴ is a square, by descent (`Calibration/Four.lean`). -/
+theorem descent {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) : x ^ 4 - y ^ 4 ≠ z ^ 2 :=
+  LeanBoard.FermatEra.Calibration.Four.not_fourth_sub_fourth_eq_sq hx hy hz
+end book
+
+/-! ## Euclid VII -/
+
+namespace nonvacuous
+theorem euclid_VII_30 : ∃ p a b : ℤ, Prime p ∧ p ∣ a * b := ⟨2, 2, 1, Int.prime_two, by decide⟩
+theorem euclid_VII_31 : ∃ a : ℕ, a ≠ 1 := ⟨6, by decide⟩
+theorem euclid_VII_2_reduce : ∃ a : ℤ, a ≠ 0 := ⟨1, one_ne_zero⟩
+theorem euclid_VII_2_measure : ∃ a : ℤ, a ≠ 0 := ⟨1, one_ne_zero⟩
+theorem euclid_VII_27 : ∃ a b : ℤ, Int.gcd a b = 1 := ⟨2, 3, by decide⟩
+theorem coprime_mul_eq_sq : ∃ a b c : ℤ, Int.gcd a b = 1 ∧ a * b = c ^ 2 := ⟨4, 9, 6, by decide, by norm_num⟩
+end nonvacuous
+
+namespace needed
+/-- Without `Prime p`: 4 measures 2 · 2 and neither 2. -/
+theorem euclid_VII_30_prime : ¬ ∀ p a b : ℤ, p ∣ a * b → p ∣ a ∨ p ∣ b :=
+  fun h => by rcases h 4 2 2 (by decide) with h | h <;> revert h <;> decide
+/-- Without `p ∣ a · b`: 2 measures neither 1 nor 1. -/
+theorem euclid_VII_30_dvd : ¬ ∀ p a b : ℤ, Prime p → p ∣ a ∨ p ∣ b :=
+  fun h => by rcases h 2 1 1 Int.prime_two with h | h <;> revert h <;> decide
+/-- Without `a ≠ 1`: 1 has no prime measure. -/
+theorem euclid_VII_31_ne_one : ¬ ∀ a : ℕ, ∃ p, p.Prime ∧ p ∣ a :=
+  fun h => by obtain ⟨p, hp, hd⟩ := h 1; exact hp.one_lt.ne' (Nat.dvd_one.mp hd)
+/-- Without `a ≠ 0`: 0 and 0 cannot be divided into two numbers prime to one another. -/
+theorem euclid_VII_2_reduce_ne_zero :
+    ¬ ∀ a b : ℤ, ∃ g a' b', 0 < g ∧ a = g * a' ∧ b = g * b' ∧ Int.gcd a' b' = 1 := by
+  intro h
+  obtain ⟨g, a', b', hg, ha, hb, hc⟩ := h 0 0
+  have h1 : a' = 0 := by rcases mul_eq_zero.mp ha.symm with h | h <;> [omega; exact h]
+  have h2 : b' = 0 := by rcases mul_eq_zero.mp hb.symm with h | h <;> [omega; exact h]
+  subst h1 h2; simp at hc
+/-- Without `a ≠ 0`: 0 and 0 have no measure leaving two numbers prime to one another. -/
+theorem euclid_VII_2_measure_ne_zero :
+    ¬ ∀ a b : ℤ, ∃ (g : ℕ) (a' b' : ℤ), 0 < g ∧ Int.gcd a' b' = 1 ∧ a = a' * g ∧ b = b' * g := by
+  intro h
+  obtain ⟨g, a', b', hg, hc, ha, hb⟩ := h 0 0
+  have hg' : (g : ℤ) ≠ 0 := by exact_mod_cast hg.ne'
+  have h1 : a' = 0 := by rcases mul_eq_zero.mp ha.symm with h | h <;> [exact h; exact absurd h hg']
+  have h2 : b' = 0 := by rcases mul_eq_zero.mp hb.symm with h | h <;> [exact h; exact absurd h hg']
+  subst h1 h2; simp at hc
+/-- Without `gcd a b = 1`: 2 and 2 are not prime to one another. -/
+theorem euclid_VII_27_coprime : ¬ ∀ a b : ℤ, ∀ m n : ℕ, Int.gcd (a ^ m) (b ^ n) = 1 :=
+  fun h => absurd (h 2 2 1 1) (by decide)
+/-- Without `gcd a b = 1`: 2 · 8 = 4², and 2 is no square, nor minus one. -/
+theorem coprime_mul_eq_sq_coprime : ¬ ∀ a b c : ℤ, a * b = c ^ 2 → ∃ d, a = d ^ 2 ∨ a = -d ^ 2 := by
+  intro h
+  obtain ⟨d, hd | hd⟩ := h 2 8 4 (by norm_num)
+  · have : d.natAbs ^ 2 = 2 := by have := congrArg Int.natAbs hd; simp [Int.natAbs_pow] at this; omega
+    have h3 : d.natAbs ≤ 1 := by nlinarith
+    interval_cases d.natAbs <;> simp_all
+  · nlinarith [sq_nonneg d]
+/-- Without `a · b = c²`: 2 and 3 are prime to one another, and 2 is no square, nor minus one. -/
+theorem coprime_mul_eq_sq_square : ¬ ∀ a b : ℤ, Int.gcd a b = 1 → ∃ d, a = d ^ 2 ∨ a = -d ^ 2 := by
+  intro h
+  obtain ⟨d, hd | hd⟩ := h 2 3 (by decide)
+  · have : d.natAbs ^ 2 = 2 := by have := congrArg Int.natAbs hd; simp [Int.natAbs_pow] at this; omega
+    have h3 : d.natAbs ≤ 1 := by nlinarith
+    interval_cases d.natAbs <;> simp_all
+  · nlinarith [sq_nonneg d]
+end needed
+
+namespace book
+/-- VII.30 on the numbers: 3 measures 6 · 5 = 30, and so measures 6. -/
+theorem euclid_VII_30 : (3 : ℤ) ∣ 6 ∨ (3 : ℤ) ∣ 5 := Library.euclid_VII_30 Int.prime_three (by decide)
+/-- VII.2 on 12 and 18: measure 6, leaving 2 and 3. -/
+theorem euclid_VII_2_reduce : ∃ g a' b' : ℤ, 0 < g ∧ (12 : ℤ) = g * a' ∧ (18 : ℤ) = g * b' ∧ Int.gcd a' b' = 1 :=
+  Library.euclid_VII_2_reduce (by norm_num)
+/-- VII.2 on 12 and 18 again, the measure as a whole number: 6, leaving 2 and 3. -/
+theorem euclid_VII_2_measure : ∃ (g : ℕ) (a' b' : ℤ), 0 < g ∧ Int.gcd a' b' = 1 ∧ (12 : ℤ) = a' * g ∧ (18 : ℤ) = b' * g :=
+  Library.euclid_VII_2_measure (by norm_num)
+/-- VII.31 on 91: some prime measures it (7). -/
+theorem euclid_VII_31 : ∃ p, p.Prime ∧ p ∣ 91 := Library.euclid_VII_31 (by norm_num)
+/-- VII.27 on 2 and 3: their square and cube, 4 and 27, are prime to one another. -/
+theorem euclid_VII_27 : Int.gcd ((2 : ℤ) ^ 2) ((3 : ℤ) ^ 3) = 1 := Library.euclid_VII_27 2 3 (by decide)
+/-- The square 36 = 4 · 9 of numbers prime to one another: 4 is a square. -/
+theorem coprime_mul_eq_sq : ∃ d : ℤ, (4 : ℤ) = d ^ 2 ∨ (4 : ℤ) = -d ^ 2 :=
+  Library.coprime_mul_eq_sq (by decide) (by norm_num : (4 : ℤ) * 9 = 6 ^ 2)
+end book
+
+/-! ## Euclid IX -/
+
+namespace book
+/-- IX.20: a prime beyond 100. -/
+theorem euclid_IX_20 : ∃ p, 100 ≤ p ∧ p.Prime := Library.euclid_IX_20 100
+theorem even_or_odd : (7 : ℤ) % 2 = 0 ∨ (7 : ℤ) % 2 = 1 := Library.even_or_odd 7
+end book
+
+/-! ## Right triangles -/
+
+namespace book
+/-- Euclid X, lemma 1 before 29, from 2 and 1: the triangle 3, 4, 5. -/
+theorem euclid_X_29_lemma : ∃ m n : ℤ, (3 : ℤ) = m ^ 2 - n ^ 2 ∧ (4 : ℤ) = 2 * m * n ∧ (5 : ℤ) = m ^ 2 + n ^ 2 ∧
+    (m ^ 2 - n ^ 2) ^ 2 + (2 * m * n) ^ 2 = (m ^ 2 + n ^ 2) ^ 2 :=
+  ⟨2, 1, by norm_num, by norm_num, by norm_num, Library.euclid_X_29_lemma 2 1⟩
+/-- The triangle 5, 12, 13 comes from two numbers (they are 3 and 2). -/
+theorem right_triangle_from_two_numbers : ∃ m n : ℤ, (5 : ℤ) = m ^ 2 - n ^ 2 ∧ (12 : ℤ) = 2 * m * n ∧ (13 : ℤ) = m ^ 2 + n ^ 2 := by
+  obtain ⟨m, n, h1, h2, h3, -⟩ := Library.right_triangle_from_two_numbers (x := 5) (y := 12) (z := 13)
+    (by norm_num) (by decide) (by decide) (by norm_num)
+  exact ⟨m, n, h1, h2, h3⟩
+end book
+
+namespace nonvacuous
+theorem right_triangle_from_two_numbers :
+    ∃ x y z : ℤ, x ^ 2 + y ^ 2 = z ^ 2 ∧ Int.gcd x y = 1 ∧ x % 2 = 1 ∧ 0 < z := ⟨3, 4, 5, by norm_num, by decide, by decide, by norm_num⟩
+end nonvacuous
+
+namespace needed
+/-- The conclusion, as a proposition, to drop hypotheses from. -/
+def FromTwo (x y z : ℤ) : Prop := ∃ m n, x = m ^ 2 - n ^ 2 ∧ y = 2 * m * n ∧ z = m ^ 2 + n ^ 2
+
+/-- Without `gcd x y = 1`: 9, 12, 15 is a right triangle and does not come from two numbers (2mn = 12 and
+m² + n² = 15 give (m + n)² = 27). -/
+theorem right_triangle_from_two_numbers_coprime : ¬ ∀ x y z : ℤ, x ^ 2 + y ^ 2 = z ^ 2 → x % 2 = 1 → 0 < z → FromTwo x y z := by
+  intro h
+  obtain ⟨m, n, -, h2, h3⟩ := h 9 12 15 (by norm_num) (by decide) (by norm_num)
+  have hs : (m + n) ^ 2 = 27 := by nlinarith
+  have hb : (m + n).natAbs ^ 2 = 27 := by have := congrArg Int.natAbs hs; simp [Int.natAbs_pow] at this; omega
+  have : (m + n).natAbs ≤ 6 := by nlinarith
+  interval_cases (m + n).natAbs <;> omega
+/-- Without `x` odd: 4, 3, 5 has 2mn = 3, which is odd. -/
+theorem right_triangle_from_two_numbers_odd : ¬ ∀ x y z : ℤ, x ^ 2 + y ^ 2 = z ^ 2 → Int.gcd x y = 1 → 0 < z → FromTwo x y z := by
+  intro h
+  obtain ⟨m, n, -, h2, -⟩ := h 4 3 5 (by norm_num) (by decide) (by norm_num)
+  have : (3 : ℤ) = 2 * (m * n) := by rw [h2]; ring
+  omega
+/-- Without `0 < z`: 3, 4, −5, and m² + n² is never negative. -/
+theorem right_triangle_from_two_numbers_pos : ¬ ∀ x y z : ℤ, x ^ 2 + y ^ 2 = z ^ 2 → Int.gcd x y = 1 → x % 2 = 1 → FromTwo x y z := by
+  intro h
+  obtain ⟨m, n, -, -, h3⟩ := h 3 4 (-5) (by norm_num) (by decide) (by decide)
+  nlinarith [sq_nonneg m, sq_nonneg n]
+/-- Without `x² + y² = z²`: 3, 4, 1 would need 2mn = 4 and m² + n² = 1, but m² + n² ≥ 2|mn| = 4. -/
+theorem right_triangle_from_two_numbers_pyth :
+    ¬ ∀ x y z : ℤ, Int.gcd x y = 1 → x % 2 = 1 → 0 < z → FromTwo x y z := by
+  intro h
+  obtain ⟨m, n, -, h2, h3⟩ := h 3 4 1 (by decide) (by decide) (by norm_num)
+  nlinarith [sq_nonneg (m - n)]
+end needed
+
+end LeanBoard.FermatEra.Fidelity

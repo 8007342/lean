@@ -82,6 +82,7 @@ export const drawing = (key, t) => (pictures()[key] ? `<figure class="drawing"><
 let site = null;
 export const set = (s) => { site = s; };
 export const get = () => site;
+export const WORKBENCHES = ['lean/measures.json', 'lean/fermat-margin.json'];
 const EXTRA = [['/findings/', 'Findings'], ['/review/', 'Needs quick human review!'], ['/graph/', 'Map of the theorems']];
 
 // The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
@@ -132,6 +133,10 @@ export function menu(current) {
   const item = ([href, title, state, card]) => `<li><a href="${href}"${at(href)}><span class="mn">${esc(title)}</span> <span class="mc">${esc(card)}</span> ${marks(state)}</a></li>`;
   const groups = menuGroups().map((g) => `<li><details class="grp"${g.items.some(([h]) => h === current) ? ' open' : ''}><summary>${esc(g.title)} <span class="gn">${groupCount(g)}</span></summary>
 <ul>${g.items.map(item).join('')}</ul></details></li>`).join('\n');
+  // Workbenches: sections of their own pages, not of problems (lean/fermat-margin.json). Shown when this build makes them.
+  const benches = WORKBENCHES.map((file) => JSON.parse(read(file))).filter((w) => site.pages?.includes(w.pages[0].href))
+    .map((w) => `<li><details class="grp bench"${w.pages.some((p) => p.href === current) ? ' open' : ''}><summary>${esc(w.title)} <span class="gn">${esc(w.card)}</span></summary>
+<ul>${w.pages.map((p) => `<li><a href="${p.href}"${at(p.href)}>${esc(p.title)}</a></li>`).join('')}</ul></details></li>`).join('\n');
   const { steps = [0, 0, 0, 0], of = 0 } = site.counts?.total ?? {};
   // Every step after the first is counted among the statements that are in Lean here.
   const outOf = (i) => (i ? steps[0] : of);
@@ -143,8 +148,8 @@ ${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === '/review
 <li class="way"><p>How far to trust ${of} known theorems</p><ol>${STEPS.map((s, i) => `<li${steps[i] ? '' : ' class="none"'}><span>${s}</span> <b>${steps[i]} of ${outOf(i)}</b><span class="mb" aria-hidden="true"><i style="flex:${steps[i]}"></i><span style="flex:${outOf(i) - steps[i]}"></span></span></li>`).join('')}</ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
 ${groups}
+${benches}
 ${link('/progress/', 'Progress')}
-${link('/centilean/', 'CentiLEAN')}
 ${link('/board/', 'Live board')}
 </ul></nav></details>`;
 }

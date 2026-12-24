@@ -72,6 +72,13 @@ def tla(loc, height=1.2, facing=0, aim_r=None, aim_l=None, tail=0, **pose):
             g = objs[f"tla-gill{side}{k}"]
             F.rod(f"tla-g{side}{k}", g, (0, 0, 0), (side * ln, 0, 0.02), 0.03, 0.012, F.CORAL)
             F.blob(f"tla-l{side}{k}", g, (side * ln * 0.62, 0.004, 0.015), (ln * 0.62, 0.02, 0.078), F.CORAL)
+            for i in range(4):                                  # a soft fringe along both edges, like barbs of a feather (canon 5)
+                t = 0.35 + 0.15 * i
+                edge = 0.078 * math.sqrt(max(0.0, 1 - ((t - 0.62) / 0.62) ** 2))   # the leaf's half-height at t
+                for up in (-1, 1):
+                    p0 = (side * ln * t, 0.006, 0.015 + up * edge * 0.7)
+                    p1 = (side * ln * (t + 0.16), 0.006, 0.015 + up * (edge * 0.7 + 0.035))
+                    F.rod(f"tla-fr{side}{k}{i}{up}", g, p0, p1, 0.016, 0.005, F.CORAL)
         F.rod(f"tla-brow{side}", head, (side * 0.125, -0.27, 0.135), (side * 0.185, -0.255, 0.125), 0.011, 0.009, (0.55, 0.25, 0.25))
     for i in range(12):                                     # a wide, calm smile
         a, b = [(-0.085 + 0.17 * k / 12) for k in (i, i + 1)]
@@ -157,6 +164,7 @@ def start(room=True):
     S._cam = None
     if room:
         S.greenhouse()
+        back_plants()                                       # a fuller greenhouse paints richer (plan/art-pipeline.md)
 
 
 def block(name, loc, s=0.12, color=BLOCK, rot=(0, 0, 0)):
@@ -672,10 +680,74 @@ def ns_energy_cancellation():
     shot("ns-energy-cancellation", (0, -3.4, 2.05), (0, 0.1, 0.32), 42)
 
 
+# ---------------------------------------------------------------- the Erdős scenes, in the shared style (2026-12-24)
+# Ported from blockout_erdos_1084.py and blockout_erdos_835.py, whose grey clay pass and older figures painted flat: the same
+# counts, asserted the same way, with the shared figures, the flat-colour pass and more plants (plan/art-pipeline.md).
+def back_plants(n=4, y=1.7):
+    for i in range(n):
+        x = -2.2 + i * 4.4 / max(1, n - 1)
+        S.pot(f"backpot{i}", x, y, 0, 0.22, 0.34)
+        S.sphere(f"backleaf{i}", (x, y, 0.5), (0.3, 0.3, 0.28), S.LEAF)
+
+
+def erdos_1084_easy_upper_d2():
+    """Seven pots packed tightly, one in the middle and six around, all touching: no room for an eighth."""
+    start()
+    TOP = S.bench(0.75, (2.2, 1.1))
+    R, PH, CX, CY = 0.12, 0.15, -0.08, -0.05
+    centres = [(CX, CY)] + [(CX + 2 * R * math.cos(math.radians(30 + 60 * k)), CY + 2 * R * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
+    for i, (x, y) in enumerate(centres):
+        S.pot(f"pot{i}", x, y, TOP, R, PH)
+    assert len(centres) == 7
+    for i in range(1, 7):
+        assert abs(math.dist(centres[0], centres[i]) - 2 * R) < 1e-9
+        assert abs(math.dist(centres[i], centres[1 + i % 6]) - 2 * R) < 1e-9
+    MX, MY = CX + 0.78, -0.12
+    mac((MX, MY, TOP), 0.5, facing=-30, aim_r=(165, 0, 8), aim_l=(165, 0, -8), mood="puzzled")
+    EZ = TOP + 0.5 + 0.06
+    S.pot("pot-extra", MX, MY, EZ, R, PH)
+    assert EZ > TOP + PH + 0.2 and math.dist((MX, MY), (CX, CY)) > 3 * R + 0.1
+    tla((CX - 0.9, 0.55, 0.0), 1.45, facing=15, aim_l=(60, 5, 10), tail=25)
+    shot("erdos-1084-easy-upper-d2", (0.0, -2.9, 2.2), (-0.05, 0.25, 0.95), 34)
+
+
+def erdos_835():
+    """Five seed trays of six seeds, each with its own ribbon; the sixth tray, held up, has none: every colour is used."""
+    start()
+    TOP = S.bench(0.75, (2.4, 1.1))
+    RIBBONS = [(0.85, 0.2, 0.25), (0.95, 0.7, 0.15), (0.2, 0.55, 0.85), (0.55, 0.3, 0.75), (0.95, 0.5, 0.65)]
+    TRAY, SEED, TW, TD, TH = (0.62, 0.42, 0.24), (0.95, 0.88, 0.55), 0.3, 0.2, 0.06
+
+    def tray(name, x, y, z, ribbon):
+        S.box(name, (x, y, z + TH / 2), (TW, TD, TH), TRAY, bevel=0.01)
+        S.box(name + "-soil", (x, y, z + TH - 0.004), (TW - 0.03, TD - 0.03, 0.012), S.SOIL, bevel=0)
+        n = 0
+        for r in range(2):
+            for c in range(3):
+                S.sphere(f"{name}-seed{r}{c}", (x - TW / 3 + c * TW / 3, y - TD / 4 + r * TD / 2, z + TH + 0.012), (0.022, 0.016, 0.016), SEED)
+                n += 1
+        if ribbon:
+            S.box(name + "-band", (x, y - TD / 2 - 0.004, z + TH / 2), (TW + 0.01, 0.012, 0.03), ribbon, bevel=0.004)
+            for side in (-1, 1):
+                S.sphere(f"{name}-bow{side}", (x + side * 0.03, y - TD / 2 - 0.02, z + TH / 2 + 0.01), (0.03, 0.012, 0.02), ribbon)
+        return n
+
+    spots = [(-0.42, -0.2), (-0.06, -0.2), (0.3, -0.2), (-0.24, 0.1), (0.12, 0.1)]
+    seeds = [tray(f"tray{i}", x, y, TOP, c) for i, ((x, y), c) in enumerate(zip(spots, RIBBONS))]
+    mac((-0.55, 0.4, TOP), 0.42, prefix="mac1", facing=10, aim_l=(70, 0, 10))
+    mac((0.36, 0.4, TOP), 0.42, prefix="mac2", facing=-10, aim_r=(70, 0, 10))
+    HX, HY = 0.7, 0.36
+    mac((HX, HY, TOP), 0.42, prefix="mac3", facing=-25, aim_r=(165, 0, 8), aim_l=(165, 0, -8), mood="puzzled")
+    seeds.append(tray("tray-held", HX, HY, TOP + 0.42 + 0.04, None))
+    assert len(seeds) == 6 and len(set(seeds)) == 1 and len(RIBBONS) == 5, "six trays of six seeds; five ribbons, all used"
+    tla((-1.15, 0.75, 0.0), 1.4, facing=15, aim_l=(150, 0, -10), tail=20)
+    shot("erdos-835", (0.0, -2.95, 2.1), (0.0, 0.2, 0.92), 34)
+
+
 SCENES = {k.replace("_", "-"): v for k, v in list(globals().items()) if callable(v) and getattr(v, "__module__", "") == __name__ and k in (
     "zeta_classical_zero_free", "mertens_third", "home", "review", "findings", "graph", "liouville_space", "loomis_whitney",
     "polya_vinogradov", "zeta_zeros_near_height", "mertens_first", "mertens_second", "ns_clay_definitions",
-    "ns_sobolev_six", "ns_ladyzhenskaya", "smooth_extension", "ns_periodic_uniqueness", "ns_square_blowup", "ns_scaling", "ns_energy_cancellation")}
+    "ns_sobolev_six", "ns_ladyzhenskaya", "smooth_extension", "ns_periodic_uniqueness", "ns_square_blowup", "ns_scaling", "ns_energy_cancellation", "erdos_1084_easy_upper_d2", "erdos_835")}
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     for name in args[1:] or list(SCENES):

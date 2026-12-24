@@ -15,11 +15,19 @@ in our modules and are walked like ours. An equation lemma that Lean made in our
 library (`Nat.gcd.eq_1`) counts as that constant.
 
 Allowlist: one fully qualified name per line, `prefix A.B.` for every name that starts so, `include <file>` for
-another list (relative to this one), `#` for a comment. Prints `ok: N constants, all allowed` and exits 0, or one
+another list (relative to this one), `allow plumbing` for the plumbing below, `leaf M.` for a library of ours that is trusted by its statements
+(declarations in modules whose name starts with `M.` are allowed and not entered: a person checks each statement
+against its source, and its proof may use any of Mathlib), `#` for a comment. Prints `ok: N constants, all allowed` and exits 0, or one
 line per forbidden constant with the declaration of ours that uses it first, and exits 1. Exit 2: bad input.
+
+Plumbing (allowed only if the list says `allow plumbing`): what Lean needs to find `+`, `*`, `≤` and `∣` on a type and
+to split cases, and which states no fact about numbers: type classes (`CommRing`), their instances (`Int.instCommRing`),
+the projections of a class (`Ring.toSemiring`, `Mul.mul`), the recursors Lean makes (`Or.casesOn`, `Eq.ndrec`), and
+a few core names (`ite`, `HEq`, `cast`, `inferInstance`). A class can carry the name of a modern idea (`NormedCommRing`
+on ℤ), but every fact a proof uses about it is a lemma, and lemmas are checked. The count of plumbing is printed.
 -/
 
-open Lean
+open Lean Meta
 
 /-- Our modules. -/
 def ourRoot : Name := `LeanBoard
@@ -27,6 +35,8 @@ def ourRoot : Name := `LeanBoard
 structure Allow where
   names : NameSet := {}
   prefixes : Array String := #[]
+  plumbing : Bool := false
+  leaves : Array String := #[]
 
 def Allow.has (a : Allow) (c : Name) : Bool :=
   a.names.contains c || (let s := c.toString (escape := false); a.prefixes.any (s.startsWith ·))
@@ -39,10 +49,24 @@ partial def readAllow (path : System.FilePath) (acc : Allow) (depth : Nat := 0) 
     if line.isEmpty then continue
     match line.splitOn " " |>.filter (· ≠ "") with
     | ["prefix", p] => a := { a with prefixes := a.prefixes.push p }
+    | ["allow", "plumbing"] => a := { a with plumbing := true }
+    | ["leaf", m] => a := { a with leaves := a.leaves.push m }
     | ["include", f] => a ← readAllow ((path.parent.getD ".") / f) a (depth + 1)
     | [n] => a := { a with names := a.names.insert n.toName }
     | _ => throw <| IO.userError s!"{path}: cannot read the line `{raw}`"
   return a
+
+/-- Core names that only build terms: conditionals, heterogeneous equality, casts. -/
+def coreGlue : NameSet := .ofList
+  [``ite, ``dite, ``HEq, ``HEq.refl, ``eq_of_heq, ``cast, ``Not.intro, ``Trans.trans, ``inferInstance,
+   `inferInstanceAs, ``outParam, ``semiOutParam, ``Nat.ble, ``Nat.decLt, ``Nat.decLe, ``Int.decEq]
+
+/-- Is `c` plumbing (see the module doc)? -/
+def isPlumbing (env : Environment) (c : Name) : Bool :=
+  coreGlue.contains c || isClass env c || isInstanceCore env c || isAuxRecursor env c || isNoConfusion env c ||
+    (match env.getProjectionFnInfo? c with | some i => i.fromClass | none => false) ||
+    -- `T.rec` of an inductive type, and `casesOn` of a structure, which `isAuxRecursor` does not always see.
+    (match c with | .str _ "rec" | .str _ "casesOn" | .str _ "recOn" => true | _ => false)
 
 def constsOf (i : ConstantInfo) : Array Name :=
   i.type.getUsedConstants ++ ((i.value? (allowOpaque := true)).map (·.getUsedConstants)).getD #[]
@@ -73,16 +97,19 @@ unsafe def main : List String → IO UInt32
   | mod :: allowPath :: only => do
     let only := only.map String.toName
     initSearchPath (← findSysroot)
+    enableInitializersExecution
     let allow ← try readAllow allowPath {}
       catch e => IO.eprintln s!"error: {e}"; return 2
-    let env ← try importModules #[{ module := mod.toName }] {} (loadExts := false)
+    let env ← try importModules #[{ module := mod.toName }] {} (loadExts := true)
       catch e => IO.eprintln s!"error: cannot load {mod}: {e}"; return 2
     let some idx := env.getModuleIdx? mod.toName
       | IO.eprintln s!"error: {mod} is not loaded"; return 2
     let roots := (env.header.moduleData[idx.toNat]!).constNames.filter fun c =>
       only.isEmpty || only.any fun o => o.isPrefixOf (privateToUserName? c |>.getD c)
     if roots.isEmpty then IO.eprintln s!"error: no declaration of {mod} starts with {only}"; return 2
-    let ours (c : Name) : Bool := ourRoot.isPrefixOf (moduleOf env c)
+    let leaf (c : Name) : Bool :=
+      let m := (moduleOf env c).toString (escape := false); allow.leaves.any (m.startsWith ·)
+    let ours (c : Name) : Bool := ourRoot.isPrefixOf (moduleOf env c) && !leaf c
     -- Breadth first, in declaration order, so that "first" means the nearest use.
     let mut seen : NameSet := {}
     let mut queue : Array (Name × Name) := roots.map fun r => (r, r)
@@ -90,6 +117,8 @@ unsafe def main : List String → IO UInt32
     let mut walked := 0
     let mut foreign : Array Name := #[]
     let mut bad : Array (Name × Name) := #[]
+    let mut plumbed := 0
+    let mut fromLib := 0
     while head < queue.size do
       let (c, user) := queue[head]!
       head := head + 1
@@ -109,11 +138,14 @@ unsafe def main : List String → IO UInt32
           unless seen.contains d do queue := queue.push (d, user')
       else
         foreign := foreign.push c
-        unless allow.has c do bad := bad.push (c, user)
+        if leaf c then fromLib := fromLib + 1
+        else if allow.has c then pure ()
+        else if allow.plumbing && isPlumbing env c then plumbed := plumbed + 1
+        else bad := bad.push (c, user)
     if bad.isEmpty then
-      IO.println s!"ok: {foreign.size} constants, all allowed ({walked} declarations of ours walked)"
+      IO.println s!"ok: {foreign.size} constants, all allowed ({plumbed} of them plumbing, {fromLib} from the library; {walked} declarations of ours walked)"
       return 0
-    IO.println s!"forbidden: {bad.size} of {foreign.size} constants ({walked} declarations of ours walked)"
+    IO.println s!"forbidden: {bad.size} of {foreign.size} constants ({plumbed} allowed as plumbing, {fromLib} from the library; {walked} declarations of ours walked)"
     for (c, u) in bad.qsort (fun a b => a.1.toString < b.1.toString) do
       IO.println s!"  {c}\tused by {shown u}"
     return 1

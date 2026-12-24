@@ -1,6 +1,6 @@
 -- lua scripts/era_check.test.lua     the allowlist checker on lean/LeanBoard/FermatEra/CheckTest.lean
 -- The list is read the same way here and in lean/EraCheck.lean; then Lean says the theorem with primes and gcd
--- passes and the one with Real.sqrt is refused. Needs lake; about 10 s, one Lean at a time.
+-- passes and the one with Real.sqrt is refused; the exponent 4 passes through the library. Needs lake; about 30 s.
 local root = arg[0]:match("^(.*)/scripts/[^/]+$") or "."
 local E = dofile(root .. "/scripts/era_check.lua")
 local function ok(name, cond, detail)
@@ -25,3 +25,15 @@ ok("Real.sqrt is refused", code == 1 and out:find("Real.sqrt\tused by " .. M .. 
 ok("nothing allowed is reported", not out:find("\n  Eq\t", 1, true) and not out:find("Nat.Prime", 1, true), out)
 out, code = E.check(M, cwd .. "/lean/FermatEra/allowlist.txt", { M .. ".Ok" }, false)
 ok("the base alone refuses Nat.Prime", code == 1 and out:find("Nat.Prime\tused by", 1, true), out)
+out, code = E.check(M, list, { M .. ".Bad" }, false)
+ok("plumbing lets instances of ℝ through, never ℝ itself",
+  code == 1 and out:find("allowed as plumbing", 1, true) and out:find("\n  Real\tused by", 1, true)
+    and not out:find("Real.instField", 1, true), out)
+out, code = E.check("LeanBoard.FermatEra.Calibration.Four", cwd .. "/lean/FermatEra/allowlist.txt", {}, false)
+ok("the exponent 4 passes with the library, which is not entered",
+  code == 0 and out:find("from the library", 1, true) and not out:find("PythagoreanTriple", 1, true), out)
+out, code = E.check("LeanBoard.Proofs.FermatRightTriangle", cwd .. "/lean/FermatEra/allowlist.txt", {}, false)
+ok("the same proof without the library is refused",
+  code == 1 and out:find("PythagoreanTriple.coprime_classification'\tused by", 1, true), out)
+out, code = E.check("LeanBoard.FermatEra.Calibration.Blind", cwd .. "/lean/FermatEra/allowlist.txt", {}, false)
+ok("the blind proof of the exponent 4 passes with the library", code == 0 and out:find("from the library", 1, true), out)

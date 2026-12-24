@@ -41,4 +41,37 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   **Known limit:** the base list allows all of `Int.` and the internal lemmas of `omega`, `ring` and `norm_num`, because `omega`'s
   lemmas change from goal to goal. A proof may therefore use `Int.` lemmas directly. Narrow this once the era list exists: allow
   `Int.` only through those tactics, or list the `Int.` lemmas a 1637 reader had. Only direct uses are checked, not Mathlib's own proofs.
-- **Next:** the era list (`research/lean/fermat-era-library.md`), the library, then the calibration on the exponent 4.
+- **Plumbing and leaves (2026-12-23, late; after the host tray stopped, which took the proxy down).** The list may say
+  `allow plumbing`: type classes, instances, class projections, recursors, `ite`, `HEq` and `cast` pass, and ℝ itself still does not. On
+  the exponent-4 proof this cut 165 forbidden constants to 60, all of them lemmas. `leaf M.` trusts a library of ours by its statements
+  and does not enter it.
+- **Library begun:** `lean/LeanBoard/FermatEra/Library/Books.lean`, 10 statements (descent; Euclid VII.2, VII.27, VII.30, VII.31, IX.20,
+  IX.21–34 in one line, X lemma before 29; the primitive right triangle from two numbers; coprime factors of a square). The ERA part of
+  the allowlist adds even and odd, `IsCoprime` (Bézout: Bachet 1624) and about 20 rules of signs and order, by name. **No person has
+  read the statements against their sources.**
+- **Calibration, first half:** `Calibration/Four.lean` is our proof of x⁴ − y⁴ = z² translated by hand to the library. It passes
+  (409 constants: 105 plumbing, 2 from the library), so the library is large enough for the exponent 4. The second half is not done:
+  an agent that proves it with the library alone, without seeing our proof.
+- **Narrowed (2026-12-24):** `prefix Int.` is gone; 28 `Int.` names are listed one by one, and `Int.sq_of_gcd_eq_one` and
+  `Int.exists_gcd_one'` are left to the library (`coprime_mul_eq_sq`, the new `euclid_VII_2_measure`). The calibration still passes.
+- **Was open:** `prefix Int.` was still allowed. The proof uses 28 `Int.` lemmas directly. All are bookkeeping of signs and absolute
+  values except `Int.sq_of_gcd_eq_one` and `Int.exists_gcd_one'`, which the library now states. Narrow it to a named list. The
+  search (`find_lemma.lua`) does not yet offer only listed names.
+- **Sources done** (`research/lean/fermat-era-library.md`). Two library statements are not propositions of the period as such (coprime
+  factors of a square; the converse of Euclid X lemma 1); the operator accepts unproved or later claims if they are marked, as CentiLEAN does.
+- **Fidelity, by Lean** (`LeanBoard/FermatEra/Fidelity/Books.lean`, `lua scripts/fidelity.lua`): each library statement is shown
+  non-vacuous, each hypothesis needed by a counterexample, and its book's example derived; 30 checks, 0.5 s warm. An equivalence with a
+  Mathlib twin says nothing about a proved statement, so there is none; twins matter for the unproved targets.
+- **Fidelity, by judges** (`scripts/judge.lua`, `lean/FermatEra/judge/results.md`): 39 statements with known answers. Local model judges
+  (Qwen4-35B-A3B, CriticLean 8B and 14B) catch 22 to 24 of 24 mistakes but flag 4 to 7 of 15 faithful statements; all four together, or a
+  Lean refutation, catch 23 and flag 2. A blind cloud judge (Claude Sonnet) was perfect, on mistakes Claude wrote. The operator chose:
+  no models of our own; try every existing judge.
+- **Fermat's observations** (`research/lean/fermat-observations.md`): all 48, with pages, 7 Mathlib twins, 8 ranked candidates for the board.
+- **Calibration, second half: passed (2026-12-24).** A slim agent (lean-prover, about 72k tokens, 20 tool calls, 8 minutes)
+  that was not allowed to read our proofs wrote `Calibration/Blind.lean` (216 lines) from the statement, the library and the
+  allowlist alone; era check: 344 constants, all allowed, 5 from the library; standard axioms. Nothing was missing from the
+  library. Lessons for the list: `nlinarith` leaves `mul_nonneg_of_nonpos_of_nonpos` and `Function.swap`; `linarith` on `≤`
+  goals leaves `le_of_not_gt`; `linear_combination` on `(2a+1)^4` leaves `Nat.pow`.
+- **Next:** the trial on the general case (part 5: one agent, 200,000 tokens, then stop and report), with the operator's go;
+  a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
+  hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.

@@ -1,0 +1,88 @@
+{
+  "title": "Fermat’s margin",
+  "card": "A workbench: proving with the books of 1637",
+  "pages": [
+    { "href": "/fermat-margin/", "title": "The idea and where it stands", "picture": "fermat-margin", "scene": "building" },
+    { "href": "/fermat-margin/library/", "title": "The books Fermat had", "picture": "fermat-margin-library", "scene": "hello" },
+    { "href": "/fermat-margin/checker/", "title": "A checker that refuses modern mathematics", "picture": "fermat-margin-checker", "scene": "tracks" },
+    { "href": "/fermat-margin/judges/", "title": "Does the Lean say what the book says?", "picture": "fermat-margin-judges", "scene": "arrows" },
+    { "href": "/fermat-margin/observations/", "title": "Fermat’s 48 observations", "picture": "fermat-margin-observations", "scene": "fog" }
+  ],
+  "overview": {
+    "lead": "In 1637 Fermat wrote in the margin of his Diophantus that no cube is a sum of two cubes, no fourth power a sum of two fourth powers, and so on for every higher power, and that he had a truly marvellous proof which the margin was too narrow to hold. Wiles and Taylor proved it in 1995 with mathematics Fermat could not have known. Here we ask a narrower question: how far does a proof get that may use only the books Fermat had?",
+    "how": [
+      "We build a small Lean library that holds only statements from those books: Euclid’s Elements, Diophantus with Bachet’s commentary, Viète. Each statement names its book and proposition.",
+      "A checker reads every proof and refuses any piece of modern mathematics in it. A proof that passes uses only the period’s tools, by construction.",
+      "Before the real attempt, the library must be good enough for what Fermat did prove: the exponent 4, by his own infinite descent. That is the calibration.",
+      "And because the library is only as good as its statements, a bench of judges tests whether each Lean statement says what the old book says."
+    ],
+    "honest": [
+      "This cannot make a short proof more likely to exist. In 380 years nobody found one. Schur showed in 1916 that arguments with remainders alone cannot work, and Lamé’s proof of 1847 failed because factorisation is not always unique. The likely outcome is an argument that looks right and that Lean refuses.",
+      "It can make the experiment clean. Every attempt and every refusal is kept, with where the argument broke.",
+      "It cannot limit what the model has read. The library limits what a proof may use, not what the prover knows. So this measures what the engine can prove with the tools of 1640, not how a person of 1640 would think."
+    ],
+    "steps": [
+      { "name": "The sources", "state": "done", "href": "/fermat-margin/library/", "text": "Public scans of every book, and the propositions the library uses, checked against Heath’s English." },
+      { "name": "The library", "state": "begun", "href": "/fermat-margin/library/", "text": "Statements from Euclid VII, IX and X and from Fermat’s own note, each with its source." },
+      { "name": "The checker", "state": "done", "href": "/fermat-margin/checker/", "text": "It refuses every constant of Mathlib that is not on the list of the period." },
+      { "name": "Fidelity of the statements", "state": "begun", "href": "/fermat-margin/judges/", "text": "Lean checks that no statement is empty and that each hypothesis matters; judges compare the Lean with the book. No person has read the statements yet." },
+      { "name": "Calibration on the exponent 4", "state": "done", "href": "/fermat-margin/checker/", "text": "Passed twice: our proof of x⁴ − y⁴ = z² rewritten to use the library, and a new proof by an agent that saw only the statement, the library and the list of the period." },
+      { "name": "The barrier", "state": "done", "href": "/p/schur-fermat-mod-p/", "text": "Schur’s theorem, checked by Lean here: the equation has solutions modulo every large prime, so remainders alone can never prove it." },
+      { "name": "The trial", "state": "not started", "href": "/fermat-margin/", "text": "The general case with a fixed budget of tokens, then the exponents 3 and 5. Every attempt and every refusal is kept." }
+    ]
+  },
+  "library": {
+    "lead": "The library is the whole of what a proof here may use beyond plain arithmetic. Each statement is written in Lean as close to its book as Lean allows, and names its source.",
+    "books": [
+      { "name": "Diophantus, Arithmetica, in Bachet’s Latin", "year": "Paris 1621", "url": "https://archive.org/details/bub_gb_51W6ivEmBZQC", "note": "The copy Fermat wrote in was of this edition." },
+      { "name": "The same, with Fermat’s observations, edited by his son Samuel", "year": "Toulouse 1670", "url": "https://archive.org/details/bub_gb_TbE_3aglZl4C", "note": "Where the margin notes were printed." },
+      { "name": "Euclid, Elements, edited by Clavius", "year": "Rome 1589", "url": "https://archive.org/details/ARes41505", "note": "Books VII to IX on numbers, X on right triangles in numbers." },
+      { "name": "Heath, The Thirteen Books of Euclid’s Elements, vol. II", "year": "1908", "url": "https://archive.org/details/bub_gb_lxkPAAAAIAAJ", "note": "The English we quote." },
+      { "name": "Viète, In artem analyticem isagoge", "year": "Tours 1591", "url": "https://archive.org/details/bub_gb_BWTyywN39KEC", "note": "Letters for numbers: the algebra of the period." },
+      { "name": "Œuvres de Fermat, vol. I, edited by Tannery and Henry", "year": "1891", "url": "https://archive.org/details/oeuvresdefermat01ferm", "note": "The observations, with page numbers." }
+    ],
+    "caveats": [
+      "Two statements are not propositions of the period as such. That two numbers prime to one another whose product is a square are each squares follows from Euclid IX.2, VIII.1 and the porism to VIII.2, but Euclid does not state it. That every primitive right triangle comes from two numbers is the converse of a lemma of Euclid X; Fermat uses it, and we found no statement of it before 1637. Both are kept and marked, and a reviewer decides.",
+      "Page numbers of the old editions were read from the scans’ machine text, not from the page images. No person has yet read the statements against the books."
+    ],
+    "columns": ["Statement", "What it says", "Hypotheses", "Shown not empty", "Each hypothesis needed", "The book’s example"]
+  },
+  "checker": {
+    "lead": "A proof passes when every piece of Mathlib that it, or our lemmas beneath it, uses is on the list of the period. Tactics such as simp and omega leave their lemmas in the proof, so they are checked too.",
+    "parts": [
+      { "name": "The base", "text": "Logic, the natural numbers and integers with + × − ÷ and divisibility, and the helper lemmas that the arithmetic tactics leave behind." },
+      { "name": "Plumbing", "text": "How Lean finds + and × on a type and splits cases: type classes, their instances, and the recursors Lean makes. They state no fact about numbers. The real numbers themselves are still refused." },
+      { "name": "The period", "text": "Even and odd numbers, numbers prime to one another, and the rules of signs and of order, each with its source." },
+      { "name": "The library", "text": "Our statements from the books. The checker trusts them by their statements and does not look inside their proofs, so a person must read each against its book." }
+    ],
+    "limits": [
+      "Lemmas about the integers are named one by one: 28 of signs, order, absolute values, remainders and the greatest common measure. The two that are mathematics of the period, that coprime factors of a square are squares and Euclid's common measure, are not on the list; a proof must take them from the library, where a person reads them.",
+      "Only direct uses are checked, not what Mathlib’s own proofs use beneath the library."
+    ]
+  },
+  "judges": {
+    "lead": "A statement in Lean can be true and still say something different from its book: a hypothesis dropped, a converse, a conclusion that is empty. Lean alone cannot read the book. So we test each statement in two ways.",
+    "lean": "First, Lean itself. For every statement of the library it checks that the hypotheses can all hold at once, that dropping any one of them makes the statement false (with a counterexample), and that the book’s own example follows from it. Proving a statement equal to one of Mathlib would say nothing: any two true statements are equivalent.",
+    "bench": "Then a bench of judges, measured on a set of 39 statements whose answers we know: 15 faithful, 24 with a planted mistake. Every judge ran on this computer except the last.",
+    "names": {
+      "refute": "Lean refuter (CentiLEAN’s search for counterexamples)",
+      "trivial": "Lean: one cheap tactic proves it, so it may be empty",
+      "direct-Qwen4-35B-A3B-GGUF-nothink": "Qwen4 35B, reading book and Lean",
+      "back-Qwen4-35B-A3B-GGUF-nothink": "Qwen4 35B, translating the Lean back first",
+      "criticlean-user.CriticLean-14B": "CriticLean 14B, a critic trained for this",
+      "criticlean-user.CriticLean-8B": "CriticLean 8B",
+      "ext-claude-sonnet": "Claude Sonnet, in the cloud, with the answers hidden"
+    },
+    "findings": [
+      "Every judge on this computer is quick to cry wolf. They flag harmless generalisations, such as “any number but 1” where Euclid says “composite”.",
+      "Asking all four model judges to agree, or Lean to refute, catches nearly every mistake and leaves two false alarms.",
+      "The Lean judges never cry wolf, but catch little. What they catch is certain.",
+      "The cloud judge made no mistake. But the planted mistakes were written by the same family of models, and 39 statements are few. A set written by a person is the next test.",
+      "No judge decides. A person reads each statement; the judges say what to read first."
+    ]
+  },
+  "observations": {
+    "lead": "Fermat’s son printed 48 of his father’s notes on Diophantus in 1670. Most are methods for problems; about fifteen state theorems, and only one, on right triangles, comes with a proof. They are targets for the board, not tools for the library: a claim without a proof cannot be used to prove anything.",
+    "note": "From research/lean/fermat-observations.md. Pages were read from the scan’s machine text and are not yet checked against the images."
+  }
+}
