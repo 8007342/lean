@@ -3,7 +3,7 @@
 The brief is `plan/art-brief.md`. **The operator chooses; no picture here is canon.**
 
 - `<problem>/candidate-<n>.webp`: the candidates. `candidates.json` has for each the alt text, what was counted, and every step
-  back to the layout: workflow, inputs, seed, prompt. `models.json` names the models; all are Apache-2.0.
+  back to the layout: workflow, inputs, seed, prompt. `models.json` names the models: Apache-2.0, and RealESRGAN (BSD-3-Clause) for the upscale.
 - `pictures.json`: the chosen ones, in use on the site (`site/art/`). Set with `node lean/art/tools/choose.mjs <problem>=<n>`,
   then `node scripts/build-pages.mjs`.
 - `workflows/`: from macron.dev, with our size. Picture 1 is the characters (a canon picture of macron.dev), picture 2 the layout.
