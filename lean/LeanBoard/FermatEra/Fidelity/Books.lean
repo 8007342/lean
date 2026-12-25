@@ -177,4 +177,83 @@ theorem right_triangle_from_two_numbers_pyth :
   nlinarith [sq_nonneg (m - n)]
 end needed
 
+/-! ### Euclid's prime, division with remainder, odd powers (added for trial 2) -/
+
+/-- 2 is no cube: the cubes near it are -1, 0, 1 and 8. -/
+theorem two_ne_cube (d : ℤ) : (2 : ℤ) ≠ d ^ 3 := by
+  intro h
+  have h1 : d ≤ 1 := by nlinarith [sq_nonneg (d - 1), sq_nonneg (d + 1), sq_nonneg d]
+  have h2 : 1 ≤ d := by nlinarith [sq_nonneg (d - 1), sq_nonneg (d + 1), sq_nonneg d]
+  have : d = 1 := le_antisymm h1 h2
+  subst this; norm_num at h
+
+namespace nonvacuous
+theorem euclid_VII_30_e : ∃ (p : ℕ) (a b : ℤ), Library.EPrime p ∧ (p : ℤ) ∣ a * b :=
+  ⟨2, 2, 1, (Library.ePrime_iff 2).mpr Nat.prime_two, by decide⟩
+theorem euclid_VII_31_e : ∃ a : ℕ, a ≠ 1 := ⟨91, by decide⟩
+theorem euclid_VII_1_division : ∃ b : ℤ, 0 < b := ⟨5, by decide⟩
+theorem coprime_mul_eq_pow_odd : ∃ (a b c : ℤ) (k : ℕ), Int.gcd a b = 1 ∧ Odd k ∧ a * b = c ^ k :=
+  ⟨8, 27, 6, 3, by decide, by decide, by norm_num⟩
+end nonvacuous
+
+namespace needed
+/-- Without the prime: 6 measures 2 · 3 and neither. -/
+theorem euclid_VII_30_e_prime : ¬ ∀ (p : ℕ) (a b : ℤ), (p : ℤ) ∣ a * b → (p : ℤ) ∣ a ∨ (p : ℤ) ∣ b := by
+  intro h
+  have := h 6 2 3 (by decide)
+  revert this; decide
+/-- Without the measuring: 2 measures neither 1 nor 1. -/
+theorem euclid_VII_30_e_dvd : ¬ ∀ (p : ℕ) (a b : ℤ), Library.EPrime p → (p : ℤ) ∣ a ∨ (p : ℤ) ∣ b := by
+  intro h
+  have := h 2 1 1 ((Library.ePrime_iff 2).mpr Nat.prime_two)
+  revert this; decide
+/-- Without `a ≠ 1`: no prime measures the unit. -/
+theorem euclid_VII_31_e_ne : ¬ ∀ a : ℕ, ∃ p, Library.EPrime p ∧ p ∣ a := by
+  intro h
+  obtain ⟨p, ⟨h1, -⟩, hd⟩ := h 1
+  have := Nat.le_of_dvd one_pos hd
+  omega
+/-- Without a positive divisor: dividing by 0 leaves no remainder below 0. -/
+theorem euclid_VII_1_division_pos : ¬ ∀ a b : ℤ, ∃ q r, a = b * q + r ∧ 0 ≤ r ∧ r < b := by
+  intro h
+  obtain ⟨q, r, -, h1, h2⟩ := h 1 0
+  omega
+/-- Without coprimality: 2 · 4 = 2³, and 2 is no cube. -/
+theorem coprime_mul_eq_pow_odd_gcd :
+    ¬ ∀ (a b c : ℤ) (k : ℕ), Odd k → a * b = c ^ k → ∃ d, a = d ^ k := by
+  intro h
+  obtain ⟨d, hd⟩ := h 2 4 2 3 (by decide) (by norm_num)
+  exact two_ne_cube d hd
+/-- Without the odd power: (-1)(-1) = 1², and -1 is no square. -/
+theorem coprime_mul_eq_pow_odd_odd :
+    ¬ ∀ (a b c : ℤ) (k : ℕ), Int.gcd a b = 1 → a * b = c ^ k → ∃ d, a = d ^ k := by
+  intro h
+  obtain ⟨d, hd⟩ := h (-1) (-1) 1 2 (by decide) (by norm_num)
+  nlinarith [sq_nonneg d]
+/-- Without the product being a power: 2 and 1 are prime to one another, and 2 is no cube. -/
+theorem coprime_mul_eq_pow_odd_eq :
+    ¬ ∀ (a b c : ℤ) (k : ℕ), Int.gcd a b = 1 → Odd k → ∃ d, a = d ^ k := by
+  intro h
+  obtain ⟨d, hd⟩ := h 2 1 0 3 (by decide) (by decide)
+  exact two_ne_cube d hd
+end needed
+
+namespace book
+/-- Euclid's prime is Mathlib's: 7 is one. -/
+theorem ePrime_iff : Library.EPrime 7 := (Library.ePrime_iff 7).mpr (by norm_num)
+/-- VII.30 with Euclid's prime: 3 measures 6 · 5, and so 6 or 5. -/
+theorem euclid_VII_30_e : ((3 : ℕ) : ℤ) ∣ 6 ∨ ((3 : ℕ) : ℤ) ∣ 5 :=
+  Library.euclid_VII_30_e ((Library.ePrime_iff 3).mpr Nat.prime_three) (by decide)
+/-- VII.31 with Euclid's prime: some prime measures 91 (it is 7 or 13). -/
+theorem euclid_VII_31_e : ∃ p, Library.EPrime p ∧ p ∣ 91 := Library.euclid_VII_31_e (by decide)
+/-- IX.20 with Euclid's prime: a prime beyond 100. -/
+theorem euclid_IX_20_e : ∃ p, 100 ≤ p ∧ Library.EPrime p := Library.euclid_IX_20_e 100
+/-- VII.1: 17 is 5 taken 3 times, and 2 left. -/
+theorem euclid_VII_1_division : ∃ q r : ℤ, 17 = 5 * q + r ∧ 0 ≤ r ∧ r < 5 :=
+  Library.euclid_VII_1_division 17 (by norm_num)
+/-- 8 · 27 = 6³ with 8 and 27 prime to one another, so 8 is a cube. -/
+theorem coprime_mul_eq_pow_odd : ∃ d : ℤ, 8 = d ^ 3 :=
+  Library.coprime_mul_eq_pow_odd (by decide) (by decide) (show (8 : ℤ) * 27 = 6 ^ 3 by norm_num)
+end book
+
 end LeanBoard.FermatEra.Fidelity

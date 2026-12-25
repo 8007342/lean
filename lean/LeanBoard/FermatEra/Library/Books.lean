@@ -61,6 +61,44 @@ theorem coprime_mul_eq_sq {a b c : ℤ} (h : Int.gcd a b = 1) (heq : a * b = c ^
     ∃ d, a = d ^ 2 ∨ a = -d ^ 2 :=
   Int.sq_of_gcd_eq_one h heq
 
+/-! ## Euclid's own prime (added for trial 2, 2026-12-25)
+
+Trial 1 found that the statements above that use Mathlib's `Nat.Prime` cannot be used in a checked proof, because the era
+list refuses `Nat.Prime`. These say the same with Euclid's definition. -/
+
+/-- **Euclid VII, definition 11**: a prime number is one measured by the unit alone. -/
+def EPrime (p : ℕ) : Prop := 1 < p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p
+
+theorem ePrime_iff (p : ℕ) : EPrime p ↔ p.Prime := by
+  rw [Nat.prime_def]
+  exact ⟨fun ⟨h1, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, h2⟩⟩
+
+/-- **Euclid VII.30**, with Euclid's prime. -/
+theorem euclid_VII_30_e {p : ℕ} {a b : ℤ} (hp : EPrime p) (h : (p : ℤ) ∣ a * b) : (p : ℤ) ∣ a ∨ (p : ℤ) ∣ b :=
+  (Nat.prime_iff_prime_int.mp ((ePrime_iff p).mp hp)).dvd_or_dvd h
+
+/-- **Euclid VII.31**, with Euclid's prime: every number other than one is measured by some prime. -/
+theorem euclid_VII_31_e {a : ℕ} (ha : a ≠ 1) : ∃ p, EPrime p ∧ p ∣ a := by
+  obtain ⟨p, hp, hd⟩ := Nat.exists_prime_and_dvd ha
+  exact ⟨p, (ePrime_iff p).mpr hp, hd⟩
+
+/-- **Euclid IX.20**, with Euclid's prime. -/
+theorem euclid_IX_20_e (n : ℕ) : ∃ p, n ≤ p ∧ EPrime p := by
+  obtain ⟨p, hn, hp⟩ := Nat.exists_infinite_primes n
+  exact ⟨p, hn, (ePrime_iff p).mpr hp⟩
+
+/-- **Euclid VII.1**, as it works: a number divided by a positive number leaves a remainder smaller than the divisor
+(the repeated subtraction of VII.1 and VII.2 stops there). -/
+theorem euclid_VII_1_division (a : ℤ) {b : ℤ} (hb : 0 < b) : ∃ q r, a = b * q + r ∧ 0 ≤ r ∧ r < b :=
+  ⟨a / b, a % b, (Int.mul_ediv_add_emod a b).symm, Int.emod_nonneg a hb.ne', Int.emod_lt_of_pos a hb⟩
+
+/-- If two numbers prime to one another multiply to an odd power, each is that power of a number. **Not a proposition of
+Euclid**: it follows from unique factorisation (Euclid IX.14, that a number is measured by no prime other than those that
+make it), as the square case above does; Fermat and Euler use it. -/
+theorem coprime_mul_eq_pow_odd {a b c : ℤ} (h : Int.gcd a b = 1) {k : ℕ} (hk : Odd k) (heq : a * b = c ^ k) :
+    ∃ d, a = d ^ k :=
+  Int.eq_pow_of_mul_eq_pow_odd_left (Int.isCoprime_iff_gcd_eq_one.mpr h) hk heq
+
 /-! ## Euclid, book IX: even and odd -/
 
 /-- Every number is even or odd (Euclid VII, definitions 6 and 7; the rules for them are IX.21 to IX.34). -/
