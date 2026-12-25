@@ -82,7 +82,15 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   `euclid_VII_31` is unusable in a checked proof (a defect of ours: restate it with Euclid's prime, or allow `Nat.Prime`);
   ℚ is refused although the period worked in fractions; division with remainder works only by 2 (Euclid VII.1 is division with
   remainder); `omega` on ℕ, `induction` and `rcases` leave refused lemmas.
-- **Next:** with the operator's go, trial 2 with the list repaired as above and the period's next tools stated with sources
-  (coprime factors of a p-th power, unique factorisation as Euclid IX.14), to see whether the wall moves or stays at Lamé;
+- **Trial 2 (2026-12-25, operator's go; pre-registered in `lean/journal/fermat-margin/trial-2/README.md`):** the library
+  repaired first (Euclid's prime, division with remainder, coprime factors of an odd power; 17 statements, no fidelity gaps).
+  One agent, about 183k tokens, 9 checks. Proved: Sophie Germain's first case for 3 and 5 (auxiliary primes 7, 11) and in
+  general given two side conditions; Abel's relations for every prime in the first case; the exponent 3 from one assumption,
+  `EulerCube` (p² + 3q² a cube ⇒ p, q from Euler's formulas), tested on all 214 cases up to s = 400, whose proof needs
+  a + b√−3. The general prime stops after Abel's relations, as pre-registered; the second case was not tried.
+  Still missing: Fermat's little theorem, the theory of x² + 3y², order facts on products (`mul_pos`). Report:
+  `lean/journal/fermat-margin/trial-2/report.md`.
+- **Next, each with the operator's go:** trial 3, the library given Fermat's little theorem (Fermat 1640, a period source)
+  and the theory of x² + 3y² (Fermat's claims, Euler's proofs) to close the exponent 3 and Germain's side conditions;
   a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
   hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.
