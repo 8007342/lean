@@ -72,6 +72,17 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   allowlist alone; era check: 344 constants, all allowed, 5 from the library; standard axioms. Nothing was missing from the
   library. Lessons for the list: `nlinarith` leaves `mul_nonneg_of_nonpos_of_nonpos` and `Function.swap`; `linarith` on `≤`
   goals leaves `le_of_not_gt`; `linear_combination` on `(2a+1)^4` leaves `Nat.pow`.
-- **Next:** the trial on the general case (part 5: one agent, 200,000 tokens, then stop and report), with the operator's go;
+- **Trial 1 (2026-12-25, operator's go; pre-registered in `lean/journal/fermat-margin/trial-1/README.md`):** one slim agent,
+  about 161k tokens, 16 checks. Proved with the era list: fractions ⇔ whole numbers for every n (the operator's idea; it is the
+  same question, so no way around), the reduction to 4 and the odd primes, the exponent 4 (x⁴ + y⁴ ≠ z⁴), and for the odd
+  primes the factorisation, the common measure of the factors, the first case for 3 (mod 9) and "11 measures xyz" for 5
+  (Sophie Germain). Broke where expected: no p-th-power form of `coprime_mul_eq_sq`, and past it Lamé's trap; remainders
+  stop at Schur. Report: `lean/journal/fermat-margin/trial-1/report.md`.
+- **Findings of trial 1 for the list (not changed during the trial):** `Nat.Prime` is refused, so the library's own
+  `euclid_VII_31` is unusable in a checked proof (a defect of ours: restate it with Euclid's prime, or allow `Nat.Prime`);
+  ℚ is refused although the period worked in fractions; division with remainder works only by 2 (Euclid VII.1 is division with
+  remainder); `omega` on ℕ, `induction` and `rcases` leave refused lemmas.
+- **Next:** with the operator's go, trial 2 with the list repaired as above and the period's next tools stated with sources
+  (coprime factors of a p-th power, unique factorisation as Euclid IX.14), to see whether the wall moves or stays at Lamé;
   a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
   hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.
