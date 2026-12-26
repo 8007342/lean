@@ -8,6 +8,11 @@ These are draft definitions over binary-string decision problems, following the
 formal-conjectures model and the polynomial-time TM2 interface in Mathlib.
 The complexity conjecture is not stated here. The small languages and verifier
 below illustrate the data model; polynomial-time membership witnesses remain open.
+
+Open witness goals (not asserted as theorems here):
+- `emptyLanguage_mem_P`: give the constant-zero decider a TM2 witness.
+- `universalLanguage_mem_NP`: give the always-accept verifier a TM2 witness.
+- `P_subset_NP`: build a verifier from an arbitrary polynomial-time decider.
 -/
 
 namespace ComplexityTheoryDraft

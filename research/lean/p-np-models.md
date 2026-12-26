@@ -2,6 +2,11 @@
 
 Status: draft for review with Codex; no P-versus-NP claim is made here.
 
+Open witness goals: `emptyLanguage_mem_P` needs a TM2 decider for the constant-zero
+language; `universalLanguage_mem_NP` needs a TM2 witness for the always-accept
+verifier; and `P_subset_NP` needs a machine-level conversion from a decider to a
+verifier. These are proof obligations, not claims.
+
 ## What the libraries provide
 
 Mathlib v4.37.1 (`Computability/TuringMachine/Computable.lean`, pinned at
