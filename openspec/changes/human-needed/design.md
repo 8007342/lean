@@ -4,7 +4,8 @@ The reader has never heard of this project, of Lean, or of proof checkers. They 
 choice below follows from that. Counts such as 25 and 0 are computed at build time, never typed.
 
 Contents: 1 stories, 2 page map, 3 wireframes, 4 data, 5 final copy, 6 two items in full, 7 old links,
-8 what moves and what is cut, 9 what else is pending, 10 accessibility, no JavaScript, measuring, 11 decisions.
+8 what moves and what is cut, 9 what else is pending, 10 accessibility, no JavaScript, measuring, 11 decisions,
+12 open questions, 13 cold read of 2026-12-26 (what it changed is already in the sections above it).
 
 ## 1. Stories
 
@@ -83,18 +84,17 @@ PHONE                                   DESKTOP (46rem column beside the menu)
 | 3. Answer three or four ...    |      |          |                                             |
 | You do not check the proof ... |      |          | What is waiting                             |
 | [[     Try an easy one      ]] |      |          | [-] School maths                  2 waiting |
-| You only need to know ...      |      |          |     Example: a prime at or above every n    |
+| You only need to know ...      |      |          |     Example: the primes never run out       |
 |--------------------------------|      |          |     You should know what a prime is. Abou.. |
 | What is waiting                |      |          |     Fermat's right-triangle theorem ...     |
 | [-] School maths     2 waiting |      |          | [+] Some university maths        12 waiting |
-|     Example: a prime at ...    |      |          | [+] A special field              11 waiting |
+|     Example: the primes ...    |      |          | [+] A special field              11 waiting |
 |     You should know what a ... |      |          | None of these for you?  ...                 |
 |     Fermat's right-triangle .. |      |          |                                             |
-| [+] Some university  12 waiting|      |          | Done                                        |
-| [+] A special field  11 waiting|      |          | Nothing yet. ...                            |
+| [+] Some university  12 waiting|      |          | People’s answers are public. ...            |
+| [+] A special field  11 waiting|      |          |                                             |
 | None of these for you? ...     |      |          | [+] Before you trust us                     |
-| Done                           |      +----------+---------------------------------------------+
-| Nothing yet. ...               |
+| People’s answers are public... |      +----------+---------------------------------------------+
 | [+] Before you trust us        |
 +--------------------------------+
 ```
@@ -106,7 +106,7 @@ PHONE                                   DESKTOP
 +--------------------------------+      +--------------------------------------------------------+
 | < All statements               |      | < All statements                                       |
 | (1 The claim) 2 Compare 3 Ans. |      | (1 The claim)    2 Compare    3 Answer                 |
-| Example: a prime at or ...     |      | Example: a prime at or above every n                   |
+| Example: the primes never ...  |      | Example: the primes never run out                      |
 | | New here? A computer ...   | |      | | New here? A computer program called Lean ...       | |
 | You should know ... About 5 .. |      | You should know what a prime is. About 5 minutes ...   |
 | In everyday words              |      | In everyday words                       +-----------+  |
@@ -127,16 +127,17 @@ PHONE                                   DESKTOP
 +--------------------------------+      +--------------------------------------------------------+
 | < All statements               |      | < All statements                                       |
 | 1 The claim (2 Compare) 3 Ans. |      | 1 The claim    (2 Compare)    3 Answer                 |
-| Example: a prime at or ...     |      | Example: a prime at or above every n                   |
+| Example: the primes never ...  |      | Example: the primes never run out                      |
 | Does the Lean say the same?    |      | Does the Lean say the same?                            |
 | | THE EXACT CLAIM            | |      | | The exact claim: For every natural number n ...    | |
 | Piece by piece                 |      | Piece by piece                                         |
+| [-] What do the signs mean?    |      | [-] What do the signs mean?   (school: open, here)     |
 | `theorem exists_prime_ge ...`  |      | `theorem exists_prime_ge ...`  Let n be a natural ...  |
 |   Let n be a natural number.   |      | -----------------------------------------------------  |
 | ------------------------------ |      | `∃ p, n ≤ p ∧ p.Prime`         Then there is a p ...   |
-| `∃ p, n ≤ p ∧ p.Prime`         |      | [+] What do the signs mean?                            |
+| `∃ p, n ≤ p ∧ p.Prime`         |      | [+] What do the signs mean?   (other levels: closed)   |
 |   Then there is a p ...        |      | Names defined for this statement   (only if any)       |
-| [+] What do the signs mean?    |      | Easy to miss                       (only if any)       |
+|                                |      | Easy to miss                       (only if any)       |
 | Names defined ... Easy to ...  |      | [+] The exact text, for people who read Lean           |
 | [+] The exact text ...         |      | Back: the claim          [[ Next: 3 questions ]]       |
 | [[     Next: 3 questions    ]] |      +--------------------------------------------------------+
@@ -151,16 +152,19 @@ PHONE                                   DESKTOP
 +--------------------------------+      +--------------------------------------------------------+
 | < All statements               |      | < All statements                                       |
 | 1 The claim 2 Compare (3 Ans.) |      | 1 The claim    2 Compare    (3 Answer)                 |
-| Example: a prime at or ...     |      | Example: a prime at or above every n                   |
+| Example: the primes never ...  |      | Example: the primes never run out                      |
 | What do you think?             |      | What do you think?                                     |
-| Yes, no or not sure. ...       |      | Yes, no or not sure. A "no" is the most useful ...     |
-| 1. ...  2. ...  3. ...         |      | 1. Do the words ...   2. ...   3. ...                  |
+| Yes, no or not sure. ...       |      | Yes, no or not sure. Every answer helps. ...           |
+| 1. Do the words ...            |      | 1. Do the words ...                                    |
+| (o) Yes  ( ) No  ( ) Not sure  |      |    (o) Yes   ( ) No   ( ) Not sure                     |
+| 2. ...  3. ...                 |      | 2. ...   3. ...                                        |
+| Anything to add? (optional)    |      | Anything to add? (optional) [                       ]  |
 | [+] See the claim and the ...  |      | [+] See the claim and the Lean again                   |
 | Send your answers              |      | Send your answers                                      |
 | What you send is public ...    |      | What you send is public, with your GitHub name. ...    |
-| [[     Answer on GitHub     ]] |      | [[ Answer on GitHub (new tab) ]]   I have sent it      |
-| I have sent it                 |      | [+] No GitHub account?                                 |
-| [+] No GitHub account?         |      | Your answer counts for this exact text only: ...       |
+| [[     Answer on GitHub     ]] |      | [[ Answer on GitHub (new tab) ]] [+ No GitHub account?]|
+| [+] No GitHub account?         |      | I have sent it                                         |
+| I have sent it                 |      | Your answer counts for this exact text only: ...       |
 | Your answer counts for ...     |      | Back: compare                                          |
 | Back: compare                  |      +--------------------------------------------------------+
 +--------------------------------+
@@ -200,7 +204,7 @@ Top level `levels`, in this order:
 Each theorem gets `"level"`. **Rule:** the lowest level at which a reader has met every idea in `words` and in the
 questions. Questions about names and history do not count, since "not sure" answers them. `school`: taught in
 schools in most countries. `degree`: a usual undergraduate degree in mathematics. `field`: everything else. In
-doubt, the higher one. The page calls the sorting a guess.
+doubt, the higher one.
 
 ### Reading time
 
@@ -212,7 +216,7 @@ Computed at build time, never stored. Top level: `"reading": { "wordsPerMinute":
 - minutes = `W / 100 + L / 2`, rounded **up** to a multiple of 5.
 
 The two speeds are assumptions, on the slow side. Nobody has been timed, and the time to think is not in it. So the
-page says "about", "of reading" and "estimated from the length", never "takes".
+page says "about" and "of reading", never "takes", and step 1 says "estimated from the length".
 
 | Statement | Level | W | L | About, minutes |
 |---|---|---|---|---|
@@ -253,6 +257,13 @@ things. Today only `fermat-right-triangle` needs one (a triangle in one, an equa
 > $c^4 - (2s)^4 = (a^2 - b^2)^2$, and $a \ne b$. So such a triangle would solve the equation. The equation has no
 > solution, so there is no such triangle.
 
+### Title and contact
+
+Optional `"title"` of an entry: the name shown on the Human Needed pages and in the answer, where the title of the site says too
+little to a stranger. Only the example has one, "Example: the primes never run out".
+
+Top level `"contact"`: one way to reach us without GitHub, as plain text, or `null`. Today `null`. Nobody may invent one.
+
 ### Edits to existing texts, because "this page" becomes several
 
 | Where | Now | New |
@@ -283,8 +294,9 @@ Description: `{of} computer-checked proofs need a person to check that their sta
 
 > # Human Needed
 >
-> This site has proofs of {25} theorems: facts of mathematics that were already known. AI wrote the proofs. A
-> computer program called Lean checked every step of them.
+> This site has proofs of {25} theorems: facts of mathematics that were already known. We start with known facts to
+> test our method before trying unsolved ones. AI wrote the proofs. A computer program called Lean checked every step
+> of them.
 >
 > But Lean reads only its own language, so each theorem had to be translated into it. AI did most of that too. Lean
 > cannot tell us whether a translation still says what we mean. For that, we need a person.
@@ -297,20 +309,21 @@ Description: `{of} computer-checked proofs need a person to check that their sta
 > 2. Read its translation. We explain every part.
 > 3. Answer {three or four} questions: yes, no or not sure.
 >
-> You do not check the proof, and you do not need to know Lean. Most are about {5} minutes of reading, estimated from
-> their length. To send your answers you need a free account on GitHub, the public website where this project is kept.
+> You do not check the proof, and you do not need to know Lean. Most are about {5} minutes of reading. To send
+> your answers you need a free account on GitHub, the public website where this project is kept.
 >
 > **[ Try an easy one ]**
 >
 > You only need to know {what a prime is}.
 
-The part above "What you would do" is 78 words. "{three or four}" comes from the smallest and largest number of
+The part above "What you would do" is about 95 words. With a `contact`, the last sentence goes on: "…, or you can send them to
+{contact}." "{three or four}" comes from the smallest and largest number of
 questions. "Most are about 5 minutes" is used only if more than half have the same estimate; otherwise: "They are
-about {5} to {50} minutes of reading, estimated from their length."
+about {5} to {50} minutes of reading."
 
 > ## What is waiting
 >
-> Choose by what you know. The sorting is our guess, so feel free to look around.
+> Choose by what you know.
 >
 > **School maths** · {2} waiting
 > Whole numbers, primes, powers.
@@ -324,15 +337,13 @@ about {5} to {50} minutes of reading, estimated from their length."
 > **A special field** · {11} waiting
 > The zeta function, the equations of fluids, and more.
 >
-> **None of these for you?** That is fine, and thank you for looking. If you know somebody who studies or teaches
-> mathematics, you could send them this page. Or try the easy one and tell us where our words lost you. That helps too.
+> **None of these for you?** That is fine. If you know somebody who studies or teaches mathematics, you could send them
+> this page. Or try the easy one and tell us where our words lost you. That helps too.
 >
-> ## Done
->
-> Nothing yet. A theorem moves here when a person has read it and we have recorded that.
+> People’s answers are public. [See them on GitHub]({answers}).
 
-With reviews, the list replaces the sentence "Nothing yet. …": `[{title}](/human-needed/{id}/)`, `Read by a person on {day}.`
-Below it, always: `People’s answers are public. [See them on GitHub]({answers}).`
+With reviews, `## Done` follows, with the list: `[{title}](/human-needed/{id}/)`, `Read by a person on {day}.` Without any
+review there is no such section.
 
 > **[+] Before you trust us**
 >
@@ -344,7 +355,7 @@ Below it, always: `People’s answers are public. [See them on GitHub]({answers}
 > - **Everything was checked on one computer.** Nobody else has told us that they repeated it.
 > - **Lean’s check rests on a few things that it trusts:** its three standard axioms, the small core program that
 >   checks each step, and the definitions in Mathlib, its public library of mathematics.
-> - **We do not follow you around.** These pages have no form and no tracking. We learn only what you send.
+> - **These pages do not track you.** Your choices stay in your browser until you send them yourself.
 
 Other states. **Some read** (0 < `n` < `of`): nothing changes but the numbers and lists. A level with nothing waiting
 is left out. **All read** (`w` = 0): the last sentence of paragraph 2 becomes "For that we asked people, and somebody has
@@ -409,11 +420,12 @@ Title: `Compare: {title} · Human Needed`. Description: `Step 2 of 3. The Lean s
 >
 > ## Piece by piece
 > This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these
-> explanations, so trust your own reading more.
+> explanations, so they can be wrong. “What do the signs mean?” below lets you check them.
 >
 > {lines}
 >
 > [+] What do the signs mean? → {glossary}, then the heading “Lean never says ‘undefined’” and {junk}
+> *(level school: open, and before {lines}; elsewhere: closed, and after them)*
 >
 > ## Names defined for this statement   *(only if there are any)*
 > The statement uses {one name / n names} that Lean does not know by itself. The definitions are part of what you check.
@@ -439,23 +451,35 @@ Title: `Answer: {title} · Human Needed`. Description: `Step 3 of 3. {n} questio
 >
 > # What do you think?
 >
-> Answer yes, no or not sure. **A “no” is the most useful answer:** it shows us a mistake. You may leave questions out.
+> Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out.
+> *(with the script)* Choose your answers here.
 >
-> {questions, numbered}
+> {questions, numbered; with the script, under each: Yes / No / Not sure}
+>
+> *(with the script)* Anything to add? (optional) {text box}
 >
 > [+] See the claim and the Lean again → {words}, the exact Lean statement, and the link “All the explanations” to step 2
 >
 > ## Send your answers
-> The button opens GitHub in a new tab, with the questions filled in. Write your answers there. **What you send is
-> public, with your GitHub name.** Nothing is sent until you press GitHub’s own button.
+> *(with the script)* The button opens GitHub in a new tab with your answers filled in.
+> *(without)* The button opens GitHub in a new tab, with the questions filled in. Write your answers there.
+> *(both)* **What you send is public, with your GitHub name.** Nothing is sent until you press GitHub’s own button.
 >
-> **[ Answer on GitHub (new tab) ]**   [I have sent it](/human-needed/thanks/)
+> **[ Answer on GitHub (new tab) ]**   [+] No GitHub account? *(beside the button, or right below it on a phone)*
 >
-> [+] No GitHub account?
-> Copy this text, write your answers in, and send it to the person who gave you the link to this page. If nobody did,
-> GitHub is the only way to reach us for now. We are sorry about that.
+> *(in the fold)* Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only
+> way to reach us for now. We are sorry about that. *(with the script)* Your answers are already in it. *(without)* Write
+> your answers in before you send it.
 > {button: Copy the text; after a click: Copied} {plain text}
 >
+> [I have sent it](/human-needed/thanks/)
+>
+> *(only when the text was too long for the link)* Your text is too long for the link, so GitHub gets only the beginning of it. All of it
+> is in the text to copy, under “No GitHub account?”.
+>
+With a `contact`, the fold says: "Copy this text and send it to {contact}, or to the person who gave you the link to this page."
+and leaves out the two sentences about GitHub.
+
 > Your answer counts for this exact text only: {file}, fingerprint `{first 12 characters}…`{; …}. If the text changes,
 > it needs a new reader.
 >
@@ -505,7 +529,7 @@ Fixed text as in section 5; `$…$` is rendered as mathematics.
 
 **Step 1.** *All statements · **1 The claim** · 2 Compare · 3 Answer*
 
-> # Example: a prime at or above every n
+> # Example: the primes never run out
 >
 > **New here?** A computer program called Lean has checked a proof of this theorem. For that, the theorem was
 > translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three
@@ -524,19 +548,19 @@ Fixed text as in section 5; `$…$` is rendered as mathematics.
 > [+] The same as a formula: $\forall n \in \mathbb{N}\ \exists\, p \ge n:\ p \text{ is prime}$
 >
 > ## Weak points we know of
-> - It is already in Mathlib. We use it to test our tools.
+> - This is a practice example: Lean’s public library, Mathlib, already has this theorem. Your answer still helps, because
+>   it shows us whether these pages work.
 >
 > This theorem was known before. AI wrote the words on this page, so they can be wrong too.
 >
 > **[ Next: compare it with Lean ]**
 
-"Mathlib" and "natural number" are unexplained for S1. So two edits to this item's data: `weak` becomes "Lean’s public
-library, Mathlib, already has it. We use it to test our tools." and `words` becomes "For every natural number $n$ (0,
+"Natural number" is unexplained for S1. So, besides `weak` as above, `words` becomes "For every natural number $n$ (0,
 1, 2, 3 and so on) there is a prime $p \ge n$, that is, a prime that is $n$ or larger."
 
 **Step 2.** *1 The claim · **2 Compare** · 3 Answer*
 
-> Example: a prime at or above every n
+> Example: the primes never run out
 >
 > # Does the Lean say the same?
 >
@@ -545,12 +569,12 @@ library, Mathlib, already has it. We use it to test our tools." and `words` beco
 >
 > ## Piece by piece
 > This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these
-> explanations, so trust your own reading more.
+> explanations, so they can be wrong. “What do the signs mean?” below lets you check them.
 >
 > | | |
 > |---|---|
 > | `theorem exists_prime_ge (n : ℕ) :` | Let $n$ be a natural number. |
-> | `∃ p, n ≤ p ∧ p.Prime` | Then there is a $p$ with $n \le p$, and $p$ is prime. Lean works out by itself that $p$ is a natural number. |
+> | `∃ p, n ≤ p ∧ p.Prime` | Then there is a $p$ with $n \le p$, and $p$ is prime in the usual sense: larger than 1, and divided only by 1 and itself. Lean works out by itself that $p$ is a natural number. |
 >
 > [+] What do the signs mean?
 >
@@ -569,25 +593,26 @@ There are no definitions and no traps, so those two headings are not there.
 
 **Step 3.** *1 The claim · 2 Compare · **3 Answer***
 
-> Example: a prime at or above every n
+> Example: the primes never run out
 >
 > # What do you think?
 >
-> Answer yes, no or not sure. **A “no” is the most useful answer:** it shows us a mistake. You may leave questions out.
+> Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out.
+> *(with the script)* Choose your answers here.
 >
 > 1. Do the words and the Lean statement say the same?
-> 2. Is the number itself allowed as the prime, and do the words say so?
+> 2. If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?
 > 3. Were these pages clear? If not, where did we lose you?
 >
 > [+] See the claim and the Lean again
 >
 > ## Send your answers
-> The button opens GitHub in a new tab, with the questions filled in. Write your answers there. **What you send is
-> public, with your GitHub name.** Nothing is sent until you press GitHub’s own button.
+> The button opens GitHub in a new tab with your answers filled in. **What you send is public, with your GitHub
+> name.** Nothing is sent until you press GitHub’s own button.
 >
-> **[ Answer on GitHub (new tab) ]**   I have sent it
+> **[ Answer on GitHub (new tab) ]**   [+] No GitHub account?
 >
-> [+] No GitHub account?
+> I have sent it
 >
 > Your answer counts for this exact text only: ExistsPrimeGe.lean, fingerprint `a3c798256bfe…`. If the text changes, it
 > needs a new reader.
@@ -638,7 +663,7 @@ There are no definitions and no traps, so those two headings are not there.
 >
 > ## Piece by piece
 > This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these
-> explanations, so trust your own reading more.
+> explanations, so they can be wrong. “What do the signs mean?” below lets you check them.
 >
 > | | |
 > |---|---|
@@ -755,8 +780,11 @@ its underline kept (`.wait a:visited`); nothing depends on noticing it. No anima
 the existing variables. Zoom to 400 % (320 px) without sideways scrolling of the page.
 
 **No JavaScript.** Everything works: groups are `<details>`, steps are pages, the filter by level is the three groups.
-`site/human.js` (under 2 KB, only on the landing page and step 3) does two things: it sends old `#<id>` addresses on, and shows the
-button "Copy the text", which is `hidden` without it. Text selection by a click (`user-select:all`) stays as the way
+The fields of step 3 and the button "Copy the text" are `hidden` without a script, and the reader writes on GitHub or into the copied text.
+`site/human.js` (under 4 KB, only on the landing page and step 3) does three things: it sends old `#<id>` addresses on, shows the fields and
+writes the choices into the GitHub address and the text to copy, and serves the button. It sends and stores nothing. The whole address stays
+below 4,000 characters: GitHub refuses addresses above about 8,000, and somebody who must log in first gets the address encoded a second time.
+What is cut from a long text is announced; the text to copy is never cut. Text selection by a click (`user-select:all`) stays as the way
 without a script. If copying fails, the button says "Please select the text and copy it". `site/site.js` does not change.
 
 **Measured without tracking.** Only what people choose to send, and what we can test ourselves:
@@ -781,13 +809,31 @@ We do not count visits and add nothing that would.
 | "Translation" on the landing page | "Formalisation", "statement" | Everybody knows what checking a translation is. Later pages add "Lean statement" |
 | Minutes by a stated rule | Lines of Lean; no time | Cold readers ask how long. Lines mean nothing to them |
 | GitHub account named before the button | On step 3 only | Otherwise people do the work and then cannot send it |
-| Answers are written on GitHub | Yes/no buttons here that fill in the link | It would need a script and a form. Worth trying later if answers come back empty |
+| Answers are chosen here and sent on GitHub | Writing them on GitHub only | The cold reader expected to answer where the questions stand. Fields without a `<form>`: the page sends nothing. Without a script it works as before |
 | One thanks page | One per item with a "next" link | The list already says what is next |
 | 301 plus row ids | A stub page at `/review/` | Nothing old remains in the menu's build; works without script |
 | `scripts/site-review.mjs` and `site/review.css` keep their names | Renaming | Three modules import it by name; a rename helps no reader |
 
 ## 12. Open questions for the operator
 
-1. Is there an address (for example email) for people without GitHub? Today they reach a dead end, and the copy says so.
+1. Is there an address (for example email) for people without GitHub? Today they reach a dead end, and the copy says so. If there is one, write it into
+   `contact` in `lean/review-guide.json` and build.
 2. "A person of this project reads your answers": who, and may we say how soon? The copy promises no time.
 3. Should the Fermat library get the same treatment next (section 9)?
+
+## 13. Cold read, 2026-12-26
+
+Somebody who had not seen this change read the copy. What was found, and what we changed in the sections above:
+
+| Found | Changed |
+|---|---|
+| Step 3 asks questions but has no place to answer them; the answers had to be written on another site | Yes / No / Not sure under each question and one optional text box, which fill in the GitHub address and the text to copy. Nothing is sent or stored by the page. "No form and no tracking" became "These pages do not track you. Your choices stay in your browser until you send them yourself." |
+| "No GitHub account?" was easy to overlook, and its text was empty of answers | It stands beside the button (below it on a phone) and its text holds the answers. One optional `contact` in the guide |
+| "A prime at or above every n" says nothing to a stranger | "Example: the primes never run out", as `title` in the guide. Changing `lean/problems.json` was tried first: the export without Lean then marks every theorem as `stale`, so it was taken back |
+| Question 2 of the example was hard to parse | "If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?" |
+| The weak point of the example made an answer look useless | It says that this is a practice example, and why an answer still helps |
+| "Trust your own reading more" asks a beginner for something they cannot do yet | "They can be wrong", and the way to check: "What do the signs mean?", which is open and stands first on items of level school |
+| "p is prime": in which sense? | The reading says it. It agrees with `Nat.prime_def` in Mathlib: `Prime p ↔ 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p` |
+| "A no is the most useful answer" pushes towards no | "Every answer helps. A “no” may show us a mistake." |
+| Landing: why prove what is known? | One sentence, right after the first |
+| Landing: words that say nothing, and an empty list "Done" | Removed: the remark on sorting, the thanks for looking, "estimated from their length", and "Done" while it is empty. The link to people's answers stands below the list instead |

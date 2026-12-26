@@ -20,7 +20,7 @@ A first-time reader has to understand the project before they can find the one t
 Not changed: what counts as a review (exact text, by hash, recorded by a person), `lean/reviews.json`, the
 statements, the proofs, and the GitHub issue form with its fields.
 
-Out of scope: a form or account on this site, tracking, and a review of the Fermat library or of the judges' test
+Out of scope: sending or storing answers on this site, accounts, tracking, and a review of the Fermat library or of the judges' test
 set. A stranger could not act on either today (`design.md`, section 9).
 
 ## Capabilities
