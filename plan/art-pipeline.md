@@ -64,6 +64,8 @@ prompts now ask for the canon's straight tunic with a stepped teal border, and r
   without it, got a flat parchment-yellow background; home, review and findings, painted with "Setting: a cosy greenhouse ...",
   came out as rich as the Fermat pictures. The generator now adds the setting to every scene that `start()` puts in the
   greenhouse; zeta and Mertens 3 wait in `retry-2.json`.
+- `art_batch.lua prepare` refuses any scene that does not use `{setting}` or a sentence starting `Setting:`; the error names
+  the scene, before it stages files or starts a layout render.
 - The 40-step final was worse again once: review grew loose paper on the bench, so its 24-step render is recommended.
 - Recommended: home 1637-40 (tower counted 2, 4, 5, 3, 3), review 1637-24, findings 1638-40.
 - `art_batch.lua collect` now records a final that was not staged, from the manifest; `wait` records a ticket's renders.
