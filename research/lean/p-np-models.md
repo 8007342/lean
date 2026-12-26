@@ -44,9 +44,10 @@ Mathlib theorem.
 - NP means there is a polynomial `p` and a polynomial-time verifier on
   `List Bool × List Bool`, with acceptance equivalent to a certificate `w` satisfying
   `w.length ≤ p.eval x.length`. Use Mathlib's decodable product encoding (a finite
-  tagged-bit alphabet) for the verifier input; the verifier's input size is `|x| + |w|`.
+  tagged-bit alphabet) for the verifier input; its length is `|x| + |w|`, at most
+  `|x| + p(|x|)` by the certificate bound, so it is polynomial in `|x|`.
 - A polynomial-time many-one reduction from `A` to `B` is a polynomial-time function
-  `f : List Bool → List Bool` such that `A x = B (f x)` for every `x`.
+  `f : List Bool → List Bool` such that `A x = true ↔ B (f x) = true` for every `x`.
 
 The verifier and reduction definitions are drafts pending Codex's agreement on the
 machine model and encodings. In particular, the product encoding uses a finite alphabet
