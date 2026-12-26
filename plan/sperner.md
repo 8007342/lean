@@ -219,4 +219,6 @@ From Codex's breakdown. B is proved and does the counting. The files are in `lea
   there are two such sides, on its boundary one. Keep "at most" and "at least" as separate lemmas.
 - **Bound found by Big Pickle:** every face has at most n + 1 vertices (`AffineIndependent.card_le_card_of_subset_affineSpan`).
 - **Done:** a full build passes, with the three standard axioms only. Codex broke the proof into steps, Big Pickle proved B, subagents of Claude the rest.
-- **Next, before C is locked as a board statement:** an audit by Codex, and test it on a segment and a triangle, and with a colouring that breaks the rule (section 5).
+- **Tested** (`SimplexTest.lean`): a segment in two and a triangle in three, counted by hand; with one colour everywhere the count is 0, so the rule is
+  needed; and `rule_iff_usual`: our rule is the usual one (a vertex on the face of some corners has the colour of one of them), in every dimension.
+- **Next:** an audit by Codex, then the board entry (statement locked, explanation, picture, full kernel check).
