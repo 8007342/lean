@@ -27,6 +27,14 @@ details.wait{margin:0;border-bottom:1px solid var(--line)}
 .read>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.3rem 1.2rem;padding:.6rem 0;border-top:1px solid var(--line)}
 .read dt{overflow-wrap:anywhere;font-size:.93rem}
 .read dd{margin:0}
+.read dt code{white-space:pre-wrap}
+/* A formula and the marks that touch it */
+.keep{white-space:nowrap}
+/* A long formula goes on below at a space or a relation. A part that is still too wide scrolls, and a shadow at its edge says so. */
+.parts{display:flex;flex-wrap:wrap;align-items:baseline;row-gap:.3rem;overflow:visible}
+.parts>div{max-width:100%;overflow:auto hidden;background:linear-gradient(90deg,var(--bg) 40%,transparent) 0/2.2rem 100% local,linear-gradient(270deg,var(--bg) 40%,transparent) 100%/2.2rem 100% local,linear-gradient(90deg,var(--soft),transparent) 1px 50%/.5rem calc(100% - 4px) scroll,linear-gradient(270deg,var(--soft),transparent) calc(100% - 1px) 50%/.5rem calc(100% - 4px) scroll;background-repeat:no-repeat}
+.parts>.end{margin-right:.7em}
+.parts math.tml-display{width:max-content;overflow:visible}
 .signs{border:1px solid var(--line);border-radius:8px;padding:.2rem .9rem}
 .signs>summary{min-height:2.75rem;padding:.6rem 0;font-weight:600}
 /* Answers */
@@ -44,5 +52,5 @@ details.wait{margin:0;border-bottom:1px solid var(--line)}
 .send details[open]{flex:1 0 100%;padding-bottom:.6rem}
 .send summary{display:list-item;min-height:2.65rem;padding:.55rem 0;color:var(--link);font-weight:600;line-height:1.5}
 .take{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
-@media (max-width:40rem){main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}}
+@media (max-width:40rem){.parts{font-size:1.15rem}main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}}
 @media print{.walk,.send,.choices,.more{display:none}}

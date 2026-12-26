@@ -356,7 +356,7 @@ review there is no such section.
 > - **Everything was checked on one computer.** Nobody else has told us that they repeated it.
 > - **Lean’s check rests on a few things that it trusts:** its three standard axioms, the small core program that
 >   checks each step, and the definitions in Mathlib, its public library of mathematics.
-> - **These pages do not track you.** Your choices stay in your browser until you send them yourself.
+> - **These pages do not track you.** Your choices stay in the open tab until you send them yourself. When you close the tab, they are gone.
 
 Other states. **Some read** (0 < `n` < `of`): nothing changes but the numbers and lists. A level with nothing waiting
 is left out. **All read** (`w` = 0): the last sentence of paragraph 2 becomes "For that we asked people, and somebody has
@@ -783,7 +783,7 @@ the existing variables. Zoom to 400 % (320 px) without sideways scrolling of the
 **No JavaScript.** Everything works: groups are `<details>`, steps are pages, the filter by level is the three groups.
 The fields of step 3 and the button "Copy the text" are `hidden` without a script, and the reader writes on GitHub or into the copied text.
 `site/human.js` (under 4 KB, only on the landing page and step 3) does three things: it sends old `#<id>` addresses on, shows the fields and
-writes the choices into the GitHub address and the text to copy, and serves the button. It sends and stores nothing. The whole address stays
+writes the choices into the GitHub address and the text to copy, and serves the button. It sends nothing and keeps the choices in the open tab only (section 14). The whole address stays
 below 4,000 characters: GitHub refuses addresses above about 8,000, and somebody who must log in first gets the address encoded a second time.
 What is cut from a long text is announced; the text to copy is never cut. Text selection by a click (`user-select:all`) stays as the way
 without a script. If copying fails, the button says "Please select the text and copy it". `site/site.js` does not change.
@@ -842,3 +842,19 @@ Somebody who had not seen this change read the copy. What was found, and what we
 
 Seen in a browser the same day, and changed: the main button stands right under the count, so that it is on a phone's first
 screen, with the sentence about the GitHub account before it; definitions wrap on a phone instead of scrolling sideways.
+
+## 14. The check by eye and keyboard (2026-12-26)
+
+Done by an AI on all ten pages at 320, 390 and 1280 px, light and dark. It is not a test with a real reader. No page is wider than the screen, each has
+one main button, and the whole answer page works by keyboard. Not covered: a screen reader, Safari, Firefox, 200% zoom. What we change:
+
+| Found | Decision |
+|---|---|
+| Answers are lost when the reader goes back to step 2 with the page's own link | Keep them in this tab only (`sessionStorage`), per statement and fingerprint; clear them on the thanks page. If storage is refused, the page works as before. This replaces "nothing is stored": nothing is stored beyond the tab, nothing is sent |
+| Five pieces lose the line break after a Lean comment, so code reads as comment | Show every piece with the line breaks of the source; a test compares the joined text with line breaks, not only the words |
+| The easy example shows a list of signs 1,530 px tall before the statement | List only signs that occur in this statement; the list stays before the pieces |
+| "See the claim and the Lean again" lacks the definitions the question asks about | Add the definitions of step 2 to that fold |
+| "The same as a formula" shows less than the claim (`ns-clay-definitions`) | The label says what the formula shows; it says "the same" only where that is true |
+| Long formulas are cut and scroll in their box | Break them at a relation or a comma where the text allows it; else a visible hint that the box scrolls |
+| Lean keywords 4.23 and comments 4.45 in light | At least 4.5 on both grounds |
+| A full stop alone on a line; the copy label is announced at each key | Keep the mark with its formula; change the live text only after a copy |

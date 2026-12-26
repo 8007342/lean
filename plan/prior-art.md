@@ -24,7 +24,7 @@ claims less for us and said so in the text.
 | erdos-1084-easy-upper-d2 | f₂(n) < 3n | PALOMAR-2026-12-13-000011, linked by Formal Conjectures; page not opened | Stronger: 3n − c√n | stronger |
 | erdos-889-v0-gt-1 | v₀(n) > 1 with eight exceptions | CanonLeanBridge, `erdos_889.variants.v0_gt_1` | Same statement and definitions | exists (was none) |
 | erdos-269-infinite | The sum is irrational for infinitely many primes | None found | | none |
-| mathlib-sperner | Nothing yet | `Solpin-manai/sperner-lean`; see `plan/sperner.md` | General statement | exists |
+| mathlib-sperner | The number of cells with all colours is odd, for a simplex with any corners | `Solpin-manai/sperner-lean`, standard simplex; see `plan/sperner.md` | Ours follows from it by a change of coordinates | exists |
 | erdos-835 | χ(J(2k,k)) > k + 1 for k = 3 to 8 | `stokes/erdos835-palomar`, k + 1 composite | Covers 3, 5, 7, 8, not 4 and 6 | part |
 | ns-square-blowup | u′ = u² blows up at 1/a | BlowupZoo, `PowerODE.blowup` | More general: u^p, p > 1 | exists |
 | ns-scaling | Scaling law, every dimension, no force | BlowupZoo, `dilate_residual`, `kineticEnergy_dilate` | Dimension 3 only, but with a force | exists (was unknown) |
@@ -99,4 +99,4 @@ Nothing here is false. Each point is a place where the page says more, or less, 
 12. `ns-periodic-uniqueness`: a solution must have a periodic pressure, as in Clay's correction. Without that, uniqueness is false. We say nothing about the pressure being unique.
 13. `ns-scaling`: the momentum equation is asked for t > 0 only, and follows at t = 0 by continuity.
 14. `erdos-889-v0-gt-1`: k = 0 is allowed, so n itself counts. `plain` can be read as numbers after n only.
-15. `mathlib-sperner` has no Lean statement here.
+15. `mathlib-sperner` (stated and proved here on 2026-12-26): it counts all faces with all colours; that these have n + 1 vertices is proved, but not said in the statement.

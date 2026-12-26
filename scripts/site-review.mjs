@@ -90,8 +90,41 @@ May the public record name you, and how? (leave empty for no):
 `;
 
 // ---- the pages ----------------------------------------------------------------------------------------
-const inline = (s) => s.split(/(\$[^$]+\$|`[^`]+`)/).map((x) => (x.startsWith('$') ? math(x.slice(1, -1)) : x.startsWith('`') ? `<code>${esc(x.slice(1, -1))}</code>` : esc(x))).join('')
-  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+// A formula keeps the marks that touch it: a browser may otherwise put the full stop after it alone on the next line.
+const inline = (s) => s.split(/([(“‘[]*\$[^$]+\$[.,;:!?)\]”’-]*|`[^`]+`)/).map((x, i) => {
+  if (!(i % 2)) return esc(x);
+  if (x.startsWith('`')) return `<code>${esc(x.slice(1, -1))}</code>`;
+  const [, before, tex, after] = x.match(/^([^$]*)\$([^$]+)\$(.*)$/s);
+  return before || after ? `<span class="keep">${esc(before)}${math(tex)}${esc(after)}</span>` : math(tex);
+}).join('').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+// A displayed formula in parts, so that a small screen can put them below each other: always at a wide space and before an
+// arrow; in a long part also at a small space, then before a relation or before words, but not after words. Never inside brackets. Joined, the parts are the formula without those spaces.
+export function formulaParts(tex) {
+  const tokens = tex.match(/\\[a-zA-Z]+|\\.|[\s\S]/g), RELATION = ['=', '<', '>', '\\le', '\\ge', '\\ne', '\\to', '\\notin', '\\text'];
+  const length = (p) => p.filter((k) => !/^(\s|[{}_^]|\\[,;! ]|\\(left|right|[bB]ig[lr]|mathbb|text|operatorname|frac|tfrac))$/.test(k)).length;
+  const cut = (list, before, space) => {
+    const out = [[]];
+    let depth = 0, text = false;
+    list.forEach((k, i) => {
+      if (!depth && space(k, i, list)) { if (out.at(-1).length) out.push([]); return; }
+      if (!depth && before.includes(k) && (k === '\\text' ? length(out.at(-1)) > 4 : out.at(-1).length && !text)) out.push([]);
+      if (!depth && k === '\\text' && before.includes(k)) text = true;
+      if (['{', '(', '[', '\\{', '\\left', '\\bigl', '\\Bigl'].includes(k)) depth++;
+      if (['}', ')', ']', '\\}', '\\right', '\\bigr', '\\Bigr'].includes(k)) depth--;
+      out.at(-1).push(k);
+    });
+    if (depth) throw new Error(`the brackets of this formula do not match: ${tex}`);
+    return out.filter((p) => p.join('').trim());
+  };
+  // `\ \ `, \quad and \qquad are the wide spaces. One `\ ` belongs to its part.
+  const wide = (k, i, all) => k === '\\quad' || k === '\\qquad' || (k === '\\ ' && (all[i - 1] === '\\ ' || all[i + 1] === '\\ '));
+  const long = (p) => length(p) > 14;
+  return cut(tokens, ['\\Longrightarrow', '\\Rightarrow'], wide)
+    .flatMap((p) => (long(p) ? cut(p, [], (k) => k === '\\ ') : [p]))
+    .map((p) => (long(p) ? cut(p, RELATION, () => false) : [p]).map((q) => q.join('').trim()));
+}
+const formula = (tex) => `<div class="formula parts">${formulaParts(tex).map((group) => group.map((p, i) => `<div${i === group.length - 1 ? ' class="end"' : ''}>${math(p, true)}</div>`).join('')).join('\n')}</div>`;
 const list = (items) => `<ul>${items.map((x) => `<li>${inline(x)}</li>`).join('\n')}</ul>`;
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const word = (n) => words[n] ?? String(n);
@@ -110,6 +143,36 @@ export function lean(id, f = (known ??= facts())) {
   look(L.slice(t.at, t.split).join('\n'), t.name);
   return { files: [stmt, ...defs], context: L.filter((l) => /^variable /.test(l)), whole: L.slice(t.start, t.end).join('\n'),
     claim: L.slice(t.at, t.split).join('\n').replace(/\s*:=(\s*by)?\s*$/, ''), defs: [...all.values()].filter((d) => used.has(d)) };
+}
+
+/** The pieces of the guide as they stand in the Lean file, with its line breaks: without them, code after a comment reads
+ *  as part of the comment. The guide only says where to cut; a piece that is not in the file stops the build. */
+export function cutPieces(claim, wanted, id) {
+  let at = 0;
+  const out = wanted.map((w) => {
+    while (/\s/.test(claim[at] ?? '')) at++;
+    const from = at;
+    for (const c of w.replace(/\s/g, '').split('')) {
+      while (/\s/.test(claim[at] ?? '')) at++;
+      if (claim[at++] !== c) throw new Error(`lean/review-guide.json: ${id}: this piece is not the next one in the statement: ${w}`);
+    }
+    // Take away the indentation that all lines of the piece share, and keep the rest.
+    const lead = claim.slice(claim.lastIndexOf('\n', from - 1) + 1, from), L = claim.slice(from, at).split('\n');
+    if (!lead.trim()) L[0] = lead + L[0];
+    const deep = Math.min(...L.slice(lead.trim() ? 1 : 0).map((l) => l.search(/\S/)));
+    return L.map((l, i) => (i || !lead.trim() ? l.slice(deep) : l)).join('\n');
+  });
+  if (claim.slice(at).trim()) throw new Error(`lean/review-guide.json: ${id}: the pieces end before the statement does`);
+  return out;
+}
+
+/** What the glossary has to explain for this code: { rows, junk }. Each row of the guide carries the sign to look for,
+ *  as a regular expression, which is tried on the code without comments and without the names that are only introduced. */
+export function signsIn(code, g = guide()) {
+  const bare = code.replace(/\/-[\s\S]*?-\//g, '').replace(/--.*$/gm, '');
+  const used = bare.replace(/((?:theorem|def|abbrev|structure|notation) )\S+/g, '$1').replace(/([({]|∀|∃|fun|⨆|∑|∏|∫⁻?)(\s*)(?:[\p{L}_][\p{L}\p{N}_'₀-₉]*\s+)+(?=:|∈|=>)/gu, '$1$2');
+  const has = (sign) => new RegExp(sign, 'u').test(bare), applied = /(?<![\p{L}\p{N}_.'])(?!(?:theorem|def|abbrev|structure|notation|fun|with|in|by|where|extends|noncomputable|scoped)\b)\p{L}[\p{L}\p{N}_.'₀-₉]* (?!(?:with|in|by|where|extends)\b)[\p{L}\p{N}(‖]/u.test(used);
+  return { rows: g.glossary.filter(([, , sign]) => (sign === 'f x' ? applied : has(sign))), junk: has(g.junkSigns) };
 }
 
 // The commit that last changed the files, so that the page stays the same until they change.
@@ -178,7 +241,7 @@ ${done.length ? `
 <li><strong>AI may have learnt these proofs from books.</strong> They do not show that AI can find something new.</li>
 <li><strong>Everything was checked on one computer.</strong> Nobody else has told us that they repeated it.</li>
 <li><strong>Lean’s check rests on a few things that it trusts:</strong> its three standard axioms, the small core program that checks each step, and the definitions in Mathlib, its public library of mathematics.</li>
-<li><strong>These pages do not track you.</strong> Your choices stay in your browser until you send them yourself.</li></ul></details>
+<li><strong>These pages do not track you.</strong> Your choices stay in the open tab until you send them yourself. When you close the tab, they are gone.</li></ul></details>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
   });
 }
@@ -209,7 +272,7 @@ const claimPage = (x, th) => stepPage(x, 0, th, {
 <p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif">${motif(th.problems[x.t.id])}</div></div>
 <h2>The exact claim</h2>
 <p class="lead">${inline(x.t.words)}</p>
-<details><summary>The same as a formula</summary><div class="formula">${math(x.t.tex, true)}</div></details>
+<details><summary>${inline(x.t.shows ?? 'The same as a formula')}</summary>${formula(x.t.tex)}</details>
 ${x.t.bridge ? `<h2>How the two fit together</h2>\n<p>${inline(x.t.bridge)}</p>\n` : ''}<h2>Weak points we know of</h2>
 ${list(x.t.weak)}
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
@@ -220,24 +283,28 @@ const pieces = (rows) => `<dl class="read">${rows.map(([c, r]) => `<div><dt>${c}
 // Lean code in a box of its own that can be reached with the keyboard, because it may scroll sideways.
 const box = (colour, code, name) => colour(code).replace('<pre class="shiki">', () => `<pre class="shiki" tabindex="0" role="group" aria-label="${esc(name)}">`);
 
+// The names that this project or its source defined, each with its reading and its Lean text.
+const definitions = ({ code }, g, colour) => `<p>The statement uses ${code.defs.length === 1 ? 'one name' : `${word(code.defs.length)} names`} that Lean does not know by itself. The definitions are part of what you check.</p>
+${code.defs.map((d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.code, `The definition of ${d.name} in Lean`)}`).join('\n')}
+`;
+const whole = ({ code }, colour) => `${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>`;
+
 function comparePage(x, th, g, colour) {
-  const { t, code, version } = x, school = t.level === 'school', n = code.defs.length;
+  const { t, code, version } = x, school = t.level === 'school', cuts = cutPieces(code.claim, t.lines.map(([c]) => c), t.id);
+  const { rows, junk } = signsIn([code.claim, ...code.defs.map((d) => d.code)].join('\n'), g);
   const signs = `<details class="signs"${school ? ' open' : ''}><summary>What do the signs mean?</summary>
-${pieces(g.glossary.map((r) => r.map(inline)))}
-<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}</details>`;
-  const lines = pieces(t.lines.map(([c, r]) => [`<code>${esc(c)}</code>`, inline(r)]));
+${pieces(rows.map((r) => r.slice(0, 2).map(inline)))}
+${junk ? `<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}` : ''}</details>`;
+  const lines = pieces(t.lines.map(([, r], i) => [`<code>${esc(cuts[i])}</code>`, inline(r)]));
   return stepPage(x, 1, th, {
     title: 'Compare: ', description: 'Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.', heading: 'Does the Lean say the same?',
     body: `<p class="note"><strong>The exact claim.</strong> ${inline(t.words)}</p>
 <h2>Piece by piece</h2>
 <p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
 ${school ? `${signs}\n${lines}` : `${lines}\n${signs}`}
-${n ? `<h2>Names defined for this statement</h2>
-<p>The statement uses ${n === 1 ? 'one name' : `${word(n)} names`} that Lean does not know by itself. The definitions are part of what you check.</p>
-${code.defs.map((d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.code, `The definition of ${d.name} in Lean`)}`).join('\n')}
-` : ''}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
-${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+${code.defs.length ? `<h2>Names defined for this statement</h2>\n${definitions(x, g, colour)}` : ''}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
+${whole(x, colour)}
 <p>Files: ${code.files.map((f) => fileLink(f, version)).join(', ')}. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
 <p class="on">${go(`${x.href}answer/`, `Next: ${t.questions.length} questions`)} <a href="${x.href}">Back: the claim</a></p>`,
   });
@@ -251,14 +318,14 @@ function answerPage(x, th, g, f, colour) {
   const choice = (i) => ['Yes', 'No', 'Not sure'].map((a) => `<label><input type="radio" name="q${i}" value="${a}"> ${a}</label>`).join('');
   return stepPage(x, 2, th, {
     title: 'Answer: ', description: `Step 3 of 3. ${upper(word(n))} questions: yes, no or not sure.`, heading: 'What do you think?', script: true,
-    body: `<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+    body: `<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 ${t.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q)}</legend><div class="choices" data-js hidden>${choice(i + 1)}</div></fieldset>`).join('\n')}
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
 <details><summary>See the claim and the Lean again</summary><p>${inline(t.words)}</p>
-${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
-<p><a href="${x.href}compare/">All the explanations</a></p></details>
+${whole(x, colour)}
+${code.defs.length ? definitions(x, g, colour) : ''}<p><a href="${x.href}compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
 <p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
@@ -266,7 +333,7 @@ ${code.context.map((c) => box(colour, c, 'The variables of the statement')).join
 <div class="send">${go(issueUrl(t, p, version), 'Answer on GitHub (new tab)', ' id="github" target="_blank" rel="noopener"')}
 <details><summary>No GitHub account?</summary>
 <p>${g.contact ? `Copy this text and send it to ${esc(g.contact)}, or to the person who gave you the link to this page.` : 'Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that.'} <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">${esc(plainText(t, p, version))}</pre></details></div>
 <p><a class="sent" href="${HOME}thanks/">I have sent it</a></p>
 <p class="small">Your answer counts for this exact text only: ${code.files.map((file) => `${fileLink(file, version)}, fingerprint <code title="${f.lock[file]}">${f.lock[file].slice(0, 12)}…</code>`).join('; ')}. If the text changes, it needs a new reader.</p>
@@ -278,12 +345,12 @@ const upper = (s) => s[0].toUpperCase() + s.slice(1);
 function thanksPage() {
   const pic = picture('review', '(min-width:50rem) 48rem, 100vw');
   return shell({
-    title: 'Thank you · Human Needed', description: 'What happens with your answers.', current: `${HOME}thanks/`, assets: ['/review.css'],
+    title: 'Thank you · Human Needed', description: 'What happens with your answers.', current: `${HOME}thanks/`, assets: ['/review.css', '/human.js'],
     body: `
 <main id="main">
 <p class="all"><a href="${HOME}"><span aria-hidden="true">←</span> All statements</a></p>
 ${pic ? `<figure class="scene">${pic}</figure>` : ''}
-<h1>Thank you</h1>
+<h1 id="thanks">Thank you</h1>
 <p>If you have pressed GitHub’s button, your answers are there. This page cannot see whether you did.</p>
 <h2>What happens now</h2>
 <ol><li>A person of this project reads your answers.</li>

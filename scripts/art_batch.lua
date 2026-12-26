@@ -102,10 +102,25 @@ local function prompt(M, sc)
   return M.style .. " " .. body .. " No text, no letters, no numbers, no speech bubbles, no captions."
 end
 
+local function validate_settings(M)
+  for _, sc in ipairs(M.scenes) do
+    local text = type(sc.prompt) == "string" and sc.prompt or ""
+    local named
+    if text:find("{setting}", 1, true) then
+      named = type(M.setting) == "string" and M.setting:match("%S")
+    else
+      named = text:match("^%s*Setting:%s*%S") or text:match("[.!?]%s+Setting:%s*%S")
+    end
+    assert(named, "scene " .. tostring(sc.scene or "?") ..
+      " must name its setting with {setting} or a sentence starting 'Setting:'")
+  end
+end
+
 local function name_of(path) return path:match("([^/]+)%.json$") end
 
 local function prepare(path, mode, picks)
   local M = decode(assert(read(ROOT .. "/" .. path), "no manifest " .. path))
+  validate_settings(M)
   local name, dir = name_of(path), STAGE .. "/" .. name_of(path)
   mode = mode or "explore"
   -- Blender runs in its own container, which sees the checkout but not /work: render there, then copy.
@@ -242,7 +257,14 @@ local function self_test()
   assert(M.x[2] == 2.5 and M.x[3] == true and M.u == "é", "decode")
   assert(prompt(M, { prompt = "In {setting}, {tlatoani} and {macron}." }) == "S. In a room, T and m. No text, no letters, no numbers, no speech bubbles, no captions.", "prompt")
   assert(decode(oneline({ a = { 1, 2 }, b = "q\"" })).b == 'q"', "round trip")
+  validate_settings({ setting = "a room", scenes = { { scene = "placeholder", prompt = "In {setting}." } } })
+  validate_settings({ scenes = { { scene = "sentence", prompt = "A room is ready. Setting: a greenhouse." } } })
+  local ok, err = pcall(validate_settings, { setting = "a room", scenes = { { scene = "zeta", prompt = "A character stands by a desk." } } })
+  assert(not ok and tostring(err):find("zeta", 1, true), "missing setting names the scene")
+  local missing_value = pcall(validate_settings, { scenes = { { scene = "empty", prompt = "Setting: {setting}." } } })
+  assert(not missing_value, "setting placeholder requires a manifest setting")
   local real = decode(assert(read(ROOT .. "/lean/art/batch/fermat-margin.json")))
+  validate_settings(real)
   for _, sc in ipairs(real.scenes) do assert(not prompt(real, sc):find("{"), sc.scene .. ": an unfilled {name}") end
   print("ok: art_batch self-test")
 end

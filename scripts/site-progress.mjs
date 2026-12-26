@@ -5,7 +5,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, REPO, FORMAL, read, esc, status, accentStyle, origin } from './site-lib.mjs';
+import { ROOT, REPO, FORMAL, read, esc, status, accentStyle, origin, proofFiles } from './site-lib.mjs';
 import { declarations } from './proof-page.mjs';
 import { day as fullDay } from './site-findings.mjs';
 
@@ -108,8 +108,7 @@ export function progressData(problems, modules) {
   });
   // Every theorem with a proof here: its size, and the first commit in which none of its files had a gap.
   const theorems = problems.filter((p) => status({ ...p, module: modules[p.id] }).id === 'checked').map((p) => {
-    const m = modules[p.id], dir = `lean/LeanBoard/Proofs/${m}`;
-    const files = [`${dir}.lean`, ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).filter((f) => f.endsWith('.lean')).map((f) => `${dir}/${f}`) : [])];
+    const files = proofFiles(modules[p.id]);
     const closed = files.map((f) => {
       const commits = git('log', '--reverse', '--format=%H %cI', '--', f).trim().split('\n').map((l) => l.split(' '));
       return commits.find(([c]) => { const s = blob(c, f); return s !== null && !open(s); });

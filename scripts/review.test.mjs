@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { reviewBadge, reviewCount, reviewOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, TEMPLATE, FIELDS } from './site-review.mjs';
+import { reviewBadge, reviewCount, reviewOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, signsIn, formulaParts, TEMPLATE, FIELDS } from './site-review.mjs';
 import { ROOT, esc, read, set, themes, programme } from './site-lib.mjs';
 
 const g = guide();
@@ -103,9 +103,9 @@ test('each page has one primary button, one h1, no skipped heading, no jumps and
     assert.doesNotMatch(bare, /<(input|textarea|select)\b/, f);
   }
 });
-test('the script and the pages neither send nor store a choice', () => {
+test('the script sends nothing, and keeps choices in the open tab only', () => {
   const js = read('site/human.js');
-  assert.doesNotMatch(js, /fetch|XMLHttp|sendBeacon|WebSocket|Storage|cookie|indexedDB|history\.|submit|new Image|\.src\b/);
+  assert.doesNotMatch(js, /fetch|XMLHttp|sendBeacon|WebSocket|localStorage|cookie|indexedDB|history\.|submit|new Image|\.src\b/);
   assert.ok(Buffer.byteLength(js) < 4096); assert.ok(statSync(join(ROOT, 'site/site.js')).size < 10240);
 });
 test('the pages of a statement show the way: all statements, three steps, the name', () => {
@@ -124,7 +124,7 @@ test('the landing page is short, honest, and lists every statement once', () => 
   assert.doesNotMatch(seen, /We start with known facts.*Nothing here is new mathematics/, 'the closed parts are left out');
   if (!reviewCount().read) assert.ok(count(closed(front)) <= 400, `${count(closed(front))} words`);
   for (const s of ['already known', 'We start with known facts to test our method', 'AI wrote the proofs', 'Lean cannot tell us whether a translation still says what we mean', 'free account on GitHub']) assert.ok(before.includes(s), s);
-  assert.match(plain(front), /Nothing here is new mathematics\./); assert.match(plain(front), /These pages do not track you\. Your choices stay in your browser until you send them yourself\./);
+  assert.match(plain(front), /Nothing here is new mathematics\./); assert.match(plain(front), /These pages do not track you\. Your choices stay in the open tab until you send them yourself\. When you close the tab, they are gone\./);
   for (const p of proved) { assert.equal(front.split(` id="${p.id}"><a href="/human-needed/${p.id}/">`).length - 1, 1, p.id); }
   assert.equal(front.match(/<li id="/g).length, proved.length);
   assert.ok(front.match(/<details class="wait" open>/g).length === 1 && front.indexOf('class="wait" open') < front.indexOf('class="wait">'));
@@ -153,13 +153,69 @@ test('every number of minutes is an estimate, and the computed one', () => {
 });
 test('step 2 shows every piece, definition and trap without opening anything, and the signs first for beginners', () => {
   for (const t of g.theorems) {
-    const m = at(`${t.id}/compare/`), open = closed(m), school = t.level === 'school', signs = m.indexOf('<details class="signs"'), row = `<dt><code>${esc(t.lines[0][0])}</code>`;
-    for (const [c] of t.lines) assert.ok(open.includes(`<dt><code>${esc(c)}</code></dt>`), `${t.id}: ${c}`);
+    const m = at(`${t.id}/compare/`), open = closed(m), school = t.level === 'school', signs = m.indexOf('<details class="signs"'), row = '<dt><code>theorem ' + lean(t.id).claim.match(/^theorem (\S+)/)[1];
+    assert.equal(shown(open).length, t.lines.length, t.id); assert.ok(shown(open).every((c) => m.includes(`<dt><code>${esc(c)}</code></dt>`)), t.id);
     const { defs } = lean(t.id);
     assert.equal((open.match(/aria-label="The definition of /g) ?? []).length, defs.length, t.id);
     if (t.traps.length) assert.equal(open.split('<h2>Easy to miss</h2>')[1].match(/^\n<ul>[\s\S]*?<\/ul>/)[0].split('<li>').length - 1, t.traps.length, t.id);
     assert.ok(signs > 0); assert.equal(m.startsWith('<details class="signs" open>', signs), school, t.id); assert.equal(signs < m.indexOf(row), school, t.id);
   }
+});
+// The pieces of step 2 as a reader sees them: the text of each <code>, line breaks included.
+const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+function shown(m) { return [...m.replace(/<details class="signs"[\s\S]*?<\/details>/, '').matchAll(/<dt><code>([\s\S]*?)<\/code><\/dt>/g)].map((x) => text(x[1])); }
+test('the pieces keep every line break of the Lean file', () => {
+  assert.match(read('site/review.css'), /\.read dt code\{white-space:pre-wrap\}/, 'a browser shows the breaks only with this');
+  const lines = (s) => s.trim().split('\n').map((l) => l.trim());
+  for (const t of g.theorems) {
+    let rest = lines(lean(t.id).claim).join('\n');
+    for (const c of shown(at(`${t.id}/compare/`))) {
+      const p = lines(c).join('\n');
+      assert.ok(rest.startsWith(p), `${t.id}: ${p}`);
+      assert.doesNotMatch(p, /--.*[∀∃]/, `${t.id}: code in a comment`);
+      rest = rest.slice(p.length).trimStart();
+    }
+    assert.equal(rest, '', t.id);
+  }
+});
+test('the list of signs has only those that occur', () => {
+  const list = (id) => at(`${id}/compare/`).match(/<details class="signs"[\s\S]*?<\/details>/)[0];
+  const rows = (id) => [...list(id).matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((x) => text(x[1]).split(/[ ,…]/).slice(0, 3).join(' '));
+  assert.deepEqual(rows('example-exists-prime-ge'), ['theorem name (x', 'x : ℝ', '∀ x ', 'A ∧ B']);
+  assert.deepEqual(rows('fermat-right-triangle'), ['theorem name (x', 'x : ℝ']);
+  assert.deepEqual(rows('loomis-whitney').filter((r) => /→/.test(r) || r === 'f : ℝ'), ['f : ℝ']);
+  assert.doesNotMatch(list('example-exists-prime-ge'), /undefined/); assert.match(list('mertens-first'), /Lean never says “undefined”/);
+  const seen = (code) => signsIn(code).rows.map((r) => r[0].replace(/`/g, ''));
+  assert.deepEqual(seen('theorem t (a b : ℕ) (h : a = b) : b = a -- ∀ x ∧ y'), ['theorem name (x : ℝ) (h : 0 < x) : claim', 'x : ℝ']);
+  assert.ok(seen('theorem t (f : ℕ → ℕ) : f 0 = 0').includes('f x'));
+  const all = new Set(g.theorems.flatMap((t) => rows(t.id))); assert.equal(all.size, g.glossary.length, 'every row is used somewhere');
+});
+test('the formula is called the same only where it is, and keeps all its parts', () => {
+  const flat = (s) => s.replace(/\\q?quad|\\ |\s/g, '');
+  for (const t of g.theorems) {
+    const m = at(`${t.id}/`);
+    if (!t.shows) assert.ok(m.includes('<summary>The same as a formula</summary>'), t.id); else assert.ok(!m.includes('<summary>The same as a formula</summary>'), t.id);
+    assert.equal(flat(formulaParts(t.tex).flat().join('')), flat(t.tex), t.id);
+  }
+  assert.match(at('ns-clay-definitions/'), /<summary>The equations behind the word “solution”<\/summary>/);
+  assert.deepEqual(formulaParts('a = b \\Longrightarrow c,\\quad (x \\ \\ y)'), [['a = b'], ['\\Longrightarrow c,'], ['(x \\ \\ y)']]);
+});
+test('a mark after a formula cannot stand alone on a line', () => {
+  for (const f of all) assert.doesNotMatch(main(read(f)), /<\/math>[.,;:!?)\]”’-](?![^<]*<\/span>)/, f);
+});
+test('step 3 shows again the definitions of step 2', () => {
+  for (const t of g.theorems) {
+    const boxes = (m) => m.match(/<pre class="shiki"[^>]*aria-label="The definition of [\s\S]*?<\/pre>/g) ?? [], again = at(`${t.id}/answer/`).match(/<summary>See the claim and the Lean again<\/summary>[\s\S]*?<\/details>/)[0];
+    assert.deepEqual(boxes(again), boxes(at(`${t.id}/compare/`)), t.id); assert.equal(boxes(again).length, lean(t.id).defs.length, t.id);
+  }
+});
+test('the colours of Lean code can be read on both grounds, light and dark', () => {
+  const css = read('site/site.css'), light = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const ratio = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  const grounds = [...css.matchAll(/--bg:(#\w+);.*?--wash:(#\w+)/g)].slice(0, 2).map((m) => m.slice(1).map((c) => (c.length === 4 ? `#${[...c.slice(1)].map((x) => x + x).join('')}` : c)));
+  const inks = [...css.matchAll(/\.shiki\{(--c0[^}]*)\}/g)].map((m) => [...m[1].matchAll(/--c\d:(#\w{6})/g)].map((x) => x[1]));
+  assert.deepEqual([grounds.length, inks.length, inks[0].length, inks[1].length], [2, 2, 7, 7]);
+  grounds.forEach((two, i) => { for (const b of two) for (const c of inks[i]) assert.ok(ratio(c, b) >= 4.5, `${c} on ${b}: ${ratio(c, b).toFixed(2)}`); });
 });
 const urlOf = (t) => new URL(at(`${t.id}/answer/`).match(/href="(https:\/\/github\.com\/8007342\/lean\/issues\/new\?[^"]+)"/)[1].replace(/&amp;/g, '&'));
 test('the link to a new issue fills in fields that the template has, and stays short enough', () => {
@@ -192,16 +248,21 @@ test('the plain text has the questions, the hash and the address', () => {
 });
 
 // ---- site/human.js on a small stand-in for the page ----------------------------------------------------
-function run({ hash = '', id, choices = {}, note = '' }) {
+const memory = (o = {}) => ({ o, getItem: (k) => o[k] ?? null, setItem: (k, v) => { o[k] = v; }, removeItem: (k) => { delete o[k]; } });
+function run({ hash = '', id, choices = {}, note = '', tab = memory(), thanks = false }) {
+  choices = { ...choices };
   const on = {}, listen = (k) => (e, f) => { on[`${k} ${e}`] = f; }, moved = [];
   const el = (o) => ({ hidden: false, textContent: '', ...o });
   const parts = id ? { github: el({ href: urlOf({ id }).href }), take: el({ textContent: read(`site/human-needed/${id}/answer/index.html`).match(/<pre class="plain take"[^>]*>([\s\S]*?)<\/pre>/)[1].replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&') }),
-    more: el({ value: note }), cut: el({ hidden: true }), copy: el({ addEventListener: listen('copy') }), answers: el({ addEventListener: listen('answers') }) }
-    : { 'mertens-third': { matches: (s) => s === 'main li[id]', querySelector: () => ({ href: '/human-needed/mertens-third/' }) }, menu: { matches: () => false } };
+    more: el({ value: note }), cut: el({ hidden: true }), copy: el({ textContent: 'Copy the text', addEventListener: listen('copy') }), copied: el({}), answers: el({ addEventListener: listen('answers') }) }
+    : thanks ? { thanks: el({}) } : { 'mertens-third': { matches: (s) => s === 'main li[id]', querySelector: () => ({ href: '/human-needed/mertens-third/' }) }, menu: { matches: () => false } };
   const js = el({ hidden: true }), nojs = el({}), copied = [];
-  vm.runInNewContext(read('site/human.js'), { URL, location: { hash, replace: (x) => moved.push(x) }, addEventListener: listen('window'), navigator: { clipboard: { writeText: async (s) => copied.push(s) } },
-    document: { getElementById: (x) => parts[x] ?? null, querySelectorAll: (s) => (s.includes('nojs') ? [nojs] : [js]), querySelector: (s) => { const v = choices[s.match(/name="q(\d+)"/)[1]]; return v ? { value: v } : null; } } });
-  return { ...parts, on, moved, js, nojs, copied, q: parts.github && new URL(parts.github.href).searchParams };
+  const world = { URL, location: { hash, replace: (x) => moved.push(x) }, addEventListener: listen('window'), navigator: { clipboard: { writeText: async (s) => copied.push(s) } },
+    document: { getElementById: (x) => parts[x] ?? null, querySelectorAll: (s) => (s === '#answers :checked' ? Object.entries(choices).map(([n, value]) => ({ name: `q${n}`, value })) : s === '#answers input' ? [1, 2, 3, 4, 5, 6].flatMap((n) => ['Yes', 'No', 'Not sure'].map((value) => ({ name: `q${n}`, value, set checked(x) { if (x) choices[n] = value; else if (choices[n] === value) delete choices[n]; } }))) : s.includes('nojs') ? [nojs] : [js]),
+      querySelector: (s) => { const n = s.match(/name="q(\d+)"/)[1]; return choices[n] ? { value: choices[n] } : null; } } };
+  Object.defineProperty(world, 'sessionStorage', { get: () => { if (tab === 'refused') throw new Error('SecurityError'); return tab; } });
+  vm.runInNewContext(read('site/human.js'), world);
+  return { ...parts, choices, on, moved, js, nojs, clip: copied, q: parts.github && new URL(parts.github.href).searchParams };
 }
 test('an old address /review/#<id> goes on to the pages of that statement, and any other stays', () => {
   assert.deepEqual(run({ hash: '#mertens-third' }).moved, ['/human-needed/mertens-third/']);
@@ -229,5 +290,43 @@ test('a long text is cut in the link only, and the page says so', async () => {
     r.more.value = 'short'; r.on['answers input'](); assert.equal(r.cut.hidden, true);
   }
   const r = run({ id: 'mertens-third', note: 'n' }); await r.on['copy click']();
-  assert.deepEqual(r.copied, [r.take.textContent]); assert.equal(r.copy.textContent, 'Copied');
+  assert.deepEqual(r.clip, [r.take.textContent]); assert.deepEqual([r.copied.textContent, r.copy.textContent], ['Copied', 'Copy the text']);
+  r.on['answers input'](); assert.equal(r.copied.textContent, '');
+  let changes = 0; Object.defineProperty(r.copied, 'textContent', { get: () => '', set: () => { changes++; } }); r.on['answers input'](); assert.equal(changes, 0, 'nothing is announced while the reader types');
+  assert.doesNotMatch(read('site/human-needed/mertens-third/answer/index.html'), /<button[^>]*aria-live/);
+});
+test('answers are still there after a step back, for the same statement and text only', () => {
+  const id = 'example-exists-prime-ge', tab = memory(), first = run({ id, tab });
+  assert.deepEqual(tab.o, {}, 'nothing is kept before the reader chooses');
+  first.choices[2] = 'No'; first.more.value = 'a “note”\n2'; first.on['answers input']();
+  const again = run({ id, tab });
+  assert.deepEqual([again.choices, again.more.value], [{ 2: 'No' }, 'a “note”\n2']);
+  assert.match(again.q.get('answers'), /Answer: No/); assert.equal(again.q.get('remarks'), 'a “note”\n2'); assert.match(again.take.textContent, /Answer: No/);
+  assert.deepEqual(run({ id: 'mertens-third', tab }).choices, {});
+  const other = run({ id: 'mertens-third', tab }); other.choices[1] = 'Yes'; other.on['answers input'](); assert.deepEqual(run({ id, tab }).choices, { 2: 'No' });
+  const changed = memory(JSON.parse(JSON.stringify(tab.o).replace(/[0-9a-f]{64}/g, 'f'.repeat(64)))); assert.deepEqual(run({ id, tab: changed }).choices, {}, 'another fingerprint');
+  run({ thanks: true, tab }); assert.deepEqual(tab.o, { 'human-needed': '{}' }, 'no answer is left'); assert.deepEqual(run({ id, tab }).choices, {});
+  assert.match(read('site/human-needed/thanks/index.html'), /<script[^>]*src="\/human\.js[^>]*>[\s\S]*<h1 id="thanks">/);
+});
+test('the browser’s own Back button from the thanks page does not bring sent answers back', () => {
+  const id = 'example-exists-prime-ge', show = (r, persisted) => r.on['window pageshow']({ persisted }), state = (r) => [r.choices, r.more.value, new URL(r.github.href).searchParams.get('remarks')];
+  const fill = (tab) => { const r = run({ id, tab }); r.choices[2] = 'No'; r.more.value = 'mine'; r.on['answers input'](); return r; }, full = [{ 2: 'No' }, 'mine', 'mine'], empty = [{}, '', null];
+  const tab = memory(), page = fill(tab);
+  show(page, true); assert.deepEqual(state(page), full, 'back from Compare');
+  run({ thanks: true, tab }); show(page, true); assert.deepEqual(state(page), empty, 'the page was kept in memory'); assert.doesNotMatch(page.take.textContent, /Answer:|mine/);
+  const early = run({ id, tab, choices: { 2: 'No' }, note: 'mine' }); assert.deepEqual(state(early), empty, 'the browser fills the fields before the script');
+  const late = run({ id, tab }); late.choices[2] = 'No'; late.more.value = 'mine'; show(late, false); assert.deepEqual(state(late), empty, 'or after it');
+  const next = fill(tab); show(next, false); assert.deepEqual(state(next), full, 'new answers are kept again');
+  for (const no of ['refused', { ...memory(), setItem() { throw new Error('QuotaExceededError'); } }]) {
+    const r = fill(no); run({ thanks: true, tab: no }); show(r, true); assert.deepEqual(state(r), full, 'nothing was kept, so nothing is cleared');
+    assert.deepEqual(state(run({ id, tab: no, choices: { 2: 'No' }, note: 'mine' })), full);
+  }
+});
+test('a browser that refuses to keep anything, or gives back nonsense, changes nothing else', () => {
+  const id = 'mertens-third';
+  for (const tab of ['refused', memory({ 'human-needed': '{' }), { ...memory(), setItem() { throw new Error('QuotaExceededError'); } }]) {
+    const r = run({ id, tab, note: 'n' }); r.choices[1] = 'Yes'; r.on['answers input']();
+    assert.match(r.q.get('remarks'), /n/); assert.match(new URL(r.github.href).searchParams.get('answers'), /Answer: Yes/);
+  }
+  run({ thanks: true, tab: 'refused' });
 });

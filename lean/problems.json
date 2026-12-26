@@ -173,25 +173,37 @@
     },
     {
       "id": "mathlib-sperner",
-      "title": "Sperner's lemma (Mathlib good first issue)",
-      "status": "open",
-      "latex": "\\text{Every Sperner colouring of a triangulated simplex has a fully coloured cell.}",
-      "lean": "-- Not yet stated. Mathlib issue labelled \"good first issue\":\n-- https://github.com/leanprover-community/mathlib4/issues?q=is%3Aissue+Sperner",
-      "source": "leanprover-community/mathlib4, good first issue",
+      "title": "Sperner’s lemma",
+      "status": "statement",
+      "latex": "\\#\\{\\text{small simplices with all } n+1 \\text{ colours}\\} \\equiv 1 \\pmod 2",
+      "source": "E. Sperner, 1928; asked for in Mathlib issue 25231; statement written for this project",
       "sourceUrl": "https://github.com/leanprover-community/mathlib4/issues/25231",
       "licence": "Apache-2.0",
-      "notes": "Classical and fully scoped. Mathlib requires human-written PR text and disclosure of AI use.",
-      "plain": "Cut a triangle into smaller triangles and colour the corners with three colours, following a simple rule along the edges. Some small triangle then has all three colours. The same holds in every dimension.",
-      "known": "This is a classical result by Emanuel Sperner, from 1928.",
+      "notes": "For every finite triangulation of a simplex with any affinely independent corners, in any real vector space and any dimension. The statement counts; that at least one such small simplex exists follows, because the count is odd.",
+      "decl": "Sperner.sperner",
+      "module": "Sperner",
+      "plain": "Cut a triangle into smaller triangles that meet edge to edge, and colour all the corners with three colours. The three corners of the big triangle get different colours, and along each of its sides only the colours of the two ends are allowed. Then the number of small triangles with all three colours is odd, so there is at least one. The same holds in every dimension.",
+      "known": "This is a classical result by Emanuel Sperner, from 1928. The proof by counting doors is in textbooks.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-23",
-        "text": "The general statement was proved in Lean 4 on 2 December 2026, outside Mathlib. We read the statement and found no gap in its library, but we have not rebuilt it. Other Lean projects prove special cases. Mathlib itself has only an open request.",
+        "text": "The lemma for the standard simplex was proved in Lean 4 on 2 December 2026, outside Mathlib. We read that statement and found no gap in its library, but we have not rebuilt it. Ours is for a simplex with any corners. It follows from the other by a change of coordinates, so it is not a new theorem. In our search we found no formal proof of this form for arbitrary triangulations, which does not show that there is none. Other Lean projects prove special kinds of triangulation. Mathlib itself has only an open request.",
+        "made": "Stated and proved here by AI agents. Codex broke the proof into steps, Big Pickle (in OpenCode) proved the counting step, and subagents of Claude did the geometry and joined the parts.",
         "links": [
           {
             "label": "sperner-lean",
             "url": "https://github.com/Solpin-manai/sperner-lean/tree/9655203178f602a8ea7ced836a4db1ef86af0caf",
-            "note": "Any finite triangulation of the standard simplex, in any dimension."
+            "note": "Any finite triangulation of the standard simplex, in any dimension. Apache-2.0. We read the statement and did not build it."
+          },
+          {
+            "label": "SpernerBrouwer",
+            "url": "https://github.com/DINGCHUAN-ZHENG/SpernerBrouwer/tree/7768349323",
+            "note": "Any simplex, but only for repeated barycentric subdivision, one special way of cutting. Apache-2.0. We read the statement and did not build it."
+          },
+          {
+            "label": "lean-theorems-1",
+            "url": "https://github.com/sneed-and-feed/lean-theorems-1/tree/774fb492a4",
+            "note": "The counting step for finite sets, without geometry. CC0-1.0. We read the statement and did not build it."
           },
           {
             "label": "Mathlib issue 25231",
@@ -403,7 +415,7 @@
       "notes": "Clay's four statements (A to D) are copied as named propositions. None of them is proved here. What is proved is five tests of the definitions they use.",
       "decl": "ClayNavierStokes.clay_definitions_sane",
       "module": "ClayDefinitionsSane",
-      "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: a fluid at rest is a solution, so is a steady uniform flow in a repeating box, and a flow that spreads out everywhere is not. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
+      "plain": "Before anyone tries to prove a famous statement in Lean, the statement itself needs testing. Five tests: with no outside force, a fluid at rest is a solution, and so is a steady uniform flow in a repeating box. A flow that spreads out everywhere is not, whatever the force. The last two show why the pressure must repeat too: otherwise a fluid at rest could speed up with nobody pushing it.",
       "known": "The tests are simple checks written for this project. We know of no source that states them all. Clay added the rule about the pressure as a correction to its problem text. For the two statements with an outside force, Lean proofs have been public since September 2026.",
       "elsewhere": {
         "formal": "part",
@@ -653,7 +665,7 @@
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
-      "latex": "\\chi \\text{ primitive modulo } q > 1 \\implies \\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C\\,\\sqrt{q}\\,\\log q",
+      "latex": "\\chi \\text{ primitive modulo } q > 1 \\implies \\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C\\,\\sqrt{q}\\,\\log q \\quad (M, N \\in \\mathbb{N})",
       "source": "G. Pólya and I. M. Vinogradov, 1918; statement written for this project",
       "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PolyaVinogradov.lean",
       "notes": "For primitive characters, with some constant. The bound does not depend on the length of the interval.",

@@ -5,10 +5,10 @@
 // Marks in lean/explain/*.md and in refs.json: [phrase](ref:id) for an entry of lean/explain/refs.json, and
 // [phrase](lean:name) for a declaration of the problem. Both become buttons that open a preview.
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import temml from 'temml';
-import { ROOT, read, esc } from './site-lib.mjs';
+import { ROOT, read, esc, proofFiles } from './site-lib.mjs';
 import { scene } from './characters.mjs';
 
 export const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
@@ -75,9 +75,8 @@ function leanFiles(module) {
   const base = 'lean/LeanBoard';
   const stmt = `${base}/Statements/${module}.lean`;
   const defs = [...read(stmt).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((m) => `${base}/Defs/${m[1]}.lean`);
-  const dir = `${base}/Proofs/${module}`;
-  const lemmas = existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).sort().map((f) => `${dir}/${f}`) : [];
-  return [[stmt, 'stmt'], ...defs.map((d) => [d, 'defs']), [`${base}/Proofs/${module}.lean`, 'main'], ...lemmas.map((l) => [l, 'lemma'])]
+  const [main, ...lemmas] = proofFiles(module);
+  return [[stmt, 'stmt'], ...defs.map((d) => [d, 'defs']), [main, 'main'], ...lemmas.map((l) => [l, 'lemma'])]
     .map(([path, role]) => {
       const src = read(path);
       return { path, role, src, id: path.split('/').pop().replace('.lean', ''), sha: gitSha(src), lines: src.trimEnd().split('\n'), decls: declarations(src) };

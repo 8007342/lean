@@ -55,10 +55,15 @@ Phases 0 and 1 need no new model and no Tillandsias change. Reasons and threshol
 
 ## 7. Requests to Tillandsias (operator decides)
 
-- [ ] 7.1 Lean MCP server: survive the first-use image build
-- [ ] 7.2 `experts_retrieve`: always resolve endpoint and model as a pair
-- [ ] 7.3 Add `bwrap` to the Lean image, then test `lake comparator`
-- [ ] 7.4 Let a project declare its own expert corpus, refusal floor and validator
+- [x] 7.1 Lean MCP server: survive the first-use image build (cached image answers reliably; note `lean_local_search` needs a file-based tool first)
+- [x] 7.2 `experts_retrieve`: always resolve endpoint and model as a pair (confirmed working 2026-12-26 on `Qwen3-Embedding-4B-GGUF` via `inference:13305`)
+- [ ] 7.3 Add `bwrap` to the Lean image, then test `lake comparator` (still absent in Lean image on 2026-12-26)
+- [ ] 7.4 Let a project declare its own expert corpus, refusal floor and validator (and exclude generated `site/` HTML from `forge-expert-corpus.sh` to avoid SVG noise)
+- [ ] 7.5 Fix `tillandsias-plan build-id` / `expert_capability` false `CURRENCY UNKNOWN` when `plan/index.yaml` is absent
+- [ ] 7.6 Fix `spec_answer` citation verifier false-positive `FABRICATED citation` on JSON dot-path chunk keys (e.g. `centilean.origin` in `lean/measures.json`)
+- [ ] 7.7 Expose `services.ensure`, `queue.submit`, and `watch.wait` in Antigravity MCP (or auto-start declared `[[services]]` `lean-search`/`lean-finder` in every forge lane)
+- [ ] 7.8 Relax `msg_send` `base64-run` secret detector so long CamelCase repo paths (e.g. `lean/LeanBoard/Statements/ClayDefinitionsSane.lean`) are not rejected
+- [ ] 7.9 Prune old `spec-index/` and stale `lemma-index-*` caches on `/dev/md127` (94% full, 63 GB free / 931 GB on 2026-12-26)
 
 ## 8. Small cooperating agents (design section 15)
 

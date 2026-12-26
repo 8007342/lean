@@ -206,16 +206,23 @@ From Codex's breakdown. B is proved and does the counting. The files are in `lea
 
 | Step | Says | File | Who |
 |---|---|---|---|
-| C1 | a face has all colours exactly when it has n + 1 vertices and its colours are all of them | `Faces.lean` | Big Pickle; if nothing is pushed by the next session, a subagent |
-| C2 | the top cells as a finite set, and `ncard` as a filter on it | `Faces.lean` | the same |
-| C3 | a vertex on the facet opposite i does not have colour i; so a boundary ridge with the first n colours lies on the last facet | `Faces.lean` | the same |
-| C4 | a ridge lies in at most two top cells | `Incidence.lean` | subagent of Claude |
-| C5 | it lies in exactly one if and only if it lies on a facet of the big simplex | `Incidence.lean` | subagent of Claude |
+| C1 | a face has all colours exactly when it has n + 1 vertices and its colours are all of them | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C2 | the top cells as a finite set, and `ncard` as a filter on it | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C3 | a vertex on the facet opposite i does not have colour i; so a boundary ridge with the first n colours lies on the last facet | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C4 | a ridge lies in at most two top cells | `Incidence.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C5 | it lies in exactly one if and only if it lies on a facet of the big simplex | `Incidence.lean` | **proved 2026-12-26** (subagent of Claude) |
 | C6 | the faces on one facet triangulate that facet | `Facet.lean` | **proved 2026-12-26** (subagent of Claude) |
-| C7 | induction on n with B, C1 to C6 and the colours renumbered; n = 0 directly | `Simplex.lean` | after C1 to C6 |
+| C7 | induction on n with B, C1 to C6 and the colours renumbered; n = 0 directly | `Simplex.lean` | **proved 2026-12-26**: `sperner_simplex`, statement C word for word |
 
 - **Idea for C4 and C5:** take a point inside the ridge and cut the affine span at the ridge's hyperplane. On each side at most one top cell,
   because two would overlap. At least one on each side that lies in the big simplex, because the finitely many faces cover it. Inside the big simplex
   there are two such sides, on its boundary one. Keep "at most" and "at least" as separate lemmas.
 - **Bound found by Big Pickle:** every face has at most n + 1 vertices (`AffineIndependent.card_le_card_of_subset_affineSpan`).
-- Before C is locked as a board statement: test it on a segment and a triangle, and with a colouring that breaks the rule (section 5).
+- **Done:** a full build passes, with the three standard axioms only. Codex broke the proof into steps, Big Pickle proved B, subagents of Claude the rest.
+- **Tested** (`SimplexTest.lean`): a segment in two and a triangle in three, counted by hand; with one colour everywhere the count is 0, so the rule is
+  needed; and `rule_iff_usual`: our rule is the usual one (a vertex on the face of some corners has the colour of one of them), in every dimension.
+- **Audited** by Antigravity (`research/lean/sperner-audit.md`): sound, no hidden assumption, and a counterexample for each hypothesis that is dropped.
+- **Clean up after the release** (none of it changes the theorem): `ParityTest.lean` does not import `Parity.lean`, so it tests nothing about `sperner_parity`;
+  it should use it, with one case that breaks the ridge rule. Unused variables in three helpers of `Simplex.lean`, `hfin` in `ridge_le_two`, about
+  20 warnings, and more tests (a count of 3; n = 0). A subagent of Claude takes it.
+- **Next:** the board entry (statement locked, explanation, picture, full kernel check).

@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
+import lean4 from 'shiki/langs/lean4.mjs';
 import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, landmarks, ELSEWHERE, STEPS, trustSteps, trustWords } from './site-lib.mjs';
 import { landing, centilean, millennium, landmark, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
@@ -53,8 +54,12 @@ export function trust(p) {
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
 export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/index.html', 'site/404.html'];
-const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
+// Shiki's Lean grammar colours the text of comments with a grammar for Markdown that Shiki does not have. A rule with nothing
+// but missing parts is dropped without a word, and "--" comments were such a rule: their words were coloured as code.
+const known = (_, v) => (Array.isArray(v) ? v.filter((x) => x?.include !== 'source.lean4.markdown') : v);
+const LEAN = { langs: JSON.parse(JSON.stringify(lean4), known), themes: ['github-light', 'github-dark'] };
 let shiki;
+export const loadColour = async () => { shiki = await createHighlighter(LEAN); return colour; };
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
 // style becomes a class of site/site.css.
 const STYLES = { '#24292E;#E1E4E8': '', '#005CC5;#79B8FF': 'h1', '#D73A49;#F97583': 'h2', '#6A737D;#6A737D': 'h3', '#6F42C1;#B392F0': 'h4', '#032F62;#9ECBFF': 'h5', '#B31D28;#FDAEB7': 'h6' };
@@ -271,7 +276,7 @@ export function counts(problems, modules, prog, known = landmarks()) {
 const refs = JSON.parse(read('lean/explain/refs.json'));
 
 async function main() {
-  shiki = await createHighlighter(LEAN);
+  await loadColour();
   await loadHooks();
   const { problems } = JSON.parse(read('assets/problems.json'));
   const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
