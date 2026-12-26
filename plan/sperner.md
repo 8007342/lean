@@ -1,7 +1,11 @@
 # Sperner's lemma: what exists, and what we could state
 
-Status: research, 2026-12-21, by an AI model (Claude). All draft Lean here is **unchecked**: nothing was compiled.
+Status: research, 2026-12-21, by an AI model (Claude). The drafts of A and C are **unchecked**; B has been compiled and proved.
 "Read" means the statement was read in its source at the commit named. Nobody re-ran the other projects' proofs.
+
+**Update 2026-12-26:** statement B is proved here (`lean/LeanBoard/Sperner/Parity.lean`, by Big Pickle in OpenCode, checked by Claude and,
+for the edge cases, by Codex): no `sorry`, the three standard axioms. The statement was compiled unchanged. It is not on the board, because it is
+not the lemma people know (section 4, B). Next is C, for which B is the counting step.
 
 **Links marked † contain proofs or proof outlines.** An agent in the three-arm experiment must not open them.
 
@@ -195,3 +199,30 @@ theorem sperner_simplex {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
 
 Before locking: compile the drafts, and test A or C on a triangulated segment and triangle, with one colouring that breaks
 the boundary rule.
+
+## 6. The way to C (2026-12-26)
+
+From Codex's breakdown. B is proved and does the counting. The files are in `lean/LeanBoard/Sperner/`.
+
+| Step | Says | File | Who |
+|---|---|---|---|
+| C1 | a face has all colours exactly when it has n + 1 vertices and its colours are all of them | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C2 | the top cells as a finite set, and `ncard` as a filter on it | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C3 | a vertex on the facet opposite i does not have colour i; so a boundary ridge with the first n colours lies on the last facet | `Simplex.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C4 | a ridge lies in at most two top cells | `Incidence.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C5 | it lies in exactly one if and only if it lies on a facet of the big simplex | `Incidence.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C6 | the faces on one facet triangulate that facet | `Facet.lean` | **proved 2026-12-26** (subagent of Claude) |
+| C7 | induction on n with B, C1 to C6 and the colours renumbered; n = 0 directly | `Simplex.lean` | **proved 2026-12-26**: `sperner_simplex`, statement C word for word |
+
+- **Idea for C4 and C5:** take a point inside the ridge and cut the affine span at the ridge's hyperplane. On each side at most one top cell,
+  because two would overlap. At least one on each side that lies in the big simplex, because the finitely many faces cover it. Inside the big simplex
+  there are two such sides, on its boundary one. Keep "at most" and "at least" as separate lemmas.
+- **Bound found by Big Pickle:** every face has at most n + 1 vertices (`AffineIndependent.card_le_card_of_subset_affineSpan`).
+- **Done:** a full build passes, with the three standard axioms only. Codex broke the proof into steps, Big Pickle proved B, subagents of Claude the rest.
+- **Tested** (`SimplexTest.lean`): a segment in two and a triangle in three, counted by hand; with one colour everywhere the count is 0, so the rule is
+  needed; and `rule_iff_usual`: our rule is the usual one (a vertex on the face of some corners has the colour of one of them), in every dimension.
+- **Audited** by Antigravity (`research/lean/sperner-audit.md`): sound, no hidden assumption, and a counterexample for each hypothesis that is dropped.
+- **Clean up after the release** (none of it changes the theorem): `ParityTest.lean` does not import `Parity.lean`, so it tests nothing about `sperner_parity`;
+  it should use it, with one case that breaks the ridge rule. Unused variables in three helpers of `Simplex.lean`, `hfin` in `ridge_le_two`, about
+  20 warnings, and more tests (a count of 3; n = 0). A subagent of Claude takes it.
+- **Next:** the board entry (statement locked, explanation, picture, full kernel check).

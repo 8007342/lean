@@ -13,7 +13,7 @@
     "passes": true,
     "plumbing": 144
   },
-  "commit": "d47bfe1",
+  "commit": "35dc1ff",
   "fidelity": {
     "accepted": true,
     "checks": 59,
@@ -145,6 +145,70 @@
       "unfaithful": 24
     }
   },
+  "judges_codex": {
+    "items": 40,
+    "rows": [
+      {
+        "abstain": 0,
+        "alarms": [
+          "cx-17",
+          "cx-19"
+        ],
+        "caught": 18,
+        "faithful": 20,
+        "judge": "back-Qwen4-35B-A3B-GGUF-nothink",
+        "kind": "model",
+        "passed": 18,
+        "seconds": 608,
+        "unfaithful": 20
+      },
+      {
+        "abstain": 0,
+        "alarms": [],
+        "caught": 20,
+        "faithful": 20,
+        "judge": "direct-Qwen4-35B-A3B-GGUF-nothink",
+        "kind": "model",
+        "passed": 20,
+        "seconds": 544,
+        "unfaithful": 20
+      },
+      {
+        "abstain": 35,
+        "alarms": [],
+        "caught": 5,
+        "faithful": 20,
+        "judge": "refute",
+        "kind": "lean",
+        "passed": 20,
+        "seconds": 16,
+        "unfaithful": 20
+      },
+      {
+        "abstain": 40,
+        "alarms": [],
+        "caught": 0,
+        "faithful": 20,
+        "judge": "trivial",
+        "kind": "lean",
+        "passed": 20,
+        "seconds": 20,
+        "unfaithful": 20
+      }
+    ],
+    "vote": {
+      "alarms": [],
+      "caught": 18,
+      "faithful": 20,
+      "missed": [
+        "cx-26",
+        "cx-31"
+      ],
+      "models": 2,
+      "passed": 20,
+      "unfaithful": 20
+    }
+  },
   "library": [
     {
       "book": 1,
@@ -225,7 +289,7 @@
       "name": "euclid_VII_30_e",
       "needed": 2,
       "nonvacuous": 1,
-      "says": "**Euclid VII, definition 11**: a prime number is one measured by the unit alone. -/ def EPrime (p : ℕ) : Prop := 1 < p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p theorem ePrime_iff (p : ℕ) : EPrime p ↔ p.Prime := by rw [Nat.prime_def] exact ⟨fun ⟨h1, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, h2⟩⟩ /-- **Euclid VII.30**, with Euclid's prime."
+      "says": "**Euclid VII.30**, with Euclid's prime."
     },
     {
       "book": 1,

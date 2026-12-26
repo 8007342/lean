@@ -40,6 +40,22 @@ test('the pages show the measured numbers of status.json', () => {
   assert.ok(html('/fermat-margin/').includes(`commit <code>${S.commit}</code>`));
 });
 
+test('no Lean source stands in the texts of the library, and an empty text is said to be empty', () => {
+  const h = html('/fermat-margin/library/');
+  for (const s of S.library) assert.doesNotMatch(s.says, /-\/|\/--|:=|\btheorem [a-zA-Z_]+ /, s.name);
+  assert.equal(h.split('No description in the Lean file.').length - 1, S.library.filter((s) => !s.says).length);
+  assert.ok(!h.includes('<td></td>'));
+});
+
+test('the second set of the judges has its own table', () => {
+  const h = html('/fermat-margin/judges/'), C = S.judges_codex;
+  const [first, second] = h.split('<h2 id="codex">');
+  assert.equal(C.items, 40);
+  assert.equal(S.judges.items, 39);
+  for (const r of C.rows) assert.ok(second.includes(`<td>${r.caught} of ${r.unfaithful}</td><td>${r.faithful - r.passed} of ${r.faithful}</td><td>${r.abstain} of 40</td>`), r.judge);
+  assert.ok(!first.includes('Time for 40'));
+});
+
 test('every statement of the library is covered by its fidelity checks, and Lean accepted them', () => {
   assert.equal(S.fidelity.accepted, true);
   for (const s of S.library) assert.deepEqual(s.gaps, [], s.name);

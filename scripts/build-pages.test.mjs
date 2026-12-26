@@ -1,7 +1,7 @@
 // node --test scripts/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { counts, trust } from './build-pages.mjs';
+import { counts, loadColour, trust } from './build-pages.mjs';
 
 const levels = [undefined, 'kernel-checked', 'has-sorry', 'extra-axioms', 'rejected', 'unfinished', 'stale'];
 const all = levels.flatMap((level) => [undefined, { date: '2026-12-20' }].map((review) => ({
@@ -17,6 +17,14 @@ test('only a kernel-checked proof is called accepted', () => {
 });
 test('a page with Lean here says whether a human has proof-read it', () => {
   for (const c of all.filter((x) => x.level)) assert.equal(c.lines.includes('No human has proof-read this yet.'), !c.review);
+});
+test('a comment in Lean code has one colour, whatever words are in it', async () => {
+  const colour = await loadColour();
+  const src = ['theorem a : 1 = 1 := by', '  -- the fluid at', '    -- rest with a force, from here', '  /- a block with', '     words from /- an inner -/ have -/', '  rfl -- by 1', '  exact f "from" with'];
+  const lines = colour(src.join('\n')).match(/<code>([\s\S]*)<\/code>/)[1].split('\n');
+  const inside = (l) => l.replace(/<span class="h3">[^<]*<\/span>/g, '').trim();
+  for (const i of [1, 2, 3, 4]) assert.equal(inside(lines[i]), '', src[i]);
+  assert.equal(inside(lines[5]), 'rfl'); assert.match(lines[6], /<span class="h2"> ?with<\/span>/, 'code after a comment is code again');
 });
 test('no page overclaims', () => {
   for (const c of all) assert.doesNotMatch(c.lines.slice(1).join(' '), /\b(first|solved|settles|breakthrough)\b/i);
@@ -171,8 +179,8 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/.*\/answer\/index\.html$/.test(f) ? ['/human.js'] : [];
-    assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer`);
+    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/answer|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
+    assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer, and where the answers are cleared`);
     for (const s of more) assert.ok(html.includes(`<script defer src="${s}"></script>`), f);
   }
   assert.doesNotMatch(read('site/site.css'), /url\(["']?https?:|@import/);
@@ -202,7 +210,8 @@ const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
   const dir = `lean/LeanBoard/Proofs/${m}`;
   const stmt = read(`lean/LeanBoard/Statements/${m}.lean`);
   const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), `${dir}.lean`,
-    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : [])];
+    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : []),
+    ...(p.id === 'mathlib-sperner' ? ['Facet', 'Incidence', 'Parity', 'Simplex'].map((f) => `lean/LeanBoard/Sperner/${f}.lean`) : [])]; // imported, not in Proofs/
   const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
   return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, decls: files.flatMap((f) => declarations(read(f)).map((d) => ({ ...d, src: read(f) }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
 });
