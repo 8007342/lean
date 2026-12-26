@@ -4,7 +4,7 @@ This note tells the story of the Lean 4 proof of Ladyzhenskaya's theorem on the 
 
 > **What is proved.** Start with any smooth, incompressible fluid flow $u_0$ in the plane $\mathbb{R}^2$ that repeats every unit square $[0, 1]^2$. Turn on any positive viscosity $\nu > 0$ and no external force. Then there is a velocity field $v(x, t)$ and a pressure $p(x, t)$, both repeating on the same square and smooth ($C^\infty$) in space and time for all $t \ge 0$, that satisfy the Navier–Stokes equations from $u_0$. Combined with `periodic_uniqueness` (`lean/LeanBoard/Statements/PeriodicUniqueness.lean`), the velocity $v$ is also unique.
 
-> **What is not proved.** This theorem is strictly two-dimensional. It says nothing about three-dimensional Navier–Stokes (the Clay Millennium Problem). Section 7 pinpoints the exact two places where dimension 2 saves the proof and dimension 3 breaks it.
+> **What is not proved.** This theorem is strictly two-dimensional. It says nothing about three-dimensional Navier–Stokes (the Clay Millennium Problem). Section 7 says where dimension 2 is used and what is missing in dimension 3.
 
 ---
 
@@ -76,9 +76,9 @@ where $E = \|u_0\|_{H^1}^2$ is independent of $N$. Multiplying by $e^{-Kt}$ show
 *(Note: The planned periodic Ladyzhenskaya inequality on $[0, 1]^2$ was also proved independently in `LadyzhenskayaTorus.lean` (L4), and is valuable in its own right; staying on the Fourier side in `AprioriH2.lean` avoided switching back and forth between physical space and Fourier modes.)*
 
 ### Rung 3: All Higher Spatial Norms $H^m$ (`SobolevTorus.lean` L3, `AprioriHm.lean` L9)
-Once $H^2$ is bounded uniformly in $N$, the rest of the spatial ladder falls by induction on $m \ge 2$. In dimension 2, $\sum_{k \in \mathbb{Z}^2} (1 + |k|^2)^{-2} < \infty$ (`summable_sobolevWeight_neg_two`, L3a), which implies that $H^2$ controls the $\ell^1$ sum of Fourier coefficients (`l1_le_H2`, L3b) and yields a **tame product bound** (`advectMode_tame_bound`, L3c): for every $r \ge 2$,
+Once $H^2$ is bounded uniformly in $N$, every further rung $m \ge 2$ follows from it directly, without climbing one by one. In dimension 2, $\sum_{k \in \mathbb{Z}^2} (1 + |k|^2)^{-2} < \infty$ (`summable_sobolevWeight_neg_two`, L3a), which implies that $H^2$ controls the $\ell^1$ sum of Fourier coefficients (`l1_le_H2`, L3b) and yields a **tame product bound** (`advectMode_tame_bound`, L3c): for every $r \ge 2$,
 $$\|(u \cdot \nabla) w\|_{H^r}^2 \le C_r \left( \|u\|_{H^2}^2 \|w\|_{H^{r+1}}^2 + \|u\|_{H^r}^2 \|w\|_{H^3}^2 \right).$$
-Plugging this into the weighted energy identity at level $m + 1$ puts the top-order factor $\|u_N\|_{H^{m+2}}$ inside viscosity (via Young's inequality) and leaves a linear Grönwall inequality whose growth rate is governed by $\int_0^T \|u_N\|_{H^3}^2\,dt$ — already bounded at Rung 2! Induction gives uniform-in-$N$ bounds on every $H^m$ norm for every $m \in \mathbb{N}$.
+Plugging this with $r = m$ into the weighted energy identity at level $m$ puts the top-order factor $\|u_N\|_{H^{m+1}}$ inside viscosity (via Young's inequality) and leaves a linear Grönwall inequality whose growth rate is governed by $\int_0^T \|u_N\|_{H^3}^2\,dt$, which is already bounded at Rung 2 (`galerkin_Hm_differential`). This gives uniform-in-$N$ bounds on every $H^m$ norm for $m \ge 2$; $m = 0, 1$ follow because the norms grow with $m$.
 
 ### Rung 4: All Time Derivatives $\partial_t^j u_N$ (`TimeDeriv.lean`, L10)
 Because $u_N$ solves the Galerkin ODE $\partial_t u_N = \nu \Delta u_N - B_N(u_N, u_N)$, differentiating both sides $j$ times in time expresses $\partial_t^{j+1} u_N$ by the Leibniz rule as a finite linear combination of $\Delta(\partial_t^j u_N)$ and bilinear terms $B_N(\partial_t^p u_N, \partial_t^{j-p} u_N)$ with $p \le j$. Applying the tame product bound (L3c) inductively in $j$ gives uniform-in-$N$ bounds on **every** time derivative $\partial_t^j u_N$ in **every** spatial norm $H^m$ on $[0, T]$.
@@ -109,7 +109,7 @@ Now we walk back from frequency space to physical space:
   Because $\hat{v}(t)$ satisfies the reality condition $\hat{v}(-k) = \overline{\hat{v}(k)}$, the imaginary part of the sum is identically zero (`evalScalar_im_eq_zero`), so real multiplication in physical space matches complex convolution in frequency space.
 - Define the **pressure** explicitly by its Fourier coefficients (`pressureMode`):
   $$\hat{p}(t)(0) = 0, \qquad \hat{p}(t)(k) = \frac{i\, k \cdot \operatorname{advectMode}(\hat{v}(t), \hat{v}(t))(k)}{2\pi |k|^2} \quad (k \neq 0).$$
-  The multiplier $|i k_j / (2\pi |k|^2)|$ is bounded by $1$ for every $k \in \mathbb{Z}^2$ (`norm_pressureFactor_le`), so $\hat{p}$ automatically inherits the same smooth-in-time rapid decay as $\operatorname{advectMode}(\hat{v}, \hat{v})$. Algebraically (`sub_lerayMode`), multiplying $\hat{p}(t)(k)$ by $2\pi i k$ gives back **exactly** the piece $(I - P_k)\operatorname{advectMode}(\hat{v}, \hat{v})(k)$ that the Leray projection removed!
+  The multiplier $|i k_j / (2\pi |k|^2)|$ is bounded by $1$ for every $k \in \mathbb{Z}^2$ (`norm_pressureFactor_le`), so $\hat{p}$ automatically inherits the same smooth-in-time rapid decay as $\operatorname{advectMode}(\hat{v}, \hat{v})$. Algebraically (`sub_lerayMode`), multiplying $\hat{p}(t)(k)$ by $2\pi i k$ gives back exactly **minus** the piece $(I - P_k)\operatorname{advectMode}(\hat{v}, \hat{v})(k)$ that the Leray projection removed, which is what $-\nabla p$ on the right-hand side needs.
 
 To prove that $v$ and $p$ are jointly $C^\infty$ on $\mathbb{R}^2 \times [0, \infty)$ (including the boundary $t = 0$) and solve the PDE pointwise:
 - `Series.lean` proves termwise differentiation and `ContDiffOn ℝ ∞` for infinite series on any convex `UniqueDiffOn` set (`hasFDerivWithinAt_tsum_of_convex` via the Mean Value Theorem and dominated convergence), and applies it to `SmoothModes` on $\mathbb{R}^2 \times [0, \infty)$.
@@ -136,7 +136,7 @@ All files live under `lean/LeanBoard/NS2D/` and share one definitions file (`Def
 | `GalerkinODE.lean` (L6) | Global existence on $[0, \infty)$ for every finite-box Galerkin system $N$ |
 | `AprioriH1.lean` (L7) | Master weighted energy identity and uniform-in-$N$ $H^1$ / $L^2_t H^2_x$ bounds |
 | `AprioriH2.lean` (L8) | Fourier commutator symmetrisation + 2D lattice-count trilinear bound closing the uniform $H^2$ / $L^2_t H^3_x$ estimate |
-| `AprioriHm.lean` (L9) | Induction on $m \ge 2$ for all uniform $H^m$ / $L^2_t H^{m+1}_x$ bounds |
+| `AprioriHm.lean` (L9) | One differential inequality for each $m \ge 2$: all uniform $H^m$ / $L^2_t H^{m+1}_x$ bounds |
 | `TimeDeriv.lean` (L10) | Differentiating the Galerkin ODE inductively to bound all $\partial_t^j u_N$ in all $H^m$ uniformly in $N$ |
 | `FourierBridge.lean` (L11) | Smooth 1-periodic divergence-free $u_0 \mapsto$ rapidly decaying real divergence-free modes recovering $u_0$ |
 | `Compactness.lean` (L12) | Cantor diagonal over $(k, i, j, q)$ + uniform Lipschitz extension + limit FTC + dominated convergence in `advectMode` |
@@ -148,7 +148,8 @@ All files live under `lean/LeanBoard/NS2D/` and share one definitions file (`Def
 
 ## 7. Why Dimension 2 Works — and Where Dimension 3 Breaks
 
-Two structural miracles of the plane carry the entire proof:
+One fact about the plane carries the proof:
 
-1. **No vortex stretching (L5c → L7).** In 2D, the curl of $(u \cdot \nabla) u$ equals $(u \cdot \nabla) \omega$, so enstrophy ($\|u\|_{H^1}^2$) can never grow. In 3D, vorticity is a vector and gains a stretching term $(\omega \cdot \nabla) u$ that can amplify enstrophy; the $H^1$ norm is no longer conserved or even known to stay finite.
-2. **Critical 2D lattice counting (L8 and L3a).** In `AprioriH2.lean`, the low-frequency square $[-R, R]^2$ has $(2R + 1)^2$ lattice points, which balances the $H^3$ viscous dissipation power $|k|^2$ inside the $H^2$ energy estimate to yield a **linear** Grönwall inequality. In 3D, the cube $[-R, R]^3$ has $(2R + 1)^3$ points (matching the supercritical $L^2$ scaling $\ell^{2-n}$ noted in `research/lean/lessons-navier-stokes.md`), so the same split fails to absorb the nonlinear term into viscosity without an already-controlled higher norm.
+**No vortex stretching (L5c → L7).** In 2D, the curl of $(u \cdot \nabla) u$ equals $(u \cdot \nabla) \omega$, so the enstrophy can never grow. In 3D, vorticity is a vector and gains a stretching term $(\omega \cdot \nabla) u$ that can amplify enstrophy; nobody knows whether it always stays finite.
+
+**The rest is not the obstacle.** The $H^2$ step (L8) counts the $(2R + 1)^2$ lattice points of a square, so this particular argument is written for the plane. But the step itself has a 3D counterpart: if the enstrophy of a 3D flow stays bounded, a slightly different estimate, $\int |\nabla u|\,|\nabla^2 u|^2 \le C X^{1/2} Y^{1/4} D^{3/4}$, again gives a linear inequality for $Y$, and the flow stays smooth. That is classical. So everything in 3D hangs on the one bound that the plane gives for free.
