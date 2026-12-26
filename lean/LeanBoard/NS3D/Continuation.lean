@@ -11,7 +11,8 @@ import LeanBoard.NS3D.Reconstruct
 A smooth start with `|u₀|²_{L²} + |∇u₀|²_{L²} ≤ R` has a smooth solution up to a time that depends only on `ν` and `R`
 (`ns3d_local_regularity_uniform`). For a solution on `[0, T)` with bounded enstrophy one `R` serves for all times,
 because the energy does not grow. Restart close enough to `T`, and glue. This says nothing about whether the
-enstrophy stays bounded: that is the open question. Statements: `LeanBoard/Drafts/NSExtend.lean` and `LeanBoard/Drafts/NSNext.lean`;
+enstrophy stays bounded: that is the open question.
+Statements: `LeanBoard/Drafts/NSExtend.lean` and `LeanBoard/Drafts/NSNext.lean`;
 plan: `plan/ns-next.md`, Phase 2.
 -/
 
