@@ -5,8 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { LEVELS, bare, cardData, checkCards, common, find, longest, markLean, markMath } from './human-cards.mjs';
-import { FUNCTIONS, cardPicture, factors } from './human-pictures.mjs';
+import { LEVELS, bare, cardData, checkCards, common, find, longest, markLean, markMath, unasked } from './human-cards.mjs';
+import { FUNCTIONS, cardPicture, factors, interval } from './human-pictures.mjs';
 import { guide, lean, signsIn, warning, TEMPLATE, FIELDS } from './site-review.mjs';
 import { ROOT, contrast, esc, read } from './site-lib.mjs';
 
@@ -79,6 +79,28 @@ test('a picture says in words what it shows, and refuses what it cannot show', (
   for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.equal(c.kind, 'source');
 });
 
+// Every kind of end: in, out, computed from x, both ends the same, and nothing at all.
+const INTERVALS = [[{ set: 'Ioc', from: 0, to: 4 }, [1, 2, 3, 4]], [{ set: 'Icc', from: 2, to: 5 }, [2, 3, 4, 5]], [{ set: 'Ioc', from: 0, x: 10.5 }, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]], [{ set: 'Ioc', from: 0, x: 7 }, [1, 2, 3, 4, 5, 6, 7]],
+  [{ set: 'Ioc', from: 0, x: 0.5 }, []], [{ set: 'Icc', from: 3, to: 3 }, [3]], [{ set: 'Ioc', from: 3, to: 3 }, []], [{ set: 'Icc', from: 4, to: 2 }, []]];
+test('the interval shows which ends are in, and is about the Lean of its card', () => {
+  const L = '∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, f p', pic = (p, lean = L) => cardPicture({ type: 'interval', ...p }, lean), dots = (s) => s.split('class="dot"').length - 1;
+  for (const [p, want] of INTERVALS) { assert.deepEqual(interval(p).all, want); assert.equal(dots(pic(p, `Finset.${p.set} a ⌊x⌋₊`)), want.length, JSON.stringify(p)); }
+  const m = pic({ set: 'Ioc', from: 0, x: 10.5, only: 'prime' });
+  assert.match(m, /<figcaption>For x = 10\.5 the upper end is <code>⌊10\.5⌋₊<\/code> = 10\. <code>Ioc 0 10<\/code>: 0 is out, 10 is in, and 11 is out\. It holds every number from 1 to 10\. Full dots: the primes in it, 2, 3, 5 and 7\.</);
+  assert.equal(dots(m), 4); assert.match(pic({ set: 'Icc', from: 2, to: 5 }, 'Icc a b'), /Icc 2 5: 2 is in, 5 is in, and 6 is out\. Full dots: the numbers in it, 2, 3, 4 and 5\./);
+  assert.match(pic({ set: 'Ioc', from: 0, x: 0.5 }), /Ioc 0 0: 0 is out, and 1 is out\. Full dots: none, because it has no numbers\./); assert.match(pic({ set: 'Icc', from: 4, to: 2 }, 'Icc a b'), /below 4, so it holds no number/);
+  for (const [p, why, lean] of [[{ from: 0, x: 5 }, /needs set/], [{ set: 'Ico', from: 0, x: 5 }, /not Ioc or Icc/], [{ set: 'Ioc', from: 0 }, /either "to".*or "x"/], [{ set: 'Ioc', from: 0, to: 3, x: 3 }, /either "to"/], [{ set: 'Ioc', from: -1, to: 3 }, /"from" must/],
+    [{ set: 'Ioc', from: 0, to: 2.5 }, /"to" must/], [{ set: 'Ioc', from: 0, x: -2 }, /not negative/], [{ set: 'Ioc', from: 0, x: '5' }, /must be a number/], [{ set: 'Ioc', from: 0, x: 40 }, /42 numbers, and 16 is the most/], [{ set: 'Ioc', from: 1, x: 5 }, /the Lean has Ioc 0/],
+    [{ set: 'Icc', from: 0, x: 5 }, /no Finset\.Icc in this Lean/], [{ set: 'Ioc', from: 0, to: 5 }, /no Finset\.Ioc/, 'x ∈ Set.Ioc 0 1'], [{ set: 'Ioc', from: 0, x: 5 }, /no ⌊…⌋₊/, 'Finset.Ioc 0 n'], [{ set: 'Ioc', from: 0, to: 5, only: 'prime' }, /no \.Prime/, 'Finset.Ioc 0 n'], [{ set: 'Ioc', from: 0, to: 5, only: 'odd' }, /"only" is odd/]])
+    assert.throws(() => pic(p, lean), why, JSON.stringify(p));
+});
+test('a condition that only the whole claim marks is named, and one with a card is not', () => {
+  const claim = 'theorem t {x y : ℤ} (hx : x ≠ 0)\n    (hy : (y + 1) ≠ 0) (f : ℤ → ℤ) (ha hb : x < y) : f x = 0 -- (hz : no)', card = (kind, piece) => ({ kind, lean: { from: 'statement' }, found: [[...find(claim, piece), 'a']] });
+  assert.deepEqual(unasked([card('piece', 'x ≠ 0'), card('whole', claim)], claim), ['(hy : (y + 1) ≠ 0)', '(ha hb : x < y)']);
+  assert.deepEqual(unasked([card('piece', '(hx : x ≠ 0) (hy : (y + 1) ≠ 0)'), card('piece', 'x < y')], claim), []);
+  for (const t of with3) assert.deepEqual(unasked(checkCards(cardData(t.id), facts(t)), lean(t.id).claim), [], t.id);
+});
+
 // ---- the pages -----------------------------------------------------------------------------------------
 test('a card has everything that its question needs', () => {
   for (const { t, c, m } of every) {
@@ -136,14 +158,15 @@ test('code on a mark, and the words of a warning, can be read: contrast 4.5, lig
 });
 
 // ---- what is said about Lean ---------------------------------------------------------------------------
-test('Lean agrees with every common warning', (t) => {
+test('Lean agrees with every common warning, and with the intervals above', (t) => {
   const used = new Set(with3.flatMap((x) => cardData(x.id).cards.flatMap((c) => (c.miss ?? []).map((w) => w.common))));
   for (const [id, x] of Object.entries(shared.traps)) { assert.ok(x.text && /^example\b/.test(x.example) && !/sorry|axiom/.test(x.example), id); assert.ok(used.has(id), `${id} is on no card`); }
   // The warm Lean of scripts/warm_check.lua. Where there is none, the examples are not checked, and the test says so.
   const finder = process.env.LEMMA_FINDER ?? join(process.env.CARGO_TARGET_DIR ?? join(process.env.HOME ?? '', '.cache/tillandsias-project/cargo/target'), 'release/lemma-finder');
   if (!existsSync(finder)) return t.skip('no warm Lean here: the examples were not checked');
   const ask = (code) => { const r = spawnSync(finder, ['ask'], { input: `${JSON.stringify({ v: 1, kind: 'check', timeout_s: 100, label: 'human-cards', code })}\n`, encoding: 'utf8', timeout: 120000 }); try { return JSON.parse(r.stdout); } catch { return { refused: true }; } };
-  const a = ask(`import Mathlib\n${Object.values(shared.traps).map((x) => x.example).join('\n')}\n`);
+  const a = ask(`import Mathlib\n${Object.values(shared.traps).map((x) => x.example).join('\n')}
+${INTERVALS.map(([p, all]) => `example : Finset.${p.set} (${p.from} : ℕ) ${p.x === undefined ? p.to : `⌊(${p.x} : ℝ)⌋₊`} = {${all.join(', ')}} := by\n  ${p.x === undefined ? '' : `rw [show ⌊(${p.x} : ℝ)⌋₊ = ${interval(p).end} by rw [Nat.floor_eq_iff (by norm_num)]; norm_num]; `}decide`).join('\n')}\n`);
   if (a.refused || typeof a.ok !== 'boolean') return t.skip(`the warm Lean did not answer: the examples were not checked (${a.refused})`);
   assert.ok(a.ok && !a.diagnostics.some((d) => d.severity === 'error'), JSON.stringify(a.diagnostics));
 });

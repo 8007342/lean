@@ -74,15 +74,15 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `type` | Needs | Shows |
 |---|---|---|
 | `factors` | `n`, `k` | The prime factors of n + k, a repeated one marked "again" |
-| `range` | `n`, `k` | n, …, n + k − 1 for `range k`, and n + k outside. Not for `Ioc` or other intervals: the caption speaks of `range` |
+| `range` | `n`, `k` | n, …, n + k − 1 for `range k`, and n + k outside. For `Ioc` and `Icc` take `interval` |
+| `interval` | `set`, `from`, and `to` or `x`; may have `only` | A number line for `Finset.Ioc` or `Finset.Icc` in ℕ: which numbers are in, and if each end is. See below |
 | `divides` | `n`, `k` | For each prime of n + k, which earlier numbers it divides, and if it is kept |
 | `sup` | `f`, `name`, `n`, `to` | Bars f(n, k) for k = 0 … `to`, with a line at the largest |
 | `outside` | `to` | The numbers 0 … `to`, those in the set `{…}` of the Lean struck out |
 | `bound` | `f`, `name`, `from`, `to` | Bars above the bound `1 < …` of the Lean, for each n that is not left out |
 | `implies` | `if`, `then`, `not` | Two boxes: what is claimed, and the case where nothing is claimed |
 
-`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. Still to draw when a card needs them: `interval` (`Ioc`, `⌊x⌋₊`),
-`series`, `grid`. The card for the source has no picture.
+`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. Still to draw when a card needs them: `series`, `grid`. The card for the source has no picture.
 
 ## 5. Data: `lean/human/<id>.json`
 
@@ -115,6 +115,18 @@ checks and stops. This is the final format, after the pilot and a try on five fi
 | `ask` | yes | The question, ending in "?". It is also sent as text: `` `code` `` is allowed, `$` is not. Write `x ≥ 1` with the sign itself |
 | `unsure` | no | One sentence below the question, for example that "Not sure" is a good answer |
 
+The fields of the picture `interval`, for example `{ "type": "interval", "set": "Ioc", "from": 0, "x": 10.5, "only": "prime" }`:
+
+| Field | Needed | What it is |
+|---|---|---|
+| `set` | yes | `"Ioc"` (lower end out, upper end in) or `"Icc"` (both in). The Lean of the card must have that `Finset` interval; `Set.Ioc` is refused |
+| `from` | yes | The lower end, a natural number. If the Lean has a number there, it must be the same |
+| `to` | one of the two | The upper end, a natural number |
+| `x` | one of the two | A real number, not negative, where the Lean has `⌊x⌋₊`. The build computes the upper end and draws x on the line. A number that is not whole shows more |
+| `only` | no | `"prime"`: only primes get a full dot, where the Lean has `with p.Prime` |
+
+The line shows at most 16 numbers, with the one just beyond each end. The caption and the text alternative are written by the build.
+
 A warning, one of the two forms:
 
 - `{ "common": "<name in common.json>", "words": "range k", "here": "…" }`
@@ -133,6 +145,8 @@ gets the link from `lean/problems.json`. With a file, `questions` in the guide i
 **Coverage, checked by the build:** on some card a mark must touch each line of the statement, each piece of `lines` in the guide (one line can hold two
 hypotheses) and each line of the body of a definition. The name of the theorem does not count. This is a floor: a mark on `.card` covers a line that
 also has a condition in it. Whoever writes the cards must still mark every condition.
+`node scripts/human-cards.mjs` therefore also warns of each named condition `(hx : …)` that only the card for the whole claim marks, or none. A warning does not stop the build.
+It does not see a condition without a name, such as `1 ≤ x →`.
 
 - `math`, `explain`, `ask`, `here`: sentences of at most 25 words. A formula or a piece of code counts as one word.
 - A theorem without a file keeps today's step 3. `writing.md` says how to write a card.
