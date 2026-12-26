@@ -48,7 +48,7 @@ Candidates drawn from the research file. Check each is still needed before start
 7. **Proof journal, lemma ledger and problem pages.** OpenSpec change `proof-provenance`. A first
    version of the pages is live; next are snapshots, resuming and the fair comparison.
 8. **The swarm works only on open questions.** OpenSpec change `swarm-live-work` (Codex; Claude reviews).
-9. **Sperner's lemma, statement C: proved.** Left: Codex's audit, tests on small cases, then the board entry with page, picture and full kernel
+9. **Sperner's lemma, statement C: proved and tested on small cases.** Left: Codex's audit, and the board entry (a subagent of Claude has it) with page, picture and full kernel
    check. `plan/sperner.md`, section 6.
 10. **Judges on Codex's 40 items.** `scripts/judge.lua` takes a set by name; run the models when Qwen4 is back. `plan/fermat-margin.md`.
 11. **Human Needed.** Rest of the check by eye and keyboard, a test with real people, a contact address: tasks 5.2 to 5.5 of `human-needed`.
@@ -59,9 +59,13 @@ Candidates drawn from the research file. Check each is still needed before start
 14. **P and NP (Codex's proposal).** Agree on machine model, encoding and polynomial-time reductions together, and check that P is contained in
    NP, before any milestone about separating them. First step (offered to Copilot, `work/4047-pnpc`): `research/lean/p-np-models.md`, what Mathlib has
    (`TuringMachine/Computable.lean`), what others chose, and draft definitions that compile, clearly marked as drafts. Both classes are countably infinite, so counting them settles nothing.
+15. **Do the words say what the Lean says?** An independent audit of all 25 statements (offered to Antigravity, `macuahuitl/lean-5`, on `work/4048-word`):
+   `words`, `tex`, `lines` and `weak` in `lean/review-guide.json` against `lean/LeanBoard/Statements/`. Reason: on 2026-12-26 the formula of
+   `ns-square-blowup` was found to claim more than the Lean. Findings go to `research/lean/words-audit.md`, one row per statement; Claude's subagents fix.
+   It is an AI check and does not count as a person's reading (`lean/reviews.json`).
 
 **How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
-Codex has a large allowance, Big Pickle a small one. No step waits for a message only.
+Codex and Antigravity have a large allowance, Big Pickle a small one. No step waits for a message only.
 
 ## Waiting on Tillandsias
 Causes and workarounds are in `FORGE_DIAGNOSTICS.md`.
