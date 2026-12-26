@@ -2,7 +2,7 @@
 #
 # One fully qualified name per line; `prefix A.B.` allows every name that starts with `A.B.`; `include <file>`
 # reads another list, relative to this file; `#` starts a comment. Names of ours (modules under LeanBoard.) and the
-# names Lean makes for them (match_1, _proof_1, eq_1, _auxLemma) are always allowed and are not listed here.
+# names Lean makes for them (match_1, _proof_1, eq_1, _auxLemma) are traversed, with local axioms refused.
 #
 # Two parts. The BASE, below, is what every proof needs to be written down at all, plus the bookkeeping of the
 # tactics: logic, the natural numbers with + * - / % ^ < ≤ ∣, and the helper lemmas that omega, ring, norm_num,
@@ -125,7 +125,50 @@ Ne
 # are NOT here: a proof uses the library's coprime_mul_eq_sq and euclid_VII_2_measure, whose statements a person reads.
 # A new proof that needs another Int name fails the check: add it here only if it is signs, order, absolute value,
 # remainder or casting, with a line saying so.
-prefix Lean.Omega.
+Lean.Omega.Coeffs.get
+Lean.Omega.Coeffs.isZero
+Lean.Omega.Coeffs.ofList
+Lean.Omega.Constraint.addEquality_sat
+Lean.Omega.Constraint.addInequality_sat
+Lean.Omega.Constraint.combine_sat'
+Lean.Omega.Constraint.isImpossible
+Lean.Omega.Constraint.mk
+Lean.Omega.Constraint.not_sat'_of_isImpossible
+Lean.Omega.Int.add_congr
+Lean.Omega.Int.le_of_not_lt
+Lean.Omega.Int.lt_of_not_le
+Lean.Omega.Int.mul_congr
+Lean.Omega.Int.neg_congr
+Lean.Omega.Int.ofNat_congr
+Lean.Omega.Int.ofNat_le_of_le
+Lean.Omega.Int.ofNat_lt_of_lt
+Lean.Omega.Int.ofNat_natAbs
+Lean.Omega.Int.sub_congr
+Lean.Omega.LinearCombo
+Lean.Omega.LinearCombo.add_eval
+Lean.Omega.LinearCombo.coordinate
+Lean.Omega.LinearCombo.coordinate_eval
+Lean.Omega.LinearCombo.coordinate_eval_0
+Lean.Omega.LinearCombo.coordinate_eval_1
+Lean.Omega.LinearCombo.coordinate_eval_2
+Lean.Omega.LinearCombo.coordinate_eval_3
+Lean.Omega.LinearCombo.coordinate_eval_4
+Lean.Omega.LinearCombo.coordinate_eval_5
+Lean.Omega.LinearCombo.coordinate_eval_6
+Lean.Omega.LinearCombo.coordinate_eval_7
+Lean.Omega.LinearCombo.coordinate_eval_8
+Lean.Omega.LinearCombo.coordinate_eval_9
+Lean.Omega.LinearCombo.eval
+Lean.Omega.LinearCombo.mk
+Lean.Omega.LinearCombo.mul
+Lean.Omega.LinearCombo.mul_eval
+Lean.Omega.LinearCombo.neg_eval
+Lean.Omega.LinearCombo.sub_eval
+Lean.Omega.and_not_not_of_not_or
+Lean.Omega.bmod_div_term
+Lean.Omega.combo_sat'
+Lean.Omega.ite_disjunction
+Lean.Omega.tidy_sat
 Int
 # the numbers and their casts
 Int.ofNat
@@ -167,11 +210,80 @@ Nat.lt_or_gt_of_ne
 le_of_le_of_eq
 
 # ring and norm_num: ring normalises in any commutative semiring, norm_num computes numerals. Their lemmas are
-# general and live under these prefixes. The class projections (Semiring.toMonoid, ...) are how they find + and
+# listed individually below. The class projections (Semiring.toMonoid, ...) are how they find + and
 # * on ℕ; they name no numbers of their own, and the ring they act on is checked by its instance (Nat.inst...).
-prefix Mathlib.Tactic.Ring.
-prefix Mathlib.Meta.NormNum.
-prefix Mathlib.Tactic.NormNum.
+Mathlib.Tactic.Ring.Common.add_congr
+Mathlib.Tactic.Ring.Common.add_mul
+Mathlib.Tactic.Ring.Common.add_overlap_pf
+Mathlib.Tactic.Ring.Common.add_overlap_pf_zero
+Mathlib.Tactic.Ring.Common.add_pf_add_gt
+Mathlib.Tactic.Ring.Common.add_pf_add_lt
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+Mathlib.Tactic.Ring.Common.add_pf_add_zero
+Mathlib.Tactic.Ring.Common.add_pf_zero_add
+Mathlib.Tactic.Ring.Common.atom_pf
+Mathlib.Tactic.Ring.Common.coeff_one
+Mathlib.Tactic.Ring.Common.const_pos
+Mathlib.Tactic.Ring.Common.mul_add
+Mathlib.Tactic.Ring.Common.mul_congr
+Mathlib.Tactic.Ring.Common.mul_pf_left
+Mathlib.Tactic.Ring.Common.mul_pf_right
+Mathlib.Tactic.Ring.Common.mul_pow_mul
+Mathlib.Tactic.Ring.Common.mul_pp_pf_overlap
+Mathlib.Tactic.Ring.Common.mul_zero
+Mathlib.Tactic.Ring.Common.neg_add
+Mathlib.Tactic.Ring.Common.neg_congr
+Mathlib.Tactic.Ring.Common.neg_mul
+Mathlib.Tactic.Ring.Common.neg_zero
+Mathlib.Tactic.Ring.Common.one_pow
+Mathlib.Tactic.Ring.Common.pow_add
+Mathlib.Tactic.Ring.Common.pow_atom
+Mathlib.Tactic.Ring.Common.pow_bit0
+Mathlib.Tactic.Ring.Common.pow_bit1
+Mathlib.Tactic.Ring.Common.pow_congr
+Mathlib.Tactic.Ring.Common.pow_nat
+Mathlib.Tactic.Ring.Common.pow_one
+Mathlib.Tactic.Ring.Common.pow_one_cast_of_isNat
+Mathlib.Tactic.Ring.Common.pow_prod_atom
+Mathlib.Tactic.Ring.Common.pow_zero
+Mathlib.Tactic.Ring.Common.single_pow
+Mathlib.Tactic.Ring.Common.sub_congr
+Mathlib.Tactic.Ring.Common.sub_pf
+Mathlib.Tactic.Ring.Common.zero_mul
+Mathlib.Tactic.Ring.Common.zero_pow
+Mathlib.Tactic.Ring.cast_pos
+Mathlib.Tactic.Ring.cast_zero
+Mathlib.Tactic.Ring.of_eq
+Mathlib.Meta.NormNum.IsInt.of_raw
+Mathlib.Meta.NormNum.IsInt.to_isNat
+Mathlib.Meta.NormNum.IsInt.to_raw_eq
+Mathlib.Meta.NormNum.IsNat.mk
+Mathlib.Meta.NormNum.IsNat.of_raw
+Mathlib.Meta.NormNum.IsNat.raw_refl
+Mathlib.Meta.NormNum.IsNat.to_isInt
+Mathlib.Meta.NormNum.IsNat.to_raw_eq
+Mathlib.Meta.NormNum.IsNatPowT.bit0
+Mathlib.Meta.NormNum.IsNatPowT.bit1
+Mathlib.Meta.NormNum.IsNatPowT.run
+Mathlib.Meta.NormNum.instAddMonoidWithOne
+Mathlib.Meta.NormNum.intPow_negOfNat_bit0
+Mathlib.Meta.NormNum.intPow_negOfNat_bit1
+Mathlib.Meta.NormNum.isInt_add
+Mathlib.Meta.NormNum.isInt_eq_false
+Mathlib.Meta.NormNum.isInt_mul
+Mathlib.Meta.NormNum.isInt_neg
+Mathlib.Meta.NormNum.isInt_pow
+Mathlib.Meta.NormNum.isNat_add
+Mathlib.Meta.NormNum.isNat_eq_false
+Mathlib.Meta.NormNum.isNat_eq_true
+Mathlib.Meta.NormNum.isNat_lt_true
+Mathlib.Meta.NormNum.isNat_mul
+Mathlib.Meta.NormNum.isNat_natCast
+Mathlib.Meta.NormNum.isNat_ofNat
+Mathlib.Meta.NormNum.isNat_pow
+Mathlib.Meta.NormNum.one_natPow
+
 Nat.rawCast
 Nat.instCommSemiring
 Nat.instSemiring
@@ -196,8 +308,20 @@ MulZeroClass.toZero
 Zero.toOfNat0
 
 # linarith, nlinarith and linear_combination: they add and scale hypotheses, like ring. Their lemmas live here.
-prefix Mathlib.Tactic.Linarith.
-prefix Mathlib.Tactic.LinearCombination.
+Mathlib.Tactic.Linarith.add_lt_of_neg_of_le
+Mathlib.Tactic.Linarith.eq_of_not_lt_of_not_gt
+Mathlib.Tactic.Linarith.lt_irrefl
+Mathlib.Tactic.Linarith.lt_of_lt_of_eq
+Mathlib.Tactic.Linarith.mul_eq
+Mathlib.Tactic.Linarith.mul_neg
+Mathlib.Tactic.Linarith.mul_nonpos
+Mathlib.Tactic.Linarith.natCast_nonneg
+Mathlib.Tactic.Linarith.sub_nonpos_of_le
+Mathlib.Tactic.Linarith.zero_lt_one
+Mathlib.Tactic.LinearCombination.add_eq_eq
+Mathlib.Tactic.LinearCombination.eq_of_eq
+Mathlib.Tactic.LinearCombination.eq_rearrange
+Mathlib.Tactic.LinearCombination.mul_const_eq
 # simp's own small facts about True and False, and the cast of 0.
 not_false_eq_true
 not_true_eq_false
@@ -222,7 +346,25 @@ even_two_mul
 # Numbers prime to one another (Euclid VII, definition 12; VII.21 to VII.29). 'IsCoprime a b' says a·u + b·v = 1
 # for some u, v; usually credited to Bachet, Problèmes plaisans (2nd ed., 1624), which we have not found in a scan.
 IsCoprime
-prefix IsCoprime.
+IsCoprime.add_mul_left_right
+IsCoprime.add_mul_left_right_iff
+IsCoprime.add_mul_right_left
+IsCoprime.isUnit_of_dvd'
+IsCoprime.mul_left
+IsCoprime.mul_right
+IsCoprime.neg_left
+IsCoprime.neg_left_iff
+IsCoprime.neg_right
+IsCoprime.neg_right_iff
+IsCoprime.of_add_mul_left_right
+IsCoprime.of_mul_left_left
+IsCoprime.of_mul_right_left
+IsCoprime.of_mul_right_right
+IsCoprime.pow
+IsCoprime.pow_iff
+IsCoprime.pow_left
+IsCoprime.pow_right
+IsCoprime.symm
 IsUnit
 
 # The rules of signs and of order, and cancelling (Diophantus I, definition 9; Viète). Each is a line of school

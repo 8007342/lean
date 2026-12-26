@@ -11,7 +11,8 @@ the term, so `simp`, `omega`, `ring` and `decide` are checked through what they 
 libraries are not entered: the list is about what our proofs use directly, not what Mathlib's proofs use.
 
 Names that Lean makes for our own declarations (`match_1`, `proof_1`, `eq_1`, `_auxLemma.3`, private names) live
-in our modules and are walked like ours. An equation lemma that Lean made in our module for a constant of another
+in our modules and are walked like ours. Local axioms are rejected even when their types use only permitted constants.
+An equation lemma that Lean made in our module for a constant of another
 library (`Nat.gcd.eq_1`) counts as that constant.
 
 Allowlist: one fully qualified name per line, `prefix A.B.` for every name that starts so, `include <file>` for
@@ -131,6 +132,9 @@ unsafe def main : List String → IO UInt32
             queue := queue.push (base, user)
         let some i := env.find? c
           | IO.eprintln s!"error: cannot look inside {c}"; return 2
+        if let .axiomInfo _ := i then
+          IO.println s!"forbidden: local axiom {shown c} used by {shown user}"
+          return 1
         walked := walked + 1
         -- Uses inside `foo.proof_1` or `_auxLemma.3` are reported as uses by the declaration that made them.
         let user' := if isAux c then user else c
