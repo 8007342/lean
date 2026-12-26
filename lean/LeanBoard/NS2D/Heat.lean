@@ -1,4 +1,5 @@
 import Mathlib
+import LeanBoard.NS2D.Defs
 
 /-!
 # Heat flow on the 2-torus `𝕋² = (ℝ/ℤ)²` (A3 / L1 of `plan/ns-2d.md`)
@@ -24,48 +25,6 @@ open scoped BigOperators
 namespace LeanBoard.NS2D
 
 /-! ## Shared Fourier-mode definitions on `𝕋² = (ℝ/ℤ)²` (matching `Drafts/NS2D.lean`) -/
-
-/-- A 2D lattice frequency `k ∈ ℤ²`. -/
-abbrev Freq := Fin 2 → ℤ
-
-/-- Squared Euclidean norm `|k|² = k₀² + k₁²` as a real number. -/
-def freqNormSq (k : Freq) : ℝ :=
-  (k 0 : ℝ) ^ 2 + (k 1 : ℝ) ^ 2
-
-/-- Sobolev weight `(1 + |k|²)` for a 2D frequency `k`. -/
-def sobolevWeight (k : Freq) : ℝ :=
-  1 + freqNormSq k
-
-/-- Complex Fourier coefficient sequence of a 2D vector field on `𝕋²`. -/
-abbrev Mode2 := Freq → Fin 2 → ℂ
-
-/-- Reality condition: `u(-k) = conj (u k)` (corresponds to real-valued fields on `𝕋²`). -/
-def IsRealMode (u : Mode2) : Prop :=
-  ∀ k i, u (-k) i = star (u k i)
-
-/-- Divergence-free condition on Fourier modes: `k₀ u₀(k) + k₁ u₁(k) = 0`. -/
-def IsDivFreeMode (u : Mode2) : Prop :=
-  ∀ k, (k 0 : ℂ) * u k 0 + (k 1 : ℂ) * u k 1 = 0
-
-/-- Squared norm `|w|² = |w₀|² + |w₁|²` of a vector in `ℂ²`. -/
-noncomputable def vecNormSq (w : Fin 2 → ℂ) : ℝ :=
-  ‖w 0‖ ^ 2 + ‖w 1‖ ^ 2
-
-/-- Hermitian inner product `⟨w, z⟩ = w₀ conj(z₀) + w₁ conj(z₁)` on `ℂ²`. -/
-def vecInner (w z : Fin 2 → ℂ) : ℂ :=
-  w 0 * star (z 0) + w 1 * star (z 1)
-
-/-- Discrete `H^s` squared seminorm `∑_k (1 + |k|²)^s |u(k)|²`. -/
-noncomputable def sobolevNormSq (s : ℝ) (u : Mode2) : ℝ :=
-  ∑' k : Freq, sobolevWeight k ^ s * vecNormSq (u k)
-
-/-- Membership in the periodic Sobolev space `H^s(𝕋², ℂ²)`. -/
-def MemH (s : ℝ) (u : Mode2) : Prop :=
-  Summable fun k : Freq => sobolevWeight k ^ s * vecNormSq (u k)
-
-/-- Fourier multiplier of the Laplacian: `Δ u ↔ -(2π)² |k|² u(k)`. -/
-noncomputable def laplacianMode (u : Mode2) : Mode2 :=
-  fun k i => (-(2 * Real.pi) ^ 2 * freqNormSq k : ℂ) * u k i
 
 /-! ## Elementary helper bounds -/
 
@@ -93,14 +52,6 @@ lemma vecNormSq_smul_real (a : ℝ) (w : Fin 2 → ℂ) :
   ring
 
 /-! ## Heat multiplier and heat flow on `𝕋²` -/
-
-/-- Heat multiplier on 2D torus modes: `exp (-ν · max t 0 · (2π)² · |k|²)`. -/
-noncomputable def heatFactor (nu t : ℝ) (k : Freq) : ℝ :=
-  Real.exp (-nu * max t 0 * (2 * Real.pi) ^ 2 * freqNormSq k)
-
-/-- Heat flow on 2D torus Fourier modes. -/
-noncomputable def heatFlow (nu t : ℝ) (u : Mode2) : Mode2 :=
-  fun k i => (heatFactor nu t k : ℂ) * u k i
 
 lemma heatFactor_pos (nu t : ℝ) (k : Freq) : 0 < heatFactor nu t k :=
   Real.exp_pos _
