@@ -8,8 +8,8 @@
 // shows one map, and the article of the chosen node beside it.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read, esc, day, get, themes, programme, landmarks, status, origin, picture } from './site-lib.mjs';
-import { declarations, math } from './proof-page.mjs';
+import { ROOT, read, esc, day, get, themes, programme, landmarks, status, origin, picture, proofFiles } from './site-lib.mjs';
+import { declarations, distinct, math } from './proof-page.mjs';
 import { createHash } from 'node:crypto';
 
 const DOCS = (t, v) => `https://github.com/leanprover-community/mathlib4/blob/${v}/${t.module.replace(/\./g, '/')}.lean#L${t.line}-L${t.last}`;
@@ -36,6 +36,8 @@ export function build({ problems, modules }) {
     }
     return files.get(path);
   };
+  // The names of the proof pages, where two private lemmas of one name are told apart.
+  for (const m of Object.keys(problemOf)) distinct(proofFiles(m).map((f) => ({ id: f.split('/').pop().replace('.lean', ''), decls: file(f).decls })));
   const steps = {}; // declaration -> the step of the explanation that shows it
   for (const p of problems) {
     const path = `lean/explain/${p.id}.md`;
@@ -49,7 +51,7 @@ export function build({ problems, modules }) {
     const p = part === 'Defs' ? defsOf[top] : problemOf[part === 'Proofs' ? top : part]; // LeanBoard/Sperner/ holds the lemmas of Proofs/Sperner.lean
     if (!p) throw new Error(`lean/graph.json has ${d.key}, which belongs to no problem of lean/problems.json: run lua tools/graph/make.lua`);
     const f = file(path);
-    const src = f.decls.filter((x) => full === x.name || full.endsWith(`.${x.name}`) || (x.kind === 'notation' && x.start < d.line && d.line <= x.end))
+    const src = f.decls.filter((x) => full === (x.bare ?? x.name) || full.endsWith(`.${x.bare ?? x.name}`) || (x.kind === 'notation' && x.start < d.line && d.line <= x.end))
       .sort((a, b) => Math.abs(a.at - d.line) - Math.abs(b.at - d.line))[0];
     if (!src) throw new Error(`lean/graph.json has ${d.key}, but ${path} does not declare it: run lua tools/graph/make.lua`);
     const main = full === p.decl;
@@ -299,10 +301,26 @@ function drawAt(list, edges, { cap, sub = {}, strips = () => [], boxW, label, li
 }
 const two = (f) => `<div class="gscroll wide">${f(true)}</div><div class="gscroll narrow">${f(false)}</div>`; // one drawing for a desktop, one for a phone
 
+// A map with hundreds of boxes shows nothing. When a proof has more than MANY lemmas, only those that a step of the
+// explanation names are drawn. A line then means: uses it, directly or through lemmas that are not drawn.
+const MANY = 60;
+export function drawn(t) {
+  const all = [...t.map.values()].filter((n) => n.kind !== 'mathlib'), own = (n) => n !== t && n.p === t.p && n.kind === 'lemma';
+  const many = all.filter(own).length > MANY, hidden = (n) => many && own(n) && !n.step;
+  const uses = (n) => {
+    const out = new Set(), seen = new Set();
+    const walk = (m) => { for (const u of m.uses) if (!hidden(u)) out.add(u); else if (!seen.has(u)) { seen.add(u); walk(u); } };
+    walk(n);
+    return [...out];
+  };
+  return { boxes: all.filter((n) => !hidden(n)), uses, left: all.filter(hidden).length };
+}
+const leftOut = (t) => { const { left } = drawn(t); return left ? ` The map draws only the lemmas that the explanation names. A line can pass through some of the other ${left}.` : ''; };
+
 function mapOf(t, { mathlib = true, link, wide } = {}) {
-  const inside = [...t.map.values()].filter((n) => n.kind !== 'mathlib'), open = (n) => n === t || (n.p === t.p && n.kind === 'lemma');
+  const { boxes: inside, uses } = drawn(t), open = (n) => n === t || (n.p === t.p && n.kind === 'lemma');
   const edges = [...t.context.map((c) => ({ from: c.node, to: t, kind: 'context' })),
-    ...inside.filter(open).flatMap((n) => n.uses.map((m) => ({ from: n, to: m, kind: 'logic' })))];
+    ...inside.filter(open).flatMap((n) => uses(n).map((m) => ({ from: n, to: m, kind: 'logic' })))];
   const sub = {};
   for (const n of inside) if (n.p !== t.p) sub[n.id] = n.kind === 'lemma' ? `from ${short(n.p.title, 17)}` : 'has its own map';
   for (const c of t.context) sub[c.node.id] = c.node.status ?? 'Formalised here';
@@ -320,7 +338,7 @@ export function localGraph(problem) {
   const link = (n) => (n.kind === 'context' ? `/graph/#${n.id}` : n.p === t.p ? `#decl-${n.name}` : n.kind === 'theorem' ? `/p/${n.p.id}/` : n.href);
   const own = [...t.map.values()].filter((n) => n.kind === 'lemma' && n.p === t.p).length, named = [...t.map.values()].filter((n) => n.kind === 'mathlib').length;
   return `<div class="glocal">${two((wide) => mapOf(t, { mathlib: false, link, wide }))}
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}). ${t.context.length ? '<span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? '<span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
 }
 
 // ---- the words ----------------------------------------------------------------------------------------------
@@ -422,7 +440,7 @@ ${groups.map(overview).join('\n')}</div>
 <nav class="gbar" aria-label="Graph" hidden><a href="#overview">← All theorems</a><p class="small">Arrow keys move between the boxes, Enter opens one.</p></nav>
 <div class="gcols"><div class="gmaps">
 ${theorems.map((t) => { const own = t.lemmas.length - t.spare.length, named = [...t.map.values()].filter((n) => n.kind === 'mathlib').length; return `<section class="gmap" data-map="${esc(t.id)}" aria-label="${esc(t.title)}"><h3>${esc(t.title)}</h3>
-<p class="small">${own ? `${plural(own, 'lemma')} of its own. ` : 'Proved in one piece. '}Its files use ${plural(t.total, 'Mathlib theorem')}${named ? `; ${named} of them ${named === 1 ? 'is' : 'are'} named here` : '; none of them is named here'}. <a href="#rule">Which ones, and why</a></p>
+<p class="small">${own ? `${plural(own, 'lemma')} of its own. ` : 'Proved in one piece. '}Its files use ${plural(t.total, 'Mathlib theorem')}${named ? `; ${named} of them ${named === 1 ? 'is' : 'are'} named here` : '; none of them is named here'}. <a href="#rule">Which ones, and why</a>${leftOut(t)}</p>
 ${two((wide) => mapOf(t, { wide }))}
 ${tree(t)}${t.spare.length ? `<p class="small">Also proved in these files, and not used by the theorem: ${t.spare.map((n) => to(n)).join(', ')}.</p>` : ''}</section>`; }).join('\n')}
 </div>

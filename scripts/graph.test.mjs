@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, read, set, themes, programme, shell, esc, contrast, proofFiles, SURFACES } from './site-lib.mjs';
-import { build, graphPage, layout, localGraph, reduce } from './site-graph.mjs';
+import { build, drawn, graphPage, layout, localGraph, reduce } from './site-graph.mjs';
 
 const { problems } = JSON.parse(read('assets/problems.json'));
 const modules = Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module]));
@@ -99,6 +99,15 @@ test('the small map links to the declarations of its own page', () => {
   assert.match(s, /href="\/graph\/#mertens-third"/);
   assert.match(localGraph('mathlib-sperner'), /href="#decl-sperner_parity"/);
   assert.equal(localGraph('no-such-problem'), '');
+});
+
+test('a proof with hundreds of lemmas is drawn by its main steps, and every line stands for a way in the proof', () => {
+  const t = nodes.get('ns-plane-global'), d = drawn(t);
+  assert.ok(d.left > 100 && d.boxes.length < 40, `${d.boxes.length} boxes`);
+  const under = (n, seen = new Set()) => { for (const u of n.uses) if (!seen.has(u)) { seen.add(u); under(u, seen); } return seen; };
+  for (const n of d.boxes) for (const u of d.uses(n)) assert.ok(under(n).has(u) && d.boxes.includes(u), `${n.id} -> ${u.id}`);
+  assert.match(localGraph('ns-plane-global'), /draws only the lemmas that the explanation names/);
+  assert.equal(drawn(nodes.get('mathlib-sperner')).left, 0);
 });
 
 test('text on the tinted boxes keeps its contrast', () => {
