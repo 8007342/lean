@@ -7,7 +7,7 @@ import LeanBoard.NS3D.LocalGlobal
 The shear flow `(sin 2πy, 0, 0)` is smooth, periodic and free of divergence, and it is not constant. The short-time
 theorem gives a solution that starts from it. Restricted to `[0, T)`, that solution meets all conditions of the
 continuation theorem at once. The condition of the corollary, a solution that cannot be continued, has no such test:
-whether one exists is the open question.
+whether one exists is not settled.
 -/
 
 open MeasureTheory Set

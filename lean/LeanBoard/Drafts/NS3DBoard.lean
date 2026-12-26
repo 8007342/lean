@@ -19,7 +19,7 @@ Points to attack:
   squares of the nine partial derivatives and that sum. For smooth periodic flows without divergence the integral
   of the sum is that of the squared vorticity, the usual enstrophy. So "bounded" means the same for both.
 * Only the velocity is continued. The pressure is fixed up to a function of time, and `p'` may differ from `p` by one.
-* Nobody knows whether a flow as in `ns3d_breakdown` exists.
+* Whether a flow as in `ns3d_breakdown` exists is not settled.
 -/
 
 open ContDiff Set InnerProductSpace MeasureTheory
@@ -99,8 +99,8 @@ theorem ns3d_continuation {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space
   exact ⟨T + δ, by linarith, v', p', periodicSolutionOn_Icc.2 h1, h2⟩
 
 /-- **The same, turned around.** If a smooth periodic solution for the times `0 ≤ t < T` has no continuation past `T`,
-then the integral of its squared gradient exceeds every bound before `T`. Nobody knows whether such a solution
-exists. -/
+then the integral of its squared gradient exceeds every bound before `T`. Whether such a solution
+exists is not settled. -/
 theorem ns3d_breakdown {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space 3 → Space 3}
     {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ} (hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)
     (hstop : ¬ ∃ T' > T, ∃ v' p', PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t) :

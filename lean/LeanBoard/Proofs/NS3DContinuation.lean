@@ -30,8 +30,8 @@ theorem ns3d_continuation {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space
   exact ⟨T + δ, by linarith, v', p', NS3D.periodicSolutionOn_Icc.2 h1, h2⟩
 
 /-- **The same, turned around.** If a smooth periodic solution for the times `0 ≤ t < T` has no continuation past `T`,
-then the integral of its squared gradient exceeds every bound before `T`. Nobody knows whether such a solution
-exists. -/
+then the integral of its squared gradient exceeds every bound before `T`. Whether such a solution
+exists is not settled. -/
 theorem ns3d_breakdown {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space 3 → Space 3}
     {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ} (hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)
     (hstop : ¬ ∃ T' > T, ∃ v' p', PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t) :

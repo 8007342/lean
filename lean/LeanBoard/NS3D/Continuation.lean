@@ -11,7 +11,7 @@ import LeanBoard.NS3D.Reconstruct
 A smooth start with `|u₀|²_{L²} + |∇u₀|²_{L²} ≤ R` has a smooth solution up to a time that depends only on `ν` and `R`
 (`ns3d_local_regularity_uniform`). For a solution on `[0, T)` with bounded enstrophy one `R` serves for all times,
 because the energy does not grow. Restart close enough to `T`, and glue. This says nothing about whether the
-enstrophy stays bounded: that is the open question.
+enstrophy stays bounded: that is not settled.
 Statements: `LeanBoard/Drafts/NSExtend.lean` and `LeanBoard/Drafts/NSNext.lean`;
 plan: `plan/ns-next.md`, Phase 2.
 -/
@@ -74,7 +74,7 @@ theorem ns3d_bounded_enstrophy_extends {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
   rwa [add_sub_cancel]
 
 /-- **The corollary in plain form.** If a smooth periodic solution on `[0, T)` cannot be continued past `T`, then its
-enstrophy exceeds every bound on `[0, T)`. Nobody knows whether such a solution exists. -/
+enstrophy exceeds every bound on `[0, T)`. Whether such a solution exists is not settled. -/
 theorem ns3d_enstrophy_unbounded_of_not_extends {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
     {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
     {v : ClayNavierStokes.Space 3 → ℝ → ClayNavierStokes.Space 3}
