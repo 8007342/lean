@@ -19,8 +19,12 @@ export const facts = () => ({
   imports: (file) => [...read(`lean/${file}`).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((m) => `LeanBoard/Defs/${m[1]}.lean`),
 });
 let known;
-// The files that fix what a theorem says: its statement, then the definitions it uses.
-const filesOf = (id, f) => { const s = `LeanBoard/Statements/${f.modules[id]}.lean`; return [s, ...f.imports(s)]; };
+// The files that fix what a theorem says: its statement, then the definitions it uses, also those that a file of definitions imports.
+export function filesOf(id, f) {
+  const all = new Set([`LeanBoard/Statements/${f.modules[id]}.lean`]);
+  for (const file of all) for (const d of f.imports(file)) all.add(d); // a Set also visits what is added on the way
+  return [...all];
+}
 
 // The review of the statement as it is now, or null. An old one does not count: the hashes must be the locked ones.
 // A statement means what its definitions make it mean, so an entry also names those: "defs": { "<file>": "<sha256>" }.

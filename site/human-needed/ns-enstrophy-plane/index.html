@@ -40,7 +40,7 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-enstrophy-plane/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/ns-enstrophy-plane/compare/">2 Compare</a></li><li><a href="/human-needed/ns-enstrophy-plane/answer/">3 Answer</a></li></ol></nav>
 <h1>In the plane, the total spin of a flow never grows</h1>
 <p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
-<p>You should know the Navier–Stokes equations in the plane. About 10 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p>You should know the Navier–Stokes equations in the plane. About 25 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
 <h2>In everyday words</h2>
 <div class="says"><div><p class="lead">The vorticity says how fast the fluid spins at each point. Add up its square over one repeating box: that is the enstrophy. In the plane it can only go down as time passes. Spin is carried along and spread out by friction, but nothing makes it stronger.</p>
 <p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A spiral that winds inward inside a dashed ring: the spinning dies down and never grows." focusable="false">
@@ -67,11 +67,75 @@
 <div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
 <h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
-<details class="signs"><summary>The definition in Lean</summary>
-<p>The statement uses one name that Lean does not know by itself. The definitions are part of what you check.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses six names that Lean does not know by itself. The definitions are part of what you check.</p>
 <p><span class="keep"><math><mrow><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math>:</span> the derivative of the second coordinate of <math><mi>v</mi></math> in the first direction, minus that of the first coordinate in the second direction. If <math><mi>v</mi></math> has no derivative, this is 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of vorticity in Lean"><code><span class="h3">/-- The vorticity `∂₁v₂ - ∂₂v₁` of a flow in the plane: how fast the fluid spins at a point. -/</span>
 <span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> vorticity</span> (v : Space <span class="h1">2</span> → Space <span class="h1">2</span>) (x : Space <span class="h1">2</span>) : ℝ :=
   fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">1</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span></code></pre>
+<p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p>The trace of the derivative, that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span> If <math><mi>v</mi></math> has no derivative, this is 0. Everywhere below, <math><mi>v</mi></math> is also asked to be smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h3">/--</span>
+<span class="h3">The divergence $\nabla \cdot v$ of a vector field $v : \mathbb{R}^n \to \mathbb{R}^n$</span>
+<span class="h3">at a point $x$, computed as the trace of the Jacobian matrix.</span>
+
+<span class="h3">In coordinates, $\nabla \cdot v = \sum_i \partial v_i / \partial x_i$.</span>
+
+<span class="h3">If `v` is not differentiable at `x`, then</span>
+<span class="h3">`fderiv` is the zero map, so this definition has the corresponding junk value $0$.</span>
+<span class="h3">-/</span>
+<span class="h2">noncomputable</span>
+<span class="h2">def</span><span class="h4"> divergence</span> (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
+<p><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>x</mi></math> and every coordinate direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsOnePeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A function $f : \mathbb{R}^n \to \alpha$ is 1-periodic if it is periodic in each</span>
+<span class="h3">coordinate with period $1$, i.e. $f(x + e_i) = f(x)$ for each unit vector $e_i$.</span>
+<span class="h3">This captures functions on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
+  ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre>
+<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a solution: for all <math><mi>x</mi></math> and <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo>+</mo><mi>f</mi></mrow></math> and <span class="keep"><math><mrow><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math>;</span> <span class="keep"><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>;</span> and <math><mi>v</mi></math> and <math><mi>p</mi></math> are smooth on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>.</span> <code>derivWithin … (Set.Ici 0)</code> is the time derivative, one-sided at <span class="keep"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothness in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution (v, p) to the Navier-Stokes equations in n-dimensional space</span>
+<span class="h3">with viscosity $\nu$, initial velocity $u_0$, and external force $f$.</span>
+
+<span class="h3">This structure captures the core requirements for a solution:</span>
+<span class="h3">1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1)</span>
+<span class="h3">2. The velocity remains divergence-free for all time (equation 2)</span>
+<span class="h3">3. The initial condition is satisfied (equation 3)</span>
+<span class="h3">4. The solution is smooth ($C^\infty$) for all time $t \ge 0$ (equations 6, 11)</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothness</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+<span class="h3">  /-- The Navier-Stokes equation (equation 1):</span>
+<span class="h3">  $\partial v/\partial t + (v \cdot \nabla)v = \nu\Delta v - \nabla p + f$. -/</span>
+  navier_stokes : ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    derivWithin (v x ·) (Set.Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t
+<span class="h3">  /-- Incompressibility constraint (equation 2): $\nabla \cdot v = 0$ for all</span>
+<span class="h3">  $x$ and $t \ge 0$. -/</span>
+  div_free : ∀ x, ∀ t ≥ <span class="h1">0</span>, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- Initial condition (equation 3): $v(x,0) = u_0(x)$ for all $x$. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)
+<span class="h3">  /-- The pressure field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre>
+<p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution to the Navier-Stokes equations on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The velocity must be 1-periodic in each spatial direction for all times (condition 10).</span>
+<span class="h3">The pressure is also required to be 1-periodic, following the errata appended to the</span>
+<span class="h3">Clay problem statement.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
+<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span>
+<span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
+  isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
+<span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
+  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre>
 </details>
 <p class="on"><a class="btn go" href="/human-needed/ns-enstrophy-plane/compare/">Next: compare it with Lean</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-enstrophy-plane/">the proof, explained</a>.</p></footer>
