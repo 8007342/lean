@@ -1,0 +1,78 @@
+{
+ "id": "loomis-whitney",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Three functions of two variables",
+   "math": "Let [[a|$f, g, h$ be functions of two real variables]] with values in [[b|$[0, \\infty]$.]]",
+   "lean": {"from": "statement", "mark": {"a": "f g h : ℝ → ℝ →", "b": "ℝ≥0∞"}},
+   "explain": "`ℝ → ℝ → ℝ≥0∞` takes a real number, then a second one, and gives a value. `ℝ≥0∞` is the set of real numbers from 0 on, with infinity added. So $f(x,y)$ is written `f x y`.",
+   "miss": [
+    {"words": "ℝ≥0∞", "text": "Infinity is a value like the others here, and $0 \\cdot \\infty$ is 0.", "here": "So a function may be infinite at some points. The statement does not exclude that."}
+   ],
+   "ask": "Do both sides allow the value infinity, and exclude negative values?"
+  },
+  {
+   "kind": "piece",
+   "title": "They are measurable",
+   "math": "[[a|$f$,]] [[b|$g$]] and [[c|$h$]] are each measurable as functions on the plane.",
+   "lean": {"from": "statement", "mark": {"a": "(hf : Measurable (uncurry f))", "b": "(hg : Measurable (uncurry g))", "c": "(hh : Measurable (uncurry h))"}},
+   "explain": "`uncurry f` is $f$ as a function of the pair $(x,y)$. `Measurable` is a condition on this function on the plane. It is not only a condition on each variable alone. Nothing asks that an integral is finite.",
+   "miss": [
+    {"words": "Measurable", "text": "On real numbers and on the plane, Lean’s `Measurable` means Borel measurable. Some Lebesgue measurable functions are not Borel measurable.", "here": "The Lean says nothing about those directly. Continuous functions are Borel measurable."}
+   ],
+   "ask": "Are all three measurable as functions of the pair, in the sense that you expect?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which variables go together",
+   "math": "Under the integral stands the product [[a|$f(x,y)$]] $\\cdot$ [[b|$g(y,z)$]] $\\cdot$ [[c|$h(x,z)$.]]",
+   "lean": {"from": "statement", "mark": {"a": "[[f x y]] *", "b": "[[g y z]] *", "c": "[[h x z]]) ^ 2"}},
+   "explain": "Lean writes no brackets and no commas around the variables: `g y z` is $g(y,z)$. Each of $x$, $y$, $z$ occurs in exactly two of the three functions. The sign `*` is the product of numbers in $[0,\\infty]$.",
+   "miss": [],
+   "ask": "Are the pairs the same: (x, y) for f, (y, z) for g and (x, z) for h?"
+  },
+  {
+   "kind": "piece",
+   "title": "The left side",
+   "math": "[[a|Integrate over all real $z$, then $y$, then $x$,]] and take [[b|the square of the result.]]",
+   "lean": {"from": "statement", "mark": {"a": "(∫⁻ x, ∫⁻ y, ∫⁻ z,", "b": "h x z) [[^ 2]] ≤"}},
+   "explain": "`∫⁻ x, …` is the Lebesgue integral over all real numbers $x$ of a function with values in $[0,\\infty]$. The innermost sign is taken first, so $z$ comes first. The bracket closes before `^ 2`.",
+   "miss": [
+    {"words": "∫⁻ x", "text": "This integral always exists. Its value may be infinity.", "here": "So nothing has to be assumed about it. If the left side is infinite, the claim says that the right side is infinite too."}
+   ],
+   "ask": "Is the whole triple integral squared, and not the function under it?"
+  },
+  {
+   "kind": "piece",
+   "title": "The right side",
+   "math": "The bound is the product of [[a|$\\iint f(x,y)^2\\,dy\\,dx$,]] [[b|$\\iint g(y,z)^2\\,dz\\,dy$]] and [[c|$\\iint h(x,z)^2\\,dz\\,dx$.]]",
+   "lean": {"from": "statement", "mark": {"a": "(∫⁻ x, ∫⁻ y, f x y ^ 2)", "b": "(∫⁻ y, ∫⁻ z, g y z ^ 2)", "c": "∫⁻ x, ∫⁻ z, h x z ^ 2"}},
+   "explain": "`f x y ^ 2` is $f(x,y)^2$: the power belongs to the value. So here the square is taken first, and the integral after it. Each integral is over the whole plane, and the letters $x$, $y$, $z$ begin anew in each.",
+   "miss": [
+    {"words": "*", "text": "In $[0,\\infty]$ the product $0 \\cdot \\infty$ is 0.", "here": "If one factor is 0 and another is infinite, the right side is 0. Then one function is 0 almost everywhere, so the left side is 0 too."}
+   ],
+   "ask": "Is each function squared before it is integrated, and are the three results multiplied?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "Let $f, g, h$ be measurable functions on the plane with values in $[0,\\infty]$. Then [[a|$\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx\\right)^2$]] [[b|is at most]] [[c|$\\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2$.]]",
+   "lean": {"from": "statement", "mark": {"a": "(∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ 2", "b": "≤", "c": "(∫⁻ x, ∫⁻ y, f x y ^ 2) * (∫⁻ y, ∫⁻ z, g y z ^ 2) *\n        ∫⁻ x, ∫⁻ z, h x z ^ 2"}},
+   "explain": "Example: a box with sides 2, 3 and 4. Let $f, g, h$ be 1 on its three shadows and 0 elsewhere. The left side is the volume squared, $24^2 = 576$. The right side is the product of the areas, $6 \\cdot 12 \\cdot 8 = 576$.",
+   "picture": {"type": "implies", "if": "f, g and h are measurable", "then": "the square is at most the product", "not": "one of them is not measurable"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, with the same powers and no constant?"
+  },
+  {
+   "kind": "source",
+   "title": "The inequality of Loomis and Whitney",
+   "math": "L. H. Loomis and H. Whitney, 1949: the size of a body in $d$-dimensional space is bounded by the sizes of its $d$ shadows. Here $d = 3$, for functions instead of bodies.",
+   "lean": {"from": "statement"},
+   "explain": "We compared with the article on Wikipedia, and could not open the paper itself. The article gives the form for functions in every dimension, with roots instead of squares. It says that the paper has the form for sets. The Lean has dimension 3 only, and speaks of functions only.",
+   "miss": [],
+   "ask": "Is this for you the Loomis–Whitney inequality in dimension 3, in its form for functions?",
+   "unsure": "If you know only the form for bodies and their shadows, “Not sure” is a good answer."
+  }
+ ]
+}
