@@ -20,7 +20,7 @@ private theorem sobolevNormSq3_natCast_eq_sum {N : ℕ} {u : Mode3} (hu : Suppor
   simp only [sobolevNormSq3_eq_sum hu, Real.rpow_natCast]
 
 /-- The Sobolev norms increase with the exponent. -/
-private theorem sobolevNormSq3_mono {s r : ℝ} (hsr : s ≤ r) {u : Mode3} (hu : MemH3 r u) :
+theorem sobolevNormSq3_mono {s r : ℝ} (hsr : s ≤ r) {u : Mode3} (hu : MemH3 r u) :
     sobolevNormSq3 s u ≤ sobolevNormSq3 r u :=
   (MemH3.mono hsr hu).tsum_le_tsum (fun k => mul_le_mul_of_nonneg_right
     (Real.rpow_le_rpow_of_exponent_le (one_le_sobolevWeight3 k) hsr) (vecNormSq3_nonneg _)) hu
