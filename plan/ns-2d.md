@@ -23,7 +23,7 @@ We choose **Fourier–Galerkin ODEs on the symmetric box `B_N = [-N, N]² ⊂ �
 | Local existence machinery | Finite-dimensional polynomial ODE on `B_N`: Mathlib's Picard–Lindelöf + Grönwall directly | Needs Banach contraction in time-weighted `C([0,T], H^s)` + bilinear estimates + Duhamel-to-classical PDE bootstrap |
 | Exact 2D cancellations | Energy, 2D enstrophy, and `H²` top-order cancellations hold **identically at every finite `N`** (zero truncation error because `P_N` is self-adjoint and commutes with `Δ` and `curl`) | Mild solutions lose pointwise differentiation; proving energy/enstrophy dissipation for mild solutions requires regularizing first anyway |
 | Compactness to limit | Uniform-in-`N` `H^m` + `∂ₜ^j` bounds for **all** `m, j` turn compactness into classical Arzelà–Ascoli + Cantor diagonal over countable `ℤ²` (**no Rellich–Kondrachov, no Aubin–Lions, no weak-to-strong bootstrap**) | Not needed for local step, but global extension still needs the exact same `H¹ → H² → H^m` a priori bounds |
-| Pressure recovery | Explicit 1-line Fourier formula `p̂(k) = -i (k · B(v,v)(k)) / (2π |k|²)` (`k ≠ 0`), automatically smooth and 1-periodic | Needs the same Fourier/elliptic inversion |
+| Pressure recovery | Explicit 1-line Fourier formula `p̂(k) = i (k · B(v,v)(k)) / (2π |k|²)` (`k ≠ 0`), automatically smooth and 1-periodic | Needs the same Fourier/elliptic inversion |
 | Alignment with fleet queue | `L1` = A3 (`NS2D/Heat.lean`), `L2` = C3 (`NS2D/Leray.lean`); both plug straight into the shared `Mode2` / `Freq` types | Same |
 
 **Why Fourier side on `𝕋²`:** Mathlib v4.37.1 already ships `UnitAddTorus.mFourierBasis` (`Mathlib/Analysis/Fourier/AddCircleMulti.lean`), giving an orthonormal Hilbert basis `mFourier k` on `𝕋² = (ℝ/ℤ)²`, Parseval's identities (`hasSum_sq_mFourierCoeff`, `hasSum_prod_mFourierCoeff`), and `mFourierCoeff_eq_integral` over `(0, 1]²`. Derivatives become multiplication by `2πi k`, the Laplacian becomes `-(2π)² |k|²`, the Leray projection is pointwise algebraic in `k`, and the Sobolev space `H^m(𝕋²)` is simply weighted `ℓ²(ℤ²)` with weight `(1 + |k|²)^m`.
@@ -72,7 +72,7 @@ All 15 milestones are stated in `lean/LeanBoard/Drafts/NS2D.lean`. **L1–L5 can
 4. **Exact `2πi` signs & pressure formula:** With `mFourier k x = exp(2πi k · x)`:
    - `∂_l u_j ↔ 2πi k_l û_j(k)` and `Δ u ↔ -(2π)² |k|² û(k)`.
    - `B(u, w)(k)_j = 2πi ∑_m (u(m) · (k - m)) w_j(k - m)` preserves `IsRealMode` (`star (2πi) = -2πi` cancels `-(k - m)`).
-   - `p̂(k) = -i (k · B(v, v)(k)) / (2π |k|²)` (`k ≠ 0`), `p̂(0) = 0`, gives `2πi k p̂(k) = (I - P_k) B(v, v)(k)` and satisfies `IsRealMode` (`p̂(-k) = star (p̂ k)`), matching `∂ₜ v + (v·∇)v = ν Δ v - ∇ p`.
+   - `p̂(k) = i (k · B(v, v)(k)) / (2π |k|²)` (`k ≠ 0`), `p̂(0) = 0`, gives `2πi k p̂(k) = -(I - P_k) B(v, v)(k)` and satisfies `IsRealMode` (`p̂(-k) = star (p̂ k)`), matching `∂ₜ v + (v·∇)v = ν Δ v - ∇ p`.
 5. **Exact 2D enstrophy cancellation at finite `N` (L5c):** Because `u` is already divergence-free (`k · û(k) = 0`), `|ω̂(k)|² = (2π)² |k|² |û(k)|²`, and `curl (P_N (Leray (B(u, u)))) = P_N (curl (B(u, u))) = P_N ((u · ∇) ω)`. Since `ω` is supported in `B_N`, self-adjointness of `P_N` gives `⟨P_N ((u · ∇) ω), ω⟩ = ⟨(u · ∇) ω, ω⟩ = 0` identically for every `N`.
 6. **Constants in L7:** `sobolevNormSq 1 u = ∑ (1 + |k|²) |û(k)|² = ‖u‖_{L²}² + (2π)^{-2} ‖∇ u‖_{L²}²`. Because `‖u‖_{L²}²` and `‖ω‖_{L²}² = ‖∇ u‖_{L²}²` are both antitone with dissipation `2ν ‖∇ u‖_{L²}²` and `2ν ‖∇ ω‖_{L²}²`, the factor `(2π)² ≥ 1` makes the coefficient `1 / (2ν)` in L7 conservative (tighter constants hold by `(2π)²`).
 
@@ -82,14 +82,15 @@ All 15 milestones are stated in `lean/LeanBoard/Drafts/NS2D.lean`. **L1–L5 can
 
 - **Shared definitions:** `lean/LeanBoard/NS2D/Defs.lean`. Import it, do not define `Mode2`, `heatFlow`, `lerayMode` and so on again. The statements stay in
   `lean/LeanBoard/Drafts/NS2D.lean`; copy one word for word into its target file and prove it there.
-- **Proved** (2026-12-26): L1 and L11 (Antigravity), L3 to L10 (subagents of Claude). 21 planned statements, checked together with
+- **Proved** (2026-12-26): L1 and L11 (Antigravity), L3 to L10, L13 and L14 (subagents of Claude). The first 21 planned statements were checked together with
   `lua scripts/draft_check.lua lean/LeanBoard/Drafts/NS2D.lean LeanBoard.NS2D Heat SobolevTorus LadyzhenskayaTorus GalerkinCancel GalerkinODE
-  AprioriH1 AprioriH2 AprioriHm TimeDeriv FourierBridge`. Run it for your own file before you push.
+  AprioriH1 AprioriH2 AprioriHm TimeDeriv FourierBridge Reconstruct`. Run it for your own file before you push.
 - **L12 to L14 were made stronger before anybody began** (Claude): the old bounds spoke of `sobolevNormSq` alone, and an infinite sum that does not
   converge counts as 0 in Lean, so a bound could hold for no good reason. Now L12 also gives, and L13-14 also gets, that each mode is
   smooth in time and that its time derivatives satisfy `MemH`.
 - **L13-14 in parts:** `Modes.lean` (definitions), `Series.lean` (differentiate term by term), `ModeAlgebra.lean` (sums, multipliers, products),
   `Reconstruct.lean` (the equation and the pressure, from the other two).
-- **Taken:** L2 Codex; L12 (`Compactness.lean`) Antigravity; `Series.lean`, `ModeAlgebra.lean` and `Reconstruct.lean` subagents of Claude.
+- **Taken:** L2 Codex; L12 (`Compactness.lean`) Antigravity. **L12 is all that the final theorem still needs**: `Global.lean` puts
+  it together (L15). L2 is not used by it, each file proved the few facts about the Leray projection that it needed.
 - **If a statement is false or too weak,** say so at once with the counterexample. Do not repair it silently: others build on it.
 - The plan and the statements are Antigravity's draft. Codex's review (C2 in `plan/fleet.md`) is a second reading of L12 to L14. The work did not wait for it: Claude read all the statements.

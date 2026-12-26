@@ -1,6 +1,7 @@
 import Mathlib
 import LeanBoard.NS2D.Modes
 import LeanBoard.NS2D.SobolevTorus
+import LeanBoard.NS2D.Series
 
 /-! L13b: sums, multipliers and products of smooth modes are smooth modes. Plan: `plan/ns-2d.md`. -/
 
@@ -145,13 +146,6 @@ theorem hasDerivWithinAt_tsum_Ici {ι : Type*} {f f' : ι → ℝ → ℂ} {B : 
   simp only [slope_def_module]
   rw [← (hs s hs').tsum_sub (hs t ht), tsum_const_smul'']
 
-theorem SmoothModes.dt {a : ℝ → ScalarMode} (ha : SmoothModes a) : SmoothModes (dtMode a) := by
-  refine ⟨fun k => (ha.contDiffOn k).derivWithin (uniqueDiffOn_Ici 0) (by simp), fun j m T hT => ?_⟩
-  obtain ⟨M, hM⟩ := ha.bound (j + 1) m T hT
-  refine ⟨M, fun t ht k => ?_⟩
-  have := hM t ht k
-  rwa [iteratedDerivWithin_succ'] at this
-
 theorem SmoothModes.bound_zero {a : ℝ → ScalarMode} (ha : SmoothModes a) (m : ℕ) {T : ℝ} (hT : 0 ≤ T) :
     ∃ M : ℝ, ∀ t ∈ Icc 0 T, ∀ k, sobolevWeight k ^ m * ‖a t k‖ ≤ M := by
   simpa using ha.bound 0 m T hT
@@ -227,12 +221,6 @@ theorem SmoothModes.conv_bounds (j m : ℕ) {T : ℝ} (hT : 0 ≤ T) : ∀ {a b 
 theorem SmoothModes.conv {a b : ℝ → ScalarMode} (ha : SmoothModes a) (hb : SmoothModes b) :
     SmoothModes fun t => scalarConv (a t) (b t) :=
   ⟨fun k => contDiffOn_infty.2 fun j => conv_contDiffOn j ha hb k, fun j m _ hT => conv_bounds j m hT ha hb⟩
-
-theorem norm_wave (k : Freq) (x : ClayNavierStokes.Space 2) : ‖wave k x‖ = 1 := by
-  rw [wave, ← Complex.norm_exp_ofReal_mul_I (2 * Real.pi * ((k 0 : ℝ) * x 0 + (k 1 : ℝ) * x 1))]
-  congr 2
-  push_cast
-  ring
 
 theorem wave_mul_wave (k p : Freq) (x : ClayNavierStokes.Space 2) : wave p x * wave (k - p) x = wave k x := by
   simp only [wave, ← Complex.exp_add, Pi.sub_apply]

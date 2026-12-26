@@ -267,7 +267,7 @@ theorem diagonal_limit_modes {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode2}
 
 /-- **L13 & L14:** Smooth velocity + explicit Fourier pressure reconstruction:
 given the limit mode trajectory `v̂` from L12, define `v(x, t) = evalMode (v̂ t) x` and
-`p(x, t)` via `p̂(0, t) = 0`, `p̂(k, t) = -i (k · advectMode(v̂, v̂)(k)) / (2π |k|²)` (`k ≠ 0`).
+`p(x, t)` via `p̂(0, t) = 0`, `p̂(k, t) = i (k · advectMode(v̂, v̂)(k)) / (2π |k|²)` (`k ≠ 0`).
 Then `(v, p)` is a smooth 1-periodic Navier–Stokes solution with viscosity `ν` and force `0`. -/
 theorem reconstruct_periodic_solution {nu : ℝ} (hnu : 0 < nu)
     {u₀ : ClayNavierStokes.Space 2 → ClayNavierStokes.Space 2}
