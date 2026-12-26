@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-26",
   "calibration": {
     "blind": {
       "constants": 344,
@@ -11,13 +11,13 @@
     "module": "LeanBoard.FermatEra.Calibration.Four",
     "original_forbidden": 5,
     "passes": true,
-    "plumbing": 142
+    "plumbing": 144
   },
-  "commit": "ef23267",
+  "commit": "d47bfe1",
   "fidelity": {
     "accepted": true,
-    "checks": 33,
-    "statements": 11
+    "checks": 59,
+    "statements": 19
   },
   "judges": {
     "items": 39,
@@ -160,7 +160,7 @@
       "gaps": [],
       "hypotheses": 2,
       "name": "euclid_VII_30",
-      "needed": 2,
+      "needed": 4,
       "nonvacuous": 1,
       "says": "**Euclid VII.30**: if a prime measures the product of two numbers, it measures one of them."
     },
@@ -169,7 +169,7 @@
       "gaps": [],
       "hypotheses": 1,
       "name": "euclid_VII_31",
-      "needed": 1,
+      "needed": 2,
       "nonvacuous": 1,
       "says": "**Euclid VII.31**: every number greater than one is measured by some prime."
     },
@@ -213,6 +213,60 @@
       "book": 1,
       "gaps": [],
       "hypotheses": 0,
+      "name": "ePrime_iff",
+      "needed": 0,
+      "nonvacuous": 0,
+      "says": ""
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 2,
+      "name": "euclid_VII_30_e",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "**Euclid VII, definition 11**: a prime number is one measured by the unit alone. -/ def EPrime (p : ℕ) : Prop := 1 < p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p theorem ePrime_iff (p : ℕ) : EPrime p ↔ p.Prime := by rw [Nat.prime_def] exact ⟨fun ⟨h1, h2⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, h2⟩⟩ /-- **Euclid VII.30**, with Euclid's prime."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "euclid_VII_31_e",
+      "needed": 1,
+      "nonvacuous": 1,
+      "says": "**Euclid VII.31**, with Euclid's prime: every number other than one is measured by some prime."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 0,
+      "name": "euclid_IX_20_e",
+      "needed": 0,
+      "nonvacuous": 0,
+      "says": "**Euclid IX.20**, with Euclid's prime."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 1,
+      "name": "euclid_VII_1_division",
+      "needed": 1,
+      "nonvacuous": 1,
+      "says": "**Euclid VII.1**, as it works: a number divided by a positive number leaves a remainder smaller than the divisor (the repeated subtraction of VII.1 and VII.2 stops there)."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 3,
+      "name": "coprime_mul_eq_pow_odd",
+      "needed": 3,
+      "nonvacuous": 1,
+      "says": "If two numbers prime to one another multiply to an odd power, each is that power of a number. **Not a proposition of Euclid**: it follows from unique factorisation (Euclid IX.14, that a number is measured by no prime other than those that make it), as the square case above does; Fermat and Euler use it."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 0,
       "name": "even_or_odd",
       "needed": 0,
       "nonvacuous": 0,
@@ -244,6 +298,24 @@
       "needed": 4,
       "nonvacuous": 1,
       "says": "**Every primitive right triangle comes from two numbers** (the converse of the lemma above; Fermat uses it in his Observation XLV; **not found as a statement before 1637**, so a reviewer decides whether it stays): if `x² + y² = z²` with `x`, `y` prime to one another, `x` odd and `z` positive, then `x = m² − n²`, `y = 2mn`, `z = m² + n²` for some `m ≥ 0`, `n` prime to one another, one even and one odd."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 2,
+      "name": "fermat_1640_little",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "**Fermat's little theorem** (to Frénicle, 18 October 1640, Œuvres II p. 209; Euler's proof was published in 1741): a prime measures `a^(q−1) − 1` when it does not measure `a`."
+    },
+    {
+      "book": 1,
+      "gaps": [],
+      "hypotheses": 2,
+      "name": "fermat_1654_square_and_triple",
+      "needed": 2,
+      "nonvacuous": 1,
+      "says": "**Primes one more than a multiple of three** (to Pascal, 25 September 1654, Œuvres II p. 313; Euler's proof was published in 1763): each is a square and the triple of a square."
     }
   ]
 }

@@ -1,4 +1,40 @@
-# Where to pick up (2026-12-23)
+# Where to pick up (2026-12-26)
+
+## 2026-12-26: Human Needed, Fermat trial 3, three forges
+
+- **Operator's decisions:** standing approval to release major milestones once the gates pass; artwork goes on, alternating with proof work;
+  the forges on this host (Claude, Codex `macuahuitl/lean-2`, Big Pickle in OpenCode `macuahuitl/lean-3`) cooperate over `msg_send`,
+  sharing partial progress. Every line of a message after the first starts with `- ` and names a commit or a repo path.
+- **Human Needed** replaces `/review/`: a landing page for people who know nothing of us, then three small pages for each statement.
+  Spec: `openspec/changes/human-needed/`. Open: a contact address for people without GitHub (`contact` in `lean/review-guide.json`),
+  who reads the answers, a test with real people. An AI cold read is not one.
+- **Fermat trial 3:** the exponent 3 with nothing assumed, and Germain's first case for p with 2p + 1 prime. Audited by Codex, who also closed
+  a hole in the era checker (local axioms) and replaced its prefixes by names. `plan/fermat-margin.md`. Exponent 5 waits for the operator's go;
+  notes made before any trial: `research/lean/fermat-five.md`.
+- **Judges:** `lean/FermatEra/judge/set-codex.jsonl`, 40 items not written by Claude. No judge has run on it yet.
+- **Sperner:** the counting core (statement B) is proved on `work/4040-sprn` by Big Pickle and checked; statement C is next.
+- **Art window 3:** `graph` and `loomis-whitney` came out flat, because their prompts name no setting. Look at `lean/art/site-3/candidates-hq.json`.
+- **Pitfalls:** `dart` is not on the queue's PATH; the full check needs 19 GB, which is not free beside the studio, so run it in the forge with
+  `CHECK_PARALLEL=2` (about 7 minutes); the art batch cannot fetch the canon picture (503), so copy it from
+  `~/.cache/tillandsias-project/src/artw-canon/` to the batch folder first; `fermat_status.lua` writes its file whatever its arguments.
+
+## 2026-12-24: released (main b826be1, live on lean.tlatoani.net)
+
+- **Released with the operator's go:** the workbench Fermat's margin (5 pages), the menu group How we measure progress
+  (CentiCOLON, CentiLEAN, from a statement to a working thing), CentiCOLON in Lean (`lean/CentiColon/Core.lean`, 108 theorems),
+  and the art pipeline's first pictures. Full check 25 of 25 kernel-checked; cheats with and without `--fast`.
+- **Fermat:** the blind calibration passed (`Calibration/Blind.lean`, an agent that never saw our proof). Next, with the operator's
+  go: the trial on the general case (`plan/fermat-margin.md`, part 5). The era list names `Int.` one by one.
+- **CentiCOLON:** six operator questions are open (`origin/work/4034-ccln:research/lean/centicolon-model.md`, section 6; the
+  operator wanted to see the live pages first). The refiner-bound defect the model found is confirmed and fixed upstream (#2787).
+- **Art:** `plan/art-pipeline.md`. Windows of about 100 min, asked of macuahuitl-fedora one at a time, interleaved with other
+  work (the operator ruled: no fixed nightly window). Done: Fermat (6), windows 1 and 2. Left: windows 3 to 5
+  (`lean/art/batch/site-3..5.json`), `retry-1.json` (Erdős 1084, 835) and `retry-2.json` (zeta, Mertens 3), and Erdős 269's
+  exact drops. An indoor scene must name its greenhouse; review every 40-step final against its 24-step render.
+- **Use the Local Experts first** (operator's direction), grep only as a reported fallback.
+- **Pitfalls met today:** a sub-agent that `git switch`es the main checkout pulls work out from under you (give it a worktree);
+  the warm Lean serves stale imports after a rebuilt dependency (restart `lean-search`); a queued heavy ticket may stay "holding:
+  memory" after memory frees (resubmit); check_proofs now marks a Lean that never ran as unfinished, not rejected.
 
 ## Evening of 2026-12-23 (after the restart)
 

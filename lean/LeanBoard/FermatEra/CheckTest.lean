@@ -33,6 +33,10 @@ theorem tactics (a b : ℕ) : (a + b) ^ 2 = a ^ 2 + 2 * a * b + b ^ 2 ∧ Nat.gc
 
 end Ok
 
+-- True is allowed. Reject the local assumption even through another declaration.
+axiom planted : True
+theorem usesPlanted : True := planted
+
 namespace Bad
 
 theorem sqrt_four : Real.sqrt 4 = 2 := by

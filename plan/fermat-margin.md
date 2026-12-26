@@ -72,6 +72,31 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   allowlist alone; era check: 344 constants, all allowed, 5 from the library; standard axioms. Nothing was missing from the
   library. Lessons for the list: `nlinarith` leaves `mul_nonneg_of_nonpos_of_nonpos` and `Function.swap`; `linarith` on `≤`
   goals leaves `le_of_not_gt`; `linear_combination` on `(2a+1)^4` leaves `Nat.pow`.
-- **Next:** the trial on the general case (part 5: one agent, 200,000 tokens, then stop and report), with the operator's go;
-  a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
-  hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.
+- **Trial 1 (2026-12-25, operator's go; pre-registered in `lean/journal/fermat-margin/trial-1/README.md`):** one slim agent,
+  about 161k tokens, 16 checks. Proved with the era list: fractions ⇔ whole numbers for every n (the operator's idea; it is the
+  same question, so no way around), the reduction to 4 and the odd primes, the exponent 4 (x⁴ + y⁴ ≠ z⁴), and for the odd
+  primes the factorisation, the common measure of the factors, the first case for 3 (mod 9) and "11 measures xyz" for 5
+  (Sophie Germain). Broke where expected: no p-th-power form of `coprime_mul_eq_sq`, and past it Lamé's trap; remainders
+  stop at Schur. Report: `lean/journal/fermat-margin/trial-1/report.md`.
+- **Findings of trial 1 for the list (not changed during the trial):** `Nat.Prime` is refused, so the library's own
+  `euclid_VII_31` is unusable in a checked proof (a defect of ours: restate it with Euclid's prime, or allow `Nat.Prime`);
+  ℚ is refused although the period worked in fractions; division with remainder works only by 2 (Euclid VII.1 is division with
+  remainder); `omega` on ℕ, `induction` and `rcases` leave refused lemmas.
+- **Trial 2 (2026-12-25, operator's go; pre-registered in `lean/journal/fermat-margin/trial-2/README.md`):** the library
+  repaired first (Euclid's prime, division with remainder, coprime factors of an odd power; 17 statements, no fidelity gaps).
+  One agent, about 183k tokens, 9 checks. Proved: Sophie Germain's first case for 3 and 5 (auxiliary primes 7, 11) and in
+  general given two side conditions; Abel's relations for every prime in the first case; the exponent 3 from one assumption,
+  `EulerCube` (p² + 3q² a cube ⇒ p, q from Euler's formulas), tested on all 214 cases up to s = 400, whose proof needs
+  a + b√−3. The general prime stops after Abel's relations, as pre-registered; the second case was not tried.
+  Still missing: Fermat's little theorem, the theory of x² + 3y², order facts on products (`mul_pos`). Report:
+  `lean/journal/fermat-margin/trial-2/report.md`.
+- **Trial 3 (2026-12-26, operator's go; pre-registered in `lean/journal/fermat-margin/trial-3/README.md`):** two of Fermat's own
+  claims added first (little theorem, 1640; primes 3n + 1 as c² + 3d², 1654), and `mul_pos`, `mul_nonneg` on the list (19 statements,
+  no fidelity gaps). One agent, about 121k tokens, 30 checks. Proved: `EulerCube`, so **the exponent 3 with nothing assumed**, using
+  neither claim; and Sophie Germain's first case for every odd prime p with 2p + 1 prime, from the little theorem. The general odd prime
+  stays at Lamé's step. Report: `lean/journal/fermat-margin/trial-3/report.md`. An independent review was asked of Codex.
+- **Findings of trial 3 (not changed during the trial):** no fact about remainders by 3 is on the list, so the claim of 1654 can hardly be
+  used as stated (`q % 3 = 1`; say `q = 3n + 1`); the prefix `Mathlib.Meta.NormNum.` also admits general facts such as `isInt_emod`, so
+  review the prefixes.
+- **Next, each with the operator's go:** the exponent 5 (the fifth-power lemma for P² − 5Q²; signs and infinitely many units are new);
+  the second case for a general p; the prefixes; a test set for the judges not written by Claude (asked of Codex); the search filter.

@@ -1,4 +1,4 @@
-// The page /review/, "Needs quick human review!", and the small mark that leads to it from other pages.
+// The pages /human-needed/ (design: openspec/changes/human-needed/), and the small mark that leads to them from other pages.
 // Lean checks proofs. Whether a Lean statement says what we claim in words, only a person can tell. The texts are in
 // lean/review-guide.json. Who has read what is in lean/reviews.json, which only a person edits.
 import { createHash } from 'node:crypto';
@@ -6,11 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { declarations, named, math } from './proof-page.mjs';
 import { ROOT, REPO, read, esc, day, shell, picture, themes, motif, accentStyle } from './site-lib.mjs';
 
-const PAGE = 'https://lean.tlatoani.net/review/';
+const PAGE = 'https://lean.tlatoani.net/human-needed/';
 export const guide = () => JSON.parse(read('lean/review-guide.json'));
 
 // ---- who has read what ------------------------------------------------------------------------------
-const facts = () => ({
+export const facts = () => ({
   modules: Object.fromEntries(JSON.parse(read('lean/problems.json')).problems.map((p) => [p.id, p.module])),
   problems: JSON.parse(read('assets/problems.json')).problems,
   reviews: JSON.parse(read('lean/reviews.json')),
@@ -35,7 +35,7 @@ const proved = (f) => f.problems.filter((p) => p.check?.level === 'kernel-checke
 export function reviewBadge(id, f = (known ??= facts())) {
   if (!proved(f).some((p) => p.id === id)) return '';
   const r = reviewOf(id, f);
-  return `<a class="chip ${r ? 's-checked' : 's-pending'}" href="/review/#${esc(id)}">${r ? `Statement read by a person on ${day(r.date)}` : 'Needs quick human review'}</a>`;
+  return `<a class="chip ${r ? 's-checked' : 's-pending'}" href="/human-needed/${esc(id)}/">${r ? `Statement read by a person on ${day(r.date)}` : 'Human Needed: not read yet'}</a>`;
 }
 /** { read, of }: how many of the theorems with a proof here have a statement that a person has read. */
 export function reviewCount(f = (known ??= facts())) {
@@ -43,16 +43,41 @@ export function reviewCount(f = (known ??= facts())) {
   return { read: all.filter((p) => reviewOf(p.id, f)).length, of: all.length };
 }
 
+// ---- what waits, what is done, and how long it is ------------------------------------------------------
+/** { waiting: [entry], done: [{ t, date }] }: every theorem with a proof here, once. Waiting by level, then in the order
+ *  of the guide; done by date, the newest first. An unknown level stops the build. */
+export function order(f = (known ??= facts()), g = guide()) {
+  const levels = g.levels.map((l) => l.id), ids = new Set(proved(f).map((p) => p.id));
+  for (const t of g.theorems) if (!levels.includes(t.level)) throw new Error(`lean/review-guide.json: ${t.id} needs a level (${levels.join(', ')}), not ${t.level}`);
+  const all = g.theorems.filter((t) => ids.has(t.id)).sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level)).map((t) => ({ t, date: reviewOf(t.id, f)?.date }));
+  return { waiting: all.filter((x) => !x.date).map((x) => x.t), done: all.filter((x) => x.date).sort((a, b) => b.date.localeCompare(a.date)) };
+}
+/** How many statements need only school maths and still wait: for the call on other pages. */
+export const easyOnes = () => order().waiting.filter((t) => t.level === 'school').length;
+
+/** An estimate from the length alone, by the rule in the guide. Nobody has been timed. */
+export function minutes(words, lines, r = guide().reading) {
+  // In seconds times words per minute, so that an exact multiple is not rounded up by a rounding error.
+  const per = 60 * r.wordsPerMinute;
+  return Math.max(1, Math.ceil((words * 60 + lines * r.secondsPerLeanLine * r.wordsPerMinute) / (per * r.roundTo))) * r.roundTo;
+}
+export function lengthOf(t, plain, g = guide()) {
+  const { claim, defs } = lean(t.id), n = (s) => s.trim().split(/\s+/).filter(Boolean).length, lines = (s) => s.split('\n').length;
+  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...t.questions];
+  return { words: texts.reduce((a, s) => a + n(s), 0), lines: lines(claim) + defs.reduce((a, d) => a + lines(d.body), 0) };
+}
+
 // ---- the answer: a GitHub issue, or a text to send -----------------------------------------------------
 export const TEMPLATE = 'statement-review.yml';
 export const FIELDS = ['theorem', 'commit', 'hash', 'answers']; // ids in .github/ISSUE_TEMPLATE/statement-review.yml
+// site/human.js looks for "Yes / no / not sure:" and for "Anything else:", and writes the reader's choices there.
 const answers = (t) => t.questions.map((q, i) => `${i + 1}. ${q}\nYes / no / not sure: `).join('\n\n');
 export function issueUrl(t, p, version) {
   const q = { template: TEMPLATE, title: `Statement review: ${p.title}`, theorem: `${p.title} (${t.id})`, commit: version.commit, hash: version.hashes, answers: answers(t) };
   return `${REPO}/issues/new?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
 }
 export const plainText = (t, p, version) => `Review of a Lean statement: ${p.title}
-${PAGE}#${t.id}
+${PAGE}${t.id}/
 Commit: ${version.commit}
 Hash:
 ${version.hashes}
@@ -64,11 +89,12 @@ Anything else:
 May the public record name you, and how? (leave empty for no):
 `;
 
-// ---- the page -----------------------------------------------------------------------------------------
+// ---- the pages ----------------------------------------------------------------------------------------
 const inline = (s) => s.split(/(\$[^$]+\$|`[^`]+`)/).map((x) => (x.startsWith('$') ? math(x.slice(1, -1)) : x.startsWith('`') ? `<code>${esc(x.slice(1, -1))}</code>` : esc(x))).join('')
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 const list = (items) => `<ul>${items.map((x) => `<li>${inline(x)}</li>`).join('\n')}</ul>`;
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const word = (n) => words[n] ?? String(n);
 
 // The statement and the definitions it needs, straight from the Lean files.
 export function lean(id, f = (known ??= facts())) {
@@ -93,79 +119,190 @@ function versionOf(files, lock) {
   return { commit, hashes: files.map((p) => `${p} ${lock[p]}`).join('\n') };
 }
 
-function entry(t, p, i, colour, f, g, th) {
-  const code = lean(t.id, f), v = versionOf(code.files, f.lock), pre = (c) => colour(c).replace('class="shiki"', 'class="shiki stmt"');
-  const reading = (rows) => `<dl class="read">${rows.map(([c, r]) => `<div><dt><code>${esc(c)}</code></dt><dd>${inline(r)}</dd></div>`).join('\n')}</dl>`;
-  return `<details class="rev themed" style="${accentStyle(th.problems[t.id])}"${i ? '' : ' open'}><summary><h3>${i + 1}. ${esc(p.title)}</h3></summary>
-<div class="anchor" id="${esc(t.id)}"><p>${reviewBadge(t.id, f)} <span class="small">${esc(t.subject)}. You should know ${esc(t.know)}.</span></p>
-<div class="says"><div><h4>What we claim, in words</h4><p>${inline(t.words)}</p>
-<p class="small">For everybody, on its own page: “${esc(p.plain)}”</p></div><div class="motif">${motif(th.problems[t.id])}</div></div>
-<div class="formula">${math(t.tex, true)}</div>
-<div class="weak"><h4>What is weak about it, as far as we know</h4>${list(t.weak)}</div>
-<h4>The exact Lean statement</h4>
-${code.context.map(pre).join('')}${pre(code.whole)}
-<h4>Read it piece by piece</h4>${reading(t.lines)}
-${code.defs.length ? `<h4>The definitions it uses</h4>${code.defs.map((d) => `<p>${inline(g.definitions[d.key])}</p>${pre(d.code)}`).join('\n')}` : '<p class="small">Everything else in it comes from Mathlib, Lean’s library of mathematics.</p>'}
-${t.traps.length ? `<h4>Where Lean could mislead you here</h4>${list(t.traps)}` : ''}
-<div class="ask"><h4>Our questions</h4><p>Yes, no, or not sure:</p><ol>${t.questions.map((q) => `<li>${esc(q)}</li>`).join('\n')}</ol>
-<p><a class="btn go" href="${esc(issueUrl(t, p, v))}" target="_blank" rel="noopener">Answer on GitHub (new tab)</a></p>
-<p class="small"><strong>An issue is public</strong>, and so is your GitHub name. The questions are filled in for you. You need a GitHub account, and nothing is sent until you press GitHub’s own button.</p>
-<details><summary>No GitHub account? Copy this text</summary><p>Click the text to select all of it, copy it, write your answers in, and send it to the person who gave you this link. If nobody did, please use GitHub.</p>
-<pre class="plain take" tabindex="0" role="group" aria-label="The questions as plain text">${esc(plainText(t, p, v))}</pre></details></div>
-<p class="small">Your answer counts for this text only: ${code.files.map((x) => `<a href="${REPO}/blob/${v.commit}/lean/${x}">${esc(x.split('/').pop())}</a>, hash <code title="${f.lock[x]}">${f.lock[x].slice(0, 12)}…</code>`).join('; ')}. <a href="/p/${esc(t.id)}/">The proof, explained</a>. <a href="#list">Back to the list</a>.</p></div></details>`;
+const HOME = '/human-needed/', SECOND = 'A second look still helps.';
+const ANSWERS = `${REPO}/issues?q=is%3Aissue+in%3Atitle+%22Statement+review%22`;
+const answersLink = (text) => `<a href="${ANSWERS}">${text}</a>`;
+const go = (href, text, more = '') => `<a class="btn go" href="${esc(href)}"${more}>${esc(text)}</a>`;
+const steps = [['', 'The claim'], ['compare/', 'Compare'], ['answer/', 'Answer']];
+
+// One entry with everything its three pages need. The version is looked up once: it asks git.
+function item(t, p, f, g) {
+  const code = lean(t.id, f), n = lengthOf(t, p.plain, g);
+  return { t, p: { ...p, title: t.title ?? p.title }, href: `${HOME}${t.id}/`, code, version: versionOf(code.files, f.lock), date: reviewOf(t.id, f)?.date, minutes: minutes(n.words, n.lines, g.reading) };
 }
 
-export function reviewPage(colour) {
-  const f = (known ??= facts()), g = guide(), th = themes(), n = reviewCount(f), all = proved(f);
-  const missing = all.filter((p) => !g.theorems.some((t) => t.id === p.id));
-  if (missing.length) throw new Error(`lean/review-guide.json: no entry for ${missing.map((p) => p.id).join(', ')}`);
-  const ts = g.theorems.map((t) => [t, all.find((p) => p.id === t.id)]).filter(([, p]) => p);
-  const first = ts.find(([t]) => !reviewOf(t.id, f)) ?? ts[0], pic = picture('review', '(min-width:50rem) 48rem, 100vw');
-  const row = ([t, p]) => { const c = lean(t.id, f), lines = c.claim.split('\n').length + c.defs.reduce((a, d) => a + d.body.split('\n').length, 0);
-    return `<li><a href="#${esc(t.id)}">${esc(p.title)}</a> <span class="small">${esc(t.subject)}. ${plural(lines, 'line')} of Lean${c.defs.length ? `, with ${plural(c.defs.length, 'definition')}` : ''}.${reviewOf(t.id, f) ? ' <strong>Read by a person.</strong>' : ''}</span></li>`; };
+function landing(items, f, g) {
+  const n = reviewCount(f), { waiting, done } = order(f, g), of = (t) => items.get(t.id), left = waiting.length;
+  const byLevel = g.levels.map((l) => ({ ...l, all: waiting.filter((t) => t.level === l.id) })).filter((l) => l.all.length);
+  const easy = waiting.filter((t) => t.level === 'school').length;
+  const first = waiting[0] ?? order({ ...f, reviews: [] }, g).waiting[0];
+  const q = [...items.values()].map((x) => x.t.questions.length), [few, many] = [Math.min(...q), Math.max(...q)];
+  const times = [...items.values()].map((x) => x.minutes), usual = times.find((m) => times.filter((x) => x === m).length > times.length / 2);
+  const reading = usual ? `Most are about ${usual} minutes of reading.` : `They are about ${Math.min(...times)} to ${Math.max(...times)} minutes of reading.`;
+  const row = (t, text) => `<li id="${esc(t.id)}"><a href="${of(t).href}">${esc(of(t).p.title)}</a> <span class="small">${text}</span></li>`;
+  const people = `<p>People’s answers are public. ${answersLink('See them on GitHub')}.</p>`;
   return shell({
-    title: 'Needs quick human review! · Lean progress board', current: '/review/', assets: ['/review.css'],
-    description: `Lean checked our proofs. Nobody has checked that the Lean statements say what we claim. ${n.read} of ${n.of} read by a person.`,
+    title: 'Human Needed · Lean progress board', current: HOME, assets: ['/review.css', '/human.js'],
+    description: left ? `${n.of} computer-checked proofs need a person to check that their statements say what we mean. You need no Lean${easy ? `, and ${word(easy)} need${easy === 1 ? 's' : ''} only school maths` : ''}.`
+      : `People have read the statements of all ${n.of} computer-checked proofs. ${SECOND}`,
     body: `
 <main id="main">
-${pic ? `<figure class="scene">${pic}</figure>` : ''}
-<div class="intro"><p class="kicker">For mathematicians. You need no Lean.</p><h1>Needs quick human review!</h1>
-<p class="lead">Lean, a program that checks proofs, has accepted our proofs of ${n.of} known theorems. It confirms that each proof proves the statement written in Lean. It cannot tell whether that statement says what we claim in words. ${n.read ? 'For most of them, nobody' : 'Nobody'} has checked that yet. You can.</p>
-<p class="count"><strong>${n.read} of ${n.of}</strong> read by a person</p>
-<p><a class="btn go" href="#${esc(first[0].id)}">Start with one: ${esc(first[1].title)}</a></p></div>
-<nav class="onpage" aria-label="On this page"><a href="#how">How it works</a><a href="#list">The list</a><a href="#read-lean">Reading Lean</a><a href="#limits">Our limits</a><a href="#next">What happens next</a></nav>
+<h1>Human Needed</h1>
+<p>This site has proofs of ${n.of} theorems: facts of mathematics that were already known. We start with known facts to test our method before trying unsolved ones. AI wrote the proofs. A computer program called Lean checked every step of them.</p>
+<p>But Lean reads only its own language, so each theorem had to be translated into it. AI did most of that too. Lean cannot tell us whether a translation still says what we mean. ${left ? 'For that, we need a person.' : `For that we asked people, and somebody has now read each one. ${SECOND}`}</p>
+<p class="count"><strong>${n.read} of ${n.of}</strong> have been read by a person.</p>
+<p>To send your answers you need a free account on GitHub, the public website where this project is kept${g.contact ? `, or you can send them to ${esc(g.contact)}` : ''}.</p>
+<p>${go(of(first).href, !left ? 'Take a second look' : first.level === 'school' ? 'Try an easy one' : 'Start with one')}</p>
+<p class="small">You only need to know ${esc(first.know)}.</p>
 
-<section id="how"><h2>How it works</h2><ol>
-<li>Pick a theorem from your field. One is a real help.</li>
-<li>Read our claim in words, then the Lean statement. We explain every piece of it.</li>
-<li>Answer three or four questions with yes, no or not sure.</li></ol>
-<p>You do <strong>not</strong> need to check the proof, install anything or learn Lean. Checking the proof line by line is Lean’s part.</p></section>
+<h2>What you would do</h2>
+<ol><li>Read one theorem in words.</li>
+<li>Read its translation. We explain every part.</li>
+<li>Answer ${few === many ? word(few) : `${word(few)} ${many - few === 1 ? 'or' : 'to'} ${word(many)}`} questions: yes, no or not sure.</li></ol>
+<p>You do not check the proof, and you do not need to know Lean. ${reading}</p>
 
-<section id="list"><h2>The list</h2><p>In the order that we would like them read. The first are short or matter most to us. Your own field comes before our order.</p>
-<ol class="todo">${ts.map(row).join('\n')}</ol></section>
+<h2>What is waiting</h2>
+${left ? `<p>Choose by what you know.</p>
+${byLevel.map((l, i) => `<details class="wait"${i ? '' : ' open'}><summary><h3>${esc(l.title)}</h3> <span class="n">${l.all.length} waiting</span></summary>
+<p class="small">${esc(l.text)}</p>
+<ul>${l.all.map((t) => row(t, `You should know ${esc(t.know)}. About ${of(t).minutes} minutes of reading.`)).join('\n')}</ul></details>`).join('\n')}
+<p><strong>None of these for you?</strong> That is fine. If you know somebody who studies or teaches mathematics, you could send them this page.${first.level === 'school' ? ' Or try the easy one and tell us where our words lost you. That helps too.' : ''}</p>` : '<p>Nothing is waiting. Thank you.</p>'}
+${done.length ? `
+<h2>Done</h2>
+<ul class="wait">${done.map(({ t, date }) => row(t, `Read by a person on ${day(date)}.`)).join('\n')}</ul>
+` : ''}${people}
 
-<section id="read-lean"><h2>Enough Lean to read a statement</h2>
-<dl class="read">${g.glossary.map(([a, b]) => `<div><dt>${inline(a)}</dt><dd>${inline(b)}</dd></div>`).join('\n')}</dl>
-<h3>The trap to know about</h3>${g.junk.map((x) => `<p>${inline(x)}</p>`).join('\n')}</section>
-
-<section id="theorems"><h2>The theorems</h2>
-${ts.map(([t, p], i) => entry(t, p, i, colour, f, g, th)).join('\n')}</section>
-
-<section id="limits"><h2>Our limits, said plainly</h2><ul>
-<li><strong>There is no new mathematics here.</strong> All ${n.of} theorems were known. For nearly all of them, other people have a Lean proof of the same or a stronger result. <a href="${REPO}/blob/main/plan/prior-art.md">What we found, and where we could not look</a>.</li>
-<li><strong>${n.read ? `A person has read ${n.read} of the ${n.of} statements` : 'No person has reviewed any of these statements'}.</strong> AI models wrote most of them, and copied the others from a public collection. They also wrote the words, the readings and the lists of weaknesses on this page. Those can be wrong too.</li>
-<li><strong>The proofs were written by AI models</strong>, and many are hard to read. We do not offer them as good exposition.</li>
-<li><strong>The models may have learnt these proofs from books.</strong> The proofs are no evidence that a model can find something new.</li>
-<li><strong>Everything was checked on one computer.</strong> Nobody else has told us that they repeated it. You can: each proof page says how.</li>
-<li><strong>Some things are trusted, not proved:</strong> Lean’s three standard axioms, the kernel (the small part of Lean that checks each proof), and the definitions in Mathlib, Lean’s library.</li></ul></section>
-
-<section id="next"><h2>What happens with your answer</h2><ul>
-<li>A person of this project reads it. If it says that the statement is right, they record the review by hand, and the mark on the theorem changes to “Statement read by a person”, with the date.</li>
-<li><strong>A “no” is the most useful answer.</strong> Then the statement or our words must change, and a changed statement needs a new proof.</li>
-<li>One yes does not prove that a statement is correct. It means that one more person has looked.</li>
-<li>A review counts only for the exact text that you read. We record its hash, a fingerprint of the file. If the text changes, the review no longer counts.</li>
-<li>This page has no form and no tracking. We learn only what you send.</li></ul>
-<p>Thank you. This is the part that no program can do for us.</p></section>
+<details><summary>Before you trust us</summary><ul>
+<li><strong>Nothing here is new mathematics.</strong> All ${n.of} theorems were known. For nearly all of them, other people have a Lean proof of the same or a stronger result. <a href="${REPO}/blob/main/plan/prior-art.md">What we found, and where we could not look</a>.</li>
+<li><strong>AI wrote the proofs, most of the translations and the explanations on these pages.</strong> The other translations come from a public collection. Any of it can be wrong.</li>
+<li><strong>AI may have learnt these proofs from books.</strong> They do not show that AI can find something new.</li>
+<li><strong>Everything was checked on one computer.</strong> Nobody else has told us that they repeated it.</li>
+<li><strong>Lean’s check rests on a few things that it trusts:</strong> its three standard axioms, the small core program that checks each step, and the definitions in Mathlib, its public library of mathematics.</li>
+<li><strong>These pages do not track you.</strong> Your choices stay in your browser until you send them yourself.</li></ul></details>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
   });
+}
+
+// What the three pages of a statement share: the way back, the three steps, the name, and the end.
+function stepPage(x, step, th, { title, description, heading, body, script = false }) {
+  const { t, p, href, date } = x;
+  const read = date && step ? `<p class="note">A person read this statement on ${day(date)}. ${SECOND}</p>` : '';
+  return shell({
+    title: `${title}${p.title} · Human Needed`, description, current: `${href}${steps[step][0]}`,
+    themed: true, style: accentStyle(th.problems[t.id]), assets: ['/review.css', ...(script ? ['/human.js'] : [])],
+    body: `
+<main id="main">
+<p class="all"><a href="${HOME}"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol>${steps.map(([s, name], i) => `<li><a href="${href}${s}"${i === step ? ' aria-current="step"' : ''}>${i + 1} ${name}</a></li>`).join('')}</ol></nav>
+${heading ? `<p class="kicker">${esc(p.title)}</p>\n` : ''}<h1>${esc(heading ?? p.title)}</h1>
+${read}${body}
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/${esc(t.id)}/">the proof, explained</a>.</p></footer>`,
+  });
+}
+
+const claimPage = (x, th) => stepPage(x, 0, th, {
+  title: '', description: 'Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.',
+  body: `<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. ${x.date ? 'Somebody has checked that the translation says what we mean, and a second look still helps.' : 'Nobody has checked yet that the translation says what we mean.'} You can, in three short steps. You need no Lean. <a href="${HOME}">What is this about?</a></p>
+<p>You should know ${esc(x.t.know)}. About ${x.minutes} minutes of reading in all, estimated from the length. Not for you? <a href="${HOME}">Choose another</a>.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">${esc(x.p.plain)}</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif">${motif(th.problems[x.t.id])}</div></div>
+<h2>The exact claim</h2>
+<p class="lead">${inline(x.t.words)}</p>
+<details><summary>The same as a formula</summary><div class="formula">${math(x.t.tex, true)}</div></details>
+${x.t.bridge ? `<h2>How the two fit together</h2>\n<p>${inline(x.t.bridge)}</p>\n` : ''}<h2>Weak points we know of</h2>
+${list(x.t.weak)}
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<p class="on">${go(`${x.href}compare/`, 'Next: compare it with Lean')}</p>`,
+});
+
+const pieces = (rows) => `<dl class="read">${rows.map(([c, r]) => `<div><dt>${c}</dt><dd>${r}</dd></div>`).join('\n')}</dl>`;
+// Lean code in a box of its own that can be reached with the keyboard, because it may scroll sideways.
+const box = (colour, code, name) => colour(code).replace('<pre class="shiki">', () => `<pre class="shiki" tabindex="0" role="group" aria-label="${esc(name)}">`);
+
+function comparePage(x, th, g, colour) {
+  const { t, code, version } = x, school = t.level === 'school', n = code.defs.length;
+  const signs = `<details class="signs"${school ? ' open' : ''}><summary>What do the signs mean?</summary>
+${pieces(g.glossary.map((r) => r.map(inline)))}
+<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}</details>`;
+  const lines = pieces(t.lines.map(([c, r]) => [`<code>${esc(c)}</code>`, inline(r)]));
+  return stepPage(x, 1, th, {
+    title: 'Compare: ', description: 'Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.', heading: 'Does the Lean say the same?',
+    body: `<p class="note"><strong>The exact claim.</strong> ${inline(t.words)}</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+${school ? `${signs}\n${lines}` : `${lines}\n${signs}`}
+${n ? `<h2>Names defined for this statement</h2>
+<p>The statement uses ${n === 1 ? 'one name' : `${word(n)} names`} that Lean does not know by itself. The definitions are part of what you check.</p>
+${code.defs.map((d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.code, `The definition of ${d.name} in Lean`)}`).join('\n')}
+` : ''}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
+${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: ${code.files.map((f) => fileLink(f, version)).join(', ')}. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on">${go(`${x.href}answer/`, `Next: ${t.questions.length} questions`)} <a href="${x.href}">Back: the claim</a></p>`,
+  });
+}
+const fileLink = (file, version) => `<a href="${REPO}/blob/${version.commit}/lean/${file}">${esc(file.split('/').pop())}</a>`;
+
+// The fields are hidden until site/human.js serves them, and stand in no form: the page itself sends nothing.
+// [data-js] is shown and [data-nojs] hidden when the script runs.
+function answerPage(x, th, g, f, colour) {
+  const { t, p, code, version } = x, n = t.questions.length;
+  const choice = (i) => ['Yes', 'No', 'Not sure'].map((a) => `<label><input type="radio" name="q${i}" value="${a}"> ${a}</label>`).join('');
+  return stepPage(x, 2, th, {
+    title: 'Answer: ', description: `Step 3 of 3. ${upper(word(n))} questions: yes, no or not sure.`, heading: 'What do you think?', script: true,
+    body: `<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<div id="answers">
+${t.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q)}</legend><div class="choices" data-js hidden>${choice(i + 1)}</div></fieldset>`).join('\n')}
+<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
+</div>
+<details><summary>See the claim and the Lean again</summary><p>${inline(t.words)}</p>
+${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
+<p><a href="${x.href}compare/">All the explanations</a></p></details>
+
+<h2>Send your answers</h2>
+<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
+<p id="cut" class="note" role="status" hidden></p>
+<div class="send">${go(issueUrl(t, p, version), 'Answer on GitHub (new tab)', ' id="github" target="_blank" rel="noopener"')}
+<details><summary>No GitHub account?</summary>
+<p>${g.contact ? `Copy this text and send it to ${esc(g.contact)}, or to the person who gave you the link to this page.` : 'Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that.'} <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
+<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">${esc(plainText(t, p, version))}</pre></details></div>
+<p><a class="sent" href="${HOME}thanks/">I have sent it</a></p>
+<p class="small">Your answer counts for this exact text only: ${code.files.map((file) => `${fileLink(file, version)}, fingerprint <code title="${f.lock[file]}">${f.lock[file].slice(0, 12)}…</code>`).join('; ')}. If the text changes, it needs a new reader.</p>
+<p><a href="${x.href}compare/">Back: compare</a></p>`,
+  });
+}
+const upper = (s) => s[0].toUpperCase() + s.slice(1);
+
+function thanksPage() {
+  const pic = picture('review', '(min-width:50rem) 48rem, 100vw');
+  return shell({
+    title: 'Thank you · Human Needed', description: 'What happens with your answers.', current: `${HOME}thanks/`, assets: ['/review.css'],
+    body: `
+<main id="main">
+<p class="all"><a href="${HOME}"><span aria-hidden="true">←</span> All statements</a></p>
+${pic ? `<figure class="scene">${pic}</figure>` : ''}
+<h1>Thank you</h1>
+<p>If you have pressed GitHub’s button, your answers are there. This page cannot see whether you did.</p>
+<h2>What happens now</h2>
+<ol><li>A person of this project reads your answers.</li>
+<li>If something is wrong, we correct the words or the translation. A changed translation needs a new proof, and a new reader.</li>
+<li>If all is well, that person records it by hand, and the theorem moves to “Done” with the date.</li></ol>
+<p>One yes does not prove that a translation is right. It means that one more person has looked. No program can do that for us.</p>
+<p class="on">${go(HOME, 'Choose another one')} ${answersLink('See all answers on GitHub')}</p>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`,
+  });
+}
+
+/** [[path, html]]: the landing page, three pages for each statement with a checked proof, and the thanks.
+ *  `f` and `g` can be given to see the pages with other reviews or another guide. */
+export function humanPages(colour, f = (known ??= facts()), g = guide()) {
+  const th = themes(), all = proved(f);
+  const missing = all.filter((p) => !g.theorems.some((t) => t.id === p.id));
+  if (missing.length) throw new Error(`lean/review-guide.json: no entry for ${missing.map((p) => p.id).join(', ')}`);
+  const items = new Map(g.theorems.flatMap((t) => { const p = all.find((q) => q.id === t.id); return p ? [[t.id, item(t, p, f, g)]] : []; }));
+  const at = (path, html) => [`site${path}index.html`, html];
+  return [at(HOME, landing(items, f, g)), at(`${HOME}thanks/`, thanksPage()),
+    ...[...items.values()].flatMap((x) => [at(x.href, claimPage(x, th)), at(`${x.href}compare/`, comparePage(x, th, g, colour)), at(`${x.href}answer/`, answerPage(x, th, g, f, colour))])];
 }

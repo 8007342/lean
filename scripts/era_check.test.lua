@@ -17,9 +17,15 @@ ok("include reads the base list", allowed("propext"))
 ok("other names are not", not allowed("Real.sqrt") and not allowed("Nat.Prime.two_le") and not allowed("Complex"))
 ok("names of ours are", allowed("LeanBoard.FermatEra.CheckTest.Ok.small"))
 
+local base = E.read_allow(cwd .. "/lean/FermatEra/allowlist.txt")
+ok("NormNum only allows named helpers", base("Mathlib.Meta.NormNum.isInt_add")
+  and not base("Mathlib.Meta.NormNum.isInt_emod"))
 local M = "LeanBoard.FermatEra.CheckTest"
 local out, code = E.check(M, list, { M .. ".Ok" })
 ok("primes and gcd pass", code == 0 and out:find("ok: %d+ constants, all allowed"), out)
+out, code = E.check(M, list, { M .. ".usesPlanted" }, false)
+ok("a local axiom behind a theorem is refused",
+  code == 1 and out:find("forbidden: local axiom " .. M .. ".planted used by " .. M .. ".usesPlanted", 1, true), out)
 out, code = E.check(M, list, { M .. ".Bad" }, false)
 ok("Real.sqrt is refused", code == 1 and out:find("Real.sqrt\tused by " .. M .. ".Bad.sqrt_four", 1, true), out)
 ok("nothing allowed is reported", not out:find("\n  Eq\t", 1, true) and not out:find("Nat.Prime", 1, true), out)
