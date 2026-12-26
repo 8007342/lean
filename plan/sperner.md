@@ -1,7 +1,11 @@
 # Sperner's lemma: what exists, and what we could state
 
-Status: research, 2026-12-21, by an AI model (Claude). All draft Lean here is **unchecked**: nothing was compiled.
+Status: research, 2026-12-21, by an AI model (Claude). The drafts of A and C are **unchecked**; B has been compiled and proved.
 "Read" means the statement was read in its source at the commit named. Nobody re-ran the other projects' proofs.
+
+**Update 2026-12-26:** statement B is proved here (`lean/LeanBoard/Sperner/Parity.lean`, by Big Pickle in OpenCode, checked by Claude and,
+for the edge cases, by Codex): no `sorry`, the three standard axioms. The statement was compiled unchanged. It is not on the board, because it is
+not the lemma people know (section 4, B). Next is C, for which B is the counting step.
 
 **Links marked † contain proofs or proof outlines.** An agent in the three-arm experiment must not open them.
 
