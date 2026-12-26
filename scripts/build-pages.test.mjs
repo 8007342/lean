@@ -1,7 +1,7 @@
 // node --test scripts/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { counts, trust } from './build-pages.mjs';
+import { counts, loadColour, trust } from './build-pages.mjs';
 
 const levels = [undefined, 'kernel-checked', 'has-sorry', 'extra-axioms', 'rejected', 'unfinished', 'stale'];
 const all = levels.flatMap((level) => [undefined, { date: '2026-12-20' }].map((review) => ({
@@ -17,6 +17,14 @@ test('only a kernel-checked proof is called accepted', () => {
 });
 test('a page with Lean here says whether a human has proof-read it', () => {
   for (const c of all.filter((x) => x.level)) assert.equal(c.lines.includes('No human has proof-read this yet.'), !c.review);
+});
+test('a comment in Lean code has one colour, whatever words are in it', async () => {
+  const colour = await loadColour();
+  const src = ['theorem a : 1 = 1 := by', '  -- the fluid at', '    -- rest with a force, from here', '  /- a block with', '     words from /- an inner -/ have -/', '  rfl -- by 1', '  exact f "from" with'];
+  const lines = colour(src.join('\n')).match(/<code>([\s\S]*)<\/code>/)[1].split('\n');
+  const inside = (l) => l.replace(/<span class="h3">[^<]*<\/span>/g, '').trim();
+  for (const i of [1, 2, 3, 4]) assert.equal(inside(lines[i]), '', src[i]);
+  assert.equal(inside(lines[5]), 'rfl'); assert.match(lines[6], /<span class="h2"> ?with<\/span>/, 'code after a comment is code again');
 });
 test('no page overclaims', () => {
   for (const c of all) assert.doesNotMatch(c.lines.slice(1).join(' '), /\b(first|solved|settles|breakthrough)\b/i);
