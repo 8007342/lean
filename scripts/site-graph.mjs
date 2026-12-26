@@ -46,7 +46,7 @@ export function build({ problems, modules }) {
     const [module, full] = d.key.split(':');
     const path = `lean/${module.replace(/\./g, '/')}.lean`;
     const [, part, top] = module.split('.');
-    const p = part === 'Defs' ? defsOf[top] : problemOf[top];
+    const p = part === 'Defs' ? defsOf[top] : problemOf[part === 'Proofs' ? top : part]; // LeanBoard/Sperner/ holds the lemmas of Proofs/Sperner.lean
     if (!p) throw new Error(`lean/graph.json has ${d.key}, which belongs to no problem of lean/problems.json: run lua tools/graph/make.lua`);
     const f = file(path);
     const src = f.decls.filter((x) => full === x.name || full.endsWith(`.${x.name}`) || (x.kind === 'notation' && x.start < d.line && d.line <= x.end))

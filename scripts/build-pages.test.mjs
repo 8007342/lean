@@ -210,7 +210,8 @@ const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
   const dir = `lean/LeanBoard/Proofs/${m}`;
   const stmt = read(`lean/LeanBoard/Statements/${m}.lean`);
   const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), `${dir}.lean`,
-    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : [])];
+    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : []),
+    ...(p.id === 'mathlib-sperner' ? ['Facet', 'Incidence', 'Parity', 'Simplex'].map((f) => `lean/LeanBoard/Sperner/${f}.lean`) : [])]; // imported, not in Proofs/
   const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
   return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, decls: files.flatMap((f) => declarations(read(f)).map((d) => ({ ...d, src: read(f) }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
 });

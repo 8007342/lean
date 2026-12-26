@@ -59,6 +59,6 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 - [x] 6.8 The browser's own Back button from the thanks page may show the old answers (page kept in memory): clear them there too, but not when
   the browser refuses storage; with a test
 - [x] 6.9 Words such as `with` and `from` inside indented Lean comments are coloured as code
-- [ ] 6.10 The corrections of `research/lean/words-audit.md` (Antigravity; the three discrepancies checked against the Lean by Claude): `ns-clay-definitions`
+- [x] 6.10 The corrections of `research/lean/words-audit.md` (Antigravity; the three discrepancies checked against the Lean by Claude): `ns-clay-definitions`
   (no force and pressure 0 in (2), dimension 3 in (3), t ≥ 0 in the definition), `erdos-889-v0-gt-1` (n + k = 0 has no prime factors in Lean),
   `polya-vinogradov` (M, N natural numbers in the formula), and the small notes on `fermat-right-triangle`, `smooth-extension`, `ns-square-blowup`

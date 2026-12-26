@@ -50,11 +50,19 @@ for kind, a, b in ("\n" .. out):gmatch("\n([OM])\t([^\t\n]+)\t([^\n]+)") do
 end
 table.sort(order, function(a, b) if a.module ~= b.module then return a.module < b.module end return a.line < b.line end)
 
--- One proof is one theorem of the board: its file and the files of its lemmas, LeanBoard.Proofs.X and below.
-local proofs = {}
+-- One proof is one theorem of the board: its file and the files of its lemmas, LeanBoard.Proofs.X and below, and
+-- LeanBoard.X and below where the proof imports those.
+local function proof_of(module)
+  local x = module:match("^LeanBoard%.Proofs%.(%w+)")
+  if x then return x end
+  x = module:match("^LeanBoard%.(%w+)%.")
+  return x ~= "Defs" and x or nil
+end
+local proofs, folders = {}, { "LeanBoard/Proofs", "LeanBoard/Defs" }
 for _, d in ipairs(order) do
-  local x = d.module:match("^LeanBoard%.Proofs%.(%w+)")
+  local x = proof_of(d.module)
   if x then
+    if not d.module:find("^LeanBoard%.Proofs%.") then folders[#folders + 1] = (d.module:gsub("%.", "/") .. ".lean") end
     proofs[x] = proofs[x] or { seen = {}, n = 0 }
     for _, t in ipairs(d.mathlib) do
       if not proofs[x].seen[t] then proofs[x].seen[t] = true; proofs[x].n = proofs[x].n + 1 end
@@ -81,7 +89,7 @@ local function lines(l) return "[\n    " .. table.concat(l, ",\n    ") .. "\n  ]
 local D, T, P, F, chosen = {}, {}, {}, {}, {}
 for _, d in ipairs(order) do
   local kept = {}
-  for _, t in ipairs(d.mathlib) do if keep(theorem[t]) then kept[#kept + 1] = t; if d.module:find("^LeanBoard%.Proofs") then chosen[t] = true end end end
+  for _, t in ipairs(d.mathlib) do if keep(theorem[t]) then kept[#kept + 1] = t; if proof_of(d.module) then chosen[t] = true end end end
   D[#D + 1] = ("{ \"key\": %s, \"kind\": %s, \"line\": %d, \"uses\": %s, \"mathlib\": %s, \"mathlibAll\": %d }")
     :format(str(d.key), str(d.kind), d.line, strs(d.uses), strs(kept), #d.mathlib)
 end
@@ -97,7 +105,7 @@ for x in pairs(proofs) do ps[#ps + 1] = x end
 table.sort(ps)
 for _, x in ipairs(ps) do P[#P + 1] = ("%s: %d"):format(str(x), proofs[x].n) end
 -- The git name of each file, so that a test can say when this data is older than the proofs.
-for sha, path in sh("cd " .. q(LEAN) .. " && git ls-files -s -- LeanBoard/Proofs LeanBoard/Defs"):gmatch("%d+ (%x+) %d\t([^\n]+)") do F[#F + 1] = str(path) .. ": " .. str(sha) end
+for sha, path in sh("cd " .. q(LEAN) .. " && git ls-files -s -- " .. table.concat(folders, " ")):gmatch("%d+ (%x+) %d\t([^\n]+)") do F[#F + 1] = str(path) .. ": " .. str(sha) end
 table.sort(F)
 
 local f = assert(io.open(ROOT .. "/lean/graph.json", "w"))

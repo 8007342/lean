@@ -1,6 +1,6 @@
 by: Claude
 
-Let $\chi$ be a primitive Dirichlet character modulo $q > 1$. Write $e(t) = e^{2\pi i t}$. We want a bound for $S = \sum_{M \le n < N} \chi(n)$ that does not depend on $M$ and $N$.
+Let $\chi$ be a primitive Dirichlet character modulo $q > 1$. Write $e(t) = e^{2\pi i t}$. We want a bound for $S = \sum_{M \le n < N} \chi(n)$ that does not depend on the natural numbers $M$ and $N$.
 
 ## Trade the character for waves
 lean: gaussSum_mul_sum

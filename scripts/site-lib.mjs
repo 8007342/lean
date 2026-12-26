@@ -1,11 +1,23 @@
 // Shared by the page generators: the page shell with its menu, themes, and the motifs.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const REPO = 'https://github.com/8007342/lean';
 export const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+// The files of a proof, below lean/LeanBoard/: the main file, its lemmas in Proofs/<module>/, and every other file of
+// ours that these import, as Proofs/Sperner.lean does with Sperner/*.lean. Another theorem's proof is not a part.
+export function proofFiles(module) {
+  const base = 'lean/LeanBoard', dir = `Proofs/${module}`;
+  const out = [`${dir}.lean`, ...(existsSync(join(ROOT, base, dir)) ? readdirSync(join(ROOT, base, dir)).filter((f) => f.endsWith('.lean')).sort().map((f) => `${dir}/${f}`) : [])];
+  const own = out.length;
+  for (let i = 0; i < out.length; i++) for (const [, m] of read(`${base}/${out[i]}`).matchAll(/^import LeanBoard\.(?!Proofs\.|Defs\.|Statements\.)([\w.]+)$/gm)) {
+    const f = `${m.replace(/\./g, '/')}.lean`;
+    if (!out.includes(f)) out.push(f);
+  }
+  return [...out.slice(0, own), ...out.slice(own).sort()].map((f) => `${base}/${f}`);
+}
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 // Not toLocaleDateString: a Node without British language data writes American dates, and then the pages differ between computers.
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
