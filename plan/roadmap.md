@@ -72,7 +72,7 @@ Candidates drawn from the research file. Check each is still needed before start
    changing it needs a relaunch, and the host checks whether it fits Lean projects. Worktrees that need builds or `node_modules` go to
    `~/.cache/tillandsias-project/wt/`.
 
-**How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
+**The queue of each forge: `plan/fleet.md`.** How the work is shared (operator, 2026-12-26): Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
 Codex and Antigravity have a large allowance, Big Pickle a small one. No step waits for a message only.
 
 ## Waiting on Tillandsias
