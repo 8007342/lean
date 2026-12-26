@@ -1,0 +1,76 @@
+{
+ "id": "schur-fermat-mod-p",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Each exponent has a bound",
+   "math": "For [[a|every whole number $n \\ge 1$]] there is [[b|a number $N$]] such that the following holds.",
+   "lean": {"from":"statement","mark":{"a":"(n : ℕ) (hn : 1 ≤ n)","b":"∃ N : ℕ,"}},
+   "explain": "`∃` reads “there is”. $N$ comes after $n$ and before the prime $p$. So $N$ may depend on $n$, and must be the same for all $p$. The theorem says that such an $N$ exists, and does not tell its value.",
+   "picture": {"type":"line","set":"ℕ","to":10,"atLeast":1},
+   "miss": [],
+   "ask": "May N depend on the exponent n, but not on the prime p?"
+  },
+  {
+   "kind": "piece",
+   "title": "Every large prime",
+   "math": "Take [[a|any prime $p$]] that is [[b|larger than $N$.]]",
+   "lean": {"from":"statement","mark":{"a":"∀ p : ℕ, p.Prime →","b":"N < p →"}},
+   "explain": "`∀ p : ℕ` reads “for every natural number $p$”, and each arrow reads “then”. So what follows is claimed for every $p$ that is a prime and larger than $N$.",
+   "picture": {"type":"implies","if":"p is a prime larger than N","then":"there is a solution modulo p","not":"p is not a prime, or at most N"},
+   "miss": [
+    {"common":"arrow-one-way","words":"N < p →","here":"For primes up to $N$ nothing is claimed. For the exponent 3 there is no solution modulo 7 or 13."}
+   ],
+   "ask": "Is the claim made for all primes above N, and not only for some of them?"
+  },
+  {
+   "kind": "piece",
+   "title": "Remainders",
+   "math": "There are [[a|remainders $x, y, z$ modulo $p$]] with the properties that follow.",
+   "lean": {"from":"statement","mark":{"a":"∃ x y z : ZMod p"}},
+   "explain": "`ZMod p` holds the $p$ remainders $0, 1, \\dots, p-1$. After each addition or multiplication only the remainder is kept. For example, $3 + 5 = 1$ in `ZMod 7`. As $x, y, z$ come after $p$, they may be different for each $p$.",
+   "miss": [
+    {"words":"ZMod p","text":"An equation in `ZMod p` says that both sides leave the same remainder. They need not be equal as whole numbers.","here":"So this is not a solution of Fermat’s equation in whole numbers."}
+   ],
+   "ask": "Are x, y and z remainders modulo p, and may they be chosen anew for each prime p?"
+  },
+  {
+   "kind": "piece",
+   "title": "None of them zero",
+   "math": "[[a|None of $x$, $y$, $z$ is 0 modulo $p$.]]",
+   "lean": {"from":"statement","mark":{"a":"x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0"}},
+   "explain": "`∧` reads “and”, so all three must be different from 0. Here 0 is the remainder 0. If $x$ is the remainder of a whole number, then “$x$ is not 0” says that $p$ does not divide that number. Without this piece, $0^n + 1^n = 1^n$ would always be a solution.",
+   "miss": [],
+   "ask": "Must all three be nonzero modulo p, not only one or two of them?"
+  },
+  {
+   "kind": "piece",
+   "title": "Fermat’s equation",
+   "math": "[[a|$x^n + y^n \\equiv z^n \\pmod p$.]]",
+   "lean": {"from":"statement","mark":{"a":"x ^ n + y ^ n = z ^ n"}},
+   "explain": "`x ^ n` is $x^n$, and $n$ is the exponent from the beginning. The numbers are remainders, so `=` means equal modulo $p$. Take $n = 3$ and $p = 19$: $1^3 + 4^3 = 65$ and $2^3 = 8$. Both leave the remainder 8 modulo 19.",
+   "miss": [],
+   "ask": "Is it the same exponent n in all three powers, with equality modulo p?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|For every $n \\ge 1$ there is $N$ such that for every prime $p > N$]] there are [[b|$x, y, z$ modulo $p$, none of them 0, with $x^n + y^n \\equiv z^n \\pmod p$.]]",
+   "lean": {"from":"statement","mark":{"a":["(n : ℕ) (hn : 1 ≤ n)","∃ N : ℕ, ∀ p : ℕ, p.Prime → N < p →"],"b":"∃ x y z : ZMod p, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ n + y ^ n = z ^ n"}},
+   "explain": "These are all the pieces together. For the exponent 3, a short program found that 2, 7 and 13 are the only primes below 400 without a solution. The theorem speaks about primes only, not about other moduli.",
+   "picture": {"type":"implies","if":"p is a prime larger than N","then":"there is a solution modulo p","not":"p is not a prime, or at most N"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, with n first, then N, then p, then x, y, z?"
+  },
+  {
+   "kind": "source",
+   "title": "Schur’s theorem of 1916",
+   "math": "I. Schur, 1916: for every exponent $n$ and every large enough prime $p$, the congruence $x^n + y^n \\equiv z^n \\pmod p$ has a solution with $p \\nmid xyz$.",
+   "lean": {"from":"statement"},
+   "explain": "We wrote this statement ourselves. The paper is “Über die Kongruenz $x^m + y^m \\equiv z^m \\pmod p$”, Jahresbericht der DMV 25, pages 114–117. We have not read it. A review in the database zbMATH says that it gives a very simple proof of a theorem of L. E. Dickson, from 1908 and 1909. So Schur was not the first. Schur’s name also stands for a theorem on colouring whole numbers. That one is not claimed here.",
+   "miss": [],
+   "ask": "As far as you know, is this what Schur proved in 1916 about Fermat’s congruence?",
+   "unsure": "If you do not know his paper, “Not sure” is the right answer."
+  }
+ ]
+}

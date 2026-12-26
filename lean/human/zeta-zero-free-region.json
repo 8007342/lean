@@ -1,0 +1,70 @@
+{
+ "id": "zeta-zero-free-region",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "One constant for all heights",
+   "math": "There is [[a|one real number $c > 0$]] that serves [[b|every complex number $s$.]]",
+   "lean": {"from":"statement","mark":{"a":"∃ c : ℝ, 0 < c ∧","b":"∀ s : ℂ,"}},
+   "explain": "`∃` reads “there is”, `∧` reads “and”, and `∀` reads “for every”. As $c$ comes before $s$, it cannot depend on $s$. The theorem does not give a value for $c$.",
+   "miss": [],
+   "ask": "Is c positive and chosen before s, so that one c serves all heights?"
+  },
+  {
+   "kind": "piece",
+   "title": "How high",
+   "math": "Take $s$ with [[a|$|\\operatorname{Im} s| \\ge 3$.]]",
+   "lean": {"from":"statement","mark":{"a":"3 ≤ |s.im| →"}},
+   "explain": "`s.im` is the imaginary part of $s$, its height. The bars take the absolute value. So this holds for $s = 1 + 3i$ and for $s = 1 - 3i$, and not for $s = 1 + 2i$. The arrow reads “then”.",
+   "picture": {"type":"implies","if":"the height |Im s| is 3 or more","then":"the rest of the claim applies","not":"|Im s| is less than 3"},
+   "miss": [
+    {"common":"arrow-one-way","words":"3 ≤ |s.im| →","here":"So nothing is claimed for heights between $-3$ and 3."}
+   ],
+   "ask": "Are all heights from 3 up and from −3 down included, and no others?"
+  },
+  {
+   "kind": "piece",
+   "title": "How far to the left",
+   "math": "Take $s$ with [[a|$\\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9}$.]]",
+   "lean": {"from":"statement","mark":{"a":"1 - c / Real.log |s.im| ^ 9 ≤ s.re →"}},
+   "explain": "`s.re` is the real part of $s$, and `Real.log` is the logarithm with base $e$. The region holds this edge and all that is to the right of it. If $c$ were 1, the edge at height 10 would lie about 0.00055 to the left of 1.",
+   "miss": [
+    {"words":"Real.log |s.im| ^ 9","text":"Lean takes the logarithm first and then the ninth power. It is not the logarithm of a ninth power.","here":"So $c$ is divided by $(\\log |\\operatorname{Im} s|)^9$."},
+    {"words":"c / Real.log |s.im| ^ 9","text":"In Lean, dividing by 0 gives 0. The logarithm of 1 is 0.","here":"The height is at least 3, and $\\log 3$ is about 1.1. So the logarithm is never 0 here."}
+   ],
+   "ask": "Is the ninth power that of the logarithm, and does the edge itself belong to the region?"
+  },
+  {
+   "kind": "piece",
+   "title": "Zeta is not zero",
+   "math": "Then [[a|$\\zeta(s)$]] [[b|is not 0.]]",
+   "lean": {"from":"statement","mark":{"a":"riemannZeta s","b":"≠ 0"}},
+   "explain": "`riemannZeta` is the Riemann zeta function. Where $\\operatorname{Re} s > 1$, it is the sum of $1/n^s$ over $n = 1, 2, 3, \\dots$. The region also reaches further to the left. There `riemannZeta` is the continued function, not the sum.",
+   "picture": {"type":"implies","if":"s lies in this region","then":"ζ(s) is not 0","not":"s lies outside it"},
+   "miss": [
+    {"words":"riemannZeta s","text":"Lean gives zeta a value also at $s = 1$, where mathematics has a pole and no value.","here":"The imaginary part of $s = 1$ is 0, so the condition on the height leaves it out."}
+   ],
+   "ask": "Is this the zeta function continued beyond Re s > 1, and not only the sum of 1/nˢ?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a constant $c > 0$ such that for every complex $s$]] with [[b|$|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9}$,]] [[c|$\\zeta(s) \\ne 0$.]]",
+   "lean": {"from":"statement","mark":{"a":"∃ c : ℝ, 0 < c ∧ ∀ s : ℂ,","b":"3 ≤ |s.im| → 1 - c / Real.log |s.im| ^ 9 ≤ s.re →","c":"riemannZeta s ≠ 0"}},
+   "explain": "These are all the pieces together. The theorem does not say that there are zeros outside the region. It says nothing about them.",
+   "picture": {"type":"implies","if":"s lies in this region","then":"ζ(s) is not 0","not":"s lies outside it"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean?"
+  },
+  {
+   "kind": "source",
+   "title": "A weak form",
+   "math": "C.-J. de la Vallée-Poussin, 1899: there is $c > 0$ with $\\zeta(s) \\ne 0$ for $\\operatorname{Re} s \\ge 1 - c/\\log |\\operatorname{Im} s|$ at large heights. Ours has the ninth power of the logarithm.",
+   "lean": {"from":"statement"},
+   "explain": "We wrote this statement ourselves, and know no book that states it with the ninth power. At heights of 3 or more the logarithm is above 1. So for the same $c$ our region is narrower, and the theorem says less. We know the result of 1899 from a paper by F. Broucke and Sz. Gy. Révész. We have not read the original.",
+   "miss": [],
+   "ask": "Is it clear from our words that this is weaker than de la Vallée-Poussin’s theorem?",
+   "unsure": "If you do not know that theorem, “Not sure” is the right answer."
+  }
+ ]
+}

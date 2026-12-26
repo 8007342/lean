@@ -1,0 +1,93 @@
+{
+ "id": "erdos-835",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The points of the graph",
+   "math": "The vertices of the Johnson graph $J(n,k)$ are [[a|the subsets with exactly $k$ elements]] of [[b|a set of $n$ things.]]",
+   "lean": {"from":"johnson","mark":{"a":"#s = k","b":"Fin n"}},
+   "explain": "`Fin n` is a set of $n$ things: the numbers $0, 1, \\dots, n-1$. `Finset (Fin n)` means the finite subsets of it. The sign `//` reads “such that”, and `#s` counts the elements of $s$. So $J(6,3)$ has 20 vertices.",
+   "miss": [],
+   "ask": "Is every subset with exactly k of the n things a vertex, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "Which subsets are joined",
+   "math": "Two vertices are [[a|joined]] if the two subsets [[b|have exactly $k-1$ elements in common.]]",
+   "lean": {"from":"johnson","mark":{"a":"where Adj s t","b":"#(s.val ∩ t.val) + 1 = k"}},
+   "explain": "After `where` stands what makes up the graph. `Adj s t` reads “$s$ and $t$ are joined”. `s.val` is the subset itself, and `∩` gives the common elements. Take $k = 3$. Then $\\{0,1,2\\}$ and $\\{0,1,5\\}$ share two elements and are joined. But $\\{0,1,2\\}$ and $\\{0,4,5\\}$ share only one, and are not.",
+   "miss": [
+    {"words":"#(s.val ∩ t.val) + 1 = k","text":"For natural numbers Lean has $0 - 1 = 0$. This line adds 1 on the left, and nothing is subtracted.","here":"For $k \\ge 1$, “common elements plus 1 is $k$” says that there are $k-1$. The theorem has $k \\ge 3$."}
+   ],
+   "ask": "Are two subsets joined when they share exactly k − 1 elements, and not when they share fewer, or all k?"
+  },
+  {
+   "kind": "definition",
+   "title": "No direction and no loops",
+   "math": "It is an ordinary graph. [[a|If $s$ is joined to $t$, then $t$ is joined to $s$,]] and [[b|no vertex is joined to itself.]]",
+   "lean": {"from":"johnson","mark":{"a":"symm.symm s t h := by simpa [inter_comm]","b":"loopless.irrefl := by simp +contextual"}},
+   "explain": "These two lines are short proofs. Lean accepts a `SimpleGraph` only together with them. What stands after `:= by` tells Lean how to check the fact. It does not change which vertices are joined.",
+   "miss": [],
+   "ask": "Does the rule “exactly k − 1 in common” have no direction, and does it never join a k-subset to itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The short name",
+   "math": "We write [[a|$J(n,k)$]] for [[b|the graph of the $k$-element subsets of $n$ things.]]",
+   "lean": {"from":"notation-johnson","mark":{"a":"\"J(\" n \", \" k \")\"","b":"johnson n k"}},
+   "explain": "This line only introduces a way of writing. Wherever `J(n, k)` stands, Lean reads `johnson n k`. The signs in quotation marks are what one types.",
+   "miss": [],
+   "ask": "Does the number of things come first in J(n, k), and the size of the subsets second?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which k the claim is about",
+   "math": "Let $k$ be a whole number, [[a|at least 3]] and [[b|at most 8.]]",
+   "lean": {"from":"statement","mark":{"a":"(k : ℕ) (hk : 3 ≤ k)","b":"(hk' : k ≤ 8)"}},
+   "explain": "`hk` and `hk'` are only names for the two conditions. The sign `≤` lets 3 and 8 themselves in. Smaller $k$ behave differently: for $k = 2$ the graph $J(4,2)$ needs exactly $k + 1 = 3$ colours.",
+   "picture": {"type":"implies","if":"k is 3, 4, 5, 6, 7 or 8","then":"k + 1 colours are not enough","not":"k is below 3 or above 8"},
+   "miss": [],
+   "ask": "Is the claim made for exactly the six numbers 3, 4, 5, 6, 7 and 8?"
+  },
+  {
+   "kind": "piece",
+   "title": "The number of colours",
+   "math": "Colour [[b|the vertices of $J(2k,k)$]] so that joined vertices get different colours. Take [[a|the smallest number of colours]] with which this can be done.",
+   "lean": {"from":"statement","mark":{"a":".chromaticNumber","b":"J(2 * k, k)"}},
+   "explain": "`J(2 * k, k)` is the graph of the $k$-element subsets of $2k$ things. `chromaticNumber` is the least number of colours such that no two joined vertices have the same one. Vertices that are not joined may share a colour.",
+   "miss": [
+    {"words":".chromaticNumber","text":"In Lean this value may also be infinity, if no finite number of colours is enough.","here":"This graph has finitely many vertices, so its value is a finite number."}
+   ],
+   "ask": "Is this the least number of colours for the k-subsets of 2k things, when joined subsets must differ?"
+  },
+  {
+   "kind": "piece",
+   "title": "More than k + 1",
+   "math": "This smallest number is [[a|greater than $k+1$.]]",
+   "lean": {"from":"statement","mark":{"a":"> k + 1"}},
+   "explain": "The sign is `>`, not `≥`, so the value $k+1$ does not pass. For $k = 3$ the claim says “more than 4”, which means at least 5. It does not say what the number is.",
+   "miss": [],
+   "ask": "Do both sides say that k + 1 colours are not enough, so that at least k + 2 are needed?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "The graph $J(2k,k)$ has the $k$-element subsets of $2k$ things as vertices, and joins two of them if they share exactly $k-1$ elements. [[a|For $k = 3, 4, 5, 6, 7, 8$]] [[b|its chromatic number is greater than $k+1$.]]",
+   "lean": {"from":"statement","mark":{"a":"(k : ℕ) (hk : 3 ≤ k) (hk' : k ≤ 8)","b":"J(2 * k, k).chromaticNumber > k + 1"}},
+   "explain": "These are all the pieces together: six graphs, with 20, 70, 252, 924, 3432 and 12870 vertices. The theorem claims nothing about any other $k$.",
+   "picture": {"type":"implies","if":"k is 3, 4, 5, 6, 7 or 8","then":"k + 1 colours are not enough","not":"k is below 3 or above 8"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, for these six graphs only?"
+  },
+  {
+   "kind": "source",
+   "title": "Erdős’s question",
+   "math": "Erdős asked about some $k > 2$. Can the $k$-element subsets of $2k$ things get $k+1$ colours so that every subset of $k+1$ things contains all colours? Here “contains” is about its $k$-element subsets.",
+   "lean": {"from":"statement"},
+   "explain": "The Lean is copied from a public collection by Google DeepMind. It says that such a colouring is the same as one of the graph with $k+1$ colours. That step is not in our statement. A. E. Brouwer’s web page, which it cites, has a table of these chromatic numbers. It gives 6, 6 and 8 for $k = 3, 4, 5$, and at least 8, 10 and 10 for $k = 6, 7, 8$. The question for all other $k$ is not answered here.",
+   "miss": [],
+   "ask": "Is Erdős’s question really the same as asking if k + 1 colours are enough for this graph?",
+   "unsure": "If you do not want to work that out, “Not sure” is a good answer."
+  }
+ ]
+}

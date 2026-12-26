@@ -1,0 +1,85 @@
+{
+ "id": "polya-vinogradov",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "One constant for everything",
+   "math": "There is [[a|one real number $C$]] that serves [[b|every modulus $q$ and every character $\\chi$ modulo $q$.]]",
+   "lean": {"from":"statement","mark":{"a":"∃ C : ℝ,","b":"∀ (q : ℕ) (χ : DirichletCharacter ℂ q),"}},
+   "explain": "`∃` reads “there is”, and `∀` reads “for every”. As $C$ comes first, it cannot depend on $q$, on $\\chi$, or on what follows. The theorem does not give a value for $C$.",
+   "miss": [],
+   "ask": "Is C chosen first, so that it depends neither on q nor on χ?"
+  },
+  {
+   "kind": "piece",
+   "title": "Dirichlet characters",
+   "math": "$\\chi$ is [[a|a Dirichlet character modulo $q$ with complex values.]]",
+   "lean": {"from":"statement","mark":{"a":"χ : DirichletCharacter ℂ q"}},
+   "explain": "Such a $\\chi$ gives a complex number to each remainder modulo $q$, with $\\chi(1) = 1$ and $\\chi(ab) = \\chi(a)\\chi(b)$. It is 0 exactly at the remainders that share a factor with $q$. One example modulo 7 has the values $0, 1, 1, -1, 1, -1, -1$ at $0, 1, \\dots, 6$.",
+   "miss": [],
+   "ask": "Is χ allowed to have any complex values that fit these rules, not only 1, −1 and 0?"
+  },
+  {
+   "kind": "piece",
+   "title": "Only primitive characters",
+   "math": "We ask that [[a|$q > 1$]] and that [[b|$\\chi$ is primitive.]]",
+   "lean": {"from":"statement","mark":{"a":"1 < q →","b":"χ.IsPrimitive →"}},
+   "explain": "Each arrow reads “then”, so both are conditions. `IsPrimitive` says that the conductor of $\\chi$ is $q$: $\\chi$ does not come from a character with a smaller modulus. For $q = 1$ the bound would fail, because $\\log 1 = 0$.",
+   "picture": {"type":"implies","if":"q > 1 and χ is primitive","then":"the bound holds for all M and N","not":"q ≤ 1, or χ is not primitive"},
+   "miss": [
+    {"common":"arrow-one-way","words":"χ.IsPrimitive →","here":"So for a character that is not primitive nothing is claimed. The theorem is also known for all characters but the principal ones."}
+   ],
+   "ask": "Is the claim limited to primitive characters with modulus q > 1?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which numbers are summed",
+   "math": "Take [[a|any natural numbers $M$ and $N$,]] and add over [[b|all $n$ with $M \\le n < N$.]]",
+   "lean": {"from":"statement","mark":{"a":"∀ M N : ℕ,","b":"n ∈ Finset.Ico M N"}},
+   "explain": "`Finset.Ico M N` holds the whole numbers from $M$ on that are less than $N$. For example, `Ico 2 5` holds 2, 3 and 4.",
+   "miss": [
+    {"words":"Finset.Ico M N","text":"$M$ is in and $N$ is out. If $N \\le M$, nothing is in it.","here":"A sum over nothing is 0."},
+    {"words":"M N : ℕ","text":"$M$ and $N$ are natural numbers, so they are at least 0.","here":"A stretch that begins at a negative number is not mentioned."}
+   ],
+   "ask": "Is M included and N left out, for stretches of any length that start at 0 or later?"
+  },
+  {
+   "kind": "piece",
+   "title": "The size of the sum",
+   "math": "Add [[a|the values $\\chi(n)$]] and take [[b|the absolute value]] of the sum: $\\left|\\sum \\chi(n)\\right|$.",
+   "lean": {"from":"statement","mark":{"a":"χ (n : ZMod q)","b":["[[‖]]∑","χ (n : ZMod q)[[‖]]"]}},
+   "explain": "`(n : ZMod q)` is the remainder of $n$ modulo $q$, and $\\chi$ gives its value there. `‖ … ‖` is the absolute value of a complex number. For the values $1, 1, -1, 1, -1, -1$ the sum is 0. Their absolute values would add up to 6.",
+   "miss": [],
+   "ask": "Is the absolute value taken once, of the finished sum, and not of each χ(n)?"
+  },
+  {
+   "kind": "piece",
+   "title": "The bound",
+   "math": "The absolute value of the sum is [[a|at most $C \\sqrt q \\, \\log q$.]]",
+   "lean": {"from":"statement","mark":{"a":"≤ C * √q * Real.log q"}},
+   "explain": "`√q` is the square root of $q$, and `Real.log` is the logarithm with base $e$. Only $C$ and $q$ occur here. For $q = 7$, $\\sqrt q \\log q$ is about 5.15. For our example modulo 7, no stretch has a sum of absolute value more than 2.",
+   "miss": [],
+   "ask": "Is the bound C times √q times log q, without the length N − M in it?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a constant $C$ such that for every $q > 1$, every primitive Dirichlet character $\\chi$ modulo $q$ and all natural numbers $M, N$,]] [[b|$\\left|\\sum_{M \\le n < N} \\chi(n)\\right| \\le C \\sqrt q \\, \\log q$.]]",
+   "lean": {"from":"statement","mark":{"a":["∃ C : ℝ, ∀ (q : ℕ) (χ : DirichletCharacter ℂ q), 1 < q → χ.IsPrimitive →","∀ M N : ℕ,"],"b":"‖∑ n ∈ Finset.Ico M N, χ (n : ZMod q)‖ ≤ C * √q * Real.log q"}},
+   "explain": "These are all the pieces together. The theorem says that some $C$ exists, and gives no value.",
+   "picture": {"type":"implies","if":"q > 1 and χ is primitive","then":"the bound holds for all M and N","not":"q ≤ 1, or χ is not primitive"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean?"
+  },
+  {
+   "kind": "source",
+   "title": "The inequality of 1918",
+   "math": "G. Pólya and I. M. Vinogradov, 1918: $\\left|\\sum \\chi(n)\\right|$ over any stretch of whole numbers is at most a constant times $\\sqrt q \\, \\log q$.",
+   "lean": {"from":"statement"},
+   "explain": "We wrote this statement ourselves. Wikipedia says that both proved it in 1918, independently, for every character that is not principal. We have not read their papers. Ours treats fewer cases: only primitive characters, and only stretches from 0 on.",
+   "miss": [],
+   "ask": "Is it fair to call this form, with primitive characters only, the Pólya–Vinogradov inequality?",
+   "unsure": "If you do not know the theorem, “Not sure” is the right answer."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "id": "erdos-1084-easy-upper-d2",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "Pairs of points",
+   "math": "Take a finite set $s$ of points, and look at [[a|the pairs of two points of $s$.]] A pair has no first and no second point.",
+   "lean": {"from":"unitDistNum","mark":{"a":"p ∈ s.sym2"}},
+   "explain": "`s.sym2` is the set of all pairs from $s$ without an order: the pair of $x$ and $y$ is the pair of $y$ and $x$. The letter $p$ stands for one pair. The brackets `{p ∈ … | …}` keep the pairs that pass the test after the bar.",
+   "miss": [
+    {"words":"s.sym2","text":"This set also has each point paired with itself. For 3 points it holds 6 pairs, not 3.","here":"A point has distance 0 from itself. So the test `= 1` after the bar drops these pairs."}
+   ],
+   "ask": "Is each pair of two different points counted once, and not once for each order?"
+  },
+  {
+   "kind": "definition",
+   "title": "Exactly 1 apart",
+   "math": "Count [[b|how many]] pairs have their two points [[a|at distance exactly 1.]]",
+   "lean": {"from":"unitDistNum","mark":{"a":"dist p.out.1 p.out.2 = 1","b":"[[#]]{p ∈"}},
+   "explain": "`p.out.1` and `p.out.2` are the two points of the pair $p$, and `dist` is their distance. The sign `#` counts. The corners of a square with side 1 give 4: the sides count, and the diagonals are longer than 1.",
+   "miss": [
+    {"words":"p.out.1 p.out.2","text":"`p.out` puts the pair in some order, and does not tell which.","here":"The distance from $x$ to $y$ is the distance from $y$ to $x$, so the order plays no part."}
+   ],
+   "ask": "Does a pair count only if its distance is exactly 1, neither less nor more?"
+  },
+  {
+   "kind": "definition",
+   "title": "Not too close",
+   "math": "[[a|Any two different points of $s$]] are [[b|at distance at least $\\varepsilon$.]]",
+   "lean": {"from":"Metric.IsSeparated'","mark":{"a":"s.Pairwise","b":"ε ≤ edist · ·"}},
+   "explain": "`Pairwise` puts any two different points of $s$ to a test. The two dots are the places for these points. `edist` is the distance, as a number from 0 to infinity. That kind of number is written `ℝ≥0∞`.",
+   "miss": [
+    {"words":"ε ≤ edist · ·","text":"The sign is `≤`, so a distance of exactly $\\varepsilon$ passes.","here":"In the theorem $\\varepsilon$ is 1. So the pairs that are counted, those at distance exactly 1, are allowed."}
+   ],
+   "ask": "May two different points be exactly ε apart, but never closer?"
+  },
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$]] is [[b|$n$-dimensional space with the usual distance.]]",
+   "lean": {"from":"notation-EuclideanSpace","mark":{"a":"\"ℝ^\" n:65","b":"EuclideanSpace ℝ (Fin n)"}},
+   "explain": "A point of this space is a list of $n$ real numbers. The distance is the root of the sum of the squared differences. In the plane, from $(0,0)$ to $(3,4)$ it is 5. The `65` only says how tightly the sign binds.",
+   "miss": [
+    {"words":"EuclideanSpace ℝ (Fin n)","text":"Lean also has the plain lists `Fin n → ℝ`. Their distance is the largest difference in one coordinate.","here":"That one is not used here. It would give 4 from $(0,0)$ to $(3,4)$."}
+   ],
+   "ask": "For n = 2, is this the plane with the distance that a ruler measures?"
+  },
+  {
+   "kind": "definition",
+   "title": "Which sets are compared",
+   "math": "Look at every set of [[a|exactly $n$ points in $\\mathbb{R}^d$]] in which [[b|any two points are at distance at least 1.]]",
+   "lean": {"from":"f","mark":{"a":"(s : Finset (ℝ^ d)) (_ : s.card = n)","b":"(_ : IsSeparated' 1 (s : Set (ℝ^ d)))"}},
+   "explain": "`Finset` is a finite set, and `s.card` is how many points it has. The sign `_` stands where a condition has no name. `(s : Set (ℝ^ d))` is the same set $s$, only seen as a set of any size.",
+   "miss": [],
+   "ask": "Are only sets of exactly n points compared, and only those with all distances at least 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "The largest count",
+   "math": "$f_d(n)$ is [[a|the largest]] [[b|number of pairs at distance exactly 1]] that one of these sets has.",
+   "lean": {"from":"f","mark":{"a":"⨆","b":"unitDistNum s"}},
+   "explain": "`⨆` is the supremum: the smallest number that no count exceeds. It runs over all sets $s$ that meet the two conditions. For three points in the plane it is 3, from a triangle with sides 1.",
+   "miss": [
+    {"common":"sup-without-bound","words":"⨆","here":"Here $n$ points have at most $n(n+1)/2$ pairs in `s.sym2`. So there is a bound."},
+    {"words":"⨆","text":"Lean gives the supremum over nothing the value 0. That is what a set counts that fails a condition.","here":"A count is never below 0. So such a set cannot make the largest value larger."}
+   ],
+   "ask": "Is this the largest count that a single allowed set of n points can have?"
+  },
+  {
+   "kind": "piece",
+   "title": "Every n but 0",
+   "math": "Let $n$ be [[a|a whole number, not 0.]]",
+   "lean": {"from":"statement","mark":{"a":"(hn : n ≠ 0)"}},
+   "explain": "`hn` is only a name for this condition. The Lean file says one thing more, in a line above the theorem: $n$ is a natural number.",
+   "picture": {"type":"implies","if":"n is 1 or more","then":"f₂(n) is less than 3n","not":"n is 0"},
+   "miss": [
+    {"common":"naturals-from-zero","words":"n ≠ 0","here":"For $n = 0$ the claim would read $0 < 0$, which is false. So 0 is left out."}
+   ],
+   "ask": "Is 0 the only number of points that is left out?"
+  },
+  {
+   "kind": "piece",
+   "title": "Fewer than 3n in the plane",
+   "math": "[[a|In the plane, the largest count $f_2(n)$]] is [[b|less than $3n$.]]",
+   "lean": {"from":"statement","mark":{"a":"f 2 n","b":"< 3 * n"}},
+   "explain": "`f 2 n` is $f_2(n)$: first the dimension 2, then the number of points. The sign is `<`, so $3n$ itself is not reached. For example, the corners of a regular hexagon with side 1 and its centre are 7 points. They have 12 pairs at distance 1, and $3n$ is 21.",
+   "miss": [],
+   "ask": "Is 2 the dimension and n the number of points, and is the value 3n itself excluded?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "Take $n$ points in the plane with all distances at least 1. Let $f_2(n)$ be the largest possible number of pairs at distance exactly 1. [[a|For every $n \\ge 1$,]] [[b|$f_2(n) < 3n$.]]",
+   "lean": {"from":"statement","mark":{"a":"(hn : n ≠ 0)","b":"f 2 n < 3 * n"}},
+   "explain": "These are all the pieces together. The theorem gives an upper bound only. It does not say how large $f_2(n)$ is.",
+   "picture": {"type":"implies","if":"n is 1 or more","then":"f₂(n) is less than 3n","not":"n is 0"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean?"
+  },
+  {
+   "kind": "source",
+   "title": "Erdős’s problem 1084",
+   "math": "Problem 1084 asks how $f_2(n)$ grows. That $f_2(n) < 3n$ is its easy upper bound.",
+   "lean": {"from":"statement"},
+   "explain": "The Lean definitions and the claim are copied from a public collection by Google DeepMind. It says that this bound is easy to check. It also says that Erdős had a better bound, and that Heiko Harborth proved $f_2(n) = \\lfloor 3n - \\sqrt{12n-3} \\rfloor$ for $n \\ge 2$ in 1974. We have not read Harborth’s paper, and could not read the problem’s own page, erdosproblems.com/1084.",
+   "miss": [],
+   "ask": "As far as you know, is this f₂(n) the quantity of Erdős’s problem 1084?",
+   "unsure": "If you do not know the problem, “Not sure” is the right answer."
+  }
+ ]
+}
