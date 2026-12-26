@@ -8,7 +8,7 @@
 // shows one map, and the article of the chosen node beside it.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read, esc, day, get, themes, programme, landmarks, status, origin, picture, proofFiles } from './site-lib.mjs';
+import { ROOT, read, esc, day, get, themes, programme, landmarks, status, origin, ownerOf, picture, proofFiles } from './site-lib.mjs';
 import { declarations, distinct, math } from './proof-page.mjs';
 import { createHash } from 'node:crypto';
 
@@ -48,10 +48,10 @@ export function build({ problems, modules }) {
     const [module, full] = d.key.split(':');
     const path = `lean/${module.replace(/\./g, '/')}.lean`;
     const [, part, top] = module.split('.');
-    const p = part === 'Defs' ? defsOf[top] : problemOf[part === 'Proofs' ? top : part]; // LeanBoard/Sperner/ holds the lemmas of Proofs/Sperner.lean
+    const p = part === 'Defs' ? defsOf[top] : problemOf[ownerOf(path)];
     if (!p) throw new Error(`lean/graph.json has ${d.key}, which belongs to no problem of lean/problems.json: run lua tools/graph/make.lua`);
     const f = file(path);
-    const src = f.decls.filter((x) => full === (x.bare ?? x.name) || full.endsWith(`.${x.bare ?? x.name}`) || (x.kind === 'notation' && x.start < d.line && d.line <= x.end))
+    const src = f.decls.filter((x) => full === (x.bare ?? x.name) || full.endsWith(`.${x.bare ?? x.name}`) || ((x.kind === 'notation' || x.nameless) && x.start < d.line && d.line <= x.end))
       .sort((a, b) => Math.abs(a.at - d.line) - Math.abs(b.at - d.line))[0];
     if (!src) throw new Error(`lean/graph.json has ${d.key}, but ${path} does not declare it: run lua tools/graph/make.lua`);
     const main = full === p.decl;
@@ -301,21 +301,22 @@ function drawAt(list, edges, { cap, sub = {}, strips = () => [], boxW, label, li
 }
 const two = (f) => `<div class="gscroll wide">${f(true)}</div><div class="gscroll narrow">${f(false)}</div>`; // one drawing for a desktop, one for a phone
 
-// A map with hundreds of boxes shows nothing. When a proof has more than MANY lemmas, only those that a step of the
-// explanation names are drawn. A line then means: uses it, directly or through lemmas that are not drawn.
+// A map with hundreds of boxes shows nothing. When a proof rests on more than MANY lemmas, only those that a step of an
+// explanation names are drawn. A line then means: uses it, directly or through lemmas that are not drawn. A lemma of another
+// page is not opened here, so no line passes through it.
 const MANY = 60;
 export function drawn(t) {
-  const all = [...t.map.values()].filter((n) => n.kind !== 'mathlib'), own = (n) => n !== t && n.p === t.p && n.kind === 'lemma';
-  const many = all.filter(own).length > MANY, hidden = (n) => many && own(n) && !n.step;
+  const all = [...t.map.values()].filter((n) => n.kind !== 'mathlib'), lemma = (n) => n !== t && n.kind === 'lemma';
+  const many = all.filter(lemma).length > MANY, hidden = (n) => many && lemma(n) && !n.step;
   const uses = (n) => {
     const out = new Set(), seen = new Set();
-    const walk = (m) => { for (const u of m.uses) if (!hidden(u)) out.add(u); else if (!seen.has(u)) { seen.add(u); walk(u); } };
+    const walk = (m) => { for (const u of m.uses) if (!hidden(u)) out.add(u); else if (u.p === t.p && !seen.has(u)) { seen.add(u); walk(u); } };
     walk(n);
     return [...out];
   };
   return { boxes: all.filter((n) => !hidden(n)), uses, left: all.filter(hidden).length };
 }
-const leftOut = (t) => { const { left } = drawn(t); return left ? ` The map draws only the lemmas that the explanation names. A line can pass through some of the other ${left}.` : ''; };
+const leftOut = (t) => { const { left } = drawn(t); return left ? ` The map draws only the lemmas that an explanation names. A line can pass through some of the other ${left}.` : ''; };
 
 function mapOf(t, { mathlib = true, link, wide } = {}) {
   const { boxes: inside, uses } = drawn(t), open = (n) => n === t || (n.p === t.p && n.kind === 'lemma');

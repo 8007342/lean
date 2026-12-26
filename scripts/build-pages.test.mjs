@@ -218,7 +218,7 @@ const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S
 test('the parser finds every declaration, and no name twice', () => {
   const n = Object.fromEntries(proofPages.map((x) => [x.id, x.decls.length]));
   for (const x of proofPages) {
-    const words = x.files.map((f) => (read(f).replace(/^\/-![\s\S]*?-\//gm, '').match(/^(?:@\[[^\]]*\] )?(?:(?:private|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
+    const words = x.files.map((f) => (read(f).replace(/^\/-![\s\S]*?-\//gm, '').match(/^(?:@\[[^\]]*\] )?(?:(?:private|local|noncomputable|scoped(?:\[\w+\])?) )*(?:theorem|lemma|def|abbrev|inductive|structure|instance|notation) /gm) ?? []).length).reduce((a, b) => a + b);
     assert.equal(n[x.id], words, x.id);
     assert.equal(new Set(x.decls.map((d) => d.name)).size, x.decls.length, x.id);
   }

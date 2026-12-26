@@ -51,12 +51,30 @@ end
 table.sort(order, function(a, b) if a.module ~= b.module then return a.module < b.module end return a.line < b.line end)
 
 -- One proof is one theorem of the board: its file and the files of its lemmas, LeanBoard.Proofs.X and below, and
--- LeanBoard.X and below where the proof imports those.
+-- LeanBoard.X and below where the proof imports those. Two proofs can share a folder with another name, as those of
+-- LeanBoard/NS3D do. Then a file belongs to the first of them, in the order of lean/problems.json (as in scripts/site-lib.mjs).
+local board, owner = {}, {}
+for x in sh("jq -r '.problems[].module // empty' " .. q(ROOT .. "/lean/problems.json")):gmatch("[^\n]+") do board[#board + 1] = x; board[x] = true end
+local function follow(x, path)
+  local f = io.open(LEAN .. "/" .. path)
+  if not f then return end
+  local s = f:read("a"); f:close()
+  for m in ("\n" .. s):gmatch("\nimport (LeanBoard%.[%w_.]+)") do
+    if not m:find("^LeanBoard%.Proofs%.") and not m:find("^LeanBoard%.Defs%.") and not owner[x .. " " .. m] then
+      owner[x .. " " .. m] = true; owner[m] = owner[m] or x
+      follow(x, (m:gsub("%.", "/") .. ".lean"))
+    end
+  end
+end
+for _, x in ipairs(board) do
+  for path in sh("cd " .. q(LEAN) .. " && ls -d LeanBoard/Proofs/" .. x .. ".lean $(ls LeanBoard/Proofs/" .. x .. "/*.lean 2>/dev/null)"):gmatch("[^\n]+") do follow(x, path) end
+end
 local function proof_of(module)
   local x = module:match("^LeanBoard%.Proofs%.(%w+)")
   if x then return x end
   x = module:match("^LeanBoard%.(%w+)%.")
-  return x ~= "Defs" and x or nil
+  if x == "Defs" then return nil end
+  return board[x] and x or owner[module] or x
 end
 local proofs, folders = {}, { "LeanBoard/Proofs", "LeanBoard/Defs" }
 for _, d in ipairs(order) do
