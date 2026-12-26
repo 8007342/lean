@@ -4,7 +4,7 @@ Take a smooth flow $v$ in space that repeats with period $1$ in every direction,
 $$S(t) = \int_{[0,1)^3} \|\nabla v(x,t)\|^2\,dx.$$
 Assume that $S(t) \le E$ for one number $E$ and all $t < T$. Then the flow goes on smoothly up to some later time $T' > T$.
 
-This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has it for flows in all of space. **Nobody knows if there always is such a number $E$.** That is the open part of the prize problem, and nothing here answers it.
+This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has it for flows in all of space. **Whether there always is such a number $E$ is not settled,** and nothing here answers it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem is true either way.
 
 The plan: start the flow again shortly before $T$, with a new solution that lives long enough to get past $T$. Then show that the old and the new flow are the same where both exist, and join them.
 
@@ -53,6 +53,6 @@ lean: ns3d_breakdown
 
 A consequence, also proved in Lean. Suppose that a smooth flow for $0 \le t < T$ cannot go on past $T$. Then $S(t)$ gets larger than every number before $T$: for each $E$ there is a time $t < T$ with $S(t) > E$.
 
-This does not say that a flow ever breaks down. If no flow does, the sentence is true and speaks about nothing. For the theorem itself, [a small test in Lean](ref:paper-ns-space-test) shows that a flow that moves meets all its conditions.
+This does not say that a flow ever breaks down. If no flow does, the sentence is true and speaks about nothing. If the claim of Alpöge and Buckmaster holds, it speaks about their periodic flow. For the theorem itself, [a small test in Lean](ref:paper-ns-space-test) shows that a flow that moves meets all its conditions.
 
 [Benjamin Frohman proves in Lean](ref:paper-frohman-periodic) that a periodic flow goes on if other, stronger measures of it stay bounded.

@@ -91,7 +91,7 @@ export function millennium(m, t, prog) {
 <div class="hero"><div class="motif">${motif(t)}</div><div>
 <p class="kicker">Millennium problems · <span class="chip s-millennium">Not proved here</span></p>
 <h1>${esc(m.title)}</h1></div></div>
-<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${DATE}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
+<p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${day(m.asOf ?? prog.asOf)}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
 <h2 id="question">The question</h2><p class="lead">${esc(m.question)}</p>
 <h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
 <h2 id="accepted">What is accepted</h2><p>${esc(m.accepted)}</p>
@@ -102,7 +102,7 @@ ${ours.length ? `<h2 id="ours">Known theorems about the same equations, checked 
 <h2 id="plan">What we plan to contribute</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
 <h2 id="sources">Sources</h2>
-<p class="small">All read on ${DATE}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
+<p class="small">All read on ${day(m.asOf ?? prog.asOf)}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
 <ul>${m.sources.map(([title, url]) => `<li><a href="${esc(url)}">${esc(title)}</a></li>`).join('')}</ul>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
   return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${DATE}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });

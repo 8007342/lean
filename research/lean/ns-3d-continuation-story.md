@@ -6,7 +6,7 @@ This note tells the story of the second 3D theorem, `ns3d_bounded_enstrophy_exte
 >
 > **Turned around.** If a flow stops being smooth at a time $T$, then $\int |\nabla v|^2$ exceeds every bound before $T$.
 
-> **What is not proved.** Nothing here says that $\int |\nabla v|^2$ stays bounded. That is the open question behind the Millennium Problem.
+> **What is not proved.** Nothing here says that $\int |\nabla v|^2$ stays bounded. Without outside force that is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.
 
 The integral $\int |\nabla v|^2$ measures how strongly the fluid turns. For these flows it equals the integral of the squared vorticity, called the *enstrophy*. (The Lean statement measures the gradient by its operator norm. That changes the number by a factor of at most 3, so "bounded" means the same.)
 
@@ -64,7 +64,7 @@ No limit of the flow at $T$ is ever taken. The first plan did take one, and need
 ## 5. What It Does Not Say
 
 - **It does not solve the Millennium Problem, and it is not half of a solution.** It names a quantity that must exceed every bound if a flow breaks down. It gives no way to keep that quantity bounded.
-- **It does not say that a breakdown exists.** Nobody knows whether a flow of this kind, without outside force, ever breaks down. If none does, the turned-around form is true but speaks about nothing.
+- **It does not say that a breakdown exists.** Whether a flow of this kind, without outside force, ever breaks down is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem is true either way. If none breaks down, the turned-around form speaks about nothing. If the claim holds, it speaks about their periodic flow.
 - **It is about periodic flows without outside force.** Flows in all of space need another argument for the short-time step.
 - **In the plane the assumption is free.** There the enstrophy cannot grow. In space a vortex can be stretched, which makes it spin faster, and the enstrophy can grow.
 

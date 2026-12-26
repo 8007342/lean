@@ -29,7 +29,7 @@ where $K$ does not depend on $N$.
 
 Such an inequality allows [growth that runs away](ref:finite-time-growth) in finite time. But it cannot do so at once. If $Y_0$ is the value at the start, then
 $$1 + Y \le 2\,(1+Y_0) \qquad\text{for}\qquad 0 \le t \le T = \frac{1}{2K(1+Y_0)}.$$
-This is where the short time comes from. A larger start gives a shorter time. In the plane a better inequality is known, and it gives all times. In space nobody knows one that does.
+This is where the short time comes from. A larger start gives a shorter time. In the plane a better inequality is known, and it gives all times. In space no such inequality is proved.
 
 ## All other derivatives, on the same short time
 lean: galerkin3_local_Hm_bound, galerkin3_local_time_deriv_bound
@@ -58,4 +58,4 @@ The parts together give the theorem. Our statement uses Clay’s definition of a
 
 [A small test in Lean](ref:paper-ns-space-test) uses the theorem on a flow that moves, so its conditions are not empty.
 
-What happens after $T$? [Another theorem here](ref:paper-ns-space-continuation) says that the flow goes on while its total steepness stays bounded. If it always stays bounded, nobody knows. [Benjamin Frohman](ref:paper-frohman-periodic) proved the short-time theorem in Lean before us.
+What happens after $T$? [Another theorem here](ref:paper-ns-space-continuation) says that the flow goes on while its total steepness stays bounded. Whether it always stays bounded is not settled. [Benjamin Frohman](ref:paper-frohman-periodic) proved the short-time theorem in Lean before us.

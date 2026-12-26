@@ -5,7 +5,7 @@ part was recorded, not how long it took. The theorems are on the board as `ns-sp
 
 - **Known before starting:** both theorems. Clay's text on the prize problem says that a solution for a short time is known. Jean Leray's work
   of 1934 has both for flows in all of space, as a review of it says (arXiv 1708.09787, Theorem 3.9 and Corollary 3.12).
-- **Not the prize problem:** that one asks about all times. The second theorem assumes a bound, and nobody knows if it always holds.
+- **Not the prize problem:** that one asks about all times. The second theorem assumes a bound. Whether it always holds is not settled.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
 ## Formal proofs elsewhere

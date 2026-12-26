@@ -95,7 +95,7 @@ Statements: `lean/LeanBoard/Drafts/NSExtend.lean`. **The route changed.** The fi
 
 `X1` answers the question of one time in $H^2$, but the final theorem uses only its barrier lemma. **E1** (`periodic_ladyzhenskaya_3d`, proved in `Ladyzhenskaya.lean`) is not used on this route. `E2` and `E3` of the first plan are not needed.
 
-What the theorem says and does not say: a smooth periodic solution can stop being smooth at a time $T$ only if its enstrophy is unbounded on $[0, T)$. Whether the enstrophy of every solution stays bounded is the open problem.
+What the theorem says and does not say: a smooth periodic solution can stop being smooth at a time $T$ only if its enstrophy is unbounded on $[0, T)$. Whether the enstrophy of every solution without outside force stays bounded is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.
 
 ---
 
