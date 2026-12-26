@@ -9,7 +9,7 @@
 - [ ] 1.6 Closed folds with signs and definitions on steps 1 and 2
 - [ ] 1.7 A cold read by an agent that has seen nothing of this; then the operator looks
 
-## 2. All statements (one file each, so that forges can work at once)
+## 2. All statements (one file each, so that forges can work at once; rules in `writing.md`)
 - [ ] 2.1 `lean/human/common.json`: the common traps, each with an example that Lean evaluates
 - [ ] 2.2 Cards for the school and degree statements
 - [ ] 2.3 Cards for the special fields; `ns-clay-definitions` last, it is the longest
