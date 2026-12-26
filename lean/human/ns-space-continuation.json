@@ -146,7 +146,7 @@
    "explain": "`∫ x in S, …` is the integral over the places $x$ in $S$. The double bars give the size of a vector or of a linear map. `fderiv ℝ (v · t) x` is the derivative of $v$ in the place, at the time $t$.",
    "noPicture": "The bars we have are for the energy at all times. Here it is the gradient, and only before T.",
    "miss": [
-    { "words": "∃ E : ℝ, ∀ t", "text": "$E$ stands before $t$. So one $E$ serves for all times before $T$.", "here": "Nobody knows if there always is such an $E$. That is the open part, and the theorem does not claim it." },
+    { "words": "∃ E : ℝ, ∀ t", "text": "$E$ stands before $t$. So one $E$ serves for all times before $T$.", "here": "Whether there always is such an $E$ is not settled, and the theorem does not claim it." },
     { "words": "‖fderiv ℝ (v · t) x‖", "text": "This size is the largest stretch of a unit vector, not the root of the sum of all squares.", "here": "The two squares differ by a factor of at most 3. So “bounded” means the same. We argue this; Lean does not prove it here." }
    ],
    "ask": "Is one number E asked for all times before T, and not a new one for each time?"
@@ -196,7 +196,7 @@
    "explain": "These are all the pieces together. If the total of the squared gradient over one box stays bounded up to $T$, then the flow goes on past $T$.",
    "picture": { "type": "implies", "if": "one E bounds the total before T", "then": "the flow goes on smoothly past T", "not": "there is no such E" },
    "miss": [
-    { "words": "hbound", "text": "The bound is a condition, not a result.", "here": "Nobody knows if it always holds. This is not the prize problem, and the theorem does not answer it." }
+    { "words": "hbound", "text": "The bound is a condition, not a result.", "here": "Whether it always holds is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked." }
    ],
    "ask": "Do our words say what the Lean says, with the bound assumed and not proved?"
   },
