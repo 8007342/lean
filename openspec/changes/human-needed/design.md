@@ -783,7 +783,7 @@ the existing variables. Zoom to 400 % (320 px) without sideways scrolling of the
 **No JavaScript.** Everything works: groups are `<details>`, steps are pages, the filter by level is the three groups.
 The fields of step 3 and the button "Copy the text" are `hidden` without a script, and the reader writes on GitHub or into the copied text.
 `site/human.js` (under 4 KB, only on the landing page and step 3) does three things: it sends old `#<id>` addresses on, shows the fields and
-writes the choices into the GitHub address and the text to copy, and serves the button. It sends and stores nothing. The whole address stays
+writes the choices into the GitHub address and the text to copy, and serves the button. It sends nothing and keeps the choices in the open tab only (section 14). The whole address stays
 below 4,000 characters: GitHub refuses addresses above about 8,000, and somebody who must log in first gets the address encoded a second time.
 What is cut from a long text is announced; the text to copy is never cut. Text selection by a click (`user-select:all`) stays as the way
 without a script. If copying fails, the button says "Please select the text and copy it". `site/site.js` does not change.
