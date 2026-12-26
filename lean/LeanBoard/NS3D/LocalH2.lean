@@ -85,7 +85,7 @@ lemma neg_two_re_vecInner3_le {ε : ℝ} (hε : 0 < ε) (x y : Fin 3 → ℂ) :
   linarith
 
 /-- **The Riccati inequality** `Y' + ν(2π)² D ≤ K (1 + Y)²`, with `K` independent of `N`. -/
-private theorem exists_riccati {nu : ℝ} (hnu : 0 < nu) :
+theorem exists_riccati {nu : ℝ} (hnu : 0 < nu) :
     ∃ K : ℝ, 0 < K ∧ ∀ (N : ℕ) (u₀ : Mode3) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u → ∀ t : ℝ, 0 ≤ t →
       ∃ Y' : ℝ, HasDerivWithinAt (fun τ => sobolevNormSq3 2 (u τ)) Y' (Ici 0) t ∧
         Y' ≤ K * (1 + sobolevNormSq3 2 (u t)) ^ 2 - nu * (2 * Real.pi) ^ 2 * sobolevNormSq3 3 (u t) := by
