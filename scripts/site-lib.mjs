@@ -83,7 +83,8 @@ let site = null;
 export const set = (s) => { site = s; };
 export const get = () => site;
 export const WORKBENCHES = ['lean/measures.json', 'lean/fermat-margin.json'];
-const EXTRA = [['/findings/', 'Findings'], ['/review/', 'Needs quick human review!'], ['/graph/', 'Map of the theorems']];
+const HUMAN = '/human-needed/';
+const EXTRA = [[HUMAN, 'Human Needed'], ['/findings/', 'Findings'], ['/graph/', 'Map of the theorems']];
 
 // The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
 // It says nothing about difficulty, and a Millennium problem has no marks, so it cannot look nearly done.
@@ -140,11 +141,15 @@ export function menu(current) {
   const { steps = [0, 0, 0, 0], of = 0 } = site.counts?.total ?? {};
   // Every step after the first is counted among the statements that are in Lean here.
   const outOf = (i) => (i ? steps[0] : of);
-  const review = `<li class="ask"><a href="/review/"${at('/review/')}>${EXTRA[1][1]} <span class="gn">${steps[3]} of ${steps[0]} read</span></a></li>`;
+  // `human` is reviewCount() of site-review.mjs: what waits is a statement with a checked proof that nobody has read.
+  const human = () => {
+    const { read: done, of: all } = site.human, below = current !== HUMAN && current.startsWith(HUMAN);
+    return `<li class="ask"><a href="${HUMAN}"${below ? ' aria-current="true"' : at(HUMAN)}>Human Needed <span class="gn">${done < all ? `${all - done} waiting for a reader` : `all ${all} read`}</span></a></li>`;
+  };
   return `<details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 ${link('/', 'Home')}
-${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === '/review/' ? review : link(h, l))).join('\n')}
+${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === HUMAN ? human() : link(h, l))).join('\n')}
 <li class="way"><p>How far to trust ${of} known theorems</p><ol>${STEPS.map((s, i) => `<li${steps[i] ? '' : ' class="none"'}><span>${s}</span> <b>${steps[i]} of ${outOf(i)}</b><span class="mb" aria-hidden="true"><i style="flex:${steps[i]}"></i><span style="flex:${outOf(i) - steps[i]}"></span></span></li>`).join('')}</ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
 ${groups}

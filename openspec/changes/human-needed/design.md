@@ -833,6 +833,7 @@ Somebody who had not seen this change read the copy. What was found, and what we
 | Question 2 of the example was hard to parse | "If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?" |
 | The weak point of the example made an answer look useless | It says that this is a practice example, and why an answer still helps |
 | "Trust your own reading more" asks a beginner for something they cannot do yet | "They can be wrong", and the way to check: "What do the signs mean?", which is open and stands first on items of level school |
+| The sign `∧` stands in the example and was not explained | One more line under "What do the signs mean?" (found while building) |
 | "p is prime": in which sense? | The reading says it. It agrees with `Nat.prime_def` in Mathlib: `Prime p ↔ 2 ≤ p ∧ ∀ m, m ∣ p → m = 1 ∨ m = p` |
 | "A no is the most useful answer" pushes towards no | "Every answer helps. A “no” may show us a mistake." |
 | Landing: why prove what is known? | One sentence, right after the first |
