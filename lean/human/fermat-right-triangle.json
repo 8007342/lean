@@ -3,21 +3,21 @@
   "cards": [
     {
       "kind": "piece",
-      "math": "Take any three [[a|integers $x, y, z \\in \\mathbb{Z}$]].",
+      "math": "Take any three [[a|whole numbers $x, y, z$ (positive, negative, or zero)]].",
       "lean": {
         "from": "statement",
         "mark": {
           "a": "{x y z : ℤ}"
         }
       },
-      "ask": "Does `{x y z : ℤ}` mean for all integers $x$, $y$, and $z$?",
-      "explain": "Curly braces introduce universally quantified variables that Lean fills in automatically when the theorem is used.",
+      "ask": "Does `{x y z : ℤ}` mean for every three integers $x$, $y$, and $z$, including negative ones?",
+      "explain": "`ℤ` is the integers $\\dots, -2, -1, 0, 1, 2, \\dots$. Lean fills in variables inside curly braces when the result is applied.",
       "miss": [
         {
           "level": "easy",
           "words": "{x y z : ℤ}",
-          "text": "Curly braces `{...}` mark implicit variables, not a set.",
-          "here": "The statement still holds for every choice of integers $x, y, z$, positive or negative."
+          "text": "Curly braces `{...}` are not a set; they mark inputs that Lean fills in by itself.",
+          "here": "The claim still covers every triple of integers $x, y, z$."
         }
       ]
     },
@@ -32,16 +32,9 @@
           "c": "(hz : z ≠ 0)"
         }
       },
-      "ask": "Do these three hypotheses exclude every zero value of $x$, $y$, and $z$?",
-      "explain": "Without `y ≠ 0`, $1^4 - 0^4 = 1^2$ is a solution. Without `z ≠ 0`, $1^4 - 1^4 = 0^2$ is one.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "(hx : x ≠ 0)",
-          "text": "When $x = 0$ and $y \\ne 0$, $-y^4 < 0 \\le z^2$ already fails to equal $z^2$.",
-          "here": "Requiring all three to be nonzero is harmless and matches the usual nonzero-integer wording."
-        }
-      ]
+      "ask": "Do these three conditions rule out $0$ for every one of $x$, $y$, and $z$?",
+      "explain": "Each condition before the colon is an assumption. For $x = 1, y = 0, z = 1$ we get $1^4 - 0^4 = 1^2$; for $x = 1, y = 1, z = 0$ we get $1^4 - 1^4 = 0^2$.",
+      "miss": []
     },
     {
       "kind": "piece",
@@ -52,14 +45,14 @@
           "a": "x ^ 4 - y ^ 4 ≠ z ^ 2"
         }
       },
-      "ask": "Does `x ^ 4 - y ^ 4 ≠ z ^ 2` use ordinary integer subtraction and powers?",
-      "explain": "Because `x`, `y`, and `z` have type `ℤ`, `-` is true signed integer subtraction, not truncated subtraction.",
+      "ask": "Does `x ^ 4 - y ^ 4 ≠ z ^ 2` use ordinary signed subtraction, so $1^4 - 2^4 = -15$?",
+      "explain": "Because `x`, `y`, and `z` are in `ℤ`, `-` is signed subtraction. Powers bind tighter than `-`, and `≠` means 'is not equal to'.",
       "miss": [
         {
           "level": "easy",
           "words": "x ^ 4 - y ^ 4",
-          "text": "Subtraction on `ℕ` truncates at $0$, but subtraction on `ℤ` does not.",
-          "here": "Here `x` and `y` have type `ℤ`, so $x^4 - y^4$ can be negative and works as usual."
+          "text": "Subtraction on `ℕ` is cut off at $0$, while subtraction on `ℤ` allows negative numbers.",
+          "here": "Because $x$ and $y$ are in `ℤ`, $1^4 - 2^4 = -15$, not $0$."
         }
       ]
     },
@@ -73,29 +66,22 @@
           "b": "x ^ 4 - y ^ 4 ≠ z ^ 2"
         }
       },
-      "ask": "Taken as a whole, does the Lean theorem say that $x^4 - y^4 = z^2$ has no nonzero integer solution?",
-      "explain": "Because even powers ignore signs, no nonzero integer solution is the same as no positive integer solution.",
+      "ask": "Taken as a whole, does the Lean forbid every nonzero integer solution to $x^4 - y^4 = z^2$?",
+      "explain": "Replacing any of $x, y, z$ by its negative leaves $x^4$, $y^4$, and $z^2$ unchanged. So forbidding nonzero integers forbids positive ones too.",
       "miss": []
     },
     {
       "kind": "source",
-      "math": "Fermat (1670): no integer-sided right triangle has square area, stated as [[a|$x^4 - y^4 \\ne z^2$]] in nonzero integers.",
+      "math": "Fermat (note on Diophantus, printed 1670): no right triangle with whole sides has square area, stated as [[a|$x^4 - y^4 \\ne z^2$]].",
       "lean": {
         "from": "statement",
         "mark": {
           "a": "x ^ 4 - y ^ 4 ≠ z ^ 2"
         }
       },
-      "ask": "Is this algebraic equation the standard equivalent form of Fermat's right-triangle theorem?",
-      "explain": "A right triangle with legs $a, b$, hypotenuse $c$, and area $s^2$ gives $c^4 - (2s)^4 = (a^2 - b^2)^2$ with $a \\ne b$.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "not_fourth_sub_fourth_eq_sq",
-          "text": "The Lean theorem states the Diophantine equation, not the geometric triangle wording directly.",
-          "here": "The equivalence with integer right triangles of square area is classical but outside this Lean file."
-        }
-      ]
+      "ask": "Does forbidding nonzero integer solutions to $x^4 - y^4 = z^2$ capture Fermat's right-triangle theorem?",
+      "explain": "Fermat stated the theorem for right triangles with whole sides. If legs $a, b$ and hypotenuse $c$ have area $s^2$, then $c^4 - (2s)^4 = (a^2 - b^2)^2$; that link is not proved in this statement.",
+      "miss": []
     }
   ]
 }

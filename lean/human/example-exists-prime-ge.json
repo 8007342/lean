@@ -3,27 +3,27 @@
   "cards": [
     {
       "kind": "piece",
-      "math": "For every [[a|natural number $n$ ($0, 1, 2, \\dots$)]], there is a prime at least $n$.",
+      "math": "For every [[a|natural number $n$ ($0, 1, 2, 3, \\dots$)]], there is a prime at least $n$.",
       "lean": {
         "from": "statement",
         "mark": {
           "a": "(n : ℕ)"
         }
       },
-      "ask": "Does `(n : ℕ)` stand for every natural number starting from $0$?",
-      "explain": "An argument before the colon is universally quantified, so `(n : ℕ)` means for every natural number $n \\ge 0$.",
+      "ask": "Does `(n : ℕ)` range over every whole number from $0$ upward, not only one fixed number?",
+      "explain": "An input before the colon means 'for every'. `ℕ` is the whole numbers $0, 1, 2, 3, \\dots$.",
       "miss": [
         {
           "level": "easy",
           "words": "ℕ",
           "text": "In Lean, `ℕ` starts at $0$, not $1$.",
-          "here": "This includes $n = 0$, which makes the claim slightly stronger; $p = 2$ works."
+          "here": "So $n = 0$ is included; for $n = 0$, the first prime is $2$."
         }
       ]
     },
     {
       "kind": "piece",
-      "math": "There is a natural number $p$ with [[a|$p \\ge n$]] such that [[b|$p$ is prime]].",
+      "math": "There is a whole number $p$ with [[a|$p \\ge n$]] such that [[b|$p$ is prime]].",
       "lean": {
         "from": "statement",
         "mark": {
@@ -31,8 +31,8 @@
           "b": "p.Prime"
         }
       },
-      "ask": "Does `∃ p, n ≤ p ∧ p.Prime` ask for a prime $p$ at least $n$?",
-      "explain": "Lean infers `p : ℕ` from `n ≤ p`. `p.Prime` means $p \\ge 2$ with only $1$ and $p$ as divisors.",
+      "ask": "Does `∃ p, n ≤ p ∧ p.Prime` ask for a whole number $p$ at least $n$ that is prime?",
+      "explain": "`∃` means 'there is' and `∧` means 'and'. From `n ≤ p`, Lean reads `p` as a whole number. For $n = 10$, $p = 11$ works.",
       "picture": {
         "type": "range",
         "n": 10,
@@ -41,27 +41,21 @@
       "miss": [
         {
           "level": "easy",
-          "words": "∃ p, n ≤ p",
-          "text": "Lean infers the type of `p` from `n ≤ p` without writing `p : ℕ`.",
-          "here": "Because `n` has type `ℕ`, `p` must also be a natural number."
-        },
-        {
-          "level": "easy",
           "words": "n ≤ p",
           "text": "`≤` allows $p = n$, not only $p > n$.",
-          "here": "If $n$ is prime, $p = n$ works; applying this to $n + 1$ still gives infinitely many primes."
+          "here": "For $n = 7$, $p = 7$ is allowed."
         },
         {
           "level": "easy",
           "words": "p.Prime",
-          "text": "`Nat.Prime` excludes $0$ and $1$ and matches the usual definition of a prime number.",
-          "here": "No non-prime such as $0$ or $1$ can satisfy `p.Prime`."
+          "text": "`p.Prime` means $p \\ge 2$ with only $1$ and $p$ as divisors.",
+          "here": "So $0$ and $1$ are not counted as primes."
         }
       ]
     },
     {
       "kind": "whole",
-      "math": "For every [[a|natural number $n$]], [[b|there is a prime $p \\ge n$]].",
+      "math": "For every [[a|whole number $n \\ge 0$]], [[b|there is a prime $p$ at least $n$]].",
       "lean": {
         "from": "statement",
         "mark": {
@@ -69,21 +63,21 @@
           "b": "∃ p, n ≤ p ∧ p.Prime"
         }
       },
-      "ask": "Taken as a whole, does the Lean theorem say that there is a prime above every natural number?",
-      "explain": "There are no hidden hypotheses and no project definitions: only `ℕ`, `≤`, and Mathlib's `Nat.Prime`.",
+      "ask": "Taken as a whole, does the Lean say that for every whole number $n$, some prime is at least $n$?",
+      "explain": "The colon splits the input `(n : ℕ)` from the claim `∃ p, n ≤ p ∧ p.Prime`. For $n = 100$, the first such prime is $101$.",
       "miss": []
     },
     {
       "kind": "source",
-      "math": "Euclid's theorem (used here as a toolchain smoke test): [[a|the primes never run out]].",
+      "math": "Euclid's theorem (Elements, Book IX, Proposition 20): [[a|the primes are unbounded]].",
       "lean": {
         "from": "statement",
         "mark": {
           "a": "∃ p, n ≤ p ∧ p.Prime"
         }
       },
-      "ask": "Does this statement match the intended claim that the primes are unbounded?",
-      "explain": "This is a practice entry already in Mathlib. Checking it tests whether these cards make the Lean clear.",
+      "ask": "Does 'for every whole number $n$, there is a prime at least $n$' say the same as Euclid's theorem?",
+      "explain": "Euclid wrote that primes outnumber any finite collection of primes. Here we state instead that some prime is at least any given $n$.",
       "miss": []
     }
   ]

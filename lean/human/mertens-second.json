@@ -11,14 +11,14 @@
           "b": "∀ x : ℝ, 2 ≤ x →"
         }
       },
-      "ask": "Does `∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →` fix $M$ and $C$ once for all $x \\ge 2$?",
-      "explain": "Both constants come before `∀ x`, so neither $M$ nor $C$ may depend on $x$.",
+      "ask": "Must the same pair of numbers $M$ and $C$ work for every $x \\ge 2$?",
+      "explain": "`∃ M C : ℝ` precedes `∀ x : ℝ`, so neither $M$ nor $C$ may depend on $x$. `→` means 'implies'.",
       "miss": [
         {
           "level": "easy",
           "words": "2 ≤ x",
-          "text": "At $x = 1$, $\\log 1 = 0$, so $\\log(\\log 1)$ and $C / \\log 1$ would hit Lean's zero defaults.",
-          "here": "Requiring `2 ≤ x` ensures $\\log x \\ge \\log 2 > 0$, so both $\\log(\\log x)$ and $C / \\log x$ are genuine."
+          "text": "At $x = 1$, `Real.log 1 = 0`, which would trigger Lean's defaults `Real.log 0 = 0` and `C / 0 = 0`.",
+          "here": "Because $x \\ge 2$, $\\ln x \\ge \\ln 2 \\approx 0.693 > 0$, so neither default occurs."
         }
       ]
     },
@@ -31,8 +31,8 @@
           "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
         }
       },
-      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` sum over all primes $p$ with $p \\le x$?",
-      "explain": "For $x \\ge 2$, `⌊x⌋₊` is the exact floor of $x$, and `Ioc 0 ⌊x⌋₊` contains every integer from $1$ to $\\lfloor x \\rfloor$.",
+      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` pick every prime $p \\le x$, including $p = x$?",
+      "explain": "`Ioc 0 n` is $\\{1, \\dots, n\\}$ and `⌊x⌋₊` is the natural-number floor. At $x = 5$, the primes are $2, 3, 5$.",
       "picture": {
         "type": "range",
         "n": 1,
@@ -42,8 +42,8 @@
         {
           "level": "easy",
           "words": "⌊x⌋₊",
-          "text": "Natural-number floor `⌊x⌋₊` truncates negative inputs to $0$.",
-          "here": "Because `2 ≤ x` is assumed, `⌊x⌋₊` is always at least $2$ and never truncates."
+          "text": "For $x < 0$, Lean sets `⌊x⌋₊ = 0`.",
+          "here": "Here $x \\ge 2$, so `⌊x⌋₊` is always at least $2$."
         }
       ]
     },
@@ -56,14 +56,14 @@
           "a": "1 / (p : ℝ)"
         }
       },
-      "ask": "Does `1 / (p : ℝ)` compute the real reciprocal $1/p$ rather than integer division?",
-      "explain": "The cast `(p : ℝ)` forces `/` to be real division. Without it, natural-number division `1 / p` would equal $0$ for $p \\ge 2$.",
+      "ask": "Does `1 / (p : ℝ)` compute the real fraction $1/p$ rather than integer division?",
+      "explain": "`(p : ℝ)` reads the natural number `p` as a real number. At $p = 3$, `1 / (3 : ℝ)` is $1/3$, whereas in `ℕ`, `1 / 3 = 0`.",
       "miss": [
         {
           "level": "easy",
           "words": "1 / (p : ℝ)",
-          "text": "In Lean, `1 / 0 = 0` on `ℝ`, and `1 / p = 0` on `ℕ` for $p \\ge 2$.",
-          "here": "The cast `(p : ℝ)` selects real division, and `p.Prime` ensures $p \\ge 2 \\ne 0$."
+          "text": "In Lean, `1 / 0 = 0` in `ℝ`.",
+          "here": "Every prime satisfies $p \\ge 2$, so division by $0$ never occurs."
         }
       ]
     },
@@ -77,20 +77,13 @@
           "b": "C / Real.log x"
         }
       },
-      "ask": "Does `|∑ ... - Real.log (Real.log x) - M| ≤ C / Real.log x` say the sum is $\\log\\log x + M + O(1/\\log x)$?",
-      "explain": "Subtraction associates to the left, so `S - log(log x) - M` equals `S - (log(log x) + M)`.",
+      "ask": "Are both `Real.log (Real.log x)` and `M` subtracted once after the sum, with base-$e$ logs?",
+      "explain": "`Real.log` is base $e$. Subtraction groups left to right, so `S - log(log x) - M` equals `S - (log(log x) + M)`. At $x = 2$, $\\ln(\\ln 2) \\approx -0.367$.",
       "picture": {
         "type": "bound",
         "n": 10
       },
-      "miss": [
-        {
-          "level": "easy",
-          "words": "Real.log (Real.log x)",
-          "text": "`Real.log` is the natural logarithm (base $e$), applied twice here.",
-          "here": "For $x \\ge 2$, $\\log x \\ge \\log 2 > 0$, so `Real.log (Real.log x)` never evaluates `Real.log` at $0$ or below."
-        }
-      ]
+      "miss": []
     },
     {
       "kind": "whole",
@@ -102,21 +95,21 @@
           "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (p : ℝ) - Real.log (Real.log x) - M| ≤ C / Real.log x"
         }
       },
-      "ask": "Taken as a whole, does this theorem state Mertens' second theorem with unspecified constants $M$ and $C$?",
-      "explain": "Every term is evaluated strictly inside its genuine domain $x \\ge 2$, $p \\ge 2$, using standard Mathlib definitions.",
+      "ask": "Taken as a whole, does the Lean state $\\sum_{p \\le x} 1/p = \\log\\log x + M + O(1/\\log x)$ for all $x \\ge 2$?",
+      "explain": "At $x = 2$, the sum is $1/2$, $\\ln(\\ln 2) \\approx -0.367$, and $C / \\ln 2$ has denominator $\\approx 0.693$.",
       "miss": []
     },
     {
       "kind": "source",
-      "math": "Mertens' second theorem (1874), with [[a|unspecified constants $M$ and $C$]] instead of explicit formulas.",
+      "math": "F. Mertens (1874): second theorem on primes, here with [[a|unspecified constants $M$ and $C$]].",
       "lean": {
         "from": "statement",
         "mark": {
           "a": "∃ M C : ℝ,"
         }
       },
-      "ask": "Is this unspecified-constants version the intended statement of Mertens' second theorem here?",
-      "explain": "The limit uniquely fixes $M$ as the Meissel–Mertens constant, though its closed formula is not part of this statement.",
+      "ask": "Is this version without the explicit formula for the Meissel–Mertens constant $M$ the theorem you expect?",
+      "explain": "Mertens' 1874 paper identifies $M = \\gamma + \\sum_p (\\ln(1 - 1/p) + 1/p)$ and bounds $C$ explicitly. Here only existence of $M$ and $C$ is stated.",
       "miss": []
     }
   ]
