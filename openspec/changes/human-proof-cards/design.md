@@ -68,7 +68,7 @@ evaluates in a test, so that a warning about Lean cannot be wrong unnoticed. The
 
 ## 4. Pictures
 
-Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`), with a few starting numbers in the data. Every other
+Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`, with the types in `scripts/pictures/`), with a few starting numbers in the data. Every other
 number is computed by the build or read from the Lean on the card. The build writes the caption and the text alternative. No picture is better than one that shows something else.
 
 | `type` | Needs | Shows |
@@ -81,12 +81,23 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `outside` | `to` | The numbers 0 … `to`, those in the set `{…}` of the Lean struck out |
 | `bound` | `f`, `name`, `from`, `to` | Bars above the bound `1 < …` of the Lean, for each n that is not left out |
 | `implies` | `if`, `then`, `not` | Two boxes: what is claimed, and the case where nothing is claimed |
-| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` for `ℝ` | Which numbers a letter may stand for. What is left out is an empty dot |
+| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` or `atLeast` for `ℝ`; nothing more for `ℝ≥0∞` | Which numbers a letter may stand for. What is left out is an empty dot |
 | `series` | `f`, `x`, optional `minus: true` | One x: the term of each prime as a bar, or the factors of a product. With `minus`: the whole sum above what is taken away once |
 | `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
 | `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
+| `triangulation` | `show`: `corners`, `complex`, `fill`, `colours`, `rule`, `full`, `count`; `side`, or `colours` as one text of digits for each row from the top | A triangle cut into small ones. Colours that break Sperner's rule are refused |
+| `shadows` | `sides` (three), `show`: `pairs`, `left`, `right`, `both` | A box and its three shadows, the volume squared and the product of the areas |
+| `length` | `coords` (three) | A vector as the diagonal of a box, with its length |
+| `stretch` | `matrix` (2 × 2) | The circle of vectors of length 1 and its image, with the longest vector |
+| `zeros` | `T`, `show`: `zeta`, `right`, `window`, `finite`, `count` | The critical strip near height T with the zeros of ζ, which the build computes |
+| `curve` | `show`: `before`, `root`, `limit`, `one`, `two` | A function up to a, its limit there, √(−x) which is excluded, and smooth functions that continue it |
+| `bump` | `radius`, `show`: `support`, `power` | A field that is zero far away, beside e^(−\|x\|²), or with its sixth power |
+| `saddle` | `at` (two) | How x₁² − x₂² bends in the two directions, and that the sum is 0 |
+| `oneforall` | `letter`, `over`, `examples` (three) | "There is C, for every u" beside the other order |
 
-`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
+`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture. Any other card without one says why in `noPicture`; that text is for us, not for the page. A card may have two pictures, as a list.
+
+A new type is an entry `{ needs, shows, about, draw }` in a file of `scripts/pictures/`. `about` lists the Lean that must stand on the card. The head of `scripts/human-pictures.mjs` explains the four, and a test asks for a row in this table.
 
 ## 5. Data: `lean/human/<id>.json`
 
