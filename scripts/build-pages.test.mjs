@@ -83,13 +83,16 @@ test('the steps to trust are counted from the checks, and no step is skipped ove
   assert.ok(menu.includes(`<span>Statement read by a person</span> <b>${n((p) => p.review)} of ${n((p) => modules[p.id])}</b>`));
   assert.match(menu, /Millennium problems <span class="gn">none proved here</);
 });
-test('Findings, the review page and the map are in the menu only when the build makes them, right after Home', () => {
-  const make = (pages) => { set({ problems, themes, programme, pages, counts: counts(problems, modules, programme) }); return [...menuMade('/').matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]); };
+test('Human Needed, Findings and the map are in the menu only when the build makes them, right after Home', () => {
+  const make = (pages, human = { read: 0, of: 25 }) => { set({ problems, themes, programme, pages, human, counts: counts(problems, modules, programme) }); return [...menuMade('/').matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]); };
   assert.equal(make(undefined)[1].startsWith('/p/'), true);
-  assert.deepEqual(make(['/graph/', '/review/', '/findings/']).slice(0, 4), ['/', '/findings/', '/review/', '/graph/']);
-  make(['/review/']);
-  const read = problems.filter((p) => p.review).length;
-  assert.ok(menuMade('/').includes(`Needs quick human review! <span class="gn">${read} of ${problems.filter((p) => modules[p.id]).length} read</span>`));
+  assert.deepEqual(make(['/graph/', '/findings/', '/human-needed/']).slice(0, 4), ['/', '/human-needed/', '/findings/', '/graph/']);
+  make(['/human-needed/']);
+  assert.ok(menuMade('/').includes('<a href="/human-needed/">Human Needed <span class="gn">25 waiting for a reader</span>'));
+  assert.ok(menuMade('/human-needed/').includes('<a href="/human-needed/" aria-current="page">'));
+  assert.ok(menuMade('/human-needed/mertens-third/compare/').includes('<a href="/human-needed/" aria-current="true">'));
+  make(['/human-needed/'], { read: 25, of: 25 });
+  assert.ok(menuMade('/').includes('Human Needed <span class="gn">all 25 read</span>'));
   assert.deepEqual(make(['/findings/']).slice(-2), ['/progress/', '/board/']); // CentiLEAN lives in the group "How we measure progress"
 });
 test('the menu needs no script: it is made of details elements', () => {
@@ -168,7 +171,9 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    assert.equal((html.match(/<script/g) ?? []).length, f === 'site/graph/index.html' ? 2 : 1, `${f}: one script only, and /graph.js on the graph page`);
+    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/.*\/answer\/index\.html$/.test(f) ? ['/human.js'] : [];
+    assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer`);
+    for (const s of more) assert.ok(html.includes(`<script defer src="${s}"></script>`), f);
   }
   assert.doesNotMatch(read('site/site.css'), /url\(["']?https?:|@import/);
 });

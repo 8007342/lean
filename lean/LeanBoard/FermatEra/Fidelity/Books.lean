@@ -256,4 +256,56 @@ theorem coprime_mul_eq_pow_odd : ∃ d : ℤ, 8 = d ^ 3 :=
   Library.coprime_mul_eq_pow_odd (by decide) (by decide) (show (8 : ℤ) * 27 = 6 ^ 3 by norm_num)
 end book
 
+/-! ## Fermat's own claims (trial 3) -/
+
+namespace nonvacuous
+theorem fermat_1640_little : ∃ (q : ℕ) (a : ℤ), Library.EPrime q ∧ ¬ (q : ℤ) ∣ a :=
+  ⟨3, 2, (Library.ePrime_iff 3).mpr Nat.prime_three, by decide⟩
+theorem fermat_1654_square_and_triple : ∃ q : ℕ, Library.EPrime q ∧ q % 3 = 1 :=
+  ⟨7, (Library.ePrime_iff 7).mpr (by norm_num), by decide⟩
+end nonvacuous
+
+namespace needed
+/-- Without the prime: 4 does not measure 2, nor 2³ − 1 = 7. -/
+theorem fermat_1640_little_prime : ¬ ∀ (q : ℕ) (a : ℤ), ¬ (q : ℤ) ∣ a → (q : ℤ) ∣ a ^ (q - 1) - 1 := by
+  intro h
+  have := h 4 2 (by decide)
+  revert this; decide
+/-- Without `q ∤ a`: 2 does not measure 2¹ − 1 = 1. -/
+theorem fermat_1640_little_dvd : ¬ ∀ (q : ℕ) (a : ℤ), Library.EPrime q → (q : ℤ) ∣ a ^ (q - 1) - 1 := by
+  intro h
+  have := h 2 2 ((Library.ePrime_iff 2).mpr Nat.prime_two)
+  revert this; decide
+/-- Without the prime: 10 = 3 · 3 + 1 is no square and triple of a square. -/
+theorem fermat_1654_square_and_triple_prime : ¬ ∀ q : ℕ, q % 3 = 1 → ∃ c d : ℤ, (q : ℤ) = c ^ 2 + 3 * d ^ 2 := by
+  intro h
+  obtain ⟨c, d, hcd⟩ := h 10 (by decide)
+  push_cast at hcd
+  have h1 : c ≤ 3 := by nlinarith [sq_nonneg d]
+  have h2 : -3 ≤ c := by nlinarith [sq_nonneg d]
+  have h3 : d ≤ 1 := by nlinarith [sq_nonneg c]
+  have h4 : -1 ≤ d := by nlinarith [sq_nonneg c]
+  interval_cases c <;> interval_cases d <;> norm_num at hcd
+/-- Without `q % 3 = 1`: the prime 2 is no square and triple of a square. -/
+theorem fermat_1654_square_and_triple_mod :
+    ¬ ∀ q : ℕ, Library.EPrime q → ∃ c d : ℤ, (q : ℤ) = c ^ 2 + 3 * d ^ 2 := by
+  intro h
+  obtain ⟨c, d, hcd⟩ := h 2 ((Library.ePrime_iff 2).mpr Nat.prime_two)
+  push_cast at hcd
+  have h1 : c ≤ 1 := by nlinarith [sq_nonneg d]
+  have h2 : -1 ≤ c := by nlinarith [sq_nonneg d]
+  have h3 : d ≤ 0 := by nlinarith [sq_nonneg c]
+  have h4 : 0 ≤ d := by nlinarith [sq_nonneg c]
+  interval_cases c <;> interval_cases d <;> norm_num at hcd
+end needed
+
+namespace book
+/-- 13 measures 2¹² − 1 = 4095. -/
+theorem fermat_1640_little : ((13 : ℕ) : ℤ) ∣ 2 ^ 12 - 1 :=
+  Library.fermat_1640_little ((Library.ePrime_iff 13).mpr (by norm_num)) (by decide)
+/-- 37 is a square and the triple of a square (25 + 3 · 4). -/
+theorem fermat_1654_square_and_triple : ∃ c d : ℤ, ((37 : ℕ) : ℤ) = c ^ 2 + 3 * d ^ 2 :=
+  Library.fermat_1654_square_and_triple ((Library.ePrime_iff 37).mpr (by norm_num)) (by decide)
+end book
+
 end LeanBoard.FermatEra.Fidelity

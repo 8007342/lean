@@ -116,9 +116,9 @@ test('the places for the graph and the review badge are empty until someone fill
   const p = theorems[0], before = { ...hooks };
   Object.assign(hooks, { localGraph: null, reviewBadge: null });
   assert.equal(graphSlot(p), '');
-  assert.doesNotMatch(trustBox(p, modules[p.id], trust(p)), /\/review\//);
-  Object.assign(hooks, { localGraph: (x) => `<figure>${x.id}</figure>`, reviewBadge: () => '<span>Needs quick human review!</span>' });
+  assert.doesNotMatch(trustBox(p, modules[p.id], trust(p)), /\/human-needed\//);
+  Object.assign(hooks, { localGraph: (x) => `<figure>${x.id}</figure>`, reviewBadge: () => '<span>Human Needed</span>' });
   assert.equal(graphSlot(p), `<figure>${p.id}</figure>`);
-  assert.match(trustBox(p, modules[p.id], trust(p)), new RegExp(`<a href="/review/#${p.id}"><span>Needs quick human review!`));
+  assert.match(trustBox(p, modules[p.id], trust(p)), new RegExp(`<a href="/human-needed/${p.id}/"><span>Human Needed`));
   Object.assign(hooks, before);
 });

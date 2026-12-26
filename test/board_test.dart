@@ -147,7 +147,7 @@ void main() {
     'a checked problem says how, and that no human has proof-read it',
     (t) async {
       await t.pumpWidget(LeanBoardApp(board: loadAsset()));
-      await t.tap(find.textContaining('Example: a prime'));
+      await t.tap(find.textContaining('Example: the primes'));
       await t.pumpAndSettle();
       expect(find.textContaining('Checked here by the Lean kernel'), findsOne);
       expect(find.textContaining('No human has proof-read'), findsOne);

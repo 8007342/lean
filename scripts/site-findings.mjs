@@ -1,5 +1,5 @@
 // The page /findings/: what was found here, and how it compares with the work of others. Also the pieces that it shares with
-// the home page: the large result cards and the call for human review.
+// the home page: the large result cards and the call for people to read statements.
 // Numbers and references come from lean/findings.json; counts and "elsewhere" are read from the repository at build time.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,20 +29,23 @@ const upper = (s) => s[0].toUpperCase() + s.slice(1);
 const src = (s, where) => /^https:/.test(s) ? `<a href="${esc(s)}">${esc(where ?? s.replace('https://', ''))}</a>` : `<a href="${REPO}/blob/main/${s}">${esc(where ?? s)}</a>`;
 
 // ---- the call for human review -------------------------------------------------------------------
-// The guide is the page /review/, made by scripts/site-review.mjs, which exports reviewBadge(problemId). When that file is there,
+// The guide is the page /human-needed/, made by scripts/site-review.mjs, which exports reviewBadge(problemId). When that file is there,
 // the links and badges below appear by themselves. Without it, readers are sent to the issues of the repository.
 const REVIEW = join(ROOT, 'scripts/site-review.mjs');
 const review = existsSync(REVIEW) ? await import('./site-review.mjs') : null;
-export const reviewHref = review ? '/review/' : `${REPO}/issues`;
+export const reviewHref = review ? '/human-needed/' : `${REPO}/issues`;
 export const badge = (id) => review?.reviewBadge?.(id) ?? '';
 export function reviewed(problems) { return problems.filter((p) => p.check && p.review).length; }
 export function unread(problems) {
   const n = reviewed(problems), all = problems.filter((p) => status(p).id === 'checked').length;
   return n ? `A person has reviewed ${word(n)} of the ${all} Lean statements.` : 'No person has reviewed these Lean statements for this project yet.';
 }
-export const reviewCall = (problems) => `<aside class="call" aria-labelledby="call-h"><div><h2 id="call-h">Needs quick human review</h2>
-<p><strong>${unread(problems)}</strong> Lean checks that a proof fits its statement. It cannot check that the statement says what the theorem means. If you know one of these theorems, a few minutes of your reading are worth more than another run of our machines.</p></div>
-<p><a class="go" href="${reviewHref}">${review ? 'Review a statement' : 'Tell us what is wrong'}</a>${review ? '' : '<br><span class="small">Opens the issues on GitHub. A guide is being written.</span>'}</p></aside>`;
+export function reviewCall(problems) {
+  const easy = review?.easyOnes() ?? 0;
+  return `<aside class="call" aria-labelledby="call-h"><div><h2 id="call-h">Human Needed</h2>
+<p><strong>${unread(problems)}</strong> Lean checks each proof. It cannot check that the Lean statement says what the theorem means. For that we need people.${easy ? ` ${upper(word(easy))} of the statements need${easy === 1 ? 's' : ''} only school maths.` : ''}</p></div>
+<p><a class="go" href="${reviewHref}">${review ? 'See what is waiting' : 'Tell us what is wrong'}</a>${review ? '' : '<br><span class="small">Opens the issues on GitHub. A guide is being written.</span>'}</p></aside>`;
+}
 
 // ---- shared with the home page -------------------------------------------------------------------
 export const legendOrigin = () => `<dl class="words">${Object.keys(ORIGIN).map((k) => `<div><dt>${origin(k)}</dt><dd>${esc(ORIGIN[k].text)}</dd></div>`).join('')}</dl>`;
