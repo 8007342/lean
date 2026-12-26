@@ -53,13 +53,22 @@
 <div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
 <div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
 <div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
-<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>∫ x, f x</code></dt><dd>The integral of <math><mi>f</mi></math> over all <span class="keep"><math><mi>x</mi></math>.</span> If it does not exist, Lean gives 0.</dd></div>
+<div><dt><code>‖v‖</code></dt><dd>The norm of <span class="keep"><math><mi>v</mi></math>.</span> For a point of space it is the usual length. For a linear map it is the largest factor by which it stretches a vector.</dd></div>
+<div><dt><code>ContDiff ℝ m f</code></dt><dd><math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> that is every order. <code>ContDiffOn</code> asks it on one set only.</dd></div>
+<div><dt><code>fderiv ℝ u x</code></dt><dd>The derivative of <math><mi>u</mi></math> at the point <span class="keep"><math><mi>x</mi></math>,</span> as a linear map.</dd></div></dl>
 <h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
 <h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definition in Lean</summary>
 <p>The statement uses one name that Lean does not know by itself. The definitions are part of what you check.</p>
 <p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
 <span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+</details>
 <h2>Easy to miss</h2>
 <ul><li>An integral that does not exist would be 0 in Lean. Here both functions are continuous and zero outside a bounded region, so both integrals exist.</li>
 <li>The size of <math><mrow><mi>D</mi><mi>u</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is its operator norm, not the square root of the sum of the squares of its entries. The two differ by at most a fixed factor, which <math><mi>C</mi></math> absorbs.</li></ul>
@@ -71,6 +80,6 @@
 <span class="h6">  sorry</span></code></pre>
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p>Files: <a href="https://github.com/8007342/lean/blob/7607f2056ed0489214e0cebc1b3340363042b5a9/lean/LeanBoard/Statements/SobolevSix.lean">SobolevSix.lean</a>, <a href="https://github.com/8007342/lean/blob/7607f2056ed0489214e0cebc1b3340363042b5a9/lean/LeanBoard/Defs/NavierStokes.lean">NavierStokes.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
-<p class="on"><a class="btn go" href="/human-needed/ns-sobolev-six/answer/">Next: 3 questions</a> <a href="/human-needed/ns-sobolev-six/">Back: the claim</a></p>
+<p class="on"><a class="btn go" href="/human-needed/ns-sobolev-six/answer/">Next: 8 questions</a> <a href="/human-needed/ns-sobolev-six/">Back: the claim</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-sobolev-six/">the proof, explained</a>.</p></footer>
 </body></html>

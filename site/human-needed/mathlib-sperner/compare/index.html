@@ -55,7 +55,14 @@
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
 <div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
 <div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
-<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>Set.range v</code></dt><dd>The set of all values of the function <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>{x ∈ S | …}</code></dt><dd>Those <math><mi>x</mi></math> in <math><mi>S</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>Sᶜ</code></dt><dd>Everything that is not in the set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>v '' S</code></dt><dd>The set of the values <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>i</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for all <math><mi>i</mi></math> in <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>S.ncard</code></dt><dd>How many elements the set <math><mi>S</mi></math> has, each counted once. For an infinite set it is 0.</dd></div></dl>
 </details>
 <h2>Easy to miss</h2>
 <ul><li>The faces of <math><mi>K</mi></math> have all sizes, also points and edges. A face with all <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> colours has exactly <math><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> vertices, so only the largest ones count. The statement does not say this, but we proved it in Lean.</li>
@@ -76,6 +83,6 @@
 <span class="h6">  sorry</span></code></pre>
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p>Files: <a href="https://github.com/8007342/lean/blob/4ebdda401e194f4950349563c7851aa04897eb07/lean/LeanBoard/Statements/Sperner.lean">Sperner.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
-<p class="on"><a class="btn go" href="/human-needed/mathlib-sperner/answer/">Next: 4 questions</a> <a href="/human-needed/mathlib-sperner/">Back: the claim</a></p>
+<p class="on"><a class="btn go" href="/human-needed/mathlib-sperner/answer/">Next: 10 questions</a> <a href="/human-needed/mathlib-sperner/">Back: the claim</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/mathlib-sperner/">the proof, explained</a>.</p></footer>
 </body></html>

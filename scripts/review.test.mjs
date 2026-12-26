@@ -190,7 +190,7 @@ test('the pieces keep every line break of the Lean file', () => {
 test('the list of signs has only those that occur', () => {
   const list = (id) => at(`${id}/compare/`).match(/<details class="signs"[\s\S]*?<\/details>/)[0];
   const rows = (id) => [...list(id).matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((x) => text(x[1]).split(/[ ,…]/).slice(0, 3).join(' '));
-  assert.deepEqual(rows('example-exists-prime-ge'), ['theorem name (x', 'x : ℝ', '∀ x ', 'A ∧ B', 'p.Prime']);
+  assert.deepEqual(rows('example-exists-prime-ge'), ['theorem name (x', 'x : ℝ', '∀ x ', 'A ∧ B', 'p.Prime', 'a ≤ b']);
   assert.deepEqual(rows('fermat-right-triangle'), ['theorem name (x', 'x : ℝ', '{x y :', 'a ≠ b', 'x ^ 4']);
   assert.deepEqual(rows('loomis-whitney').filter((r) => /→/.test(r) || r === 'f : ℝ'), ['f : ℝ']);
   assert.doesNotMatch(list('example-exists-prime-ge'), /undefined/); assert.match(list('mertens-first'), /Lean never says “undefined”/);

@@ -76,7 +76,7 @@ test('a picture says in words what it shows, and refuses what it cannot show', (
   assert.equal(cardPicture(undefined, ''), '');
   for (const [p, m] of [[{ type: 'xy' }, /no picture “xy”/], [{ type: 'sup', f: 'xy', name: 'v', n: 1, to: 2 }, /no function “xy”/], [{ type: 'outside', to: 20 }, /needs a set/]]) assert.throws(() => cardPicture(p, ''), m);
   assert.throws(() => cardPicture({ type: 'bound', f: 'newPrimes', name: 'v₀', from: 16, to: 20 }, '1 < v₀ n'), /not more than 1/);
-  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.equal(c.kind, 'source');
+  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.ok(c.kind === 'source' || c.noPicture?.length > 20, `card ${c.n}: add a "picture", or say in "noPicture" why none would help`);
 });
 
 // Every kind of end: in, out, computed from x, both ends the same, and nothing at all.
@@ -112,7 +112,7 @@ test('a line shows which numbers are meant, and leaves out what the Lean leaves 
   assert.deepEqual(full(pic({ set: 'ℤ', to: 2 }, '{x : ℤ}')), ['−2', '−1', '0', '1', '2']); assert.deepEqual(full(pic({ set: 'ℤ', to: 2, without: 0 }, '{x : ℤ} (hx : x ≠ 0)')), ['−2', '−1', '1', '2']);
   assert.deepEqual(full(pic({ set: 'ℕ', to: 3 }, '(n : ℕ)')), ['0', '1', '2', '3']); assert.deepEqual(full(pic({ set: 'ℕ', to: 14, atLeast: 7, only: 'prime' }, `(n : ℕ) : ${NEXT}`)), ['7', '11', '13']);
   assert.match(pic({ set: 'ℝ', above: 0 }, '∃ c : ℝ, 0 < c ∧'), /c may be any real number on the thick line.*0 itself is left out/);
-  for (const [p, lean, why] of [[{ set: 'ℚ' }, '(x : ℚ)', /not ℕ, ℤ or ℝ/], [{ set: 'ℤ', to: 3 }, '(n : ℕ)', /nothing in this Lean is of the kind ℤ/], [{ set: 'ℕ', to: 3 }, '(n : ℕ∞)', /kind ℕ/], [{ set: 'ℕ' }, '(n : ℕ)', /needs "to"/], [{ set: 'ℤ', to: 3, without: 0 }, '(x : ℤ)', /“≠ 0” is not/], [{ set: 'ℤ', to: 8 }, '(x : ℤ)', /17 numbers/],
+  for (const [p, lean, why] of [[{ set: 'ℚ' }, '(x : ℚ)', /not ℕ, ℤ, ℝ or ℝ≥0∞/], [{ set: 'ℤ', to: 3 }, '(n : ℕ)', /nothing in this Lean is of the kind ℤ/], [{ set: 'ℕ', to: 3 }, '(n : ℕ∞)', /kind ℕ/], [{ set: 'ℕ' }, '(n : ℕ)', /needs "to"/], [{ set: 'ℤ', to: 3, without: 0 }, '(x : ℤ)', /“≠ 0” is not/], [{ set: 'ℤ', to: 8 }, '(x : ℤ)', /17 numbers/],
     [{ set: 'ℕ', to: 9, atLeast: 3 }, '(n : ℕ)', /"atLeast"/], [{ set: 'ℕ', to: 9, only: 'prime' }, '(n : ℕ)', /\.Prime/], [{ set: 'ℕ', to: 10, atLeast: 8, only: 'prime' }, `(n : ℕ) : ${NEXT}`, /no number is left/], [{ set: 'ℝ', above: 1 }, '∃ c : ℝ, 0 < c', /“a < …”/], [{ set: 'ℝ' }, '∃ c : ℝ, 0 < c', /“a < …”/]]) assert.throws(() => pic(p, lean), why, JSON.stringify(p));
 });
 test('sums, products and their limits: right in words, and only for the Lean that they are about', () => {
@@ -155,12 +155,19 @@ test('a card has everything that its question needs', () => {
   }
   const m = page(T, 6), i = m.indexOf('<details'); assert.ok(m.slice(0, i).includes('aria-label="The definition of v₀ in Lean"') && !m.slice(0, i).includes('aria-label="The definition of v in Lean"'), 'what the marked part uses is open, the rest is closed');
 });
+test('a sign is explained by its own reading, and not by that of another', () => {
+  const rows = (code) => signsIn(code, { ...g, glossary: shared.signs }).rows.map(([s]) => s);
+  assert.deepEqual(rows('Set.range v'), ['`Set.range v`']); assert.deepEqual(rows('range k'), ['`range k`']); assert.deepEqual(rows('Finset.range k'), ['`range k`']);
+  assert.deepEqual(rows('{s : ℂ | s = 0}'), ['`{s : ℂ | …}`']); assert.deepEqual(rows('{x y : ℤ}'), ['`{x y : ℤ}`']); assert.deepEqual(rows('{s ∈ K | s = 0}'), ['`i ∈ S` and `n ∉ S`', '`{x ∈ S | …}`']);
+  assert.deepEqual(rows('∫⁻ x, f x'), ['`∫⁻ x, f x`']); assert.deepEqual(rows('∫ x, f x'), ['`∫ x, f x`']); assert.deepEqual(rows('Tendsto u (𝓝[<] a) (𝓝 l)'), ['`Tendsto f A (𝓝 c)`', '`𝓝[<] a`']);
+  assert.deepEqual(rows('Tendsto u atTop (𝓝 l)'), ['`Tendsto f A (𝓝 c)`', '`atTop`']); assert.deepEqual(rows('S.ncard'), ['`S.ncard`']); assert.deepEqual(rows('S.card'), ['`S.card`']);
+});
 test('every sign on a card is explained on it', () => {
   const all = { ...g, glossary: [...g.glossary, ...shared.signs] };
   for (const { c, m } of every) {
     const code = [c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), fold = m.match(/What do the signs mean\?<\/summary>([\s\S]*?)<\/details>/)[1];
     assert.equal(fold.match(/<dt>/g).length, signsIn(code, all).rows.length);
-    for (const sign of code.match(/[∀∃∈∉∣¬⨆→∧∑∏∫⌊𝓝]/gu) ?? []) assert.ok([...fold.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].some((x) => x[1].includes(sign)), `card ${c.n}: ${sign} has no reading: add it to "signs" in lean/human/common.json`);
+    for (const sign of code.match(/[∀∃∈∉∣¬⨆→∧∑∏∫⌊𝓝≤≠‖Δᶜ]/gu) ?? []) assert.ok([...fold.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].some((x) => x[1].includes(sign)), `card ${c.n}: ${sign} has no reading: add it to "signs" in lean/human/common.json`);
   }
 });
 test('three equal answers, none chosen, and each leads on; without a script there is a way on too', () => {

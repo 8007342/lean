@@ -19,6 +19,7 @@
    "math": "Let [[a|$v_0, \\dots, v_n$ be points of $E$]] that are [[b|affinely independent.]] They are the corners of the big simplex.",
    "lean": {"from": "statement", "mark": {"a": "(v : Fin (n + 1) → E)", "b": "(hv : AffineIndependent ℝ v)"}},
    "explain": "`Fin (n + 1)` is the set $\\{0, 1, \\dots, n\\}$, so `v` gives $n+1$ points. `AffineIndependent ℝ v` says that the $n$ vectors $v_1 - v_0, \\dots, v_n - v_0$ are linearly independent. For $n = 2$: the three points are not on one line.",
+   "picture": {"type": "triangulation", "show": "corners"},
    "miss": [
     {"words": "Fin (n + 1)", "text": "`Fin m` holds the numbers from 0 to $m-1$, so $m$ itself is not in it.", "here": "With $m = n+1$ the last corner is $v_n$."}
    ],
@@ -30,6 +31,7 @@
    "math": "Let [[a|$K$ be a simplicial complex:]] a collection of simplices. It contains every face of each of them. Any two meet in a common face or not at all.",
    "lean": {"from": "statement", "mark": {"a": "(K : Geometry.SimplicialComplex ℝ E)"}},
    "explain": "Lean’s library Mathlib defines this. $K$ has a collection `K.faces` of finite sets of points. Each set is nonempty and affinely independent, and with a set every nonempty part of it is in `K.faces`. The hulls of two sets $s$ and $t$ meet only in the hull of $s \\cap t$.",
+   "picture": {"type": "triangulation", "show": "complex", "side": 4},
    "miss": [
     {"words": "Geometry.SimplicialComplex", "text": "A face is stored as the set of its vertices, not as the filled simplex.", "here": "A small triangle is a set of three points here. The filled triangle is the convex hull of the three."}
    ],
@@ -41,6 +43,7 @@
    "math": "The simplices of $K$ [[a|together fill exactly the simplex with corners $v_0, \\dots, v_n$,]] and [[b|there are finitely many of them.]]",
    "lean": {"from": "statement", "mark": {"a": "(hK : K.space = convexHull ℝ (Set.range v))", "b": "(hfin : K.faces.Finite)"}},
    "explain": "`K.space` is the union of the convex hulls of all faces of $K$. `Set.range v` is the set of all corners, and `convexHull ℝ` of it is the big simplex with its inside. The sign `=` asks for both: nothing sticks out, and there is no gap.",
+   "picture": {"type": "triangulation", "show": "fill", "side": 4},
    "miss": [
     {"words": "K.faces.Finite", "text": "`K.faces.Finite` is a condition of its own. It does not follow from the others.", "here": "Example: cut $[0,1]$ at $\\frac12, \\frac13, \\frac14, \\dots$ and add the point 0. That fills $[0,1]$ with infinitely many pieces."}
    ],
@@ -52,6 +55,7 @@
    "math": "Give each vertex $x$ of $K$ [[a|a colour $c(x)$ in $\\{0, 1, \\dots, n\\}$.]]",
    "lean": {"from": "statement", "mark": {"a": "(c : E → Fin (n + 1))"}},
    "explain": "`c` is a function from all points of $E$ to $\\{0, \\dots, n\\}$. So there are as many colours as corners. The arrow here means a function. The rest of the statement uses the colours of the vertices of $K$ only.",
+   "picture": {"type": "triangulation", "show": "colours", "colours": ["2", "01", "201", "2111", "01001"]},
    "miss": [
     {"words": "c : E →", "text": "This gives a colour to every point of $E$, also to points that are no vertex.", "here": "If only the vertices have colours, give any colours to the other points. Neither the rule nor the count changes."}
    ],
@@ -63,6 +67,7 @@
    "math": "The rule holds for [[a|every vertex $x$ of $K$.]] [[b|If $x$ lies in the simplex spanned by some corners, its colour is the number of one of them.]]",
    "lean": {"from": "statement", "mark": {"a": "∀ x ∈ K.vertices", "b": "x ∉ convexHull ℝ (v '' {c x}ᶜ)"}},
    "explain": "`{c x}ᶜ` holds all numbers but $c(x)$, and `v ''` takes the corners with these numbers. So Lean says: $x$ is not in the convex hull of the corners other than $v_{c(x)}$. This is worded differently from the rule in mathematics. A separate Lean file of ours proves that the two rules agree.",
+   "picture": {"type": "triangulation", "show": "rule", "colours": ["2", "01", "201", "2111", "01001"]},
    "miss": [
     {"words": "{c x}ᶜ", "text": "The small `ᶜ` means “all the others”.", "here": "For $n = 2$ and colour 2, Lean forbids the side from $v_0$ to $v_1$. It does not forbid the corner $v_2$."}
    ],
@@ -74,6 +79,7 @@
    "math": "Look at [[a|the faces $s$ of $K$]] whose vertices have [[b|all the colours $0, 1, \\dots, n$.]]",
    "lean": {"from": "statement", "mark": {"a": "s ∈ K.faces", "b": "Set.SurjOn c s Set.univ"}},
    "explain": "`{s ∈ K.faces | …}` is the set of the faces that pass the test after the bar. `Set.univ` is here the set of all $n+1$ colours. `Set.SurjOn c s Set.univ` says that each colour is the colour of some vertex in $s$.",
+   "picture": {"type": "triangulation", "show": "full", "colours": ["2", "01", "201", "2111", "01001"]},
    "miss": [
     {"words": "s ∈ K.faces", "text": "The faces of $K$ have all sizes, also single points and edges.", "here": "A face with $n+1$ colours needs at least $n+1$ vertices. So for a triangle no point and no edge is counted."}
    ],
@@ -85,6 +91,7 @@
    "math": "[[b|The number]] of these faces is [[a|odd.]]",
    "lean": {"from": "statement", "mark": {"a": "Odd", "b": ".ncard"}},
    "explain": "`.ncard` says how many elements a set has, as a natural number. `Odd` says that this number is $2m+1$ for some natural number $m$. An odd number is not 0, so at least one face is counted.",
+   "picture": {"type": "triangulation", "show": "count", "colours": ["2", "01", "201", "2111", "01001"]},
    "miss": [
     {"words": ".ncard", "text": "For an infinite set `ncard` gives 0.", "here": "The set here is finite, because $K$ has finitely many faces."}
    ],
@@ -96,7 +103,7 @@
    "math": "Let $v_0, \\dots, v_n$ be affinely independent points of a real vector space. [[a|Let a simplicial complex $K$ with finitely many faces fill exactly their convex hull.]] [[b|Give each vertex $x$ a colour $c(x)$ from 0 to $n$, never one with $x$ in the convex hull of the corners other than $v_{c(x)}$.]] [[c|Then the number of faces of $K$ with all $n+1$ colours is odd.]]",
    "lean": {"from": "statement", "mark": {"a": "(hK : K.space = convexHull ℝ (Set.range v)) (hfin : K.faces.Finite)", "b": "(c : E → Fin (n + 1))\n    (hc : ∀ x ∈ K.vertices, x ∉ convexHull ℝ (v '' {c x}ᶜ))", "c": "Odd {s ∈ K.faces | Set.SurjOn c s Set.univ}.ncard"}},
    "explain": "These are all the pieces together. The conditions stand before the last colon, and the claim stands after it. A small case: cut a triangle into three at an inner point, and give the corners 0, 1, 2 and the inner point 0. Then one small triangle has all three colours.",
-   "picture": {"type": "implies", "if": "the rule holds for every vertex", "then": "the number of full faces is odd", "not": "a vertex breaks the rule"},
+   "picture": {"type": "triangulation", "show": "count", "colours": ["2", "01", "201", "2111", "01001"]},
    "miss": [],
    "ask": "Do our words say no more and no less than the Lean, with every condition on both sides?"
   },

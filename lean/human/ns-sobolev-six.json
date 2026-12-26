@@ -7,6 +7,7 @@
    "math": "$\\mathbb{R}^n$ is the set of points with [[b|$n$ real coordinates,]] with [[a|the usual distance.]]",
    "lean": {"from": "Space", "mark": {"a": "EuclideanSpace ℝ", "b": "(Fin n)"}},
    "explain": "`EuclideanSpace ℝ (Fin n)` holds the lists of $n$ real numbers, numbered from 0 to $n-1$. Its length is the root of the sum of the squares. Example: the length of $(1,2,2)$ is $\\sqrt{1+4+4} = 3$.",
+   "picture": {"type": "length", "coords": [1, 2, 2]},
    "miss": [
     {"words": "EuclideanSpace", "text": "Lean’s plain lists `Fin n → ℝ` have another length: the largest absolute value of a coordinate.", "here": "The word `EuclideanSpace` stands here, so the length is the usual one."}
    ],
@@ -18,6 +19,7 @@
    "math": "There is [[a|one real number $C$]] that works for [[b|every field $u : \\mathbb{R}^3 \\to \\mathbb{R}^3$]] with the conditions that follow.",
    "lean": {"from": "statement", "mark": {"a": "∃ C : ℝ", "b": "∀ u : Space 3 → Space 3"}},
    "explain": "`∃ C` reads “there is a $C$”, and `∀ u` reads “for every $u$”. `∃ C` comes first, so $C$ may not depend on $u$. `Space 3 → Space 3` is a function that gives each point of space a vector with three coordinates.",
+   "picture": {"type": "oneforall", "letter": "C", "over": "u", "examples": ["u₁", "u₂", "u₃"]},
    "miss": [
     {"words": "∃ C : ℝ", "text": "“There is” gives no value.", "here": "The statement does not say how large $C$ is."}
    ],
@@ -29,7 +31,7 @@
    "math": "The field $u$ is [[a|once continuously differentiable]] and [[b|zero outside some bounded region.]]",
    "lean": {"from": "statement", "mark": {"a": "ContDiff ℝ 1 u →", "b": "HasCompactSupport u →"}},
    "explain": "`ContDiff ℝ 1 u` says that $u$ has a derivative at every point, and that this derivative is continuous. `HasCompactSupport u` says that some closed bounded region has $u = 0$ everywhere outside it. The region may be different for each $u$.",
-   "picture": {"type": "implies", "if": "u is C¹ and zero far away", "then": "the inequality holds with C", "not": "u is not zero far away"},
+   "picture": {"type": "bump", "radius": 2, "show": "support"},
    "miss": [
     {"words": "HasCompactSupport u", "text": "This is stronger than “$u$ tends to 0 far away”.", "here": "The field $e^{-|x|^2}(1,0,0)$ is never zero, so the Lean says nothing about it."}
    ],
@@ -41,6 +43,7 @@
    "math": "On the left stands [[a|$\\int |u(x)|^6\\,dx$]] over the whole space.",
    "lean": {"from": "statement", "mark": {"a": "∫ x, ‖u x‖ ^ 6"}},
    "explain": "`‖u x‖` is the length of the vector $u(x)$. The sixth power is taken at each point, and the integral after it. `∫ x` with no region named is the integral over all points $x$ of space.",
+   "picture": {"type": "bump", "radius": 2, "show": "power"},
    "miss": [
     {"words": "∫ x, ‖u x‖ ^ 6", "text": "Lean gives an integral that does not exist the value 0.", "here": "That does not happen here: $|u|^6$ is continuous and zero outside a bounded region."}
    ],
@@ -52,6 +55,7 @@
    "math": "On the right stands [[b|the integral]] of [[a|$|Du(x)|^2$.]] Here $|Du(x)|$ is the largest length of $Du(x)\\,v$ for vectors $v$ of length 1.",
    "lean": {"from": "statement", "mark": {"a": "‖fderiv ℝ u x‖ ^ 2", "b": "(∫ x,"}},
    "explain": "`fderiv ℝ u x` is the derivative of $u$ at $x$: a linear map from $\\mathbb{R}^3$ to $\\mathbb{R}^3$. Its norm `‖…‖` is the operator norm, the largest factor by which it stretches a vector.",
+   "picture": {"type": "stretch", "matrix": [[2, 1], [0, 1]]},
    "miss": [
     {"words": "‖fderiv ℝ u x‖", "text": "Many books take the root of the sum of the squares of all nine entries. For the identity map that is $\\sqrt3$, and the norm here is 1.", "here": "The norm here is never the larger one. It is at least the other divided by $\\sqrt3$, so only the size of $C$ changes."}
    ],
@@ -63,6 +67,7 @@
    "math": "The left side is at most [[a|$C$ times]] the integral of $|Du|^2$, [[b|and this integral is raised to the third power.]]",
    "lean": {"from": "statement", "mark": {"a": "≤ C *", "b": "‖fderiv ℝ u x‖ ^ 2) [[^ 3]]"}},
    "explain": "The bracket closes before `^ 3`, so the whole integral is cubed. $C$ stands outside and is not cubed. A test: replace $u$ by $2u$. The left side grows by $2^6 = 64$, and the right side by $4^3 = 64$.",
+   "noPicture": "The question is about brackets and powers in a formula, and the test with 2u shows them.",
    "miss": [],
    "ask": "Is the integral cubed as a whole, after integrating, and is C not cubed?"
   },

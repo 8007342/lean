@@ -19,6 +19,7 @@
    "math": "Let $f$ [[a|have continuous derivatives of every order.]]",
    "lean": {"from": "statement", "mark": {"a": "(hf : ContDiff ℝ ∞ f)"}},
    "explain": "`ContDiff ℝ m f` says that $f$ has continuous derivatives up to order $m$. With `∞` it says so for every finite order. It is a separate condition here, beside $\\Delta f = 0$.",
+   "noPicture": "No drawing shows derivatives of every order.",
    "miss": [
     {"words": "∞", "text": "For `ContDiff`, the sign `∞` means every finite order. It does not mean that a power series gives $f$.", "here": "So $f$ is assumed to be smooth, and not to be analytic."}
    ],
@@ -30,6 +31,7 @@
    "math": "Let [[a|$\\Delta f(x) = 0$ at every point $x$,]] where $\\Delta f$ is the sum of the second derivatives in the $n$ coordinate directions.",
    "lean": {"from": "statement", "mark": {"a": "(hΔ : ∀ x, Δ f x = 0)"}},
    "explain": "`Δ f x` is $(\\Delta f)(x)$. The Laplacian in Lean’s library is the sum of the second derivatives along $n$ perpendicular directions of length 1. `∀ x` reads “for every point $x$”. Example: $x_1^2 - x_2^2$ is harmonic, because $2 - 2 = 0$.",
+   "picture": {"type": "saddle", "at": [1, 1]},
    "miss": [
     {"words": "Δ f x", "text": "Where a function has no derivatives, Lean can still give its Laplacian the value 0.", "here": "That cannot happen here, because $f$ is assumed to be smooth."}
    ],
@@ -41,6 +43,7 @@
    "math": "[[a|There is one number $M$]] with [[b|$|f(x)| \\le M$ for every point $x$.]]",
    "lean": {"from": "statement", "mark": {"a": "∃ M,", "b": "∀ x, |f x| ≤ M"}},
    "explain": "`∃ M` comes before `∀ x`, so $M$ is chosen first and may not depend on $x$. The bars are the absolute value, so $f$ is bounded above and below: $-M \\le f(x) \\le M$.",
+   "picture": {"type": "oneforall", "letter": "M", "over": "x", "examples": ["x₁", "x₂", "x₃"]},
    "miss": [
     {"words": "∃ M, ∀ x", "text": "In the other order, `∀ x, ∃ M`, every function would pass: take $M = |f(x)|$.", "here": "Then $x_1^2 - x_2^2$ would pass too, and it is harmonic but not constant."}
    ],
@@ -52,6 +55,7 @@
    "math": "Then $f$ is constant: [[a|$f(x) = f(y)$ for any two points $x$ and $y$.]]",
    "lean": {"from": "statement", "mark": {"a": "∀ x y, f x = f y"}},
    "explain": "`∀ x y` reads “for every $x$ and every $y$”. Both are points of the whole space, and they need not be close to each other. This claims nothing about which value $f$ has.",
+   "noPicture": "A flat graph would show nothing that the words do not say.",
    "miss": [],
    "ask": "Does “the same value at any two points” say that f is constant on the whole space?"
   },
