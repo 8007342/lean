@@ -258,8 +258,8 @@ function run({ hash = '', id, choices = {}, note = '', tab = memory(), thanks = 
     : thanks ? { thanks: el({}) } : { 'mertens-third': { matches: (s) => s === 'main li[id]', querySelector: () => ({ href: '/human-needed/mertens-third/' }) }, menu: { matches: () => false } };
   const js = el({ hidden: true }), nojs = el({}), copied = [];
   const world = { URL, location: { hash, replace: (x) => moved.push(x) }, addEventListener: listen('window'), navigator: { clipboard: { writeText: async (s) => copied.push(s) } },
-    document: { getElementById: (x) => parts[x] ?? null, querySelectorAll: (s) => (s === '#answers :checked' ? Object.entries(choices).map(([n, value]) => ({ name: `q${n}`, value })) : s.includes('nojs') ? [nojs] : [js]),
-      querySelector: (s) => { const n = s.match(/name="q(\d+)"/)[1], value = s.match(/value="([^"]+)"/)?.[1]; if (value) return { set checked(x) { choices[n] = value; } }; return choices[n] ? { value: choices[n] } : null; } } };
+    document: { getElementById: (x) => parts[x] ?? null, querySelectorAll: (s) => (s === '#answers :checked' ? Object.entries(choices).map(([n, value]) => ({ name: `q${n}`, value })) : s === '#answers input' ? [1, 2, 3, 4, 5, 6].flatMap((n) => ['Yes', 'No', 'Not sure'].map((value) => ({ name: `q${n}`, value, set checked(x) { if (x) choices[n] = value; else if (choices[n] === value) delete choices[n]; } }))) : s.includes('nojs') ? [nojs] : [js]),
+      querySelector: (s) => { const n = s.match(/name="q(\d+)"/)[1]; return choices[n] ? { value: choices[n] } : null; } } };
   Object.defineProperty(world, 'sessionStorage', { get: () => { if (tab === 'refused') throw new Error('SecurityError'); return tab; } });
   vm.runInNewContext(read('site/human.js'), world);
   return { ...parts, choices, on, moved, js, nojs, clip: copied, q: parts.github && new URL(parts.github.href).searchParams };
@@ -305,8 +305,22 @@ test('answers are still there after a step back, for the same statement and text
   assert.deepEqual(run({ id: 'mertens-third', tab }).choices, {});
   const other = run({ id: 'mertens-third', tab }); other.choices[1] = 'Yes'; other.on['answers input'](); assert.deepEqual(run({ id, tab }).choices, { 2: 'No' });
   const changed = memory(JSON.parse(JSON.stringify(tab.o).replace(/[0-9a-f]{64}/g, 'f'.repeat(64)))); assert.deepEqual(run({ id, tab: changed }).choices, {}, 'another fingerprint');
-  run({ thanks: true, tab }); assert.deepEqual(tab.o, {}); assert.deepEqual(run({ id, tab }).choices, {});
+  run({ thanks: true, tab }); assert.deepEqual(tab.o, { 'human-needed': '{}' }, 'no answer is left'); assert.deepEqual(run({ id, tab }).choices, {});
   assert.match(read('site/human-needed/thanks/index.html'), /<script[^>]*src="\/human\.js[^>]*>[\s\S]*<h1 id="thanks">/);
+});
+test('the browser’s own Back button from the thanks page does not bring sent answers back', () => {
+  const id = 'example-exists-prime-ge', show = (r, persisted) => r.on['window pageshow']({ persisted }), state = (r) => [r.choices, r.more.value, new URL(r.github.href).searchParams.get('remarks')];
+  const fill = (tab) => { const r = run({ id, tab }); r.choices[2] = 'No'; r.more.value = 'mine'; r.on['answers input'](); return r; }, full = [{ 2: 'No' }, 'mine', 'mine'], empty = [{}, '', null];
+  const tab = memory(), page = fill(tab);
+  show(page, true); assert.deepEqual(state(page), full, 'back from Compare');
+  run({ thanks: true, tab }); show(page, true); assert.deepEqual(state(page), empty, 'the page was kept in memory'); assert.doesNotMatch(page.take.textContent, /Answer:|mine/);
+  const early = run({ id, tab, choices: { 2: 'No' }, note: 'mine' }); assert.deepEqual(state(early), empty, 'the browser fills the fields before the script');
+  const late = run({ id, tab }); late.choices[2] = 'No'; late.more.value = 'mine'; show(late, false); assert.deepEqual(state(late), empty, 'or after it');
+  const next = fill(tab); show(next, false); assert.deepEqual(state(next), full, 'new answers are kept again');
+  for (const no of ['refused', { ...memory(), setItem() { throw new Error('QuotaExceededError'); } }]) {
+    const r = fill(no); run({ thanks: true, tab: no }); show(r, true); assert.deepEqual(state(r), full, 'nothing was kept, so nothing is cleared');
+    assert.deepEqual(state(run({ id, tab: no, choices: { 2: 'No' }, note: 'mine' })), full);
+  }
 });
 test('a browser that refuses to keep anything, or gives back nonsense, changes nothing else', () => {
   const id = 'mertens-third';

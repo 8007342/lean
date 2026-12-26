@@ -13,14 +13,14 @@
   const $ = (id) => document.getElementById(id), KEY = 'human-needed';
   // The browser may refuse to keep anything. Then the pages work without it.
   const attempt = (f) => { try { return f(); } catch { return null; } };
-  if ($('thanks')) attempt(() => sessionStorage.removeItem(KEY));
+  if ($('thanks')) attempt(() => sessionStorage.setItem(KEY, '{}')); // {} is "cleared"; no entry is "never kept"
 
   // Step 3.
   const link = $('github'), take = $('take'), more = $('more'), cut = $('cut'), copy = $('copy'), copied = $('copied');
   if (!link) return;
   const LIMIT = 4000; // characters of the whole address; see design.md, section 10, of the change human-needed
   const address = link.href, text = take.textContent;
-  const kept = () => attempt(() => JSON.parse(sessionStorage.getItem(KEY))) ?? {};
+  const kept = () => attempt(() => JSON.parse(sessionStorage.getItem(KEY)));
   // The key is the text without answers: it names the statement and its fingerprints, and holds the questions.
   const keep = () => {
     const chosen = [...document.querySelectorAll('#answers :checked')].map((e) => [e.name, e.value]);
@@ -51,14 +51,19 @@
 
   for (const e of document.querySelectorAll('main [data-js]')) e.hidden = false;
   for (const e of document.querySelectorAll('main [data-nojs]')) e.hidden = true;
-  const old = kept()[text];
-  if (old) {
-    for (const [name, value] of old.chosen) { const e = document.querySelector(`input[name="${name}"][value="${value}"]`); if (e) e.checked = true; }
-    more.value = old.note;
-  }
+  // Show what is kept, even if that is nothing.
+  const restore = () => {
+    const all = kept();
+    if (all) {
+      const { chosen = [], note = '' } = all[text] ?? {};
+      for (const e of document.querySelectorAll('#answers input')) e.checked = chosen.some(([n, v]) => n === e.name && v === e.value);
+      more.value = note;
+    }
+    write();
+  };
   $('answers').addEventListener('input', () => { write(); keep(); });
-  addEventListener('pageshow', write); // a browser may put earlier choices back when the reader returns
-  write();
+  addEventListener('pageshow', restore); // a browser may bring old choices back
+  restore();
   copy.addEventListener('click', async () => {
     copied.textContent = ''; // so that a second copy is announced too
     try { await navigator.clipboard.writeText(take.textContent); copied.textContent = 'Copied'; } catch { copied.textContent = 'Please select the text and copy it'; }

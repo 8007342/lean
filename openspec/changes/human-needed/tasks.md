@@ -56,6 +56,6 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 - [x] 6.5 Contrast of Lean colours; the live copy label
 - [x] 6.6 Build, all gates, and a look at the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320 and 1280 px
 - [x] 6.7 `ns-square-blowup`: the formula let u tend to infinity even when T < 1/a; now the limit is about a/(1-at) only, as in the Lean
-- [ ] 6.8 The browser's own Back button from the thanks page may show the old answers (page kept in memory): clear them there too, but not when
+- [x] 6.8 The browser's own Back button from the thanks page may show the old answers (page kept in memory): clear them there too, but not when
   the browser refuses storage; with a test
-- [ ] 6.9 Words such as `with` and `from` inside indented Lean comments are coloured as code
+- [x] 6.9 Words such as `with` and `from` inside indented Lean comments are coloured as code
