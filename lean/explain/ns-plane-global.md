@@ -30,7 +30,7 @@ In space this step fails, because a flow can stretch its own vorticity. No bound
 ## Bounds for every derivative
 lean: galerkin_H2_bound, galerkin_Hm_bound, galerkin_time_deriv_bound
 
-More derivatives mean higher powers of $|k|$. The next sum is $Y = \sum_k |k|^4\,|\hat u_N(k)|^2$. A careless estimate gives $Y' \le C\,Y^2$, and that allows $Y$ to become infinite. A better one first cancels the largest terms. Then it splits the waves into low and high ones. There are only $(2R+1)^2$ low ones, with both numbers at most $R$. The high ones are paid for by friction. What is left is $Y' \le K\,Y$, where $K$ does not depend on $N$.
+More derivatives mean higher powers of $|k|$. The next sum is $Y = \sum_k |k|^4\,|\hat u_N(k)|^2$. A careless estimate gives $Y' \le C\,Y^2$, and that allows $Y$ to become infinite. A better one first cancels the largest terms. In what remains, waves act on each other in pairs, a smaller one $n$ and a larger one $k$. Friction is strong on large waves, so it can pay for the larger one, if there are not too many smaller ones. In the plane there are not: only $8j$ waves have $j$ as the larger of $|n_0|$ and $|n_1|$. What is left is $Y' \le K\,Y$, where $K$ does not depend on $N$.
 
 A quantity with $Y' \le K\,Y$ stays bounded on every bounded stretch of time. All higher powers of $|k|$ follow from this one. The equation itself then gives bounds for all derivatives in time. None of these bounds depends on $N$.
 
