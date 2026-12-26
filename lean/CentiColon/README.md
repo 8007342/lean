@@ -64,6 +64,10 @@ sit below each other.
 
 ## A-choices each result needs
 
+The defaults below that answer an operator question were approved by the operator on 2026-12-26, as relayed by the host session.
+Question 4 (may the page name the 65-rule case): yes, now that a test has confirmed it. Question 6: the replay stays synthetic, and says so,
+until someone supplies a real sequence of records.
+
 | Choice | Default here | Results that depend on it |
 |---|---|---|
 | A1 (operator question 1) | S2, with S3 as its unit case | every score theorem; `owed` shows S2 and S3 disagree |
