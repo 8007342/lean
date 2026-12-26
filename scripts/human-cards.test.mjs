@@ -180,7 +180,7 @@ test('the end page has every question with a way back, and says that an answer i
     assert.ok(m.indexOf('<strong>What you send is public') < m.indexOf('id="github"'));
     assert.deepEqual([...q.keys()], ['template', 'title', ...FIELDS]); assert.ok(FIELDS.every((x) => ids.includes(x)));
     assert.match(q.get('commit'), /^[0-9a-f]{40}$/); assert.equal(q.get('hash').split('\n').length, lean(t.id).files.length);
-    for (const c of cards) assert.ok(q.get('answers').includes(c.ask) && text(m).includes(c.ask)); assert.ok(u.href.length < 3500, `${t.id}: ${u.href.length}`); // 4,000 is the limit, with the reader's own words
+    cards.forEach((c, i) => assert.ok(q.get('answers').includes(`\n${i + 1}. ${c.title}\n`) && text(m).includes(`\n${i + 1}. ${c.ask}\n`), `${t.id}, card ${i + 1}`)); assert.ok(q.get('answers').includes(`/human-needed/${t.id}/`)); assert.ok(u.href.length < 3500, `${t.id}: ${u.href.length}`); // 4,000 is the limit, with the reader's own words
   }
 });
 test('code on a mark, and the words of a warning, can be read: contrast 4.5, light and dark', () => {

@@ -76,9 +76,12 @@ const cardsOf = (t, g) => { const data = cardData(t.id); return data && checkCar
 export const TEMPLATE = 'statement-review.yml';
 export const FIELDS = ['theorem', 'commit', 'hash', 'answers']; // ids in .github/ISSUE_TEMPLATE/statement-review.yml
 // site/human.js looks for "Yes / no / not sure:" and for "Anything else:", and writes the reader's choices there.
-const answers = (t) => t.questions.map((q, i) => `${i + 1}. ${q}\nYes / no / not sure: `).join('\n\n');
+const answers = (questions) => questions.map((q, i) => `${i + 1}. ${q}\nYes / no / not sure: `).join('\n\n');
+// An address is short, and a statement can have twenty cards. So with cards it holds the number and the title of each card, and the
+// address of the pages. With the commit and the hashes that says which question was answered. The text to copy has the questions in full.
+const titles = (t) => { const c = cardData(t.id)?.cards; return c ? `The cards of ${PAGE}${t.id}/\n\n${answers(c.map((x) => x.title))}` : answers(t.questions); };
 export function issueUrl(t, p, version) {
-  const q = { template: TEMPLATE, title: `Statement review: ${p.title}`, theorem: `${p.title} (${t.id})`, commit: version.commit, hash: version.hashes, answers: answers(t) };
+  const q = { template: TEMPLATE, title: `Statement review: ${p.title}`, theorem: `${p.title} (${t.id})`, commit: version.commit, hash: version.hashes, answers: titles(t) };
   return `${REPO}/issues/new?${Object.entries(q).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&')}`;
 }
 export const plainText = (t, p, version) => `Review of a Lean statement: ${p.title}
@@ -87,7 +90,7 @@ Commit: ${version.commit}
 Hash:
 ${version.hashes}
 
-${answers(t)}
+${answers(t.questions)}
 
 Anything else:
 
