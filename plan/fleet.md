@@ -60,7 +60,7 @@ Sperner check has finished. Not a board entry yet.
 
 | Id | Who | What | Done when |
 |---|---|---|---|
-| A5 | Antigravity | **Is it the first?** Look for any earlier formal proof of global smooth solutions of 2D Navier-Stokes, in any prover (Lean, Isabelle, Rocq, HOL), also weak or local results. Links, dates, licences, what exactly is proved. | `research/lean/ns-2d-prior-art.md`. We claim nothing about being first without it, and then only "we found none" with the date |
+| A5 | Antigravity | **Done** (`89bd540`, `research/lean/ns-2d-prior-art.md`): none found as of 2026-12-26; the closest is Wang's weak 2D solutions. **Is it the first?** Look for any earlier formal proof of global smooth solutions of 2D Navier-Stokes, in any prover (Lean, Isabelle, Rocq, HOL), also weak or local results. Links, dates, licences, what exactly is proved. | `research/lean/ns-2d-prior-art.md`. We claim nothing about being first without it, and then only "we found none" with the date |
 | A6 | Antigravity | **The next large goal.** Compare three candidates by value, parts that can be done in parallel, and what Mathlib has: local smooth solutions in 3D on the torus; "bounded enstrophy implies smooth" in 3D; the 2D Euler equations. Recommend one, with a table of lemmas like `plan/ns-2d.md`. | `plan/ns-next.md` with a compiling draft |
 | C5 | Codex | **Attack the final statement** `ns2d_global_regularity` and the definitions below it. | `research/lean/ns-2d-review.md` |
 | D1 | Claude | Board entry, page, picture and statement file for the 2D theorem; mind the words "known theorem, 2D, not the prize problem". | live, after C5 |
