@@ -1,0 +1,79 @@
+{
+ "about": "Shared by the cards in lean/human/<id>.json (openspec/changes/human-proof-cards/design.md, section 5). traps: a fact about Lean that surprises people, in general words, with an example that Lean checks in scripts/human-cards.test.mjs. The card says in its own words what the trap does there, and whether it changes the meaning there (design section 3). signs: a sign, its reading and the regular expression that finds it in Lean code, as in the glossary of lean/review-guide.json, which comes first.",
+ "traps": {
+  "zero-no-prime-factors": {
+   "text": "In mathematics every prime divides 0. In Lean the set `primeFactors` of 0 is empty.",
+   "example": "example : (0 : ℕ).primeFactors = ∅ ∧ ∀ p : ℕ, p.Prime → p ∣ 0 := by simp"
+  },
+  "range-stops-before": {
+   "text": "`range k` starts at 0 and stops before $k$. For example, `range 3` holds 0, 1 and 2.",
+   "example": "example : Finset.range 3 = {0, 1, 2} := by decide"
+  },
+  "filter-keeps": {
+   "text": "`filter` keeps what passes the test. It does not take it away.",
+   "example": "example : ({1, 2, 3} : Finset ℕ).filter (fun x => x < 3) = {1, 2} := by decide"
+  },
+  "sum-before-divides": {
+   "text": "Lean adds first, then asks if a number divides, and applies `¬` (“not”) last.",
+   "example": "example (p n i : ℕ) : (¬ p ∣ n + i) = ¬ (p ∣ (n + i)) := rfl"
+  },
+  "for-all-in-nothing": {
+   "text": "If a list is empty, “for every $i$ in the list” is true, whatever is asked of $i$.",
+   "example": "example (P : ℕ → Prop) : ∀ i ∈ Finset.range 0, P i := by simp"
+  },
+  "sup-without-bound": {
+   "text": "Among the plain natural numbers `ℕ`, Lean’s supremum of values without a bound is 0. In `ℕ∞` it is infinity.",
+   "example": "example : (⨆ k : ℕ, k) = 0 ∧ (⨆ k : ℕ, (k : ℕ∞)) = ⊤ := by\n  refine ⟨?_, by simpa using ENat.iSup_natCast⟩\n  rw [iSup, Nat.sSup_of_not_bddAbove]; simpa using not_bddAbove_univ (α := ℕ)"
+  },
+  "naturals-from-zero": {
+   "text": "In Lean the natural numbers start at 0, not at 1.",
+   "example": "example : (0 : ℕ) + 1 = 1 ∧ ∀ n : ℕ, 0 ≤ n := by simp"
+  },
+  "infinity-is-more": {
+   "text": "In `ℕ∞`, infinity is a value like the others, and it is more than every number.",
+   "example": "example (m : ℕ) : (m : ℕ∞) < ⊤ := by simp"
+  },
+  "arrow-one-way": {
+   "text": "`A → B` says nothing about the case where $A$ is false.",
+   "example": "example : (False → False) ∧ (False → True) := by decide"
+  },
+  "natural-subtraction-stops-at-zero": {
+   "text": "In Lean, natural-number subtraction cannot go below 0: for example, 5 - 7 = 0.",
+   "example": "example : (5 : ℕ) - 7 = 0 := by decide"
+  },
+  "natural-division-by-zero": {
+   "text": "Dividing a natural number by 0 gives 0 in Lean; for example, 7 / 0 = 0.",
+   "example": "example : (7 : ℕ) / 0 = 0 := by decide"
+  },
+  "nonsummable-series-is-zero": {
+   "text": "If an infinite sum does not converge, Lean gives it the value 0; the constant series 1 is an example.",
+   "example": "example : (∑' n : ℕ, (1 : ℝ)) = 0 := by simp"
+  },
+  "derivative-when-none-is-zero": {
+   "text": "At a point where a function has no derivative, Lean assigns its derivative the value 0. The absolute value function has no derivative at 0.",
+   "example": "example : deriv (|·|) (0 : ℝ) = 0 := by exact deriv_abs_zero"
+  },
+  "unbounded-real-supremum-is-zero": {
+   "text": "For an unbounded set of real numbers, Lean's `sSup` is 0; for example, the supremum of all reals is 0.",
+   "example": "example : sSup (Set.univ : Set ℝ) = 0 := by simp"
+  },
+  "zero-to-zero-power": {
+   "text": "For natural numbers, Lean defines 0 to the power 0 as 1.",
+   "example": "example : (0 : ℕ) ^ 0 = 1 := by simp"
+  }
+ },
+ "signs": [
+  ["`def name (n k : ℕ) : ℕ := …`", "A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after `:=` the result.", "^(?:noncomputable )?(?:def|abbrev) "],
+  ["`noncomputable`", "Lean has no recipe that computes the value. It changes nothing in what the definition says.", "^noncomputable "],
+  ["`¬ A`", "“Not $A$.”", "¬"],
+  ["`p ∣ m`", "“$p$ divides $m$”, without remainder.", "∣"],
+  ["`i ∈ S` and `n ∉ S`", "“$i$ is in $S$” and “$n$ is not in $S$”.", "[∈∉]"],
+  ["`{0, 1, 2} : Finset ℕ`", "The finite set of the natural numbers 0, 1 and 2.", ": Finset ℕ\\)"],
+  ["`range k`", "The numbers $0, 1, \\dots, k-1$.", "\\brange\\b"],
+  ["`m.primeFactors`", "The set of primes that divide $m$. Each is in it once.", "\\.primeFactors\\b"],
+  ["`S.filter (fun p => …)`", "Those $p$ in $S$ for which the test after `=>` is true.", "\\.filter\\b"],
+  ["`S.card`", "How many things are in the finite set $S$.", "\\.card\\b"],
+  ["`⨆ k, …`", "The supremum over all $k$: the smallest value that is not exceeded for any $k$.", "⨆"],
+  ["`ℕ∞`", "The natural numbers with infinity added.", "ℕ∞"]
+ ]
+}
