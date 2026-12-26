@@ -7,6 +7,7 @@
    "math": "For every [[a|whole number $n$ ($0, 1, 2, 3, \\dots$),]] there is a prime at least $n$.",
    "lean": { "from": "statement", "mark": { "a": "(n : ℕ)" } },
    "explain": "An input before the colon means “for every”. `ℕ` is the whole numbers $0, 1, 2, 3, \\dots$, starting at $0$.",
+   "picture": { "type": "line", "set": "ℕ", "to": 10 },
    "miss": [
     { "common": "naturals-from-zero", "words": "ℕ", "here": "So $n = 0$ is included; for $n = 0$, the first prime is $2$." }
    ],
@@ -18,6 +19,7 @@
    "math": "There is a whole number $p$ with [[a|$p \\ge n$]] such that [[b|$p$ is prime.]]",
    "lean": { "from": "statement", "mark": { "a": "n ≤ p", "b": "p.Prime" } },
    "explain": "`∃` means “there is” and `∧` means “and”. From `n ≤ p`, Lean reads `p` as a whole number. For $n = 10$, $p = 11$ works.",
+   "picture": { "type": "line", "set": "ℕ", "atLeast": 7, "to": 17, "only": "prime" },
    "miss": [
     { "words": "n ≤ p", "text": "`≤` allows $p = n$, not only $p > n$.", "here": "For $n = 7$, $p = 7$ is allowed." },
     { "words": "p.Prime", "text": "`p.Prime` means $p \\ge 2$ with only $1$ and $p$ as divisors.", "here": "So $0$ and $1$ are not counted as primes." }
@@ -30,6 +32,7 @@
    "math": "[[a|For every whole number $n \\ge 0$,]] [[b|there is a prime $p$ at least $n$.]]",
    "lean": { "from": "statement", "mark": { "a": "(n : ℕ) :", "b": "∃ p, n ≤ p ∧ p.Prime" } },
    "explain": "The colon splits the input `(n : ℕ)` from the claim `∃ p, n ≤ p ∧ p.Prime`. For $n = 100$, the first such prime is $101$.",
+   "picture": { "type": "points", "f": "nextPrime", "at": [0, 3, 4, 7, 8, 10, 14, 18] },
    "miss": [],
    "ask": "Taken as a whole, does the Lean say that for every whole number n, some prime is at least n?"
   },
