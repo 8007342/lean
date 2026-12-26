@@ -75,3 +75,13 @@ All 15 milestones are stated in `lean/LeanBoard/Drafts/NS2D.lean`. **L1–L5 can
    - `p̂(k) = -i (k · B(v, v)(k)) / (2π |k|²)` (`k ≠ 0`), `p̂(0) = 0`, gives `2πi k p̂(k) = (I - P_k) B(v, v)(k)` and satisfies `IsRealMode` (`p̂(-k) = star (p̂ k)`), matching `∂ₜ v + (v·∇)v = ν Δ v - ∇ p`.
 5. **Exact 2D enstrophy cancellation at finite `N` (L5c):** Because `u` is already divergence-free (`k · û(k) = 0`), `|ω̂(k)|² = (2π)² |k|² |û(k)|²`, and `curl (P_N (Leray (B(u, u)))) = P_N (curl (B(u, u))) = P_N ((u · ∇) ω)`. Since `ω` is supported in `B_N`, self-adjointness of `P_N` gives `⟨P_N ((u · ∇) ω), ω⟩ = ⟨(u · ∇) ω, ω⟩ = 0` identically for every `N`.
 6. **Constants in L7:** `sobolevNormSq 1 u = ∑ (1 + |k|²) |û(k)|² = ‖u‖_{L²}² + (2π)^{-2} ‖∇ u‖_{L²}²`. Because `‖u‖_{L²}²` and `‖ω‖_{L²}² = ‖∇ u‖_{L²}²` are both antitone with dissipation `2ν ‖∇ u‖_{L²}²` and `2ν ‖∇ ω‖_{L²}²`, the factor `(2π)² ≥ 1` makes the coefficient `1 / (2ν)` in L7 conservative (tighter constants hold by `(2π)²`).
+
+---
+
+## 5. Rules for working on it (Claude, 2026-12-26)
+
+- **Shared definitions:** `lean/LeanBoard/NS2D/Defs.lean`. Import it, do not define `Mode2`, `heatFlow`, `lerayMode` and so on again. The statements stay in
+  `lean/LeanBoard/Drafts/NS2D.lean`; copy one word for word into its target file and prove it there.
+- **Taken:** L1 Antigravity, L2 Codex, L3, L4 and L5 subagents of Claude. L6 to L14 are free; take one by a message, in the order of the table.
+- **If a statement is false or too weak,** say so at once with the counterexample. Do not repair it silently: others build on it.
+- The plan and the statements are Antigravity's draft. Codex's review (C2 in `plan/fleet.md`) comes before anything after L5 is built on them.
