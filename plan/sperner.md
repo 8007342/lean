@@ -211,7 +211,7 @@ From Codex's breakdown. B is proved and does the counting. The files are in `lea
 | C3 | a vertex on the facet opposite i does not have colour i; so a boundary ridge with the first n colours lies on the last facet | `Faces.lean` | the same |
 | C4 | a ridge lies in at most two top cells | `Incidence.lean` | subagent of Claude |
 | C5 | it lies in exactly one if and only if it lies on a facet of the big simplex | `Incidence.lean` | subagent of Claude |
-| C6 | the faces on one facet triangulate that facet | `Facet.lean` | subagent of Claude |
+| C6 | the faces on one facet triangulate that facet | `Facet.lean` | **proved 2026-12-26** (subagent of Claude) |
 | C7 | induction on n with B, C1 to C6 and the colours renumbered; n = 0 directly | `Simplex.lean` | after C1 to C6 |
 
 - **Idea for C4 and C5:** take a point inside the ridge and cut the affine span at the ridge's hyperplane. On each side at most one top cell,
