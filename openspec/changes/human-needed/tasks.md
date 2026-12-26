@@ -42,7 +42,16 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 ## 5. By eye and by reader
 
 - [x] 5.1 `npx wrangler dev` on `build/site`: `/review`, `/review/` and `/review/#mertens-third` lead to the new pages; the answer page seen with and without JavaScript (2026-12-26)
-- [ ] 5.2 Look at landing, the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320, 390 and 1280 px, light and dark, by keyboard alone (2026-12-26, so far: no page is wider than a 320 px screen; landing, compare and answer seen on a phone, landing on a desktop in dark; on the answer page the links and the first question work by keyboard, the rest of that page not tried)
+- [x] 5.2 Look at landing, the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320, 390 and 1280 px, light and dark, by keyboard alone (2026-12-26, by an AI; findings and what was not covered: design section 14)
 - [ ] 5.3 Cold-reader test (design section 10) by somebody who has not read this change; correct the copy here first, then in the code
 - [ ] 5.4 Operator: the three questions of design section 12
 - [ ] 5.5 Archive this change, so that `openspec/specs/lean-progress-board/spec.md` holds the requirements
+
+## 6. Fixes from the check (design section 14)
+
+- [ ] 6.1 Answers survive a step back, in this tab only; tests for keeping, clearing and refused storage
+- [ ] 6.2 Line breaks of the source in every piece; test on all statements
+- [ ] 6.3 Only the signs that occur; definitions in the fold of step 3
+- [ ] 6.4 Formula label, long formulas, lone punctuation
+- [ ] 6.5 Contrast of Lean colours; the live copy label
+- [ ] 6.6 Build, all gates, and a look at the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320 and 1280 px
