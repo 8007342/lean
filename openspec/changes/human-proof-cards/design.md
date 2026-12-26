@@ -85,8 +85,19 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `series` | `f`, `x`, optional `minus: true` | One x: the term of each prime as a bar, or the factors of a product. With `minus`: the whole sum above what is taken away once |
 | `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
 | `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
+| `smooth` | `without` (primes not in P), `show`: `numbers`, `list`, `lcm` (with `n`), `sum`, `extra` | The numbers built from the primes of P, their list, its least common multiples, and the sum |
+| `subsets` | `n`, `k`, and `sets` or `pairs` or neither | Which sets are vertices of J(n, k), which two are joined, or what the two numbers in the name are |
+| `colours` | `k` (2 or 3) | J(2k, k) with the fewest colours, found by trying all |
+| `beyond` | `is`, `to` | Which values pass `> k + 1` or `< 3 * n` at the end of a statement |
+| `plane` | `show`: `pairs`, `unit`, `apart`, `allowed` (with `n`), `most`, `below`; `sets` (names in `SHAPES`) | Small sets of points: full lines at distance 1, dashed ones longer, thick ones shorter |
+| `ruler` | `to` | The distance from (0, 0), by Pythagoras |
+| `character` | `show`: `values`, `stretch`, `sum`, `product` (with `q`, `order` 2 or 4), or `sizes` (with `at`) | A character modulo a prime, its sums over a stretch, and the bound for C = 1 |
+| `remainders` | `show`: `primes`, `add`, `nonzero`, `equation`, and its numbers | Remainders modulo p, and which primes have a solution of xⁿ + yⁿ = zⁿ |
+| `region` | `show`: `widths` (with `at`), `height`, `edge`; optional `c` | The region without zeros, to scale. The power of the logarithm and the least height come from the Lean |
 
 `f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
+
+The types from `smooth` on are in `scripts/human-pictures-numbers.mjs`. Where no picture would be honest, the card says why in `noPicture`. The build wants a picture or a reason on every card but the source.
 
 ## 5. Data: `lean/human/<id>.json`
 
@@ -114,7 +125,8 @@ checks and stops. This is the final format, after the pilot and a try on five fi
 | `lean.from` | yes | `statement`, or the name of a definition. **The Lean is never copied into the data**: the card shows the whole text from the Lean file |
 | `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters (`a`, `b`, `c`) |
 | `explain` | yes | How to read the marked Lean |
-| `picture` | no | Section 4 |
+| `picture` | but for `source` | Section 4 |
+| `noPicture` | instead of `picture` | Why no picture shows the marked part honestly, in a sentence. The reader does not see it |
 | `miss` | no | At most two warnings, see below |
 | `ask` | yes | The question, ending in "?". It is also sent as text: `` `code` `` is allowed, `$` is not. Write `x ≥ 1` with the sign itself |
 | `unsure` | no | One sentence below the question, for example that "Not sure" is a good answer |

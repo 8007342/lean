@@ -7,6 +7,7 @@
    "math": "A whole number $n$ is on the list if [[a|$n$ is positive]] and [[b|every prime that divides $n$ is in $P$.]]",
    "lean": {"from":"HasPrimeFactorsIn","mark":{"a":"n > 0","b":"∀ p, p.Prime → p ∣ n → p ∈ P"}},
    "explain": "Here `p ∣ n` reads “$p$ divides $n$”. The piece b reads: for every $p$, if $p$ is a prime and divides $n$, then $p$ is in $P$. Let $P$ be the odd primes, for example. Then $45 = 3 \\cdot 3 \\cdot 5$ is on the list, and 6 is not, because 2 divides it.",
+   "picture": {"type":"smooth","without":[2],"show":"numbers"},
    "miss": [
     {"words":"∀ p, p.Prime → p ∣ n → p ∈ P","text":"If no prime divides $n$, there is nothing to test, and this piece is true.","here":"So the number 1 is on the list, whatever $P$ is."}
    ],
@@ -18,6 +19,7 @@
    "math": "[[b|$a_0 < a_1 < a_2 < \\dots$]] are [[a|all the numbers whose prime factors lie in $P$,]] in increasing order.",
    "lean": {"from":"a","mark":{"a":"HasPrimeFactorsIn P","b":"Nat.nth"}},
    "explain": "`Nat.nth` takes a condition and lists the natural numbers that meet it, from the smallest up. It counts from 0, so `a P 0` is the first one. The sign `<|` only says that all that follows is one input. For the odd primes the list begins 1, 3, 5, 7, 9.",
+   "picture": {"type":"smooth","without":[2],"show":"list"},
    "miss": [
     {"words":"Nat.nth","text":"If only finitely many numbers meet the condition, `Nat.nth` gives 0 after the last of them.","here":"The theorem is about infinite sets $P$, and then the list never ends."}
    ],
@@ -29,6 +31,7 @@
    "math": "$L_n$ is [[b|the least common multiple]] of [[a|the first $n$ numbers of the list, $a_0, \\dots, a_{n-1}$.]]",
    "lean": {"from":"partialLcm","mark":{"a":"Finset.range n","b":".lcm (a P)"}},
    "explain": "`(Finset.range n).lcm (a P)` takes each $i$ in `range n`, looks up $a_i$, and gives the least common multiple of these numbers. For the odd primes, $L_4$ is the least common multiple of 1, 3, 5 and 7, which is 105.",
+   "picture": {"type":"smooth","without":[2],"show":"lcm","n":4},
    "miss": [
     {"common":"range-stops-before","words":"Finset.range n","here":"So $L_n$ ends with $a_{n-1}$, and $a_n$ is not used yet."},
     {"words":".lcm","text":"In Lean the least common multiple of no numbers at all is 1.","here":"So $L_0 = 1$. The next one, $L_1$, is also 1, because $a_0 = 1$."}
@@ -41,6 +44,7 @@
    "math": "The sum adds [[b|$1/L_n$]] for [[a|every $n = 0, 1, 2, \\dots$,]] without end.",
    "lean": {"from":"series","mark":{"a":"∑' n","b":"(1 : ℝ) / (partialLcm P n)"}},
    "explain": "`∑'` is the sign for an infinite sum. `(1 : ℝ)` makes this a division of real numbers, so nothing is rounded. For the odd primes the sum begins $1 + 1 + \\frac13 + \\frac1{15} + \\frac1{105}$.",
+   "picture": {"type":"smooth","without":[2],"show":"sum"},
    "miss": [
     {"words":"∑' n","text":"If an infinite sum does not converge, Lean gives it the value 0.","here":"The number 0 is a fraction. So for a sum that does not converge, the claim “irrational” would be false in Lean."}
    ],
@@ -52,6 +56,7 @@
    "math": "In the problem the list is numbered from 1: $a_1 = 1 < a_2 < \\dots$. The sum there is [[a|$\\sum_{n \\ge 1}$]] $1/[a_1, \\dots, a_n]$, where $[\\dots]$ is the least common multiple.",
    "lean": {"from":"series","mark":{"a":"∑' n"}},
    "explain": "Lean’s $L_n$ is the least common multiple of the first $n$ numbers. So Lean’s terms for $n = 1, 2, 3, \\dots$ are the terms of the problem. But Lean starts at $n = 0$, and there its term is $1/L_0 = 1$.",
+   "picture": {"type":"smooth","without":[2],"show":"extra"},
    "miss": [
     {"words":"∑' n","text":"The comment above this definition in the source writes the sum from $n = 1$. The Lean itself starts at 0.","here":"So the number in Lean is not the number in the problem."}
    ],
@@ -75,6 +80,7 @@
    "math": "Then the sum for $P$ [[a|is irrational.]]",
    "lean": {"from":"statement","mark":{"a":"Irrational (series P)"}},
    "explain": "`series P` is the infinite sum for this $P$. `Irrational` says about a real number that no fraction of two whole numbers is equal to it.",
+   "noPicture": "Irrational speaks about every fraction at once. A picture of some fractions near the sum would look the same for a rational sum.",
    "miss": [],
    "ask": "Do both sides say that the sum is no fraction at all, which also excludes whole numbers?"
   },
@@ -93,7 +99,7 @@
    "title": "Erdős’s problem 269",
    "math": "Let $P$ be an infinite set of primes, and $a_1 < a_2 < \\dots$ all positive whole numbers whose prime factors lie in $P$. Then $\\sum_{n \\ge 1} 1/[a_1, \\dots, a_n]$ is irrational.",
    "lean": {"from":"statement"},
-   "explain": "The Lean definitions and the claim are copied from a public collection by Google DeepMind. It marks this infinite case as solved, but does not say who solved it. Its main question is about finite sets with at least two primes. This theorem does not answer that one. We could not read the problem’s own page, erdosproblems.com/269.",
+   "explain": "The Lean definitions and the claim are copied from a public collection by Google DeepMind. It marks this infinite case as solved, but does not say who solved it. Its main question is about finite sets with at least two primes. This theorem does not answer that one. We have not read the problem’s own page, erdosproblems.com/269.",
    "miss": [],
    "ask": "As far as you know, is this what the infinite case of Erdős’s problem 269 says?",
    "unsure": "If you do not know the problem, “Not sure” is the right answer."

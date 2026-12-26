@@ -40,6 +40,9 @@ test('broken data stops the build, and the message says where and what', () => {
     ['a warning about words that are not there', (d) => { d.cards[0].miss[0].words = '1 / 0'; }, /“1 \/ 0” is not in the Lean/],
     ['an unknown level', (d) => { d.cards[0].miss[0].level = 'red'; }, /"level" is red, not one of easy, changes/],
     ['three warnings', (d) => { d.cards[0].miss = Array(3).fill(d.cards[0].miss[0]); }, /3 warnings, and 2 is the most/],
+    ['no picture and no reason', (d) => { delete d.cards[1].picture; }, /card 2 .*needs a "picture", or "noPicture"/],
+    ['a reason that says nothing', (d) => { delete d.cards[1].picture; d.cards[1].noPicture = 'later'; }, /card 2 .*"noPicture" with the reason/],
+    ['a picture and a reason for none', (d) => { d.cards[1].noPicture = 'Nothing here can be drawn honestly.'; }, /card 2 .*also "noPicture"/],
     ['a picture without its numbers', (d) => { delete d.cards[1].picture.k; }, /card 2 .*the picture “range” needs k/],
   ];
   for (const [name, change, message, more] of cases) assert.throws(broken(change, more), message, name);
@@ -76,7 +79,7 @@ test('a picture says in words what it shows, and refuses what it cannot show', (
   assert.equal(cardPicture(undefined, ''), '');
   for (const [p, m] of [[{ type: 'xy' }, /no picture “xy”/], [{ type: 'sup', f: 'xy', name: 'v', n: 1, to: 2 }, /no function “xy”/], [{ type: 'outside', to: 20 }, /needs a set/]]) assert.throws(() => cardPicture(p, ''), m);
   assert.throws(() => cardPicture({ type: 'bound', f: 'newPrimes', name: 'v₀', from: 16, to: 20 }, '1 < v₀ n'), /not more than 1/);
-  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.equal(c.kind, 'source');
+  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.ok(c.kind === 'source' || c.noPicture, `${c.title}: no picture, and no reason`);
 });
 
 // Every kind of end: in, out, computed from x, both ends the same, and nothing at all.

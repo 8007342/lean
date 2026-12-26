@@ -2,6 +2,7 @@
 // starting numbers. Every other number is computed here, or read from the Lean text of the card. Each picture has a caption that
 // says the same in words.
 import { esc } from './site-lib.mjs';
+import * as numbers from './human-pictures-numbers.mjs';
 
 /** The prime factors of m > 0 in order, each as often as it divides. */
 export function factors(m) {
@@ -238,6 +239,7 @@ const TYPES = {
       `Each box is x⁴ − y⁴. Below the dashed boxes the result is positive, and none of these numbers is a square. Above them it is negative, such as 1⁴ − 2⁴ = −15. In the dashed boxes it is 0 = 0², and z = 0 is not allowed.`];
   },
 };
+Object.assign(NEEDS, numbers.NEEDS); Object.assign(TYPES, numbers.TYPES);
 /** The picture of a card, or nothing. `lean` is the Lean text on that card. */
 export function cardPicture(p, lean) {
   if (!p) return '';

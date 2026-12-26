@@ -87,6 +87,9 @@ export function checkCards(data, { id, code, pieces, readings, shared = common()
       if (w.length > MOST) bad(`a sentence of ${w.length} words, and ${MOST} is the most: “${w.slice(0, 6).join(' ')} …”`);
     }
     const pic = attempt(() => cardPicture(c.picture, text), '');
+    // A picture on each card but the last, or "noPicture" with the reason why none would be honest. The reader does not see the reason.
+    if (c.picture && c.noPicture !== undefined) bad('it has a "picture" and also "noPicture"');
+    if (!c.picture && c.kind !== 'source' && !(typeof c.noPicture === 'string' && c.noPicture.trim().split(/\s+/).length >= 5)) bad('it needs a "picture", or "noPicture" with the reason why none shows the marked part');
     // The definitions that the marked Lean uses are open on the card, and all others that it rests on are closed.
     const near = new Set((found.length ? found.map(([a, b]) => text.slice(a, b)) : [text]).flatMap((s) => code.uses(s, from))), all = new Set();
     const add = (list) => { for (const d of list) if (d.name !== from && !all.has(d)) { all.add(d); add(code.uses(d.body, d.name)); } };

@@ -7,6 +7,7 @@
    "math": "There is [[a|one real number $c > 0$]] that serves [[b|every complex number $s$.]]",
    "lean": {"from":"statement","mark":{"a":"∃ c : ℝ, 0 < c ∧","b":"∀ s : ℂ,"}},
    "explain": "`∃` reads “there is”, `∧` reads “and”, and `∀` reads “for every”. As $c$ comes before $s$, it cannot depend on $s$. The theorem does not give a value for $c$.",
+   "picture": {"type":"region","show":"widths","at":[3,10,100,1000]},
    "miss": [],
    "ask": "Is c positive and chosen before s, so that one c serves all heights?"
   },
@@ -16,7 +17,7 @@
    "math": "Take $s$ with [[a|$|\\operatorname{Im} s| \\ge 3$.]]",
    "lean": {"from":"statement","mark":{"a":"3 ≤ |s.im| →"}},
    "explain": "`s.im` is the imaginary part of $s$, its height. The bars take the absolute value. So this holds for $s = 1 + 3i$ and for $s = 1 - 3i$, and not for $s = 1 + 2i$. The arrow reads “then”.",
-   "picture": {"type":"implies","if":"the height |Im s| is 3 or more","then":"the rest of the claim applies","not":"|Im s| is less than 3"},
+   "picture": {"type":"region","show":"height"},
    "miss": [
     {"common":"arrow-one-way","words":"3 ≤ |s.im| →","here":"So nothing is claimed for heights between $-3$ and 3."}
    ],
@@ -28,6 +29,7 @@
    "math": "Take $s$ with [[a|$\\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|}$.]]",
    "lean": {"from":"statement","mark":{"a":"1 - c / Real.log |s.im| ≤ s.re →"}},
    "explain": "`s.re` is the real part of $s$, and `Real.log` is the logarithm with base $e$. The region holds this edge and all that is to the right of it. If $c$ were 1, the edge at height 10 would lie about 0.43 to the left of 1.",
+   "picture": {"type":"region","show":"edge"},
    "miss": [
     {"words":"c / Real.log |s.im|","text":"In Lean, dividing by 0 gives 0. The logarithm of 1 is 0.","here":"The height is at least 3, and $\\log 3$ is about 1.1. So the logarithm is never 0 here."}
    ],
