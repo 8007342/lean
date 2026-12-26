@@ -1,0 +1,97 @@
+{
+ "id": "ns-enstrophy-plane",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The vorticity",
+   "math": "The vorticity of a flow in the plane is $\\omega =$ [[a|$\\partial_1 v_2$]] $-$ [[b|$\\partial_2 v_1$.]]",
+   "lean": { "from": "vorticity", "mark": { "a": "fderiv ℝ v x (EuclideanSpace.single 0 1) 1", "b": "fderiv ℝ v x (EuclideanSpace.single 1 1) 0" } },
+   "explain": "`EuclideanSpace.single 0 1` is the first unit vector $(1,0)$, and `EuclideanSpace.single 1 1` is the second, $(0,1)$. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last number picks a coordinate of the result. For $v(x) = (-x_2, x_1)$, a turn against the clock, $\\omega = 1 - (-1) = 2$.",
+   "miss": [
+    { "words": "(EuclideanSpace.single 0 1) 1", "text": "Lean counts the coordinates from 0.", "here": "So direction `0` is $x_1$, and coordinate `1` is $v_2$." },
+    { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The theorem is only about smooth flows, so that case is excluded." }
+   ],
+   "ask": "Is this ∂₁v₂ minus ∂₂v₁, and not the other way round or with the two indices equal?"
+  },
+  {
+   "kind": "piece",
+   "title": "The plane and the viscosity",
+   "math": "[[a|Let $\\nu \\ge 0$,]] and let [[b|$v$ be a flow in the plane with pressure $p$.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hnu : 0 ≤ nu)", "b": ["{v : Space 2 → ℝ → Space 2}", "{p : Space 2 → ℝ → ℝ}"] } },
+   "explain": "`Space 2` is the plane $\\mathbb{R}^2$. `Space 2 → ℝ → Space 2` says: from a place and a time to a vector. `hnu` is only a name for the condition $0 \\le \\nu$.",
+   "picture": { "type": "implies", "if": "ν ≥ 0, and the flow is in the plane", "then": "the claim is made", "not": "ν < 0, or the flow is in space" },
+   "miss": [
+    { "words": "0 ≤ nu", "text": "The sign is `≤`, not `<`, so $\\nu = 0$ is included.", "here": "Without viscosity these are the Euler equations." },
+    { "words": "Space 2 → ℝ → Space 2", "text": "The number 2 is fixed here.", "here": "The theorem says nothing about flows in space." }
+   ],
+   "ask": "Is the claim only about the plane, and for every viscosity from 0 on, with 0 included?"
+  },
+  {
+   "kind": "piece",
+   "title": "A smooth periodic solution",
+   "math": "[[a|$(v,p)$ is a smooth solution of the Navier–Stokes equations]] for $t \\ge 0$, and [[b|$v$ and $p$ repeat in space with period 1.]]",
+   "lean": { "from": "statement", "mark": { "a": "[[NavierStokesExistenceAndSmoothness]]Periodic nu u₀ 0 v p", "b": "NavierStokesExistenceAndSmoothness[[Periodic]] nu u₀ 0 v p" } },
+   "explain": "The long name is the condition to be such a solution. In our words: $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f$ and $\\operatorname{div} v = 0$ for all $t \\ge 0$, and $v = u_0$ at time 0. Also $v$ and $p$ are smooth for $t \\ge 0$ and repeat in both directions. This page does not show the Lean text of this definition yet. The cards of “Smooth periodic Navier–Stokes flows are unique” show it, piece by piece.",
+   "miss": [
+    { "words": "NavierStokesExistenceAndSmoothnessPeriodic", "text": "The long name speaks of existence, but it is only the condition to be a solution.", "here": "The theorem takes a solution as given. It does not say that there is one." }
+   ],
+   "ask": "Is this the kind of flow the claim should be about: smooth, and with velocity and pressure that repeat?",
+   "unsure": "We could not put the Lean of this definition here. If you want to see it first, “Not sure” is a good answer."
+  },
+  {
+   "kind": "piece",
+   "title": "No outside force",
+   "math": "The flow starts from [[b|some velocity $u_0$,]] and [[a|the outside force is 0.]]",
+   "lean": { "from": "statement", "mark": { "a": "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ [[0]] v p", "b": "{u₀ : Space 2 → Space 2}" } },
+   "explain": "After the long name come the viscosity, the start, the force, the velocity and the pressure. The third of them is `0`: the force that is 0 everywhere and always.",
+   "miss": [
+    { "words": "nu u₀ 0 v p", "text": "The start is $u_0$ and the force is `0`, in this order.", "here": "So the fluid need not start at rest." }
+   ],
+   "ask": "Is it the force that is 0, while the start u₀ may be any velocity that such a flow can have?"
+  },
+  {
+   "kind": "piece",
+   "title": "Earlier and later",
+   "math": "[[a|If $0 \\le s \\le t$, then]] the total at [[b|the later time $t$]] is at most the total at [[c|the earlier time $s$.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hs : 0 ≤ s) (hst : s ≤ t)", "b": "(v · t)", "c": "(v · s)" } },
+   "explain": "`(v · t)` is the flow at the time $t$, as a function of the place. In Lean, the total for $t$ stands before the sign `≤`, and the total for $s$ after it.",
+   "picture": { "type": "implies", "if": "0 ≤ s ≤ t", "then": "total at t ≤ total at s", "not": "s is negative, or after t" },
+   "miss": [
+    { "words": "(hst : s ≤ t)", "text": "The two times may be equal, and the two totals may be equal.", "here": "So the total never grows. The theorem does not say that it becomes smaller." }
+   ],
+   "ask": "Is the later total the smaller or equal one, for any two times from 0 on?"
+  },
+  {
+   "kind": "piece",
+   "title": "What is added up",
+   "math": "The total at a time is $\\int$ over [[a|the box $[0,1)^2$]] of [[b|$\\omega^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": ["∫ x in [[{x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}]], vorticity (v · t) x ^ 2", "∫ x in [[{x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}]], vorticity (v · s) x ^ 2"], "b": ["vorticity (v · t) x ^ 2", "vorticity (v · s) x ^ 2"] } },
+   "explain": "`{x : Space 2 | …}` is the set of the points in the plane with a property. Here the property is: every coordinate is in `Set.Ico 0 1`, so $0 \\le x_1 < 1$ and $0 \\le x_2 < 1$. `∫ x in S, …` is the integral over the set $S$.",
+   "miss": [
+    { "words": "vorticity (v · t) x ^ 2", "text": "The square is taken at each point, before the integral.", "here": "It is the integral of $\\omega^2$, not the square of the integral of $\\omega$." },
+    { "words": "Set.Ico (0 : ℝ) 1", "text": "`Ico 0 1` holds 0 but not 1.", "here": "So the box is one full period. An edge has no area, so this does not change the integral." }
+   ],
+   "ask": "Is ω squared at each point, and then added up over exactly one period in both directions?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $\\nu \\ge 0$, and let $(v,p)$ be a smooth flow in the plane without force, where $v$ and $p$ have period 1.]] Let $\\omega = \\partial_1 v_2 - \\partial_2 v_1$. [[b|Then $\\int_{[0,1)^2} \\omega(x,t)^2\\,dx$ does not grow with $t \\ge 0$.]]",
+   "lean": { "from": "statement", "mark": { "a": ["(hnu : 0 ≤ nu)", "(hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)"], "b": ["∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · t) x ^ 2 ≤", "∫ x in {x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, vorticity (v · s) x ^ 2"] } },
+   "explain": "These are all the pieces together. The integral is called the enstrophy of the flow. “Does not grow” means: for $0 \\le s \\le t$, the value at $t$ is at most the value at $s$. The theorem does not say that a solution exists, nor that a flow stays smooth.",
+   "picture": { "type": "implies", "if": "ν ≥ 0, no force, 0 ≤ s ≤ t", "then": "enstrophy at t ≤ enstrophy at s", "not": "ν < 0, or a force acts" },
+   "miss": [],
+   "ask": "Do our words say what the Lean says: the integral of ω² over one box never grows, without force?"
+  },
+  {
+   "kind": "source",
+   "title": "A known fact, in our words",
+   "math": "In the plane, without force, the enstrophy $\\int \\omega^2$ of a smooth periodic flow does not grow with time.",
+   "lean": { "from": "statement" },
+   "explain": "We wrote this statement for this project. We believe that it is textbook material, but we have not compared it with a certain book. We compared the formula for the vorticity in the plane, and the word enstrophy, with Wikipedia. Some authors put a factor one half before the integral, which changes nothing in the claim.",
+   "miss": [],
+   "ask": "Is this the fact that you know about the enstrophy of flows in the plane?",
+   "unsure": "If you have not met the enstrophy before, “Not sure” is the right answer."
+  }
+ ]
+}

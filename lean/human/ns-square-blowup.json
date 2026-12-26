@@ -1,0 +1,97 @@
+{
+ "id": "ns-square-blowup",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "The start value",
+   "math": "Let [[a|$a$ be a real number above 0.]]",
+   "lean": { "from": "statement", "mark": { "a": "(a : ℝ) (ha : 0 < a)" } },
+   "explain": "`a : ℝ` says that $a$ is a real number. `ha` is only a name for the condition $0 < a$. All three parts of the theorem are about this $a$.",
+   "picture": { "type": "line", "set": "ℝ", "above": 0 },
+   "miss": [
+    { "words": "0 < a", "text": "The sign is `<`, so $a = 0$ is left out.", "here": "So $1/a$ in this theorem is never a division by 0. For $a \\le 0$ nothing is claimed." }
+   ],
+   "ask": "Is the start value any real number above 0, and is 0 itself left out?"
+  },
+  {
+   "kind": "piece",
+   "title": "Part 1: what a solution is",
+   "math": "Part 1 is about [[a|every number $T$ and every function $u$ with $u(0) = a$]] that has, [[b|for each $t$ in $[0,T)$,]] [[c|the derivative $u'(t) = u(t)^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∀ (T : ℝ) (u : ℝ → ℝ), u 0 = a →", "b": "[[∀ t ∈ Ico 0 T,]] HasDerivWithinAt", "c": "HasDerivWithinAt u (u t ^ 2) (Ico 0 T) t" } },
+   "explain": "`Ico 0 T` is $[0,T)$: 0 is in, and $T$ is not. `HasDerivWithinAt u d S t` says that $u$ has the derivative $d$ at $t$, looking only at points of the set $S$. Here $d$ is `u t ^ 2`, which is $u(t)^2$.",
+   "miss": [
+    { "words": "(Ico 0 T) t", "text": "Only times in the interval count for this derivative.", "here": "At $t = 0$ it is the derivative from the right. For $0 < t < T$ it is the usual one." },
+    { "words": "Ico 0 T", "text": "If $T$ is 0 or negative, the interval is empty and nothing is asked of $u$ in it.", "here": "Then part 1 only says $T \\le 1/a$, and that is true." }
+   ],
+   "ask": "Is u any function that starts at a and has the derivative u(t)² at every t from 0 up to T, without T?"
+  },
+  {
+   "kind": "piece",
+   "title": "Part 1: how long it can last",
+   "math": "If $u$ is such a solution on $[0,T)$, then [[a|$T \\le 1/a$.]]",
+   "lean": { "from": "statement", "mark": { "a": "T ≤ 1 / a" } },
+   "explain": "`1 / a` is a division of real numbers. With $a = 2$ no solution lasts longer than $1/2$.",
+   "picture": { "type": "implies", "if": "u solves it on [0, T)", "then": "T ≤ 1/a", "not": "u is no solution there" },
+   "miss": [
+    { "words": "T ≤ 1 / a", "text": "The sign is `≤`, so $T = 1/a$ is allowed.", "here": "The interval $[0,T)$ does not contain $T$. So a solution may run up to $1/a$, without that moment itself." }
+   ],
+   "ask": "Is every T above 1/a ruled out, while T = 1/a is still allowed?"
+  },
+  {
+   "kind": "piece",
+   "title": "Part 1: the only solution",
+   "math": "And [[a|for every $t$ in $[0,T)$,]] [[b|$u(t) = \\dfrac{a}{1 - at}$.]]",
+   "lean": { "from": "statement", "mark": { "a": "[[∀ t ∈ Ico 0 T,]] u t", "b": "u t = a / (1 - a * t)" } },
+   "explain": "`u t` is $u(t)$. With $a = 2$ this says $u(t) = 2/(1-2t)$, so $u(0) = 2$ and $u(1/4) = 4$. Since every solution must be given by the formula, there are no two different ones.",
+   "miss": [
+    { "words": "a / (1 - a * t)", "text": "In Lean a division by 0 gives 0.", "here": "Here $t < T \\le 1/a$, so $1 - at$ is above 0. The case does not occur." }
+   ],
+   "ask": "Must every solution have exactly these values, at every t from 0 up to T?"
+  },
+  {
+   "kind": "piece",
+   "title": "Part 2: the formula is a solution",
+   "math": "[[a|For every $t$ in $[0, 1/a)$,]] the function [[b|$s \\mapsto \\dfrac{a}{1-as}$]] has at $t$ the derivative [[c|$\\left(\\dfrac{a}{1-at}\\right)^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∀ t ∈ Ico 0 (1 / a),", "b": "fun s => a / (1 - a * s)", "c": "((a / (1 - a * t)) ^ 2)" } },
+   "explain": "`HasDerivAt g d t` says that $g$ has the derivative $d$ at $t$. Here $d$ is the square of the value at $t$, so this is $u' = u^2$. With $a = 2$ and $t = 1/4$ the value is 4 and the derivative is 16.",
+   "miss": [
+    { "words": "∀ t ∈ Ico 0 (1 / a)", "text": "The start value is not written in part 2.", "here": "At $t = 0$ the formula is $a/1$, which is $a$." },
+    { "words": "HasDerivAt", "text": "This is the usual derivative, from both sides, also at the time 0.", "here": "Part 1 asked for the derivative from the right at 0, so part 2 says a little more there." }
+   ],
+   "ask": "Does the formula solve u′ = u² at every t from 0 up to 1/a, without 1/a itself?"
+  },
+  {
+   "kind": "piece",
+   "title": "Part 3: it grows without end",
+   "math": "[[a|$\\dfrac{a}{1-at}$]] [[b|tends to $+\\infty$]] as [[c|$t$ tends to $1/a$ from below.]]",
+   "lean": { "from": "statement", "mark": { "a": "fun t => a / (1 - a * t)", "b": ["Tendsto", "atTop"], "c": "𝓝[<] (1 / a)" } },
+   "explain": "`Tendsto g A B` says: as the input moves as $A$ says, $g$ moves as $B$ says. `𝓝[<] (1 / a)` means close to $1/a$ and below it. `atTop` means above every bound. With $a = 2$ the values at $t = 0.4,\\ 0.49,\\ 0.499$ are $10, 100, 1000$.",
+   "miss": [
+    { "words": "𝓝[<] (1 / a)", "text": "The sign `<` says that $t$ stays below $1/a$.", "here": "Above $1/a$ the formula is negative. That side is not part of the claim." },
+    { "words": "/ (1 - a * t)", "text": "In Lean a division by 0 gives 0, so at $t = 1/a$ the formula is 0.", "here": "The limit does not look at $t = 1/a$ itself, so this value plays no part." }
+   ],
+   "ask": "Do the values grow above every bound as t comes close to 1/a from below, and to plus infinity, not minus?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "Let $a > 0$. [[a|(1) If $u(0) = a$ and $u' = u^2$ on $[0,T)$, then $T \\le 1/a$ and $u(t) = a/(1-at)$ on $[0,T)$.]] [[b|(2) That formula solves the equation on $[0,1/a)$.]] [[c|(3) It tends to $+\\infty$ as $t$ tends to $1/a$ from below.]]",
+   "lean": { "from": "statement", "mark": { "a": "∀ (T : ℝ) (u : ℝ → ℝ), u 0 = a → (∀ t ∈ Ico 0 T, HasDerivWithinAt u (u t ^ 2) (Ico 0 T) t) → T ≤ 1 / a ∧ ∀ t ∈ Ico 0 T, u t = a / (1 - a * t)", "b": "∀ t ∈ Ico 0 (1 / a), HasDerivAt (fun s => a / (1 - a * s)) ((a / (1 - a * t)) ^ 2) t", "c": "Tendsto (fun t => a / (1 - a * t)) (𝓝[<] (1 / a)) atTop" } },
+   "explain": "The sign `∧` (“and”) joins the three parts, so all three are claimed. Part 1 says that no solution lasts longer than $1/a$. Part 2 says that there is one until then, and part 3 that it grows without end.",
+   "miss": [
+    { "words": "(u : ℝ → ℝ)", "text": "The unknown $u$ is one number that changes with time.", "here": "The theorem says nothing about the Navier–Stokes equations, or about any fluid." }
+   ],
+   "ask": "Do our three sentences say what the three parts of the Lean say, no more and no less?"
+  },
+  {
+   "kind": "source",
+   "title": "A textbook example, in our words",
+   "math": "The equation $u' = u^2$ with $u(0) = a > 0$ has the solution $a/(1-at)$, which becomes infinite at the time $1/a$.",
+   "lean": { "from": "statement" },
+   "explain": "We wrote this statement for this project. We believe that the example is in many courses on differential equations, but we have not compared it with a certain book.",
+   "miss": [],
+   "ask": "Is this the example that you know from a course, and does our Lean have all that it should?",
+   "unsure": "If you have not met this example, “Not sure” is the right answer."
+  }
+ ]
+}

@@ -1,0 +1,153 @@
+{
+ "id": "ns-scaling",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": { "from": "Space", "mark": { "a": "EuclideanSpace ℝ (Fin n)", "b": "(n : ℕ)" } },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. In the plane, the point $(3, 4)$ has length 5.",
+   "picture": { "type": "line", "set": "ℕ", "to": 9 },
+   "miss": [
+    { "words": "Fin n", "text": "Lean counts the coordinates from 0, not from 1.", "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`." },
+    { "common": "naturals-from-zero", "words": "(n : ℕ)", "here": "So $n = 0$ is allowed too. That space is a single point." }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v$ at the point $x$ is [[a|the sum over $i$]] of [[b|$\\partial v_i / \\partial x_i$ at $x$.]]",
+   "lean": { "from": "divergence", "mark": { "a": "∑ i,", "b": "fderiv ℝ v x (EuclideanSpace.single i 1) i" } },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last `i` takes its $i$-th coordinate. For $v(x) = (x_1, 5x_2)$ the sum is $1 + 5 = 6$.",
+   "miss": [
+    { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "This statement uses the divergence only for solutions, which are smooth. So that case is excluded." }
+   ],
+   "ask": "Is it the same i both times, so that coordinate i is differentiated in direction i?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[c|A solution must satisfy four conditions.]] The first two: [[a|the velocity $u$]] and [[b|the pressure $p$]] are smooth for all $t \\ge 0$ and all $x \\in \\mathbb{R}^n$.",
+   "lean": { "from": "IsSolution", "mark": { "a": "ContDiffOn ℝ ∞ (fun z : ℝ × Space n => u z.1 z.2) (Ici 0 ×ˢ univ)", "b": "ContDiffOn ℝ ∞ (fun z : ℝ × Space n => p z.1 z.2) (Ici 0 ×ˢ univ)", "c": ": Prop [[where]]" } },
+   "explain": "`ContDiffOn ℝ ∞` asks for derivatives of every order. `z` is a pair of a time `z.1` and a place `z.2`. `Ici 0 ×ˢ univ` holds all pairs with a time from 0 on, with 0, and any place. `where` begins the list of conditions.",
+   "miss": [
+    { "words": "u z.1 z.2", "text": "Here the time comes first and the place second.", "here": "So `u t x` in Lean is $u(t,x)$. Some texts write $u(x,t)$." }
+   ],
+   "ask": "Must both u and p be smooth in time and place together, up to and including the time 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|For every $t > 0$ and every $x$:]] [[a|$\\partial_t u$]] $+$ [[b|$(u \\cdot \\nabla) u$]] $= \\nu \\Delta u - \\nabla p$.",
+   "lean": { "from": "IsSolution", "mark": { "a": "deriv (fun s => u s x) t", "b": "fderiv ℝ (u t) x (u t x)", "c": "∀ t > 0, ∀ x," } },
+   "explain": "`fun s => u s x` is the velocity at the place $x$ as a function of time, and `deriv … t` is its derivative at $t$. `fderiv ℝ (u t) x (u t x)` is the derivative in the place, at $x$, in the direction $u(t,x)$. In coordinates that is $\\sum_j u_j\\, \\partial u / \\partial x_j$.",
+   "miss": [
+    { "words": "∀ t > 0", "text": "The equation is asked for $t > 0$, not at $t = 0$.", "here": "Both sides are continuous up to $t = 0$, because $u$ and $p$ are smooth there. So the equation holds at $t = 0$ too, with the derivative from the right." },
+    { "words": "deriv (fun s => u s x) t", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "Here $u$ is smooth for $t \\ge 0$, so for $t > 0$ this derivative exists." }
+   ],
+   "ask": "Is the left side the change of u in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t u + (u \\cdot \\nabla) u =$ [[a|$\\nu \\Delta u$]] [[b|$-\\, \\nabla p$.]]",
+   "lean": { "from": "IsSolution", "mark": { "a": "ν • Δ (u t) x", "b": "- gradient (p t) x" } },
+   "explain": "`Δ (u t) x` is the Laplacian in the place, for each coordinate of $u$: $\\sum_j \\partial^2 u / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p t) x` is the vector of all $\\partial p / \\partial x_j$.",
+   "miss": [
+    { "words": "- gradient (p t) x", "text": "Nothing comes after the pressure: there is no term for an outside force.", "here": "So this definition is only about flows without force." }
+   ],
+   "ask": "Is the right side ν times the Laplacian of u, minus the gradient of the pressure, and no force?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing",
+   "math": "[[a|For every $t \\ge 0$ and every $x$,]] [[b|$\\operatorname{div} u = 0$.]]",
+   "lean": { "from": "IsSolution", "mark": { "a": "∀ t ≥ 0, ∀ x,", "b": "divergence (u t) x = 0" } },
+   "explain": "`divergence (u t) x` is the divergence in the place $x$, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched.",
+   "miss": [
+    { "words": "IsSolution", "text": "This is the last condition in the list.", "here": "The list asks for no bound on the energy and nothing about values far away. Clay’s text asks for more on all of space." }
+   ],
+   "ask": "Is the divergence 0 at every place and at every time from 0 on, with 0 included?"
+  },
+  {
+   "kind": "piece",
+   "title": "What is given",
+   "math": "Let $\\ell$ be [[a|a real number above 0,]] and let [[c|the velocity $u(t,x)$ and the pressure $p(t,x)$]] be [[b|a smooth solution without force.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hl : 0 < l)", "b": "(h : IsSolution ν u p)", "c": "{u : ℝ → Space n → Space n} {p : ℝ → Space n → ℝ}" } },
+   "explain": "Lean writes `l` for $\\ell$. `hl` and `h` are only names for the two conditions. `ℝ → Space n → Space n` says: from a time and a place to a vector.",
+   "picture": { "type": "line", "set": "ℝ", "above": 0 },
+   "miss": [
+    { "words": "{ν l : ℝ}", "text": "$\\nu$ may be any real number.", "here": "Nothing asks for $\\nu > 0$. The claim also covers $\\nu = 0$, and even negative $\\nu$." }
+   ],
+   "ask": "Is ℓ any real number above 0, also one below 1, and is (u, p) any smooth solution without force?"
+  },
+  {
+   "kind": "piece",
+   "title": "The new velocity",
+   "math": "The new velocity is [[a|$u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x)$.]]",
+   "lean": { "from": "statement", "mark": { "a": "fun t x => l • u (l ^ 2 * t) (l • x)" } },
+   "explain": "`fun t x =>` begins a function of a time $t$ and a place $x$. `l ^ 2 * t` is $\\ell^2 t$, and `l • x` is the vector $\\ell x$. For $\\ell = 2$: the new flow at $(t,x)$ is twice the old one at $(4t, 2x)$.",
+   "miss": [
+    { "words": "u (l ^ 2 * t) (l • x)", "text": "The time gets $\\ell^2$ and the place gets $\\ell$.", "here": "With $\\ell > 1$ the picture shrinks in space and runs faster. With $\\ell < 1$ it is the other way round." }
+   ],
+   "ask": "Is there a factor ℓ in front, ℓ² at the time and ℓ at the place?"
+  },
+  {
+   "kind": "piece",
+   "title": "The new pressure",
+   "math": "With [[a|the pressure $p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x)$,]] the new pair is again [[b|a solution with the same $\\nu$.]]",
+   "lean": { "from": "statement", "mark": { "a": "fun t x => l ^ 2 * p (l ^ 2 * t) (l • x)", "b": "[[IsSolution ν]] (fun t x" } },
+   "explain": "`IsSolution ν` is the same definition as before, with the same `ν`. The first bracket after it is the new velocity and the second the new pressure. With these powers, every term of the equation at $(t,x)$ is $\\ell^3$ times the old term at $(\\ell^2 t, \\ell x)$.",
+   "miss": [
+    { "words": "l ^ 2 * p", "text": "The pressure has the factor $\\ell^2$, and the velocity only $\\ell$.", "here": "The gradient of the pressure gives one more $\\ell$. That makes $\\ell^3$, as for the other terms." }
+   ],
+   "ask": "Does the pressure get the factor ℓ² in front, while the viscosity ν stays the same?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which two energies",
+   "math": "[[a|For every $t \\ge 0$,]] [[b|$\\int |u_\\ell(t,x)|^2\\,dx$]] is a multiple of [[c|$\\int |u(\\ell^2 t, x)|^2\\,dx$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∀ t ≥ 0,", "b": "∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2", "c": "∫ x, ‖u (l ^ 2 * t) x‖ ^ 2" } },
+   "explain": "`∫ x` is the integral over all of $\\mathbb{R}^n$, and `‖…‖ ^ 2` the square of the length. On the left stands the new flow at time $t$. On the right stands the old one at time $\\ell^2 t$. In physics the energy has a factor one half, which is left out on both sides.",
+   "miss": [
+    { "level": "changes", "words": "∫ x, ‖u (l ^ 2 * t) x‖ ^ 2", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "A solution with infinite energy is allowed here, such as a constant flow. Then this part only says $0 = 0$, and tells nothing about that flow." }
+   ],
+   "ask": "Is the new flow at time t compared with the old flow at time ℓ²t, and not at time t?"
+  },
+  {
+   "kind": "piece",
+   "title": "The factor of the energy",
+   "math": "$\\int |u_\\ell(t,x)|^2\\,dx =$ [[a|$\\ell^{2-n}$]] $\\int |u(\\ell^2 t, x)|^2\\,dx$.",
+   "lean": { "from": "statement", "mark": { "a": "l ^ (2 - (n : ℤ))" } },
+   "explain": "`(n : ℤ)` is the number $n$, seen as an integer, so that $2 - n$ may be negative. For $\\ell = 2$ the factor is $2^0 = 1$ in the plane, and $2^{-1} = 1/2$ in space.",
+   "miss": [
+    { "words": "2 - (n : ℤ)", "text": "In the natural numbers Lean cuts off at 0, and there `2 - 3` would be 0.", "here": "The subtraction here is in the integers `ℤ`, where it is $-1$." },
+    { "words": "l ^ (2 - (n : ℤ))", "text": "In space the new flow has less energy only if ℓ is above 1.", "here": "For $\\ell < 1$ it has more. For $\\ell = 1/2$ the factor is 2." }
+   ],
+   "ask": "Is the exponent 2 − n, so that the energy stays the same in the plane and has the factor 1/ℓ in space?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $(u,p)$ be a smooth solution without force on $\\mathbb{R}^n$ for $t \\ge 0$, and $\\ell > 0$.]] [[b|Then $\\ell\\,u(\\ell^2 t, \\ell x)$ with $\\ell^2 p(\\ell^2 t, \\ell x)$ is one too, with the same $\\nu$.]] [[c|For $t \\ge 0$ its energy at time $t$ is $\\ell^{2-n}$ times that of $u$ at time $\\ell^2 t$.]]",
+   "lean": { "from": "statement", "mark": { "a": ["(hl : 0 < l)", "(h : IsSolution ν u p)"], "b": "IsSolution ν (fun t x => l • u (l ^ 2 * t) (l • x)) (fun t x => l ^ 2 * p (l ^ 2 * t) (l • x))", "c": "∀ t ≥ 0, ∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2 = l ^ (2 - (n : ℤ)) * ∫ x, ‖u (l ^ 2 * t) x‖ ^ 2" } },
+   "explain": "These are all the pieces together. The sign `∧` (“and”) joins the two claims, and “energy” means the integral of the square of the velocity. The theorem turns one solution into another. It does not say that there is one, and nothing about flows that blow up.",
+   "picture": { "type": "implies", "if": "(u, p) is a solution, ℓ > 0", "then": "the zoomed pair is one too", "not": "(u, p) is not a solution" },
+   "miss": [
+    { "level": "changes", "words": "∫ x, ‖u (l ^ 2 * t) x‖ ^ 2", "text": "Lean gives an integral that is not finite the value 0.", "here": "So the last sentence is about flows with finite energy. For the others the Lean only says $0 = 0$." }
+   ],
+   "ask": "Do our words say what the Lean says, if “energy” is meant for flows where it is finite?"
+  },
+  {
+   "kind": "source",
+   "title": "A known law, in our words",
+   "math": "Without force, the Navier–Stokes equations keep their form under $u \\mapsto \\ell\\, u(\\ell^2 t, \\ell x)$ and $p \\mapsto \\ell^2 p(\\ell^2 t, \\ell x)$.",
+   "lean": { "from": "statement" },
+   "explain": "We wrote the statement and the definition of a solution for this project. We believe that the law is classical, but we have not compared it with a certain book or paper. The definition is not Clay’s: it has no force, and it asks nothing about the energy or about values far away.",
+   "miss": [],
+   "ask": "Is this the scaling law of the Navier–Stokes equations as you know it, with the same powers of ℓ?",
+   "unsure": "If you do not know this law, “Not sure” is the right answer."
+  }
+ ]
+}
