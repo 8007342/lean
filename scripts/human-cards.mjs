@@ -102,6 +102,18 @@ export function checkCards(data, { id, code, pieces, readings, shared = common()
   return cards;
 }
 
+/** Named hypotheses `(hx : …)` of the statement that no card of the kind "definition" or "piece" marks. The card for the whole claim does not
+ *  count: it marks everything at once, and then nobody asks about this one. Not an error, because one card may well ask about it in words. */
+export function unasked(cards, claim) {
+  const code = blank(claim), marks = cards.filter((c) => c.lean.from === 'statement' && (c.kind === 'piece' || c.kind === 'definition')).flatMap((c) => c.found), out = [];
+  for (const m of code.matchAll(/\((h[^\s:()]*(?:\s+h[^\s:()]*)*)\s*:(?!=)/gu)) {
+    let end = m.index, depth = 0;
+    do { if (code[end] === '(') depth++; if (code[end] === ')') depth--; end++; } while (depth && end < code.length);
+    if (!marks.some(([a, b]) => a < end && b > m.index)) out.push(code.slice(m.index, end).replace(/\s+/g, ' '));
+  }
+  return out;
+}
+
 const open = (letter, first, tie = '') => `<mark class="m-${letter}">${first ? `<b>${letter}</b>${tie}` : ''}`;
 /** The mathematics with its marks; `inline` writes the text between them. &#8288; keeps the letter on the line of its first word. */
 export const markMath = (s, inline) => s.split(/(\[\[[a-z]\|[\s\S]*?\]\])/).map((x) => { const m = x.match(/^\[\[([a-z])\|([\s\S]*)\]\]$/); return m ? `${open(m[1], true, '&#8288;')}${inline(m[2])}</mark>` : inline(x); }).join('');
@@ -131,7 +143,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const f of files) try {
       const data = JSON.parse(readFileSync(f, 'utf8')), t = g.theorems.find((x) => x.id === data.id);
       if (!t) throw new Error(`${f}: “${data.id}” is not in lean/review-guide.json`);
-      console.log(`${file(data.id)}: ok, ${checkCards(data, { id: t.id, code: lean(t.id), pieces: t.lines.map(([c]) => c), readings: g.definitions }).length} cards`);
+      const code = lean(t.id), cards = checkCards(data, { id: t.id, code, pieces: t.lines.map(([c]) => c), readings: g.definitions });
+      console.log(`${file(data.id)}: ok, ${cards.length} cards`);
+      for (const h of unasked(cards, code.claim)) console.log(`${file(data.id)}: warning: no card but that of the whole claim marks the condition ${h}`);
     } catch (e) { console.error(e.message); process.exitCode = 1; }
   });
 }
