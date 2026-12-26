@@ -3,6 +3,9 @@
 **See the proofs, pictures and explanations at [lean.tlatoani.net](https://lean.tlatoani.net).**
 This repository holds their Lean sources and the code that builds the site.
 
+**Human Needed:** nobody has yet checked that the Lean statements say what they should. You can help, without knowing
+Lean: [lean.tlatoani.net/human-needed](https://lean.tlatoani.net/human-needed/).
+
 A mobile-first progress board for Lean 4 formalizations of open (and solved but
 unformalized) problems, served at https://lean.tlatoani.net, and a test bed for
 running Lean projects and their containers.

@@ -34,7 +34,7 @@ export function landing(problems, th, prog, data, known = []) {
   const body = `<main id="main" class="wide home">
 <section class="first"><div><h1>Known theorems, proved again in Lean, in the open</h1>
 <p class="lead">Here are ${checked.length} proofs of known theorems that a computer has checked to the last step. AI agents wrote them in <a href="https://lean-lang.org/">Lean</a>, a language for exact mathematics. Lean’s kernel, a small program, accepted each one. They range from one-line uses of Lean’s library to proofs of about 1,000 lines. ${noneFound(problems)}</p>
-<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest, and three more</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Needs human review</strong><span>${unread(problems)}</span></a></nav></div>
+<nav class="ways" aria-label="Three ways in"><a href="#results"><strong>The results</strong><span>The newest, and three more</span></a><a href="/findings/"><strong>What we found</strong><span>And how it compares with others</span></a><a class="ask" href="${reviewHref}"><strong>Human Needed</strong><span>${unread(problems)}</span></a></nav></div>
 <aside class="claims" aria-labelledby="claims-h"><h2 id="claims-h">What we do not claim</h2><ul>
 <li><strong>No new mathematics is claimed.</strong> Every theorem here was known. Most of them already have a Lean proof elsewhere.</li>
 <li><strong>${unread(problems)}</strong> Lean checks the proof, not whether the statement says what it should.</li>

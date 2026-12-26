@@ -17,7 +17,7 @@ import { landing, centilean, millennium, landmark, fallback, notFound } from './
 import { progressData, progress } from './site-progress.mjs';
 import { fermatPages, fermatSection } from './site-fermat.mjs';
 import { measurePages, measureSection } from './site-measures.mjs';
-import { reviewPage } from './site-review.mjs';
+import { humanPages, reviewCount } from './site-review.mjs';
 import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
 import { graphPage } from './site-graph.mjs';
 import { findingsPage } from './site-findings.mjs';
@@ -52,7 +52,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/review', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/index.html', 'site/404.html'];
 const LEAN = { langs: ['lean4'], themes: ['github-light', 'github-dark'] };
 let shiki;
 // Shiki writes the two colours of every word into a style. A page has thousands of words and seven styles, so each
@@ -279,7 +279,7 @@ async function main() {
   const prog = programme();
   const known = landmarks();
   const data = progressData(problems, modules);
-  set({ pages: ['/findings/', '/review/', '/graph/', ...fermatPages(), ...measurePages()], problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
+  set({ human: reviewCount(), pages: ['/human-needed/', '/findings/', '/graph/', ...fermatPages(), ...measurePages()], problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -295,7 +295,7 @@ async function main() {
   out.set('site/findings/index.html', findingsPage(listed, th, data, shell));
   out.set('site/centilean/index.html', centilean());
   out.set('site/progress/index.html', progress(data, shell));
-  out.set('site/review/index.html', reviewPage(colour));
+  for (const [path, html] of humanPages(colour)) out.set(path, html);
   out.set('site/graph/index.html', graphPage(shell));
   out.set('site/problems/index.html', fallback());
   for (const [path, html] of fermatSection()) out.set(path, html);
