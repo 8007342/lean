@@ -1,5 +1,18 @@
 # Where to pick up (2026-12-26)
 
+## 2026-12-26, evening: Sperner released, the 2D theorem proved, Human Proof cards
+
+- **Order of priorities (operator):** the Human Proof layer comes before being first with any single result. Every step gives the reader
+  its full context, one question at a time. Spec and writing rules: `openspec/changes/human-proof-cards/` (`writing.md`).
+- **Sperner's lemma** is on the board (26 theorems, all kernel-checked) and released to `main` (`e1f9ec8`).
+- **2D Navier–Stokes on the torus** is proved: `lean/LeanBoard/NS2D/Global.lean`, `ns2d_global_regularity`; `GlobalTest.lean` applies it to a
+  shear flow. Known mathematics, not the prize problem. Still to do: an independent attack (job C5), then the board entry with a page,
+  a picture, cards and a new full check (job D1). Credit: `research/lean/ns-2d-prior-art.md`. Say "we found none", never "first".
+- **Next large goal:** `plan/ns-next.md` (Antigravity): 3D for a short time, then bounded enstrophy gives continuation.
+- **Cards:** the pilot for `erdos-889-v0-gt-1` is on `work/4064-crds` (a subagent of Claude); five more files on `work/4065-hcrd` (Antigravity).
+- **Forges, branches and jobs:** `plan/fleet.md`. Any change under `lean/LeanBoard` makes `lean/check-report.json` stale: hold merges there
+  from the start of a full check until its release is merged.
+
 ## 2026-12-26: Human Needed, Fermat trial 3, three forges
 
 - **Operator's decisions:** standing approval to release major milestones once the gates pass; artwork goes on, alternating with proof work;
@@ -27,8 +40,9 @@
   and the art pipeline's first pictures. Full check 25 of 25 kernel-checked; cheats with and without `--fast`.
 - **Fermat:** the blind calibration passed (`Calibration/Blind.lean`, an agent that never saw our proof). Next, with the operator's
   go: the trial on the general case (`plan/fermat-margin.md`, part 5). The era list names `Int.` one by one.
-- **CentiCOLON:** six operator questions are open (`origin/work/4034-ccln:research/lean/centicolon-model.md`, section 6; the
-  operator wanted to see the live pages first). The refiner-bound defect the model found is confirmed and fixed upstream (#2787).
+- **CentiCOLON:** the six questions are answered with the recommended defaults (the operator's approval of 2026-12-26, relayed by the
+  host session macuahuitl-fedora, not said here directly): `lean/CentiColon/README.md`, the table of choices. The refiner-bound defect
+  the model found is confirmed and fixed upstream (#2787).
 - **Art:** `plan/art-pipeline.md`. Windows of about 100 min, asked of macuahuitl-fedora one at a time, interleaved with other
   work (the operator ruled: no fixed nightly window). Done: Fermat (6), windows 1 and 2. Left: windows 3 to 5
   (`lean/art/batch/site-3..5.json`), `retry-1.json` (Erdős 1084, 835) and `retry-2.json` (zeta, Mertens 3), and Erdős 269's

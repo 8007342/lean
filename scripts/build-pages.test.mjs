@@ -179,7 +179,7 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/answer|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
+    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/(answer(\/\d+)?|send)|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
     assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer, and where the answers are cleared`);
     for (const s of more) assert.ok(html.includes(`<script defer src="${s}"></script>`), f);
   }
@@ -210,7 +210,8 @@ const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
   const dir = `lean/LeanBoard/Proofs/${m}`;
   const stmt = read(`lean/LeanBoard/Statements/${m}.lean`);
   const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), `${dir}.lean`,
-    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : [])];
+    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : []),
+    ...(p.id === 'mathlib-sperner' ? ['Facet', 'Incidence', 'Parity', 'Simplex'].map((f) => `lean/LeanBoard/Sperner/${f}.lean`) : [])]; // imported, not in Proofs/
   const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
   return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, decls: files.flatMap((f) => declarations(read(f)).map((d) => ({ ...d, src: read(f) }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
 });

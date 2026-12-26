@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, read, set, themes, programme, shell, esc, contrast, SURFACES } from './site-lib.mjs';
+import { ROOT, read, set, themes, programme, shell, esc, contrast, proofFiles, SURFACES } from './site-lib.mjs';
 import { build, graphPage, layout, localGraph, reduce } from './site-graph.mjs';
 
 const { problems } = JSON.parse(read('assets/problems.json'));
@@ -17,9 +17,12 @@ const STALE = 'lean/graph.json is older than the proofs: run lua tools/graph/mak
 
 test('the data was made from the proofs as they are now', () => {
   const now = {};
-  for (const dir of ['Proofs', 'Defs']) for (const f of readdirSync(join(ROOT, 'lean/LeanBoard', dir), { recursive: true })) if (f.endsWith('.lean')) {
-    const s = readFileSync(join(ROOT, 'lean/LeanBoard', dir, f));
-    now[`LeanBoard/${dir}/${f}`] = createHash('sha1').update(`blob ${s.length}\0`).update(s).digest('hex');
+  const all = ['Proofs', 'Defs'].flatMap((dir) => readdirSync(join(ROOT, 'lean/LeanBoard', dir), { recursive: true }).filter((f) => f.endsWith('.lean')).map((f) => `LeanBoard/${dir}/${f}`));
+  // A proof may also import files of its own outside Proofs/, as Sperner does.
+  const more = Object.values(modules).filter(Boolean).flatMap(proofFiles).map((f) => f.replace('lean/', ''));
+  for (const f of new Set([...all, ...more])) {
+    const s = readFileSync(join(ROOT, 'lean', f));
+    now[f] = createHash('sha1').update(`blob ${s.length}\0`).update(s).digest('hex');
   }
   assert.deepEqual(graph.files, now, STALE);
   assert.equal(theorems.length, Object.values(modules).filter(Boolean).length, STALE);
@@ -94,7 +97,8 @@ test('the small map links to the declarations of its own page', () => {
   assert.match(s, /href="#decl-abs_logCorr_le"/);
   assert.match(s, /href="\/p\/mertens-second\/"/);
   assert.match(s, /href="\/graph\/#mertens-third"/);
-  assert.equal(localGraph('mathlib-sperner'), '');
+  assert.match(localGraph('mathlib-sperner'), /href="#decl-sperner_parity"/);
+  assert.equal(localGraph('no-such-problem'), '');
 });
 
 test('text on the tinted boxes keeps its contrast', () => {

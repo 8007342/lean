@@ -5,7 +5,7 @@ Clay asks for a proof of one of [four statements](lean:ClayA) about the Navierâ€
 ## Something is a solution, and not everything is
 lean: clay_definitions_sane
 
-Rest is a solution: velocity, pressure and force are all $0$. In a repeating box, a constant flow is one too. The flow $v(x) = x$ has divergence $3$, so no solution can start from it, whatever the force.
+Rest is a solution: velocity, pressure and force are all $0$. In a repeating box, a constant flow with pressure $0$ and no force is one too. In three-dimensional space the flow $v(x) = x$ has divergence $3$, so no solution can start from it, whatever the force.
 
 ## Why the pressure must repeat
 figure: ns-clay-definitions-pressure

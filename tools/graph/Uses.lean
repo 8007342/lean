@@ -7,7 +7,7 @@ import Lean
 
 `tools/graph/make.lua` calls this and writes `lean/graph.json`. It reads compiled files only.
 
-For every declaration that a person wrote in `LeanBoard.Proofs.*` or `LeanBoard.Defs.*`, this prints the constants in
+For every declaration that a person wrote in the modules `LeanBoard.*` behind these proofs, this prints the constants in
 its type and value (`ConstantInfo.getUsedConstantsAsSet`). Lean also makes helper declarations (`foo._proof_1`,
 `foo.match_1`, …). A reader cannot find those in the source, so a use of a helper of ours counts as a use of
 everything inside it. Of Mathlib, only theorems that a person wrote are printed, and no instances, each with its
@@ -23,7 +23,7 @@ Tab-separated lines:
 
 open Lean
 
-def ours (m : Name) : Bool := (`LeanBoard.Proofs).isPrefixOf m || (`LeanBoard.Defs).isPrefixOf m
+def ours (m : Name) : Bool := (`LeanBoard).isPrefixOf m
 
 def oneLine (s : String) : String :=
   " ".intercalate ((s.split fun c => c == '\n' || c == '\t' || c == ' ').toList.map (·.toString) |>.filter (· ≠ ""))
