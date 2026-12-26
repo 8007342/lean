@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { reviewBadge, reviewCount, reviewOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, signsIn, formulaParts, TEMPLATE, FIELDS } from './site-review.mjs';
+import { reviewBadge, reviewCount, reviewOf, filesOf, guide, lean, issueUrl, plainText, order, minutes, lengthOf, facts, humanPages, signsIn, formulaParts, TEMPLATE, FIELDS } from './site-review.mjs';
 import { ROOT, esc, read, set, themes, programme } from './site-lib.mjs';
 import { cardData } from './human-cards.mjs';
 
@@ -71,6 +71,16 @@ test('waiting goes by level and then the order of the guide, done by date', () =
   assert.deepEqual(o([a('1', '2026-12-25')]), ['b', 'a 2026-12-25']);
   assert.deepEqual(o([a('old', '2026-12-25')]), ['a,b', '']);
   assert.deepEqual(o([a('1', '2026-12-25'), b]), ['', 'b 2026-12-26,a 2026-12-25']);
+});
+test('a review also counts on the definitions that a file of definitions imports', () => {
+  const E = 'LeanBoard/Defs/E.lean', deep = (defs) => ({ ...fake([{ file: `${S}B.lean`, sha256: '2', by: 'x', date: '2026-12-26', defs }]),
+    lock: { ...fake([]).lock, [E]: '5' }, imports: (f) => (f.endsWith('B.lean') ? [D] : f === D ? [E] : f === E ? [D] : []) });
+  assert.deepEqual(filesOf('b', deep({})), [`${S}B.lean`, D, E]);
+  assert.throws(() => reviewOf('b', deep({ [D]: '4' })), /E\.lean/);
+  assert.equal(reviewOf('b', deep({ [D]: '4', [E]: 'old' })), null);
+  assert.ok(reviewOf('b', deep({ [D]: '4', [E]: '5' })));
+  assert.ok(filesOf('ns-enstrophy-plane', facts()).includes('LeanBoard/Defs/ClayNavierStokes.lean'));
+  assert.ok(lean('ns-enstrophy-plane').defs.some((d) => d.key.startsWith('ClayNavierStokes:')));
 });
 test('the count on the landing page is the count in lean/reviews.json', () => {
   const n = reviewCount();
