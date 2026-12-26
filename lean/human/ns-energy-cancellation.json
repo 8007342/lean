@@ -20,6 +20,7 @@
    "math": "$\\operatorname{div} v$ at the point $x$ is [[a|the sum over $i$]] of [[b|$\\partial v_i / \\partial x_i$ at $x$.]]",
    "lean": { "from": "divergence", "mark": { "a": "∑ i,", "b": "fderiv ℝ v x (EuclideanSpace.single i 1) i" } },
    "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last `i` takes its $i$-th coordinate. For $v(x) = (x_1, 5x_2)$ the sum is $1 + 5 = 6$.",
+   "picture": { "type": "matrix", "a": [[1, 7], [4, 5]] },
    "miss": [
     { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The divergence is taken only of $u$ here, and $u$ has a derivative everywhere. So that case is excluded." }
    ],
@@ -43,7 +44,7 @@
    "math": "$v$ is a field on $\\mathbb{R}^n$. [[a|It is once continuously differentiable,]] and [[b|it is 0 outside a bounded region.]]",
    "lean": { "from": "statement", "mark": { "a": "(hv : ContDiff ℝ 1 v)", "b": "(hc : HasCompactSupport v)" } },
    "explain": "`HasCompactSupport v` says that there is a closed and bounded region outside which $v$ is 0. The names `hv` and `hc` only label the conditions.",
-   "picture": { "type": "implies", "if": "v is 0 outside a bounded region", "then": "the claim is made", "not": "v only becomes small far away" },
+   "picture": { "type": "profile", "show": "support" },
    "miss": [
     { "words": "(hc : HasCompactSupport v)", "text": "Only $v$ must be 0 far away. The field $u$ may be large there.", "here": "A flow $v$ that only becomes small far away is not covered, even if its energy is finite." }
    ],
@@ -55,6 +56,7 @@
    "math": "[[a|$(u \\cdot \\nabla) v$ at $x$]] is the derivative of $v$ in the direction $u(x)$. In coordinates it is $\\sum_j u_j\\, \\partial v / \\partial x_j$.",
    "lean": { "from": "statement", "mark": { "a": "fderiv ℝ v x (u x)" } },
    "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$, a linear map. It is then applied to the vector `u x`, which is $u(x)$. The result is a vector. For $v(x) = (x_1 x_2, 0)$ and $u = (1, 0)$ it is $(x_2, 0)$.",
+   "picture": { "type": "step" },
    "miss": [
     { "words": "fderiv ℝ v x (u x)", "text": "The field after `ℝ` is differentiated, and the field in the bracket gives the direction.", "here": "So this is $(u \\cdot \\nabla) v$ and not $(v \\cdot \\nabla) u$." }
    ],
@@ -66,6 +68,7 @@
    "math": "[[a|The integral over $\\mathbb{R}^n$]] of [[b|the inner product of $(u \\cdot \\nabla) v$ with $v$]] [[c|is 0.]]",
    "lean": { "from": "statement", "mark": { "a": "∫ x,", "b": "inner ℝ (fderiv ℝ v x (u x)) (v x)", "c": "(v x) [[= 0]]" } },
    "explain": "`inner ℝ a b` is the inner product $\\langle a, b \\rangle = a_1 b_1 + \\dots + a_n b_n$, a real number. `∫ x` is the integral over all of $\\mathbb{R}^n$.",
+   "picture": { "type": "profile", "show": "carry" },
    "miss": [
     { "words": "∫ x, inner ℝ", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "That would make the claim true for a bad reason. Here the function is continuous and 0 outside a bounded region, so the integral exists." }
    ],

@@ -20,6 +20,7 @@
    "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
    "lean": { "from": "divergence", "mark": { "a": "fderiv ℝ v x", "b": ".trace ℝ (Space n)" } },
    "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": { "type": "matrix", "a": [[1, 7], [4, 5]] },
    "miss": [
     { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "This statement uses the divergence only for solutions, which are smooth. So that case is excluded." }
    ],
@@ -31,6 +32,7 @@
    "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
    "lean": { "from": "IsOnePeriodic", "mark": { "a": "∀ x i,", "b": "EuclideanSpace.single i 1", "c": "= f x" } },
    "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": { "type": "tiles", "show": "value" },
    "miss": [
     { "words": "= f x", "text": "The number 1 need not be the smallest step after which the function repeats.", "here": "So a constant function passes too." }
    ],
@@ -42,6 +44,7 @@
    "math": "[[c|At every place $x$ and every time $t \\ge 0$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p + f$.",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "derivWithin (v x ·) (Set.Ici 0) t", "b": "fderiv ℝ (v · t) x (v x t)", "c": "navier_stokes : [[∀ x, ∀ t ≥ 0,]]" } },
    "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": { "type": "terms", "show": "left" },
    "miss": [
     { "words": "derivWithin (v x ·) (Set.Ici 0) t", "text": "`derivWithin … (Set.Ici 0)` looks only at times from 0 on.", "here": "At $t = 0$ it is the derivative from the right. For $t > 0$ it is the usual derivative." },
     { "words": "fderiv ℝ (v · t) x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The same definition also asks that $v$ is smooth for $t \\ge 0$. So the derivatives on this card exist." }
@@ -54,6 +57,7 @@
    "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$]] [[c|$+\\, f$.]]",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "nu • Δ (v · t) x", "b": "- gradient (p · t) x", "c": "+ f x t" } },
    "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$, and `f x t` is the force.",
+   "picture": { "type": "terms", "show": "right" },
    "miss": [
     { "words": "nu •", "text": "The definition does not ask that $\\nu$ is positive.", "here": "This theorem asks for $\\nu \\ge 0$ as a condition of its own." }
    ],
@@ -65,6 +69,7 @@
    "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time $t \\ge 0$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "div_free : [[∀ x, ∀ t ≥ 0, divergence (v · t) x = 0]]", "b": "∀ x, v x 0 = u₀ x" } },
    "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": { "type": "timeaxis", "rows": [["div v = 0", "∀ x, ∀ t ≥ 0, divergence (v · t) x = 0"], ["v = u₀", "∀ x, v x 0 = u₀ x"]] },
    "miss": [
     { "words": "v x 0", "text": "The place stands first and the time second.", "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round." }
    ],
@@ -76,6 +81,7 @@
    "math": "[[c|A solution must also satisfy this:]] [[a|the velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times [0, \\infty)$.",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)", "b": "ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)", "c": ": Prop [[where]]" } },
    "explain": "`where` begins the list of conditions, and all of them must hold. `ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `Set.univ ×ˢ Set.Ici 0` holds the pairs of any place and any time from 0 on, with 0.",
+   "picture": { "type": "timeaxis", "rows": [["v is smooth", "(↿v) (Set.univ ×ˢ Set.Ici 0)"], ["p is smooth", "(↿p) (Set.univ ×ˢ Set.Ici 0)"]] },
    "miss": [
     { "words": "NavierStokesExistenceAndSmoothness", "text": "The name speaks of existence, but this is only a condition on a given $v$ and $p$.", "here": "It says when $(v,p)$ counts as a solution. It does not say that there is one." },
     { "words": "ContDiffOn ℝ ∞ (↿p)", "text": "This list has $v$ and $p$, and does not name the force.", "here": "For $t \\ge 0$ the equation gives $f$ from $v$ and $p$. So a solution can only exist where $f$ is smooth too." }
@@ -88,6 +94,7 @@
    "math": "[[c|$(v,p)$ is a smooth solution,]] and at every time $t \\ge 0$ [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
    "lean": { "from": "NavierStokesExistenceAndSmoothnessPeriodic", "mark": { "a": "∀ t ≥ 0, IsOnePeriodic (v · t)", "b": "∀ t ≥ 0, IsOnePeriodic (p · t)", "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where" } },
    "explain": "`extends` means “and all the conditions of”: the equation, divergence 0, the start $u_0$, and smoothness. `IsOnePeriodic (p · t)` says that the pressure at time $t$ repeats in every direction.",
+   "picture": { "type": "tiles", "show": "solution" },
    "miss": [
     { "words": "IsOnePeriodic (p · t)", "text": "The pressure must repeat too, not only the velocity.", "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$." }
    ],
@@ -111,6 +118,7 @@
    "math": "[[c|There are two flows $v$ and $w$, with pressures $p$ and $q$.]] [[a|$(v, p)$]] and [[b|$(w, q)$]] are smooth periodic solutions with the same $\\nu$, the same start $u_0$ and the same force $f$.",
    "lean": { "from": "statement", "mark": { "a": "(hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)", "b": "(hw : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f w q)", "c": "{f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}" } },
    "explain": "After the long name come the viscosity, the start, the force, the velocity and the pressure. `nu u₀ f` is the same in both lines. `Space n → ℝ → Space n` says: from a place and a time to a vector.",
+   "picture": { "type": "shared" },
    "miss": [
     { "words": "NavierStokesExistenceAndSmoothnessPeriodic", "text": "The long name speaks of existence, but it is only the condition to be a solution.", "here": "The theorem takes two solutions as given. It does not say that there is one." },
     { "words": "p q", "text": "The two pressures have different names, so they need not be equal.", "here": "The theorem says nothing about how they are related." }
@@ -123,6 +131,7 @@
    "math": "Then [[a|for every time $t \\ge 0$ and every place $x$,]] [[b|$v(x,t) = w(x,t)$.]]",
    "lean": { "from": "statement", "mark": { "a": "∀ t ≥ 0, ∀ x,", "b": "v x t = w x t" } },
    "explain": "`v x t` is $v(x,t)$: the place comes first, then the time. `∀ t ≥ 0` reads “for every $t$ that is at least 0”, and there is no last time.",
+   "picture": { "type": "timeaxis", "rows": [["v = w everywhere", "∀ t ≥ 0, ∀ x, v x t = w x t"]] },
    "miss": [
     { "words": "∀ t ≥ 0", "text": "In Lean $v$ and $w$ also have values for $t < 0$.", "here": "Nothing is asked of those values, and nothing is claimed about them." }
    ],

@@ -20,6 +20,7 @@
    "math": "$\\operatorname{div} v$ at the point $x$ is [[a|the sum over $i$]] of [[b|$\\partial v_i / \\partial x_i$ at $x$.]]",
    "lean": { "from": "divergence", "mark": { "a": "∑ i,", "b": "fderiv ℝ v x (EuclideanSpace.single i 1) i" } },
    "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last `i` takes its $i$-th coordinate. For $v(x) = (x_1, 5x_2)$ the sum is $1 + 5 = 6$.",
+   "picture": { "type": "matrix", "a": [[1, 7], [4, 5]] },
    "miss": [
     { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "This statement uses the divergence only for solutions, which are smooth. So that case is excluded." }
    ],
@@ -31,6 +32,7 @@
    "math": "[[c|A solution must satisfy four conditions.]] The first two: [[a|the velocity $u$]] and [[b|the pressure $p$]] are smooth for all $t \\ge 0$ and all $x \\in \\mathbb{R}^n$.",
    "lean": { "from": "IsSolution", "mark": { "a": "ContDiffOn ℝ ∞ (fun z : ℝ × Space n => u z.1 z.2) (Ici 0 ×ˢ univ)", "b": "ContDiffOn ℝ ∞ (fun z : ℝ × Space n => p z.1 z.2) (Ici 0 ×ˢ univ)", "c": ": Prop [[where]]" } },
    "explain": "`ContDiffOn ℝ ∞` asks for derivatives of every order. `z` is a pair of a time `z.1` and a place `z.2`. `Ici 0 ×ˢ univ` holds all pairs with a time from 0 on, with 0, and any place. `where` begins the list of conditions.",
+   "picture": { "type": "timeaxis", "rows": [["u is smooth", "u z.1 z.2) (Ici 0 ×ˢ univ)"], ["p is smooth", "p z.1 z.2) (Ici 0 ×ˢ univ)"]] },
    "miss": [
     { "words": "u z.1 z.2", "text": "Here the time comes first and the place second.", "here": "So `u t x` in Lean is $u(t,x)$. Some texts write $u(x,t)$." }
    ],
@@ -42,6 +44,7 @@
    "math": "[[c|For every $t > 0$ and every $x$:]] [[a|$\\partial_t u$]] $+$ [[b|$(u \\cdot \\nabla) u$]] $= \\nu \\Delta u - \\nabla p$.",
    "lean": { "from": "IsSolution", "mark": { "a": "deriv (fun s => u s x) t", "b": "fderiv ℝ (u t) x (u t x)", "c": "∀ t > 0, ∀ x," } },
    "explain": "`fun s => u s x` is the velocity at the place $x$ as a function of time, and `deriv … t` is its derivative at $t$. `fderiv ℝ (u t) x (u t x)` is the derivative in the place, at $x$, in the direction $u(t,x)$. In coordinates that is $\\sum_j u_j\\, \\partial u / \\partial x_j$.",
+   "picture": { "type": "terms", "show": "left" },
    "miss": [
     { "words": "∀ t > 0", "text": "The equation is asked for $t > 0$, not at $t = 0$.", "here": "Both sides are continuous up to $t = 0$, because $u$ and $p$ are smooth there. So the equation holds at $t = 0$ too, with the derivative from the right." },
     { "words": "deriv (fun s => u s x) t", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "Here $u$ is smooth for $t \\ge 0$, so for $t > 0$ this derivative exists." }
@@ -54,6 +57,7 @@
    "math": "$\\partial_t u + (u \\cdot \\nabla) u =$ [[a|$\\nu \\Delta u$]] [[b|$-\\, \\nabla p$.]]",
    "lean": { "from": "IsSolution", "mark": { "a": "ν • Δ (u t) x", "b": "- gradient (p t) x" } },
    "explain": "`Δ (u t) x` is the Laplacian in the place, for each coordinate of $u$: $\\sum_j \\partial^2 u / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p t) x` is the vector of all $\\partial p / \\partial x_j$.",
+   "picture": { "type": "terms", "show": "right" },
    "miss": [
     { "words": "- gradient (p t) x", "text": "Nothing comes after the pressure: there is no term for an outside force.", "here": "So this definition is only about flows without force." }
    ],
@@ -65,6 +69,7 @@
    "math": "[[a|For every $t \\ge 0$ and every $x$,]] [[b|$\\operatorname{div} u = 0$.]]",
    "lean": { "from": "IsSolution", "mark": { "a": "∀ t ≥ 0, ∀ x,", "b": "divergence (u t) x = 0" } },
    "explain": "`divergence (u t) x` is the divergence in the place $x$, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched.",
+   "picture": { "type": "timeaxis", "rows": [["div u = 0", "∀ t ≥ 0, ∀ x, divergence (u t) x = 0"], ["the equation", "∀ t > 0, ∀ x, deriv"]] },
    "miss": [
     { "words": "IsSolution", "text": "This is the last condition in the list.", "here": "The list asks for no bound on the energy and nothing about values far away. Clay’s text asks for more on all of space." }
    ],
@@ -88,6 +93,7 @@
    "math": "The new velocity is [[a|$u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x)$.]]",
    "lean": { "from": "statement", "mark": { "a": "fun t x => l • u (l ^ 2 * t) (l • x)" } },
    "explain": "`fun t x =>` begins a function of a time $t$ and a place $x$. `l ^ 2 * t` is $\\ell^2 t$, and `l • x` is the vector $\\ell x$. For $\\ell = 2$: the new flow at $(t,x)$ is twice the old one at $(4t, 2x)$.",
+   "picture": { "type": "flow", "f": "zoom" },
    "miss": [
     { "words": "u (l ^ 2 * t) (l • x)", "text": "The time gets $\\ell^2$ and the place gets $\\ell$.", "here": "With $\\ell > 1$ the picture shrinks in space and runs faster. With $\\ell < 1$ it is the other way round." }
    ],
@@ -99,6 +105,7 @@
    "math": "With [[a|the pressure $p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x)$,]] the new pair is again [[b|a solution with the same $\\nu$.]]",
    "lean": { "from": "statement", "mark": { "a": "fun t x => l ^ 2 * p (l ^ 2 * t) (l • x)", "b": "[[IsSolution ν]] (fun t x" } },
    "explain": "`IsSolution ν` is the same definition as before, with the same `ν`. The first bracket after it is the new velocity and the second the new pressure. With these powers, every term of the equation at $(t,x)$ is $\\ell^3$ times the old term at $(\\ell^2 t, \\ell x)$.",
+   "picture": { "type": "terms", "show": "scale" },
    "miss": [
     { "words": "l ^ 2 * p", "text": "The pressure has the factor $\\ell^2$, and the velocity only $\\ell$.", "here": "The gradient of the pressure gives one more $\\ell$. That makes $\\ell^3$, as for the other terms." }
    ],
@@ -110,6 +117,7 @@
    "math": "[[a|For every $t \\ge 0$,]] [[b|$\\int |u_\\ell(t,x)|^2\\,dx$]] is a multiple of [[c|$\\int |u(\\ell^2 t, x)|^2\\,dx$.]]",
    "lean": { "from": "statement", "mark": { "a": "∀ t ≥ 0,", "b": "∫ x, ‖l • u (l ^ 2 * t) (l • x)‖ ^ 2", "c": "∫ x, ‖u (l ^ 2 * t) x‖ ^ 2" } },
    "explain": "`∫ x` is the integral over all of $\\mathbb{R}^n$, and `‖…‖ ^ 2` the square of the length. On the left stands the new flow at time $t$. On the right stands the old one at time $\\ell^2 t$. In physics the energy has a factor one half, which is left out on both sides.",
+   "picture": { "type": "timeaxis", "zoom": 2 },
    "miss": [
     { "level": "changes", "words": "∫ x, ‖u (l ^ 2 * t) x‖ ^ 2", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "A solution with infinite energy is allowed here, such as a constant flow. Then this part only says $0 = 0$, and tells nothing about that flow." }
    ],
@@ -121,6 +129,7 @@
    "math": "$\\int |u_\\ell(t,x)|^2\\,dx =$ [[a|$\\ell^{2-n}$]] $\\int |u(\\ell^2 t, x)|^2\\,dx$.",
    "lean": { "from": "statement", "mark": { "a": "l ^ (2 - (n : ℤ))" } },
    "explain": "`(n : ℤ)` is the number $n$, seen as an integer, so that $2 - n$ may be negative. For $\\ell = 2$ the factor is $2^0 = 1$ in the plane, and $2^{-1} = 1/2$ in space.",
+   "picture": { "type": "energy", "show": "zoom" },
    "miss": [
     { "words": "2 - (n : ℤ)", "text": "In the natural numbers Lean cuts off at 0, and there `2 - 3` would be 0.", "here": "The subtraction here is in the integers `ℤ`, where it is $-1$." },
     { "words": "l ^ (2 - (n : ℤ))", "text": "In space the new flow has less energy only if ℓ is above 1.", "here": "For $\\ell < 1$ it has more. For $\\ell = 1/2$ the factor is 2." }

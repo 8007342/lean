@@ -7,6 +7,7 @@
    "math": "The vorticity of a flow in the plane is $\\omega =$ [[a|$\\partial_1 v_2$]] $-$ [[b|$\\partial_2 v_1$.]]",
    "lean": { "from": "vorticity", "mark": { "a": "fderiv ℝ v x (EuclideanSpace.single 0 1) 1", "b": "fderiv ℝ v x (EuclideanSpace.single 1 1) 0" } },
    "explain": "`EuclideanSpace.single 0 1` is the first unit vector $(1,0)$, and `EuclideanSpace.single 1 1` is the second, $(0,1)$. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last number picks a coordinate of the result. For $v(x) = (-x_2, x_1)$, a turn against the clock, $\\omega = 1 - (-1) = 2$.",
+   "picture": { "type": "flow", "f": "turn" },
    "miss": [
     { "words": "(EuclideanSpace.single 0 1) 1", "text": "Lean counts the coordinates from 0.", "here": "So direction `0` is $x_1$, and coordinate `1` is $v_2$." },
     { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The theorem is only about smooth flows, so that case is excluded." }
@@ -32,6 +33,7 @@
    "math": "[[a|$(v,p)$ is a smooth solution of the Navier–Stokes equations]] for $t \\ge 0$, and [[b|$v$ and $p$ repeat in space with period 1.]]",
    "lean": { "from": "statement", "mark": { "a": "[[NavierStokesExistenceAndSmoothness]]Periodic nu u₀ 0 v p", "b": "NavierStokesExistenceAndSmoothness[[Periodic]] nu u₀ 0 v p" } },
    "explain": "The long name is the condition to be such a solution. In our words: $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f$ and $\\operatorname{div} v = 0$ for all $t \\ge 0$, and $v = u_0$ at time 0. Also $v$ and $p$ are smooth for $t \\ge 0$ and repeat in both directions. This page does not show the Lean text of this definition yet. The cards of “Smooth periodic Navier–Stokes flows are unique” show it, piece by piece.",
+   "picture": { "type": "tiles", "show": "flow" },
    "miss": [
     { "words": "NavierStokesExistenceAndSmoothnessPeriodic", "text": "The long name speaks of existence, but it is only the condition to be a solution.", "here": "The theorem takes a solution as given. It does not say that there is one." }
    ],
@@ -44,6 +46,7 @@
    "math": "The flow starts from [[b|some velocity $u_0$,]] and [[a|the outside force is 0.]]",
    "lean": { "from": "statement", "mark": { "a": "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ [[0]] v p", "b": "{u₀ : Space 2 → Space 2}" } },
    "explain": "After the long name come the viscosity, the start, the force, the velocity and the pressure. The third of them is `0`: the force that is 0 everywhere and always.",
+   "picture": { "type": "terms", "show": "force" },
    "miss": [
     { "words": "nu u₀ 0 v p", "text": "The start is $u_0$ and the force is `0`, in this order.", "here": "So the fluid need not start at rest." }
    ],
@@ -67,6 +70,7 @@
    "math": "The total at a time is $\\int$ over [[a|the box $[0,1)^2$]] of [[b|$\\omega^2$.]]",
    "lean": { "from": "statement", "mark": { "a": ["∫ x in [[{x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}]], vorticity (v · t) x ^ 2", "∫ x in [[{x : Space 2 | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}]], vorticity (v · s) x ^ 2"], "b": ["vorticity (v · t) x ^ 2", "vorticity (v · s) x ^ 2"] } },
    "explain": "`{x : Space 2 | …}` is the set of the points in the plane with a property. Here the property is: every coordinate is in `Set.Ico 0 1`, so $0 \\le x_1 < 1$ and $0 \\le x_2 < 1$. `∫ x in S, …` is the integral over the set $S$.",
+   "picture": { "type": "tiles", "show": "spin" },
    "miss": [
     { "words": "vorticity (v · t) x ^ 2", "text": "The square is taken at each point, before the integral.", "here": "It is the integral of $\\omega^2$, not the square of the integral of $\\omega$." },
     { "words": "Set.Ico (0 : ℝ) 1", "text": "`Ico 0 1` holds 0 but not 1.", "here": "So the box is one full period. An edge has no area, so this does not change the integral." }

@@ -86,6 +86,21 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
 | `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
 
+These are in `scripts/human-pictures-flows.mjs`, with a test of their own. Each one looks for its words in the Lean of the card and refuses another Lean.
+
+| `type` | Needs | Shows |
+|---|---|---|
+| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows |
+| `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up |
+| `step` | | The derivative of v along u: v at a point, and a step further |
+| `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
+| `matrix` | `a`: 2 or 3 rows of whole numbers | The derivatives of a linear v, the diagonal marked, and its sum |
+| `timeaxis` | `rows`: one to three pairs [words, Lean], or `zoom: 2` | From which time on something is asked. If time 0 is in is read from the Lean: `≥ 0`, `> 0`, `v x 0 =`. `zoom`: time t of the new flow and ℓ²t of the old one |
+| `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
+| `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
+| `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
+| `shared` | | What two solutions have in common, read from the two conditions of the Lean |
+
 `f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
 
 ## 5. Data: `lean/human/<id>.json`
@@ -157,8 +172,10 @@ It does not see a condition without a name, such as `1 ≤ x →`.
 
 ## 6. What is sent
 
-The same GitHub form as now: the commit, the hashes, each question with its answer, and the reader's lines as "Question 4: …" in
-the field for remarks. There the old rule for long texts applies: the address stays below 4,000 characters (human-needed, section 10), what is cut is
+The same GitHub form as now: the commit, the hashes, the answers, and the reader's lines as "Question 4: …" in the field for remarks. **The address holds
+the number and the title of each card, not its question**, and the address of the pages above them. With the whole questions, the 21 cards of
+`ns-clay-definitions` took 4,689 characters. With the titles they take about 2,500. The commit, the hashes, the number and the title say exactly which question was
+answered: the cards at that commit hold it in full. So a long statement needs no parts. The text to copy has the whole questions. There the old rule for long texts applies: the address stays below 4,000 characters (human-needed, section 10), what is cut is
 announced, no answer is cut, and the text to copy is always complete. A test tries the longest lines on every card. An answer counts for these exact hashes only.
 
 ## 7. Later

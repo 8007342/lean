@@ -20,6 +20,7 @@
    "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
    "lean": { "from": "divergence", "mark": { "a": "fderiv ℝ v x", "b": ".trace ℝ (Space n)" } },
    "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": { "type": "matrix", "a": [[1, 7], [4, 5]] },
    "miss": [
     { "words": "fderiv ℝ v x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "Wherever this statement uses the divergence, it also asks that the flow is smooth. So that case is excluded." }
    ],
@@ -31,6 +32,7 @@
    "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
    "lean": { "from": "IsOnePeriodic", "mark": { "a": "∀ x i,", "b": "EuclideanSpace.single i 1", "c": "= f x" } },
    "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": { "type": "tiles", "show": "value" },
    "miss": [
     { "words": "= f x", "text": "The number 1 need not be the smallest step after which the function repeats.", "here": "So a constant function passes too." }
    ],
@@ -42,6 +44,7 @@
    "math": "[[c|Two conditions]] on the start $u_0$: [[a|its divergence is 0 at every point,]] and [[b|it is smooth: it has derivatives of every order.]]",
    "lean": { "from": "InitialVelocityCondition", "mark": { "a": "∀ x, divergence u₀ x = 0", "b": "ContDiff ℝ ∞ u₀", "c": ": Prop [[where]]" } },
    "explain": "`u₀` gives a velocity at each point of space. `where` begins the list of conditions, and all of them must hold. `ContDiff ℝ ∞ u₀` says that $u_0$ has derivatives of every order $1, 2, 3, \\dots$, all continuous.",
+   "picture": { "type": "flow", "f": "squeeze" },
    "miss": [
     { "words": "∞", "text": "`∞` means “of every order”. It does not ask that $u_0$ is the sum of its power series.", "here": "Clay’s text writes $C^\\infty$ here." }
    ],
@@ -53,6 +56,7 @@
    "math": "[[c|$u_0$ is smooth with divergence 0.]] Also, [[a|for all $m$ and $K$ there is a $C$ such that, for all $x$,]] [[b|$|D^m u_0(x)| \\le C/(1+|x|)^K$.]]",
    "lean": { "from": "InitialVelocityConditionDecay", "mark": { "a": "∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x,", "b": "‖iteratedFDeriv ℝ m u₀ x‖ ≤ C / (1 + ‖x‖) ^ K", "c": "InitialVelocityCondition u₀ where" } },
    "explain": "`extends` means “and all the conditions of”. `iteratedFDeriv ℝ m u₀ x` holds all derivatives of order $m$ at $x$, and `‖…‖` is the size. `∃ C` stands after $m$ and $K$ and before $x$, so $C$ may depend on $m$ and $K$ only. A start of size $1/(1+|x|^2)$ fails: take $m = 0$ and $K = 3$.",
+   "picture": { "type": "profile", "show": "decay" },
    "miss": [
     { "words": "‖iteratedFDeriv ℝ m u₀ x‖", "text": "Lean measures all derivatives of order $m$ together, with one size.", "here": "Clay’s text bounds each partial derivative by itself. The two differ by at most a factor that depends on $m$ and $n$, which $C$ can take in." },
     { "common": "naturals-from-zero", "words": "∀ m : ℕ", "here": "For $m = 0$ this bounds $u_0$ itself." }
@@ -65,6 +69,7 @@
    "math": "[[a|$u_0$ is smooth with divergence 0,]] and [[b|it repeats with period 1 in every direction.]]",
    "lean": { "from": "InitialVelocityConditionPeriodic", "mark": { "a": "InitialVelocityCondition u₀ where", "b": "isOnePeriodic : [[IsOnePeriodic u₀]]" } },
    "explain": "`extends` means “and all the conditions of”: divergence 0 and derivatives of every order. `IsOnePeriodic u₀` says that $u_0(x + e_i) = u_0(x)$ for every $x$ and every direction $i$.",
+   "picture": { "type": "tiles", "show": "start" },
    "miss": [
     { "words": "IsOnePeriodic u₀", "text": "Nothing is asked here about small values far away.", "here": "A flow that repeats does not become small far away, unless it is 0. Clay’s text also drops that condition for periodic flows." }
    ],
@@ -76,6 +81,7 @@
    "math": "[[c|It is asked that]] the force $f$ is [[a|smooth in place and time together]] [[b|on $\\mathbb{R}^n \\times [0, \\infty)$.]]",
    "lean": { "from": "ForceCondition", "mark": { "a": "ContDiffOn ℝ ∞ (↿f)", "b": "(Set.univ ×ˢ Set.Ici 0)", "c": ": Prop [[where]]" } },
    "explain": "`f` takes a place and then a time, and `↿f` is the same function of the pair $(x, t)$. `Set.univ` is all of space, `Set.Ici 0` is $[0, \\infty)$, and `×ˢ` forms the pairs. `ContDiffOn ℝ ∞` asks for derivatives of every order there.",
+   "picture": { "type": "timeaxis", "rows": [["f is smooth", "(↿f) (Set.univ ×ˢ Set.Ici 0)"]] },
    "miss": [
     { "words": "Set.Ici 0", "text": "`Ici 0` holds 0 itself and every later time.", "here": "So the force must be smooth up to the time 0. For $t < 0$ nothing is asked." }
    ],
@@ -87,6 +93,7 @@
    "math": "[[c|$f$ is smooth.]] Also, [[a|for all $m$ and $K$ there is a $C$ such that, for all $x$ and all $t \\ge 0$,]] [[b|$|D^m f(x,t)| \\le C/(1+|x|+t)^K$.]]",
    "lean": { "from": "ForceConditionDecay", "mark": { "a": "∀ m : ℕ, ∀ K : ℝ, ∃ C : ℝ, ∀ x, ∀ t ≥ 0,", "b": "‖iteratedFDerivWithin ℝ m (↿f) (Set.univ ×ˢ Set.Ici 0) (x, t)‖ ≤ C / (1 + ‖x‖ + t) ^ K", "c": "ForceCondition f where" } },
    "explain": "`↿f` is $f$ as a function of the pair $(x,t)$. So `iteratedFDerivWithin ℝ m (↿f)` holds all derivatives of order $m$, in place and in time, mixed ones too. `Within` says that only times from 0 on are looked at. $C$ may depend on $m$ and $K$, not on $x$ or $t$.",
+   "picture": { "type": "profile", "show": "decay" },
    "miss": [
     { "words": "(1 + ‖x‖ + t) ^ K", "text": "The place and the time stand together under the power.", "here": "So the force must become small far away, and also at a fixed place after a long time." }
    ],
@@ -98,6 +105,7 @@
    "math": "[[c|At every place $x$ and every time $t \\ge 0$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p + f$.",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "derivWithin (v x ·) (Set.Ici 0) t", "b": "fderiv ℝ (v · t) x (v x t)", "c": "navier_stokes : [[∀ x, ∀ t ≥ 0,]]" } },
    "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": { "type": "terms", "show": "left" },
    "miss": [
     { "words": "derivWithin (v x ·) (Set.Ici 0) t", "text": "`derivWithin … (Set.Ici 0)` looks only at times from 0 on.", "here": "At $t = 0$ it is the derivative from the right. For $t > 0$ it is the usual derivative." },
     { "words": "fderiv ℝ (v · t) x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The same definition also asks that $v$ is smooth for $t \\ge 0$. So the derivatives on this card exist." }
@@ -110,6 +118,7 @@
    "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$]] [[c|$+\\, f$.]]",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "nu • Δ (v · t) x", "b": "- gradient (p · t) x", "c": "+ f x t" } },
    "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$, and `f x t` is the force.",
+   "picture": { "type": "terms", "show": "right" },
    "miss": [
     { "words": "nu •", "text": "The definition does not ask that $\\nu$ is positive.", "here": "Clay’s text takes $\\nu > 0$. The five tests of this theorem are claimed for every real $\\nu$." }
    ],
@@ -121,6 +130,7 @@
    "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time $t \\ge 0$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "div_free : [[∀ x, ∀ t ≥ 0, divergence (v · t) x = 0]]", "b": "∀ x, v x 0 = u₀ x" } },
    "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": { "type": "timeaxis", "rows": [["div v = 0", "∀ x, ∀ t ≥ 0, divergence (v · t) x = 0"], ["v = u₀", "∀ x, v x 0 = u₀ x"]] },
    "miss": [
     { "words": "v x 0", "text": "The place stands first and the time second.", "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round." }
    ],
@@ -132,6 +142,7 @@
    "math": "[[c|A solution must also satisfy this:]] [[a|the velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times [0, \\infty)$.",
    "lean": { "from": "NavierStokesExistenceAndSmoothness", "mark": { "a": "ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)", "b": "ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)", "c": ": Prop [[where]]" } },
    "explain": "`where` begins the list of conditions, and all of them must hold. `ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `Set.univ ×ˢ Set.Ici 0` holds the pairs of any place and any time from 0 on, with 0.",
+   "picture": { "type": "timeaxis", "rows": [["v is smooth", "(↿v) (Set.univ ×ˢ Set.Ici 0)"], ["p is smooth", "(↿p) (Set.univ ×ˢ Set.Ici 0)"]] },
    "miss": [
     { "words": "NavierStokesExistenceAndSmoothness", "text": "The name speaks of existence, but this is only a condition on a given $v$ and $p$.", "here": "It says when $(v,p)$ counts as a solution. It does not say that there is one." },
     { "words": "ContDiffOn ℝ ∞ (↿p)", "text": "This list has $v$ and $p$, and does not name the force.", "here": "For $t \\ge 0$ the equation gives $f$ from $v$ and $p$. So a solution can only exist where $f$ is smooth too." }
@@ -144,6 +155,7 @@
    "math": "[[c|$(v,p)$ is a smooth solution.]] [[a|At every time $t \\ge 0$, $|v|^2$ has a finite integral,]] and [[b|one number $E$ is above $\\int |v(x,t)|^2\\,dx$ for all $t \\ge 0$.]]",
    "lean": { "from": "NavierStokesExistenceAndSmoothnessRn", "mark": { "a": "∀ t ≥ 0, MemLp (‖v · t‖) 2", "b": "∃ E, ∀ t ≥ 0, (∫ x : Space n, ‖v x t‖ ^ 2) < E", "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where" } },
    "explain": "`extends` means “and all the conditions of”. `MemLp (‖v · t‖) 2` says that the square of $|v(\\cdot, t)|$ has a finite integral over all of space. `∃ E` stands before `∀ t`, so the same $E$ serves for all times.",
+   "picture": { "type": "energy", "show": "bound" },
    "miss": [
     { "words": "∫ x : Space n, ‖v x t‖ ^ 2", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "Then an infinite energy would pass as 0. The condition `MemLp` excludes that case." }
    ],
@@ -155,6 +167,7 @@
    "math": "[[c|$(v,p)$ is a smooth solution,]] and at every time $t \\ge 0$ [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
    "lean": { "from": "NavierStokesExistenceAndSmoothnessPeriodic", "mark": { "a": "∀ t ≥ 0, IsOnePeriodic (v · t)", "b": "∀ t ≥ 0, IsOnePeriodic (p · t)", "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where" } },
    "explain": "`extends` means “and all the conditions of”: the equation, divergence 0, the start $u_0$, and smoothness. `IsOnePeriodic (p · t)` says that the pressure at time $t$ repeats in every direction.",
+   "picture": { "type": "tiles", "show": "solution" },
    "miss": [
     { "words": "IsOnePeriodic (p · t)", "text": "The pressure must repeat too, not only the velocity.", "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$." }
    ],
@@ -166,6 +179,7 @@
    "math": "[[a|This holds for every $n$ and $\\nu$.]] [[b|The start 0 and the force 0 are allowed.]] [[c|Velocity 0 with pressure 0 is a solution of bounded energy.]]",
    "lean": { "from": "statement", "mark": { "a": "[[∀ (n : ℕ) (nu : ℝ),]] InitialVelocityConditionDecay", "b": ["InitialVelocityConditionDecay (0 : Space n → Space n)", "ForceConditionDecay (0 : Space n → ℝ → Space n)"], "c": "NavierStokesExistenceAndSmoothnessRn (n := n) nu 0 0 0 0" } },
    "explain": "`(0 : Space n → Space n)` is the function that is 0 everywhere. `(n := n)` only tells Lean the dimension. `∧` means “and”.",
+   "picture": { "type": "flow", "f": "rest" },
    "miss": [
     { "words": "nu 0 0 0 0", "text": "The four zeros are, in this order: the start, the force, the velocity and the pressure.", "here": "Each is a function that is 0 everywhere, not only a number." },
     { "words": "(nu : ℝ)", "text": "`nu` may be any real number.", "here": "Clay’s text takes $\\nu > 0$. This test also covers $\\nu = 0$ and negative $\\nu$." }
@@ -178,6 +192,7 @@
    "math": "[[a|This holds for every $n$, $\\nu$ and vector $c$.]] [[b|The constant start $c$ is allowed for periodic flows.]] [[c|The constant flow $c$ with pressure 0 is a periodic solution without force.]]",
    "lean": { "from": "statement", "mark": { "a": "[[∀ (n : ℕ) (nu : ℝ) (c : Space n),]] InitialVelocityConditionPeriodic", "b": "InitialVelocityConditionPeriodic (fun _ : Space n => c)", "c": "NavierStokesExistenceAndSmoothnessPeriodic nu (fun _ => c) 0 (fun _ _ => c) (fun _ _ => 0)" } },
    "explain": "`fun _ => c` is the function with the value $c$ everywhere. The sign `_` stands for an input that is not used. `fun _ _ => c` ignores two inputs, the place and the time. After `nu` come the start, the force, the velocity and the pressure.",
+   "picture": { "type": "flow", "f": "constant" },
    "miss": [
     { "words": "nu (fun _ => c) 0", "text": "The second thing after `nu` is the force, and it is 0 here.", "here": "With another force a constant flow need not be a solution. The test does not speak about that." }
    ],
@@ -189,6 +204,7 @@
    "math": "In dimension 3, [[a|for every $\\nu$ and every force $f$,]] [[b|there are no $v$ and $p$]] that form [[c|a smooth solution with the start $u_0(x) = x$.]]",
    "lean": { "from": "statement", "mark": { "a": "∀ (nu : ℝ) (f : Space 3 → ℝ → Space 3),", "b": "¬ ∃ v p,", "c": "NavierStokesExistenceAndSmoothness nu (fun x => x) f v p" } },
    "explain": "`fun x => x` is the flow whose velocity at the point $x$ is $x$ itself: it spreads out from 0. `¬ ∃ v p` reads “there are no $v$ and $p$”.",
+   "picture": { "type": "flow", "f": "spread" },
    "miss": [
     { "words": "fun x => x", "text": "This start has divergence $1 + 1 + 1 = 3$, and a solution must have divergence 0 at time 0.", "here": "So the test is true for this simple reason. It says nothing about starts with divergence 0." }
    ],
@@ -200,6 +216,7 @@
    "math": "[[c|For every $n$, $\\nu$ and $c$, with start 0 and force 0,]] [[a|the flow $v(x,t) = t\\,c$]] with [[b|the pressure $p(x,t) = -\\langle c, x \\rangle$]] is a smooth solution.",
    "lean": { "from": "statement", "mark": { "a": "[[(fun _ t => t • c)]] (fun x _ =>", "b": "(fun x _ => -inner ℝ c x)", "c": "∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu 0 0" } },
    "explain": "`fun _ t => t • c` ignores the place and gives $t$ times the vector $c$. `inner ℝ c x` is the inner product $\\langle c, x \\rangle = c_1 x_1 + \\dots + c_n x_n$. Here $\\partial_t v = c$ and $-\\nabla p = c$, and the other terms are 0.",
+   "picture": { "type": "flow", "f": "speedup" },
    "miss": [
     { "words": "NavierStokesExistenceAndSmoothness nu 0 0", "text": "This is the definition without periods.", "here": "For $c \\ne 0$ this pressure does not repeat, and nothing here says that it should." }
    ],
@@ -211,6 +228,7 @@
    "math": "[[a|If $c \\ne 0$, then]] [[b|no pressure $p$]] makes [[c|the flow $t\\,c$ a periodic solution with start 0 and force 0.]]",
    "lean": { "from": "statement", "mark": { "a": "c ≠ 0 →", "b": "¬ ∃ p,", "c": "NavierStokesExistenceAndSmoothnessPeriodic nu 0 0 (fun _ t => t • c) p" } },
    "explain": "`c ≠ 0` reads “$c$ is not 0”, and the arrow `→` reads “then”. `¬ ∃ p` reads “there is no $p$”. The velocity $t\\,c$ is the same as in the line before it, but now the definition is the periodic one.",
+   "picture": { "type": "profile", "show": "pressure" },
    "miss": [
     { "common": "arrow-one-way", "words": "c ≠ 0 →", "here": "For $c = 0$ the flow $t\\,c$ is a fluid at rest, and test 5 does not speak about it." }
    ],
@@ -222,6 +240,7 @@
    "math": "Without force: (1) A fluid at rest is a solution of bounded energy, from allowed data. (2) A constant flow with pressure 0 is a periodic solution, from an allowed start. (3) In dimension 3, the start $x \\mapsto x$ has no solution, whatever the force. (4) If the pressure need not repeat, $t\\,c$ with pressure $-\\langle c, x \\rangle$ is a solution that starts at rest. (5) If the pressure must repeat, $t\\,c$ is no solution for $c \\ne 0$.",
    "lean": { "from": "statement" },
    "explain": "The sign `∧` (“and”) joins the five parts, so all five are claimed. Tests 1, 2, 4 and 5 are for every dimension $n$, and test 3 is for dimension 3. All are for every real $\\nu$. Lines that begin with `--` are remarks for people, and Lean skips them.",
+   "picture": { "type": "flow", "f": "five" },
    "miss": [
     { "words": "∧", "text": "Five tests can rule out some mistakes in a definition. They cannot show that it has none.", "here": "This theorem proves none of Clay’s four statements, and it is no step towards one." }
    ],

@@ -20,6 +20,7 @@
    "math": "[[a|There is one real number $C$]] that works for [[b|every field $u$ on the plane]] in the claim.",
    "lean": { "from": "statement", "mark": { "a": "∃ C : ℝ,", "b": "∀ u : Space 2 → Space 2," } },
    "explain": "`∃` reads “there is”, and `∀` reads “for every”. `Space 2 → Space 2` is a field: it gives a vector in the plane at each point of the plane.",
+   "picture": { "type": "profile", "show": "ratio" },
    "miss": [
     { "words": "∃ C : ℝ, ∀ u", "text": "The order counts: $C$ comes first and $u$ after it.", "here": "So $C$ cannot depend on $u$. The other order would allow a new $C$ for each field." },
     { "words": "∃ C : ℝ", "text": "Lean gives no value for $C$.", "here": "The theorem says only that some constant works." }
@@ -32,7 +33,7 @@
    "math": "The field $u$ is [[a|once continuously differentiable,]] and [[b|it is 0 outside a bounded region.]]",
    "lean": { "from": "statement", "mark": { "a": "ContDiff ℝ 1 u →", "b": "HasCompactSupport u →" } },
    "explain": "`ContDiff ℝ 1 u` says that $u$ has a first derivative everywhere, and that it is continuous. `HasCompactSupport u` says that $u$ is 0 outside a closed and bounded region. Each arrow `→` reads “then”: it ends a condition.",
-   "picture": { "type": "implies", "if": "u is C¹ and 0 far away", "then": "the inequality holds", "not": "u is not C¹, or not 0 far away" },
+   "picture": { "type": "profile", "show": "support" },
    "miss": [],
    "ask": "Is the claim only about fields with a continuous derivative that are exactly 0 outside a bounded region?"
   },
@@ -42,6 +43,7 @@
    "math": "[[a|$\\int |u|^4$]] is at most [[b|$C \\int |u|^2$]] times the integral of $|Du|^2$.",
    "lean": { "from": "statement", "mark": { "a": "∫ x, ‖u x‖ ^ 4", "b": "C * (∫ x, ‖u x‖ ^ 2)" } },
    "explain": "`‖u x‖` is the length of the vector $u(x)$, and `∫ x` is the integral over the whole plane. Take $u = ((1-|x|^2)^2, 0)$ in the unit disc and 0 outside. Then $\\int |u|^4 = \\pi/9 \\approx 0.35$ and $\\int |u|^2 = \\pi/5 \\approx 0.63$.",
+   "picture": { "type": "profile", "show": "powers" },
    "miss": [
     { "words": "∫ x, ‖u x‖ ^ 4", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "Here the functions are continuous and 0 outside a bounded region, so all three integrals exist." },
     { "words": "‖u x‖ ^ 4", "text": "The power is taken at each point, before the integral.", "here": "It is the integral of $|u|^4$, not the fourth power of an integral." }
@@ -54,6 +56,7 @@
    "math": "The last factor is [[a|$\\int |Du|^2$,]] where $|Du(x)|$ is the size of the derivative of $u$ at $x$.",
    "lean": { "from": "statement", "mark": { "a": "∫ x, ‖fderiv ℝ u x‖ ^ 2" } },
    "explain": "`fderiv ℝ u x` is the derivative of $u$ at $x$, a linear map. Its size `‖…‖` is the largest length that it gives to a vector of length 1. For $u = ((1-|x|^2)^2, 0)$ in the unit disc the integral is $4\\pi/3 \\approx 4.19$.",
+   "picture": { "type": "profile", "show": "slope" },
    "miss": [
     { "words": "‖fderiv ℝ u x‖", "text": "This size is the operator norm. Many texts take the root of the sum of the squares of all four partial derivatives.", "here": "In the plane that root is at most $\\sqrt2$ times the operator norm, and never smaller than it. So only the value of $C$ is touched." }
    ],
