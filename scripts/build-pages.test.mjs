@@ -32,7 +32,7 @@ test('no page overclaims', () => {
 
 // ---- the site as generated (run `node scripts/build-pages.mjs` first) ----
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { contrast, SURFACES, ROOT, set, menu as menuMade, trustSteps, trustWords } from './site-lib.mjs';
+import { contrast, proofFiles, SURFACES, ROOT, set, menu as menuMade, trustSteps, trustWords } from './site-lib.mjs';
 import { join } from 'node:path';
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -179,7 +179,7 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/answer|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
+    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/(answer(\/\d+)?|send)|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
     assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer, and where the answers are cleared`);
     for (const s of more) assert.ok(html.includes(`<script defer src="${s}"></script>`), f);
   }
@@ -202,18 +202,16 @@ test('every picture of the characters has a description and a caption, and no wr
 });
 
 // ---- proof pages (plan/proofreading-ux.md) ----
-import { declarations, named } from './proof-page.mjs';
+import { declarations, distinct, isLong, named } from './proof-page.mjs';
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&(lt|gt|quot|amp|#x3C|#x26|#39);/g, (m, k) => ({ lt: '<', gt: '>', quot: '"', amp: '&', '#x3C': '<', '#x26': '&', '#39': "'" })[k]);
 const count = (s, x) => s.split(x).length - 1;
 const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
   const m = modules[p.id];
-  const dir = `lean/LeanBoard/Proofs/${m}`;
   const stmt = read(`lean/LeanBoard/Statements/${m}.lean`);
-  const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), `${dir}.lean`,
-    ...(existsSync(join(ROOT, dir)) ? readdirSync(join(ROOT, dir)).map((f) => `${dir}/${f}`) : []),
-    ...(p.id === 'mathlib-sperner' ? ['Facet', 'Incidence', 'Parity', 'Simplex'].map((f) => `lean/LeanBoard/Sperner/${f}.lean`) : [])]; // imported, not in Proofs/
+  const files = [...[...stmt.matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((x) => `lean/LeanBoard/Defs/${x[1]}.lean`), ...proofFiles(m)];
+  const parsed = distinct(files.map((f) => ({ id: f.split('/').pop().replace('.lean', ''), src: read(f), decls: declarations(read(f)) })));
   const md = existsSync(join(ROOT, `lean/explain/${p.id}.md`)) ? read(`lean/explain/${p.id}.md`) : '';
-  return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, decls: files.flatMap((f) => declarations(read(f)).map((d) => ({ ...d, src: read(f) }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
+  return { id: p.id, html: read(`site/p/${p.id}/index.html`), files, long: isLong(proofFiles(m).map(read)), decls: parsed.flatMap((f) => f.decls.map((d) => ({ ...d, src: f.src }))), md, stmt, stmtPath: `lean/LeanBoard/Statements/${m}.lean` };
 });
 const section = (html, id) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?(?=<section id=|</main>)`))?.[0] ?? '';
 
@@ -239,7 +237,10 @@ test('every declaration has one home, with its whole code', () => {
     assert.equal(count(x.html, ` id="decl-${d.name}"`), 1, `${x.id}: ${d.name}`);
     const home = text(x.html.slice(x.html.indexOf(` id="decl-${d.name}"`)));
     const L = d.src.split('\n');
-    const parts = d.split === undefined ? [[d.start, Math.min(d.end, d.start + 1)], [d.end - 1, d.end]] : [[d.start, d.split], [d.split, d.end]];
+    // In a very long proof a lemma may have its statement here and its proof in the file only (compared below).
+    const away = x.long && !x.html.includes(` id="code-${d.name}"`) && d.split < d.end;
+    if (away) assert.match(home.slice(0, 4000 + 200 * (d.end - d.start)), new RegExp(`Lean proof, ${d.end - d.split} lines?, from line ${d.split + 1} of`), `${x.id}: ${d.name}`);
+    const parts = away ? [[d.start, d.split]] : d.split === undefined ? [[d.start, Math.min(d.end, d.start + 1)], [d.end - 1, d.end]] : [[d.start, d.split], [d.split, d.end]];
     for (const [a, b] of parts) assert.ok(home.includes(L.slice(a, b).join('\n')), `${x.id}: ${d.name}, lines ${a + 1} to ${b}`);
   }
 });

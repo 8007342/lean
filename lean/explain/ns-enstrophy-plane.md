@@ -23,4 +23,4 @@ figure: ns-enstrophy-plane-decay
 
 Multiply by $2\omega$ and integrate over the box. Being carried along by a flow without divergence adds nothing, and friction only takes away, as in the proof of uniqueness. So the derivative of $\int_B\omega^2$ is at most $0$, and the enstrophy does not increase.
 
-This bounds the gradient of $v$ in the mean at all times. Together with other estimates it is the first step of the proof that flows in the plane stay smooth. Those steps are not proved here.
+This bounds the gradient of $v$ in the mean at all times. Together with other estimates it is the first step of the proof that flows in the plane stay smooth. Those steps are on [another page](ref:paper-ns-plane-global), for viscosity above $0$.

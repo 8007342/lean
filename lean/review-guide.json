@@ -1038,13 +1038,63 @@
    ],
    "weak": [
     "Only smooth solutions, with a periodic pressure, and no force.",
-    "It does not say that a solution exists, nor that it stays smooth: that needs more estimates, which are not proved here.",
+    "It does not say that a solution exists, nor that it stays smooth. That is another theorem here, for viscosity above 0.",
     "It is false in space, where vorticity can be stretched."
    ],
    "questions": [
     "Is the derivative of the second coordinate in the first direction, minus that of the first in the second, the vorticity you expect?",
     "Is the unit box a fair stand-in for the torus?",
     "Is it right to include viscosity zero, the Euler equations?"
+   ]
+  },
+  {
+   "id": "ns-plane-global",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in the plane",
+   "words": "Let $\\nu > 0$. Let $u_0 : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a velocity $v$ and a pressure $p$ on $\\mathbb{R}^2 \\times [0,\\infty)$, both smooth and both periodic in space with period 1 in each coordinate. They satisfy the Navier–Stokes equations without force, and $v$ is $u_0$ at time 0.",
+   "bridge": "“For ever” means that one velocity and one pressure are smooth on all of $\\mathbb{R}^2 \\times [0,\\infty)$. So every derivative of both is finite at every time. “Repeats like tiles” means period 1 in each of the two directions.",
+   "shows": "What $v$ and $p$ satisfy, for all $x \\in \\mathbb{R}^2$ and $t \\ge 0$",
+   "tex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
+   "lines": [
+    [
+     "theorem plane_global_regularity {nu : ℝ} (hnu : 0 < nu)",
+     "Let $\\nu > 0$ be a real number: the viscosity, or friction."
+    ],
+    [
+     "{u₀ : Space 2 → Space 2} (hu₀ : InitialVelocityConditionPeriodic u₀) :",
+     "Let $u_0$ be a flow in the plane that is an allowed start: smooth, without divergence, and periodic with period 1 in both coordinates."
+    ],
+    [
+     "∃ v p,",
+     "Then there are a velocity $v$ and a pressure $p$. They may depend on $\\nu$ and $u_0$."
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p",
+     "$(v,p)$ is a smooth periodic solution for all times $t \\ge 0$, with this viscosity and this start. The `0` is the outside force: it is 0 everywhere and at all times."
+    ]
+   ],
+   "traps": [
+    "Despite its long name, `NavierStokesExistenceAndSmoothnessPeriodic` is only the condition of being a solution. That one exists is said by `∃ v p`.",
+    "The definitions are for every dimension $n$. Here $n = 2$, from `Space 2`. Clay’s problem has $n = 3$.",
+    "For $t < 0$ nothing is claimed. At $t = 0$ the derivative in time is taken from the right.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It is about two dimensions only. It is a known theorem and not the prize problem. Clay’s text says that it gives no hint about three dimensions.",
+    "The flow repeats in a square box. Nothing is said about a flow in the whole plane that dies out far away, or about a fluid between walls.",
+    "There is no outside force, and the viscosity is above 0. Viscosity 0, the Euler equations, is not covered.",
+    "It does not say that the solution is the only one. Another theorem here does, for smooth periodic flows: with the same start and force, the velocities are equal.",
+    "It gives no numbers: not how fast the fluid can get, nor how large the derivatives can grow.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures, with small changes that are listed in the file."
+   ],
+   "questions": [
+    "Does the statement give one solution for all times, and not a new one for every end time?",
+    "Does the condition on the start ask for everything that you would ask, and for nothing more?",
+    "Is it right that the pressure must be periodic too?",
+    "Is “smooth, up to and including time 0” the smoothness that you would expect here?",
+    "Do our words make it clear that this is the plane and not Clay’s problem, and that uniqueness is not part of it?",
+    "Is this the theorem that you know for periodic flows in the plane, or is something missing?"
    ]
   },
   {

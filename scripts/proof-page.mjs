@@ -70,6 +70,21 @@ export function declarations(src) {
 
 export const gitSha = (text) => createHash('sha1').update(`blob ${Buffer.byteLength(text)}\0`).update(text).digest('hex');
 
+// Two files of one proof may each have a private lemma of the same name, as NS2D/Compactness.lean and NS2D/TimeDeriv.lean do.
+// On a page every name leads to one place, so the later one is called by its file too. `bare` is the name in the file.
+export function distinct(files) {
+  const seen = new Set();
+  for (const f of files) for (const d of f.decls) {
+    d.bare ??= d.name;
+    if (seen.has(d.name)) d.name = `${f.id}.${d.name}`;
+    seen.add(d.name);
+  }
+  return files;
+}
+// A very long proof would make a page that a telephone cannot load. Then the declarations that no step shows stand there
+// with their statements only, and so do those of the steps whose proofs are LONG. Each such proof is a link to its file. The length is in characters of Lean.
+export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 150000;
+
 // Every Lean file of a problem, in the order of the page.
 function leanFiles(module) {
   const base = 'lean/LeanBoard';
@@ -119,6 +134,8 @@ export class ProofPage {
     Object.assign(this, { p, module, refs, figures });
     this.level = p.check?.level;
     this.files = module ? leanFiles(module) : [];
+    distinct(this.files.filter((f) => f.role !== 'stmt'));
+    this.long = isLong(this.files.filter((f) => f.role === 'main' || f.role === 'lemma').map((f) => f.src));
     this.queue = []; // previews to write, in the order the page first asks for them
     this.asked = new Set();
     this.all = new Map();
@@ -212,7 +229,19 @@ export class ProofPage {
   }
   code(f, a, b, attrs = 'class="shiki"') { return `<pre ${attrs}><code>${f.html.slice(a, b).join('\n')}</code></pre>`; }
   where(d) { return d.home === 'claim' ? 'with the statement' : d.home === 'file' ? `in ${d.file.id}.lean` : `in step ${d.home}`; }
-  uses(d) { return named(d.file.lines.slice(d.at, d.split ?? d.end).join('\n'), this.all, d.name, false); }
+  // A private declaration can be used in its own file only.
+  seen(f) { return (x) => x.file === f || !/^(?:@\[[^\]]*\]\s*)*private /.test(x.file.lines[x.at]); }
+  uses(d) { return named(d.file.lines.slice(d.at, d.split ?? d.end).join('\n'), this.all, d.name, false).filter(this.seen(d.file)); }
+
+  // A declaration of a very long proof that no step shows: its statement, or the whole definition, without colours.
+  brief(d) {
+    const f = d.file;
+    return `<div class="target" id="decl-${esc(d.name)}"><pre class="plain stmt"><code>${esc(f.lines.slice(d.start, d.split ?? d.end).join('\n'))}</code></pre>${this.proofAway(d)}</div>`;
+  }
+  proofAway(d) {
+    const n = d.split === undefined ? 0 : d.end - d.split;
+    return n ? `<p class="small">Lean proof, ${plural(n, 'line')}, from line ${d.split + 1} of <a href="/blob/${d.file.sha}.txt">the file</a>.</p>` : '';
+  }
 
   // The one full copy of a declaration.
   block(d) {
@@ -238,7 +267,10 @@ export class ProofPage {
 ${defs.replace('in this statement', 'it uses')}</div></details>`;
     }
     const proof = f.lines.slice(d.split, d.end);
-    const used = named(proof.join('\n'), this.all, d.name, true).filter((x) => x.split !== undefined);
+    if (this.long && f.role === 'lemma' && proof.length > LONG) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
+<div class="target" id="${id}">${context}${this.code(f, d.start, d.split, 'class="shiki stmt"')}
+${defs}${this.proofAway(d)}</div></details>`;
+    const used = named(proof.join('\n'), this.all, d.name, true).filter((x) => x.split !== undefined).filter(this.seen(f));
     const notes = f.role === 'lemma' && /^\/-!/m.test(f.src) && d.home !== 'file' ? `<p class="small"><a href="#lean-${f.id}">Notes in the file</a></p>` : '';
     if (!proof.length) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
 <div class="target" id="${id}">${context}<div id="code-${esc(d.name)}">${this.code(f, d.start, d.split, 'class="shiki stmt"')}</div>
@@ -247,7 +279,7 @@ ${defs}<p class="small">The proof is on the same line. ${this.mark()}</p>${notes
 <div class="target" id="${id}">${context}${this.code(f, d.start, d.split, 'class="shiki stmt"')}
 ${defs}<details class="pf"><summary>Lean proof, ${plural(proof.length, 'line')} ${this.mark()}</summary>
 <div class="target" id="code-${esc(d.name)}">${this.code(f, d.split, d.end, `class="shiki" tabindex="0" role="group" aria-label="Lean proof of ${esc(d.name)}"`)}
-${chip('The proof uses:', used.map((x) => this.name(x)))}${notes}</div></details></div></details>`;
+${chip('The proof uses:', used.map((x) => (this.long ? `<a href="#decl-${esc(x.name)}"><code>${esc(x.name)}</code></a>` : this.name(x))))}${notes}</div></details></div></details>`;
   }
 
   // ---- sections ----
@@ -298,7 +330,7 @@ ${this.prose(this.intro)}
       for (const d of f.decls) {
         plain(at, d.start);
         if (f.role === 'stmt') parts.push('<p class="small">The locked statement, shown in full with the formula above.</p>');
-        else parts.push(d.home === 'file' ? this.block(d) : `<p class="small">${this.name(d)}, shown in full ${this.where(d)}.</p>`);
+        else parts.push(d.home === 'file' ? (this.long && f.role === 'lemma' ? this.brief(d) : this.block(d)) : `<p class="small">${this.name(d)}, shown in full ${this.where(d)}.</p>`);
         at = d.end;
       }
       plain(at, f.lines.length);
@@ -310,7 +342,7 @@ ${this.prose(this.intro)}
 <div class="target" id="${f.role === 'stmt' ? 'file-statement-' : f.role === 'defs' ? 'file-defs-' : 'lean-'}${f.id}"><p class="small"><a href="/blob/${f.sha}.txt">The whole file as plain text</a></p>
 ${parts.join('\n')}</div></details>`;
     };
-    return `<p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>\n${this.files.map(one).join('\n')}`;
+    return `<p>Everything the steps do not show is here, file by file${this.long ? '. This proof is very long, so most of its lemmas stand on this page without their proofs. Each file has them in full.' : ', in the order Lean reads it.'}</p>\n${this.files.map(one).join('\n')}`;
   }
 
   // Call last: it writes a preview for everything the page has asked for, and for what those ask for in turn.
