@@ -64,11 +64,15 @@ local function key(p) return (name_of(p):gsub("/", "__")) end
 local function solved(p) return exists(TMP .. "/solved/" .. key(p) .. ".lean") end
 
 -- Attempts so far: by this worker and by all. Read from the journal, so a restart goes on where it stopped.
-local function history(me)
+local function count_history(journal, me)
   local mine, all = {}, {}
-  for line in (read(DIR .. "/attempts.jsonl") or ""):gmatch("[^\n]+") do
+  for line in (journal or ""):gmatch("[^\n]+") do
     local l, w = line:match('"lemma":"([^"]+)","worker":"([^"]+)"')
-    if l then all[l] = (all[l] or 0) + 1; if w == me then mine[l] = (mine[l] or 0) + 1 end end
+    local result = line:match('"result":"([^"]+)"')
+    if l and w ~= "assembler" and result ~= "dropped" and result ~= "sketched" then
+      all[l] = (all[l] or 0) + 1
+      if w == me then mine[l] = (mine[l] or 0) + 1 end
+    end
   end
   return mine, all
 end
@@ -112,7 +116,7 @@ local function ready(p, given)
 end
 
 local function choose(me, w)
-  local mine, all = history(me)
+  local mine, all = count_history(read(DIR .. "/attempts.jsonl"), me)
   -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
   -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
   local order, held = centilean.ranks(centilean.view(centilean.snapshot()))
@@ -608,6 +612,16 @@ function commands.report()
   io.write((run("jq -rs '[.[]|select(.result==\"proved\")][]|[.lemma,.worker,.at]|join(\" | \")' " .. f)))
 end
 commands["self-test"] = function()
+  local mine, all = count_history([[
+{"lemma":"P/A","worker":"one","result":"dropped"}
+{"lemma":"P/A","worker":"one","result":"sketched"}
+{"lemma":"P/A","worker":"assembler","result":"ok"}
+{"lemma":"P/B","worker":"one","result":"fail"}
+{"lemma":"P/B","worker":"two","result":"fail"}
+]], "one")
+  assert(mine["P/A"] == nil and all["P/A"] == nil)
+  assert(mine["P/B"] == 1 and all["P/B"] == 2)
+  print("ok: only worker proof attempts count toward scheduling history")
   local function check(what, ok) print((ok and "ok: " or "FAIL: ") .. what); if not ok then os.exit(1) end end
   check("a block is read", proof_of("x\n```lean\ntheorem t : True := by\n  trivial\n```", "t") == "  trivial")
   check("sorry is refused", proof_of("```lean\ntheorem t : True := by\n  sorry\n```", "t") == nil)
