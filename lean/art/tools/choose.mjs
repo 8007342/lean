@@ -25,7 +25,7 @@ for (const arg of globalThis.process.argv.slice(2)) {
     if (!found) throw new Error(`no pipeline candidate ${id}`);
     const [, c] = found;
     if (c.key !== problem) throw new Error(`${id} was made for ${c.key}, not ${problem}`);
-    if (/REJECT/.test(c.faults ?? '')) throw new Error(`${id} was rejected in review: ${c.faults}`);
+    if (/reject/i.test(c.faults ?? '')) throw new Error(`${id} was rejected in review: ${c.faults}`);
     file = readFileSync(join(ROOT, c.file));
     for (const rs of hq.values()) for (const r of rs) if (r.key === problem) r.chosen = r.id === id ? `by the operator, ${day}` : false;
     entry = { candidate: `hq:${id}`, alt: c.alt };
