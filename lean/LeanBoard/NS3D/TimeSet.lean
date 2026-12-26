@@ -52,6 +52,11 @@ theorem NSOn.toLocal {nu T : ℝ} {u₀ : Space 3 → Space 3} {v : Space 3 → 
   ⟨fun x t ht => (h t ht).eqn x, fun x t ht => (h t ht).div_free x, h0, fun z hz => (h z.2 hz.2).vel z.1,
     fun z hz => (h z.2 hz.2).pre z.1, fun t ht => (h t ht).per_v, fun t ht => (h t ht).per_p⟩
 
+theorem NSOn.toHalfOpen {nu T : ℝ} {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}
+    (h : NSOn nu (Ico 0 T) v p) (h0 : ∀ x, v x 0 = u₀ x) : HalfOpenNavierStokesPeriodic nu T u₀ v p :=
+  ⟨fun x t ht => (h t ht).eqn x, fun x t ht => (h t ht).div_free x, h0, fun z hz => (h z.2 hz.2).vel z.1,
+    fun z hz => (h z.2 hz.2).pre z.1, fun t ht => (h t ht).per_v, fun t ht => (h t ht).per_p⟩
+
 section Slices
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {u : Space n → ℝ → F} {J : Set ℝ}
@@ -282,7 +287,8 @@ theorem hasDerivWithinAt_energy_Icc {T : ℝ} (hT : 0 < T) {d : Space n → ℝ 
   simp_rw [slope_def_field]
   rw [integral_div, integral_sub (integrableOn_box (hsq s hs.1)) (integrableOn_box (hsq t ht))]
 
-private theorem exists_fderiv_bound_Icc {T : ℝ} (hT : 0 < T) {v : Space n → ℝ → Space n}
+/-- On `[0, T]` the gradient of a smooth periodic field is bounded. -/
+theorem exists_fderiv_bound_Icc {T : ℝ} (hT : 0 < T) {v : Space n → ℝ → Space n}
     (hv : ContDiffOn ℝ ∞ (fun z : Space n × ℝ => v z.1 z.2) (univ ×ˢ Icc 0 T))
     (hvp : ∀ t ∈ Icc 0 T, IsOnePeriodic (v · t)) : ∃ M, ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (v · t) x‖ ≤ M := by
   have hc : ContinuousOn (fun z => (fderivWithin ℝ (fun z : Space n × ℝ => v z.1 z.2) (univ ×ˢ Icc 0 T) z).comp
@@ -294,6 +300,18 @@ private theorem exists_fderiv_bound_Icc {T : ℝ} (hT : 0 < T) {v : Space n → 
   obtain ⟨m, hm⟩ := exists_add_int_mem_box x
   rw [← (hvp t ht).fderiv.add_int m x, (hasFDeriv_space ht (hv (_, t) ⟨mem_univ _, ht⟩)).fderiv]
   exact hM (_, t) ⟨box_subset_cube hm, ht⟩
+
+/-- On `[0, T]` the squared gradient of a smooth periodic field, integrated over the box, is bounded. -/
+theorem exists_enstrophy_bound_Icc {T : ℝ} (hT : 0 < T) {v : Space n → ℝ → Space n}
+    (hv : ContDiffOn ℝ ∞ (fun z : Space n × ℝ => v z.1 z.2) (univ ×ˢ Icc 0 T))
+    (hvp : ∀ t ∈ Icc 0 T, IsOnePeriodic (v · t)) :
+    ∃ E, ∀ t ∈ Icc 0 T, (∫ x in box n, ‖fderiv ℝ (v · t) x‖ ^ 2) ≤ E := by
+  obtain ⟨M, hM⟩ := exists_fderiv_bound_Icc hT hv hvp
+  refine ⟨∫ x in box n, M ^ 2, fun t ht => ?_⟩
+  have hc : Continuous (fderiv ℝ (v · t)) :=
+    (slice_smooth ht fun x => hv (x, t) ⟨mem_univ _, ht⟩).continuous_fderiv (by simp)
+  exact integral_mono (integrableOn_box (hc.norm.pow 2)) (integrableOn_box continuous_const) fun x =>
+    pow_le_pow_left₀ (norm_nonneg _) (hM t ht x) 2
 
 /-- The zero flow is a solution. -/
 theorem nsOn_zero (nu : ℝ) (J : Set ℝ) : NSOn nu J (fun _ _ => (0 : Space n)) fun _ _ => (0 : ℝ) := fun t _ =>

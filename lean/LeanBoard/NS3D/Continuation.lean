@@ -73,4 +73,23 @@ theorem ns3d_bounded_enstrophy_extends {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
   refine ⟨max 0 (T - τ / 2) + τ - T, v', p', by linarith, ?_, h2⟩
   rwa [add_sub_cancel]
 
+/-- **The corollary in plain form.** If a smooth periodic solution on `[0, T)` cannot be continued past `T`, then its
+enstrophy exceeds every bound on `[0, T)`. Nobody knows whether such a solution exists. -/
+theorem ns3d_enstrophy_unbounded_of_not_extends {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
+    {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
+    {v : ClayNavierStokes.Space 3 → ℝ → ClayNavierStokes.Space 3}
+    {p : ClayNavierStokes.Space 3 → ℝ → ℝ}
+    (hsol : HalfOpenNavierStokesPeriodic nu T u₀ v p)
+    (hstop : ¬ ∃ δ v' p', 0 < δ ∧ LocalNavierStokesPeriodic nu (T + δ) u₀ v' p' ∧
+      (∀ x, ∀ t ∈ Ico (0 : ℝ) T, v' x t = v x t)) :
+    ∀ E : ℝ, ∃ t ∈ Ico (0 : ℝ) T,
+      E < ∫ x in {x : ClayNavierStokes.Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ (v · t) x‖ ^ 2 := by
+  by_contra h
+  push Not at h
+  have h0 : (0 : ℝ) ∈ Ico 0 T := ⟨le_rfl, hT⟩
+  have hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀ := by
+    have e : (v · 0) = u₀ := funext hsol.initial_condition
+    exact e ▸ halfOpen_slice hsol h0
+  exact hstop (ns3d_bounded_enstrophy_extends hnu hT hu₀ hsol h)
+
 end LeanBoard.NS3D
