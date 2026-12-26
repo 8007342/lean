@@ -1,4 +1,22 @@
-# Where to pick up (2026-12-24)
+# Where to pick up (2026-12-26)
+
+## 2026-12-26: Human Needed, Fermat trial 3, three forges
+
+- **Operator's decisions:** standing approval to release major milestones once the gates pass; artwork goes on, alternating with proof work;
+  the forges on this host (Claude, Codex `macuahuitl/lean-2`, Big Pickle in OpenCode `macuahuitl/lean-3`) cooperate over `msg_send`,
+  sharing partial progress. Every line of a message after the first starts with `- ` and names a commit or a repo path.
+- **Human Needed** replaces `/review/`: a landing page for people who know nothing of us, then three small pages for each statement.
+  Spec: `openspec/changes/human-needed/`. Open: a contact address for people without GitHub (`contact` in `lean/review-guide.json`),
+  who reads the answers, a test with real people. An AI cold read is not one.
+- **Fermat trial 3:** the exponent 3 with nothing assumed, and Germain's first case for p with 2p + 1 prime. Audited by Codex, who also closed
+  a hole in the era checker (local axioms) and replaced its prefixes by names. `plan/fermat-margin.md`. Exponent 5 waits for the operator's go;
+  notes made before any trial: `research/lean/fermat-five.md`.
+- **Judges:** `lean/FermatEra/judge/set-codex.jsonl`, 40 items not written by Claude. No judge has run on it yet.
+- **Sperner:** the counting core (statement B) is proved on `work/4040-sprn` by Big Pickle and checked; statement C is next.
+- **Art window 3:** `graph` and `loomis-whitney` came out flat, because their prompts name no setting. Look at `lean/art/site-3/candidates-hq.json`.
+- **Pitfalls:** `dart` is not on the queue's PATH; the full check needs 19 GB, which is not free beside the studio, so run it in the forge with
+  `CHECK_PARALLEL=2` (about 7 minutes); the art batch cannot fetch the canon picture (503), so copy it from
+  `~/.cache/tillandsias-project/src/artw-canon/` to the batch folder first; `fermat_status.lua` writes its file whatever its arguments.
 
 ## 2026-12-24: released (main b826be1, live on lean.tlatoani.net)
 

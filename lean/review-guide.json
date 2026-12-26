@@ -1,5 +1,28 @@
 {
- "about": "The texts of the page /review/ (scripts/site-review.mjs). theorems: in the order of the page, one for every theorem with a proof here. lines: every piece of the Lean statement with its reading; joined, they must be the whole statement (a test checks it). definitions: a reading for each definition, by file and name. $…$ is LaTeX, `…` is code, **…** is bold. The questions go into a GitHub issue, so they are plain text. Who has read a statement is in lean/reviews.json, never here.",
+ "about": "The texts of the pages /human-needed/ (scripts/site-review.mjs). theorems: one entry for every theorem with a proof here, in the order we would like them read. level: what a reader has to know. AI chose the levels, by this rule: the lowest level at which a reader has met every idea in \"words\" and in the questions; in doubt, the higher one. reading: how the minutes are estimated from the length; nobody has been timed. title: optional, a name for these pages only. bridge: optional, joins the everyday words to the exact claim where they speak of different things. contact: one way to reach us without GitHub, as plain text, or null. lines: every piece of the Lean statement with its reading; joined, they must be the whole statement (a test checks it). definitions: a reading for each definition, by file and name. $…$ is LaTeX, `…` is code, **…** is bold. The questions go into a GitHub issue, so they are plain text. Who has read a statement is in lean/reviews.json, never here.",
+ "contact": null,
+ "levels": [
+  {
+   "id": "school",
+   "title": "School maths",
+   "text": "Whole numbers, primes, powers."
+  },
+  {
+   "id": "degree",
+   "title": "Some university maths",
+   "text": "Limits, series, derivatives, graphs: things from a mathematics degree."
+  },
+  {
+   "id": "field",
+   "title": "A special field",
+   "text": "The zeta function, the equations of fluids, and more."
+  }
+ ],
+ "reading": {
+  "wordsPerMinute": 100,
+  "secondsPerLeanLine": 30,
+  "roundTo": 5
+ },
  "glossary": [
   [
    "`theorem name (x : ℝ) (h : 0 < x) : claim`",
@@ -12,6 +35,10 @@
   [
    "`∀ x, …` and `∃ x, …`",
    "“For every $x$” and “there is an $x$”. The order matters, as on paper."
+  ],
+  [
+   "`A ∧ B`",
+   "“$A$ and $B$.” Both hold."
   ],
   [
    "`A → B → C`",
@@ -36,12 +63,13 @@
  ],
  "junk": [
   "Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s $\\log x$ for negative $x$ is $\\log |x|$. The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.",
-  "This is where a Lean statement can go wrong without anybody noticing. Under each theorem we list the cases that matter there."
+  "This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”."
  ],
  "theorems": [
   {
    "id": "zeta-classical-zero-free",
    "subject": "Analytic number theory",
+   "level": "field",
    "know": "the Riemann zeta function and its critical strip",
    "words": "There is a constant $c > 0$ such that $\\zeta(s) \\neq 0$ for every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - c / \\log |\\operatorname{Im} s|$.",
    "tex": "\\exists\\, c > 0\\ \\ \\forall s \\in \\mathbb{C}:\\quad |\\operatorname{Im} s| \\ge 3,\\ \\ \\operatorname{Re} s \\ge 1 - \\frac{c}{\\log |\\operatorname{Im} s|} \\;\\Longrightarrow\\; \\zeta(s) \\neq 0",
@@ -87,7 +115,8 @@
   {
    "id": "erdos-889-v0-gt-1",
    "subject": "Elementary number theory",
-   "know": "prime factors, nothing more",
+   "level": "degree",
+   "know": "prime factors, and what a supremum is",
    "words": "For a natural number $n$ and $k \\ge 0$, let $v(n,k)$ be the number of primes that divide $n+k$ and divide none of $n, n+1, \\dots, n+k-1$. Let $v_0(n) = \\sup_k v(n,k)$. Then $v_0(n) > 1$ for every $n$ outside $\\{0,1,2,3,4,7,8,16\\}$.",
    "tex": "v_0(n) = \\sup_{k \\ge 0} \\#\\{\\,p \\mid n+k \\;:\\; p \\nmid n+i \\text{ for } 0 \\le i < k\\,\\} > 1 \\qquad (n \\notin \\{0,1,2,3,4,7,8,16\\})",
    "lines": [
@@ -126,6 +155,7 @@
   {
    "id": "mertens-third",
    "subject": "Analytic number theory",
+   "level": "degree",
    "know": "sums and products over primes",
    "words": "The product of $1 - 1/p$ over the primes $p \\le x$, times $\\log x$, tends to some positive number as the real number $x$ tends to infinity.",
    "tex": "\\exists\\, c > 0:\\quad \\lim_{x \\to \\infty} \\log x \\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr) = c",
@@ -171,6 +201,7 @@
   {
    "id": "erdos-269-infinite",
    "subject": "Number theory, irrationality",
+   "level": "degree",
    "know": "least common multiples and series",
    "words": "Let $P$ be an infinite set of primes. Let $a_0 < a_1 < \\dots$ be all positive integers whose prime factors all lie in $P$, with $a_0 = 1$. Then $\\sum_{n \\ge 0} 1/\\operatorname{lcm}(a_0, \\dots, a_{n-1})$ is irrational, where the term $n = 0$ is 1.",
    "tex": "P \\text{ infinite} \\;\\Longrightarrow\\; 1 + \\sum_{n \\ge 1} \\frac{1}{\\operatorname{lcm}(a_0, \\dots, a_{n-1})} \\notin \\mathbb{Q}",
@@ -210,6 +241,7 @@
   {
    "id": "zeta-zeros-near-height",
    "subject": "Analytic number theory",
+   "level": "field",
    "know": "the Riemann zeta function and its critical strip",
    "words": "There is a constant $C$ such that for every real $T \\ge 2$, the set of zeros $s$ of $\\zeta$ with $\\operatorname{Re} s \\ge 1/2$ and $|\\operatorname{Im} s - T| \\le 1/2$ is finite and has at most $C \\log T$ elements. A multiple zero counts once.",
    "tex": "\\exists\\, C\\ \\ \\forall\\, T \\ge 2:\\quad \\#\\bigl\\{ s : \\zeta(s) = 0,\\ \\operatorname{Re} s \\ge \\tfrac12,\\ |\\operatorname{Im} s - T| \\le \\tfrac12 \\bigr\\} \\le C \\log T",
@@ -254,6 +286,7 @@
   {
    "id": "mertens-second",
    "subject": "Analytic number theory",
+   "level": "degree",
    "know": "sums over primes",
    "words": "There are real numbers $M$ and $C$ such that for every real $x \\ge 2$, the sum of $1/p$ over the primes $p \\le x$ differs from $\\log\\log x + M$ by at most $C/\\log x$.",
    "tex": "\\exists\\, M, C\\ \\ \\forall x \\ge 2:\\quad \\Bigl|\\sum_{p \\le x} \\frac1p - \\log\\log x - M\\Bigr| \\le \\frac{C}{\\log x}",
@@ -296,6 +329,7 @@
   {
    "id": "erdos-835",
    "subject": "Combinatorics, graph colouring",
+   "level": "degree",
    "know": "the chromatic number of a graph",
    "words": "The Johnson graph $J(2k,k)$ has the $k$-element subsets of a $2k$-element set as its vertices, and joins two of them if they share exactly $k-1$ elements. For $k = 3, 4, 5, 6, 7, 8$ its chromatic number is greater than $k+1$.",
    "tex": "\\chi\\bigl(J(2k,k)\\bigr) > k+1 \\qquad (3 \\le k \\le 8)",
@@ -332,6 +366,7 @@
   {
    "id": "mertens-first",
    "subject": "Analytic number theory",
+   "level": "degree",
    "know": "sums over primes",
    "words": "There is a constant $C$ such that for every real $x \\ge 1$, the sum of $(\\log p)/p$ over the primes $p \\le x$ differs from $\\log x$ by at most $C$.",
    "tex": "\\exists\\, C\\ \\ \\forall x \\ge 1:\\quad \\Bigl|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\Bigr| \\le C",
@@ -369,6 +404,7 @@
   {
    "id": "polya-vinogradov",
    "subject": "Analytic number theory",
+   "level": "field",
    "know": "Dirichlet characters",
    "words": "There is a constant $C$ such that for every $q > 1$, every primitive Dirichlet character $\\chi$ modulo $q$ and all natural numbers $M, N$, $\\bigl|\\sum_{M \\le n < N} \\chi(n)\\bigr| \\le C \\sqrt q \\log q$.",
    "tex": "\\exists\\, C\\ \\ \\forall q > 1\\ \\ \\forall \\chi \\text{ primitive mod } q\\ \\ \\forall M, N:\\quad \\Bigl|\\sum_{M \\le n < N} \\chi(n)\\Bigr| \\le C \\sqrt{q}\\, \\log q",
@@ -412,6 +448,7 @@
   {
    "id": "zeta-zero-free-region",
    "subject": "Analytic number theory",
+   "level": "field",
    "know": "the Riemann zeta function and its critical strip",
    "words": "There is a constant $c > 0$ such that $\\zeta(s) \\neq 0$ for every complex $s$ with $|\\operatorname{Im} s| \\ge 3$ and $\\operatorname{Re} s \\ge 1 - c / (\\log |\\operatorname{Im} s|)^9$.",
    "tex": "\\exists\\, c > 0\\ \\ \\forall s \\in \\mathbb{C}:\\quad |\\operatorname{Im} s| \\ge 3,\\ \\ \\operatorname{Re} s \\ge 1 - \\frac{c}{(\\log |\\operatorname{Im} s|)^9} \\;\\Longrightarrow\\; \\zeta(s) \\neq 0",
@@ -449,6 +486,7 @@
   {
    "id": "erdos-1084-easy-upper-d2",
    "subject": "Discrete geometry",
+   "level": "degree",
    "know": "points and distances in the plane",
    "words": "Let $f_2(n)$ be the largest number of pairs at distance exactly 1 among $n$ points in the plane whose distances are all at least 1. Then $f_2(n) < 3n$ for every $n \\ge 1$.",
    "tex": "f_2(n) = \\max_{\\substack{S \\subset \\mathbb{R}^2,\\ |S| = n \\\\ |x-y| \\ge 1 \\text{ for } x \\ne y}} \\#\\bigl\\{\\{x,y\\} \\subset S : |x-y| = 1\\bigr\\} < 3n \\qquad (n \\ge 1)",
@@ -482,6 +520,7 @@
   {
    "id": "liouville-space",
    "subject": "Analysis, harmonic functions",
+   "level": "degree",
    "know": "the Laplacian",
    "words": "Let $f$ be a smooth real function on $\\mathbb{R}^n$ with $\\Delta f = 0$ everywhere, and let $|f| \\le M$ for some $M$. Then $f$ is constant. This holds for every $n$.",
    "tex": "f \\in C^\\infty(\\mathbb{R}^n, \\mathbb{R}),\\ \\ \\Delta f = 0,\\ \\ \\sup |f| < \\infty \\;\\Longrightarrow\\; f(x) = f(y) \\text{ for all } x, y",
@@ -528,6 +567,7 @@
   {
    "id": "loomis-whitney",
    "subject": "Analysis, measure theory",
+   "level": "degree",
    "know": "Lebesgue integrals",
    "words": "Let $f, g, h$ be measurable functions on the plane with values in $[0,\\infty]$. Then the square of $\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx$ is at most $\\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2$.",
    "tex": "\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx\\right)^2 \\le \\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2",
@@ -558,7 +598,7 @@
    ],
    "weak": [
     "Only dimension 3. Loomis and Whitney proved it in every dimension.",
-    "Our words on the theorem’s page speak of a body and its three shadows. The Lean statement speaks only of functions. The body is the case where they take the values 0 and 1."
+    "Our everyday words speak of a body and its three shadows. The Lean statement speaks only of functions. The body is the case where they take the values 0 and 1."
    ],
    "questions": [
     "Are the variables paired as they should be: (x, y), (y, z) and (x, z)?",
@@ -569,6 +609,7 @@
   {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
+   "level": "field",
    "know": "integrals and derivatives in space",
    "words": "There is a constant $C$ such that $\\int |u|^6 \\le C \\bigl(\\int |Du|^2\\bigr)^3$ for every $C^1$ field $u : \\mathbb{R}^3 \\to \\mathbb{R}^3$ with compact support.",
    "tex": "\\exists\\, C\\ \\ \\forall u \\in C^1_c(\\mathbb{R}^3, \\mathbb{R}^3):\\quad \\int |u|^6 \\le C \\left(\\int |Du|^2\\right)^3",
@@ -608,6 +649,7 @@
   {
    "id": "ns-ladyzhenskaya",
    "subject": "Analysis, Sobolev inequalities",
+   "level": "field",
    "know": "integrals and derivatives in the plane",
    "words": "There is a constant $C$ such that $\\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2$ for every $C^1$ field $u : \\mathbb{R}^2 \\to \\mathbb{R}^2$ with compact support.",
    "tex": "\\exists\\, C\\ \\ \\forall u \\in C^1_c(\\mathbb{R}^2, \\mathbb{R}^2):\\quad \\int |u|^4 \\le C \\int |u|^2 \\int |Du|^2",
@@ -651,6 +693,7 @@
   {
    "id": "ns-energy-cancellation",
    "subject": "Fluid dynamics",
+   "level": "field",
    "know": "divergence, and integration by parts",
    "words": "Let $u$ be a $C^1$ field on $\\mathbb{R}^n$ with $\\operatorname{div} u = 0$, and $v$ a $C^1$ field with compact support. Then $\\int \\langle (u \\cdot \\nabla) v, v \\rangle\\, dx = 0$.",
    "tex": "u, v \\in C^1(\\mathbb{R}^n,\\mathbb{R}^n),\\ \\ \\operatorname{div} u = 0,\\ \\ v \\text{ of compact support} \\;\\Longrightarrow\\; \\int \\langle (u\\cdot\\nabla) v,\\, v\\rangle\\,dx = 0",
@@ -692,6 +735,7 @@
   {
    "id": "smooth-extension",
    "subject": "Real analysis",
+   "level": "degree",
    "know": "derivatives of every order",
    "words": "Let $F$ be a complete normed space and let $f : \\mathbb{R} \\to F$ be smooth on $(-\\infty, a)$. If $f^{(k)}(x)$ has a limit as $x \\to a$ from below, for every $k \\ge 0$, then some smooth $g : \\mathbb{R} \\to F$ equals $f$ on $(-\\infty, a)$.",
    "tex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\ge 0 \\;\\Longrightarrow\\; \\exists\\, g \\in C^\\infty(\\mathbb{R}, F):\\ g = f \\text{ on } (-\\infty, a)",
@@ -737,6 +781,7 @@
   {
    "id": "ns-square-blowup",
    "subject": "Ordinary differential equations",
+   "level": "degree",
    "know": "a first course on differential equations",
    "words": "Let $a > 0$. (1) If $u(0) = a$ and $u' = u^2$ on $[0,T)$, then $T \\le 1/a$ and $u(t) = a/(1-at)$ on $[0,T)$. (2) That formula solves the equation on $[0,1/a)$. (3) It tends to $+\\infty$ as $t \\to 1/a$ from below.",
    "tex": "u' = u^2,\\ u(0) = a > 0 \\;\\Longrightarrow\\; T \\le \\tfrac1a,\\quad u(t) = \\frac{a}{1-at} \\to \\infty \\ \\text{ as } t \\to \\tfrac1a^{-}",
@@ -784,6 +829,7 @@
   {
    "id": "ns-scaling",
    "subject": "Fluid dynamics",
+   "level": "field",
    "know": "the Navier–Stokes equations",
    "words": "Let $(u,p)$ be a smooth solution of the unforced Navier–Stokes equations on $\\mathbb{R}^n$ for $t \\ge 0$, and let $\\ell > 0$. Then $\\ell\\,u(\\ell^2 t, \\ell x)$ with $\\ell^2 p(\\ell^2 t, \\ell x)$ is one too, with the same $\\nu$. For every $t \\ge 0$ its energy at time $t$ is $\\ell^{2-n}$ times the energy of $u$ at time $\\ell^2 t$.",
    "tex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\quad p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
@@ -819,7 +865,7 @@
    ],
    "weak": [
     "It says nothing about blow-up, and nothing about whether solutions exist.",
-    "Our words on the theorem’s page say that in space the zoomed flow has less energy. That is so for $\\ell > 1$ only.",
+    "Our everyday words say that in space the zoomed flow has less energy. That is so for $\\ell > 1$ only.",
     "Any real $\\nu$ is allowed, even a negative one.",
     "The definition of a solution was written for this project. It is not Clay’s."
    ],
@@ -832,6 +878,7 @@
   {
    "id": "ns-periodic-uniqueness",
    "subject": "Fluid dynamics",
+   "level": "field",
    "know": "the Navier–Stokes equations",
    "words": "Let $\\nu \\ge 0$. Let $(v,p)$ and $(w,q)$ be smooth solutions of the Navier–Stokes equations on $\\mathbb{R}^n \\times [0,\\infty)$, periodic in space with period 1 in each coordinate, pressures included, with the same $\\nu$, the same force and the same start. Then $v = w$ for all $t \\ge 0$.",
    "tex": "v(\\cdot,0) = w(\\cdot,0) = u_0 \\;\\Longrightarrow\\; v(x,t) = w(x,t) \\quad \\text{for all } x \\in \\mathbb{R}^n,\\ t \\ge 0",
@@ -877,6 +924,7 @@
   {
    "id": "ns-enstrophy-plane",
    "subject": "Fluid dynamics",
+   "level": "field",
    "know": "the Navier–Stokes equations in the plane",
    "words": "Let $\\nu \\ge 0$ and let $(v,p)$ be a smooth solution of the Navier–Stokes equations on $\\mathbb{R}^2 \\times [0,\\infty)$ without force, periodic in space with period 1 in each coordinate, pressure included. Let $\\omega = \\partial_1 v_2 - \\partial_2 v_1$. Then $t \\mapsto \\int_{[0,1)^2} \\omega(x,t)^2\\,dx$ does not increase on $[0,\\infty)$.",
    "tex": "0 \\le s \\le t \\;\\Longrightarrow\\; \\int_{[0,1)^2} \\omega(x,t)^2\\,dx \\le \\int_{[0,1)^2} \\omega(x,s)^2\\,dx",
@@ -924,6 +972,7 @@
   {
    "id": "ns-clay-definitions",
    "subject": "Fluid dynamics",
+   "level": "field",
    "know": "the Navier–Stokes equations; Clay’s problem text helps",
    "words": "Five tests of a definition of “solution” that was written for Clay’s Navier–Stokes problem. (1) The fluid at rest is a solution on all of space, with bounded energy. (2) A constant flow is a periodic solution. (3) The flow $x \\mapsto x$ in space starts no solution, whatever the force. (4) If the pressure need not be periodic, the flow $t\\,c$ with pressure $-\\langle c, x\\rangle$ starts at rest and speeds up without force. (5) With a periodic pressure that cannot happen, for $c \\ne 0$.",
    "tex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
@@ -977,8 +1026,9 @@
   {
    "id": "example-exists-prime-ge",
    "subject": "Elementary number theory, a warm-up",
+   "level": "school",
    "know": "what a prime is",
-   "words": "For every natural number $n$ there is a prime $p \\ge n$.",
+   "words": "For every natural number $n$ (0, 1, 2, 3 and so on) there is a prime $p \\ge n$, that is, a prime that is $n$ or larger.",
    "tex": "\\forall n \\in \\mathbb{N}\\ \\ \\exists\\, p \\ge n:\\quad p \\text{ is prime}",
    "lines": [
     [
@@ -987,24 +1037,26 @@
     ],
     [
      "∃ p, n ≤ p ∧ p.Prime",
-     "Then there is a $p$ with $n \\le p$, and $p$ is prime. Lean works out by itself that $p$ is a natural number."
+     "Then there is a $p$ with $n \\le p$, and $p$ is prime in the usual sense: larger than 1, and divided only by 1 and itself. Lean works out by itself that $p$ is a natural number."
     ]
    ],
    "traps": [],
    "weak": [
-    "It is already in Mathlib. We use it to test our tools."
+    "This is a practice example: Lean’s public library, Mathlib, already has this theorem. Your answer still helps, because it shows us whether these pages work."
    ],
    "questions": [
     "Do the words and the Lean statement say the same?",
-    "Is the number itself allowed as the prime, and do the words say so?",
-    "Was this page clear enough to show you how a review works?"
+    "If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?",
+    "Were these pages clear? If not, where did we lose you?"
    ]
   },
   {
    "id": "fermat-right-triangle",
    "subject": "Number theory",
+   "level": "school",
    "know": "divisibility and Pythagorean triples",
    "words": "There are no integers $x, y, z$, all nonzero, with $x^4 - y^4 = z^2$.",
+   "bridge": "Suppose a right triangle has whole sides $a$, $b$ and longest side $c$, and its area is a square, $s^2$. Then $c^4 - (2s)^4 = (a^2 - b^2)^2$, and $a \\ne b$. So such a triangle would solve the equation. The equation has no solution, so there is no such triangle.",
    "tex": "x, y, z \\in \\mathbb{Z} \\setminus \\{0\\} \\;\\Longrightarrow\\; x^4 - y^4 \\ne z^2",
    "lines": [
     [
@@ -1032,6 +1084,7 @@
   {
    "id": "schur-fermat-mod-p",
    "subject": "Number theory and combinatorics",
+   "level": "degree",
    "know": "congruences modulo a prime",
    "words": "For every natural number $n \\ge 1$ there is $N$ such that for every prime $p > N$ there are $x, y, z$ in $\\mathbb{Z}/p\\mathbb{Z}$, all nonzero, with $x^n + y^n = z^n$.",
    "tex": "\\forall n \\ge 1\\ \\exists N\\ \\forall p \\text{ prime},\\ p > N \\Rightarrow \\exists x, y, z \\in (\\mathbb{Z}/p)^\\times:\\ x^n + y^n = z^n",
@@ -1059,7 +1112,7 @@
    "questions": [
     "Is this the theorem of Schur that you know about Fermat’s congruence?",
     "Is asking for x, y and z nonzero modulo p the right condition, rather than p not dividing xyz in whole numbers?",
-    "Is the claim that this blocks every proof by congruences fair as we state it on the page?"
+    "In everyday words we say that this theorem “shuts that door” for every proof by remainders. Is that fair?"
    ]
   }
  ],

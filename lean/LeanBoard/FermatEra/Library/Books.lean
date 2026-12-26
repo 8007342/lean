@@ -1,4 +1,5 @@
 import Mathlib
+import LeanBoard.FermatEra.Support.Form
 
 /-!
 # The Fermat-era library: what the books of 1637 say about whole numbers
@@ -120,5 +121,23 @@ theorem right_triangle_from_two_numbers {x y z : ℤ} (h : x ^ 2 + y ^ 2 = z ^ 2
     ∃ m n, x = m ^ 2 - n ^ 2 ∧ y = 2 * m * n ∧ z = m ^ 2 + n ^ 2 ∧ Int.gcd m n = 1 ∧
       (m % 2 = 0 ∧ n % 2 = 1 ∨ m % 2 = 1 ∧ n % 2 = 0) ∧ 0 ≤ m :=
   PythagoreanTriple.coprime_classification' (by unfold PythagoreanTriple; linear_combination h) hc hx hz
+
+/-! ## Fermat's own claims (added for trial 3, 2026-12-26)
+
+Fermat stated these in letters without a proof; the first proofs we know of are Euler's. A trial that uses them shows what
+follows from what Fermat said he had, not from what the books of 1637 prove. -/
+
+/-- **Fermat's little theorem** (to Frénicle, 18 October 1640, Œuvres II p. 209; Euler's proof was published in 1741): a prime
+measures `a^(q−1) − 1` when it does not measure `a`. -/
+theorem fermat_1640_little {q : ℕ} {a : ℤ} (hq : EPrime q) (ha : ¬ (q : ℤ) ∣ a) : (q : ℤ) ∣ a ^ (q - 1) - 1 := by
+  have hp := (ePrime_iff q).mp hq
+  have hc : IsCoprime a q := ((Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd.mpr ha).symm
+  exact (Int.ModEq.pow_card_sub_one_eq_one hp hc).symm.dvd
+
+/-- **Primes one more than a multiple of three** (to Pascal, 25 September 1654, Œuvres II p. 313; Euler's proof was published in
+1763): each is a square and the triple of a square. -/
+theorem fermat_1654_square_and_triple {q : ℕ} (hq : EPrime q) (h1 : q % 3 = 1) :
+    ∃ c d : ℤ, (q : ℤ) = c ^ 2 + 3 * d ^ 2 :=
+  Support.prime_eq_sq_add_three_sq ((ePrime_iff q).mp hq) h1
 
 end LeanBoard.FermatEra.Library

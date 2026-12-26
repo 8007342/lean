@@ -90,7 +90,13 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   a + b√−3. The general prime stops after Abel's relations, as pre-registered; the second case was not tried.
   Still missing: Fermat's little theorem, the theory of x² + 3y², order facts on products (`mul_pos`). Report:
   `lean/journal/fermat-margin/trial-2/report.md`.
-- **Next, each with the operator's go:** trial 3, the library given Fermat's little theorem (Fermat 1640, a period source)
-  and the theory of x² + 3y² (Fermat's claims, Euler's proofs) to close the exponent 3 and Germain's side conditions;
-  a test set not written by Claude (a person's, or another model family's); CentiLEAN's refuter on instances where the
-  hypotheses hold; narrowing `Int.`; the search filter; then the agent calibration on the exponent 4.
+- **Trial 3 (2026-12-26, operator's go; pre-registered in `lean/journal/fermat-margin/trial-3/README.md`):** two of Fermat's own
+  claims added first (little theorem, 1640; primes 3n + 1 as c² + 3d², 1654), and `mul_pos`, `mul_nonneg` on the list (19 statements,
+  no fidelity gaps). One agent, about 121k tokens, 30 checks. Proved: `EulerCube`, so **the exponent 3 with nothing assumed**, using
+  neither claim; and Sophie Germain's first case for every odd prime p with 2p + 1 prime, from the little theorem. The general odd prime
+  stays at Lamé's step. Report: `lean/journal/fermat-margin/trial-3/report.md`. An independent review was asked of Codex.
+- **Findings of trial 3 (not changed during the trial):** no fact about remainders by 3 is on the list, so the claim of 1654 can hardly be
+  used as stated (`q % 3 = 1`; say `q = 3n + 1`); the prefix `Mathlib.Meta.NormNum.` also admits general facts such as `isInt_emod`, so
+  review the prefixes.
+- **Next, each with the operator's go:** the exponent 5 (the fifth-power lemma for P² − 5Q²; signs and infinitely many units are new);
+  the second case for a general p; the prefixes; a test set for the judges not written by Claude (asked of Codex); the search filter.

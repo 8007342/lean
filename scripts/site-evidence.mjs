@@ -33,7 +33,7 @@ export async function loadHooks() {
 export const graphSlot = (p) => hooks.localGraph?.(p) || '';
 const reviewSlot = (p) => {
   const badge = hooks.reviewBadge?.(p.id);
-  return badge ? ` <span class="review">${/<a /.test(badge) ? badge : `<a href="/review/#${p.id}">${badge}</a>`}</span>` : '';
+  return badge ? ` <span class="review">${/<a /.test(badge) ? badge : `<a href="/human-needed/${p.id}/">${badge}</a>`}</span>` : '';
 };
 
 // ---- dates from git --------------------------------------------------------------------------------
