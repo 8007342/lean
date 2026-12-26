@@ -60,8 +60,10 @@ fingerprint was recorded only after the proof.
 
 ## Audit
 
-When this was written, an independent audit by another AI agent was asked for and had not come back, and the full check had not run. No person
-has read the statement yet.
+Codex, another AI agent, audited the statement and the parts of the proof where Lean can mislead: empty conditions, derivatives that do not
+exist, sums that do not converge (`research/lean/ns-2d-audit.md`). It found nothing wrong with the statement. It found one mistake in our
+words: the step for the second derivatives was described with low and high waves, and the proof orders each pair of waves by size instead.
+The page and the story are corrected. No person has read the statement yet.
 
 ## Not recorded
 
