@@ -303,18 +303,19 @@ Description: `{of} computer-checked proofs need a person to check that their sta
 >
 > **{0} of {25}** have been read by a person.
 >
+> To send your answers you need a free account on GitHub, the public website where this project is kept.
+>
+> **[ Try an easy one ]**
+>
+> You only need to know {what a prime is}.
+>
 > ## What you would do
 >
 > 1. Read one theorem in words.
 > 2. Read its translation. We explain every part.
 > 3. Answer {three or four} questions: yes, no or not sure.
 >
-> You do not check the proof, and you do not need to know Lean. Most are about {5} minutes of reading. To send
-> your answers you need a free account on GitHub, the public website where this project is kept.
->
-> **[ Try an easy one ]**
->
-> You only need to know {what a prime is}.
+> You do not check the proof, and you do not need to know Lean. Most are about {5} minutes of reading.
 
 The part above "What you would do" is about 95 words. With a `contact`, the last sentence goes on: "…, or you can send them to
 {contact}." "{three or four}" comes from the smallest and largest number of
@@ -838,3 +839,6 @@ Somebody who had not seen this change read the copy. What was found, and what we
 | "A no is the most useful answer" pushes towards no | "Every answer helps. A “no” may show us a mistake." |
 | Landing: why prove what is known? | One sentence, right after the first |
 | Landing: words that say nothing, and an empty list "Done" | Removed: the remark on sorting, the thanks for looking, "estimated from their length", and "Done" while it is empty. The link to people's answers stands below the list instead |
+
+Seen in a browser the same day, and changed: the main button stands right under the count, so that it is on a phone's first
+screen, with the sentence about the GitHub account before it; definitions wrap on a phone instead of scrolling sideways.

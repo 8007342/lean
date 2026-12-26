@@ -119,7 +119,7 @@ test('the pages of a statement show the way: all statements, three steps, the na
   }
 });
 test('the landing page is short, honest, and lists every statement once', () => {
-  assert.ok(count(front.slice(0, front.indexOf('What you would do'))) <= 120, 'introduction');
+  assert.ok(count(front.slice(0, front.indexOf('have been read by a person.'))) <= 120, 'introduction, to the count');
   const seen = plain(closed(front)), before = plain(front.slice(0, front.indexOf('class="btn go"')));
   assert.doesNotMatch(seen, /We start with known facts.*Nothing here is new mathematics/, 'the closed parts are left out');
   if (!reviewCount().read) assert.ok(count(closed(front)) <= 400, `${count(closed(front))} words`);

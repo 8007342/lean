@@ -25,7 +25,7 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 - [x] 3.2 `scripts/site-findings.mjs` (`reviewHref`, `reviewCall`), `scripts/site-pages.mjs` (ways in), `scripts/site-evidence.mjs` (comment and fallback address)
 - [x] 3.3 `.github/ISSUE_TEMPLATE/statement-review.yml`: `description` and the comment at the top; ids unchanged
 - [x] 3.4 `README.md`: the paragraph of design section 5
-- [ ] 3.4b `CLAUDE.md` section 3: "`human-needed/` comes from `lean/review-guide.json`" instead of `review/`, and `human.js` and `_redirects` in the list of files written by hand (left to the operator: agents do not change their own rules)
+- [x] 3.4b `CLAUDE.md` section 3: "`human-needed/` comes from `lean/review-guide.json`" instead of `review/`, and `human.js` and `_redirects` in the list of files written by hand
 - [x] 3.5 `node scripts/build-pages.mjs`; commit the generated pages
 
 ## 4. Tests

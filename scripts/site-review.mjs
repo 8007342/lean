@@ -151,14 +151,15 @@ function landing(items, f, g) {
 <p>This site has proofs of ${n.of} theorems: facts of mathematics that were already known. We start with known facts to test our method before trying unsolved ones. AI wrote the proofs. A computer program called Lean checked every step of them.</p>
 <p>But Lean reads only its own language, so each theorem had to be translated into it. AI did most of that too. Lean cannot tell us whether a translation still says what we mean. ${left ? 'For that, we need a person.' : `For that we asked people, and somebody has now read each one. ${SECOND}`}</p>
 <p class="count"><strong>${n.read} of ${n.of}</strong> have been read by a person.</p>
+<p>To send your answers you need a free account on GitHub, the public website where this project is kept${g.contact ? `, or you can send them to ${esc(g.contact)}` : ''}.</p>
+<p>${go(of(first).href, !left ? 'Take a second look' : first.level === 'school' ? 'Try an easy one' : 'Start with one')}</p>
+<p class="small">You only need to know ${esc(first.know)}.</p>
 
 <h2>What you would do</h2>
 <ol><li>Read one theorem in words.</li>
 <li>Read its translation. We explain every part.</li>
 <li>Answer ${few === many ? word(few) : `${word(few)} ${many - few === 1 ? 'or' : 'to'} ${word(many)}`} questions: yes, no or not sure.</li></ol>
-<p>You do not check the proof, and you do not need to know Lean. ${reading} To send your answers you need a free account on GitHub, the public website where this project is kept${g.contact ? `, or you can send them to ${esc(g.contact)}` : ''}.</p>
-<p>${go(of(first).href, !left ? 'Take a second look' : first.level === 'school' ? 'Try an easy one' : 'Start with one')}</p>
-<p class="small">You only need to know ${esc(first.know)}.</p>
+<p>You do not check the proof, and you do not need to know Lean. ${reading}</p>
 
 <h2>What is waiting</h2>
 ${left ? `<p>Choose by what you know.</p>
