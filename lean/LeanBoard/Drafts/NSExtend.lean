@@ -5,12 +5,12 @@ import LeanBoard.NS3D.Defs
 /-!
 # DRAFT: Phase 2 of `plan/ns-next.md` — bounded enstrophy gives a smooth continuation past `T`
 
-**Status: DRAFT.** The statements `X1` to `X9` are here with `sorry`; the two assemblies (`X6` and `E4`) are proved from
-them. What is proved for real is in `lean/LeanBoard/NS3D/`.
+**Status: DRAFT**, kept as the list of planned statements. The statements `X1` to `X5` and `X7` to `X9` are here with
+`sorry`; the two assemblies (`X6` and `E4`) follow from them. The proofs are in `lean/LeanBoard/NS3D/`.
 
 The route does not need the limit of the solution at `T`, nor its Fourier modes at later times, nor `H^m` bounds up
-to `T`. A smooth start with `|u₀|²_{L²} + |∇u₀|²_{L²} ≤ R` has a smooth solution up to a time `τ` that depends only on `ν`
-and `R`. The energy never grows and the enstrophy is bounded, so one `R` serves for every `t₀ < T`. Restart at some
+to `T`. A smooth start with `|u₀|²_{L²} + |∇u₀|²_{L²} ≤ R` has a smooth solution up to a time `τ` that depends only on
+`ν` and `R`. The energy never grows and the enstrophy is bounded, so one `R` serves for every `t₀ < T`. Restart at some
 `t₀ > T - τ`. The new solution equals the old one on `[t₀, T)` (uniqueness), so the two can be glued.
 The two pressures differ on the overlap by a function of time alone; subtract the value at the origin from both.
 -/
@@ -146,11 +146,10 @@ theorem glue_restart {nu T t₀ τ : ℝ} (hnu : 0 ≤ nu) (ht₀ : t₀ ∈ Ico
 theorem halfOpen_slice {nu T : ℝ} {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
     {v : ClayNavierStokes.Space 3 → ℝ → ClayNavierStokes.Space 3} {p : ClayNavierStokes.Space 3 → ℝ → ℝ}
     (hsol : HalfOpenNavierStokesPeriodic nu T u₀ v p) {t : ℝ} (ht : t ∈ Ico 0 T) :
-    ClayNavierStokes.InitialVelocityConditionPeriodic (v · t) where
-  div_free := fun x => hsol.div_free x t ht
-  smooth := contDiffOn_univ.1 (hsol.velocity_smooth.comp (contDiff_id.prodMk contDiff_const).contDiffOn
+    ClayNavierStokes.InitialVelocityConditionPeriodic (v · t) := by
+  refine ⟨⟨fun x => hsol.div_free x t ht, ?_⟩, hsol.isOnePeriodic_velocity t ht⟩
+  exact contDiffOn_univ.1 (hsol.velocity_smooth.comp (contDiff_id.prodMk contDiff_const).contDiffOn
     fun _ _ => ⟨mem_univ _, ht⟩)
-  isOnePeriodic := hsol.isOnePeriodic_velocity t ht
 
 /-- **E4 (Phase 2 Target):** Bounded enstrophy on `[0, T)` implies smooth continuation past `T`
 for 3D periodic Navier–Stokes. -/

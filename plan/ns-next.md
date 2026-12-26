@@ -72,16 +72,30 @@ All shared 3D definitions live in `lean/LeanBoard/NS3D/Defs.lean` (drafted in `l
 
 ---
 
-## 5. Phase 2 Extension Table: "Bounded Enstrophy Implies Smooth" in 3D (`E1`–`E4`)
+## 5. Phase 2: "Bounded Enstrophy Implies Smooth" in 3D (`X1`–`X9`, `E4`)
 
-Builds directly on Phase 1 without changing any Phase 1 definition:
+Statements: `lean/LeanBoard/Drafts/NSExtend.lean`. **The route changed.** The first plan went through $H^2$ and $H^m$ bounds up to $T$ (`E2`), a smooth limit at $T$ and a gluing there (`E3`). That needs the Fourier modes of the solution at all times. A local existence time that depends only on the $H^1$ norm makes all of this unnecessary:
 
-| ID | Lean declarations (`Drafts/NSNext.lean`) | Target file | Deps | Est. size |
-|---|---|---|---|---|
-| **E1** | `periodic_ladyzhenskaya_3d`: $\|f\|_{L^4([0,1)^3)}^4 \le C \|f\|_{L^2} (\|f\|_{L^2} + \|\nabla f\|_{L^2})^3$ (via periodic Loomis–Whitney / `SobolevSix` $H^1 \hookrightarrow L^6$ + Hölder) | `NS3D/Ladyzhenskaya3D.lean` | none | ~240 LOC |
-| **E2** | `ns3d_enstrophy_controls_H2`: on `[0, T)`, a uniform $H^1$ (enstrophy) bound on a smooth periodic 3D NS solution implies uniform $H^2$ and $H^m$ bounds on `[0, T)` (using E1: $\int |\nabla u| |\nabla^2 u|^2 \le C X^{1/2} Y^{1/4} D^{3/4} \le \frac{\nu}{2} D + C_\nu X^2 Y$) | `NS3D/EnstrophyBootstrap.lean` | M3, M4, E1 | ~380 LOC |
-| **E3** | `ns3d_limit_at_endpoint_and_glue`: uniform $H^m$ + $\partial_t^j$ bounds on `[0, T)` yield a smooth 1-periodic divergence-free limit $v_T = \lim_{t \to T^-} v(\cdot, t)$, and gluing with a local solution from `M12` gives a smooth solution on `[0, T + δ]` | `NS3D/Extend.lean` | M8, M11, M12, E2 | ~350 LOC |
-| **E4** | `ns3d_bounded_enstrophy_extends`: final 3D continuation theorem (and corollary: any finite-time blowup at $T^*$ must satisfy unbounded enstrophy on $[0, T^*)$) | `NS3D/Continuation.lean` | E2, E3 | ~40 LOC |
+1. **One time for all starts (`X2`, `X3`).** With $X, Y, D$ the squared $H^1, H^2, H^3$ norms and $a = \nu(2\pi)^2$: since $\sum_k (1+|k|^2)^{-7/4} < \infty$ in 3D, $(\sum_k |u_k|)^2 \le C(\eta Y + \eta^{-3} X)$ for every $\eta > 0$. This gives $X' + aY \le K(1+X)^5$, so $1 + X \le 2(1+R)$ up to $T = 1/(8K(1+R)^4)$, where $K$ depends only on $\nu$. On the same interval $Y' + aD \le (K' + K'Y)\,Y$ with $\int Y$ bounded, so linear Grönwall gives the $H^2$ hypothesis of `M7`.
+2. **One bound for all times (`X5`, `X7`).** The energy never grows, and the enstrophy is bounded by assumption. By Parseval the $H^1$ norm of the modes of $v(\cdot, t_0)$ has one bound $R$ for all $t_0 < T$.
+3. **Restart and glue (`X6`, `X8`, `X9`).** Restart at $t_0 = \max(0, T - \tau/2)$. The new solution equals the old one on $[t_0, T)$ by uniqueness on closed intervals, so the two glue in an open overlap. No limit at $T$ is needed. The pressures differ there by a function of time, so both are normalized by $p(x,t) - p(0,t)$. The target speaks only about the velocity, so this is allowed.
+
+| ID | Lean declarations | File (`NS3D/`) | Deps | Size | State |
+|---|---|---|---|---|---|
+| **X1** | `galerkin3_local_H2_bound_uniform`, `barrier_bound` (comparison with a free power) | `LocalUniform.lean` | M6 | 99 | proved |
+| **X2** | `galerkin3_local_H1_bound_uniform` | `LocalH1.lean` | X1 (barrier), M3 | 443 with X3 | proved |
+| **X3** | `galerkin3_H2_bound_of_H1` | `LocalH1.lean` | M3, M7 (helpers) | with X2 | proved |
+| **X4** | `diagonal_limit_modes3_on` (M9 on a given $[0, T]$; M9 follows from it and M6) | `Compactness.lean` | M5, M7 | small change to M9 | proved |
+| **X5** | `initial_data_to_modes3_H1` (Parseval) | `InitialH1.lean` | M8 | 148 | proved |
+| **X6** | `ns3d_local_regularity_uniform` (M12 with one time) | `Continuation.lean` | X2–X5, M11 | with E4 | proved |
+| **X7** | `halfOpen_energy_le` | `TimeSet.lean` | none | 451 with X8, X9 | proved |
+| **X8** | `local_uniqueness` (periodic uniqueness on $[0, T]$) | `TimeSet.lean` | none | with X7 | proved |
+| **X9** | `glue_restart` | `TimeSet.lean` | X8 | with X7 | proved |
+| **E4** | `ns3d_bounded_enstrophy_extends` (statement in `Drafts/NSNext.lean`) | `Continuation.lean` | X6, X7, X9 | 76 | proved |
+
+`X1` answers the question of one time in $H^2$, but the final theorem uses only its barrier lemma. **E1** (`periodic_ladyzhenskaya_3d`, proved in `Ladyzhenskaya.lean`) is not used on this route. `E2` and `E3` of the first plan are not needed.
+
+What the theorem says and does not say: a smooth periodic solution can stop being smooth at a time $T$ only if its enstrophy is unbounded on $[0, T)$. Whether the enstrophy of every solution stays bounded is the open problem.
 
 ---
 
