@@ -268,10 +268,10 @@
 <span class="h2">  let</span> f : Finset (Fin (<span class="h1">2</span> * k)) → Fin (k + <span class="h1">1</span>) := <span class="h2">fun</span> B => <span class="h2">if</span> hB : #B = k <span class="h2">then</span> C ⟨B, hB⟩ <span class="h2">else</span><span class="h1"> 0</span>
 <span class="h2">  have</span> hf : ∀ B (hB : #B = k), f B = C ⟨B, hB⟩ := <span class="h2">fun</span> B hB => <span class="h2">by</span> simp [f, hB]
   refine ⟨f, <span class="h2">fun</span> c T hT => ?_⟩
-  -- the extension of T <span class="h2">by</span> x is a k-set
+<span class="h3">  -- the extension of T by x is a k-set</span>
 <span class="h2">  have</span> hcardx : ∀ x, x ∉ T → #(insert x T) = k := <span class="h2">fun</span> x hx => <span class="h2">by</span>
     rw [Finset.card_insert_of_notMem hx]; omega
-  -- two different extensions meet exactly <span class="h2">in</span> T
+<span class="h3">  -- two different extensions meet exactly in T</span>
 <span class="h2">  have</span> hinter : ∀ x y, x ∉ T → y ∉ T → x ≠ y → #(insert x T ∩ insert y T) + <span class="h1">1</span> = k := <span class="h2">by</span>
     intro x y hx hy hxy
 <span class="h2">    have</span> : insert x T ∩ insert y T = T := <span class="h2">by</span>
@@ -286,7 +286,7 @@
       · intro hz
         exact ⟨Or.inr hz, Or.inr hz⟩
     rw [this]; exact hT
-  -- distinct extensions get distinct colours
+<span class="h3">  -- distinct extensions get distinct colours</span>
 <span class="h2">  have</span> hinj : Function.Injective (<span class="h2">fun</span> x : {x // x ∉ T} => f (insert x.<span class="h1">1</span> T)) := <span class="h2">by</span>
     intro x y hxy
     by_contra hne
@@ -325,7 +325,7 @@
     simp [hS]
 <span class="h2">  have</span> key := Finset.sum_card_bipartiteAbove_eq_sum_card_bipartiteBelow
     (<span class="h2">fun</span> T B : Finset (Fin n) => T ⊆ B) (s := 𝓣) (t := 𝓑)
-  -- every T <span class="h2">in</span> 𝓣 lies <span class="h2">in</span> exactly one B of 𝓑 (this is `IsDesign`)
+<span class="h3">  -- every T in 𝓣 lies in exactly one B of 𝓑 (this is `IsDesign`)</span>
 <span class="h2">  have</span> hleft : ∀ T ∈ 𝓣, #(𝓑.bipartiteAbove (<span class="h2">fun</span> T B : Finset (Fin n) => T ⊆ B) T) = <span class="h1">1</span> := <span class="h2">by</span>
     intro T hTm
     simp only [𝓣, Finset.mem_filter, Finset.mem_powersetCard] at hTm
@@ -346,7 +346,7 @@
       refine ⟨⟨⟨⟨Finset.subset_univ _, ?_⟩, hST.trans (Finset.subset_insert _ _)⟩, hx2⟩,
         Finset.subset_insert _ _⟩
       rw [Finset.card_insert_of_notMem hx1]; omega
-  -- every B <span class="h2">in</span> 𝓑 contains exactly `k - i` sets of 𝓣, namely `B.erase x` <span class="h2">for</span> `x ∈ B \ S`
+<span class="h3">  -- every B in 𝓑 contains exactly `k - i` sets of 𝓣, namely `B.erase x` for `x ∈ B \ S`</span>
 <span class="h2">  have</span> hright : ∀ B ∈ 𝓑, #(𝓣.bipartiteBelow (<span class="h2">fun</span> T B : Finset (Fin n) => T ⊆ B) B) = k - i := <span class="h2">by</span>
     intro B hBm
     simp only [𝓑, Finset.mem_filter, Finset.mem_powersetCard] at hBm
@@ -402,7 +402,7 @@
     rw [Finset.card_erase_of_mem (hmemL i), hcard]
 <span class="h2">    have</span> := i.<span class="h1">2</span>
     omega
-  -- uniqueness of the right point <span class="h2">for</span> a fixed left point
+<span class="h3">  -- uniqueness of the right point for a fixed left point</span>
 <span class="h2">  have</span> huniq : ∀ i j j', D (exch k i j) → D (exch k i j') → j = j' := <span class="h2">by</span>
     intro i j j' h1 h2
     obtain ⟨x, _, hx⟩ := hD _ (hTcard i)
@@ -410,7 +410,7 @@
 <span class="h2">    have</span> e2 := hx _ ⟨<span class="h2">fun</span> hm => hnatL j' (Finset.mem_of_mem_erase hm), h2⟩
 <span class="h2">    have</span> := e1.trans e2.symm
     simpa [Fin.ext_iff] <span class="h2">using</span> this
-  -- existence of a right point <span class="h2">for</span> each left point
+<span class="h3">  -- existence of a right point for each left point</span>
 <span class="h2">  have</span> hex : ∀ i, ∃ j, D (exch k i j) := <span class="h2">by</span>
     intro i
     obtain ⟨x, ⟨hx1, hx2⟩, _⟩ := hD _ (hTcard i)
@@ -423,7 +423,7 @@
       rw [Finset.insert_erase (hmemL a)] at hx2
       exact absurd hx2 h
     | right j => exact ⟨j, hx2⟩
-  -- different left points <span class="h2">have</span> different right partners
+<span class="h3">  -- different left points have different right partners</span>
 <span class="h2">  have</span> hinj : ∀ i i' j, D (exch k i j) → D (exch k i' j) → i = i' := <span class="h2">by</span>
     intro i i' j h1 h2
     by_contra hne

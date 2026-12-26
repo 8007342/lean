@@ -57,6 +57,22 @@
 <li>It does not say that a solution exists, nor that it stays smooth: that needs more estimates, which are not proved here.</li>
 <li>It is false in space, where vorticity can be stretched.</li></ul>
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<details class="signs"><summary>The definition in Lean</summary>
+<p>The statement uses one name that Lean does not know by itself. The definitions are part of what you check.</p>
+<p><span class="keep"><math><mrow><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math>:</span> the derivative of the second coordinate of <math><mi>v</mi></math> in the first direction, minus that of the first coordinate in the second direction. If <math><mi>v</mi></math> has no derivative, this is 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of vorticity in Lean"><code><span class="h3">/-- The vorticity `∂₁v₂ - ∂₂v₁` of a flow in the plane: how fast the fluid spins at a point. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> vorticity</span> (v : Space <span class="h1">2</span> → Space <span class="h1">2</span>) (x : Space <span class="h1">2</span>) : ℝ :=
+  fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">1</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span></code></pre>
+</details>
 <p class="on"><a class="btn go" href="/human-needed/ns-enstrophy-plane/compare/">Next: compare it with Lean</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-enstrophy-plane/">the proof, explained</a>.</p></footer>
 </body></html>

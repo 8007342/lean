@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: Erdős 889: two new primes (Erdős–Selfridge 1967) · Human Needed</title><meta name="description" content="Step 3 of 3. Four questions: yes, no or not sure.">
+<title>Which primes are counted: Erdős 889: two new primes (Erdős–Selfridge 1967) · Human Needed</title><meta name="description" content="Question 1 of 8. Do both sides count each prime that divides n + k once, however often it divides?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#9a4a00;--ad:#f0b060"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,64 +38,43 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/erdos-889-v0-gt-1/">1 The claim</a></li><li><a href="/human-needed/erdos-889-v0-gt-1/compare/">2 Compare</a></li><li><a href="/human-needed/erdos-889-v0-gt-1/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Erdős 889: two new primes (Erdős–Selfridge 1967)</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Do v(n, k) and v₀(n) in Lean match the definitions in words?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. Is the range of i right: from 0 to k − 1, so that n itself counts as an earlier number?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Is this the statement that Erdős and Selfridge proved in 1967, as far as you know?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>4. Do our words make it clear that only one direction is proved?</legend><div class="choices" data-js hidden><label><input type="radio" name="q4" value="Yes"> Yes</label><label><input type="radio" name="q4" value="No"> No</label><label><input type="radio" name="q4" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>For a natural number <math><mi>n</mi></math> and <span class="keep"><math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> let <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the number of primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> and divide none of <span class="keep"><math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> Let <span class="keep"><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>sup</mi><mi>k</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Then <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> for every <math><mi>n</mi></math> outside <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1,2,3,4,7,8,16</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math>.</span></p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- $v_0(n) > 1$ for all $n$ except $n$ = 0, 1, 2, 3, 4, 7, 8, 16 -/</span>
-<span class="h2">theorem</span><span class="h4"> erdos_889.variants.v0_gt_1</span> :
-    ∀ n : ℕ, n ∉ ({<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">2</span>, <span class="h1">3</span>, <span class="h1">4</span>, <span class="h1">7</span>, <span class="h1">8</span>, <span class="h1">16</span>} : Finset ℕ) → <span class="h1">1</span> &#x3C; v₀ n := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>
-<p><code>(n + k).primeFactors</code> is the set of primes that divide <span class="keep"><math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>,</span> each once. <code>filter</code> keeps those <math><mi>p</mi></math> that divide no <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> with <math><mi>i</mi></math> in <code>range k</code>, which is <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> <code>card</code> counts them. For <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> nothing is excluded, so <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the number of primes that divide <span class="keep"><math><mi>n</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of v in Lean"><code><span class="h3">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span>
-<span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
-  ((n + k).primeFactors.filter (<span class="h2">fun</span> p =>
-    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
-<p>The supremum of <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all natural <span class="keep"><math><mi>k</mi></math>.</span> It lives in <code>ℕ∞</code>, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of v₀ in Lean"><code><span class="h3">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span>
-<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> v₀</span> (n : ℕ) : ℕ∞ :=
-  ⨆ k, (v n k : ℕ∞)</code></pre>
-<p><a href="/human-needed/erdos-889-v0-gt-1/compare/">All the explanations</a></p></details>
+<p class="kicker">Erdős 889: two new primes (Erdős–Selfridge 1967). <strong>Question 1 of 8</strong>, a definition</p>
+<h1>Which primes are counted</h1>
+<div class="far" aria-hidden="true"><i style="width:13%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>Take <mark class="m-a"><b>a</b>&#8288;the primes that divide <span class="keep"><math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>.</span></mark> Then <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is <mark class="m-b"><b>b</b>&#8288;the number</mark> of those that divide none of <span class="keep"><math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>v</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of v in Lean"><code><span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
+  (<mark class="m-a"><b>a</b>(n + k).primeFactors</mark>.filter (<span class="h2">fun</span> p =>
+    ∀ i ∈ range k, ¬ p ∣ n + i))<mark class="m-b"><b>b</b>.card</mark></code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>(n + k).primeFactors</code> is the set of primes that divide <span class="keep"><math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>.</span> A set holds each thing only once. <code>.card</code> says how many things are in a set. What stands between the two marks is for the next two questions.</p>
+<figure class="pic"><svg viewBox="0 0 282 96" role="img" aria-label="20 is 2 times 2 times 5. Different primes: 2 and 5."><text x="44" y="52" text-anchor="middle" class="big">20 =</text><rect class="in" x="96" y="26" width="44" height="40" rx="4"/><text x="118" y="51" text-anchor="middle" class="num">2</text><text x="118" y="86" text-anchor="middle">prime 1</text><rect class="out" x="158" y="26" width="44" height="40" rx="4"/><text x="180" y="51" text-anchor="middle" class="num">2</text><text x="180" y="86" text-anchor="middle">again</text><text x="149" y="52" text-anchor="middle">×</text><rect class="in" x="220" y="26" width="44" height="40" rx="4"/><text x="242" y="51" text-anchor="middle" class="num">5</text><text x="242" y="86" text-anchor="middle">prime 2</text><text x="211" y="52" text-anchor="middle">×</text></svg>
+<figcaption>n = 17, k = 3: the primes that divide 20 are 2 and 5. A prime that divides more than once counts once. That makes 2, before the primes of earlier numbers are taken away.</figcaption></figure>
 
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Erd%C5%91s%20889%3A%20two%20new%20primes%20(Erd%C5%91s%E2%80%93Selfridge%201967)&amp;theorem=Erd%C5%91s%20889%3A%20two%20new%20primes%20(Erd%C5%91s%E2%80%93Selfridge%201967)%20(erdos-889-v0-gt-1)&amp;commit=81d04bb4bdc60d0419e786f31238b11f4b863ee1&amp;hash=LeanBoard%2FStatements%2FErdos889V0Gt1.lean%2064942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1%0ALeanBoard%2FDefs%2FErdos889.lean%20e66bc6400d0a90c3e56b26e518e027adca5eff49d5b5eea34bd0ac7ee168e22a&amp;answers=1.%20Do%20v(n%2C%20k)%20and%20v%E2%82%80(n)%20in%20Lean%20match%20the%20definitions%20in%20words%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20the%20range%20of%20i%20right%3A%20from%200%20to%20k%20%E2%88%92%201%2C%20so%20that%20n%20itself%20counts%20as%20an%20earlier%20number%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20this%20the%20statement%20that%20Erd%C5%91s%20and%20Selfridge%20proved%20in%201967%2C%20as%20far%20as%20you%20know%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A4.%20Do%20our%20words%20make%20it%20clear%20that%20only%20one%20direction%20is%20proved%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Erdős 889: two new primes (Erdős–Selfridge 1967)
-https://lean.tlatoani.net/human-needed/erdos-889-v0-gt-1/
-Commit: 81d04bb4bdc60d0419e786f31238b11f4b863ee1
-Hash:
-LeanBoard/Statements/Erdos889V0Gt1.lean 64942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1
-LeanBoard/Defs/Erdos889.lean e66bc6400d0a90c3e56b26e518e027adca5eff49d5b5eea34bd0ac7ee168e22a
-
-1. Do v(n, k) and v₀(n) in Lean match the definitions in words?
-Yes / no / not sure: 
-
-2. Is the range of i right: from 0 to k − 1, so that n itself counts as an earlier number?
-Yes / no / not sure: 
-
-3. Is this the statement that Erdős and Selfridge proved in 1967, as far as you know?
-Yes / no / not sure: 
-
-4. Do our words make it clear that only one direction is proved?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/81d04bb4bdc60d0419e786f31238b11f4b863ee1/lean/LeanBoard/Statements/Erdos889V0Gt1.lean">Erdos889V0Gt1.lean</a>, fingerprint <code title="64942a132e96601b8f076d453e9c6905c1393e99d0563a7bf0c0d9a396c829b1">64942a132e96…</code>; <a href="https://github.com/8007342/lean/blob/81d04bb4bdc60d0419e786f31238b11f4b863ee1/lean/LeanBoard/Defs/Erdos889.lean">Erdos889.lean</a>, fingerprint <code title="e66bc6400d0a90c3e56b26e518e027adca5eff49d5b5eea34bd0ac7ee168e22a">e66bc6400d0a…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/erdos-889-v0-gt-1/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>For a natural number <math><mi>n</mi></math> and <span class="keep"><math><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> let <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the number of primes that divide <math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math> and divide none of <span class="keep"><math><mrow><mi>n</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>+</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> Let <span class="keep"><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>sup</mi><mi>k</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Then <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn></mrow></math> for every <math><mi>n</mi></math> outside <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0,1,2,3,4,7,8,16</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math>.</span></p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>m.primeFactors</code></dt><dd>The set of primes that divide <span class="keep"><math><mi>m</mi></math>.</span> Each is in it once.</dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>p ∣ m</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> divides <span class="keep"><math><mi>m</mi></math>”,</span> without remainder.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>S.filter (fun p =&gt; …)</code></dt><dd>Those <math><mi>p</mi></math> in <math><mi>S</mi></math> for which the test after <code>=&gt;</code> is true.</dd></div></dl>
+</details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>(n + k).primeFactors</code></p><p>In mathematics every prime divides 0. In Lean the set <code>primeFactors</code> of 0 is empty.</p><p>This concerns only <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math>,</span> where Lean’s <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is 0. The theorem leaves out <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p></div>
+<section class="ask"><h2>Do both sides count each prime that divides n + k once, however often it divides?</h2>
+<div id="card" data-js hidden data-key="52c846b755fa6847" data-n="1" data-next="/human-needed/erdos-889-v0-gt-1/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/erdos-889-v0-gt-1/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/erdos-889-v0-gt-1/compare/">Back: compare</a> <a href="/human-needed/erdos-889-v0-gt-1/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/erdos-889-v0-gt-1/">the proof, explained</a>.</p></footer>
 </body></html>

@@ -40,7 +40,7 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/erdos-889-v0-gt-1/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/erdos-889-v0-gt-1/compare/">2 Compare</a></li><li><a href="/human-needed/erdos-889-v0-gt-1/answer/">3 Answer</a></li></ol></nav>
 <h1>Erdős 889: two new primes (Erdős–Selfridge 1967)</h1>
 <p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
-<p>You should know prime factors, and what a supremum is. About 10 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p>You should know prime factors, and what a supremum is. About 20 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
 <h2>In everyday words</h2>
 <div class="says"><div><p class="lead">Start at n and look at n itself and the numbers that follow it. Count the prime factors of each that did not divide any earlier number from n on. Apart from eight small values of n, some number brings at least two new primes at once.</p>
 <p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The numbers 10 to 17. A dot marks a prime that no earlier number in the row had. The number 10 brings two, 2 and 5." focusable="false">
@@ -69,6 +69,37 @@
 <li>The real question of Erdős and Selfridge is whether <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> tends to infinity. This says nothing about it.</li>
 <li>The definitions are copied from Google DeepMind’s formal-conjectures. We did not write them.</li></ul>
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>(p : ℝ)</code>, with <math><mi>p</mi></math> a natural number</dt><dd>The same number, now seen as a real number. Other kinds of number work the same way.</dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>p ∣ m</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> divides <span class="keep"><math><mi>m</mi></math>”,</span> without remainder.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>{0, 1, 2} : Finset ℕ</code></dt><dd>The finite set of the natural numbers 0, 1 and 2.</dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>m.primeFactors</code></dt><dd>The set of primes that divide <span class="keep"><math><mi>m</mi></math>.</span> Each is in it once.</dd></div>
+<div><dt><code>S.filter (fun p =&gt; …)</code></dt><dd>Those <math><mi>p</mi></math> in <math><mi>S</mi></math> for which the test after <code>=&gt;</code> is true.</dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>⨆ k, …</code></dt><dd>The supremum over all <span class="keep"><math><mi>k</mi></math>:</span> the smallest value that is not exceeded for any <span class="keep"><math><mi>k</mi></math>.</span></dd></div>
+<div><dt><code>ℕ∞</code></dt><dd>The natural numbers with infinity added.</dd></div></dl>
+</details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p><code>(n + k).primeFactors</code> is the set of primes that divide <span class="keep"><math><mrow><mi>n</mi><mo>+</mo><mi>k</mi></mrow></math>,</span> each once. <code>filter</code> keeps those <math><mi>p</mi></math> that divide no <math><mrow><mi>n</mi><mo>+</mo><mi>i</mi></mrow></math> with <math><mi>i</mi></math> in <code>range k</code>, which is <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> <code>card</code> counts them. For <math><mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow></math> nothing is excluded, so <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the number of primes that divide <span class="keep"><math><mi>n</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of v in Lean"><code><span class="h3">/-- $v(n,k)$ counts the prime factors of $n+k$ which do not divide $n+i$ for all $0 \le i &#x3C; k$. -/</span>
+<span class="h2">def</span><span class="h4"> v</span> (n k : ℕ) : ℕ :=
+  ((n + k).primeFactors.filter (<span class="h2">fun</span> p =>
+    ∀ i ∈ range k, ¬ p ∣ n + i)).card</code></pre>
+<p>The supremum of <math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all natural <span class="keep"><math><mi>k</mi></math>.</span> It lives in <code>ℕ∞</code>, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of v₀ in Lean"><code><span class="h3">/-- $v_0(n)$ is the supremum of $v(n,k)$ for all $k \ge 0$. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> v₀</span> (n : ℕ) : ℕ∞ :=
+  ⨆ k, (v n k : ℕ∞)</code></pre>
+</details>
 <p class="on"><a class="btn go" href="/human-needed/erdos-889-v0-gt-1/compare/">Next: compare it with Lean</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/erdos-889-v0-gt-1/">the proof, explained</a>.</p></footer>
 </body></html>

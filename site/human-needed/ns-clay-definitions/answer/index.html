@@ -52,20 +52,20 @@
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- Five tests of the definitions behind `ClayA` to `ClayD`. They say nothing about whether any of the four</span>
 <span class="h3">is true. -/</span>
 <span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
-    -- rest is a solution on all of space, <span class="h2">from</span> allowed data
+<span class="h3">    -- rest is a solution on all of space, from allowed data</span>
     (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (<span class="h1">0</span> : Space n → Space n) ∧
       ForceConditionDecay (<span class="h1">0</span> : Space n → ℝ → Space n) ∧
       NavierStokesExistenceAndSmoothnessRn (n := n) nu <span class="h1">0</span><span class="h1"> 0</span><span class="h1"> 0</span><span class="h1"> 0</span>) ∧
-    -- a constant flow is a periodic solution
+<span class="h3">    -- a constant flow is a periodic solution</span>
     (∀ (n : ℕ) (nu : ℝ) (c : Space n), InitialVelocityConditionPeriodic (<span class="h2">fun</span> _ : Space n => c) ∧
       NavierStokesExistenceAndSmoothnessPeriodic nu (<span class="h2">fun</span> _ => c) <span class="h1">0</span> (<span class="h2">fun</span> _ _ => c) (<span class="h2">fun</span> _ _ => <span class="h1">0</span>)) ∧
-    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force
+<span class="h3">    -- the flow `x ↦ x`, which spreads out everywhere, starts no solution, whatever the force</span>
     (∀ (nu : ℝ) (f : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>),
       ¬ ∃ v p, NavierStokesExistenceAndSmoothness nu (<span class="h2">fun</span> x => x) f v p) ∧
-    -- <span class="h2">with</span> a pressure that is not periodic, a fluid at rest can speed up without any force
+<span class="h3">    -- with a pressure that is not periodic, a fluid at rest can speed up without any force</span>
     (∀ (n : ℕ) (nu : ℝ) (c : Space n), NavierStokesExistenceAndSmoothness nu <span class="h1">0</span><span class="h1"> 0</span>
       (<span class="h2">fun</span> _ t => t • c) (<span class="h2">fun</span> x _ => -inner ℝ c x)) ∧
-    -- a periodic pressure rules that out
+<span class="h3">    -- a periodic pressure rules that out</span>
     (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ <span class="h1">0</span> →
       ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu <span class="h1">0</span><span class="h1"> 0</span> (<span class="h2">fun</span> _ t => t • c) p) := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
