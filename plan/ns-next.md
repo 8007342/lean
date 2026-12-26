@@ -42,11 +42,11 @@ The key mathematical surprise is that **the $H^2$ threshold works identically in
    and $\sum_{n \in \mathbb{Z}} (1 + n^2)^{-2/3} < \infty$ because $4/3 > 1$ (`Real.summable_one_div_nat_rpow`). Hence $\sum_{k \in \mathbb{Z}^3} (1 + |k|^2)^{-2} < \infty$, giving $H^2(\mathbb{T}^3) \hookrightarrow \ell^1(\mathbb{Z}^3)$ and the exact same tame product bound `advectMode3_tame_bound` for every $r \ge 2$!
 2. **Riccati local barrier in $H^2$ (`M6`):** Unlike global 2D regularity, local 3D regularity does **not** need enstrophy conservation or a commutator cancellation at $H^2$. Using `M3c` at $r = 2$:
    $$\frac{d}{dt} \|u_N\|_{H^2}^2 + 2\nu(2\pi)^2 \|\nabla u_N\|_{H^2}^2 \le 2 \|B_N(u_N, u_N)\|_{H^2} \|u_N\|_{H^2} \le C \|u_N\|_{H^2}^2 \|u_N\|_{H^3}.$$
-   Young's inequality absorbs $\|u_N\|_{H^3}$ into viscosity and yields
-   $$\frac{d}{dt} Y_N(t) + \nu(2\pi)^2 D_N(t) \le C_\nu\, Y_N(t)^2, \qquad Y_N(0) \le Y_0 := \|u_0\|_{H^2}^2.$$
-   By the comparison ODE $y' = C_\nu y^2$ (the exact reverse of `SquareBlowup.lean`), for every $N \in \mathbb{N}$ and every $t \in [0, T^*]$ with
-   $$T^* := \frac{1}{2\, C_\nu\, (Y_0 + 1)} > 0,$$
-   we get $Y_N(t) \le 2(Y_0 + 1)$ and $\int_0^{T^*} D_N(t)\,dt \le M$ **uniformly in $N$**!
+   With $Y_N = \|u_N\|_{H^2}^2$, $D_N = \|u_N\|_{H^3}^2$ the viscous term is $-2\nu(2\pi)^2 (D_N - Y_N)$, so a linear term in $Y_N$ stays. Young's inequality absorbs $\|u_N\|_{H^3}$ into viscosity and yields, with $a = \nu(2\pi)^2$, $K = a + 2C/a$ and $C$ the constant of `M3c` at $r = 2$,
+   $$\frac{d}{dt} Y_N(t) + a\, D_N(t) \le K\, (1 + Y_N(t))^2, \qquad Y_N(0) \le Y_0 := \|u_0\|_{H^2}^2.$$
+   Since $1/(1 + Y_N) + K t$ does not decrease (comparison with $y' = K y^2$, the exact reverse of `SquareBlowup.lean`), for every $N \in \mathbb{N}$ and every $t \in [0, T^*]$ with
+   $$T^* := \frac{1}{2\, K\, (1 + Y_0)} > 0,$$
+   we get $1 + Y_N(t) \le 2(1 + Y_0)$ and $\int_0^{T^*} D_N(t)\,dt \le M$ **uniformly in $N$**!
 3. **Bootstrap & compactness on $[0, T^*]$ (`M7`–`M11`):** With $Y_N \le M$ and $\int_0^{T^*} D_N \le M$ uniform in $N$ on $[0, T^*]$, every $H^m$ ($m \ge 2$) and every $\partial_t^j u_N$ is bounded uniformly in $N$ on $[0, T^*]$ by linear Grönwall, Cantor diagonalization extracts a smooth limit $\hat{v}$ on $[0, T^*]$, and Fourier reconstruction yields `(v, p)` on $\mathbb{R}^3 \times [0, T^*]$.
 
 ---
@@ -90,7 +90,7 @@ Builds directly on Phase 1 without changing any Phase 1 definition:
 1. **No `tsum = 0` divergence loophole (lesson from `NS2D` `ae58136`):** Every Sobolev bound in `M7`, `M9`, and `M11` carries **both** `MemH3 (m : ℝ) ...` and `sobolevNormSq3 (m : ℝ) ... ≤ M`, plus explicit `ContDiffOn ℝ ∞ (fun τ => v τ k i) (Icc 0 T)`.
 2. **Closed interval `Icc 0 T` with `0 < T`:** On `Icc 0 T` (`0 < T`), `UniqueDiffOn ℝ (Icc 0 T)` holds (every point including `0` and `T` is a limit point inside `Icc 0 T`), and `Set.univ ×ˢ Icc 0 T` is convex, so `hasFDerivWithinAt_tsum_of_convex` works unchanged at both endpoints `t = 0` and `t = T`!
 3. **Gluing derivatives at `t = T` in Phase 2 (`E3`):** When gluing a solution on `[0, T)` with a new local solution on `[T, T + δ]` starting from $v_T$, all right time derivatives $\partial_t^j$ at $t = T$ match all left time derivatives at $t = T$ automatically because both sides satisfy the exact same PDE $\partial_t v = \nu \Delta v - (v \cdot \nabla) v - \nabla p$ (so differentiating the PDE inductively expresses every $\partial_t^j v(\cdot, T)$ purely in terms of spatial derivatives of $v_T$!).
-4. **3D $H^2$ Riccati trap is a *feature* in Phase 1, not a bug:** In 2D global regularity we had to eliminate $Y^2$ via L5d; in 3D local regularity (Phase 1), $Y' \le C_\nu Y^2$ directly produces the explicit positive existence time $T^* = 1 / (2 C_\nu (Y_0 + 1))$ with no commutator needed! (Phase 2 then introduces the 3D commutator + E1 to replace $Y^2$ with the linear bound $C_\nu X^2 Y$.)
+4. **3D $H^2$ Riccati trap is a *feature* in Phase 1, not a bug:** In 2D global regularity we had to eliminate $Y^2$ via L5d; in 3D local regularity (Phase 1), $Y' + aD \le K (1 + Y)^2$ directly produces the explicit positive existence time $T^* = 1 / (2 K (1 + Y_0))$ with no commutator needed! (Phase 2 then introduces the 3D commutator + E1 to replace $Y^2$ with the linear bound $C_\nu X^2 Y$.)
 5. **3D Fourier–Sobolev `M3a` proof:** Use the 3-factor AM-GM / product inequality
    $$(1 + k_0^2 + k_1^2 + k_2^2)^2 \ge (1 + k_0^2)^{2/3} (1 + k_1^2)^{2/3} (1 + k_2^2)^{2/3}$$
    (since $(1 + a + b + c)^3 \ge (1 + a)(1 + b)(1 + c)$ for $a, b, c \ge 0$ — check: expanding $(1 + a + b + c)^3$ contains $1 + 3(a+b+c) + 6(ab+bc+ca) + 6abc \ge 1 + a + b + c + ab + bc + ca + abc = (1+a)(1+b)(1+c)$!!), then raise both sides to the $-2/3$ power and use `Real.summable_one_div_nat_rpow` with $p = 4/3 > 1$!
