@@ -22,6 +22,9 @@ Tlatoāni and Mācron everywhere, rich and detailed like the macron.dev referenc
 - The studio needs the GPU and about 21.5 GiB of host RAM beside it. With Qwen4-35B-A3B loaded it is refused (`runtime_busy`).
 - So paint runs only in a **GPU window**: macuahuitl-fedora unloads the language models and the embedder, and loads them again after.
   A nightly window is the operator's decision (it unloads models unattended); until then windows are opened by hand, in blocks of 2–3 h.
+  **When a window ends, name the context size:** Qwen4-35B-A3B with `ctx_size` 32768. Without it the engine takes the full 262144, which leaves no room
+  on the GPU: on 2026-12-26 it wrote about 1 to 4 tokens a second. Check the speed with one short question before starting a job, and run the judges with
+  `JUDGE_THINK=0`, as for the first set.
 - In a window, **one ticket at a time**: a ticket sent while another runs is refused at admission and not retried (measured 2026-12-24).
 - `lua scripts/art_batch.lua prepare <manifest>` renders the layouts and stages the inputs; it writes the jobs, the exact arguments of
   `studio.queue_workflow`. `lua scripts/art_batch.lua collect <manifest> <done.tsv>` keeps the renders as WebP with full provenance.
