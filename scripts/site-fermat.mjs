@@ -56,7 +56,7 @@ ${asOf()}`);
 export function library() {
   const W = fermatWords(), L = W.library, S = fermatStatus();
   const mark = (n, need) => (need === 0 ? '–' : n >= need ? 'yes' : `<strong>${n} of ${need}</strong>`);
-  const rows = S.library.map((s) => `<tr><td><code>${esc(s.name)}</code></td><td>${inline(s.says)}</td><td>${s.hypotheses}</td><td>${mark(s.nonvacuous, s.hypotheses ? 1 : 0)}</td><td>${mark(s.needed, s.hypotheses)}</td><td>${s.book ? 'yes' : '<strong>none</strong>'}</td></tr>`).join('\n');
+  const rows = S.library.map((s) => `<tr><td><code>${esc(s.name)}</code></td><td>${s.says ? inline(s.says) : '<span class="small">No description in the Lean file.</span>'}</td><td>${s.hypotheses}</td><td>${mark(s.nonvacuous, s.hypotheses ? 1 : 0)}</td><td>${mark(s.needed, s.hypotheses)}</td><td>${s.book ? 'yes' : '<strong>none</strong>'}</td></tr>`).join('\n');
   const books = L.books.map((b) => `<li><a href="${esc(b.url)}">${esc(b.name)}</a>, ${esc(b.year)}. ${esc(b.note)}</li>`).join('\n');
   return page('/fermat-margin/library/', 'The books Fermat had', L.lead, `${top(at('/fermat-margin/library/'), W.title, 'The books Fermat had')}
 <p class="lead">${esc(L.lead)}</p>
@@ -100,6 +100,14 @@ export function judges() {
   const order = { lean: 0, model: 1, cloud: 2 };
   const rows = [...S.rows].sort((a, b) => order[a.kind] - order[b.kind] || a.judge.localeCompare(b.judge)).map((r) => `<tr><td>${esc(J.names[r.judge] ?? r.judge)}</td><td>${r.caught} of ${r.unfaithful}</td><td>${r.faithful - r.passed} of ${r.faithful}</td><td>${r.kind === 'cloud' ? '–' : `${r.seconds} s`}</td></tr>`).join('\n');
   const v = S.vote;
+  // The second set (scripts/judge.lua --set codex): a table of its own. Abstentions are shown, because one counts as "not flagged".
+  const C = fermatStatus().judges_codex;
+  const second = C?.rows.length ? `<h2 id="codex">A second set, written by Codex</h2>
+<p>These ${C.items} statements were written by another family of models. They are measured apart; no number above includes them. A judge that cannot decide abstains, and an abstention flags nothing, so few false alarms say little here.${C.rows.every((r) => r.kind === 'lean') ? ' Only the judges that use Lean alone have read this set so far.' : ''}</p>
+<div class="scroll"><table><thead><tr><th>Judge</th><th>Mistakes caught</th><th>Faithful ones wrongly flagged</th><th>Abstained</th><th>Time for ${C.items}</th></tr></thead><tbody>
+${C.rows.map((r) => `<tr><td>${esc(J.names[r.judge] ?? r.judge)}</td><td>${r.caught} of ${r.unfaithful}</td><td>${r.faithful - r.passed} of ${r.faithful}</td><td>${r.abstain} of ${C.items}</td><td>${r.kind === 'cloud' ? '–' : `${r.seconds} s`}</td></tr>`).join('\n')}
+</tbody></table></div>
+` : '';
   return page('/fermat-margin/judges/', 'Does the Lean say what the book says?', J.lead, `${top(at('/fermat-margin/judges/'), W.title, 'Does the Lean say what the book says?')}
 <p class="lead">${esc(J.lead)}</p>
 <h2 id="lean">What Lean can check</h2>
@@ -113,7 +121,7 @@ ${rows}
 <p class="small">Caught: ${pct(v.caught, v.unfaithful)} for the vote. The set, the harness and every verdict are in <code>lean/FermatEra/judge/</code> and <code>scripts/judge.lua</code>.</p>
 <h2 id="learned">What it shows</h2>
 <ul>${J.findings.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-${asOf()}`);
+${second}${asOf()}`);
 }
 
 // The tables of the research file: rows of `| a | b |` under a heading, as arrays of cells.

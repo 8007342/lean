@@ -54,7 +54,13 @@
 <p class="small">Caught: 96 % for the vote. The set, the harness and every verdict are in <code>lean/FermatEra/judge/</code> and <code>scripts/judge.lua</code>.</p>
 <h2 id="learned">What it shows</h2>
 <ul><li>Every judge on this computer is quick to cry wolf. They flag harmless generalisations, such as “any number but 1” where Euclid says “composite”.</li><li>Asking all four model judges to agree, or Lean to refute, catches nearly every mistake and leaves two false alarms.</li><li>The Lean judges never cry wolf, but catch little. What they catch is certain.</li><li>The cloud judge made no mistake. But the planted mistakes were written by the same family of models, and 39 statements are few. A set written by a person is the next test.</li><li>No judge decides. A person reads each statement; the judges say what to read first.</li></ul>
-<p class="small">Measured on 2026-12-26 at commit <code>359c052</code> with <code>lua scripts/fermat_status.lua</code>.</p>
+<h2 id="codex">A second set, written by Codex</h2>
+<p>These 40 statements were written by another family of models. They are measured apart; no number above includes them. A judge that cannot decide abstains, and an abstention flags nothing, so few false alarms say little here. Only the judges that use Lean alone have read this set so far.</p>
+<div class="scroll"><table><thead><tr><th>Judge</th><th>Mistakes caught</th><th>Faithful ones wrongly flagged</th><th>Abstained</th><th>Time for 40</th></tr></thead><tbody>
+<tr><td>Lean refuter (CentiLEAN’s search for counterexamples)</td><td>5 of 20</td><td>0 of 20</td><td>35 of 40</td><td>16 s</td></tr>
+<tr><td>Lean: one cheap tactic proves it, so it may be empty</td><td>0 of 20</td><td>0 of 20</td><td>40 of 40</td><td>20 s</td></tr>
+</tbody></table></div>
+<p class="small">Measured on 2026-12-26 at commit <code>3e38d5b</code> with <code>lua scripts/fermat_status.lua</code>.</p>
 <nav class="onpage" aria-label="Fermat’s margin"><a href="/fermat-margin/">The idea and where it stands</a><a href="/fermat-margin/library/">The books Fermat had</a><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a><span aria-current="page">Does the Lean say what the book says?</span><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></nav>
 </main>
 </body></html>
