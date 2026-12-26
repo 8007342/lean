@@ -206,7 +206,8 @@ private lemma contDiff_rhs (N : ℕ) (nu : ℝ) :
     exact contDiff_advect k i
   · simp only [lerayAt3, if_neg h0, div_eq_mul_inv]
     exact (contDiff_advect k i).sub (((((contDiff_const.mul (contDiff_advect k 0)).add
-      (contDiff_const.mul (contDiff_advect k 1))).add (contDiff_const.mul (contDiff_advect k 2))).mul contDiff_const).mul contDiff_const)
+      (contDiff_const.mul (contDiff_advect k 1))).add (contDiff_const.mul (contDiff_advect k 2))).mul
+        contDiff_const).mul contDiff_const)
 
 private lemma rhs_dissipative {N : ℕ} {nu : ℝ} (hnu : 0 < nu) {x : BoxSpace N} (hx : x ∈ admissible N) :
     inner ℝ x (resMode N (rhsMode N nu (extMode x))) ≤ 0 := by
