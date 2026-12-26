@@ -1,0 +1,134 @@
+{
+  "id": "mertens-first",
+  "cards": [
+    {
+      "kind": "piece",
+      "math": "There is [[a|one real constant $C$]] that works for [[b|every real number $x \\ge 1$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ C : ℝ,",
+          "b": "∀ x : ℝ, 1 ≤ x →"
+        }
+      },
+      "ask": "Does `∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →` fix one constant $C$ independent of $x$?",
+      "explain": "Because `∃ C` comes before `∀ x`, the same number $C$ must work for every real $x \\ge 1$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "∃ C : ℝ,",
+          "text": "The order `∃ C, ∀ x` is essential; `∀ x, ∃ C` would be trivial.",
+          "here": "Here $C$ is chosen once before $x$, and $|\\dots| \\le C$ automatically forces $C \\ge 0$."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "The sum runs over all [[a|primes $p$ with $1 \\le p \\le x$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
+        }
+      },
+      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` select every prime $p \\le x$?",
+      "explain": "`Finset.Ioc 0 n` is $\\{1, 2, \\dots, n\\}$. For $x \\ge 1$, `⌊x⌋₊` is the usual floor, and every prime satisfies $p \\ge 2$.",
+      "picture": {
+        "type": "range",
+        "n": 1,
+        "k": 10
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "⌊x⌋₊",
+          "text": "Natural-number floor `⌊x⌋₊` returns $0$ for every negative real $x$.",
+          "here": "The hypothesis `1 ≤ x` excludes negative $x$, so `⌊x⌋₊` is the exact floor of $x$."
+        },
+        {
+          "level": "easy",
+          "words": "Finset.Ioc 0 ⌊x⌋₊",
+          "text": "`Ioc a b` excludes the left endpoint $a$ and includes the right endpoint $b$.",
+          "here": "So $0$ is excluded and `⌊x⌋₊` is included, which includes $p = x$ when $x$ is prime."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Each prime $p$ contributes [[a|$\\frac{\\log p}{p}$]] in real arithmetic.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "Real.log p / p"
+        }
+      },
+      "ask": "Does `Real.log p / p` mean the natural logarithm of $p$ divided by $p$ as a real number?",
+      "explain": "`Real.log` is the natural logarithm (base $e$). Lean coerces `p : ℕ` to `ℝ`, so `/` is real division.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "Real.log p / p",
+          "text": "In Lean, division by $0$ equals $0$ and `Real.log 0 = 0`.",
+          "here": "Every prime satisfies $p \\ge 2$, so neither `Real.log 0` nor division by $0$ occurs here."
+        },
+        {
+          "level": "easy",
+          "words": "Real.log",
+          "text": "`Real.log` is the natural logarithm $\\ln$, not base $10$ or base $2$.",
+          "here": "Both `Real.log p` and `Real.log x` use base $e$, matching the theorem."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "[[a|$\\left|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\right| \\le C$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C"
+        }
+      },
+      "ask": "Does this inequality bound the difference between the prime sum and $\\log x$ by $C$?",
+      "explain": "The sum binds tighter than `-`, so `∑ ..., Real.log p / p - Real.log x` subtracts `Real.log x` after summing.",
+      "picture": {
+        "type": "bound",
+        "n": 10
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "Real.log x",
+          "text": "`Real.log x` is defined for all $x \\in \\mathbb{R}$, with `Real.log 0 = 0` and `Real.log (-x) = Real.log x`.",
+          "here": "Because `1 ≤ x` is assumed, $x$ is strictly positive and `Real.log x` is standard."
+        }
+      ]
+    },
+    {
+      "kind": "whole",
+      "math": "[[a|There is a real $C$ such that for all $x \\ge 1$]], [[b|$|\\sum_{p \\le x} (\\log p)/p - \\log x| \\le C$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "theorem mertens_first : ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →",
+          "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C"
+        }
+      },
+      "ask": "Taken as a whole, does this theorem state $\\sum_{p \\le x} (\\log p)/p = \\log x + O(1)$ for all $x \\ge 1$?",
+      "explain": "At $x = 1$ the sum is empty ($0$) and $\\log 1 = 0$, so the $x = 1$ case holds with $0 \\le C$.",
+      "miss": []
+    },
+    {
+      "kind": "source",
+      "math": "Mertens' first theorem (1874), stated in $O(1)$ form with [[a|an unspecified constant $C$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ C : ℝ,"
+        }
+      },
+      "ask": "Is this unspecified-constant version the intended statement of Mertens' first theorem here?",
+      "explain": "Mertens' 1874 paper gave the explicit bound $< 2$. This board entry deliberately asserts only existence of some constant $C$.",
+      "miss": []
+    }
+  ]
+}

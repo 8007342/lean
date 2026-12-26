@@ -1,0 +1,118 @@
+{
+  "id": "mertens-third",
+  "cards": [
+    {
+      "kind": "piece",
+      "math": "There is a [[a|strictly positive real constant $c > 0$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ c : ℝ, 0 < c ∧"
+        }
+      },
+      "ask": "Does `∃ c : ℝ, 0 < c ∧` require the limit $c$ to be strictly positive?",
+      "explain": "Strict positivity `0 < c` rules out a trivial limit of $0$, ensuring the product decays at rate $c / \\log x$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "0 < c",
+          "text": "The constant $c$ is proved positive, but its exact value $e^{-\\gamma}$ is not stated.",
+          "here": "Without `0 < c`, the claim would not show the product is of exact order $1 / \\log x$."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "The product runs over all [[a|primes $p \\le x$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
+        }
+      },
+      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` pick every prime $p \\le x$ for large $x$?",
+      "explain": "For every $x \\ge 1$, `Finset.Ioc 0 ⌊x⌋₊` is $\\{1, \\dots, \\lfloor x \\rfloor\\}$, so filtering by `p.Prime` picks all primes $p \\le x$.",
+      "picture": {
+        "type": "range",
+        "n": 1,
+        "k": 10
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "⌊x⌋₊",
+          "text": "`⌊x⌋₊` equals $0$ for $x < 1$, giving an empty product equal to $1$.",
+          "here": "Because the limit is as $x \\to +\\infty$, values at $x < 1$ do not affect the theorem."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Multiply [[a|$\\prod_{p \\le x} \\left(1 - \\frac{1}{p}\\right)$]] in real arithmetic.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))"
+        }
+      },
+      "ask": "Does this expression compute the finite product of $1 - 1/p$ over primes $p \\le x$ in `ℝ`?",
+      "explain": "The cast `(p : ℝ)` makes both `/` and `-` real operations, so each factor lies strictly between $0$ and $1$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "(1 - 1 / (p : ℝ))",
+          "text": "On `ℕ`, both `1 / p` and `1 - ...` would truncate; on `ℝ` they are exact.",
+          "here": "Because `(p : ℝ)` has type `ℝ`, each factor is the genuine real number $1 - 1/p$."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "As the real variable $x \\to +\\infty$, [[a|$\\log x \\prod_{p \\le x} (1 - 1/p)$]] [[b|tends to $c$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))",
+          "b": "atTop (𝓝 c)"
+        }
+      },
+      "ask": "Does `Tendsto (fun x : ℝ => ...) atTop (𝓝 c)` mean the usual limit as real $x \\to +\\infty$?",
+      "explain": "`Tendsto f atTop (𝓝 c)` means: for every $\\varepsilon > 0$, there is $X$ such that $|f(x) - c| < \\varepsilon$ for all $x \\ge X$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "fun x : ℝ => Real.log x",
+          "text": "The function is defined on all of `ℝ`, including $x \\le 0$ where `Real.log` uses total defaults.",
+          "here": "`atTop` only inspects arbitrarily large $x$, so values for $x \\le 1$ cannot change the limit."
+        }
+      ]
+    },
+    {
+      "kind": "whole",
+      "math": "[[a|There is a real $c > 0$]] such that [[b|$\\lim_{x \\to +\\infty} \\log x \\prod_{p \\le x} (1 - 1/p) = c$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "theorem mertens_third : ∃ c : ℝ, 0 < c ∧",
+          "b": "Tendsto (fun x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))) atTop (𝓝 c)"
+        }
+      },
+      "ask": "Taken as a whole, does this theorem state that $\\log x \\prod_{p \\le x} (1 - 1/p)$ tends to a positive limit?",
+      "explain": "No custom project definitions appear: only `Real.log`, `Finset.Ioc`, `Nat.floor`, `Nat.Prime`, and Mathlib's `Tendsto`.",
+      "miss": []
+    },
+    {
+      "kind": "source",
+      "math": "Mertens' third theorem (1874), with [[a|some positive limit $c > 0$]] instead of $e^{-\\gamma}$.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ c : ℝ, 0 < c ∧"
+        }
+      },
+      "ask": "Does this statement match the board's title: Mertens' third theorem without the value of its constant?",
+      "explain": "Mertens proved $c = e^{-\\gamma}$, where $\\gamma$ is Euler's constant. This entry proves only that the limit exists and is positive.",
+      "miss": []
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "fermat-right-triangle",
+  "cards": [
+    {
+      "kind": "piece",
+      "math": "Take any three [[a|integers $x, y, z \\in \\mathbb{Z}$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "{x y z : ℤ}"
+        }
+      },
+      "ask": "Does `{x y z : ℤ}` mean for all integers $x$, $y$, and $z$?",
+      "explain": "Curly braces introduce universally quantified variables that Lean fills in automatically when the theorem is used.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "{x y z : ℤ}",
+          "text": "Curly braces `{...}` mark implicit variables, not a set.",
+          "here": "The statement still holds for every choice of integers $x, y, z$, positive or negative."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Assume [[a|$x \\ne 0$]], [[b|$y \\ne 0$]], and [[c|$z \\ne 0$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "(hx : x ≠ 0)",
+          "b": "(hy : y ≠ 0)",
+          "c": "(hz : z ≠ 0)"
+        }
+      },
+      "ask": "Do these three hypotheses exclude every zero value of $x$, $y$, and $z$?",
+      "explain": "Without `y ≠ 0`, $1^4 - 0^4 = 1^2$ is a solution. Without `z ≠ 0`, $1^4 - 1^4 = 0^2$ is one.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "(hx : x ≠ 0)",
+          "text": "When $x = 0$ and $y \\ne 0$, $-y^4 < 0 \\le z^2$ already fails to equal $z^2$.",
+          "here": "Requiring all three to be nonzero is harmless and matches the usual nonzero-integer wording."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Then [[a|$x^4 - y^4 \\ne z^2$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "x ^ 4 - y ^ 4 ≠ z ^ 2"
+        }
+      },
+      "ask": "Does `x ^ 4 - y ^ 4 ≠ z ^ 2` use ordinary integer subtraction and powers?",
+      "explain": "Because `x`, `y`, and `z` have type `ℤ`, `-` is true signed integer subtraction, not truncated subtraction.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "x ^ 4 - y ^ 4",
+          "text": "Subtraction on `ℕ` truncates at $0$, but subtraction on `ℤ` does not.",
+          "here": "Here `x` and `y` have type `ℤ`, so $x^4 - y^4$ can be negative and works as usual."
+        }
+      ]
+    },
+    {
+      "kind": "whole",
+      "math": "For all [[a|nonzero integers $x, y, z$]], [[b|$x^4 - y^4 \\ne z^2$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "theorem not_fourth_sub_fourth_eq_sq {x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :",
+          "b": "x ^ 4 - y ^ 4 ≠ z ^ 2"
+        }
+      },
+      "ask": "Taken as a whole, does the Lean theorem say that $x^4 - y^4 = z^2$ has no nonzero integer solution?",
+      "explain": "Because even powers ignore signs, no nonzero integer solution is the same as no positive integer solution.",
+      "miss": []
+    },
+    {
+      "kind": "source",
+      "math": "Fermat (1670): no integer-sided right triangle has square area, stated as [[a|$x^4 - y^4 \\ne z^2$]] in nonzero integers.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "x ^ 4 - y ^ 4 ≠ z ^ 2"
+        }
+      },
+      "ask": "Is this algebraic equation the standard equivalent form of Fermat's right-triangle theorem?",
+      "explain": "A right triangle with legs $a, b$, hypotenuse $c$, and area $s^2$ gives $c^4 - (2s)^4 = (a^2 - b^2)^2$ with $a \\ne b$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "not_fourth_sub_fourth_eq_sq",
+          "text": "The Lean theorem states the Diophantine equation, not the geometric triangle wording directly.",
+          "here": "The equivalence with integer right triangles of square area is classical but outside this Lean file."
+        }
+      ]
+    }
+  ]
+}

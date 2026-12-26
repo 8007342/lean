@@ -1,0 +1,90 @@
+{
+  "id": "example-exists-prime-ge",
+  "cards": [
+    {
+      "kind": "piece",
+      "math": "For every [[a|natural number $n$ ($0, 1, 2, \\dots$)]], there is a prime at least $n$.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "(n : ℕ)"
+        }
+      },
+      "ask": "Does `(n : ℕ)` stand for every natural number starting from $0$?",
+      "explain": "An argument before the colon is universally quantified, so `(n : ℕ)` means for every natural number $n \\ge 0$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "ℕ",
+          "text": "In Lean, `ℕ` starts at $0$, not $1$.",
+          "here": "This includes $n = 0$, which makes the claim slightly stronger; $p = 2$ works."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "There is a natural number $p$ with [[a|$p \\ge n$]] such that [[b|$p$ is prime]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "n ≤ p",
+          "b": "p.Prime"
+        }
+      },
+      "ask": "Does `∃ p, n ≤ p ∧ p.Prime` ask for a prime $p$ at least $n$?",
+      "explain": "Lean infers `p : ℕ` from `n ≤ p`. `p.Prime` means $p \\ge 2$ with only $1$ and $p$ as divisors.",
+      "picture": {
+        "type": "range",
+        "n": 10,
+        "k": 5
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "∃ p, n ≤ p",
+          "text": "Lean infers the type of `p` from `n ≤ p` without writing `p : ℕ`.",
+          "here": "Because `n` has type `ℕ`, `p` must also be a natural number."
+        },
+        {
+          "level": "easy",
+          "words": "n ≤ p",
+          "text": "`≤` allows $p = n$, not only $p > n$.",
+          "here": "If $n$ is prime, $p = n$ works; applying this to $n + 1$ still gives infinitely many primes."
+        },
+        {
+          "level": "easy",
+          "words": "p.Prime",
+          "text": "`Nat.Prime` excludes $0$ and $1$ and matches the usual definition of a prime number.",
+          "here": "No non-prime such as $0$ or $1$ can satisfy `p.Prime`."
+        }
+      ]
+    },
+    {
+      "kind": "whole",
+      "math": "For every [[a|natural number $n$]], [[b|there is a prime $p \\ge n$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "theorem exists_prime_ge (n : ℕ) :",
+          "b": "∃ p, n ≤ p ∧ p.Prime"
+        }
+      },
+      "ask": "Taken as a whole, does the Lean theorem say that there is a prime above every natural number?",
+      "explain": "There are no hidden hypotheses and no project definitions: only `ℕ`, `≤`, and Mathlib's `Nat.Prime`.",
+      "miss": []
+    },
+    {
+      "kind": "source",
+      "math": "Euclid's theorem (used here as a toolchain smoke test): [[a|the primes never run out]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ p, n ≤ p ∧ p.Prime"
+        }
+      },
+      "ask": "Does this statement match the intended claim that the primes are unbounded?",
+      "explain": "This is a practice entry already in Mathlib. Checking it tests whether these cards make the Lean clear.",
+      "miss": []
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "mertens-second",
+  "cards": [
+    {
+      "kind": "piece",
+      "math": "There are [[a|two real constants $M$ and $C$]] working for [[b|every real $x \\ge 2$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ M C : ℝ,",
+          "b": "∀ x : ℝ, 2 ≤ x →"
+        }
+      },
+      "ask": "Does `∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →` fix $M$ and $C$ once for all $x \\ge 2$?",
+      "explain": "Both constants come before `∀ x`, so neither $M$ nor $C$ may depend on $x$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "2 ≤ x",
+          "text": "At $x = 1$, $\\log 1 = 0$, so $\\log(\\log 1)$ and $C / \\log 1$ would hit Lean's zero defaults.",
+          "here": "Requiring `2 ≤ x` ensures $\\log x \\ge \\log 2 > 0$, so both $\\log(\\log x)$ and $C / \\log x$ are genuine."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "The sum runs over all [[a|primes $p \\le x$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
+        }
+      },
+      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` sum over all primes $p$ with $p \\le x$?",
+      "explain": "For $x \\ge 2$, `⌊x⌋₊` is the exact floor of $x$, and `Ioc 0 ⌊x⌋₊` contains every integer from $1$ to $\\lfloor x \\rfloor$.",
+      "picture": {
+        "type": "range",
+        "n": 1,
+        "k": 10
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "⌊x⌋₊",
+          "text": "Natural-number floor `⌊x⌋₊` truncates negative inputs to $0$.",
+          "here": "Because `2 ≤ x` is assumed, `⌊x⌋₊` is always at least $2$ and never truncates."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Each prime $p$ adds [[a|$1/p$]] as a real number.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "1 / (p : ℝ)"
+        }
+      },
+      "ask": "Does `1 / (p : ℝ)` compute the real reciprocal $1/p$ rather than integer division?",
+      "explain": "The cast `(p : ℝ)` forces `/` to be real division. Without it, natural-number division `1 / p` would equal $0$ for $p \\ge 2$.",
+      "miss": [
+        {
+          "level": "easy",
+          "words": "1 / (p : ℝ)",
+          "text": "In Lean, `1 / 0 = 0` on `ℝ`, and `1 / p = 0` on `ℕ` for $p \\ge 2$.",
+          "here": "The cast `(p : ℝ)` selects real division, and `p.Prime` ensures $p \\ge 2 \\ne 0$."
+        }
+      ]
+    },
+    {
+      "kind": "piece",
+      "math": "Subtract [[a|$\\log(\\log x) + M$]] and bound the error by [[b|$C / \\log x$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "- Real.log (Real.log x) - M",
+          "b": "C / Real.log x"
+        }
+      },
+      "ask": "Does `|∑ ... - Real.log (Real.log x) - M| ≤ C / Real.log x` say the sum is $\\log\\log x + M + O(1/\\log x)$?",
+      "explain": "Subtraction associates to the left, so `S - log(log x) - M` equals `S - (log(log x) + M)`.",
+      "picture": {
+        "type": "bound",
+        "n": 10
+      },
+      "miss": [
+        {
+          "level": "easy",
+          "words": "Real.log (Real.log x)",
+          "text": "`Real.log` is the natural logarithm (base $e$), applied twice here.",
+          "here": "For $x \\ge 2$, $\\log x \\ge \\log 2 > 0$, so `Real.log (Real.log x)` never evaluates `Real.log` at $0$ or below."
+        }
+      ]
+    },
+    {
+      "kind": "whole",
+      "math": "[[a|There exist $M, C \\in \\mathbb{R}$ such that for all $x \\ge 2$]], [[b|$|\\sum_{p \\le x} 1/p - \\log\\log x - M| \\le C / \\log x$]].",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "theorem mertens_second : ∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →",
+          "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (p : ℝ) - Real.log (Real.log x) - M| ≤ C / Real.log x"
+        }
+      },
+      "ask": "Taken as a whole, does this theorem state Mertens' second theorem with unspecified constants $M$ and $C$?",
+      "explain": "Every term is evaluated strictly inside its genuine domain $x \\ge 2$, $p \\ge 2$, using standard Mathlib definitions.",
+      "miss": []
+    },
+    {
+      "kind": "source",
+      "math": "Mertens' second theorem (1874), with [[a|unspecified constants $M$ and $C$]] instead of explicit formulas.",
+      "lean": {
+        "from": "statement",
+        "mark": {
+          "a": "∃ M C : ℝ,"
+        }
+      },
+      "ask": "Is this unspecified-constants version the intended statement of Mertens' second theorem here?",
+      "explain": "The limit uniquely fixes $M$ as the Meissel–Mertens constant, though its closed formula is not part of this statement.",
+      "miss": []
+    }
+  ]
+}
