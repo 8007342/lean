@@ -752,18 +752,18 @@ end FourierBridge3
 
 open FourierBridge3
 
-/-- **M8:** Smooth 1-periodic divergence-free 3D initial data yield rapid-decay real divergence-free modes. -/
-theorem initial_data_to_modes3 {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
+/-- M8, and the modes are the Fourier coefficients of the components. -/
+theorem initial_data_to_modes3_coeff {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
     (hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀) :
-    ∃ m₀ : Mode3, RapidDecay3 m₀ ∧ IsRealMode3 m₀ ∧ IsDivFreeMode3 m₀ ∧
-      ∀ x, evalMode3 m₀ x = u₀ x := by
+    ∃ m₀ : Mode3, (∀ k i, m₀ k i = fourierCoeff3D (fun x => (u₀ x i : ℂ)) k) ∧ RapidDecay3 m₀ ∧
+      IsRealMode3 m₀ ∧ IsDivFreeMode3 m₀ ∧ ∀ x, evalMode3 m₀ x = u₀ x := by
   let g : Fin 3 → ClayNavierStokes.Space 3 → ℂ := fun i x => (u₀ x i : ℂ)
   have hg_smooth : ∀ i : Fin 3, ContDiff ℝ ∞ (g i) := fun i =>
     Complex.ofRealCLM.contDiff.comp ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hu₀.smooth)
   have hg_per : ∀ i : Fin 3, ClayNavierStokes.IsOnePeriodic (g i) := fun i x j => by
     simp [g, hu₀.isOnePeriodic x j]
   let m₀ : Mode3 := fun k i => fourierCoeff3D (g i) k
-  refine ⟨m₀, ?_, ?_, ?_, ?_⟩
+  refine ⟨m₀, fun _ _ => rfl, ?_, ?_, ?_, ?_⟩
   · -- RapidDecay3 m₀
     intro m
     unfold MemH3 vecNormSq3
@@ -827,5 +827,13 @@ theorem initial_data_to_modes3 {u₀ : ClayNavierStokes.Space 3 → ClayNavierSt
     have hsum := hasSum_fourier3_of_smooth_periodic (hg_smooth i) (hg_per i) x
     rw [hsum.tsum_eq]
     simp [g]
+
+/-- **M8:** Smooth 1-periodic divergence-free 3D initial data yield rapid-decay real divergence-free modes. -/
+theorem initial_data_to_modes3 {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
+    (hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀) :
+    ∃ m₀ : Mode3, RapidDecay3 m₀ ∧ IsRealMode3 m₀ ∧ IsDivFreeMode3 m₀ ∧
+      ∀ x, evalMode3 m₀ x = u₀ x := by
+  obtain ⟨m₀, -, h⟩ := initial_data_to_modes3_coeff hu₀
+  exact ⟨m₀, h⟩
 
 end LeanBoard.NS3D
