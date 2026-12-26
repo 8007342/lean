@@ -68,7 +68,13 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   no models of our own; try every existing judge.
 - **The second judge set** (2026-12-26, 40 items written by Codex, `lua scripts/judge.lua run --set codex`): the two judges that use only Lean are done.
   Refutation caught 5 of 20 wrong statements, "trivially true" none, and neither raised a false alarm; most items were not computable. An
-  abstention counts as "passed", so 20 of 20 passed says little. No model has judged this set yet. It has 10 sources with 4 variants each.
+  abstention counts as "passed", so 20 of 20 passed says little. The model results are in the next item. It has 10 sources with 4 variants each.
+- **A local model on the second set** (2026-12-26, Qwen4-35B-A3B, `JUDGE_THINK=0`): reading the Lean statement directly it caught 20 of 20
+  unfaithful items and passed 20 of 20 faithful ones, in 544 s. Translating back first (`back`) it caught 18 (missed cx-26, cx-31) and passed
+  18 (false alarms cx-17, cx-19), in 608 s. Limits: 10 sources with 4 variants each are not 40 independent items; it was one run; and on the
+  first set the same model, also without thinking, reading directly caught 23 of 24 but passed only 11 of 15, so the second set may be easier. Do not add the two sets together.
+  Proposal: the direct judge as a second reader that can raise a flag, never as the one that accepts a statement. A person and Lean's checks do that.
+  To do: `lua scripts/fermat_status.lua` and the page build, after the Sperner entry is committed.
 - **Fermat's observations** (`research/lean/fermat-observations.md`): all 48, with pages, 7 Mathlib twins, 8 ranked candidates for the board.
 - **Calibration, second half: passed (2026-12-24).** A slim agent (lean-prover, about 72k tokens, 20 tool calls, 8 minutes)
   that was not allowed to read our proofs wrote `Calibration/Blind.lean` (216 lines) from the statement, the library and the
