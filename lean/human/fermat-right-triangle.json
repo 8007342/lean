@@ -1,0 +1,56 @@
+{
+ "id": "fermat-right-triangle",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Three whole numbers",
+   "math": "Take any three [[a|whole numbers $x, y, z$ (positive, negative, or zero).]]",
+   "lean": { "from": "statement", "mark": { "a": "{x y z : ℤ}" } },
+   "explain": "`ℤ` is the whole numbers $\\dots, -2, -1, 0, 1, 2, \\dots$, with negatives. Lean fills in curly-brace inputs when the theorem is used.",
+   "miss": [
+    { "words": "{x y z : ℤ}", "text": "Curly braces `{...}` are not a set; they mark inputs that Lean fills in by itself.", "here": "The claim still covers every triple of integers $x, y, z$." }
+   ],
+   "ask": "Does `{x y z : ℤ}` cover every triple of positive, negative, or zero whole numbers x, y, z?"
+  },
+  {
+   "kind": "piece",
+   "title": "None of them is zero",
+   "math": "Assume [[a|$x \\ne 0$,]] [[b|$y \\ne 0$,]] and [[c|$z \\ne 0$.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hx : x ≠ 0)", "b": "(hy : y ≠ 0)", "c": "(hz : z ≠ 0)" } },
+   "explain": "Each condition before the colon is an assumption. For $x = 1, y = 0, z = 1$ we get $1^4 - 0^4 = 1^2$; for $x = 1, y = 1, z = 0$ we get $1^4 - 1^4 = 0^2$.",
+   "miss": [],
+   "ask": "Do these three assumptions rule out 0 for every one of x, y, and z?"
+  },
+  {
+   "kind": "piece",
+   "title": "The fourth-power equation",
+   "math": "Then [[a|$x^4 - y^4 \\ne z^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": "x ^ 4 - y ^ 4 ≠ z ^ 2" } },
+   "explain": "Because `x`, `y`, and `z` are in `ℤ`, `-` is ordinary signed subtraction. Powers bind tighter than `-`, and `≠` means “is not equal to”.",
+   "miss": [
+    { "words": "x ^ 4 - y ^ 4", "text": "Subtraction on `ℕ` stops at $0$, while subtraction on `ℤ` allows negative numbers.", "here": "Because $x$ and $y$ are in `ℤ`, $1^4 - 2^4 = -15$, not $0$." }
+   ],
+   "ask": "Does `x ^ 4 - y ^ 4 ≠ z ^ 2` use signed subtraction, so 1⁴ − 2⁴ = −15?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "For all [[a|nonzero integers $x, y, z$,]] [[b|$x^4 - y^4 \\ne z^2$.]]",
+   "lean": { "from": "statement", "mark": { "a": "{x y z : ℤ} (hx : x ≠ 0) (hy : y ≠ 0) (hz : z ≠ 0) :", "b": "x ^ 4 - y ^ 4 ≠ z ^ 2" } },
+   "explain": "Replacing any of $x, y, z$ by its negative leaves $x^4$, $y^4$, and $z^2$ unchanged. So ruling out nonzero integers rules out positive ones too.",
+   "picture": { "type": "implies", "if": "x, y, z are all nonzero integers", "then": "x⁴ − y⁴ ≠ z²", "not": "at least one of x, y, z is 0" },
+   "miss": [],
+   "ask": "Taken as a whole, does the Lean forbid every nonzero integer solution to x⁴ − y⁴ = z²?"
+  },
+  {
+   "kind": "source",
+   "title": "Fermat’s right-triangle theorem",
+   "math": "Fermat (note on Diophantus, printed 1670): no right triangle with whole sides has square area, here stated as $x^4 - y^4 \\ne z^2$.",
+   "lean": { "from": "statement" },
+   "explain": "Fermat stated the theorem for right triangles with whole sides. If legs $a, b$ and hypotenuse $c$ have area $s^2$, then $c^4 - (2s)^4 = (a^2 - b^2)^2$; that link is not proved here.",
+   "miss": [],
+   "ask": "Does forbidding nonzero integer solutions to x⁴ − y⁴ = z² capture Fermat’s right-triangle theorem?",
+   "unsure": "If you do not know Fermat’s right-triangle theorem, “Not sure” is the right answer."
+  }
+ ]
+}

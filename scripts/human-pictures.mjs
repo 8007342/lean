@@ -25,13 +25,19 @@ export const FUNCTIONS = {
 const and = (list, word = 'and') => (list.length < 2 ? String(list[0] ?? 'none') : `${list.slice(0, -1).join(', ')} ${word} ${list.at(-1)}`);
 const text = (x, y, s, cls = '', anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ''}>${esc(s)}</text>`;
 const cell = (x, y, w, h, s, cls) => `<rect class="${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/>${text(x + w / 2, y + h / 2 + 5, s, 'num')}`;
-const draw = (w, h, label, body, caption) => `<figure class="pic"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>\n<figcaption>${esc(caption)}</figcaption></figure>`;
+const draw = (w, h, label, body, caption) => `<figure class="pic"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${body}</svg>\n<figcaption>${esc(caption).replace(/`([^`]+)`/g, '<code>$1</code>')}</figcaption></figure>`;
 // Numbers left out by the statement, and the bound, as they stand in the Lean.
 const inSet = (lean) => lean.match(/\{(\d+(?:,\s*\d+)*)\}/)?.[1].split(',').map(Number) ?? [];
 const below = (lean) => { const m = lean.match(/(\d+) < /); if (!m) throw new Error('no “1 < …” in this Lean'); return Number(m[1]); };
 
+/** The numbers of `Finset.Ioc from to` or `Finset.Icc from to` in ℕ. With a real x ≥ 0 the upper end is ⌊x⌋₊. */
+export function interval({ set, from, to, x }) {
+  const end = x === undefined ? to : Math.floor(x), first = set === 'Ioc' ? from + 1 : from;
+  return { end, all: upTo(end + 1).filter((m) => m >= first) };
+}
+const MOST_TICKS = 16; // more numbers than this cannot be read on a phone
 // What each picture needs from the data. `f` is the name of a function above.
-const NEEDS = { factors: ['n', 'k'], range: ['n', 'k'], divides: ['n', 'k'], sup: ['f', 'name', 'n', 'to'], outside: ['to'], bound: ['f', 'name', 'from', 'to'], implies: ['if', 'then', 'not'] };
+const NEEDS = { factors: ['n', 'k'], range: ['n', 'k'], divides: ['n', 'k'], sup: ['f', 'name', 'n', 'to'], outside: ['to'], bound: ['f', 'name', 'from', 'to'], implies: ['if', 'then', 'not'], interval: ['set', 'from'] };
 const TYPES = {
   factors({ n, k }) {
     const m = n + k, all = factors(m), one = primes(m), w = 44, x = (i) => 96 + i * 62;
@@ -76,6 +82,31 @@ const TYPES = {
       + `<path class="line" d="M10 ${base} H316"/><path class="line strong" d="M10 ${base - b * h} H316"/>` + text(4, base - b * h + 5, b, 'num') + text(4, base + 17, 'n');
     return [320, base + 26, `For n = ${and(list)}, ${name}(n) is ${and(v)}. Each is more than ${b}.`, body,
       `The height of a bar is ${name}(n), for each n from ${from} to ${to} that is not left out. The thick line is at ${b}. Every bar must go above it: to reach it is not enough. These are examples, not the proof.`];
+  },
+  interval(p, lean) {
+    const { set, from, to, x, only } = p, no = (why) => { throw new Error(`the picture “interval”: ${why}`); }, whole = (m) => Number.isInteger(m) && m >= 0;
+    if (!['Ioc', 'Icc'].includes(set)) no(`"set" is ${set}, not Ioc or Icc`);
+    if (!whole(from)) no('"from" must be a natural number');
+    if ((to === undefined) === (x === undefined)) no('it needs either "to", a natural number, or "x", a real number whose ⌊x⌋₊ is the upper end');
+    if (to !== undefined && !whole(to)) no('"to" must be a natural number');
+    if (x !== undefined && !(typeof x === 'number' && x >= 0 && x < 1e6)) no('"x" must be a number, and not negative');
+    if (only !== undefined && only !== 'prime') no(`"only" is ${only}, and the one choice is prime`);
+    // The picture must be about this Lean: the same kind of interval, of natural numbers, with the same lower end and ⌊ ⌋₊ if x is given.
+    const there = lean.match(new RegExp(`(?<!\\bSet\\.)\\b${set}\\s+(\\S+)`));
+    if (!there) no(`there is no Finset.${set} in this Lean`);
+    if (/^\d+$/.test(there[1]) && Number(there[1]) !== from) no(`"from" is ${from}, but the Lean has ${set} ${there[1]}`);
+    if (x !== undefined && !lean.includes('⌋₊')) no('"x" is given, but there is no ⌊…⌋₊ in this Lean');
+    if (only && !/\.Prime\b/.test(lean)) no('"only" is prime, but there is no .Prime in this Lean');
+    const { end, all } = interval(p), kept = only ? all.filter((m) => primes(m).length === 1 && factors(m).length === 1) : all;
+    const left = Math.max(0, Math.min(from, end) - 1), ticks = upTo(Math.max(from, end) + 2).filter((m) => m >= left);
+    if (ticks.length > MOST_TICKS) no(`${ticks.length} numbers, and ${MOST_TICKS} is the most: take closer ends`);
+    const step = 290 / (ticks.length - 1), at = (m) => (15 + (m - left) * step).toFixed(1), r = Math.min(8, step * 0.38).toFixed(1), y = 62, top = `⌊${x}⌋₊ = ${end}`;
+    const body = ticks.map((m) => `<path class="line" d="M${(Number(at(m)) + Number(r)).toFixed(1)} ${y} H${m === ticks.at(-1) ? 318 : (Number(at(m + 1)) - Number(r)).toFixed(1)}"/>${kept.includes(m) ? `<g class="dot"><circle cx="${at(m)}" cy="${y}" r="${r}"/></g>` : `<circle class="out" cx="${at(m)}" cy="${y}" r="${r}"/>`}${text(at(m), y + 26, m, kept.includes(m) ? 'num' : '')}`).join('')
+      + (x === undefined ? '' : `<path class="line strong" d="M${at(x)} ${y - 26} V${y + 11}"/>${text(Math.min(270, Math.max(50, at(x))), y - 34, `x = ${x}`, 'num')}`);
+    const name = `${set} ${from} ${end}`, ends = end < from ? `The upper end ${end} is below ${from}, so it holds no number.`
+      : `${from} is ${all.includes(from) ? 'in' : 'out'}, ${end === from ? '' : `${end} is ${all.includes(end) ? 'in' : 'out'}, `}and ${end + 1} is out.`;
+    const what = only ? 'primes' : 'numbers', list = kept.length ? `the ${what} in it, ${and(kept)}.` : `none, because it has no ${what}.`;
+    return [320, 100, `${x === undefined ? '' : `${top}. `}${name}: ${ends} Full dots: ${list}`, body, `${x === undefined ? '' : `For x = ${x} the upper end is \`⌊${x}⌋₊\` = ${end}. `}\`${name}\`: ${ends}${only && all.length ? ` It holds ${all.length === 1 ? 'only' : 'every number from'} ${all.length === 1 ? all[0] : `${all[0]} to ${all.at(-1)}`}.` : ''} Full dots: ${list}`];
   },
   implies(p) {
     const row = (y, a, b, cls) => `<rect class="${cls}" x="4" y="${y}" width="312" height="70" rx="8"/>${text(160, y + 28, a, 'num')}${text(160, y + 53, b, cls === 'in' ? 'num' : '')}`;

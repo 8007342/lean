@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: Example: the primes never run out · Human Needed</title><meta name="description" content="Step 3 of 3. Three questions: yes, no or not sure.">
+<title>Every starting number: Example: the primes never run out · Human Needed</title><meta name="description" content="Question 1 of 4. Does (n : ℕ) cover every whole number from 0 upward, not just one fixed number?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#00717a;--ad:#5fd0d8"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,50 +38,32 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/example-exists-prime-ge/">1 The claim</a></li><li><a href="/human-needed/example-exists-prime-ge/compare/">2 Compare</a></li><li><a href="/human-needed/example-exists-prime-ge/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Example: the primes never run out</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Do the words and the Lean statement say the same?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Were these pages clear? If not, where did we lose you?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>For every natural number <math><mi>n</mi></math> (0, 1, 2, 3 and so on) there is a prime <span class="keep"><math><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow></math>,</span> that is, a prime that is <math><mi>n</mi></math> or larger.</p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- Euclid: above every natural number there is a prime. -/</span>
-<span class="h2">theorem</span><span class="h4"> exists_prime_ge</span> (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p><a href="/human-needed/example-exists-prime-ge/compare/">All the explanations</a></p></details>
+<p class="kicker">Example: the primes never run out. <strong>Question 1 of 4</strong>, a piece of the claim</p>
+<h1>Every starting number</h1>
+<div class="far" aria-hidden="true"><i style="width:25%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>For every <mark class="m-a"><b>a</b>&#8288;whole number <math><mi>n</mi></math> <span class="keep">(<math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi>…</mi></mrow></math>),</span></mark> there is a prime at least <span class="keep"><math><mi>n</mi></math>.</span></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> exists_prime_ge</span> <mark class="m-a"><b>a</b>(n : ℕ)</mark> : ∃ p, n ≤ p ∧ p.Prime</code></pre></div>
+<p><strong>How to read the marked part.</strong> An input before the colon means “for every”. <code>ℕ</code> is the whole numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi>…</mi></mrow></math>,</span> starting at <span class="keep"><math><mn>0</mn></math>.</span></p>
 
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Example%3A%20the%20primes%20never%20run%20out&amp;theorem=Example%3A%20the%20primes%20never%20run%20out%20(example-exists-prime-ge)&amp;commit=4f5e2ad5c7048f95b2d44c18a882f5d43a4f1ac0&amp;hash=LeanBoard%2FStatements%2FExistsPrimeGe.lean%20a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b&amp;answers=1.%20Do%20the%20words%20and%20the%20Lean%20statement%20say%20the%20same%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20If%20n%20is%20itself%20a%20prime%2C%20may%20p%20be%20equal%20to%20n%3F%20Do%20the%20words%20and%20the%20Lean%20agree%20on%20this%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Were%20these%20pages%20clear%3F%20If%20not%2C%20where%20did%20we%20lose%20you%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Example: the primes never run out
-https://lean.tlatoani.net/human-needed/example-exists-prime-ge/
-Commit: 4f5e2ad5c7048f95b2d44c18a882f5d43a4f1ac0
-Hash:
-LeanBoard/Statements/ExistsPrimeGe.lean a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b
 
-1. Do the words and the Lean statement say the same?
-Yes / no / not sure: 
-
-2. If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?
-Yes / no / not sure: 
-
-3. Were these pages clear? If not, where did we lose you?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/4f5e2ad5c7048f95b2d44c18a882f5d43a4f1ac0/lean/LeanBoard/Statements/ExistsPrimeGe.lean">ExistsPrimeGe.lean</a>, fingerprint <code title="a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b">a3c798256bfe…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/example-exists-prime-ge/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>For every natural number <math><mi>n</mi></math> (0, 1, 2, 3 and so on) there is a prime <span class="keep"><math><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow></math>,</span> that is, a prime that is <math><mi>n</mi></math> or larger.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div></dl>
+</details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>ℕ</code></p><p>In Lean the natural numbers start at 0, not at 1.</p><p>So <math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math> is included; for <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math>,</span> the first prime is <span class="keep"><math><mn>2</mn></math>.</span></p></div>
+<section class="ask"><h2>Does <code>(n : ℕ)</code> cover every whole number from 0 upward, not just one fixed number?</h2>
+<div id="card" data-js hidden data-key="794972232a69e2ee" data-n="1" data-next="/human-needed/example-exists-prime-ge/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/example-exists-prime-ge/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/example-exists-prime-ge/compare/">Back: compare</a> <a href="/human-needed/example-exists-prime-ge/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/example-exists-prime-ge/">the proof, explained</a>.</p></footer>
 </body></html>

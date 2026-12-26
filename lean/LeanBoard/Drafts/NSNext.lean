@@ -1,19 +1,13 @@
 import Mathlib
 import LeanBoard.Defs.ClayNavierStokes
+import LeanBoard.NS3D.Defs
 
 /-!
 # DRAFT: Next Large Navier–Stokes Goal — 3D Local Smooth Regularity & Enstrophy Continuation (`𝕋³`)
 
 **Status: DRAFT (plan A6, `plan/ns-next.md`).** Every milestone statement below compiles in Lean 4.37.1
 with `sorry` (except the final Phase 1 assembly `ns3d_local_regularity`, already proved from `M8`, `M9`,
-`M11`). Nothing here is claimed proved.
-
-## Route
-- **Phase 1 (`M1`–`M12`):** Local-in-time smooth 1-periodic solutions for 3D unforced Navier–Stokes on
-  `𝕋³ = (ℝ/ℤ)³` for every `ν > 0` and every smooth 1-periodic divergence-free `u₀ : Space 3 → Space 3`.
-  Uses the exact 3D Fourier–Galerkin lift of `LeanBoard/NS2D/` plus a Riccati `H²` local time `T* > 0`.
-- **Phase 2 (`E1`–`E4`):** "Bounded enstrophy implies smooth" in 3D on `𝕋³`: any smooth 1-periodic 3D
-  Navier–Stokes solution on `[0, T)` with uniformly bounded `H¹` (enstrophy) extends smoothly to `[0, T + δ]`.
+`M11`). Shared definitions live in `lean/LeanBoard/NS3D/Defs.lean`. Nothing here is claimed proved.
 -/
 
 open MeasureTheory Set Filter Topology Complex
@@ -21,118 +15,7 @@ open scoped BigOperators ContDiff Laplacian
 
 namespace LeanBoard.Drafts.NS3D
 
-/-! ## Shared 3D Periodic Statement Definitions (pure `ClayNavierStokes` vocabulary) -/
-
-/-- A smooth, 1-periodic solution `(v, p)` to the unforced 3D Navier–Stokes equations on the closed
-time interval `[0, T]` (`T > 0`), mirroring `ClayNavierStokes.NavierStokesExistenceAndSmoothnessPeriodic`. -/
-structure LocalNavierStokesPeriodic
-    (nu T : ℝ) (u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3)
-    (v : ClayNavierStokes.Space 3 → ℝ → ClayNavierStokes.Space 3)
-    (p : ClayNavierStokes.Space 3 → ℝ → ℝ) : Prop where
-  navier_stokes : ∀ x, ∀ t ∈ Icc (0 : ℝ) T,
-    derivWithin (v x ·) (Icc 0 T) t + fderiv ℝ (v · t) x (v x t) =
-      nu • Δ (v · t) x - gradient (p · t) x
-  div_free : ∀ x, ∀ t ∈ Icc (0 : ℝ) T, ClayNavierStokes.divergence (v · t) x = 0
-  initial_condition : ∀ x, v x 0 = u₀ x
-  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Icc 0 T)
-  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Icc 0 T)
-  isOnePeriodic_velocity : ∀ t ∈ Icc (0 : ℝ) T, ClayNavierStokes.IsOnePeriodic (v · t)
-  isOnePeriodic_pressure : ∀ t ∈ Icc (0 : ℝ) T, ClayNavierStokes.IsOnePeriodic (p · t)
-
-/-- A smooth, 1-periodic solution `(v, p)` to the unforced 3D Navier–Stokes equations on the half-open
-time interval `[0, T)` (`T > 0`), used for the Phase 2 continuation criterion. -/
-structure HalfOpenNavierStokesPeriodic
-    (nu T : ℝ) (u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3)
-    (v : ClayNavierStokes.Space 3 → ℝ → ClayNavierStokes.Space 3)
-    (p : ClayNavierStokes.Space 3 → ℝ → ℝ) : Prop where
-  navier_stokes : ∀ x, ∀ t ∈ Ico (0 : ℝ) T,
-    derivWithin (v x ·) (Ico 0 T) t + fderiv ℝ (v · t) x (v x t) =
-      nu • Δ (v · t) x - gradient (p · t) x
-  div_free : ∀ x, ∀ t ∈ Ico (0 : ℝ) T, ClayNavierStokes.divergence (v · t) x = 0
-  initial_condition : ∀ x, v x 0 = u₀ x
-  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Ico 0 T)
-  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Ico 0 T)
-  isOnePeriodic_velocity : ∀ t ∈ Ico (0 : ℝ) T, ClayNavierStokes.IsOnePeriodic (v · t)
-  isOnePeriodic_pressure : ∀ t ∈ Ico (0 : ℝ) T, ClayNavierStokes.IsOnePeriodic (p · t)
-
-/-! ## Shared 3D Fourier-Mode Working Definitions on `𝕋³ = (ℝ/ℤ)³` -/
-
-abbrev Freq3 := Fin 3 → ℤ
-
-def freqNormSq3 (k : Freq3) : ℝ :=
-  (k 0 : ℝ) ^ 2 + (k 1 : ℝ) ^ 2 + (k 2 : ℝ) ^ 2
-
-def sobolevWeight3 (k : Freq3) : ℝ :=
-  1 + freqNormSq3 k
-
-def freqBox3 (N : ℕ) : Finset Freq3 :=
-  Fintype.piFinset fun _ : Fin 3 => Finset.Icc (-(N : ℤ)) (N : ℤ)
-
-abbrev Mode3 := Freq3 → Fin 3 → ℂ
-
-def IsRealMode3 (u : Mode3) : Prop :=
-  ∀ k i, u (-k) i = star (u k i)
-
-def IsDivFreeMode3 (u : Mode3) : Prop :=
-  ∀ k, (k 0 : ℂ) * u k 0 + (k 1 : ℂ) * u k 1 + (k 2 : ℂ) * u k 2 = 0
-
-def SupportedIn3 (N : ℕ) (u : Mode3) : Prop :=
-  ∀ k, k ∉ freqBox3 N → u k = 0
-
-noncomputable def vecNormSq3 (w : Fin 3 → ℂ) : ℝ :=
-  ‖w 0‖ ^ 2 + ‖w 1‖ ^ 2 + ‖w 2‖ ^ 2
-
-def vecInner3 (w z : Fin 3 → ℂ) : ℂ :=
-  w 0 * star (z 0) + w 1 * star (z 1) + w 2 * star (z 2)
-
-noncomputable def sobolevNormSq3 (s : ℝ) (u : Mode3) : ℝ :=
-  ∑' k : Freq3, sobolevWeight3 k ^ s * vecNormSq3 (u k)
-
-def MemH3 (s : ℝ) (u : Mode3) : Prop :=
-  Summable fun k : Freq3 => sobolevWeight3 k ^ s * vecNormSq3 (u k)
-
-def RapidDecay3 (u : Mode3) : Prop :=
-  ∀ m : ℕ, MemH3 (m : ℝ) u
-
-noncomputable def truncBox3 (N : ℕ) (u : Mode3) : Mode3 :=
-  fun k => if k ∈ freqBox3 N then u k else 0
-
-noncomputable def laplacianMode3 (u : Mode3) : Mode3 :=
-  fun k i => (-(2 * Real.pi) ^ 2 * freqNormSq3 k : ℂ) * u k i
-
-noncomputable def lerayAt3 (k : Freq3) (w : Fin 3 → ℂ) : Fin 3 → ℂ :=
-  if k = 0 then w
-  else
-    let dot : ℂ := (k 0 : ℂ) * w 0 + (k 1 : ℂ) * w 1 + (k 2 : ℂ) * w 2
-    fun i => w i - (dot / (freqNormSq3 k : ℂ)) * (k i : ℂ)
-
-noncomputable def lerayMode3 (u : Mode3) : Mode3 :=
-  fun k => lerayAt3 k (u k)
-
-noncomputable def advectMode3 (u w : Mode3) : Mode3 :=
-  fun k j =>
-    (2 * Real.pi * Complex.I) *
-      ∑' m : Freq3,
-        ((u m 0 * ((k 0 - m 0 : ℤ) : ℂ) +
-          u m 1 * ((k 1 - m 1 : ℤ) : ℂ) +
-          u m 2 * ((k 2 - m 2 : ℤ) : ℂ)) * w (k - m) j)
-
-noncomputable def galerkinNonlin3 (N : ℕ) (u w : Mode3) : Mode3 :=
-  truncBox3 N (lerayMode3 (advectMode3 u w))
-
-def IsGalerkinSol3 (N : ℕ) (nu : ℝ) (u₀ : Mode3) (u : ℝ → Mode3) : Prop :=
-  (∀ t ≥ 0, SupportedIn3 N (u t) ∧ IsRealMode3 (u t) ∧ IsDivFreeMode3 (u t)) ∧
-  u 0 = truncBox3 N u₀ ∧
-  ∀ t ≥ 0, ∀ k ∈ freqBox3 N, ∀ i : Fin 3,
-    HasDerivWithinAt (fun τ => u τ k i)
-      ((nu : ℂ) * laplacianMode3 (u t) k i - galerkinNonlin3 N (u t) (u t) k i)
-      (Ici 0) t
-
-noncomputable def evalMode3 (u : Mode3) (x : ClayNavierStokes.Space 3) : ClayNavierStokes.Space 3 :=
-  (EuclideanSpace.equiv (Fin 3) ℝ).symm fun i =>
-    (∑' k : Freq3, u k i *
-      Complex.exp (2 * Real.pi * Complex.I *
-        ((k 0 : ℂ) * (x 0 : ℂ) + (k 1 : ℂ) * (x 1 : ℂ) + (k 2 : ℂ) * (x 2 : ℂ)))).re
+open LeanBoard.NS3D
 
 /-! ## Phase 1 (`M3`–`M12`): Local Smooth 3D Periodic Navier–Stokes on `𝕋³` -/
 

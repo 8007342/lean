@@ -75,3 +75,12 @@ Being the first with a result matters little; our way of working and the layer f
 | H2 | Antigravity | Cards for `example-exists-prime-ge`, `fermat-right-triangle`, `mertens-first`, `mertens-second`, `mertens-third`: one file each in `lean/human/`, format in section 5 of the design | the marks occur in the Lean, each line is covered |
 | H3 | Copilot | `lean/human/common.json`: 12 to 15 common traps of Lean, each with an example that Lean evaluates | `lean/human/CommonTest.lean` compiles |
 | H4 | Codex | Attack the cards of H1 and H2: what could a reader accept that is wrong? | `research/lean/human-cards-review.md` |
+
+## Assigned on 2026-12-26, 22:54 UTC
+
+| Forge | Now | Then |
+|---|---|---|
+| Codex | C5: attack the 2D theorem, `research/lean/ns-2d-audit.md` on `work/4068-atk2`. It gates the full check and the release | H4, then push C1 (`work/4044-swrm`) |
+| Antigravity | H2: five card files to the final format on `work/4065-hcrd` | 3D for a short time, `plan/ns-next.md`: M3, M4, M8, M10 |
+| Copilot | push the P/NP draft as it is (`work/4047-pnpc`), without the membership witnesses | H3: six common Lean pitfalls on `work/4069-cmon` |
+| Claude, subagents | D1: the board entry of the 2D theorem on `work/4067-bd2d`; the picture `interval` for the cards on `work/4064-crds` | the full check, after C5 |
