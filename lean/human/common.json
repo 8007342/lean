@@ -1,0 +1,67 @@
+{
+ "about": "Shared by the cards in lean/human/<id>.json (openspec/changes/human-proof-cards/design.md, section 5). traps: a fact about Lean that surprises people, in general words, with an example that Lean checks in scripts/human-cards.test.mjs. The card says in its own words what the trap does there, and whether it changes the meaning there (design section 3). signs: a sign, its reading and the regular expression that finds it in Lean code, as in the glossary of lean/review-guide.json, which comes first.",
+ "traps": {
+  "zero-no-prime-factors": {
+   "text": "In mathematics every prime divides 0. In Lean the set `primeFactors` of 0 is empty.",
+   "example": "example : (0 : ℕ).primeFactors = ∅ ∧ ∀ p : ℕ, p.Prime → p ∣ 0 := by simp"
+  },
+  "range-stops-before": {
+   "text": "`range k` starts at 0 and stops before $k$. For example, `range 3` holds 0, 1 and 2.",
+   "example": "example : Finset.range 3 = {0, 1, 2} := by decide"
+  },
+  "filter-keeps": {
+   "text": "`filter` keeps what passes the test. It does not take it away.",
+   "example": "example : ({1, 2, 3} : Finset ℕ).filter (fun x => x < 3) = {1, 2} := by decide"
+  },
+  "sum-before-divides": {
+   "text": "Lean adds first, then asks if a number divides, and applies `¬` (“not”) last.",
+   "example": "example (p n i : ℕ) : (¬ p ∣ n + i) = ¬ (p ∣ (n + i)) := rfl"
+  },
+  "for-all-in-nothing": {
+   "text": "If a list is empty, “for every $i$ in the list” is true, whatever is asked of $i$.",
+   "example": "example (P : ℕ → Prop) : ∀ i ∈ Finset.range 0, P i := by simp"
+  },
+  "sup-without-bound": {
+   "text": "Among the plain natural numbers `ℕ`, Lean’s supremum of values without a bound is 0. In `ℕ∞` it is infinity.",
+   "example": "example : (⨆ k : ℕ, k) = 0 ∧ (⨆ k : ℕ, (k : ℕ∞)) = ⊤ := by\n  refine ⟨?_, by simpa using ENat.iSup_natCast⟩\n  rw [iSup, Nat.sSup_of_not_bddAbove]; simpa using not_bddAbove_univ (α := ℕ)"
+  },
+  "naturals-from-zero": {
+   "text": "In Lean the natural numbers start at 0, not at 1.",
+   "example": "example : (0 : ℕ) + 1 = 1 ∧ ∀ n : ℕ, 0 ≤ n := by simp"
+  },
+  "infinity-is-more": {
+   "text": "In `ℕ∞`, infinity is a value like the others, and it is more than every number.",
+   "example": "example (m : ℕ) : (m : ℕ∞) < ⊤ := by simp"
+  },
+  "arrow-one-way": {
+   "text": "`A → B` says nothing about the case where $A$ is false.",
+   "example": "example : (False → False) ∧ (False → True) := by decide"
+  }
+ },
+ "signs": [
+  ["`def name (n k : ℕ) : ℕ := …`", "A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after `:=` the result.", "^(?:noncomputable )?(?:def|abbrev) "],
+  ["`noncomputable`", "Lean has no recipe that computes the value. It changes nothing in what the definition says.", "^noncomputable "],
+  ["`¬ A`", "“Not $A$.”", "¬"],
+  ["`p ∣ m`", "“$p$ divides $m$”, without remainder.", "∣"],
+  ["`i ∈ S` and `n ∉ S`", "“$i$ is in $S$” and “$n$ is not in $S$”.", "[∈∉]"],
+  ["`{0, 1, 2} : Finset ℕ`", "The finite set of the natural numbers 0, 1 and 2.", ": Finset ℕ\\)"],
+  ["`range k`", "The numbers $0, 1, \\dots, k-1$.", "\\brange\\b"],
+  ["`m.primeFactors`", "The set of primes that divide $m$. Each is in it once.", "\\.primeFactors\\b"],
+  ["`S.filter (fun p => …)`", "Those $p$ in $S$ for which the test after `=>` is true.", "\\.filter\\b"],
+  ["`S.card`", "How many things are in the finite set $S$.", "\\.card\\b"],
+  ["`⨆ k, …`", "The supremum over all $k$: the smallest value that is not exceeded for any $k$.", "⨆"],
+  ["`ℕ∞`", "The natural numbers with infinity added.", "ℕ∞"],
+  ["`{x y : ℤ}`", "Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.", "\\{\\p{L}[^{}|]* : "],
+  ["`a ≠ b`", "“$a$ is not equal to $b$.”", "≠"],
+  ["`x ^ 4`", "$x^4$. A power is taken before `-`, `*` and `/`.", "\\^"],
+  ["`p.Prime`", "“$p$ is a prime”: at least 2, and divided only by 1 and itself.", "\\.Prime\\b"],
+  ["`∑ p ∈ S, f p`", "The sum of $f(p)$ over all $p$ in the finite set $S$. It ends before the next `-` or `+` outside brackets.", "∑"],
+  ["`∏ p ∈ S, f p`", "The product of $f(p)$ over all $p$ in the finite set $S$. For an empty set it is 1.", "∏"],
+  ["`p ∈ S with p.Prime`", "Only those $p$ in $S$ that are prime. After `with` stands a test.", "\\bwith\\b"],
+  ["`Finset.Ioc a b`", "The whole numbers after $a$, up to and with $b$: $a$ is out, $b$ is in.", "\\bIoc\\b"],
+  ["`⌊x⌋₊`", "$x$ rounded down to a natural number: `⌊5.7⌋₊` is 5. For negative $x$ it is 0.", "⌋₊"],
+  ["`Real.log x`", "The natural logarithm of $x$, with base $e$.", "\\bReal\\.log\\b"],
+  ["`|a|`", "The absolute value of $a$: its distance from 0.", "\\|[^|{}]+\\|"],
+  ["`Tendsto f atTop (𝓝 c)`", "“$f(x)$ tends to $c$ as $x$ grows without end.” `atTop` says how $x$ moves, and `𝓝 c` where $f(x)$ ends up: as near to $c$ as you like.", "\\bTendsto\\b"]
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "id": "example-exists-prime-ge",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Every starting number",
+   "math": "For every [[a|whole number $n$ ($0, 1, 2, 3, \\dots$),]] there is a prime at least $n$.",
+   "lean": { "from": "statement", "mark": { "a": "(n : ℕ)" } },
+   "explain": "An input before the colon means “for every”. `ℕ` is the whole numbers $0, 1, 2, 3, \\dots$, starting at $0$.",
+   "picture": { "type": "line", "set": "ℕ", "to": 10 },
+   "miss": [
+    { "common": "naturals-from-zero", "words": "ℕ", "here": "So $n = 0$ is included; for $n = 0$, the first prime is $2$." }
+   ],
+   "ask": "Does `(n : ℕ)` cover every whole number from 0 upward, not just one fixed number?"
+  },
+  {
+   "kind": "piece",
+   "title": "A prime at least n",
+   "math": "There is a whole number $p$ with [[a|$p \\ge n$]] such that [[b|$p$ is prime.]]",
+   "lean": { "from": "statement", "mark": { "a": "n ≤ p", "b": "p.Prime" } },
+   "explain": "`∃` means “there is” and `∧` means “and”. From `n ≤ p`, Lean reads `p` as a whole number. For $n = 10$, $p = 11$ works.",
+   "picture": { "type": "line", "set": "ℕ", "atLeast": 7, "to": 17, "only": "prime" },
+   "miss": [
+    { "words": "n ≤ p", "text": "`≤` allows $p = n$, not only $p > n$.", "here": "For $n = 7$, $p = 7$ is allowed." },
+    { "words": "p.Prime", "text": "`p.Prime` means $p \\ge 2$ with only $1$ and $p$ as divisors.", "here": "So $0$ and $1$ are not counted as primes." }
+   ],
+   "ask": "Does `∃ p, n ≤ p ∧ p.Prime` ask for a whole number p at least n that is prime?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|For every whole number $n \\ge 0$,]] [[b|there is a prime $p$ at least $n$.]]",
+   "lean": { "from": "statement", "mark": { "a": "(n : ℕ) :", "b": "∃ p, n ≤ p ∧ p.Prime" } },
+   "explain": "The colon splits the input `(n : ℕ)` from the claim `∃ p, n ≤ p ∧ p.Prime`. For $n = 100$, the first such prime is $101$.",
+   "picture": { "type": "points", "f": "nextPrime", "at": [0, 3, 4, 7, 8, 10, 14, 18] },
+   "miss": [],
+   "ask": "Taken as a whole, does the Lean say that for every whole number n, some prime is at least n?"
+  },
+  {
+   "kind": "source",
+   "title": "Euclid’s theorem",
+   "math": "Euclid’s theorem (Elements, Book IX, Proposition 20): there are infinitely many primes.",
+   "lean": { "from": "statement" },
+   "explain": "Euclid wrote that primes outnumber any finite list of primes. Here we state instead that some prime is at least any given whole number $n$.",
+   "miss": [],
+   "ask": "Does “for every whole number n, there is a prime at least n” say the same as Euclid’s theorem?",
+   "unsure": "If you are not sure how Euclid stated it, “Not sure” is the right answer."
+  }
+ ]
+}

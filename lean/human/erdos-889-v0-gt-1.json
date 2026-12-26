@@ -1,0 +1,101 @@
+{
+ "id": "erdos-889-v0-gt-1",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "Which primes are counted",
+   "math": "Take [[a|the primes that divide $n+k$.]] Then $v(n,k)$ is [[b|the number]] of those that divide none of $n, n+1, \\dots, n+k-1$.",
+   "lean": { "from": "v", "mark": { "a": "(n + k).primeFactors", "b": ".card" } },
+   "explain": "`(n + k).primeFactors` is the set of primes that divide $n+k$. A set holds each thing only once. `.card` says how many things are in a set. What stands between the two marks is for the next two questions.",
+   "picture": { "type": "factors", "n": 17, "k": 3 },
+   "miss": [
+    { "common": "zero-no-prime-factors", "words": "(n + k).primeFactors", "here": "This concerns only $n = k = 0$, where Lean’s $v(0,0)$ is 0. The theorem leaves out $n = 0$." }
+   ],
+   "ask": "Do both sides count each prime that divides n + k once, however often it divides?"
+  },
+  {
+   "kind": "definition",
+   "title": "The earlier numbers",
+   "math": "$v(n,k)$ is the number of primes that divide $n+k$, but only of those that divide none of [[a|$n, n+1, \\dots, n+k-1$.]]",
+   "lean": { "from": "v", "mark": { "a": ["i ∈ range k", "n + i"] } },
+   "explain": "`range k` holds the numbers $0, 1, \\dots, k-1$, and `i ∈ range k` says that $i$ is one of them. So `n + i` runs through $n, n+1, \\dots, n+k-1$.",
+   "picture": { "type": "range", "n": 17, "k": 3 },
+   "miss": [
+    { "common": "range-stops-before", "words": "range k", "here": "So Lean tests $n$ itself, and it does not test $n+k$." },
+    { "common": "for-all-in-nothing", "words": "∀ i ∈ range k", "here": "`range 0` is empty. So for $k = 0$ and $n > 0$ Lean counts every prime that divides $n$." }
+   ],
+   "ask": "Are these the same numbers on both sides: with n, and without n + k?"
+  },
+  {
+   "kind": "definition",
+   "title": "Which primes are kept",
+   "math": "$v(n,k)$ is the number of primes that divide $n+k$, but [[a|only of those]] that [[b|divide none of $n, n+1, \\dots, n+k-1$.]]",
+   "lean": { "from": "v", "mark": { "a": ".filter", "b": "∀ i ∈ range k, ¬ p ∣ n + i" } },
+   "explain": "`filter` puts each prime $p$ to a test, which stands after `fun p =>`. The test here reads: for every $i$ in `range k`, $p$ does not divide $n+i$. As before, `n + i` runs through $n, n+1, \\dots, n+k-1$.",
+   "picture": { "type": "divides", "n": 17, "k": 3 },
+   "miss": [
+    { "common": "filter-keeps", "words": ".filter", "here": "So a prime stays if it divides none of the earlier numbers." },
+    { "common": "sum-before-divides", "words": "¬ p ∣ n + i", "here": "So this says that $p$ does not divide the sum $n+i$. It is not “$p$ divides $n$, plus $i$”." }
+   ],
+   "ask": "Is a prime dropped on both sides as soon as it divides one of the earlier numbers, and only then?"
+  },
+  {
+   "kind": "definition",
+   "title": "The largest value over all k",
+   "math": "$v_0(n)$ is the supremum of $v(n,k)$ [[a|over all $k \\ge 0$:]] the smallest number that no $v(n,k)$ exceeds. If there is no such number, it is [[b|infinity.]]",
+   "lean": { "from": "v₀", "mark": { "a": "⨆ k", "b": ": [[ℕ∞]] :=" } },
+   "explain": "`⨆ k` is the supremum over every natural number $k$, starting at 0. `ℕ∞` is the natural numbers with infinity added. `(v n k : ℕ∞)` is the number $v(n,k)$ itself, only seen as one of these.",
+   "picture": { "type": "sup", "f": "newPrimes", "name": "v", "n": 17, "to": 10 },
+   "miss": [
+    { "common": "sup-without-bound", "words": "(v n k : ℕ∞)", "here": "Here the values are in `ℕ∞`." }
+   ],
+   "ask": "Does the supremum run over every k from 0 on, and may it be infinity, on both sides?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which n the claim is about",
+   "math": "[[a|For every natural number $n$]] [[b|outside $\\{0,1,2,3,4,7,8,16\\}$,]] $v_0(n) > 1$.",
+   "lean": { "from": "statement", "mark": { "a": "∀ n : ℕ", "b": "n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) →" } },
+   "explain": "`∀ n : ℕ` reads “for every natural number $n$”. `∉` reads “is not in”, and `Finset ℕ` is a finite set of natural numbers. The arrow `→` reads “then”.",
+   "picture": { "type": "outside", "to": 20 },
+   "miss": [
+    { "common": "naturals-from-zero", "words": "∀ n : ℕ", "here": "So “every natural number” includes 0 here. It is the first of the eight that are left out." }
+   ],
+   "ask": "Is the claim about every natural number except eight, and are they the same eight on both sides?"
+  },
+  {
+   "kind": "piece",
+   "title": "More than 1",
+   "math": "For every natural number $n$ outside $\\{0,1,2,3,4,7,8,16\\}$, [[a|$v_0(n) > 1$.]]",
+   "lean": { "from": "statement", "mark": { "a": "1 < v₀ n" } },
+   "explain": "`v₀ n` is $v_0(n)$: Lean writes no brackets around $n$. The whole piece reads “1 is less than $v_0(n)$”. The sign is `<`, not `≤`, so the value 1 does not pass.",
+   "picture": { "type": "bound", "f": "newPrimes", "name": "v₀", "from": 5, "to": 20 },
+   "miss": [
+    { "common": "infinity-is-more", "words": "1 < v₀ n", "here": "So this would also be true for an $n$ with $v_0(n)$ infinite." }
+   ],
+   "ask": "Do both sides ask for at least 2?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "For $k \\ge 0$, let $v(n,k)$ be the number of primes that divide $n+k$ and none of $n, n+1, \\dots, n+k-1$. Let $v_0(n)$ be the supremum of $v(n,k)$ over all $k$. [[a|If a natural number $n$ is not in $\\{0,1,2,3,4,7,8,16\\}$, then]] [[b|$v_0(n) > 1$.]]",
+   "lean": { "from": "statement", "mark": { "a": "n ∉ ({0, 1, 2, 3, 4, 7, 8, 16} : Finset ℕ) →", "b": "1 < v₀ n" } },
+   "explain": "These are all the pieces together. The arrow goes one way: from “$n$ is none of the eight” to “$v_0(n) > 1$”. The other direction would say that $v_0(n)$ is at most 1 for each of the eight. That is true, but we only worked it out with a short program, not in Lean.",
+   "picture": { "type": "implies", "if": "n is none of the eight", "then": "v₀(n) is more than 1", "not": "n is one of the eight" },
+   "miss": [
+    { "common": "arrow-one-way", "words": "→", "here": "The people who wrote this Lean say in a comment: “for all $n$ except” the eight. That sounds like both directions. Lean proves only one." }
+   ],
+   "ask": "Do our words say no more and no less than the Lean, with only this one direction?"
+  },
+  {
+   "kind": "source",
+   "title": "The theorem of 1967",
+   "math": "For every natural number $n$ outside $\\{0,1,2,3,4,7,8,16\\}$, some $k \\ge 0$ gives $n+k$ at least two new primes. New means: they divide none of $n, n+1, \\dots, n+k-1$.",
+   "lean": { "from": "statement" },
+   "explain": "The Lean definitions and the claim are copied from a public collection by Google DeepMind. It says that Erdős and Selfridge proved this in 1967. We rely on that, and have not compared it with their paper. They also asked if $v_0(n)$ tends to infinity. This theorem does not answer that.",
+   "miss": [],
+   "ask": "As far as you know, did Erdős and Selfridge prove this in 1967, with these eight numbers left out?",
+   "unsure": "If you do not know their work, “Not sure” is the right answer."
+  }
+ ]
+}

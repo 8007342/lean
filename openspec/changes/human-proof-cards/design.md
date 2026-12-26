@@ -26,7 +26,9 @@
 | Back                 Stop here and send what I have|
 ```
 
-- **One question, one page.** `/human-needed/<id>/answer/` is card 1, `/answer/2/` card 2, …, `/send/` the end. So the browser's Back works,
+- **The order was changed in the pilot:** the closed folds come before the warnings, so that the warnings stand right above the question. The question has
+  its own line there, because "does this mean this" is too wide to answer. `The whole claim in words` is a fold on every card but the last two.
+- **One question, one page.** `/human-needed/<id>/answer/` is card 1, `/answer/2/` card 2, …, `/human-needed/<id>/send/` the end. So the browser's Back works,
   a card can be linked, and it reads without JavaScript.
 - **Everything on the card.** No "see above", no link needed to answer. A definition used by the marked Lean stands on the card in full, and so do the
   definitions it uses, closed below it. If the reader has met it on an earlier card, it is still there.
@@ -40,11 +42,16 @@
 The operator's words: only accepting that the piece looks correct moves to the next question. We take it this way:
 
 - Nothing is chosen in advance and there is no "Next" without an answer. An answer opens the next card.
-- **"No" and "Not sure" also go on,** after one optional line, "What looks wrong?" / "What is unclear?". Reason: a "no" is the most useful answer we can
+- **"No" and "Not sure" also go on.** The optional line "Is something wrong or unclear?" stands above the buttons for all three. The first plan asked for it after
+  "no"; then "no" would have cost two presses and "yes" one. Reason: a "no" is the most useful answer we can
   get. If only "yes" opened the way, tired readers would press "yes", and the check would be worth nothing.
 - The three buttons look alike. No praise for "yes", no colour for right and wrong.
 - "Stop here and send what I have" is on every card: a part is useful. The end page lists each answer with a link back to its card.
-- Answers stay in the tab (sessionStorage, as now). Without JavaScript the cards are plain pages, and the end page shows the text to fill in.
+- Answers stay in the tab (sessionStorage, as now). Without JavaScript the cards are plain pages with a link
+  "Next question", and the end page shows the text to fill in. The same happens if the browser refuses to keep anything.
+- Each card is a page of its own, so the browser itself starts at the top. No script moves the focus.
+- `site/human.js` had a limit of 4 KB and was at 4.0. Keeping answers from page to page, listing them and putting the lines into what is sent took 1.6 KB more.
+  The limit is now 6 KB. One file is still better than two: both use the same store, link and text.
 
 ## 3. Easy to miss
 
@@ -53,6 +60,7 @@ Two levels, each with a sign and a word, not only a colour:
 - **Yellow, "Easy to miss":** the Lean is right, but reads differently from what one expects. `range k` stops before `k`; `¬ p ∣ n + i`; `ℕ∞` has infinity.
 - **Red, "This changes the meaning":** at some value Lean's answer differs from the usual one, and that value is not excluded here. Division
   by zero is 0; `5 - 7 = 0` for natural numbers; the sum of a series that does not converge is 0; the derivative of a function without one is 0; the supremum of an unbounded set of reals is 0.
+  The pilot has no red one: Lean's `v(0,0)` is unusual, but the theorem leaves out $n = 0$.
   A red one must say what happens **in this statement**, and whether it matters. If it cannot matter here, it is yellow, with the reason.
 
 A warning belongs to a card and names the words it is about. The common ones live once in `lean/human/common.json`, with a tiny example that Lean itself
@@ -60,37 +68,98 @@ evaluates in a test, so that a warning about Lean cannot be wrong unnoticed. The
 
 ## 4. Pictures
 
-Each card may name one picture from a small set drawn by the build as inline SVG, with the numbers given in the data: a row of numbers with a
-stretch marked (`range`), divisors crossed out (`divides`), a supremum as a growing bar (`sup`), a function and its bound (`bound`), a sum of
-terms (`series`), a grid (`grid`), an implication as two regions (`implies`). The card's own numbers are computed by the build, never typed. Text
-alternative required. No picture is better than one that shows something else.
+Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`), with a few starting numbers in the data. Every other
+number is computed by the build or read from the Lean on the card. The build writes the caption and the text alternative. No picture is better than one that shows something else.
+
+| `type` | Needs | Shows |
+|---|---|---|
+| `factors` | `n`, `k` | The prime factors of n + k, a repeated one marked "again" |
+| `range` | `n`, `k` | n, …, n + k − 1 for `range k`, and n + k outside. For `Ioc` and `Icc` take `interval` |
+| `interval` | `set`, `from`, and `to` or `x`; may have `only` | A number line for `Finset.Ioc` or `Finset.Icc` in ℕ: which numbers are in, and if each end is. See below |
+| `divides` | `n`, `k` | For each prime of n + k, which earlier numbers it divides, and if it is kept |
+| `sup` | `f`, `name`, `n`, `to` | Bars f(n, k) for k = 0 … `to`, with a line at the largest |
+| `outside` | `to` | The numbers 0 … `to`, those in the set `{…}` of the Lean struck out |
+| `bound` | `f`, `name`, `from`, `to` | Bars above the bound `1 < …` of the Lean, for each n that is not left out |
+| `implies` | `if`, `then`, `not` | Two boxes: what is claimed, and the case where nothing is claimed |
+| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` for `ℝ` | Which numbers a letter may stand for. What is left out is an empty dot |
+| `series` | `f`, `x`, optional `minus: true` | One x: the term of each prime as a bar, or the factors of a product. With `minus`: the whole sum above what is taken away once |
+| `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
+| `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
+
+`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
 
 ## 5. Data: `lean/human/<id>.json`
+
+`node scripts/human-cards.mjs [<file> …]` checks a file wherever it lies, in a second, and names everything that is wrong. The build runs the same
+checks and stops. This is the final format, after the pilot and a try on five files by another writer:
 
 ```json
 { "id": "erdos-889-v0-gt-1",
   "cards": [
     { "kind": "definition",
-      "of": "v",
-      "math": "$v(n,k)$: how many primes divide $n+k$ and none of [[a|$n, n+1, \\dots, n+k-1$]]",
-      "lean": { "from": "v", "mark": { "a": "range k" } },
-      "ask": "Are the numbers that must not be divisible the same on both sides?",
-      "explain": "`range k` is $0, 1, \\dots, k-1$, so `n + i` runs from $n$ to $n+k-1$.",
-      "picture": { "type": "range", "n": 5, "k": 3 },
-      "miss": [{ "common": "range-stops-before", "here": "So $n+k$ itself is not in the list, as it must be." }] } ] }
+      "title": "The earlier numbers",
+      "math": "$v(n,k)$ is the number of primes that divide $n+k$, but only of those that divide none of [[a|$n, n+1, \\dots, n+k-1$.]]",
+      "lean": { "from": "v", "mark": { "a": ["i ∈ range k", "n + i"] } },
+      "explain": "`range k` holds the numbers $0, 1, \\dots, k-1$, and `i ∈ range k` says that $i$ is one of them.",
+      "picture": { "type": "range", "n": 17, "k": 3 },
+      "miss": [{ "common": "range-stops-before", "words": "range k", "here": "So Lean tests $n$ itself, and it does not test $n+k$." }],
+      "ask": "Are these the same numbers on both sides: with n, and without n + k?" } ] }
 ```
 
-- `kind`: `definition`, `piece`, `whole` or `source`.
-- The Lean is never copied into the data. `from` names a definition or `statement`; the build takes the text from the Lean files, and `mark` must occur
-  there, or the build stops. The definitions shown are found by the build.
-- `math`, `ask`, `explain`: sentences of at most 25 words. An unknown word is explained on the card where it stands.
-- **Coverage, checked by the build:** every line of the statement and every body of a pinned definition is on some card. Nobody can skip a hypothesis.
-- A theorem without a file keeps today's step 3.
+| Field | Needed | What it is |
+|---|---|---|
+| `kind` | yes | `definition`, `piece`, `whole` or `source`. In this order, and a definition after those it uses |
+| `title` | yes | The heading of the card and its name on the end page: a few words, not a question |
+| `math` | yes | The mathematics, with marks `[[a\|…]]`. A full stop or comma after the marked words belongs inside the mark, else it can begin a line |
+| `lean.from` | yes | `statement`, or the name of a definition. **The Lean is never copied into the data**: the card shows the whole text from the Lean file |
+| `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters (`a`, `b`, `c`) |
+| `explain` | yes | How to read the marked Lean |
+| `picture` | no | Section 4 |
+| `miss` | no | At most two warnings, see below |
+| `ask` | yes | The question, ending in "?". It is also sent as text: `` `code` `` is allowed, `$` is not. Write `x ≥ 1` with the sign itself |
+| `unsure` | no | One sentence below the question, for example that "Not sure" is a good answer |
+
+The fields of the picture `interval`, for example `{ "type": "interval", "set": "Ioc", "from": 0, "x": 10.5, "only": "prime" }`:
+
+| Field | Needed | What it is |
+|---|---|---|
+| `set` | yes | `"Ioc"` (lower end out, upper end in) or `"Icc"` (both in). The Lean of the card must have that `Finset` interval; `Set.Ioc` is refused |
+| `from` | yes | The lower end, a natural number. If the Lean has a number there, it must be the same |
+| `to` | one of the two | The upper end, a natural number |
+| `x` | one of the two | A real number, not negative, where the Lean has `⌊x⌋₊`. The build computes the upper end and draws x on the line. A number that is not whole shows more |
+| `only` | no | `"prime"`: only primes get a full dot, where the Lean has `with p.Prime` |
+
+The line shows at most 16 numbers, with the one just beyond each end. The caption and the text alternative are written by the build.
+
+A warning, one of the two forms:
+
+- `{ "common": "<name in common.json>", "words": "range k", "here": "…" }`
+- `{ "words": "⌊x⌋₊", "text": "what Lean does", "here": "…" }` where the trap is met in one theorem only. Lean does not check this `text`, so
+  prefer `common` for a fact about Lean.
+
+`words` is the Lean that the warning is about. It must occur in the Lean of the card, and may occur more than once. `here` says what the trap does in this
+statement. `"level": "changes"` makes it red (section 3); without it, or with `"easy"`, it is yellow. `lean/human/common.json` has the `traps`, each with a
+`text` and an `example`, and the `signs`: more rows for "What do the signs mean?". A test sends the examples to the warm Lean, and is skipped with a message
+where there is none. It also fails for a trap that no card uses, and for a common sign on a card (such as `∣` or `𝓝`) that has no reading.
+
+**What the build does by itself.** It finds the definitions: those that the marked Lean uses stand open on the card, all others that the Lean rests on are closed.
+Their readings come from `definitions` in `lean/review-guide.json`, and a missing one stops the build. It lists the signs, those of the marked piece first. The card for the source
+gets the link from `lean/problems.json`. With a file, `questions` in the guide is no longer shown, and the minutes count the words of the cards.
+
+**Coverage, checked by the build:** on some card a mark must touch each line of the statement, each piece of `lines` in the guide (one line can hold two
+hypotheses) and each line of the body of a definition. The name of the theorem does not count. This is a floor: a mark on `.card` covers a line that
+also has a condition in it. Whoever writes the cards must still mark every condition.
+`node scripts/human-cards.mjs` therefore also warns of each named condition `(hx : …)` that only the card for the whole claim marks, or none. A warning does not stop the build.
+It does not see a condition without a name, such as `1 ≤ x →`.
+
+- `math`, `explain`, `ask`, `here`: sentences of at most 25 words. A formula or a piece of code counts as one word.
+- A theorem without a file keeps today's step 3. `writing.md` says how to write a card.
 
 ## 6. What is sent
 
-The same GitHub form as now: the commit, the hashes, one line for each card (`3 yes`, `4 no: …`). The address has a limit of 6,000 characters; the build tests the
-longest case, and the text to copy is always complete. An answer counts for these exact hashes only.
+The same GitHub form as now: the commit, the hashes, each question with its answer, and the reader's lines as "Question 4: …" in
+the field for remarks. There the old rule for long texts applies: the address stays below 4,000 characters (human-needed, section 10), what is cut is
+announced, no answer is cut, and the text to copy is always complete. A test tries the longest lines on every card. An answer counts for these exact hashes only.
 
 ## 7. Later
 

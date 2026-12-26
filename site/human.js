@@ -15,22 +15,48 @@
   const attempt = (f) => { try { return f(); } catch { return null; } };
   if ($('thanks')) attempt(() => sessionStorage.setItem(KEY, '{}')); // {} is "cleared"; no entry is "never kept"
 
-  // Step 3.
+  const kept = () => attempt(() => JSON.parse(sessionStorage.getItem(KEY)));
+  const keep = (key, more) => attempt(() => { const all = kept(); sessionStorage.setItem(KEY, JSON.stringify({ ...all, [key]: { ...all?.[key], ...more } })); return true; });
+  const each = (what, f) => document.querySelectorAll(what).forEach(f);
+  const serve = () => { each('main [data-js]', (e) => { e.hidden = false; }); each('main [data-nojs]', (e) => { e.hidden = true; }); };
+
+  // A card: { <its number>: [answer, line] }. Every answer opens the next page. If nothing can be kept, the page stays as without a script.
+  const card = $('card');
+  if (card) {
+    const { key, n, next } = card.dataset, line = $('line'), said = $('said');
+    const show = () => {
+      const [a, words] = kept()?.[key]?.[n] ?? ['', ''];
+      line.value = words;
+      said.hidden = !a;
+      said.textContent = a && `Your answer so far: ${a}. You can change it or press it again to go on.`;
+    };
+    if (!keep(key)) return;
+    line.addEventListener('input', () => keep(key, { [n]: [kept()?.[key]?.[n]?.[0] ?? '', line.value] }));
+    card.addEventListener('click', ({ target }) => { if (target.value && target !== line) { keep(key, { [n]: [target.value, line.value] }); location.assign(next); } });
+    addEventListener('pageshow', show);
+    show();
+    serve();
+  }
+
+  // All questions on one page, or the end of the cards. There `key` is given; else it is the text without answers. Either way
+  // it stands for the statement, its fingerprints and the questions.
   const link = $('github'), take = $('take'), more = $('more'), cut = $('cut'), copy = $('copy'), copied = $('copied');
   if (!link) return;
   const LIMIT = 4000; // characters of the whole address; see design.md, section 10, of the change human-needed
-  const address = link.href, text = take.textContent;
-  const kept = () => attempt(() => JSON.parse(sessionStorage.getItem(KEY)));
-  // The key is the text without answers: it names the statement and its fingerprints, and holds the questions.
-  const keep = () => {
-    const chosen = [...document.querySelectorAll('#answers :checked')].map((e) => [e.name, e.value]);
-    attempt(() => sessionStorage.setItem(KEY, JSON.stringify({ ...kept(), [text]: { chosen, note: more.value } })));
-  };
-  const picked = (n) => document.querySelector(`input[name="q${n}"]:checked`)?.value;
+  const address = link.href, text = take.textContent, cards = $('answers').dataset.key, key = cards ?? text;
+  const save = () => keep(key, { ...(cards ? {} : { chosen: [...document.querySelectorAll('#answers :checked')].map((e) => [e.name, e.value]) }), note: more.value });
+  const given = (n) => kept()?.[key]?.[n] ?? [];
+  const picked = (n) => (cards ? given(n)[0] : document.querySelector(`input[name="q${n}"]:checked`)?.value);
   const fill = (s) => { let n = 0; return s.replace(/Yes \/ no \/ not sure: ?/g, (blank) => { const a = picked(++n); return a ? `Answer: ${a}` : blank; }); };
 
   const write = () => {
-    const note = more.value.trim(), url = new URL(address), q = url.searchParams;
+    const lines = [];
+    if (cards) each('#answers [data-n]', (e) => {
+      const { n } = e.dataset, [a, words] = given(n);
+      if (words?.trim()) lines.push(`Question ${n}: ${words.trim()}`);
+      e.textContent = (a || 'No answer yet') + (words?.trim() ? `. ${words.trim()}` : '');
+    });
+    const note = [...lines, more.value.trim()].filter(Boolean).join('\n'), url = new URL(address), q = url.searchParams;
     q.set('answers', fill(q.get('answers')));
     const chars = Array.from(note), fits = (n) => { q.set('remarks', chars.slice(0, n).join('') + (n < chars.length ? ' […]' : '')); return url.href.length <= LIMIT; };
     let short = false;
@@ -49,19 +75,18 @@
     if (copied.textContent) copied.textContent = ''; // it is about an older text now
   };
 
-  for (const e of document.querySelectorAll('main [data-js]')) e.hidden = false;
-  for (const e of document.querySelectorAll('main [data-nojs]')) e.hidden = true;
+  serve();
   // Show what is kept, even if that is nothing.
   const restore = () => {
     const all = kept();
     if (all) {
-      const { chosen = [], note = '' } = all[text] ?? {};
-      for (const e of document.querySelectorAll('#answers input')) e.checked = chosen.some(([n, v]) => n === e.name && v === e.value);
+      const { chosen = [], note = '' } = all[key] ?? {};
+      each('#answers input', (e) => { e.checked = chosen.some(([n, v]) => n === e.name && v === e.value); });
       more.value = note;
     }
     write();
   };
-  $('answers').addEventListener('input', () => { write(); keep(); });
+  $('answers').addEventListener('input', () => { write(); save(); });
   addEventListener('pageshow', restore); // a browser may bring old choices back
   restore();
   copy.addEventListener('click', async () => {

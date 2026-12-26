@@ -23,10 +23,13 @@ Contents
 Second version, after the review (`centilean-review.md`):
 10. What the review showed: its counterexamples, compiled
 11. Lemmas by id, plans, and a goal that can be replanned
-12. History in the state: effort, attempts, blunders
+12. History in the state: effort, attempts, blunders, and run invariants
 13. A fair choice of the next lemma; continue, replan or stop
 14. The chance with a budget; the measured adversary
 15. Four runs, replayed
+
+Repairs after the second review (`centilean-review-v2.md`):
+16. Multi-goal and nested DAG reachability, and suspect holding
 
 Sections 1 to 9 are true of trees and are kept. Their `select`, `closedN`, `live`, `pn` and
 `dn` are not what a reader is shown any more: see `View` in section 12.
@@ -1231,9 +1234,15 @@ theorem count_split {α : Type} (p q : α → Bool) :
 def isClosed (f : Facts) (i : Nat) : Bool := decide (f i = .closed)
 def isRefuted (f : Facts) (i : Nat) : Bool := decide (f i = .refuted)
 
-/-- Lemma `i` is needed by a plan that is not refuted. -/
+/-- Lemma `i` is needed by a living plan:
+- while `working`, any non-refuted (hence `unknown`) plan;
+- once `proved`, only plans that are themselves `proved` (not open alternatives);
+- when `needsPlan` or `statementRefuted`, no lemma is live. -/
 def usedLive (f : Facts) (g : Goal) (i : Nat) : Bool :=
-  g.plans.any (fun p => decide (planVal f p ≠ refuted) && decide (i ∈ p))
+  match goalStatus f g with
+  | .proved => g.plans.any (fun p => decide (planVal f p = proved) && decide (i ∈ p))
+  | .working => g.plans.any (fun p => decide (planVal f p = unknown) && decide (i ∈ p))
+  | .needsPlan | .statementRefuted => false
 
 /-- Closed work reads the facts and the register of lemma ids (each id once; the ledger
 refuses duplicates). It does not read the plans, so a lemma that two plans use counts once. -/
@@ -1252,16 +1261,69 @@ def plansAlive (f : Facts) (g : Goal) : Nat :=
 theorem closed_eq_live_add_idle (f : Facts) (g : Goal) (reg : List Nat) :
     closedWork f reg = liveWork f g reg + idleWork f g reg := count_split _ _ reg
 
-/-- **A new plan never lowers live work**, and it cannot raise closed work at all: reused
-lemmas move from idle to live. -/
-theorem liveWork_add (f : Facts) (g : Goal) (p reg : List Nat) :
+/-- **Adding an unproved plan never lowers live work**, and adding any plan to a proved goal
+never lowers live work; reused lemmas move from idle to live. (Adding an already-proved shorter
+plan to a working goal moves partial work of the abandoned plan from live to idle, while
+closed work stays unchanged.) -/
+theorem liveWork_add (f : Facts) (g : Goal) (p reg : List Nat)
+    (hp : planVal f p ≠ proved ∨ goalStatus f g = .proved) :
     liveWork f g reg ≤ liveWork f (g.add p) reg := by
   apply count_mono
   intro i h
   simp only [Bool.and_eq_true] at h ⊢
   refine ⟨h.1, ?_⟩
-  simp only [usedLive, Goal.add, List.any_cons, Bool.or_eq_true]
-  exact .inr h.2
+  have h2 := h.2
+  unfold usedLive at h2 ⊢
+  cases hgs : goalStatus f g with
+  | proved =>
+      rw [hgs] at h2
+      rw [add_keeps_proved f g p hgs]
+      simp only [Goal.add, List.any_cons, Bool.or_eq_true]
+      exact .inr h2
+  | working =>
+      rw [hgs] at h2
+      have hnp : planVal f p ≠ proved := by rcases hp with h' | h'; exact h'; simp [hgs] at h'
+      have hgs' : goalStatus f (g.add p) = .working := by
+        unfold goalStatus at hgs ⊢
+        simp only [Goal.add, List.any_cons]
+        by_cases h1 : f g.stmt = .refuted
+        · simp [h1] at hgs
+        · simp only [h1, ↓reduceIte] at hgs ⊢
+          by_cases hA : (g.plans.any fun q => decide (planVal f q = proved)) = true
+          · simp [hA] at hgs
+          · simp only [hA, Bool.false_eq_true, ↓reduceIte] at hgs
+            by_cases hB : (g.plans.any fun q => decide (planVal f q = unknown)) = true
+            · simp [hnp, hA, hB]
+            · simp [hB] at hgs
+      rw [hgs']
+      simp only [Goal.add, List.any_cons, Bool.or_eq_true]
+      exact .inr h2
+  | needsPlan => simp [hgs] at h2
+  | statementRefuted => simp [hgs] at h2
+
+/-- Second review H1: once plan `[2]` proves the goal, an open lemma `1` in an alternative
+plan `[1, 3]` is no longer live (`usedLive = false`), and `3` (used only by the abandoned plan)
+is idle rather than live. -/
+example :
+    let f : Facts := fun i => if i = 2 ∨ i = 3 then .closed else .todo
+    let g : Goal := ⟨0, [[2], [1, 3]]⟩
+    let reg := [1, 2, 3]
+    goalStatus f g = .proved ∧
+    usedLive f g 1 = false ∧ usedLive f g 2 = true ∧ usedLive f g 3 = false ∧
+    (closedWork f reg, liveWork f g reg, idleWork f g reg) = (2, 1, 1) := by decide
+
+/-- Second review M1: an empty plan `[]` proves any goal vacuously (`planVal f [] = proved`),
+showing why `p ≠ []` must be an explicit invariant on plans. -/
+example :
+    let f : Facts := fun _ => .todo
+    let g : Goal := ⟨0, [[]]⟩
+    planVal f [] = proved ∧ goalStatus f g = .proved ∧ closedWork f [] = 0 := by decide
+
+/-- Second review M1: a duplicate id in `reg` double-counts closed work, showing why
+`s.reg.Nodup` must be an explicit invariant on `Run`. -/
+example :
+    let f : Facts := fun i => if i = 1 then .closed else .todo
+    closedWork f [1, 1] = 2 ∧ closedWork f [1] = 1 := by decide
 
 /-- The review's case, repaired. Plan `[1,2,3,4,5]` with 2 to 5 closed; lemma 1 is refuted.
 Closed 4, live 0, idle 4: the four are true and unused. A new plan restates lemma 1 as 6 and
@@ -1299,13 +1361,81 @@ def Run.settle (s : Run) (i : Nat) (v : Fact) (c : Nat) : Run :=
 def Run.replan (s : Run) (p fresh : List Nat) (c : Nat) : Run :=
   { s with goal := s.goal.add p, reg := s.reg ++ fresh, spent := s.spent + c }
 
+/-- Well-formedness of a run: no duplicate lemma ids in `reg`, no empty plan (which would
+prove a goal vacuously), and every planned lemma is registered. -/
+structure ValidRun (s : Run) : Prop where
+  nodup : s.reg.Nodup
+  nonemptyPlans : ∀ p, p ∈ s.goal.plans → p ≠ []
+  registered : ∀ p, p ∈ s.goal.plans → ∀ i, i ∈ p → i ∈ s.reg
+
 /-- The steps of a run. A failed attempt is a step. Only an unsettled lemma (open or
-suspect) changes its fact. A plan is added; none is ever removed. -/
+suspect) changes its fact. A new plan must be non-empty, and every fresh id must be new,
+unique, and open (`todo`) so replanning cannot double-count or manufacture closed work. -/
 inductive Step : Run → Run → Prop where
   | failed (s : Run) (i c : Nat) : Step s (s.failed i c)
   | settle (s : Run) (i : Nat) (v : Fact) (c : Nat)
       (h : s.facts i = .todo ∨ s.facts i = .suspect) : Step s (s.settle i v c)
-  | replan (s : Run) (p fresh : List Nat) (c : Nat) : Step s (s.replan p fresh c)
+  | replan (s : Run) (p fresh : List Nat) (c : Nat)
+      (hp : p ≠ [])
+      (hnd : fresh.Nodup)
+      (hdisj : ∀ i, i ∈ fresh → i ∉ s.reg)
+      (hfresh : ∀ i, i ∈ fresh → s.facts i = .todo)
+      (hcov : ∀ i, i ∈ p → i ∈ s.reg ∨ i ∈ fresh) : Step s (s.replan p fresh c)
+
+theorem nodup_append {α : Type} : ∀ {a b : List α}, a.Nodup → b.Nodup →
+    (∀ x, x ∈ b → x ∉ a) → (a ++ b).Nodup
+  | [], _, _, hb, _ => hb
+  | x :: xs, b, ha, hb, hdisj => by
+      rw [List.cons_append, List.nodup_cons]
+      rw [List.nodup_cons] at ha
+      refine ⟨?_, nodup_append ha.2 hb (fun y hy hmem => hdisj y hy (List.mem_cons_of_mem x hmem))⟩
+      intro hmem
+      rcases List.mem_append.mp hmem with h1 | h2
+      · exact ha.1 h1
+      · exact hdisj x h2 (List.mem_cons_self ..)
+
+/-- **Run invariants are preserved by every step.** -/
+theorem validRun_step {s s' : Run} (hv : ValidRun s) (h : Step s s') : ValidRun s' := by
+  cases h with
+  | failed i c => exact ⟨hv.nodup, hv.nonemptyPlans, hv.registered⟩
+  | settle i v c _ => exact ⟨hv.nodup, hv.nonemptyPlans, hv.registered⟩
+  | replan p fresh c hp hnd hdisj _ hcov =>
+      refine ⟨nodup_append hv.nodup hnd hdisj, ?_, ?_⟩
+      · intro q hq
+        simp only [Run.replan, Goal.add] at hq
+        rcases List.mem_cons.mp hq with rfl | hq'
+        · exact hp
+        · exact hv.nonemptyPlans q hq'
+      · intro q hq i hi
+        simp only [Run.replan, Goal.add] at hq ⊢
+        rw [List.mem_append]
+        rcases List.mem_cons.mp hq with rfl | hq'
+        · exact hcov i hi
+        · exact .inl (hv.registered q hq' i hi)
+
+theorem count_eq_zero_of_all_false {α : Type} (p : α → Bool) :
+    ∀ l : List α, (∀ x, x ∈ l → p x = false) → count p l = 0
+  | [], _ => rfl
+  | x :: xs, h => by
+      simp only [count, h x (List.mem_cons_self ..), Bool.false_eq_true, ↓reduceIte, Nat.zero_add]
+      exact count_eq_zero_of_all_false p xs (fun y hy => h y (List.mem_cons_of_mem x hy))
+
+/-- **Replanning cannot manufacture closed work or blunders**: fresh ids start open. -/
+theorem replan_keeps_closed (s : Run) (p fresh : List Nat) (c : Nat)
+    (hfresh : ∀ i, i ∈ fresh → s.facts i = .todo) :
+    closedWork s.facts (s.replan p fresh c).reg = closedWork s.facts s.reg := by
+  simp only [Run.replan, closedWork, count_append]
+  have hz : count (isClosed s.facts) fresh = 0 :=
+    count_eq_zero_of_all_false _ fresh (fun i hi => by simp [isClosed, hfresh i hi])
+  omega
+
+theorem replan_keeps_blunders (s : Run) (p fresh : List Nat) (c : Nat)
+    (hfresh : ∀ i, i ∈ fresh → s.facts i = .todo) :
+    blunders s.facts (s.replan p fresh c).reg = blunders s.facts s.reg := by
+  simp only [Run.replan, blunders, count_append]
+  have hz : count (isRefuted s.facts) fresh = 0 :=
+    count_eq_zero_of_all_false _ fresh (fun i hi => by simp [isRefuted, hfresh i hi])
+  omega
 
 theorem setFact_keep {f : Facts} {i : Nat} (v w : Fact) (h : f i = .todo ∨ f i = .suspect)
     (hw : w = .closed ∨ w = .refuted) {j : Nat} (hj : f j = w) : setFact f i v j = w := by
@@ -1313,6 +1443,32 @@ theorem setFact_keep {f : Facts} {i : Nat} (v w : Fact) (h : f i = .todo ∨ f i
   by_cases e : j = i
   · subst e; rcases h with h | h <;> rcases hw with hw | hw <;> simp_all
   · simp [e, hj]
+
+/-- **A proved goal stays proved under every step**, provided its own statement is not
+later refuted (consistency of the checker). -/
+theorem goal_proved_stable {s s' : Run} (h : Step s s') (hp : goalStatus s.facts s.goal = .proved)
+    (hns : s'.facts s'.goal.stmt ≠ .refuted) : goalStatus s'.facts s'.goal = .proved := by
+  cases h with
+  | failed i c => exact hp
+  | replan p fresh c _ _ _ _ _ => exact add_keeps_proved s.facts s.goal p hp
+  | settle i v c hu =>
+      simp only [Run.settle] at hns ⊢
+      unfold goalStatus at hp ⊢
+      by_cases h1 : s.facts s.goal.stmt = .refuted
+      · simp [h1] at hp
+      · simp only [h1, ↓reduceIte] at hp
+        by_cases hA : (s.goal.plans.any fun p => decide (planVal s.facts p = proved)) = true
+        · have hA' : (s.goal.plans.any fun p => decide (planVal (setFact s.facts i v) p = proved)) = true := by
+            rw [List.any_eq_true] at hA ⊢
+            obtain ⟨p, hpm, hpd⟩ := hA
+            refine ⟨p, hpm, ?_⟩
+            simp only [decide_eq_true_eq, planVal_proved_iff] at hpd ⊢
+            intro j hj
+            exact setFact_keep v .closed hu (.inl rfl) (hpd j hj)
+          simp only [hns, ↓reduceIte, hA']
+        · by_cases hB : (s.goal.plans.any fun p => decide (planVal s.facts p = unknown)) = true
+          · simp [hA, hB] at hp
+          · simp [hA, hB] at hp
 
 /-- **History only grows.** No step lowers the effort spent, any attempt count, closed
 work, the number of blunders or the number of refuted plans. -/
@@ -1337,7 +1493,7 @@ theorem history_mono {s s' : Run} (h : Step s s') :
         simp only [decide_eq_true_eq, planVal_refuted_iff] at hp ⊢
         obtain ⟨j, hj, hf⟩ := hp
         exact ⟨j, hj, setFact_keep v .refuted hu (.inr rfl) hf⟩
-  | replan p fresh c =>
+  | replan p fresh c _ _ _ _ _ =>
       refine ⟨Nat.le_add_right _ _, fun _ => Nat.le_refl _, ?_, ?_, ?_⟩
       · simp only [Run.replan, closedWork, count_append]; omega
       · simp only [Run.replan, blunders, count_append]; omega
@@ -1367,13 +1523,64 @@ def view (s : Run) : View where
   closed := closedWork s.facts s.reg
   live := liveWork s.facts s.goal s.reg
   openLive := count (fun i => decide (s.facts i = .todo) && usedLive s.facts s.goal i) s.reg
-  suspects := count (fun i => decide (s.facts i = .suspect)) s.reg
+  suspects := count (fun i => decide (s.facts i = .suspect) && usedLive s.facts s.goal i) s.reg
   plansAlive := plansAlive s.facts s.goal
   plansRefuted := plansRefuted s.facts s.goal
   blunders := blunders s.facts s.reg
   failed := sumOver s.attempts s.reg
   spent := s.spent
   budget := s.budget
+
+theorem count_eq_filter_length {α : Type} (p : α → Bool) :
+    ∀ l : List α, count p l = (l.filter p).length
+  | [] => rfl
+  | x :: xs => by
+      simp only [count, List.filter]
+      cases p x <;> simp [count_eq_filter_length p xs]; omega
+
+/-- Once a goal is proved, no open lemma and no suspect counts as live, even if an unproved
+alternative plan remains in `goal.plans`. -/
+theorem openLive_eq_zero_of_proved (s : Run) (h : goalStatus s.facts s.goal = .proved) :
+    (view s).openLive = 0 := by
+  apply count_eq_zero_of_all_false
+  intro i _
+  simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
+  by_cases ht : s.facts i = .todo
+  · right
+    unfold usedLive
+    rw [h]
+    apply Bool.eq_false_iff.mpr
+    intro ha
+    rw [List.any_eq_true] at ha
+    obtain ⟨p, _, hp⟩ := ha
+    simp only [Bool.and_eq_true, decide_eq_true_eq, planVal_proved_iff] at hp
+    have hc := hp.1 i hp.2
+    simp [ht] at hc
+  · exact .inl ht
+
+theorem suspects_eq_zero_of_proved (s : Run) (h : goalStatus s.facts s.goal = .proved) :
+    (view s).suspects = 0 := by
+  apply count_eq_zero_of_all_false
+  intro i _
+  simp only [Bool.and_eq_false_iff, decide_eq_false_iff_not]
+  by_cases hs : s.facts i = .suspect
+  · right
+    unfold usedLive
+    rw [h]
+    apply Bool.eq_false_iff.mpr
+    intro ha
+    rw [List.any_eq_true] at ha
+    obtain ⟨p, _, hp⟩ := ha
+    simp only [Bool.and_eq_true, decide_eq_true_eq, planVal_proved_iff] at hp
+    have hc := hp.1 i hp.2
+    simp [hs] at hc
+  · exact .inl hs
+
+theorem openLive_eq_zero_of_statementRefuted (s : Run)
+    (h : goalStatus s.facts s.goal = .statementRefuted) : (view s).openLive = 0 := by
+  apply count_eq_zero_of_all_false
+  intro i _
+  simp [usedLive, h]
 
 /-- The review's `Ta` and `Tb` in this model: the same living plan, once fresh and once after
 three refuted plans. -/
@@ -1521,13 +1728,18 @@ inductive Advice where
   | settle (i : Nat) | work (i : Nat) | replan
   deriving DecidableEq, Repr
 
-/-- Continue, replan or stop. It reads the history: effort against budget, attempts against
-the cap, suspects first. -/
+/-- `view.suspects` agrees with `suspectsOf`: both count only suspects in living plans. -/
+theorem view_suspects_eq_length (s : Run) : (view s).suspects = (suspectsOf s).length :=
+  count_eq_filter_length _ s.reg
+
+/-- Continue, replan or stop. It reads the history: terminal outcomes first, then budget
+against spent (also when `needsPlan`), then suspects, then the fair choice under the cap. -/
 def advise (est : Nat → Nat) (s : Run) : Advice :=
   match goalStatus s.facts s.goal with
   | .proved => .handToChecker
   | .statementRefuted => .statementSuspect
-  | .needsPlan => .writePlan
+  | .needsPlan =>
+    if s.budget ≤ s.spent then .budgetSpent else .writePlan
   | .working =>
     if s.budget ≤ s.spent then .budgetSpent
     else match suspectsOf s with
@@ -1543,30 +1755,51 @@ theorem advise_work (est : Nat → Nat) (s : Run) (i : Nat) (h : advise est s = 
     s.spent < s.budget ∧ i ∈ s.reg ∧ suspectsOf s = [] := by
   unfold advise at h
   split at h <;> try (simp at h)
-  split at h
-  · simp at h
-  · next hb =>
-    split at h
+  · split at h <;> simp at h
+  · split at h
     · simp at h
-    · next hs =>
+    · next hb =>
       split at h
-      · next j hj =>
-        simp only [Advice.work.injEq] at h; subst h
-        have hm := best_mem _ _ _ hj
-        simp only [candidates, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at hm
-        exact ⟨hm.2.1.1, hm.2.1.2, hm.2.2, by omega, hm.1, hs⟩
       · simp at h
+      · next hs =>
+        split at h
+        · next j hj =>
+          simp only [Advice.work.injEq] at h; subst h
+          have hm := best_mem _ _ _ hj
+          simp only [candidates, List.mem_filter, Bool.and_eq_true, decide_eq_true_eq] at hm
+          exact ⟨hm.2.1.1, hm.2.1.2, hm.2.2, by omega, hm.1, hs⟩
+        · simp at h
 
-/-- With every plan refuted the advice is to write a plan, whatever the budget. -/
+theorem advise_work_view_suspects_zero (est : Nat → Nat) (s : Run) (i : Nat)
+    (h : advise est s = .work i) : (view s).suspects = 0 := by
+  rw [view_suspects_eq_length, (advise_work est s i h).2.2.2.2.2]; rfl
+
+/-- **Budget exhaustion stops an unfinished run**, whether working or needing a plan. -/
+theorem advise_budgetSpent (est : Nat → Nat) (s : Run)
+    (h1 : goalStatus s.facts s.goal ≠ .proved)
+    (h2 : goalStatus s.facts s.goal ≠ .statementRefuted)
+    (hb : s.budget ≤ s.spent) : advise est s = .budgetSpent := by
+  unfold advise
+  cases hg : goalStatus s.facts s.goal with
+  | proved => exact absurd hg h1
+  | statementRefuted => exact absurd hg h2
+  | needsPlan => simp [hb]
+  | working => simp [hb]
+
+/-- With every plan refuted and budget still left, the advice is to write a plan. -/
 theorem advise_writePlan (est : Nat → Nat) (s : Run) (hs : s.facts s.goal.stmt ≠ .refuted)
+    (hb : s.spent < s.budget)
     (h : ∀ p, p ∈ s.goal.plans → planVal s.facts p = refuted) : advise est s = .writePlan := by
-  simp [advise, all_plans_refuted s.facts s.goal hs h]
+  have hnb : ¬ s.budget ≤ s.spent := by omega
+  simp [advise, all_plans_refuted s.facts s.goal hs h, hnb]
 
-/-- A lemma that reached its cap is not offered again; with nothing else to offer: replan. -/
+/-- A lemma that reached its cap is not offered again; with nothing else to offer: replan.
+Exhausted budget overrides `needsPlan` (second review H3). -/
 example :
     let s : Run := { ra with attempts := fun _ => 3 }
     advise (fun _ => 1) ra = .work 1 ∧ advise (fun _ => 1) s = .replan ∧
     advise (fun _ => 1) { ra with spent := 100 } = .budgetSpent ∧
+    advise (fun _ => 1) ({ ra with spent := 100 }.settle 1 .refuted 0) = .budgetSpent ∧
     advise (fun _ => 1) (ra.settle 1 .suspect 0) = .settle 1 ∧
     advise (fun _ => 1) (ra.settle 1 .refuted 0) = .writePlan ∧
     advise (fun _ => 1) (ra.settle 1 .closed 0) = .handToChecker := by decide
@@ -1649,6 +1882,191 @@ example :
     idleWork s.facts s.goal s.reg = 4 ∧ (view s).blunders = 1 ∧ (view s).plansRefuted = 1 := by
   decide
 
+/-! ## 16. Multi-goal and nested DAG reachability, and suspect holding
+
+Added after the second review (`centilean-review-v2.md`, H1 and H2) and the swarm live-work
+specification (`openspec/changes/swarm-live-work/`). Each goal id `g` may have plans whose
+parts are themselves goals with sub-plans, and several roots may share parts. -/
+
+abbrev PlanMap := Nat → List (List Nat)
+
+/-- Status of a plan in a nested DAG, given a node-status evaluator `ev`.
+Empty plans are rejected (`unknown`, never vacuously proved). -/
+def dagPlanVal (ev : Nat → Status) : List Nat → Status
+  | [] => unknown
+  | [u] => ev u
+  | u :: us => (ev u).and (dagPlanVal ev us)
+
+/-- Bounded-depth node status: direct refutation refutes the node; direct proof or any
+proved plan closes it; otherwise it stays `unknown` (all plans refuted means `needsPlan`,
+not that the sub-goal itself is false). -/
+def nodeStatus (f : Facts) (plans : PlanMap) : Nat → Nat → Status
+  | 0, g => kind (f g)
+  | fuel + 1, g =>
+      if f g = .refuted then refuted
+      else if f g = .closed then proved
+      else if (plans g).any (fun p => decide (dagPlanVal (nodeStatus f plans fuel) p = proved)) then proved
+      else unknown
+
+/-- Whether a node is itself `suspect` or contains a `suspect` inside any viable
+(non-refuted, non-proved) sub-plan within `fuel` steps. -/
+def hasSuspectIn (f : Facts) (plans : PlanMap) : Nat → Nat → Bool
+  | 0, g => decide (f g = .suspect)
+  | fuel + 1, g =>
+      if f g = .suspect then true
+      else if nodeStatus f plans (fuel + 1) g ≠ unknown then false
+      else (plans g).any (fun p =>
+        decide (dagPlanVal (nodeStatus f plans fuel) p = unknown) &&
+        p.any (hasSuspectIn f plans fuel))
+
+/-- Reachability of live work in a multi-goal / nested DAG (`swarm-live-work` §1):
+start at unproved roots, and descend only through viable (`unknown`) plans of live unproved
+goals. Direct attempts at a live goal stay allowed (`root` and `part` both keep the goal). -/
+inductive Live (f : Facts) (plans : PlanMap) (fuel : Nat) (roots : List Nat) : Nat → Prop where
+  | root {r : Nat} (hr : r ∈ roots) (hu : nodeStatus f plans fuel r = unknown) :
+      Live f plans fuel roots r
+  | part {g u : Nat} {p : List Nat} (hg : Live f plans fuel roots g)
+      (hp : p ∈ plans g) (hv : dagPlanVal (nodeStatus f plans fuel) p = unknown)
+      (hu : u ∈ p) (hunp : nodeStatus f plans fuel u = unknown) :
+      Live f plans fuel roots u
+
+/-- Work that may be dispatched to a prover: reachable from an unproved root through viable,
+suspect-free plans, with no suspect on the node itself or inside its viable sub-plans. -/
+inductive Dispatchable (f : Facts) (plans : PlanMap) (fuel : Nat) (roots : List Nat) : Nat → Prop where
+  | root {r : Nat} (hr : r ∈ roots) (hu : nodeStatus f plans fuel r = unknown)
+      (hs : hasSuspectIn f plans fuel r = false) :
+      Dispatchable f plans fuel roots r
+  | part {g u : Nat} {p : List Nat} (hg : Dispatchable f plans fuel roots g)
+      (hp : p ∈ plans g) (hv : dagPlanVal (nodeStatus f plans fuel) p = unknown)
+      (hns : ∀ w, w ∈ p → hasSuspectIn f plans fuel w = false)
+      (hu : u ∈ p) (hunp : nodeStatus f plans fuel u = unknown) :
+      Dispatchable f plans fuel roots u
+
+/-- **Only unproved nodes are live.** -/
+theorem live_implies_unknown {f : Facts} {plans : PlanMap} {fuel : Nat} {roots : List Nat} {u : Nat}
+    (h : Live f plans fuel roots u) : nodeStatus f plans fuel u = unknown := by
+  cases h with
+  | root _ hu => exact hu
+  | part _ _ _ _ hunp => exact hunp
+
+/-- **Once every root is settled, no work anywhere in the DAG is live.** -/
+theorem not_live_of_all_roots_decided {f : Facts} {plans : PlanMap} {fuel : Nat} {roots : List Nat}
+    (hall : ∀ r, r ∈ roots → nodeStatus f plans fuel r ≠ unknown) :
+    ∀ u, ¬ Live f plans fuel roots u := by
+  intro u h
+  induction h with
+  | root hr hu => exact hall _ hr hu
+  | part _ _ _ _ _ ih => exact ih
+
+/-- **Every dispatchable node is live.** -/
+theorem dispatchable_implies_live {f : Facts} {plans : PlanMap} {fuel : Nat} {roots : List Nat} {u : Nat}
+    (h : Dispatchable f plans fuel roots u) : Live f plans fuel roots u := by
+  induction h with
+  | root hr hu _ => exact .root hr hu
+  | part _ hp hv _ hu hunp ih => exact .part ih hp hv hu hunp
+
+/-- **A dispatchable node has no suspect on itself or in its viable sub-plans.** -/
+theorem dispatchable_no_suspect {f : Facts} {plans : PlanMap} {fuel : Nat} {roots : List Nat} {u : Nat}
+    (h : Dispatchable f plans fuel roots u) : hasSuspectIn f plans fuel u = false := by
+  cases h with
+  | root _ _ hs => exact hs
+  | part _ _ _ hns hu _ => exact hns _ hu
+
+/-- **Suspect sibling isolation (second review H2):** in a single-root goal `G` whose only
+plan is `[A, B]` (with `B ≠ G`), marking `A` as suspect holds `B` from prover dispatch. -/
+theorem suspect_holds_sibling {f : Facts} {plans : PlanMap} {fuel : Nat} {G A B : Nat}
+    (hBG : B ≠ G) (hG : plans G = [[A, B]]) (hA : f A = .suspect)
+    (hOther : ∀ g, g ≠ G → ∀ p, p ∈ plans g → B ∉ p) :
+    ¬ Dispatchable f plans fuel [G] B := by
+  intro h
+  cases h with
+  | root hr _ _ =>
+      simp only [List.mem_singleton] at hr
+      exact hBG hr
+  | @part g _ p _ hp _ hns hu _ =>
+      by_cases e : g = G
+      · subst e
+        rw [hG] at hp
+        simp only [List.mem_singleton] at hp
+        subst hp
+        have hAs : hasSuspectIn f plans fuel A = true := by
+          cases fuel <;> simp [hasSuspectIn, hA]
+        have := hns A (List.mem_cons_self ..)
+        simp [hAs] at this
+      · exact hOther g e p hp hu
+
+/-- **Nested suspect isolation (second review H2):** if `G`'s only plan is `[A, B]` and `A`'s
+viable sub-plan `[X, Y]` contains a suspect `X`, then `B` is held from prover dispatch too. -/
+theorem nested_suspect_holds_sibling {f : Facts} {plans : PlanMap} {fuel : Nat} {G A B X Y : Nat}
+    (hBG : B ≠ G) (hG : plans G = [[A, B]]) (hA : plans A = [[X, Y]])
+    (hAu : nodeStatus f plans (fuel + 1) A = unknown)
+    (hXY : dagPlanVal (nodeStatus f plans fuel) [X, Y] = unknown)
+    (hX : f X = .suspect)
+    (hOther : ∀ g, g ≠ G → ∀ p, p ∈ plans g → B ∉ p) :
+    ¬ Dispatchable f plans (fuel + 1) [G] B := by
+  intro h
+  cases h with
+  | root hr _ _ =>
+      simp only [List.mem_singleton] at hr
+      exact hBG hr
+  | @part g _ p _ hp _ hns hu _ =>
+      by_cases e : g = G
+      · subst e
+        rw [hG] at hp
+        simp only [List.mem_singleton] at hp
+        subst hp
+        have hXs : hasSuspectIn f plans fuel X = true := by
+          cases fuel <;> simp [hasSuspectIn, hX]
+        have hAs : hasSuspectIn f plans (fuel + 1) A = true := by
+          unfold hasSuspectIn
+          by_cases hAs0 : f A = .suspect
+          · simp [hAs0]
+          · simp [hAs0, hAu, hA, hXY, hXs]
+        have := hns A (List.mem_cons_self ..)
+        simp [hAs] at this
+      · exact hOther g e p hp hu
+
+/-- The `swarm-live-work` §1 multi-goal test case:
+`G = (A ∧ B) ∨ C` (`1 = (3 ∧ 4) ∨ 5`), `H = A ∧ D` (`2 = 3 ∧ 6`).
+- State 1 (all open): `A`, `B`, `C`, `D` are all live.
+- State 2 (`C` closed): `G` is proved, `B` is NOT live, while shared `A` and `D` stay live via `H`.
+- State 3 (`C` and `H` closed): none of `A`, `B`, `D` is live. -/
+def ghPlans : PlanMap
+  | 1 => [[3, 4], [5]]
+  | 2 => [[3, 6]]
+  | _ => []
+
+theorem gh_state2_A_live :
+    Live (fun i => if i = 5 then .closed else .todo) ghPlans 2 [1, 2] 3 := by
+  refine .part (.root (r := 2) (by decide) (by decide)) (p := [3, 6]) (by decide) (by decide) (by decide) (by decide)
+
+theorem gh_state2_B_not_live :
+    ¬ Live (fun i => if i = 5 then .closed else .todo) ghPlans 2 [1, 2] 4 := by
+  intro h
+  cases h with
+  | root hr _ => simp at hr
+  | @part g _ p hg hp _ hu _ =>
+      have hg1 : g = 1 := by
+        cases g with
+        | zero => simp [ghPlans] at hp
+        | succ k =>
+            cases k with
+            | zero => rfl
+            | succ k' =>
+                cases k' with
+                | zero => simp [ghPlans] at hp; subst hp; simp at hu
+                | succ _ => simp [ghPlans] at hp
+      subst hg1
+      have := live_implies_unknown hg
+      simp [nodeStatus, ghPlans, dagPlanVal, kind] at this
+
+theorem gh_state3_none_live :
+    ∀ u, ¬ Live (fun i => if i = 5 ∨ i = 2 then .closed else .todo) ghPlans 2 [1, 2] u := by
+  apply not_live_of_all_roots_decided
+  intro r hr
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+  rcases hr with rfl | rfl <;> decide
+
 end CentiLean
 
 #print axioms CentiLean.dn_single_plan
@@ -1662,9 +2080,28 @@ end CentiLean
 #print axioms CentiLean.suspect_keeps_status
 #print axioms CentiLean.closed_eq_live_add_idle
 #print axioms CentiLean.liveWork_add
+#print axioms CentiLean.validRun_step
+#print axioms CentiLean.replan_keeps_closed
+#print axioms CentiLean.replan_keeps_blunders
+#print axioms CentiLean.goal_proved_stable
 #print axioms CentiLean.history_mono
+#print axioms CentiLean.openLive_eq_zero_of_proved
+#print axioms CentiLean.suspects_eq_zero_of_proved
+#print axioms CentiLean.openLive_eq_zero_of_statementRefuted
+#print axioms CentiLean.view_suspects_eq_length
 #print axioms CentiLean.fair
 #print axioms CentiLean.fair_bound
 #print axioms CentiLean.advise_work
+#print axioms CentiLean.advise_work_view_suspects_zero
+#print axioms CentiLean.advise_budgetSpent
 #print axioms CentiLean.advise_writePlan
 #print axioms CentiLean.win_le_hi
+#print axioms CentiLean.live_implies_unknown
+#print axioms CentiLean.not_live_of_all_roots_decided
+#print axioms CentiLean.dispatchable_implies_live
+#print axioms CentiLean.dispatchable_no_suspect
+#print axioms CentiLean.suspect_holds_sibling
+#print axioms CentiLean.nested_suspect_holds_sibling
+#print axioms CentiLean.gh_state2_A_live
+#print axioms CentiLean.gh_state2_B_not_live
+#print axioms CentiLean.gh_state3_none_live
