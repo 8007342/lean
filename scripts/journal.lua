@@ -18,7 +18,7 @@ local RULES = {
   { "file system path", "/home/%w" }, { "file system path", "/Users/%w" },
   { "file system path", "/tmp/%w" }, { "file system path", "/root/" },
   { "e-mail address", "[%w._%%+-]+@[%w-]+%.%a%a" },
-  { "IP address", "%f[%d]%d%d?%d?%.%d%d?%d?%.%d%d?%d?%.%d%d?%d?%f[^%d%.]" },
+  { "IP address", "%f[%d%.]%d%d?%d?%.%d%d?%d?%.%d%d?%d?%.%d%d?%d?%f[^%d%.]" },
   { "local address", "localhost" },
   { "private session link", "claude%.ai/code" },
   { "secret", "%f[%w]sk%-%w%w%w%w%w%w" }, { "secret", "gh[pousr]_%w%w%w%w" },
@@ -53,10 +53,10 @@ end
 
 local function self_test()
   local span = '{"trace_id":"a","span_id":"b","parent_span_id":"","name":"lean.prove","start":"x","end":"y","attributes":{%s}}'
-  local planted = { "see /home/someone/x", "/Users/someone", "/tmp/x", "mail me@example.org", "at 10.0.42.7 now",
+  local planted = { "see /home/someone/x", "/Users/someone", "/tmp/x", "mail me@example.org", "at 10.0.42.7 now", "10.0.42.7", "http://10.0.42.7:80/", "(10.0.42.7)", "host=10.0.42.7",
     "http://localhost:80", "https://claude.ai/code/session", "sk-abcdefgh", "ghp_abcdef", "Bearer abc", "-----BEGIN KEY" }
   for _, s in ipairs(planted) do assert(private(s), "missed planted item " .. s) end
-  for _, s in ipairs({ "Lean v4.37.1 on 2026-12-20", "@[simp] theorem x", "3n - c√n", "0.1.2" }) do
+  for _, s in ipairs({ "Lean v4.37.1 on 2026-12-20", "@[simp] theorem x", "3n - c√n", "0.1.2", "(a.2.2.2.1 : ℝ)", "(idxOf r).2.2.2.1" }) do
     assert(not private(s), "false alarm: " .. s)
   end
   assert(not bad_span(span:format('"role":"prover","lemma":1')))
