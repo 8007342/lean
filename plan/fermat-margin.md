@@ -66,6 +66,9 @@ At most three cloud agents at once. The trial of the general case: one agent, 20
   (Qwen4-35B-A3B, CriticLean 8B and 14B) catch 22 to 24 of 24 mistakes but flag 4 to 7 of 15 faithful statements; all four together, or a
   Lean refutation, catch 23 and flag 2. A blind cloud judge (Claude Sonnet) was perfect, on mistakes Claude wrote. The operator chose:
   no models of our own; try every existing judge.
+- **The second judge set** (2026-12-26, 40 items written by Codex, `lua scripts/judge.lua run --set codex`): the two judges that use only Lean are done.
+  Refutation caught 5 of 20 wrong statements, "trivially true" none, and neither raised a false alarm; most items were not computable. An
+  abstention counts as "passed", so 20 of 20 passed says little. No model has judged this set yet. It has 10 sources with 4 variants each.
 - **Fermat's observations** (`research/lean/fermat-observations.md`): all 48, with pages, 7 Mathlib twins, 8 ranked candidates for the board.
 - **Calibration, second half: passed (2026-12-24).** A slim agent (lean-prover, about 72k tokens, 20 tool calls, 8 minutes)
   that was not allowed to read our proofs wrote `Calibration/Blind.lean` (216 lines) from the statement, the library and the

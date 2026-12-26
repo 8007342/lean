@@ -4,6 +4,9 @@
 --
 --   lua scripts/judge.lua run [judge ...]   judges: refute trivial direct back (default: all); results are cached
 --   lua scripts/judge.lua report            per judge: unfaithful caught, faithful passed, seconds; and all of them together
+--   lua scripts/judge.lua import <name> <tsv> [map]   an outside judge's verdicts, kept as ext-<name>
+--   lua scripts/judge.lua run|report|import ... --set codex   the same on set-codex.jsonl (40 items written by Codex);
+--                                           its results are kept apart, in tmp-judge/codex/. Without --set: set.jsonl
 --   lua scripts/judge.lua --self-test       parsing and scoring, without Lean or a model
 --
 -- refute:  CentiLEAN's numeric search and plausible (scripts/centilean.lua, M.attack); a Lean-checked refutation of a
@@ -15,8 +18,12 @@
 local M = {}
 local ROOT = (arg and arg[0] or ""):match("^(.*)/scripts/[^/]+$") or "."
 if not ROOT:match("^/") then local p = io.popen("cd '" .. ROOT .. "' && pwd"); ROOT = p:read("l"); p:close() end
-local SET = ROOT .. "/lean/FermatEra/judge/set.jsonl"
 local TMP = ROOT .. "/lean/.lake/tmp-judge"
+-- The test sets. Each has its own folder of cached results, so that two sets never mix.
+local SETS = {
+  default = { file = ROOT .. "/lean/FermatEra/judge/set.jsonl", cache = TMP },
+  codex = { file = ROOT .. "/lean/FermatEra/judge/set-codex.jsonl", cache = TMP .. "/codex" },
+}
 local URL = os.getenv("JUDGE_URL") or "http://inference:13305/api/v1"
 local MODEL = os.getenv("JUDGE_MODEL") or "Qwen4-35B-A3B-GGUF"
 local THINK = os.getenv("JUDGE_THINK") ~= "0" -- JUDGE_THINK=0: the model answers without its thinking phase
@@ -48,6 +55,40 @@ function M.items(text)
     out[#out + 1] = { id = M.field(l, "id"), label = M.field(l, "label"), source = M.field(l, "source"), lean = M.field(l, "lean") }
   end
   return out
+end
+
+-- The items, or nil and what is wrong: a missing field, an unknown label, an id used twice.
+function M.check_items(items)
+  local seen = {}
+  for n, it in ipairs(items) do
+    local at = "item " .. n .. " (" .. tostring(it.id) .. "): "
+    if not (it.id and it.source and it.lean) then return nil, at .. "a field is missing" end
+    if it.label ~= "faithful" and it.label ~= "unfaithful" then return nil, at .. "unknown label " .. tostring(it.label) end
+    if seen[it.id] then return nil, at .. "this id is used twice" end
+    seen[it.id] = true
+  end
+  return items
+end
+local function set_of(name) return SETS[name or "default"] or error("no test set " .. tostring(name), 0) end
+local function set_items(name)
+  local file = set_of(name).file
+  local items, why = M.check_items(M.items(assert(read(file), "no set " .. file)))
+  return items or error(file .. ": " .. why, 0)
+end
+
+-- Takes `--set <name>` out of the arguments: the other arguments and the name (nil: the first set), or nil and a message.
+function M.options(args)
+  local rest, name, i = {}, nil, 1
+  while i <= #args do
+    local v = args[i]:match("^%-%-set=(.*)$")
+    if args[i] == "--set" then i = i + 1; v = args[i] or "" end
+    if v then
+      if not SETS[v] then return nil, "no test set '" .. v .. "'; known: codex (without --set: set.jsonl)" end
+      name = v
+    else rest[#rest + 1] = args[i] end
+    i = i + 1
+  end
+  return rest, name
 end
 
 -- The last VERDICT line of a reply, or nil.
@@ -178,25 +219,25 @@ function M.score(items, results)
   return s
 end
 
-local function cache_file(j)
+local function cache_file(j, set)
   local suffix = (j == "direct" or j == "back" or j == "criticlean") and ("-" .. TAG) or ""
-  return TMP .. "/results-" .. j .. suffix .. ".tsv"
+  return set_of(set).cache .. "/results-" .. j .. suffix .. ".tsv"
 end
-local function load(j, exact)
+local function load(j, set, exact)
   local r, info = {}, {}
-  for l in (read(exact and (TMP .. "/results-" .. j .. ".tsv") or cache_file(j)) or ""):gmatch("[^\n]+") do
+  for l in (read(exact and (set_of(set).cache .. "/results-" .. j .. ".tsv") or cache_file(j, set)) or ""):gmatch("[^\n]+") do
     local id, v, secs, note = l:match("^([^\t]*)\t([^\t]*)\t([^\t]*)\t(.*)$")
     if id then r[id] = v ~= "-" and v or nil; info[id] = { secs = tonumber(secs), note = note } end
   end
   return r, info
 end
 
-local function run(names)
-  sh("mkdir -p " .. q(TMP))
-  local items = M.items(assert(read(SET), "no set"))
+local function run(names, set)
+  local items = set_items(set)
+  sh("mkdir -p " .. q(set_of(set).cache))
   for _, j in ipairs(names) do
-    local _, info = load(j)
-    local f = assert(io.open(cache_file(j), "a"))
+    local _, info = load(j, set)
+    local f = assert(io.open(cache_file(j, set), "a"))
     local done, t0 = 0, clock()
     for _, it in ipairs(items) do
       if not info[it.id] then
@@ -216,13 +257,13 @@ local function run(names)
   end
 end
 
--- Every judge's score on the set, the vote and the union, as data (for `report` and scripts/fermat_status.lua).
-function M.summary()
-  local items = M.items(assert(read(SET), "no set"))
+-- Every judge's score on one set (nil: the first), the vote and the union, as data (for `report` and scripts/fermat_status.lua).
+function M.summary(set)
+  local items = set_items(set)
   local out = { items = #items, rows = {} }
   local all, complete = {}, {}
-  for f in sh("ls " .. q(TMP)):gmatch("results%-([%w_.-]+)%.tsv") do
-    local r, info = load(f, true)
+  for f in sh("ls " .. q(set_of(set).cache)):gmatch("results%-([%w_.-]+)%.tsv") do
+    local r, info = load(f, set, true)
     local n, secs = 0, 0
     for _, i in pairs(info) do n = n + 1; secs = secs + (i.secs or 0) end
     if n > 0 then
@@ -248,8 +289,9 @@ function M.summary()
   return out
 end
 
-local function report()
-  local S = M.summary()
+local function report(set)
+  local S = M.summary(set)
+  if set and set ~= "default" then print("test set: " .. set .. ", " .. S.items .. " items") end
   local line = "%-34s %3d of %-3d %3d of %-3d %-8s %-8s  alarms: %s; missed: %s"
   print(string.format("%-34s %-9s %-9s %-8s %-8s  %s", "judge", "caught", "passed", "abstain", "seconds", "false alarms / missed"))
   for _, r in ipairs(S.rows) do
@@ -272,30 +314,59 @@ local function self_test()
     and M.verdict("VERDICT: **FAITHFUL**") == "faithful" and M.verdict("no") == nil, "verdict")
   local s = M.score(its, { a = "unfaithful", b = "unfaithful" })
   assert(s.caught == 1 and s.passed == 0 and s.alarms[1] == "a", "score")
+  -- Test sets: spaces after the colons, the options, and results that stay apart.
+  local sp = M.items('{"id": "c", "source": "say \\"label\\": \\"faithful\\"", "lean": "theorem t : 1 = 2", "label": "unfaithful", "why": "w"}\n')
+  assert(#sp == 1 and sp[1].id == "c" and sp[1].label == "unfaithful" and sp[1].source == 'say "label": "faithful"', "spaces")
+  assert(M.check_items(its) and not M.check_items({ its[1], its[1] }), "an id used twice")
+  assert(not M.check_items({ { id = "x", source = "S", lean = "L", label = "maybe" } }), "an unknown label")
+  local first, codex, ids = set_items(), set_items("codex"), {}
+  local count = { faithful = 0, unfaithful = 0 }
+  for _, it in ipairs(codex) do count[it.label] = count[it.label] + 1; ids[it.id] = it.label end
+  assert(#codex == 40 and count.faithful == 20 and count.unfaithful == 20, "the codex set")
+  assert(ids["cx-01"] == "unfaithful" and ids["cx-04"] == "faithful" and ids["cx-40"] == "faithful", "codex labels")
+  for _, it in ipairs(first) do assert(not ids[it.id], "an id in both sets: " .. it.id) end
+  local rest, name = M.options({ "run", "--set", "codex", "refute" })
+  assert(name == "codex" and #rest == 2 and rest[2] == "refute", "--set")
+  assert(select(2, M.options({ "report", "--set=codex" })) == "codex", "--set=")
+  assert(select(2, M.options({ "report" })) == nil and not M.options({ "--set", "nope" }) and not M.options({ "--set" }), "--set, bad names")
+  assert(not pcall(M.summary, "nope"), "summary of an unknown set")
+  assert(cache_file("refute") == TMP .. "/results-refute.tsv" and cache_file("direct") == TMP .. "/results-direct-" .. TAG .. ".tsv", "first cache")
+  assert(cache_file("refute", "codex") == TMP .. "/codex/results-refute.tsv", "codex cache")
+  assert(M.summary().items == #first and M.summary("codex").items == 40, "summary")
   print("ok: judge self-test")
 end
 
 if arg and arg[0] and arg[0]:match("judge%.lua$") then
-  if arg[1] == "--self-test" then self_test()
-  elseif arg[1] == "report" then report()
-  elseif arg[1] == "import" and arg[2] and arg[3] then
+  local args, set = M.options(arg)
+  if not args then io.stderr:write("judge.lua: " .. set .. "\n"); os.exit(2) end
+  if args[1] == "--self-test" then self_test()
+  elseif args[1] == "report" then report(set)
+  elseif args[1] == "import" and args[2] and args[3] then
     -- An outside judge's verdicts: `id<TAB>faithful|unfaithful<TAB>reason`; with a map `blind<TAB>id`, blind ids.
     local map = {}
-    for l in (read(arg[4] or "") or ""):gmatch("[^\n]+") do local b, id = l:match("^(%S+)\t(%S+)$"); if b then map[b] = id end end
+    for l in (read(args[4] or "") or ""):gmatch("[^\n]+") do local b, id = l:match("^(%S+)\t(%S+)$"); if b then map[b] = id end end
+    -- Verdicts on another set are refused: they must not land in this one's results.
+    local other = {}
+    for name in pairs(SETS) do
+      if name ~= (set or "default") then for _, it in ipairs(set_items(name)) do other[it.id] = name end end
+    end
     local out, n = {}, 0
-    for l in assert(read(arg[3]), "cannot read " .. arg[3]):gmatch("[^\n]+") do
+    for l in assert(read(args[3]), "cannot read " .. args[3]):gmatch("[^\n]+") do
       local id, v, why = l:match("^(%S+)\t(%a+)\t?(.*)$")
       if id then
+        local o = other[map[id] or id]
+        if o then io.stderr:write("judge.lua: " .. (map[id] or id) .. " belongs to the set '" .. o .. "'; nothing imported\n"); os.exit(2) end
         n = n + 1
         out[#out + 1] = (map[id] or id) .. "\t" .. ((v == "faithful" or v == "unfaithful") and v or "-") .. "\t0\t" .. why:gsub("\t", " ")
       end
     end
-    sh("mkdir -p " .. q(TMP)); write(TMP .. "/results-ext-" .. arg[2] .. ".tsv", table.concat(out, "\n") .. "\n")
-    print("imported " .. n .. " verdicts as ext-" .. arg[2])
-  elseif arg[1] == "run" then
+    local cache = set_of(set).cache
+    sh("mkdir -p " .. q(cache)); write(cache .. "/results-ext-" .. args[2] .. ".tsv", table.concat(out, "\n") .. "\n")
+    print("imported " .. n .. " verdicts as ext-" .. args[2])
+  elseif args[1] == "run" then
     local names = {}
-    for i = 2, #arg do assert(judge[arg[i]], "no judge " .. arg[i]); names[#names + 1] = arg[i] end
-    run(#names > 0 and names or JUDGES)
-  else io.stderr:write("usage: judge.lua run [judge ...] | report | import <name> <tsv> [map] | --self-test\n"); os.exit(2) end
+    for i = 2, #args do assert(judge[args[i]], "no judge " .. args[i]); names[#names + 1] = args[i] end
+    run(#names > 0 and names or JUDGES, set)
+  else io.stderr:write("usage: judge.lua run [judge ...] | report | import <name> <tsv> [map] | --self-test   (--set codex: the second test set)\n"); os.exit(2) end
 end
 return M
