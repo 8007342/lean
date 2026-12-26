@@ -211,7 +211,7 @@ end
 -- The state: facts, every node's plans, failed attempts by lemma and by worker, effort.
 function M.view(snap)
   local v = { goals = {}, plans = {}, dropped = {}, facts = {}, attempts = {}, by_worker = {}, reg = {},
-    spent = 0, budget = snap.budget, cap = snap.cap or 20, attacks = snap.attacks or {}, conflicts = {} }
+    spent = 0, orphan_attempts = 0, budget = snap.budget, cap = snap.cap or 20, attacks = snap.attacks or {}, conflicts = {} }
   local seen = {}
   local function register(id) if not seen[id] then seen[id] = true; v.reg[#v.reg + 1] = id end end
   for _, g in ipairs(snap.goals) do register(g) end
@@ -236,7 +236,9 @@ function M.view(snap)
   end
   for _, r in ipairs(snap.records) do
     v.spent = v.spent + r.tokens
-    if r.result == "failed" then
+    if not seen[r.lemma] then
+      v.orphan_attempts = v.orphan_attempts + 1
+    elseif r.result == "failed" then
       v.attempts[r.lemma] = (v.attempts[r.lemma] or 0) + 1
       v.by_worker[r.lemma] = v.by_worker[r.lemma] or {}
       v.by_worker[r.lemma][r.worker] = (v.by_worker[r.lemma][r.worker] or 0) + 1
@@ -379,6 +381,7 @@ function M.print_recorded(v, out)
     :format(r.plansProved, r.plansAlive, r.plansRefuted, r.plansDropped, r.blunders))
   out(("           %s tokens used%s. %d failed attempts (cap %d per lemma).\n")
     :format(n(r.spent), r.budget and (" of " .. n(r.budget)) or ", no budget registered", r.failed, r.cap))
+  out(("           Orphan attempts: %d.\n"):format(v.orphan_attempts))
   local a = r.attacks
   out(("Attacks    on unclosed lemmas: %d refuted, %d suspect, %d searched and nothing found, %d could not be searched, %d not searched.\n")
     :format(a.hit, a.suspect, a.survived, a["not computable"], a["not attacked"]))
@@ -820,6 +823,14 @@ local function self_test()
     local order = M.pick(v)
     check("pick: gap (1 + 0), Four (1 + 0), Three (1 + 2)", #order == 3 and order[1].id == "sub/A__Two.s1.2"
       and order[2].id == "A/Four" and order[3].id == "A/Three" and order[3].key == 3)
+    snap.records[#snap.records + 1] = { lemma = "sub/unknown.1", worker = "w1", result = "failed", tokens = 11 }
+    snap.records[#snap.records + 1] = { lemma = "sub/A__Four.s1.1", worker = "w2", result = "failed", tokens = 2 }
+    local with_orphan = M.view(snap)
+    check("view: an unknown gap counts as an orphan, a dropped plan's gap stays known",
+      with_orphan.orphan_attempts == 1 and with_orphan.spent == 38
+      and not with_orphan.attempts["sub/unknown.1"] and with_orphan.attempts["sub/A__Four.s1.1"] == 1)
+    snap.records[#snap.records] = nil
+    snap.records[#snap.records] = nil
     snap.attacks = { ["sub/A__Two.s1.2"] = { outcome = "hit" } }
     local v2 = M.view(snap)
     local r2 = M.recorded(v2)
