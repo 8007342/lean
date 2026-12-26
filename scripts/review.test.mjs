@@ -19,6 +19,8 @@ const count = (html) => plain(html).split(' ').filter((w) => /[\p{L}\p{N}]/u.tes
 const closed = (html) => { let s = html, b; do { b = s; s = s.replace(/<details(?![^>]* open)[^>]*><summary>((?:(?!<details)[\s\S])*?)<\/summary>(?:(?!<details)[\s\S])*?<\/details>/g, '$1'); } while (s !== b); return s; }; // what is seen before anything is opened
 // The theorems whose step 3 is a walk through cards (human-cards.test.mjs), and the others with all questions on one page.
 const cardsOf = (id) => cardData(id)?.cards.length ?? 0, onePage = g.theorems.filter((t) => !cardsOf(t.id));
+// Two of those others, for the tests of what site/human.js does with all questions on one page.
+const old = (i) => { assert.ok(onePage[i], `only ${onePage.length} statements still have all questions on one page. If none should be left, remove that form: answerPage in scripts/site-review.mjs, the "chosen" part of site/human.js, and the tests that call old()`); return onePage[i].id; };
 const steps = (id) => ['', 'compare/', 'answer/', ...Array.from({ length: Math.max(0, cardsOf(id) - 1) }, (_, i) => `answer/${i + 2}/`), ...(cardsOf(id) ? ['send/'] : [])];
 const front = at(''), all = files('site/human-needed');
 const S = 'LeanBoard/Statements/', D = 'LeanBoard/Defs/D.lean';
@@ -188,8 +190,8 @@ test('the pieces keep every line break of the Lean file', () => {
 test('the list of signs has only those that occur', () => {
   const list = (id) => at(`${id}/compare/`).match(/<details class="signs"[\s\S]*?<\/details>/)[0];
   const rows = (id) => [...list(id).matchAll(/<dt>([\s\S]*?)<\/dt>/g)].map((x) => text(x[1]).split(/[ ,…]/).slice(0, 3).join(' '));
-  assert.deepEqual(rows('example-exists-prime-ge'), ['theorem name (x', 'x : ℝ', '∀ x ', 'A ∧ B']);
-  assert.deepEqual(rows('fermat-right-triangle'), ['theorem name (x', 'x : ℝ']);
+  assert.deepEqual(rows('example-exists-prime-ge'), ['theorem name (x', 'x : ℝ', '∀ x ', 'A ∧ B', 'p.Prime']);
+  assert.deepEqual(rows('fermat-right-triangle'), ['theorem name (x', 'x : ℝ', '{x y :', 'a ≠ b', 'x ^ 4']);
   assert.deepEqual(rows('loomis-whitney').filter((r) => /→/.test(r) || r === 'f : ℝ'), ['f : ℝ']);
   assert.doesNotMatch(list('example-exists-prime-ge'), /undefined/); assert.match(list('mertens-first'), /Lean never says “undefined”/);
   const seen = (code) => signsIn(code).rows.map((r) => r[0].replace(/`/g, ''));
@@ -285,8 +287,9 @@ test('an old address /review/#<id> goes on to the pages of that statement, and a
   for (const f of files('site').filter((x) => /\.(html|css|js)$/.test(x))) assert.doesNotMatch(read(f), /(href="|url\(|')\/review\//, f);
 });
 test('choices reach the link and the text, and what was not chosen stays open', () => {
-  const id = 'example-exists-prime-ge', t = g.theorems.find((x) => x.id === id), note = 'Costs $& and $1 & more?\nYes / no / not sure: #2';
-  const r = run({ id, choices: { 1: 'Yes', 2: 'Not sure' }, note }), want = `1. ${t.questions[0]}\nAnswer: Yes\n\n2. ${t.questions[1]}\nAnswer: Not sure\n\n3. ${t.questions[2]}\nYes / no / not sure: `;
+  const id = old(0), t = g.theorems.find((x) => x.id === id), note = 'Costs $& and $1 & more?\nYes / no / not sure: #2';
+  assert.ok(t.questions.length > 2, 'one question must stay open');
+  const r = run({ id, choices: { 1: 'Yes', 2: 'Not sure' }, note }), want = t.questions.map((q, i) => `${i + 1}. ${q}\n${['Answer: Yes', 'Answer: Not sure'][i] ?? 'Yes / no / not sure: '}`).join('\n\n');
   assert.equal(r.q.get('answers'), want); assert.equal(r.q.get('remarks'), note);
   assert.ok(r.take.textContent.includes(want) && r.take.textContent.includes(`Anything else:\n${note}\n`));
   assert.deepEqual([r.js.hidden, r.nojs.hidden, r.cut.hidden], [false, true, true]);
@@ -295,6 +298,7 @@ test('choices reach the link and the text, and what was not chosen stays open', 
   assert.equal(run({ id }).q.get('answers'), urlOf(t).searchParams.get('answers'));
 });
 test('a long text is cut in the link only, and the page says so', async () => {
+  old(0);
   for (const unit of ['word ', 'é', '𝔽', '\n']) for (const { id } of onePage) {
     const note = `a${unit.repeat(5000)}z`, r = run({ id, note });
     assert.ok(r.github.href.length <= 4000 && r.github.href.length > 3950, `${id}: ${r.github.href.length}`);
@@ -303,27 +307,27 @@ test('a long text is cut in the link only, and the page says so', async () => {
     assert.equal(r.cut.hidden, false); assert.match(r.cut.textContent, /too long for the link/);
     r.more.value = 'short'; r.on['answers input'](); assert.equal(r.cut.hidden, true);
   }
-  const r = run({ id: 'mertens-third', note: 'n' }); await r.on['copy click']();
+  const r = run({ id: old(1), note: 'n' }); await r.on['copy click']();
   assert.deepEqual(r.clip, [r.take.textContent]); assert.deepEqual([r.copied.textContent, r.copy.textContent], ['Copied', 'Copy the text']);
   r.on['answers input'](); assert.equal(r.copied.textContent, '');
   let changes = 0; Object.defineProperty(r.copied, 'textContent', { get: () => '', set: () => { changes++; } }); r.on['answers input'](); assert.equal(changes, 0, 'nothing is announced while the reader types');
-  assert.doesNotMatch(read('site/human-needed/mertens-third/answer/index.html'), /<button[^>]*aria-live/);
+  assert.doesNotMatch(read(`site/human-needed/${old(1)}/answer/index.html`), /<button[^>]*aria-live/);
 });
 test('answers are still there after a step back, for the same statement and text only', () => {
-  const id = 'example-exists-prime-ge', tab = memory(), first = run({ id, tab });
+  const id = old(0), tab = memory(), first = run({ id, tab });
   assert.deepEqual(tab.o, {}, 'nothing is kept before the reader chooses');
   first.choices[2] = 'No'; first.more.value = 'a “note”\n2'; first.on['answers input']();
   const again = run({ id, tab });
   assert.deepEqual([again.choices, again.more.value], [{ 2: 'No' }, 'a “note”\n2']);
   assert.match(again.q.get('answers'), /Answer: No/); assert.equal(again.q.get('remarks'), 'a “note”\n2'); assert.match(again.take.textContent, /Answer: No/);
-  assert.deepEqual(run({ id: 'mertens-third', tab }).choices, {});
-  const other = run({ id: 'mertens-third', tab }); other.choices[1] = 'Yes'; other.on['answers input'](); assert.deepEqual(run({ id, tab }).choices, { 2: 'No' });
+  assert.deepEqual(run({ id: old(1), tab }).choices, {});
+  const other = run({ id: old(1), tab }); other.choices[1] = 'Yes'; other.on['answers input'](); assert.deepEqual(run({ id, tab }).choices, { 2: 'No' });
   const changed = memory(JSON.parse(JSON.stringify(tab.o).replace(/[0-9a-f]{64}/g, 'f'.repeat(64)))); assert.deepEqual(run({ id, tab: changed }).choices, {}, 'another fingerprint');
   run({ thanks: true, tab }); assert.deepEqual(tab.o, { 'human-needed': '{}' }, 'no answer is left'); assert.deepEqual(run({ id, tab }).choices, {});
   assert.match(read('site/human-needed/thanks/index.html'), /<script[^>]*src="\/human\.js[^>]*>[\s\S]*<h1 id="thanks">/);
 });
 test('the browser’s own Back button from the thanks page does not bring sent answers back', () => {
-  const id = 'example-exists-prime-ge', show = (r, persisted) => r.on['window pageshow']({ persisted }), state = (r) => [r.choices, r.more.value, new URL(r.github.href).searchParams.get('remarks')];
+  const id = old(0), show = (r, persisted) => r.on['window pageshow']({ persisted }), state = (r) => [r.choices, r.more.value, new URL(r.github.href).searchParams.get('remarks')];
   const fill = (tab) => { const r = run({ id, tab }); r.choices[2] = 'No'; r.more.value = 'mine'; r.on['answers input'](); return r; }, full = [{ 2: 'No' }, 'mine', 'mine'], empty = [{}, '', null];
   const tab = memory(), page = fill(tab);
   show(page, true); assert.deepEqual(state(page), full, 'back from Compare');
@@ -337,7 +341,7 @@ test('the browser’s own Back button from the thanks page does not bring sent a
   }
 });
 test('a browser that refuses to keep anything, or gives back nonsense, changes nothing else', () => {
-  const id = 'mertens-third';
+  const id = old(0);
   for (const tab of ['refused', memory({ 'human-needed': '{' }), { ...memory(), setItem() { throw new Error('QuotaExceededError'); } }]) {
     const r = run({ id, tab, note: 'n' }); r.choices[1] = 'Yes'; r.on['answers input']();
     assert.match(r.q.get('remarks'), /n/); assert.match(new URL(r.github.href).searchParams.get('answers'), /Answer: Yes/);

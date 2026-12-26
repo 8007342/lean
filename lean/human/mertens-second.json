@@ -7,6 +7,7 @@
    "math": "There are [[a|two real constants $M$ and $C$]] working for [[b|every real $x \\ge 2$.]]",
    "lean": { "from": "statement", "mark": { "a": "∃ M C : ℝ,", "b": "∀ x : ℝ, 2 ≤ x →" } },
    "explain": "`∃ M C : ℝ` comes before `∀ x : ℝ`, so neither $M$ nor $C$ may depend on $x$. `→` means “then”.",
+   "picture": { "type": "points", "f": "mertensSecond", "at": [2, 3, 5, 10, 100, 1000, 10000], "C": 1 },
    "miss": [
     { "words": "2 ≤ x", "text": "At $x = 1$, `Real.log 1 = 0`, which would trigger Lean’s defaults `Real.log 0 = 0` and `C / 0 = 0`.", "here": "Because $x \\ge 2$, $\\ln x \\ge \\ln 2 \\approx 0.693 > 0$, so neither default occurs." },
     { "common": "arrow-one-way", "words": "→", "here": "The bound is claimed only for $x \\ge 2$; nothing is claimed for $x < 2$." }
@@ -19,6 +20,7 @@
    "math": "The sum runs over all [[a|primes $p \\le x$.]]",
    "lean": { "from": "statement", "mark": { "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime" } },
    "explain": "`Ioc 0 n` is $\\{1, \\dots, n\\}$ and `⌊x⌋₊` is the natural-number floor. At $x = 5$, the primes are $2, 3, 5$.",
+   "picture": { "type": "interval", "set": "Ioc", "from": 0, "x": 5, "only": "prime" },
    "miss": [
     { "words": "⌊x⌋₊", "text": "For $x < 0$, Lean sets `⌊x⌋₊ = 0`.", "here": "Here $x \\ge 2$, so `⌊x⌋₊` is always at least $2$." }
    ],
@@ -30,6 +32,7 @@
    "math": "Each prime $p$ adds [[a|$1/p$]] as a real number.",
    "lean": { "from": "statement", "mark": { "a": "1 / (p : ℝ)" } },
    "explain": "`(p : ℝ)` reads the natural number `p` as a real number. At $p = 3$, `1 / (3 : ℝ)` is $1/3$, whereas in `ℕ`, `1 / 3 = 0`.",
+   "picture": { "type": "series", "f": "mertensSecond", "x": 7 },
    "miss": [
     { "words": "1 / (p : ℝ)", "text": "In Lean, `1 / 0 = 0` in `ℝ`.", "here": "Every prime satisfies $p \\ge 2$, so division by $0$ never occurs." }
    ],
@@ -41,6 +44,7 @@
    "math": "Subtract [[a|$\\log(\\log x) + M$]] and bound the error by [[b|$C / \\log x$.]]",
    "lean": { "from": "statement", "mark": { "a": "- Real.log (Real.log x) - M", "b": "C / Real.log x" } },
    "explain": "`Real.log` is base $e$. Subtraction groups left to right, so `S - log(log x) - M` equals `S - (log(log x) + M)`. At $x = 2$, $\\ln(\\ln 2) \\approx -0.367$.",
+   "picture": { "type": "series", "f": "mertensSecond", "x": 7, "minus": true },
    "miss": [
     { "words": "1 / (p : ℝ) - Real.log (Real.log x) - M", "text": "`∑` ends before `-`, so `- Real.log (Real.log x) - M` stands outside the sum.", "here": "Both $\\log(\\log x)$ and $M$ are subtracted once after summing $1/p$." }
    ],
@@ -49,7 +53,7 @@
   {
    "kind": "whole",
    "title": "The whole claim",
-   "math": "[[a|There exist $M, C \\in \\mathbb{R}$ such that for all $x \\ge 2$,]] [[b|$|\\sum_{p \\le x} 1/p - \\log\\log x - M| \\le C / \\log x$.]]",
+   "math": "[[a|There exist $M, C \\in \\mathbb{R}$ such that for all $x \\ge 2$,]] [[b|$|\\sum_{p \\le x} 1/p - \\log\\log x - M|$ $\\le C / \\log x$.]]",
    "lean": { "from": "statement", "mark": { "a": "∃ M C : ℝ, ∀ x : ℝ, 2 ≤ x →", "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, 1 / (p : ℝ) - Real.log (Real.log x) - M| ≤ C / Real.log x" } },
    "explain": "At $x = 2$, the sum is $1/2$, $\\ln(\\ln 2) \\approx -0.367$, and $C / \\ln 2$ has denominator $\\approx 0.693$.",
    "picture": { "type": "implies", "if": "x ≥ 2", "then": "the error from log(log x) + M is at most C / log x", "not": "x < 2" },

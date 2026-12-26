@@ -302,12 +302,13 @@ const whole = ({ code }, colour) => `${code.context.map((c) => box(colour, c, 'T
 const allCode = ({ code }) => [code.claim, ...code.defs.map((d) => d.code)].join('\n');
 // With cards there are more signs to explain, on all three steps.
 const glossaryOf = (x, g) => (x.cards ? { ...g, glossary: [...g.glossary, ...common().signs] } : g);
-// The signs in this code, in a fold. `first` is the code whose signs come first.
-function signsFold(code, g, { open = false, first = '' } = {}) {
+// The signs in this code, in a fold. `first` is the code whose signs come first. On a card no section is above the fold, so nothing in it
+// is a heading.
+function signsFold(code, g, { open = false, first = '', heading = true } = {}) {
   const { rows, junk } = signsIn(code, g), top = new Set(first ? signsIn(first, g).rows : []);
   return `<details class="signs"${open ? ' open' : ''}><summary>What do the signs mean?</summary>
 ${pieces([...rows.filter((r) => top.has(r)), ...rows.filter((r) => !top.has(r))].map((r) => r.slice(0, 2).map(inline)))}
-${junk ? `<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}` : ''}</details>`;
+${junk ? `${heading ? '<h3>Lean never says “undefined”</h3>' : '<p><strong>Lean never says “undefined”.</strong></p>'}${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}` : ''}</details>`;
 }
 const definitionsFold = (x, g, colour) => (x.code.defs.length ? `\n<details class="signs"><summary>${x.code.defs.length === 1 ? 'The definition' : 'The definitions'} in Lean</summary>\n${definitions(x, g, colour)}</details>` : '');
 
@@ -374,7 +375,7 @@ function cardPage(x, c, th, g, colour) {
   const { t, p, code } = x, next = cardHref(x, c.n + 1), last = c.n === c.of, source = c.kind === 'source';
   const definition = (d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.body, `The definition of ${d.name} in Lean`)}`;
   const lean = markLean(box(colour, c.text, c.lean.from === 'statement' ? 'The statement in Lean' : `The definition of ${c.lean.from} in Lean`), c.text, c.found);
-  const signs = signsFold([c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), glossaryOf(x, g), { first: c.found.map(([a, b]) => c.text.slice(a, b)).join('\n') });
+  const signs = signsFold([c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), glossaryOf(x, g), { first: c.found.map(([a, b]) => c.text.slice(a, b)).join('\n'), heading: false });
   return stepPage(x, 2, th, {
     title: `${c.title}: `, description: `Question ${c.n} of ${c.of}. ${c.ask.replace(/`/g, '')}`, heading: c.title, script: true, kicker: `. <strong>Question ${c.n} of ${c.of}</strong>, ${KINDS[c.kind]}`,
     body: `<div class="far" aria-hidden="true"><i style="width:${Math.round((100 * c.n) / c.of)}%"></i></div>
