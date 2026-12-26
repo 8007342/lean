@@ -52,11 +52,13 @@ Candidates drawn from the research file. Check each is still needed before start
    check. `plan/sperner.md`, section 6.
 10. **Judges on Codex's 40 items.** `scripts/judge.lua` takes a set by name; run the models when Qwen4 is back. `plan/fermat-margin.md`.
 11. **Human Needed.** Rest of the check by eye and keyboard, a test with real people, a contact address: tasks 5.2 to 5.5 of `human-needed`.
-12. **Art batches name a setting.** Three scenes of window 3 came out flat without one. `lua scripts/art_batch.lua prepare` should refuse such a
-   scene and say which; with a test. Offered to the Copilot forge (`macuahuitl/lean-4`). Retries: `lean/art/batch/retry-2.json`.
+12. **Art retries.** `art_batch.lua prepare` now refuses a scene without a setting (Copilot, `f28416f`): it refuses exactly the three scenes of
+   window 3 that came out flat. Waiting scenes without one need it before their window (list: the command's own error). Retries:
+   `lean/art/batch/retry-2.json`.
 13. **Fermat, exponent 5.** Waits for the operator. Preparation, to be disclosed: `research/lean/fermat-five.md` and `work/4041-unts` (`7ceaab4`).
 14. **P and NP (Codex's proposal).** Agree on machine model, encoding and polynomial-time reductions together, and check that P is contained in
-   NP, before any milestone about separating them. Both classes are countably infinite, so counting them settles nothing.
+   NP, before any milestone about separating them. First step (offered to Copilot, `work/4047-pnpc`): `research/lean/p-np-models.md`, what Mathlib has
+   (`TuringMachine/Computable.lean`), what others chose, and draft definitions that compile, clearly marked as drafts. Both classes are countably infinite, so counting them settles nothing.
 
 **How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
 Codex has a large allowance, Big Pickle a small one. No step waits for a message only.
