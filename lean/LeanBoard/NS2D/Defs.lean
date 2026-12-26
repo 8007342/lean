@@ -129,4 +129,16 @@ noncomputable def evalMode (u : Mode2) (x : ClayNavierStokes.Space 2) : ClayNavi
   (EuclideanSpace.equiv (Fin 2) ℝ).symm fun i =>
     (∑' k : Freq, u k i * Complex.exp (2 * Real.pi * Complex.I * ((k 0 : ℂ) * (x 0 : ℂ) + (k 1 : ℂ) * (x 1 : ℂ)))).re
 
+/-! ## Signs used everywhere -/
+
+lemma freqNormSq_nonneg (k : Freq) : 0 ≤ freqNormSq k := by unfold freqNormSq; positivity
+
+lemma one_le_sobolevWeight (k : Freq) : 1 ≤ sobolevWeight k := by
+  unfold sobolevWeight; linarith [freqNormSq_nonneg k]
+
+lemma sobolevWeight_pos (k : Freq) : 0 < sobolevWeight k := by
+  linarith [one_le_sobolevWeight k]
+
+lemma vecNormSq_nonneg (w : Fin 2 → ℂ) : 0 ≤ vecNormSq w := by unfold vecNormSq; positivity
+
 end LeanBoard.NS2D

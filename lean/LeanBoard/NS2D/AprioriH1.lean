@@ -8,16 +8,6 @@ open scoped BigOperators ContDiff Laplacian
 
 namespace LeanBoard.NS2D
 
-lemma freqNormSq_nonneg (k : Freq) : 0 ≤ freqNormSq k := by
-  unfold freqNormSq; positivity
-
-lemma sobolevWeight_pos (k : Freq) : 0 < sobolevWeight k := by
-  have := freqNormSq_nonneg k
-  unfold sobolevWeight; linarith
-
-lemma vecNormSq_nonneg (w : Fin 2 → ℂ) : 0 ≤ vecNormSq w := by
-  unfold vecNormSq; positivity
-
 /-- `d/dt |f|² = 2 Re ⟨f', f⟩`. -/
 lemma hasDerivWithinAt_vecNormSq {f : ℝ → Fin 2 → ℂ} {f' : Fin 2 → ℂ} {S : Set ℝ} {t : ℝ}
     (h : ∀ i, HasDerivWithinAt (fun τ => f τ i) (f' i) S t) :

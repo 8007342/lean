@@ -9,17 +9,6 @@ open scoped BigOperators ContDiff Laplacian ENNReal
 
 namespace LeanBoard.NS2D
 
-theorem freqNormSq_nonneg (k : Freq) : 0 ≤ freqNormSq k := by unfold freqNormSq; positivity
-
-theorem one_le_sobolevWeight (k : Freq) : 1 ≤ sobolevWeight k := by
-  have := freqNormSq_nonneg k
-  unfold sobolevWeight; linarith
-
-theorem sobolevWeight_pos (k : Freq) : 0 < sobolevWeight k := by
-  linarith [one_le_sobolevWeight k]
-
-theorem vecNormSq_nonneg (w : Fin 2 → ℂ) : 0 ≤ vecNormSq w := by unfold vecNormSq; positivity
-
 theorem summable_int_one_add_sq_inv : Summable fun n : ℤ => (1 + (n : ℝ) ^ 2)⁻¹ := by
   have h := ((Real.summable_one_div_int_add_rpow (1 / 2) 2).2 (by norm_num)).mul_left 2
   refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) h

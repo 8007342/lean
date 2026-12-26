@@ -255,7 +255,9 @@ theorem diagonal_limit_modes {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode2}
     ∃ v : ℝ → Mode2,
       (∀ t ≥ 0, RapidDecay (v t) ∧ IsRealMode (v t) ∧ IsDivFreeMode (v t)) ∧
       v 0 = u₀ ∧
+      (∀ k i, ContDiffOn ℝ ∞ (fun τ => v τ k i) (Ici 0)) ∧
       (∀ j m : ℕ, ∀ T ≥ 0, ∃ M : ℝ, ∀ t ∈ Icc 0 T,
+        MemH (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => v τ k i) (Ici 0) t) ∧
         sobolevNormSq (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => v τ k i) (Ici 0) t) ≤ M) ∧
       ∀ t ≥ 0, ∀ k : Freq, ∀ i : Fin 2,
         HasDerivWithinAt (fun τ => v τ k i)
@@ -273,7 +275,9 @@ theorem reconstruct_periodic_solution {nu : ℝ} (hnu : 0 < nu)
     {vHat : ℝ → Mode2}
     (hv_reg : ∀ t ≥ 0, RapidDecay (vHat t) ∧ IsRealMode (vHat t) ∧ IsDivFreeMode (vHat t))
     (hv_init : vHat 0 = m₀)
+    (hv_smooth : ∀ k i, ContDiffOn ℝ ∞ (fun τ => vHat τ k i) (Ici 0))
     (hv_dt : ∀ j m : ℕ, ∀ T ≥ 0, ∃ M : ℝ, ∀ t ∈ Icc 0 T,
+      MemH (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => vHat τ k i) (Ici 0) t) ∧
       sobolevNormSq (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => vHat τ k i) (Ici 0) t) ≤ M)
     (hv_ode : ∀ t ≥ 0, ∀ k : Freq, ∀ i : Fin 2,
       HasDerivWithinAt (fun τ => vHat τ k i)
@@ -293,7 +297,7 @@ theorem ns2d_global_regularity {nu : ℝ} (hnu : 0 < nu)
     (hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀) :
     ∃ v p, ClayNavierStokes.NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p := by
   obtain ⟨m₀, hdec, hreal, hdiv, heval⟩ := initial_data_to_modes hu₀
-  obtain ⟨vHat, hv_reg, hv_init, hv_dt, hv_ode⟩ := diagonal_limit_modes hnu hdec hreal hdiv
-  exact reconstruct_periodic_solution hnu heval hv_reg hv_init hv_dt hv_ode
+  obtain ⟨vHat, hv_reg, hv_init, hv_smooth, hv_dt, hv_ode⟩ := diagonal_limit_modes hnu hdec hreal hdiv
+  exact reconstruct_periodic_solution hnu heval hv_reg hv_init hv_smooth hv_dt hv_ode
 
 end LeanBoard.Drafts.NS2D

@@ -28,23 +28,11 @@ namespace LeanBoard.NS2D
 
 /-! ## Elementary helper bounds -/
 
-lemma freqNormSq_nonneg (k : Freq) : 0 ≤ freqNormSq k := by
-  unfold freqNormSq; positivity
-
 lemma freqNormSq_neg (k : Freq) : freqNormSq (-k) = freqNormSq k := by
   simp [freqNormSq]
 
-lemma one_le_sobolevWeight (k : Freq) : 1 ≤ sobolevWeight k := by
-  unfold sobolevWeight; linarith [freqNormSq_nonneg k]
-
-lemma sobolevWeight_pos (k : Freq) : 0 < sobolevWeight k := by
-  linarith [one_le_sobolevWeight k]
-
 lemma sobolevWeight_rpow_pos (s : ℝ) (k : Freq) : 0 < sobolevWeight k ^ s :=
   Real.rpow_pos_of_pos (sobolevWeight_pos k) s
-
-lemma vecNormSq_nonneg (w : Fin 2 → ℂ) : 0 ≤ vecNormSq w := by
-  unfold vecNormSq; positivity
 
 lemma vecNormSq_smul_real (a : ℝ) (w : Fin 2 → ℂ) :
     vecNormSq (fun i => (a : ℂ) * w i) = a ^ 2 * vecNormSq w := by
