@@ -49,9 +49,13 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 
 ## 6. Fixes from the check (design section 14)
 
-- [ ] 6.1 Answers survive a step back, in this tab only; tests for keeping, clearing and refused storage
-- [ ] 6.2 Line breaks of the source in every piece; test on all statements
-- [ ] 6.3 Only the signs that occur; definitions in the fold of step 3
-- [ ] 6.4 Formula label, long formulas, lone punctuation
-- [ ] 6.5 Contrast of Lean colours; the live copy label
-- [ ] 6.6 Build, all gates, and a look at the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320 and 1280 px
+- [x] 6.1 Answers survive a step back, in this tab only; tests for keeping, clearing and refused storage
+- [x] 6.2 Line breaks of the source in every piece; test on all statements
+- [x] 6.3 Only the signs that occur; definitions in the fold of step 3
+- [x] 6.4 Formula label, long formulas, lone punctuation
+- [x] 6.5 Contrast of Lean colours; the live copy label
+- [x] 6.6 Build, all gates, and a look at the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320 and 1280 px
+- [x] 6.7 `ns-square-blowup`: the formula let u tend to infinity even when T < 1/a; now the limit is about a/(1-at) only, as in the Lean
+- [ ] 6.8 The browser's own Back button from the thanks page may show the old answers (page kept in memory): clear them there too, but not when
+  the browser refuses storage; with a test
+- [ ] 6.9 Words such as `with` and `from` inside indented Lean comments are coloured as code

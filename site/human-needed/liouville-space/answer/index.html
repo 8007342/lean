@@ -40,18 +40,19 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/liouville-space/">1 The claim</a></li><li><a href="/human-needed/liouville-space/compare/">2 Compare</a></li><li><a href="/human-needed/liouville-space/answer/" aria-current="step">3 Answer</a></li></ol></nav>
 <p class="kicker">Liouville’s theorem in every dimension</p>
 <h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 <fieldset><legend>1. Is this Liouville’s theorem for harmonic functions as you know it?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>2. Is the assumption that f is smooth acceptable, given that we say so?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>3. Is the order of “there is M” and “for all x” right?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
-<details><summary>See the claim and the Lean again</summary><p>Let <math><mi>f</mi></math> be a smooth real function on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> everywhere, and let <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math> for some <math><mi>M</mi></math>. Then <math><mi>f</mi></math> is constant. This holds for every <math><mi>n</mi></math>.</p>
+<details><summary>See the claim and the Lean again</summary><p>Let <math><mi>f</mi></math> be a smooth real function on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> everywhere, and let <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math> for some <span class="keep"><math><mi>M</mi></math>.</span> Then <math><mi>f</mi></math> is constant. This holds for every <span class="keep"><math><mi>n</mi></math>.</span></p>
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- A smooth function on `n`-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant. -/</span>
 <span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
     (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p><a href="/human-needed/liouville-space/compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
@@ -60,7 +61,7 @@
 <div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Liouville%E2%80%99s%20theorem%20in%20every%20dimension&amp;theorem=Liouville%E2%80%99s%20theorem%20in%20every%20dimension%20(liouville-space)&amp;commit=1612c17ccd8d32ed1f417fa1004d887c0d26e5d0&amp;hash=LeanBoard%2FStatements%2FLiouvilleSpace.lean%2081f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf&amp;answers=1.%20Is%20this%20Liouville%E2%80%99s%20theorem%20for%20harmonic%20functions%20as%20you%20know%20it%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20the%20assumption%20that%20f%20is%20smooth%20acceptable%2C%20given%20that%20we%20say%20so%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20the%20order%20of%20%E2%80%9Cthere%20is%20M%E2%80%9D%20and%20%E2%80%9Cfor%20all%20x%E2%80%9D%20right%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
 <details><summary>No GitHub account?</summary>
 <p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Liouville’s theorem in every dimension
 https://lean.tlatoani.net/human-needed/liouville-space/
 Commit: 1612c17ccd8d32ed1f417fa1004d887c0d26e5d0

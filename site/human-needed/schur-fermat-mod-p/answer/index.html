@@ -40,20 +40,21 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/schur-fermat-mod-p/">1 The claim</a></li><li><a href="/human-needed/schur-fermat-mod-p/compare/">2 Compare</a></li><li><a href="/human-needed/schur-fermat-mod-p/answer/" aria-current="step">3 Answer</a></li></ol></nav>
 <p class="kicker">Schur’s theorem: Fermat’s equation modulo a prime</p>
 <h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 <fieldset><legend>1. Is this the theorem of Schur that you know about Fermat’s congruence?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>2. Is asking for x, y and z nonzero modulo p the right condition, rather than p not dividing xyz in whole numbers?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>3. In everyday words we say that this theorem “shuts that door” for every proof by remainders. Is that fair?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
-<details><summary>See the claim and the Lean again</summary><p>For every natural number <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math> there is <math><mi>N</mi></math> such that for every prime <math><mrow><mi>p</mi><mo>&gt;</mo><mi>N</mi></mrow></math> there are <math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math> in <math><mrow><mi>ℤ</mi><mi>/</mi><mi>p</mi><mi>ℤ</mi></mrow></math>, all nonzero, with <math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup><mo>=</mo><msup><mi>z</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math>.</p>
+<details><summary>See the claim and the Lean again</summary><p>For every natural number <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math> there is <math><mi>N</mi></math> such that for every prime <math><mrow><mi>p</mi><mo>&gt;</mo><mi>N</mi></mrow></math> there are <math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math> in <span class="keep"><math><mrow><mi>ℤ</mi><mi>/</mi><mi>p</mi><mi>ℤ</mi></mrow></math>,</span> all nonzero, with <span class="keep"><math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup><mo>=</mo><msup><mi>z</mi><mi class="tml-sml-pad">n</mi></msup></mrow></math>.</span></p>
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- For every `n ≥ 1` there is `N` such that for every prime `p > N` there are nonzero</span>
 <span class="h3">`x y z : ZMod p` with `x ^ n + y ^ n = z ^ n`. -/</span>
 <span class="h2">theorem</span><span class="h4"> exists_nonzero_fermat_mod_prime</span> (n : ℕ) (hn : <span class="h1">1</span> ≤ n) :
     ∃ N : ℕ, ∀ p : ℕ, p.Prime → N &#x3C; p →
       ∃ x y z : ZMod p, x ≠ <span class="h1">0</span> ∧ y ≠ <span class="h1">0</span> ∧ z ≠ <span class="h1">0</span> ∧ x ^ n + y ^ n = z ^ n := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p><a href="/human-needed/schur-fermat-mod-p/compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
@@ -62,7 +63,7 @@
 <div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Schur%E2%80%99s%20theorem%3A%20Fermat%E2%80%99s%20equation%20modulo%20a%20prime&amp;theorem=Schur%E2%80%99s%20theorem%3A%20Fermat%E2%80%99s%20equation%20modulo%20a%20prime%20(schur-fermat-mod-p)&amp;commit=707d0e50431611a2c6844bdade1c4a25d1d1a75f&amp;hash=LeanBoard%2FStatements%2FSchurFermat.lean%20cdf1a41126866d1bc498f1a65b4229b75db8751701c7ed0e014ff650ca6347e1&amp;answers=1.%20Is%20this%20the%20theorem%20of%20Schur%20that%20you%20know%20about%20Fermat%E2%80%99s%20congruence%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20asking%20for%20x%2C%20y%20and%20z%20nonzero%20modulo%20p%20the%20right%20condition%2C%20rather%20than%20p%20not%20dividing%20xyz%20in%20whole%20numbers%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20In%20everyday%20words%20we%20say%20that%20this%20theorem%20%E2%80%9Cshuts%20that%20door%E2%80%9D%20for%20every%20proof%20by%20remainders.%20Is%20that%20fair%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
 <details><summary>No GitHub account?</summary>
 <p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Schur’s theorem: Fermat’s equation modulo a prime
 https://lean.tlatoani.net/human-needed/schur-fermat-mod-p/
 Commit: 707d0e50431611a2c6844bdade1c4a25d1d1a75f

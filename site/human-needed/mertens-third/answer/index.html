@@ -40,18 +40,19 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/mertens-third/">1 The claim</a></li><li><a href="/human-needed/mertens-third/compare/">2 Compare</a></li><li><a href="/human-needed/mertens-third/answer/" aria-current="step">3 Answer</a></li></ol></nav>
 <p class="kicker">Mertens’ third theorem, without the value of its constant</p>
 <h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 <fieldset><legend>1. Is the product taken over exactly the primes p ≤ x?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>2. Is the statement true and meaningful as it stands, without the value of c?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>3. Is it fair to call this “Mertens’ third theorem” if we say beside it that the value e^(−γ) is missing?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
-<details><summary>See the claim and the Lean again</summary><p>The product of <math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></math> over the primes <math><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></math>, times <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math>, tends to some positive number as the real number <math><mi>x</mi></math> tends to infinity.</p>
+<details><summary>See the claim and the Lean again</summary><p>The product of <math><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>p</mi></mrow></math> over the primes <span class="keep"><math><mrow><mi>p</mi><mo>≤</mo><mi>x</mi></mrow></math>,</span> times <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math>,</span> tends to some positive number as the real number <math><mi>x</mi></math> tends to infinity.</p>
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- The product of `1 - 1 / p` over the primes `p ≤ x`, times `log x`, tends to a positive number as `x` grows. -/</span>
 <span class="h2">theorem</span><span class="h4"> mertens_third</span> : ∃ c : ℝ, <span class="h1">0</span> &#x3C; c ∧
     Tendsto (<span class="h2">fun</span> x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc <span class="h1">0</span> ⌊x⌋₊ <span class="h2">with</span> p.Prime, (<span class="h1">1</span> - <span class="h1">1</span> / (p : ℝ))) atTop (𝓝 c) := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p><a href="/human-needed/mertens-third/compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
@@ -60,7 +61,7 @@
 <div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Mertens%E2%80%99%20third%20theorem%2C%20without%20the%20value%20of%20its%20constant&amp;theorem=Mertens%E2%80%99%20third%20theorem%2C%20without%20the%20value%20of%20its%20constant%20(mertens-third)&amp;commit=65e9b8731c4d0337cc11711397cc4dfb91903c8b&amp;hash=LeanBoard%2FStatements%2FMertensThird.lean%20a08898b7494abdb6e0926b93767328f6862c47d9418961884f821d9b67806c9d&amp;answers=1.%20Is%20the%20product%20taken%20over%20exactly%20the%20primes%20p%20%E2%89%A4%20x%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20the%20statement%20true%20and%20meaningful%20as%20it%20stands%2C%20without%20the%20value%20of%20c%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20it%20fair%20to%20call%20this%20%E2%80%9CMertens%E2%80%99%20third%20theorem%E2%80%9D%20if%20we%20say%20beside%20it%20that%20the%20value%20e%5E(%E2%88%92%CE%B3)%20is%20missing%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
 <details><summary>No GitHub account?</summary>
 <p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Mertens’ third theorem, without the value of its constant
 https://lean.tlatoani.net/human-needed/mertens-third/
 Commit: 65e9b8731c4d0337cc11711397cc4dfb91903c8b

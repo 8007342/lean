@@ -356,7 +356,7 @@ review there is no such section.
 > - **Everything was checked on one computer.** Nobody else has told us that they repeated it.
 > - **Lean’s check rests on a few things that it trusts:** its three standard axioms, the small core program that
 >   checks each step, and the definitions in Mathlib, its public library of mathematics.
-> - **These pages do not track you.** Your choices stay in your browser until you send them yourself.
+> - **These pages do not track you.** Your choices stay in the open tab until you send them yourself. When you close the tab, they are gone.
 
 Other states. **Some read** (0 < `n` < `of`): nothing changes but the numbers and lists. A level with nothing waiting
 is left out. **All read** (`w` = 0): the last sentence of paragraph 2 becomes "For that we asked people, and somebody has

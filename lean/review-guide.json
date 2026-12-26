@@ -1,5 +1,5 @@
 {
- "about": "The texts of the pages /human-needed/ (scripts/site-review.mjs). theorems: one entry for every theorem with a proof here, in the order we would like them read. level: what a reader has to know. AI chose the levels, by this rule: the lowest level at which a reader has met every idea in \"words\" and in the questions; in doubt, the higher one. reading: how the minutes are estimated from the length; nobody has been timed. title: optional, a name for these pages only. bridge: optional, joins the everyday words to the exact claim where they speak of different things. contact: one way to reach us without GitHub, as plain text, or null. lines: every piece of the Lean statement with its reading; joined, they must be the whole statement (a test checks it). definitions: a reading for each definition, by file and name. $…$ is LaTeX, `…` is code, **…** is bold. The questions go into a GitHub issue, so they are plain text. Who has read a statement is in lean/reviews.json, never here.",
+ "about": "The texts of the pages /human-needed/ (scripts/site-review.mjs). theorems: one entry for every theorem with a proof here, in the order we would like them read. level: what a reader has to know. AI chose the levels, by this rule: the lowest level at which a reader has met every idea in \"words\" and in the questions; in doubt, the higher one. reading: how the minutes are estimated from the length; nobody has been timed. title: optional, a name for these pages only. bridge: optional, joins the everyday words to the exact claim where they speak of different things. contact: one way to reach us without GitHub, as plain text, or null. lines: every piece of the Lean statement with its reading; joined, they must be the whole statement (the build checks it, and takes the line breaks from the Lean file). tex: the claim as a formula. shows: optional, the label over that formula where it is not simply the same as the claim. glossary: a sign, its reading, and the regular expression that finds it in Lean code (`f x` stands for a function with an argument); junkSigns: the same for the paragraphs \"junk\". A page lists only what occurs in it. definitions: a reading for each definition, by file and name. $…$ is LaTeX, `…` is code, **…** is bold. The questions go into a GitHub issue, so they are plain text. Who has read a statement is in lean/reviews.json, never here.",
  "contact": null,
  "levels": [
   {
@@ -26,41 +26,51 @@
  "glossary": [
   [
    "`theorem name (x : ℝ) (h : 0 < x) : claim`",
-   "A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon."
+   "A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.",
+   "^theorem "
   ],
   [
    "`x : ℝ`",
-   "“$x$ is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers."
+   "“$x$ is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.",
+   ": [ℝℕℤℂ]"
   ],
   [
    "`∀ x, …` and `∃ x, …`",
-   "“For every $x$” and “there is an $x$”. The order matters, as on paper."
+   "“For every $x$” and “there is an $x$”. The order matters, as on paper.",
+   "[∀∃]"
   ],
   [
    "`A ∧ B`",
-   "“$A$ and $B$.” Both hold."
+   "“$A$ and $B$.” Both hold.",
+   "∧"
   ],
   [
    "`A → B → C`",
-   "“If $A$ and $B$, then $C$.” Read each arrow as one more hypothesis."
+   "“If $A$ and $B$, then $C$.” Read each arrow as one more hypothesis.",
+   "(?<!(?:[ℝℕℤℂ]|∞|Space \\S+|\\(Fin \\w+\\)|Type\\*?)) →"
+  ],
+  [
+   "`f : ℝ → ℝ`",
+   "“$f$ is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.",
+   "(?:[ℝℕℤℂ]|∞|Space \\S+|\\(Fin \\w+\\)|Type\\*?) →"
   ],
   [
    "`f x`",
-   "$f(x)$. Lean writes no brackets around an argument. A power is taken last: `Real.log t ^ 9` is $(\\log t)^9$."
+   "$f(x)$. Lean writes no brackets around an argument. A power is taken last: `Real.log t ^ 9` is $(\\log t)^9$.",
+   "f x"
   ],
   [
    "`fun x => …`",
-   "The function $x \\mapsto \\dots$"
+   "The function $x \\mapsto \\dots$",
+   "\\bfun\\b"
   ],
   [
    "`(p : ℝ)`, with $p$ a natural number",
-   "The same number, now seen as a real number."
-  ],
-  [
-   "`:= by sorry`",
-   "The end of every statement file, on purpose. The file fixes the claim; the proof is in another file."
+   "The same number, now seen as a real number. Other kinds of number work the same way.",
+   "(?:[-/*+=<≤^] \\(\\p{L}[^():]*|\\.ncard) : (?:ℝ|ℤ|ℕ∞)\\)|⨆ k, \\("
   ]
  ],
+ "junkSigns": "(?<!/)/(?!/)|√|log|[dD]eriv|∫|Δ|gradient|divergence",
  "junk": [
   "Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s $\\log x$ for negative $x$ is $\\log |x|$. The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.",
   "This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”."
@@ -118,6 +128,7 @@
    "level": "degree",
    "know": "prime factors, and what a supremum is",
    "words": "For a natural number $n$ and $k \\ge 0$, let $v(n,k)$ be the number of primes that divide $n+k$ and divide none of $n, n+1, \\dots, n+k-1$. Let $v_0(n) = \\sup_k v(n,k)$. Then $v_0(n) > 1$ for every $n$ outside $\\{0,1,2,3,4,7,8,16\\}$.",
+   "shows": "The same as a formula, where $p$ runs over the primes",
    "tex": "v_0(n) = \\sup_{k \\ge 0} \\#\\{\\,p \\mid n+k \\;:\\; p \\nmid n+i \\text{ for } 0 \\le i < k\\,\\} > 1 \\qquad (n \\notin \\{0,1,2,3,4,7,8,16\\})",
    "lines": [
     [
@@ -158,6 +169,7 @@
    "level": "degree",
    "know": "sums and products over primes",
    "words": "The product of $1 - 1/p$ over the primes $p \\le x$, times $\\log x$, tends to some positive number as the real number $x$ tends to infinity.",
+   "shows": "The same as a formula, where $p$ runs over the primes",
    "tex": "\\exists\\, c > 0:\\quad \\lim_{x \\to \\infty} \\log x \\prod_{p \\le x} \\Bigl(1 - \\frac1p\\Bigr) = c",
    "lines": [
     [
@@ -204,6 +216,7 @@
    "level": "degree",
    "know": "least common multiples and series",
    "words": "Let $P$ be an infinite set of primes. Let $a_0 < a_1 < \\dots$ be all positive integers whose prime factors all lie in $P$, with $a_0 = 1$. Then $\\sum_{n \\ge 0} 1/\\operatorname{lcm}(a_0, \\dots, a_{n-1})$ is irrational, where the term $n = 0$ is 1.",
+   "shows": "The last part as a formula, with $P$ and $a_n$ as above",
    "tex": "P \\text{ infinite} \\;\\Longrightarrow\\; 1 + \\sum_{n \\ge 1} \\frac{1}{\\operatorname{lcm}(a_0, \\dots, a_{n-1})} \\notin \\mathbb{Q}",
    "lines": [
     [
@@ -289,6 +302,7 @@
    "level": "degree",
    "know": "sums over primes",
    "words": "There are real numbers $M$ and $C$ such that for every real $x \\ge 2$, the sum of $1/p$ over the primes $p \\le x$ differs from $\\log\\log x + M$ by at most $C/\\log x$.",
+   "shows": "The same as a formula, where $p$ runs over the primes",
    "tex": "\\exists\\, M, C\\ \\ \\forall x \\ge 2:\\quad \\Bigl|\\sum_{p \\le x} \\frac1p - \\log\\log x - M\\Bigr| \\le \\frac{C}{\\log x}",
    "lines": [
     [
@@ -369,6 +383,7 @@
    "level": "degree",
    "know": "sums over primes",
    "words": "There is a constant $C$ such that for every real $x \\ge 1$, the sum of $(\\log p)/p$ over the primes $p \\le x$ differs from $\\log x$ by at most $C$.",
+   "shows": "The same as a formula, where $p$ runs over the primes",
    "tex": "\\exists\\, C\\ \\ \\forall x \\ge 1:\\quad \\Bigl|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\Bigr| \\le C",
    "lines": [
     [
@@ -570,6 +585,7 @@
    "level": "degree",
    "know": "Lebesgue integrals",
    "words": "Let $f, g, h$ be measurable functions on the plane with values in $[0,\\infty]$. Then the square of $\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx$ is at most $\\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2$.",
+   "shows": "The inequality as a formula, with $f, g, h$ as above",
    "tex": "\\left(\\iiint f(x,y)\\,g(y,z)\\,h(x,z)\\,dz\\,dy\\,dx\\right)^2 \\le \\iint f^2 \\cdot \\iint g^2 \\cdot \\iint h^2",
    "lines": [
     [
@@ -738,6 +754,7 @@
    "level": "degree",
    "know": "derivatives of every order",
    "words": "Let $F$ be a complete normed space and let $f : \\mathbb{R} \\to F$ be smooth on $(-\\infty, a)$. If $f^{(k)}(x)$ has a limit as $x \\to a$ from below, for every $k \\ge 0$, then some smooth $g : \\mathbb{R} \\to F$ equals $f$ on $(-\\infty, a)$.",
+   "shows": "The main part as a formula, with $F$ and $f$ as above",
    "tex": "\\lim_{x \\to a^-} f^{(k)}(x) \\text{ exists for all } k \\ge 0 \\;\\Longrightarrow\\; \\exists\\, g \\in C^\\infty(\\mathbb{R}, F):\\ g = f \\text{ on } (-\\infty, a)",
    "lines": [
     [
@@ -784,7 +801,8 @@
    "level": "degree",
    "know": "a first course on differential equations",
    "words": "Let $a > 0$. (1) If $u(0) = a$ and $u' = u^2$ on $[0,T)$, then $T \\le 1/a$ and $u(t) = a/(1-at)$ on $[0,T)$. (2) That formula solves the equation on $[0,1/a)$. (3) It tends to $+\\infty$ as $t \\to 1/a$ from below.",
-   "tex": "u' = u^2,\\ u(0) = a > 0 \\;\\Longrightarrow\\; T \\le \\tfrac1a,\\quad u(t) = \\frac{a}{1-at} \\to \\infty \\ \\text{ as } t \\to \\tfrac1a^{-}",
+   "shows": "Parts 1 and 3 as formulas",
+   "tex": "u' = u^2 \\text{ on } [0,T),\\quad u(0) = a > 0 \\;\\Longrightarrow\\; T \\le \\tfrac1a,\\quad u(t) = \\frac{a}{1-at} \\text{ on } [0,T);\\qquad \\lim_{t \\to (1/a)^-} \\frac{a}{1-at} = +\\infty",
    "lines": [
     [
      "theorem square_blowup (a : ℝ) (ha : 0 < a) :",
@@ -832,6 +850,7 @@
    "level": "field",
    "know": "the Navier–Stokes equations",
    "words": "Let $(u,p)$ be a smooth solution of the unforced Navier–Stokes equations on $\\mathbb{R}^n$ for $t \\ge 0$, and let $\\ell > 0$. Then $\\ell\\,u(\\ell^2 t, \\ell x)$ with $\\ell^2 p(\\ell^2 t, \\ell x)$ is one too, with the same $\\nu$. For every $t \\ge 0$ its energy at time $t$ is $\\ell^{2-n}$ times the energy of $u$ at time $\\ell^2 t$.",
+   "shows": "The new flow, its pressure and its energy as formulas",
    "tex": "u_\\ell(t,x) = \\ell\\, u(\\ell^2 t, \\ell x),\\quad p_\\ell(t,x) = \\ell^2 p(\\ell^2 t, \\ell x),\\qquad \\int |u_\\ell(t,x)|^2\\,dx = \\ell^{\\,2-n} \\int |u(\\ell^2 t,x)|^2\\,dx",
    "lines": [
     [
@@ -881,6 +900,7 @@
    "level": "field",
    "know": "the Navier–Stokes equations",
    "words": "Let $\\nu \\ge 0$. Let $(v,p)$ and $(w,q)$ be smooth solutions of the Navier–Stokes equations on $\\mathbb{R}^n \\times [0,\\infty)$, periodic in space with period 1 in each coordinate, pressures included, with the same $\\nu$, the same force and the same start. Then $v = w$ for all $t \\ge 0$.",
+   "shows": "The last part as a formula, for the two solutions above",
    "tex": "v(\\cdot,0) = w(\\cdot,0) = u_0 \\;\\Longrightarrow\\; v(x,t) = w(x,t) \\quad \\text{for all } x \\in \\mathbb{R}^n,\\ t \\ge 0",
    "lines": [
     [
@@ -927,6 +947,7 @@
    "level": "field",
    "know": "the Navier–Stokes equations in the plane",
    "words": "Let $\\nu \\ge 0$ and let $(v,p)$ be a smooth solution of the Navier–Stokes equations on $\\mathbb{R}^2 \\times [0,\\infty)$ without force, periodic in space with period 1 in each coordinate, pressure included. Let $\\omega = \\partial_1 v_2 - \\partial_2 v_1$. Then $t \\mapsto \\int_{[0,1)^2} \\omega(x,t)^2\\,dx$ does not increase on $[0,\\infty)$.",
+   "shows": "The last part as a formula, for the flow above",
    "tex": "0 \\le s \\le t \\;\\Longrightarrow\\; \\int_{[0,1)^2} \\omega(x,t)^2\\,dx \\le \\int_{[0,1)^2} \\omega(x,s)^2\\,dx",
    "lines": [
     [
@@ -975,6 +996,7 @@
    "level": "field",
    "know": "the Navier–Stokes equations; Clay’s problem text helps",
    "words": "Five tests of a definition of “solution” that was written for Clay’s Navier–Stokes problem. (1) The fluid at rest is a solution on all of space, with bounded energy. (2) A constant flow is a periodic solution. (3) The flow $x \\mapsto x$ in space starts no solution, whatever the force. (4) If the pressure need not be periodic, the flow $t\\,c$ with pressure $-\\langle c, x\\rangle$ starts at rest and speeds up without force. (5) With a periodic pressure that cannot happen, for $c \\ne 0$.",
+   "shows": "The equations behind the word “solution”",
    "tex": "\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p + f,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
    "lines": [
     [

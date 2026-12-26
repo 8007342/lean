@@ -40,18 +40,19 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/fermat-right-triangle/">1 The claim</a></li><li><a href="/human-needed/fermat-right-triangle/compare/">2 Compare</a></li><li><a href="/human-needed/fermat-right-triangle/answer/" aria-current="step">3 Answer</a></li></ol></nav>
 <p class="kicker">Fermat’s right-triangle theorem</p>
 <h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 <fieldset><legend>1. Is it right to ask that all three numbers be nonzero?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>2. Is this the theorem you know as Fermat’s right-triangle theorem?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>3. Should the statement also give the triangle form?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
-<details><summary>See the claim and the Lean again</summary><p>There are no integers <math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math>, all nonzero, with <math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><msup><mi>y</mi><mn class="tml-sml-pad">4</mn></msup><mo>=</mo><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math>.</p>
+<details><summary>See the claim and the Lean again</summary><p>There are no integers <span class="keep"><math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math>,</span> all nonzero, with <span class="keep"><math><mrow><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup><mo>−</mo><msup><mi>y</mi><mn class="tml-sml-pad">4</mn></msup><mo>=</mo><msup><mi>z</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math>.</span></p>
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- There are no nonzero integers `x`, `y`, `z` with `x⁴ - y⁴ = z²`. -/</span>
 <span class="h2">theorem</span><span class="h4"> not_fourth_sub_fourth_eq_sq</span> {x y z : ℤ} (hx : x ≠ <span class="h1">0</span>) (hy : y ≠ <span class="h1">0</span>) (hz : z ≠ <span class="h1">0</span>) :
     x ^ <span class="h1">4</span> - y ^ <span class="h1">4</span> ≠ z ^ <span class="h1">2</span> := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p><a href="/human-needed/fermat-right-triangle/compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
@@ -60,7 +61,7 @@
 <div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Fermat%E2%80%99s%20right-triangle%20theorem&amp;theorem=Fermat%E2%80%99s%20right-triangle%20theorem%20(fermat-right-triangle)&amp;commit=d4bbc7115e8e7c9fc526e192c487596efd02b459&amp;hash=LeanBoard%2FStatements%2FFermatRightTriangle.lean%208fad106471865c846c9e08583d5495071a99ba0b0935c7ec57a00a3b2d40fd0b&amp;answers=1.%20Is%20it%20right%20to%20ask%20that%20all%20three%20numbers%20be%20nonzero%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20this%20the%20theorem%20you%20know%20as%20Fermat%E2%80%99s%20right-triangle%20theorem%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Should%20the%20statement%20also%20give%20the%20triangle%20form%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
 <details><summary>No GitHub account?</summary>
 <p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Fermat’s right-triangle theorem
 https://lean.tlatoani.net/human-needed/fermat-right-triangle/
 Commit: d4bbc7115e8e7c9fc526e192c487596efd02b459

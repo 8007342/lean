@@ -40,17 +40,18 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/example-exists-prime-ge/">1 The claim</a></li><li><a href="/human-needed/example-exists-prime-ge/compare/">2 Compare</a></li><li><a href="/human-needed/example-exists-prime-ge/answer/" aria-current="step">3 Answer</a></li></ol></nav>
 <p class="kicker">Example: the primes never run out</p>
 <h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here.</span></p>
+<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
 <div id="answers">
 <fieldset><legend>1. Do the words and the Lean statement say the same?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>2. If n is itself a prime, may p be equal to n? Do the words and the Lean agree on this?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
 <fieldset><legend>3. Were these pages clear? If not, where did we lose you?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
 <div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
 </div>
-<details><summary>See the claim and the Lean again</summary><p>For every natural number <math><mi>n</mi></math> (0, 1, 2, 3 and so on) there is a prime <math><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow></math>, that is, a prime that is <math><mi>n</mi></math> or larger.</p>
+<details><summary>See the claim and the Lean again</summary><p>For every natural number <math><mi>n</mi></math> (0, 1, 2, 3 and so on) there is a prime <span class="keep"><math><mrow><mi>p</mi><mo>≥</mo><mi>n</mi></mrow></math>,</span> that is, a prime that is <math><mi>n</mi></math> or larger.</p>
 <pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- Euclid: above every natural number there is a prime. -/</span>
 <span class="h2">theorem</span><span class="h4"> exists_prime_ge</span> (n : ℕ) : ∃ p, n ≤ p ∧ p.Prime := <span class="h2">by</span>
 <span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p><a href="/human-needed/example-exists-prime-ge/compare/">All the explanations</a></p></details>
 
 <h2>Send your answers</h2>
@@ -59,7 +60,7 @@
 <div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Example%3A%20the%20primes%20never%20run%20out&amp;theorem=Example%3A%20the%20primes%20never%20run%20out%20(example-exists-prime-ge)&amp;commit=4f5e2ad5c7048f95b2d44c18a882f5d43a4f1ac0&amp;hash=LeanBoard%2FStatements%2FExistsPrimeGe.lean%20a3c798256bfe98b9de90d56d898bf1162a6b076b6e154486b6d99a0647cb2b0b&amp;answers=1.%20Do%20the%20words%20and%20the%20Lean%20statement%20say%20the%20same%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20If%20n%20is%20itself%20a%20prime%2C%20may%20p%20be%20equal%20to%20n%3F%20Do%20the%20words%20and%20the%20Lean%20agree%20on%20this%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Were%20these%20pages%20clear%3F%20If%20not%2C%20where%20did%20we%20lose%20you%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
 <details><summary>No GitHub account?</summary>
 <p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy" aria-live="polite">Copy the text</button></p>
+<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Example: the primes never run out
 https://lean.tlatoani.net/human-needed/example-exists-prime-ge/
 Commit: 4f5e2ad5c7048f95b2d44c18a882f5d43a4f1ac0
