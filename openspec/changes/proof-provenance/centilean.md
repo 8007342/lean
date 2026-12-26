@@ -1,11 +1,13 @@
 # Design: CentiLEAN, a measure for the search for a proof
 
-Status: proposal, 2026-12-20, **second version, after an independent review**
-(`centilean-review.md`). Nothing is built. The model is `lean/CentiLean/Core.lean` (1670 lines,
-core Lean only). It compiles with Lean 4.37.1 (`cd lean && lake env lean CentiLean/Core.lean`):
-exit code 0, no warnings, no `sorry`, no `native_decide`, no new axiom; the 46 theorems it prints
-use at most `propext`, `Classical.choice` and `Quot.sound`. This file follows `centicolons.md`
-(sections 7 and 8) and `ledger-core.md`, and changes neither.
+Status: **repaired after a second independent review**, 2026-12-26 (`centilean-review.md`,
+`centilean-review-v2.md`). A first small runtime is built (`scripts/centilean.lua`, wired into
+`scripts/swarm.lua`; runtime repairs tracked in `openspec/changes/swarm-live-work/`). The model is
+`lean/CentiLean/Core.lean` (2107 lines, core Lean only). It compiles with Lean 4.37.1
+(`cd lean && lake env lean CentiLean/Core.lean`): exit code 0, no warnings, no `sorry`, no
+`native_decide`, no new axiom; 109 theorems and 52 compiled examples (65 theorems printed with
+`#print axioms`, each using at most `propext`, `Classical.choice` and `Quot.sound`). This file
+follows `centicolons.md` (sections 7 and 8) and `ledger-core.md`, and changes neither.
 
 ## 0. Summary
 
@@ -170,8 +172,8 @@ survival, so the range is recorded. Power is reported per kind of statement (0 o
 |---|---|
 | A plan has every lemma closed | hand to the checker |
 | Lean checked a refutation of the statement itself | "statement suspect" (D6) |
-| Every plan is refuted, or none is written | **write a plan**, whatever the budget (`advise_writePlan`) |
-| Spent ≥ budget | stop: budget spent, attempt record |
+| Spent ≥ budget (whether working or needing a plan) | stop: budget spent, attempt record (`advise_budgetSpent`) |
+| Every plan is refuted, or none is written (and budget left) | write a plan (`advise_writePlan`) |
 | A lemma of a living plan is suspect | settle it first |
 | Otherwise | work on `pick`: the candidate with the least **estimate + failed attempts** |
 | No candidate is left under its attempt cap | replan |
@@ -205,12 +207,13 @@ A theorem is about the model. "By construction": true because of how a definitio
 | P12 | **A refuted lemma refutes exactly the plans that use it** | `plan_refuted`, `planVal_refuted_iff` |
 | P13 | **The goal is refuted only by a refutation of its own statement** | `statementRefuted_iff` |
 | P14 | **Every plan refuted: the goal needs a plan, and is not refuted** | `all_plans_refuted` |
-| P15 | **A new living plan brings it back to working**; adding a plan keeps a proved goal proved | `replan_reopens`, `add_keeps_proved` |
-| P16 | **Closed = live + idle; a new plan never lowers live.** Closed work does not read the plans (by construction), so reuse counts once | `closed_eq_live_add_idle`, `liveWork_add` |
-| P17 | **History only grows**: spent, each attempt count, closed work, blunders, refuted plans | `history_mono` |
-| P18 | **A suspect changes no status** | `suspect_keeps_status` |
+| P15 | **A new living plan brings it back to working**; adding a plan keeps a proved goal proved; any step keeps a proved goal proved unless the statement itself is refuted | `replan_reopens`, `add_keeps_proved`, `goal_proved_stable` |
+| P16 | **Closed = live + idle; adding an unproved plan never lowers live.** Closed work does not read the plans (by construction), so reuse counts once; replanning with fresh `todo` ids cannot inflate closed work or blunders | `closed_eq_live_add_idle`, `liveWork_add`, `replan_keeps_closed`, `replan_keeps_blunders` |
+| P17 | **History only grows and run invariants (`reg.Nodup`, `p ≠ []`, registered) are preserved** | `history_mono`, `validRun_step` |
+| P18 | **A suspect changes no status**; `view.suspects` equals `(suspectsOf s).length`; once proved, `openLive` and `suspects` are 0 | `suspect_keeps_status`, `view_suspects_eq_length`, `openLive_eq_zero_of_proved`, `suspects_eq_zero_of_proved` |
 | P19 | **Fairness of `pick`** | `fair`, `fair_bound` |
-| P20 | **A prover is paid only** for an open, unsuspected lemma of a living plan, under its cap, with budget left and no suspect waiting | `advise_work` |
+| P20 | **A prover is paid only** for an open, unsuspected lemma of a living plan, under its cap, with budget left and no suspect waiting; exhausted budget stops both `working` and `needsPlan` | `advise_work`, `advise_work_view_suspects_zero`, `advise_budgetSpent`, `advise_writePlan` |
+| P21 | **Multi-goal and nested DAG reachability (`swarm-live-work`):** only unproved nodes reachable from unproved roots via viable plans are live; suspects hold sibling work in both direct and nested plans | `live_implies_unknown`, `not_live_of_all_roots_decided`, `dispatchable_implies_live`, `dispatchable_no_suspect`, `suspect_holds_sibling`, `nested_suspect_holds_sibling`, `gh_state2_A_live`, `gh_state2_B_not_live`, `gh_state3_none_live` |
 
 | | Rule that fails | Compiled counterexample |
 |---|---|---|
@@ -227,8 +230,8 @@ A theorem is about the model. "By construction": true because of how a definitio
 
 **Cannot be proved:** that an estimate is right; that `pick` chooses well; that an attack has
 power (it is measured); that a surviving lemma is true; that the plans written are the plans
-that exist. **Not proved, could be:** fairness while the candidate list changes; that a proved
-goal stays proved under every step (it needs "the statement is not refuted later").
+that exist. **Not proved, could be:** fairness while the candidate list or dynamic estimates change
+(see `openspec/changes/swarm-live-work/` section 4).
 
 ## 8. The chance: dropped from the first version
 
