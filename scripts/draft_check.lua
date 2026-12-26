@@ -36,7 +36,8 @@ end
 assert(n > 0, "these modules prove nothing of the draft")
 -- Lean may run in a container that sees the checkout and lean/.lake, but not /tmp.
 sh("mkdir -p " .. ROOT .. "/lean/.lake/tmp-draft")
-local rel = ".lake/tmp-draft/Check" .. arg[3] .. ".lean"
+-- A name of its own for each run: two checks at the same time must not write the same file.
+local rel = ".lake/tmp-draft/Check" .. arg[3] .. tostring({}):gsub("%W", "") .. ".lean"
 local tmp = ROOT .. "/lean/" .. rel
 local f = assert(io.open(tmp, "w")); f:write(table.concat(out, "\n") .. "\n"); f:close()
 local built, okb = sh("cd " .. ROOT .. "/lean && lake build " .. table.concat(mods, " "))

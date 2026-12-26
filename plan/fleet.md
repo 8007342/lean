@@ -84,3 +84,19 @@ Being the first with a result matters little; our way of working and the layer f
 | Antigravity | H2: five card files to the final format on `work/4065-hcrd` | 3D for a short time, `plan/ns-next.md`: M3, M4, M8, M10 |
 | Copilot | push the P/NP draft as it is (`work/4047-pnpc`), without the membership witnesses | H3: six common Lean pitfalls on `work/4069-cmon` |
 | Claude, subagents | D1: the board entry of the 2D theorem on `work/4067-bd2d`; the picture `interval` for the cards on `work/4064-crds` | the full check, after C5 |
+
+## State on 2026-12-26, 23:28 UTC
+
+**Released** (`main` `9900d12`): one question per page (six statements converted, the others follow), and the 2D theorem `ns-plane-global`.
+**Proved, not released** (`work/4074-ns3p` `cd0b5db`): short-time smooth 3D flows (`ns3d_local_regularity`) and continuation while the enstrophy stays bounded
+(`ns3d_bounded_enstrophy_extends`). Both are known mathematics. Neither says that the enstrophy stays bounded: that is the open prize problem.
+
+| Who | Now | Then |
+|---|---|---|
+| Codex | Audit of both 3D theorems, `research/lean/ns-3d-local-audit.md` on `work/4075-atk3` | C1 (`work/4044-swrm`), H4: attack the cards |
+| Antigravity | Prior art and story of the short-time theorem, `research/lean/ns-3d-local-*.md` | A4, words audit of Sperner and of `ns-plane-global` |
+| Copilot | `emptyLanguage_mem_P` on `work/4047-pnpc`, after `research/lean/p-np-review.md` | `universalLanguage_mem_NP`, then P ⊆ NP |
+| Big Pickle | B1, clean-up of the Sperner files | |
+| Claude's agents | All cards on one branch, `work/4064-crds`; tests and board statements for the 3D theorems | Release of all cards; board entries for 3D after the audit |
+
+A statement goes on the board only after: the audit, the prior-art search, a test with a flow that is not constant, and a full check.
