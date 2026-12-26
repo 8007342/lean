@@ -37,3 +37,13 @@ Source: Codex's audit of `76a8c92`, 2026-12-26. Line numbers are of that commit.
 First replay the journal of swarm-1: how much work would have been held? That bounds the exposure; it is not the saving, because a free worker takes
 other work. Then, with the operator's go: matched goals nobody has seen, the same budget, old against new. Measure from the start to an
 accepted root, with outline, waiting and assembly, tokens by role, dropped jobs, and an independent check.
+
+## 6. Second-review additions (2026-12-26, Antigravity `centilean-review-v2.md`)
+
+Audit of `0b94bae` uncovered additional runtime and model defects that belong in this change before any new swarm run:
+
+- **Suspect isolation (`centilean.lua:280, 646-659`, `swarm.lua:127`):** When plan `[A, B]` has `A` marked `suspect`, `pick()` skips the goal so `B` has `order[B] = nil`, yet `ranks()` leaves `held[B] = nil` — allowing `swarm.lua` to dispatch `B` at rank `math.huge`, violating `Core.lean`'s `advise_work`. `ranks()` must hold siblings of any suspect (recursively across nested sub-plans).
+- **Budget precedence (`Core.lean:1525-1536`, `centilean.lua:121-130, 270`):** `advise` / `adviseCore` return `writePlan` on `needsPlan` before checking `budget <= spent`, contradicting `M.pick()`. Check budget first.
+- **`history()` accounting (`swarm.lua:64-71`):** `history()` currently counts every line of `attempts.jsonl` (including `"dropped"`, `"sketched"`, and `"assembler"` failures) toward `w.attempts` and `w.after`. Filter to genuine prover attempts (`failed`/`proved` by prover workers).
+- **Concurrency & `publish()` (`swarm.lua:370-395, 513-524`):** Wrap `try_sketch` writes (`*.count`, `subs.txt`, `sketches.txt`, `attacks.tsv`) in `flock`. Remove hardcoded retired branch `work/0889-runs` and old `Claude-Session` trailer from `publish()`; read branch from config/env and emit `Prover-Tool:` / `Prover-Model:` / `Arm:` per `AGENTS.md`.
+- **Confirmation tactics & hygiene (`centilean.lua:597`, `swarm.lua:645`, `scripts/swarm.centilean.patch`):** Add `omega`, `grind`, and `aesop` to `confirm_file` (per `centilean-review.md` §3.2); remove the already-applied `scripts/swarm.centilean.patch`; fix `lua scripts/swarm.lua self-test` so it uses a synthetic fixture instead of requiring `sorry` in already-proved `swarm-1` lemmas.
