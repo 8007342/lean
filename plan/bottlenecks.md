@@ -229,3 +229,15 @@ statement unchanged.
 - **Fermat's right-triangle theorem** (`fermat-right-triangle`), the same way: statement locked, four gaps, two slim agents at once. 23,979 tokens and 59 s
   (three lemmas), 35,747 tokens and 119 s (the even descent). Every lemma passed its first check; 193 lines. Fermat's proof is in textbooks,
   and Mathlib's `Four.lean` was a close model.
+
+## The swarm kept working on questions that were already answered (2026-12-26)
+
+Found by Codex, recounted by Claude from `lean/journal/swarm-1/attempts.jsonl` with the same result.
+
+- `Erdos269Infinite/TailLcmOne` was proved on 20 December at 23:30:19 UTC. After that the swarm started 80 attempts on parts of an older plan
+  for the same lemma: 79 failed, one made a sketch. They hold **1,064,025 of the run's 2,546,707 recorded tokens (41.8%)**. These were tokens of
+  local models: time on this computer, not money. Not all of it would have been saved: a stopped worker would have taken other work.
+- **Part of the record is only in a cache.** `lua scripts/centilean.lua view` counts 223 failed attempts with the sketches in
+  `lean/.lake/tmp-swarm`, and 141 without them. No page of the site shows either number.
+- **Next** (Codex, `work/4044-swrm`): write the plan's edges to the journal; stop work that no open question needs any more; keep the evidence of
+  each run apart. A new run of the swarm to measure the gain waits for the operator.

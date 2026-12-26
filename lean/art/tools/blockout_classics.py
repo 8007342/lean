@@ -351,7 +351,7 @@ def meadow(water=None):
 def liouville_space():
     meadow(water=(0.5, 0.78, 0.8))
     for i in range(6):                                      # equal posts, each with its ring at the same height
-        x, y = -1.05 + 0.42 * i, 0.1 + 1.15 * i
+        x, y = -0.6 + 0.42 * i, 0.1 + 1.15 * i           # clear of the axolotl: all six are seen
         S.cyl(f"post{i}", (x, y, 0.2), 0.05, 0.44, S.WOOD)
         S.cyl(f"ring{i}", (x, y, 0.16), 0.056, 0.05, (0.97, 0.95, 0.9))
     S.box("pier", (-1.1, -1.15, 0.05), (1.5, 0.9, 0.1), S.WOOD)

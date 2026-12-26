@@ -37,12 +37,12 @@ Copy: `design.md` section 5, word for word. Do them in order; the build runs aga
 - [x] 4.5 `scripts/build-pages.test.mjs`: menu order Home, Human Needed, Findings, Map; the small line for none and for all read. `evidence.test.mjs` and `findings.test.mjs`: new address
 - [x] 4.6 No file in `site/` links to `/review/` except `_redirects`; `site/human.js` below 4 KB, `site/site.js` below 10 KB
 - [x] 4.8 `site/human.js` run on a small stand-in for the page: choices reach the address and the text, a long text is cut only in the address and announced, nothing is sent or stored, an old `#<id>` moves on
-- [ ] 4.7 All gates of `CLAUDE.md` section 2 that need no Lean (2026-12-26: all pass but `flutter analyze` and `flutter test`, not run: the tool refuses this worktree, and no Dart file or data of the app changed)
+- [x] 4.7 All gates of `CLAUDE.md` section 2 (2026-12-26, on the merged tree: all pass, with a full kernel check of 25 of 25)
 
 ## 5. By eye and by reader
 
-- [ ] 5.1 `npx wrangler dev` on `build/site`: `/review`, `/review/` and `/review/#mertens-third`, with and without JavaScript
-- [ ] 5.2 Look at landing, the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320, 390 and 1280 px, light and dark, by keyboard alone
+- [x] 5.1 `npx wrangler dev` on `build/site`: `/review`, `/review/` and `/review/#mertens-third` lead to the new pages; the answer page seen with and without JavaScript (2026-12-26)
+- [ ] 5.2 Look at landing, the example, `erdos-889-v0-gt-1` and `ns-clay-definitions` at 320, 390 and 1280 px, light and dark, by keyboard alone (2026-12-26, so far: no page is wider than a 320 px screen; landing, compare and answer seen on a phone, landing on a desktop in dark; on the answer page the links and the first question work by keyboard, the rest of that page not tried)
 - [ ] 5.3 Cold-reader test (design section 10) by somebody who has not read this change; correct the copy here first, then in the code
 - [ ] 5.4 Operator: the three questions of design section 12
 - [ ] 5.5 Archive this change, so that `openspec/specs/lean-progress-board/spec.md` holds the requirements
