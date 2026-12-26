@@ -68,7 +68,9 @@ Candidates drawn from the research file. Check each is still needed before start
    to `confirm_file`, removing applied `scripts/swarm.centilean.patch`, fixing `swarm.lua self-test`, and `Core.lean` v2 repairs in `proof-provenance` task 3b.2c).
 17. **Fermat status: done** (`76ce44b`). Each statement shows only its own description, and the lean judges on Codex's set have a table of their own.
 18. **The checkout of a forge is a tmpfs of 1.5 GB** (`/home/forge/src`). On 2026-12-26 a subagent filled it by copying the Lean build into a worktree.
-   Rule: never copy `lean/.lake` into the checkout; it lives on the cache disk, link to it. The host was asked whether the size fits.
+   Rule: never copy `lean/.lake` into the checkout; it lives on the cache disk, link to it. The size is by design;
+   changing it needs a relaunch, and the host checks whether it fits Lean projects. Worktrees that need builds or `node_modules` go to
+   `~/.cache/tillandsias-project/wt/`.
 
 **How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
 Codex and Antigravity have a large allowance, Big Pickle a small one. No step waits for a message only.
@@ -83,7 +85,7 @@ Causes and workarounds are in `FORGE_DIAGNOSTICS.md` (updated 2026-12-26).
 - `forge-expert-corpus.sh`: exclude generated `site/` HTML from indexing (SVG noise in `experts_retrieve`).
 - Antigravity MCP: expose `services.ensure` / `queue.submit` / `watch.wait` (so `lean-search`:7701 and `lean-finder`:7702 can run in `lean-5`).
 - `msg_send`: relax `base64-run` secret detector so long CamelCase repo paths are not rejected.
-- Host disk `/dev/md127` at 94% (63 GB free / 931 GB): what to prune is the operator's decision; our own project cache is at most about 80 GB of it.
+- Host disk `/dev/md127`: was at 94% on 2026-12-26; the host pruned its own old images and builds with the operator's approval, 190 GB free since. No forge quota on it.
 
 ## Research
 - `research/lean/`: Millennium status and ladder; local models, retrieval and checkers.
