@@ -1,111 +1,66 @@
 {
-  "id": "mertens-third",
-  "cards": [
-    {
-      "kind": "piece",
-      "math": "There is a [[a|strictly positive real number $c > 0$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "∃ c : ℝ, 0 < c ∧"
-        }
-      },
-      "ask": "Does `∃ c : ℝ, 0 < c ∧` rule out $c = 0$ and negative limits?",
-      "explain": "`∃` means 'there is', `0 < c` is strict inequality, and `∧` means 'and'. Without `0 < c`, a limit of $0$ would be allowed.",
-      "miss": []
-    },
-    {
-      "kind": "piece",
-      "math": "The product runs over all [[a|primes $p \\le x$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
-        }
-      },
-      "ask": "For $x \\ge 1$, does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` select every prime $p \\le x$?",
-      "explain": "`Ioc 0 n` is $\\{1, \\dots, n\\}$ and `⌊x⌋₊` is the natural-number floor. At $x = 5.2$, the selected primes are $2, 3, 5$.",
-      "picture": {
-        "type": "range",
-        "n": 1,
-        "k": 10
-      },
-      "miss": [
-        {
-          "level": "easy",
-          "words": "⌊x⌋₊",
-          "text": "For $x < 1$, `⌊x⌋₊ = 0`, making the product empty (equal to $1$).",
-          "here": "Because the limit takes $x \\to +\\infty$, values at $x < 1$ do not affect it."
-        }
-      ]
-    },
-    {
-      "kind": "piece",
-      "math": "Multiply [[a|$\\prod_{p \\le x} \\left(1 - \\frac{1}{p}\\right)$]] in real arithmetic.",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))"
-        }
-      },
-      "ask": "Does `∏ ..., (1 - 1 / (p : ℝ))` compute the real product of $1 - 1/p$ over primes $p \\le x$?",
-      "explain": "`∏` is a finite product, and `(p : ℝ)` puts both `/` and `-` in `ℝ`. At $x = 5$, the product is $(1/2)(2/3)(4/5) = 4/15$.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "(1 - 1 / (p : ℝ))",
-          "text": "In `ℕ`, `1 / p` is $0$ for $p \\ge 2$; in `ℝ`, it is the fraction $1/p$.",
-          "here": "The `(p : ℝ)` cast puts the whole factor `1 - 1 / (p : ℝ)` in `ℝ`."
-        }
-      ]
-    },
-    {
-      "kind": "piece",
-      "math": "As the real number $x \\to +\\infty$, [[a|$\\log x \\prod_{p \\le x} (1 - 1/p)$]] [[b|tends to $c$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))",
-          "b": "atTop (𝓝 c)"
-        }
-      },
-      "ask": "Does `Tendsto (fun x : ℝ => ...) atTop (𝓝 c)` mean $\\lim_{x \\to +\\infty} f(x) = c$ along the reals?",
-      "explain": "`fun x : ℝ => ...` is the function $x \\mapsto \\dots$. `atTop` means $x \\to +\\infty$ and `𝓝 c` is the neighbourhoods of $c$: for every $\\varepsilon > 0$, $|f(x) - c| < \\varepsilon$ for all large enough $x$.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "fun x : ℝ => Real.log x",
-          "text": "The function is defined on all of `ℝ`, including $x \\le 0$ where `Real.log 0 = 0`.",
-          "here": "`atTop` only checks arbitrarily large $x$, so values for $x \\le 1$ cannot affect the limit."
-        }
-      ]
-    },
-    {
-      "kind": "whole",
-      "math": "[[a|There is a real $c > 0$]] such that [[b|$\\lim_{x \\to +\\infty} \\log x \\prod_{p \\le x} (1 - 1/p) = c$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "theorem mertens_third : ∃ c : ℝ, 0 < c ∧",
-          "b": "Tendsto (fun x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))) atTop (𝓝 c)"
-        }
-      },
-      "ask": "Taken as a whole, does the Lean state that $\\log x \\prod_{p \\le x} (1 - 1/p)$ has a positive limit as $x \\to +\\infty$?",
-      "explain": "`Real.log` is the base-$e$ logarithm. At $x = 5$, $\\ln 5 \\cdot (4/15) \\approx 0.429$; as $x \\to +\\infty$, this approaches $e^{-\\gamma} \\approx 0.561$.",
-      "miss": []
-    },
-    {
-      "kind": "source",
-      "math": "F. Mertens (1874): third theorem on primes, here with [[a|an unspecified positive limit $c > 0$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "∃ c : ℝ, 0 < c ∧"
-        }
-      },
-      "ask": "Is this version without evaluating the limit as $e^{-\\gamma}$ the theorem you expect under this title?",
-      "explain": "Mertens' 1874 paper proved the limit is $e^{-\\gamma}$, where $\\gamma$ is Euler's constant. Here only existence of some $c > 0$ is stated.",
-      "miss": []
-    }
-  ]
+ "id": "mertens-third",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "A strictly positive limit",
+   "math": "There is a [[a|strictly positive real number $c > 0$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∃ c : ℝ, 0 < c ∧" } },
+   "explain": "`∃` means “there is”, `0 < c` is strict inequality, and `∧` means “and”. Without `0 < c`, a limit of $0$ would be allowed.",
+   "miss": [],
+   "ask": "Does `∃ c : ℝ, 0 < c ∧` rule out c = 0 and negative limits?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which primes enter the product",
+   "math": "The product runs over all [[a|primes $p \\le x$.]]",
+   "lean": { "from": "statement", "mark": { "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime" } },
+   "explain": "`Ioc 0 n` is $\\{1, \\dots, n\\}$ and `⌊x⌋₊` is the natural-number floor. At $x = 5.2$, the selected primes are $2, 3, 5$.",
+   "miss": [
+    { "words": "⌊x⌋₊", "text": "For $x < 1$, `⌊x⌋₊ = 0`, making the product empty (equal to $1$).", "here": "Because the limit takes $x \\to +\\infty$, values at $x < 1$ do not affect it." }
+   ],
+   "ask": "For x ≥ 1, does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` select every prime p ≤ x?"
+  },
+  {
+   "kind": "piece",
+   "title": "The prime product",
+   "math": "Multiply [[a|$\\prod_{p \\le x} \\left(1 - \\frac{1}{p}\\right)$]] in real arithmetic.",
+   "lean": { "from": "statement", "mark": { "a": "∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))" } },
+   "explain": "`∏` is a finite product, and `(p : ℝ)` puts both `/` and `-` in `ℝ`. At $x = 5$, the product is $(1/2)(2/3)(4/5) = 4/15$.",
+   "miss": [
+    { "words": "(1 - 1 / (p : ℝ))", "text": "In `ℕ`, `1 / p` is $0$ for $p \\ge 2$; in `ℝ`, it is the fraction $1/p$.", "here": "The `(p : ℝ)` cast puts the whole factor `1 - 1 / (p : ℝ)` in `ℝ`." }
+   ],
+   "ask": "Does `∏ ..., (1 - 1 / (p : ℝ))` compute the real product of 1 − 1/p over primes p ≤ x?"
+  },
+  {
+   "kind": "piece",
+   "title": "Limit as x goes to infinity",
+   "math": "As the real number $x \\to +\\infty$, [[a|$\\log x \\prod_{p \\le x} (1 - 1/p)$]] [[b|tends to $c$.]]",
+   "lean": { "from": "statement", "mark": { "a": "Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))", "b": "atTop (𝓝 c)" } },
+   "explain": "`fun x : ℝ => ...` is the function $x \\mapsto \\dots$. `atTop` means $x \\to +\\infty$ and `𝓝 c` is the neighbourhoods of $c$: for every $\\varepsilon > 0$, $|f(x) - c| < \\varepsilon$ for all large enough $x$.",
+   "miss": [
+    { "words": "fun x : ℝ => Real.log x", "text": "The function is defined on all of `ℝ`, including $x \\le 0$ where `Real.log 0 = 0`.", "here": "`atTop` only checks arbitrarily large $x$, so values for $x \\le 1$ cannot affect the limit." }
+   ],
+   "ask": "Does `Tendsto (fun x : ℝ => ...) atTop (𝓝 c)` mean that the function tends to c as real x → +∞?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a real $c > 0$]] such that [[b|$\\lim_{x \\to +\\infty} \\log x \\prod_{p \\le x} (1 - 1/p) = c$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∃ c : ℝ, 0 < c ∧", "b": "Tendsto (fun x : ℝ => Real.log x * ∏ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, (1 - 1 / (p : ℝ))) atTop (𝓝 c)" } },
+   "explain": "`Real.log` is the base-$e$ logarithm. At $x = 5$, $\\ln 5 \\cdot (4/15) \\approx 0.429$; as $x \\to +\\infty$, this approaches $e^{-\\gamma} \\approx 0.561$.",
+   "miss": [],
+   "ask": "Taken as a whole, does the Lean give a positive limit for log x times the product of (1 − 1/p) over primes p ≤ x?"
+  },
+  {
+   "kind": "source",
+   "title": "Mertens’s third theorem (1874)",
+   "math": "F. Mertens (1874): third theorem on primes, here with an unspecified positive limit $c > 0$.",
+   "lean": { "from": "statement" },
+   "explain": "Mertens’s 1874 paper proved the limit is $e^{-\\gamma}$, where $\\gamma$ is Euler’s constant. Here only existence of some $c > 0$ is stated.",
+   "miss": [],
+   "ask": "Is this version without evaluating the limit as e⁻ᵞ the theorem you expect under this title?",
+   "unsure": "If you do not know Mertens’s 1874 paper, “Not sure” is the right answer."
+  }
+ ]
 }

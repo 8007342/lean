@@ -1,122 +1,70 @@
 {
-  "id": "mertens-first",
-  "cards": [
-    {
-      "kind": "piece",
-      "math": "There is [[a|one real number $C$]] that works for [[b|every real $x \\ge 1$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "∃ C : ℝ,",
-          "b": "∀ x : ℝ, 1 ≤ x →"
-        }
-      },
-      "ask": "Must the same number $C$ work for every $x \\ge 1$, rather than a different $C$ for each $x$?",
-      "explain": "`∃` means 'there is', `∀` means 'for all', and `→` means 'implies'. Because `∃ C : ℝ` precedes `∀ x : ℝ`, $C$ cannot depend on $x$.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "∃ C : ℝ,",
-          "text": "Swapping `∃ C, ∀ x` to `∀ x, ∃ C` would make the claim trivial.",
-          "here": "Here `∃ C` comes first, so one constant serves all $x \\ge 1$."
-        }
-      ]
-    },
-    {
-      "kind": "piece",
-      "math": "The sum runs over all [[a|primes $p$ with $1 \\le p \\le x$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime"
-        }
-      },
-      "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` include $p = x$ when $x$ is prime, and exclude $0$?",
-      "explain": "`Ioc a b` is the half-open interval $(a, b]$. `⌊x⌋₊` is the natural-number floor. At $x = 5.7$, `⌊x⌋₊ = 5` and the primes are $2, 3, 5$.",
-      "picture": {
-        "type": "range",
-        "n": 1,
-        "k": 10
-      },
-      "miss": [
-        {
-          "level": "easy",
-          "words": "⌊x⌋₊",
-          "text": "For $x < 0$, Lean sets `⌊x⌋₊ = 0`.",
-          "here": "Here $x \\ge 1$, so `⌊x⌋₊` is never evaluated on negative $x$."
-        }
-      ]
-    },
-    {
-      "kind": "piece",
-      "math": "Each prime $p$ contributes [[a|$\\frac{\\log p}{p}$]] in real division.",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "Real.log p / p"
-        }
-      },
-      "ask": "Does `Real.log p / p` use the natural logarithm and real division, not integer division?",
-      "explain": "`Real.log` is the base-$e$ logarithm. Because `Real.log p` is in `ℝ`, Lean converts `p` to `ℝ` and performs real division. At $p = 2$, this is $\\frac{\\ln 2}{2} \\approx 0.347$.",
-      "miss": [
-        {
-          "level": "easy",
-          "words": "Real.log p / p",
-          "text": "In Lean, `x / 0 = 0` and `Real.log 0 = 0`.",
-          "here": "Every prime satisfies $p \\ge 2$, so neither $p = 0$ nor $\\log 0$ occurs."
-        }
-      ]
-    },
-    {
-      "kind": "piece",
-      "math": "[[a|$\\left|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\right| \\le C$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C"
-        }
-      },
-      "ask": "Is `Real.log x` subtracted once after the sum, and not from every term inside the sum?",
-      "explain": "In Lean, `∑` binds tighter than `-`, so `∑ p ∈ s, f p - c` means `(∑ p ∈ s, f p) - c`. At $x = 3$, this is $\\frac{\\ln 2}{2} + \\frac{\\ln 3}{3} - \\ln 3$.",
-      "picture": {
-        "type": "bound",
-        "n": 10
-      },
-      "miss": [
-        {
-          "level": "easy",
-          "words": "Real.log p / p - Real.log x",
-          "text": "`∑` ends before `-`: `∑ p ∈ s, f p - c` subtracts `c` once after summing.",
-          "here": "So `Real.log x` is subtracted once from the prime sum, not inside every summand."
-        }
-      ]
-    },
-    {
-      "kind": "whole",
-      "math": "[[a|There is a real $C$ such that for all $x \\ge 1$]], [[b|$|\\sum_{p \\le x} (\\log p)/p - \\log x| \\le C$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "theorem mertens_first : ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →",
-          "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C"
-        }
-      },
-      "ask": "Taken as a whole, does the Lean state $\\sum_{p \\le x} (\\log p)/p = \\log x + O(1)$ for all $x \\ge 1$?",
-      "explain": "At $x = 1$ the sum is empty ($0$) and `Real.log 1 = 0`, giving $|0 - 0| \\le C$.",
-      "miss": []
-    },
-    {
-      "kind": "source",
-      "math": "F. Mertens (1874): first theorem on primes, here with [[a|an unspecified constant $C$]].",
-      "lean": {
-        "from": "statement",
-        "mark": {
-          "a": "∃ C : ℝ,"
-        }
-      },
-      "ask": "Is this $O(1)$ version without Mertens' explicit bound $< 2$ the theorem you expect under this name?",
-      "explain": "Mertens' 1874 paper proved $|\\sum_{p \\le x} (\\log p)/p - \\log x| < 2$ for $x \\ge 2$. Here only the existence of some constant $C$ is stated.",
-      "miss": []
-    }
-  ]
+ "id": "mertens-first",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "One constant for all x",
+   "math": "There is [[a|one real number $C$]] that works for [[b|every real $x \\ge 1$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∃ C : ℝ,", "b": "∀ x : ℝ, 1 ≤ x →" } },
+   "explain": "`∃` means “there is”, `∀` means “for all”, and `→` means “then”. Because `∃ C : ℝ` comes before `∀ x : ℝ`, $C$ cannot depend on $x$.",
+   "miss": [
+    { "words": "∃ C : ℝ,", "text": "Swapping `∃ C, ∀ x` to `∀ x, ∃ C` would make the claim trivial.", "here": "Here `∃ C` comes first, so one constant serves every $x \\ge 1$." },
+    { "common": "arrow-one-way", "words": "→", "here": "The bound is claimed only for $x \\ge 1$; nothing is claimed for $x < 1$." }
+   ],
+   "ask": "Must the same real number C work for every x ≥ 1, rather than a different C for each x?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which primes are summed",
+   "math": "The sum runs over all [[a|primes $p$ with $1 \\le p \\le x$.]]",
+   "lean": { "from": "statement", "mark": { "a": "Finset.Ioc 0 ⌊x⌋₊ with p.Prime" } },
+   "explain": "`Ioc a b` is the half-open interval $(a, b]$. `⌊x⌋₊` is the natural-number floor. At $x = 5.7$, `⌊x⌋₊ = 5` and the primes are $2, 3, 5$.",
+   "miss": [
+    { "words": "⌊x⌋₊", "text": "For $x < 0$, Lean sets `⌊x⌋₊ = 0`.", "here": "Here $x \\ge 1$, so `⌊x⌋₊` is never evaluated on negative $x$." }
+   ],
+   "ask": "Does `Finset.Ioc 0 ⌊x⌋₊ with p.Prime` include p = x when x is prime, and exclude 0?"
+  },
+  {
+   "kind": "piece",
+   "title": "Each prime’s term",
+   "math": "Each prime $p$ contributes [[a|$\\frac{\\log p}{p}$]] in real division.",
+   "lean": { "from": "statement", "mark": { "a": "Real.log p / p" } },
+   "explain": "`Real.log` is the base-$e$ logarithm. Because `Real.log p` is in `ℝ`, Lean converts `p` to `ℝ` and divides in `ℝ`. At $p = 2$, this is $\\frac{\\ln 2}{2} \\approx 0.347$.",
+   "miss": [
+    { "words": "Real.log p / p", "text": "In Lean, `x / 0 = 0` and `Real.log 0 = 0`.", "here": "Every prime satisfies $p \\ge 2$, so neither $p = 0$ nor $\\log 0$ occurs." }
+   ],
+   "ask": "Does `Real.log p / p` use the natural logarithm and real division, not integer division?"
+  },
+  {
+   "kind": "piece",
+   "title": "The error bound",
+   "math": "[[a|$\\left|\\sum_{p \\le x} \\frac{\\log p}{p} - \\log x\\right| \\le C$.]]",
+   "lean": { "from": "statement", "mark": { "a": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C" } },
+   "explain": "In Lean, `∑` binds tighter than `-`, so `∑ p ∈ s, f p - c` means `(∑ p ∈ s, f p) - c`. At $x = 3$, this is $\\frac{\\ln 2}{2} + \\frac{\\ln 3}{3} - \\ln 3$.",
+   "miss": [
+    { "words": "Real.log p / p - Real.log x", "text": "`∑` ends before `-`: `∑ p ∈ s, f p - c` subtracts `c` once after summing.", "here": "So `Real.log x` is subtracted once from the prime sum, not inside every term." }
+   ],
+   "ask": "Is `Real.log x` subtracted once after the sum, and not from every term inside the sum?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a real $C$ such that for all $x \\ge 1$,]] [[b|$|\\sum_{p \\le x} (\\log p)/p - \\log x| \\le C$.]]",
+   "lean": { "from": "statement", "mark": { "a": "∃ C : ℝ, ∀ x : ℝ, 1 ≤ x →", "b": "|∑ p ∈ Finset.Ioc 0 ⌊x⌋₊ with p.Prime, Real.log p / p - Real.log x| ≤ C" } },
+   "explain": "At $x = 1$ the sum is empty ($0$) and `Real.log 1 = 0`, giving $|0 - 0| \\le C$.",
+   "picture": { "type": "implies", "if": "x ≥ 1", "then": "the prime sum is within C of log x", "not": "x < 1" },
+   "miss": [],
+   "ask": "Taken as a whole, does the Lean bound |sum of (log p)/p − log x| by one constant C for all x ≥ 1?"
+  },
+  {
+   "kind": "source",
+   "title": "Mertens’s first theorem (1874)",
+   "math": "F. Mertens (1874): first theorem on primes, here with an unspecified constant $C$.",
+   "lean": { "from": "statement" },
+   "explain": "Mertens’s 1874 paper proved $|\\sum_{p \\le x} (\\log p)/p - \\log x| < 2$ for $x \\ge 2$. Here only the existence of some constant $C$ is stated.",
+   "miss": [],
+   "ask": "Is this O(1) version without Mertens’s explicit bound < 2 the theorem you expect under this name?",
+   "unsure": "If you do not know Mertens’s 1874 paper, “Not sure” is the right answer."
+  }
+ ]
 }
