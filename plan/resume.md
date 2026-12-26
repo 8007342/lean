@@ -11,8 +11,10 @@
 - **Fermat trial 3:** the exponent 3 with nothing assumed, and Germain's first case for p with 2p + 1 prime. Audited by Codex, who also closed
   a hole in the era checker (local axioms) and replaced its prefixes by names. `plan/fermat-margin.md`. Exponent 5 waits for the operator's go;
   notes made before any trial: `research/lean/fermat-five.md`.
-- **Judges:** `lean/FermatEra/judge/set-codex.jsonl`, 40 items not written by Claude. No judge has run on it yet.
-- **Sperner:** the counting core (statement B) is proved on `work/4040-sprn` by Big Pickle and checked; statement C is next.
+- **Judges:** `lean/FermatEra/judge/set-codex.jsonl`, 40 items not written by Claude. Both Lean judges ran (`359c052`: Refutation 5/20, Trivial 0/20, 0 false alarms); model judges wait for Qwen4. Bug found in `scripts/fermat_status.lua` -> `lean/FermatEra/status.json:214-224` (leaks `def EPrime`/`theorem ePrime_iff` into `euclid_VII_30_e.says`; `codex` set not exported yet).
+- **Sperner:** Statement B (`Parity.lean`), C1–C6, and C7 (`sperner_simplex`, `66d6874`) are proved and tested on small cases (`e2027b4`) on `work/4045-orch`; Codex audits `Simplex.lean`, Claude's subagent handles the board entry.
+- **Words audit (item 15):** Antigravity (`macuahuitl/lean-5`) audited all 25 statements in `research/lean/words-audit.md` (`work/4048-word` `dc2d270`): 19/25 match, 3 discrepancies with counterexamples (`ns-clay-definitions`, `erdos-889-v0-gt-1`, `polya-vinogradov`), 3 minor notes.
+- **Forge & CentiLEAN v2 audit:** Antigravity (`work/4049-audt`) recorded the second independent review in `openspec/changes/proof-provenance/centilean-review-v2.md`, extended `openspec/changes/swarm-live-work/` (suspect isolation, budget-over-`needsPlan`, `history()` filtering, `flock`/`publish()`, `confirm_file` tactics, `swarm.lua self-test`), and updated `FORGE_DIAGNOSTICS.md` (including `/dev/md127` at 94% / 63 GB free, `expert_capability` false `CURRENCY UNKNOWN`, `spec_answer` JSON-key verifier bug, `site/` indexing noise, and missing Antigravity `services.ensure`).
 - **Art window 3:** `graph` and `loomis-whitney` came out flat, because their prompts name no setting. Look at `lean/art/site-3/candidates-hq.json`.
 - **Pitfalls:** `dart` is not on the queue's PATH; the full check needs 19 GB, which is not free beside the studio, so run it in the forge with
   `CHECK_PARALLEL=2` (about 7 minutes); the art batch cannot fetch the canon picture (503), so copy it from

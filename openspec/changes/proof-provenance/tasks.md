@@ -32,8 +32,10 @@ Reasons are in `design.md` and the three parts. Phase 1 comes before any new jou
 ## 3b. CentiLEAN
 
 - [x] 3b.1 Design the metric and prove its rules in Lean (`lean/CentiLean/Core.lean`, `centilean.md`)
-- [ ] 3b.2 Independent review, and the power of each attack measured on planted false lemmas
-- [ ] 3b.3 Attack every lemma before provers are paid for it, and record the attacks
+- [x] 3b.2 Independent review, and the power of each attack measured on planted false lemmas (`centilean-review.md`, 2026-12-20)
+- [x] 3b.2b Second independent review of CentiLEAN v2 theory, `Core.lean`, and Lua runtime (`centilean-review-v2.md`, 2026-12-26)
+- [ ] 3b.2c Repair `lean/CentiLean/Core.lean` v2 findings (budget-before-`needsPlan` in `advise`, `usedLive` on proved goals, `reg.Nodup` and `p ≠ []`, nested/multi-goal reachability, `view.suspects` vs `suspectsOf`) and update `centilean.md` status
+- [ ] 3b.3 Attack every lemma before provers are paid for it, and record the attacks (including holding sibling work when a lemma is `suspect`; see `swarm-live-work`)
 - [ ] 3b.4 Show the state after each step on the pages: closed, open, and what one blunder would cost
 - [ ] 3b.5 Show a chance only once a class has 30 resolved forecasts, with a failure among them
 

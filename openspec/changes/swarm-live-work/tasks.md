@@ -10,13 +10,17 @@ Claude reviews and merges.
 
 ## 2. Live work
 - [ ] 2.1 Reachability in `centilean.lua`; test the case G/H of design section 1, in all three states
-- [ ] 2.2 `swarm.lua`: gate start, retry, running reply and step search; `dropped` costs neither cap nor budget
-- [ ] 2.3 Reserve a job before it starts; test with two workers
+- [ ] 2.2 `swarm.lua`: gate start, retry, running reply and step search; `dropped`, `sketched`, and `assembler` lines excluded from `history()` so they cost neither cap nor `after` nor budget
+- [ ] 2.3 Reserve a job before it starts and wrap `try_sketch` shared files in `flock`; test with two workers
 - [ ] 2.4 Replay swarm-1 through the new rule and record the held share in `plan/bottlenecks.md`
+- [ ] 2.5 Hold sibling lemmas in `ranks()` when any lemma in a viable plan (or nested sub-plan) is `suspect`; test `[A, B]` with `A` suspect
+- [ ] 2.6 Check `budget <= spent` before `needsPlan` in `adviseCore` (and align `Core.lean`); test exhausted budget with all plans refuted
 
 ## 3. Evidence and counting
 - [ ] 3.1 `attacks.tsv` per run; test that an old hit does not hide a later result
 - [ ] 3.2 `ready to assemble`, `assembled`, `kernel-checked` apart; waiting time per job
+- [ ] 3.3 Add `omega`, `grind`, and `aesop` to `centilean.lua:confirm_file` and check for `: error` in `read_confirm`
+- [ ] 3.4 Un-hardcode `swarm.lua:publish()` (remove `work/0889-runs` and old session trailer; emit `Prover-Tool:` / `Prover-Model:` / `Arm:`), remove already-applied `scripts/swarm.centilean.patch`, and fix `lua scripts/swarm.lua self-test` on proved `dev`
 
 ## 4. Measure
 - [ ] 4.1 Operator: go for one matched run, old against new (design section 5)

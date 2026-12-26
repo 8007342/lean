@@ -62,15 +62,28 @@ Candidates drawn from the research file. Check each is still needed before start
 15. **Do the words say what the Lean says?** Audited by Antigravity on 2026-12-26 (`research/lean/words-audit.md`): of 25 statements 19 match, 3 need a
    correction, 3 a small one; no Lean statement is affected. Fixes: task 6.10 of `human-needed`. New statements (Sperner first) get the same audit.
    It is an AI check and does not count as a person's reading (`lean/reviews.json`).
+16. **CentiLEAN v2 second review & runtime fixes** (Antigravity audit, 2026-12-26): `openspec/changes/proof-provenance/centilean-review-v2.md`
+   and extended `openspec/changes/swarm-live-work/` (suspect isolation in `ranks()`, budget-over-`needsPlan` in `advise`/`adviseCore`,
+   excluding `dropped`/`sketched`/`assembler` from `swarm.lua:history()`, `flock` in `try_sketch`, un-hardcoding `publish()`, adding `omega`/`grind`/`aesop`
+   to `confirm_file`, removing applied `scripts/swarm.centilean.patch`, fixing `swarm.lua self-test`, and `Core.lean` v2 repairs in `proof-provenance` task 3b.2c).
+17. **Fermat status docstring parser & `codex` set export:** `scripts/fermat_status.lua` leaks `def EPrime` and `theorem ePrime_iff` source into
+   `euclid_VII_30_e.says` in `lean/FermatEra/status.json:214-224` (leaving `ePrime_iff.says` empty) and does not export the 40-item `codex` Lean-judge results yet.
+   A subagent of Claude has it (`work/4050-stat`).
 
 **How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
 Codex and Antigravity have a large allowance, Big Pickle a small one. No step waits for a message only.
 
 ## Waiting on Tillandsias
-Causes and workarounds are in `FORGE_DIAGNOSTICS.md`.
-- Lean MCP server: do not time out while the Lean image is first built.
-- `experts_retrieve`: resolve the embedding endpoint the way `spec_answer` does.
-- Add `bwrap` to the Lean image, for `lake check` and `lake comparator`.
+Causes and workarounds are in `FORGE_DIAGNOSTICS.md` (updated 2026-12-26).
+- ~~`experts_retrieve`: resolve the embedding endpoint~~ — **fixed** (confirmed 2026-12-26).
+- Lean MCP server: works once image is cached (`lean_local_search` still requires a file-based tool first).
+- Add `bwrap` to the Lean image, for `lake check` and `lake comparator` (still open).
+- `expert_capability`: `tillandsias-plan build-id` fails without `plan/index.yaml`, causing false `CURRENCY UNKNOWN`.
+- `spec_answer`: citation verifier false-positives `FABRICATED citation` on JSON dot-path chunk keys (`lean/measures.json`).
+- `forge-expert-corpus.sh`: exclude generated `site/` HTML from indexing (SVG noise in `experts_retrieve`).
+- Antigravity MCP: expose `services.ensure` / `queue.submit` / `watch.wait` (so `lean-search`:7701 and `lean-finder`:7702 can run in `lean-5`).
+- `msg_send`: relax `base64-run` secret detector so long CamelCase repo paths are not rejected.
+- Host disk `/dev/md127` at 94% (63 GB free / 931 GB): what to prune is the operator's decision; our own project cache is at most about 80 GB of it.
 
 ## Research
 - `research/lean/`: Millennium status and ladder; local models, retrieval and checkers.
