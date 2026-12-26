@@ -66,9 +66,9 @@ Candidates drawn from the research file. Check each is still needed before start
    and extended `openspec/changes/swarm-live-work/` (suspect isolation in `ranks()`, budget-over-`needsPlan` in `advise`/`adviseCore`,
    excluding `dropped`/`sketched`/`assembler` from `swarm.lua:history()`, `flock` in `try_sketch`, un-hardcoding `publish()`, adding `omega`/`grind`/`aesop`
    to `confirm_file`, removing applied `scripts/swarm.centilean.patch`, fixing `swarm.lua self-test`, and `Core.lean` v2 repairs in `proof-provenance` task 3b.2c).
-17. **Fermat status docstring parser & `codex` set export:** `scripts/fermat_status.lua` leaks `def EPrime` and `theorem ePrime_iff` source into
-   `euclid_VII_30_e.says` in `lean/FermatEra/status.json:214-224` (leaving `ePrime_iff.says` empty) and does not export the 40-item `codex` Lean-judge results yet.
-   A subagent of Claude has it (`work/4050-stat`).
+17. **Fermat status: done** (`76ce44b`). Each statement shows only its own description, and the lean judges on Codex's set have a table of their own.
+18. **The checkout of a forge is a tmpfs of 1.5 GB** (`/home/forge/src`). On 2026-12-26 a subagent filled it by copying the Lean build into a worktree.
+   Rule: never copy `lean/.lake` into the checkout; it lives on the cache disk, link to it. The host was asked whether the size fits.
 
 **How the work is shared (operator, 2026-12-26):** Claude orchestrates, writes findings into specs and plans, and gives them to its subagents;
 Codex and Antigravity have a large allowance, Big Pickle a small one. No step waits for a message only.
