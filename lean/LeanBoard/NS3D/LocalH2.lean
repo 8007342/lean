@@ -17,7 +17,7 @@ open scoped BigOperators ContDiff Laplacian
 namespace LeanBoard.NS3D
 
 /-- `d/dt |f|² = 2 Re ⟨f', f⟩`. -/
-private lemma hasDerivWithinAt_vecNormSq3 {f : ℝ → Fin 3 → ℂ} {f' : Fin 3 → ℂ} {S : Set ℝ} {t : ℝ}
+lemma hasDerivWithinAt_vecNormSq3 {f : ℝ → Fin 3 → ℂ} {f' : Fin 3 → ℂ} {S : Set ℝ} {t : ℝ}
     (h : ∀ i, HasDerivWithinAt (fun τ => f τ i) (f' i) S t) :
     HasDerivWithinAt (fun τ => vecNormSq3 (f τ)) (2 * (vecInner3 f' (f t)).re) S t := by
   have h2 := ((h 0).norm_sq.add (h 1).norm_sq).add (h 2).norm_sq
@@ -28,7 +28,7 @@ private lemma hasDerivWithinAt_vecNormSq3 {f : ℝ → Fin 3 → ℂ} {f' : Fin 
 
 /-- **Weighted energy identity.** For any weight `c`, the derivative of `∑_{k ∈ B_N} c(k) |u(k)|²` along a
 3D Galerkin solution. -/
-private theorem weighted_hasDerivWithinAt {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
+theorem galerkin3_weighted_hasDerivWithinAt {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
     (hsol : IsGalerkinSol3 N nu u₀ u) (c : Freq3 → ℝ) {t : ℝ} (ht : 0 ≤ t) :
     HasDerivWithinAt (fun τ => ∑ k ∈ freqBox3 N, c k * vecNormSq3 (u τ k))
       (∑ k ∈ freqBox3 N, c k * (-(2 * (nu * (2 * Real.pi) ^ 2)) * (freqNormSq3 k * vecNormSq3 (u t k)) -
@@ -50,15 +50,15 @@ private theorem weighted_hasDerivWithinAt {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u
   ring
 
 /-- Every Sobolev norm of a 3D Galerkin solution is continuous in time. -/
-private theorem sobolev_continuousOn {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
+theorem galerkin3_sobolevNormSq3_continuousOn {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
     (hsol : IsGalerkinSol3 N nu u₀ u) (s : ℝ) :
     ContinuousOn (fun t => sobolevNormSq3 s (u t)) (Ici 0) :=
   ContinuousOn.congr
-    (fun _ ht => (weighted_hasDerivWithinAt hsol (fun k => sobolevWeight3 k ^ s) ht).continuousWithinAt)
+    (fun _ ht => (galerkin3_weighted_hasDerivWithinAt hsol (fun k => sobolevWeight3 k ^ s) ht).continuousWithinAt)
     fun t ht => sobolevNormSq3_eq_sum (hsol.1 t ht).1 s
 
 /-- The Sobolev norms of a 3D Galerkin solution start below those of the initial data. -/
-private theorem sobolev_zero_le {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
+theorem galerkin3_sobolevNormSq3_zero_le {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ → Mode3}
     (hsol : IsGalerkinSol3 N nu u₀ u) {s : ℝ} (hu₀ : MemH3 s u₀) :
     sobolevNormSq3 s (u 0) ≤ sobolevNormSq3 s u₀ := by
   rw [sobolevNormSq3_eq_sum (hsol.1 0 le_rfl).1]
@@ -69,7 +69,7 @@ private theorem sobolev_zero_le {N : ℕ} {nu : ℝ} {u₀ : Mode3} {u : ℝ →
   exact hu₀.sum_le_tsum _ fun k _ => sobolev_term3_nonneg s u₀ k
 
 /-- Young's inequality for the Hermitian product, with a free parameter. -/
-private lemma neg_two_re_vecInner3_le {ε : ℝ} (hε : 0 < ε) (x y : Fin 3 → ℂ) :
+lemma neg_two_re_vecInner3_le {ε : ℝ} (hε : 0 < ε) (x y : Fin 3 → ℂ) :
     -(2 * (vecInner3 x y).re) ≤ ε * vecNormSq3 x + ε⁻¹ * vecNormSq3 y := by
   have h : ε * vecNormSq3 x + ε⁻¹ * vecNormSq3 y + 2 * (vecInner3 x y).re =
       ε * (((x 0).re + ε⁻¹ * (y 0).re) ^ 2 + ((x 0).im + ε⁻¹ * (y 0).im) ^ 2 +
@@ -95,7 +95,7 @@ private theorem exists_riccati {nu : ℝ} (hnu : 0 < nu) :
   have ha : 0 < a := by positivity
   refine ⟨a + 2 * C / a, by positivity, fun N u₀ u hsol t ht => ?_⟩
   have hS := (hsol.1 t ht).1
-  refine ⟨_, (weighted_hasDerivWithinAt hsol (fun k => sobolevWeight3 k ^ (2 : ℝ)) ht).congr
+  refine ⟨_, (galerkin3_weighted_hasDerivWithinAt hsol (fun k => sobolevWeight3 k ^ (2 : ℝ)) ht).congr
     (fun τ hτ => sobolevNormSq3_eq_sum (hsol.1 τ hτ).1 2) (sobolevNormSq3_eq_sum hS 2), ?_⟩
   obtain ⟨hBm, hBle⟩ := hB (u t) (u t) (memH3_of_supportedIn3 hS 3) (memH3_of_supportedIn3 hS 3)
   have hY := sobolevNormSq3_eq_sum hS 2
@@ -140,7 +140,7 @@ private theorem exists_riccati {nu : ℝ} (hnu : 0 < nu) :
   linarith
 
 /-- **M6:** Uniform-in-`N` local-in-time `H² ∩ L²_t H³` bound on `[0, T]` via the Riccati ODE barrier
-`Y' + ν(2π)² D ≤ C_ν Y²`. -/
+`Y' + ν(2π)² D ≤ K (1 + Y)²`, on `T = 1 / (2 K (1 + Y₀))`. -/
 theorem galerkin3_local_H2_bound {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3} (hu₀ : MemH3 2 u₀) :
     ∃ T M : ℝ, 0 < T ∧ 0 ≤ M ∧ ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
       (∀ t ∈ Icc 0 T, sobolevNormSq3 2 (u t) ≤ M) ∧
@@ -155,7 +155,7 @@ theorem galerkin3_local_H2_bound {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3} (hu₀
   refine ⟨T, 2 * (1 + Y₀) + (Y₀ + 2 * (1 + Y₀)) / a, hT, by positivity, fun N u hsol => ?_⟩
   choose! Y' hder hle using hric N u₀ u hsol
   have hYn : ∀ t, 0 ≤ sobolevNormSq3 2 (u t) := fun t => sobolevNormSq3_nonneg 2 _
-  have hYc := sobolev_continuousOn hsol 2
+  have hYc := galerkin3_sobolevNormSq3_continuousOn hsol 2
   have hsub : Icc 0 T ⊆ Ici (0 : ℝ) := Icc_subset_Ici_self
   -- the barrier: `1 / (1 + Y) + K t` does not decrease
   have hZder : ∀ t, 0 ≤ t → HasDerivWithinAt (fun τ => (1 + sobolevNormSq3 2 (u τ))⁻¹ + K * τ)
@@ -173,7 +173,7 @@ theorem galerkin3_local_H2_bound {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3} (hu₀
   have hbound : ∀ t ∈ Icc 0 T, 1 + sobolevNormSq3 2 (u t) ≤ 2 * (1 + Y₀) := fun t ht => by
     have h1 := hmono self_mem_Ici ht.1 ht.1
     have h2 : (1 + Y₀)⁻¹ ≤ (1 + sobolevNormSq3 2 (u 0))⁻¹ :=
-      inv_anti₀ (by linarith [hYn 0]) (by linarith [sobolev_zero_le hsol hu₀])
+      inv_anti₀ (by linarith [hYn 0]) (by linarith [galerkin3_sobolevNormSq3_zero_le hsol hu₀])
     have h3 : K * t ≤ K * T := mul_le_mul_of_nonneg_left ht.2 hK.le
     have h4 : K * T = (1 + Y₀)⁻¹ - (2 * (1 + Y₀))⁻¹ := by rw [hT_def]; field_simp; ring
     simp only [mul_zero, add_zero] at h1
@@ -182,7 +182,7 @@ theorem galerkin3_local_H2_bound {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3} (hu₀
   refine ⟨fun t ht => by linarith [hbound t ht], ?_⟩
   -- integrate the Riccati inequality
   have hDi : IntervalIntegrable (fun t => sobolevNormSq3 3 (u t)) volume 0 T :=
-    ((sobolev_continuousOn hsol 3).mono hsub).intervalIntegrable_of_Icc hT.le
+    ((galerkin3_sobolevNormSq3_continuousOn hsol 3).mono hsub).intervalIntegrable_of_Icc hT.le
   have hφ : IntervalIntegrable (fun t => K * (2 * (1 + Y₀)) ^ 2 - a * sobolevNormSq3 3 (u t)) volume 0 T :=
     intervalIntegrable_const.sub (hDi.const_mul a)
   have hI := intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le hT.le (hYc.mono hsub)
@@ -198,7 +198,7 @@ theorem galerkin3_local_H2_bound {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3} (hu₀
   rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le hT.le]
   have h5 : ∫ t in (0 : ℝ)..T, sobolevNormSq3 3 (u t) ≤ (Y₀ + 2 * (1 + Y₀)) / a := by
     rw [le_div_iff₀ ha]
-    linarith [hYn T, sobolev_zero_le hsol hu₀]
+    linarith [hYn T, galerkin3_sobolevNormSq3_zero_le hsol hu₀]
   linarith
 
 end LeanBoard.NS3D
