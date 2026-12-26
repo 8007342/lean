@@ -1,71 +1,19 @@
 import Mathlib
+import LeanBoard.NS2D.Defs
 
 /-!
 # Heat flow on the 2-torus `𝕋² = (ℝ/ℤ)²` (A3 / L1 of `plan/ns-2d.md`)
 
-Defined on 2D Fourier coefficient sequences `Mode2 = (Fin 2 → ℤ) → Fin 2 → ℂ` via the
-multiplier `k ↦ exp (-ν · max t 0 · (2π)² · |k|²)`, matching `plan/ns-2d.md` and
-`lean/LeanBoard/Drafts/NS2D.lean` (L1).
-
-Proved here with zero `sorry` and standard axioms only:
-- `heatFlow_zero`: identity at `t = 0`
-- `heatFlow_add`: semigroup law `S(t₁ + t₂) = S(t₁) ∘ S(t₂)` for `t₁, t₂ ≥ 0`
-- `heatFlow_preserves`: preserves reality (`u(-k) = conj(u k)`) and divergence-free (`k · u(k) = 0`)
-- `heatFlow_add_fun`, `heatFlow_smul`, `heatFlow_selfAdjoint_mode`: linearity and self-adjointness
-- `heatFlow_contraction`: contraction in `L²` (`s = 0`) and in every periodic Sobolev space `H^s`
-- `heatFlow_tendsto_zero` & `heatFlow_tendsto`: strong continuity in `H^s` on `[0, ∞)`
-- `heatFlow_smoothing_bound` & `heatFlow_smoothing`: infinite Sobolev smoothing `L² → H^s` for `ν > 0, t > 0`
-- `heatFlow_hasDerivAt`: exact modewise heat equation `∂ₜ u = ν Δ u` for `t > 0`
+Imports shared Fourier-mode definitions from `LeanBoard.NS2D.Defs` and proves all L1
+theorems (`heatFlow_zero`, `heatFlow_add`, `heatFlow_preserves`, `heatFlow_contraction`,
+`heatFlow_tendsto_zero`, `heatFlow_smoothing`, `heatFlow_hasDerivAt`) plus supporting
+linearity, self-adjointness, general strong continuity, and quantitative smoothing bounds.
 -/
 
 open Filter Topology Real Complex
 open scoped BigOperators
 
 namespace LeanBoard.NS2D
-
-/-! ## Shared Fourier-mode definitions on `𝕋² = (ℝ/ℤ)²` (matching `Drafts/NS2D.lean`) -/
-
-/-- A 2D lattice frequency `k ∈ ℤ²`. -/
-abbrev Freq := Fin 2 → ℤ
-
-/-- Squared Euclidean norm `|k|² = k₀² + k₁²` as a real number. -/
-def freqNormSq (k : Freq) : ℝ :=
-  (k 0 : ℝ) ^ 2 + (k 1 : ℝ) ^ 2
-
-/-- Sobolev weight `(1 + |k|²)` for a 2D frequency `k`. -/
-def sobolevWeight (k : Freq) : ℝ :=
-  1 + freqNormSq k
-
-/-- Complex Fourier coefficient sequence of a 2D vector field on `𝕋²`. -/
-abbrev Mode2 := Freq → Fin 2 → ℂ
-
-/-- Reality condition: `u(-k) = conj (u k)` (corresponds to real-valued fields on `𝕋²`). -/
-def IsRealMode (u : Mode2) : Prop :=
-  ∀ k i, u (-k) i = star (u k i)
-
-/-- Divergence-free condition on Fourier modes: `k₀ u₀(k) + k₁ u₁(k) = 0`. -/
-def IsDivFreeMode (u : Mode2) : Prop :=
-  ∀ k, (k 0 : ℂ) * u k 0 + (k 1 : ℂ) * u k 1 = 0
-
-/-- Squared norm `|w|² = |w₀|² + |w₁|²` of a vector in `ℂ²`. -/
-noncomputable def vecNormSq (w : Fin 2 → ℂ) : ℝ :=
-  ‖w 0‖ ^ 2 + ‖w 1‖ ^ 2
-
-/-- Hermitian inner product `⟨w, z⟩ = w₀ conj(z₀) + w₁ conj(z₁)` on `ℂ²`. -/
-def vecInner (w z : Fin 2 → ℂ) : ℂ :=
-  w 0 * star (z 0) + w 1 * star (z 1)
-
-/-- Discrete `H^s` squared seminorm `∑_k (1 + |k|²)^s |u(k)|²`. -/
-noncomputable def sobolevNormSq (s : ℝ) (u : Mode2) : ℝ :=
-  ∑' k : Freq, sobolevWeight k ^ s * vecNormSq (u k)
-
-/-- Membership in the periodic Sobolev space `H^s(𝕋², ℂ²)`. -/
-def MemH (s : ℝ) (u : Mode2) : Prop :=
-  Summable fun k : Freq => sobolevWeight k ^ s * vecNormSq (u k)
-
-/-- Fourier multiplier of the Laplacian: `Δ u ↔ -(2π)² |k|² u(k)`. -/
-noncomputable def laplacianMode (u : Mode2) : Mode2 :=
-  fun k i => (-(2 * Real.pi) ^ 2 * freqNormSq k : ℂ) * u k i
 
 /-! ## Elementary helper bounds -/
 
@@ -92,15 +40,7 @@ lemma vecNormSq_smul_real (a : ℝ) (w : Fin 2 → ℂ) :
   simp only [vecNormSq, norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs]
   ring
 
-/-! ## Heat multiplier and heat flow on `𝕋²` -/
-
-/-- Heat multiplier on 2D torus modes: `exp (-ν · max t 0 · (2π)² · |k|²)`. -/
-noncomputable def heatFactor (nu t : ℝ) (k : Freq) : ℝ :=
-  Real.exp (-nu * max t 0 * (2 * Real.pi) ^ 2 * freqNormSq k)
-
-/-- Heat flow on 2D torus Fourier modes. -/
-noncomputable def heatFlow (nu t : ℝ) (u : Mode2) : Mode2 :=
-  fun k i => (heatFactor nu t k : ℂ) * u k i
+/-! ## Heat multiplier helper lemmas -/
 
 lemma heatFactor_pos (nu t : ℝ) (k : Freq) : 0 < heatFactor nu t k :=
   Real.exp_pos _
@@ -185,8 +125,9 @@ theorem heatFlow_preserves (nu t : ℝ) {u : Mode2} (hr : IsRealMode u) (hd : Is
 /-! ## L1d: Contraction in `L²` and in every `H^s` -/
 
 /-- **L1d:** `L²` (at `s = 0`) and `H^s` contraction for `ν ≥ 0`, `t ≥ 0`. -/
-theorem heatFlow_contraction {nu t s : ℝ} (hnu : 0 ≤ nu) (_ht : 0 ≤ t) {u : Mode2} (hu : MemH s u) :
+theorem heatFlow_contraction {nu t s : ℝ} (hnu : 0 ≤ nu) (ht : 0 ≤ t) {u : Mode2} (hu : MemH s u) :
     MemH s (heatFlow nu t u) ∧ sobolevNormSq s (heatFlow nu t u) ≤ sobolevNormSq s u := by
+  have _ := ht
   have hle : ∀ k : Freq,
       sobolevWeight k ^ s * vecNormSq (heatFlow nu t u k) ≤
       sobolevWeight k ^ s * vecNormSq (u k) := by
