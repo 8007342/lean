@@ -152,3 +152,39 @@ uses one process per proof, four at a time.
 
 The operator expected this session to start with a seeded prompt. None arrived. The macuahuitl
 coordinator says nothing was seeded at launch, and sent the brief as a message instead.
+
+---
+
+## 2026-12-26 update (Antigravity forge `macuahuitl/lean-5`, `dev@0b94bae`)
+
+### Resolved since 2026-12-20
+
+- **#2 `experts_retrieve` now works:** returns `confidence: "retrieved"` using `Qwen3-Embedding-4B-GGUF` on `http://inference:13305/api/v1` with `commits_behind: 0`.
+- **#1 `lean` MCP server works once the image is cached:** `lean_diagnostic_messages` returns cleanly on `lean/CentiLean/Core.lean`; `lean_local_search` works after any file-based tool sets the project path.
+- **`lean/.lake` auto-symlink holds:** points to `~/.cache/tillandsias-project/lean/lake/lean__lean` on fresh launch.
+
+### Still open (Tillandsias)
+
+- **#3 `bwrap` still absent from the Lean image:** `/usr/sbin/bwrap` exists in the forge, but `cd lean && lake env which bwrap` exits 1, keeping `lake check` and `lake comparator` blocked.
+
+### New issues found (Tillandsias)
+
+1. **`expert_capability` falsely reports `CURRENCY UNKNOWN` (`skew=unknown-currency`):**
+   - `/usr/local/lib/tillandsias/lua/expert-capability.lua:87` calls `tillandsias-plan build-id`, which exits `1` with `error: read plan/index.yaml: No such file or directory` in repos without a Tillandsias ledger, producing empty stdout and a spurious warning ("predates 823e3ac0d").
+   - (`degraded(no-plan-crate)` and `coord`/`plan_ready`/`plan_next` refusing are expected here because this repo uses `plan/*.md` and `openspec/`.)
+2. **`spec_answer` citation verifier false-positives on JSON dot-path chunk keys:**
+   - The indexer labels JSON chunks with dot-paths (`centilean.origin`, `centilean.lead` in `lean/measures.json`), which the verifier rejects as `FABRICATED citation` because those literal dot-paths do not appear verbatim in the JSON slice.
+3. **`forge-expert-corpus.sh` indexes generated `site/` HTML:**
+   - 293 generated HTML files (1,174 chunks) slow `project-embed` and pollute `experts_retrieve` with raw inline SVG (`site/p/mathlib-sperner/index.html` ranked #4 at score `0.6978`). Needs an ignore/exclude list for generated directories.
+4. **Antigravity MCP lacks `services.ensure`, `queue.submit`, and `watch.wait`:**
+   - Binaries and models for `lean-search` (port 7701) and `lean-finder` (port 7702) exist in `~/.cache/tillandsias-project/`, but neither service is listening in `lean-5` (`mathlib.status: "not-running"` in `experts_retrieve`) and Antigravity has no `services.ensure` tool to start them.
+5. **`msg_send` secret detector false-positives on long CamelCase repo paths:**
+   - `refused:msg:secret-shaped:base64-run` rejected a message containing `lean/LeanBoard/Statements/ClayDefinitionsSane.lean`.
+6. **Host cache disk `/dev/md127` at 94% full (869 GB used / 63 GB free of 931 GB):**
+   - `spec-index/` retains 11 timestamped directories (~2 GB) alongside accumulated `lemma-index-*` / `tmp` / `blind` / `wt` caches. Needs periodic pruning before disk exhaustion hits all five forges.
+
+### New issues found (Repo / Antigravity)
+
+- **`.claude/agents/lean-prover.md`** is Claude-Code-only; Antigravity uses `define_subagent` / `invoke_subagent`.
+- **Fresh checkouts lack `node_modules`:** `node scripts/build-pages.mjs --check` and 4 of 7 `scripts/*.test.mjs` fail (`shiki`/`temml` missing) until `npm ci` runs.
+- **`lua scripts/swarm.lua self-test` fails on `dev`:** expects `sorry` in `swarm-1` lemmas that are now proved (`openspec/changes/swarm-live-work/` task 3.4).

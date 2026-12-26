@@ -99,7 +99,8 @@ computed by the rule in the guide's `reading` field (words per minute, seconds p
 ### Requirement: Sending an answer
 Step 3 SHALL offer the prefilled GitHub issue and a plain text to copy, both with the questions, the commit and the
 hashes. It SHALL say before the button that an answer is public, and say on the page that an answer counts for the
-exact text only. The pages SHALL have no `<form>` and no tracking, and SHALL neither send nor store what a reader chooses.
+exact text only. The pages SHALL have no `<form>` and no tracking, and SHALL NOT send what a reader chooses.
+Choices SHALL be kept only in the open tab, for the same statement and fingerprint, and SHALL be cleared on the thanks page.
 
 #### Scenario: answering in place
 - **WHEN** a reader with JavaScript chooses "No" under question 2 and writes something under "Anything to add?"
@@ -121,6 +122,14 @@ exact text only. The pages SHALL have no `<form>` and no tracking, and SHALL nei
 - **WHEN** a reader opens "No GitHub account?", which stands beside or directly below the button
 - **THEN** the page shows the plain text with the chosen answers and whom to send it to: the `contact` of the guide if there is one,
   otherwise it says that GitHub is the only other way
+
+#### Scenario: a step back
+- **WHEN** a reader has answered a question, goes back to step 2 and returns to step 3 in the same tab
+- **THEN** the answers are still there
+
+#### Scenario: storage is refused
+- **WHEN** the browser refuses to keep data for the tab
+- **THEN** the page works as before, without an error
 
 ### Requirement: Old review links keep working
 `/review/` SHALL redirect permanently to `/human-needed/`. An old address `/review/#<id>` SHALL lead to that statement.

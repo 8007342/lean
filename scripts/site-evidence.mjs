@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ROOT, REPO, read, esc, day, origin } from './site-lib.mjs';
+import { ROOT, REPO, read, esc, day, origin, proofFiles } from './site-lib.mjs';
 
 const DIR = 'lean/journal/evidence';
 const json = (f) => (existsSync(join(ROOT, DIR, f)) ? JSON.parse(read(`${DIR}/${f}`)) : {});
@@ -64,11 +64,11 @@ export function history() {
     const line = now.split('\n').find((l) => l.endsWith(`Statements/${p.module}.lean`));
     const statement = since(commits(stmt), (c) => show(c.id, stmt) === text);
     const locked = line && since(lock, (c) => c.text.includes(line));
-    const files = git('ls-files', '--', `${base}/Proofs/${p.module}.lean`, `${base}/Proofs/${p.module}/`).trim().split('\n').filter(Boolean);
+    const files = git('ls-files', '--', ...proofFiles(p.module)).trim().split('\n').filter(Boolean);
     const first = commits(`${base}/Proofs/${p.module}.lean`)[0];
     const parts = files.map((f) => {
       const c = since(commits(f), (x) => { const s = show(x.id, f); return s !== null && gapsIn(s) === 0; });
-      return c && { file: f.replace(`${base}/Proofs/`, ''), commit: c.id, at: c.at };
+      return c && { file: f.replace(`${base}/`, '').replace('Proofs/', ''), commit: c.id, at: c.at };
     });
     const levels = [];
     for (const r of reports) {

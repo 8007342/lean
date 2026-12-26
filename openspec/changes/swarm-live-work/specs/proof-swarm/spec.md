@@ -43,3 +43,31 @@ Reports SHALL show apart: all parts closed, assembled, and checked by the kernel
 #### Scenario: parts closed only
 - **WHEN** every part of a goal is proved and the whole has not been assembled
 - **THEN** the goal is shown as ready to assemble, not as proved
+
+### Requirement: Suspect lemmas hold sibling work
+When a lemma in a viable plan (including nested sub-plans) is marked `suspect`, the scheduler SHALL hold sibling work in that plan until the suspect is cleared or refuted, matching `Core.lean`'s `advise_work`.
+
+#### Scenario: one lemma in a plan is suspect
+- **WHEN** plan `[A, B]` is viable and `A` is marked `suspect`
+- **THEN** `ranks()` holds `B` (not leaving it unranked for `swarm.lua` to dispatch) until `A` is confirmed or cleared
+
+### Requirement: Budget ceiling overrides replanning
+When `spent >= budget`, `adviseCore` SHALL return `stop` rather than `write a plan`, matching `pick()`.
+
+#### Scenario: all plans refuted at exhausted budget
+- **WHEN** a goal has status `needsPlan` and `spent >= budget`
+- **THEN** `adviseCore` returns `stop` and does not request another cloud plan
+
+### Requirement: Non-failure events and assembler failures do not consume prover caps
+`swarm.lua:history()` SHALL NOT count `dropped`, `sketched`, or `assembler` lines toward a worker's attempt allowance `w.attempts` or `w.after` gate.
+
+#### Scenario: dropped or sketched lines precede a prover attempt
+- **WHEN** `attempts.jsonl` records `dropped` or `sketched` entries for a lemma
+- **THEN** those entries do not reduce remaining prover attempts or trigger another worker's `after` threshold
+
+### Requirement: Concurrency safety and valid provenance on publish
+Shared state updates in `try_sketch` (`sketch/*.count`, `subs.txt`, `sketches.txt`, `attacks.tsv`) SHALL be serialized with `flock`. `publish()` SHALL NOT hardcode a retired branch or historical session trailer and SHALL emit `Prover-Tool:`, `Prover-Model:`, and `Arm:` per `AGENTS.md`.
+
+#### Scenario: concurrent sketching
+- **WHEN** two workers sketch sub-lemmas concurrently
+- **THEN** sub-lemma IDs and journal/plan lines do not collide or interleave
