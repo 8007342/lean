@@ -59,6 +59,24 @@
 <ul><li>Only <math><mi>v</mi></math> with compact support. For <math><mrow><mi>v</mi><mo>=</mo><mi>u</mi></mrow></math> this covers flows that are zero outside a bounded region, not the finite-energy flows for which the identity is mostly used.</li>
 <li>The formula on the theorem’s page leaves out the smoothness and the compact support. A note beside it has them.</li></ul>
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p>The sum over <math><mi>i</mi></math> of the <span class="keep"><math><mi>i</mi></math>-</span>th coordinate of the derivative of <math><mi>v</mi></math> in the direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>,</span> that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h3">/-- The divergence of a vector field: the sum of the `∂vᵢ/∂xᵢ`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> divergence</span> {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i <span class="h1">1</span>) i</code></pre>
+</details>
 <p class="on"><a class="btn go" href="/human-needed/ns-energy-cancellation/compare/">Next: compare it with Lean</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-energy-cancellation/">the proof, explained</a>.</p></footer>
 </body></html>
