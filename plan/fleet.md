@@ -25,7 +25,7 @@ Large allowance: Antigravity and Codex. Smaller: Copilot. Smallest: Big Pickle.
 ### Antigravity, `macuahuitl/lean-5`
 | # | Item | Branch, files | Done when |
 |---|---|---|---|
-| A1 | **Plan the large goal.** Choose the route (Galerkin or fixed point; Fourier side or not), check what exists elsewhere and its licence, and cut it into independent lemmas | `work/4052-ns2d`: `plan/ns-2d.md`, `lean/LeanBoard/Drafts/NS2D.lean` | each lemma is stated in Lean and compiles (with `sorry`), with size, dependencies, and who could take it; the first five can start at once |
+| A1 | **Done** (`377eaa7`, `plan/ns-2d.md`). **Plan the large goal.** Choose the route (Galerkin or fixed point; Fourier side or not), check what exists elsewhere and its licence, and cut it into independent lemmas | `work/4052-ns2d`: `plan/ns-2d.md`, `lean/LeanBoard/Drafts/NS2D.lean` | each lemma is stated in Lean and compiles (with `sorry`), with size, dependencies, and who could take it; the first five can start at once |
 | A2 | Review Copilot's P and NP, as soon as `work/4047-pnpc` is pushed (goes before A1) | `work/4053-pnpr`: `research/lean/p-np-review.md` | every definition judged, a counterexample for each problem |
 | A3 | **Heat flow on the torus** by Fourier series: semigroup law, contraction in L², smoothing | `work/4054-heat`: `lean/LeanBoard/NS2D/Heat.lean` | proved, or a list of exact gaps. Adjust to A1's statements |
 | A4 | Audit the words of the Sperner entry, after its release | `work/4055-word`: `research/lean/words-audit.md` | one row more |
@@ -51,4 +51,4 @@ Large allowance: Antigravity and Codex. Smaller: Copilot. Smallest: Big Pickle.
 | B1 | After the Sperner release: `ParityTest.lean` really tests `sperner_parity`, with a case that breaks the ridge rule | `work/4060-ptst`: `lean/LeanBoard/Sperner/ParityTest.lean` | builds. If nobody starts, a subagent of Claude does it |
 
 ### Claude, `macuahuitl/lean-default`
-Sperner's release, review and merge of all branches, the pages and pictures, the judges on Codex's set, then the first lemmas of A1 with subagents.
+Sperner's release, review and merge of all branches, the pages and pictures, the judges on Codex's set, then L3, L4 and L5 of `plan/ns-2d.md` with subagents.
