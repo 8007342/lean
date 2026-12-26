@@ -42,11 +42,11 @@ The key mathematical surprise is that **the $H^2$ threshold works identically in
    and $\sum_{n \in \mathbb{Z}} (1 + n^2)^{-2/3} < \infty$ because $4/3 > 1$ (`Real.summable_one_div_nat_rpow`). Hence $\sum_{k \in \mathbb{Z}^3} (1 + |k|^2)^{-2} < \infty$, giving $H^2(\mathbb{T}^3) \hookrightarrow \ell^1(\mathbb{Z}^3)$ and the exact same tame product bound `advectMode3_tame_bound` for every $r \ge 2$!
 2. **Riccati local barrier in $H^2$ (`M6`):** Unlike global 2D regularity, local 3D regularity does **not** need enstrophy conservation or a commutator cancellation at $H^2$. Using `M3c` at $r = 2$:
    $$\frac{d}{dt} \|u_N\|_{H^2}^2 + 2\nu(2\pi)^2 \|\nabla u_N\|_{H^2}^2 \le 2 \|B_N(u_N, u_N)\|_{H^2} \|u_N\|_{H^2} \le C \|u_N\|_{H^2}^2 \|u_N\|_{H^3}.$$
-   Young's inequality absorbs $\|u_N\|_{H^3}$ into viscosity and yields
-   $$\frac{d}{dt} Y_N(t) + \nu(2\pi)^2 D_N(t) \le C_\nu\, Y_N(t)^2, \qquad Y_N(0) \le Y_0 := \|u_0\|_{H^2}^2.$$
-   By the comparison ODE $y' = C_\nu y^2$ (the exact reverse of `SquareBlowup.lean`), for every $N \in \mathbb{N}$ and every $t \in [0, T^*]$ with
-   $$T^* := \frac{1}{2\, C_\nu\, (Y_0 + 1)} > 0,$$
-   we get $Y_N(t) \le 2(Y_0 + 1)$ and $\int_0^{T^*} D_N(t)\,dt \le M$ **uniformly in $N$**!
+   With $Y_N = \|u_N\|_{H^2}^2$, $D_N = \|u_N\|_{H^3}^2$ the viscous term is $-2\nu(2\pi)^2 (D_N - Y_N)$, so a linear term in $Y_N$ stays. Young's inequality absorbs $\|u_N\|_{H^3}$ into viscosity and yields, with $a = \nu(2\pi)^2$, $K = a + 2C/a$ and $C$ the constant of `M3c` at $r = 2$,
+   $$\frac{d}{dt} Y_N(t) + a\, D_N(t) \le K\, (1 + Y_N(t))^2, \qquad Y_N(0) \le Y_0 := \|u_0\|_{H^2}^2.$$
+   Since $1/(1 + Y_N) + K t$ does not decrease (comparison with $y' = K y^2$, the exact reverse of `SquareBlowup.lean`), for every $N \in \mathbb{N}$ and every $t \in [0, T^*]$ with
+   $$T^* := \frac{1}{2\, K\, (1 + Y_0)} > 0,$$
+   we get $1 + Y_N(t) \le 2(1 + Y_0)$ and $\int_0^{T^*} D_N(t)\,dt \le M$ **uniformly in $N$**!
 3. **Bootstrap & compactness on $[0, T^*]$ (`M7`–`M11`):** With $Y_N \le M$ and $\int_0^{T^*} D_N \le M$ uniform in $N$ on $[0, T^*]$, every $H^m$ ($m \ge 2$) and every $\partial_t^j u_N$ is bounded uniformly in $N$ on $[0, T^*]$ by linear Grönwall, Cantor diagonalization extracts a smooth limit $\hat{v}$ on $[0, T^*]$, and Fourier reconstruction yields `(v, p)` on $\mathbb{R}^3 \times [0, T^*]$.
 
 ---
@@ -72,16 +72,30 @@ All shared 3D definitions live in `lean/LeanBoard/NS3D/Defs.lean` (drafted in `l
 
 ---
 
-## 5. Phase 2 Extension Table: "Bounded Enstrophy Implies Smooth" in 3D (`E1`–`E4`)
+## 5. Phase 2: "Bounded Enstrophy Implies Smooth" in 3D (`X1`–`X9`, `E4`)
 
-Builds directly on Phase 1 without changing any Phase 1 definition:
+Statements: `lean/LeanBoard/Drafts/NSExtend.lean`. **The route changed.** The first plan went through $H^2$ and $H^m$ bounds up to $T$ (`E2`), a smooth limit at $T$ and a gluing there (`E3`). That needs the Fourier modes of the solution at all times. A local existence time that depends only on the $H^1$ norm makes all of this unnecessary:
 
-| ID | Lean declarations (`Drafts/NSNext.lean`) | Target file | Deps | Est. size |
-|---|---|---|---|---|
-| **E1** | `periodic_ladyzhenskaya_3d`: $\|f\|_{L^4([0,1)^3)}^4 \le C \|f\|_{L^2} (\|f\|_{L^2} + \|\nabla f\|_{L^2})^3$ (via periodic Loomis–Whitney / `SobolevSix` $H^1 \hookrightarrow L^6$ + Hölder) | `NS3D/Ladyzhenskaya3D.lean` | none | ~240 LOC |
-| **E2** | `ns3d_enstrophy_controls_H2`: on `[0, T)`, a uniform $H^1$ (enstrophy) bound on a smooth periodic 3D NS solution implies uniform $H^2$ and $H^m$ bounds on `[0, T)` (using E1: $\int |\nabla u| |\nabla^2 u|^2 \le C X^{1/2} Y^{1/4} D^{3/4} \le \frac{\nu}{2} D + C_\nu X^2 Y$) | `NS3D/EnstrophyBootstrap.lean` | M3, M4, E1 | ~380 LOC |
-| **E3** | `ns3d_limit_at_endpoint_and_glue`: uniform $H^m$ + $\partial_t^j$ bounds on `[0, T)` yield a smooth 1-periodic divergence-free limit $v_T = \lim_{t \to T^-} v(\cdot, t)$, and gluing with a local solution from `M12` gives a smooth solution on `[0, T + δ]` | `NS3D/Extend.lean` | M8, M11, M12, E2 | ~350 LOC |
-| **E4** | `ns3d_bounded_enstrophy_extends`: final 3D continuation theorem (and corollary: any finite-time blowup at $T^*$ must satisfy unbounded enstrophy on $[0, T^*)$) | `NS3D/Continuation.lean` | E2, E3 | ~40 LOC |
+1. **One time for all starts (`X2`, `X3`).** With $X, Y, D$ the squared $H^1, H^2, H^3$ norms and $a = \nu(2\pi)^2$: since $\sum_k (1+|k|^2)^{-7/4} < \infty$ in 3D, $(\sum_k |u_k|)^2 \le C(\eta Y + \eta^{-3} X)$ for every $\eta > 0$. This gives $X' + aY \le K(1+X)^5$, so $1 + X \le 2(1+R)$ up to $T = 1/(8K(1+R)^4)$, where $K$ depends only on $\nu$. On the same interval $Y' + aD \le (K' + K'Y)\,Y$ with $\int Y$ bounded, so linear Grönwall gives the $H^2$ hypothesis of `M7`.
+2. **One bound for all times (`X5`, `X7`).** The energy never grows, and the enstrophy is bounded by assumption. By Parseval the $H^1$ norm of the modes of $v(\cdot, t_0)$ has one bound $R$ for all $t_0 < T$.
+3. **Restart and glue (`X6`, `X8`, `X9`).** Restart at $t_0 = \max(0, T - \tau/2)$. The new solution equals the old one on $[t_0, T)$ by uniqueness on closed intervals, so the two glue in an open overlap. No limit at $T$ is needed. The pressures differ there by a function of time, so both are normalized by $p(x,t) - p(0,t)$. The target speaks only about the velocity, so this is allowed.
+
+| ID | Lean declarations | File (`NS3D/`) | Deps | Size | State |
+|---|---|---|---|---|---|
+| **X1** | `galerkin3_local_H2_bound_uniform`, `barrier_bound` (comparison with a free power) | `LocalUniform.lean` | M6 | 99 | proved |
+| **X2** | `galerkin3_local_H1_bound_uniform` | `LocalH1.lean` | X1 (barrier), M3 | 443 with X3 | proved |
+| **X3** | `galerkin3_H2_bound_of_H1` | `LocalH1.lean` | M3, M7 (helpers) | with X2 | proved |
+| **X4** | `diagonal_limit_modes3_on` (M9 on a given $[0, T]$; M9 follows from it and M6) | `Compactness.lean` | M5, M7 | small change to M9 | proved |
+| **X5** | `initial_data_to_modes3_H1` (Parseval) | `InitialH1.lean` | M8 | 148 | proved |
+| **X6** | `ns3d_local_regularity_uniform` (M12 with one time) | `Continuation.lean` | X2–X5, M11 | with E4 | proved |
+| **X7** | `halfOpen_energy_le` | `TimeSet.lean` | none | 451 with X8, X9 | proved |
+| **X8** | `local_uniqueness` (periodic uniqueness on $[0, T]$) | `TimeSet.lean` | none | with X7 | proved |
+| **X9** | `glue_restart` | `TimeSet.lean` | X8 | with X7 | proved |
+| **E4** | `ns3d_bounded_enstrophy_extends` (statement in `Drafts/NSNext.lean`) | `Continuation.lean` | X6, X7, X9 | 76 | proved |
+
+`X1` answers the question of one time in $H^2$, but the final theorem uses only its barrier lemma. **E1** (`periodic_ladyzhenskaya_3d`, proved in `Ladyzhenskaya.lean`) is not used on this route. `E2` and `E3` of the first plan are not needed.
+
+What the theorem says and does not say: a smooth periodic solution can stop being smooth at a time $T$ only if its enstrophy is unbounded on $[0, T)$. Whether the enstrophy of every solution stays bounded is the open problem.
 
 ---
 
@@ -90,7 +104,7 @@ Builds directly on Phase 1 without changing any Phase 1 definition:
 1. **No `tsum = 0` divergence loophole (lesson from `NS2D` `ae58136`):** Every Sobolev bound in `M7`, `M9`, and `M11` carries **both** `MemH3 (m : ℝ) ...` and `sobolevNormSq3 (m : ℝ) ... ≤ M`, plus explicit `ContDiffOn ℝ ∞ (fun τ => v τ k i) (Icc 0 T)`.
 2. **Closed interval `Icc 0 T` with `0 < T`:** On `Icc 0 T` (`0 < T`), `UniqueDiffOn ℝ (Icc 0 T)` holds (every point including `0` and `T` is a limit point inside `Icc 0 T`), and `Set.univ ×ˢ Icc 0 T` is convex, so `hasFDerivWithinAt_tsum_of_convex` works unchanged at both endpoints `t = 0` and `t = T`!
 3. **Gluing derivatives at `t = T` in Phase 2 (`E3`):** When gluing a solution on `[0, T)` with a new local solution on `[T, T + δ]` starting from $v_T$, all right time derivatives $\partial_t^j$ at $t = T$ match all left time derivatives at $t = T$ automatically because both sides satisfy the exact same PDE $\partial_t v = \nu \Delta v - (v \cdot \nabla) v - \nabla p$ (so differentiating the PDE inductively expresses every $\partial_t^j v(\cdot, T)$ purely in terms of spatial derivatives of $v_T$!).
-4. **3D $H^2$ Riccati trap is a *feature* in Phase 1, not a bug:** In 2D global regularity we had to eliminate $Y^2$ via L5d; in 3D local regularity (Phase 1), $Y' \le C_\nu Y^2$ directly produces the explicit positive existence time $T^* = 1 / (2 C_\nu (Y_0 + 1))$ with no commutator needed! (Phase 2 then introduces the 3D commutator + E1 to replace $Y^2$ with the linear bound $C_\nu X^2 Y$.)
+4. **3D $H^2$ Riccati trap is a *feature* in Phase 1, not a bug:** In 2D global regularity we had to eliminate $Y^2$ via L5d; in 3D local regularity (Phase 1), $Y' + aD \le K (1 + Y)^2$ directly produces the explicit positive existence time $T^* = 1 / (2 K (1 + Y_0))$ with no commutator needed! (Phase 2 then introduces the 3D commutator + E1 to replace $Y^2$ with the linear bound $C_\nu X^2 Y$.)
 5. **3D Fourier–Sobolev `M3a` proof:** Use the 3-factor AM-GM / product inequality
    $$(1 + k_0^2 + k_1^2 + k_2^2)^2 \ge (1 + k_0^2)^{2/3} (1 + k_1^2)^{2/3} (1 + k_2^2)^{2/3}$$
    (since $(1 + a + b + c)^3 \ge (1 + a)(1 + b)(1 + c)$ for $a, b, c \ge 0$ — check: expanding $(1 + a + b + c)^3$ contains $1 + 3(a+b+c) + 6(ab+bc+ca) + 6abc \ge 1 + a + b + c + ab + bc + ca + abc = (1+a)(1+b)(1+c)$!!), then raise both sides to the $-2/3$ power and use `Real.summable_one_div_nat_rpow` with $p = 4/3 > 1$!
