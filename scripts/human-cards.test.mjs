@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import { LEVELS, bare, cardData, checkCards, common, find, longest, markLean, markMath, unasked } from './human-cards.mjs';
-import { FUNCTIONS, cardPicture, factors, interval } from './human-pictures.mjs';
+import { FUNCTIONS, cardPicture, factors, interval, LAWS, lawAt, primesTo } from './human-pictures.mjs';
 import { guide, lean, signsIn, warning, TEMPLATE, FIELDS } from './site-review.mjs';
 import { ROOT, contrast, esc, read } from './site-lib.mjs';
 
@@ -93,6 +93,45 @@ test('the interval shows which ends are in, and is about the Lean of its card', 
     [{ set: 'Ioc', from: 0, to: 2.5 }, /"to" must/], [{ set: 'Ioc', from: 0, x: -2 }, /not negative/], [{ set: 'Ioc', from: 0, x: '5' }, /must be a number/], [{ set: 'Ioc', from: 0, x: 40 }, /42 numbers, and 16 is the most/], [{ set: 'Ioc', from: 1, x: 5 }, /the Lean has Ioc 0/],
     [{ set: 'Icc', from: 0, x: 5 }, /no Finset\.Icc in this Lean/], [{ set: 'Ioc', from: 0, to: 5 }, /no Finset\.Ioc/, 'x ∈ Set.Ioc 0 1'], [{ set: 'Ioc', from: 0, x: 5 }, /no ⌊…⌋₊/, 'Finset.Ioc 0 n'], [{ set: 'Ioc', from: 0, to: 5, only: 'prime' }, /no \.Prime/, 'Finset.Ioc 0 n'], [{ set: 'Ioc', from: 0, to: 5, only: 'odd' }, /"only" is odd/]])
     assert.throws(() => pic(p, lean), why, JSON.stringify(p));
+});
+// The laws, computed a second time in another way: prime by trial division, the sums one number after the other.
+const slowPrimes = (x) => Array.from({ length: Math.floor(x) + 1 }, (_, i) => i).filter((m) => m > 1 && !Array.from({ length: m }, (_, d) => d).some((d) => d > 1 && m % d === 0));
+test('what the pictures of sums, products and first primes compute is right', () => {
+  assert.deepEqual(primesTo(500), slowPrimes(500)); assert.deepEqual(primesTo(1.9), []); assert.equal(primesTo(1e5).length, 9592);
+  const close = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) < e, `${a} and ${b}`), M = 0.2614972128;
+  for (const x of [2, 3, 7, 10.5, 100, 500]) {
+    let [one, two, three] = [0, 0, 1]; for (const p of slowPrimes(x)) { one += Math.log(p) / p; two += 1 / p; three -= three / p; }
+    close(lawAt('mertensFirst', x), one - Math.log(x)); close(lawAt('mertensSecond', x), two - Math.log(Math.log(x)) - M, 1e-6); close(lawAt('mertensThird', x), three * Math.log(x));
+  }
+  for (let n = 0; n < 60; n++) assert.equal(lawAt('nextPrime', n), slowPrimes(100).find((p) => p >= n));
+  close(LAWS.mertensThird.limit, 0.5614594836);
+});
+const FIRST = '|∑ p ∈ S, Real.log p / p - Real.log x| ≤ C', SECOND = '|∑ p ∈ S, 1 / (p : ℝ) - Real.log (Real.log x) - M| ≤ C', THIRD = '∏ p ∈ S, (1 - 1 / (p : ℝ))', NEXT = '∃ p, n ≤ p ∧ p.Prime';
+test('a line shows which numbers are meant, and leaves out what the Lean leaves out', () => {
+  const pic = (p, lean) => cardPicture({ type: 'line', ...p }, lean), full = (s) => [...s.matchAll(/class="dot">.*?<text[^>]*>([^<]*)/g)].map((x) => x[1]);
+  assert.deepEqual(full(pic({ set: 'ℤ', to: 2 }, '{x : ℤ}')), ['−2', '−1', '0', '1', '2']); assert.deepEqual(full(pic({ set: 'ℤ', to: 2, without: 0 }, '{x : ℤ} (hx : x ≠ 0)')), ['−2', '−1', '1', '2']);
+  assert.deepEqual(full(pic({ set: 'ℕ', to: 3 }, '(n : ℕ)')), ['0', '1', '2', '3']); assert.deepEqual(full(pic({ set: 'ℕ', to: 14, atLeast: 7, only: 'prime' }, `(n : ℕ) : ${NEXT}`)), ['7', '11', '13']);
+  assert.match(pic({ set: 'ℝ', above: 0 }, '∃ c : ℝ, 0 < c ∧'), /c may be any real number on the thick line.*0 itself is left out/);
+  for (const [p, lean, why] of [[{ set: 'ℚ' }, '(x : ℚ)', /not ℕ, ℤ or ℝ/], [{ set: 'ℤ', to: 3 }, '(n : ℕ)', /nothing in this Lean is of the kind ℤ/], [{ set: 'ℕ', to: 3 }, '(n : ℕ∞)', /kind ℕ/], [{ set: 'ℕ' }, '(n : ℕ)', /needs "to"/], [{ set: 'ℤ', to: 3, without: 0 }, '(x : ℤ)', /“≠ 0” is not/], [{ set: 'ℤ', to: 8 }, '(x : ℤ)', /17 numbers/],
+    [{ set: 'ℕ', to: 9, atLeast: 3 }, '(n : ℕ)', /"atLeast"/], [{ set: 'ℕ', to: 9, only: 'prime' }, '(n : ℕ)', /\.Prime/], [{ set: 'ℕ', to: 10, atLeast: 8, only: 'prime' }, `(n : ℕ) : ${NEXT}`, /no number is left/], [{ set: 'ℝ', above: 1 }, '∃ c : ℝ, 0 < c', /“a < …”/], [{ set: 'ℝ' }, '∃ c : ℝ, 0 < c', /“a < …”/]]) assert.throws(() => pic(p, lean), why, JSON.stringify(p));
+});
+test('sums, products and their limits: right in words, and only for the Lean that they are about', () => {
+  assert.match(cardPicture({ type: 'series', f: 'mertensFirst', x: 7 }, FIRST), /aria-label="\(log p\)\/p for the primes up to 7: 0\.347 for 2, 0\.366 for 3, 0\.322 for 5, 0\.278 for 7\./);
+  assert.match(cardPicture({ type: 'series', f: 'mertensFirst', x: 3, minus: true }, FIRST), /0\.713.*1\.099, is taken away from it once\. −0\.386 remains, a negative number/);
+  assert.match(cardPicture({ type: 'series', f: 'mertensSecond', x: 7, minus: true }, SECOND), /1\.176 − 0\.927 = 0\.249.*The theorem only says that some M exists/s);
+  assert.match(cardPicture({ type: 'series', f: 'mertensThird', x: 5 }, THIRD), /1\/2 times 2\/3 times 4\/5 is 4\/15\..*about 0\.267/s);
+  assert.match(cardPicture({ type: 'points', f: 'mertensThird', at: [2, 5, 100] }, THIRD), /2: 0\.347, 5: 0\.429, 100: 0\.554\. The line is at 0\.561/);
+  assert.match(cardPicture({ type: 'points', f: 'nextPrime', at: [0, 7, 8, 14] }, NEXT), /0: 2, 7: 7, 8: 11, 14: 17\./);
+  const m = cardPicture({ type: 'points', f: 'mertensSecond', at: [2, 10, 1000], C: 1 }, SECOND), high = [...m.matchAll(/<rect class="in"[^>]* height="([\d.]+)"/g)].map((x) => Number(x[1]));
+  assert.ok(high[0] > high[1] && high[1] > high[2]); assert.ok(Math.abs(high[0] / high[1] - Math.log(10) / Math.log(2)) < 0.02, 'the boxes are as high as C / log x');
+  const s = (p) => ({ type: 'series', ...p }), q = (p) => ({ type: 'points', at: [2, 3, 5], ...p });
+  for (const [p, lean, why] of [[s({ f: 'xy', x: 5 }), '', /no law “xy”/], [s({ f: 'mertensFirst', x: 5 }), SECOND, /not in this Lean/], [s({ f: 'mertensFirst', x: 1.5 }), FIRST, /0 primes/], [s({ f: 'mertensFirst', x: 50 }), FIRST, /15 primes/], [s({ f: 'mertensSecond', x: 2, minus: true }), SECOND, /not positive/], [s({ f: 'mertensSecond', x: 10, minus: true }), SECOND, /do not add up/],
+    [s({ f: 'mertensThird', x: 5, minus: true }), THIRD, /nothing is taken away/], [s({ f: 'nextPrime', x: 5 }), NEXT, /not a sum or a product/], [q({ f: 'mertensFirst' }), FIRST, /needs "C"/], [q({ f: 'mertensFirst', C: 0.1 }), FIRST, /C = 0\.1 is too small/], [q({ f: 'mertensThird', C: 1 }), THIRD, /no constant C/], [q({ f: 'mertensSecond', C: 1, at: [1, 2, 3] }), SECOND, /from 2/],
+    [q({ f: 'nextPrime', at: [1, 2.5, 3] }), NEXT, /whole number/], [q({ f: 'mertensFirst', C: 2, at: [3, 2, 5] }), FIRST, /that grow/], [q({ f: 'mertensFirst', C: 2, at: [2, 3, 20000] }), FIRST, /too long to write/]]) assert.throws(() => cardPicture(p, lean), why, JSON.stringify(p));
+});
+test('the grid of x⁴ − y⁴ is computed, and is about that Lean', () => {
+  assert.match(cardPicture({ type: 'grid', to: 3 }, 'x ^ 4 - y ^ 4 ≠ z ^ 2'), /from 1 to 3: 0, -15, -80; 15, 0, -65; 80, 65, 0\./);
+  assert.throws(() => cardPicture({ type: 'grid', to: 3 }, 'x ^ 4 + y ^ 4'), /not in this Lean/); assert.throws(() => cardPicture({ type: 'grid', to: 9 }, 'x ^ 4 - y ^ 4'), /2, 3 or 4/);
 });
 test('a condition that only the whole claim marks is named, and one with a card is not', () => {
   const claim = 'theorem t {x y : ℤ} (hx : x ≠ 0)\n    (hy : (y + 1) ≠ 0) (f : ℤ → ℤ) (ha hb : x < y) : f x = 0 -- (hz : no)', card = (kind, piece) => ({ kind, lean: { from: 'statement' }, found: [[...find(claim, piece), 'a']] });

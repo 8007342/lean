@@ -7,6 +7,7 @@
    "math": "Take any three [[a|whole numbers $x, y, z$ (positive, negative, or zero).]]",
    "lean": { "from": "statement", "mark": { "a": "{x y z : ℤ}" } },
    "explain": "`ℤ` is the whole numbers $\\dots, -2, -1, 0, 1, 2, \\dots$, with negatives. Lean fills in curly-brace inputs when the theorem is used.",
+   "picture": { "type": "line", "set": "ℤ", "to": 5 },
    "miss": [
     { "words": "{x y z : ℤ}", "text": "Curly braces `{...}` are not a set; they mark inputs that Lean fills in by itself.", "here": "The claim still covers every triple of integers $x, y, z$." }
    ],
@@ -18,6 +19,7 @@
    "math": "Assume [[a|$x \\ne 0$,]] [[b|$y \\ne 0$,]] and [[c|$z \\ne 0$.]]",
    "lean": { "from": "statement", "mark": { "a": "(hx : x ≠ 0)", "b": "(hy : y ≠ 0)", "c": "(hz : z ≠ 0)" } },
    "explain": "Each condition before the colon is an assumption. For $x = 1, y = 0, z = 1$ we get $1^4 - 0^4 = 1^2$; for $x = 1, y = 1, z = 0$ we get $1^4 - 1^4 = 0^2$.",
+   "picture": { "type": "line", "set": "ℤ", "to": 5, "without": 0 },
    "miss": [],
    "ask": "Do these three assumptions rule out 0 for every one of x, y, and z?"
   },
@@ -27,6 +29,7 @@
    "math": "Then [[a|$x^4 - y^4 \\ne z^2$.]]",
    "lean": { "from": "statement", "mark": { "a": "x ^ 4 - y ^ 4 ≠ z ^ 2" } },
    "explain": "Because `x`, `y`, and `z` are in `ℤ`, `-` is ordinary signed subtraction. Powers bind tighter than `-`, and `≠` means “is not equal to”.",
+   "picture": { "type": "grid", "to": 4 },
    "miss": [
     { "words": "x ^ 4 - y ^ 4", "text": "Subtraction on `ℕ` stops at $0$, while subtraction on `ℤ` allows negative numbers.", "here": "Because $x$ and $y$ are in `ℤ`, $1^4 - 2^4 = -15$, not $0$." }
    ],

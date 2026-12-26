@@ -81,8 +81,12 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `outside` | `to` | The numbers 0 … `to`, those in the set `{…}` of the Lean struck out |
 | `bound` | `f`, `name`, `from`, `to` | Bars above the bound `1 < …` of the Lean, for each n that is not left out |
 | `implies` | `if`, `then`, `not` | Two boxes: what is claimed, and the case where nothing is claimed |
+| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` for `ℝ` | Which numbers a letter may stand for. What is left out is an empty dot |
+| `series` | `f`, `x`, optional `minus: true` | One x: the term of each prime as a bar, or the factors of a product. With `minus`: the whole sum above what is taken away once |
+| `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
+| `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
 
-`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. Still to draw when a card needs them: `series`, `grid`. The card for the source has no picture.
+`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
 
 ## 5. Data: `lean/human/<id>.json`
 
