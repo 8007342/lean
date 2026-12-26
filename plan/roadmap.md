@@ -48,7 +48,7 @@ Candidates drawn from the research file. Check each is still needed before start
 7. **Proof journal, lemma ledger and problem pages.** OpenSpec change `proof-provenance`. A first
    version of the pages is live; next are snapshots, resuming and the fair comparison.
 8. **The swarm works only on open questions.** OpenSpec change `swarm-live-work` (Codex; Claude reviews).
-9. **Sperner's lemma, statement C: proved and tested on small cases.** Left: an audit (asked of Codex and Antigravity, first one counts), and the board entry (a subagent of Claude has it) with page, picture and full kernel
+9. **Sperner's lemma, statement C: proved, tested on small cases and audited** (Antigravity, `research/lean/sperner-audit.md`). Left: the board entry (a subagent of Claude has it) with page, picture and full kernel
    check. `plan/sperner.md`, section 6.
 10. **Judges on Codex's 40 items.** `scripts/judge.lua` takes a set by name; run the models when Qwen4 is back. `plan/fermat-margin.md`.
 11. **Human Needed.** Rest of the check by eye and keyboard, a test with real people, a contact address: tasks 5.2 to 5.5 of `human-needed`.

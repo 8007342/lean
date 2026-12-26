@@ -221,4 +221,8 @@ From Codex's breakdown. B is proved and does the counting. The files are in `lea
 - **Done:** a full build passes, with the three standard axioms only. Codex broke the proof into steps, Big Pickle proved B, subagents of Claude the rest.
 - **Tested** (`SimplexTest.lean`): a segment in two and a triangle in three, counted by hand; with one colour everywhere the count is 0, so the rule is
   needed; and `rule_iff_usual`: our rule is the usual one (a vertex on the face of some corners has the colour of one of them), in every dimension.
-- **Next:** an audit by Codex, then the board entry (statement locked, explanation, picture, full kernel check).
+- **Audited** by Antigravity (`research/lean/sperner-audit.md`): sound, no hidden assumption, and a counterexample for each hypothesis that is dropped.
+- **Clean up after the release** (none of it changes the theorem): `ParityTest.lean` does not import `Parity.lean`, so it tests nothing about `sperner_parity`;
+  it should use it, with one case that breaks the ridge rule. Unused variables in three helpers of `Simplex.lean`, `hfin` in `ridge_le_two`, about
+  20 warnings, and more tests (a count of 3; n = 0). A subagent of Claude takes it.
+- **Next:** the board entry (statement locked, explanation, picture, full kernel check).
