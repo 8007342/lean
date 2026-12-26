@@ -199,3 +199,23 @@ theorem sperner_simplex {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
 
 Before locking: compile the drafts, and test A or C on a triangulated segment and triangle, with one colouring that breaks
 the boundary rule.
+
+## 6. The way to C (2026-12-26)
+
+From Codex's breakdown. B is proved and does the counting. The files are in `lean/LeanBoard/Sperner/`.
+
+| Step | Says | File | Who |
+|---|---|---|---|
+| C1 | a face has all colours exactly when it has n + 1 vertices and its colours are all of them | `Faces.lean` | Big Pickle; if nothing is pushed by the next session, a subagent |
+| C2 | the top cells as a finite set, and `ncard` as a filter on it | `Faces.lean` | the same |
+| C3 | a vertex on the facet opposite i does not have colour i; so a boundary ridge with the first n colours lies on the last facet | `Faces.lean` | the same |
+| C4 | a ridge lies in at most two top cells | `Incidence.lean` | subagent of Claude |
+| C5 | it lies in exactly one if and only if it lies on a facet of the big simplex | `Incidence.lean` | subagent of Claude |
+| C6 | the faces on one facet triangulate that facet | `Facet.lean` | subagent of Claude |
+| C7 | induction on n with B, C1 to C6 and the colours renumbered; n = 0 directly | `Simplex.lean` | after C1 to C6 |
+
+- **Idea for C4 and C5:** take a point inside the ridge and cut the affine span at the ridge's hyperplane. On each side at most one top cell,
+  because two would overlap. At least one on each side that lies in the big simplex, because the finitely many faces cover it. Inside the big simplex
+  there are two such sides, on its boundary one. Keep "at most" and "at least" as separate lemmas.
+- **Bound found by Big Pickle:** every face has at most n + 1 vertices (`AffineIndependent.card_le_card_of_subset_affineSpan`).
+- Before C is locked as a board statement: test it on a segment and a triangle, and with a colouring that breaks the rule (section 5).
