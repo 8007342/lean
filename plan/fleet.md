@@ -64,3 +64,14 @@ Sperner check has finished. Not a board entry yet.
 | A6 | Antigravity | **The next large goal.** Compare three candidates by value, parts that can be done in parallel, and what Mathlib has: local smooth solutions in 3D on the torus; "bounded enstrophy implies smooth" in 3D; the 2D Euler equations. Recommend one, with a table of lemmas like `plan/ns-2d.md`. | `plan/ns-next.md` with a compiling draft |
 | C5 | Codex | **Attack the final statement** `ns2d_global_regularity` and the definitions below it. | `research/lean/ns-2d-review.md` |
 | D1 | Claude | Board entry, page, picture and statement file for the 2D theorem; mind the words "known theorem, 2D, not the prize problem". | live, after C5 |
+
+## The Human Proof layer comes first (operator, 2026-12-26)
+
+Being the first with a result matters little; our way of working and the layer for human readers matter most. So A5 is optional and short, and:
+
+| Id | Who | What | Done when |
+|---|---|---|---|
+| H1 | Claude | The pilot of `openspec/changes/human-proof-cards/` on `erdos-889-v0-gt-1` | the operator has seen it |
+| H2 | Antigravity | Cards for `example-exists-prime-ge`, `fermat-right-triangle`, `mertens-first`, `mertens-second`, `mertens-third`: one file each in `lean/human/`, format in section 5 of the design | the marks occur in the Lean, each line is covered |
+| H3 | Copilot | `lean/human/common.json`: 12 to 15 common traps of Lean, each with an example that Lean evaluates | `lean/human/CommonTest.lean` compiles |
+| H4 | Codex | Attack the cards of H1 and H2: what could a reader accept that is wrong? | `research/lean/human-cards-review.md` |
