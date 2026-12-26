@@ -52,5 +52,49 @@ details.wait{margin:0;border-bottom:1px solid var(--line)}
 .send details[open]{flex:1 0 100%;padding-bottom:.6rem}
 .send summary{display:list-item;min-height:2.65rem;padding:.55rem 0;color:var(--link);font-weight:600;line-height:1.5}
 .take{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
-@media (max-width:40rem){.parts{font-size:1.15rem}main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}}
-@media print{.walk,.send,.choices,.more{display:none}}
+/* Cards (scripts/human-cards.mjs): one question and all that it needs. A mark has a letter, a ground and a line, so that it does not
+   depend on its colour. A test reads the grounds --ma, --mb, --mc and checks every code colour on them. */
+:root{--ma:#fff3bf;--mb:#e6f0ff;--mc:#dff5e3;--la:#8a5a00;--lb:#1b62b5;--lc:#00701a;--red:#b3261e}
+@media screen and (prefers-color-scheme:dark){:root{--ma:#3b3110;--mb:#14304f;--mc:#143a22;--la:#f0b060;--lb:#7db8f7;--lc:#5fd07a;--red:#ff9c94}}
+.far{height:6px;margin:0 0 1rem;border-radius:3px;background:var(--line);overflow:hidden}
+.far i{display:block;height:100%;background:var(--link)}
+.does{margin:1rem 0 .3rem;font-weight:600}
+.side{padding:.2rem .9rem .5rem;border:1px solid var(--line);border-left:4px solid var(--link);border-radius:8px}
+/* A phone may have no letter for ⨆ or 𝓝. The font of the formulas has them all. */
+main pre,main code{font-family:ui-monospace,"JuliaMono","DejaVu Sans Mono",Menlo,Consolas,monospace,"STIX Web"}
+.side pre{margin-bottom:.3rem;padding:.6rem;line-height:2}
+.cap{margin:.3rem 0;color:var(--soft);font-size:.9rem;font-weight:600}
+mark{color:inherit;padding:.12em 0;border-bottom:3px solid var(--l);background:var(--m);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b{margin:0 .3em 0 .15em;padding:0 .32em;border-radius:3px;font:700 .78em system-ui,sans-serif;color:var(--bg);background:var(--l)}
+.m-a{--m:var(--ma);--l:var(--la)}.m-b{--m:var(--mb);--l:var(--lb)}.m-c{--m:var(--mc);--l:var(--lc)}
+.uses{margin:1rem 0;padding-left:1rem;border-left:3px solid var(--line)}
+.uses .name{margin:.4rem 0 -.4rem;font-weight:600}
+.pic{margin:1.4rem 0;text-align:left}
+figure.pic svg{display:block;max-width:26rem}
+.pic svg text{font-size:13px;fill:var(--ink)}
+.pic svg .num{font-weight:600}.pic svg .big{font-size:17px;font-weight:600}
+.pic .in{fill:color-mix(in srgb,var(--link) 14%,var(--bg));stroke:var(--link);stroke-width:1.5}
+.pic .hit{fill:var(--ma);stroke:var(--la);stroke-width:2}
+.pic .out{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 3}
+.pic .off{fill:none;stroke:var(--line)}
+.pic .line{fill:none;stroke:var(--ink);stroke-width:1.2}.pic .dash{stroke-dasharray:5 4}.pic .strong{stroke-width:3}
+.pic figcaption{color:var(--ink)}
+.miss{margin:.8rem 0;padding:.5rem .9rem .6rem 3rem;position:relative;border:1px solid var(--la);border-left-width:6px;border-radius:8px;background:color-mix(in srgb,var(--ma) 45%,var(--bg))}
+.miss p{margin:.25rem 0}
+.miss::before{content:"!";position:absolute;left:.75rem;top:.65rem;width:1.5rem;height:1.5rem;border-radius:50%;text-align:center;font-weight:800;line-height:1.5rem;color:var(--bg);background:var(--la)}
+.miss strong{color:var(--la)}
+.miss.changes{border:2px solid var(--red);border-left-width:8px;background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.miss.changes::before{content:"≠";border-radius:4px;background:var(--red)}
+.miss.changes strong{color:var(--red)}
+.ask h2{margin-top:1.8rem}
+.more input{display:block;width:100%;min-height:2.75rem;margin:.4rem 0;padding:0 .6rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin:1rem 0 .6rem}
+.three .btn{min-height:3.2rem;padding:.3rem;font-size:1rem;font-weight:600;border:2px solid var(--link)}
+.three .btn:hover{box-shadow:inset 0 0 0 1px var(--link)}
+.given{padding-left:1.6rem}
+.given li{margin:.6rem 0}
+.given a{display:inline-block;padding:.6rem 0}
+.given span{display:block;overflow-wrap:anywhere}
+.ask+.on{justify-content:space-between}
+@media (max-width:40rem){.parts{font-size:1.15rem}main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}.three{grid-template-columns:1fr}.side{padding-inline:.6rem}}
+@media print{.walk,.send,.choices,.more,.three{display:none}}
