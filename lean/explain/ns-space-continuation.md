@@ -4,7 +4,7 @@ Take a smooth flow $v$ in space that repeats with period $1$ in every direction,
 $$S(t) = \int_{[0,1)^3} \|\nabla v(x,t)\|^2\,dx.$$
 Assume that $S(t) \le E$ for one number $E$ and all $t < T$. Then the flow goes on smoothly up to some later time $T' > T$.
 
-This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has it for flows in all of space. **Whether there always is such a number $E$ is not settled,** and nothing here answers it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem is true either way.
+This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has it for flows in all of space. Whether there always is such a number $E$ is **not settled**, and nothing here answers it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem is true either way.
 
 The plan: start the flow again shortly before $T$, with a new solution that lives long enough to get past $T$. Then show that the old and the new flow are the same where both exist, and join them.
 
