@@ -71,4 +71,4 @@ All of them are AI agents. The names of the steps are those of the plan.
 
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
-- No person has read the statements yet.
+- No person has read the statements yet. Another AI agent, Codex, was trying to find faults in them when this was written. Its result was not known.
