@@ -329,3 +329,16 @@ After it:
 | Swarm 2.3: lock for each job done locally; writing the sketch in order is open | Codex | `work/4044-swrm` |
 
 Lesson: when a project has moved, search its new place too. We had searched the old home of cslib-frontier only and wrote "none found" about NP.
+
+### 14:30 UTC: 53 theorems
+
+Live (`main` 58152751, 904 pages compared, 0 differ): `np-union`, `lattice-polygons`, and the lighter menu. Antigravity's attack on the wider form of the polygons: sound (`research/lean/polygons-attack-2.md`).
+
+Next release, `work/4200-nrel`: `prime-polynomial` and `bonse` ("30 is the last number of its kind"). Both are proved, built, and have cards. Open:
+
+| What | Who | Branch |
+|---|---|---|
+| Attack on `prime-polynomial` | Antigravity | `work/4194-yatt` |
+| Attack on `bonse`: done, one wording corrected (0 has the property too); its report is not pushed yet | Codex | `work/4198-batt` |
+| Sources and earlier proofs, for both and for the bars | Claude | `work/4193-xsrc` |
+| Entries and pages for both, then lock, kernel check, release | Claude | after the search |
