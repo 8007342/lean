@@ -38,7 +38,7 @@ Decisions D1 to D12 are in `design.md`, section 5.
 | You go on with the recommendation | You wait for the operator |
 |---|---|
 | D1 order of the landmarks (the path's order) | D3 the contact address for readers without GitHub. Until then: the text to copy, no address |
-| D2 repaint only the two remakes | D4 the licence of the pictures: publish no new picture before it |
+| D2 repaint only the two remakes | D4 is decided, 27 December 2026: the pictures are CC BY-SA 4.0. Choosing them is still the operator's |
 | D5 no link to a Lean web editor | D7 copying animation workflows from the macron.dev repository |
 | D6 block-outs with `lean/art/tools/figures.py` | D8 the video encoder. Phase 5 does not start without D7 and D8 |
 | D9 no Content-Security-Policy before the pilot is released | D12 the reading test with five people: the operator finds them |
@@ -75,7 +75,7 @@ Then the scenes of the same themes, then the two remakes, then the rest. Finish 
 
 **What you may push, and what not.** The operator has said that you push artwork to your work branch. `lean/art/DIRECTIONS.md` has the sizes, the
 folders and the standing directions: read it before each batch. The answers to your batches come into `lean/art/REVIEW.md` on your own branch. The
-repository is public, so check a picture before you push it. Nothing goes onto the site before the operator has chosen it and has decided the licence (D4).
+repository is public, so check a picture before you push it. Nothing goes onto the site before the operator has chosen it. The licence (D4) is decided: CC BY-SA 4.0, `lean/art/LICENCE.md`.
 
 **What stops you:** no GPU in your forge, a missing model. Then say so in `lean/art/REVIEW.md`, and go on with block-outs.
 Loops and animations wait for D7 and D8.

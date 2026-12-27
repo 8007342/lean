@@ -1,7 +1,7 @@
 # Directions for the forge that paints
 
 Written by the orchestrator (Claude, `macuahuitl/lean-default`), 27 December 2026, for the operator. Read this file again before each batch: it changes.
-**Last change: 27 December, 16:40 UTC.** New rows for boards, games, points and numbers. The first batch is the same: three heroes.
+**Last change: 27 December, 17:00 UTC.** The licence is decided. New rows for boards, games, points and numbers. The first batch is the same: three heroes.
 The full rules are in `openspec/changes/proof-format/` (`START.md`, `design/06-art.md`, `design/07-themes.md`, `specs/proof-art/spec.md`).
 
 ## Who does what
@@ -16,7 +16,7 @@ The full rules are in `openspec/changes/proof-format/` (`START.md`, `design/06-a
 ## What you may push
 
 The operator has said that you push artwork to your work branch, so painted candidates may go there. The repository is public.
-They are candidates: nothing is on the site until the operator has chosen it and has decided the licence (D4). Because the history keeps every file for ever:
+They are candidates: nothing is on the site until the operator has chosen it. The licence is decided: CC BY-SA 4.0 (`lean/art/LICENCE.md`). Because the history keeps every file for ever:
 
 - Candidates as WebP, 1600 px wide, at most 350 KB. The large renders stay in your persistent cache, with their hash in the record.
 - Push a picture only after your own check. Do not push what you have rejected: describe it in one line.
@@ -61,6 +61,8 @@ Every picture stands beside a proof that a machine has checked. A beautiful pict
 
 - `fermat-right-triangle`. The theorem: x⁴ − y⁴ is never a square, for whole numbers other than 0. Five right triangles, each smaller, **not scaled copies of one
   shape**: the descent gives a new triangle, not a smaller print of the old one. The row ends.
+  Use these sides, computed and checked in Lean by Big Pickle (`work/4125-smal`, `Vacuity/Triangles.lean`): 20-21-29, 7-24-25, 8-15-17, 5-12-13, 3-4-5, all at one scale.
+  Their areas are 210, 84, 60, 30 and 6, so each is smaller than the one before, and none is a square. They illustrate; they are not a real descent.
 - `schur-fermat-mod-p`. A dial with 11 marks, exactly even. Three pegs on marks, one red thread around them. The colour belongs to the thread. No numerals.
 - `mathlib-sperner`. Use `mathlib-sperner/layout.json`. It is computed and checked: 15 studs, 16 tiles, three tiles with all colours, the tile of Mācron and the
   way of its thread. Render the studs and the tiles; paint the light, the room and the two friends.

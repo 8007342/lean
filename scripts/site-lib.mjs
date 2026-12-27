@@ -186,6 +186,7 @@ export function menu(current) {
 <nav aria-label="Site"><ul>
 ${link('/', 'Home')}
 ${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === HUMAN ? human() : link(h, l))).join('\n')}
+${(site.questions ?? []).map(([h, l]) => link(h, l)).join('\n')}
 <li class="way"><p>How far to trust ${of} known theorems</p><ol>${STEPS.map((s, i) => `<li${steps[i] ? '' : ' class="none"'}><span>${s}</span> <b>${steps[i]} of ${outOf(i)}</b><span class="mb" aria-hidden="true"><i style="flex:${steps[i]}"></i><span style="flex:${outOf(i) - steps[i]}"></span></span></li>`).join('')}</ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
 ${groups}
@@ -204,6 +205,13 @@ export const ORIGIN = {
 export const origin = (id) => `<span class="origin o-${id}" title="${esc(ORIGIN[id].text)}">${esc(ORIGIN[id].label)}</span>`;
 
 // `assets`: more files for one page, such as ['/findings.css', '/graph.js'].
+// A page with a painting names its licence in the footer: lean/art/LICENCE.md. Computed drawings are not meant.
+const PAINTED = 'Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.';
+export function withLicence(body) {
+  if (!body.includes('<img src="/art/')) return body;
+  return body.includes('</p></footer>') ? body.replace('</p></footer>', ` ${PAINTED}</p></footer>`) : `${body}\n<footer><p>${PAINTED}</p></footer>`;
+}
+
 export function shell({ title, description, body, current = '', style = '', themed = false, assets = [] }) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -211,7 +219,7 @@ export function shell({ title, description, body, current = '', style = '', them
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>${assets.map((a) => (a.endsWith('.css') ? `<link rel="stylesheet" href="${a}">` : `<script defer src="${a}"></script>`)).join('')}</head>
 <body${themed ? ` class="themed" style="${esc(style)}"` : ''}><a class="skip" href="#main">Skip to the content</a>
 <header class="top">${menu(current)}<a class="brand" href="/">Lean progress board</a></header>
-${body}
+${withLicence(body)}
 </body></html>
 `;
 }
