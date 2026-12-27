@@ -236,6 +236,16 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `almost` | | A triangle with equal sides on graph paper, whose top corner misses the crossings |
 | `tilted` | | A tilted square with all corners on crossings |
 | `spacetriangle` | | A triangle with equal sides and whole-number corners in space |
+| `spelled` | | The sum of a small polynomial, line by line, for one place |
+| `constanttwo` | | The constant 2, a prime at every place: why the polynomial must not be constant |
+| `odds` | | The values of 2 n + 1, a place N, and a value behind it that is no prime |
+| `echo` | | The values of n² + n + 41 in steps of 41², each a product with 41 |
+| `forty` | | Euler's forty primes in a row, and then 41 · 41 |
+| `thirty` | | The numbers 1 to 30 without those that share a factor with 30: only primes are left |
+| `sixty` | | The same for 60, where 49 is left and is no prime |
+| `tenkind` | | The ten numbers with the property of 30, found by computer up to 1000 |
+| `fromzero` | | The first four primes with Lean's numbers 0 to 3, their product, and the square of the next |
+| `race` | | The product of the first n primes and the square of the next, for n = 1 to 5 |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

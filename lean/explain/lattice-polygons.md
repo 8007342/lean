@@ -59,6 +59,8 @@ If the corners are fractions, multiply all of them by a common denominator. The 
 
 The definition also allows stars, such as the one with five points. The corners of a star are those of an ordinary regular polygon, in another order. So a star does not fit either. A star made of two separate triangles is not meant: its line does not go through all corners in one tour.
 
+Nothing else gets in. Antigravity proved in Lean that the definition allows [only these two kinds](ref:paper-lattice-kinds): the ordinary regular polygons, and the stars that are drawn in one tour.
+
 ## A second proof, without shrinking
 
 There is a shorter way. In the same manner as above, the cosine and the sine of the turn are both fractions. By [Niven's theorem](ref:paper-lattice-niven), which Mathlib has, both are then among $0$, $\pm\tfrac12$ and $\pm1$. Their squares add up to $1$. So one of them is $0$, and the turn is a quarter turn.

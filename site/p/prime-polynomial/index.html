@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No polynomial gives only primes · Lean progress board</title><meta name="description" content="Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. The values are not all primes, unless the polynomial is constant. From every place on, one of the values is a product of two whole numbers larger than 1 in size. Euler’s n² + n + 41 gives forty primes in a row. Then comes 41 · 41. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#00665c;--ad:#6fd6c8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">55 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 55 known theorems</p><ol><li><span>Statement in Lean</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 55</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:55"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp" open><summary>Primes and the zeta function <span class="gn">9 of 9 checked</span></summary>
+<ul><li><a href="/p/bonse/"><span class="mn">30 is the last number of its kind</span> <span class="mc">All numbers below 30 without a common factor with it are primes. No larger number can say that, because a product of primes wins a race.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/prime-polynomial/" aria-current="page"><span class="mn">No polynomial gives only primes</span> <span class="mc">Euler’s formula gives forty primes in a row, and then 41 times 41. No polynomial does better for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Take one value of a polynomial and go on in equal jumps. At every landing the same factor comes back." focusable="false">
+<path class="sl" d="M8 78 H154"/>
+<path class="sa" d="M14 72 Q36 4 58 72"/>
+<path class="sa" d="M58 72 Q80 4 102 72"/>
+<path class="sa" d="M102 72 Q124 4 146 72"/>
+<circle class="fa" cx="14" cy="78" r="6"/>
+<circle class="si" cx="25" cy="78" r="3"/>
+<circle class="si" cx="36" cy="78" r="3"/>
+<circle class="si" cx="47" cy="78" r="3"/>
+<circle class="fa" cx="58" cy="78" r="6"/>
+<circle class="si" cx="69" cy="78" r="3"/>
+<circle class="si" cx="80" cy="78" r="3"/>
+<circle class="si" cx="91" cy="78" r="3"/>
+<circle class="fa" cx="102" cy="78" r="6"/>
+<circle class="si" cx="113" cy="78" r="3"/>
+<circle class="si" cx="124" cy="78" r="3"/>
+<circle class="si" cx="135" cy="78" r="3"/>
+<circle class="fa" cx="146" cy="78" r="6"/>
+</svg></div><div>
+<p class="kicker">Primes and the zeta function · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>No polynomial gives only primes</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. The values are not all primes, unless the polynomial is constant. From every place on, one of the values is a product of two whole numbers larger than 1 in size. Euler’s n² + n + 41 gives forty primes in a row. Then comes 41 · 41.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it.</p>
+<p>Check it at: <a href="https://arxiv.org/abs/2608.08643">The paper to SPCL</a>; <a href="https://doi.org/10.2307/2318339">Jones, Sato, Wada and Wiens, 1976</a>; <a href="https://arxiv.org/abs/2204.12311">Pąk and Kaliszyk, 2022</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.</p>
+<p>Other Lean proofs: A part was proved in Lean before us, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants by plus, times and powers, without a minus sign. It finds one value that is not a prime. We found no Lean proof for all polynomials. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>c9c6352fce6939de69bfa1e9b7f785f8ffaffd568cf869828d43907fc858bb66</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 14:41 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: Euler’s n² + n + 41. It gives primes for n = 0 to 39, and 41 · 41 at n = 40. The constant 2 shows that “not constant” is needed. The letters are those of <a href="#statement">the statement</a>.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/1d1e7478eac94d52bac038f7d9029754c0ef899a/lean/LeanBoard/PrimePoly/Test.lean#L41">test 1</a>, <a href="https://github.com/8007342/lean/blob/1d1e7478eac94d52bac038f7d9029754c0ef899a/lean/LeanBoard/PrimePoly/Test.lean#L22">test 2</a>, <a href="https://github.com/8007342/lean/blob/1d1e7478eac94d52bac038f7d9029754c0ef899a/lean/LeanBoard/PrimePoly/Test.lean#L60">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PrimePolynomial.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/prime-polynomial/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>n</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>a</mi><mi>d</mi></msub><msup><mi>n</mi><mi>d</mi></msup><mo separator="true">,</mo><mtext> </mtext><mi>d</mi><mo>≥</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><msub><mi>a</mi><mi>d</mi></msub><mo>≠</mo><mn>0</mn><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>∀</mi><mi>N</mi><mtext> </mtext><mi>∃</mi><mi>n</mi><mo>≥</mo><mi>N</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mtext> </mtext><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>b</mi><mspace width="0.1667em"></mspace><mi>c</mi><mo separator="true">,</mo><mtext> </mtext><mi>|</mi><mi>b</mi><mi>|</mi><mo separator="true">,</mo><mi>|</mi><mi>c</mi><mi>|</mi><mo>&gt;</mo><mn>1</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>f(n) = a_0 + a_1 n + \dots + a_d n^d,\ d \ge 1,\ a_d \ne 0 \implies \forall N\ \exists n \ge N:\ f(n) = b\,c,\ |b|, |c| &gt; 1</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PrimePolynomial.lean">C. Goldbach, 1752, as later books report; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>prime_polynomial</code></summary><div class="target" id="statement-PrimePolynomial">
+<pre class="shiki stmt"><code><span class="h3">/-- **No polynomial gives only primes** (C. Goldbach, 1752, as later books report). Take whole numbers `a 0`, `a 1`,</span>
+<span class="h3">…, `a d` and look at the values `a 0 + a 1 · n + a 2 · n² + … + a d · n^d` for `n = 0, 1, 2, 3, …`. Suppose that `d`</span>
+<span class="h3">is at least 1 and `a d` is not zero, so that the polynomial is not constant. **Then from every place `N` on there is a</span>
+<span class="h3">value that is a product of two whole numbers, both larger than 1 in size.** Such a value is not a prime, and not minus</span>
+<span class="h3">a prime.</span>
+
+<span class="h3">The best-known example is Euler's `n² + n + 41`. It gives primes for `n = 0, 1, …, 39`, forty in a row. At `n = 40` it</span>
+<span class="h3">gives `41 · 41`. The constant polynomial `2` gives a prime every time, so "not constant" is needed. Our tests prove all</span>
+<span class="h3">this (`LeanBoard/PrimePoly/Test.lean`).</span>
+
+<span class="h3">This is about polynomials in one variable `n`. In several variables there are polynomials whose *positive* values are</span>
+<span class="h3">exactly the primes, one of them in 26 variables (J. P. Jones, D. Sato, H. Wada and D. Wiens, 1976). That is no</span>
+<span class="h3">contradiction: they have other values too, and those are not positive.</span>
+
+<span class="h3">Why is it true? Let `v` be a value that is not zero, at the place `n`. Go on from `n` in steps of `v²`. Every value</span>
+<span class="h3">there is `v` times a number that leaves the rest 1 when divided by `v`. Far out that number is large, so it brings a</span>
+<span class="h3">new prime factor. Do this twice, and the value has two different prime factors. -/</span>
+<span class="h2">theorem</span><span class="h4"> prime_polynomial</span> {d : ℕ} (hd : <span class="h1">1</span> ≤ d) {a : ℕ → ℤ} (ha : a d ≠ <span class="h1">0</span>) (N : ℕ) :
+    ∃ n ≥ N, ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ ∑ i ∈ Finset.range (d + <span class="h1">1</span>), a i * (n : ℤ) ^ i = b * c := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+</section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 500 272" width="500" height="272" role="group" aria-label="No polynomial gives only primes: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="prime-polynomial" data-b="prime-polynomial.sum_composite"><path d="M250 30C250 44 250 44 250 58"/><path class="ah" d="M250 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.eval_ofCoeffs"><path d="M250 86C250 100 250 100 250 114"/><path class="ah" d="M250 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.exists_composite"><path d="M250 86C250 100 80 100 80 114"/><path class="ah" d="M80 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.natDegree_ofCoeffs_pos"><path d="M250 86C250 100 420 100 420 114"/><path class="ah" d="M420 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.exists_composite" data-b="prime-polynomial.composite_of_two"><path d="M80 142C80 164 250 164 250 186"/><path class="ah" d="M250 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.exists_composite" data-b="prime-polynomial.many_prime_factors"><path d="M80 142C80 164 80 164 80 186"/><path class="ah" d="M80 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.many_prime_factors" data-b="prime-polynomial.eventually_large"><path d="M80 214C80 228 80 228 80 242"/><path class="ah" d="M80 242l-4 -7h8z"/></g>
+<a href="#decl-prime_polynomial" class="n theorem" data-n="prime-polynomial"><rect x="135" y="2" width="230" height="28" rx="6"/><text x="250" y="21"><tspan x="250">No polynomial gives only primes</tspan></text></a>
+<a href="#decl-sum_composite" class="n lemma" data-n="prime-polynomial.sum_composite"><rect x="171" y="58" width="158" height="28" rx="6"/><text x="250" y="77" class="m"><tspan x="250">sum_composite</tspan></text></a>
+<a href="#decl-eval_ofCoeffs" class="n lemma" data-n="prime-polynomial.eval_ofCoeffs"><rect x="171" y="114" width="158" height="28" rx="6"/><text x="250" y="133" class="m"><tspan x="250">eval_ofCoeffs</tspan></text></a>
+<a href="#decl-exists_composite" class="n lemma" data-n="prime-polynomial.exists_composite"><rect x="1" y="114" width="158" height="28" rx="6"/><text x="80" y="133" class="m"><tspan x="80">exists_composite</tspan></text></a>
+<a href="#decl-composite_of_two" class="n lemma" data-n="prime-polynomial.composite_of_two"><rect x="171" y="186" width="158" height="28" rx="6"/><text x="250" y="205" class="m"><tspan x="250">composite_of_two</tspan></text></a>
+<a href="#decl-many_prime_factors" class="n lemma" data-n="prime-polynomial.many_prime_factors"><rect x="1" y="186" width="158" height="28" rx="6"/><text x="80" y="205" class="m"><tspan x="80">many_prime_factors</tspan></text></a>
+<a href="#decl-eventually_large" class="n lemma" data-n="prime-polynomial.eventually_large"><rect x="1" y="242" width="158" height="28" rx="6"/><text x="80" y="261" class="m"><tspan x="80">eventually_large</tspan></text></a>
+<a href="#decl-natDegree_ofCoeffs_pos" class="n lemma" data-n="prime-polynomial.natDegree_ofCoeffs_pos"><rect x="341" y="114" width="158" height="44" rx="6"/><text x="420" y="133" class="m"><tspan x="420">natDegree_ofCoeffs_</tspan><tspan x="420" dy="16">pos</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 332 272" width="332" height="272" role="group" aria-label="No polynomial gives only primes: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="prime-polynomial" data-b="prime-polynomial.sum_composite"><path d="M216 30C216 44 216 44 216 58"/><path class="ah" d="M216 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.eval_ofCoeffs"><path d="M216 86C216 100 241 100 241 114"/><path class="ah" d="M241 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.exists_composite"><path d="M216 86C216 100 77 100 77 114"/><path class="ah" d="M77 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.sum_composite" data-b="prime-polynomial.natDegree_ofCoeffs_pos"><path d="M216 86C216 100 330 100 330 114V142C330 156 330 156 330 170V198C330 212 255 212 255 226"/><path class="ah" d="M255 226l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.exists_composite" data-b="prime-polynomial.composite_of_two"><path d="M77 142C77 156 241 156 241 170"/><path class="ah" d="M241 170l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.exists_composite" data-b="prime-polynomial.many_prime_factors"><path d="M77 142C77 156 77 156 77 170"/><path class="ah" d="M77 170l-4 -7h8z"/></g>
+<g class="e logic" data-a="prime-polynomial.many_prime_factors" data-b="prime-polynomial.eventually_large"><path d="M77 198C77 212 77 212 77 226"/><path class="ah" d="M77 226l-4 -7h8z"/></g>
+<a href="#decl-prime_polynomial" class="n theorem" data-n="prime-polynomial"><rect x="101" y="2" width="230" height="28" rx="6"/><text x="216" y="21"><tspan x="216">No polynomial gives only primes</tspan></text></a>
+<a href="#decl-sum_composite" class="n lemma" data-n="prime-polynomial.sum_composite"><rect x="140" y="58" width="152" height="28" rx="6"/><text x="216" y="77" class="m"><tspan x="216">sum_composite</tspan></text></a>
+<a href="#decl-eval_ofCoeffs" class="n lemma" data-n="prime-polynomial.eval_ofCoeffs"><rect x="165" y="114" width="152" height="28" rx="6"/><text x="241" y="133" class="m"><tspan x="241">eval_ofCoeffs</tspan></text></a>
+<a href="#decl-exists_composite" class="n lemma" data-n="prime-polynomial.exists_composite"><rect x="1" y="114" width="152" height="28" rx="6"/><text x="77" y="133" class="m"><tspan x="77">exists_composite</tspan></text></a>
+<a href="#decl-composite_of_two" class="n lemma" data-n="prime-polynomial.composite_of_two"><rect x="165" y="170" width="152" height="28" rx="6"/><text x="241" y="189" class="m"><tspan x="241">composite_of_two</tspan></text></a>
+<a href="#decl-many_prime_factors" class="n lemma" data-n="prime-polynomial.many_prime_factors"><rect x="1" y="170" width="152" height="28" rx="6"/><text x="77" y="189" class="m"><tspan x="77">many_prime_factors</tspan></text></a>
+<a href="#decl-eventually_large" class="n lemma" data-n="prime-polynomial.eventually_large"><rect x="1" y="226" width="152" height="28" rx="6"/><text x="77" y="245" class="m"><tspan x="77">eventually_large</tspan></text></a>
+<a href="#decl-natDegree_ofCoeffs_pos" class="n lemma" data-n="prime-polynomial.natDegree_ofCoeffs_pos"><rect x="179" y="226" width="152" height="44" rx="6"/><text x="255" y="245" class="m"><tspan x="255">natDegree_ofCoeffs_</tspan><tspan x="255" dy="16">pos</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (7 lemmas). <a href="/graph/#prime-polynomial">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Can a formula give primes and nothing else? For polynomials the answer is no. Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. <strong>From every place on, one of the values can be split into two smaller factors.</strong> Only constant polynomials can escape, such as the constant 2.</p>
+<p>This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. In Lean, <button type="button" class="ref" popovertarget="pv-ref-paper-poly-spcl" title="Paper or source: A part, in the project SPCL">another project</button> had a part on 9 August 2026. For functions built without a minus sign, it finds one value that is not a prime. We found no Lean proof for all polynomials on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-poly-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Forty primes in a row <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Euler's polynomial <math><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>41</mn></mrow></math> begins with 41, 43, 47, 53 and 61. All are primes. It goes on like that for forty values, up to <math><mrow><mi>n</mi><mo>=</mo><mn>39</mn></mrow></math>.</p>
+<p>Then it is over. At <math><mrow><mi>n</mi><mo>=</mo><mn>40</mn></mrow></math> the value is <math><mrow><mn>1681</mn><mo>=</mo><mn>41</mn><mo>⋅</mo><mn>41</mn></mrow></math>. One could try other polynomials. The theorem says that this is no use.</p><figure><svg viewBox="0 0 306 142" role="img" aria-label="Five rows of ten squares, for n = 0 to 49. The first forty are full. Empty are only those for n = 40, 41, 44 and 49.">
+<rect x="48" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="73" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="98" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="123" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="148" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="173" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="198" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="223" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="248" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="273" y="24" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="48" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="73" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="98" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="123" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="148" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="173" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="198" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="223" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="248" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="273" y="47" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="48" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="73" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="98" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="123" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="148" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="173" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="198" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="223" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="248" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="273" y="70" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="48" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="73" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="98" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="123" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="148" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="173" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="198" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="223" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="248" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="273" y="93" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="48" y="116" width="18" height="17" style="fill:none;stroke:var(--ink)"/>
+<rect x="73" y="116" width="18" height="17" style="fill:none;stroke:var(--ink)"/>
+<rect x="98" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="123" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="148" y="116" width="18" height="17" style="fill:none;stroke:var(--ink)"/>
+<rect x="173" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="198" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="223" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="248" y="116" width="18" height="17" style="fill:var(--ink);fill-opacity:.75"/>
+<rect x="273" y="116" width="18" height="17" style="fill:none;stroke:var(--ink)"/>
+<text x="57" y="16" text-anchor="middle">0</text>
+<text x="82" y="16" text-anchor="middle">1</text>
+<text x="107" y="16" text-anchor="middle">2</text>
+<text x="132" y="16" text-anchor="middle">3</text>
+<text x="157" y="16" text-anchor="middle">4</text>
+<text x="182" y="16" text-anchor="middle">5</text>
+<text x="207" y="16" text-anchor="middle">6</text>
+<text x="232" y="16" text-anchor="middle">7</text>
+<text x="257" y="16" text-anchor="middle">8</text>
+<text x="282" y="16" text-anchor="middle">9</text>
+<text x="38" y="37" text-anchor="end">0</text>
+<text x="38" y="60" text-anchor="end">10</text>
+<text x="38" y="83" text-anchor="end">20</text>
+<text x="38" y="106" text-anchor="end">30</text>
+<text x="38" y="129" text-anchor="end">40</text>
+</svg>
+<figcaption>Euler’s n² + n + 41 for n = 0 to 49. Add the number on the left and the number at the top to get n. A full square is a prime. The first gap is at n = 40, where the value is 41 · 41.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-2"><h3>The echo <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Take any place <math><mi>n</mi></math>, and let <math><mi>v</mi></math> be the value there. Now go on in steps of <math><mrow><mi>v</mi><mo>⋅</mo><mi>v</mi></mrow></math>. <strong>The factor <math><mi>v</mi></math> comes back at every step.</strong></p>
+<p>Why? If two places differ by a multiple of <math><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></math>, then so do the two values. For <math><msup><mi>n</mi><mn>2</mn></msup></math> this is easy to see: <math><mrow><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>n</mi><mn>2</mn></msup><mo>=</mo><mi>s</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The other powers behave in the same way.</p>
+<p>So every value on these steps is <math><mi>v</mi></math> plus a multiple of <math><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></math>. That is <math><mrow><mi>v</mi><mo>⋅</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>v</mi><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> with some whole number <math><mi>s</mi></math>.</p>
+<p>In the picture the polynomial is <math><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math>. At <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow></math> the value is <math><mrow><mi>v</mi><mo>=</mo><mn>2</mn></mrow></math>, and the steps are 4 long.</p><figure><svg viewBox="0 0 320 152" role="img" aria-label="A line of numbers with jumps of 4, from 1 to 5, to 9, to 13. At n = 1 the value is 2, that is 2 times 1. At n = 5 the value is 26, that is 2 times 13. At n = 9 the value is 82, that is 2 times 41. At n = 13 the value is 170, that is 2 times 85.">
+<g class="arrow"><path d="M18 74 H312"/></g>
+<path d="M32 71 V77" style="stroke:var(--ink)"/>
+<path d="M52.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M73 71 V77" style="stroke:var(--ink)"/>
+<path d="M93.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M114 71 V77" style="stroke:var(--ink)"/>
+<path d="M134.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M155 71 V77" style="stroke:var(--ink)"/>
+<path d="M175.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M196 71 V77" style="stroke:var(--ink)"/>
+<path d="M216.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M237 71 V77" style="stroke:var(--ink)"/>
+<path d="M257.5 71 V77" style="stroke:var(--ink)"/>
+<path d="M278 71 V77" style="stroke:var(--ink)"/>
+<path d="M298.5 71 V77" style="stroke:var(--ink)"/>
+<circle cx="32" cy="74" r="5" style="fill:var(--ink)"/>
+<text x="32" y="96" text-anchor="middle">n = 1</text>
+<text x="32" y="122" text-anchor="middle">2</text>
+<text x="32" y="142" text-anchor="middle">= 2 · 1</text>
+<g class="arrow"><path d="M34 64 Q73 14 111 64"/><path d="M104.4 61.6 L111 64 L110 57.1"/></g>
+<text x="73" y="30" text-anchor="middle">+ 4</text>
+<circle cx="114" cy="74" r="5" style="fill:var(--ink)"/>
+<text x="114" y="96" text-anchor="middle">n = 5</text>
+<text x="114" y="122" text-anchor="middle">26</text>
+<text x="114" y="142" text-anchor="middle">= 2 · 13</text>
+<g class="arrow"><path d="M116 64 Q155 14 193 64"/><path d="M186.4 61.6 L193 64 L192 57.1"/></g>
+<text x="155" y="30" text-anchor="middle">+ 4</text>
+<circle cx="196" cy="74" r="5" style="fill:var(--ink)"/>
+<text x="196" y="96" text-anchor="middle">n = 9</text>
+<text x="196" y="122" text-anchor="middle">82</text>
+<text x="196" y="142" text-anchor="middle">= 2 · 41</text>
+<g class="arrow"><path d="M198 64 Q237 14 275 64"/><path d="M268.4 61.6 L275 64 L274 57.1"/></g>
+<text x="237" y="30" text-anchor="middle">+ 4</text>
+<circle cx="278" cy="74" r="5" style="fill:var(--ink)"/>
+<text x="278" y="96" text-anchor="middle">n = 13</text>
+<text x="278" y="122" text-anchor="middle">170</text>
+<text x="278" y="142" text-anchor="middle">= 2 · 85</text>
+</svg>
+<figcaption>The polynomial n² + 1. At n = 1 its value is 2. In steps of 2 · 2 = 4 the factor 2 comes back each time. The other factor is odd: divided by 2, it leaves 1.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>many_prime_factors</code></summary>
+<div class="target" id="decl-many_prime_factors"><pre class="shiki stmt"><code><span class="h3">/-- **From every place on there are values with at least `m` different prime factors.** Here `g(n) = F(n) / D`, and all</span>
+<span class="h3">these values are whole. For `D = 1` this is a polynomial with whole-number coefficients. -/</span>
+<span class="h2">theorem</span><span class="h4"> many_prime_factors</span> {F : ℤ[X]} (hF : <span class="h1">0</span> &#x3C; F.natDegree) {D : ℤ} (hD : D ≠ <span class="h1">0</span>) {g : ℕ → ℤ}
+    (hg : ∀ n : ℕ, D * g n = F.eval (n : ℤ)) (m N : ℕ) :
+    ∃ n ≥ N, g n ≠ <span class="h1">0</span> ∧ m ≤ (g n).natAbs.primeFactors.card := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 52 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-many_prime_factors"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of many_prime_factors"><code>  induction m <span class="h2">with</span>
+  | zero =>
+      obtain ⟨L, hL⟩ := eventually_large hF <span class="h1">0</span>
+      refine ⟨N + L.toNat + <span class="h1">1</span>, <span class="h2">by</span> omega, <span class="h2">fun</span> h => ?_, Nat.zero_le _⟩
+<span class="h2">      have</span> h1 := hL ((N + L.toNat + <span class="h1">1</span> : ℕ) : ℤ) (<span class="h2">by</span> omega)
+      rw [← hg, h, mul_zero, abs_zero] at h1
+      exact lt_irrefl <span class="h1">0</span> h1
+  | succ m ih =>
+      obtain ⟨n, hn, hv, hm⟩ := ih
+      set v := g n <span class="h2">with</span> hv'
+      obtain ⟨L, hL⟩ := eventually_large hF (|D| * |v|)
+<span class="h3">      -- the step `D v²`, taken `L + 1` times</span>
+<span class="h2">      let</span> k : ℕ := L.toNat + <span class="h1">1</span>
+<span class="h2">      let</span> t : ℕ := (D * (v * v)).natAbs
+<span class="h2">      have</span> ht : <span class="h1">0</span> &#x3C; t := Int.natAbs_pos.<span class="h1">2</span> (mul_ne_zero hD (mul_ne_zero hv hv))
+<span class="h2">      have</span> hkt : k ≤ k * t := Nat.le_mul_of_pos_right k ht
+<span class="h2">      have</span> hbig := hL ((n + k * t : ℕ) : ℤ) (<span class="h2">by</span> push_cast; omega)
+      rw [← hg, abs_mul] at hbig
+<span class="h2">      have</span> hbig' : |v| &#x3C; |g (n + k * t)| := lt_of_mul_lt_mul_left hbig (abs_nonneg D)
+<span class="h2">      have</span> hdvd : D * (v * v) ∣ D * (g (n + k * t) - v) := <span class="h2">by</span>
+<span class="h2">        have</span> h1 := sub_dvd_eval_sub ((n + k * t : ℕ) : ℤ) (n : ℤ) F
+        rw [← hg, ← hg, ← mul_sub] at h1
+        refine Dvd.dvd.trans ?_ h1
+<span class="h2">        have</span> h2 : ((n + k * t : ℕ) : ℤ) - n = k * (t : ℤ) := <span class="h2">by</span> push_cast; ring
+        rw [h2]
+        exact Dvd.dvd.mul_left (Int.dvd_natAbs.<span class="h1">2</span> dvd_rfl) _
+      obtain ⟨s, hs⟩ := (mul_dvd_mul_iff_left hD).<span class="h1">1</span> hdvd
+<span class="h2">      have</span> hw : g (n + k * t) = v * (<span class="h1">1</span> + v * s) := <span class="h2">by</span> linear_combination hs
+      set u := <span class="h1">1</span> + v * s <span class="h2">with</span> hu
+<span class="h2">      have</span> hu1 : u.natAbs ≠ <span class="h1">1</span> := <span class="h2">fun</span> h => <span class="h2">by</span>
+        rw [hw, abs_mul, Int.abs_eq_natAbs u, h] at hbig'
+        simp at hbig'
+<span class="h2">      have</span> hw0 : g (n + k * t) ≠ <span class="h1">0</span> := <span class="h2">fun</span> h => <span class="h2">by</span>
+        rw [h, abs_zero] at hbig'
+        exact absurd hbig' (not_lt.<span class="h1">2</span> (abs_nonneg v))
+      obtain ⟨p, hp, hpu⟩ := Nat.exists_prime_and_dvd hu1
+<span class="h2">      have</span> hpv : ¬ p ∣ v.natAbs := <span class="h2">fun</span> h => <span class="h2">by</span>
+<span class="h2">        have</span> h1 : (p : ℤ) ∣ v := Int.natCast_dvd.<span class="h1">2</span> h
+<span class="h2">        have</span> h2 : (p : ℤ) ∣ u := Int.natCast_dvd.<span class="h1">2</span> hpu
+<span class="h2">        have</span> h3 : (p : ℤ) ∣ <span class="h1">1</span> := (dvd_add_left (h1.mul_right s)).<span class="h1">1</span> h2
+        exact hp.one_lt.ne' (Nat.dvd_one.<span class="h1">1</span> (<span class="h2">by</span> exact_mod_cast h3))
+      refine ⟨n + k * t, <span class="h2">by</span> omega, hw0, ?_⟩
+<span class="h2">      have</span> hsub : insert p v.natAbs.primeFactors ⊆ (g (n + k * t)).natAbs.primeFactors := <span class="h2">by</span>
+        intro q hq
+        rw [Nat.mem_primeFactors, hw, Int.natAbs_mul]
+<span class="h2">        have</span> h0 : v.natAbs * u.natAbs ≠ <span class="h1">0</span> := <span class="h2">by</span> rwa [← Int.natAbs_mul, ← hw, Int.natAbs_ne_zero]
+        rcases Finset.mem_insert.<span class="h1">1</span> hq <span class="h2">with</span> rfl | hq
+        · exact ⟨hp, hpu.mul_left _, h0⟩
+        · exact ⟨(Nat.mem_primeFactors.<span class="h1">1</span> hq).<span class="h1">1</span>, (Nat.mem_primeFactors.<span class="h1">1</span> hq).<span class="h1">2</span>.<span class="h1">1</span>.mul_right _, h0⟩
+<span class="h2">      have</span> := Finset.card_le_card hsub
+      rw [Finset.card_insert_of_notMem <span class="h2">fun</span> h => hpv (Nat.mem_primeFactors.<span class="h1">1</span> h).<span class="h1">2</span>.<span class="h1">1</span>] at this
+      omega</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-eventually_large" title="Lean lemma, proved here: eventually_large"><code>eventually_large</code></button></p><p class="small"><a href="#lean-Composite">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>A new prime factor, every time <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Look at the second factor, <math><mrow><mn>1</mn><mo>+</mo><mi>v</mi><mi>s</mi></mrow></math>. Divided by <math><mi>v</mi></math> it leaves 1. So no prime factor of <math><mi>v</mi></math> divides it.</p>
+<p>It also has to be larger than 1 in size. That is why one goes far enough. Far out, the values of a polynomial that is not constant are larger in size than <math><mi>v</mi></math>. Then the second factor has a prime factor, and it is a <strong>new</strong> one.</p>
+<p>So all prime factors of <math><mi>v</mi></math> stay, and one more comes. Now begin again from the new place. After two rounds there are two different prime factors, and the value is no prime. After a hundred rounds there are a hundred.</p>
+<p>This is more than the theorem on the board says: <strong>as many different prime factors as you like.</strong></p><figure><svg viewBox="0 0 312 130" role="img" aria-label="n = 1: 2, with the prime factors 2. n = 5: 26, with the prime factors 2, 13. n = 681: 463762, with the prime factors 2, 13, 17837.">
+<text x="8" y="16">place</text>
+<text x="76" y="16">value</text>
+<text x="154" y="16">its prime factors</text>
+<text x="8" y="45">n = 1</text>
+<text x="76" y="45">2</text>
+<rect x="154" y="28" width="26" height="24" style="fill:var(--ink);fill-opacity:.2"/>
+<g class="arrow"><path d="M154 28 h26 v24 h-26 Z"/></g>
+<text x="167" y="45" text-anchor="middle">2</text>
+<text x="8" y="79">n = 5</text>
+<text x="76" y="79">26</text>
+<g class="arrow"><path d="M154 62 h26 v24 h-26 Z"/></g>
+<text x="167" y="79" text-anchor="middle">2</text>
+<rect x="186" y="62" width="34" height="24" style="fill:var(--ink);fill-opacity:.2"/>
+<g class="arrow"><path d="M186 62 h34 v24 h-34 Z"/></g>
+<text x="203" y="79" text-anchor="middle">13</text>
+<text x="8" y="113">n = 681</text>
+<text x="76" y="113">463762</text>
+<g class="arrow"><path d="M154 96 h26 v24 h-26 Z"/></g>
+<text x="167" y="113" text-anchor="middle">2</text>
+<g class="arrow"><path d="M186 96 h34 v24 h-34 Z"/></g>
+<text x="203" y="113" text-anchor="middle">13</text>
+<rect x="226" y="96" width="58" height="24" style="fill:var(--ink);fill-opacity:.2"/>
+<g class="arrow"><path d="M226 96 h58 v24 h-58 Z"/></g>
+<text x="255" y="113" text-anchor="middle">17837</text>
+</svg>
+<figcaption>The polynomial n² + 1 again. From each place one goes on by the square of the value: 1 + 4 = 5, and 5 + 26 · 26 = 681. The old prime factors stay. The one with the grey ground is new.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-many_prime_factors" title="Lean lemma, proved here: many_prime_factors"><code>many_prime_factors</code></button>, shown in full in step 2.</p>
+<details class="decl" open><summary>Lean statement: <code>eventually_large</code></summary>
+<div class="target" id="decl-eventually_large"><pre class="shiki stmt"><code><span class="h3">/-- Far out, the values of a polynomial that is not constant are large in size. -/</span>
+<span class="h2">lemma</span><span class="h4"> eventually_large</span> {F : ℤ[X]} (hF : <span class="h1">0</span> &#x3C; F.natDegree) (B : ℤ) : ∃ L : ℤ, ∀ x, L &#x3C; x → B &#x3C; |F.eval x| := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-eventually_large"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of eventually_large"><code><span class="h2">  have</span> hfin : {x : ℤ | |F.eval x| ≤ B}.Finite := <span class="h2">by</span>
+    refine ((Set.finite_Icc (-B) B).biUnion (t := <span class="h2">fun</span> c => {x | IsRoot (F - C c) x}) <span class="h2">fun</span> c _ =>
+      finite_setOfPred_isRoot <span class="h2">fun</span> h => ?_).subset <span class="h2">fun</span> x hx => ?_
+    · rw [sub_eq_zero.<span class="h1">1</span> h, natDegree_C] at hF
+      exact lt_irrefl <span class="h1">0</span> hF
+    · exact Set.mem_biUnion (abs_le.<span class="h1">1</span> hx) (<span class="h2">by</span> simp [IsRoot])
+  obtain ⟨L, hL⟩ := hfin.bddAbove
+  exact ⟨L, <span class="h2">fun</span> x hx => not_le.<span class="h1">1</span><span class="h2"> fun</span> h => absurd (hL h) (not_le.<span class="h1">2</span> hx)⟩</code></pre>
+<p class="small"><a href="#lean-Composite">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>From two prime factors to the claim <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>The claim does not use the word “prime”. It says: the value is <math><mrow><mi>b</mi><mo>⋅</mo><mi>c</mi></mrow></math>, and both are larger than 1 in size. This leaves out the values <math><mn>0</mn></math>, <math><mn>1</mn></math> and <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>, which are not primes either. It also leaves out <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>7</mn></mrow></math>, which is a prime with a minus sign.</p>
+<p>A value with two different prime factors is such a product. Take one of the two primes as <math><mi>b</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>composite_of_two</code></summary>
+<div class="target" id="decl-composite_of_two"><pre class="shiki stmt"><code><span class="h3">/-- A number that is not zero and has two different prime factors is a product of two numbers larger than 1 in size. -/</span>
+<span class="h2">lemma</span><span class="h4"> composite_of_two</span> {v : ℤ} (hv : v ≠ <span class="h1">0</span>) (h : <span class="h1">2</span> ≤ v.natAbs.primeFactors.card) :
+    ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ v = b * c := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 13 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-composite_of_two"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of composite_of_two"><code>  obtain ⟨p, hp, q, hq, hpq⟩ := Finset.one_lt_card.<span class="h1">1</span> h
+  rw [Nat.mem_primeFactors] at hp hq
+  obtain ⟨c, hc⟩ := Int.natCast_dvd.<span class="h1">2</span> hp.<span class="h1">2</span>.<span class="h1">1</span>
+  refine ⟨p, c, ?_, ?_, hc⟩
+  · rw [Nat.abs_cast]
+    exact_mod_cast hp.<span class="h1">1</span>.one_lt
+  · rw [Int.abs_eq_natAbs]
+<span class="h2">    have</span> h0 : c.natAbs ≠ <span class="h1">0</span> := Int.natAbs_ne_zero.<span class="h1">2</span><span class="h2"> fun</span> h0 => hv (<span class="h2">by</span> rw [hc, h0, mul_zero])
+<span class="h2">    have</span> h1 : c.natAbs ≠ <span class="h1">1</span> := <span class="h2">fun</span> h1 => <span class="h2">by</span>
+<span class="h2">      have</span> h2 := hq.<span class="h1">2</span>.<span class="h1">1</span>
+      rw [hc, Int.natAbs_mul, h1, mul_one, Int.natAbs_natCast] at h2
+      exact hpq ((Nat.prime_dvd_prime_iff_eq hq.<span class="h1">1</span> hp.<span class="h1">1</span>).<span class="h1">1</span> h2).symm
+    omega</code></pre>
+<p class="small"><a href="#lean-Composite">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>sum_composite</code></summary>
+<div class="target" id="decl-sum_composite"><pre class="shiki stmt"><code><span class="h3">/-- The form with written-out coefficients `a 0 + a 1 n + … + a d n^d`. -/</span>
+<span class="h2">theorem</span><span class="h4"> sum_composite</span> {d : ℕ} (hd : <span class="h1">1</span> ≤ d) {a : ℕ → ℤ} (ha : a d ≠ <span class="h1">0</span>) (N : ℕ) :
+    ∃ n ≥ N, ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ ∑ i ∈ Finset.range (d + <span class="h1">1</span>), a i * (n : ℤ) ^ i = b * c :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sum_composite"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sum_composite"><code>  exists_composite (natDegree_ofCoeffs_pos hd ha) one_ne_zero (<span class="h2">fun</span> n => <span class="h2">by</span> rw [one_mul, eval_ofCoeffs]) N</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_composite" title="Lean lemma, proved here: exists_composite"><code>exists_composite</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-eval_ofCoeffs" title="Lean lemma, proved here: eval_ofCoeffs"><code>eval_ofCoeffs</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-natDegree_ofCoeffs_pos" title="Lean lemma, proved here: natDegree_ofCoeffs_pos"><code>natDegree_ofCoeffs_pos</code></button></p><p class="small"><a href="#lean-Composite">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>One variable only <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>You may have heard of a polynomial for the primes. There is one, by <button type="button" class="ref" popovertarget="pv-ref-paper-poly-jones" title="Paper or source: Jones, Sato, Wada and Wiens, 1976">Jones, Sato, Wada and Wiens</button>, 1976. It has 26 variables. Its <strong>positive</strong> values are exactly the primes. We could not open the paper.</p>
+<p>That is no contradiction, for two reasons. Our theorem is about one variable. And the polynomial in 26 variables has other values too, which are not positive.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-6"><h3>What it does not say <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<ul><li><strong>It does not say where the first such value is.</strong> For Euler's polynomial it is at <math><mrow><mi>n</mi><mo>=</mo><mn>40</mn></mrow></math>. The theorem gives no bound.</li>
+<li><strong>It does not say that primes stop.</strong> A polynomial may give infinitely many primes. For <math><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></math> we do not know of a proof that it does.</li>
+<li><strong>It is about polynomials only.</strong> Other formulas, such as <math><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>+</mo><mn>1</mn></mrow></math>, are not covered.</li></ul>
+<p><button type="button" class="ref" popovertarget="pv-ref-paper-poly-tests" title="Paper or source: The tests, in Lean">Our tests</button> prove the forty primes, the value at 40, and that a constant polynomial is a real exception. They also treat <math><mrow><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math>, which has fractions in front and whole values.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-7"><h3>Who proved it <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>Antigravity, an AI of Google, proposed the theorem. Claude, an AI of Anthropic, proved it in Lean by the steps of <math><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></math>, and wrote this page. <button type="button" class="ref" popovertarget="pv-ref-paper-poly-attack" title="Paper or source: The attack on this proof">Antigravity attacked both</button>, the statement and the proof, on 27 December 2026 and found no gap. No person has read the statement.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 13:17 UTC</td><td>The proof, without gaps</td><td><a href="https://github.com/8007342/lean/commit/1d1e7478eac94d52bac038f7d9029754c0ef899a">1d1e747</a></td></tr>
+<tr><td>27 December 2026, 14:26 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/1a5cf4be1bb7c478f42f3c4eb0901c65d153f265">1a5cf4b</a></td></tr>
+<tr><td>27 December 2026, 14:41 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/0a140ae79138b398a28177cdf9b097dd162e881a">0a140ae</a></td></tr>
+</tbody></table></div>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for sources and for earlier Lean proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">research/lean/bars-polynomial-prior-art.md</a>.</span></li>
+<li>The attack on the statement and the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md">research/lean/prime-polynomial-attack.md</a>.</span></li>
+<li>The tests, with Euler’s forty primes and the constant polynomial. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PrimePoly/Test.lean">lean/LeanBoard/PrimePoly/Test.lean</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/prime-polynomial/README.md">lean/journal/prime-polynomial/README.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The ten extra Lean checks of the attack. The report describes them, but the code is not in the repository.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.</p>
+<p><strong>Elsewhere.</strong> A part was proved in Lean before us, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants by plus, times and powers, without a minus sign. It finds one value that is not a prime. We found no Lean proof for all polynomials. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589">A part, in the project SPCL</a>. The theorem prop_2_2_i. We read it and did not build it.</li>
+<li><a href="https://arxiv.org/abs/2608.08643">The paper to SPCL</a>. Asks if functions such as 2^(2^n) + 1 can give only primes. Polynomials are its easy case. We read it.</li>
+<li><a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">MathWorld: prime-generating polynomials</a>. Names Goldbach, without a year. We read it.</li>
+<li><a href="https://doi.org/10.2307/2318339">Jones, Sato, Wada and Wiens, 1976</a>. The polynomial in 26 variables. We could not open the paper.</li>
+<li><a href="https://arxiv.org/abs/2204.12311">Pąk and Kaliszyk, 2022</a>. A polynomial in ten variables for the primes, proved in Mizar. We read it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md">The attack, by Antigravity</a>. Verdict: sound. It built the files and tried ten more checks in Lean.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-PrimePolynomial"><p class="small"><a href="/blob/33e9a4ac69fcf02201d8f98fa6fa45d48d64e9ca.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: no polynomial gives only primes</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics, not new. Stated for this project. `Finset.range (d + 1)` is the list `0, 1, …, d`.</span>
+
+<span class="h3">Later books give the theorem to C. Goldbach, 1752; we did not open a letter of his that has it. We did not open the</span>
+<span class="h3">paper of Jones, Sato, Wada and Wiens either ("Diophantine representation of the set of prime numbers", Amer. Math.</span>
+<span class="h3">Monthly 83, 1976, 449-464). In Lean before us, a part: `prop_2_2_i` in https://github.com/rndmx/SPCL (9 August 2026)</span>
+<span class="h3">finds one value that is not a prime, for functions built without a minus sign. We found no Lean proof for all</span>
+<span class="h3">polynomials on 27 December 2026: `research/lean/bars-polynomial-prior-art.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> PrimePolynomial</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> PrimePolynomial</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-PrimePolynomial"><p class="small"><a href="/blob/667fb1711cdc62478567fc56b39a8fbac3b1107c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.PrimePoly.Composite
+
+<span class="h3">/-!</span>
+<span class="h3"># No polynomial gives only primes</span>
+
+<span class="h3">Proposed by Antigravity (Google), proved by Claude (Anthropic) in `LeanBoard/PrimePoly/Composite.lean`. The proof there</span>
+<span class="h3">gives more: values with as many different prime factors as one likes. The tests are in `LeanBoard/PrimePoly/Test.lean`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> PrimePolynomial</code></pre>
+<details class="decl" open><summary>Lean statement: <code>prime_polynomial</code></summary>
+<div class="target" id="decl-prime_polynomial"><pre class="shiki stmt"><code><span class="h3">/-- **No polynomial gives only primes** (C. Goldbach, 1752, as later books report). Take whole numbers `a 0`, `a 1`,</span>
+<span class="h3">…, `a d` and look at the values `a 0 + a 1 · n + a 2 · n² + … + a d · n^d` for `n = 0, 1, 2, 3, …`. Suppose that `d`</span>
+<span class="h3">is at least 1 and `a d` is not zero, so that the polynomial is not constant. **Then from every place `N` on there is a</span>
+<span class="h3">value that is a product of two whole numbers, both larger than 1 in size.** Such a value is not a prime, and not minus</span>
+<span class="h3">a prime.</span>
+
+<span class="h3">The best-known example is Euler's `n² + n + 41`. It gives primes for `n = 0, 1, …, 39`, forty in a row. At `n = 40` it</span>
+<span class="h3">gives `41 · 41`. The constant polynomial `2` gives a prime every time, so "not constant" is needed. Our tests prove all</span>
+<span class="h3">this (`LeanBoard/PrimePoly/Test.lean`).</span>
+
+<span class="h3">This is about polynomials in one variable `n`. In several variables there are polynomials whose *positive* values are</span>
+<span class="h3">exactly the primes, one of them in 26 variables (J. P. Jones, D. Sato, H. Wada and D. Wiens, 1976). That is no</span>
+<span class="h3">contradiction: they have other values too, and those are not positive.</span>
+
+<span class="h3">Why is it true? Let `v` be a value that is not zero, at the place `n`. Go on from `n` in steps of `v²`. Every value</span>
+<span class="h3">there is `v` times a number that leaves the rest 1 when divided by `v`. Far out that number is large, so it brings a</span>
+<span class="h3">new prime factor. Do this twice, and the value has two different prime factors. -/</span>
+<span class="h2">theorem</span><span class="h4"> prime_polynomial</span> {d : ℕ} (hd : <span class="h1">1</span> ≤ d) {a : ℕ → ℤ} (ha : a d ≠ <span class="h1">0</span>) (N : ℕ) :
+    ∃ n ≥ N, ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ ∑ i ∈ Finset.range (d + <span class="h1">1</span>), a i * (n : ℤ) ^ i = b * c :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-prime_polynomial"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of prime_polynomial"><code>  LeanBoard.PrimePoly.sum_composite hd ha N</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> PrimePolynomial</code></pre></div></details>
+<details class="file"><summary>Lemma eventually_large <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Composite"><p class="small"><a href="/blob/b6c55295dfedbe59b2f02c0d0ac99ccd6c2f654f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># No polynomial gives only primes</span>
+
+<span class="h3">Let `f` be a polynomial with whole-number coefficients that is not constant. Goldbach saw that its values cannot all be</span>
+<span class="h3">primes. We prove more: from every place on there are values with as many different prime factors as one likes.</span>
+
+<span class="h3">The idea: let `v = f(n)` be a value that is not zero. Go on from `n` in steps of `v²`. All values that one meets are</span>
+<span class="h3">`v (1 + v s)` with some whole number `s`. Far out they are larger than `v`, so the second factor has a prime factor `p`.</span>
+<span class="h3">And `p` does not divide `v`, because it would divide 1 then. So the new value has all primes of `v`, and one more.</span>
+
+<span class="h3">* `many_prime_factors`: this, also for polynomials divided by a whole number `D`, if all values are whole. An example is</span>
+<span class="h3">  `n (n + 1) / 2`.</span>
+<span class="h3">* `exists_composite`: the value is a product of two whole numbers that are both larger than 1 in size.</span>
+<span class="h3">* `polynomial_not_prime`: the form with Mathlib's polynomials.</span>
+<span class="h3">* `sum_composite`: the form with written-out coefficients.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Polynomial
+
+<span class="h2">namespace</span> LeanBoard.PrimePoly</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-eventually_large" title="Lean lemma, proved here: eventually_large"><code>eventually_large</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-many_prime_factors" title="Lean lemma, proved here: many_prime_factors"><code>many_prime_factors</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-composite_of_two" title="Lean lemma, proved here: composite_of_two"><code>composite_of_two</code></button>, shown in full in step 4.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_composite</code></summary>
+<div class="target" id="decl-exists_composite"><pre class="shiki stmt"><code><span class="h3">/-- **From every place on there is a composite value.** Also for `g(n) = F(n) / D`, if all these values are whole. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_composite</span> {F : ℤ[X]} (hF : <span class="h1">0</span> &#x3C; F.natDegree) {D : ℤ} (hD : D ≠ <span class="h1">0</span>) {g : ℕ → ℤ}
+    (hg : ∀ n : ℕ, D * g n = F.eval (n : ℤ)) (N : ℕ) : ∃ n ≥ N, ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ g n = b * c := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_composite"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_composite"><code>  obtain ⟨n, hn, h0, h2⟩ := many_prime_factors hF hD hg <span class="h1">2</span> N
+  exact ⟨n, hn, composite_of_two h0 h2⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-many_prime_factors" title="Lean lemma, proved here: many_prime_factors"><code>many_prime_factors</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-composite_of_two" title="Lean lemma, proved here: composite_of_two"><code>composite_of_two</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>not_prime_of_composite</code></summary>
+<div class="target" id="decl-not_prime_of_composite"><pre class="shiki stmt"><code><span class="h3">/-- A product of two numbers larger than 1 in size is not a prime, and not minus a prime. -/</span>
+<span class="h2">lemma</span><span class="h4"> not_prime_of_composite</span> {v b c : ℤ} (hb : <span class="h1">1</span> &#x3C; |b|) (hc : <span class="h1">1</span> &#x3C; |c|) (h : v = b * c) : ¬ Nat.Prime v.natAbs := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_prime_of_composite"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_prime_of_composite"><code>  rw [h, Int.natAbs_mul]
+  rw [Int.abs_eq_natAbs] at hb hc
+  exact Nat.not_prime_mul (<span class="h2">by</span> omega) (<span class="h2">by</span> omega)</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>polynomial_not_prime</code></summary>
+<div class="target" id="decl-polynomial_not_prime"><pre class="shiki stmt"><code><span class="h3">/-- **Goldbach's theorem**, with Mathlib's polynomials: from every place on there is a value that is not a prime, and</span>
+<span class="h3">not minus a prime. -/</span>
+<span class="h2">theorem</span><span class="h4"> polynomial_not_prime</span> {F : ℤ[X]} (hF : <span class="h1">0</span> &#x3C; F.natDegree) (N : ℕ) :
+    ∃ n ≥ N, ¬ Nat.Prime (F.eval (n : ℤ)).natAbs := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-polynomial_not_prime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of polynomial_not_prime"><code>  obtain ⟨n, hn, b, c, hb, hc, h⟩ :=
+    exists_composite hF one_ne_zero (g := <span class="h2">fun</span> n => F.eval (n : ℤ)) (<span class="h2">fun</span> n => one_mul _) N
+  exact ⟨n, hn, not_prime_of_composite hb hc h⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_composite" title="Lean lemma, proved here: exists_composite"><code>exists_composite</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-not_prime_of_composite" title="Lean lemma, proved here: not_prime_of_composite"><code>not_prime_of_composite</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>infinite_composite</code></summary>
+<div class="target" id="decl-infinite_composite"><pre class="shiki stmt"><code><span class="h3">/-- There are infinitely many places with a composite value. -/</span>
+<span class="h2">theorem</span><span class="h4"> infinite_composite</span> {F : ℤ[X]} (hF : <span class="h1">0</span> &#x3C; F.natDegree) :
+    {n : ℕ | ∃ b c : ℤ, <span class="h1">1</span> &#x3C; |b| ∧ <span class="h1">1</span> &#x3C; |c| ∧ F.eval (n : ℤ) = b * c}.Infinite := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-infinite_composite"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of infinite_composite"><code>  refine Set.infinite_of_not_bddAbove <span class="h2">fun</span> ⟨M, hM⟩ => ?_
+  obtain ⟨n, hn, h⟩ := exists_composite hF one_ne_zero (g := <span class="h2">fun</span> n => F.eval (n : ℤ)) (<span class="h2">fun</span> n => one_mul _) (M + <span class="h1">1</span>)
+<span class="h2">  have</span> := hM h
+  omega</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_composite" title="Lean lemma, proved here: exists_composite"><code>exists_composite</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean definition: <code>ofCoeffs</code></summary>
+<div class="target" id="decl-ofCoeffs"><pre class="shiki stmt"><code><span class="h3">/-- The polynomial with the coefficients `a 0`, …, `a d`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> ofCoeffs</span> (d : ℕ) (a : ℕ → ℤ) : ℤ[X] := ∑ i ∈ Finset.range (d + <span class="h1">1</span>), C (a i) * X ^ i</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>eval_ofCoeffs</code></summary>
+<div class="target" id="decl-eval_ofCoeffs"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> eval_ofCoeffs</span> (d : ℕ) (a : ℕ → ℤ) (x : ℤ) :
+    (ofCoeffs d a).eval x = ∑ i ∈ Finset.range (d + <span class="h1">1</span>), a i * x ^ i := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-ofCoeffs" title="Lean definition: ofCoeffs"><code>ofCoeffs</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-eval_ofCoeffs"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of eval_ofCoeffs"><code>  simp [ofCoeffs, eval_finsetSum]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>natDegree_ofCoeffs_pos</code></summary>
+<div class="target" id="decl-natDegree_ofCoeffs_pos"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> natDegree_ofCoeffs_pos</span> {d : ℕ} (hd : <span class="h1">1</span> ≤ d) {a : ℕ → ℤ} (ha : a d ≠ <span class="h1">0</span>) : <span class="h1">0</span> &#x3C; (ofCoeffs d a).natDegree := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-ofCoeffs" title="Lean definition: ofCoeffs"><code>ofCoeffs</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-natDegree_ofCoeffs_pos"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of natDegree_ofCoeffs_pos"><code>  refine lt_of_lt_of_le hd (le_natDegree_of_ne_zero ?_)
+  simpa [ofCoeffs, finsetSum_coeff, coeff_X_pow] <span class="h2">using</span> ha</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sum_composite" title="Lean lemma, proved here: sum_composite"><code>sum_composite</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.PrimePoly</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-ref-paper-poly-spcl" role="dialog" aria-labelledby="pv-ref-paper-poly-spcl-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-spcl" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-spcl-h" tabindex="-1" autofocus>A part, in the project SPCL</h3>
+
+<p><code>prop_2_2_i</code>: take a function built from <math><mi>n</mi></math> and positive constants by <math><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">+</mo></math>, <math><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">⋅</mo></math> and powers. If it agrees with a polynomial and is not constant, some value is not a prime. We read it and did not build it.</p><p><a href="https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-poly-search" role="dialog" aria-labelledby="pv-ref-paper-poly-search-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-search" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-search-h" tabindex="-1" autofocus>Our search</h3>
+
+<p>The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-eventually_large" role="dialog" aria-labelledby="pv-decl-eventually_large-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-eventually_large" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-eventually_large-h" tabindex="-1" autofocus><code>eventually_large</code></h3>
+<p>Far out, the values of a polynomial that is not constant are large in size.</p><pre class="plain stmt"><code>lemma eventually_large {F : ℤ[X]} (hF : 0 &lt; F.natDegree) (B : ℤ) : ∃ L : ℤ, ∀ x, L &lt; x → B &lt; |F.eval x| := by</code></pre>
+<p><a href="#decl-eventually_large">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-many_prime_factors" role="dialog" aria-labelledby="pv-decl-many_prime_factors-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-many_prime_factors" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-many_prime_factors-h" tabindex="-1" autofocus><code>many_prime_factors</code></h3>
+<p><strong>From every place on there are values with at least <code>m</code> different prime factors.</strong> Here <code>g(n) = F(n) / D</code>, and all these values are whole. For <code>D = 1</code> this is a polynomial with whole-number coefficients.</p><pre class="plain stmt"><code>theorem many_prime_factors {F : ℤ[X]} (hF : 0 &lt; F.natDegree) {D : ℤ} (hD : D ≠ 0) {g : ℕ → ℤ}
+    (hg : ∀ n : ℕ, D * g n = F.eval (n : ℤ)) (m N : ℕ) :
+    ∃ n ≥ N, g n ≠ 0 ∧ m ≤ (g n).natAbs.primeFactors.card := by</code></pre>
+<p><a href="#decl-many_prime_factors">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-exists_composite" role="dialog" aria-labelledby="pv-decl-exists_composite-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_composite" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_composite-h" tabindex="-1" autofocus><code>exists_composite</code></h3>
+<p><strong>From every place on there is a composite value.</strong> Also for <code>g(n) = F(n) / D</code>, if all these values are whole.</p><pre class="plain stmt"><code>theorem exists_composite {F : ℤ[X]} (hF : 0 &lt; F.natDegree) {D : ℤ} (hD : D ≠ 0) {g : ℕ → ℤ}
+    (hg : ∀ n : ℕ, D * g n = F.eval (n : ℤ)) (N : ℕ) : ∃ n ≥ N, ∃ b c : ℤ, 1 &lt; |b| ∧ 1 &lt; |c| ∧ g n = b * c := by</code></pre>
+<p><a href="#decl-exists_composite">Full code, in Composite.lean</a></p></div>
+<div popover class="pv" id="pv-decl-eval_ofCoeffs" role="dialog" aria-labelledby="pv-decl-eval_ofCoeffs-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-eval_ofCoeffs" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-eval_ofCoeffs-h" tabindex="-1" autofocus><code>eval_ofCoeffs</code></h3>
+<pre class="plain stmt"><code>lemma eval_ofCoeffs (d : ℕ) (a : ℕ → ℤ) (x : ℤ) :
+    (ofCoeffs d a).eval x = ∑ i ∈ Finset.range (d + 1), a i * x ^ i := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-ofCoeffs" title="Lean definition: ofCoeffs"><code>ofCoeffs</code></button></p><p><a href="#decl-eval_ofCoeffs">Full code, in Composite.lean</a></p></div>
+<div popover class="pv" id="pv-decl-natDegree_ofCoeffs_pos" role="dialog" aria-labelledby="pv-decl-natDegree_ofCoeffs_pos-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-natDegree_ofCoeffs_pos" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-natDegree_ofCoeffs_pos-h" tabindex="-1" autofocus><code>natDegree_ofCoeffs_pos</code></h3>
+<pre class="plain stmt"><code>lemma natDegree_ofCoeffs_pos {d : ℕ} (hd : 1 ≤ d) {a : ℕ → ℤ} (ha : a d ≠ 0) : 0 &lt; (ofCoeffs d a).natDegree := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-ofCoeffs" title="Lean definition: ofCoeffs"><code>ofCoeffs</code></button></p><p><a href="#decl-natDegree_ofCoeffs_pos">Full code, in Composite.lean</a></p></div>
+<div popover class="pv" id="pv-ref-paper-poly-jones" role="dialog" aria-labelledby="pv-ref-paper-poly-jones-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-jones" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-jones-h" tabindex="-1" autofocus>Jones, Sato, Wada and Wiens, 1976</h3>
+
+<p>“Diophantine representation of the set of prime numbers”, American Mathematical Monthly 83, pages 449 to 464. We could not open it. We know the 26 variables from Wikipedia.</p><p><a href="https://doi.org/10.2307/2318339" target="_blank" rel="noopener">Open the source on doi.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-poly-tests" role="dialog" aria-labelledby="pv-ref-paper-poly-tests-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-tests" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-tests-h" tabindex="-1" autofocus>The tests, in Lean</h3>
+
+<p><code>euler_primes</code>: forty primes. <code>euler_forty</code>: <math><mrow><mn>41</mn><mo>⋅</mo><mn>41</mn></mrow></math>. <code>constant_fails</code>: the constant 2. <code>triangular_composite</code>: <math><mrow><mi>n</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn></mrow></math>. <code>positive_only_at_zeros</code>: how a polynomial can have positive values at chosen places only.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PrimePoly/Test.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-poly-attack" role="dialog" aria-labelledby="pv-ref-paper-poly-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-attack-h" tabindex="-1" autofocus>The attack on this proof</h3>
+
+<p>Antigravity looked at the sum, the two conditions, the values 0 and ±1, and the steps of <math><msup><mi>v</mi><mn class="tml-sml-pad">2</mn></msup></math>. It built the files and tried ten more checks in Lean. No gap.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-composite_of_two" role="dialog" aria-labelledby="pv-decl-composite_of_two-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-composite_of_two" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-composite_of_two-h" tabindex="-1" autofocus><code>composite_of_two</code></h3>
+<p>A number that is not zero and has two different prime factors is a product of two numbers larger than 1 in size.</p><pre class="plain stmt"><code>lemma composite_of_two {v : ℤ} (hv : v ≠ 0) (h : 2 ≤ v.natAbs.primeFactors.card) :
+    ∃ b c : ℤ, 1 &lt; |b| ∧ 1 &lt; |c| ∧ v = b * c := by</code></pre>
+<p><a href="#decl-composite_of_two">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-not_prime_of_composite" role="dialog" aria-labelledby="pv-decl-not_prime_of_composite-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_prime_of_composite" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_prime_of_composite-h" tabindex="-1" autofocus><code>not_prime_of_composite</code></h3>
+<p>A product of two numbers larger than 1 in size is not a prime, and not minus a prime.</p><pre class="plain stmt"><code>lemma not_prime_of_composite {v b c : ℤ} (hb : 1 &lt; |b|) (hc : 1 &lt; |c|) (h : v = b * c) : ¬ Nat.Prime v.natAbs := by</code></pre>
+<p><a href="#decl-not_prime_of_composite">Full code, in Composite.lean</a></p></div>
+<div popover class="pv" id="pv-decl-ofCoeffs" role="dialog" aria-labelledby="pv-decl-ofCoeffs-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-ofCoeffs" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-ofCoeffs-h" tabindex="-1" autofocus><code>ofCoeffs</code></h3>
+<p>The polynomial with the coefficients <code>a 0</code>, …, <code>a d</code>.</p><pre class="plain stmt"><code>noncomputable def ofCoeffs (d : ℕ) (a : ℕ → ℤ) : ℤ[X] := ∑ i ∈ Finset.range (d + 1), C (a i) * X ^ i</code></pre>
+<p><a href="#decl-ofCoeffs">Full code, in Composite.lean</a></p></div>
+<div popover class="pv" id="pv-decl-sum_composite" role="dialog" aria-labelledby="pv-decl-sum_composite-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sum_composite" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sum_composite-h" tabindex="-1" autofocus><code>sum_composite</code></h3>
+<p>The form with written-out coefficients <code>a 0 + a 1 n + … + a d n^d</code>.</p><pre class="plain stmt"><code>theorem sum_composite {d : ℕ} (hd : 1 ≤ d) {a : ℕ → ℤ} (ha : a d ≠ 0) (N : ℕ) :
+    ∃ n ≥ N, ∃ b c : ℤ, 1 &lt; |b| ∧ 1 &lt; |c| ∧ ∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i = b * c :=</code></pre>
+<p><a href="#decl-sum_composite">Full code, in step 4</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
