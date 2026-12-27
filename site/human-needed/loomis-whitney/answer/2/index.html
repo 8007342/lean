@@ -38,14 +38,14 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/loomis-whitney/">1 The claim</a></li><li><a href="/human-needed/loomis-whitney/compare/">2 Compare</a></li><li><a href="/human-needed/loomis-whitney/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">The Loomis–Whitney inequality in space. <strong>Question 2 of 7</strong>, a piece of the claim</p>
-<h1>They are measurable</h1>
+<p class="kicker" id="where">The Loomis–Whitney inequality in space. <strong>Question 2 of 7</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">They are measurable</h1>
 <div class="far" aria-hidden="true"><i style="width:29%"></i></div>
 <p class="does">Does this …</p>
-<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><b>a</b>&#8288;<span class="keep"><math><mi>f</mi></math>,</span></mark> <mark class="m-b"><b>b</b>&#8288;<math><mi>g</mi></math></mark> and <mark class="m-c"><b>c</b>&#8288;<math><mi>h</mi></math></mark> are each measurable as functions on the plane.</p></div>
+<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;<span class="keep"><math><mi>f</mi></math>,</span><span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;<math><mi>g</mi></math><span class="vh"> (end of b) </span></mark> and <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>&#8288;<math><mi>h</mi></math><span class="vh"> (end of c) </span></mark> are each measurable as functions on the plane.</p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> loomis_whitney</span> {f g h : ℝ → ℝ → ℝ≥<span class="h1">0</span>∞} <mark class="m-a"><b>a</b>(hf : Measurable (uncurry f))</mark> <mark class="m-b"><b>b</b>(hg : Measurable (uncurry g))</mark>
-    <mark class="m-c"><b>c</b>(hh : Measurable (uncurry h))</mark> :
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> loomis_whitney</span> {f g h : ℝ → ℝ → ℝ≥<span class="h1">0</span>∞} <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(hf : Measurable (uncurry f))<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>(hg : Measurable (uncurry g))<span class="vh"> (end of b) </span></mark>
+    <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>(hh : Measurable (uncurry h))<span class="vh"> (end of c) </span></mark> :
     (∫⁻ x, ∫⁻ y, ∫⁻ z, f x y * g y z * h x z) ^ <span class="h1">2</span> ≤
       (∫⁻ x, ∫⁻ y, f x y ^ <span class="h1">2</span>) * (∫⁻ y, ∫⁻ z, g y z ^ <span class="h1">2</span>) * ∫⁻ x, ∫⁻ z, h x z ^ <span class="h1">2</span></code></pre></div>
 <p><strong>How to read the marked part.</strong> <code>uncurry f</code> is <math><mi>f</mi></math> as a function of the pair <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</span> <code>Measurable</code> is a condition on this function on the plane. It is not only a condition on each variable alone. Nothing asks that an integral is finite.</p>

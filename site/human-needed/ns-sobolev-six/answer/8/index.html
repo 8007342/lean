@@ -38,8 +38,8 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-sobolev-six/">1 The claim</a></li><li><a href="/human-needed/ns-sobolev-six/compare/">2 Compare</a></li><li><a href="/human-needed/ns-sobolev-six/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Sobolev’s inequality in space. <strong>Question 8 of 8</strong>, the source</p>
-<h1>Sobolev’s inequality</h1>
+<p class="kicker" id="where">Sobolev’s inequality in space. <strong>Question 8 of 8</strong>, the source</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Sobolev’s inequality</h1>
 <div class="far" aria-hidden="true"><i style="width:100%"></i></div>
 <p class="does">This theorem …</p>
 <div class="side"><p class="cap">In words</p><p>In dimension 3, the sixth root of <math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> is at most a constant times the square root of <span class="keep"><math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>D</mi><mi>u</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math>.</span></p></div>
@@ -48,9 +48,8 @@
     ∫ x, ‖u x‖ ^ <span class="h1">6</span> ≤ C * (∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span>) ^ <span class="h1">3</span></code></pre></div>
 <p>The Lean has the sixth power of this, so no root occurs. The wording is ours. The article on Wikipedia has the general form and credits this case to Sobolev, in a paper of 1938. We have not read that paper. The usual theorem covers more functions than those that vanish outside a bounded region.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SobolevSix.lean">The Lean file in that collection</a></p>
-<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></div>
 
-
+<details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
@@ -72,7 +71,7 @@
 
 <section class="ask"><h2>Is “Sobolev’s inequality” a fair name for this, with only these fields covered?</h2>
 <p>If you do not know the usual form, “Not sure” is the right answer.</p>
-<div id="card" data-js hidden data-key="70a02f389ecbe63f" data-n="8" data-next="/human-needed/ns-sobolev-six/send/">
+<div id="card" data-js hidden data-key="fd79e5c4eb6f70c3" data-n="8" data-next="/human-needed/ns-sobolev-six/send/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>

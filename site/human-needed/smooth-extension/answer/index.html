@@ -38,13 +38,13 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/smooth-extension/">1 The claim</a></li><li><a href="/human-needed/smooth-extension/compare/">2 Compare</a></li><li><a href="/human-needed/smooth-extension/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Smooth functions that settle down can be continued. <strong>Question 1 of 8</strong>, a piece of the claim</p>
-<h1>Where the values lie</h1>
+<p class="kicker" id="where">Smooth functions that settle down can be continued. <strong>Question 1 of 8</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Where the values lie</h1>
 <div class="far" aria-hidden="true"><i style="width:13%"></i></div>
 <p class="does">Does this …</p>
-<div class="side"><p class="cap">In mathematics</p><p>Let <mark class="m-a"><b>a</b>&#8288;<math><mi>F</mi></math> be a complete real normed space,</mark> let <mark class="m-b"><b>b</b>&#8288;<math><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ℝ</mi><mo>→</mo><mi>F</mi></mrow></math> be a function and <math><mi>a</mi></math> a real number.</mark></p></div>
+<div class="side"><p class="cap">In mathematics</p><p>Let <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;<math><mi>F</mi></math> be a complete real normed space,<span class="vh"> (end of a) </span></mark> let <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;<math><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>ℝ</mi><mo>→</mo><mi>F</mi></mrow></math> be a function and <math><mi>a</mi></math> a real number.<span class="vh"> (end of b) </span></mark></p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> smooth_extension</span> <mark class="m-a"><b>a</b>{F : </mark><span class="h2"><mark class="m-a">Type</mark></span><mark class="m-a">*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]</mark> <mark class="m-b"><b>b</b>{f : ℝ → F} {a : ℝ}</mark>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> smooth_extension</span> <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>{F : </mark><span class="h2"><mark class="m-a">Type</mark></span><mark class="m-a">*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>{f : ℝ → F} {a : ℝ}<span class="vh"> (end of b) </span></mark>
     (hf : ContDiffOn ℝ ∞ f (Iio a)) (h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[&#x3C;] a) (𝓝 l)) :
     ∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a)</code></pre></div>
 <p><strong>How to read the marked part.</strong> The first two square brackets make <math><mi>F</mi></math> a real vector space with a norm. <code>[CompleteSpace F]</code> says that every Cauchy sequence in <math><mi>F</mi></math> has a limit in <span class="keep"><math><mi>F</mi></math>.</span> The real line and <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> are such spaces.</p>

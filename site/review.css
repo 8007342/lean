@@ -62,6 +62,14 @@ mark b{margin:0 .3em 0 .15em;padding:0 .32em;border-radius:3px;font:700 .78em sy
 .m-a{--m:var(--ma);--l:var(--la)}.m-b{--m:var(--mb);--l:var(--lb)}.m-c{--m:var(--mc);--l:var(--lc)}
 .uses{margin:1rem 0;padding-left:1rem;border-left:3px solid var(--line)}
 .uses .name{margin:.4rem 0 -.4rem;font-weight:600}
+/* Only for a screen reader */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
+mark,main pre{position:relative}
+h1:focus{outline:none}
+.side pre .gap{color:var(--soft);font:.9em system-ui,sans-serif}
+.full summary{min-height:2.75rem;padding:.6rem 0;color:var(--link)}
+.two{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 .4rem}
+.two .btn{min-height:2.75rem;padding:.3rem 1rem;font-weight:600}
 /* The last font has ∇ where the system has none. */
 main{font-family:system-ui,sans-serif,"STIX Web"}
 .pic{margin:1.4rem 0;text-align:left}
@@ -72,7 +80,7 @@ figure.pic svg{display:block;max-width:26rem}
 .pic .hit{fill:var(--ma);stroke:var(--la);stroke-width:2}
 .pic .out{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 3}
 .pic .pt{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
-.pic .off{fill:none;stroke:var(--line)}
+.pic .off{fill:none;stroke:color-mix(in srgb,var(--soft) 72%,var(--bg))}
 .pic .line{fill:none;stroke:var(--ink);stroke-width:1.2}.pic .dash{stroke-dasharray:5 4}.pic .strong{stroke-width:3}
 .pic figcaption{color:var(--ink)}
 .miss{margin:.8rem 0;padding:.5rem .9rem .6rem 3rem;position:relative;border:1px solid var(--la);border-left-width:6px;border-radius:8px;background:color-mix(in srgb,var(--ma) 45%,var(--bg))}

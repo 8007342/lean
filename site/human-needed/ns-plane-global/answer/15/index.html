@@ -38,8 +38,8 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-plane-global/">1 The claim</a></li><li><a href="/human-needed/ns-plane-global/compare/">2 Compare</a></li><li><a href="/human-needed/ns-plane-global/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">In the plane, a smooth flow can go on smoothly for ever. <strong>Question 15 of 15</strong>, the source</p>
-<h1>Known for a long time</h1>
+<p class="kicker" id="where">In the plane, a smooth flow can go on smoothly for ever. <strong>Question 15 of 15</strong>, the source</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Known for a long time</h1>
 <div class="far" aria-hidden="true"><i style="width:100%"></i></div>
 <p class="does">This theorem …</p>
 <div class="side"><p class="cap">In words</p><p>Without force, a smooth periodic flow in the plane with <math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math> has a smooth solution for all times <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p></div>
@@ -49,20 +49,20 @@
     ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p</code></pre></div>
 <p>Clay’s text, by Charles Fefferman, says that the versions of its statements (A) and (B) in two dimensions have been known for a long time. For this it names a book by Olga Ladyzhenskaya. We read Clay’s text and not the book. The words of this statement are ours. The definitions come from a public collection by Google DeepMind.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NS2D.lean">The Lean file in that collection</a></p>
-<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
-<p class="name"><code>InitialVelocityConditionPeriodic</code></p><p>Also, <math><msub><mi>u</mi><mn>0</mn></msub></math> is periodic.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityConditionPeriodic in Lean"><code><span class="h2">structure</span><span class="h4"> InitialVelocityConditionPeriodic</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
+
+<details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
+<details class="signs"><summary>The definition of <code>InitialVelocityConditionPeriodic</code></summary><p>Also, <math><msub><mi>u</mi><mn>0</mn></msub></math> is periodic.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityConditionPeriodic in Lean"><code><span class="h2">structure</span><span class="h4"> InitialVelocityConditionPeriodic</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
     InitialVelocityCondition u₀ <span class="h2">where</span>
 <span class="h3">  /-- The initial velocity is 1-periodic in each direction (condition 8, part 1). -/</span>
-  isOnePeriodic : IsOnePeriodic u₀</code></pre>
-<p class="name"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></p><p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
+  isOnePeriodic : IsOnePeriodic u₀</code></pre></details>
+<details class="signs"><summary>The definition of <code>NavierStokesExistenceAndSmoothnessPeriodic</code></summary><p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
     (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
     (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
 <span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span>
 <span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
   isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
 <span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
-  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre></div>
-
+  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre></details>
 <details class="signs"><summary>The definition of <code>IsOnePeriodic</code></summary><p><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>x</mi></math> and every coordinate direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsOnePeriodic in Lean"><code><span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
   ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre></details>
 <details class="signs"><summary>The definition of <code>InitialVelocityCondition</code></summary><p>The start <math><msub><mi>u</mi><mn>0</mn></msub></math> has divergence 0 and is smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityCondition in Lean"><code><span class="h2">structure</span><span class="h4"> InitialVelocityCondition</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> where</span>
@@ -124,7 +124,7 @@
 
 <section class="ask"><h2>Is this the theorem that you know for periodic flows in the plane, with nothing left out?</h2>
 <p>If you do not know this theorem, “Not sure” is the right answer.</p>
-<div id="card" data-js hidden data-key="3914ce213915c11a" data-n="15" data-next="/human-needed/ns-plane-global/send/">
+<div id="card" data-js hidden data-key="76d8ee6509de4efc" data-n="15" data-next="/human-needed/ns-plane-global/send/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
