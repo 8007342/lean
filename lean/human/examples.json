@@ -495,7 +495,7 @@
   },
   "np-union": {
    "kind": "tested",
-   "words": "Yes: “is the string exactly 1?” and “is it exactly 0?” are in NP. With “or” they give a new question that is in NP too. All of these are in P as well, so the example is an easy one.",
+   "words": "Yes: “is it exactly 1?” or “is it exactly 0?” is a new question about a string, and it is in NP. So is “is there a 1 in it, and a 0?”. All of these are in P as well, so the examples are easy ones.",
    "tests": [
     {
      "file": "LeanBoard/PNP/UnionAttack.lean",
@@ -558,6 +558,24 @@
     {
      "file": "LeanBoard/Bonse/Test.lean",
      "at": "theorem fails_three"
+    }
+   ]
+  },
+  "bar-tiling": {
+   "kind": "tested",
+   "words": "Yes: bars of 2 squares cover a board with 3 rows and 2 columns, one flat and two upright. Bars of 4 squares do not cover a board with 6 rows and 6 columns.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem mixed"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem area_is_not_enough"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem overlap"
     }
    ]
   },

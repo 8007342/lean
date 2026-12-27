@@ -64,8 +64,8 @@ export function exampleNote(id, lean, all = examples()) {
 ${text(x)}
 ${x.picture ? `${cardPicture(x.picture, lean)}\n` : ''}<p class="small">${x.tests.length ? `An AI wrote this check, and Lean accepted it: ${links(x)}.` : 'An AI decided this, not a person.'} It does not tell you if the Lean means what the mathematics says.</p></section>`;
 }
-// A letter of mathematics that stands alone, such as n or ν. The words “a” and “A” do not count.
-const LETTER = /(?<![\p{L}’'])(?![aA])\p{L}(?![\p{L}’'])/u;
+// A letter of mathematics that stands alone, such as n or ν. The words “a” and “A” do not count, and the class P does not.
+const LETTER = /(?<![\p{L}’'])(?![aAP])\p{L}(?![\p{L}’'])/u;
 /** The same words on the theorem page, or '' where nothing is known yet. */
 export function exampleRow(id, all = examples()) {
   if (!all[id]) return '';
