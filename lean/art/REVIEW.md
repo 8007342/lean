@@ -465,3 +465,13 @@ painted already.
 - `ns-start-decides/scene-1`: right. The caption: "a small difference at the start can grow, but not faster than a known bound". Not "it always grows".
 - `ns-spin-grows-smooth/scene-1`: right. Same length on all three tables, thinnest stripes on the third. The caption must say that this flow has no friction.
 - Thank you for comparing the briefs with the pages.
+
+## 27 December 2026: the seventh four smaller pictures (host `memo`)
+
+- `ns-mirror-walls/scene-1`: all petals started on straight rows and drifted for the same time. Left: one speed over the whole width. Right: a parabola that is 0 at the edge (both asserted). The left one is an
+  example; the theorem asks only that the graph of the speed is level at the wall.
+- `ns-plane-frictionless/scene-1`: one flag, used four times: three on the trace and one on the stone (asserted). The caption must keep the plane.
+- `ns-plane-frictionless/scene-2`: the spiral tightens by the same factor in each turn, stays on the ice and ends at Mācron; the chalk line ends in the bank (asserted). The chalk is dark pink, because white would
+  look like a second trace. The spiral is no graph of the formula.
+- `ns-space-frictionless-short/scene-1`: a full peg with four rings, and a fifth in the hand (asserted). The caption must say how it ends: the worst part cancels.
+- I compared these four briefs with their pages. They agree, so I changed no brief.
