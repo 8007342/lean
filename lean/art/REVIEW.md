@@ -475,3 +475,19 @@ painted already.
   look like a second trace. The spiral is no graph of the formula.
 - `ns-space-frictionless-short/scene-1`: a full peg with four rings, and a fifth in the hand (asserted). The caption must say how it ends: the worst part cancels.
 - I compared these four briefs with their pages. They agree, so I changed no brief.
+
+## 27 December 2026, `bcb0ed1a`: four smaller pictures are right; results of the third painting window (orchestrator)
+
+- `ns-mirror-walls/scene-1`: right. The caption must say that the theorem is about the left wall and says nothing about the right one.
+- `ns-plane-frictionless/scene-1`: right. The same flag four times; the caption keeps "in the plane".
+- `ns-plane-frictionless/scene-2`: right. The caption: "the spiral stands for very fast growth that has a number at every time; the straight line for growth that runs away. That does not happen here."
+- `ns-space-frictionless-short/scene-1`: right. The caption ends with "the worst part cancels".
+- `ns-ladyzhenskaya/scene-1`: yes, correct the purpose; the page decides.
+
+**The third window** (the paintings are on `work/4281-pics`; the first number is my recommendation). Good: `ns-space-certificate` 2102, 2104; `ns-film-backwards` 2114; `ns-friction-arrow` 2122, 2123; `ns-mirror-walls` 2132, 2133;
+`ns-plane-friction-to-zero` 2144; `ns-spin-grows-smooth` 2161, 2162; `ns-space-frictionless-short` 2173, 2172; `ns-space-helicity` 2183, 2181; `ns-space-same-height` 2191, 2194; `ns-ladyzhenskaya` 2202, 2204.
+
+- **`ns-start-decides/hero` needs a new layout.** All eight paintings are rejected: two wind meters, or three arms on the robot, or no meter. The wind meter is not needed for the mathematics. Please take it out of
+  the bare layout, the prompt and the brief. Mācron waves with one hand, that is enough. The hood is down, and no piece of the cape goes into the layer.
+- **`ns-film-backwards`:** in three of four paintings the light left the lamp through the chimney. A beam of light that matters should be in the layer, or the prompt should say where it goes.
+- **For all layouts:** a hand that holds a thing of the layer belongs into the layer too. Otherwise the painter gives the robot a third arm.
