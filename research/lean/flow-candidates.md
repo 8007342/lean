@@ -10,12 +10,15 @@ section 0 of `plan/prior-art.md` asks for that before a page says "none found".
 **The pattern.** Tau Ceti has most classical theorems, but for flows of finite energy in all of space. OMA works with our repeating flows, but only at
 friction 1. Rescaling carries friction 1 to every friction above 0, not to friction 0. "Size" is a guess in lines of Lean, made from our own files.
 
+**Corrected on 27 December 2026.** Rows A and B said "none found" for all smooth repeating flows. Both were wrong. Toromi and A pulso, by Adam Hyland,
+were known to us by name, and nobody had read their theorems. The other rows were compared with these two projects by words and by the names of theorems.
+
 ## Candidates
 
 | Statement in plain words | Who has it in Lean | Hardest step for us, size | What a first-time reader gains |
 |---|---|---|---|
-| **A. Left alone, a flow with friction comes to rest.** Its energy above the mean wind shrinks at least like e^(−8π²νt), as long as the flow is smooth. | Partly: [theorem-b][b], Sept. 2026 at the latest. Repeating flows, every ν > 0, but only for small starts with no mean wind. For every smooth flow: none found. | Keep the friction term in the energy balance, and show that a repeating field with mean 0 has steepness at least 4π² times its energy. 150–250 | Stir the tea and wait. It says what friction does, with a clock on it. |
-| **B. Trouble can only come early.** A flow with friction that stays smooth up to a time we can compute stays smooth for ever. | In all of space: [Tau Ceti][ev], 7 Dec. 2026, for weak solutions (Leray 1934). For repeating flows: none found. | Find one slow moment, start again there with `ns3d_slow_global`, and glue. 150–300; shorter after A | The Millennium question shrinks to a finite stretch of time. |
+| **A. Left alone, a flow with friction comes to rest.** Its energy above the mean wind shrinks at least like e^(−8π²νt), as long as the flow is smooth. | Partly: [theorem-b][b], Sept. 2026 at the latest. Repeating flows, every ν > 0, but only for small starts with no mean wind. **Corrected:** for every start in space, [A pulso][pu], 26 Dec. 2026, ν = 1, no mean wind. Other dimensions: none found. | Keep the friction term in the energy balance, and show that a repeating field with mean 0 has steepness at least 4π² times its energy. 150–250 | Stir the tea and wait. It says what friction does, with a clock on it. |
+| **B. Trouble can only come early.** A flow with friction that stays smooth up to a time we can compute stays smooth for ever. | In all of space: [Tau Ceti][ev], 7 Dec. 2026, for weak solutions (Leray 1934). **Corrected:** repeating flows, [Toromi][to], 10 Dec. 2026, ν = 1, no mean wind, with a shorter time than ours. | Find one slow moment, start again there with `ns3d_slow_global`, and glue. 150–300; shorter after A | The Millennium question shrinks to a finite stretch of time. |
 | **C. In the plane, the greatest spin never grows,** with or without friction. | Without friction, whole plane: [Tau Ceti][ca], 1 Dec. 2026 (all sizes of the spin are kept). With friction, repeating: [OMA][sp], Dec. 2026, inside a proof for ν = 1, as "stays below some bound". This exact form: none found. | Put the square of the spin (its equation is in `Proofs/Enstrophy/Equation.lean`) into our `parabolic_max_principle_torus2`. 80–150 | Why the plane is safe, in one picture: the hottest spot only cools. |
 | **D. A small change at the start stays small up to a time T.** | In all of space: Tau Ceti, [Fujita–Kato][fk] and [Kato][ka] solutions, Dec. 2026. Smooth repeating flows: none found. | `energy_deriv_le_at` and Grönwall's inequality. 100–200 | What "the start decides the flow" means, and why weather forecasts fade: the factor grows with T. |
 | **E. A bound on the speed is enough to go on.** | Yes: [OMA][sb], Dec. 2026, repeating, ν = 1, by erubboli on work of longvvy. | Bound the growth of the steepness by the speed. 200–300 | Compare with our spin criterion. But it is there already. |
@@ -24,7 +27,7 @@ friction 1. Rescaling carries friction 1 to every friction above 0, not to frict
 | **H. Smooth flows are analytic in time.** | None found. | Complex time, or bounds for every derivative. 1000 or more | Very little. |
 | **I. Symmetry about an axis, no swirl.** | PDEAtlas has [the reduced equations][ax]. No global theorem found there. | **Impossible for our flows.** A field that repeats and is the same around one axis is the same around every shifted axis. So it depends on height only; without swirl it is constant. | A nice remark, not a theorem to build. |
 | **J. Helical symmetry.** | None found. | The same argument, for full helical symmetry: only flows that depend on height are left, and these are simple formulas. | As I. |
-| **K. Small starts in weaker measures.** | In all of space: Tau Ceti, [Fujita–Kato][fk] and [Kato][ka]. Repeating, energy times steepness: theorem-b. The Lei–Lin measure (2011): none found. | Lei–Lin fits our wave method. 400–700 | "Small" gets wider, but the picture stays that of ns-space-slow. |
+| **K. Small starts in weaker measures.** | In all of space: Tau Ceti, [Fujita–Kato][fk] and [Kato][ka]. Repeating, energy times steepness: theorem-b. The Lei–Lin measure (2011): none found. | [Toromi][ts], 10 Dec. 2026, has the Lei–Lin measure for repeating flows, ν = 1. Lei–Lin fits our wave method. 400–700 | "Small" gets wider, but the picture stays that of ns-space-slow. |
 | **L. Circulation is kept** (Kelvin), without friction. | Yes: [Tau Ceti][ci], 1 Dec. 2026. Any flow with bounded steepness, so also repeating ones. | The paths of the particles. 400–600 | A lovely picture (smoke rings), but done, and in general form. |
 | **M. In the plane without friction, the total squared spin is kept.** | Whole plane: [Tau Ceti][ca]. Repeating: none found. | Integrate `vorticity_carried`. 60–120 | A good remark on the page of C, not a page of its own. |
 | **N. Without friction the film can run backwards.** | None found as a theorem about flows. | Change signs; no analysis. 60–120 | Strong contrast with A: friction gives time its direction. |
@@ -36,7 +39,7 @@ it needs the paths of the particles too.
 ## The best three
 
 1. **A, the flow comes to rest.** Everybody has seen it, the statement is one line, and the proof is short. Most of it is known for small starts;
-   ours would hold for every smooth flow, as long as it lasts. It is also the first half of B. Put N on the same page as the contrast.
+   ours would hold for every smooth flow, as long as it lasts. (Corrected: A pulso has that too, in space.) It is also the first half of B. Put N on the same page as the contrast.
 2. **B, trouble can only come early.** It says something exact about the Millennium question without claiming to answer it. The energy alone gives the time E/(2ν³), where E is the
    energy integral of the start. With A it becomes (1 + ln(4π²E/ν²)) / (8π²ν), and that is the reason to do A first. An example on paper: a box of water
    one metre wide, repeating, at 10 cm per second, with friction one millionth. The first formula gives about 160 million years. The second gives about four days.
@@ -46,9 +49,13 @@ it needs the paths of the particles too.
 
 **Next after these:** D. **Leave alone:** E, G and L (done elsewhere or here), F, H, I, J.
 
-**What a page must say.** A: theorem-b had the small starts before us. B: the theorem is Leray's, and Tau Ceti has it for all of space. C: Tau Ceti and OMA have
+**What a page must say.** A: A pulso had it in space before us, and theorem-b the small starts. B: the theorem is Leray's. Toromi has it for repeating flows, with a shorter time,
+and Tau Ceti for all of space. C: Tau Ceti and OMA have
 the parts named above. The three theorems are old mathematics; only the exact form in Lean may be new.
 
+[to]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31
+[ts]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86
+[pu]: https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82
 [b]: https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean
 [ev]: https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76
 [ca]: https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L269

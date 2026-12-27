@@ -685,6 +685,50 @@
    ]
   },
   {
+   "id": "reduction-to-np",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what NP is, and what a reduction between problems is",
+   "words": "Let $A$ and $B$ be yes-or-no questions about finite strings of bits. Suppose that there is a function $f$ from strings to strings that one machine computes in polynomial time, and that for every string $x$ the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes. Suppose also that $B$ is in NP: a yes of $B$ can be confirmed in polynomial time with a certificate of polynomial length. Then $A$ is in NP.",
+   "bridge": "“$A$ reduces to $B$” means that such a function $f$ exists. “A yes is quick to check” means in NP: there are a polynomial $p$ and a checker that runs in polynomial time, and the answer for $x$ is yes exactly when the checker accepts $x$ with some certificate of length at most $p(|x|)$. That $B$ has this is a condition.",
+   "shows": "What is claimed, for all questions $A$ and $B$",
+   "tex": "\\bigl(\\forall x:\\ A(x) = \\text{yes} \\iff B(f(x)) = \\text{yes}\\bigr),\\ f \\text{ in polynomial time},\\ B \\in \\mathrm{NP} \\;\\Longrightarrow\\; A \\in \\mathrm{NP}",
+   "lines": [
+    [
+     "theorem np_of_reduces_to_np {A B : DecisionProblem}",
+     "Let $A$ and $B$ be decision problems: yes-or-no questions about finite strings of bits."
+    ],
+    [
+     "(hAB : PolyTimeManyOneReduces A B)",
+     "Assume that $A$ reduces to $B$ in polynomial time. The questions of $A$ are turned into questions of $B$."
+    ],
+    [
+     "(hB : B ∈ NP) :",
+     "Assume that $B$ is in NP."
+    ],
+    [
+     "A ∈ NP",
+     "Then $A$ is in NP."
+    ]
+   ],
+   "traps": [
+    "The direction matters. In `PolyTimeManyOneReduces A B` the questions of $A$ become questions of $B$. With the two exchanged, the statement would be another one.",
+    "The limit for the certificate is a polynomial in the length of $x$ for $A$, and in the length of $f(x)$ for $B$. The proof has to deal with certificates between the two. The statement does not mention them.",
+    "The definition of NP says nothing about what a checker does with a certificate that is too long. It may accept one although the answer is no.",
+    "A yes and a no are treated differently in NP. For a yes some certificate is accepted, and for a no none of the allowed length is.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It does not say that $B$ is in NP. That is a condition.",
+    "It does not say that $A$ or $B$ is quick to answer, or that one of them is not.",
+    "It says nothing about whether P and NP are equal.",
+    "It says nothing about NP-complete questions, and not that there is one.",
+    "Only one question may be asked of $B$, and its answer is taken as it is. Reductions that ask many questions are not covered.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Others proved this in Lean before us."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -1260,6 +1304,184 @@
    ]
   },
   {
+   "id": "ns-comes-to-rest",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations, and integrals over a box",
+   "words": "Let $n$ be a dimension, $\\nu \\ge 0$ and $T > 0$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations in $\\mathbb{R}^n$ without force, for $0 \\le t \\le T$, periodic with period 1 in each coordinate, with the start $u_0$. Let $m$ be the integral of $u_0$ over the unit box, which is its mean. Then for every $t$ from 0 to $T$, the integral of $|v(x,t) - m|^2$ over the box is at most $e^{-8\\pi^2\\nu t}$ times the integral of $|u_0(x) - m|^2$.",
+   "bridge": "“Comes to rest” means that the difference from the mean velocity shrinks at least as fast as $e^{-8\\pi^2\\nu t}$, measured by its squared integral over one box. It does not mean that the mean velocity becomes 0. “Left alone” means without outside force. With friction means $\\nu > 0$; the statement also allows $\\nu = 0$, where the factor is 1.",
+   "shows": "What is claimed for every $0 \\le t \\le T$, where $m = \\int_{[0,1)^n} u_0(y)\\,dy$",
+   "tex": "\\int_{[0,1)^n} |v(x,t) - m|^2\\,dx \\;\\le\\; e^{-8\\pi^2\\nu t} \\int_{[0,1)^n} |u_0(x) - m|^2\\,dx",
+   "lines": [
+    [
+     "theorem comes_to_rest {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T)",
+     "Let $\\nu \\ge 0$ be the viscosity, or friction, and let $T > 0$ be a time. The value $\\nu = 0$ is allowed."
+    ],
+    [
+     "{u₀ : Space n → Space n} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}",
+     "Let $u_0$ be a velocity field in $n$ dimensions, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) :",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with the start $u_0$."
+    ],
+    [
+     "∀ t ∈ Icc 0 T,",
+     "Then for every time $t$ from 0 to $T$, both included:"
+    ],
+    [
+     "(∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖v x t - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2) ≤",
+     "take the integral over the box $[0,1)^n$ of $|v(x,t) - m|^2$. The inner integral is $m$, the mean of the start $u_0$ over the box. This is at most"
+    ],
+    [
+     "Real.exp (-(8 * Real.pi ^ 2 * nu * t)) *",
+     "$e^{-8\\pi^2\\nu t}$ times"
+    ],
+    [
+     "∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2",
+     "the same integral at the start, $\\int |u_0(x) - m|^2\\,dx$."
+    ]
+   ],
+   "traps": [
+    "The mean that is taken away on the left side is the mean of the start $u_0$, not of $v$ at the time $t$. The two are equal, and the proof shows it. The statement does not say it.",
+    "The integral over the box is the mean, because the box has volume 1.",
+    "The bound is for the integral of the square. The speed itself, in this measure, has the factor $e^{-4\\pi^2\\nu t}$.",
+    "In $8\\pi^2$ a size of the box is hidden: it has side 1. For a box of side $L$ the rate is $8\\pi^2\\nu/L^2$. This is our own conversion, not proved in Lean.",
+    "Lean gives the value 0 to an integral that does not exist. Here $v$ and $u_0$ are smooth and the box is bounded, so the integrals exist.",
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same."
+   ],
+   "weak": [
+    "It assumes a smooth solution up to the time $T$. That one exists is not said. In space, whether it always does is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+    "It says nothing about single points: the speed at one point may still grow for a while.",
+    "With $\\nu = 0$ it says only that the stirring does not grow, and not that it fades.",
+    "It does not say that the rate is the best one. Our tests prove that in Lean, for every dimension from 2 on.",
+    "The flow repeats in a box without walls, and there is no outside force. A real cup has walls.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
+   "id": "ns-space-trouble-early",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space, and integrals over a box",
+   "words": "Let $\\nu > 0$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations in space without force, for $0 \\le t < T$, periodic with period 1 in each coordinate, with the start $u_0$. Let $E$ be the integral of $|u_0|^2$ over the unit box, and suppose that $T > E/(2\\nu^3)$. Then there is a smooth periodic solution $(v',p')$ without force for all $t \\ge 0$, with the same start, and $v' = v$ for $0 \\le t < T$.",
+   "bridge": "“Trouble” means that a smooth flow cannot go on. “Early” means no later than the time $E/(2\\nu^3)$. The statement says it the other way round: a flow that is smooth before some $T$ beyond that time goes on for ever.",
+   "shows": "The condition on the time $T$, and what follows from it, for a flow that is smooth for $0 \\le t < T$",
+   "tex": "\\frac{1}{2\\nu^3} \\int_{[0,1)^3} |u_0(x)|^2\\,dx < T \\quad\\Longrightarrow\\quad v \\text{ goes on smoothly for all } t \\ge 0",
+   "lines": [
+    [
+     "theorem trouble_only_early {nu T : ℝ} (hnu : 0 < nu)",
+     "Let $\\nu > 0$ be the viscosity, or friction, and let $T$ be a time."
+    ],
+    [
+     "{u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}",
+     "Let $u_0$ be a flow in space, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t < T$, with the start $u_0$. `Ico 0 T` holds the times from 0 up to $T$, without $T$ itself."
+    ],
+    [
+     "(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T) :",
+     "Assume also that $T$ is later than $E/(2\\nu^3)$, where $E$ is the integral of $|u_0(x)|^2$ over the box $[0,1)^3$."
+    ],
+    [
+     "∃ v' p', NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v' p' ∧",
+     "Then there are a velocity $v'$ and a pressure $p'$ that are a smooth periodic solution for all times $t \\ge 0$, with the same viscosity and the same start. The `0` is the outside force: it is 0 everywhere and at all times."
+    ],
+    [
+     "∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t",
+     "And before $T$ the new velocity is the old one, at every place."
+    ]
+   ],
+   "traps": [
+    "That the flow is smooth up to $T$ is a condition. The theorem does not say that any flow lasts that long.",
+    "Nothing is assumed about the time $T$ itself, not even that the flow stays bounded near it.",
+    "In $E/(2\\nu^3)$ a size of the box is hidden: it has side 1. For a box of side $L$, with $E$ the integral over that box, the time is $LE/(2\\nu^3)$. This is our own conversion, not proved in Lean.",
+    "$E$ counts the mean velocity too. A strong even wind makes $E$ large, although it does no harm. So the time is not the best one.",
+    "Only the velocity stays the same before $T$. The pressures $p$ and $p'$ may differ by a number that depends on the time.",
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same."
+   ],
+   "weak": [
+    "It says nothing about what happens before $E/(2\\nu^3)$. It does not say that some flow breaks down there, and not that none does. This is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+    "The time can be very long. For water in a box of one metre, with a speed of about 10 centimetres per second, it is about 160 million years. This is worked out by hand from the formula. A second theorem in our files gives a much shorter time, about 4 days here. It is not part of this statement.",
+    "It does not say that the time is the best one.",
+    "It does not say at which moment the flow becomes slow.",
+    "The flow repeats in a box, there is no outside force, and the viscosity is above 0. Others proved this in Lean before us for flows that repeat, with viscosity 1, mean velocity 0 and a shorter time. For all of space, others proved a theorem of this kind before us too.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
+   "id": "ns-space-certificate",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space, derivatives of vector fields, and integrals over a box",
+   "words": "Let $\\nu > 0$, and let $u_0$ be a smooth field in space without divergence, periodic with period 1 in each coordinate. Let $w$ and $q$ be smooth and periodic for $0 \\le t \\le T$, with $\\operatorname{div} w = 0$. Let $G$ and $H$ bound the operator norms of the first and second derivatives of $w$. Let $R$ bound the integral over the unit box of $|r|^2$, where $r = \\partial_t w + (w\\cdot\\nabla)w - \\nu\\Delta w + \\nabla q$. Let $Y_0$ be the squared $H^1$ size of $u_0 - w(0)$ over the box, and $E$ the integral of $|u_0|^2$. If $e^{(4G+2H+\\nu)T}(Y_0 + 3RT/\\nu) < 16\\nu^2$ and $T > E/(2\\nu^3)$, then there is a smooth periodic solution without force for all $t \\ge 0$ with the start $u_0$.",
+   "bridge": "The “approximate flow” is the pair $(w,q)$. It need not solve the equations. What it misses is $r$. “Can show” means: if the inequality holds, the exact flow is smooth for all $t \\ge 0$. If it fails, nothing follows.",
+   "shows": "The two conditions on the numbers, and what follows from them",
+   "tex": "e^{(4G+2H+\\nu)T}\\Big(Y_0+\\frac{3R}{\\nu}T\\Big)<16\\nu^2 \\ \\text{ and }\\ \\frac{E}{2\\nu^3}<T \\quad\\Longrightarrow\\quad \\text{a smooth flow from } u_0 \\text{ for all } t\\ge 0",
+   "lines": [
+    [
+     "theorem space_certificate {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3}",
+     "Let $\\nu > 0$ be the viscosity, or friction, let $T$ be a time, and let $u_0$ be a field in space."
+    ],
+    [
+     "(hu₀ : InitialVelocityConditionPeriodic u₀)",
+     "Assume that $u_0$ is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "{w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}",
+     "Let $w$ be a velocity and $q$ a pressure that change with time."
+    ],
+    [
+     "(hw : IsApprox T w q) {G H R : ℝ}",
+     "Assume that $(w,q)$ is an approximate flow for $0 \\le t \\le T$: smooth, periodic, and $w$ without divergence. Nothing is said about the equation of motion. Let $G$, $H$ and $R$ be three numbers."
+    ],
+    [
+     "(hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)",
+     "Assume that the first derivative of $w$ in space has at most the size $G$, at every place and every time from 0 to $T$. The size is the operator norm."
+    ],
+    [
+     "(hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)",
+     "Assume the same for the second derivative, with $H$."
+    ],
+    [
+     "(hR : ∀ t ∈ Icc 0 T, ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖residual nu T w q x t‖ ^ 2 ≤ R)",
+     "Assume that the integral of $|r|^2$ over the box $[0,1)^3$ is at most $R$, at every time from 0 to $T$. Here $r$ is what $w$ and $q$ miss in the equation of motion."
+    ],
+    [
+     "(h : Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x => u₀ x - w x 0) + 3 * R / nu * T) < 16 * nu ^ 2)",
+     "Assume the inequality $e^{(4G+2H+\\nu)T}(Y_0 + \\frac{3R}{\\nu}T) < 16\\nu^2$. $Y_0$ is the size of $u_0 - w(0)$: the integral of its square over the box, plus the same for its three partial derivatives."
+    ],
+    [
+     "(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T) :",
+     "Assume also that $T$ is later than $E/(2\\nu^3)$, where $E$ is the integral of $|u_0(x)|^2$ over the box."
+    ],
+    [
+     "∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p",
+     "Then there are a velocity $v$ and a pressure $p$ that are a smooth periodic solution for all times $t \\ge 0$, with the start $u_0$. The `0` is the outside force: it is 0 everywhere and at all times."
+    ]
+   ],
+   "traps": [
+    "$w$ need not solve the equations. The pressure $q$ need not be the true pressure either; it may be 0.",
+    "`size` has no square root. It is the squared $H^1$ norm, so $Y_0$ is a squared distance.",
+    "$R$ bounds an integral at each time, and not an integral over time.",
+    "The derivative in time at $0$ and at $T$ is one-sided. That $T > 0$ is not written, but it follows from the condition on $T$, since $E \\ge 0$.",
+    "$E$ belongs to the true start $u_0$, not to $w$. It counts the mean velocity too.",
+    "The constants 4, 2, 3 and 16 are for period 1. For a box of another size they change.",
+    "`IsApprox`, `residual` and `size` are definitions made for this project."
+   ],
+   "weak": [
+    "It is about one start at a time. It does not say that every start has a smooth flow for ever. This is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+    "If the inequality fails, nothing follows. Toromi, a Lean project by Adam Hyland, has a certificate with a converse. This statement has none.",
+    "It does not say how to find a good approximate flow, or that there is one.",
+    "The conclusion does not say how close the exact flow stays to the approximate one. The proof does give a bound up to $T$.",
+    "It does not say that the constants are the best ones. For steep flows the factor $e^{(4G+2H+\\nu)T}$ is very large.",
+    "Others proved this in Lean before us, for viscosity 1 and mean velocity 0.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
@@ -1693,6 +1915,9 @@
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessRn": "Also, at each time $t \\ge 0$, $v$ is square-integrable (`MemLp … 2`), and one number $E$ bounds the integral of $|v|^2$ at all these times.",
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessPeriodic": "Also, $v$ and $p$ are periodic in space at every time $t \\ge 0$.",
   "PeriodicSolutionOn:PeriodicSolutionOn": "$(v,p)$ is a smooth periodic solution without force for the times in the set $J$. At all $x$ and all $t$ in $J$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p$ and $\\operatorname{div} v = 0$. At time 0, $v = u_0$. Both $v$ and $p$ are smooth on $\\mathbb{R}^n \\times J$ and periodic in space at every time in $J$. `derivWithin … J` is the time derivative, one-sided at an end of $J$.",
+  "ApproximateFlow:IsApprox": "$w$ stands in the place of the velocity and $q$ in the place of the pressure, for $0 \\le t \\le T$. Both are smooth in space and time together, up to both ends, and periodic in space with period 1. $w$ has divergence 0. The equation of motion is not asked for.",
+  "ApproximateFlow:residual": "What $w$ and $q$ miss in the equation of motion: $\\partial_t w + (w\\cdot\\nabla)w - \\nu\\Delta w + \\nabla q$. For an exact flow without force this is 0. `derivWithin … (Icc 0 T)` is the time derivative, one-sided at $t = 0$ and at $t = T$.",
+  "ApproximateFlow:size": "The integral of $|u|^2$ over the box $[0,1)^3$, plus the integrals of $|\\partial_i u|^2$ for the three directions. It is the square of the $H^1$ norm on the box; no root is taken. `EuclideanSpace.single i 1` is the unit vector in the direction $i$.",
   "Erdos889:v": "`(n + k).primeFactors` is the set of primes that divide $n+k$, each once. For $n + k = 0$ Lean takes the empty set, although every prime divides 0. `filter` keeps those $p$ that divide no $n+i$ with $i$ in `range k`, which is $0, 1, \\dots, k-1$. `card` counts them. For $k = 0$ nothing is excluded, so for $n > 0$, $v(n,0)$ is the number of primes that divide $n$; $v(0,0) = 0$.",
   "Erdos889:v₀": "The supremum of $v(n,k)$ over all natural $k$. It lives in `ℕ∞`, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.",
   "Erdos269:HasPrimeFactorsIn": "$n > 0$, and every prime that divides $n$ is in $P$. The number 1 qualifies.",

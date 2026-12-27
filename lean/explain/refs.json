@@ -639,6 +639,143 @@
     "text": "Our own file of tests. The order of the string 100 survives the way from one machine to the other, in exactly 10 steps. A question that always has the answer yes does not reduce to one that always has the answer no. The file is not part of the proof.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/CompositionTest.lean"
   },
+  "poincare-wirtinger": {
+    "label": "The Poincaré–Wirtinger inequality",
+    "kind": "term",
+    "text": "If a quantity repeats with period $1$ and its mean is $0$, then it cannot be large without being steep: $4\\pi^2 \\int |f|^2 \\le \\int |\\nabla f|^2$. The single wave $\\sin 2\\pi x$ gives equality. So $4\\pi^2$ is the best number."
+  },
+  "paper-ns-energy-cancellation": {
+    "label": "The cancellation of the energy",
+    "kind": "paper",
+    "text": "Another theorem of this site. For a periodic flow without divergence, the part where the flow carries itself along adds nothing to the energy of the whole box.",
+    "url": "https://lean.tlatoani.net/p/ns-energy-cancellation/"
+  },
+  "paper-theorem-b-decay": {
+    "label": "Fading of small flows in theorem-b",
+    "kind": "paper",
+    "text": "A Lean proof by Konstantinos Tsantakos, by 2 September 2026. For small starts in space without mean velocity, the energy of the flow falls at least like $e^{-2\\nu t}$, in units where the box has side $2\\pi$. In our units this is our rate. We read the statement and did not build it. Our proof does not use it.",
+    "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean#L254"
+  },
+  "paper-rest-test": {
+    "label": "The rate is exact: our test in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. The layers $c + e^{-4\\pi^2\\nu t}\\sin(2\\pi(x_j - c_j t))\\,e_i$ solve the equations. For them the theorem holds with equality at every time. So in dimension $2$ and above no rate larger than $8\\pi^2$ is true for all flows (`rate_sharp`). The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/RestTest.lean"
+  },
+  "paper-leray-structure": {
+    "label": "Leray’s paper of 1934",
+    "kind": "paper",
+    "text": "Jean Leray studied flows with friction in all of space. He allowed solutions that may not be smooth at all times. Later texts say that he showed them to be smooth from some time on. We did not read the paper itself.",
+    "url": "https://doi.org/10.1007/bf02547354"
+  },
+  "paper-toromi-endpoint": {
+    "label": "An end comes early, in Toromi",
+    "kind": "paper",
+    "text": "A Lean theorem by Adam Hyland, dated 10 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. If such a flow ends, it ends no later than $2519/1200$ times its energy at the start, in a box of side $2\\pi$. The energy is the mean of the squared speed there. In our units this is about $E/(742\\,\\nu^3)$, by hand. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31"
+  },
+  "paper-toromi-small": {
+    "label": "Small starts in Lean: Toromi",
+    "kind": "paper",
+    "text": "A Lean project by Adam Hyland, dated 10 December 2026. For viscosity $1$, period $2\\pi$ and mean velocity $0$, a flow lasts for ever if the sum of $|\\hat u(k)|/|k|$ over all waves is below $2$. Another theorem there bounds this sum by the total steepness. Toromi measures steepness by the squares of all nine slopes. We use the square of the steepest change in any direction, which is at least a third of that sum. Together, by hand, the two theorems allow at least about $120\\,\\nu^2$ in our measure. We read both and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86"
+  },
+  "paper-apulso-decay": {
+    "label": "The energy fades, in A pulso",
+    "kind": "paper",
+    "text": "A Lean theorem by Adam Hyland, dated 26 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. As long as the flow lasts, its energy falls at least like $e^{-2t}$, in a box of side $2\\pi$. In our units this is our rate. The balance of the energy behind it is in his project Toromi, dated 10 December 2026. We read both and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82"
+  },
+  "paper-tauceti-eventual": {
+    "label": "Smooth from some time on, in Tau Ceti",
+    "kind": "paper",
+    "text": "A Lean theorem of 7 December 2026, for flows with friction in all of space. The solutions satisfy the equations in an averaged sense. After the time $C\\,\\|u_0\\|^4/\\nu^5$ they are smooth, for some constant $C$ that is not named. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76"
+  },
+  "paper-ns-comes-to-rest": {
+    "label": "A flow comes to rest",
+    "kind": "paper",
+    "text": "Another theorem of this site. Left alone, a smooth periodic flow with friction comes to rest, apart from its mean velocity. The proof has the exact balance: the energy falls at the rate $2\\nu$ times the total steepness.",
+    "url": "https://lean.tlatoani.net/p/ns-comes-to-rest/"
+  },
+  "paper-early-more": {
+    "label": "Two more theorems in the same file",
+    "kind": "paper",
+    "text": "`trouble_only_early_log` gives the shorter time $(1 + \\ln\\max(1, 4\\pi^2E'/\\nu^2))/(8\\pi^2\\nu)$, where $E'$ is the energy without the mean velocity. `global_iff_past_early` says: a start has a smooth flow for ever exactly when it has one up to some time beyond $E/(2\\nu^3)$. Both are proved in Lean.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/Early.lean"
+  },
+  "paper-early-test": {
+    "label": "A flow that meets the conditions, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. For every viscosity it has a flow of sliding layers that is too steep at the start for the theorem on little steepness, and to which this theorem applies. That flow has a formula, so that it lasts is no news. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/EarlyTest.lean"
+  },
+  "paper-solresol-np": {
+    "label": "NP and reductions in lean-np-hardness",
+    "kind": "paper",
+    "text": "A Lean proof by solresol, dated 8 September 2026, with Mathlib’s machines. The theorem is `InNP.of_reduction`. The definition of a checker there is a little stricter than ours: it never accepts when the answer is no, however long the certificate is. We read it and did not build it.",
+    "url": "https://github.com/solresol/lean-np-hardness/blob/8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6/LeanNPHardness/VerifierTransport.lean#L56"
+  },
+  "paper-oma-np": {
+    "label": "NP and reductions in open-math-agents",
+    "kind": "paper",
+    "text": "A Lean proof credited to Sy-Zhang, with nearly the same definitions as ours. The theorem is `np_of_reduces`. Its checker rejects a certificate that is too long; ours cuts it. We could not read the date of the file. We read it and did not build it.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/8afc9a70198f3af27315ea64c3e877808f5e045a/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L4771"
+  },
+  "paper-reduction-to-p": {
+    "label": "If B is easy, then A is easy",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in P, then $A$ is in P. Its proof puts two machines in a row and counts the time.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-p/"
+  },
+  "paper-reduction-example": {
+    "label": "A reduction to follow by hand, in Lean",
+    "kind": "paper",
+    "text": "Question A: is there a 1 in the string? Question B: is the first bit a 1? The rule “leave out every 0” turns A into B. A machine does it in at most $2n + 2$ steps for a string of length $n$. The file has both machines, and gets by the theorem that A is in P. It is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/ReductionExample.lean"
+  },
+  "paper-closure-test": {
+    "label": "Our tests with certificates, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. One checker accepts only certificates with exactly two symbols, where at most one is allowed. So the right answer is always no, but without the cut the checker would say yes. With the cut it always says no. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/ClosureTest.lean"
+  },
+  "paper-ccrt": {
+    "label": "The paper with the idea",
+    "kind": "paper",
+    "text": "Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, on arXiv since 2006, published in 2007. If a computed flow is good enough, the true flow is smooth for the same time. If the true flow is smooth, a fine enough computation passes the test. The constants there have no numbers. We read the statements.",
+    "url": "https://arxiv.org/abs/math/0607181"
+  },
+  "paper-toromi-certificate": {
+    "label": "A certificate in Lean: Toromi",
+    "kind": "paper",
+    "text": "A Lean project by Adam Hyland, dated 10 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. Each start gets a number from $0$ to $1$. It is above $0$ exactly when the flow lasts for ever. An approximate flow gives a lower bound for it, and a search over finite lists of fractions finds the number as exactly as one likes. We read the theorems and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean"
+  },
+  "paper-ns-space-trouble-early": {
+    "label": "Trouble can only come early",
+    "kind": "paper",
+    "text": "Another theorem of this site. A smooth periodic flow in space that is smooth until after the time $E/(2\\nu^3)$ goes on smoothly for ever. $E$ is the integral of the squared speed over one box at the start.",
+    "url": "https://lean.tlatoani.net/p/ns-space-trouble-early/"
+  },
+  "paper-certificate-more": {
+    "label": "The finer form, in the same file",
+    "kind": "paper",
+    "text": "`certificate` lets $G$, $H$ and $R$ change with time. It takes any curve $B$ that starts above the distance, grows fast enough and stays at or below $16\\nu^2$. `certificate_global_log` joins it with a shorter time, the one with the logarithm. Both are proved in Lean.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Theorem.lean"
+  },
+  "paper-certificate-example": {
+    "label": "Three crossed waves, in Lean",
+    "kind": "paper",
+    "text": "Our own file of examples, for viscosity $1$. `gentle_global` is the example with strength $3/10$, from the theorem of this page. `waves_global` has strength $1$, from the finer form. Both starts were in reach of an earlier theorem in Toromi, by a conversion by hand. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Example.lean"
+  },
+  "paper-certificate-ball": {
+    "label": "Starts near a good start, in Lean",
+    "kind": "paper",
+    "text": "`global_open` in our files. If the flow from one start is smooth for ever, so are the flows from all allowed starts close enough to it. Close is meant in the $H^1$ distance. The file gives no simple number for “close enough”.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Ball.lean"
+  },
   "paper-pnp-complement": {
     "label": "The opposite question, in Lean",
     "kind": "paper",
@@ -662,12 +799,6 @@
     "kind": "paper",
     "text": "Our own file of tests. Every allowed start meets the condition after its velocity is multiplied by some small factor above $0$. For every viscosity there is such a start that is not the same everywhere, a shear flow made of one sine wave. The file is not part of the proof.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/NS3D/SlowFlowTest.lean"
-  },
-  "paper-toromi-small": {
-    "label": "Small starts in Lean: Toromi",
-    "kind": "paper",
-    "text": "A Lean project by Adam Hyland, dated 10 December 2026. For viscosity $1$, period $2\\pi$ and mean velocity $0$, a flow lasts for ever if the sum of $|\\hat u(k)|/|k|$ over all waves is below $2$. Another theorem there bounds this sum by the total steepness. Together, by hand, they allow about $371\\,\\nu^2$ in our units. We read both and did not build them. Our proof does not use them.",
-    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86"
   },
   "paper-theorem-b": {
     "label": "Small starts in Lean: theorem-b",

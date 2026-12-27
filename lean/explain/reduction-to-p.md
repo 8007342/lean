@@ -8,6 +8,8 @@ In the theorem, $A$ and $B$ are yes-or-no questions about strings of bits. The t
 
 The theorem says: if $A$ reduces to $B$, and $B$ is in P, then $A$ is in P. It does not say that $B$ is in P. That is a condition. And it does not say anything about whether P and NP are equal.
 
+Here is an example. Question $A$: is there a 1 in the string? Question $B$: is the first bit a 1? The rule “leave out every 0” turns $A$ into $B$. For $0110$ it gives $11$, and both answers are yes. For $000$ it gives the empty string, and both are no. [Our files in Lean](ref:paper-reduction-example) have machines for the rule and for $B$, and get from the theorem that $A$ is in P. This $A$ is easy without the detour. It is an example to follow by hand.
+
 ## One machine out of two
 lean: joinTM, embedTMRedirectHalt, embedTMRedirectHalt_outputsInTime
 

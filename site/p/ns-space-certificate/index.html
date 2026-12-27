@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An approximate flow can show that the exact one lasts for ever · Lean progress board</title><meta name="description" content="The exact flow of a fluid can almost never be written down. A computer finds something close to it. Can that prove anything about the exact flow? Sometimes it can. The fluid has friction, and no force pushes it from outside. Take a smooth start in space that repeats in every direction, and an approximate flow for a certain time. Work out four numbers: how far it starts from the true start, how steep it is, how fast its slopes change, and how much it misses in the equation. Put them into one inequality. If the inequality holds, the exact flow is smooth for ever. The time must be long enough, and the start says how long. This is about one start at a time. If the inequality fails, the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#2b6a5c;--ad:#92d6c5"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">43 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 43 known theorems</p><ol><li><span>Statement in Lean</span> <b>43 of 43</b><span class="mb" aria-hidden="true"><i style="flex:43"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>43 of 43</b><span class="mb" aria-hidden="true"><i style="flex:43"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>43 of 43</b><span class="mb" aria-hidden="true"><i style="flex:43"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 43</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:43"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Navier–Stokes equations <span class="gn">19 of 19 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-global/"><span class="mn">In the plane, a smooth flow can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow in a repeating box can go on smoothly for ever. In space, without outside force, whether that is always so is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-short-time/"><span class="mn">In space, a smooth flow stays smooth for a short time</span> <span class="mc">In space, a smooth flow in a repeating box stays smooth for a short time. Whether it always stays smooth later is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-continuation/"><span class="mn">In space, a flow can only break down where its steepness has no bound</span> <span class="mc">In space, a smooth flow goes on as long as its total steepness stays bounded. Whether it always does is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-spin/"><span class="mn">In space, a flow can only break down if its spin grows without bound</span> <span class="mc">In space, a smooth flow can only break down if its spin grows without bound. It does not say that any flow does.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-slow/"><span class="mn">In space, a flow with little steepness at the start stays smooth for ever</span> <span class="mc">In space, a flow whose total steepness is small at the start can go on smoothly for ever. About steeper starts this says nothing.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-comes-to-rest/"><span class="mn">Left alone, a flow with friction comes to rest</span> <span class="mc">Stir the tea and wait. In equal times, friction takes away at least the same share of the stirring. The mean wind stays. That a smooth flow lasts is assumed.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-trouble-early/"><span class="mn">In a flow with friction, trouble can only come early</span> <span class="mc">Friction uses up the energy. If a flow in space is still smooth after a time that you can work out, it is smooth for ever. What happens before is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-certificate/" aria-current="page"><span class="mn">An approximate flow can show that the exact one lasts for ever</span> <span class="mc">An approximate flow from a computer, and one inequality. If it holds, the exact flow is smooth for ever. This is about one start at a time. If it fails, nothing follows.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-same-height/"><span class="mn">In space, a flow that is the same at every height never breaks down</span> <span class="mc">In space, a smooth flow that is the same at every height never breaks down, with friction or without. It may rise and sink. Other flows are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-frictionless/"><span class="mn">In the plane, a smooth flow without friction can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow can go on smoothly for ever, even without friction. Clay’s problem asks for friction, and is about space.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-frictionless-short/"><span class="mn">In space, a smooth flow without friction stays smooth for a short time</span> <span class="mc">In space, a smooth flow without friction stays smooth for a short time. A proof of 2026 says that some such flows break down later.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-friction-to-zero/"><span class="mn">In the plane, a flow with little friction stays close to the one without</span> <span class="mc">In the plane, start a flow with little friction and the same flow with none. For any fixed time, the limit on their distance shrinks with the friction. The distance is an average over the box.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-friction-to-zero/"><span class="mn">In space, a flow with little friction stays close to the one without, for a short time</span> <span class="mc">In space, for a short time, flows with less and less friction come as close as you like to the flow without friction. Later times are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-helicity/"><span class="mn">In space, a flow without friction keeps its helicity</span> <span class="mc">In a smooth flow without friction, the lines of spin stay linked as they are. One number records it, the helicity, and it never changes.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Computation <span class="gn">3 of 3 checked</span></summary>
+<ul><li><a href="/p/p-in-np/"><span class="mn">What is quick to answer is quick to check: P lies inside NP</span> <span class="mc">What is quick to answer is quick to check. This is the easy direction, and does not settle P versus NP.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-p/"><span class="mn">If A reduces to B, and B is easy, then A is easy</span> <span class="mc">A quick translator and a quick answerer make a quick answer. If B is easy, so is every question that translates into B. It does not say that B is easy.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-np/"><span class="mn">If A reduces to B, and a yes of B is quick to check, then so is a yes of A</span> <span class="mc">If a yes of B is quick to check, so is a yes of every question that translates into B. A hint that is too long is cut first. Nothing here is quick to answer.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Fermat’s equations <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/known/fermat-last-theorem/"><span class="mn">Fermat’s Last Theorem</span> <span class="mc">No two cubes add up to a cube, and so on for every power above two. Proved in 1995, and in Lean in 2026, elsewhere.</span> <span class="ms m-elsewhere">Proved in Lean elsewhere, not here</span></a></li><li><a href="/p/fermat-right-triangle/"><span class="mn">Fermat’s right-triangle theorem</span> <span class="mc">No right triangle with whole sides has an area that is a square. Fermat’s own proof, by descent.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/schur-fermat-mod-p/"><span class="mn">Schur’s theorem: Fermat’s equation modulo a prime</span> <span class="mc">Fermat’s equation has solutions in remainders for every large prime. So remainders alone can never prove Fermat.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: the primes never run out</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A sketch. The dashed line is the approximate flow. The exact one stays between the two thin lines, which move apart with time. The theorem says when this goes on long enough." focusable="false">
+<path class="si" d="M12 29.3 L14.3 29.8 L16.5 30.5 L18.8 31.3 L21.1 32.2 L23.3 33.2 L25.6 34.3 L27.9 35.4 L30.1 36.5 L32.4 37.7 L34.7 38.8 L36.9 39.9 L39.2 41 L41.5 42 L43.7 43 L46 43.8 L48.3 44.6 L50.5 45.3 L52.8 45.9 L55.1 46.4 L57.3 46.8 L59.6 47.1 L61.9 47.3 L64.1 47.3 L66.4 47.3 L68.7 47.1 L70.9 46.9 L73.2 46.5 L75.5 46 L77.7 45.5 L80 44.8 L82.3 44.1 L84.5 43.3 L86.8 42.4 L89.1 41.4 L91.3 40.4 L93.6 39.4 L95.9 38.3 L98.1 37.2 L100.4 36 L102.7 34.8 L104.9 33.6 L107.2 32.3 L109.5 31.1 L111.7 29.8 L114 28.6 L116.3 27.3 L118.5 26.1 L120.8 24.8 L123.1 23.5 L125.3 22.3 L127.6 21 L129.9 19.8 L132.1 18.6 L134.4 17.3 L136.7 16.1 L138.9 14.9 L141.2 13.7 L143.5 12.4 L145.7 11.2 L148 10"/>
+<path class="si" d="M12 35.5 L14.3 36.5 L16.5 37.7 L18.8 39 L21.1 40.4 L23.3 42 L25.6 43.6 L27.9 45.3 L30.1 47 L32.4 48.8 L34.7 50.6 L36.9 52.3 L39.2 54 L41.5 55.7 L43.7 57.4 L46 59 L48.3 60.5 L50.5 62 L52.8 63.4 L55.1 64.7 L57.3 65.9 L59.6 67 L61.9 68 L64.1 69 L66.4 69.9 L68.7 70.6 L70.9 71.3 L73.2 72 L75.5 72.5 L77.7 73 L80 73.5 L82.3 73.8 L84.5 74.2 L86.8 74.5 L89.1 74.7 L91.3 75 L93.6 75.2 L95.9 75.4 L98.1 75.6 L100.4 75.9 L102.7 76.1 L104.9 76.3 L107.2 76.6 L109.5 76.9 L111.7 77.3 L114 77.6 L116.3 78.1 L118.5 78.5 L120.8 79 L123.1 79.6 L125.3 80.2 L127.6 80.9 L129.9 81.7 L132.1 82.5 L134.4 83.3 L136.7 84.3 L138.9 85.3 L141.2 86.3 L143.5 87.4 L145.7 88.6 L148 89.8"/>
+<path class="si" d="M12 32.4 L14.3 33.1 L16.5 34.1 L18.8 35.1 L21.1 36.3 L23.3 37.6 L25.6 38.9 L27.9 40.3 L30.1 41.8 L32.4 43.2 L34.7 44.7 L36.9 46.1 L39.2 47.5 L41.5 48.9 L43.7 50.2 L46 51.4 L48.3 52.6 L50.5 53.7 L52.8 54.6 L55.1 55.5 L57.3 56.4 L59.6 57.1 L61.9 57.7 L64.1 58.2 L66.4 58.6 L68.7 58.9 L70.9 59.1 L73.2 59.2 L75.5 59.3 L77.7 59.2 L80 59.1 L82.3 59 L84.5 58.7 L86.8 58.4 L89.1 58.1 L91.3 57.7 L93.6 57.3 L95.9 56.9 L98.1 56.4 L100.4 55.9 L102.7 55.4 L104.9 55 L107.2 54.5 L109.5 54 L111.7 53.6 L114 53.1 L116.3 52.7 L118.5 52.3 L120.8 51.9 L123.1 51.6 L125.3 51.3 L127.6 51 L129.9 50.7 L132.1 50.5 L134.4 50.3 L136.7 50.2 L138.9 50.1 L141.2 50 L143.5 49.9 L145.7 49.9 L148 49.9" stroke-dasharray="3 4"/>
+<path class="sa" d="M12 31.8 L14.3 32.5 L16.5 33.3 L18.8 34.2 L21.1 35.2 L23.3 36.4 L25.6 37.5 L27.9 38.8 L30.1 40 L32.4 41.3 L34.7 42.5 L36.9 43.8 L39.2 44.9 L41.5 46.1 L43.7 47.2 L46 48.2 L48.3 49.1 L50.5 50 L52.8 50.8 L55.1 51.5 L57.3 52.1 L59.6 52.6 L61.9 53 L64.1 53.3 L66.4 53.5 L68.7 53.7 L70.9 53.8 L73.2 53.8 L75.5 53.7 L77.7 53.6 L80 53.4 L82.3 53.2 L84.5 52.9 L86.8 52.7 L89.1 52.4 L91.3 52 L93.6 51.7 L95.9 51.4 L98.1 51.1 L100.4 50.9 L102.7 50.7 L104.9 50.5 L107.2 50.3 L109.5 50.2 L111.7 50.2 L114 50.2 L116.3 50.3 L118.5 50.4 L120.8 50.7 L123.1 51 L125.3 51.4 L127.6 51.8 L129.9 52.4 L132.1 53 L134.4 53.7 L136.7 54.5 L138.9 55.3 L141.2 56.3 L143.5 57.2 L145.7 58.3 L148 59.4"/>
+<circle class="ft" cx="148" cy="59.4" r="4"/>
+</svg></div><div>
+<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>An approximate flow can show that the exact one lasts for ever</h1></div></div>
+<section aria-label="The result in words"><p class="lead">The exact flow of a fluid can almost never be written down. A computer finds something close to it. Can that prove anything about the exact flow? Sometimes it can. The fluid has friction, and no force pushes it from outside. Take a smooth start in space that repeats in every direction, and an approximate flow for a certain time. Work out four numbers: how far it starts from the true start, how steep it is, how fast its slopes change, and how much it misses in the equation. Put them into one inequality. If the inequality holds, the exact flow is smooth for ever. The time must be long enough, and the start says how long. This is about one start at a time. If the inequality fails, the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Known, not new. The idea is in a paper by Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, published in 2007. In Lean, Toromi by Adam Hyland had such a certificate before us, dated 10 December 2026. Toromi also has the converse, and ours has not. The theorem does not settle Clay’s prize problem, because it is about one start at a time.</p>
+<p>Check it at: <a href="https://arxiv.org/abs/math/0607181">The paper with the idea</a>; <a href="https://arxiv.org/abs/1104.3832">Morosi and Pizzocchero: explicit numbers</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan, the statement, the proof and the examples. At the same time a subagent of Claude searched for what others had, and found Toromi. The proof uses earlier theorems of this site: a flow goes on while its steepness is bounded, and trouble can only come early. Another subagent of Claude wrote this page. Antigravity (Google), an AI of another make, attacked the statement and the proof on 27 December 2026. It worked out the constants again. It also looked at the ends of the time, at the signs, and at whether some flow meets the conditions. It found no error in the mathematics. It did not make a second Lean proof. Some older lemmas on short times, which this proof uses, were proved by Antigravity itself.</p>
+<p>Other Lean proofs: This was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It is about flows that repeat, with viscosity 1 and mean velocity 0. It gives each start a number from 0 to 1, and the number is above 0 exactly when the flow lasts for ever. An approximate flow gives a lower bound for this number. If the bound is above 0, that is a certificate. Toromi also proves the converse: a search over finite lists of fractions finds a certificate for every flow that lasts for ever. Ours has no converse. It measures distance in another way, so neither inequality contains the other. What ours adds is small. It is for every viscosity above 0 and every mean velocity, in the definitions of Clay’s problem. New units and a moving frame would carry Toromi’s theorem there too, on paper. Several papers have the idea without Lean, from 2006 on. We searched the text of public Lean projects, and the web, on 27 December 2026. In the other projects we found no such certificate for the equations with friction. The data of the Palomar registry could not be opened. We built none of the code. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>5cfbf03625560af6380d75cfaad2ae5bb5baab4f5aa3f6fd49ff4c350fdf1fb0</code></dd></div>
+<div><dt>Fingerprint of the definitions in ApproximateFlow.lean (SHA-256)</dt><dd><code>a59e31e734607f2e6d2b4462eac26273597e35e03324d11f575f30f1b58ddc56</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 09:15 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: three crossed waves of strength 3/10, with viscosity 1. In the approximate flow each wave fades by itself, so it is not exact. The left side of the inequality is below 1, and 16 is allowed. The letters are those of <a href="#statement">the statement</a>.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/26e07273a58b672b5a16120fb2137b76347ad907/lean/LeanBoard/Certificate/Example.lean#L478">test 1</a>, <a href="https://github.com/8007342/lean/blob/26e07273a58b672b5a16120fb2137b76347ad907/lean/LeanBoard/Certificate/Example.lean#L464">test 2</a>, <a href="https://github.com/8007342/lean/blob/26e07273a58b672b5a16120fb2137b76347ad907/lean/LeanBoard/Certificate/Example.lean#L334">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpaceCertificate.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/ns-space-certificate/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>G</mi><mo>+</mo><mn>2</mn><mi>H</mi><mo>+</mo><mi>ν</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>T</mi></mrow></msup><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><mi>‖</mi><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><mi>w</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msubsup><mi>‖</mi><msup><mi>H</mi><mn class="tml-sml-pad">1</mn></msup><mn>2</mn></msubsup><mo>+</mo><mfrac><mrow><mn>3</mn><mi>R</mi></mrow><mi>ν</mi></mfrac><mi>T</mi><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo>&lt;</mo><mn>16</mn><msup><mi>ν</mi><mn>2</mn></msup><mo separator="true">,</mo><mtext> </mtext><mtext> </mtext><mi>T</mi><mo>&gt;</mo><mfrac><mn>1</mn><mrow><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup></mrow></mfrac><msub><mo movablelimits="false">∫</mo><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">[</mo><mn>0,1</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>3</mn></msup></mrow></msub><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><msub><mi>u</mi><mn>0</mn></msub><mtext> has a smooth periodic flow for all </mtext><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>e^{(4G+2H+\nu)T}\Big(\|u_0-w(0)\|_{H^1}^2+\frac{3R}{\nu}T\Big)&lt;16\nu^2,\ \ T&gt;\frac{1}{2\nu^3}\int_{[0,1)^3}|u_0(x)|^2\,dx\implies u_0 \text{ has a smooth periodic flow for all } t\ge 0</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpaceCertificate.lean">Known idea (Chernyshenko, Constantin, Robinson and Titi, 2007); statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>space_certificate</code></summary><div class="target" id="statement-SpaceCertificate">
+<pre class="shiki stmt"><code><span class="h3">/-- **An approximate flow as a certificate.** Take a flow in space with viscosity (friction) `ν > 0`, without outside</span>
+<span class="h3">force, which repeats with period 1 in every direction and starts as `u₀`. Suppose we have an approximate flow `(w, q)`</span>
+<span class="h3">for the times from 0 to `T`, found by a computer or by hand, and three numbers:</span>
+
+<span class="h3">* `G`, at least the size of the first derivative of `w` at every place and time (how steep `w` is),</span>
+<span class="h3">* `H`, at least the size of the second derivative of `w` at every place and time (how fast the slope of `w` changes),</span>
+<span class="h3">* `R`, at least the integral over one box, at every time, of the squared `residual`: what `w` misses in the equation.</span>
+
+<span class="h3">**If the inequality `h` holds, and `T` is later than `E / (2 ν³)`, then the exact flow from `u₀` is smooth for ever.**</span>
+<span class="h3">`E` is the integral of the squared starting speed over one box. In the inequality, `size (u₀ - w(0))` says how far `w`</span>
+<span class="h3">starts from `u₀`. The factor `e^((4G + 2H + ν)T)` says how much an error can grow. It is very large for a steep flow, so</span>
+<span class="h3">such a flow needs a very good approximation.</span>
+
+<span class="h3">One start needs only one good approximate flow, and a finite calculation can check the inequality. This does not settle</span>
+<span class="h3">the prize problem: whether every start has a smooth flow for ever is not settled. -/</span>
+<span class="h2">theorem</span><span class="h4"> space_certificate</span> {nu T : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) {u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {q : Space <span class="h1">3</span> → ℝ → ℝ}
+    (hw : IsApprox T w q) {G H R : ℝ}
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc <span class="h1">0</span> T, ∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖residual nu T w q x t‖ ^ <span class="h1">2</span> ≤ R)
+    (h : Real.exp ((<span class="h1">4</span> * G + <span class="h1">2</span> * H + nu) * T) * (size (<span class="h2">fun</span> x => u₀ x - w x <span class="h1">0</span>) + <span class="h1">3</span> * R / nu * T) &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span>)
+    (hT : (∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x‖ ^ <span class="h1">2</span>) / (<span class="h1">2</span> * nu ^ <span class="h1">3</span>) &#x3C; T) :
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-ApproximateFlow"><details class="decl" open><summary>Lean definition: <code>IsApprox</code></summary>
+<div class="target" id="decl-IsApprox"><pre class="shiki stmt"><code><span class="h3">/-- `(w, q)` is an approximate flow for the times from 0 to `T`: `w` in the place of the velocity, `q` in the place of</span>
+<span class="h3">the pressure. **It need not solve the equations of motion.** We ask only for the simple properties, which a finite sum</span>
+<span class="h3">of waves can have exactly. -/</span>
+<span class="h2">structure</span><span class="h4"> IsApprox</span> (T : ℝ) (w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>) (q : Space <span class="h1">3</span> → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 10 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of IsApprox"><code><span class="h3">  /-- `w` is smooth in space and time together, up to the times 0 and `T`. -/</span>
+  smooth : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : Space <span class="h1">3</span> × ℝ => w z.<span class="h1">1</span> z.<span class="h1">2</span>) (univ ×ˢ Icc <span class="h1">0</span> T)
+<span class="h3">  /-- So is `q`. -/</span>
+  smooth_q : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : Space <span class="h1">3</span> × ℝ => q z.<span class="h1">1</span> z.<span class="h1">2</span>) (univ ×ˢ Icc <span class="h1">0</span> T)
+<span class="h3">  /-- `w` repeats with period 1 in every direction. -/</span>
+  periodic : ∀ t ∈ Icc <span class="h1">0</span> T, IsOnePeriodic (w · t)
+<span class="h3">  /-- So does `q`. -/</span>
+  periodic_q : ∀ t ∈ Icc <span class="h1">0</span> T, IsOnePeriodic (q · t)
+<span class="h3">  /-- `w` neither spreads out nor piles up anywhere. -/</span>
+  div_free : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, divergence (w · t) x = <span class="h1">0</span></code></pre></div></details>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>residual</code></summary>
+<div class="target" id="decl-residual"><pre class="shiki stmt"><code><span class="h3">/-- **What is missing in the equation of motion:** `∂w/∂t + (w · ∇)w - νΔw + ∇q`, at the place `x` and the time `t`. For</span>
+<span class="h3">an exact flow with the pressure `q` this is 0 everywhere. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> residual</span> (nu T : ℝ) (w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>) (q : Space <span class="h1">3</span> → ℝ → ℝ) (x : Space <span class="h1">3</span>) (t : ℝ) :
+    Space <span class="h1">3</span> :=
+  derivWithin (w x ·) (Icc <span class="h1">0</span> T) t + fderiv ℝ (w · t) x (w x t) - nu • Δ (w · t) x + gradient (q · t) x</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>size</code></summary>
+<div class="target" id="decl-size"><pre class="shiki stmt"><code><span class="h3">/-- **How large a field is:** the integral over one box of its squared length, plus the integrals of the squared lengths</span>
+<span class="h3">of its three partial derivatives. (Its square root is called the H¹ norm.) Of a difference `u - w`, it is 0 for two</span>
+<span class="h3">equal smooth periodic fields, and small when both the fields and their slopes are close on average. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> size</span> (u : Space <span class="h1">3</span> → Space <span class="h1">3</span>) : ℝ :=
+  (∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u x‖ ^ <span class="h1">2</span>) +
+    ∑ i, ∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖fderiv ℝ u x (EuclideanSpace.single i <span class="h1">1</span>)‖ ^ <span class="h1">2</span></code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 840 512" width="840" height="512" role="group" aria-label="An approximate flow can show that the exact one lasts for ever: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-space-certificate"><path d="M420 78C420 92 420 92 420 106"/></g>
+<g class="e logic" data-a="ns-space-certificate" data-b="ns-space-certificate.certificate_global"><path d="M420 166C420 180 420 180 420 194"/><path class="ah" d="M420 194l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_global" data-b="ns-space-certificate.certificate_const"><path d="M420 222C420 236 420 236 420 250"/><path class="ah" d="M420 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.halfOpen_slice"><path d="M420 278C420 292 250 292 250 306"/><path class="ah" d="M250 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.ns3d_local_regularity_uniform"><path d="M420 278C420 292 420 292 420 306"/><path class="ah" d="M420 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.glue_restart"><path d="M420 278C420 292 590 292 590 306"/><path class="ah" d="M590 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.halfOpen_energy_le"><path d="M420 278C420 292 760 292 760 306"/><path class="ah" d="M760 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-certificate.dist_le_barrier"><path d="M420 278C420 292 80 292 80 306"/><path class="ah" d="M80 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.dist_le_barrier" data-b="ns-space-certificate.total_rate"><path d="M80 334C80 364 363.3 364 363.3 394"/><path class="ah" d="M363.3 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_pressure"><path d="M363.3 422C363.3 436 80 436 80 450"/><path class="ah" d="M80 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M363.3 422C363.3 436 250 436 250 450"/><path class="ah" d="M250 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M363.3 422C363.3 436 420 436 420 450"/><path class="ah" d="M420 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_fderiv"><path d="M363.3 422C363.3 436 590 436 590 450"/><path class="ah" d="M590 450l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-space-slow.sum_inv_freqNormSq3_sq_le"><path d="M363.3 422C363.3 436 760 436 760 450"/><path class="ah" d="M760 450l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="341" y="2" width="158" height="76" rx="14"/><text x="420" y="21"><tspan x="420">Navier–Stokes</tspan><tspan x="420" dy="16">existence and</tspan><tspan x="420" dy="16">smoothness</tspan><tspan class="sub" x="420" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-space_certificate" class="n theorem" data-n="ns-space-certificate"><rect x="305" y="106" width="230" height="60" rx="6"/><text x="420" y="125"><tspan x="420">An approximate flow can show</tspan><tspan x="420" dy="16">that the exact one lasts for</tspan><tspan x="420" dy="16">ever</tspan></text></a>
+<a href="#decl-certificate_global" class="n lemma" data-n="ns-space-certificate.certificate_global"><rect x="341" y="194" width="158" height="28" rx="6"/><text x="420" y="213" class="m"><tspan x="420">certificate_global</tspan></text></a>
+<a href="#decl-certificate_const" class="n lemma" data-n="ns-space-certificate.certificate_const"><rect x="341" y="250" width="158" height="28" rx="6"/><text x="420" y="269" class="m"><tspan x="420">certificate_const</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-halfOpen_slice" class="n lemma away" data-n="ns-space-continuation.halfOpen_slice"><rect x="171" y="306" width="158" height="44" rx="6"/><text x="250" y="325" class="m"><tspan x="250">halfOpen_slice</tspan><tspan class="sub" x="250" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-ns3d_local_regularity_uniform" class="n lemma away" data-n="ns-space-continuation.ns3d_local_regularity_uniform"><rect x="341" y="306" width="158" height="60" rx="6"/><text x="420" y="325" class="m"><tspan x="420">ns3d_local_</tspan><tspan x="420" dy="16">regularity_uniform</tspan><tspan class="sub" x="420" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-glue_restart" class="n lemma away" data-n="ns-space-continuation.glue_restart"><rect x="511" y="306" width="158" height="44" rx="6"/><text x="590" y="325" class="m"><tspan x="590">glue_restart</tspan><tspan class="sub" x="590" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-halfOpen_energy_le" class="n lemma away" data-n="ns-space-continuation.halfOpen_energy_le"><rect x="681" y="306" width="158" height="44" rx="6"/><text x="760" y="325" class="m"><tspan x="760">halfOpen_energy_le</tspan><tspan class="sub" x="760" dy="16">from In space, a flow…</tspan></text></a>
+<a href="#decl-dist_le_barrier" class="n lemma" data-n="ns-space-certificate.dist_le_barrier"><rect x="1" y="306" width="158" height="28" rx="6"/><text x="80" y="325" class="m"><tspan x="80">dist_le_barrier</tspan></text></a>
+<a href="#decl-total_rate" class="n lemma" data-n="ns-space-certificate.total_rate"><rect x="284.3" y="394" width="158" height="28" rx="6"/><text x="363.3" y="413" class="m"><tspan x="363.3">total_rate</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_pressure" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_pressure"><rect x="1" y="450" width="158" height="44" rx="6"/><text x="80" y="469" class="m"><tspan x="80">integral_box_pressure</tspan><tspan class="sub" x="80" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="171" y="450" width="158" height="60" rx="6"/><text x="250" y="469" class="m"><tspan x="250">integral_box_</tspan><tspan x="250" dy="16">transport</tspan><tspan class="sub" x="250" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="341" y="450" width="158" height="44" rx="6"/><text x="420" y="469" class="m"><tspan x="420">integral_box_viscous</tspan><tspan class="sub" x="420" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_fderiv" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_fderiv"><rect x="511" y="450" width="158" height="44" rx="6"/><text x="590" y="469" class="m"><tspan x="590">integral_box_fderiv</tspan><tspan class="sub" x="590" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-space-slow/#decl-sum_inv_freqNormSq3_sq_le" class="n lemma away" data-n="ns-space-slow.sum_inv_freqNormSq3_sq_le"><rect x="681" y="450" width="158" height="60" rx="6"/><text x="760" y="469" class="m"><tspan x="760">sum_inv_freqNormSq3_</tspan><tspan x="760" dy="16">sq_le</tspan><tspan class="sub" x="760" dy="16">from In space, a flow…</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 266 1104" width="266" height="1104" role="group" aria-label="An approximate flow can show that the exact one lasts for ever: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-space-certificate"><path d="M150 78C150 92 150 92 150 106"/></g>
+<g class="e logic" data-a="ns-space-certificate" data-b="ns-space-certificate.certificate_global"><path d="M150 166C150 180 165.7 180 165.7 194"/><path class="ah" d="M165.7 194l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_global" data-b="ns-space-certificate.certificate_const"><path d="M165.7 222C165.7 236 181.4 236 181.4 250"/><path class="ah" d="M181.4 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.halfOpen_slice"><path d="M181.4 278C181.4 292 185.6 292 185.6 306V334C185.6 348 166.3 348 166.3 362V390C166.3 404 147 404 147 418"/><path class="ah" d="M147 418l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.ns3d_local_regularity_uniform"><path d="M181.4 278C181.4 292 199.6 292 199.6 306V334C199.6 348 217.8 348 217.8 362V390C217.8 404 236 404 236 418V462C236 476 161 476 161 490"/><path class="ah" d="M161 490l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.glue_restart"><path d="M181.4 278C181.4 292 213.6 292 213.6 306V334C213.6 348 231.8 348 231.8 362V390C231.8 404 250 404 250 418V462C250 476 250 476 250 490V550C250 564 175 564 175 578"/><path class="ah" d="M175 578l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-continuation.halfOpen_energy_le"><path d="M181.4 278C181.4 292 227.6 292 227.6 306V334C227.6 348 245.8 348 245.8 362V390C245.8 404 264 404 264 418V462C264 476 264 476 264 490V550C264 564 264 564 264 578V622C264 636 189 636 189 650"/><path class="ah" d="M189 650l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.certificate_const" data-b="ns-space-certificate.dist_le_barrier"><path d="M181.4 278C181.4 292 96.6 292 96.6 306"/><path class="ah" d="M96.6 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.dist_le_barrier" data-b="ns-space-certificate.total_rate"><path d="M96.6 334C96.6 348 77 348 77 362"/><path class="ah" d="M77 362l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_pressure"><path d="M77 390C77 404 2 404 2 418V462C2 476 16 476 16 490V550C16 564 30 564 30 578V622C30 636 44 636 44 650V694C44 708 77 708 77 722"/><path class="ah" d="M77 722l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M77 390C77 404 16 404 16 418V462C16 476 30 476 30 490V550C30 564 44 564 44 578V622C44 636 58 636 58 650V694C58 708 166 708 166 722V782C166 796 119.1 796 119.1 810"/><path class="ah" d="M119.1 810l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M77 390C77 404 30 404 30 418V462C30 476 44 476 44 490V550C44 564 58 564 58 578V622C58 636 72 636 72 650V694C72 708 180 708 180 722V782C180 796 208.1 796 208.1 810V870C208.1 884 154.9 884 154.9 898"/><path class="ah" d="M154.9 898l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-periodic-uniqueness.integral_box_fderiv"><path d="M77 390C77 404 44 404 44 418V462C44 476 58 476 58 490V550C58 564 72 564 72 578V622C72 636 86 636 86 650V694C86 708 194 708 194 722V782C194 796 222.1 796 222.1 810V870C222.1 884 243.9 884 243.9 898V942C243.9 956 175 956 175 970"/><path class="ah" d="M175 970l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-space-certificate.total_rate" data-b="ns-space-slow.sum_inv_freqNormSq3_sq_le"><path d="M77 390C77 404 58 404 58 418V462C58 476 72 476 72 490V550C72 564 86 564 86 578V622C86 636 100 636 100 650V694C100 708 208 708 208 722V782C208 796 236.1 796 236.1 810V870C236.1 884 257.9 884 257.9 898V942C257.9 956 264 956 264 970V1014C264 1028 189 1028 189 1042"/><path class="ah" d="M189 1042l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="74" y="2" width="152" height="76" rx="14"/><text x="150" y="21"><tspan x="150">Navier–Stokes</tspan><tspan x="150" dy="16">existence and</tspan><tspan x="150" dy="16">smoothness</tspan><tspan class="sub" x="150" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-space_certificate" class="n theorem" data-n="ns-space-certificate"><rect x="35" y="106" width="230" height="60" rx="6"/><text x="150" y="125"><tspan x="150">An approximate flow can show</tspan><tspan x="150" dy="16">that the exact one lasts for</tspan><tspan x="150" dy="16">ever</tspan></text></a>
+<a href="#decl-certificate_global" class="n lemma" data-n="ns-space-certificate.certificate_global"><rect x="89.7" y="194" width="152" height="28" rx="6"/><text x="165.7" y="213" class="m"><tspan x="165.7">certificate_global</tspan></text></a>
+<a href="#decl-certificate_const" class="n lemma" data-n="ns-space-certificate.certificate_const"><rect x="105.4" y="250" width="152" height="28" rx="6"/><text x="181.4" y="269" class="m"><tspan x="181.4">certificate_const</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-halfOpen_slice" class="n lemma away" data-n="ns-space-continuation.halfOpen_slice"><rect x="71" y="418" width="152" height="44" rx="6"/><text x="147" y="437" class="m"><tspan x="147">halfOpen_slice</tspan><tspan class="sub" x="147" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-ns3d_local_regularity_uniform" class="n lemma away" data-n="ns-space-continuation.ns3d_local_regularity_uniform"><rect x="85" y="490" width="152" height="60" rx="6"/><text x="161" y="509" class="m"><tspan x="161">ns3d_local_</tspan><tspan x="161" dy="16">regularity_uniform</tspan><tspan class="sub" x="161" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-glue_restart" class="n lemma away" data-n="ns-space-continuation.glue_restart"><rect x="99" y="578" width="152" height="44" rx="6"/><text x="175" y="597" class="m"><tspan x="175">glue_restart</tspan><tspan class="sub" x="175" dy="16">from In space, a flow…</tspan></text></a>
+<a href="/p/ns-space-continuation/#decl-halfOpen_energy_le" class="n lemma away" data-n="ns-space-continuation.halfOpen_energy_le"><rect x="113" y="650" width="152" height="44" rx="6"/><text x="189" y="669" class="m"><tspan x="189">halfOpen_energy_le</tspan><tspan class="sub" x="189" dy="16">from In space, a flow…</tspan></text></a>
+<a href="#decl-dist_le_barrier" class="n lemma" data-n="ns-space-certificate.dist_le_barrier"><rect x="20.6" y="306" width="152" height="28" rx="6"/><text x="96.6" y="325" class="m"><tspan x="96.6">dist_le_barrier</tspan></text></a>
+<a href="#decl-total_rate" class="n lemma" data-n="ns-space-certificate.total_rate"><rect x="1" y="362" width="152" height="28" rx="6"/><text x="77" y="381" class="m"><tspan x="77">total_rate</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_pressure" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_pressure"><rect x="1" y="722" width="152" height="60" rx="6"/><text x="77" y="741" class="m"><tspan x="77">integral_box_</tspan><tspan x="77" dy="16">pressure</tspan><tspan class="sub" x="77" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="43.1" y="810" width="152" height="60" rx="6"/><text x="119.1" y="829" class="m"><tspan x="119.1">integral_box_</tspan><tspan x="119.1" dy="16">transport</tspan><tspan class="sub" x="119.1" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="78.9" y="898" width="152" height="44" rx="6"/><text x="154.9" y="917" class="m"><tspan x="154.9">integral_box_viscous</tspan><tspan class="sub" x="154.9" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_fderiv" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_fderiv"><rect x="99" y="970" width="152" height="44" rx="6"/><text x="175" y="989" class="m"><tspan x="175">integral_box_fderiv</tspan><tspan class="sub" x="175" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-space-slow/#decl-sum_inv_freqNormSq3_sq_le" class="n lemma away" data-n="ns-space-slow.sum_inv_freqNormSq3_sq_le"><rect x="113" y="1042" width="152" height="60" rx="6"/><text x="189" y="1061" class="m"><tspan x="189">sum_inv_freqNormSq3_</tspan><tspan x="189" dy="16">sq_le</tspan><tspan class="sub" x="189" dy="16">from In space, a flow…</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (36 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 65. <span class="key context"></span> is context, not proof. <a href="/graph/#ns-space-certificate">Walk through the whole graph</a>, with 3 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Take a start <math><msub><mi>u</mi><mn>0</mn></msub></math> in space: smooth, without divergence, and repeating with period <math><mn>1</mn></math> in every direction. The viscosity, or friction, is <math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math>, and nothing pushes the flow from outside. We would like to know if its flow stays smooth for ever. Nobody can write the exact flow down, except in special cases.</p>
+<p>But we may have an approximate flow <math><mi>w</mi></math>, from a computer or by hand. It need not solve the equations. The theorem gives one inequality between numbers. **If the inequality holds up to a time <math><mrow><mi>T</mi><mo>&gt;</mo><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, the exact flow is smooth for ever.** Here <math><mi>E</mi></math> is the integral of <math><mrow><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><msup><mi>|</mi><mn>2</mn></msup></mrow></math> over one box.</p>
+<p>**This is known, not new.** The idea is in a paper by <button type="button" class="ref" popovertarget="pv-ref-paper-ccrt" title="Paper or source: The paper with the idea">Chernyshenko, Constantin, Robinson and Titi</button>. In Lean, <button type="button" class="ref" popovertarget="pv-ref-paper-toromi-certificate" title="Paper or source: A certificate in Lean: Toromi">Toromi by Adam Hyland</button> had it before us, for viscosity <math><mn>1</mn></math> and mean velocity <math><mn>0</mn></math>. Toromi also proves the converse: every flow that lasts for ever has such a certificate. **Ours has no converse.** It is for every viscosity and every mean velocity, in the words of Clay’s problem.</p>
+<p>**What it does not say.** It speaks about one start at a time, and only if a good approximate flow is given. If the inequality fails, it says nothing. Whether every start has a smooth flow for ever is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here does not say if the claim is right or wrong.</p>
+<p>The plan: follow the distance between the exact flow and the approximate one. Show that it stays below a curve that we can work out.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Four numbers about the approximate flow <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>The approximate flow <math><mi>w</mi></math> must be smooth, repeat like <math><msub><mi>u</mi><mn>0</mn></msub></math>, and have no divergence. A finite sum of waves can have all this exactly. With it comes a pressure <math><mi>q</mi></math>, which may be <math><mn>0</mn></math>. Then we need:</p>
+<p>- <math><mi>G</mi></math>, at least the size of the first derivative of <math><mi>w</mi></math>, at every place and time up to <math><mi>T</mi></math>;
+- <math><mi>H</mi></math>, at least the size of the second derivative;
+- <math><mi>R</mi></math>, at least the integral of <math><mrow><mi>|</mi><mi>r</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> over one box, at every time. Here <math><mi>r</mi></math> is what <math><mi>w</mi></math> misses in the equation:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>r</mi><mo>=</mo><msub><mi>∂</mi><mi>t</mi></msub><mi>w</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>w</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>w</mi><mo>−</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>w</mi><mo>+</mo><mo form="prefix" stretchy="false">∇</mo><mi>q</mi><mo separator="true">;</mo></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>r = \partial_t w + (w\cdot\nabla)w - \nu\Delta w + \nabla q;</code></pre></details></div>
+<p class="cont">- <math><msub><mi>Y</mi><mn>0</mn></msub></math>, the distance at the start.</p>
+<p>We measure the distance between two flows by the integral over one box of the squared difference, plus the same for all first derivatives. Its square root is called the <math><msup><mi>H</mi><mn class="tml-sml-pad">1</mn></msup></math> distance.</p>
+<p>The inequality is</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>e</mi><mrow class="tml-sml-pad"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>G</mi><mo>+</mo><mn>2</mn><mi>H</mi><mo>+</mo><mi>ν</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>T</mi></mrow></msup><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.8em" maxsize="1.8em">(</mo><msub><mi>Y</mi><mn>0</mn></msub><mo>+</mo><mfrac><mrow><mn>3</mn><mi>R</mi></mrow><mi>ν</mi></mfrac><mspace width="0.1667em"></mspace><mi>T</mi><mo fence="true" form="postfix" symmetric="true" minsize="1.8em" maxsize="1.8em">)</mo></mrow><mo>&lt;</mo><mn>16</mn><mspace width="0.1667em"></mspace><msup><mi>ν</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>e^{(4G + 2H + \nu)T}\,\Big(Y_0 + \frac{3R}{\nu}\,T\Big) &lt; 16\,\nu^2.</code></pre></details></div>
+
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-2"><h3>Below a certain size, friction pays <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Let <math><mrow><mi>e</mi><mo>=</mo><mi>v</mi><mo>−</mo><mi>w</mi></mrow></math> be the difference between the exact flow and the approximate one, and let <math><mi>Y</mi></math> be its size. How fast can <math><mi>Y</mi></math> grow? The flow <math><mi>w</mi></math> stretches the difference, and <math><mi>r</mi></math> pushes it. Both effects are bounded by <math><mi>G</mi></math>, <math><mi>H</mi></math> and <math><mi>R</mi></math>.</p>
+<p>One term is dangerous: the difference also carries itself along. This term grows faster than <math><mi>Y</mi></math> does. But friction works against it, and as long as <math><mrow><mi>Y</mi><mo>≤</mo><mn>16</mn><msup><mi>ν</mi><mn>2</mn></msup></mrow></math>, friction pays for it completely. So below that size</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>Y</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mo>≤</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>G</mi><mo>+</mo><mn>2</mn><mi>H</mi><mo>+</mo><mi>ν</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.1667em"></mspace><mi>Y</mi><mo>+</mo><mfrac><mrow><mn>3</mn><mi>R</mi></mrow><mi>ν</mi></mfrac><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>Y' \le (4G + 2H + \nu)\,Y + \frac{3R}{\nu}.</code></pre></details></div>
+
+<p>The number <math><mn>16</mn></math> comes from <button type="button" class="ref" popovertarget="pv-ref-fourier-modes-space" title="Term: A sum of waves in space">the sum over all waves</button> of <math><mrow><mn>1</mn><mi>/</mi><mi>|</mi><mi>k</mi><msup><mi>|</mi><mn>4</mn></msup></mrow></math>. It is a safe number and not the best one.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>total_rate</code></summary>
+<div class="target" id="decl-total_rate"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {nu G H R : ℝ} {e w r : Space <span class="h1">3</span> → Space <span class="h1">3</span>} {π : Space <span class="h1">3</span> → ℝ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **Both rates together.** -/</span>
+<span class="h2">theorem</span><span class="h4"> total_rate</span> (hnu : <span class="h1">0</span> &#x3C; nu) (he : ContDiff ℝ ∞ e) (hw : ContDiff ℝ ∞ w) (hr : Continuous r)
+    (hπ : ContDiff ℝ ∞ π) (pe : IsOnePeriodic e) (pw : IsOnePeriodic w) (pπ : IsOnePeriodic π)
+    (de : ∀ x, divergence e x = <span class="h1">0</span>) (dw : ∀ x, divergence w x = <span class="h1">0</span>) (hG : ∀ x, ‖fderiv ℝ w x‖ ≤ G)
+    (hH : ∀ x, ‖fderiv ℝ (fderiv ℝ w) x‖ ≤ H) (hR : ∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖r x‖ ^ <span class="h1">2</span> ≤ R) (hS : steepness e ≤ <span class="h1">16</span> * nu ^ <span class="h1">2</span>) :
+<span class="h1">    2</span> * (∫ x <span class="h2">in</span> box <span class="h1">3</span>, inner ℝ (force nu e w r π x) (e x)) - <span class="h1">2</span> * (∫ x <span class="h2">in</span> box <span class="h1">3</span>, inner ℝ (force nu e w r π x) (Δ e x)) ≤
+      (<span class="h1">4</span> * G + <span class="h1">2</span> * H + nu) * ((∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖e x‖ ^ <span class="h1">2</span>) + steepness e) + <span class="h1">3</span> * R / nu := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-force" title="Lean definition: force"><code>force</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-total_rate"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of total_rate"><code><span class="h2">  have</span> h1 := steepness_rate hnu he hw hr hπ pe pw pπ de dw hG hH hR hS
+<span class="h2">  have</span> h2 := energy_rate hnu he hw hr hπ pe pw pπ de dw hG hR
+<span class="h2">  have</span> hG0 : <span class="h1">0</span> ≤ G := (norm_nonneg _).trans (hG <span class="h1">0</span>)
+<span class="h2">  have</span> h3 : <span class="h1">0</span> ≤ G * ∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖e x‖ ^ <span class="h1">2</span> := mul_nonneg hG0 (integral_nonneg <span class="h2">fun</span> x => <span class="h2">by</span> positivity)
+<span class="h2">  have</span> h4 : <span class="h1">0</span> ≤ nu * steepness e := mul_nonneg hnu.le (steepness_nonneg e)
+<span class="h2">  have</span> h5 : <span class="h1">3</span> * R / nu = <span class="h1">3</span> * (R / nu) := <span class="h2">by</span> ring
+  rw [h5]
+  linarith</code></pre>
+<p class="small">The proof uses: <a href="#decl-steepness_nonneg"><code>steepness_nonneg</code></a>, <a href="#decl-steepness_rate"><code>steepness_rate</code></a>, <a href="#decl-energy_rate"><code>energy_rate</code></a></p><p class="small"><a href="#lean-Space">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>The distance stays below a curve <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Now draw a curve <math><mi>B</mi></math> that starts above <math><msub><mi>Y</mi><mn>0</mn></msub></math>, grows faster than the rule above allows, and never goes over <math><mrow><mn>16</mn><msup><mi>ν</mi><mn>2</mn></msup></mrow></math>. Can <math><mi>Y</mi></math> cross it? Where the two meet, <math><mi>Y</mi></math> is still small enough for the rule. So <math><mi>Y</mi></math> grows more slowly than <math><mi>B</mi></math> there, and stays below.</p>
+<p>With constant <math><mi>G</mi></math>, <math><mi>H</mi></math> and <math><mi>R</mi></math> the inequality makes sure that there is such a curve. If the numbers may change with time, there is more room. The picture shows such a case. <button type="button" class="ref" popovertarget="pv-ref-paper-certificate-more" title="Paper or source: The finer form, in the same file">This finer form is proved in Lean too</button>.</p><figure><svg viewBox="0 0 320 164" role="img" aria-label="A curve against time, from almost zero up to about 12.8 at the time 0.1. A dashed line at 16 is the limit. The curve stays below it. A dashed line at the time 0.064 marks the last moment at which this flow could break down.">
+<g class="arrow"><path d="M34 138 H302 M34 138 V14"/></g>
+<g class="arrow dashed"><path d="M34 24 H292 M200 138 V24"/></g>
+<g class="arrow"><path d="M34 137.7 L36.6 136.8 L39.2 135.9 L41.7 134.9 L44.3 133.9 L46.9 132.8 L49.5 131.7 L52.1 130.6 L54.6 129.5 L57.2 128.3 L59.8 127.1 L62.4 125.9 L65 124.6 L67.5 123.4 L70.1 122.1 L72.7 120.8 L75.3 119.5 L77.9 118.2 L80.4 116.9 L83 115.6 L85.6 114.3 L88.2 113 L90.8 111.6 L93.3 110.3 L95.9 109 L98.5 107.6 L101.1 106.3 L103.7 105 L106.2 103.7 L108.8 102.4 L111.4 101.1 L114 99.8 L116.6 98.5 L119.1 97.2 L121.7 95.9 L124.3 94.7 L126.9 93.4 L129.5 92.2 L132 91 L134.6 89.8 L137.2 88.6 L139.8 87.5 L142.4 86.3 L144.9 85.2 L147.5 84.1 L150.1 83 L152.7 81.9 L155.3 80.9 L157.8 79.8 L160.4 78.8 L163 77.8 L165.6 76.8 L168.2 75.8 L170.7 74.9 L173.3 74 L175.9 73 L178.5 72.2 L181.1 71.3 L183.6 70.4 L186.2 69.6 L188.8 68.8 L191.4 68 L194 67.2 L196.5 66.4 L199.1 65.6 L201.7 64.9 L204.3 64.2 L206.9 63.5 L209.4 62.8 L212 62.1 L214.6 61.4 L217.2 60.8 L219.8 60.1 L222.3 59.5 L224.9 58.9 L227.5 58.3 L230.1 57.7 L232.7 57.2 L235.2 56.6 L237.8 56.1 L240.4 55.5 L243 55 L245.6 54.5 L248.1 54 L250.7 53.5 L253.3 53 L255.9 52.5 L258.5 52.1 L261 51.6 L263.6 51.2 L266.2 50.7 L268.8 50.3 L271.4 49.9 L273.9 49.5 L276.5 49.1 L279.1 48.7 L281.7 48.3 L284.3 47.9 L286.8 47.5 L289.4 47.1 L292 46.7"/></g>
+<g class="dot"><circle cx="292" cy="46.7" r="4"/></g>
+<text x="28" y="28" text-anchor="end">16</text>
+<text x="28" y="142" text-anchor="end">0</text>
+<text x="42" y="18">the limit</text>
+<text x="280" y="104" text-anchor="end">the distance</text>
+<text x="280" y="118" text-anchor="end">is below the curve</text>
+<text x="200" y="153" text-anchor="middle">0.064</text>
+<text x="292" y="153" text-anchor="middle">T = 0.1</text>
+</svg>
+<figcaption>The barrier for three crossed waves of strength 1, with viscosity 1, computed from its formula. The distance between the exact flow and the approximate one stays below the curve. The curve stays below 16 up to a time after 0.064.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>dist_le_barrier</code></summary>
+<div class="target" id="decl-dist_le_barrier"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {E : <span class="h2">Type</span>*} [NormedAddCommGroup E] [NormedSpace ℝ E] {S t : ℝ} {f : Space <span class="h1">3</span> → ℝ → E}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **T2.** The distance to the approximate flow stays below the barrier, as long as the true flow exists. -/</span>
+<span class="h2">theorem</span><span class="h4"> dist_le_barrier</span> {nu T S : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) (hS : <span class="h1">0</span> &#x3C; S) (hST : S ≤ T) {w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>}
+    {q : Space <span class="h1">3</span> → ℝ → ℝ} (ha : IsApprox T w q) {G H R B B' : ℝ → ℝ}
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G t)
+    (hH : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H t)
+    (hR : ∀ t ∈ Icc <span class="h1">0</span> T, ∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖residual nu T w q x t‖ ^ <span class="h1">2</span> ≤ R t)
+    (hBc : ContinuousOn B (Icc <span class="h1">0</span> T)) (hBd : ∀ t ∈ Ioo <span class="h1">0</span> T, HasDerivAt B (B' t) t)
+    (hB' : ∀ t ∈ Ioo <span class="h1">0</span> T, (<span class="h1">4</span> * G t + <span class="h1">2</span> * H t + nu) * B t + <span class="h1">3</span> * R t / nu &#x3C; B' t)
+    (hBlt : ∀ t ∈ Icc <span class="h1">0</span> T, B t ≤ <span class="h1">16</span> * nu ^ <span class="h1">2</span>) {v : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {p : Space <span class="h1">3</span> → ℝ → ℝ}
+    (hv : NSOn nu (Icc <span class="h1">0</span> S) v p) (h0 : dist v w <span class="h1">0</span> &#x3C; B <span class="h1">0</span>) : ∀ t ∈ Icc <span class="h1">0</span> S, dist v w t ≤ B t := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-dist" title="Lean definition: dist"><code>dist</code></button></p><p class="small">Lean proof, 65 lines, from line 178 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>So the exact flow lasts until <math><mi>T</mi></math> <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>A smooth flow in space can only break down where <button type="button" class="ref" popovertarget="pv-ref-paper-ns-space-continuation" title="Paper or source: When a flow in space goes on">its total steepness has no bound</button>. The steepness of <math><mi>w</mi></math> is bounded, and the difference is below <math><mrow><mn>16</mn><msup><mi>ν</mi><mn>2</mn></msup></mrow></math>. So the steepness of the exact flow is bounded too. The bound is the same for all times up to <math><mi>T</mi></math>. The proof goes forward in steps of one fixed length, and after finitely many steps it is at <math><mi>T</mi></math>.</p>
+<p>Nothing was assumed about the exact flow. That it lasts until <math><mi>T</mi></math> comes out of the proof.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>certificate_const</code></summary>
+<div class="target" id="decl-certificate_const"><pre class="shiki stmt"><code><span class="h3">/-- **The certificate with constants.** `G`, `H` and `R` are bounds for the whole time `[0, T]`. -/</span>
+<span class="h2">theorem</span><span class="h4"> certificate_const</span> {nu T : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) (hT : <span class="h1">0</span> &#x3C; T) {u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {q : Space <span class="h1">3</span> → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R : ℝ} (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc <span class="h1">0</span> T, ∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖residual nu T w q x t‖ ^ <span class="h1">2</span> ≤ R)
+    (h : Real.exp ((<span class="h1">4</span> * G + <span class="h1">2</span> * H + nu) * T) * (size (<span class="h2">fun</span> x => u₀ x - w x <span class="h1">0</span>) + <span class="h1">3</span> * R / nu * T) &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span>) :
+    ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p ∧ ∀ t ∈ Icc <span class="h1">0</span> T, dist v w t &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-dist" title="Lean definition: dist"><code>dist</code></button></p><details class="pf"><summary>Lean proof, 40 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-certificate_const"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of certificate_const"><code><span class="h2">  have</span> z0 : (<span class="h1">0</span> : ℝ) ∈ Icc <span class="h1">0</span> T := ⟨le_rfl, hT.le⟩
+<span class="h2">  have</span> hG0 : <span class="h1">0</span> ≤ G := (norm_nonneg _).trans (hG <span class="h1">0</span> z0 <span class="h1">0</span>)
+<span class="h2">  have</span> hH0 : <span class="h1">0</span> ≤ H := (norm_nonneg (fderiv ℝ (fderiv ℝ (w · <span class="h1">0</span>)) <span class="h1">0</span>)).trans (hH <span class="h1">0</span> z0 <span class="h1">0</span>)
+<span class="h2">  have</span> hR0 : <span class="h1">0</span> ≤ R := (integral_nonneg <span class="h2">fun</span> x => <span class="h2">by</span> positivity).trans (hR <span class="h1">0</span> z0)
+  set a := <span class="h1">4</span> * G + <span class="h1">2</span> * H + nu <span class="h2">with</span> haa
+  set Y := size (<span class="h2">fun</span> x => u₀ x - w x <span class="h1">0</span>) <span class="h2">with</span> hY
+<span class="h2">  have</span> hY0 : <span class="h1">0</span> ≤ Y := size_nonneg _
+<span class="h2">  have</span> ha0 : <span class="h1">0</span> &#x3C; a := <span class="h2">by</span> positivity
+  set K := Real.exp (a * T) <span class="h2">with</span> hK
+<span class="h2">  have</span> hK0 : <span class="h1">0</span> &#x3C; K := Real.exp_pos _
+<span class="h3">  -- a little room</span>
+  set ε := (<span class="h1">16</span> * nu ^ <span class="h1">2</span> - K * (Y + <span class="h1">3</span> * R / nu * T)) / (<span class="h1">2</span> * (K * (<span class="h1">1</span> + T))) <span class="h2">with</span> hε
+<span class="h2">  have</span> hε0 : <span class="h1">0</span> &#x3C; ε := div_pos (<span class="h2">by</span> linarith) (<span class="h2">by</span> positivity)
+<span class="h2">  have</span> hroom : K * (Y + ε + (<span class="h1">3</span> * R / nu + ε) * T) &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">    have</span> e : ε * (<span class="h1">2</span> * (K * (<span class="h1">1</span> + T))) = <span class="h1">16</span> * nu ^ <span class="h1">2</span> - K * (Y + <span class="h1">3</span> * R / nu * T) := div_mul_cancel₀ _ (<span class="h2">by</span> positivity)
+<span class="h2">    have</span> : <span class="h1">0</span> &#x3C; ε * (K * (<span class="h1">1</span> + T)) := <span class="h2">by</span> positivity
+    nlinarith
+<span class="h2">  have</span> hc0 : <span class="h1">0</span> ≤ <span class="h1">3</span> * R / nu := <span class="h2">by</span> positivity
+<span class="h2">  let</span> B : ℝ → ℝ := <span class="h2">fun</span> t => Real.exp (a * t) * (Y + ε + (<span class="h1">3</span> * R / nu + ε) * t)
+<span class="h2">  have</span> hBd : ∀ t, HasDerivAt B (a * B t + Real.exp (a * t) * (<span class="h1">3</span> * R / nu + ε)) t := <span class="h2">fun</span> t => <span class="h2">by</span>
+<span class="h2">    have</span> h1 : HasDerivAt (<span class="h2">fun</span> t : ℝ => a * t) a t := <span class="h2">by</span> simpa <span class="h2">using</span> (hasDerivAt_id t).const_mul a
+<span class="h2">    have</span> h2 : HasDerivAt (<span class="h2">fun</span> t : ℝ => Y + ε + (<span class="h1">3</span> * R / nu + ε) * t) (<span class="h1">3</span> * R / nu + ε) t := <span class="h2">by</span>
+      simpa <span class="h2">using</span> ((hasDerivAt_id t).const_mul (<span class="h1">3</span> * R / nu + ε)).const_add (Y + ε)
+    refine (h1.exp.mul h2).congr_deriv ?_
+    simp only [B]
+    ring
+<span class="h2">  have</span> hB0 : B <span class="h1">0</span> = Y + ε := <span class="h2">by</span> simp [B]
+<span class="h2">  have</span> hBlt : ∀ t ∈ Icc <span class="h1">0</span> T, B t &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span> := <span class="h2">fun</span> t ht => <span class="h2">by</span>
+    refine lt_of_le_of_lt ?_ hroom
+<span class="h2">    have</span> h1 : Real.exp (a * t) ≤ K := Real.exp_le_exp.<span class="h1">2</span> (mul_le_mul_of_nonneg_left ht.<span class="h1">2</span> ha0.le)
+<span class="h2">    have</span> h2 : (<span class="h1">3</span> * R / nu + ε) * t ≤ (<span class="h1">3</span> * R / nu + ε) * T := mul_le_mul_of_nonneg_left ht.<span class="h1">2</span> (<span class="h2">by</span> positivity)
+<span class="h2">    have</span> h3 : <span class="h1">0</span> ≤ (<span class="h1">3</span> * R / nu + ε) * t := mul_nonneg (<span class="h2">by</span> positivity) ht.<span class="h1">1</span>
+    exact mul_le_mul h1 (<span class="h2">by</span> linarith) (<span class="h2">by</span> positivity) hK0.le
+  obtain ⟨v, p, h1, h2⟩ := certificate hnu hT hu₀ ha (G := <span class="h2">fun</span> _ => G) (H := <span class="h2">fun</span> _ => H) (R := <span class="h2">fun</span> _ => R) hG hH hR
+    (B := B) (hB0 ▸ lt_add_of_pos_right _ hε0) (<span class="h2">fun</span> t _ => (hBd t).continuousAt.continuousWithinAt) (<span class="h2">fun</span> t _ => hBd t)
+    (<span class="h2">fun</span> t ht => <span class="h2">by</span>
+<span class="h2">      have</span> h3 : <span class="h1">1</span> ≤ Real.exp (a * t) := Real.one_le_exp (mul_nonneg ha0.le ht.<span class="h1">1</span>.le)
+<span class="h2">      have</span> h4 : <span class="h1">3</span> * R / nu + ε ≤ Real.exp (a * t) * (<span class="h1">3</span> * R / nu + ε) := le_mul_of_one_le_left (<span class="h2">by</span> positivity) h3
+      linarith) <span class="h2">fun</span> t ht => (hBlt t ht).le
+  exact ⟨v, p, h1, <span class="h2">fun</span> t ht => (h2 t ht).trans_lt (hBlt t ht)⟩</code></pre>
+<p class="small">The proof uses: <a href="#decl-certificate"><code>certificate</code></a>, <a href="#decl-size_nonneg"><code>size_nonneg</code></a></p><p class="small"><a href="#lean-Theorem">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>From <math><mi>T</mi></math> on, for ever <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p><button type="button" class="ref" popovertarget="pv-ref-paper-ns-space-trouble-early" title="Paper or source: Trouble can only come early">Trouble can only come early</button>: a flow that is smooth until after the time <math><mrow><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is smooth for ever. We asked for <math><mi>T</mi></math> to be later than that. So the flow goes on for ever.</p>
+<p>This is why a finite calculation can be enough for one start. The time <math><mi>T</mi></math> is a number that the start decides.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>certificate_global</code></summary>
+<div class="target" id="decl-certificate_global"><pre class="shiki stmt"><code><span class="h3">/-- **A certificate for ever.** If the conditions of `certificate_const` hold up to a time `T` beyond</span>
+<span class="h3">`(∫ ‖u₀‖²) / (2 ν³)`, then there is a smooth periodic solution from `u₀` for all times, in Clay's own sense. -/</span>
+<span class="h2">theorem</span><span class="h4"> certificate_global</span> {nu T : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) {u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {q : Space <span class="h1">3</span> → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R : ℝ} (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc <span class="h1">0</span> T, ∫ x <span class="h2">in</span> box <span class="h1">3</span>, ‖residual nu T w q x t‖ ^ <span class="h1">2</span> ≤ R)
+    (h : Real.exp ((<span class="h1">4</span> * G + <span class="h1">2</span> * H + nu) * T) * (size (<span class="h2">fun</span> x => u₀ x - w x <span class="h1">0</span>) + <span class="h1">3</span> * R / nu * T) &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span>)
+    (hT : (∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x‖ ^ <span class="h1">2</span>) / (<span class="h1">2</span> * nu ^ <span class="h1">3</span>) &#x3C; T) :
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-certificate_global"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of certificate_global"><code><span class="h2">  have</span> hT0 : <span class="h1">0</span> &#x3C; T := lt_of_le_of_lt (div_nonneg (integral_nonneg <span class="h2">fun</span> x => <span class="h2">by</span> positivity) (<span class="h2">by</span> positivity)) hT
+  obtain ⟨v, p, h1, -⟩ := certificate_const hnu hT0 hu₀ ha hG hH hR h
+  obtain ⟨v', p', h2, -⟩ := global_of_local hnu h1 hT
+  exact ⟨v', p', h2⟩</code></pre>
+<p class="small">The proof uses: <a href="#decl-certificate_const"><code>certificate_const</code></a>, <a href="#decl-global_of_local"><code>global_of_local</code></a></p><p class="small"><a href="#lean-Theorem">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-6"><h3>An example with numbers <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>Take <math><mrow><mi>ν</mi><mo>=</mo><mn>1</mn></mrow></math> and three crossed waves of strength <math><mfrac><mn>3</mn><mn>10</mn></mfrac></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>3</mn><mn>10</mn></mfrac></mstyle><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>π</mi><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mtext> </mtext><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>π</mi><msub><mi>x</mi><mn>3</mn></msub><mo separator="true">,</mo><mtext> </mtext><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>π</mi><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>u_0(x) = \tfrac{3}{10}\,(\sin 2\pi x_2,\ \sin 2\pi x_3,\ \sin 2\pi x_1).</code></pre></details></div>
+<p class="cont">For the approximate flow let each wave fade by itself: <math><mrow><mi>w</mi><mo>=</mo><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>t</mi></mrow></msup><mspace width="0.1667em"></mspace><msub><mi>u</mi><mn>0</mn></msub></mrow></math>, with pressure <math><mn>0</mn></math>. It is not the exact flow, because the waves push each other and <math><mi>w</mi></math> leaves that out. But it starts at <math><msub><mi>u</mi><mn>0</mn></msub></math>, so <math><mrow><msub><mi>Y</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow></math>.</p>
+<p>| Number | Value |
+|---|---|
+| <math><mi>G</mi></math> | <math><mrow><mn>19</mn><mi>/</mi><mn>10</mn></mrow></math> |
+| <math><mi>H</mi></math> | <math><mn>12</mn></math> |
+| <math><mi>R</mi></math> | <math><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></math> |
+| time needed, <math><mrow><mi>E</mi><mi>/</mi><mn>2</mn></mrow></math> | <math><mrow><mn>27</mn><mi>/</mi><mn>400</mn><mo>=</mo><mn>0.0675</mn></mrow></math> |
+| <math><mi>T</mi></math> | <math><mrow><mn>7</mn><mi>/</mi><mn>100</mn></mrow></math> |
+| left side of the inequality | about <math><mn>0.69</mn></math>; Lean proves that it is below <math><mn>1</mn></math> |
+| allowed | <math><mn>16</mn></math> |</p>
+<p>So the flow from this start is smooth for ever. <button type="button" class="ref" popovertarget="pv-ref-paper-certificate-example" title="Paper or source: Three crossed waves, in Lean">All of this is proved in Lean</button>, from the theorem of this page. <button type="button" class="ref" popovertarget="pv-ref-paper-ns-space-slow" title="Paper or source: Flows in space with little steepness">Our theorem on little steepness</button> does not reach this start. It allows a total steepness of <math><mn>1</mn></math>, and Lean proves that this start has more than <math><mn>1.7</mn></math>, in the same measure. The same file has a second example, the same waves with strength <math><mn>1</mn></math>. It needs the finer form with a curve, the one in the picture above.</p>
+<p>**Were these flows settled before? Yes.** <button type="button" class="ref" popovertarget="pv-ref-paper-toromi-small" title="Paper or source: Small starts in Lean: Toromi">Toromi’s theorem on small starts</button> covers both, by a conversion that we did by hand. Its sum is <math><mrow><mn>3</mn><mi>a</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for the strength <math><mi>a</mi></math>: about <math><mn>0.14</mn></math> and <math><mn>0.48</mn></math>, and it allows everything below <math><mn>2</mn></math>. So the example shows how the method works. It does not show a flow that no other theorem reaches.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-7"><h3>How good must the approximation be? <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>Very good, as soon as the flow is steep. The factor <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>G</mi><mo>+</mo><mn>2</mn><mi>H</mi><mo>+</mo><mi>ν</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>T</mi></mrow></msup></math> says how much an error can grow, and <math><mi>G</mi></math> and <math><mi>H</mi></math> are in the exponent. For the waves of strength <math><mn>1</mn></math> the inequality with constant numbers already fails with this simple <math><mi>w</mi></math>. A steeper flow needs a finer form of the theorem, a better <math><mi>w</mi></math>, or both.</p>
+<p>One more thing follows. If the flow from one start is smooth for ever, the same is true for <button type="button" class="ref" popovertarget="pv-ref-paper-certificate-ball" title="Paper or source: Starts near a good start, in Lean">all starts close to it</button>. This is proved in our files too. How close is not worked out there.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 08:46 UTC</td><td>No gaps of its own left in <code>Space</code></td><td><a href="https://github.com/8007342/lean/commit/bc0de280eb5a45b767fc3931b3da97f204ce351a">bc0de28</a></td></tr>
+<tr><td>27 December 2026, 08:46 UTC</td><td>No gaps of its own left in <code>Sup</code></td><td><a href="https://github.com/8007342/lean/commit/11d5c48a3455c6cef6be58e621b907baaff0f342">11d5c48</a></td></tr>
+<tr><td>27 December 2026, 08:46 UTC</td><td>No gaps of its own left in <code>Theorem</code></td><td><a href="https://github.com/8007342/lean/commit/020780610342755f98cc53005e091c5969c624f7">0207806</a></td></tr>
+<tr><td>27 December 2026, 08:46 UTC</td><td>No gaps of its own left in <code>Time</code></td><td><a href="https://github.com/8007342/lean/commit/5a2d07345297a6c27f374a91feab055270b2af16">5a2d073</a></td></tr>
+<tr><td>27 December 2026, 08:56 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/613073eb7f190efb565a0e9dc5ad9b13847c087c">613073e</a></td></tr>
+<tr><td>27 December 2026, 08:56 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/613073eb7f190efb565a0e9dc5ad9b13847c087c">613073e</a></td></tr>
+<tr><td>27 December 2026, 09:15 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/e6215ecebb8a48d36b0897b89655cd2fa687c193">e6215ec</a></td></tr>
+<tr><td>27 December 2026, 09:15 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/e6215ecebb8a48d36b0897b89655cd2fa687c193">e6215ec</a></td></tr>
+</tbody></table></div>
+<p>The statement and the first version of the proof arrive in the same commit. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for what others had, made at the same time as the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/certificate-prior-art.md">research/lean/certificate-prior-art.md</a>.</span></li>
+<li>The plan, with the whole proof on paper and the table of steps. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/plan/certificate.md">plan/certificate.md</a>.</span></li>
+<li>Who did what, the earlier proofs, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/ns-space-certificate/README.md">lean/journal/ns-space-certificate/README.md</a>.</span></li>
+<li>Two examples with numbers: three crossed waves, of strength 3/10 and of strength 1. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Example.lean">lean/LeanBoard/Certificate/Example.lean</a>.</span></li>
+<li>A test with starts that are too steep for the theorem on little steepness. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Test.lean">lean/LeanBoard/Certificate/Test.lean</a>.</span></li>
+<li>An attack on the statement and the proof, by Antigravity, with the constants worked out again. It found no error in the mathematics. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/certificate-attack.md">research/lean/certificate-attack.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The trusted statement was written after the proof, not before.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan, the statement, the proof and the examples. At the same time a subagent of Claude searched for what others had, and found Toromi. The proof uses earlier theorems of this site: a flow goes on while its steepness is bounded, and trouble can only come early. Another subagent of Claude wrote this page. Antigravity (Google), an AI of another make, attacked the statement and the proof on 27 December 2026. It worked out the constants again. It also looked at the ends of the time, at the signs, and at whether some flow meets the conditions. It found no error in the mathematics. It did not make a second Lean proof. Some older lemmas on short times, which this proof uses, were proved by Antigravity itself.</p>
+<p><strong>Elsewhere.</strong> This was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It is about flows that repeat, with viscosity 1 and mean velocity 0. It gives each start a number from 0 to 1, and the number is above 0 exactly when the flow lasts for ever. An approximate flow gives a lower bound for this number. If the bound is above 0, that is a certificate. Toromi also proves the converse: a search over finite lists of fractions finds a certificate for every flow that lasts for ever. Ours has no converse. It measures distance in another way, so neither inequality contains the other. What ours adds is small. It is for every viscosity above 0 and every mean velocity, in the definitions of Clay’s problem. New units and a moving frame would carry Toromi’s theorem there too, on paper. Several papers have the idea without Lean, from 2006 on. We searched the text of public Lean projects, and the web, on 27 December 2026. In the other projects we found no such certificate for the equations with friction. The data of the Palomar registry could not be opened. We built none of the code.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean">Toromi: a lower bound from an approximate flow</a>. Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is observable_enclosure. We read it in the source and did not build it.</li>
+<li><a href="https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeGlobal.lean#L9">Toromi: above 0 exactly when the flow lasts</a>. The theorem is observable_pos_iff_global, in the same project.</li>
+<li><a href="https://arxiv.org/abs/math/0607181">The paper with the idea</a>. By Chernyshenko, Constantin, Robinson and Titi, on arXiv since 2006, in the Journal of Mathematical Physics in 2007. We read its statements, and did not confirm the proofs.</li>
+<li><a href="https://arxiv.org/abs/1104.3832">Morosi and Pizzocchero: explicit numbers</a>. A paper of 2011 with the same idea and with numbers, in another norm. We read its statements.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/certificate-prior-art.md">Our search, with all finds</a>. Papers, Lean projects, and what we could not open.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/certificate-attack.md">The attack, by Antigravity</a>. The report, with the constants worked out again. Verdict: sound.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file. This proof is very long, so most of its lemmas stand on this page without their proofs. Each file has them in full.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-SpaceCertificate"><p class="small"><a href="/blob/bf40ead05581f7c0a511a5eba7cea4247990073d.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ApproximateFlow
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: an approximate flow as a certificate</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics: the idea is of Chernyshenko, Constantin, Robinson and Titi (2007). In Lean, *Toromi* by Adam Hyland</span>
+<span class="h3">(10 December 2026, https://github.com/Protonk/toromi) has such a certificate and its converse, for viscosity 1 and mean</span>
+<span class="h3">velocity 0, in another norm. This one is for every viscosity and every mean velocity, with the definitions of the Clay</span>
+<span class="h3">statements. This is not the prize problem: it speaks about one start at a time, and only if a good approximate flow is</span>
+<span class="h3">given. Whether every start has a smooth flow for ever is not settled.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-ApproximateFlow"><p class="small"><a href="/blob/42a056662777be7450a82d40e9ffffe76d6fff04.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Definitions: an approximate flow, what it misses, and the size of a difference</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project, with the words of</span>
+<span class="h3">`Defs/ClayNavierStokes.lean`, in dimension 3.</span>
+
+<span class="h3">A computer cannot store the exact flow. It stores something close to it: a finite sum of waves, for example. This file</span>
+<span class="h3">says what we ask of such an approximate flow (`IsApprox`), how to measure what is missing in the equation (`residual`),</span>
+<span class="h3">and how to measure the distance between two flows at one moment (`size` of their difference).</span>
+
+<span class="h3">Two limits. Lean's derivative is 0 where a function has none, so `residual` and `size` mean what they should only for</span>
+<span class="h3">smooth fields; `IsApprox` asks for that. And `derivWithin` is the usual derivative, or the one-sided derivative at the</span>
+<span class="h3">two ends, only if `0 &#x3C; T`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace MeasureTheory
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-SpaceCertificate"><p class="small"><a href="/blob/a04b46952954bfc4708f345f56ea4122ddba4da6.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ApproximateFlow
+<span class="h2">import</span> LeanBoard.Certificate.Theorem
+
+<span class="h3">/-!</span>
+<span class="h3"># An approximate flow as a certificate</span>
+
+<span class="h3">The proof is in `LeanBoard/Certificate/Theorem.lean`. The difference of the two flows solves an equation in which the</span>
+<span class="h3">residual is the force. Below a certain size, friction pays for the part where the difference carries itself along. So</span>
+<span class="h3">the size grows no faster than the inequality allows, and the exact flow cannot break down before `T`. After `T`, the</span>
+<span class="h3">theorem on early trouble takes over. `Certificate/Example.lean` applies the method to one start, with numbers.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory LeanBoard
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<details class="decl" open><summary>Lean statement: <code>space_certificate</code></summary>
+<div class="target" id="decl-space_certificate"><pre class="shiki stmt"><code><span class="h3">/-- **An approximate flow as a certificate.** Take a flow in space with viscosity (friction) `ν > 0`, without outside</span>
+<span class="h3">force, which repeats with period 1 in every direction and starts as `u₀`. Suppose we have an approximate flow `(w, q)`</span>
+<span class="h3">for the times from 0 to `T`, found by a computer or by hand, and three numbers:</span>
+
+<span class="h3">* `G`, at least the size of the first derivative of `w` at every place and time (how steep `w` is),</span>
+<span class="h3">* `H`, at least the size of the second derivative of `w` at every place and time (how fast the slope of `w` changes),</span>
+<span class="h3">* `R`, at least the integral over one box, at every time, of the squared `residual`: what `w` misses in the equation.</span>
+
+<span class="h3">**If the inequality `h` holds, and `T` is later than `E / (2 ν³)`, then the exact flow from `u₀` is smooth for ever.**</span>
+<span class="h3">`E` is the integral of the squared starting speed over one box. In the inequality, `size (u₀ - w(0))` says how far `w`</span>
+<span class="h3">starts from `u₀`. The factor `e^((4G + 2H + ν)T)` says how much an error can grow. It is very large for a steep flow, so</span>
+<span class="h3">such a flow needs a very good approximation.</span>
+
+<span class="h3">One start needs only one good approximate flow, and a finite calculation can check the inequality. This does not settle</span>
+<span class="h3">the prize problem: whether every start has a smooth flow for ever is not settled. -/</span>
+<span class="h2">theorem</span><span class="h4"> space_certificate</span> {nu T : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) {u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {q : Space <span class="h1">3</span> → ℝ → ℝ}
+    (hw : IsApprox T w q) {G H R : ℝ}
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc <span class="h1">0</span> T, ∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖residual nu T w q x t‖ ^ <span class="h1">2</span> ≤ R)
+    (h : Real.exp ((<span class="h1">4</span> * G + <span class="h1">2</span> * H + nu) * T) * (size (<span class="h2">fun</span> x => u₀ x - w x <span class="h1">0</span>) + <span class="h1">3</span> * R / nu * T) &#x3C; <span class="h1">16</span> * nu ^ <span class="h1">2</span>)
+    (hT : (∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x‖ ^ <span class="h1">2</span>) / (<span class="h1">2</span> * nu ^ <span class="h1">3</span>) &#x3C; T) :
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-space_certificate"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of space_certificate"><code>  Certificate.certificate_global hnu hu₀ hw hG hH hR h hT</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma D_inner <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Space"><p class="small"><a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+<span class="h2">import</span> LeanBoard.Certificate.Sup
+<span class="h2">import</span> LeanBoard.Decay.Rest
+
+<span class="h3">/-!</span>
+<span class="h3"># `S2`, `S3`, `S4`: how fast the distance to an approximate flow can grow, at one time</span>
+
+<span class="h3">`e` is the difference of the true and the approximate flow, `F = νΔe - ∇π - (w·∇)e - (e·∇)w - (e·∇)e - r` its time</span>
+<span class="h3">derivative. Tested with `e` and with `-Δe` it gives</span>
+<span class="h3">`2 ∫⟨F, e⟩ - 2 ∫⟨F, Δe⟩ ≤ (4G + 2H + ν) Y + 3R/ν` as long as the steepness of `e` is at most `16 ν²`. Here `Y` is the</span>
+<span class="h3">energy plus the steepness of `e`, `G` and `H` bound `∇w` and `∇²w`, and `R` bounds `∫‖r‖²`. The size of `w` and the mean</span>
+<span class="h3">of `e` in the quadratic term do not enter. Plan: `plan/certificate.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory ClayNavierStokes LeanBoard.BKM LeanBoard.Decay
+<span class="h2">open</span><span class="h2"> scoped</span> ContDiff Laplacian
+
+<span class="h2">namespace</span> LeanBoard.Certificate
+
+<span class="h2">variable</span> {n : ℕ}
+
+<span class="h3">/-! ### Integration by parts -/</span></code></pre>
+<div class="target" id="decl-D_inner"><pre class="plain stmt"><code>theorem D_inner {f g : Space n → Space n} (hf : ContDiff ℝ ∞ f) (hg : ContDiff ℝ ∞ g) (k : Fin n) (x : Space n) :
+    D k (fun x =&gt; inner ℝ (f x) (g x)) x = inner ℝ (f x) (D k g x) + inner ℝ (D k f x) (g x) := by</code></pre><p class="small">Lean proof, 3 lines, from line 26 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-green"><pre class="plain stmt"><code>/-- **Green's formula** over one period. -/
+theorem green {f u : Space n → Space n} (hf : ContDiff ℝ ∞ f) (hu : ContDiff ℝ ∞ u) (pf : IsOnePeriodic f)
+    (pu : IsOnePeriodic u) :
+    ∑ k, ∫ x in box n, inner ℝ (D k f x) (D k u x) = -∫ x in box n, inner ℝ (f x) (Δ u x) := by</code></pre><p class="small">Lean proof, 15 lines, from line 34 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-integral_adv_laplacian"><pre class="plain stmt"><code>/-- **S2.** Transport by a divergence-free field `a` changes the steepness only through the derivatives of `a`. -/
+theorem integral_adv_laplacian {a u : Space n → Space n} (ha : ContDiff ℝ ∞ a) (hu : ContDiff ℝ ∞ u)
+    (pa : IsOnePeriodic a) (pu : IsOnePeriodic u) (da : ∀ x, divergence a x = 0) :
+    ∫ x in box n, inner ℝ (adv a u x) (Δ u x) = -∑ k, ∫ x in box n, inner ℝ (adv (D k a) u x) (D k u x) := by</code></pre><p class="small">Lean proof, 15 lines, from line 54 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-divergence_laplacian"><pre class="plain stmt"><code>theorem divergence_laplacian {u : Space n → Space n} (hu : ContDiff ℝ ∞ u) (h0 : ∀ x, divergence u x = 0)
+    (x : Space n) : divergence (Δ u) x = 0 := by</code></pre><p class="small">Lean proof, 7 lines, from line 72 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h3">/-! ### At one point -/</span></code></pre>
+<div class="target" id="decl-grad2"><pre class="plain stmt"><code>/-- The sum of the squares of the first derivatives at a point. -/
+noncomputable def grad2 (u : Space n → Space n) (x : Space n) : ℝ := ∑ k, ‖D k u x‖ ^ 2</code></pre></div>
+<div class="target" id="decl-grad2_nonneg"><pre class="plain stmt"><code>theorem grad2_nonneg (u : Space n → Space n) (x : Space n) : 0 ≤ grad2 u x := Finset.sum_nonneg fun _ _ =&gt; sq_nonneg _</code></pre></div>
+<div class="target" id="decl-grad2_continuous"><pre class="plain stmt"><code>theorem grad2_continuous {u : Space n → Space n} (hu : ContDiff ℝ ∞ u) : Continuous (grad2 u) :=</code></pre><p class="small">Lean proof, 1 line, from line 88 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-integral_grad2"><pre class="plain stmt"><code>theorem integral_grad2 {u : Space n → Space n} (hu : ContDiff ℝ ∞ u) : ∫ x in box n, grad2 u x = steepness u :=</code></pre><p class="small">Lean proof, 1 line, from line 91 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-steepness_nonneg"><pre class="plain stmt"><code>theorem steepness_nonneg (u : Space n → Space n) : 0 ≤ steepness u :=</code></pre><p class="small">Lean proof, 1 line, from line 94 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-norm_adv_sq_le"><pre class="plain stmt"><code>private lemma norm_adv_sq_le (a u : Space n → Space n) (x : Space n) : ‖adv a u x‖ ^ 2 ≤ ‖a x‖ ^ 2 * grad2 u x := by</code></pre><p class="small">Lean proof, 6 lines, from line 97 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-form_le"><pre class="plain stmt"><code>/-- `∑ₖ ⟨(∂ₖw·∇)u, ∂ₖu⟩` is a quadratic form of `∇w`. -/
+private lemma form_le {w u : Space n → Space n} {G : ℝ} {x : Space n} (hG : ‖fderiv ℝ w x‖ ≤ G) :
+    -∑ k, inner ℝ (adv (D k w) u x) (D k u x) ≤ G * grad2 u x := by</code></pre><p class="small">Lean proof, 26 lines, from line 107 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-second_le"><pre class="plain stmt"><code>private lemma second_le {w : Space n → Space n} (hw : ContDiff ℝ ∞ w) {H : ℝ} {x : Space n}
+    (hH : ‖fderiv ℝ (fderiv ℝ w) x‖ ≤ H) (u : Space n → Space n) (k : Fin n) : ‖adv u (D k w) x‖ ≤ H * ‖u x‖ := by</code></pre><p class="small">Lean proof, 9 lines, from line 136 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-young"><pre class="plain stmt"><code>private lemma young {a b : Space n} {c : ℝ} (hc : 0 &lt; c) : inner ℝ a b ≤ ‖a‖ ^ 2 / (4 * c) + c * ‖b‖ ^ 2 := by</code></pre><p class="small">Lean proof, 4 lines, from line 147 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-integral_sub₆"><pre class="plain stmt"><code>private lemma integral_sub₆ {a b c d f g : Space n → ℝ} (ha : IntegrableOn a (box n)) (hb : IntegrableOn b (box n))
+    (hc : IntegrableOn c (box n)) (hd : IntegrableOn d (box n)) (hf : IntegrableOn f (box n))
+    (hg : IntegrableOn g (box n)) : ∫ x in box n, (a x - b x - c x - d x - f x - g x) = (∫ x in box n, a x) -
+      (∫ x in box n, b x) - (∫ x in box n, c x) - (∫ x in box n, d x) - (∫ x in box n, f x) - ∫ x in box n, g x := by</code></pre><p class="small">Lean proof, 5 lines, from line 156 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h3">/-! ### The two rates -/</span>
+
+<span class="h2">section</span> Rates
+
+<span class="h2">variable</span> {nu G H R : ℝ} {e w r : Space <span class="h1">3</span> → Space <span class="h1">3</span>} {π : Space <span class="h1">3</span> → ℝ}</code></pre>
+<div class="target" id="decl-force"><pre class="plain stmt"><code>/-- The time derivative of the difference `e`. -/
+noncomputable def force (nu : ℝ) (e w r : Space 3 → Space 3) (π : Space 3 → ℝ) (x : Space 3) : Space 3 :=
+  nu • Δ e x - gradient π x - adv w e x - adv e w x - adv e e x - r x</code></pre></div>
+<div class="target" id="decl-steepness_rate"><pre class="plain stmt"><code>/-- **S3.** The rate of the steepness, below the threshold `16 ν²`. -/
+theorem steepness_rate (hnu : 0 &lt; nu) (he : ContDiff ℝ ∞ e) (hw : ContDiff ℝ ∞ w) (hr : Continuous r)
+    (hπ : ContDiff ℝ ∞ π) (pe : IsOnePeriodic e) (pw : IsOnePeriodic w) (pπ : IsOnePeriodic π)
+    (de : ∀ x, divergence e x = 0) (dw : ∀ x, divergence w x = 0) (hG : ∀ x, ‖fderiv ℝ w x‖ ≤ G)
+    (hH : ∀ x, ‖fderiv ℝ (fderiv ℝ w) x‖ ≤ H) (hR : ∫ x in box 3, ‖r x‖ ^ 2 ≤ R) (hS : steepness e ≤ 16 * nu ^ 2) :
+    -∫ x in box 3, inner ℝ (force nu e w r π x) (Δ e x) ≤
+      2 * G * steepness e + H * ((∫ x in box 3, ‖e x‖ ^ 2) + steepness e) + R / nu := by</code></pre><p class="small">Lean proof, 125 lines, from line 179 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<div class="target" id="decl-energy_rate"><pre class="plain stmt"><code>/-- **S4.** The rate of the energy. -/
+theorem energy_rate (hnu : 0 &lt; nu) (he : ContDiff ℝ ∞ e) (hw : ContDiff ℝ ∞ w) (hr : Continuous r)
+    (hπ : ContDiff ℝ ∞ π) (pe : IsOnePeriodic e) (pw : IsOnePeriodic w) (pπ : IsOnePeriodic π)
+    (de : ∀ x, divergence e x = 0) (dw : ∀ x, divergence w x = 0) (hG : ∀ x, ‖fderiv ℝ w x‖ ≤ G)
+    (hR : ∫ x in box 3, ‖r x‖ ^ 2 ≤ R) :
+    2 * ∫ x in box 3, inner ℝ (force nu e w r π x) (e x) ≤ (2 * G + nu) * (∫ x in box 3, ‖e x‖ ^ 2) + R / nu := by</code></pre><p class="small">Lean proof, 49 lines, from line 311 of <a href="/blob/9b128af1e844f95c31093ba953d9f1fc2baa9c7c.txt">the file</a>.</p></div>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-total_rate" title="Lean lemma, proved here: total_rate"><code>total_rate</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Rates
+
+<span class="h2">end</span> LeanBoard.Certificate</code></pre></div></details>
+<details class="file"><summary>Lemma osc_sq_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Sup"><p class="small"><a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+<span class="h2">import</span> LeanBoard.BKM.Calculus
+<span class="h2">import</span> LeanBoard.NS3D.InitialH1
+<span class="h2">import</span> LeanBoard.NS3D.SlowModes
+
+<span class="h3">/-!</span>
+<span class="h3"># `S1`: in space the Laplacian bounds the distance to a constant</span>
+
+<span class="h3">`‖u x - c‖² ≤ 52 / (2π)⁴ · ∫ ‖Δu‖²` for a smooth periodic field and one constant `c` (its mean). By Fourier series:</span>
+<span class="h3">the coefficient of `Δu` at `k` is `-(2π)² |k|²` times that of `u`, and `∑_{k ≠ 0} |k|⁻⁴ ≤ 52`.</span>
+<span class="h3">Plan: `plan/certificate.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D LeanBoard.NS3D.FourierBridge3 LeanBoard.BKM
+<span class="h2">open</span><span class="h2"> scoped</span> ContDiff Laplacian
+
+<span class="h2">namespace</span> LeanBoard.Certificate</code></pre>
+<div class="target" id="decl-subset_freqBox3"><pre class="plain stmt"><code>private lemma subset_freqBox3 (s : Finset Freq3) : ∃ N, s ⊆ freqBox3 N := by</code></pre><p class="small">Lean proof, 7 lines, from line 20 of <a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">the file</a>.</p></div>
+<div class="target" id="decl-norm_wave"><pre class="plain stmt"><code>private lemma norm_wave (k : Freq3) (x : Space 3) : ‖Complex.exp (2 * Real.pi * Complex.I *
+    ((k 0 : ℂ) * (x 0 : ℂ) + (k 1 : ℂ) * (x 1 : ℂ) + (k 2 : ℂ) * (x 2 : ℂ)))‖ = 1 := by</code></pre><p class="small">Lean proof, 5 lines, from line 30 of <a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">the file</a>.</p></div>
+<div class="target" id="decl-osc_scalar"><pre class="plain stmt"><code>/-- The bound for one complex function. -/
+private lemma osc_scalar {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) (hp : IsOnePeriodic g) (x : Space 3) :
+    ‖g x - fourierCoeff3D g 0‖ ^ 2 ≤ 52 / (2 * Real.pi) ^ 4 * ∫ y in box 3, ‖lap3 g y‖ ^ 2 := by</code></pre><p class="small">Lean proof, 34 lines, from line 39 of <a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">the file</a>.</p></div>
+<div class="target" id="decl-osc_sq_le"><pre class="plain stmt"><code>/-- **S1.** A smooth periodic field in space is close to a constant, at every point, if its Laplacian is small in the
+square mean. -/
+theorem osc_sq_le {u : Space 3 → Space 3} (hu : ContDiff ℝ ∞ u) (hp : IsOnePeriodic u) :
+    ∃ c : Space 3, ∀ x, ‖u x - c‖ ^ 2 ≤ 52 / (2 * Real.pi) ^ 4 * ∫ y in box 3, ‖Δ u y‖ ^ 2 := by</code></pre><p class="small">Lean proof, 27 lines, from line 78 of <a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">the file</a>.</p></div>
+<div class="target" id="decl-osc_const_le"><pre class="plain stmt"><code>/-- The number that decides the threshold. -/
+theorem osc_const_le : 52 / (2 * Real.pi) ^ 4 ≤ (9 / 256 : ℝ) := by</code></pre><p class="small">Lean proof, 4 lines, from line 108 of <a href="/blob/1b6d5bd21727780fee5b859aef99feb26cd0f5e7.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Certificate</code></pre></div></details>
+<details class="file"><summary>Lemma extend_to <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Theorem"><p class="small"><a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+<span class="h2">import</span> LeanBoard.Certificate.Time
+<span class="h2">import</span> LeanBoard.Decay.Early
+
+<span class="h3">/-!</span>
+<span class="h3"># An approximate flow as a certificate</span>
+
+<span class="h3">Let `(w, q)` be an approximate flow on `[0, T]` (`IsApprox`): smooth, periodic, without divergence, but it need not</span>
+<span class="h3">solve the equations. If it misses them by little (`residual`) and starts close to `u₀`, then the true flow from `u₀` is</span>
+<span class="h3">smooth on all of `[0, T]` and stays close to `w`. All constants are explicit.</span>
+
+<span class="h3">* `certificate`: the condition is a function `B` with `size (u₀ - w(0)) &#x3C; B(0)`, `B' > (4G + 2H + ν) B + 3R/ν` and</span>
+<span class="h3">  `B ≤ 16 ν²`. Here `G`, `H` bound `∇w` and `∇²w` at every point, and `R` bounds `∫ ‖residual‖²`, all as functions of</span>
+<span class="h3">  time.</span>
+<span class="h3">* `certificate_const`: with constants, `exp ((4G + 2H + ν) T) (size (u₀ - w(0)) + 3RT/ν) &#x3C; 16 ν²` is enough.</span>
+<span class="h3">* `certificate_global`, `certificate_global_log`: if `T` is also beyond the time of `trouble_only_early`, the true flow</span>
+<span class="h3">  is smooth for ever.</span>
+
+<span class="h3">**This does not settle the prize problem.** A certificate speaks about one start and the starts near it. Nothing here</span>
+<span class="h3">says that every start has one. </span>
+<span class="h3">**Known, not new.** The idea is of Chernyshenko, Constantin, Robinson and Titi (2007). In Lean, *Toromi* by Adam Hyland</span>
+<span class="h3">(10 December 2026, https://github.com/Protonk/toromi) already has such a certificate and its converse: a flow that lasts</span>
+<span class="h3">for ever has one. It is for viscosity 1 and mean velocity 0, in another norm. The theorem here is for every viscosity</span>
+<span class="h3">and every mean velocity, with Clay's definitions. Nothing was copied. Plan: `plan/certificate.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D LeanBoard.BKM LeanBoard.Decay
+<span class="h2">open</span><span class="h2"> scoped</span> ContDiff Laplacian
+
+<span class="h2">namespace</span> LeanBoard.Certificate
+
+<span class="h3">/-! ### `T3`: a bound on every `[0, S]` gives a solution on `[0, T]` -/</span></code></pre>
+<div class="target" id="decl-extend_to"><pre class="plain stmt"><code>/-- If one number bounds the squared gradient of every solution from `u₀` on every `[0, S]`, `S ≤ T`, then there is a
+solution on `[0, T]`. -/
+theorem extend_to {nu T : ℝ} (hnu : 0 &lt; nu) (hT : 0 &lt; T) {u₀ : Space 3 → Space 3}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) (M : ℝ)
+    (hM : ∀ S, 0 &lt; S → S ≤ T → ∀ v p, NSOn nu (Icc 0 S) v p → (∀ x, v x 0 = u₀ x) →
+      ∀ t ∈ Icc 0 S, ∫ x in box 3, ‖fderiv ℝ (v · t) x‖ ^ 2 ≤ M) :
+    ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p := by</code></pre><p class="small">Lean proof, 37 lines, from line 41 of <a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">the file</a>.</p></div>
+<div class="target" id="decl-steepness_le"><pre class="plain stmt"><code>/-- The steepness of a sum. -/
+private lemma steepness_le {v w : Space 3 → Space 3} (hv : ContDiff ℝ ∞ v) (hw : ContDiff ℝ ∞ w) :
+    steepness v ≤ 2 * steepness (fun x =&gt; v x - w x) + 2 * steepness w := by</code></pre><p class="small">Lean proof, 19 lines, from line 82 of <a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h3">/-! ### The theorem -/</span></code></pre>
+<div class="target" id="decl-certificate"><pre class="plain stmt"><code>/-- **An approximate flow as a certificate.** Let `ν &gt; 0`, `T &gt; 0`, let `u₀` be an allowed start, and `(w, q)` an
+approximate flow on `[0, T]`. Let `G`, `H` bound the first and the second derivative of `w` at every point, and `R` the
+integral of the squared residual over one box, at each time. If a function `B` starts above the H¹ distance of `u₀` and
+`w(0)`, grows faster than `(4G + 2H + ν) B + 3R/ν`, and is never above `16 ν²`, then the smooth solution from `u₀`
+exists on all of `[0, T]`, and its squared H¹ distance to `w` is at most `B`. -/
+theorem certificate {nu T : ℝ} (hnu : 0 &lt; nu) (hT : 0 &lt; T) {u₀ : Space 3 → Space 3}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R B B' : ℝ → ℝ}
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G t)
+    (hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H t)
+    (hR : ∀ t ∈ Icc 0 T, ∫ x in box 3, ‖residual nu T w q x t‖ ^ 2 ≤ R t)
+    (h0 : size (fun x =&gt; u₀ x - w x 0) &lt; B 0)
+    (hBc : ContinuousOn B (Icc 0 T)) (hBd : ∀ t ∈ Ioo 0 T, HasDerivAt B (B' t) t)
+    (hB' : ∀ t ∈ Ioo 0 T, (4 * G t + 2 * H t + nu) * B t + 3 * R t / nu &lt; B' t)
+    (hBlt : ∀ t ∈ Icc 0 T, B t ≤ 16 * nu ^ 2) :
+    ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p ∧ ∀ t ∈ Icc 0 T, dist v w t ≤ B t := by</code></pre><p class="small">Lean proof, 22 lines, from line 120 of <a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">the file</a>.</p></div>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-certificate_const" title="Lean lemma, proved here: certificate_const"><code>certificate_const</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h3">/-! ### For ever -/</span></code></pre>
+<div class="target" id="decl-global_of_local"><pre class="plain stmt"><code>/-- A solution on `[0, T]` with `T` beyond `(∫ ‖u₀‖²) / (2 ν³)` goes on for ever. -/
+theorem global_of_local {nu T : ℝ} (hnu : 0 &lt; nu) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
+    {p : Space 3 → ℝ → ℝ} (h : LocalNavierStokesPeriodic nu T u₀ v p)
+    (hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) &lt; T) :
+    ∃ v' p', NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t :=</code></pre><p class="small">Lean proof, 1 line, from line 199 of <a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">the file</a>.</p></div>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-certificate_global" title="Lean lemma, proved here: certificate_global"><code>certificate_global</code></button>, shown in full in step 5.</p>
+<div class="target" id="decl-certificate_global_log"><pre class="plain stmt"><code>/-- The same in the barrier form, with the shorter time `(1 + log (max 1 (4 π² E' / ν²))) / (8 π² ν)`, where
+`E' = ∫ ‖u₀ - mean‖²`. This is the form for use: `G`, `H` and `R` may fade with time. -/
+theorem certificate_global_log {nu T : ℝ} (hnu : 0 &lt; nu) {u₀ : Space 3 → Space 3}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R B B' : ℝ → ℝ}
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G t)
+    (hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H t)
+    (hR : ∀ t ∈ Icc 0 T, ∫ x in box 3, ‖residual nu T w q x t‖ ^ 2 ≤ R t)
+    (h0 : size (fun x =&gt; u₀ x - w x 0) &lt; B 0)
+    (hBc : ContinuousOn B (Icc 0 T)) (hBd : ∀ t ∈ Ioo 0 T, HasDerivAt B (B' t) t)
+    (hB' : ∀ t ∈ Ioo 0 T, (4 * G t + 2 * H t + nu) * B t + 3 * R t / nu &lt; B' t)
+    (hBlt : ∀ t ∈ Icc 0 T, B t ≤ 16 * nu ^ 2)
+    (hT : (1 + Real.log (max 1 (4 * Real.pi ^ 2 * (∫ x in box 3, ‖u₀ x - ∫ y in box 3, u₀ y‖ ^ 2) / nu ^ 2))) /
+      (8 * Real.pi ^ 2 * nu) &lt; T) :
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p := by</code></pre><p class="small">Lean proof, 8 lines, from line 231 of <a href="/blob/e40a0a0a1d99ac62ce264451c6953b149255f03a.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Certificate</code></pre></div></details>
+<details class="file"><summary>Lemma size_eq <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Time"><p class="small"><a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+<span class="h2">import</span> LeanBoard.BKM.Calculus
+<span class="h2">import</span> LeanBoard.Defs.ApproximateFlow
+<span class="h2">import</span> LeanBoard.Certificate.Space
+<span class="h2">import</span> LeanBoard.NS3D.TimeSet
+
+<span class="h3">/-!</span>
+<span class="h3"># `T1`, `T2`: the distance to an approximate flow stays below a barrier</span>
+
+<span class="h3">`IsApprox T w q` says that `(w, q)` is an approximate flow on `[0, T]`: smooth, periodic, `w` without divergence. Its</span>
+<span class="h3">`residual` is what is missing in the equation. `dist v w t` is the energy plus the steepness of `v - w` at the time `t`.</span>
+<span class="h3">If a function `B` starts above the distance, grows faster than the rate of `Space.lean` allows, and is never above</span>
+<span class="h3">`16 ν²`, then the distance stays below `B`, on every `[0, S]` where the true flow `v` exists.</span>
+<span class="h3">Plan: `plan/certificate.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D LeanBoard.BKM LeanBoard.Decay
+<span class="h2">open</span><span class="h2"> scoped</span> ContDiff Laplacian
+
+<span class="h2">namespace</span> LeanBoard.Certificate</code></pre>
+<div class="target" id="decl-size_eq"><pre class="plain stmt"><code>/-- The size is the energy plus the steepness. -/
+theorem size_eq (u : Space 3 → Space 3) : size u = (∫ x in box 3, ‖u x‖ ^ 2) + steepness u := rfl</code></pre></div>
+<div class="target" id="decl-dist"><pre class="plain stmt"><code>/-- The square of the H¹ distance of two flows at the time `t`. -/
+noncomputable def dist (v w : Space 3 → ℝ → Space 3) (t : ℝ) : ℝ := size fun x =&gt; v x t - w x t</code></pre></div>
+<div class="target" id="decl-size_nonneg"><pre class="plain stmt"><code>theorem size_nonneg (u : Space 3 → Space 3) : 0 ≤ size u :=</code></pre><p class="small">Lean proof, 1 line, from line 29 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h3">/-! ### Time and space derivatives -/</span>
+
+<span class="h2">section</span> Joint
+
+<span class="h2">variable</span> {E : <span class="h2">Type</span>*} [NormedAddCommGroup E] [NormedSpace ℝ E] {S t : ℝ} {f : Space <span class="h1">3</span> → ℝ → E}</code></pre>
+<div class="target" id="decl-slice_joint"><pre class="plain stmt"><code>private lemma slice_joint {J : Set ℝ} (ht : t ∈ J)
+    (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ J)) : ContDiff ℝ ∞ (f · t) :=</code></pre><p class="small">Lean proof, 1 line, from line 39 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<div class="target" id="decl-D_joint'"><pre class="plain stmt"><code>theorem D_joint' {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
+    (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ J)) (i : Fin 3) :
+    ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; D i (f · z.2) z.1) (univ ×ˢ J) := by</code></pre><p class="small">Lean proof, 8 lines, from line 44 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<div class="target" id="decl-time_joint"><pre class="plain stmt"><code>private lemma time_joint {J : Set ℝ} (ht : t ∈ J) (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ J))
+    (x : Space 3) : HasDerivWithinAt (f x ·)
+      (fderivWithin ℝ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ J) (x, t) (0, 1)) J t := by</code></pre><p class="small">Lean proof, 4 lines, from line 56 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<div class="target" id="decl-dt_contDiff"><pre class="plain stmt"><code>/-- The time derivative is smooth in space. -/
+theorem dt_contDiff {J : Set ℝ} (hJ : UniqueDiffOn ℝ J) (ht : t ∈ J)
+    (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ J)) :
+    ContDiff ℝ ∞ fun x =&gt; derivWithin (f x ·) J t := by</code></pre><p class="small">Lean proof, 5 lines, from line 65 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<div class="target" id="decl-deriv_D'"><pre class="plain stmt"><code>/-- Time and space derivatives commute. -/
+private lemma deriv_D' (ht : t ∈ Ioo 0 S) (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; f z.1 z.2) (univ ×ˢ Icc 0 S))
+    (i : Fin 3) (x : Space 3) : derivWithin (fun s =&gt; D i (f · s) x) (Icc 0 S) t =
+      D i (fun x =&gt; derivWithin (f x ·) (Icc 0 S) t) x := by</code></pre><p class="small">Lean proof, 33 lines, from line 75 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<pre class="shiki stmt"><code><span class="h2">end</span> Joint
+
+<span class="h3">/-! ### The distance in time -/</span></code></pre>
+<div class="target" id="decl-size_hasDerivWithinAt"><pre class="plain stmt"><code>/-- The size of a smooth periodic field that moves is continuous in time, and its rate comes from Green's formula. -/
+theorem size_hasDerivWithinAt {S : ℝ} (hS : 0 &lt; S) {e : Space 3 → ℝ → Space 3}
+    (he : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; e z.1 z.2) (univ ×ˢ Icc 0 S))
+    (pe : ∀ t ∈ Icc 0 S, IsOnePeriodic (e · t)) :
+    ContinuousOn (fun t =&gt; size (e · t)) (Icc 0 S) ∧ ∀ t ∈ Ioo 0 S, HasDerivAt (fun t =&gt; size (e · t))
+      (2 * (∫ x in box 3, inner ℝ (derivWithin (e x ·) (Icc 0 S) t) (e x t)) -
+        2 * ∫ x in box 3, inner ℝ (derivWithin (e x ·) (Icc 0 S) t) (Δ (e · t) x)) t := by</code></pre><p class="small">Lean proof, 16 lines, from line 120 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<div class="target" id="decl-difference_eq"><pre class="plain stmt"><code>/-- The equation of the difference. -/
+private lemma difference_eq {nu T S : ℝ} (hS : 0 &lt; S) (hST : S ≤ T) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
+    (ha : IsApprox T w q) {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ} (hv : NSOn nu (Icc 0 S) v p) {t : ℝ}
+    (ht : t ∈ Icc 0 S) (x : Space 3) : derivWithin (fun s =&gt; v x s - w x s) (Icc 0 S) t =
+      force nu (fun x =&gt; v x t - w x t) (w · t) (residual nu T w q · t) (fun x =&gt; p x t - q x t) x := by</code></pre><p class="small">Lean proof, 25 lines, from line 142 of <a href="/blob/5a1a2ac5cbbc736d62aaa28f144bcb8d136f08aa.txt">the file</a>.</p></div>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-dist_le_barrier" title="Lean lemma, proved here: dist_le_barrier"><code>dist_le_barrier</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Certificate</code></pre></div></details>
+<p id="other-files">This proof also rests on lemmas that stand on other pages:</p>
+<ul><li>1 file of <a href="/p/ns-space-spin/#lean">In space, a flow can only break down if its spin grows without bound</a>: <code>BKM/Calculus.lean</code></li>
+<li>1 file of <a href="/p/ns-space-trouble-early/#lean">In a flow with friction, trouble can only come early</a>: <code>Decay/Early.lean</code></li>
+<li>2 files of <a href="/p/ns-comes-to-rest/#lean">Left alone, a flow with friction comes to rest</a>: <code>Decay/Poincare.lean</code>, <code>Decay/Rest.lean</code></li>
+<li>6 files of <a href="/p/ns-plane-global/#lean">In the plane, a smooth flow can go on smoothly for ever</a>: <code>NS2D/AprioriH1.lean</code>, <code>NS2D/AprioriH2.lean</code>, <code>NS2D/AprioriHm.lean</code>, <code>NS2D/Defs.lean</code>, <code>NS2D/GalerkinCancel.lean</code>, <code>NS2D/SobolevTorus.lean</code></li>
+<li>13 files of <a href="/p/ns-space-short-time/#lean">In space, a smooth flow stays smooth for a short time</a>: <code>NS3D/ClayTimes.lean</code>, <code>NS3D/Compactness.lean</code>, <code>NS3D/Defs.lean</code>, <code>NS3D/FourierBridge.lean</code>, <code>NS3D/GalerkinCancel.lean</code>, <code>NS3D/GalerkinODE.lean</code>, <code>NS3D/LocalBootstrap.lean</code>, <code>NS3D/LocalH2.lean</code>, <code>NS3D/ModeAlgebra.lean</code>, <code>NS3D/Modes.lean</code>, <code>NS3D/Reconstruct.lean</code>, <code>NS3D/Series.lean</code>, <code>NS3D/SobolevTorus.lean</code></li>
+<li>5 files of <a href="/p/ns-space-continuation/#lean">In space, a flow can only break down where its steepness has no bound</a>: <code>NS3D/Continuation.lean</code>, <code>NS3D/InitialH1.lean</code>, <code>NS3D/LocalH1.lean</code>, <code>NS3D/LocalUniform.lean</code>, <code>NS3D/TimeSet.lean</code></li>
+<li>2 files of <a href="/p/ns-space-slow/#lean">In space, a flow with little steepness at the start stays smooth for ever</a>: <code>NS3D/SlowFlow.lean</code>, <code>NS3D/SlowModes.lean</code></li></ul><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-IsApprox" role="dialog" aria-labelledby="pv-decl-IsApprox-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsApprox" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsApprox-h" tabindex="-1" autofocus><code>IsApprox</code></h3>
+<p><code>(w, q)</code> is an approximate flow for the times from 0 to <code>T</code>: <code>w</code> in the place of the velocity, <code>q</code> in the place of the pressure. **It need not solve the equations of motion.** We ask only for the simple properties, which a finite sum of waves can have exactly.</p><pre class="plain stmt"><code>structure IsApprox (T : ℝ) (w : Space 3 → ℝ → Space 3) (q : Space 3 → ℝ → ℝ) : Prop where
+  /-- `w` is smooth in space and time together, up to the times 0 and `T`. -/
+  smooth : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; w z.1 z.2) (univ ×ˢ Icc 0 T)
+  /-- So is `q`. -/
+  smooth_q : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ =&gt; q z.1 z.2) (univ ×ˢ Icc 0 T)
+  /-- `w` repeats with period 1 in every direction. -/
+  periodic : ∀ t ∈ Icc 0 T, IsOnePeriodic (w · t)
+  /-- So does `q`. -/
+  periodic_q : ∀ t ∈ Icc 0 T, IsOnePeriodic (q · t)
+  /-- `w` neither spreads out nor piles up anywhere. -/
+  div_free : ∀ t ∈ Icc 0 T, ∀ x, divergence (w · t) x = 0</code></pre>
+<p><a href="#decl-IsApprox">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-residual" role="dialog" aria-labelledby="pv-decl-residual-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-residual" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-residual-h" tabindex="-1" autofocus><code>residual</code></h3>
+<p>**What is missing in the equation of motion:** <code>∂w/∂t + (w · ∇)w - νΔw + ∇q</code>, at the place <code>x</code> and the time <code>t</code>. For an exact flow with the pressure <code>q</code> this is 0 everywhere.</p><pre class="plain stmt"><code>noncomputable def residual (nu T : ℝ) (w : Space 3 → ℝ → Space 3) (q : Space 3 → ℝ → ℝ) (x : Space 3) (t : ℝ) :
+    Space 3 :=
+  derivWithin (w x ·) (Icc 0 T) t + fderiv ℝ (w · t) x (w x t) - nu • Δ (w · t) x + gradient (q · t) x</code></pre>
+<p><a href="#decl-residual">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-size" role="dialog" aria-labelledby="pv-decl-size-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-size" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-size-h" tabindex="-1" autofocus><code>size</code></h3>
+<p>**How large a field is:** the integral over one box of its squared length, plus the integrals of the squared lengths of its three partial derivatives. (Its square root is called the H¹ norm.) Of a difference <code>u - w</code>, it is 0 for two equal smooth periodic fields, and small when both the fields and their slopes are close on average.</p><pre class="plain stmt"><code>noncomputable def size (u : Space 3 → Space 3) : ℝ :=
+  (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u x‖ ^ 2) +
+    ∑ i, ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u x (EuclideanSpace.single i 1)‖ ^ 2</code></pre>
+<p><a href="#decl-size">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-ccrt" role="dialog" aria-labelledby="pv-ref-paper-ccrt-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ccrt" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ccrt-h" tabindex="-1" autofocus>The paper with the idea</h3>
+
+<p>Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, on arXiv since 2006, published in 2007. If a computed flow is good enough, the true flow is smooth for the same time. If the true flow is smooth, a fine enough computation passes the test. The constants there have no numbers. We read the statements.</p><p><a href="https://arxiv.org/abs/math/0607181" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-toromi-certificate" role="dialog" aria-labelledby="pv-ref-paper-toromi-certificate-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-toromi-certificate" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-toromi-certificate-h" tabindex="-1" autofocus>A certificate in Lean: Toromi</h3>
+
+<p>A Lean project by Adam Hyland, dated 10 December 2026, for flows in space that repeat, with viscosity <math><mn>1</mn></math> and mean velocity <math><mn>0</mn></math>. Each start gets a number from <math><mn>0</mn></math> to <math><mn>1</mn></math>. It is above <math><mn>0</mn></math> exactly when the flow lasts for ever. An approximate flow gives a lower bound for it, and a search over finite lists of fractions finds the number as exactly as one likes. We read the theorems and did not build them. Our proof does not use them.</p><p><a href="https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-force" role="dialog" aria-labelledby="pv-decl-force-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-force" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-force-h" tabindex="-1" autofocus><code>force</code></h3>
+<p>The time derivative of the difference <code>e</code>.</p><pre class="plain stmt"><code>noncomputable def force (nu : ℝ) (e w r : Space 3 → Space 3) (π : Space 3 → ℝ) (x : Space 3) : Space 3 :=
+  nu • Δ e x - gradient π x - adv w e x - adv e w x - adv e e x - r x</code></pre>
+<p><a href="#decl-force">Full code, in Space.lean</a></p></div>
+<div popover class="pv" id="pv-ref-fourier-modes-space" role="dialog" aria-labelledby="pv-ref-fourier-modes-space-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-fourier-modes-space" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-fourier-modes-space-h" tabindex="-1" autofocus>A sum of waves in space</h3>
+
+<p>A function in space that repeats with period <math><mn>1</mn></math> in every direction is a sum of the waves <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>π</mi><mi>i</mi><mi>k</mi><mo>⋅</mo><mi>x</mi></mrow></msup></math>, where <math><mi>k</mi></math> is a triple of whole numbers. This is its Fourier series. The number in front of a wave is its coefficient. A derivative multiplies each coefficient by a number that depends on <math><mi>k</mi></math>, so an equation with derivatives becomes an equation between numbers.</p></div>
+<div popover class="pv" id="pv-decl-dist" role="dialog" aria-labelledby="pv-decl-dist-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-dist" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-dist-h" tabindex="-1" autofocus><code>dist</code></h3>
+<p>The square of the H¹ distance of two flows at the time <code>t</code>.</p><pre class="plain stmt"><code>noncomputable def dist (v w : Space 3 → ℝ → Space 3) (t : ℝ) : ℝ := size fun x =&gt; v x t - w x t</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button></p><p><a href="#decl-dist">Full code, in Time.lean</a></p></div>
+<div popover class="pv" id="pv-ref-paper-certificate-more" role="dialog" aria-labelledby="pv-ref-paper-certificate-more-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-certificate-more" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-certificate-more-h" tabindex="-1" autofocus>The finer form, in the same file</h3>
+
+<p><code>certificate</code> lets <math><mi>G</mi></math>, <math><mi>H</mi></math> and <math><mi>R</mi></math> change with time. It takes any curve <math><mi>B</mi></math> that starts above the distance, grows fast enough and stays at or below <math><mrow><mn>16</mn><msup><mi>ν</mi><mn>2</mn></msup></mrow></math>. <code>certificate_global_log</code> joins it with a shorter time, the one with the logarithm. Both are proved in Lean.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Theorem.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-space-continuation" role="dialog" aria-labelledby="pv-ref-paper-ns-space-continuation-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-space-continuation" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-space-continuation-h" tabindex="-1" autofocus>When a flow in space goes on</h3>
+
+<p>Another theorem of this site. A smooth periodic flow in space goes on smoothly past a time <math><mi>T</mi></math> if its total steepness stays bounded before <math><mi>T</mi></math>. The bound is assumed. Whether it always holds is not settled.</p><p><a href="https://lean.tlatoani.net/p/ns-space-continuation/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-space-trouble-early" role="dialog" aria-labelledby="pv-ref-paper-ns-space-trouble-early-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-space-trouble-early" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-space-trouble-early-h" tabindex="-1" autofocus>Trouble can only come early</h3>
+
+<p>Another theorem of this site. A smooth periodic flow in space that is smooth until after the time <math><mrow><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> goes on smoothly for ever. <math><mi>E</mi></math> is the integral of the squared speed over one box at the start.</p><p><a href="https://lean.tlatoani.net/p/ns-space-trouble-early/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-certificate-example" role="dialog" aria-labelledby="pv-ref-paper-certificate-example-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-certificate-example" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-certificate-example-h" tabindex="-1" autofocus>Three crossed waves, in Lean</h3>
+
+<p>Our own file of examples, for viscosity <math><mn>1</mn></math>. <code>gentle_global</code> is the example with strength <math><mrow><mn>3</mn><mi>/</mi><mn>10</mn></mrow></math>, from the theorem of this page. <code>waves_global</code> has strength <math><mn>1</mn></math>, from the finer form. Both starts were in reach of an earlier theorem in Toromi, by a conversion by hand. The file is not part of the proof.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Example.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-space-slow" role="dialog" aria-labelledby="pv-ref-paper-ns-space-slow-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-space-slow" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-space-slow-h" tabindex="-1" autofocus>Flows in space with little steepness</h3>
+
+<p>Another theorem of this site. A smooth periodic flow in space goes on smoothly for ever if its total steepness at the start is at most <math><msup><mi>ν</mi><mn>2</mn></msup></math>. About other starts it says nothing.</p><p><a href="https://lean.tlatoani.net/p/ns-space-slow/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-toromi-small" role="dialog" aria-labelledby="pv-ref-paper-toromi-small-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-toromi-small" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-toromi-small-h" tabindex="-1" autofocus>Small starts in Lean: Toromi</h3>
+
+<p>A Lean project by Adam Hyland, dated 10 December 2026. For viscosity <math><mn>1</mn></math>, period <math><mrow><mn>2</mn><mi>π</mi></mrow></math> and mean velocity <math><mn>0</mn></math>, a flow lasts for ever if the sum of <math><mrow><mi>|</mi><mover><mi>u</mi><mo stretchy="false" class="chr-sml wbk-sml-acc" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mi>/</mi><mi>|</mi><mi>k</mi><mi>|</mi></mrow></math> over all waves is below <math><mn>2</mn></math>. Another theorem there bounds this sum by the total steepness. Toromi measures steepness by the squares of all nine slopes. We use the square of the steepest change in any direction, which is at least a third of that sum. Together, by hand, the two theorems allow at least about <math><mrow><mn>120</mn><mspace width="0.1667em"></mspace><msup><mi>ν</mi><mn>2</mn></msup></mrow></math> in our measure. We read both and did not build them. Our proof does not use them.</p><p><a href="https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-certificate-ball" role="dialog" aria-labelledby="pv-ref-paper-certificate-ball-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-certificate-ball" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-certificate-ball-h" tabindex="-1" autofocus>Starts near a good start, in Lean</h3>
+
+<p><code>global_open</code> in our files. If the flow from one start is smooth for ever, so are the flows from all allowed starts close enough to it. Close is meant in the <math><msup><mi>H</mi><mn class="tml-sml-pad">1</mn></msup></math> distance. The file gives no simple number for “close enough”.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Ball.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-total_rate" role="dialog" aria-labelledby="pv-decl-total_rate-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-total_rate" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-total_rate-h" tabindex="-1" autofocus><code>total_rate</code></h3>
+<p>**Both rates together.**</p><pre class="plain stmt"><code>theorem total_rate (hnu : 0 &lt; nu) (he : ContDiff ℝ ∞ e) (hw : ContDiff ℝ ∞ w) (hr : Continuous r)
+    (hπ : ContDiff ℝ ∞ π) (pe : IsOnePeriodic e) (pw : IsOnePeriodic w) (pπ : IsOnePeriodic π)
+    (de : ∀ x, divergence e x = 0) (dw : ∀ x, divergence w x = 0) (hG : ∀ x, ‖fderiv ℝ w x‖ ≤ G)
+    (hH : ∀ x, ‖fderiv ℝ (fderiv ℝ w) x‖ ≤ H) (hR : ∫ x in box 3, ‖r x‖ ^ 2 ≤ R) (hS : steepness e ≤ 16 * nu ^ 2) :
+    2 * (∫ x in box 3, inner ℝ (force nu e w r π x) (e x)) - 2 * (∫ x in box 3, inner ℝ (force nu e w r π x) (Δ e x)) ≤
+      (4 * G + 2 * H + nu) * ((∫ x in box 3, ‖e x‖ ^ 2) + steepness e) + 3 * R / nu := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-force" title="Lean definition: force"><code>force</code></button></p><p><a href="#decl-total_rate">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-certificate_const" role="dialog" aria-labelledby="pv-decl-certificate_const-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-certificate_const" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-certificate_const-h" tabindex="-1" autofocus><code>certificate_const</code></h3>
+<p>**The certificate with constants.** <code>G</code>, <code>H</code> and <code>R</code> are bounds for the whole time <code>[0, T]</code>.</p><pre class="plain stmt"><code>theorem certificate_const {nu T : ℝ} (hnu : 0 &lt; nu) (hT : 0 &lt; T) {u₀ : Space 3 → Space 3}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R : ℝ} (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc 0 T, ∫ x in box 3, ‖residual nu T w q x t‖ ^ 2 ≤ R)
+    (h : Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x =&gt; u₀ x - w x 0) + 3 * R / nu * T) &lt; 16 * nu ^ 2) :
+    ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p ∧ ∀ t ∈ Icc 0 T, dist v w t &lt; 16 * nu ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-dist" title="Lean definition: dist"><code>dist</code></button></p><p><a href="#decl-certificate_const">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-certificate_global" role="dialog" aria-labelledby="pv-decl-certificate_global-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-certificate_global" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-certificate_global-h" tabindex="-1" autofocus><code>certificate_global</code></h3>
+<p>**A certificate for ever.** If the conditions of <code>certificate_const</code> hold up to a time <code>T</code> beyond <code>(∫ ‖u₀‖²) / (2 ν³)</code>, then there is a smooth periodic solution from <code>u₀</code> for all times, in Clay's own sense.</p><pre class="plain stmt"><code>theorem certificate_global {nu T : ℝ} (hnu : 0 &lt; nu) {u₀ : Space 3 → Space 3}
+    (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
+    (ha : IsApprox T w q) {G H R : ℝ} (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)
+    (hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)
+    (hR : ∀ t ∈ Icc 0 T, ∫ x in box 3, ‖residual nu T w q x t‖ ^ 2 ≤ R)
+    (h : Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x =&gt; u₀ x - w x 0) + 3 * R / nu * T) &lt; 16 * nu ^ 2)
+    (hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) &lt; T) :
+    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-size" title="Lean definition: size"><code>size</code></button></p><p><a href="#decl-certificate_global">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-dist_le_barrier" role="dialog" aria-labelledby="pv-decl-dist_le_barrier-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-dist_le_barrier" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-dist_le_barrier-h" tabindex="-1" autofocus><code>dist_le_barrier</code></h3>
+<p>**T2.** The distance to the approximate flow stays below the barrier, as long as the true flow exists.</p><pre class="plain stmt"><code>theorem dist_le_barrier {nu T S : ℝ} (hnu : 0 &lt; nu) (hS : 0 &lt; S) (hST : S ≤ T) {w : Space 3 → ℝ → Space 3}
+    {q : Space 3 → ℝ → ℝ} (ha : IsApprox T w q) {G H R B B' : ℝ → ℝ}
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G t)
+    (hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H t)
+    (hR : ∀ t ∈ Icc 0 T, ∫ x in box 3, ‖residual nu T w q x t‖ ^ 2 ≤ R t)
+    (hBc : ContinuousOn B (Icc 0 T)) (hBd : ∀ t ∈ Ioo 0 T, HasDerivAt B (B' t) t)
+    (hB' : ∀ t ∈ Ioo 0 T, (4 * G t + 2 * H t + nu) * B t + 3 * R t / nu &lt; B' t)
+    (hBlt : ∀ t ∈ Icc 0 T, B t ≤ 16 * nu ^ 2) {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}
+    (hv : NSOn nu (Icc 0 S) v p) (h0 : dist v w 0 &lt; B 0) : ∀ t ∈ Icc 0 S, dist v w t ≤ B t := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsApprox" title="Lean definition: IsApprox"><code>IsApprox</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-residual" title="Lean definition: residual"><code>residual</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-dist" title="Lean definition: dist"><code>dist</code></button></p><p><a href="#decl-dist_le_barrier">Full code, in step 3</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
