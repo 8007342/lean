@@ -513,3 +513,5 @@ The two films on the live site, in Chromium at 360 and 390 pixels: nothing is wi
 
 - **The counter stays at 0 while the film plays** ("0 / 19", also after two jumps). In `film.js` only `seeked` and the buttons write it. `watch` could call `at = here(); say();` when `goal` is null.
 - **With the play button of the browser the film seems to be fetched twice** (two answers of 327,671 bytes): the browser begins to load it, and then `film.js` fetches it again. The second one may come from the cache; I did not check that.
+
+`bricks/scene-1` (lenovinha): the hand of Tlatoāni touches the ruler now, and the whole arm is in the layer. The bricks are the same.
