@@ -161,6 +161,10 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `rewrite` | `input`: two to five bits | The stacks before and after, for the rule that leaves out every 0 |
 | `reduce` | `show`: `rule`, `right` or `wrong` | That rule on six short strings; the answers of A and B side by side; two rules that the definition refuses |
 | `ways` | | Which problem must be in P, and about which one the theorem speaks. The letters are read from the Lean |
+| `boxes` | | The box of side 1 for n = 1, 2 and 3, with the sides that belong to it |
+| `wind` | `show`: `start` or `later` | Sliding layers with a wind: the start, its mean and the difference; or the flow at a later time minus that mean, and the square of it, with the total |
+| `fades` | | The factor of the Lean over time for three viscosities, one of them 0, and a table with its root |
+| `stripes` | | Wide stripes, whose total is on the bound at every time, and finer stripes, which fade faster. It refuses a factor in the Lean that is too small, or that is not reached |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
