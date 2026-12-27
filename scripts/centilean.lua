@@ -662,10 +662,10 @@ function M.record(rec)
 end
 -- Traverse viable plans from open roots. A goal already solved by any plan
 -- no longer needs its other plans, even if its proof has yet to be assembled.
-local function reachable(v)
-  local live, seen = {}, {}
+local function reachable(v, blocked)
+  local live, seen, parents = {}, {}, {}
   local function visit(id)
-    if seen[id] then return end
+    if seen[id] or (blocked and blocked[id]) then return end
     seen[id] = true
     local state = fact(v.facts, id)
     if state == "closed" or state == "refuted" then return end
@@ -674,22 +674,44 @@ local function reachable(v)
     live[id] = true
     for _, plan in ipairs(goal.plans) do
       if M.planVal(v.facts, plan) == "unknown" then
-        for _, part in ipairs(plan) do visit(part) end
+        for _, part in ipairs(plan) do
+          parents[part] = parents[part] or {}
+          parents[part][id] = true
+          visit(part)
+        end
       end
     end
   end
   for _, root in ipairs(v.goals) do visit(root) end
-  return live
+  return live, parents
+end
+
+-- A suspect blocks every ancestor reached through viable plans. Walk the
+-- remaining paths from the roots so shared work can still serve a clean root.
+local function suspect_ancestors(v, live, parents)
+  local blocked = {}
+  local function mark(id)
+    if blocked[id] then return end
+    blocked[id] = true
+    for parent in pairs(parents[id] or {}) do mark(parent) end
+  end
+  for id in pairs(live) do
+    if fact(v.facts, id) == "suspect" then mark(id) end
+  end
+  return blocked
 end
 
 -- A live goal may still receive a direct attempt after its ranked gaps.
 function M.ranks(v)
   local rank, held = {}, {}
-  local live = reachable(v)
+  local live, parents = reachable(v)
+  local blocked = suspect_ancestors(v, live, parents)
+  local dispatchable = next(blocked) and reachable(v, blocked) or live
   for _, id in ipairs(v.reg) do
     local x = fact(v.facts, id)
     if x ~= "todo" then held[id] = x
     elseif not live[id] then held[id] = "not needed"
+    elseif not dispatchable[id] then held[id] = "suspect plan"
     elseif (v.attempts[id] or 0) >= v.cap then held[id] = "at its cap"
     elseif v.budget and v.budget <= v.spent then held[id] = "budget spent" end
   end
@@ -903,6 +925,33 @@ local function self_test()
     rank, held = M.ranks(M.view(snap))
     check("reachability: closing H holds every remaining part",
       held.A == "not needed" and held.B == "not needed" and held.D == "not needed" and next(rank) == nil)
+  end
+  do -- A suspect holds its siblings, including through a nested plan.
+    local snap = {
+      goals = { "G", "H" }, solved = {}, records = {},
+      attacks = { A = { outcome = "suspect" } },
+      sketches = {
+        { parent = "G", gaps = { "A", "B" } },
+        { parent = "H", gaps = { "B", "D" } },
+      },
+    }
+    local rank, held = M.ranks(M.view(snap))
+    check("suspect isolation: shared B still serves clean root H",
+      held.A == "suspect" and held.G == "suspect plan" and rank.B and not held.B)
+    snap.goals = { "G" }
+    rank, held = M.ranks(M.view(snap))
+    check("suspect isolation: A holds its sibling B", held.B == "suspect plan" and not rank.B)
+
+    snap.attacks = { X = { outcome = "suspect" } }
+    snap.sketches[2] = { parent = "A", gaps = { "X", "Y" } }
+    rank, held = M.ranks(M.view(snap))
+    check("suspect isolation: nested X holds B and Y",
+      held.X == "suspect" and held.B == "suspect plan" and held.Y == "suspect plan"
+      and not rank.B and not rank.Y)
+    snap.attacks.Y = { outcome = "hit" }
+    rank, held = M.ranks(M.view(snap))
+    check("suspect isolation: refuted sub-plan does not hold the outer plan",
+      rank.B and not held.B and held.X == "suspect")
   end
   do -- the adversary, offline
     local p = assert(M.parse_statement("theorem foo_s1_1 (n m : ℕ) {k : ℤ} (P : Set ℕ) [inst : Fact (1 < 2)] (i : Fin 3) (h : 1 ≤ n)\n  (h2 : ∀ x : ℕ, x ≤ n) :\n  n * n ≤ 2 * n + m "))
