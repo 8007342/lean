@@ -6,8 +6,9 @@ import Mathlib
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics, not new. Stated for this project. The fact about 30 is by S. Schatunowsky, 1893, as King and
 Pambuccian report (arXiv 2506.08256), and by P. Wolfskehl, 1901. The inequality is by H. Bonse, 1907. We could not open
-these three papers. In Lean before us, and stronger for large numbers: `cube_le_primorial` and `conjecture` in
-`Proofs/NumberComplexity/A139555GcdPrimePower.lean` of https://github.com/thatnealpatel/proofs (public by 21 October
+these three papers. Both parts are in Lean before us, in https://github.com/facebookresearch/atlas-lean, folder
+`library/MathlibExt/NumberTheory`: `BonseInequality.lean` (5 October 2026) and `Schatunowsky.lean` (22 November 2026).
+Stronger for large numbers: https://github.com/thatnealpatel/proofs, `A139555GcdPrimePower.lean` (public by 21 October
 2026). More in `research/lean/bars-polynomial-prior-art.md`.
 -/
 
