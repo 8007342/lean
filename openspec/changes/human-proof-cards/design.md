@@ -312,6 +312,14 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `brickboth` | | All small boxes that two bricks fill, and which are multiples |
 | `brickcube` | | A cube and a brick: the volume fits, and it is no multiple |
 | `bricksome` | | The box 1 by 5 by 6, filled with bricks of 1 by 2 by 3 |
+| `domboard` | | A board of 3 by 5 with numbered rows and columns |
+| `dompair` | | Two dominoes, one in a row and one in a column |
+| `domcover` | | A board without two squares, covered |
+| `domcolour` | | A board in two colours, whole and without three squares, with both numbers |
+| `domthree` | | Four boards with at most three missing squares |
+| `domiff` | | Two boards without three squares: equal numbers with a covering, and other numbers |
+| `domeven` | | Which small boards have an even number of squares, and not 4 |
+| `domfour` | | Four missing squares beside a corner |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

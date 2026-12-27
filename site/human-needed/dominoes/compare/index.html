@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: Dominoes and missing squares · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#1f6b5c;--ad:#8fdcc8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">14 of 14 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/dominoes/">1 The claim</a></li><li><a href="/human-needed/dominoes/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/dominoes/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Dominoes and missing squares</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> Take some squares away from a board that is coloured dark and light like a chessboard. The board has at least two rows and two columns. Can dominoes cover the rest? If at most three squares are missing, they can exactly if as many dark as light squares are left. If four squares are missing, equal numbers are not always enough. On every board with an even number of squares, except 2 by 2, some four squares show this.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<details class="signs" open><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>S.filter (fun p =&gt; …)</code></dt><dd>Those <math><mi>p</mi></math> in <math><mi>S</mi></math> for which the test after <code>=&gt;</code> is true.</dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>A ×ˢ B</code></dt><dd>All pairs with the first thing in <math><mi>A</mi></math> and the second in <span class="keep"><math><mi>B</mi></math>.</span></dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<dl class="read"><div><dt><code>theorem dominoes :</code></dt><dd>The claim has no conditions of its own. It has two parts:</dd></div>
+<div><dt><code>(∀ m n, 2 ≤ m → 2 ≤ n → ∀ S ⊆ board m n, S.card ≤ 3 → (Covered (board m n \ S) ↔ SameNumber (board m n \ S))) ∧</code></dt><dd>take any board with at least two rows and two columns, and take at most three squares away; then dominoes can cover the rest exactly if as many dark as light squares are left;</dd></div>
+<div><dt><code>∀ m n, 2 ≤ m → 2 ≤ n → Even (m * n) → m * n ≠ 4 →</code></dt><dd>and take any board with at least two rows and two columns, with an even number of squares, but not 2 by 2;</dd></div>
+<div><dt><code>∃ S ⊆ board m n, S.card = 4 ∧ SameNumber (board m n \ S) ∧ ¬ Covered (board m n \ S)</code></dt><dd>then there are four squares such that without them as many dark as light squares are left, but dominoes cannot cover them.</dd></div></dl>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>The board with <math><mi>m</mi></math> rows and <math><mi>n</mi></math> columns. A square is a pair: its row and its column, both counted from 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of board in Lean"><code><span class="h3">/-- The board with `m` rows and `n` columns. -/</span>
+<span class="h2">def</span><span class="h4"> board</span> (m n : ℕ) : Finset (ℕ × ℕ) := Finset.range m ×ˢ Finset.range n</code></pre>
+<p>The set <math><mi>D</mi></math> consists of two squares next to each other, in one row or in one column.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsDomino in Lean"><code><span class="h3">/-- A **domino** covers two squares next to each other, in a row or in a column. -/</span>
+<span class="h2">def</span><span class="h4"> IsDomino</span> (D : Finset (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  ∃ r c, D = {(r, c), (r, c + <span class="h1">1</span>)} ∨ D = {(r, c), (r + <span class="h1">1</span>, c)}</code></pre>
+<p>Dominoes can cover the squares <span class="keep"><math><mi>R</mi></math>:</span> none lies outside <span class="keep"><math><mi>R</mi></math>,</span> and every square of <math><mi>R</mi></math> is in exactly one domino.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Covered in Lean"><code><span class="h3">/-- Dominoes can **cover** the squares `R`. There is a set `T` such that</span>
+
+<span class="h3">* everything in `T` is a domino;</span>
+<span class="h3">* no domino lies on a square outside `R`;</span>
+<span class="h3">* every square of `R` is in exactly one domino. So there is no gap and no overlap. -/</span>
+<span class="h2">def</span><span class="h4"> Covered</span> (R : Finset (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  ∃ T : Finset (Finset (ℕ × ℕ)), (∀ D ∈ T, IsDomino D) ∧ (∀ D ∈ T, D ⊆ R) ∧ ∀ x ∈ R, ∃! D, D ∈ T ∧ x ∈ D</code></pre>
+<p>There are as many dark as light squares in <span class="keep"><math><mi>R</mi></math>.</span> A square is dark if its row and its column add up to an even number.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of SameNumber in Lean"><code><span class="h3">/-- **As many dark as light squares.** The squares are coloured as on a chessboard: `(r, c)` is dark if `r + c` is even,</span>
+<span class="h3">and light if it is odd. So the corner `(0, 0)` is dark. -/</span>
+<span class="h2">def</span><span class="h4"> SameNumber</span> (R : Finset (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  (R.filter <span class="h2">fun</span> x => (x.<span class="h1">1</span> + x.<span class="h1">2</span>) % <span class="h1">2</span> = <span class="h1">0</span>).card = (R.filter <span class="h2">fun</span> x => (x.<span class="h1">1</span> + x.<span class="h1">2</span>) % <span class="h1">2</span> = <span class="h1">1</span>).card</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li>The missing squares may be anywhere, next to each other or far apart.</li>
+<li>Both sides must be at least 2. A single row of four squares without the two in the middle cannot be covered, although the numbers are equal.</li>
+<li>The second part says “some four squares”, and not “any four squares”. Many choices of four squares do no harm.</li>
+<li>On a board with an odd number of squares the numbers can be equal only if one or three squares are missing.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **Dominoes on a board with missing squares.** Take a board with `m` rows and `n` columns, at least two of each.</span>
+<span class="h3">Take some squares away. Can dominoes cover the rest? A domino covers two squares next to each other. Dominoes may</span>
+<span class="h3">not overlap, stick out over the edge, or lie on a missing square.</span>
+
+<span class="h3">Colour the squares dark and light as on a chessboard. Every domino covers one dark and one light square. So there</span>
+<span class="h3">must be as many dark as light squares left.</span>
+
+<span class="h3">**1. If at most three squares are missing, this is enough.** Dominoes can cover the rest exactly if as many dark as</span>
+<span class="h3">light squares are left. It does not matter where the missing squares are.</span>
+
+<span class="h3">**2. With four missing squares it is not enough.** On every board with an even number of squares, except 2 by 2, one</span>
+<span class="h3">can take four squares away so that as many dark as light ones are left, and dominoes cannot cover them.</span>
+
+<span class="h3">Why 2? Take away the two neighbours of a corner. Then no domino can cover the corner. Take away two more squares of</span>
+<span class="h3">the colour of the corner, and the numbers are right again.</span>
+
+<span class="h3">Why 1? Put two new full rows into a board that is covered. A domino that stands across the cut falls into two</span>
+<span class="h3">halves, and each half gets a new square as its partner. In all other columns the two new squares are one domino. So</span>
+<span class="h3">the larger board is covered too. Now go backwards. As long as two neighbouring rows, or two neighbouring columns,</span>
+<span class="h3">have no missing square, take them out, but keep at least two rows and two columns. With at most three missing</span>
+<span class="h3">squares this stops only at boards with sides of at most 7. There are 65 of them, up to turning and mirroring. For</span>
+<span class="h3">each one a covering is written out, and Lean checks it. -/</span>
+<span class="h2">theorem</span><span class="h4"> dominoes</span> :
+    (∀ m n, <span class="h1">2</span> ≤ m → <span class="h1">2</span> ≤ n → ∀ S ⊆ board m n, S.card ≤ <span class="h1">3</span> → (Covered (board m n \ S) ↔ SameNumber (board m n \ S))) ∧
+    ∀ m n, <span class="h1">2</span> ≤ m → <span class="h1">2</span> ≤ n → Even (m * n) → m * n ≠ <span class="h1">4</span> →
+      ∃ S ⊆ board m n, S.card = <span class="h1">4</span> ∧ SameNumber (board m n \ S) ∧ ¬ Covered (board m n \ S) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/1fb08fb47f9c48ef6c8ebc268f18657aaf3ffa67/lean/LeanBoard/Statements/Dominoes.lean">Dominoes.lean</a>, <a href="https://github.com/8007342/lean/blob/1fb08fb47f9c48ef6c8ebc268f18657aaf3ffa67/lean/LeanBoard/Defs/Dominoes.lean">Dominoes.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/dominoes/answer/">Next: 10 questions</a> <a href="/human-needed/dominoes/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/dominoes/">the proof, explained</a>.</p></footer>
+</body></html>
