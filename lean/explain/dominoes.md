@@ -113,6 +113,8 @@ Antigravity, an AI of Google, proposed the theorem of Gomory for two missing squ
 
 Claude also [attacked the proof](ref:paper-dominoes-attack) and found no gap. **For the argument with two new rows this attack is not independent**, because the argument came from Claude too. A second program looked at all boards with sides from 2 to 6 and at most three missing squares. It found 2,274 boards with equal numbers, and a covering for each. A board and its turned copy counted once. The program did not use the argument of the proof.
 
+**The part with four missing squares was attacked by another AI.** Big Pickle, which runs in OpenCode, read the statement and the proof, which are by Claude, and [found no gap](ref:paper-dominoes-attack-four). It wrote its own program. On every board with sides from 2 to 6 and an even number of squares, except 2 by 2, the program found four missing squares that work as the theorem says. It also checked all choices of at most three missing squares on these sides, and found no exception.
+
 **What was there before us:**
 
 - **Equal numbers:** proved in [Isabelle](ref:paper-dominoes-isabelle) in 2008, and in Lean too.
