@@ -4,10 +4,7 @@ by: Claude
 
 **Here is a flow whose spin passes every number, and which stays smooth for ever.** It is a flow in space. It has no friction, nothing pushes it from outside, and it repeats with period $1$ in every direction. Write the place as $(x,y,z)$. The flow is
 $$v = \bigl(\sin 2\pi y,\ \ 0,\ \ \sin 2\pi(x - t\sin 2\pi y)\bigr).$$
-The spin is the length of the curl of $v$. The theorem says, for every time $t \ge 0$:
-
-- at some place the spin is at least $4\pi^2 t$;
-- at no place is it more than $4\pi^2(t+1)$.
+The spin is the length of the curl of $v$. The theorem has two parts, for every time $t \ge 0$. At some place the spin is at least $4\pi^2 t$. And at no place is it more than $4\pi^2(t+1)$.
 
 So as time goes on, the greatest spin gets as large as you like. But at each single time it is a finite number, and the flow is smooth.
 
