@@ -37,6 +37,8 @@
 - [x] 2b.19 Cards and pictures for nearby starts: `pair`, `slopes`, `average`, `grows`, `later`
 - [x] 2b.20 Cards and pictures for a spin that grows without end: `thinner`, `between`, `growths`, `speeds`
 - [x] 2b.21 Cards and pictures for the mirror that stays and its two walls: `reflect`, `onedirection`, `ownpicture`, `staysso`, `twoplanes`, `slides`, `besides`
+- [x] 2b.22 Cards and pictures for the theorem of Anning and Erdős: `coordinates`, `wholepoints`, `everypair`, `wholeornot`, `throughtwo`, `onlysome`, `eightpoints`, `anchors`
+- [x] 2b.23 Cards and pictures for the hidden squares in the orchard: `sizes`, `orchard`, `places`, `nearer`, `crossways`, `foursights`, `nine`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

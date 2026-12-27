@@ -8,6 +8,7 @@
 //   draw    (p, lean) => [width, height, text alternative, svg, caption]; it refuses what it cannot show
 import { analysis } from './pictures/analysis.mjs';
 import { growth } from './pictures/growth.mjs';
+import { distances } from './pictures/distances.mjs';
 import { mirrors } from './pictures/mirror.mjs';
 import { nearby } from './pictures/nearby.mjs';
 import { friction } from './pictures/friction.mjs';
@@ -23,11 +24,12 @@ import { limits } from './pictures/limits.mjs';
 import { machines } from './pictures/machines.mjs';
 import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
 import { reductions } from './pictures/reductions.mjs';
+import { trees } from './pictures/orchard.mjs';
 import { resting } from './pictures/rest.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

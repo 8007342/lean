@@ -124,6 +124,58 @@
       }
     },
     {
+      "id": "anning-erdos",
+      "title": "Whole-number distances force a line",
+      "status": "statement",
+      "latex": "S \\subseteq \\mathbb{R}^2 \\text{ infinite},\\quad |p-q| \\in \\mathbb{Z} \\text{ for all } p,q \\in S \\;\\Longrightarrow\\; S \\text{ lies on a line}",
+      "source": "google-deepmind/formal-conjectures, Erdős–Ulam problem: the theorem of Anning and Erdős",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Wikipedia/ErdosUlamProblem.lean",
+      "licence": "Apache-2.0",
+      "notes": "Known mathematics, from 1945. It was proved in Lean before us, by the same idea. Our proof also gives a bound: with three points that are not on one line, there are at most 2(2a + 1)(2b + 1) points. Here a and b are the distances from the first of the three to the other two.",
+      "decl": "ErdosUlamProblem.erdos_ulam_problem.variants.anning_erdos",
+      "module": "AnningErdos",
+      "plain": "Put infinitely many points in the plane, so that the distance between any two of them is a whole number. Then all the points are on one straight line. For finitely many points this is false: a triangle with the sides 3, 4 and 5 is an example. With fractions as distances it is false too: there are infinitely many such points on a circle.",
+      "known": "Norman Anning and Paul Erdős proved it in 1945. Rachel Greenfeld, Marina Iliopoulou and Sarah Peluse proved much more in 2024, about finite sets. Whether a set with fractions as distances can come close to every point of the plane is another question. This theorem does not answer it.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The same statement was proved in Lean before us, in zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d.",
+        "made": "Antigravity, an AI of Google, made the plan. Claude, an AI of Anthropic, wrote the proof. Neither had read the earlier Lean proof. Antigravity then attacked the proof and found no error.",
+        "links": [
+          {
+            "label": "zblore/fc-anning-erdos",
+            "url": "https://github.com/zblore/fc-anning-erdos/blob/5b3e4ae17a1a7d37faf639f0ef194f1ef42af3a4/AnningErdos/Basic.lean",
+            "note": "The earlier Lean proof of the same statement, 7 November 2026. Apache-2.0. We read it and did not build it."
+          },
+          {
+            "label": "Formal Conjectures, pull request 7861",
+            "url": "https://github.com/google-deepmind/formal-conjectures/pull/7861",
+            "note": "It cites that proof as PALOMAR-2026-11-09-000002. Merged on 23 November 2026. We could not open the entry in the registry."
+          },
+          {
+            "label": "open-math-agents: large finite sets",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-2606.26311.lean",
+            "note": "This file for the paper arXiv 2606.26311 proves: for every n there are at least n points with whole-number distances, not on one line. We read the statement and did not build it."
+          },
+          {
+            "label": "lean-genius: a bound for bounded distances",
+            "url": "https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/proofs/Proofs/Erdos100OQ01WIP01.lean",
+            "note": "Since 4 May 2026: points not on one line, with whole distances of at most d, are at most 2d² + 2. We read the statement and did not build it."
+          },
+          {
+            "label": "Greenfeld, Iliopoulou and Peluse, On integer distance sets",
+            "url": "https://arxiv.org/abs/2401.10821",
+            "note": "It gives the short proof of Erdős, with hyperbolas, and much stronger results. We read the paper on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open. The papers of 1945 are among these."
+          }
+        ]
+      }
+    },
+    {
       "id": "erdos-889-v0-gt-1",
       "title": "Erdős 889: two new primes (Erdős–Selfridge 1967)",
       "status": "statement",
@@ -1875,6 +1927,52 @@
             "label": "Loomis–Whitney inequality on Wikipedia",
             "url": "https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality",
             "note": "The statement in every dimension, with the paper: Bulletin of the AMS 55 (1949), pages 961–962. We read the article, not the paper."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidden-orchard-squares",
+      "title": "Hidden squares in the orchard",
+      "status": "statement",
+      "latex": "\\forall k\\ \\exists\\, x,y \\ge 1:\\quad \\gcd(x+i,\\,y+j) > 1 \\quad (0 \\le i,j < k)",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/HiddenOrchardSquares.lean",
+      "notes": "The trees are as thin as points. The Lean statement names a nearer tree for each hidden one, and not a common divisor. That the two say the same is proved in lean/LeanBoard/Orchard/Hidden.lean.",
+      "decl": "Orchard.hidden_orchard_squares",
+      "module": "HiddenOrchardSquares",
+      "plain": "A tree stands at every point with whole numbers from 1 on. You stand at (0, 0). A tree is hidden if a nearer tree stands on the same straight line from you. For every number k there is a square of trees, k along each side, and you can see none of them. The nearest one with two trees along each side starts at (14, 20). The statement does not say how far away the square is.",
+      "known": "It follows from the Chinese remainder theorem. A paper of 2017 cites it as theorem 5.29 in Tom Apostol’s textbook of 1976. Fritz Herzog and B. M. Stewart studied such patterns in 1971. We did not open these two older works. Who was first is not settled by our search.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no Lean proof of this elsewhere. Two projects are near. One proves the other direction: a large hidden square must be far away. The other starts from a hidden square and finds it again; it does not show that one exists. We did not search all of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed and proved it. Claude, an AI of Anthropic, attacked the proof and found no gap. Claude added three facts that are not part of the statement: a bound for the place, hidden cubes in every number of directions, and the nearest square of four.",
+        "links": [
+          {
+            "label": "compfiles: USA olympiad 2014, problem 6",
+            "url": "https://github.com/dwrensha/compfiles/blob/4c1009c1d328939f3bb9923ffb62a796356d31da/Compfiles/Usa2014P6.lean",
+            "note": "If a square of this kind is hidden, it is far away. We read the statement and did not build it."
+          },
+          {
+            "label": "open-math-agents",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-1805.03186.lean",
+            "note": "This file for the paper arXiv 1805.03186 finds a given hidden square again with the Chinese remainder theorem. We read it and did not build it."
+          },
+          {
+            "label": "Goins, Harris, Kubik and Mbirika",
+            "url": "https://arxiv.org/abs/1710.04554",
+            "note": "The paper that cites Apostol’s theorem 5.29, and Herzog and Stewart. It proves hidden rectangles, also for curved lines of sight. We read it on arXiv."
+          },
+          {
+            "label": "Goodrich, Mbirika and Nielsen",
+            "url": "https://arxiv.org/abs/1805.03186",
+            "note": "The method in detail, and the nearest hidden square of nine trees, at (1274, 1308). We read it on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open."
           }
         ]
       }

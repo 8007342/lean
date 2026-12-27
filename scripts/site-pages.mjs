@@ -8,7 +8,6 @@ import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
 const ul = (list) => `<ul>${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
 const num = (n) => n.toLocaleString('en-US');
-const DATE = '20 December 2026';
 const short = (p) => p.title.replace(/ \(.*$/, '');
 
 function card(href, title, text, t, st) {
@@ -77,7 +76,7 @@ ${ul([
 </div></section>
 <section id="problems"><h2>All problems</h2>
 ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">${esc(g.blurb)}</p><div class="cards">${cards(g)}</div>`).join('\n')}
-<h3 class="grouphead">${esc(millennium?.title ?? 'Millennium problems')}</h3><p class="small">${esc(millennium?.blurb ?? 'We have proved none of them.')} Each page reports what others have claimed, as of ${DATE}.</p>
+<h3 class="grouphead">${esc(millennium?.title ?? 'Millennium problems')}</h3><p class="small">${esc(millennium?.blurb ?? 'We have proved none of them.')} Each page reports what others have claimed, as of ${day(prog.problems.map((m) => m.asOf ?? prog.asOf).sort()[0])}.</p>
 <div class="cards">${mill}</div></section>
 </main><footer class="wide"><p><a href="${REPO}">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>`;
   return shell({ title: 'Lean progress board', description: `${checked.length} known theorems, proved in Lean by AI agents and checked by the Lean kernel: what is known, what is ours, and what nobody has reviewed yet.`, current: '/', assets: ['/findings.css'], body });
@@ -105,7 +104,7 @@ ${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here<
 <p class="small">All read on ${day(m.asOf ?? prog.asOf)}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
 <ul>${m.sources.map(([title, url]) => `<li><a href="${esc(url)}">${esc(title)}</a></li>`).join('')}</ul>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
-  return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${DATE}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
+  return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${day(m.asOf ?? prog.asOf)}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
 }
 
 // A famous theorem that others have proved, and in Lean too, but not this project (lean/landmarks.json).

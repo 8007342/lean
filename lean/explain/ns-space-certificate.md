@@ -65,15 +65,13 @@ Take $\nu = 1$ and three crossed waves of strength $\frac{3}{10}$:
 $$u_0(x) = \tfrac{3}{10}\,(\sin 2\pi x_2,\ \sin 2\pi x_3,\ \sin 2\pi x_1).$$
 For the approximate flow let each wave fade by itself: $w = e^{-4\pi^2 t}\,u_0$, with pressure $0$. It is not the exact flow, because the waves push each other and $w$ leaves that out. But it starts at $u_0$, so $Y_0 = 0$.
 
-| Number | Value |
-|---|---|
-| $G$ | $19/10$ |
-| $H$ | $12$ |
-| $R$ | $1/3$ |
-| time needed, $E/2$ | $27/400 = 0.0675$ |
-| $T$ | $7/100$ |
-| left side of the inequality | about $0.69$; Lean proves that it is below $1$ |
-| allowed | $16$ |
+- $G$: $19/10$.
+- $H$: $12$.
+- $R$: $1/3$.
+- time needed, $E/2$: $27/400 = 0.0675$.
+- $T$: $7/100$.
+- left side of the inequality: about $0.69$; Lean proves that it is below $1$.
+- allowed: $16$.
 
 So the flow from this start is smooth for ever. [All of this is proved in Lean](ref:paper-certificate-example), from the theorem of this page. [Our theorem on little steepness](ref:paper-ns-space-slow) does not reach this start. That theorem looks at the total steepness of the start. At each place, take the steepest change of the velocity in any direction, and square it. The average of these squares over the box is the total steepness. The theorem allows at most $1$. This start has more than $1.7$, and Lean proves that. The same file has a second example, the same waves with strength $1$. It needs the finer form with a curve, the one in the picture above.
 
