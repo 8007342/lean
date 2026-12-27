@@ -340,6 +340,16 @@ local function check_text(me, text)
   return (run_lean(file))
 end
 local function depth(p) local _, n = p:gsub("%.s%d+%.", ""); return n end
+local function record_plan(id, parent, count, dropped)
+  local gaps = {}
+  for k = 1, count do gaps[k] = ('"sub/%s.%d"'):format(id, k) end
+  local line = ('{"id":"%s","parent":"%s","gaps":[%s],"at":"%s","dropped":%s}\n')
+    :format(id, name_of(parent), table.concat(gaps, ","), os.date("!%Y-%m-%dT%H:%M:%SZ"), tostring(dropped))
+  local journal = assert(io.open(path(DIR .. "/plans.jsonl"), "a"))
+  assert(journal:write(line))
+  assert(journal:close())
+end
+
 local function try_sketch(me, p, file, a, b, decl, ns, text)
   if depth(p) >= MAX_DEPTH then return nil, "This lemma is already a part of a part: prove it in full, without `sorry`." end
   local n = tonumber(read(TMP .. "/sketch/" .. key(p) .. ".count") or "0") or 0
@@ -367,7 +377,15 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   end
   if #said ~= #gaps then return nil, "Lean could not state the gaps of this outline. Prove the steps instead." end
   n = n + 1
-  local id = key(p) .. ".s" .. n
+  local prefix = key(p) .. ".s"
+  for id in (read(DIR .. "/plans.jsonl") or ""):gmatch('"id"%s*:%s*"([^"]+)"') do
+    if id:sub(1, #prefix) == prefix then
+      local prior = tonumber(id:sub(#prefix + 1))
+      if prior then n = math.max(n, prior + 1) end
+    end
+  end
+  if n > MAX_OUTLINES then return nil, "Enough outlines of this lemma are recorded." end
+  local id = prefix .. n
   local stubs, names = "", {}
   for k, st in ipairs(said) do names[k] = decl .. "_s" .. n .. "_" .. k; stubs = stubs .. sketch.stub(names[k], st) .. "\n" end
   local outline = head .. helpers .. "\n" .. stubs .. statement .. ":= by\n"
@@ -399,7 +417,11 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   end
   f:close()
   f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
-  if hit then return nil, hit end
+  record_plan(id, p, #said, hit ~= nil)
+  if hit then
+    write(TMP .. "/sketch/" .. id .. ".failed", "")
+    return nil, hit
+  end
   return #said
 end
 
@@ -433,7 +455,10 @@ local function assemble_all(commit)
             :format(name_of(parent), count, ok and "proved" or "failed", os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
           if ok then accept("assembler", parent, whole); progress = true end
           -- A failed outline is not tried again: mark it by its id.
-          if not ok then write(TMP .. "/sketch/" .. id .. ".failed", "") end
+          if not ok then
+            record_plan(id, parent, tonumber(count), true)
+            write(TMP .. "/sketch/" .. id .. ".failed", "")
+          end
         end
       end
     end
