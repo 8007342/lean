@@ -1,4 +1,6 @@
 import LeanBoard.PNP.TableMachine
+import Mathlib.Algebra.Polynomial.Inductions
+import Mathlib.Tactic.Linarith
 
 /-!
 # Counting up to a polynomial
@@ -105,7 +107,8 @@ noncomputable def mulSplit (y w : List Bool) (u : List Unit) :
     (fun (r d : List Unit) => mulCfg (some .split) (marks r ++ (y.map .fst ++ w.map .snd)) (marks d) [] [] []) 1
     (fun c r d => by mul_step) u []
   have h2 := loopRun (f := mulTM.step)
-    (fun (r d : List Bool) => mulCfg (some .split) (r.map .fst ++ w.map .snd) (marks (u.reverse ++ [])) (d.map .fst) [] [])
+    (fun (r d : List Bool) =>
+      mulCfg (some .split) (r.map .fst ++ w.map .snd) (marks (u.reverse ++ [])) (d.map .fst) [] [])
     1 (fun c r d => by mul_step) y []
   have h3 : EvalsToInTime mulTM.step
       (mulCfg (some .split) (w.map .snd) (marks (u.reverse ++ [])) ((y.reverse ++ []).map .fst) [] [])
