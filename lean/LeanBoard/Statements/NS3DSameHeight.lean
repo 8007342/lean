@@ -3,9 +3,10 @@ import LeanBoard.Defs.ClayNavierStokes
 /-!
 # Statement: periodic flows in space that are the same at every height stay smooth for ever
 
-Proposed: not yet in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`. Known mathematics (Ladyzhenskaya 1968,
-Ukhovskii and Yudovich 1968). Stated for this project, with the definitions of the Clay statements in dimension 3. This
-is not the prize problem, which is about all starts. Nothing is said here about a start that changes with the height.
+Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
+Known mathematics (flows that do not depend on one coordinate). Stated for this project, with the definitions of the Clay
+statements in dimension 3. This is not the prize problem, which is about all starts. Nothing is said here about a start
+that changes with the height.
 -/
 
 namespace ClayNavierStokes
