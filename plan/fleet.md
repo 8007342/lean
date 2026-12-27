@@ -375,3 +375,17 @@ Live (`main` 4919a96f, 936 pages compared, 0 differ): `bar-tiling`, and the six 
 | Reader's test of the two new game pages | Antigravity | `work/4223-rtst` |
 | Older "none found" and "part" pages against both projects | Claude | `work/4224-olds` |
 | Report on Bonse, swarm checkpoint: still to be pushed | Codex | `work/4198-batt`, `work/4044-swrm` |
+
+## 16:32 UTC, 27 December: 59 theorems
+
+- **Live** (`main` `9c720f08`): kings of a league, seven reader's findings on the two game pages, and the correction of `bar-tiling`
+  (`cc1e45f3`): Google DeepMind's `formal-papers` had its hard half before us. 975 pages compared, 0 differ.
+- **All "none found" pages are compared** with `atlas-lean` and `formal-papers`: `research/lean/atlas-paperlib-check.md`. No second AI
+  has checked that search.
+- **Lesson.** Any change to a Lean file, a test too, makes every kernel check stale. Run `check_proofs.lua --changed` before the export.
+
+| Work | Who | Where |
+|---|---|---|
+| Three new ideas that are in neither big collection | Antigravity | `work/4232-idea` |
+| Does our bar theorem follow from theirs? Read-only | Codex | `work/4229-bcmp` |
+| Gates that the swarm still needs before `dev` | Codex | `work/4044-swrm` |
