@@ -227,6 +227,15 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
 | `toolong` | | A certificate that is too long, without the cut and with it |
 | `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |
+| `tofro` | | Six equal steps to and fro between two points: why the corners must be different |
+| `oncircle` | | A square on a circle, and a rhombus that is on none |
+| `unequal` | | A rectangle on a circle: why the sides must be equal |
+| `closing` | | Five corners, with the side from the last one back to the first |
+| `fivestar` | | The star with five points, which meets the definition |
+| `manysides` | | Regular polygons with 3, 4, 5 and 6 corners |
+| `almost` | | A triangle with equal sides on graph paper, whose top corner misses the crossings |
+| `tilted` | | A tilted square with all corners on crossings |
+| `spacetriangle` | | A triangle with equal sides and whole-number corners in space |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
