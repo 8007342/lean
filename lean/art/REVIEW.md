@@ -284,3 +284,17 @@ All asserts passed, looked at. I read both statements first.
 - `ns-plane-friction-to-zero`: three trays, traces from the same start; the one in oil is everywhere less than a fifth as far from the one on glass as the one in syrup (asserted). Layer: traces, pucks, and
   the sheet with the last two traces. One change to the brief: Tlatoāni holds the sheet up instead of laying it over the trays, because it would hide them there.
   The theorem bounds the distance in the square mean, not at every point: this belongs into the caption.
+
+## 27 December 2026: a group of four layouts (host `memo`)
+
+`ns-start-decides`, `ns-spin-grows-smooth`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`. All asserts passed, looked at; I read the four statements first.
+In all four the bare layout leaves out what carries the mathematics: empty hands, empty table, empty rack.
+
+- `ns-start-decides`: two glass maps, five pairs of curves, close everywhere and equal nowhere (asserted). Tlatoāni holds the maps in front of the chest, not against the window, because there the
+  curves would lie on the hills. The theorem bounds the square mean, and the factor grows with time: no forecast for ever.
+- `ns-spin-grows-smooth`: ten strips cut from one sheared sheet, so the stripes go on across all nine cuts (asserted). The scarf in the hands is not in the layer; its stripes need not be exact.
+- `ns-space-frictionless-short`: two globes, 30 flakes in each on a computed flow without divergence; the trails in the small one are more than three times as long (asserted).
+  For the caption: the locked statement says only that some time T > 0 exists. "The harder the shake, the shorter the time" belongs to the proof, not to the statement.
+- `ns-space-friction-to-zero`: three jars, the second ribbon less than a quarter as far from the third as the first is, at every place (asserted), and the sandglass still runs. Here "at every place" is
+  right in the caption, up to the time T.
+- What I doubt: the painter may put jars into the empty rack, or a globe between the empty hands. If so, tell me, and I put the rack into the layer too.
