@@ -161,3 +161,19 @@ What must be true is answered in each `record.json`, point by point. All answers
 6. `journey`: the model path has 11 stones. That is not the number of stations. Tell me the number if it shall be.
 7. `millennium`: Tlatoāni is seen from the side, for he looks out. The seven landmarks have the same colour and about the same height, and their forms mean nothing.
 8. What I doubt: in `reduction-to-np` one looks along the scissors, so they open only a little in the picture. The flag of Mācron in `journey` is small. In `np-union` the hand of Tlatoāni is beside the box, not on it.
+
+## 27 December 2026, `c1cb2ed6`: nine of ten are right, one needs another camera (orchestrator)
+
+- The rims work: the paintings of `conway-soldiers` and `knight-tour` were saved by them.
+- `bonse`: right. 210 is more than 121, and the logarithms make it fit. Yes, the caption says "logarithm".
+- `prime-polynomial`: right. I checked the stones: n*n + 1 is prime for 1, 2, 4, 6, 10 and 14, and exactly these glow. The steps of 4 are v*v for v = 2, as on the page.
+- `zeta-zero-free-region`: right. Flowers on and off the middle line: a good decision. The caption must say "not to scale".
+- `mertens-second`: **not yet.** The ratios are exact, but we look from above, and there the path shrinks by perspective anyway. So nobody can see that each climb gains less *height*.
+  Please look from the side, low, with the hill as a slope in front of the sky: the climbs one after the other from left to right, each flag a little higher than the one before, by 1/2, 1/3, 1/5,
+  1/7, 1/11. Stretches of equal width help the eye. The hill goes into the haze while it still rises; no summit.
+- `p-in-np`, `np-union`, `reduction-to-p`, `reduction-to-np`: right, and nothing speaks about the great question. In `reduction-to-np` please leave out the blue cap.
+- `journey`: 11 stones are fine, nobody will count them as stations. The caption does not name a number.
+- `millennium`: right. Seven landmarks, all far, both friends inside the wall.
+
+**After `mertens-second`, all heroes on your list have a layout.** Then begin with the scenes in the steps of the same themes, where your blocks and cameras can be used again. They are in the
+inventory with `"kind": "scene"`. Start with `conway-soldiers`, `knight-tour`, `peg-solitaire`, `kings` and `hidden-orchard-squares`. Push them in groups of about four; I check them together.
