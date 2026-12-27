@@ -176,7 +176,7 @@
   {
    "kind": "piece",
    "title": "English board, middle empty",
-   "math": "On the English board [[a|with the middle hole $(3, 3)$ empty at the start]], the last peg can stand in $q$ [[b|exactly if $q$ is one of these five holes.]]",
+   "math": "On the English board, [[a|let the middle hole $(3, 3)$ be empty at the start.]] Then the last peg can stand in $q$ [[b|exactly if $q$ is one of these five holes.]]",
    "lean": {
     "from": "statement",
     "mark": {
@@ -200,12 +200,12 @@
   {
    "kind": "piece",
    "title": "French board, middle empty",
-   "math": "On the French board [[a|with the middle hole empty at the start]], [[b|there is no hole $q$]] in which a single last peg can stand.",
+   "math": "On the French board, [[a|let the middle hole be empty at the start.]] Then [[b|there is no hole $q$]] in which a single last peg can stand.",
    "lean": {
     "from": "statement",
     "mark": {
-     "a": "CanEnd french (3, 3) q",
-     "b": "¬ ∃ q, [[CanEnd]] french (3, 3) q"
+     "a": "[[CanEnd french (3, 3) q)]] ∧",
+     "b": "[[¬ ∃ q,]] CanEnd french (3, 3) q"
     }
    },
    "explain": "The signs `¬ ∃` read “there is no”.",
@@ -249,11 +249,11 @@
   {
    "kind": "piece",
    "title": "French board, which first holes work",
-   "math": "Take [[a|any first empty hole $s$ of the French board.]] [[b|One can end with a single peg somewhere]] exactly if [[c|one of the two numbers of $s$ is a multiple of 3, and the other is not.]]",
+   "math": "Take [[a|any first empty hole $s$ of the French board.]] [[b|One can end with a single peg somewhere]] exactly if this holds. [[c|One of the two numbers of $s$ is a multiple of 3, and the other is not.]]",
    "lean": {
     "from": "statement",
     "mark": {
-     "a": "∀ s ∈ french, ((∃ q,",
+     "a": "[[∀ s ∈ french,]] ((∃ q,",
      "b": "(∃ q, CanEnd french s q)",
      "c": "(3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2)))"
     }
@@ -307,15 +307,19 @@
   {
    "kind": "whole",
    "title": "The whole claim",
-   "math": "Middle empty: [[a|five last holes on the English board,]] and [[b|none on the French one.]] Any hole empty: [[c|the answer for the English board,]] [[d|the first holes that work on the French board,]] and [[e|the last holes there.]]",
+   "math": "With the middle empty: [[a|five last holes on the English board, and none on the French one.]] With any hole empty: [[b|the answer for the English board,]] and [[c|the first and the last holes that work on the French board.]]",
    "lean": {
     "from": "statement",
     "mark": {
-     "a": "(∀ q, CanEnd english (3, 3) q ↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ)))",
-     "b": "(¬ ∃ q, CanEnd french (3, 3) q)",
-     "c": "(∀ s ∈ english, ∀ q ∈ english, (CanEnd english s q ↔ s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3))",
-     "d": "(∀ s ∈ french, ((∃ q, CanEnd french s q) ↔ (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2)))",
-     "e": "∀ s ∈ french, ∀ q ∈ french, (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) → (CanEnd french s q ↔ 3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2)"
+     "a": [
+      "(∀ q, CanEnd english (3, 3) q ↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ)))",
+      "(¬ ∃ q, CanEnd french (3, 3) q)"
+     ],
+     "b": "(∀ s ∈ english, ∀ q ∈ english, (CanEnd english s q ↔ s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3))",
+     "c": [
+      "(∀ s ∈ french, ((∃ q, CanEnd french s q) ↔ (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2)))",
+      "∀ s ∈ french, ∀ q ∈ french, (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) → (CanEnd french s q ↔ 3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2)"
+     ]
     }
    },
    "explain": "These are all five parts together. The sign `∧` between them reads “and”: all five are claimed.",
@@ -336,7 +340,7 @@
    "lean": {
     "from": "statement"
    },
-   "explain": "This is known mathematics. The argument is in papers by George Bell, who credits a book by John Beasley. The 16 first holes of the French board are listed in the French Wikipedia. We found no text that states the full answers. On 27 December 2026 we found no proof for these two boards, in Lean or in another proof system. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem for a game that starts with the middle empty. Claude, an AI of another make, wrote the definitions on these cards, and proved the theorem in Lean. Claude also added the parts about all other first holes. A program of ours found the games, and Lean checked every jump.",
+   "explain": "This is known mathematics. The argument is in papers by George Bell, who credits a book by John Beasley. The 16 first holes of the French board are listed in the French Wikipedia. We found no text that states the full answers. On 27 December 2026 we found no proof for these two boards, in Lean or in another proof system. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem for a game that starts with the middle empty. Claude, an AI of another make, wrote the definitions on these cards, and proved the theorem in Lean. Claude also added the parts about all other first holes. A program of ours found the games, and Lean replayed every jump.",
    "miss": [],
    "ask": "Do you know this fact about peg solitaire?",
    "unsure": "If you do not know this fact, “Not sure” is the right answer."

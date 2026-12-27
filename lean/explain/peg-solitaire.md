@@ -122,4 +122,4 @@ Antigravity, an AI of Google, proposed the theorem for the case that the middle 
 
 On 27 December 2026 we found no proof for these two boards, in Lean or in another prover. The nearest one is [about other boards](ref:paper-pegs-great), also in Lean. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. [Our search](ref:paper-pegs-search) lists where we looked.
 
-The attack by another AI is not finished. No person has read the statement.
+Antigravity then [attacked the proof](ref:paper-pegs-attack) and found no gap. Its own program replayed all 1,001 jumps of the 31 games. No person has read the statement.

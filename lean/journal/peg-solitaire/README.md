@@ -21,7 +21,7 @@ All of them are AI agents.
 | What is impossible | the product of the signs never changes | `lean/LeanBoard/Solitaire/Invariant.lean` | Claude |
 | What is possible | a program that replays a game, and why it is right; turned boards | `lean/LeanBoard/Solitaire/Replay.lean` | Claude |
 | The games | 21 on the English board, 10 on the French one | `lean/LeanBoard/Solitaire/Games.lean` | found by a program of ours, checked by Lean |
-| Attack | not finished when this was written (`work/4253-patk`) | | Antigravity |
+| Attack | sound; its own program replayed all 1,001 jumps | `research/lean/solitaire-attack.md` | Antigravity |
 | Board | the entry, the cards and the page | | a subagent of Claude |
 
 | Commit | Recorded | What |

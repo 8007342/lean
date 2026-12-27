@@ -288,7 +288,9 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `pjump` | | One jump, before and after |
 | `preach` | | The start of a game and its first three jumps, board by board |
 | `pwhole` | | A whole game with 31 jumps, from the Lean files |
-| `pfive`, `pany`, `pfrench` | | The holes where the last peg can stand, for one first empty hole |
+| `pfive` | | The five last holes on the English board, with the middle empty at the start |
+| `pany` | | The last holes on the English board for one other first hole |
+| `pfrench` | | The last holes on the French board for one first hole |
 | `pthree` | | The French board with three colours, as numbers |
 | `psixteen` | | The first empty holes of the French board that work |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |

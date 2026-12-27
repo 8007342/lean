@@ -34,8 +34,8 @@ export const colour = (k, [r, c]) => (r + k * c) % 3;
 
 const f1 = (x) => String(Math.round(x * 10) / 10), M = [3, 3], END_MIDDLE = () => games('englishGames').find((g) => same(g.s, M) && same(g.q, M));
 /** A board with its corner at (x, y) and holes w apart. */
-const board = (B, x, y, w) => { const X = (h) => x + w * (h[1] + 0.5), Y = (h) => y + w * (h[0] + 0.5), at = (h) => [X(h), Y(h)], ring = (cls, r) => (h) => `<circle class="${cls}" cx="${f1(X(h))}" cy="${f1(Y(h))}" r="${f1(w * r)}"/>`; return { at, X, Y, holes: B.map(ring('off', 0.42)).join(''),
-  pegs: (P) => P.map((h) => `<circle class="dot" cx="${f1(X(h))}" cy="${f1(Y(h))}" r="${f1(w * 0.27)}"/>`).join(''), hit: ring('hit', 0.42), out: ring('out', 0.36), cross: (h) => `<path class="line" d="M${f1(X(h) - w / 5)} ${f1(Y(h) - w / 5)}l${f1(w * 0.4)} ${f1(w * 0.4)}m0 ${f1(-w * 0.4)}l${f1(-w * 0.4)} ${f1(w * 0.4)}"/>`,
+const board = (B, x, y, w) => { const X = (h) => x + w * (h[1] + 0.5), Y = (h) => y + w * (h[0] + 0.5), at = (h) => [X(h), Y(h)], ring = (cls, r) => (h) => `<circle class="${cls}" cx="${f1(X(h))}" cy="${f1(Y(h))}" r="${f1(w * r)}"/>`; return { at, X, Y, holes: `<path class="off" d="${B.map((h) => `M${f1(X(h) + w * 0.42)} ${f1(Y(h))}a${f1(w * 0.42)} ${f1(w * 0.42)} 0 1 1 0-.1`).join('')}"/>`,
+  pegs: (P) => `<path class="pegs" d="${P.map((h) => `M${f1(X(h))} ${f1(Y(h))}h0`).join('')}"/>`, hit: ring('hit', 0.42), out: ring('out', 0.36), cross: (h) => `<path class="line" d="M${f1(X(h) - w / 5)} ${f1(Y(h) - w / 5)}l${f1(w * 0.4)} ${f1(w * 0.4)}m0 ${f1(-w * 0.4)}l${f1(-w * 0.4)} ${f1(w * 0.4)}"/>`,
   numbers: upTo(7).map((i) => text(f1(x + w * (i + 0.5)), y - 4, String(i), 'num') + text(x - 4, f1(y + w * (i + 0.5) + 5), String(i), 'num', 'end')).join('') }; };
 const after = (b, P, [a, o, c]) => b.pegs(P.filter((h) => !same(h, c))) + b.out(a) + b.cross(o) + b.hit(c) + b.pegs([c]), pegs = (n) => `${n} ${n === 1 ? 'peg' : 'pegs'}`;
 

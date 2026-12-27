@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (61: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (62: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4449,6 +4449,88 @@
     "steps": 11,
     "have": 9,
     "missing": 2
+   }
+  },
+  "peg-solitaire": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The broad stone rim of the dry fountain, with a cross of small round hollows cut into it.",
+   "time": "blue-hour",
+   "light": "Deep blue evening light, and one warm lantern beside the hollows. Each marble has one small bright spot.",
+   "colours": [
+    "evening violet",
+    "lantern yellow",
+    "grey stone"
+   ],
+   "tlatoani": {
+    "wears": "A violet shawl with a stone grey fringe.",
+    "holds": "A small drawstring pouch for the marbles that were taken away."
+   },
+   "macron": {
+    "arm": "A small suction cup that lifts one glass marble.",
+    "does": "Lifts a marble over its neighbour into the empty hollow behind it."
+   },
+   "together": "Mācron lets a marble jump over its neighbour. Tlatoāni puts the neighbour into the pouch, and looks for the next empty hollow.",
+   "metaphor": "The hollows are the board, and the marbles are the pegs. The pouch holds the marbles that were jumped over. The last marble can stand only in some of the hollows.",
+   "may": [
+    "thirty-three round hollows in the shape of a cross",
+    "glass marbles, at most one in each hollow",
+    "a pouch",
+    "one lantern"
+   ],
+   "mayNot": [
+    "wooden pegs on square tiles, or a rope (conway-soldiers)",
+    "coins (fibonacci-nim)",
+    "a jump along a diagonal",
+    "the French board with its middle empty and a single marble left",
+    "digits or letters on the stone"
+   ],
+   "neighbours": [
+    "conway-soldiers",
+    "fibonacci-nim",
+    "kings"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "rim-of-the-dry-fountain",
+    "time": "blue-hour",
+    "object": "glass-marbles-in-a-cross-of-hollows",
+    "tlatoani": "marble-pouch",
+    "macron": "suction-cup"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The cross of hollows from a little above, full of marbles. Only the hollow in the middle is empty. Mācron holds a marble over its neighbour, on the way to the middle. Tlatoāni holds the open pouch.",
+     "purpose": "One hollow is empty, and the first marble jumps.",
+     "mustBeTrue": "33 hollows in rows of 3, 3, 7, 7, 7, 3 and 3. The marble in the air comes from (3, 1), row first, counted from 0. With it there are 32 marbles. The hollow (3, 3) is empty. Render the hollows and the marbles, do not paint them."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 7",
+     "scene": "The same cross at the end. One marble is left in the middle, and the pouch is full. Four other hollows, at the ends of the arms, shine in the lantern light.",
+     "purpose": "The last marble can stand in five hollows, and in no other.",
+     "mustBeTrue": "One marble only, in the hollow (3, 3). The four shining hollows are (0, 3), (6, 3), (3, 0) and (3, 6)."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The whole game, jump by jump, as on the page now with the buttons Back and Next.",
+     "purpose": "A game that ends in the middle does exist.",
+     "mustBeTrue": "Computed as in tools/figures/peg-solitaire-game.lua, from Solitaire/Games.lean. Each frame has one marble less than the one before."
+    }
+   ],
+   "stepPictures": {
+    "steps": 13,
+    "have": 9,
+    "missing": 4
    }
   },
   "p-in-np": {

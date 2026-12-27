@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 69 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 70 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -80,7 +80,7 @@ again in the quality of the new one is decision D2.
 |---|---|---|
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
 | `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
-| `courtyard` | The paved courtyard. Combinatorics, geometry and games. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons, bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles |
+| `courtyard` | The paved courtyard. Combinatorics, geometry and games. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons, bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire |
 | `hillside` | The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov. | bonse, prime-polynomial, mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
@@ -146,6 +146,7 @@ again in the quality of the new one is decision D2.
 | kings | Four wooden posts at the edge of the courtyard lawn, with coloured ribbons tied from post to post. (windy-afternoon) | The end of a ribbon. | A small clip for ribbons. | ribbons-between-four-posts | fibonacci-nim, conway-soldiers, mathlib-sperner |
 | knight-tour | Thirty-six square stone slabs by the well, six by six, under a thin layer of snow. (first-snow-morning) | A reel of violet cord. | A small hook that carries the cord over a slab. | cord-over-thirty-six-slabs | kings, bar-tiling, conway-soldiers |
 | l-tiles | A small square terrace that is being paved, with a flowerpot standing on one of its squares. (late-spring-morning) | The flowerpot, and moves it to another square. | A flat clamp that lifts one slab. | l-shaped-slabs-around-a-flowerpot | bar-tiling, knight-tour, mathlib-sperner |
+| peg-solitaire | The broad stone rim of the dry fountain, with a cross of small round hollows cut into it. (blue-hour) | A small drawstring pouch for the marbles that were taken away. | A small suction cup that lifts one glass marble. | glass-marbles-in-a-cross-of-hollows | conway-soldiers, fibonacci-nim, kings |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
 | reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
@@ -171,17 +172,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 49 |
+| hero | 30 | 2 | 50 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 62 |
-| scene | 0 | 0 | 78 |
+| motion | 0 | 0 | 63 |
+| scene | 0 | 0 | 79 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 135. Loops missing: 12. Stepped pictures missing: 62. Small step graphs missing on the 61 pages of the board: 241 of 345 steps.
+Rendered pictures missing: 137. Loops missing: 12. Stepped pictures missing: 63. Small step graphs missing on the 62 pages of the board: 245 of 358 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-40: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
+41: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, peg-solitaire, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -365,6 +366,9 @@ Rendered pictures missing: 135. Loops missing: 12. Stepped pictures missing: 62.
 | l-tiles | hero | hero | M | top | One square is taken, and L-shaped tiles cover the rest. |
 | l-tiles | scene-1 | scene | M | step 6 | The tile in the middle takes one square of each of the other three quarters. |
 | l-tiles | motion | motion | M | step 7 | The same trick, again and again. |
+| peg-solitaire | hero | hero | M | top | One hollow is empty, and the first marble jumps. |
+| peg-solitaire | scene-1 | scene | M | step 7 | The last marble can stand in five hollows, and in no other. |
+| peg-solitaire | motion | motion | M | step 3 | A game that ends in the middle does exist. |
 | p-in-np | hero | hero | M | top | What is quick to answer is quick to check. |
 | p-in-np | scene-1 | scene | M | step 2 | A machine inside a machine: the checker runs the answering machine as a part of itself. |
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |

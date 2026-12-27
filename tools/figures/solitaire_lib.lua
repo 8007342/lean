@@ -42,7 +42,7 @@ for k = 1, 2 do assert(table.concat(counts(k, ENGLISH, without(ENGLISH, { 3, 3 }
 local function board(B, x, y, w) local b = {}
   local function X(h) return x + w * (h[2] + .5) end; local function Y(h) return y + w * (h[1] + .5) end; b.X, b.Y = X, Y
   local function dots(list, d, colour) if #list == 0 then return '' end; local p = {}; for i, h in ipairs(list) do p[i] = 'M' .. n(X(h)) .. ' ' .. n(Y(h)) .. 'h0' end; return ('<path d="%s" style="fill:none;stroke:%s;stroke-width:%s;stroke-linecap:round"/>'):format(table.concat(p), colour, n(d)) end
-  b.holes = dots(B, w * .84, 'var(--line)') .. dots(B, w * .84 - 2, 'var(--bg)')
+  b.holes = dots(B, w * .84, 'var(--soft)') .. dots(B, w * .84 - 2, 'var(--bg)')
   function b.pegs(list) return dots(list, w * .56, 'var(--ink)') end
   function b.ring(h, dash) return ('<circle cx="%s" cy="%s" r="%s" style="fill:none;stroke:var(--ink);stroke-width:%s"/>'):format(n(X(h)), n(Y(h)), n(w * .42), dash and '1.4;stroke-dasharray:3 3' or '2.4') end
   function b.cross(h) local a, k = { X(h), Y(h) }, w * .2; return ('<path d="M%s %sl%s %sm0 %sl%s %s" style="fill:none;stroke:var(--ink);stroke-width:2"/>'):format(n(a[1] - k), n(a[2] - k), n(2 * k), n(2 * k), n(-2 * k), n(-2 * k), n(2 * k)) end
