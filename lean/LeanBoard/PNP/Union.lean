@@ -15,10 +15,9 @@ The checker expects a one-bit tag at the front of the certificate:
 Trimming `w` to `pA |x|` (for `A`) or `pB |x|` (for `B`) reuses `cutChecker` from `LeanBoard/PNP/ClosureNP.lean` so
 that a certificate longer than the chosen problem's own bound cannot trick its checker.
 
-Prior art note (27 December 2026): see `research/lean/orchard-anning-prior-art.md` (`work/4170-osrc`). This exact
-closure theorem was not found in Mathlib v4.37.1, Tau Ceti (`0866f4ca4`), open-math-agents (`c0dcfb3`, including all
-462 complexity files), Isabelle AFP (26 Dec 2026), or the checked Lean complexity repositories. It is a standard
-textbook exercise.
+It is a standard textbook exercise, and it was in Lean before: `union_mem_NP` in cslib-community/cslib-frontier
+(`CslibFrontier/Computability/Complexity/Classes/NP/Closure.lean`, by Samuel Schlesinger, in the repository by 9 November
+2026), for machines with several tapes. This proof was written without knowledge of it.
 -/
 
 namespace ComplexityClasses

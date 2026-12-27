@@ -5,7 +5,8 @@ import LeanBoard.Defs.PNP
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`. Known mathematics, a textbook
 exercise. Stated for this project, with the definitions in `LeanBoard/Defs/PNP.lean`, which use the machines with stacks
-of Mathlib. It says nothing about whether P and NP are equal.
+of Mathlib. In Lean before us: `union_mem_NP` and `inter_mem_NP` in https://github.com/cslib-community/cslib-frontier
+(by 9 November 2026), for machines with several tapes. It says nothing about whether P and NP are equal.
 -/
 
 namespace ComplexityClasses
