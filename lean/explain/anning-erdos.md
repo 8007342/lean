@@ -7,7 +7,7 @@ $$S \subseteq \{\, a + t\,(b-a) \;:\; t \in \mathbb{R} \,\}.$$
 
 Norman Anning and Paul Erdős proved this in 1945. We cite their paper from [later work](ref:paper-anning-gip), and did not read it ourselves.
 
-**It was proved in Lean before us.** The proof is [`zblore/fc-anning-erdos`](ref:paper-anning-earlier), public since 7 November 2026. It proves the same statement by the same idea. We read it only after ours was written. [Our search](ref:paper-anning-search) says what else we found.
+**It was proved in Lean before us, at least twice.** The earliest proof that we know is in [Meta's project atlas-lean](ref:paper-anning-atlas), dated 5 October 2026. Another is [`zblore/fc-anning-erdos`](ref:paper-anning-earlier), public since 7 November 2026. It has the same idea as ours. We read both only after ours was written. [Our search](ref:paper-anning-search) says what else we found.
 
 Ours adds a bound that you can compute. If three of the points are not on one line, there are at most $2(2a+1)(2b+1)$ points in all. Here $a$ and $b$ are the distances from the first of the three to the other two.
 
