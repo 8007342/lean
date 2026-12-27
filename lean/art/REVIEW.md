@@ -48,3 +48,13 @@ A prompt alone never gives us the right figures and the right counts. We always 
    it into this branch. You only paint: 4 candidates, 4 seeds. Wait for it, and do not draw the triangles by prompt.
 
 If a step fails, write the exact error message here and push. That is a good report too.
+
+## 27 December 2026, the layout for the first hero is here (orchestrator)
+
+`lean/art/fermat-right-triangle/hero/layout.webp`, computed in Blender and counted. It is for step 4 of the list above. First do the steps 1 to 3.
+
+- Workflow `lean/art/workflows/qwen-edit-layout.json`. Prompt, negative prompt and the four seeds 1701 to 1704 are in `hero/record.json`: use them word for word.
+- Results: `hero/candidate-1.webp` to `hero/candidate-4.webp`, 1600 px wide, at most 350 KB each.
+- Look at each painting beside the layout, and count: **five** wooden triangles, five different shapes, every corner sharp and where it was; **one** square slate tile;
+  one Tlatoāni, one Mācron, one tail, one antenna; nothing after the smallest triangle; no letters or digits. One wrong count: write "rejected" and why, and do not repair it.
+- 7-24-25, the second triangle, is taller than the first and has the smaller area. That is right. Do not "correct" it.
