@@ -563,3 +563,16 @@ There the arm is a little lower than before, so that no gill lies before the sti
 
 They are painted in the next window. **Next, not urgent:** the six older heroes, beginning with `ns-sobolev-six`. Read the page before the brief.
 The operator can now judge all candidates on https://lean.tlatoani.net/pictures/.
+
+## 27 December 2026: new layouts for the six older heroes (host `memo`)
+
+I read each page before its brief. The pages and the briefs agree. The live pictures are not touched: the new files are in `hero/`, and the old `candidate-1.webp` and `layout.webp` stay.
+
+- `ns-sobolev-six` (seeds 2321 to 2324): one spike, about 18 times as high as wide, and a cup with room for all of its sand (asserted from the volumes). The caption must not say that the theorem limits the height.
+- `ns-clay-definitions` (2331 to 2334): four compartments, one arrow used four times. I left out the tray with test tiles and the stamp of the theme text: scene 1 has the tray, and the box is clearer alone.
+- `ns-periodic-uniqueness` (2341 to 2344): the second board is the first one moved sideways, point by point. Both balls are at the same place. Mācron has no tongs, because the balls already roll.
+- `ns-square-blowup` (2351 to 2354): the height of the vine is a / (1 - t), steeper all the way, and it leaves the picture before the pole. The measuring stick is much too short.
+- `ns-scaling` (2361 to 2364): the small plate is the big one at half the size, without a turn. The picture does not show that the small flow is also faster, so the caption must say it.
+- `ns-energy-cancellation` (2371 to 2374): three patches with the same area and 46 equal petals each; length over width is 1, 2.25 and 5.52. The caption must not say that a real stream keeps its energy: friction takes some away.
+
+Each hand that holds a thing is in the layer.

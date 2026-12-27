@@ -1,0 +1,57 @@
+{
+ "theme": "ns-sobolev-six",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "For a flow that is zero outside a bounded region, the integral of |u|^6 is at most a constant times the third power of the integral of |Du|^2, with one constant for all such flows. It gives no ceiling for the speed itself.",
+ "standsFor": {
+  "the spike of sand": "a flow with a high, thin peak",
+  "the sand in it": "the integral, the amount that the theorem limits",
+  "the cup": "the bound"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_sobolev_six.py",
+  "sha256": "012a811b88cd9ad01f5fef62117f4e1dd76716c0a773c5d2c1998ccea10a5459",
+  "run": "blender-python lean/art/tools/blockout_ns_sobolev_six.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-sobolev-six/hero/layout.webp", "sha256": "f2c0ccee0a391019aff9473a8cae5fe5cd2df2c16ef5b38203c0a906fd635780"},
+   "layout-bare": {"file": "lean/art/ns-sobolev-six/hero/layout-bare.webp", "sha256": "477d10647c341a829fd7e6e9ae3f3073d6b4a328f75d6af3d04ce50d465774ad"},
+   "overlay": {"file": "lean/art/ns-sobolev-six/hero/overlay.webp", "sha256": "c79f3fa13572e4394fc82c703707a59dad96553aacd1e4fca6c023631df98af5"},
+   "mask": {"file": "lean/art/ns-sobolev-six/hero/mask.webp", "sha256": "b0a45d036112f1c1e9f2a7773cb6879228e1d454b790a46d5d1b2ea3de6b379e"}
+  }
+ },
+ "counts": {
+ "spikes": 1,
+ "cups": 1,
+ "heightOverWidth": 17.9,
+ "sandOverRoomInTheCup": 0.897,
+ "partSeen": {
+  "spike": 1.0,
+  "cup-side": 0.861
+ },
+ "size_px": [
+  1600,
+  1000
+ ]
+},
+ "mustBeTrue": [
+  {"what": "One spike, much taller than wide", "layout": "yes, asserted: about 18 times as high as it is wide at half its height, and far above the head of Tlatoāni", "painting": null},
+  {"what": "One cup, clearly large enough for the sand of the spike", "layout": "yes, asserted: the whole spike has a smaller volume than the inside of the cup", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the spike, the cup, the funnel on its three legs, the cord and the hand that holds it. The painted arm must end at this hand; there is no third arm. The caption must not say that the theorem limits the height of the peak: it limits an amount. The size of the cup is not the constant of the theorem.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-sobolev-six/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-sobolev-six/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2321, 2322, 2323, 2324],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a dark cosy potting shed with walls of dark brown planks, a wooden shelf with small terracotta pots at the upper left, one teal hanging lamp with a warm light at the upper right, above one long dark wooden table; the table top is empty. Behind the table on the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, with a loose terracotta dust scarf round its neck; it holds one empty hand up to the right, the other arm hangs down. On the right on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; its arms hang down. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table and nothing hangs in the middle: no sand, no cup, no funnel, no tripod, no cord, no sandglass.",
+   "negative_prompt": "sand, heap, cup, funnel, tripod, cord, rope, sandglass, daylight, window, third arm, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}
