@@ -20,6 +20,7 @@ end end
 local body, at = {}, L.frame(0, 8, 0, 2.2, 34, 316, 24, 154)
 body[#body + 1] = '<g class="arrow"><path d="M34 18 V154 H322"/></g>'
 for _, k in ipairs({ 0, 2, 4, 8 }) do local x, y = at(k, 0); body[#body + 1] = L.text(x, y + 16, tostring(k), 'middle') end
+do local x, y = at(6, 0); body[#body + 1] = L.text(x, y + 16, 'time', 'middle') end
 for _, k in ipairs({ 1, 2 }) do local x, y = at(0, k); body[#body + 1] = L.text(x - 6, y + 4, tostring(k), 'end') end
 for j, a in ipairs({ 1 / 4, 1 / 8, 1 / 16 }) do
   local last, p = 1 / (2 * a), {}
