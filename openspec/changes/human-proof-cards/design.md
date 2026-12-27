@@ -222,6 +222,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `crossways` | | The same tree with one tree on the line and one beside it, and the two products for each |
 | `foursights` | | The hidden square at (14, 20) and the four trees in front of it |
 | `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
+| `truth` | `show`: `or` or `and` | The four cases of yes and no, and the answer of A or B, or of A and B |
+| `testpair` | `show`: `apart` or `joined` | The two test problems of the Lean on four strings, alone or with “or” and “and” |
+| `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
+| `toolong` | | A certificate that is too long, without the cut and with it |
+| `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
