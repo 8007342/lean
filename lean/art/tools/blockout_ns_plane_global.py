@@ -81,12 +81,13 @@ def water():
         a, b, f = (tones[0], tones[1], t) if t <= 1 else (tones[1], tones[2], t - 1)
         c = tuple(round(x + (y - x) * f, 4) for x, y in zip(a, b))
         groups.setdefault(c, []).append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
-    for k, (c, faces) in enumerate(groups.items()):
-        me = bpy.data.meshes.new(f"water{k}")
-        me.from_pydata(vs, [], faces)
-        o = bpy.data.objects.new(f"water{k}", me)
-        bpy.context.scene.collection.objects.link(o)
-        o.data.materials.append(S.mat(c))
+    me = bpy.data.meshes.new("water")                        # one object with many colours: no outline runs between the steps
+    me.from_pydata(vs, [], [f for faces in groups.values() for f in faces])
+    for c in groups:
+        me.materials.append(S.mat(c))
+    me.polygons.foreach_set("material_index", [k for k, faces in enumerate(groups.values()) for _ in faces])
+    me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new("water", me))
 
 
 def room():
@@ -178,11 +179,11 @@ def build():
     p = at(crest, 0.02, TOP - 0.05 + height(crest))
     ang = math.degrees(math.atan2(DIRECTION.y, DIRECTION.x))
     hull(p, ang)
-    C.mac(p + Vector((0, 0, 0.085)), 0.46, facing=-28, aim_r=(30, 40, 0), aim_l=(30, 40, 0), mood="happy")
+    C.mac(p + Vector((0, 0, 0.085)), 0.46, facing=-28, aim_r=(16, 12, 0), aim_l=(16, 12, 0), mood="happy")
     # Tlatoāni at the near end, behind the tray, a towel over one shoulder, the comb at rest
     q = at(0.72, HALF + 0.42, 0)
-    C.tla(q, 1.2, facing=14, aim_r=(78, 24, 0), aim_l=(40, 14, 0), tail=48, head_turn=12)
-    comb(world("tla-hand-1") + Vector((0.03, -0.06, -0.03)), 6)      # held clear above the rim, teeth down, at rest
+    C.tla(q, 1.2, facing=14, aim_r=(106, 34, 0), aim_l=(40, 14, 0), tail=48, head_turn=12)
+    comb(world("tla-hand-1") + Vector((-0.02, -0.06, 0.0)), 6)      # held clear above the rim, teeth down, at rest
     body = bpy.data.objects["tla-body"]
     for k, (y, z, t) in enumerate(((-0.215, 0.53, 14), (-0.03, 0.735, 88), (0.15, 0.54, 166))):
         o = S.box(f"tla-towel{k}", (0, 0, 0), (0.14, 0.025, 0.38 if k != 1 else 0.34), TOWEL, bevel=0.008)
@@ -204,7 +205,7 @@ def measure(gone, left, crest):
 if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
     facts = build()
-    bpy.context.scene.display.light_direction = Vector((0.6, 0.45, 0.5)).normalized()       # low sun along the tray
+    bpy.context.scene.display.light_direction = Vector((0.42, 0.12, 0.9)).normalized()      # high enough that no shadow breaks up on the far rim; the low sun is painted
     C.shot(NAME, (-0.05, -3.7, 2.65), (-0.18, 0.5, 0.6), 35)
     got = measure(*facts)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:

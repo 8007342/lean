@@ -17,6 +17,7 @@ import bpy  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import exact  # noqa: E402
 import scene as S  # noqa: E402
 
 NAME = "ns-enstrophy-plane"
@@ -62,8 +63,10 @@ def basin():
         arc = [a0 + (a1 - a0) * i / 5 for i in range(6)]
         pts = [((R + RIM) * math.cos(a), (R + RIM) * math.sin(a), TOP - 0.02) for a in arc] + [(R * math.cos(a), R * math.sin(a), TOP - 0.02) for a in reversed(arc)]
         C.poly(f"rimstone{k}", pts, STONE if k % 2 else (0.72, 0.71, 0.69), 0.05)
-        low = [(x * f, y * f, (solid + TOP - 0.03) / 2) for (x, y, _), f in zip(pts, [(R + RIM - 0.05) / (R + RIM)] * 6 + [1] * 6)]
-        C.poly(f"wallstone{k}", low, STONE, TOP - 0.03 - solid)     # the wall round the water, hollow inside
+        full = [2 * math.pi * (k - 0.02 + 1.04 * i / 5) / n for i in range(6)]         # no gap under the joints of the rim
+        zz = (solid + TOP - 0.004) / 2
+        low = [((R + RIM - 0.05) * math.cos(a), (R + RIM - 0.05) * math.sin(a), zz) for a in full] + [((R + 0.004) * math.cos(a), (R + 0.004) * math.sin(a), zz) for a in reversed(full)]
+        C.poly(f"wallstone{k}", low, STONE_D, TOP - 0.004 - solid)     # the wall round the water, hollow inside
     S.cyl("bed", (0, 0, WATER_Z - DEPTH - 0.02), R + 0.01, 0.04, GROUT, verts=96)
     t = 0.115                                    # square tiles, seen through the water; those at the edge are cut by the circle
     count = 0
@@ -199,6 +202,15 @@ if __name__ == "__main__":
     C.SKY = OVERCAST
     C.shot(NAME, (-0.05, -3.15, 2.85), (-0.17, 0.24, 0.52), 41)
     got = measure(leaves, tiles)
+    # exact layers (exact.py): the painter gets the layout without leaves and rings; they are laid over the painting.
+    # -overlay.png has leaves, rings and tiles; -overlay-leaves.png only leaves and rings, so that the painted water stays.
+    names, lines = [n for n, _, _ in leaves], [f"line{r}" for r, _ in RINGS]
+    seen = exact.layers(C.OUT, NAME, names, names + lines, bare=names + lines)
+    for kind in ("mask", "overlay"):
+        os.replace(os.path.join(C.OUT, f"{NAME}-{kind}.png"), os.path.join(C.OUT, f"{NAME}-{kind}-leaves.png"))
+    exact.layers(C.OUT, NAME, [], names + lines + [o.name for o in bpy.data.objects if o.name.startswith("tile")])
+    assert len(seen) == 24 and min(v["part_seen"] for v in seen.values()) > 0.5, "every leaf is more than half seen"
+    got["leavesPartSeen"] = {k: v["part_seen"] for k, v in seen.items()}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
     hidden = [(x["ring"], x["by"]) for x in got["leaves"] if not x["seen"]]
