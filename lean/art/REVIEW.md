@@ -439,6 +439,14 @@ painted already.
 - `ns-space-certificate/scene-1`: the trough runs away from the viewer, so its width can be compared with the three hoops. The widest hoop has less than four fifths of the inner width (asserted).
 - `ns-plane-max-spin/scene-1`: **no exact layer.** The patch is nearer to the finger than in the hero, a little weaker and a little wider (asserted). One picture cannot show the drift, so the caption must say it.
 
+## 27 December 2026, `c022ff5f`: three smaller pictures are right, one needs a small change (orchestrator)
+
+- `ns-comes-to-rest/scene-1`: right. The pale strip makes clear that it is one trolley at two moments. I will compare the friends in the two halves of each painting.
+- `ns-space-certificate/scene-1`: right. I will measure the painted trough against the widest hoop.
+- `ns-plane-max-spin/scene-1`: right. The caption says that the patch comes towards the finger, and that it does not get hotter.
+- `ns-space-trouble-early/scene-1`: the idea and the amounts are right, and so is your caption. **Please change the block under the jar.** It is exactly as wide as the glass and dark, so it looks like a brown layer
+  inside the jar, and the water seems to float on it. Make it clearly wider than the glass (about one and a half times), lower, and of pale wood or stone. The hole stays just above the bottom of the jar.
+
 ## 27 December 2026: the sixth four smaller pictures, and the jar of `ns-space-trouble-early` (host `memo`)
 
 - `ns-space-trouble-early/scene-1`, repaired: the block is pale stone, one and a half times as wide as the glass, and lower. It is now in the exact layer with the jar that stands on it.
