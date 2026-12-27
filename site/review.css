@@ -67,6 +67,8 @@ mark b{margin:0 .3em 0 .15em;padding:0 .32em;border-radius:3px;font:700 .78em sy
 /* Only for a screen reader */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;user-select:none}
 mark,main pre{position:relative}
+/* A long line of Lean is broken at every width: a mark that is cut off at the side cannot be compared. */
+main pre{white-space:pre-wrap;overflow-wrap:anywhere}
 h1:focus{outline:none}
 .side pre .gap{color:var(--soft);font:.9em system-ui,sans-serif}
 .full summary{min-height:2.75rem;padding:.6rem 0;color:var(--link)}
@@ -103,5 +105,5 @@ figure.pic svg{display:block;max-width:26rem}
 .given a{display:inline-block;padding:.6rem 0}
 .given span{display:block;overflow-wrap:anywhere}
 .ask+.on{justify-content:space-between}
-@media (max-width:40rem){.parts{font-size:1.15rem}main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}.three{grid-template-columns:1fr}.side{padding-inline:.6rem}}
+@media (max-width:40rem){.parts{font-size:1.15rem}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}.three{grid-template-columns:1fr}.side{padding-inline:.6rem}}
 @media print{.walk,.send,.more,.three{display:none}}

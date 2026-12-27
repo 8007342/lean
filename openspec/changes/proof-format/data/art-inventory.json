@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (34 on the board at the measured commit, and 4 that are coming) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit cbec400",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (39: the 38 of the measured commit, and reduction-to-p) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and reduction-to-p",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -2843,9 +2843,9 @@
     "a trophy"
    ],
    "neighbours": [
-    "ns-space-slow",
+    "reduction-to-p",
     "ns-periodic-uniqueness",
-    "erdos-835"
+    "ns-space-slow"
    ],
    "signature": {
     "world": "post-room",
@@ -2900,6 +2900,88 @@
      "scene": "n² and 2ⁿ for n = 5, 10, 20 and 40, as bars on a scale that folds.",
      "purpose": "What “polynomial time” keeps out.",
      "mustBeTrue": "Computed by the build with the picture type growth."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
+  },
+  "reduction-to-p": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood.",
+   "time": "rainy-morning",
+   "light": "Soft grey light through wet panes, and one small lamp over each desk.",
+   "colours": [
+    "petrol teal",
+    "card white",
+    "punch brass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a short post apron.",
+    "holds": "A white card with three pressed flowers on it: the question."
+   },
+   "macron": {
+    "arm": "A brass punch.",
+    "does": "Translates: it reads the flower card and punches a strip of paper, which goes down the slide to the second desk."
+   },
+   "together": "Tlatoāni brings a question in flowers. Nobody at the counter can answer flowers. Mācron turns it into a punched strip, and the small answering box on the second desk reads strips and shows a green or a red token.",
+   "metaphor": "The flower card is a question of A. The punched strip is the same question, turned into one of B. The answering box is the machine for B. The two in a row are one machine for A. The strip may be longer than the card, but not without limit, because each press of the punch makes only a few holes.",
+   "may": [
+    "one card with pressed flowers",
+    "one punched strip, folded in loose folds, with a clear end",
+    "an answering box with a green and a red token",
+    "the slide between the two desks"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "letters or words on the card or on the strip",
+    "a strip that runs out of the picture: that would mean without end",
+    "anything that suggests that every question is easy, or that P versus NP is answered"
+   ],
+   "neighbours": [
+    "p-in-np",
+    "fermat-margin",
+    "erdos-835"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "foreign-letters-counter",
+    "time": "rainy-morning",
+    "object": "flower-card-and-punched-strip",
+    "tlatoani": "flower-card",
+    "macron": "brass-punch"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Tlatoāni stands at the first desk and holds out the flower card. Mācron punches a paper strip. The strip lies in loose folds on the slide, and its first end has reached the answering box on the second desk, which shows a green token.",
+     "purpose": "Translate, then ask: two quick machines in a row are one quick machine.",
+     "mustBeTrue": "Two desks, one card, one strip. The strip is longer than the card, and both its ends can be seen. Exactly one token is shown. No letters or digits.",
+     "captionMust": "That the second machine is quick is a condition. The theorem does not say that it is."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Close up on the punch. Mācron has pressed three times. The strip has three groups of holes, two holes in each. The small flower card lies beside it.",
+     "purpose": "In each step a machine writes at most a fixed number of symbols. So a quick translator cannot write an enormous text.",
+     "mustBeTrue": "Three groups of holes, the same number in each. The strip ends inside the picture."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "For n = 10, 20 and 40, with p(n) = n², q(m) = m² and c = 1: the limits for the steps of the translator, for the length of the translated question, for the way between the machines, and for the steps of the second machine. Beside them, crossed out, the wrong sum p(n) + q(n).",
+     "purpose": "The second machine counts its time in the length of the translated question.",
+     "mustBeTrue": "Computed by the build with the picture type growth. For n = 10 the numbers are 100, 110, 222 and 12100, together 12422, and the wrong sum is 200."
     }
    ],
    "stepPictures": {
@@ -3736,8 +3818,6 @@
   },
   "ns-space-helicity": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/HelicityConserved.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror.",
    "time": "winter-noon",
@@ -3812,12 +3892,15 @@
      "purpose": "The helicity is a number with a sign. Mirror the flow and the sign turns.",
      "mustBeTrue": "The three integrals are computed by the build from the drawn fields with the curl of the Lean. The second is exactly minus the first. The third is 0."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
   },
   "ns-plane-friction-to-zero": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroPlane.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate.",
    "time": "winter-afternoon",
@@ -3871,7 +3954,8 @@
      "where": "top",
      "scene": "Three long flat trays run away from the viewer. In each a puck has left one curved trace from the same start. The trace in syrup bends away early, the one in thin oil stays near the one on glass, and Tlatoāni lays tracing paper over the last two: they nearly cover each other.",
      "purpose": "Less friction, and the flow in the plane tends to the frictionless one.",
-     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal."
+     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal.",
+     "captionMust": "This is one example. The theorem puts a limit on the distance, as an average over one tile, and the limit shrinks with the friction. It does not say that the flows are closer at every place each time."
     },
     {
      "id": "scene-1",
@@ -3891,12 +3975,15 @@
      "purpose": "Ten times less friction, a hundred times less squared distance at most.",
      "mustBeTrue": "Computed by the build for a flow with a known formula. Every value is at most the bound. C is one number for the three frames."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
   },
   "ns-space-friction-to-zero": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroSpace.lean, read on 2026-12-27. Not on the board at the measured commit.",
    "world": "water",
    "place": "A rack of three deep glass jars by the frosted window of the water workshop.",
    "time": "frost-morning",
@@ -3970,12 +4057,15 @@
      "purpose": "The room shrinks with the friction, more slowly than in the plane, and is 0 at viscosity 0.",
      "mustBeTrue": "Computed by the build. The frames say that C is a number that exists and is not named by the theorem: the bars show the shape, with C set to 1, and the caption says so."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 0,
+    "missing": 5
+   }
   },
-  "ns-space-same-at-every-height": {
+  "ns-space-same-height": {
    "page": "theorem",
-   "coming": true,
-   "comingNote": "Being proved on 2026-12-27. The id and the statement are not fixed: this key is a placeholder, and the theme must be read again against the locked statement before any picture is made.",
    "world": "water",
    "place": "The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another.",
    "time": "rain-afternoon",
@@ -4028,7 +4118,8 @@
      "where": "top",
      "scene": "The tall column of clear rings runs out of the top of the picture. In each ring the same green whirl of dye shows, at the same place. Mācron is half way up the ladder, Tlatoāni holds the plumb line.",
      "purpose": "A flow that looks the same at every height does not break down.",
-     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken."
+     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken.",
+     "captionMust": "The water may also rise and sink, as long as it does the same at every height. About flows that change with the height the theorem says nothing."
     },
     {
      "id": "scene-1",
@@ -4048,7 +4139,12 @@
      "purpose": "What the condition means, and what it leaves out.",
      "mustBeTrue": "Drawn by the picture type flow from one field. The three boxes are equal. The fourth frame differs and carries the words."
     }
-   ]
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
   }
  }
 }

@@ -158,6 +158,9 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `rate` | `show`: `square` or `largest` | The same distance for nine viscosities, under C · ν² or C · √ν: with a C that is large enough, and with one that is too small |
 | `lift` | | A point and three steps h from it, in the direction that the Lean names |
 | `heights` | `show`: `start` or `later` | The arrows of an exact flow at eight places and three heights. It refuses a flow that changes after the step in the Lean |
+| `rewrite` | `input`: two to five bits | The stacks before and after, for the rule that leaves out every 0 |
+| `reduce` | `show`: `rule`, `right` or `wrong` | That rule on six short strings; the answers of A and B side by side; two rules that the definition refuses |
+| `ways` | | Which problem must be in P, and about which one the theorem speaks. The letters are read from the Lean |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

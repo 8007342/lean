@@ -50,6 +50,45 @@ sorting test of themes; reading with a screen reader. An agent's reading never c
 
 GPU work (painting, video) runs only in a GPU window, through the queue, one ticket at a time. Everything else can run at any time.
 
+## The painting forge
+
+If you were started to make the rendered pictures, this is your part. It does not wait for the pages or for the pilot: it is phase 4 of
+`tasks.md`, steps a to d. Read `design/06-art.md`, `design/07-themes.md`, `design/08-interference.md`, `specs/proof-art/spec.md`, then
+`lean/art/README.md` and `plan/art-pipeline.md`. The list of work is `data/art-inventory.json`: every item with `"status": "missing"`.
+
+**Order.** First one hero for each of the 18 theorem pages that have no rendered picture, in the order of the path:
+`fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
+`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`,
+`ns-plane-frictionless`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`,
+`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`.
+Then the scenes of the same themes, then the two remakes, then the rest. Finish one theme before you open the next.
+
+**For each picture**
+1. Read the theorem's locked statement (`lean/LeanBoard/Statements/`) and its page text (`lean/explain/<id>.md`). If the theme promises more
+   than the theorem says, correct the theme and say so in your report. A theme is a plan; the Lean is right.
+2. Block-out in Blender from `lean/art/tools/figures.py`: one Python file for each item. Count every "must be true" on the grey render.
+3. Paint with the workflows in `lean/art/workflows/` and only the models of `lean/art/models.json`: 4 candidates for a hero, 3 for a scene. If a
+   model is not on your computer, report it. Do not take another one instead.
+4. Check each candidate against "must be true" and "mayNot", and note the seed, the prompt and the inputs. Throw out what fails, and say how many failed.
+5. The same outfit, place, light, tools and arm in every picture of a theme. No text, digits or formulas in a painted picture.
+6. Where an item has `captionMust`, that sentence belongs under the picture.
+
+**What you may push, and what not.** The repository is public, so a push publishes. Push themes, block-out files, grey renders, prompts and seeds.
+**Do not push painted pictures until the operator has decided their licence (D4).** Keep them in the persistent cache of your forge, not under
+the source folder, and show them to the operator as a contact sheet on your local preview. The operator chooses; you may recommend.
+
+**What stops you:** no GPU in your forge, a missing model, no answer on D4 when all block-outs are done. Then say so, and go on with block-outs.
+Loops and animations wait for D7 and D8.
+
+**If another agent builds the pages at the same time:** task 0.2 moves the inventory to `lean/art/inventory.json`. Until that is on `dev`, change
+`data/art-inventory.json` here, and only the themes you work on.
+
+## Working in a forge
+
+- The source folder may be memory only. A crash loses what is not pushed: push your work branch after every finished item.
+- `/tmp` is small. Put large files into the persistent cache.
+- Only a push to `main` starts a build that costs minutes of the free allowance. You never push to `main`.
+
 ## Branch rules (from `CLAUDE.md`, section 1)
 
 - Commit on your `work/…` branch. Stage paths one by one. Never `--no-verify`, never force-push, never rebase a pushed branch.
@@ -91,6 +130,6 @@ Say "not done" and "not checked" in plain words. A phase that is half done and h
 
 ## If you are stuck
 
-Three coming theorems and one that is being proved are in the data as `coming`. By the time you start, some will be on the board:
-`tasks.md` 0.4 says what to do. If the data here and the repository disagree, the repository is right about what exists, and this
+The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems, and `reduction-to-p` was added after that. The board grows: if a theorem has joined since, design 1.9
+says what it needs. If the data here and the repository disagree, the repository is right about what exists, and this
 change is right about what is wanted. Tell the coordinator about every such difference.

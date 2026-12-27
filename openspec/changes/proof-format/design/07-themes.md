@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 46 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 47 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -84,16 +84,14 @@ again in the quality of the new one is decision D2.
 | `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
-| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-at-every-height |
+| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
-| `post-room` | The post room of the greenhouse. Computation. | p-in-np |
+| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
 | `study` | The greenhouse study. Fermat’s margin. | fermat-margin |
 | `lookout` | The lookout at the edge of the garden. The Millennium problems, which lie outside it. | millennium |
 
 ## 7.6 The themes, one line each
-
-`C` in the first column: coming, not yet on the board.
 
 | Theme | Place and time | Tlatoāni holds | Mācron’s arm | The object that carries the idea | Not to be confused with |
 |---|---|---|---|---|---|
@@ -128,7 +126,8 @@ again in the quality of the new one is decision D2.
 | erdos-269-infinite | The long packing table at the bright end of the greenhouse, with a row of open crates. (late-morning) | A glass jar, in which the drops of light gather. | A crate hook. | nested-crates-and-drops | mertens-third, ns-space-slow, loomis-whitney |
 | loomis-whitney | A corner of the courtyard where three white boards meet: two walls and the floor. (lantern-evening) | A lantern on a pole. | A stick of charcoal. | body-and-three-shadows | erdos-269-infinite, mathlib-sperner, ns-sobolev-six |
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
-| p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | ns-space-slow, ns-periodic-uniqueness, erdos-835 |
+| p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
+| reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
 | fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
@@ -139,10 +138,10 @@ again in the quality of the new one is decision D2.
 | centilean | The greenhouse terrace, at a chess table. (hazy-day) | Nothing: thinks. | The plain arm. | chessboard-and-fog | home, schur-fermat-mod-p, journey |
 | fermat-margin | A greenhouse study with an old desk and a large book. (sunlit-afternoon) | The book with the written margins, or a sheet of parchment. | A white quill. | book-with-margins | fermat-right-triangle, schur-fermat-mod-p, ns-space-slow |
 | millennium | The lookout at the edge of the garden: a low wall, a brass telescope on a stand, and far landmarks beyond the garden. (clear-late-afternoon) | The telescope, or a hand shading the eyes. | A small spyglass. | telescope-and-far-landmark | journey, zeta-zeros-near-height, p-in-np |
-| ns-space-helicity C | The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror. (winter-noon) | A hand mirror, held beside one cylinder. | A ribbon wand. | corkscrew-and-mirror-image | ns-space-spin, ns-space-frictionless-short, ns-scaling |
-| ns-plane-friction-to-zero C | The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate. (winter-afternoon) | A sheet of tracing paper, to lay one trace over another. | A small oil can. | three-traces-on-trays | ns-plane-frictionless, ns-space-friction-to-zero, ns-space-slow |
-| ns-space-friction-to-zero C | A rack of three deep glass jars by the frosted window of the water workshop. (frost-morning) | The rack, turned so that the three jars can be compared. | A thinning pipette. | three-dye-jars | ns-plane-friction-to-zero, ns-space-short-time, ns-space-frictionless-short |
-| ns-space-same-at-every-height C | The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another. (rain-afternoon) | A plumb line, hung beside the column. | A little ladder hook. | column-of-equal-rings | zeta-zeros-near-height, ns-plane-global, ns-space-short-time |
+| ns-space-helicity | The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror. (winter-noon) | A hand mirror, held beside one cylinder. | A ribbon wand. | corkscrew-and-mirror-image | ns-space-spin, ns-space-frictionless-short, ns-scaling |
+| ns-plane-friction-to-zero | The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate. (winter-afternoon) | A sheet of tracing paper, to lay one trace over another. | A small oil can. | three-traces-on-trays | ns-plane-frictionless, ns-space-friction-to-zero, ns-space-slow |
+| ns-space-friction-to-zero | A rack of three deep glass jars by the frosted window of the water workshop. (frost-morning) | The rack, turned so that the three jars can be compared. | A thinning pipette. | three-dye-jars | ns-plane-friction-to-zero, ns-space-short-time, ns-space-frictionless-short |
+| ns-space-same-height | The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another. (rain-afternoon) | A plumb line, hung beside the column. | A little ladder hook. | column-of-equal-rings | zeta-zeros-near-height, ns-plane-global, ns-space-short-time |
 
 The metaphor, what may and may not appear, and how the two act together are in the JSON for each theme, in full sentences.
 
@@ -150,19 +149,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 26 |
+| hero | 30 | 2 | 27 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 39 |
-| scene | 0 | 0 | 55 |
+| motion | 0 | 0 | 40 |
+| scene | 0 | 0 | 56 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 89. Loops missing: 12. Stepped pictures missing: 39. Small step graphs missing on the 34 pages of the board: 107 of 148 steps.
+Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. Small step graphs missing on the 39 pages of the board: 137 of 178 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-13: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p.
-
-Coming, all art missing: ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-at-every-height.
+18: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -291,6 +288,9 @@ Coming, all art missing: ns-space-helicity, ns-plane-friction-to-zero, ns-space-
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |
 | p-in-np | loop | loop | M | step 5 | The certificate is empty: nothing in it was used. |
 | p-in-np | motion | motion | M | step 4 | What “polynomial time” keeps out. |
+| reduction-to-p | hero | hero | M | top | Translate, then ask: two quick machines in a row are one quick machine. |
+| reduction-to-p | scene-1 | scene | M | step 3 | In each step a machine writes at most a fixed number of symbols. So a quick translator cannot write an enormous text. |
+| reduction-to-p | motion | motion | M | step 4 | The second machine counts its time in the length of the translated question. |
 | fermat-right-triangle | hero | hero | M | top | No right triangle with whole sides has a square for its area. |
 | fermat-right-triangle | scene-1 | scene | M | step 1 | Make x and y coprime: divide out what the sides share, and the shape stays. |
 | fermat-right-triangle | loop | loop | M | step 4 | The descent: each step gives a strictly smaller whole number, and that cannot go on. |
@@ -337,9 +337,9 @@ Coming, all art missing: ns-space-helicity, ns-plane-friction-to-zero, ns-space-
 | ns-space-friction-to-zero | hero | hero | M | top | In space, for a short time, less friction brings the flow close to the frictionless one, everywhere. |
 | ns-space-friction-to-zero | scene-1 | scene | M | the step that finds one time for every friction | One time T that works for every viscosity: take the shortest that any of them needs. |
 | ns-space-friction-to-zero | motion | motion | M | the claim | The room shrinks with the friction, more slowly than in the plane, and is 0 at viscosity 0. |
-| ns-space-same-at-every-height | hero | hero | M | top | A flow that looks the same at every height does not break down. |
-| ns-space-same-at-every-height | scene-1 | scene | M | the step that reduces the flow to the plane | One level tells everything: the problem becomes one in the plane. |
-| ns-space-same-at-every-height | motion | motion | M | the claim | What the condition means, and what it leaves out. |
+| ns-space-same-height | hero | hero | M | top | A flow that looks the same at every height does not break down. |
+| ns-space-same-height | scene-1 | scene | M | the step that reduces the flow to the plane | One level tells everything: the problem becomes one in the plane. |
+| ns-space-same-height | motion | motion | M | the claim | What the condition means, and what it leaves out. |
 
 The scene of each item and what must be true in it are in the JSON. The implementer makes pictures from the JSON, not from this table.
 

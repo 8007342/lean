@@ -384,7 +384,7 @@ ${same ? `<div id="offer" class="note" hidden><p id="offered"></p>
 <p class="does">${source ? '… and its Lean. Where do they come from?' : '… mean this?'}</p>
 <div class="side"><p class="cap">In Lean, ${c.lean.from === 'statement' ? 'the claim' : `the definition of <code>${esc(c.lean.from)}</code>`}</p>${lean}</div>
 <p>${c.kind === 'definition' || c.kind === 'piece' ? '<strong>How to read the marked part.</strong> ' : ''}${inline(c.explain)}</p>
-${source && p.sourceUrl ? `<p><a href="${esc(p.sourceUrl)}">The Lean file in that collection</a></p>\n` : ''}${near.length ? `<div class="uses"><p class="cap">Defined for this theorem</p>${near.map((d) => `<p class="name"><code>${esc(d.name)}</code></p>${definition(d)}`).join('\n')}</div>\n` : ''}${c.pic}
+${source && p.sourceUrl ? `<p><a href="${esc(p.sourceUrl)}">${p.sourceUrl.startsWith(`${REPO}/`) ? 'Our Lean file with this statement' : 'The Lean file in that collection'}</a></p>\n` : ''}${near.length ? `<div class="uses"><p class="cap">Defined for this theorem</p>${near.map((d) => `<p class="name"><code>${esc(d.name)}</code></p>${definition(d)}`).join('\n')}</div>\n` : ''}${c.pic}
 ${folded.map((d) => `<details class="signs"><summary>The definition of <code>${esc(d.name)}</code></summary>${definition(d)}</details>`).join('\n')}
 ${c.kind === 'whole' || source ? '' : `<details class="signs"><summary>The whole claim in words</summary><p>${inline(t.words)}</p></details>\n`}${signs}
 ${c.kind === 'whole' ? exampleNote(t.id, [code.claim, ...code.defs.map((d) => d.body)].join('\n')) : ''}
