@@ -12,7 +12,7 @@ statement of a special field; and its texts fall under the wording rules for flo
 - [ ] 0.1 Take `scripts/addresses.snapshot.json` from the built site: every page and fragment id. Test: all still exist (P01)
 - [ ] 0.2 Move `data/art-inventory.json` → `lean/art/inventory.json`, its schema beside it, `data/journey.json` → `lean/journey.json`; add `item` to each entry of `lean/art/pictures.json`
 - [ ] 0.3 `scripts/proof-format.test.mjs`: schema, a theme and a station for every problem and the reverse, `coming`, rule of distance, items against `pictures.json`, `stepPictures` against a fresh count (J02, J03, A01, A04)
-- [ ] 0.4 Remove `coming` from the themes and stations of theorems that have joined the board since; read each such theme against its locked statement first
+- [ ] 0.4 Nothing is marked `coming` at 1a7d4b75. If a theorem has joined the board since, write its station, theme and art rows (1.9); read the four newest themes (helicity, two of friction to zero, same height) against their locked statements
 - [ ] 0.5 `lean/proof/words.json`, `lean/proof/moved.json`, `lean/reports.json` (empty), `plan/pictures.md` (the table of picture types), `plan/reports.md` (triage)
 - [ ] 0.6 `CLAUDE.md`, section 3: `proof.css` and `proof.js` are written by hand; a new problem also needs a station, a theme and art rows; `lean/reports.json` is kept by a person
 - Check: all gates; the built site is byte for byte as before. Operator: nothing.
@@ -63,7 +63,7 @@ For each family, in this order. Steps a, b, e, g run outside the GPU window and 
 - [ ] 4.f A person: the sorting test of the family with its neighbours; record it (A05)
 - [ ] 4.g Finish, provenance, alt texts and captions, pages (A08, A09, A12)
 - Families and their missing rendered pictures (from the inventory; count again before starting): gate and first station; Fermat; counting; primes (with the remake of `mertens-second`); zeta; analysis (with the remake of `ns-ladyzhenskaya`); flows (the largest: three windows); machines; the path (8 chapter pictures and its hero); the Millennium pages (8); CentiLEAN (1)
-- First of all: the 13 theorem pages that have no rendered picture today get their hero
+- First of all: the 17 theorem pages that have no rendered picture today get their hero. This may begin now, before the pilot: see "The painting forge" in `START.md`
 - Operator: D2 (older heroes), D4 (licence of pictures, before the first new picture is published), D6 (models), D10 (windows).
 
 ## 5. Loops (level 3)
