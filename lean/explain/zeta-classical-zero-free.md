@@ -26,7 +26,7 @@ figure: zeta-classical-zero-free-pull
 - For $\sigma > 1$, $-\frac{\zeta'}{\zeta}$ is the sum of $\Lambda(n)\,n^{-s}$. As $3 + 4\cos\theta + \cos 2\theta$ is equal to $2(1+\cos\theta)^2$, it is at least $0$.
 - In a disc of radius $\frac12$ round $\sigma + it$, zeta is at most $C|t|$. At the centre it is at least $(\sigma - 1)/C$.
 
-The second fact, written out, is
+From the second fact follows
 $$-3\,\frac{\zeta'}{\zeta}(\sigma) - 4 \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + it) - \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + 2it) \ge 0.$$
 
 ## Together
