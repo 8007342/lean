@@ -19,7 +19,7 @@ Claude reviews and merges.
 ## 3. Evidence and counting
 - [ ] 3.1 `attacks.tsv` per run; test that an old hit does not hide a later result
 - [ ] 3.2 `ready to assemble`, `assembled`, `kernel-checked` apart; waiting time per job
-- [ ] 3.3 Add `omega`, `grind`, and `aesop` to `centilean.lua:confirm_file` and check for `: error` in `read_confirm`
+- [x] 3.3 Add `omega`, `grind`, and `aesop` to `centilean.lua:confirm_file` and check for `: error` in `read_confirm`
 - [ ] 3.4 Un-hardcode `swarm.lua:publish()` (remove `work/0889-runs` and old session trailer; emit `Prover-Tool:` / `Prover-Model:` / `Arm:`), remove already-applied `scripts/swarm.centilean.patch`, and fix `lua scripts/swarm.lua self-test` on proved `dev`
 
 ## 4. Measure
