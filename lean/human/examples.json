@@ -289,6 +289,24 @@
     }
    ]
   },
+  "reduction-to-p": {
+   "kind": "trivial",
+   "words": "Only a simple one is tested: take “is the first bit 1?” for both A and B, and leave each string as it is. But “always yes” does not reduce to “always no”.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/CompositionTest.lean",
+     "at": "example {A : DecisionProblem} (hA : A ∈ P)"
+    },
+    {
+     "file": "LeanBoard/PNP/Test.lean",
+     "at": "theorem firstBit_mem_P"
+    },
+    {
+     "file": "LeanBoard/PNP/CompositionTest.lean",
+     "at": "example : ¬ PolyTimeManyOneReduces (fun _ => true) (fun _ => false)"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."
