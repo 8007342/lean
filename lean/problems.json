@@ -144,8 +144,8 @@
       "decl": "Erdos269.erdos_269.variants.infinite",
       "elsewhere": {
         "formal": "none",
-        "searched": "2026-12-23",
-        "text": "We found no other Lean proof of this statement in our search of 23 December 2026. Two pull requests of March 2026 marked it as proved, but they contain no proof. A project on the same problem treats three primes, which is a different case.",
+        "searched": "2026-12-27",
+        "text": "We found no other Lean proof of this statement in our searches of 23 and 27 December 2026. Two pull requests of March 2026 marked it as proved, but they contain no proof. A project on the same problem treats three primes, which is a different case.",
         "made": "Written here from the bare statement. A cloud model (Claude) planned it, and cloud agents proved all 13 lemmas. Lean checked every step on our own computer. Local models tried and proved none of the lemmas.",
         "links": [
           {
@@ -186,8 +186,8 @@
       "known": "This is a classical result by Emanuel Sperner, from 1928. The proof by counting doors is in textbooks.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
-        "text": "The lemma for the standard simplex was proved in Lean 4 on 2 December 2026, outside Mathlib. We read that statement and found no gap in its library, but we have not rebuilt it. Ours is for a simplex with any corners. It follows from the other by a change of coordinates, so it is not a new theorem. In our search we found no formal proof of this form for arbitrary triangulations, which does not show that there is none. Other Lean projects prove special kinds of triangulation. Mathlib itself has only an open request.",
+        "searched": "2026-12-27",
+        "text": "The lemma for the standard simplex was proved in Lean 4 on 2 December 2026, outside Mathlib. We read that statement and found no gap in its library, but we have not rebuilt it. Ours is for a simplex with any corners. It follows from the other by a change of coordinates, so it is not a new theorem. In our search we found no formal proof of this form for arbitrary triangulations, which does not show that there is none. Other Lean projects, Tau Ceti among them, prove special kinds of triangulation. Mathlib itself has only an open request.",
         "made": "Stated and proved here by AI agents. Codex broke the proof into steps, Big Pickle (in OpenCode) proved the counting step, and subagents of Claude did the geometry and joined the parts.",
         "links": [
           {
@@ -199,6 +199,11 @@
             "label": "SpernerBrouwer",
             "url": "https://github.com/DINGCHUAN-ZHENG/SpernerBrouwer/tree/7768349323",
             "note": "Any simplex, but only for repeated barycentric subdivision, one special way of cutting. Apache-2.0. We read the statement and did not build it."
+          },
+          {
+            "label": "Tau Ceti: Sperner’s lemma on a grid",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Combinatorics/TopologicalCombinatorics/Sperner.lean#L352",
+            "note": "The standard simplex, cut in one regular way. Dated 18 December 2026. We read the statement in the source and did not build it."
           },
           {
             "label": "lean-theorems-1",
@@ -232,11 +237,21 @@
       "module": "Erdos835Known",
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
       "elsewhere": {
-        "formal": "part",
-        "searched": "2026-12-23",
-        "text": "A Lean proof elsewhere covers every k > 2 where k + 1 is not prime: here k = 3, 5, 7 and 8. For k = 4 and k = 6 we found no other Lean proof in our search of 23 December 2026. Pull requests of March 2026 marked all six as proved, but they contain no proof.",
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The same theorem was proved in Lean before us. The project veles has all six cases, with the same statement, and its files are dated 1 October 2026. It also settles k = 9, 10, 11, 13, 14 and 15. Our search of 23 December missed it, and this page said that we knew no other proof for k = 4 and k = 6. That was wrong. Another project covers every k > 2 where k + 1 is not prime. Pull requests of March 2026 marked all six cases as proved, but they contain no proof.",
         "made": "Written here from the bare statement. A cloud model (Claude) planned it, a search program found the case trees for k = 4 and 6, and Lean checks those trees. Cloud agents proved the remaining lemmas except one, which Lean’s own tactics closed. Local models proved none of the lemmas.",
         "links": [
+          {
+            "label": "veles: the known cases",
+            "url": "https://github.com/ibrahimmian36/veles/blob/e95e7b2603/Veles/Results.lean#L112",
+            "note": "All six cases, by large tables that Lean checks. Apache-2.0. The Lean file for k = 6 is not in the project: a script makes it from a packed table that is there. The project keeps the log of its full check. We read the statements and did not build it."
+          },
+          {
+            "label": "erdos-151-and-835-johnson-large-sets",
+            "url": "https://github.com/TWildberger/erdos-151-and-835-johnson-large-sets/blob/0f30aed78a/Solution.lean#L105",
+            "note": "All six cases too, by Tyler Wildberger and Anugya Sood, dated 25 December 2026, after ours. Apache-2.0. We read the statement in the source and did not build it."
+          },
           {
             "label": "stokes/erdos835-palomar",
             "url": "https://github.com/stokes/erdos835-palomar/tree/3a8d4cb348203b172c050917eaf1fa03679f002f",
@@ -289,7 +304,7 @@
       "known": "Every course on differential equations has this example. It is the simplest equation whose solution blows up in finite time.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "BlowupZoo proves more in Lean: u′ = u^p for every real p > 1, with the formula, the blow-up time, and the fact that every solution stops before it. Our case is p = 2.",
         "made": "Written here from scratch by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
@@ -315,7 +330,7 @@
       "known": "This symmetry is classical. It is the usual first explanation of why the plane is understood and space is not. It proves nothing about blow-up by itself.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
@@ -346,7 +361,7 @@
       "known": "This identity is behind every energy estimate for fluids, in the plane and in space.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "PDEAtlas proves it in Lean under the same conditions, for functions with values in any inner product space, so slightly more generally. Tau Ceti proves it for flows with weak derivatives, in dimensions 2 to 4.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
@@ -377,7 +392,7 @@
       "known": "Olga Ladyzhenskaya introduced it in 1958 and used it to show that flows in the plane stay smooth. The version in space is weaker, and that is one reason why space is hard.",
       "elsewhere": {
         "formal": "stronger",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "Tau Ceti proves it in Lean with the constant 1, under the same conditions, and also for flows with weak derivatives. We prove only that some constant works. PDEAtlas and BlowupZoo have the version in space.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
@@ -419,14 +434,24 @@
       "known": "The tests are simple checks written for this project. We know of no source that states them all. Clay added the rule about the pressure as a correction to its problem text. For the two statements with an outside force, Lean proofs have been public since September 2026.",
       "elsewhere": {
         "formal": "part",
-        "searched": "2026-12-23",
-        "text": "The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. We found the other tests in no Lean project. A HOL Light project has its own tests, on its own definitions.",
+        "searched": "2026-12-27",
+        "text": "The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. theorem-b proves the same in three dimensions, with the same definitions. PDEAtlas proves that rest is a solution in all of space, with its own definitions. We found the last three tests in no Lean project. A HOL Light project has its own tests, on its own definitions.",
         "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
             "label": "Formal Conjectures, Navier–Stokes",
             "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Millennium/NavierStokes.lean",
             "note": "The source of the definitions and of the four statements. It links Lean proofs for the two with an outside force. Read on 23 December 2026."
+          },
+          {
+            "label": "theorem-b: const_pair_in_class",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5/TheoremB/CommunityData.lean#L557",
+            "note": "A constant flow is a periodic solution, in three dimensions. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "PDEAtlas: the fluid at rest",
+            "url": "https://github.com/lean-dojo/PDEAtlas/blob/214af299c1/PDE/Fluid/NavierStokes/MillenniumProblem.lean#L241",
+            "note": "In all of space, for viscosity above zero. We read the statement in the source and did not build it."
           },
           {
             "label": "Clay’s problem text",
@@ -455,8 +480,8 @@
       "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists is another question. With an outside force it can fail, by a Lean proof of September 2026. Without one, a proof that it can fail was announced in November 2026 and is not confirmed.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
-        "text": "NavierStokesAndEuler proves it in Lean in three dimensions, for positive viscosity and on any finite stretch of time. That gives all times too. Ours covers every dimension and also viscosity zero.",
+        "searched": "2026-12-27",
+        "text": "Several Lean projects prove it in three dimensions, and these three did so before us. NavierStokesAndEuler allows an outside force and asks for viscosity above zero. theorem-b, by Konstantinos Tsantakos, uses the same definitions as we do, for viscosity above zero and without a force. That is a special case of ours. A project by Benjamin Frohman has no force, but it covers viscosity zero too. It also says how the pressures can differ. Ours covers every dimension, and a force also when the viscosity is zero.",
         "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -468,6 +493,16 @@
             "label": "NavierStokesAndEuler: uniqueness",
             "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicViscosityUniqueness.lean#L65",
             "note": "The three-dimensional theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "theorem-b: community_unique_velocity",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5/TheoremB/CommunityUnique.lean#L389",
+            "note": "Dated 13 September 2026, public since 13 November. Like ours, it is about the velocity at all times t ≥ 0. Apache-2.0. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "periodic-navier-stokes-smooth-uniqueness",
+            "url": "https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness/tree/2b8a065347",
+            "note": "Lean, by Benjamin Frohman, from November 2026, Apache-2.0. The theorem is eq_of_same_data, with its own definition of a solution up to a time T. We read the statement in the source and did not build it."
           },
           {
             "label": "Navier–Stokes existence and smoothness on Wikipedia",
@@ -491,7 +526,7 @@
       "known": "Textbook material, and the reason why flows in the plane stay smooth. In the plane the flow only carries its vorticity along. In space it can also stretch it. Whether stretching can make a smooth flow blow up without outside force is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "Tau Ceti proves that the enstrophy decreases in the plane, in all of the plane rather than in a repeating box, for positive viscosity and for strong solutions, which is a wider class than ours. Ours is for smooth periodic flows and also covers viscosity zero, the Euler equations. BlowupZoo and weighted-enstrophy-identities have balance laws for the enstrophy in space.",
         "made": "Stated and split into eight lemmas by one cloud agent (Claude), and proved by two slim agents at the same time, with the warm Lean server of this project.",
         "links": [
@@ -531,11 +566,21 @@
       "plain": "Picture a fluid that moves in a plane, in a pattern that repeats like the tiles of a floor. It starts smoothly, it has some friction, and nobody pushes it. Then it can go on smoothly for ever: at no time does its speed become infinite or change with a jump. This is about the plane only. Whether the same is always true in space, without outside force, is not settled, and this says nothing about it.",
       "known": "Known for a long time. Clay’s own text on the prize problem says so, and names a book by Olga Ladyzhenskaya from 1969. Jean Leray studied flows in the whole plane in his thesis of 1933. Clay’s text adds that the result gives no hint about three dimensions, because the main difficulties are absent in two. In space, without outside force, the question is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
       "elsewhere": {
-        "formal": "none",
-        "searched": "2026-12-26",
-        "text": "In our search we found none: no other computer-checked proof that a smooth flow in the plane stays smooth. We looked at public code and papers for Lean, Isabelle, Rocq, HOL Light and others. That does not show that there is none. One large Lean library, PDEAtlas, we did not read file by file. The closest work is by Weinan Wang, from September 2026. It proves in Lean that weak solutions exist for all time in the plane, in any bounded region where the fluid sticks to the walls. A weak solution satisfies the equations in an averaged sense, and the summary of the paper does not say that it is smooth.",
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A Lean proof of a close theorem was there before ours, and our search of 26 December missed it. Tau Ceti treats flows in the whole plane, with finite energy, instead of flows that repeat. It proves that a solution exists on every stretch of time. It also proves that the solution keeps every degree of smoothness in space that the start has. These files are dated 10 December 2026. Its solutions satisfy the equations in an averaged sense, and no theorem there that we saw says that they are smooth in space and time together. So neither result contains the other. For flows that repeat we found no other Lean proof. Weinan Wang proved in Lean, in September 2026, that weak solutions exist for all time in bounded regions of the plane.",
         "made": "Stated and proved here by AI agents. Antigravity planned the steps. It proved the way from the flow to waves, the passage to infinitely many waves, and a step on the flow of heat that the proof does not use in the end. Subagents of Claude proved the other steps, and Claude joined the parts.",
         "links": [
+          {
+            "label": "Tau Ceti: solutions in the plane",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Planar/StrongSolution.lean#L139",
+            "note": "A solution exists on every finite stretch of time, also with an outside force. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Tau Ceti: smoothness in the plane is kept",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Planar/SobolevRegularity.lean#L339",
+            "note": "Without outside force. If the start has a number of derivatives in the mean, so has the flow at every later time. We read the statement in the source and did not build it."
+          },
           {
             "label": "Weinan Wang: weak solutions in the plane, in Lean",
             "url": "https://arxiv.org/abs/2609.33033",
@@ -578,8 +623,8 @@
       "known": "Benjamin Frohman proved this theorem in Lean before us: his file is dated 31 October 2026. The mathematics has been known for a long time. Clay’s own text on the prize problem says that it is known for a small interval of time that depends on the start. In 1934 Jean Leray proved a theorem of this kind for flows in all of space.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-26",
-        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read his definitions and the statement, and did not build his code. Two other Lean projects prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
+        "searched": "2026-12-27",
+        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read his definitions and the statement, and did not build his code. Other Lean projects, Tau Ceti among them, prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity planned the steps. It proved the way from the flow to waves, the passage to infinitely many waves, and the way back. Claude and its subagents proved the steps between: the system with finitely many waves, and the bounds for a short time.",
         "links": [
           {
@@ -591,6 +636,11 @@
             "label": "ns-mns2-flowmap-bridge",
             "url": "https://github.com/HeliCorgi/ns-mns2-flowmap-bridge",
             "note": "Lean, flows in all of space, Apache-2.0. Its text says that its solutions are not solutions at every point. We did not build it."
+          },
+          {
+            "label": "Tau Ceti: a short time in every dimension",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution/Existence.lean#L394",
+            "note": "Flows in all of space, of finite energy, also with viscosity zero. Dated 15 December 2026. We read the statement in the source and did not build it."
           },
           {
             "label": "Clay’s problem text",
@@ -619,8 +669,8 @@
       "known": "Known for a long time. Jean Leray’s work of 1934 has it for flows in all of space, and even says how fast the steepness must grow. In the plane the total can never grow, so there the assumption costs nothing. In space no such bound is proved.",
       "elsewhere": {
         "formal": "part",
-        "searched": "2026-12-26",
-        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. We read these statements and did not build the code. We did not look at every file of the large libraries.",
+        "searched": "2026-12-27",
+        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity stated the goal. Claude planned the proof, and Claude and its subagents proved its steps. It also uses steps of the short-time theorem, some of them proved by Antigravity.",
         "links": [
           {
@@ -632,6 +682,11 @@
             "label": "RegGlueAux.lean in BlowupZoo",
             "url": "https://github.com/lean-dojo/BlowupZoo/blob/main/NavierStokes/Unforced/Uniqueness/RegGlueAux.lean",
             "note": "Lean, by Levent Alpöge and Tristan Buckmaster. Flows in all of space with viscosity 1. We read the statement, not the proof."
+          },
+          {
+            "label": "Tau Ceti: the speed of growth",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/BlowUpRate.lean",
+            "note": "Leray’s bound, for solutions in an averaged sense. Dated 7 December 2026. We read the statement in the source and did not build it."
           },
           {
             "label": "A review of Leray’s work",
@@ -661,13 +716,18 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "A Lean project called theorem-b, by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither statement contains the other. We read its statements and did not build it. We looked at public code and papers, and not at every file of the large libraries.",
+        "text": "A Lean project called theorem-b, by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither statement contains the other. Tau Ceti has a theorem of the same kind for flows in all of space, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. We read these statements and did not build the code. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude stated it, and a subagent of Claude proved it. The proof also uses many steps of the two theorems on short times and on going on. Antigravity proved some of those.",
         "links": [
           {
             "label": "theorem-b",
             "url": "https://github.com/AKINTECH-Driven/theorem-b",
             "note": "Lean, by Konstantinos Tsantakos, Apache-2.0. Its text says that Claude models wrote the Lean. The theorem is theorem_B_community_periodic_data_ens. We did not build it."
+          },
+          {
+            "label": "Tau Ceti: small starts in space",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/MildSolution/Strong.lean#L221",
+            "note": "All of space, on every finite stretch of time. It bounds energy times steepness, and says only that some constant works. We read the statement in the source and did not build it."
           },
           {
             "label": "periodic-ns-classical-continuation",
@@ -706,7 +766,7 @@
       "known": "Sergei Sobolev’s theorem, a basic tool for the Navier–Stokes equations in space. Mathlib has the general inequality. This is its best-known case, written with plain integrals.",
       "elsewhere": {
         "formal": "stronger",
-        "searched": "2026-12-23",
+        "searched": "2026-12-27",
         "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. NavierStokesAndEuler has a version without compact support, and a HOL Light project has it with constant 4.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
@@ -951,8 +1011,8 @@
       "known": "The main step is known as Émile Borel’s lemma, from 1895: a smooth function can have any list of numbers as its derivatives at a point. Giuseppe Peano already had a proof in 1884, according to a later study. Constructions of forced flows use it to continue a force past a final time.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
-        "text": "NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree.",
+        "searched": "2026-12-27",
+        "text": "NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree. Tau Ceti has the extension of a function that is smooth on a closed interval, with both ends.",
         "made": "Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -964,6 +1024,11 @@
             "label": "NavierStokesAndEuler: Borel’s lemma",
             "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/BorelExtension.lean#L365",
             "note": "For values in a normed space. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Tau Ceti: extension from an interval",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/Calculus/ContDiff/IntervalExtension.lean#L254",
+            "note": "It also uses Borel’s lemma. Dated 11 November 2026. We read the statement in the source and did not build it."
           },
           {
             "label": "Borel’s lemma on Wikipedia",
@@ -1310,14 +1375,19 @@
       "known": "L. E. Dickson proved it in 1909 for every exponent that is an odd prime. In 1916 Issai Schur gave a very simple proof, with his colouring theorem: colour the numbers 1 to N with a few colours, and if N is large enough, some x, y and x + y get the same colour. We know both papers only from their reviews. It is the standard reason why Fermat’s Last Theorem cannot be proved by congruences alone. For some primes there is no such solution, for example modulo 7 for the exponent 3, so the bound matters.",
       "elsewhere": {
         "formal": "part",
-        "searched": "2026-12-23",
-        "text": "Schur’s colouring theorem, the main step, is proved in Lean in schur-538, and our definitions of the triangle Ramsey property follow it (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see.",
+        "searched": "2026-12-27",
+        "text": "Schur’s colouring theorem, the main step, is proved in Lean in schur-538 and in Tau Ceti. Our definitions of the triangle Ramsey property follow schur-538 (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see.",
         "made": "Stated by one cloud agent (Claude). The Ramsey step was proved by a slim agent (about 19,000 tokens, 46 s), the rest by the same cloud agent, with the warm Lean server of this project.",
         "links": [
           {
             "label": "schur-538: Schur’s colouring theorem",
             "url": "https://github.com/mysticflounder/schur-538/tree/14666b32e8",
             "note": "The colouring form for every number of colours, and bounds on Schur numbers. CC BY 4.0. We read the statements and did not build it."
+          },
+          {
+            "label": "Tau Ceti: Schur’s colouring theorem",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Combinatorics/Ramsey/Schur.lean#L100",
+            "note": "The colouring form for every number of colours. Dated 28 November 2026. We read the statement in the source and did not build it."
           },
           {
             "label": "Schur’s theorem on Wikipedia",
