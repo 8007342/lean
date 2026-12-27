@@ -4,17 +4,19 @@ import Mathlib
 # Statement: 30 is the last number of its kind, and Bonse's inequality
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
-Known mathematics, not new. Stated for this project. We have not opened Bonse's paper of 1907.
-
-Prior art: to be filled in from a search.
+Known mathematics, not new. Stated for this project. The fact about 30 is by S. Schatunowsky, 1893, as King and
+Pambuccian report (arXiv 2506.08256), and by P. Wolfskehl, 1901. The inequality is by H. Bonse, 1907. We could not open
+these three papers. In Lean before us, and stronger for large numbers: `cube_le_primorial` and `conjecture` in
+`Proofs/NumberComplexity/A139555GcdPrimePower.lean` of https://github.com/thatnealpatel/proofs (public by 21 October
+2026). More in `research/lean/bars-polynomial-prior-art.md`.
 -/
 
 namespace Bonse
 
-/-- **30 is the last number of its kind.** Take all whole numbers between 1 and 30 that have no common factor with 30.
-They are 7, 11, 13, 17, 19, 23 and 29, and all of them are primes. **No number larger than 30 has this property.** For
-60 it fails, because 49 has no common factor with 60 and is not a prime. (`Nat.Coprime m n` says that `m` and `n` have
-no common factor but 1.)
+/-- **30 is the last number of its kind** (S. Schatunowsky, 1893). Take all whole numbers between 1 and 30 that have
+no common factor with 30. They are 7, 11, 13, 17, 19, 23 and 29, and all of them are primes. **No number larger than
+30 has this property.** For 60 it fails, because 49 has no common factor with 60 and is not a prime.
+(`Nat.Coprime m n` says that `m` and `n` have no common factor but 1.)
 
 The reason is **Bonse's inequality** (H. Bonse, 1907), the third part: for `n ≥ 4` the product of the first `n` primes
 is larger than the square of the next prime. For `n = 4` this is `2 · 3 · 5 · 7 = 210`, larger than `11² = 121`. For
