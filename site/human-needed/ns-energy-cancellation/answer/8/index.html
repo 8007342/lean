@@ -38,8 +38,8 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-energy-cancellation/">1 The claim</a></li><li><a href="/human-needed/ns-energy-cancellation/compare/">2 Compare</a></li><li><a href="/human-needed/ns-energy-cancellation/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Navier–Stokes: the energy cancellation. <strong>Question 8 of 8</strong>, the source</p>
-<h1>A known identity, in our words</h1>
+<p class="kicker" id="where">Navier–Stokes: the energy cancellation. <strong>Question 8 of 8</strong>, the source</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">A known identity, in our words</h1>
 <div class="far" aria-hidden="true"><i style="width:100%"></i></div>
 <p class="does">This theorem …</p>
 <div class="side"><p class="cap">In words</p><p>If a flow <math><mi>u</mi></math> has divergence 0, then carrying <math><mi>v</mi></math> along with it does not change <span class="keep"><math><mrow><mo movablelimits="false">∫</mo><mi>|</mi><mi>v</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math>:</span> <span class="keep"><math><mrow><mo movablelimits="false">∫</mo><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>u</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo separator="true">,</mo><mi>v</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>.</span></p></div>
@@ -49,11 +49,10 @@
     ∫ x, inner ℝ (fderiv ℝ v x (u x)) (v x) = <span class="h1">0</span></code></pre></div>
 <p>We wrote this statement for this project. We believe that the identity is classical, but we have not compared it with a certain book. It is often used for flows with finite energy. Our Lean has it only for a field v that is 0 outside a bounded region.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/EnergyCancellation.lean">The Lean file in that collection</a></p>
-<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
-<p class="name"><code>divergence</code></p><p>The sum over <math><mi>i</mi></math> of the <span class="keep"><math><mi>i</mi></math>-</span>th coordinate of the derivative of <math><mi>v</mi></math> in the direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>,</span> that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> divergence</span> {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
-  ∑ i, fderiv ℝ v x (EuclideanSpace.single i <span class="h1">1</span>) i</code></pre></div>
 
-
+<details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
+<details class="signs"><summary>The definition of <code>divergence</code></summary><p>The sum over <math><mi>i</mi></math> of the <span class="keep"><math><mi>i</mi></math>-</span>th coordinate of the derivative of <math><mi>v</mi></math> in the direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>,</span> that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> divergence</span> {n : ℕ} (v : Space n → Space n) (x : Space n) : ℝ :=
+  ∑ i, fderiv ℝ v x (EuclideanSpace.single i <span class="h1">1</span>) i</code></pre></details>
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
@@ -75,7 +74,7 @@
 
 <section class="ask"><h2>Is this the identity that you know from energy estimates for fluids, for such fields v?</h2>
 <p>If you have not met such estimates, “Not sure” is the right answer.</p>
-<div id="card" data-js hidden data-key="962801c91b939536" data-n="8" data-next="/human-needed/ns-energy-cancellation/send/">
+<div id="card" data-js hidden data-key="589cc58396fbf681" data-n="8" data-next="/human-needed/ns-energy-cancellation/send/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>

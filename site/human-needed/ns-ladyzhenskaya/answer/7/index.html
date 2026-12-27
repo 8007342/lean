@@ -38,8 +38,8 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-ladyzhenskaya/">1 The claim</a></li><li><a href="/human-needed/ns-ladyzhenskaya/compare/">2 Compare</a></li><li><a href="/human-needed/ns-ladyzhenskaya/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Ladyzhenskaya’s inequality in the plane. <strong>Question 7 of 7</strong>, the source</p>
-<h1>Ladyzhenskaya’s inequality</h1>
+<p class="kicker" id="where">Ladyzhenskaya’s inequality in the plane. <strong>Question 7 of 7</strong>, the source</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Ladyzhenskaya’s inequality</h1>
 <div class="far" aria-hidden="true"><i style="width:100%"></i></div>
 <p class="does">This theorem …</p>
 <div class="side"><p class="cap">In words</p><p>In two dimensions: <span class="keep"><math><mrow><mi>‖</mi><mi>u</mi><msub><mi>‖</mi><msup><mi>L</mi><mn class="tml-sml-pad">4</mn></msup></msub><mo>≤</mo><mi>C</mi><mspace width="0.1667em"></mspace><mi>‖</mi><mi>u</mi><msubsup><mi>‖</mi><msup><mi>L</mi><mn class="tml-sml-pad">2</mn></msup><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup><mspace width="0.1667em"></mspace><mi>‖</mi><mo form="prefix" stretchy="false">∇</mo><mi>u</mi><msubsup><mi>‖</mi><msup><mi>L</mi><mn class="tml-sml-pad">2</mn></msup><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow></msubsup></mrow></math>.</span> The fourth power of both sides is the form in our Lean, with another <span class="keep"><math><mi>C</mi></math>.</span></p></div>
@@ -48,9 +48,8 @@
     ∫ x, ‖u x‖ ^ <span class="h1">4</span> ≤ C * (∫ x, ‖u x‖ ^ <span class="h1">2</span>) * ∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span></code></pre></div>
 <p>Wikipedia gives this form, for functions with real values that vanish at the boundary of a region. It says that Olga Ladyzhenskaya introduced the inequality for two variables in 1958. We have not read her paper. Our Lean is about fields on the whole plane that are 0 outside a bounded region. The wider class of functions with weak derivatives is not in it.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Ladyzhenskaya.lean">The Lean file in that collection</a></p>
-<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></div>
 
-
+<details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
@@ -72,7 +71,7 @@
 
 <section class="ask"><h2>Is this the inequality that you know under Ladyzhenskaya’s name for the plane, up to the value of C?</h2>
 <p>If you do not know this inequality, “Not sure” is the right answer.</p>
-<div id="card" data-js hidden data-key="6bab195e57de1fc1" data-n="7" data-next="/human-needed/ns-ladyzhenskaya/send/">
+<div id="card" data-js hidden data-key="e30db2006662ed23" data-n="7" data-next="/human-needed/ns-ladyzhenskaya/send/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>

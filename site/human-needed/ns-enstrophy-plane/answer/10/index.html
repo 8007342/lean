@@ -38,14 +38,14 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-enstrophy-plane/">1 The claim</a></li><li><a href="/human-needed/ns-enstrophy-plane/compare/">2 Compare</a></li><li><a href="/human-needed/ns-enstrophy-plane/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">In the plane, the total spin of a flow never grows. <strong>Question 10 of 16</strong>, a piece of the claim</p>
-<h1>The plane and the viscosity</h1>
+<p class="kicker" id="where">In the plane, the total spin of a flow never grows. <strong>Question 10 of 16</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">The plane and the viscosity</h1>
 <div class="far" aria-hidden="true"><i style="width:63%"></i></div>
 <p class="does">Does this …</p>
-<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><b>a</b>&#8288;Let <span class="keep"><math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span></mark> and let <mark class="m-b"><b>b</b>&#8288;<math><mi>v</mi></math> be a flow in the plane with pressure <span class="keep"><math><mi>p</mi></math>.</span></mark></p></div>
+<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;Let <span class="keep"><math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span><span class="vh"> (end of a) </span></mark> and let <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;<math><mi>v</mi></math> be a flow in the plane with pressure <span class="keep"><math><mi>p</mi></math>.</span><span class="vh"> (end of b) </span></mark></p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> enstrophy_antitone</span> {nu : ℝ} <mark class="m-a"><b>a</b>(hnu : </mark><span class="h1"><mark class="m-a">0</mark></span><mark class="m-a"> ≤ nu)</mark> {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
-    <mark class="m-b"><b>b</b>{v : Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> → ℝ → Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b">}</mark> <mark class="m-b"><b>b</b>{p : Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> → ℝ → ℝ}</mark>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> enstrophy_antitone</span> {nu : ℝ} <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(hnu : </mark><span class="h1"><mark class="m-a">0</mark></span><mark class="m-a"> ≤ nu)<span class="vh"> (end of a) </span></mark> {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>{v : Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> → ℝ → Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b">}<span class="vh"> (end of b) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>{p : Space </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> → ℝ → ℝ}<span class="vh"> (end of b) </span></mark>
     (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {s t : ℝ} (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t) :
     ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · t) x ^ <span class="h1">2</span> ≤
       ∫ x <span class="h2">in</span> {x : Space <span class="h1">2</span> | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, vorticity (v · s) x ^ <span class="h1">2</span></code></pre></div>
@@ -125,7 +125,7 @@
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>0 ≤ nu</code></p><p>The sign is <code>≤</code>, not <code>&lt;</code>, so <math><mrow><mi>ν</mi><mo>=</mo><mn>0</mn></mrow></math> is included.</p><p>Without viscosity these are the Euler equations.</p></div>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>Space 2 → ℝ → Space 2</code></p><p>The number 2 is fixed here.</p><p>The theorem says nothing about flows in space.</p></div>
 <section class="ask"><h2>Is the claim only about the plane, and for every viscosity from 0 on, with 0 included?</h2>
-<div id="card" data-js hidden data-key="2b035272d19a05f5" data-n="10" data-next="/human-needed/ns-enstrophy-plane/answer/11/">
+<div id="card" data-js hidden data-key="99b2d76b7735c67a" data-n="10" data-next="/human-needed/ns-enstrophy-plane/answer/11/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
