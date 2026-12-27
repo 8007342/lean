@@ -236,6 +236,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `almost` | | A triangle with equal sides on graph paper, whose top corner misses the crossings |
 | `tilted` | | A tilted square with all corners on crossings |
 | `spacetriangle` | | A triangle with equal sides and whole-number corners in space |
+| `spelled` | | The sum of a small polynomial, line by line, for one place |
+| `constanttwo` | | The constant 2, a prime at every place: why the polynomial must not be constant |
+| `odds` | | The values of 2 n + 1, a place N, and a value behind it that is no prime |
+| `echo` | | The values of n² + n + 41 in steps of 41², each a product with 41 |
+| `forty` | | Euler's forty primes in a row, and then 41 · 41 |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
