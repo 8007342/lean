@@ -49,7 +49,7 @@
 <p><strong>Known result. It was not first proved here.</strong> Édouard Lucas proved in 1878 that the triangle and the hexagon do not fit. We read his two pages. W. Scherrer proved the rest in 1946. We could not open that paper, and know it from a later one that retells the proof.</p>
 <p>Check it at: <a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>; <a href="https://arxiv.org/abs/2005.13598">Dvornicich, Veneziano and Zannier</a>; <a href="https://eudml.org/doc/140442">W. Scherrer, 1946</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
-<p>Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. No other AI has attacked the wider form yet.</p>
+<p>Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
 <p>Other Lean proofs: We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
@@ -622,7 +622,7 @@
 <p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sin_rat_of_edges" title="Lean lemma, proved here: sin_rat_of_edges"><code>sin_rat_of_edges</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-not_rat_sqrt_three_div_two" title="Lean lemma, proved here: not_rat_sqrt_three_div_two"><code>not_rat_sqrt_three_div_two</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details></div></li>
 <li class="pstep" id="proof-6"><h3>Fractions and stars <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
 <p>If the corners are fractions, multiply all of them by a common denominator. The polygon grows, and its corners become whole numbers. It is still regular.</p>
-<p>The definition also allows stars, such as the one with five points. The corners of a star are those of an ordinary regular polygon, in another order. So a star does not fit either.</p>
+<p>The definition also allows stars, such as the one with five points. The corners of a star are those of an ordinary regular polygon, in another order. So a star does not fit either. A star made of two separate triangles is not meant: its line does not go through all corners in one tour.</p>
 <div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
 <details class="decl" open><summary>Lean statement: <code>eq_four_of_rational</code></summary>
 <div class="target" id="decl-eq_four_of_rational"><pre class="shiki stmt"><code><span class="h3">/-- **Only squares have corners with fractions as coordinates.** -/</span>
@@ -700,7 +700,7 @@
 <p><button type="button" class="ref" popovertarget="pv-ref-paper-lattice-tests" title="Paper or source: The tests, in Lean">Our tests</button> prove the example in space, the tilted square and the star.</p>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
 <li class="pstep" id="proof-9"><h3>Who proved it <a class="self" href="#proof-9" aria-label="Link to step 9">#</a></h3>
-<p>Antigravity, an AI of Google, proved it for whole numbers. Claude, an AI of Anthropic, <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-attack" title="Paper or source: The attack on this proof">attacked that proof</button> and found no gap. Then Claude proved the wider form, with the definition by distances, the fractions and the stars, and wrote this page. That wider part has not been attacked by another AI yet. No person has read the statement.</p>
+<p>Antigravity, an AI of Google, proved it for whole numbers. Claude, an AI of Anthropic, <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-attack" title="Paper or source: The attack on this proof">attacked that proof</button> and found no gap. Then Claude proved the wider form, with the definition by distances, the fractions and the stars, and wrote this page. <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-attack-2" title="Paper or source: The attack on the wider form">Antigravity attacked that part</button> on the same day and found no gap. No person has read the statement.</p>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
 <section id="evidence"><h2>How we got here: the evidence</h2>
 <h3 id="dates">Dates on record</h3>
@@ -727,7 +727,7 @@
 
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-none">No other Lean proof found</span></p>
-<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. No other AI has attacked the wider form yet.</p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
 <p><strong>Elsewhere.</strong> We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We did not search all of GitHub.</p>
 <p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>. Two pages in French: no triangle with equal sides and no regular hexagon on the centres of the squares of a chessboard. We read it.</li>
@@ -735,7 +735,8 @@
 <li><a href="https://eudml.org/doc/140442">W. Scherrer, 1946</a>. The record of the paper. We could not open the paper itself.</li>
 <li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Niven.lean">Mathlib: Niven’s theorem</a>. The tool for our second proof. It says nothing about polygons.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
-<li><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md">The attack, by Claude</a>. Verdict: it stands. It also says how the wider form was chosen.</li></ul></section>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md">The attack, by Claude</a>. Verdict: it stands. It also says how the wider form was chosen.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md">The attack on the wider form, by Antigravity</a>. Verdict: it stands. It says which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
 <div class="target" id="file-statement-LatticePolygons"><p class="small"><a href="/blob/ea1e929cb00c3a64d33ed8bb5ecac6083ded5d8b.txt">The whole file as plain text</a></p>
@@ -1219,6 +1220,11 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-lattice-attack-h" tabindex="-1" autofocus>The attack on this proof</h3>
 
 <p>Claude asked if the definition catches every regular polygon and nothing else, and checked both ways of making a smaller polygon.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-attack-2" role="dialog" aria-labelledby="pv-ref-paper-lattice-attack-2-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-attack-2" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-attack-2-h" tabindex="-1" autofocus>The attack on the wider form</h3>
+
+<p>Antigravity asked which figures the definition lets in. Its answer: the regular polygons, and the stars that are drawn in one tour. Nothing else.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-decl-lattice_polygons" role="dialog" aria-labelledby="pv-decl-lattice_polygons-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-lattice_polygons" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-lattice_polygons-h" tabindex="-1" autofocus><code>lattice_polygons</code></h3>
