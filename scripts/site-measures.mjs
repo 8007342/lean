@@ -81,7 +81,7 @@ ${list(L.uses)}
 ${paras(L.origin)}
 <p>Its own model, ${src('lean/CentiLean/Core.lean')}, has ${n.theorems} theorems and ${n.examples} compiled examples; the model of its parent is on <a href="/centicolon/">the CentiCOLON page</a>.</p>
 <h2 id="engine">The engine it resembles</h2>
-${paras(L.engine)}`;
+${L.engine.map((x) => Array.isArray(x) ? list(x) : paras([x])).join('\n')}`;
 }
 export const centileanAround = () => around('/centilean/');
 

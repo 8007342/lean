@@ -51,6 +51,14 @@ What is left is a steady wind, the same everywhere. It really can run both ways:
 
 Claude proved this, and [Antigravity attacked it](ref:paper-arrow-attack). It is an AI of another make, and it found no gap.
 
+## It never comes back either
+
+**Without an outside force, a stirred fluid with friction never comes back to an earlier state.** This is a second fact with the same reason. [Lean confirms it](ref:paper-no-rhythm) as `no_rhythm_with_friction`: if $v(x,T) = v(x,0)$ at every place $x$, then the flow is one steady wind from $0$ to $T$. What is stirred at the end would have to be as much as at the start, and friction has used some of it up.
+
+So there is no rhythm without a push. The tides have one, because the Moon and the Sun pull at the sea. "Come back" means exactly, and everywhere at once. "Almost the same again" is not covered.
+
+Antigravity proved this, and Claude attacked it. One case was in Lean before: a flow that does not change at all in time. [It is a steady wind](ref:paper-steady-earlier), by `chubbybrookloachh`, for flows in space.
+
 ## How to read it
 
 Real water has friction. So this fits what we see: tea comes to rest, and never stirs itself up. But the theorem is about these equations, not about all of nature. It does not explain why time has a direction elsewhere.
