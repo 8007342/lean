@@ -651,6 +651,24 @@
     }
    ]
   },
+  "l-tiles": {
+   "kind": "tested",
+   "words": "Yes: Lean has a covering of 4 by 4 without one square, tile by tile. On 5 by 5 one missing square works and another one does not. Three tiles that overlap are refused.",
+   "tests": [
+    {
+     "file": "LeanBoard/Tromino/Test.lean",
+     "at": "theorem board_4x4_explicit"
+    },
+    {
+     "file": "LeanBoard/Tromino/Attack.lean",
+     "at": "theorem five_corner"
+    },
+    {
+     "file": "LeanBoard/Tromino/Attack.lean",
+     "at": "theorem only_overlap"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."

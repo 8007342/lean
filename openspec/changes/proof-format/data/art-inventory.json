@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (60: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (61: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4365,8 +4365,90 @@
    ],
    "stepPictures": {
     "steps": 12,
-    "have": 7,
-    "missing": 5
+    "have": 8,
+    "missing": 4
+   }
+  },
+  "l-tiles": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A small square terrace that is being paved, with a flowerpot standing on one of its squares.",
+   "time": "late-spring-morning",
+   "light": "Fresh clear light. The sand under the slabs is still damp and dark.",
+   "colours": [
+    "terracotta",
+    "sand yellow",
+    "fresh leaf green"
+   ],
+   "tlatoani": {
+    "wears": "A sand coloured apron with a terracotta hem.",
+    "holds": "The flowerpot, and moves it to another square."
+   },
+   "macron": {
+    "arm": "A flat clamp that lifts one slab.",
+    "does": "Turns an L-shaped slab and lays it into its place."
+   },
+   "together": "Tlatoāni sets the flowerpot on any square of the terrace. Mācron paves the rest with L-shaped slabs, and lays the slab in the middle first.",
+   "metaphor": "The terrace is the board, and the flowerpot stands on the missing square. Each slab is a tile of three squares. Wherever the pot stands, the slabs fit.",
+   "may": [
+    "a terrace of eight by eight squares",
+    "slabs in the shape of an L, turned in four ways",
+    "one flowerpot on one square"
+   ],
+   "mayNot": [
+    "straight bars as slabs (bar-tiling)",
+    "a slab that lies under the pot, over the edge or on another slab",
+    "two flowerpots",
+    "a terrace of five by five that looks finished for every place of the pot",
+    "letters or digits on the slabs"
+   ],
+   "neighbours": [
+    "bar-tiling",
+    "knight-tour",
+    "mathlib-sperner"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "terrace-with-a-pot",
+    "time": "late-spring-morning",
+    "object": "l-shaped-slabs-around-a-flowerpot",
+    "tlatoani": "flowerpot",
+    "macron": "slab-clamp"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The terrace of eight by eight from a little above. Most slabs lie in place. Tlatoāni holds the flowerpot over a square, and Mācron turns the last slab.",
+     "purpose": "One square is taken, and L-shaped tiles cover the rest.",
+     "mustBeTrue": "The slabs lie as in lean/figures/l-tiles-eight.html, with 21 slabs in all. The pot is on the square (2, 5), row first, counted from 0.",
+     "captionMust": "The pot stands on the missing square. Each slab covers three squares, and no two slabs overlap."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "The bare terrace with two cords that cut it into four quarters. One slab lies in the middle, and the pot stands in the quarter that this slab does not touch.",
+     "purpose": "The tile in the middle takes one square of each of the other three quarters.",
+     "mustBeTrue": "One slab only, as in lean/figures/l-tiles-quarters.html. It touches three quarters, and the pot is in the fourth."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 7",
+     "scene": "The board of 8 by 8. First the tile in the middle appears, then the tiles in the middle of the quarters, then all others.",
+     "purpose": "The same trick, again and again.",
+     "mustBeTrue": "Computed by the build as in tools/figures/ltiles_lib.lua. The first picture has 1 tile, the second has 5, and the third has 21."
+    }
+   ],
+   "stepPictures": {
+    "steps": 11,
+    "have": 9,
+    "missing": 2
    }
   },
   "p-in-np": {
