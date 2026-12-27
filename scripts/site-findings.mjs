@@ -16,12 +16,22 @@ const num = (n) => n.toLocaleString('en-US');
 const pct = (x) => `${(100 * x).toFixed(1)} %`;
 const pts = (x) => `${x < 0 ? '−' : '+'}${Math.abs(100 * x).toFixed(1)}`;
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-// How many of the checked theorems have a Lean proof elsewhere, and for how many we found none.
-export function noneFound(problems) {
+// How many of the checked theorems have a Lean proof elsewhere, all of it or a part, and for how many we found none.
+// Every checked theorem is in exactly one group, so that the numbers in the sentence add up to the number of proofs.
+const GROUPS = [
+  [['exists', 'stronger'], () => 'the same result, or a stronger one, is proved in Lean elsewhere'],
+  [['part'], () => 'we found only a part, or a special case, in Lean elsewhere'],
+  [['none'], () => 'we found no other Lean proof'],
+  [['unknown'], () => 'we have not searched yet'],
+];
+export function elsewhereCounts(problems) {
   const list = problems.filter((p) => status(p).id === 'checked');
-  const n = (...k) => list.filter((p) => k.includes(p.elsewhere.formal)).length;
-  const none = n('none');
-  return `For ${n('exists', 'stronger')} of them the same result, or a stronger one, is proved in Lean elsewhere.${none ? ` For ${word(none)} we found no other Lean proof.` : ''}`;
+  for (const p of list) if (!GROUPS.some(([k]) => k.includes(p.elsewhere.formal))) throw new Error(`${p.id}: "${p.elsewhere.formal}" is in no group of the sentence about proofs elsewhere`);
+  return GROUPS.map(([k]) => list.filter((p) => k.includes(p.elsewhere.formal)).length);
+}
+export function noneFound(problems) {
+  const counts = elsewhereCounts(problems);
+  return GROUPS.map(([, say], i) => [counts[i], say]).filter(([n]) => n).map(([n, say], i) => `For ${word(n)}${i ? '' : ' of them'} ${say()}.`).join(' ');
 }
 export const word = (n) => words[n] ?? num(n);
 const upper = (s) => s[0].toUpperCase() + s.slice(1);

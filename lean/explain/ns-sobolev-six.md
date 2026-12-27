@@ -17,4 +17,9 @@ Raise both sides to the sixth power. The left side becomes $\int |u|^6$ and the 
 
 ## Why the number six
 figure: ns-sobolev-six-zoom
-Zoom into a flow: replace $u(x)$ by $u(\lambda x)$. Then $\int |u|^6$ is divided by $\lambda^3$, and $\int |Du|^2$ by $\lambda$. Both sides of the inequality change by the same factor $\lambda^{-3}$. With any other exponent than $6$ the factors would differ, and zooming far enough would break the inequality.
+Take a flow and shrink it: replace $u(x)$ by $u(\lambda x)$, with a number $\lambda > 0$. For $\lambda = 2$ the same picture fits into half the length. What happens to the two integrals?
+
+- **The left side.** The speeds are the same, but the flow fills a volume that is $\lambda^3$ times smaller. So $\int |u|^6$ is divided by $\lambda^3$.
+- **The right side.** The velocity now changes over shorter lengths, so $Du$ is $\lambda$ times as large, and $|Du|^2$ is $\lambda^2$ times as large. The volume is again $\lambda^3$ times smaller. So $\int |Du|^2$ is multiplied by $\lambda^2/\lambda^3 = 1/\lambda$. Its third power is divided by $\lambda^3$.
+
+Both sides are divided by the same number $\lambda^3$, so the inequality stays as it was. With any other exponent than $6$ the factors would differ, and a $\lambda$ that is large enough, or small enough, would break the inequality.

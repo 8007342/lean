@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { elsewhereCounts, noneFound } from './site-findings.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -53,6 +54,21 @@ test('what is not claimed stands on the findings and on the home page', () => {
   const t = text(page);
   for (const s of ['No Millennium problem is proved here.', 'We are behind the best.', 'Not that we can show.', 'What this does not show', 'does not mean that ours was the first']) assert.ok(t.includes(s), s);
   for (const p of F.prove.predictions.filter((x) => x.verdict === 'failed')) assert.ok(page.includes(p.got.slice(0, 20)), p.idea);
+});
+
+test('the sentence about proofs elsewhere counts every proof exactly once', () => {
+  const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const total = (s) => [...s.matchAll(/For (\w+)(?: of them)? /g)].reduce((a, [, w]) => a + (words.includes(w) ? words.indexOf(w) : Number(w)), 0);
+  const checked = problems.filter((p) => p.check);
+  assert.equal(total(noneFound(problems)), checked.length);
+  assert.equal(elsewhereCounts(problems).reduce((a, n) => a + n, 0), checked.length);
+  // The same on the two pages, beside the number of proofs that each of them names.
+  assert.ok(text(home).includes(`Here are ${checked.length} proofs`));
+  for (const h of [home, page]) assert.ok(text(h).includes(noneFound(problems)));
+  // Every kind has its own words, and a new kind without words stops the build.
+  const as = (...kinds) => kinds.map((formal, i) => ({ ...checked[i], elsewhere: { formal } }));
+  assert.equal(total(noneFound(as('exists', 'stronger', 'part', 'none', 'unknown'))), 5);
+  assert.throws(() => noneFound(as('exists', 'new kind')), /in no group/);
 });
 
 test('all checked theorems are in the table and on the progress page', () => {
