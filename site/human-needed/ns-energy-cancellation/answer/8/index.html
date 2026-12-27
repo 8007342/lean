@@ -49,7 +49,7 @@
 <div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> energy_cancellation</span> {n : ℕ} (u v : Space n → Space n) (hu : ContDiff ℝ <span class="h1">1</span> u)
     (hdiv : ∀ x, divergence u x = <span class="h1">0</span>) (hv : ContDiff ℝ <span class="h1">1</span> v) (hc : HasCompactSupport v) :
     ∫ x, inner ℝ (fderiv ℝ v x (u x)) (v x) = <span class="h1">0</span></code></pre></div>
-<p>We wrote this statement for this project. We believe that the identity is classical, but we have not compared it with a certain book. It is often used for flows with finite energy. Our Lean has it only for a field v that is 0 outside a bounded region.</p>
+<p>We wrote this statement for this project. We believe that the identity is classical, but we have not compared it with a certain book. It is often used for flows with finite energy. Our Lean has it only for a field v that is 0 outside a bounded region. The project PDEAtlas has a Lean proof under the same conditions, for slightly more general functions.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/EnergyCancellation.lean">Our Lean file with this statement</a></p>
 
 <details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
