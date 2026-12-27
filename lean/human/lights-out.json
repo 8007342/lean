@@ -1,0 +1,372 @@
+{
+ "id": "lights-out",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "One press",
+   "math": "The position $b$ says for each lamp if it is lit. After a press on the lamp $v$, [[a|the lamp $v$ itself and all its neighbours]] [[b|have changed,]] and [[c|all other lamps are as before.]]",
+   "lean": {
+    "from": "press",
+    "mark": {
+     "a": "w = v ∨ G.Adj v w",
+     "b": "!b w",
+     "c": "else b w"
+    }
+   },
+   "explain": "This definition is ours. `true` means lit and `false` means dark. The sign `!` turns one into the other. `G.Adj v w` says that $v$ and $w$ are neighbours.",
+   "picture": {
+    "type": "lamppress"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "w = v",
+     "text": "The lamp that is pressed changes too.",
+     "here": "If only the neighbours changed, it would be another game, with other answers."
+    }
+   ],
+   "ask": "Is this one press in the game Lights Out?"
+  },
+  {
+   "kind": "definition",
+   "title": "Many presses",
+   "math": "Start with the position $b$. [[a|Press the lamps of the list $l$,]] [[b|one after the other.]]",
+   "lean": {
+    "from": "play",
+    "mark": {
+     "a": "(l : List V)",
+     "b": "l.foldl (press G) b"
+    }
+   },
+   "explain": "This definition is ours too. `foldl` goes through the list from left to right. Each press works on the position that the last one left.",
+   "picture": {
+    "type": "lamplist"
+   },
+   "miss": [
+    {
+     "words": "List V",
+     "text": "A lamp may be in the list twice.",
+     "here": "Two presses on the same lamp cancel each other. The order does not matter either. Both follow from the rule, and nobody has to assume them."
+    }
+   ],
+   "ask": "Does this say: press these lamps, one after the other?"
+  },
+  {
+   "kind": "definition",
+   "title": "It can be switched off",
+   "math": "A position $b$ can be switched off if [[a|there is some list of presses]] after which [[b|no lamp is lit.]]",
+   "lean": {
+    "from": "CanSwitchOff",
+    "mark": {
+     "a": "∃ l : List V,",
+     "b": "play G b l = fun _ => false"
+    }
+   },
+   "explain": "This definition is ours too. `fun _ => false` is the position in which every lamp is dark.",
+   "picture": {
+    "type": "lampoff"
+   },
+   "miss": [
+    {
+     "words": "∃ l",
+     "text": "It says that there is a way.",
+     "here": "It does not say how long the list is, or how to find it."
+    }
+   ],
+   "ask": "Does this say that one can switch off all lamps?"
+  },
+  {
+   "kind": "definition",
+   "title": "The square board",
+   "math": "The board has $n$ rows of $n$ lamps, counted from 0. Two lamps are neighbours if they stand next to each other [[a|in the same row]] or [[b|in the same column.]]",
+   "lean": {
+    "from": "board",
+    "mark": {
+     "a": "(p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val))",
+     "b": "(p.2 = q.2 ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val))"
+    }
+   },
+   "explain": "This definition is ours too. `p.1` is the row of the lamp $p$, and `p.2` is its column. The lines with `symm` and `loopless` prove that neighbours are mutual, and that no lamp is its own neighbour.",
+   "picture": {
+    "type": "lampboard"
+   },
+   "miss": [
+    {
+     "words": "p.1 = q.1",
+     "text": "Diagonal lamps are not neighbours.",
+     "here": "The end of one row and the beginning of the next are not neighbours either."
+    }
+   ],
+   "ask": "Are these the neighbours on the board of the game?"
+  },
+  {
+   "kind": "definition",
+   "title": "A set, drawn with 0 and 1",
+   "math": "A set of lamps is written as rows of digits. [[a|It has all lamps]] whose [[b|digit is 1.]]",
+   "lean": {
+    "from": "drawn",
+    "mark": {
+     "a": "Finset.univ.filter fun p",
+     "b": "(rows.getD p.1 []).getD p.2 0 = 1"
+    }
+   },
+   "explain": "This definition is ours too. It only makes the next two easy to read. `getD` looks up a digit, by its row and then by its place in the row.",
+   "picture": {
+    "type": "lampdrawn"
+   },
+   "miss": [
+    {
+     "words": "0 = 1",
+     "text": "The 0 here is only what counts if a digit were missing.",
+     "here": "In the sets on the next cards no digit is missing."
+    }
+   ],
+   "ask": "Does the picture show the set that the digits describe?"
+  },
+  {
+   "kind": "definition",
+   "title": "Four sets for 4 rows",
+   "math": "For the board with 4 rows there are [[a|four sets,]] and [[b|this is one of them.]]",
+   "lean": {
+    "from": "patterns4",
+    "mark": {
+     "a": "List (Finset (Fin 4 × Fin 4))",
+     "b": "[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [1, 0, 0, 0]"
+    }
+   },
+   "explain": "These sets are written out by hand. That they are the right ones is part of the claim on a later card.",
+   "picture": {
+    "type": "lampsets",
+    "show": "4"
+   },
+   "miss": [
+    {
+     "words": "drawn 4",
+     "text": "These are not lit lamps.",
+     "here": "Each drawing names places on the board. Later we count how many lit lamps stand on them."
+    }
+   ],
+   "ask": "Do the four pictures fit the digits?"
+  },
+  {
+   "kind": "definition",
+   "title": "Two sets for 5 rows",
+   "math": "For the board with 5 rows there are [[a|only two sets.]]",
+   "lean": {
+    "from": "patterns5",
+    "mark": {
+     "a": "List (Finset (Fin 5 × Fin 5))"
+    }
+   },
+   "explain": "These sets are written out by hand too. The toy has a board of this size.",
+   "picture": {
+    "type": "lampsets",
+    "show": "5"
+   },
+   "miss": [
+    {
+     "words": "drawn 5",
+     "text": "A larger board does not need more sets.",
+     "here": "For 4 rows there are four, and for 5 rows there are two."
+    }
+   ],
+   "ask": "Do the two pictures fit the digits?"
+  },
+  {
+   "kind": "definition",
+   "title": "An even number of lit lamps",
+   "math": "[[a|The number of lit lamps in the set $Q$]] [[b|is even.]]",
+   "lean": {
+    "from": "EvenIn",
+    "mark": {
+     "a": "(Q.filter fun p => b p = true).card",
+     "b": "[[Even]] (Q.filter"
+    }
+   },
+   "explain": "This definition is ours too. `filter` keeps the lamps of $Q$ that are lit, and `card` counts them.",
+   "picture": {
+    "type": "lampeven"
+   },
+   "miss": [
+    {
+     "words": "b p = true",
+     "text": "It counts lit lamps, not presses.",
+     "here": "The sets have another meaning for presses. If one presses all lamps of a set, nothing changes. The claim is about lit lamps."
+    },
+    {
+     "words": "Even",
+     "text": "0 is even.",
+     "here": "A set without any lit lamp is fine."
+    }
+   ],
+   "ask": "Is this the number of lit lamps in the set, and does it have to be even?"
+  },
+  {
+   "kind": "piece",
+   "title": "All lamps lit",
+   "math": "Take [[a|any finite number of lamps, and any choice of neighbours.]] [[b|If all lamps are lit,]] [[c|they can be switched off.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj],",
+     "b": "fun _ => true)",
+     "c": "CanSwitchOff G"
+    }
+   },
+   "explain": "`SimpleGraph V` is a choice of neighbours: if $v$ is a neighbour of $w$, then $w$ is one of $v$. `Fintype V` says that there are finitely many lamps. `DecidableEq` and `DecidableRel` ask for nothing more. They only let Lean compute.",
+   "picture": {
+    "type": "lampall"
+   },
+   "miss": [
+    {
+     "words": "fun _ => true",
+     "text": "All lamps must be lit at the start.",
+     "here": "With only one lit lamp it is often impossible."
+    }
+   ],
+   "ask": "Is it claimed that all lamps can be switched off if all are lit, whatever lamps are neighbours?"
+  },
+  {
+   "kind": "piece",
+   "title": "The board with 3 rows",
+   "math": "On the board with 3 rows, [[a|every position]] [[b|can be switched off.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[(∀ b,]] CanSwitchOff (board 3) b)",
+     "b": "(∀ b, [[CanSwitchOff (board 3) b)]]"
+    }
+   },
+   "explain": "Here $b$ may be any position, with any lamps lit.",
+   "picture": {
+    "type": "lampthree"
+   },
+   "miss": [
+    {
+     "words": "board 3",
+     "text": "This is only so on the small board.",
+     "here": "The next two cards are about larger boards, where many positions cannot be switched off."
+    }
+   ],
+   "ask": "Is this claimed for every position on the board with 3 rows?"
+  },
+  {
+   "kind": "piece",
+   "title": "The board with 4 rows",
+   "math": "Take [[a|any position $b$ on the board with 4 rows.]] [[b|It can be switched off exactly if]] [[c|each of the four sets has an even number of lit lamps.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[(∀ b,]] CanSwitchOff (board 4) b",
+     "b": "CanSwitchOff (board 4) b ↔",
+     "c": "∀ Q ∈ patterns4, EvenIn b Q"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. So two things are claimed. If all four numbers are even, there is a way. If one of them is odd, there is none.",
+   "picture": {
+    "type": "lamprule",
+    "show": "4"
+   },
+   "miss": [
+    {
+     "words": "∀ Q ∈ patterns4",
+     "text": "All four numbers must be even.",
+     "here": "One odd number is enough to make it impossible."
+    }
+   ],
+   "ask": "Is it claimed that these four numbers alone decide?"
+  },
+  {
+   "kind": "piece",
+   "title": "The board with 5 rows",
+   "math": "Take [[a|any position $b$ on the board with 5 rows.]] [[b|It can be switched off exactly if]] [[c|each of the two sets has an even number of lit lamps.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[(∀ b,]] CanSwitchOff (board 5) b",
+     "b": "CanSwitchOff (board 5) b ↔",
+     "c": "∀ Q ∈ patterns5, EvenIn b Q"
+    }
+   },
+   "explain": "This is the same claim as on the card before, for the size of the toy and with its two sets.",
+   "picture": {
+    "type": "lamprule",
+    "show": "5"
+   },
+   "miss": [
+    {
+     "words": "patterns5",
+     "text": "Here two numbers decide.",
+     "here": "They count lit lamps in the two sets, and nothing else about the position matters."
+    }
+   ],
+   "ask": "Is it claimed that these two numbers alone decide?"
+  },
+  {
+   "kind": "piece",
+   "title": "How many positions",
+   "math": "On the board with 4 rows [[a|exactly 4,096 positions can be switched off.]] On the board with 5 rows [[b|it is exactly 8,388,608.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "Nat.card {b // CanSwitchOff (board 4) b} = 4096",
+     "b": "Nat.card {b // CanSwitchOff (board 5) b} = 8388608"
+    }
+   },
+   "explain": "`Nat.card` counts. The curly brackets hold all positions $b$ that can be switched off.",
+   "picture": {
+    "type": "lampcount"
+   },
+   "miss": [
+    {
+     "words": "Nat.card",
+     "text": "For infinitely many things `Nat.card` would give 0.",
+     "here": "Here there are finitely many positions, so it is the true number."
+    }
+   ],
+   "ask": "Is it claimed that exactly so many positions can be switched off?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|All lamps lit: this always works.]] [[b|On 3, 4 and 5 rows we know exactly which positions work,]] and [[c|on 4 and 5 rows how many they are.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj], CanSwitchOff G fun _ => true)",
+     "b": [
+      "(∀ b, CanSwitchOff (board 3) b)",
+      "(∀ b, CanSwitchOff (board 4) b ↔ ∀ Q ∈ patterns4, EvenIn b Q)",
+      "(∀ b, CanSwitchOff (board 5) b ↔ ∀ Q ∈ patterns5, EvenIn b Q)"
+     ],
+     "c": [
+      "Nat.card {b // CanSwitchOff (board 4) b} = 4096",
+      "Nat.card {b // CanSwitchOff (board 5) b} = 8388608"
+     ]
+    }
+   },
+   "explain": "These are all six parts together. The sign `∧` between them reads “and”: all six are claimed.",
+   "noPicture": "All parts have their own pictures on the cards before this one.",
+   "miss": [
+    {
+     "words": "CanSwitchOff G fun _ => true",
+     "text": "The first part is about all choices of neighbours.",
+     "here": "The other parts are only about these three square boards."
+    }
+   ],
+   "ask": "Do our words say what the six parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Lights Out",
+   "math": "We know which positions of the game Lights Out can be switched off, on the boards with 3, 4 and 5 rows. If all lamps are lit, it always works.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. The part about all lamps lit is a theorem of Klaus Sutner from 1989. We could not open his paper, and read the theorem in a newer one. That part was proved in Lean before us, by two other projects in 2026. One of them also has the general rule behind the sets, and the general way to count. We found no theorem that names the sets and the numbers for the boards with 4 or 5 rows. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem and proved it in Lean. Claude, an AI of another make, wrote the definitions on these cards. Claude also showed that they fit the proof, and attacked the proof.",
+   "miss": [],
+   "ask": "Do you know this fact about Lights Out?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

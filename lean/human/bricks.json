@@ -1,0 +1,243 @@
+{
+ "id": "bricks",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A brick",
+   "math": "A set of cells $B$ is a brick with the sides $a$. [[a|For some way to turn it, and some first cell $p$,]] this holds. [[b|In each direction $i$ it begins at $p_i$]] and [[c|is as long as the side that points there.]]",
+   "lean": {
+    "from": "IsBrick",
+    "mark": {
+     "a": "∃ (σ : Equiv.Perm (Fin n)) (p : Fin n → ℕ),",
+     "b": "p i ≤ x i",
+     "c": "x i < p i + a (σ i)"
+    }
+   },
+   "explain": "This definition is ours. A box has $n$ directions, and a cell $x$ is named by its position in each of them. `σ` says which side of the brick points in which direction.",
+   "picture": {
+    "type": "brickturned"
+   },
+   "miss": [
+    {
+     "words": "Equiv.Perm (Fin n)",
+     "text": "The brick may be turned, but not tilted.",
+     "here": "Its sides stay parallel to the sides of the box."
+    },
+    {
+     "words": "Fin n → ℕ",
+     "text": "A brick covers whole cells.",
+     "here": "It cannot begin in the middle of a cell."
+    }
+   ],
+   "ask": "Is this a brick that may be turned?"
+  },
+  {
+   "kind": "definition",
+   "title": "Bricks fill a box",
+   "math": "There is a set $T$ of bricks. [[a|All of them have the sides $a$.]] [[b|None sticks out of the box.]] [[c|Every cell of the box is in exactly one of them.]]",
+   "lean": {
+    "from": "Fills",
+    "mark": {
+     "a": "∀ B ∈ T, IsBrick a B",
+     "b": "∀ B ∈ T, ∀ x ∈ B, ∀ i, x i < A i",
+     "c": "∀ x, (∀ i, x i < A i) → ∃! B, B ∈ T ∧ x ∈ B"
+    }
+   },
+   "explain": "This definition is ours too. The box has the sides $A$. The sign `∃!` reads “there is exactly one”.",
+   "picture": {
+    "type": "brickfill"
+   },
+   "miss": [
+    {
+     "words": "∃! B",
+     "text": "Exactly one brick for each cell.",
+     "here": "So there is no gap, and no two bricks overlap."
+    }
+   ],
+   "ask": "Does this say that the bricks fill the box, without gaps and overlaps?"
+  },
+  {
+   "kind": "definition",
+   "title": "A multiple of the brick",
+   "math": "The box $A$ is a multiple of the brick $a$. [[a|The brick can be turned so that]] [[b|each of its sides divides the side of the box in the same direction.]]",
+   "lean": {
+    "from": "IsMultiple",
+    "mark": {
+     "a": "∃ σ : Equiv.Perm (Fin n),",
+     "b": "∀ i, a (σ i) ∣ A i"
+    }
+   },
+   "explain": "This definition is ours too. The sign `∣` reads “divides”.",
+   "picture": {
+    "type": "brickrows"
+   },
+   "miss": [
+    {
+     "words": "∃ σ",
+     "text": "The whole brick is turned once, in one way.",
+     "here": "It is not enough that each side of the brick divides some side of the box. Each side needs a side of its own."
+    }
+   ],
+   "ask": "Is a multiple a box that bricks can fill by all lying the same way?"
+  },
+  {
+   "kind": "definition",
+   "title": "A harmonic brick",
+   "math": "A brick is harmonic if this holds [[a|for any two of its sides:]] [[b|one of them divides the other.]]",
+   "lean": {
+    "from": "Harmonic",
+    "mark": {
+     "a": "∀ i j,",
+     "b": "a i ∣ a j ∨ a j ∣ a i"
+    }
+   },
+   "explain": "This definition is ours too, and the word is the usual one. In order of size, the sides then divide each other in a chain.",
+   "picture": {
+    "type": "brickchain"
+   },
+   "miss": [
+    {
+     "words": "a i ∣ a j ∨ a j ∣ a i",
+     "text": "It must hold for every two sides.",
+     "here": "In 1, 2, 3 the side 1 divides both others. But 2 and 3 do not divide each other."
+    }
+   ],
+   "ask": "Is it clear which bricks are harmonic?"
+  },
+  {
+   "kind": "piece",
+   "title": "The sides",
+   "math": "The claim is for [[a|any number $n$ of directions]] and [[b|any brick $a$]] [[c|whose sides are all positive.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(n : ℕ)",
+     "b": "(a : Fin n → ℕ)",
+     "c": "(ha : ∀ i, 0 < a i)"
+    }
+   },
+   "explain": "`Fin n → ℕ` gives a whole number for each of the $n$ directions: the sides of the brick.",
+   "picture": {
+    "type": "bricksides"
+   },
+   "miss": [
+    {
+     "words": "0 < a i",
+     "text": "A side of length 0 is not allowed.",
+     "here": "Such a brick would have no cells, and the claim would be false for it."
+    }
+   ],
+   "ask": "Is it right to ask for whole sides from 1 on?"
+  },
+  {
+   "kind": "piece",
+   "title": "Exactly the harmonic bricks",
+   "math": "[[a|The brick is harmonic]] exactly if this holds for every box with positive sides: [[b|if the bricks fill it,]] then [[c|it is a multiple of the brick.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[(Harmonic a ↔]] ∀ A",
+     "b": "→ [[Fills a A →]] IsMultiple",
+     "c": "Fills a A → [[IsMultiple a A)]]"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. So two things are claimed. For harmonic bricks nothing is gained by turning some of them. For every other brick something is.",
+   "picture": {
+    "type": "brickboth"
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "It does not say which boxes other bricks can fill.",
+     "here": "It only says that at least one of these boxes is no multiple."
+    }
+   ],
+   "ask": "Is it claimed that harmonic bricks are exactly those that fill only multiples?"
+  },
+  {
+   "kind": "piece",
+   "title": "What harmonic bricks fill",
+   "math": "[[a|If the brick is harmonic,]] then for every box with positive sides: [[b|the bricks fill it exactly if]] [[c|it is a multiple of the brick.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[(Harmonic a →]] ∀ A",
+     "b": "(Fills a A ↔",
+     "c": "↔ [[IsMultiple a A))]]"
+    }
+   },
+   "explain": "This adds the easy half: every multiple can be filled, with all bricks lying the same way.",
+   "picture": {
+    "type": "brickcube"
+   },
+   "miss": [
+    {
+     "words": "Fills a A ↔ IsMultiple a A",
+     "text": "The volume alone is not enough.",
+     "here": "It may fit, and the box can still be impossible to fill."
+    }
+   ],
+   "ask": "Is it claimed that a harmonic brick fills a box exactly if the box is a multiple?"
+  },
+  {
+   "kind": "piece",
+   "title": "The other bricks",
+   "math": "[[a|If the brick is not harmonic,]] then [[b|there is some box with positive sides]] that [[c|the bricks fill and that is not a multiple.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "¬ Harmonic a →",
+     "b": "∃ A : Fin n → ℕ, (∀ i, 0 < A i)",
+     "c": "Fills a A ∧ ¬ IsMultiple a A"
+    }
+   },
+   "explain": "The sign `¬` reads “not”.",
+   "picture": {
+    "type": "bricksome"
+   },
+   "miss": [
+    {
+     "words": "∃ A",
+     "text": "Some box, not every box.",
+     "here": "A brick that is not harmonic still cannot fill everything."
+    }
+   ],
+   "ask": "Is it claimed that each such brick fills at least one box that is not a multiple?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Harmonic bricks are exactly those that fill only multiples.]] [[b|They fill every multiple too.]] [[c|Every other brick fills some box that is not a multiple.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(Harmonic a ↔ ∀ A : Fin n → ℕ, (∀ i, 0 < A i) → Fills a A → IsMultiple a A)",
+     "b": "(Harmonic a → ∀ A : Fin n → ℕ, (∀ i, 0 < A i) → (Fills a A ↔ IsMultiple a A))",
+     "c": "(¬ Harmonic a → ∃ A : Fin n → ℕ, (∀ i, 0 < A i) ∧ Fills a A ∧ ¬ IsMultiple a A)"
+    }
+   },
+   "explain": "These are all three parts together. The sign `∧` between them reads “and”: all three are claimed.",
+   "noPicture": "All three parts have their own pictures on the cards before this one.",
+   "miss": [
+    {
+     "words": "¬ Harmonic a",
+     "text": "The third part says nothing new.",
+     "here": "It is one half of the first part, written out, because it is easy to overlook there."
+    }
+   ],
+   "ask": "Do our words say what the three parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Bricks in boxes",
+   "math": "Bricks fill only multiples of themselves exactly if, of any two of their sides, one divides the other.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics, by N. G. de Bruijn from 1969. We could not open his paper. We know the theorem from an article by Federico Ardila and Richard Stanley, and from Wikipedia. One direction was proved in Lean before us, in every dimension, by two other projects in December 2026. One of them also has “exactly if” in the plane. We found no proof of “exactly if” beyond the plane, and none about the bricks that are not harmonic. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem. Claude, an AI of another make, wrote the definitions on these cards, and proved the theorem in Lean.",
+   "miss": [],
+   "ask": "Do you know this fact about bricks?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
