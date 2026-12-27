@@ -175,5 +175,7 @@ What must be true is answered in each `record.json`, point by point. All answers
 - `journey`: 11 stones are fine, nobody will count them as stations. The caption does not name a number.
 - `millennium`: right. Seven landmarks, all far, both friends inside the wall.
 
-**After `mertens-second`, all heroes on your list have a layout.** Then begin with the scenes in the steps of the same themes, where your blocks and cameras can be used again. They are in the
-inventory with `"kind": "scene"`. Start with `conway-soldiers`, `knight-tour`, `peg-solitaire`, `kings` and `hidden-orchard-squares`. Push them in groups of about four; I check them together.
+**After `mertens-second`, all heroes on your list have a layout.** Then go on with the smaller pictures that are missing.
+They are in the inventory with `"kind": "scene"` or `"kind": "station"` and `"status": "missing"`. Yours are all whose theme does not begin with `ns-`. Begin with `p-in-np`, `peg-solitaire`, `prime-polynomial`,
+`reduction-to-p`, `reduction-to-np` and `zeta-zero-free-region`, where your blocks and cameras can be used again; then the eight stations of `journey`; then the others.
+Push them in groups of about four; I check them together.
