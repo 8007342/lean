@@ -364,6 +364,11 @@ test('a browser that refuses to keep anything, or gives back nonsense, changes n
   for (const tab of ['refused', FULL, memory({ 'human-needed': '{' })]) { const s = open(T, 'send', tab, { note: 'n' }); assert.equal(remarks(s), 'n'); write(s, 'more'); assert.equal(remarks(s), 'more'); assert.ok(s.take.textContent.includes('\nmore\n')); }
 });
 
+test('the source card on early trouble names the earlier Lean proof for flows that repeat, before the one for all of space', () => {
+  const { explain } = JSON.parse(read('lean/human/ns-space-trouble-early.json')).cards.at(-1);
+  assert.match(explain, /For flows that repeat, a Lean proof was there before ours: Toromi, by Adam Hyland, .* viscosity 1 and mean velocity 0\..* Tau Ceti/);
+});
+
 // ---- is there anything like this? ------------------------------------------------------------------------
 const TESTED = { kind: 'tested', words: 'Yes: take n = 5.', tests: [{ file: 'LeanBoard/Vacuity/NumberTheory.lean', at: 'theorem chi3_primitive' }] };
 test('every statement has an example or a reason, and each test is in its Lean file', () => {
