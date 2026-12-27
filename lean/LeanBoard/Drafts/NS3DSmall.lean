@@ -19,9 +19,9 @@ open Set MeasureTheory ClayNavierStokes
 namespace ClayNavierStokes
 
 /-- **Slow flows in space stay smooth for ever.** Take a smooth flow in space without divergence that repeats with
-period 1 in every direction. If the integral of its squared gradient
-over one box is at most `nu ^ 2`, then it is the start
-of a smooth periodic solution without outside force for all times `t ≥ 0`. It says nothing about flows above that bound. -/
+period 1 in every direction. If the integral of its squared gradient over one box is at most `nu ^ 2`, then it is the
+start of a smooth periodic solution without outside force for all times `t ≥ 0`. It says nothing about flows above that
+bound. -/
 theorem ns3d_slow_global {nu : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀)
     (hslow : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u₀ x‖ ^ 2) ≤ nu ^ 2) :
     ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p := by
