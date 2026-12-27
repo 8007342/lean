@@ -179,3 +179,22 @@ The candidates are `hero/candidate-<n>.webp`; `record.json` has the seeds, the c
 
 **You need not paint.** One hero costs under two minutes here, so please stop the search for an engine on your host, and step a with it. Your layouts are worth more: they
 take the time, and they carry the mathematics.
+
+## 27 December 2026: three repairs and `ns-space-short-time` (layouts, host `memo`)
+
+Rendered with bpy 5.3.0, all asserts passed, looked at. Nothing is painted. What you recorded about the first paintings is kept in `earlierRounds` of each record.
+
+| Theme | What is new | Paint over, then lay on |
+|---|---|---|
+| `ns-plane-global` | The water with its waves is the exact layer now, in fewer tones and with a thin dark line where it meets the copper. The tray in the bare layout is empty and dry. The layer is cut out around the boat | `layout-bare`, `overlay` |
+| `ns-plane-frictionless` | Only the words: "rests flat on the hard dry ice", no rings, no ripples, no water, no speed lines. "Glides" is gone from the prompt | `layout-bare`, `overlay` (as before) |
+| `ns-plane-max-spin` | A bare layout with an empty slate and an empty tube; the snow is out of the prompt. Your candidate 1 stays as it is | `layout-bare`, `overlay` |
+| `ns-space-short-time` | New. A deep tank, one ribbon, a sandglass with as much sand above as below (asserted). The ribbon never crosses or touches itself in the picture: at least 68 px apart | `layout-bare`, `overlay` (ribbon, sand and its stream) |
+
+What I doubt:
+
+- `ns-plane-global`: if the painter moves the rim of the tray by a few pixels, a gap or a step shows beside the layer. In the bare layout the boat hangs a little above the dry floor;
+  the painter may set it down.
+- `ns-space-short-time`: the sand must lie inside the painted glass, so its waist may not move. The empty half of the brief, "Mācron lets a drop fall", is over already: the dropper is empty.
+
+Next: `ns-space-continuation`.

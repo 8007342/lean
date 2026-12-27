@@ -17,6 +17,7 @@ import bpy  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import exact  # noqa: E402
 import scene as S  # noqa: E402
 
 NAME = "ns-plane-global"
@@ -28,6 +29,7 @@ START, DIRECTION = Vector((-1.35, -0.75, 0)), Vector((0.83, 0.56, 0)).normalized
 SIDE = Vector((-DIRECTION.y, DIRECTION.x, 0))
 COPPER, COPPER_D, OAK, OAK_D = (0.8, 0.48, 0.3), (0.62, 0.34, 0.2), (0.5, 0.33, 0.19), (0.36, 0.22, 0.13)
 RIPPLE, RIPPLE_L, RIPPLE_D = (0.36, 0.68, 0.6), (0.72, 0.88, 0.76), (0.24, 0.53, 0.5)
+EDGE = (0.13, 0.27, 0.27)
 EVENING, PLANK, PLANK_D, FLOOR, TOWEL = (1.0, 0.82, 0.5), (0.72, 0.52, 0.33), (0.64, 0.45, 0.28), (0.66, 0.5, 0.34), (0.95, 0.74, 0.36)
 
 
@@ -67,7 +69,7 @@ def water():
     """A height field, shaded by its slope in many small steps as if lit from the side: water, not striped cloth."""
     n, step = int(LENGTH / 0.0125), 0.0125
     z0 = TOP - 0.05
-    tones, steps, groups = (RIPPLE_D, RIPPLE, RIPPLE_L), 24, {}
+    tones, steps, groups = (RIPPLE_D, RIPPLE, RIPPLE_L), 14, {}
     vs = []
     for i in range(n + 1):
         s = i * step
@@ -88,6 +90,10 @@ def water():
     me.polygons.foreach_set("material_index", [k for k, faces in enumerate(groups.values()) for _ in faces])
     me.polygons.foreach_set("use_smooth", [True] * len(me.polygons))
     bpy.context.scene.collection.objects.link(bpy.data.objects.new("water", me))
+    # a thin dark line where the water meets the copper, so that the layer looks drawn
+    for w in (-1, 1):
+        C.tube(f"water-edge{w}", [at(i * 0.02, w * (HALF - 0.003), z0 + height(i * 0.02) + 0.002) for i in range(int(LENGTH / 0.02))], 0.0045, EDGE)
+    C.tube("water-edge0", [at(0.006, -HALF + 0.003, z0 + height(0) + 0.002), at(0.006, HALF - 0.003, z0 + height(0) + 0.002)], 0.0045, EDGE)
 
 
 def room():
@@ -207,6 +213,9 @@ if __name__ == "__main__":
     bpy.context.scene.display.light_direction = Vector((0.42, 0.12, 0.9)).normalized()      # high enough that no shadow breaks up on the far rim; the low sun is painted
     C.shot(NAME, (-0.05, -3.7, 2.65), (-0.18, 0.5, 0.6), 35)
     got = measure(*facts)
+    # the waves are the theorem: the water is an exact layer, and the bare layout has an empty, dry tray
+    water_parts = ["water", "water-edge-1", "water-edge0", "water-edge1"]
+    got["partSeen"] = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, ["water"], water_parts, bare=water_parts).items()}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
     print(json.dumps(got))
