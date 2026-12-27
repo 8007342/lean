@@ -200,6 +200,13 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `between` | | The greatest spin of this flow between the two lines of the theorem |
 | `growths` | | This growth beside a made-up curve that becomes infinite at the time 1, marked as a sketch |
 | `speeds` | | The greatest speed of this flow, which stays the same, and its greatest spin, which grows |
+| `reflect` | | A point and three arrows with their mirror pictures, by the rule in the definition |
+| `onedirection` | | One flow with a mirror in each of its two directions: it runs along one and through the other |
+| `ownpicture` | | A start that is its own mirror picture, with one pair of places marked |
+| `staysso` | | Whirls that a wind carries along the mirror, at two times |
+| `twoplanes` | | Why there is a wall at 1/2: the places 1/2 and −1/2 are mirror pictures and one period apart |
+| `slides` | | Whirls between the two walls, with arrows that slide along them |
+| `besides` | | These whirls beside a flow whose start is not its own mirror picture, and which streams across |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

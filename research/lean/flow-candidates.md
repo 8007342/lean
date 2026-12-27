@@ -32,6 +32,8 @@ were known to us by name, and nobody had read their theorems. The other rows wer
 | **M. In the plane without friction, the total squared spin is kept.** | Whole plane: [Tau Ceti][ca]. Repeating: none found. | Integrate `vorticity_carried`. 60–120 | A good remark on the page of C, not a page of its own. |
 | **N. Without friction the film can run backwards.** | None found as a theorem about flows. | Change signs; no analysis. 60–120 | Strong contrast with A: friction gives time its direction. |
 | **O. Spin can grow without end, and still nothing breaks.** | The example is known (DiPerna–Majda shear flow; [Bardos–Titi][bt], 2010, who credit the growing spin to Yudovich, 2000; see `spin-grows-prior-art.md`). In Lean as a theorem: ours only, in `HeightIndep/Test.lean`; none found elsewhere. | State it well; `stretch_spin` is proved. 30–60 | Growth is not breakdown. It stops a common wrong idea. |
+| **P. Mirror symmetry stays, and nothing flows through the walls.** If a smooth periodic flow (any `n`, any `k`, any `ν ≥ 0`, unforced) starts symmetric across `x_k = 0`, it stays symmetric, and nothing flows through `x_k = 0` or `x_k = 1/2` (`v_k = 0` there; particle paths are not formalized). | Core in Lean: `chubbybrookloachh/navier-stokes-lean` (24 Nov 2026, `mirror_invariant`: 3D, `ν > 0`, `x₃ = 0` only; see `research/lean/mirror-prior-art.md`). None found in `TauCeti` (`0866f4c`), `toromi` (`21497d2`), `a-pulso` (`2b29e5a`), `theorem-b` (`36102a6`), `frohman` (`af36bd2`), or `PDEAtlas` (`214af29`). | Show the reflected pair solves `PeriodicSolutionOn`, then apply `NSOn.unique`. 100–150 | Adds every dimension `n`, every direction `k`, `ν = 0` (Euler), and both walls `x_k = 0, 1/2`. |
+| **Q. Without outside force, friction forbids every rhythm.** For `ν > 0`, `T > 0`, any `n`, if `v(x, T) = v(x, 0)` everywhere, then `v` is a constant wind (includes steady periodic flows; contrast with `drift` at `ν = 0`). | None found in the six repos above (`TauCeti` `0866f4c`, `toromi` `21497d2`, `a-pulso` `2b29e5a`, `theorem-b` `36102a6`, `frohman` `af36bd2`, `PDEAtlas` `214af29`). | Direct corollary of `comes_to_rest` + `eq_zero_of_integral_box`. 25–40 | Small second theorem / remark alongside `comes_to_rest` (`ns-comes-to-rest`); proved in `LeanBoard/Decay/NoRhythm.lean`. |
 
 Smaller finds: that the fluid keeps its volume is in [Tau Ceti][vo]. We looked at Poincaré's return theorem for steady flows (400–600 lines, none found), but
 it needs the paths of the particles too.
@@ -69,3 +71,43 @@ the parts named above. The three theorems are old mathematics; only the exact fo
 [fr]: https://github.com/BenFrohman/periodic-ns-classical-continuation/blob/af36bd20b745e053c38d1a9ee76dfda516599fc6/PeriodicNSContinuation/IntegrabilityAttack.lean#L113
 [ax]: https://github.com/lean-dojo/PDEAtlas/blob/214af299c1321427e04441c92d96e1a242f38920/PDE/Fluid/Axisymmetric/ReducedNavierStokes.lean
 [bt]: https://doi.org/10.3934/dcdss.2010.3.185
+
+## Next proposal (Antigravity, 27 December 2026): Row P — Mirror symmetry stays
+
+### Why Row P
+
+- **Open rows F, H, K** are all 400–1000+ lines and mostly covered elsewhere (`Tau Ceti` for Prodi–Serrin, `Toromi` for Lei–Lin at `ν = 1`).
+- **Two tempting alternatives were already found in Lean** during the 27 Dec 2026 source search:
+  - Pressure Poisson (`−Δp = trace ((∇u)²)`) is in `TauCetiProject/TauCeti` (`0866f4c`, `TauCeti/Analysis/PDE/Incompressible/Vorticity/Basic.lean:246`).
+  - Galilean boost (`galilean_class`) is in `AKINTECH-Driven/theorem-b` (`36102a6`, `TheoremB/Galilean.lean`).
+- **Row Q** (`no_rhythm_with_friction`) is clean and unfound, but only ~25–40 lines from `comes_to_rest` — better as a remark next to `comes_to_rest` / `friction_arrow` than as a standalone target.
+- **Row P** (`mirror_symmetry_preserved`) is ~100–150 lines. A wider search (`research/lean/mirror-prior-art.md`) found earlier Lean prior art for the core in `chubbybrookloachh/navier-stokes-lean` (24 Nov 2026, `mirror_invariant`: 3D, `ν > 0`, and `x₃ = 0` only). Our theorem extends that to **every dimension `n : ℕ`**, **every coordinate direction `k : Fin n`**, **`ν = 0` (Euler) as well as `ν > 0`**, and **both walls `x_k = 0` and `x_k = 1/2`**, where nothing flows through the wall (`v_k = 0`; particle paths are not formalized).
+
+### Proposed definition and statement (no proof yet)
+
+```lean
+/-- Reflection across the hyperplane `x_k = 0`. -/
+noncomputable def mirror {n : ℕ} (k : Fin n) (x : Space n) : Space n :=
+  x - (2 * x k) • EuclideanSpace.single k 1
+
+theorem mirror_symmetry_preserved {n : ℕ} (k : Fin n) {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T)
+    {u₀ : Space n → Space n} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}
+    (hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)
+    (hsym : ∀ x, u₀ (mirror k x) = mirror k (u₀ x)) :
+    (∀ t ∈ Icc 0 T, ∀ x, v (mirror k x) t = mirror k (v x t)) ∧
+    (∀ t ∈ Icc 0 T, ∀ x, x k = 0 ∨ x k = 1 / 2 → v x t k = 0)
+```
+
+### Proof sketch and test plan
+
+1. Show `mirror k` is a linear isometry involution (`mirror k (mirror k x) = x`, preserving inner products and norms).
+2. Show the reflected pair `(fun x t => mirror k (v (mirror k x) t), fun x t => p (mirror k x) t)` satisfies `PeriodicSolutionOn (Icc 0 T) nu u₀` (using `hsym` at `t = 0` and 1-periodicity for both `+e_i` and `-e_i`).
+3. Apply `NSOn.unique` to deduce `v (mirror k x) t = mirror k (v x t)` on `Icc 0 T`.
+4. Evaluate at `x k = 0` (fixed point of `mirror k`) and `x k = 1 / 2` (fixed modulo `e_k` by 1-periodicity) to get `v x t k = -v x t k`, hence `v x t k = 0`.
+
+Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2πy, -cos 2πx sin 2πy)` with `p = +(1/4) e^(-16π²νt) (cos 4πx + cos 4πy)` (since the first component of `(v · ∇) v` is `π sin 4πx`) is mirror-symmetric across both `x = 0` and `y = 0`, so nothing flows through `x = 0, 1/2` or `y = 0, 1/2` (`v_k = 0` there).
+
+### Search scope (27 December 2026)
+
+- Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
+- **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).

@@ -40,6 +40,8 @@ Together this is the theorem. Three things about it:
 
 The distance is added up over the whole box. If it is small, the flows may still differ much in a tiny place.
 
+If the two starts are the same, the bound is $0$. Then the two flows are the same at all these times. For this reason [a mirror symmetry of the start stays](ref:paper-ns-mirror-walls).
+
 ## It really happens
 figure: ns-start-decides-later
 
