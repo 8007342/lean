@@ -49,12 +49,12 @@
 <p>Check it at: <a href="https://en.wikipedia.org/wiki/Mertens%27_theorems">Mertens’ theorems on Wikipedia</a>; <a href="https://arxiv.org/abs/math/0504289">Villarino, Mertens’ Proof of Mertens’ Theorem</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. It uses our proof of the first theorem.</p>
-<p>Other Lean proofs: Several Lean projects prove more: they say which number M is and give an explicit error. We prove only that some M and some constant work. Isabelle has it with error 4/log x. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: Several Lean projects prove more: they say which number M is and give an explicit error. We prove only that some M and some constant work. Isabelle has it with error 4/log x. HOL Light has it with error 50/log x. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>531614c481c7dbd31651875420e0c92c6efb45613a014791006c95fc7d33e827</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 04:38 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 04:56 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -289,7 +289,7 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-stronger">A stronger result is proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project. It uses our proof of the first theorem.</p>
-<p><strong>Elsewhere.</strong> Several Lean projects prove more: they say which number M is and give an explicit error. We prove only that some M and some constant work. Isabelle has it with error 4/log x.</p>
+<p><strong>Elsewhere.</strong> Several Lean projects prove more: they say which number M is and give an explicit error. We prove only that some M and some constant work. Isabelle has it with error 4/log x. HOL Light has it with error 50/log x.</p>
 <p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean">Mathlib: the sum of 1/p diverges</a>. The weaker statement.</li>
 <li><a href="https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/Mertens/Basic.lean#L265">Tau Ceti: Mertens’ theorems</a>. With M given by a series and Euler’s constant. We read the statement in the source and did not build it.</li>
@@ -297,6 +297,7 @@
 <li><a href="https://github.com/LiYian2/explicit-mertens-lean/blob/b5f7f02/Conjectures/Cuts/Taskdb37fed14c3ae7a60e30791f.lean#L146">explicit-mertens-lean</a>. With the exact number M, and an error below 0.00001/log x, for x above e to the power 100. Found by Antigravity, an AI agent. We read the statement and did not build it.</li>
 <li><a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/Mertens.lean">PrimeNumberTheoremAnd: Mertens</a>. All three theorems, at the last version that had this file. We read the statement in the source and did not build it.</li>
 <li><a href="https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Prime_Number_Theorem/Mertens_Theorems.thy">Isabelle: Mertens’ first and second theorems</a>. Manuel Eberl’s Archive of Formal Proofs entry, with explicit constants 2 and 4. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/jrh13/hol-light/blob/c5a0d88b2d138039a37a7656c879bacaaab98c5c/Sieve/primes.ml#L196">HOL Light: MERTENS_RECIP</a>. By John Harrison. Some M, with error at most 50/log x. The file is from 6 November 2026. Found by Antigravity, an AI agent. We read the statement and did not run it.</li>
 <li><a href="https://en.wikipedia.org/wiki/Mertens%27_theorems">Mertens’ theorems on Wikipedia</a>. The three theorems, with Mertens’ paper: J. reine angew. Math. 78 (1874), pages 46–62. We read the article, not the paper.</li>
 <li><a href="https://arxiv.org/abs/math/0504289">Villarino, Mertens’ Proof of Mertens’ Theorem</a>. A modern account of the original proof and its error bounds. We read the abstract only.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
