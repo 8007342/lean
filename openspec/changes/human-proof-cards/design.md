@@ -156,6 +156,8 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `layers` | `show`: `square` or `largest` | Sliding layers without friction, with friction, and their difference, with the total of its squares or the largest one |
 | `apart` | `show`: `square` or `largest` | How far the two flows are apart over time, for three viscosities, and one C for all of them in a table |
 | `rate` | `show`: `square` or `largest` | The same distance for nine viscosities, under C · ν² or C · √ν: with a C that is large enough, and with one that is too small |
+| `lift` | | A point and three steps h from it, in the direction that the Lean names |
+| `heights` | `show`: `start` or `later` | The arrows of an exact flow at eight places and three heights. It refuses a flow that changes after the step in the Lean |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
