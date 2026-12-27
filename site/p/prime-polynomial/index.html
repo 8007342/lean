@@ -60,12 +60,12 @@
 <p>Check it at: <a href="https://arxiv.org/abs/2608.08643">The paper to SPCL</a>; <a href="https://doi.org/10.2307/2318339">Jones, Sato, Wada and Wiens, 1976</a>; <a href="https://arxiv.org/abs/2204.12311">Pąk and Kaliszyk, 2022</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.</p>
-<p>Other Lean proofs: A part was proved in Lean before us, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants by plus, times and powers, without a minus sign. It finds one value that is not a prime. We found no Lean proof for all polynomials. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: The theorem was proved in Lean before us, in Meta’s project atlas-lean, dated 10 December 2026. It asks for a positive leading number; for a negative one, change all signs. We missed it at first, because we had not searched that project. A part is older, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants, without a minus sign, and finds one value that is not a prime. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
-<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>c9c6352fce6939de69bfa1e9b7f785f8ffaffd568cf869828d43907fc858bb66</code></dd></div>
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>4c3dfc07a66896d182ae44fe8d84f96a25c34c6041e8469ba6b973cb3bb0f0ca</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 14:55 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:43 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -137,7 +137,7 @@
 <a href="#decl-natDegree_ofCoeffs_pos" class="n lemma" data-n="prime-polynomial.natDegree_ofCoeffs_pos"><rect x="179" y="226" width="152" height="44" rx="6"/><text x="255" y="245" class="m"><tspan x="255">natDegree_ofCoeffs_</tspan><tspan x="255" dy="16">pos</tspan></text></a></g></svg></div>
 <p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (7 lemmas). <a href="/graph/#prime-polynomial">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Can a formula give primes and nothing else? For polynomials the answer is no. Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. <strong>From every place on, one of the values can be split into two smaller factors.</strong> Only constant polynomials can escape, such as the constant 2.</p>
-<p>This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. In Lean, <button type="button" class="ref" popovertarget="pv-ref-paper-poly-spcl" title="Paper or source: A part, in the project SPCL">another project</button> had a part on 9 August 2026. For functions built without a minus sign, it finds one value that is not a prime. We found no Lean proof for all polynomials on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-poly-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p>This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. It was proved in Lean before us, <button type="button" class="ref" popovertarget="pv-ref-paper-poly-atlas" title="Paper or source: The theorem in atlas-lean">in Meta's project atlas-lean</button>, dated 10 December 2026. This page first said that we had found no such proof. We had not searched that project. <button type="button" class="ref" popovertarget="pv-ref-paper-poly-spcl" title="Paper or source: A part, in the project SPCL">Another project</button> had a part on 9 August 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-poly-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Forty primes in a row <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
 <p>Euler's polynomial <math><mrow><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mi>n</mi><mo>+</mo><mn>41</mn></mrow></math> begins with 41, 43, 47, 53 and 61. All are primes. It goes on like that for forty values, up to <math><mrow><mi>n</mi><mo>=</mo><mn>39</mn></mrow></math>.</p>
@@ -408,8 +408,8 @@
 <h3 id="dates">Dates on record</h3>
 <div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
 <tr><td>27 December 2026, 13:17 UTC</td><td>The proof, without gaps</td><td><a href="https://github.com/8007342/lean/commit/1d1e7478eac94d52bac038f7d9029754c0ef899a">1d1e747</a></td></tr>
-<tr><td>27 December 2026, 14:26 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/1a5cf4be1bb7c478f42f3c4eb0901c65d153f265">1a5cf4b</a></td></tr>
 <tr><td>27 December 2026, 14:41 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/0a140ae79138b398a28177cdf9b097dd162e881a">0a140ae</a></td></tr>
+<tr><td>27 December 2026, 15:41 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/f51547468618595c745985def8035b5cb3de6604">f515474</a></td></tr>
 </tbody></table></div>
 <p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
 <h3 id="records">What else was kept</h3>
@@ -425,11 +425,12 @@
 </section>
 
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
-<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.</p>
-<p><strong>Elsewhere.</strong> A part was proved in Lean before us, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants by plus, times and powers, without a minus sign. It finds one value that is not a prime. We found no Lean proof for all polynomials. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question.</p>
+<p><strong>Elsewhere.</strong> The theorem was proved in Lean before us, in Meta’s project atlas-lean, dated 10 December 2026. It asks for a positive leading number; for a negative one, change all signs. We missed it at first, because we had not searched that project. A part is older, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants, without a minus sign, and finds one value that is not a prime. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question.</p>
 <p class="small">Searched on 27 December 2026.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589">A part, in the project SPCL</a>. The theorem prop_2_2_i. We read it and did not build it.</li>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean">The theorem in Lean, in atlas-lean</a>. goldbach_infinite_composite_values. We read it and did not build it. That it gives ours, with all signs changed if needed, we worked out on paper.</li>
+<li><a href="https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589">A part, in the project SPCL</a>. The theorem prop_2_2_i. We read it and did not build it.</li>
 <li><a href="https://arxiv.org/abs/2608.08643">The paper to SPCL</a>. Asks if functions such as 2^(2^n) + 1 can give only primes. Polynomials are its easy case. We read it.</li>
 <li><a href="https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html">MathWorld: prime-generating polynomials</a>. Names Goldbach, without a year. We read it.</li>
 <li><a href="https://doi.org/10.2307/2318339">Jones, Sato, Wada and Wiens, 1976</a>. The polynomial in 26 variables. We could not open the paper.</li>
@@ -438,7 +439,7 @@
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md">The attack, by Antigravity</a>. Verdict: sound. It built the files and tried ten more checks in Lean.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
-<div class="target" id="file-statement-PrimePolynomial"><p class="small"><a href="/blob/33e9a4ac69fcf02201d8f98fa6fa45d48d64e9ca.txt">The whole file as plain text</a></p>
+<div class="target" id="file-statement-PrimePolynomial"><p class="small"><a href="/blob/18e189b494bf4524bea1e7ebd1a7494f3b1e0e4e.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
 
 <span class="h3">/-!</span>
@@ -449,9 +450,10 @@
 
 <span class="h3">Later books give the theorem to C. Goldbach, 1752; we did not open a letter of his that has it. We did not open the</span>
 <span class="h3">paper of Jones, Sato, Wada and Wiens either ("Diophantine representation of the set of prime numbers", Amer. Math.</span>
-<span class="h3">Monthly 83, 1976, 449-464). In Lean before us, a part: `prop_2_2_i` in https://github.com/rndmx/SPCL (9 August 2026)</span>
-<span class="h3">finds one value that is not a prime, for functions built without a minus sign. We found no Lean proof for all</span>
-<span class="h3">polynomials on 27 December 2026: `research/lean/bars-polynomial-prior-art.md`.</span>
+<span class="h3">Monthly 83, 1976, 449-464). In Lean before us: `goldbach_infinite_composite_values` in</span>
+<span class="h3">https://github.com/facebookresearch/atlas-lean, `library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean`</span>
+<span class="h3">(10 December 2026), and a part, `prop_2_2_i` in https://github.com/rndmx/SPCL (9 August 2026). More in</span>
+<span class="h3">`research/lean/bars-polynomial-prior-art.md`.</span>
 <span class="h3">-/</span>
 
 <span class="h2">namespace</span> PrimePolynomial</code></pre>
@@ -580,6 +582,11 @@ cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
 lua scripts/check_proofs.lua</code></pre>
 <p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
 <section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-ref-paper-poly-atlas" role="dialog" aria-labelledby="pv-ref-paper-poly-atlas-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-atlas" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-poly-atlas-h" tabindex="-1" autofocus>The theorem in atlas-lean</h3>
+
+<p><code>goldbach_infinite_composite_values</code>: a polynomial that is not constant, with a positive number at its highest power, has infinitely many values that are a product of two whole numbers above 1. We read it and did not build it.</p><p><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-poly-spcl" role="dialog" aria-labelledby="pv-ref-paper-poly-spcl-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-poly-spcl" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-poly-spcl-h" tabindex="-1" autofocus>A part, in the project SPCL</h3>
