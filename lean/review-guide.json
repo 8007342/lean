@@ -607,6 +607,41 @@
    ]
   },
   {
+   "id": "p-in-np",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what P and NP are",
+   "words": "Take a yes-or-no question about finite strings of bits. Suppose that one machine answers it, in a number of steps that is bounded by a polynomial in the length of the input. Then there are a polynomial $p$ and a second machine, the checker, with the same kind of bound. For every input $x$, the answer is yes exactly when the checker accepts $x$ together with some string $w$ of length at most $p(|x|)$.",
+   "bridge": "P is the class of questions that are quick to answer. NP is the class of questions for which a yes is quick to check with a hint, the certificate $w$. “Quick” means: at most a polynomial number of steps. The title says “inside”, and the sign ⊆ allows that the two are equal.",
+   "shows": "The claim, written out for a question $L$ in P",
+   "tex": "\\exists\\, p, R:\\quad L(x) = \\text{yes} \\iff \\exists\\, w,\\ |w| \\le p(|x|) \\text{ and } R(x,w) = \\text{yes}",
+   "lines": [
+    [
+     "theorem P_subset_NP :",
+     "The name of the theorem. There is no condition."
+    ],
+    [
+     "P ⊆ NP",
+     "Every decision problem that is in P is also in NP. The sign ⊆ allows that the two are equal."
+    ]
+   ],
+   "traps": [
+    "The sign ⊆ allows equality. The theorem does not say that P and NP are different.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here.",
+    "One step of such a machine does all the work written at one label. That is a fixed number of stack operations, the same for all inputs.",
+    "Mathlib asks for finitely many symbols only on the input stack. The others start empty, and a finite program can put only finitely many different symbols on them.",
+    "When the machine halts, all stacks but the output must be empty. Clearing them costs time in proportion to what is on them, so P and NP do not change.",
+    "The checker’s time is counted in the length of $x$ and $w$ together. As $w$ is short, that is still a polynomial in the length of $x$."
+   ],
+   "weak": [
+    "This is the easy direction. It says nothing about whether P and NP are equal, which is the prize problem.",
+    "It is a test of the definitions. They could still be wrong in another way.",
+    "It speaks of yes-or-no questions about strings of bits. How to write a graph or a number in bits is not part of it.",
+    "The definitions of P and NP were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Close Lean proofs of this theorem were there before."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -1361,6 +1396,11 @@
   "Erdos1084:notation-EuclideanSpace": "Allows `ℝ^ d` for $d$-dimensional Euclidean space, with the usual distance.",
   "Erdos1084:f": "The supremum (`⨆`) of the number of unit distances, over all finite sets `s` with $n$ points and distances at least 1.",
   "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy.",
-  "Vorticity:vorticity": "$\\partial_1 v_2 - \\partial_2 v_1$: the derivative of the second coordinate of $v$ in the first direction, minus that of the first coordinate in the second direction. If $v$ has no derivative, this is 0."
+  "Vorticity:vorticity": "$\\partial_1 v_2 - \\partial_2 v_1$: the derivative of the second coordinate of $v$ in the first direction, minus that of the first coordinate in the second direction. If $v$ has no derivative, this is 0.",
+  "PNP:DecisionProblem": "A decision problem: a rule that gives an answer, yes (`true`) or no (`false`), to every finite string of bits.",
+  "PNP:IsPolyTime": "There is one machine with finitely many stacks, and one polynomial. For every input the machine stops with the right answer. The number of its steps is at most the polynomial of the length of the input.",
+  "PNP:IsPolyTimeVerifier": "The same for a question about two strings $x$ and $w$. They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.",
+  "PNP:P": "The decision problems that one machine answers in polynomial time.",
+  "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$."
  }
 }

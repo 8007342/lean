@@ -398,6 +398,45 @@
    "text": "Jianuo Xu’s Lean project of December 2026 studies equations close to Euler’s in the whole plane. It has Euler’s case too: if the vorticity is smooth and dies out fast, the flow is smooth for all times. We read the statement and did not build it.",
    "url": "https://github.com/x-jn/log-euler-dini/blob/cd5d257b7b/LogEuler/Euler/Global.lean#L68"
   },
+  "stack-machine": {
+    "label": "A machine with stacks",
+    "kind": "term",
+    "text": "A stack is a pile of symbols. A machine can put a symbol on top, or take the top one off, and nothing else. The machines here have finitely many stacks, a finite program and a finite memory. With two stacks or more they can do the work of a Turing machine with a tape."
+  },
+  "polynomial-time": {
+    "label": "Polynomial time",
+    "kind": "term",
+    "text": "A machine runs in polynomial time if there is a polynomial $p$ such that it stops after at most $p(n)$ steps on every input of length $n$. For example $p(n) = 3n^2 + 5$. The number $2^n$ grows faster than every polynomial."
+  },
+  "certificate": {
+    "label": "Certificate",
+    "kind": "term",
+    "text": "A certificate is a string that helps to check a yes. For the question “can this Sudoku be filled in?” it is the filled-in Sudoku. For a no there must be none that the checker accepts."
+  },
+  "paper-cook-pvsnp": {
+    "label": "Cook’s text on P versus NP",
+    "kind": "paper",
+    "text": "Stephen Cook wrote the official description of the prize problem. He defines P with Turing machines, and NP with a relation that is quick to check. On page 2 he says that it is trivial to show that P lies in NP: the checker for $L$ ignores its second input. We read this part of the text.",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
+  },
+  "paper-pnp-test": {
+    "label": "Our tests of P and NP, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. The question “is the first bit 1?” is in P: its machine needs at most $n + 2$ steps. By the theorem it is in NP. The two questions with always the same answer are in P too. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/Test.lean"
+  },
+  "paper-aitobit-pnp": {
+    "label": "The Lean proof by AItoBit",
+    "kind": "paper",
+    "text": "A proof that P lies in NP, with Mathlib’s machines, dated 25 September 2026. It uses the definitions of Google DeepMind’s formal-conjectures, and the same idea: save $x$, erase $w$, bring $x$ back, run the old machine. We read it and did not build it.",
+    "url": "https://github.com/AItoBit/p-subset-np/blob/beaeee1/PSubsetNP.lean#L358"
+  },
+  "paper-makefun-pnp": {
+    "label": "The Lean proof in pvsnp",
+    "kind": "paper",
+    "text": "A proof that P lies in NP in the project pvsnp of make.fun, dated 26 November 2026. It uses Mathlib’s machines and nearly the same definitions as ours. We read the statement and did not build it.",
+    "url": "https://github.com/makedotfun/pvsnp/blob/f814137/PvsNP/Units/m2_p_subset_np.lean#L955"
+  },
   "paper-ns-space-short-time": {
     "label": "A short time in space",
     "kind": "paper",

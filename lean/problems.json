@@ -891,6 +891,72 @@
       }
     },
     {
+      "id": "p-in-np",
+      "title": "What is quick to answer is quick to check: P lies inside NP",
+      "status": "statement",
+      "latex": "\\mathrm{P} \\subseteq \\mathrm{NP}",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PInNP.lean",
+      "notes": "P and NP are classes of yes-or-no questions about finite strings of bits. The machines are those of Mathlib, with finitely many stacks. The time is counted in the length of the input. This is the easy direction. It does not say whether P and NP are equal.",
+      "decl": "ComplexityClasses.P_subset_NP",
+      "module": "PInNP",
+      "plain": "Some questions have an answer that a computer can find quickly. For others we only know that a yes can be checked quickly, if somebody gives us the right hint. A filled-in Sudoku is such a hint: hard to find, easy to check. This theorem says that every question of the first kind is also of the second. That is no surprise: if you can find the answer yourself, you need no hint. It is the easy direction. It does not say whether the two kinds are the same. That is the famous problem of P versus NP, and it is not settled.",
+      "known": "Known, and easy. Stephen Cook wrote the official description of the prize problem for Clay. He calls this fact trivial and proves it in one sentence. We prove it here to test our definitions of P and NP. With wrong definitions it could fail. It says nothing about the prize problem, which asks whether P and NP are equal.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "This was proved in Lean before, several times. Two of these proofs use the same machines as ours, from Mathlib. The one by AItoBit is dated 25 September 2026, and the collection of Google DeepMind links to it. The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines, the same way to write two strings as one, and the same bound for the hint. Other Lean projects have the theorem for tape machines. Complexitylib is one of them, and had it by March 2026. In Isabelle it is part of Frank Balbach’s work on the Cook–Levin theorem, an entry of 2023. In Rocq it is in the complexity library of Saarland University, for another model of computation. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "made": "Proved here by GitHub Copilot, an AI agent. It wrote the definitions and built the machine that skips the hint. Claude wrote the plan in steps. Antigravity reviewed the definitions and found no wrong one. A subagent of Claude moved the proof to its place, added a test and wrote this page. Copilot’s notes do not name the two earlier proofs with the same machines. They do name the collection that links to one of them.",
+        "links": [
+          {
+            "label": "P ⊆ NP by AItoBit",
+            "url": "https://github.com/AItoBit/p-subset-np/blob/beaeee1/PSubsetNP.lean#L358",
+            "note": "Lean, with Mathlib’s machines and the definitions of formal-conjectures. The two strings are written with 0 and 1 only. We read the statement and did not build it."
+          },
+          {
+            "label": "pvsnp, by make.fun",
+            "url": "https://github.com/makedotfun/pvsnp/blob/f814137/PvsNP/Units/m2_p_subset_np.lean#L955",
+            "note": "Lean, with Mathlib’s machines. Its definitions of P and NP are nearly the same as ours. Apache-2.0. We read the statement and did not build it."
+          },
+          {
+            "label": "Complexitylib, by Samuel Schlesinger",
+            "url": "https://github.com/SamuelSchlesinger/complexitylib-v1/blob/1d31cd7/Complexitylib/Classes/Containments.lean#L64",
+            "note": "Lean, with Turing machines on several tapes. There NP is defined by machines that may guess. Apache-2.0. We did not build it."
+          },
+          {
+            "label": "CSLib Frontier",
+            "url": "https://github.com/cslib-community/cslib-frontier/blob/f84aa21/CslibFrontier/Computability/Complexity/Reduction.lean#L378",
+            "note": "Lean. The theorem is P_subset_NP, also for inputs that are not strings of bits. We did not build it."
+          },
+          {
+            "label": "Formal Conjectures: the statement",
+            "url": "https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f/FormalConjectures/Wikipedia/ComplexityClasses.lean#L73",
+            "note": "The collection states the theorem, with the proof left out, and links to the proof by AItoBit."
+          },
+          {
+            "label": "Millennium Prize Problems in Lean 4",
+            "url": "https://github.com/lean-dojo/LeanMillenniumPrizeProblems/blob/603053d/Tests/PVersusNP/Sanity.lean#L150",
+            "note": "Here P ⊆ NP is proved under a condition: that machines may be run one after the other."
+          },
+          {
+            "label": "Isabelle: the Cook–Levin theorem",
+            "url": "https://www.isa-afp.org/entries/Cook_Levin.html",
+            "note": "By Frank J. Balbach, 2023, with Turing machines on several tapes. The theorem there is P_subseteq_NP. We did not run it."
+          },
+          {
+            "label": "Rocq: a library of complexity theory",
+            "url": "https://github.com/uds-psl/coq-library-complexity/blob/14b5f41/theories/Complexity/NP.v#L141",
+            "note": "From Saarland University. The theorem is P_NP_incl. Its machine model is a small programming language, the lambda calculus. We did not run it."
+          },
+          {
+            "label": "Stephen Cook’s text for Clay",
+            "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
+            "note": "The official description of the problem P versus NP. On page 2 it says that it is trivial to show this inclusion, and why."
+          }
+        ]
+      }
+    },
+    {
       "id": "mertens-first",
       "title": "Mertens’ first theorem",
       "status": "statement",
