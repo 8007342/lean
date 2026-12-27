@@ -1,0 +1,9 @@
+# Adversarial audit: `ns-space-friction-to-zero` (`friction_to_zero_space`), 27 December 2026
+
+By Antigravity (`macuahuitl/lean-5`) on `origin/main` `6f333fa5`. **Verdict: SOUND — keep the page live.**
+
+- **Quantifier order (`T`, `C`, `nu`):** `∃ T > 0, (∀ nu ≥ 0, ∃ v p, ...) ∧ ∃ C : ℝ, ∀ nu ≥ 0, ∀ v p v₀ p₀, ... → ‖v x t - v₀ x t‖ ≤ C * √nu`. Both `T > 0` and `C` sit strictly outside `∀ nu ≥ 0`, so neither can depend on `nu`, `v`, or `v₀`. Even at `nu = 0` (`√0 = 0`), the bound forces `v = v₀` (uniqueness on `[0, T]`); and `C ≥ 0` is forced by taking any `nu > 0`.
+- **Non-vacuity:** Explicit existence `(∀ nu ≥ 0, ∃ v p, PeriodicSolutionOn (Icc 0 T) nu u₀ v p)` is the first conjunct, so the universal bound over solutions is genuinely inhabited for every `nu ≥ 0` (including arbitrarily large `nu`). `LeanBoard/Inviscid/Test.lean` (`layers_solution`) exhibits explicit sliding-layer solutions where `v ≠ v₀` for every `nu > 0, t > 0`.
+- **Definitions & edge cases:** `PeriodicSolutionOn (Icc 0 T)` requires `T > 0`, so `Icc 0 T` is non-degenerate (`UniqueDiffOn`) and `derivWithin` is the real interior/one-sided time derivative (never 0 by default). Both velocity and pressure are jointly `C^∞` on `ℝ³ × [0, T]` and 1-periodic in space (blocking the non-periodic pressure gauge counterexample).
+- **Page text vs Lean (`lean/problems.json` & `lean/human/ns-space-friction-to-zero.json`):** The human cards (`whole`, `rate`, `source`) and `notes` match the Lean faithfully, including `without force`, period 1, short time only, and `√nu` not claimed optimal.
+- **Two minor wording nits (non-blocking):** (1) `plain` in `lean/problems.json` does not explicitly say "without outside force" (though `notes` and the human card do); (2) `latex` writes "periodic" without period 1 or "unforced smooth periodic solution" (standard shorthand, same as `plan/prior-art.md` §5).
