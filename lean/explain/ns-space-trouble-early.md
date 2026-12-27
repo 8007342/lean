@@ -15,7 +15,6 @@ This is known mathematics. For flows in all of space it goes back to [Jean Leray
 The plan: friction uses up the energy, so the flow has to be slow at some moment. From a slow moment on, all is well.
 
 ## The energy is a budget
-lean: energy_balance
 
 Friction takes energy out of the flow, and nothing puts energy in. [The balance is exact](ref:paper-ns-comes-to-rest): the energy falls at the rate $2\nu S$. Here $S$ is the total steepness, the sum of the squares of all partial derivatives, added up over the box.
 
@@ -37,7 +36,6 @@ Now use [the theorem on flows with little steepness](ref:paper-ns-space-slow). I
 The two theorems measure the steepness in two ways. The one here is never smaller than the one there, so the condition fits.
 
 ## One flow, not two
-lean: glue_restart
 
 There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it is the given one.
 
