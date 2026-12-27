@@ -140,6 +140,8 @@ test('the Millennium pages say we proved none, give a date and sources, and have
     const html = read(`site/millennium/${m.id}/index.html`);
     assert.match(html, /We have proved none of the Millennium problems\./);
     assert.ok(html.includes(`as our research notes recorded it on ${Number((m.asOf ?? programme.asOf).slice(8))} December 2026`), m.id);
+    // The description that a search engine shows has the same date as the page.
+    assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].includes(`as of ${Number((m.asOf ?? programme.asOf).slice(8))} December 2026`), m.id);
     assert.doesNotMatch(html, /✓|accepted a proof here|Checked by the Lean kernel/);
     assert.ok(m.sources.length >= 2 && m.plan.length >= 1 && m.accepted && m.claimed.length);
     assert.doesNotMatch(html.replace(/We have proved none of the Millennium problems\./g, ''), /\bwe (have )?(solved|proved)\b/i);

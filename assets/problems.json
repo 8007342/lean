@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-27T11:39:30.949533Z",
+  "generated": "2026-12-27T12:38:59.678425Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -71,7 +71,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -145,7 +145,71 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
+      }
+    },
+    {
+      "id": "anning-erdos",
+      "title": "Whole-number distances force a line",
+      "status": "proved",
+      "latex": "S \\subseteq \\mathbb{R}^2 \\text{ infinite},\\quad |p-q| \\in \\mathbb{Z} \\text{ for all } p,q \\in S \\;\\Longrightarrow\\; S \\text{ lies on a line}",
+      "source": "google-deepmind/formal-conjectures, Erdős–Ulam problem: the theorem of Anning and Erdős",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Wikipedia/ErdosUlamProblem.lean",
+      "licence": "Apache-2.0",
+      "notes": "Known mathematics, from 1945. It was proved in Lean before us, by the same idea. Our proof also gives a bound: with three points that are not on one line, there are at most 2(2a + 1)(2b + 1) points. Here a and b are the distances from the first of the three to the other two.",
+      "decl": "ErdosUlamProblem.erdos_ulam_problem.variants.anning_erdos",
+      "plain": "Put infinitely many points in the plane, so that the distance between any two of them is a whole number. Then all the points are on one straight line. For finitely many points this is false: a triangle with the sides 3, 4 and 5 is an example. With fractions as distances it is false too: there are infinitely many such points on a circle.",
+      "known": "Norman Anning and Paul Erdős proved it in 1945. Rachel Greenfeld, Marina Iliopoulou and Sarah Peluse proved much more in 2024, about finite sets. Whether a set with fractions as distances can come close to every point of the plane is another question. This theorem does not answer it.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The same statement was proved in Lean before us, in zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d.",
+        "made": "Antigravity, an AI of Google, made the plan. Claude, an AI of Anthropic, wrote the proof. Neither had read the earlier Lean proof. Antigravity then attacked the proof and found no error.",
+        "links": [
+          {
+            "label": "zblore/fc-anning-erdos",
+            "url": "https://github.com/zblore/fc-anning-erdos/blob/5b3e4ae17a1a7d37faf639f0ef194f1ef42af3a4/AnningErdos/Basic.lean",
+            "note": "The earlier Lean proof of the same statement, 7 November 2026. Apache-2.0. We read it and did not build it."
+          },
+          {
+            "label": "Formal Conjectures, pull request 7861",
+            "url": "https://github.com/google-deepmind/formal-conjectures/pull/7861",
+            "note": "It cites that proof as PALOMAR-2026-11-09-000002. Merged on 23 November 2026. We could not open the entry in the registry."
+          },
+          {
+            "label": "open-math-agents: large finite sets",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-2606.26311.lean",
+            "note": "This file for the paper arXiv 2606.26311 proves: for every n there are at least n points with whole-number distances, not on one line. We read the statement and did not build it."
+          },
+          {
+            "label": "lean-genius: a bound for bounded distances",
+            "url": "https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/proofs/Proofs/Erdos100OQ01WIP01.lean",
+            "note": "Since 4 May 2026: points not on one line, with whole distances of at most d, are at most 2d² + 2. We read the statement and did not build it."
+          },
+          {
+            "label": "Greenfeld, Iliopoulou and Peluse, On integer distance sets",
+            "url": "https://arxiv.org/abs/2401.10821",
+            "note": "It gives the short proof of Erdős, with hyperbolas, and much stronger results. We read the paper on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open. The papers of 1945 are among these."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Anning.Bound\n\n/-!\n# Infinitely many points with whole-number distances are on one line\n\nThe proof is by Claude (Anthropic), after a plan by Antigravity (Google). It is in `LeanBoard/Anning/Bound.lean`, with\nmore than is asked here: if three of the points are not on one line, and the second and third are at the distances `a`\nand `b` from the first, there are at most `2 (2a + 1) (2b + 1)` points (`card_le`). No curves are needed, only two\nlinear equations and one quadratic equation. The words of the statement are from google-deepmind/formal-conjectures. An\nearlier Lean proof is cited there, PALOMAR-2026-11-09-000002. We could not open that entry. The proof behind it is public,\n`zblore/fc-anning-erdos` of 7 November 2026, by the same idea. We read it only after ours was written.\n-/\n\nnamespace ErdosUlamProblem\n\n/-- **The theorem of Anning and Erdős (1945).** Put infinitely many points in the plane, so that the distance between\nany two of them is a whole number. **Then all the points are on one straight line.**\n\n\"Infinitely many\" is needed: the corners of a triangle with the sides 3, 4 and 5 have whole-number distances and are not\non one line. There are even such sets with as many points as you like, but never with infinitely many. \"Whole number\" is\nneeded too: there are infinitely many points on a circle whose distances are all fractions. Our tests prove all this\n(`LeanBoard/Anning/Test.lean`).\n\nWhy is it true? Take three of the points that are not on one line. For any other point, compare its distance to the\nfirst with its distance to the second, and to the third. The two differences are whole numbers, and they cannot be\nlarge, so there are only finitely many pairs. And at most two points of the plane belong to one pair.\n\nWhether a set of points with fractions as distances can come close to every point of the plane is another question, by\nErdős and Ulam. This theorem does not answer it. -/\ntheorem erdos_ulam_problem.variants.anning_erdos\n    (S : Set (EuclideanSpace ℝ (Fin 2))) (hinf : S.Infinite)\n    (hd : ∀ p ∈ S, ∀ q ∈ S, ∃ n : ℤ, dist p q = (n : ℝ)) :\n    ∃ a b : EuclideanSpace ℝ (Fin 2), a ≠ b ∧\n      S ⊆ {x | ∃ t : ℝ, x = a + t • (b - a)} :=\n  LeanBoard.Anning.on_a_line hinf hd\n\nend ErdosUlamProblem",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -218,7 +282,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -282,7 +346,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -356,7 +420,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -440,7 +504,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -478,7 +542,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -526,7 +590,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -569,7 +633,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -622,7 +686,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -681,7 +745,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -744,7 +808,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -797,7 +861,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -870,7 +934,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -933,7 +997,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1001,7 +1065,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1069,7 +1133,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1127,7 +1191,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1185,7 +1249,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1243,7 +1307,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1306,7 +1370,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1364,7 +1428,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1412,7 +1476,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1465,7 +1529,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1518,7 +1582,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1566,7 +1630,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1624,7 +1688,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1677,7 +1741,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1720,7 +1784,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1773,7 +1837,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1826,7 +1890,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1884,7 +1948,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -1947,7 +2011,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2000,7 +2064,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2083,7 +2147,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2156,7 +2220,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2214,7 +2278,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2292,7 +2356,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2345,7 +2409,65 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
+      }
+    },
+    {
+      "id": "hidden-orchard-squares",
+      "title": "Hidden squares in the orchard",
+      "status": "proved",
+      "latex": "\\forall k\\ \\exists\\, x,y \\ge 1:\\quad \\gcd(x+i,\\,y+j) > 1 \\quad (0 \\le i,j < k)",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/HiddenOrchardSquares.lean",
+      "notes": "The trees are as thin as points. The Lean statement names a nearer tree for each hidden one, and not a common divisor. That the two say the same is proved in lean/LeanBoard/Orchard/Hidden.lean.",
+      "decl": "Orchard.hidden_orchard_squares",
+      "plain": "A tree stands at every point with whole numbers from 1 on. You stand at (0, 0). A tree is hidden if a nearer tree stands on the same straight line from you. For every number k there is a square of trees, k along each side, and you can see none of them. The nearest one with two trees along each side starts at (14, 20). The statement does not say how far away the square is.",
+      "known": "It follows from the Chinese remainder theorem. A paper of 2017 cites it as theorem 5.29 in Tom Apostol’s textbook of 1976. Fritz Herzog and B. M. Stewart studied such patterns in 1971. We did not open these two older works. Who was first is not settled by our search.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no Lean proof of this elsewhere. Two projects are near. One proves the other direction: a large hidden square must be far away. The other starts from a hidden square and finds it again; it does not show that one exists. We did not search all of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed and proved it. Claude, an AI of Anthropic, attacked the proof and found no gap. Claude added three facts that are not part of the statement: a bound for the place, hidden cubes in every number of directions, and the nearest square of four.",
+        "links": [
+          {
+            "label": "compfiles: USA olympiad 2014, problem 6",
+            "url": "https://github.com/dwrensha/compfiles/blob/4c1009c1d328939f3bb9923ffb62a796356d31da/Compfiles/Usa2014P6.lean",
+            "note": "If a square of this kind is hidden, it is far away. We read the statement and did not build it."
+          },
+          {
+            "label": "open-math-agents",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-1805.03186.lean",
+            "note": "This file for the paper arXiv 1805.03186 finds a given hidden square again with the Chinese remainder theorem. We read it and did not build it."
+          },
+          {
+            "label": "Goins, Harris, Kubik and Mbirika",
+            "url": "https://arxiv.org/abs/1710.04554",
+            "note": "The paper that cites Apostol’s theorem 5.29, and Herzog and Stewart. It proves hidden rectangles, also for curved lines of sight. We read it on arXiv."
+          },
+          {
+            "label": "Goodrich, Mbirika and Nielsen",
+            "url": "https://arxiv.org/abs/1805.03186",
+            "note": "The method in detail, and the nearest hidden square of nine trees, at (1274, 1308). We read it on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          }
+        ]
+      },
+      "lean": "import LeanBoard.Orchard.Hidden\n\n/-!\n# Hidden squares in the orchard\n\nThe proof is by Antigravity (Google), in `LeanBoard/Orchard/Hidden.lean`. Give each of the `k²` trees its own prime\nnumber. The Chinese remainder theorem finds a place `(x, y)` for the square such that the prime of a tree divides both\nof its coordinates. Divide them by this prime, and you have a nearer tree on the same line. Claude (Anthropic)\nattacked the proof; the hostile tests are in `LeanBoard/Orchard/Attack.lean`. `LeanBoard/Orchard/Cube.lean` has more:\na bound for how far out the square is, and hidden cubes in every number of directions.\n\nThe mathematics is a textbook theorem: T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, as\ncited in arXiv 1710.04554. We found no earlier Lean proof on 27 December 2026\n(`research/lean/orchard-anning-prior-art.md`).\n-/\n\nnamespace Orchard\n\n/-- **Hidden squares in the orchard.** A tree stands at every point `(x, y)` with whole numbers `x` and `y` from 1 on.\nThe trees are as thin as points. You stand at `(0, 0)`. A tree is hidden if a nearer tree stands on the same straight\nline from you. **For every number `k` there is a square of trees, `k` along each side, and you can see none of them.**\n\nThe last line says it so that you can check it with a pencil. The tree at `(x + i, y + j)` is hidden by the tree at\n`(a, b)`: this one is nearer, and it is on the same line, because `a / b` is the same as `(x + i) / (y + j)`. For\n`k = 2` the nearest such square has its first corner at `(14, 20)`: the trees `(14, 20)`, `(14, 21)`, `(15, 20)` and\n`(15, 21)` are behind `(7, 10)`, `(2, 3)`, `(3, 4)` and `(5, 7)` (`LeanBoard/Orchard/Attack.lean`).\n\nMost trees can be seen all the same. In a large square that begins where you stand, about 61 of 100 can be seen; the\nshare comes near to `6 / π²` (Hardy and Wright, *An Introduction to the Theory of Numbers*, theorem 332). That is not\nproved here. The theorem does not say either how far out the hidden square is. -/\ntheorem hidden_orchard_squares (k : ℕ) :\n    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ ∀ i < k, ∀ j < k,\n      ∃ a b : ℕ, 0 < a ∧ a < x + i ∧ 0 < b ∧ b < y + j ∧ a * (y + j) = b * (x + i) :=\n  LeanBoard.Orchard.exists_hidden_square k\n\nend Orchard",
+      "check": {
+        "level": "kernel-checked",
+        "axioms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "reason": "",
+        "toolchain": "leanprover/lean4:v4.37.1",
+        "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2413,7 +2535,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2491,7 +2613,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2553,7 +2675,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2611,7 +2733,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2664,7 +2786,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2752,7 +2874,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2819,7 +2941,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2906,7 +3028,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -2994,7 +3116,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     },
     {
@@ -3062,7 +3184,7 @@
         "reason": "",
         "toolchain": "leanprover/lean4:v4.37.1",
         "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
-        "checkedAt": "2026-12-27T11:39:24Z"
+        "checkedAt": "2026-12-27T12:38:52Z"
       }
     }
   ]

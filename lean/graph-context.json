@@ -18,7 +18,8 @@
     { "id": "erdos-269", "title": "Erdős problem 269", "when": "partly open", "text": "Is the sum of 1 over the growing least common multiples a fraction? The question is about finite sets of primes, and it is open for two primes or more.", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/269.lean", "source": "Formal Conjectures" },
     { "id": "erdos-835", "title": "Erdős problem 835", "when": "open in the source", "text": "Is there a k above 2 for which the k-element subsets of 2k objects can be coloured with k + 1 colours, so that every set of k + 1 objects contains subsets of all colours?", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean", "source": "Formal Conjectures" },
     { "id": "erdos-889", "title": "Erdős problem 889", "when": "open in the source", "text": "Look at the numbers from n on, and count the new primes that each one brings. Does the largest count grow without bound as n grows?", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/889.lean", "source": "Formal Conjectures" },
-    { "id": "erdos-1084", "title": "Erdős problem 1084", "when": "open in the source", "text": "Put n points at least 1 apart. How many pairs can be exactly 1 apart? In the plane Heiko Harborth found the exact answer in 1974.", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean", "source": "Formal Conjectures" }
+    { "id": "erdos-1084", "title": "Erdős problem 1084", "when": "open in the source", "text": "Put n points at least 1 apart. How many pairs can be exactly 1 apart? In the plane Heiko Harborth found the exact answer in 1974.", "url": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1084.lean", "source": "Formal Conjectures" },
+    { "id": "erdos-ulam", "title": "The Erdős–Ulam problem", "when": "open in the source", "text": "Can a set of points come close to every point of the plane if all its distances are fractions?", "url": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Wikipedia/ErdosUlamProblem.lean", "source": "Formal Conjectures" }
   ],
   "edges": [
     { "from": "mertens-first", "to": "prime-number-theorem", "how": "subject", "why": "Mertens proved his theorems 22 years before the prime number theorem. They are weaker, and they need no complex analysis. The prime number theorem does not follow from them." },
@@ -92,7 +93,10 @@
     { "from": "erdos-269-infinite", "to": "erdos-269", "how": "case", "why": "The case of infinitely many primes, which the source marks as solved. The open question is about finitely many." },
     { "from": "erdos-835", "to": "erdos-835", "how": "case", "why": "The six cases k = 3 to 8, which the source calls known. The question asks about every k above 2." },
     { "from": "erdos-889-v0-gt-1", "to": "erdos-889", "how": "case", "why": "It shows that some count reaches 2 for all but eight n. The question asks whether the counts grow without bound." },
-    { "from": "erdos-1084-easy-upper-d2", "to": "erdos-1084", "how": "case", "why": "The easy bound in the plane. Harborth’s exact answer there is stronger." }
+    { "from": "erdos-1084-easy-upper-d2", "to": "erdos-1084", "how": "case", "why": "The easy bound in the plane. Harborth’s exact answer there is stronger." },
+    { "from": "anning-erdos", "to": "erdos-ulam", "how": "compare", "why": "Whole numbers and fractions behave differently. With whole numbers an infinite set is on one line. With fractions it need not be, and the question asks how much of the plane it can fill." },
+    { "from": "anning-erdos", "to": "erdos-1084-easy-upper-d2", "how": "compare", "why": "Both ask what a condition on the distances does to points in the plane. Neither proof uses the other." },
+    { "from": "example-exists-prime-ge", "to": "hidden-orchard-squares", "how": "compare", "why": "There are primes above every number. So there is always a new prime for each tree of the square." }
   ],
   "mathlib": {
     "Complex.norm_deriv_le_div_of_mapsTo_ball": "The Schwarz lemma",
