@@ -1,4 +1,4 @@
-import LeanBoard.PNP.ClosureNP
+import LeanBoard.PNP.ClosureHardness
 
 /-!
 # Tests of the closure of NP under reductions

@@ -1,6 +1,5 @@
 import LeanBoard.PNP.Counting
 import LeanBoard.PNP.FirstWord
-import LeanBoard.PNP.Hardness
 import LeanBoard.PNP.Trim
 
 /-!
@@ -68,14 +67,5 @@ theorem NP_of_reduces_to_NP {A B : DecisionProblem} (hAB : PolyTimeManyOneReduce
     · simpa [cutChecker, List.take_of_length_le hw] using hRw
   · rintro ⟨w, -, hRw⟩
     exact ⟨w.take (p.eval (f x).length), List.length_take_le _ _, hRw⟩
-
-/-- When `B` is NP-complete, the problems in NP are exactly those that reduce to `B`. -/
-theorem NPComplete.mem_NP_iff {A B : DecisionProblem} (hB : NPComplete B) : A ∈ NP ↔ PolyTimeManyOneReduces A B :=
-  ⟨hB.2 A, fun h => NP_of_reduces_to_NP h hB.1⟩
-
-/-- Two problems that reduce to each other are NP-complete together. -/
-theorem npComplete_congr {B C : DecisionProblem} (hBC : PolyTimeManyOneReduces B C)
-    (hCB : PolyTimeManyOneReduces C B) : NPComplete B ↔ NPComplete C :=
-  ⟨fun h => h.of_reduces hBC (NP_of_reduces_to_NP hCB h.1), fun h => h.of_reduces hCB (NP_of_reduces_to_NP hBC h.1)⟩
 
 end ComplexityClasses
