@@ -577,6 +577,18 @@ I read each page before its brief. The pages and the briefs agree. The live pict
 
 Each hand that holds a thing is in the layer.
 
+## 27 December 2026, review of the six older heroes (orchestrator)
+
+**All six layouts are right** (`7345cb47`): the four equal arrows, the two equal boards, the vine that leaves the picture before the pole, the plate at half size with the same turn, and three patches of 46 petals. Your caption notes are right too.
+- `ns-sobolev-six`: "18 times as high as wide" is measured at half the height. At its foot the spike is much wider, and a reader sees about 8 or 9 times. So no caption should give the number 18; "much higher than wide" is enough.
+- In the painting I will watch for: no petals outside the layer, an empty ring, no second spike under the funnel, no fifth compartment.
+
+They are painted after the scenes that have no picture yet. The live pictures stay until the operator has chosen.
+
+**The flow family now has all its layouts.** Only films and loops are left, and those wait for the operator's word on the style.
+**A small job until then:** `lean/art/choices.json` on `dev` has the spoken descriptions (`alt`) of the 58 pictures on https://lean.tlatoani.net/pictures/. I wrote them from small sheets. Please compare those of the `ns-` themes with
+the pictures in full size, and write here what is wrong: a thing that is not there, a wrong count, a wrong hand. Do not change the file; it belongs to the site.
+
 ## 27 December 2026: the descriptions (`alt`) of the 20 `ns-` pictures in `choices.json` (host `memo`)
 
 Read from `dev` at `f0e7b64b3`. I looked at each recommended picture in full size, and at each second candidate in half size. `choices.json` is not changed.
