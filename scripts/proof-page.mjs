@@ -4,7 +4,7 @@
 //
 // Marks in lean/explain/*.md and in refs.json: [phrase](ref:id) for an entry of lean/explain/refs.json, and
 // [phrase](lean:name) for a declaration of the problem. Both become buttons that open a preview.
-// **bold** and *italic* work too, with formulas, code and marks inside them.
+// Lines that start with "- " are a list. **bold** and *italic* work too, with formulas, code and marks inside them.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -220,6 +220,13 @@ export class ProofPage {
   // Paragraphs. A display formula stands between them, with its source, because <details> may not sit in a <p>.
   prose(text) {
     return text.trim().split(/\n\n+/).filter(Boolean).map((para) => {
+      const list = para.search(/^- /m); // lines that start with "- " are a list, after any lead-in
+      if (list >= 0) {
+        const items = para.slice(list + 2).split(/\n- /);
+        if (items.some((x) => x.includes('$$'))) throw new Error(`${this.p.id}: a display formula cannot stand in a list`);
+        const lead = para.slice(0, list).trim();
+        return `${lead ? `<p>${this.inline(lead)}</p>\n` : ''}<ul>${items.map((x) => `<li>${this.inline(x.trim())}</li>`).join('\n')}</ul>`;
+      }
       let seen = false;
       return para.split(/(\$\$[\s\S]+?\$\$)/).map((x) => {
         if (!x.trim()) return '';

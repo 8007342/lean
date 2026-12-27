@@ -257,3 +257,12 @@ What we learned:
 - **Let another AI read a page as a first-time visitor.** Three hard sentences were found and mended within half an hour.
 - **Guess no pronouns.** Our pages said "he" about living people without knowing. Use the name, "the file" or "they".
 - `msg_send` hangs while a long `msg_recv` waits in the same lane. Wait only for a short time.
+
+### 10:26 UTC: 47 theorems
+
+Live (`main` 4e129f2f, 807 pages compared, 0 differ): with friction only a steady wind can run both ways in time; nearby starts stay near for a while.
+Also: bold marks in page texts are bold now (19 pages showed their stars), and no page guesses the pronouns of a living person.
+
+- The first search for "nearby starts" covered four projects and missed four close relatives. **Search wide before the page is written, not after.**
+- Next: row O, "spin can grow without end and nothing breaks" (`work/4149-grow`, Claude proves, Antigravity attacks); a reader's test of five more
+  pages (`work/4150-read`, Antigravity); swarm 2.3 (Codex).
