@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each of the 34 theorem pages and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (34 on the board at the measured commit, and 4 that are coming) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit cbec400",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -11,7 +11,8 @@
  "status": {
   "exists": "In use on the site today. quality says how it was made: hq (the pipeline of plan/art-pipeline.md) or old (before it).",
   "remake": "In use today, and must be made again. reason says why.",
-  "missing": "Not made."
+  "missing": "Not made.",
+  "coming": "Written on a theme, not on an item: the theorem was not on the board at the measured commit. Its items are missing. A test does not ask for its page, and asks for everything else."
  },
  "vocabulary": {
   "about": "Things that mean the same on every page. A theme may use them only with this meaning.",
@@ -22,7 +23,8 @@
   "running out of the picture": "for ever, or without end",
   "a tray, a box or a basket": "a set",
   "a cloth over something": "the theorem says nothing about this",
-  "teal arrows": "directions and steps, as in the canon of the characters"
+  "teal arrows": "directions and steps, as in the canon of the characters",
+  "a sandglass": "a time that the proof vouches for"
  },
  "worlds": {
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
@@ -3720,6 +3722,321 @@
      "scene": "A far round hill with a loop of rope lying on it, drawn tight to a small coil. A path from the garden leads there, and its gate stands open.",
      "purpose": "The one that Clay counts as solved, by others.",
      "mustBeTrue": "One round hill. The rope is one closed loop. The friends are still at the lookout."
+    }
+   ]
+  },
+  "ns-space-helicity": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/HelicityConserved.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror.",
+   "time": "winter-noon",
+   "light": "Cold bright snow light from a high window, the two ribbons clear in the glass.",
+   "colours": [
+    "ribbon crimson",
+    "mirror silver",
+    "snow light"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "A hand mirror, held beside one cylinder."
+   },
+   "macron": {
+    "arm": "A ribbon wand.",
+    "does": "Stirs one cylinder so that the ribbon winds like a corkscrew, and compares it with its image in the mirror."
+   },
+   "together": "Mācron winds, Tlatoāni mirrors. The winding in the glass and the winding in the mirror turn opposite ways, and neither changes its sense while they watch.",
+   "metaphor": "A ribbon that winds forward like a corkscrew is a flow whose speed and spin point the same way. Its mirror image has the opposite sign. Without friction the total over the box, the helicity, stays what it was.",
+   "may": [
+    "two glass cylinders",
+    "one corkscrew ribbon in each, of opposite sense",
+    "one standing mirror",
+    "hand mirror",
+    "scarf"
+   ],
+   "mayNot": [
+    "a count of turns or of links: the helicity is an average over the box, any real number, not a count",
+    "pinwheels (ns-space-spin)",
+    "a snow globe (ns-space-frictionless-short)",
+    "knots that come undone or tighten"
+   ],
+   "neighbours": [
+    "ns-space-spin",
+    "ns-space-frictionless-short",
+    "ns-scaling"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "mirror-alcove",
+    "time": "winter-noon",
+    "object": "corkscrew-and-mirror-image",
+    "tlatoani": "hand-mirror",
+    "macron": "ribbon-wand"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Two tall glass cylinders stand left and right of a mirror. In the left one a crimson ribbon winds upward like a right-handed corkscrew. In the right one it winds the other way, exactly as the mirror shows it. Mācron holds the wand over the left, Tlatoāni the hand mirror beside the right.",
+     "purpose": "A flow has a handedness in total, and without friction it keeps it.",
+     "mustBeTrue": "The two windings have opposite sense, and each is the mirror image of the other. No turns are numbered or marked for counting. No linked rings in this picture."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that explains what the helicity measures",
+     "scene": "On the bench two thin smoke rings hang linked through each other, and beside them two that are not linked. Tlatoāni points from the linked pair to the corkscrew cylinder behind.",
+     "purpose": "Where the idea comes from: for two thin rings of whirl, the helicity is tied to how they are linked.",
+     "mustBeTrue": "One linked pair and one unlinked pair, four rings. The caption must say: this is the simplest case; for a smooth flow the helicity is an integral over the whole box, it can be any real number, positive, negative or 0, and it is not a count of links. The theorem on this page is about the integral."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Three exact flows with period 1 as arrows in tiles, one frame each: a corkscrew flow, its mirror image, and a plain shear. Under each the integral of speed times spin over one box: a positive number, the same number with a minus sign, and 0.",
+     "purpose": "The helicity is a number with a sign. Mirror the flow and the sign turns.",
+     "mustBeTrue": "The three integrals are computed by the build from the drawn fields with the curl of the Lean. The second is exactly minus the first. The third is 0."
+    }
+   ]
+  },
+  "ns-plane-friction-to-zero": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroPlane.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate.",
+   "time": "winter-afternoon",
+   "light": "Low winter sun along the trays, each trace a clear line.",
+   "colours": [
+    "syrup amber",
+    "oil straw",
+    "glass clear"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "A sheet of tracing paper, to lay one trace over another."
+   },
+   "macron": {
+    "arm": "A small oil can.",
+    "does": "Thins the liquid in a tray, sends the same puck off the same way, and looks at the new trace."
+   },
+   "together": "They send the same puck three times. The thinner the liquid, the closer its trace lies to the one on bare glass, along the whole tray.",
+   "metaphor": "A flat tray is the plane. The liquid is the friction. The bare glass is no friction. With less and less friction the flow comes as close as you like to the frictionless one, up to any time you fix.",
+   "may": [
+    "three flat trays",
+    "one puck and one trace on each",
+    "tracing paper",
+    "oil can",
+    "scarf"
+   ],
+   "mayNot": [
+    "ice or a curling stone (ns-plane-frictionless)",
+    "a honey jar (ns-space-slow)",
+    "deep jars (ns-space-friction-to-zero)",
+    "ripples in water (ns-plane-global)"
+   ],
+   "neighbours": [
+    "ns-plane-frictionless",
+    "ns-space-friction-to-zero",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "three-tray-table",
+    "time": "winter-afternoon",
+    "object": "three-traces-on-trays",
+    "tlatoani": "tracing-paper",
+    "macron": "oil-can"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Three long flat trays run away from the viewer. In each a puck has left one curved trace from the same start. The trace in syrup bends away early, the one in thin oil stays near the one on glass, and Tlatoāni lays tracing paper over the last two: they nearly cover each other.",
+     "purpose": "Less friction, and the flow in the plane tends to the frictionless one.",
+     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that bounds the difference of the two flows",
+     "scene": "Mācron holds a string between the puck on oil and the puck on glass, stopped at the same moment. Tlatoāni holds a shorter string from an earlier try with thinner oil.",
+     "purpose": "Measure the distance between the two flows at one time, and see it shrink with the friction.",
+     "mustBeTrue": "Two strings, the one for the thinner oil clearly shorter."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "For an exact flow in the plane: the squared mean distance to the frictionless flow at one fixed time, for viscosity 0.1, 0.01 and 0.001, beside C times the square of the viscosity.",
+     "purpose": "Ten times less friction, a hundred times less squared distance at most.",
+     "mustBeTrue": "Computed by the build for a flow with a known formula. Every value is at most the bound. C is one number for the three frames."
+    }
+   ]
+  },
+  "ns-space-friction-to-zero": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroSpace.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "A rack of three deep glass jars by the frosted window of the water workshop.",
+   "time": "frost-morning",
+   "light": "Pale frosty morning light through the jars, three ribbons of dye.",
+   "colours": [
+    "dye violet",
+    "frost white",
+    "rack wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "The rack, turned so that the three jars can be compared."
+   },
+   "macron": {
+    "arm": "A thinning pipette.",
+    "does": "Starts the same drop of dye in each jar at the same moment, beside a small running sandglass."
+   },
+   "together": "Three jars, from thick to thin to none. While the sand runs, the three ribbons look more and more alike, at every place in the jar. About the time after the sand they say nothing.",
+   "metaphor": "A deep jar is space. The sandglass is the one short time that holds for every friction. Inside it, the flows with little friction lie close to the frictionless one everywhere at once.",
+   "may": [
+    "three deep jars in one rack",
+    "one dye ribbon in each",
+    "one small sandglass, running",
+    "pipette",
+    "scarf"
+   ],
+   "mayNot": [
+    "flat trays (ns-plane-friction-to-zero)",
+    "a single tank (ns-space-short-time)",
+    "snow globes (ns-space-frictionless-short)",
+    "a jar after the sand has run out"
+   ],
+   "neighbours": [
+    "ns-plane-friction-to-zero",
+    "ns-space-short-time",
+    "ns-space-frictionless-short"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "jar-rack",
+    "time": "frost-morning",
+    "object": "three-dye-jars",
+    "tlatoani": "held-rack",
+    "macron": "thinning-pipette"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Three deep jars stand in a rack. In each a violet ribbon of dye curls from the same starting drop. The ribbons in the second and third jar are nearly the same shape. A small sandglass beside the rack still runs.",
+     "purpose": "In space, for a short time, less friction brings the flow close to the frictionless one, everywhere.",
+     "mustBeTrue": "Three jars. Sand is still in the upper half of the glass. The second ribbon is closer in shape to the third than the first is. All three ribbons are smooth."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that finds one time for every friction",
+     "scene": "Three sandglasses of different size stand before the three jars. Tlatoāni takes the smallest and sets it in front of all three.",
+     "purpose": "One time T that works for every viscosity: take the shortest that any of them needs.",
+     "mustBeTrue": "Three sandglasses of three sizes. The one chosen is the smallest."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "The bound C times the square root of the viscosity, for viscosity 0.1, 0.01, 0.0001 and 0: the room that the theorem leaves between the two flows at every point.",
+     "purpose": "The room shrinks with the friction, more slowly than in the plane, and is 0 at viscosity 0.",
+     "mustBeTrue": "Computed by the build. The frames say that C is a number that exists and is not named by the theorem: the bars show the shape, with C set to 1, and the caption says so."
+    }
+   ]
+  },
+  "ns-space-same-at-every-height": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Being proved on 2026-12-27. The id and the statement are not fixed: this key is a placeholder, and the theme must be read again against the locked statement before any picture is made.",
+   "world": "water",
+   "place": "The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another.",
+   "time": "rain-afternoon",
+   "light": "Soft grey rain light, the same pattern of dye showing in every ring.",
+   "colours": [
+    "rain grey",
+    "dye green",
+    "ring glass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a rain cape.",
+    "holds": "A plumb line, hung beside the column."
+   },
+   "macron": {
+    "arm": "A little ladder hook.",
+    "does": "Climbs a small ladder and finds the same pattern at each ring."
+   },
+   "together": "Tlatoāni holds the plumb line, Mācron climbs. At every height the pattern is the one below. Such a flow is as tame as a flow in the plane, and goes on.",
+   "metaphor": "A flow in space that does not change with the height is, at every level, the same picture. It behaves like a flow in the plane, with one more number carried along.",
+   "may": [
+    "one tall column of equal rings",
+    "the same pattern in each ring",
+    "plumb line",
+    "small ladder"
+   ],
+   "mayNot": [
+    "a pattern that changes with the height: the theorem says nothing about those",
+    "a lamp pole (zeta-zeros-near-height)",
+    "a stack of plates of different size",
+    "anything that suggests all flows in space"
+   ],
+   "neighbours": [
+    "zeta-zeros-near-height",
+    "ns-plane-global",
+    "ns-space-short-time"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "rain-pillar",
+    "time": "rain-afternoon",
+    "object": "column-of-equal-rings",
+    "tlatoani": "plumb-line",
+    "macron": "ladder-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The tall column of clear rings runs out of the top of the picture. In each ring the same green whirl of dye shows, at the same place. Mācron is half way up the ladder, Tlatoāni holds the plumb line.",
+     "purpose": "A flow that looks the same at every height does not break down.",
+     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that reduces the flow to the plane",
+     "scene": "Tlatoāni has lifted one ring out and laid it flat on the bench beside the shallow round basin of the plane theorems. Mācron looks from one to the other.",
+     "purpose": "One level tells everything: the problem becomes one in the plane.",
+     "mustBeTrue": "One ring on the bench. The column behind it is otherwise whole."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Arrows of an exact flow in three boxes at three heights: the same in each. A fourth frame shows a flow that changes with the height, marked “not covered”.",
+     "purpose": "What the condition means, and what it leaves out.",
+     "mustBeTrue": "Drawn by the picture type flow from one field. The three boxes are equal. The fourth frame differs and carries the words."
     }
    ]
   }
