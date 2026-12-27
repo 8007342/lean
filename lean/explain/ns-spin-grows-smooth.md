@@ -21,7 +21,7 @@ Look at it from above. The water lies in layers, side by side. Each layer slides
 
 The layers carry this pattern with them. After the time $t$ the layer at $y$ has moved by $t\sin 2\pi y$, and this is what the formula says. The pressure is $0$ everywhere. [A test in Lean](ref:paper-height-test) from an earlier theorem confirms that all the equations hold.
 
-The flow is the same at every height $z$. We have a theorem that [every smooth flow of this kind lasts for ever](ref:paper-ns-space-same-height). Here it is not needed, because the formula gives the flow at all times.
+The flow is the same at every height $z$. We have a theorem that every smooth flow [of this kind lasts for ever](ref:paper-ns-space-same-height). Here it is not needed, because the formula gives the flow at all times.
 
 ## How the spin grows
 lean: stretch_curl
