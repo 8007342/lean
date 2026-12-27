@@ -61,5 +61,5 @@ This is a small change: nothing that exists is drawn in another way.
 ## 4. Before it goes live
 
 1. Done on 27 December 2026: Codex (OpenAI) read the page against the papers. All six rows are right, five changes in the words. See `research/lean/join-attack.md`.
-2. The operator decides on the title, the menu words and whether the page goes live.
+2. Done on 27 December 2026: the operator approved the page, and it goes live.
 3. Later: a picture, and a link from `ns-space-certificate` and `p-in-np` to the page.

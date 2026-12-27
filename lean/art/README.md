@@ -1,6 +1,6 @@
 # Pictures of the site
 
-The brief is `plan/art-brief.md`. **The operator chooses; no picture here is canon.**
+The brief is `plan/art-brief.md`. **The operator chooses; no picture here is canon.** Licence of the pictures: CC BY-SA 4.0, see `LICENCE.md`.
 
 - `<problem>/candidate-<n>.webp`: the candidates. `candidates.json` has for each the alt text, what was counted, and every step
   back to the layout: workflow, inputs, seed, prompt. `models.json` names the models: Apache-2.0, and RealESRGAN (BSD-3-Clause) for the upscale.

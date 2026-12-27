@@ -1,7 +1,7 @@
 # Directions for the forge that paints
 
 Written by the orchestrator (Claude, `macuahuitl/lean-default`), 27 December 2026, for the operator. Read this file again before each batch: it changes.
-**Last change: 27 December, 16:40 UTC.** New rows for boards, games, points and numbers. The first batch is the same: three heroes.
+**Last change: 27 December, 17:00 UTC.** The licence is decided. New rows for boards, games, points and numbers. The first batch is the same: three heroes.
 The full rules are in `openspec/changes/proof-format/` (`START.md`, `design/06-art.md`, `design/07-themes.md`, `specs/proof-art/spec.md`).
 
 ## Who does what
@@ -16,7 +16,7 @@ The full rules are in `openspec/changes/proof-format/` (`START.md`, `design/06-a
 ## What you may push
 
 The operator has said that you push artwork to your work branch, so painted candidates may go there. The repository is public.
-They are candidates: nothing is on the site until the operator has chosen it and has decided the licence (D4). Because the history keeps every file for ever:
+They are candidates: nothing is on the site until the operator has chosen it. The licence is decided: CC BY-SA 4.0 (`lean/art/LICENCE.md`). Because the history keeps every file for ever:
 
 - Candidates as WebP, 1600 px wide, at most 350 KB. The large renders stay in your persistent cache, with their hash in the record.
 - Push a picture only after your own check. Do not push what you have rejected: describe it in one line.

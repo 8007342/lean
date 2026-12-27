@@ -205,6 +205,10 @@ export const ORIGIN = {
 export const origin = (id) => `<span class="origin o-${id}" title="${esc(ORIGIN[id].text)}">${esc(ORIGIN[id].label)}</span>`;
 
 // `assets`: more files for one page, such as ['/findings.css', '/graph.js'].
+// A page with a painting names its licence in the footer: lean/art/LICENCE.md. Computed drawings are not meant.
+const PAINTED = ' Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.';
+export const withLicence = (body) => (body.includes('<img src="/art/') ? body.replace('</p></footer>', `${PAINTED}</p></footer>`) : body);
+
 export function shell({ title, description, body, current = '', style = '', themed = false, assets = [] }) {
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -212,7 +216,7 @@ export function shell({ title, description, body, current = '', style = '', them
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script>${assets.map((a) => (a.endsWith('.css') ? `<link rel="stylesheet" href="${a}">` : `<script defer src="${a}"></script>`)).join('')}</head>
 <body${themed ? ` class="themed" style="${esc(style)}"` : ''}><a class="skip" href="#main">Skip to the content</a>
 <header class="top">${menu(current)}<a class="brand" href="/">Lean progress board</a></header>
-${body}
+${withLicence(body)}
 </body></html>
 `;
 }

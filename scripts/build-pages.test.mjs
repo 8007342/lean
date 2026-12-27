@@ -374,3 +374,12 @@ test('lines that start with a dash in an explanation are a real list on the page
   }
   assert.ok(lists > 0);
 });
+
+test('a page with a painting names its licence once, and no other page does', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  const site = new URL('../site/', import.meta.url);
+  const pages = readdirSync(site, { recursive: true }).filter((f) => f.endsWith('.html')).map((f) => [f, readFileSync(new URL(f, site), 'utf8')]);
+  const painted = pages.filter(([, h]) => h.includes('src="/art/'));
+  assert.ok(painted.length > 10);
+  for (const [f, h] of pages) assert.equal(h.split('rel="license"').length - 1, h.includes('src="/art/') ? 1 : 0, f);
+});
