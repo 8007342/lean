@@ -1,0 +1,273 @@
+{
+ "id": "kings",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A league",
+   "math": "`beats a b` says that team $a$ has beaten team $b$. [[a|In a league,]] [[b|no team has beaten itself,]] and [[c|of every two different teams exactly one has beaten the other.]]",
+   "lean": {
+    "from": "IsLeague",
+    "mark": {
+     "a": "{Team : Type} (beats : Team → Team → Prop) : Prop",
+     "b": "(∀ a, ¬ beats a a)",
+     "c": "∀ a b, a ≠ b → (beats a b ∧ ¬ beats b a) ∨ (beats b a ∧ ¬ beats a b)"
+    }
+   },
+   "explain": "This definition is ours. The sign `∀` reads “for every”, `¬` reads “not”, `∧` reads “and”, and `∨` reads “or”.",
+   "picture": {
+    "type": "games",
+    "show": "pairs"
+   },
+   "miss": [
+    {
+     "words": "beats b a ∧ ¬ beats a b",
+     "text": "There are no draws.",
+     "here": "Every two teams have one result, and one of them has won."
+    },
+    {
+     "words": "a ≠ b →",
+     "text": "Nobody is left out.",
+     "here": "Every team has a result against every other team."
+    }
+   ],
+   "ask": "Is this a league in which every two teams have played once, and nobody drew?"
+  },
+  {
+   "kind": "definition",
+   "title": "A king",
+   "math": "[[a|Team $k$ is a king]] if it has an answer to every other team $t$. The answer is: [[b|$k$ has beaten $t$,]] or [[c|$k$ has beaten some team $m$ that has beaten $t$.]]",
+   "lean": {
+    "from": "IsKing",
+    "mark": {
+     "a": [
+      "{Team : Type} (beats : Team → Team → Prop)",
+      "(k : Team) : Prop"
+     ],
+     "b": "∀ t, t ≠ k → beats k t",
+     "c": "∃ m, beats k m ∧ beats m t"
+    }
+   },
+   "explain": "This definition is ours too, but the idea is an old one. A king can say to every other team: “I beat you, or I beat a team that beat you.” The sign `∃` reads “there is”.",
+   "picture": {
+    "type": "twoways"
+   },
+   "miss": [
+    {
+     "words": "∃ m",
+     "text": "At most one team stands in between.",
+     "here": "A longer chain does not count: “I beat a team that beat a team that beat you”."
+    },
+    {
+     "words": "beats k t ∨",
+     "text": "A king may have lost games.",
+     "here": "It needs an answer to each team that has beaten it, but it need not have the most wins."
+    }
+   ],
+   "ask": "Does this say: “I beat you, or I beat a team that beat you”, to every other team?"
+  },
+  {
+   "kind": "definition",
+   "title": "A champion",
+   "math": "[[a|Team $c$ is a champion]] if [[b|it has beaten every other team.]]",
+   "lean": {
+    "from": "IsChampion",
+    "mark": {
+     "a": [
+      "{Team : Type} (beats : Team → Team → Prop)",
+      "(c : Team) : Prop"
+     ],
+     "b": "∀ t, t ≠ c → beats c t"
+    }
+   },
+   "explain": "The part `t ≠ c` says that $t$ is another team than $c$.",
+   "picture": {
+    "type": "champion",
+    "show": "all"
+   },
+   "miss": [
+    {
+     "words": "∀ t",
+     "text": "This is more than having the most wins.",
+     "here": "In a real league the champion may have lost some games. Here a champion has lost none."
+    }
+   ],
+   "ask": "Is a champion here a team that has beaten all the others?"
+  },
+  {
+   "kind": "definition",
+   "title": "The number of wins",
+   "math": "[[a|For a team $a$,]] take [[b|all teams that $a$ has beaten]] and [[c|count them.]]",
+   "lean": {
+    "from": "wins",
+    "mark": {
+     "a": [
+      "{Team : Type} (beats : Team → Team → Prop)",
+      "(a : Team) : ℕ"
+     ],
+     "b": "{t | beats a t}",
+     "c": ".ncard"
+    }
+   },
+   "explain": "The brackets `{t | …}` read “all $t$ such that”. The word `ncard` counts the members of a finite set.",
+   "picture": {
+    "type": "games",
+    "show": "wins"
+   },
+   "miss": [
+    {
+     "words": "ncard",
+     "text": "For endlessly many members, `ncard` gives 0.",
+     "here": "This does no harm here, because the claim is about finitely many teams."
+    }
+   ],
+   "ask": "Is this the number of teams that a has beaten?"
+  },
+  {
+   "kind": "piece",
+   "title": "There is always a king",
+   "math": "[[a|Let there be finitely many teams, and at least one.]] [[b|Let their results be a league.]] [[c|Then there is a king.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{Team : Type} [Finite Team] [Nonempty Team]",
+     "b": "{beats : Team → Team → Prop} (h : IsLeague beats)",
+     "c": "(∃ k, IsKing beats k)"
+    }
+   },
+   "explain": "`Finite` says that there are finitely many teams. `Nonempty` says that there is at least one. The other parts of the claim use the same conditions.",
+   "picture": {
+    "type": "without"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "IsLeague beats",
+     "text": "Nobody may have drawn.",
+     "here": "If two teams drew, neither of them needs to be a king. Lean has proved this for two teams alone."
+    },
+    {
+     "level": "changes",
+     "words": "[Finite Team] [Nonempty Team]",
+     "text": "Finitely many teams, and at least one.",
+     "here": "Without teams there is no king. With endlessly many teams there need not be one."
+    }
+   ],
+   "ask": "Is it claimed that every league without draws, with finitely many teams and at least one, has a king?"
+  },
+  {
+   "kind": "piece",
+   "title": "The most wins",
+   "math": "[[a|For every team $k$:]] [[b|if no team has more wins than $k$,]] [[c|then $k$ is a king.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ k,",
+     "b": "(∀ t, wins beats t ≤ wins beats k) →",
+     "c": "[[IsKing beats k)]] ∧\n    (∀ c"
+    }
+   },
+   "explain": "The sign `→` reads “if …, then …”. It goes one way only.",
+   "picture": {
+    "type": "crowns"
+   },
+   "miss": [
+    {
+     "words": "∀ k",
+     "text": "Several teams may share the most wins.",
+     "here": "Then each of them is a king."
+    },
+    {
+     "words": "→ IsKing beats k",
+     "text": "A king need not have the most wins.",
+     "here": "The claim does not say it the other way round."
+    }
+   ],
+   "ask": "Is it claimed that each team with the most wins is a king, and not that each king has the most wins?"
+  },
+  {
+   "kind": "piece",
+   "title": "A champion is the only king",
+   "math": "[[a|If $c$ is a champion,]] then [[b|a team is a king exactly if it is $c$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ c, IsChampion beats c →",
+     "b": "∀ k, IsKing beats k ↔ k = c"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. So this says two things: $c$ is a king, and no other team is one.",
+   "picture": {
+    "type": "champion",
+    "show": "only"
+   },
+   "miss": [
+    {
+     "words": "IsChampion beats c →",
+     "text": "It is not said that there is a champion.",
+     "here": "Many leagues have none. The next card is about them."
+    }
+   ],
+   "ask": "Is it claimed that a team that has beaten all others is a king, and the only one?"
+  },
+  {
+   "kind": "piece",
+   "title": "Three kings",
+   "math": "[[a|If there is no champion,]] then [[b|there are three different teams $x$, $y$, $z$,]] and [[c|all three are kings.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(¬ ∃ c, IsChampion beats c) →",
+     "b": "∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x",
+     "c": "IsKing beats x ∧ IsKing beats y ∧ IsKing beats z"
+    }
+   },
+   "explain": "The sign `≠` reads “is not the same as”. In the picture, $z$ has beaten $y$, and $x$ has lost to $y$. So $z$ is not $x$.",
+   "picture": {
+    "type": "nextking"
+   },
+   "miss": [
+    {
+     "words": "∃ x y z",
+     "text": "At least three, not exactly three.",
+     "here": "There may be more kings. In some leagues every team is a king."
+    }
+   ],
+   "ask": "Is it claimed that a league without a champion has at least three kings?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|In every league with finitely many teams, and at least one:]] [[b|there is a king, and each team with the most wins is one.]] [[c|A champion is the only king. Without a champion there are at least three kings.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{Team : Type} [Finite Team] [Nonempty Team] {beats : Team → Team → Prop} (h : IsLeague beats)",
+     "b": "(∃ k, IsKing beats k) ∧\n    (∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k)",
+     "c": "(∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧\n    ((¬ ∃ c, IsChampion beats c) →\n      ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z)"
+    }
+   },
+   "explain": "These are the four pieces together. The sign `∧` between them reads “and”: all four are claimed.",
+   "noPicture": "The four parts have their own pictures on the four cards before this one.",
+   "miss": [
+    {
+     "words": "k = c) ∧\n    ((¬",
+     "text": "No league has exactly two kings.",
+     "here": "The Lean does not say this in so many words. It follows from the last two parts: one king, or at least three."
+    }
+   ],
+   "ask": "Do our words say what the four parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Kings of a league",
+   "math": "Every league without draws has a king. If no team has beaten all others, it has at least three.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics, and it is not new in Lean. H. G. Landau found in 1953 that there is a king. D. L. Silverman asked about three kings in 1961, and J. W. Moon answered in 1962. The word “king” comes from S. B. Maurer, 1980. We have not opened these four papers. We know them from Moon’s book of 1968 and from later papers. The whole theorem was proved in Lean before us, in PaperLib, a collection by Google DeepMind. Antigravity, an AI agent by Google, wrote our proof. Claude, an AI of another make, searched it for mistakes and found no gap. Claude also wrote the definitions and the part on champions. No other AI has attacked these yet.",
+   "miss": [],
+   "ask": "Do you know this fact about the kings of a league?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
