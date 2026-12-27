@@ -1,0 +1,59 @@
+{
+ "theme": "ns-space-trouble-early",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: let a smooth periodic flow in space, with viscosity ν > 0 and no outside force, have the energy E at the start, and be smooth at all times before some T > E/(2ν³). Then it goes on smoothly for ever.",
+ "standsFor": {
+  "the mist": "the times about which the theorem says nothing. It does not say that something goes wrong there, and it does not say that nothing does",
+  "the red and white post": "the time E/(2ν³), which can be worked out from the start alone",
+  "the clear canal behind the post": "a flow that is still smooth past this time stays smooth for ever",
+  "the boat that nobody pushes": "no outside force"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_trouble_early.py",
+  "sha256": "bf6a8ad87ffb3d749c403422d9d9d80a3cb8f5b6386ee1a02521d65a60dab90c",
+  "run": "blender-python lean/art/tools/blockout_ns_space_trouble_early.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-trouble-early/hero/layout.webp", "sha256": "e31b15a5f4e4abea4ad1adf03a8c23213863f971e86fcd4e0e4e93f42fcb7fbe"}
+  }
+ },
+ "counts": {
+ "posts": 1,
+ "boats": 1,
+ "poles": 1,
+ "bells": 1,
+ "px": {
+  "post": [
+   433,
+   626
+  ]
+ },
+ "size_px": [
+  1600,
+  1000
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The mist ends at the post", "layout": "yes: the bank of mist reaches up to the post and not past it", "painting": null},
+  {"what": "Nothing can be seen in the mist", "layout": "yes, asserted by rays from the camera: only white mist left of the post along the canal", "painting": null},
+  {"what": "The water after the post is smooth", "layout": "yes, asserted: open flat water ahead of the boat up to the edge of the picture", "painting": null},
+  {"what": "The pole is not in the water", "layout": "yes, asserted: it lies across the boat, in both hands", "painting": null}
+ ],
+ "checkThePainting": "No exact layer: count and compare. One post at the edge of the mist, one boat wholly to the right of it. The mist is thick and white, with no shape in it: no rock, no wreck, no person, no shadow. Nothing in the water ahead, no end of the canal. The pole does not touch the water.",
+ "overlay": null,
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-trouble-early/hero/layout.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [1801, 1802, 1803, 1804],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a straight canal on a clearing morning, seen from its bank, with low stone edges, green banks, a sandy towpath, leafy trees and low clear golden sun on the right. On the left a thick bank of soft plain white mist hides everything; it ends exactly at one post with red and white stripes that stands in the water at the far edge. To the right of the post the air is clear. On the calm, flat, smooth slate-blue water, just past the post, rests one flat wooden boat with sloping ends. In the boat sits the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, inside the boat, a loose cream tunic with teal stepped trim, with an open light blue rain cape over the shoulders; it looks ahead to the right and holds one long wooden pole with both hands across its knees, inside the boat. At the bow on the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds up one small brass bell. No writing, no digits, no marks, no arrows, no crown. Nothing is seen in the mist, only white. The water is still like glass: no rings, no ripples, no waves, no splashes. No sail, no oars, no rocks, no waterfall, no other boat.",
+   "negative_prompt": "rocks, wreck, shapes in the mist, ghost, waterfall, waves, rings, ripples, splashes, sail, oars, engine, second boat, second post, pole in the water, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

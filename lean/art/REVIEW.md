@@ -228,3 +228,15 @@ What I doubt:
 - `ns-space-slow`: a painter may add rings on the honey under the thread; the prompt forbids them.
 
 Next: `ns-comes-to-rest`, then on in the order of `START.md`.
+
+## 27 December 2026: `ns-comes-to-rest` and `ns-space-trouble-early` (layouts, host `memo`)
+
+All asserts passed, looked at. Nothing is painted. I read the statement (`ns-comes-to-rest`) and the page text (both) first.
+
+- `ns-comes-to-rest`: one glass of tea on a trolley; faint streaks about one axis, a level surface, the stick out of the tea. The rails leave the picture on both sides, so nothing
+  suggests that the trolley stops. Exact layer: the streaks. What I doubt: a still picture cannot show that the swirl gets weaker; that is for the caption and the step pictures.
+- `ns-space-trouble-early`: the mist is one plain white bank that ends at the post. Rays from the camera hit only mist left of the post (asserted), so the picture says neither that something
+  is there nor that nothing is. Ahead of the boat the water is open up to the edge of the picture. No exact layer: there is nothing to count but one post and one boat.
+  What I doubt: the painter may put a shape into the mist. Reject such a painting.
+
+Next: `ns-space-certificate`, then `ns-film-backwards`.
