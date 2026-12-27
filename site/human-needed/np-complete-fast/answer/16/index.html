@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NP-hard: One fast answer to an NP-complete problem is enough for all of NP · Human Needed</title><meta name="description" content="Question 16 of 24. Is every problem in NP turned into B, and not B into every problem in NP?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#8c4310;--ad:#f0b48a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">66 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 66 known theorems</p><ol><li><span>Statement in Lean</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 66</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:66"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">14 of 14 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/np-complete-fast/">1 The claim</a></li><li><a href="/human-needed/np-complete-fast/compare/">2 Compare</a></li><li><a href="/human-needed/np-complete-fast/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">One fast answer to an NP-complete problem is enough for all of NP. <strong>Question 16 of 24</strong>, a definition</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">NP-hard</h1>
+<div class="far" aria-hidden="true"><i style="width:67%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>A problem <math><mi>B</mi></math> is NP-hard if <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;every problem <math><mi>A</mi></math> in NP<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;reduces to <math><mi>B</mi></math> in polynomial time.<span class="vh"> (end of b) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>NPHard</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NPHard in Lean"><code><span class="h2">def</span><span class="h4"> NPHard</span> (B : DecisionProblem) : <span class="h2">Prop</span> := <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>∀ A ∈ NP,<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>PolyTimeManyOneReduces A B<span class="vh"> (end of b) </span></mark></code></pre></div>
+<p><strong>How to read the marked part.</strong> The sign ∀ reads “for every”. So this is one condition for each problem in NP. “Reduces” is the relation from the last two cards: a quick rule turns questions of <math><mi>A</mi></math> into questions of <span class="keep"><math><mi>B</mi></math>.</span></p>
+<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>NP</code></p><p>The decision problems <math><mi>L</mi></math> with a polynomial <math><mi>p</mi></math> and a checker <math><mi>R</mi></math> that runs in polynomial time. For every <math><mi>x</mi></math> the answer is yes exactly when <math><mi>R</mi></math> accepts <math><mi>x</mi></math> with some <math><mi>w</mi></math> of length at most <span class="keep"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NP in Lean"><code><span class="h2">def</span><span class="h4"> NP</span> : Set DecisionProblem :=
+  { L | ∃ p : Polynomial ℕ, ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTimeVerifier R ∧
+      ∀ x, L x = <span class="h1">true</span> ↔
+        ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) = <span class="h1">true</span> }</code></pre>
+<p class="name"><code>PolyTimeManyOneReduces</code></p><p>There is a function <span class="keep"><math><mi>f</mi></math>,</span> computed by one machine in polynomial time, with this property: for every string <span class="keep"><math><mi>x</mi></math>,</span> the answer of <math><mi>A</mi></math> for <math><mi>x</mi></math> is yes exactly when the answer of <math><mi>B</mi></math> for <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is yes.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of PolyTimeManyOneReduces in Lean"><code><span class="h2">def</span><span class="h4"> PolyTimeManyOneReduces</span> (A B : DecisionProblem) : <span class="h2">Prop</span> :=
+  ∃ f : List Bool → List Bool,
+    IsPolyTimeStringFunction f ∧
+    ∀ x, A x = <span class="h1">true</span> ↔ B (f x) = <span class="h1">true</span></code></pre></div>
+<figure class="pic"><svg viewBox="0 0 320 186" role="img" aria-label="Three problems of NP, A₁, A₂ and A₃. From each an arrow goes to the one problem B. The arrows have different rules, f₁, f₂ and f₃."><text x="6" y="18" text-anchor="start" class="num">problems in NP</text><rect class="in" x="14" y="30" width="68" height="34" rx="4"/><text x="48" y="52" text-anchor="middle" class="num">A₁</text><path class="line strong" d="M88.0 47.0 L214.0 84.0"/><path class="line strong" d="M209.1 79.0 L214.0 84.0 L207.2 85.5"/><text x="120" y="44" text-anchor="middle">f₁</text><rect class="in" x="14" y="80" width="68" height="34" rx="4"/><text x="48" y="102" text-anchor="middle" class="num">A₂</text><path class="line strong" d="M88.0 97.0 L214.0 97.0"/><path class="line strong" d="M207.9 93.6 L214.0 97.0 L207.9 100.4"/><text x="120" y="88" text-anchor="middle">f₂</text><rect class="in" x="14" y="130" width="68" height="34" rx="4"/><text x="48" y="152" text-anchor="middle" class="num">A₃</text><path class="line strong" d="M88.0 147.0 L214.0 110.0"/><path class="line strong" d="M207.2 108.5 L214.0 110.0 L209.1 115.0"/><text x="120" y="150" text-anchor="middle">f₃</text><rect class="hit" x="220" y="74" width="80" height="46" rx="4"/><text x="260" y="102" text-anchor="middle" class="num">B</text><text x="48" y="180" text-anchor="middle">and all others</text></svg>
+<figcaption>Three problems of NP, in the place of all of them. Each has its own rule that turns its questions into questions of B. All arrows go to B.</figcaption></figure>
+<details class="signs"><summary>The definition of <code>IsPolyTimeStringFunction</code></summary><p>One machine computes the function <math><mi>f</mi></math> from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeStringFunction in Lean"><code><span class="h2">def</span><span class="h4"> IsPolyTimeStringFunction</span> (f : List Bool → List Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingList Bool).encode
+    (Computability.encodingList Bool).encode
+    f)</code></pre></details>
+<details class="signs"><summary>The definition of <code>DecisionProblem</code></summary><p>A decision problem: a rule that gives an answer, yes (<code>true</code>) or no (<code>false</code>), to every finite string of bits.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of DecisionProblem in Lean"><code><span class="h2">abbrev</span><span class="h4"> DecisionProblem</span> := List Bool → Bool</code></pre></details>
+<details class="signs"><summary>The definition of <code>IsPolyTimeVerifier</code></summary><p>The same for a question about two strings <math><mi>x</mi></math> and <span class="keep"><math><mi>w</mi></math>.</span> They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeVerifier in Lean"><code><span class="h2">def</span><span class="h4"> IsPolyTimeVerifier</span> (R : (List Bool × List Bool) → Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingProd
+      (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+    Computability.encodingBoolBool.encode
+    R)</code></pre></details>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mi>B</mi></math> be a yes-or-no question about finite strings of bits. Suppose that <math><mi>B</mi></math> is NP-complete: <math><mi>B</mi></math> is in NP, and every question in NP reduces to <math><mi>B</mi></math> in polynomial time. Then three things hold. First, <math><mi>B</mi></math> is in P exactly when P and NP are equal. Second, a question <math><mi>A</mi></math> is in NP exactly when <math><mi>A</mi></math> reduces to <span class="keep"><math><mi>B</mi></math>.</span> Third, if <math><mi>B</mi></math> reduces to a question <math><mi>C</mi></math> in NP, then <math><mi>C</mi></math> is NP-complete.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>PolyTimeManyOneReduces A B</code></p><p>The word “reduces” goes from <math><mi>A</mi></math> to <span class="keep"><math><mi>B</mi></math>,</span> so <math><mi>B</mi></math> is the harder one.</p><p>Whoever can answer <math><mi>B</mi></math> can answer <math><mi>A</mi></math> too, with the quick rule. “Harder” means at least as hard.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>∀ A ∈ NP</code></p><p>Nothing here says that <math><mi>B</mi></math> itself is in NP.</p><p>That is the other half of “NP-complete”, on the next card.</p></div>
+<section class="ask"><h2>Is every problem in NP turned into B, and not B into every problem in NP?</h2>
+<div id="card" data-js hidden data-key="1898817d318a86c7" data-n="16" data-next="/human-needed/np-complete-fast/answer/17/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/np-complete-fast/answer/17/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/np-complete-fast/answer/15/">Back</a> <a href="/human-needed/np-complete-fast/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/np-complete-fast/">the proof, explained</a>.</p></footer>
+</body></html>

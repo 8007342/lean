@@ -9,7 +9,7 @@ import { cardPicture } from './human-pictures.mjs';
 import { ROOT, REPO, read, esc } from './site-lib.mjs';
 
 const FILE = 'lean/human/examples.json', MOST = 25, SENTENCES = 3;
-export const EXAMPLE_KINDS = ['tested', 'trivial', 'none'], ASKED = 'Is there anything like this?';
+export const EXAMPLE_KINDS = ['tested', 'trivial', 'none', 'known'], ASKED = 'Is there anything like this?';
 export const examples = () => JSON.parse(read(FILE)).examples;
 
 /** The line where a test begins, from 1. `at` must be the beginning of a theorem or an example, and occur once. */
@@ -33,7 +33,8 @@ export function checkExample(id, x) {
   if (x.kind === 'tested' && !/^Yes\b/.test(words)) bad('the words of a tested example begin with “Yes”');
   if (x.kind === 'trivial' && !/^Only\b/.test(words)) bad('the words of a trivial example begin with “Only”');
   if (x.kind === 'none' && !/^This needs no /.test(words)) bad('the words begin with “This needs no”');
-  if ((x.kind === 'none') !== !x.tests?.length) bad(x.kind === 'none' ? 'it needs no test, but names one' : 'it needs "tests"');
+  if (x.kind === 'known' && !/^Yes, but Lean does not check it here\./.test(words)) bad('the words begin with “Yes, but Lean does not check it here.”'); // an example that is known, and not in our Lean
+  if (['none', 'known'].includes(x.kind) !== !x.tests?.length) bad(x.kind === 'none' ? 'it needs no test, but names one' : x.kind === 'known' ? 'Lean does not check it, but it names a test' : 'it needs "tests"');
   const tests = (x.tests ?? []).map((t) => {
     try {
       if (!existsSync(join(ROOT, 'lean', t.file))) throw new Error(`there is no file lean/${t.file}`);
@@ -55,6 +56,7 @@ const commits = new Map();
 const commitOf = (file) => { if (!commits.has(file)) commits.set(file, execFileSync('git', ['-C', ROOT, 'log', '-1', '--format=%H', '--', `lean/${file}`], { encoding: 'utf8' }).trim() || 'main'); return commits.get(file); };
 const links = ({ tests }) => tests.map((t, i) => `<a href="${REPO}/blob/${commitOf(t.file)}/lean/${t.file}#L${t.line}">${tests.length > 1 ? `test ${i + 1}` : 'the test'}</a>`).join(', ');
 // A short formula stays on one line: no break beside a sign, nor inside brackets with a sine.
+const nobody = (x) => (x.kind === 'known' ? 'An AI wrote this from the literature, not a person. No Lean test stands behind it.' : 'An AI decided this, not a person.');
 const text = (x, more = '') => `<p>${esc(x.words.replace(/ ([=<>≤≥−+·]) /g, '\u00a0$1\u00a0').replace(/\([^()]*sin[^()]*\)/g, (s) => s.replaceAll(' ', '\u00a0')))}${more}</p>`;
 
 /** The note on the card of the whole claim. `lean` is all the Lean that the statement rests on, for the picture. */
@@ -62,7 +64,7 @@ export function exampleNote(id, lean, all = examples()) {
   const x = checkExample(id, all[id]);
   return `<section class="like"><h2>${ASKED}</h2>
 ${text(x)}
-${x.picture ? `${cardPicture(x.picture, lean)}\n` : ''}<p class="small">${x.tests.length ? `An AI wrote this check, and Lean accepted it: ${links(x)}.` : 'An AI decided this, not a person.'} It does not tell you if the Lean means what the mathematics says.</p></section>`;
+${x.picture ? `${cardPicture(x.picture, lean)}\n` : ''}<p class="small">${x.tests.length ? `An AI wrote this check, and Lean accepted it: ${links(x)}.` : nobody(x)} It does not tell you if the Lean means what the mathematics says.</p></section>`;
 }
 // A letter of mathematics that stands alone, such as n or ν. The words “a” and “A” do not count, and the class P does not.
 const LETTER = /(?<![\p{L}’'])(?![aAP])\p{L}(?![\p{L}’'])/u;
@@ -71,5 +73,5 @@ export function exampleRow(id, all = examples()) {
   if (!all[id]) return '';
   const x = checkExample(id, all[id]);
   return `${text(x, LETTER.test(x.words) ? ' The letters are those of <a href="#statement">the statement</a>.' : '')}
-<p class="small">${x.tests.length ? `This is a check by AI and Lean, not by a person: ${links(x)} in Lean.` : 'An AI decided this, not a person.'} It does not show that the statement means what its title says.</p>`;
+<p class="small">${x.tests.length ? `This is a check by AI and Lean, not by a person: ${links(x)} in Lean.` : nobody(x)} It does not show that the statement means what its title says.</p>`;
 }

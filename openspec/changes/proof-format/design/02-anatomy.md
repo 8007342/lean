@@ -8,7 +8,7 @@ See the mock-up (`mockup/index.html`) beside this text.
 |---|---|---|---|
 | 1 | Main picture (hero) | | As today, from the theme |
 | 2 | Group, status chip, title, the result in one or two sentences | | As today |
-| 3 | **Station bar**: "Station 1 of 65 · First steps", all stations, next | | New. Always shown: every theorem is a station |
+| 3 | **Station bar**: "Station 1 of 66 · First steps", all stations, next | | New. Always shown: every theorem is a station |
 | 4 | **New at this station**: up to three Lean ideas, and "after it you can …" | | New |
 | 5 | On this page (links) | | As today, with "The claim" and "Steps" |
 | 6 | **View bar**: Columns (One, Two) · Steps (All, One at a time) · Lean and LaTeX (Fold all, Open all) | | New; replaces "Hide the Lean statements" |
@@ -46,8 +46,8 @@ A step without Lean says "No Lean declaration belongs to this step", as today. A
 
 The operator loved the small graphs and examples between the steps. The rule that keeps this from becoming noise:
 
-1. **Every step has one picture and one example with numbers**, or says in the data why not. Today 139 of 396 steps have a figure and none
-   has a structured example. So 257 pictures and 396 examples are to be written.
+1. **Every step has one picture and one example with numbers**, or says in the data why not. Today 143 of 403 steps have a figure and none
+   has a structured example. So 260 pictures and 403 examples are to be written.
 2. **Rhythm.** Reading down a step, a block of text of more than 150 words never stands without a picture, an example, a formula or code
    before or after it. The build measures this.
 3. **One picture carries one idea.** If a caption needs "and", it is two pictures.

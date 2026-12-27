@@ -66,7 +66,7 @@ Colour each cell with one of four colours. Take its three positions in the cube,
 
 Go one step in any direction, and the colour changes to the next one. So four cells in a row have all four colours. A brick of 1 by 2 by 4 consists of two such rows. **However it is turned, it has two cells of each colour.**
 
-If bricks filled the cube, it would have the same number of cells of each colour. But it has 53, 55, 55 and 53. So it cannot be done.
+If bricks filled the cube, it would have the same number of cells of each colour. But it has 53, 55, 55 and 53. So it cannot be done. The same count shows a little more: every brick takes two of the 53 cells of one colour, so at most 26 bricks fit. (This sentence is not part of the Lean proof.)
 
 ## Colours for every brick
 lean: count_le

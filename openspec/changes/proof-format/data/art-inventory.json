@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (65: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (66: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -5121,6 +5121,92 @@
     "steps": 7,
     "have": 2,
     "missing": 5
+   }
+  },
+  "np-complete-fast": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The sorting wall of the greenhouse post room: many wooden chutes come down the wall and all end above one round table.",
+   "time": "frost-morning",
+   "light": "Clear, low winter light through a window with frost flowers. A small stove gives a warm glow from the left.",
+   "colours": [
+    "terracotta",
+    "frost blue",
+    "chute oak"
+   ],
+   "tlatoani": {
+    "wears": "A terracotta wool shawl over the tunic.",
+    "holds": "A small wooden ball that has just come down a chute."
+   },
+   "macron": {
+    "arm": "A long wooden lever with a hook.",
+    "does": "Joins one more chute to the wall, from the round table on to a second table."
+   },
+   "together": "Wooden balls roll down all the chutes and arrive on the one round table. Tlatoāni takes up a ball and looks at the empty chair at the table: nobody is there yet to answer. Mācron joins a chute from this table to a second one.",
+   "metaphor": "Each chute is a rule that turns one question of NP into a question of B. The round table is B. The empty chair is the fast answer that nobody has. The new chute is a reduction from B to C, so all balls can reach the second table too.",
+   "may": [
+    "many chutes of different forms that all end at one table",
+    "an empty chair at the round table",
+    "plain wooden balls of one size",
+    "one further chute from the round table to a second table"
+   ],
+   "mayNot": [
+    "a chute that leads from the round table back to the wall",
+    "somebody or something on the empty chair",
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "a long ribbon or scissors (reduction-to-np)",
+    "brass doors, notes or a seal (np-union)",
+    "letters or digits on the balls or on the tables",
+    "a trophy, a key or a finish line: P versus NP is not answered here"
+   ],
+   "neighbours": [
+    "reduction-to-p",
+    "reduction-to-np",
+    "np-union"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "sorting-wall",
+    "time": "frost-morning",
+    "object": "many-chutes-one-round-table",
+    "tlatoani": "small-wooden-ball",
+    "macron": "lever-with-a-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The sorting wall from the front, a little from the side. Seven chutes of different forms come down and end above the one round table. A few balls lie on it. The chair at the table is empty. Tlatoāni holds a ball. Mācron joins the chute that leads on to a smaller table.",
+     "purpose": "All questions of NP can be brought to one table, and the chair there is empty.",
+     "mustBeTrue": "Every chute on the wall slopes down to the round table, and none ends anywhere else. Exactly one chute leads away from it, down to the second table. The chair is empty.",
+     "captionMust": "Nobody knows whether P equals NP."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Only the two tables, close up. A ball comes out of a chute from the wall, rolls over the round table and goes on down the new chute to the second table. Mācron still holds the lever.",
+     "purpose": "Two rules in a row are one rule: what reaches B also reaches C.",
+     "mustBeTrue": "The new chute slopes from the round table down to the second table, and not the other way. There is one ball at each of three places: in the chute from the wall, on the round table, and in the new chute."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A question x of 10 bits goes through the rule and becomes a question of at most 110 bits. It is carried over to the machine for B. The machine answers, and the answer goes back to x. A counter adds the steps.",
+     "purpose": "One question of A, answered with a machine for B, and what it costs at most.",
+     "mustBeTrue": "Computed as in tools/figures/np-complete-fast-relay.lua: at most 100, 222 and 12100 steps, together 12422. The machine for B has a dashed outline, because nobody knows one."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 4,
+    "missing": 3
    }
   },
   "fermat-right-triangle": {
