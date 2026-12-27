@@ -2,18 +2,18 @@
  "id": "ns-ladyzhenskaya",
  "cards": [
   {
-   "kind": "definition",
-   "title": "The space",
-   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
-   "lean": { "from": "Space", "mark": { "a": "EuclideanSpace ℝ (Fin n)", "b": "(n : ℕ)" } },
-   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. In the plane, the point $(3, 4)$ has length 5.",
-   "picture": { "type": "line", "set": "ℕ", "to": 9 },
-   "miss": [
-    { "words": "Fin n", "text": "Lean counts the coordinates from 0, not from 1.", "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`." },
-    { "common": "naturals-from-zero", "words": "(n : ℕ)", "here": "So $n = 0$ is allowed too. That space is a single point." }
-   ],
-   "ask": "Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?"
-  },
+    "kind": "definition",
+    "title": "The space",
+    "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+    "lean": { "from": "Space", "mark": { "a": "EuclideanSpace ℝ (Fin n)", "b": "(n : ℕ)" } },
+    "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+    "picture": { "type": "length", "coords": [1, 2, 2] },
+    "miss": [
+     {"words": "Fin n", "text": "Lean counts the coordinates from 0, not from 1.", "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."},
+     {"common": "naturals-from-zero", "words": "(n : ℕ)", "here": "So $n = 0$ is allowed too. That space is a single point."}
+    ],
+    "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+   },
   {
    "kind": "piece",
    "title": "One constant for all fields",
