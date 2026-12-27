@@ -7,11 +7,8 @@ import Mathlib.Computability.TuringMachine.Computable
 These are draft definitions over binary-string decision problems, following the
 formal-conjectures model and the polynomial-time TM2 interface in Mathlib.
 The complexity conjecture is not stated here. The small languages and verifier
-below illustrate the data model. Constant-language witnesses are included;
-`P ⊆ NP` remains open.
-
-Open witness goals (not asserted as theorems here):
-- `P_subset_NP`: build a verifier from an arbitrary polynomial-time decider.
+below illustrate the data model. Constant-language witnesses and `P ⊆ NP` are
+proved below; `P ≠ NP` remains open.
 -/
 
 namespace ComplexityTheoryDraft
@@ -983,6 +980,28 @@ noncomputable def pairTM_firstProjectionInPolyTime {f : List Bool → Bool}
       rw [hencoded, ← hlength]
       simp
     exact hrun.steps_le_m.trans (hfirst.trans hfinal)
+
+theorem P_subset_NP : P ⊆ NP := by
+  intro L hL
+  change IsPolyTime L at hL
+  rcases hL with ⟨decider⟩
+  change ∃ p : Polynomial ℕ, ∃ R : (List Bool × List Bool) → Bool,
+    IsPolyTimeVerifier R ∧
+      ∀ x, L x = true ↔
+        ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) = true
+  refine ⟨0, fun pair => L pair.1, ?_, ?_⟩
+  · change Nonempty (Turing.TM2ComputableInPolyTime
+      (Computability.encodingProd
+        (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+      Computability.encodingBoolBool.encode
+      (fun pair : List Bool × List Bool => L pair.1))
+    exact ⟨pairTM_firstProjectionInPolyTime decider⟩
+  · intro x
+    constructor
+    · intro hx
+      exact ⟨[], by simp, hx⟩
+    · rintro ⟨w, _, hR⟩
+      simpa using hR
 
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
