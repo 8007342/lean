@@ -84,6 +84,10 @@ def build():
     for i, (x, y) in enumerate(TRI):
         peg(f"tri{i}", X0 + x * U, ROW + y * U, 0.24)
         tri.append(f"tri{i}")
+    for i in range(3):                                      # a thin string round the three pegs
+        (p, q), (r, s) = TRI[i], TRI[(i + 1) % 3]
+        S.capsule(f"string{i}", (X0 + p * U, ROW + q * U, 0.165), (X0 + r * U, ROW + s * U, 0.165), 0.0085, (0.76, 0.25, 0.20))
+        tri.append(f"string{i}")
     b = X0 + CHAIN[1] * U
     C.tla((b + 0.26, ROW + 0.55, 0), 1.2, facing=-16, tail=-66)
     Y.dress(INDIGO)

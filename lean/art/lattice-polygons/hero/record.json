@@ -15,10 +15,10 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_lattice_polygons.py",
-  "sha256": "c26548944db744a43d71a52157a4162cbd870a2801c9fd248781d8b12492d9c5",
+  "sha256": "0dc44d1bef827381b3727d00376419cb92cb2700d44b158ea6298ca54b304b94",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_lattice_polygons.py OUT_DIR",
   "files": {
@@ -32,11 +32,11 @@
    },
    "overlay": {
     "file": "lean/art/lattice-polygons/hero/overlay.webp",
-    "sha256": "6b7c7c70e7c917c13818e9aa4a789131e038980e06a3f58e3c75f49a4d0f5e1d"
+    "sha256": "025b1d7863239e905f3af60a7b2420c5e351a3bf12079659fbe6999ac78070a4"
    },
    "mask": {
     "file": "lean/art/lattice-polygons/hero/mask.webp",
-    "sha256": "8ae9bed5f5b199e1ff4ca2e5f5c3513a9c87b82885f61d4ad2bfbcc03d26de1e"
+    "sha256": "af6182c8c9187963527f974dc57f9d5ba3f6e3bac9965afa5240ab62539f5cef"
    }
   }
  },
@@ -166,7 +166,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/lattice-polygons/hero/overlay.webp -composite OUT",
-  "limits": "The octagon lies over the figure of Tlatoāni. If the painting moves the head, reject it. The shadows of the cords on the stones are not in the overlay.",
+  "limits": "The octagon lies over the figure of Tlatoāni. If the painting moves the head, reject it. The shadows of the cords on the stones are not in the overlay. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved. The same holds for its short legs.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [

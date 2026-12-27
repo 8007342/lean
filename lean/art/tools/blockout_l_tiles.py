@@ -180,7 +180,7 @@ if __name__ == "__main__":
     if "--draft" in sys.argv:
         sys.exit(0)
     laid = [n for i, n in enumerate(names) if i != last]
-    got = exact.layers(C.OUT, NAME, names, laid, laid)
+    got = exact.layers(C.OUT, NAME, names, laid, laid, [([f"kerb{n}" for n in range(4)], (CX - N * U / 2 - 0.01, CX + N * U / 2 + 0.01, CY - N * U / 2 - 0.01, CY + N * U / 2 + 0.01))])
     out = {"size_px": [S.W, S.H], "slabs": len(T), "laid": len(laid), "inTheClamp": 1, "potOn": HOLE,
            "tiles": [{"squares": squares(t), "laid": i != last, "px": got[f"tile{i}"]["centre_px"], "part_seen": got[f"tile{i}"]["part_seen"]} for i, t in enumerate(T)]}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:

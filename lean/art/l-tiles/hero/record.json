@@ -20,10 +20,10 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_l_tiles.py",
-  "sha256": "f89e5f13b5c37a9a3e8e4f5f48db9d4532726b625d92264e0d683a4b1d7e367a",
+  "sha256": "1af766721d129e8ff796969f5f25a6b188bd2a02299d451f85d77cd97b3c750f",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_l_tiles.py OUT_DIR",
   "files": {
@@ -37,11 +37,11 @@
    },
    "overlay": {
     "file": "lean/art/l-tiles/hero/overlay.webp",
-    "sha256": "73768a3e08224b3099008642bff107fab947f574364117695dca882c804f9621"
+    "sha256": "b7759c2e5e0c35d361ce5641a6f88c4ded78e1ad7ea4641a4069576973f3cc52"
    },
    "mask": {
     "file": "lean/art/l-tiles/hero/mask.webp",
-    "sha256": "1991c455633e1cd19532ae32eb1554943493ebd6f281ee6a75ad5bf703f19e77"
+    "sha256": "8903846e471355410d2a744457d41a1c4068e90cf7a884966c1bce1e490eabfc"
    }
   }
  },
@@ -563,7 +563,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/l-tiles/hero/overlay.webp -composite OUT",
-  "limits": "The slab in the clamp, the pot with its carrier and the kerb are painted. If the painting moves the pot or the kerb, reject it.",
+  "limits": "The slab in the clamp, the pot with its carrier and the kerb are painted. If the painting moves the pot or the kerb, reject it. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [

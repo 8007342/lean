@@ -19,10 +19,10 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_bricks.py",
-  "sha256": "53cb153870195773648c24488e731a79a1abcb219e3659cedd3a125229afe5d1",
+  "sha256": "3d3d3314125246b0a3dc61341039049d0bb0ecb3daeac00a22671fb5c4e0ce56",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_bricks.py OUT_DIR",
   "files": {
@@ -36,11 +36,11 @@
    },
    "overlay": {
     "file": "lean/art/bricks/hero/overlay.webp",
-    "sha256": "6f0960e043e9012c3c4afbe734af5bcdc53d1166f36cf22dc82a59056b0a849e"
+    "sha256": "064ff4742ed2a464ff744446abbed7d23cb346ca0c0c91ad0ef7938258be837c"
    },
    "mask": {
     "file": "lean/art/bricks/hero/mask.webp",
-    "sha256": "523e783a2b5d7c0457fad29782033bbd5548afb1d3a5676aa181b7ef60db62b5"
+    "sha256": "50ecd8fbe71f407e8e565bec46d95841af28a60fbcc004132ffe5f99f754e3cd"
    }
   }
  },
@@ -178,7 +178,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/bricks/hero/overlay.webp -composite OUT",
-  "limits": "The chest is painted. If the painting moves its rim, reject it: the bricks must fit without a gap. The shadow of the last brick is not in the overlay.",
+  "limits": "The chest is painted. If the painting moves its rim, reject it: the bricks must fit without a gap. The shadow of the last brick is not in the overlay. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [

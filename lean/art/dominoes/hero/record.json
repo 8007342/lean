@@ -17,10 +17,10 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_dominoes.py",
-  "sha256": "571f958c4819c0d2cf02040dfcd5da5f28252070c46c0659c9c9b757bafe67f8",
+  "sha256": "5555b2a66a326a0531add6748f3f9581ab272ee6036941efb08de6fca28b9ea1",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_dominoes.py OUT_DIR",
   "files": {
@@ -34,11 +34,11 @@
    },
    "overlay": {
     "file": "lean/art/dominoes/hero/overlay.webp",
-    "sha256": "b011666060771af75444d341701407d91866347384e2e39331fea96d7b7f2cdf"
+    "sha256": "e61b908b2d3f643e80fdd18e412899a56c778a970cb2f80cfaeae4ef65e99663"
    },
    "mask": {
     "file": "lean/art/dominoes/hero/mask.webp",
-    "sha256": "ff9f9c7294cbdaf605b6784d083df18e5e026f4b6a330f84aa2795a517ddc42c"
+    "sha256": "a09220a7eeb8f9cf3ee2fb1d28a3ffa59975421f4cc4b0e86da5d1c691de3a40"
    }
   }
  },
@@ -425,7 +425,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/dominoes/hero/overlay.webp -composite OUT",
-  "limits": "The rim of the tray, the two bowls and the spatula are painted. If the painting moves a bowl or the rim, reject it.",
+  "limits": "The rim of the tray, the two bowls and the spatula are painted. If the painting moves a bowl or the rim, reject it. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved. The same holds for the two bowls.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [

@@ -129,7 +129,9 @@ if __name__ == "__main__":
     if "--draft" in sys.argv:
         sys.exit(0)
     every = squares + holes + doms + pebbles
-    got = exact.layers(C.OUT, NAME, every, every, every)
+    got = exact.layers(C.OUT, NAME, every, every, every,
+                       [(["tray", "tray-x-1", "tray-x1", "tray-y-1", "tray-y1"], (CX - N * U / 2 - 0.03, CX + N * U / 2 + 0.03, CY - M * U / 2 - 0.03, CY + M * U / 2 + 0.03)),
+                        exact.round_own_middle("bowldark"), exact.round_own_middle("bowllight")])
     seen = lambda L: min(got[t]["part_seen"] for t in L)
     out = {"size_px": [S.W, S.H], "tray": [M, N], "holes": [{"square": h, "px": got[f"sq{h[0]}{h[1]}"]["centre_px"], "part_seen": got[f"sq{h[0]}{h[1]}"]["part_seen"]} for h in H],
            "dominoes": [{"squares": d, "laid": i != last, "px": got[f"domino{i}"]["centre_px"], "part_seen": got[f"domino{i}"]["part_seen"]} for i, d in enumerate(D)],

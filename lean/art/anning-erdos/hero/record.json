@@ -7,7 +7,7 @@
  "standsFor": {
   "the long row of pegs": "infinitely many points on one line. The gaps differ, and all distances are whole numbers of links",
   "the chain with six links between two pegs": "a whole distance: 6. One link is the unit",
-  "the three pegs in front": "a finite set that is not on one line: a triangle with the sides 3, 4 and 5"
+  "the three pegs in front with a red string round them": "a finite set that is not on one line: a triangle with the sides 3, 4 and 5"
  },
  "source": [
   "lean/LeanBoard/Statements/AnningErdos.lean",
@@ -15,16 +15,16 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_anning_erdos.py",
-  "sha256": "741256cb794c987cb6f9155d8213ab4a31787724c4bed521f45d9bd625a44b72",
+  "sha256": "50c8067048a15be7937ba919e7fcaf8b5b021a996208441b081a989e79123306",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_anning_erdos.py OUT_DIR",
   "files": {
    "layout": {
     "file": "lean/art/anning-erdos/hero/layout.webp",
-    "sha256": "0fc856c360a5f09bcf7387587ddaf6de8a4d086237a20fbccfffc6c6fd664231"
+    "sha256": "984c35fe56f17b83a641960a8bc2b50de3af67a8d75a755f1c924ed5c09100a1"
    },
    "layout-bare": {
     "file": "lean/art/anning-erdos/hero/layout-bare.webp",
@@ -32,11 +32,11 @@
    },
    "overlay": {
     "file": "lean/art/anning-erdos/hero/overlay.webp",
-    "sha256": "6a0fff3cc0015da716fe4b039eb0fafe8baa24f8865ce9da0983d42d309b6470"
+    "sha256": "fd96c243b0fe1713a04e8e16b4070458762863e43eefdee761df22d0619f2503"
    },
    "mask": {
     "file": "lean/art/anning-erdos/hero/mask.webp",
-    "sha256": "38029f881d503e2a0bd93d8289dc2484f57560d94e1414ec28fb2fff3a9ac73e"
+    "sha256": "b0a24fcc4da176f6fd93ddc4fd7575b880ca4d060443f40b28af4243ea03ff1d"
    }
   }
  },
@@ -45,6 +45,7 @@
   "pegsOfTheRowInThePicture": 7,
   "links": 6,
   "pegsOfTheTriangle": 3,
+  "stringsOfTheTriangle": 3,
   "mallets": 1,
   "tlatoani": 1,
   "macron": 1,
@@ -163,9 +164,12 @@
    "link3": 0.929,
    "link4": 0.938,
    "link5": 0.779,
-   "tri0": 0.97,
-   "tri1": 0.97,
-   "tri2": 0.967
+   "tri0": 0.968,
+   "tri1": 0.968,
+   "tri2": 0.778,
+   "string0": 0.93,
+   "string1": 0.933,
+   "string2": 0.726
   }
  },
  "mustBeTrue": [
@@ -181,13 +185,13 @@
   },
   {
    "what": "The triangle has a right angle and sides as 3, 4 and 5",
-   "layout": "yes, in the same unit, computed. 0.779 or more of each peg and link is seen",
+   "layout": "yes, in the same unit, computed. 0.726 or more of each peg and link is seen",
    "painting": null
   }
  ],
  "checkThePainting": "Lay the overlay over the painting. The painted gravel must be plain: painted pegs, posts or chains beside the exact ones reject the candidate. One tail, three gills on each side.",
  "overlay": {
-  "what": "all pegs of the row, the 6 links and the 3 pegs of the triangle",
+  "what": "all pegs of the row, the 6 links, and the 3 pegs of the triangle with the string round them",
   "how": [
    "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
    "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",

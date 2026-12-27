@@ -132,7 +132,8 @@ if __name__ == "__main__":
     C.shot(NAME, (0.0, -3.0, 4.95), (0.0, 0.42, 0.05), 43)
     if "--draft" in sys.argv:
         sys.exit(0)
-    got = exact.layers(C.OUT, NAME, slabs + cords + bow, slabs + cords + bow, slabs + cords + bow)
+    got = exact.layers(C.OUT, NAME, slabs + cords + bow, slabs + cords + bow, slabs + cords + bow,
+                       [(["bed"], (CX - N * U / 2, CX + N * U / 2, CY - N * U / 2, CY + N * U / 2))])
     out = {"size_px": [S.W, S.H], "slabs": len(slabs), "pieces": len(cords), "crossings": len(cross), "tour": T,
            "leastSlabSeen": min(got[s]["part_seen"] for s in slabs), "leastPieceSeen": min(got[s]["part_seen"] for s in cords),
            "slabCentres_px": {s: got[s]["centre_px"] for s in slabs}, "pieceCentres_px": {s: got[s]["centre_px"] for s in cords}, "pieceSeen": {s: got[s]["part_seen"] for s in cords}}

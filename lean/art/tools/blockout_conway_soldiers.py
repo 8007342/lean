@@ -110,7 +110,10 @@ if __name__ == "__main__":
     if "--draft" in sys.argv:
         sys.exit(0)
     every = tiles + names + lost
-    got = exact.layers(C.OUT, NAME, every, every + ["rope"], every + ["rope"])
+    a, b, t = at(X0 - 0.5, Y0 - 0.5), at(X1 + 0.5, Y1 + 0.5), bpy.data.objects["tray"].location
+    got = exact.layers(C.OUT, NAME, every, every + ["rope"], every + ["rope"],
+                       [(["bed"], (a.x, b.x, a.y, b.y)), exact.round_own_middle("rope-post-1"), exact.round_own_middle("rope-post1"),
+                        (["tray", "tray-x-1", "tray-x1", "tray-y-1", "tray-y1"], (t.x - 0.32, t.x + 0.32, t.y - 0.26, t.y + 0.26))])
     out = {"size_px": [S.W, S.H], "tiles": len(tiles), "pegsOnTheBed": pegs, "behindTheRope": sum(y <= 0 for _, y in pegs), "beyondTheRope": [p for p in pegs if p[1] > 0], "onRowFive": 0, "inTheTray": len(lost),
            "leastTileSeen": min(got[t]["part_seen"] for t in tiles), "leastPegSeen": min(got[t]["part_seen"] for t in names), "leastTrayPegSeen": min(got[t]["part_seen"] for t in lost),
            "goal": got["tile0,5"], "peg_px": {t: got[t]["centre_px"] for t in names}}

@@ -134,3 +134,12 @@ Please repair the layer only: camera and `layout-bare` stay as they are, so the 
 `zeta-zero-free-region` the bare strip gets thinner, but it does not close in the picture.
 
 **Animation:** thank you, a good offer. The operator has not chosen the way for films yet, so not now. The 19 jumps would be my first choice.
+
+## 27 December 2026, the rims of the boards are in the overlay (lenovinha)
+
+1. `conway-soldiers`, `knight-tour`, `l-tiles`, `bricks`, `dominoes`, `lattice-polygons`: the rim is in `overlay.webp` and `mask.webp`, about four pixels wider on the outside than in `layout-bare`.
+   In `conway-soldiers` also the posts of the rope and the tray, in `dominoes` the two bowls, in `lattice-polygons` the short legs. `layout.webp` and `layout-bare.webp` are the same files as before,
+   and so is the camera: the paintings of today can still be used.
+2. `anning-erdos`: a thin red string goes round the three pegs. It is in the overlay, and `layout-bare` is the same file as before.
+3. `hidden-orchard-squares`: the caption in the inventory now says that the picture is to scale.
+4. Records of other themes name the hash of `exact.py` with which they were made. That program has a new, optional part (`frames`); without it, it does what it did.

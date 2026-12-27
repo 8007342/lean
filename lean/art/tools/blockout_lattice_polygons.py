@@ -113,7 +113,9 @@ if __name__ == "__main__":
     if "--draft" in sys.argv:
         sys.exit(0)
     every = rods + weights + octa + cords
-    got = exact.layers(C.OUT, NAME, every, every, every)
+    a, b = at(-0.3, -0.3), at(NC - 0.7, NR - 0.7)
+    got = exact.layers(C.OUT, NAME, every, every, every,
+                       [([f"net-frame{n}" for n in range(4)] + [f"net-leg{n}" for n in range(4)], (a.x, b.x, a.y, b.y))])
     out = {"size_px": [S.W, S.H], "cords": [NC, NR], "corners": P, "corner_px": [got[w]["centre_px"] for w in weights], "sidesOfTheFrame": len(octa), "seen": {n: got[n]["part_seen"] for n in every}}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(out, f, indent=1)

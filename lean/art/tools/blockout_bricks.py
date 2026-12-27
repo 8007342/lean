@@ -102,7 +102,8 @@ if __name__ == "__main__":
         sys.exit(0)
     laid = names[:-1]
     # the last brick hangs from the arm; it is exact too, so it is in the overlay
-    got = exact.layers(C.OUT, NAME, names + ruler, names + ruler + lines, names + ruler + lines)
+    got = exact.layers(C.OUT, NAME, names + ruler, names + ruler + lines, names + ruler + lines,
+                       [(["chest-x-1", "chest-x1", "chest-y-1", "chest-y1", "chest-floor"], (CX - COLS * U / 2 - 0.03, CX + COLS * U / 2 + 0.03, CY - ROWS * U / 2 - 0.03, CY + ROWS * U / 2 + 0.03))])
     out = {"size_px": [S.W, S.H], "chest": [1, ROWS, COLS], "brick": [1, 2, 3], "bricks": [{"at": p, "rowsByColumns": s, "laid": f"brick{i}" in laid, "px": got[f"brick{i}"]["centre_px"], "part_seen": got[f"brick{i}"]["part_seen"]} for i, (p, s) in enumerate(B)],
            "partsOfTheRuler": len(ruler), "leastRulerSeen": min(got[r]["part_seen"] for r in ruler)}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:

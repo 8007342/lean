@@ -19,10 +19,10 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_conway_soldiers.py",
-  "sha256": "a48f78561081c4853361503a1b17b9158efe649397109ddfdf254245aa5dd4c2",
+  "sha256": "71654d3571114d4d938f95819f649685313145773f89fc9d0b6cddc2bdd37fe4",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
-   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
   },
   "run": "blender-python lean/art/tools/blockout_conway_soldiers.py OUT_DIR",
   "files": {
@@ -36,11 +36,11 @@
    },
    "overlay": {
     "file": "lean/art/conway-soldiers/hero/overlay.webp",
-    "sha256": "c88be35a694b5d8fc00f9aefb8500446da590e535b58ec173b3b47a0cff1a8c7"
+    "sha256": "b13c0b38f81e9e02273e73c7d2beab5d8386ddc17eb2f039d439888679a71ff1"
    },
    "mask": {
     "file": "lean/art/conway-soldiers/hero/mask.webp",
-    "sha256": "030bccf745b30456bbba5f686ad9f77d2378135bb0fcc18bf47d38455ed6ea95"
+    "sha256": "288924428558106a658b2312507571ef49eaec5ba7cf7b73c229ec77356a5a3f"
    }
   }
  },
@@ -316,7 +316,7 @@
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
   "command": "magick PAINTING -resize '1600x1000!' lean/art/conway-soldiers/hero/overlay.webp -composite OUT",
-  "limits": "The two posts of the rope, the frame of the bed and the tray are painted. The rope of the overlay must end at the posts; if the painting moves them, reject it.",
+  "limits": "The two posts of the rope, the frame of the bed and the tray are painted. The rope of the overlay must end at the posts; if the painting moves them, reject it. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved. The same holds for the posts of the rope and the tray.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back."
  },
  "steps": [
