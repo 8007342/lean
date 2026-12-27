@@ -455,8 +455,8 @@
       "known": "This is textbook material. The difference of two solutions starts with no energy, and its energy cannot grow from nothing. Whether a smooth solution always exists is another question. With an outside force it can fail, by a Lean proof of September 2026. Without one, a proof that it can fail was announced in November 2026 and is not confirmed.",
       "elsewhere": {
         "formal": "exists",
-        "searched": "2026-12-23",
-        "text": "NavierStokesAndEuler proves it in Lean in three dimensions, for positive viscosity and on any finite stretch of time. That gives all times too. Ours covers every dimension and also viscosity zero.",
+        "searched": "2026-12-27",
+        "text": "Several Lean projects prove it in three dimensions, and these three did so before us. NavierStokesAndEuler allows an outside force and asks for viscosity above zero. theorem-b, by Konstantinos Tsantakos, uses the same definitions as we do, for viscosity above zero and without a force. That is a special case of ours. A project by Benjamin Frohman has no force, but it covers viscosity zero too. It also says how the pressures can differ. Ours covers every dimension, and a force also when the viscosity is zero.",
         "made": "Stated, split into lemmas and proved here by cloud agents (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -468,6 +468,16 @@
             "label": "NavierStokesAndEuler: uniqueness",
             "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/PeriodicViscosityUniqueness.lean#L65",
             "note": "The three-dimensional theorem. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "theorem-b: community_unique_velocity",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5/TheoremB/CommunityUnique.lean#L389",
+            "note": "Dated 13 September 2026, public since 13 November. Like ours, it is about the velocity at all times t ≥ 0. Apache-2.0. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "periodic-navier-stokes-smooth-uniqueness",
+            "url": "https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness/tree/2b8a065347",
+            "note": "Lean, by Benjamin Frohman, from November 2026, Apache-2.0. The theorem is eq_of_same_data, with its own definition of a solution up to a time T. We read the statement in the source and did not build it."
           },
           {
             "label": "Navier–Stokes existence and smoothness on Wikipedia",
