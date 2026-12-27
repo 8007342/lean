@@ -1,0 +1,667 @@
+{
+ "id": "np-complete-fast",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A decision problem",
+   "math": "A decision problem gives [[b|an answer, yes or no,]] to [[a|every finite string of bits.]]",
+   "lean": {
+    "from": "DecisionProblem",
+    "mark": {
+     "a": "List Bool",
+     "b": "→ [[Bool]]"
+    }
+   },
+   "explain": "A bit is 0 or 1. Lean calls the two values of `Bool` `false` and `true`. A `List Bool` is a finite string of them, such as 1011. The arrow means: for every such string there is one answer. Here `true` is yes and `false` is no.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "1011",
+     "0",
+     "",
+     "110"
+    ]
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Every finite string is allowed, also the empty one.",
+     "here": "A question about numbers or pictures must first be written in bits. That is not part of this definition."
+    }
+   ],
+   "ask": "Does this give exactly one answer, yes or no, to every finite string of bits, also to the empty one?"
+  },
+  {
+   "kind": "definition",
+   "title": "The machine",
+   "math": "There is [[a|a machine with stacks]] that answers the question [[b|$f$]] for every input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Nonempty (Turing.[[TM2]]ComputableInPolyTime",
+     "b": "Computability.encodingBoolBool.encode [[f]]"
+    }
+   },
+   "explain": "A stack is a pile: only the top symbol can be seen or taken off. The machine has finitely many stacks, each as tall as needed, a finite program and a finite internal state. `TM2` is the name of this kind of machine in Mathlib, the public library of Lean. `Nonempty` says that such a machine exists.",
+   "picture": {
+    "type": "stacks",
+    "input": "1011"
+   },
+   "miss": [
+    {
+     "words": "Nonempty",
+     "text": "There is one machine for all inputs.",
+     "here": "It is not a new machine for each length or for each string."
+    },
+    {
+     "words": "TM2",
+     "text": "A Turing machine usually has a tape. This one has stacks.",
+     "here": "Two stacks can do the work of a tape. That is well known, but we have not proved it here."
+    }
+   ],
+   "ask": "Is it one machine that must answer every input, and not a different machine for each input?"
+  },
+  {
+   "kind": "definition",
+   "title": "Input and output",
+   "math": "The machine starts with [[a|the string itself]] on its input stack. It ends with [[b|one bit, the answer,]] on its output stack.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "(Computability.encodingList Bool).encode",
+     "b": "Computability.encodingBoolBool.encode"
+    }
+   },
+   "explain": "Lean must be told how the input and the answer are written on the stacks. `encodingList Bool` writes a string as it is, bit by bit. `encodingBoolBool` writes the answer as one bit. One stack may serve for both. All other stacks are empty at the start and at the end.",
+   "picture": {
+    "type": "stacks",
+    "input": "011"
+   },
+   "miss": [
+    {
+     "words": "(Computability.encodingList Bool).encode",
+     "text": "The way of writing the input fixes its length.",
+     "here": "Here each bit is one symbol. So the length of the input is the number of its bits."
+    }
+   ],
+   "ask": "Is the input written bit by bit, so that its length is the number of its bits?"
+  },
+  {
+   "kind": "definition",
+   "title": "How many steps",
+   "math": "The number of steps is [[a|at most $q(n)$ for one polynomial $q$,]] where $n$ is the length of the input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Turing.TM2[[ComputableInPolyTime]]"
+    }
+   },
+   "explain": "A polynomial is a sum of terms such as $5$, $3n$ or $2n^4$. `PolyTime` in the name stands for polynomial time. In Mathlib’s definition one polynomial must serve for all inputs. The machine must stop within that many steps, with the right answer.",
+   "picture": {
+    "type": "growth",
+    "sizes": [
+     10,
+     20,
+     40
+    ]
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "Any polynomial is allowed, also $n^{100}$.",
+     "here": "So “quick” is a rough word here. A machine with $n^{100}$ steps would be useless in practice."
+    }
+   ],
+   "ask": "Must one and the same polynomial bound the steps for every input, whatever its length?"
+  },
+  {
+   "kind": "definition",
+   "title": "A question about two strings",
+   "math": "The checker $R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "c": "Computability.encodingBoolBool.encode",
+     "a": "[[(Computability.encodingList Bool) (Computability.encodingList Bool)]]).encode",
+     "b": "Computability.encodingProd"
+    }
+   },
+   "explain": "`encodingProd` writes the two strings one after the other. Each bit gets a mark that says from which string it is. So the machine always knows where $x$ ends.",
+   "picture": {
+    "type": "pairing",
+    "x": "1011",
+    "w": "010"
+   },
+   "miss": [
+    {
+     "words": "encodingProd",
+     "text": "With the marks there are four symbols: 0 and 1 from $x$, 0 and 1 from $w$.",
+     "here": "Without marks, 1 and 01 would look the same as 10 and 1."
+    }
+   ],
+   "ask": "Can the machine always tell which bits are from x and which are from w?"
+  },
+  {
+   "kind": "definition",
+   "title": "The time for two strings",
+   "math": "[[a|There is one machine]] that answers [[b|$R$]] for every $x$ and $w$. Its steps are at most [[c|a polynomial]] in the length of $x$ plus the length of $w$.",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "a": "Nonempty",
+     "c": "Turing.TM2[[ComputableInPolyTime]]",
+     "b": "Computability.encodingBoolBool.encode [[R]]"
+    }
+   },
+   "explain": "This is the same condition as for one string. Only the input is longer now: it holds both strings. The machine must stop for every pair, also if $w$ is of no use. The answer is again one bit.",
+   "picture": {
+    "type": "pairing",
+    "x": "10110",
+    "w": "0111"
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "The time is counted in both lengths together, not in the length of $x$ alone.",
+     "here": "In the definition of NP the length of $w$ is limited. So there the time is also a polynomial in the length of $x$."
+    }
+   ],
+   "ask": "Is the time counted in the sum of both lengths, for every pair of strings?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class P",
+   "math": "P is the set of all [[a|decision problems $L$]] [[b|that one machine answers in polynomial time.]]",
+   "lean": {
+    "from": "P",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "IsPolyTime L"
+    }
+   },
+   "explain": "The curly brackets read “the set of all $L$ such that”. The letter $L$ stands for a decision problem. A member of P is a whole question, with its answers for all strings. It is not one string.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "10",
+     "01",
+     "111",
+     "0010"
+    ]
+   },
+   "miss": [],
+   "ask": "Is P the set of all yes-or-no questions that a machine can answer in polynomial time, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "A certificate",
+   "math": "[[a|There is a string $w$]] such that [[b|the checker $R$ accepts $x$ together with $w$.]] We call $w$ a certificate.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∃ [[w : List Bool]]",
+     "b": "R (x, w) = true"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”. `R (x, w) = true` says that the checker answers yes for $x$ and $w$. Nothing is said about how to find $w$. It only has to exist.",
+   "picture": {
+    "type": "sudoku",
+    "puzzle": "0400 1000 0030 0002",
+    "filled": "2413 1324 4231 3142"
+   },
+   "miss": [
+    {
+     "words": "∃ w : List Bool",
+     "text": "The certificate is not computed by anybody.",
+     "here": "NP is about how quick it is to check a certificate, not how quick it is to find one."
+    }
+   ],
+   "ask": "Does the certificate only have to exist, with nothing said about how to find it?"
+  },
+  {
+   "kind": "definition",
+   "title": "Certificates are short",
+   "math": "The length of $w$ is [[a|at most $p(n)$, where $n$ is the length of $x$]] and [[b|$p$ is a polynomial.]]",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "w.length ≤ p.eval x.length",
+     "b": "∃ [[p : Polynomial ℕ]]"
+    }
+   },
+   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The coefficients of $p$ are natural numbers, 0, 1, 2 and so on: that is the ℕ.",
+   "picture": {
+    "type": "limit",
+    "x": "1011",
+    "lengths": [
+     0,
+     5,
+     8,
+     10
+    ]
+   },
+   "miss": [
+    {
+     "words": "p.eval x.length",
+     "text": "The limit is taken at the length of $x$, not of $w$.",
+     "here": "Without a limit, a very long $w$ would give the checker as much time as it likes. Then NP would be far too large."
+    }
+   ],
+   "ask": "Is the length of w limited by a polynomial in the length of x, and not in its own length?"
+  },
+  {
+   "kind": "definition",
+   "title": "Yes exactly when",
+   "math": "[[a|For every $x$,]] [[b|the answer $L(x)$ is yes exactly when]] such a $w$ exists.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∀ x,",
+     "b": "L x = true ↔"
+    }
+   },
+   "explain": "The sign ↔ reads “exactly when”. So it says two things. If the answer is yes, the checker accepts some $w$. If the answer is no, the checker accepts no $w$ at all.",
+   "picture": {
+    "type": "divisors",
+    "yes": 15,
+    "no": 13
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "Yes and no are not treated in the same way.",
+     "here": "A yes needs one accepted $w$. For a no, every $w$ must be refused, and nothing short has to show it."
+    }
+   ],
+   "ask": "Must a yes have a certificate that is accepted, and must a no have none?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class NP",
+   "math": "NP is the set of all [[a|decision problems $L$]] with [[b|a checker $R$]] [[c|that runs in polynomial time,]] and one polynomial $p$. What they must do was on the last three cards.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "∃ [[R : (List Bool × List Bool) → Bool]]",
+     "c": "IsPolyTimeVerifier R"
+    }
+   },
+   "explain": "`(List Bool × List Bool) → Bool` is a yes-or-no question about two strings. In the Lean, $p$ and $R$ stand before `∀ x`. So the same polynomial and the same checker serve for all $x$.",
+   "picture": {
+    "type": "serve",
+    "strings": [
+     "1011",
+     "01",
+     "111"
+    ]
+   },
+   "miss": [
+    {
+     "words": "∃ p : Polynomial ℕ, ∃ R",
+     "text": "The order matters. First $p$ and $R$ are chosen, then comes “for every $x$”.",
+     "here": "If each $x$ could have its own $R$, every question would be in NP."
+    }
+   ],
+   "ask": "Do one polynomial and one checker have to work for all x?"
+  },
+  {
+   "kind": "definition",
+   "title": "A rule from strings to strings",
+   "math": "[[a|The rule $f$ makes one string of bits from every string of bits.]] [[b|A machine starts with $x$ on its input stack, and ends with $f(x)$ on its output stack.]]",
+   "lean": {
+    "from": "IsPolyTimeStringFunction",
+    "mark": {
+     "a": "(f : List Bool → List Bool) : Prop",
+     "b": "(Computability.encodingList Bool).encode\n    (Computability.encodingList Bool).encode\n    f"
+    }
+   },
+   "explain": "`List Bool → List Bool` reads “from a string of bits to a string of bits”. The first `encode` is for the input, the second for the output. Both write a string as it is, bit by bit.",
+   "picture": {
+    "type": "rewrite",
+    "input": "0110"
+   },
+   "miss": [
+    {
+     "words": "List Bool → List Bool",
+     "text": "The result is a whole string, not an answer yes or no.",
+     "here": "It may be shorter or longer than the input, and it may be empty."
+    }
+   ],
+   "ask": "Does the machine start with the string x itself, and leave the whole string f(x) at the end?"
+  },
+  {
+   "kind": "definition",
+   "title": "One machine, in polynomial time",
+   "math": "[[a|There is one machine]] that computes $f(x)$ for every string $x$. Its number of steps is [[b|at most a polynomial in the length of $x$.]]",
+   "lean": {
+    "from": "IsPolyTimeStringFunction",
+    "mark": {
+     "a": "Nonempty (Turing.[[TM2]]ComputableInPolyTime",
+     "b": "Turing.TM2[[ComputableInPolyTime]]"
+    }
+   },
+   "explain": "This is the same condition as for a question with the answer yes or no. Only the output is another one: a string in the place of one bit. `Nonempty` says that such a machine exists.",
+   "picture": {
+    "type": "growth",
+    "sizes": [
+     10,
+     20,
+     40
+    ]
+   },
+   "miss": [
+    {
+     "words": "ComputableInPolyTime",
+     "text": "The time is counted in the length of the input $x$, not of the output $f(x)$.",
+     "here": "The machine must also write $f(x)$ within this time."
+    }
+   ],
+   "ask": "Is it one machine and one polynomial for all strings, with the time counted in the length of the input?"
+  },
+  {
+   "kind": "definition",
+   "title": "One rule for all strings",
+   "math": "“$A$ reduces to $B$” begins like this: [[a|there is a rule $f$ from strings to strings]] [[b|that a machine computes in polynomial time.]]",
+   "lean": {
+    "from": "PolyTimeManyOneReduces",
+    "mark": {
+     "a": [
+      "(A B : DecisionProblem) : Prop",
+      "∃ f : List Bool → List Bool,"
+     ],
+     "b": "IsPolyTimeStringFunction f ∧"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”, and ∧ reads “and”. In the Lean, $f$ stands before `∀ x`. So the same $f$ serves for every string $x$. `Prop` says that this is a condition on $A$ and $B$.",
+   "picture": {
+    "type": "reduce",
+    "show": "rule"
+   },
+   "miss": [
+    {
+     "words": "∃ f",
+     "text": "$f$ need not be reversible, and it need not reach every string.",
+     "here": "It may turn many strings into the same one. Nothing on this card or the next one forbids it."
+    },
+    {
+     "words": "IsPolyTimeStringFunction f",
+     "text": "Without the limit on the time, this would say very little.",
+     "here": "Then $f$ could find the answer to $A$ itself, however long that takes, and write a string with this answer for $B$."
+    }
+   ],
+   "ask": "Is it one rule f for all strings, and must a machine compute it in polynomial time?"
+  },
+  {
+   "kind": "definition",
+   "title": "The same answer",
+   "math": "[[a|For every string $x$:]] [[b|the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.]]",
+   "lean": {
+    "from": "PolyTimeManyOneReduces",
+    "mark": {
+     "a": "∀ x,",
+     "b": "A x = true ↔ B (f x) = true"
+    }
+   },
+   "explain": "`A x` is the answer of $A$ for the string $x$, and `true` is yes. `B (f x)` is the answer of $B$ for the new string. The sign ↔ reads “exactly when”.",
+   "picture": [
+    {
+     "type": "reduce",
+     "show": "right"
+    },
+    {
+     "type": "reduce",
+     "show": "wrong"
+    }
+   ],
+   "miss": [
+    {
+     "words": "↔",
+     "text": "The sign goes both ways.",
+     "here": "So a yes must become a yes, and a no must become a no. Every string has one of the two answers."
+    },
+    {
+     "words": "B (f x)",
+     "text": "$B$ is asked about $f(x)$, not about $x$.",
+     "here": "It is asked once, and its answer is taken as it is."
+    }
+   ],
+   "ask": "Must a yes become a yes and also a no become a no, for every string x?"
+  },
+  {
+   "kind": "definition",
+   "title": "NP-hard",
+   "math": "A problem $B$ is NP-hard if [[a|every problem $A$ in NP]] [[b|reduces to $B$ in polynomial time.]]",
+   "lean": {
+    "from": "NPHard",
+    "mark": {
+     "a": "∀ A ∈ NP,",
+     "b": "PolyTimeManyOneReduces A B"
+    }
+   },
+   "explain": "The sign ∀ reads “for every”. So this is one condition for each problem in NP. “Reduces” is the relation from the last two cards: a quick rule turns questions of $A$ into questions of $B$.",
+   "picture": {
+    "type": "manyone"
+   },
+   "miss": [
+    {
+     "words": "PolyTimeManyOneReduces A B",
+     "text": "The word “reduces” goes from $A$ to $B$, so $B$ is the harder one.",
+     "here": "Whoever can answer $B$ can answer $A$ too, with the quick rule. “Harder” means at least as hard."
+    },
+    {
+     "words": "∀ A ∈ NP",
+     "text": "Nothing here says that $B$ itself is in NP.",
+     "here": "That is the other half of “NP-complete”, on the next card."
+    }
+   ],
+   "ask": "Is every problem in NP turned into B, and not B into every problem in NP?"
+  },
+  {
+   "kind": "definition",
+   "title": "NP-complete",
+   "math": "A problem $B$ is NP-complete if [[a|$B$ is in NP]] and [[b|$B$ is NP-hard.]]",
+   "lean": {
+    "from": "NPComplete",
+    "mark": {
+     "a": "B ∈ NP",
+     "b": "NPHard B"
+    }
+   },
+   "explain": "The sign ∧ reads “and”. So there are two conditions, and both must hold. A yes of $B$ is quick to check, and every problem in NP reduces to $B$.",
+   "picture": {
+    "type": "halves"
+   },
+   "miss": [
+    {
+     "words": "∧",
+     "text": "Two halves are asked for, and one alone is not enough.",
+     "here": "The word is often used as if it only meant “hard”."
+    }
+   ],
+   "ask": "Does NP-complete ask for both: that B is in NP, and that every problem in NP reduces to B?"
+  },
+  {
+   "kind": "piece",
+   "title": "An NP-complete problem",
+   "math": "Let $B$ be [[a|a decision problem]] that is [[b|NP-complete.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{B : DecisionProblem}",
+     "b": "(hB : NPComplete B)"
+    }
+   },
+   "explain": "This is the only condition of the theorem. `hB` is only a name for it. The theorem speaks about every $B$ of this kind.",
+   "picture": {
+    "type": "never"
+   },
+   "miss": [
+    {
+     "words": "NPComplete B",
+     "text": "The Lean does not say that there is an NP-complete problem.",
+     "here": "That there is one is the theorem of Cook and Levin. We have not proved it, and we show no such problem.",
+     "level": "changes"
+    }
+   ],
+   "ask": "Is it a condition that B is NP-complete, with no claim that such a problem exists?"
+  },
+  {
+   "kind": "piece",
+   "title": "If B is fast, all of NP is",
+   "math": "If [[a|$B$ is in P,]] then [[b|P and NP are the same class.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(B ∈ P ↔",
+     "b": "P = NP) ∧"
+    }
+   },
+   "explain": "“Fast” means in P: one machine answers in polynomial time. `P = NP` says that the two sets have the same members. That P lies inside NP always holds. So the news is that every problem in NP is in P. The sign ↔ gives a second direction, which is on the next card.",
+   "picture": {
+    "type": "relay"
+   },
+   "miss": [
+    {
+     "words": "B ∈ P",
+     "text": "In P does not mean quick in practice.",
+     "here": "Any polynomial is allowed as a limit, also $n^{100}$."
+    },
+    {
+     "words": "(hB : NPComplete B)",
+     "text": "For this direction only one half of the condition is needed.",
+     "here": "It is enough that $B$ is NP-hard. $B$ need not be in NP."
+    }
+   ],
+   "ask": "Does this say what would follow if B were in P, and not that B is in P?"
+  },
+  {
+   "kind": "piece",
+   "title": "Exactly when",
+   "math": "$B$ is in P [[a|exactly when]] P and NP are equal.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "B ∈ P [[↔]] P = NP"
+    }
+   },
+   "explain": "The sign ↔ reads “exactly when”. So the other direction is claimed too: if P and NP are equal, then $B$ is in P. This is said for every NP-complete $B$. So all of them are in P, or none is.",
+   "picture": {
+    "type": "twocases"
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "The Lean does not say which side is true, or that one is.",
+     "here": "It says that both are true or both are false. Whether P equals NP is not known.",
+     "level": "changes"
+    }
+   ],
+   "ask": "Does the Lean only join the two sides, without saying that either of them is true?"
+  },
+  {
+   "kind": "piece",
+   "title": "NP, said with one problem",
+   "math": "[[a|For every decision problem $A$:]] [[b|$A$ is in NP exactly when]] [[c|$A$ reduces to $B$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ A : DecisionProblem,",
+     "b": "A ∈ NP ↔",
+     "c": "PolyTimeManyOneReduces A B"
+    }
+   },
+   "explain": "One direction is the definition of NP-hard. The other one says: what reduces to $B$ is in NP. Together, the problems in NP are those that reduce to $B$, and no others.",
+   "picture": {
+    "type": "sameset"
+   },
+   "miss": [
+    {
+     "words": "PolyTimeManyOneReduces A B",
+     "text": "The questions of $A$ become questions of $B$.",
+     "here": "With the two exchanged, this would be a claim about the problems that $B$ reduces to."
+    }
+   ],
+   "ask": "Is it claimed for every decision problem A, also for one that is not in NP?"
+  },
+  {
+   "kind": "piece",
+   "title": "Another NP-complete problem",
+   "math": "[[a|For every problem $C$ in NP:]] if [[b|$B$ reduces to $C$,]] then [[c|$C$ is NP-complete.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ C ∈ NP,",
+     "b": "PolyTimeManyOneReduces B C →",
+     "c": "→ [[NPComplete C]]"
+    }
+   },
+   "explain": "The sign → reads “if …, then …”. $B$ is already NP-complete. So one reduction from $B$ is enough for $C$, and the whole theorem holds for $C$ as well.",
+   "picture": {
+    "type": "handon"
+   },
+   "miss": [
+    {
+     "words": "PolyTimeManyOneReduces B C",
+     "text": "The reduction goes from the known problem $B$ to the new problem $C$.",
+     "here": "A reduction from $C$ to $B$ would show nothing new. Every $C$ in NP has one."
+    },
+    {
+     "words": "∀ C ∈ NP",
+     "text": "$C$ must be in NP. That does not follow from the reduction.",
+     "here": "Without it, $C$ would only be NP-hard."
+    }
+   ],
+   "ask": "Must the questions of B be turned into questions of C, and must C be in NP?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $B$ be NP-complete.]] [[b|Then $B$ is in P exactly when P = NP, and a problem is in NP exactly when it reduces to $B$.]] [[c|And each $C$ in NP to which $B$ reduces is NP-complete.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hB : NPComplete B)",
+     "b": [
+      "(B ∈ P ↔ P = NP) ∧",
+      "(∀ A : DecisionProblem, A ∈ NP ↔ PolyTimeManyOneReduces A B) ∧"
+     ],
+     "c": "(∀ C ∈ NP, PolyTimeManyOneReduces B C → NPComplete C)"
+    }
+   },
+   "explain": "These are all the pieces together. The two signs ∧ join three claims, and all three are made. All of them stand under the one condition that $B$ is NP-complete.",
+   "picture": {
+    "type": "implies",
+    "if": "B is NP-complete",
+    "then": "all three claims hold",
+    "not": "B is only in NP"
+   },
+   "miss": [
+    {
+     "words": "P = NP",
+     "text": "This does not say that P and NP are equal, and not that they are different.",
+     "here": "Which of the two is true is the prize problem, and nobody knows.",
+     "level": "changes"
+    },
+    {
+     "words": "hB",
+     "text": "If $B$ is only in NP, the theorem says nothing about $B$.",
+     "here": "The question that always says no is an example. It is in P, and nothing follows for other questions."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: three claims, all under the condition that B is NP-complete?"
+  },
+  {
+   "kind": "source",
+   "title": "Known, and not new in Lean",
+   "math": "If $B$ is NP-complete, then $B$ is in P exactly when P = NP. The problems in NP are those that reduce to $B$. If $B$ reduces to a $C$ in NP, then $C$ is NP-complete.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is a textbook fact. Stephen Cook’s text for Clay has the third part, and the first in one direction. Others proved all three parts in Lean before us, in the project pvsnp of make.fun. Frank J. Balbach has two of them in Isabelle, since January 2023. We read the statements and built none of them. The definitions here were written for this project, by AI agents.",
+   "miss": [],
+   "ask": "Are these the usual facts about NP-complete problems, with nothing left out?",
+   "unsure": "If you have not met NP-complete problems before, “Not sure” is the right answer."
+  }
+ ]
+}

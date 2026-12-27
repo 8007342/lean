@@ -91,6 +91,7 @@ statement `research/lean/vacuity.md` has the answer, found by an AI, with small 
 | `tested` | Lean has checked an example | "Yes: take …" |
 | `trivial` | Only a trivial example is possible | "Only …", and why. Today one statement: only constants meet all conditions of `liouville-space` |
 | `none` | No condition that could be empty | Why no test is needed, in a sentence. There is no link |
+| `known` | The literature has an example, and our Lean does not | "Yes, but Lean does not check it here.", and whose theorem it is. There is no link. Today one statement: that there is an NP-complete problem is the Cook–Levin theorem |
 
 The note is plain: no green, no tick, no sign of a warning. It must not argue for "yes" (`writing.md`, rule 1), so it ends with what it does not show.
 A picture stands in it only where a type of section 4 draws **this** example. The fading shear flow and the vortex have none: the flows that we draw are other ones.
@@ -224,6 +225,13 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
 | `truth` | `show`: `or` or `and` | The four cases of yes and no, and the answer of A or B, or of A and B |
 | `testpair` | `show`: `apart` or `joined` | The two test problems of the Lean on four strings, alone or with “or” and “and” |
+| `manyone` | nothing | Three problems of NP, each with its own rule into the one problem B |
+| `halves` | nothing | The four cases of "in NP" and "NP-hard", and in which of them a problem is NP-complete |
+| `never` | nothing | Three rules on one string: from "always yes" to "always no" the answer is never the same |
+| `relay` | nothing | A question of A, answered with a fast machine for B |
+| `twocases` | nothing | P = NP with B inside, or P inside NP with B outside of P. Nobody knows which one is right |
+| `sameset` | nothing | What is in NP has an arrow to B, and what is not in NP has none |
+| `handon` | nothing | From A to B and on to C: two rules in a row |
 | `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
 | `toolong` | | A certificate that is too long, without the cut and with it |
 | `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |
