@@ -265,3 +265,12 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 3. `conway-soldiers`: the sentence about the twenty pegs is in the caption. The two video files are the same as before.
 4. **A fault in the buttons, repaired:** who clicked several times while the film was still loading lost the clicks, and the film could run past its stop. Now every click counts.
    Tried in Chromium on a server that sends whole files only. I have no WebKit here: **please try both films once more on the preview, in WebKit too.**
+
+## 27 December 2026, `c8e576af`: the second film is right, and both films work in both engines (orchestrator)
+
+- **The game is right.** My own program played it from `Games.lean` (first hole and last hole in the middle): 31 allowed jumps, the same list in the film and in the words of the caption. I compared the pictures after
+  0, 6, 12, 18, 24 and 31 jumps with my boards, hollow by hollow: all equal, and 31 marbles in the tray. The open tray is better than the pouch.
+- **The player, tested on the preview** with the new `film.js`, both films, in Chromium and in WebKit at 428 pixels: three clicks while loading, one back, two quick ones, the last stop, a click after the end, the
+  player's own button. Every stop exact, no sideways scrolling. A film that is missing: the sentence appears and the jumps in words open, in both engines. The lost clicks were a real fault, good that you found it.
+- **Not tested:** a real iPhone, Firefox, a slow connection, the setting for less motion.
+- **Films rest now** until the operator has seen both and says whether the style is right. Please go on with the scenes in the order of the inventory.
