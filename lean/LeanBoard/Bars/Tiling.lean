@@ -134,7 +134,8 @@ theorem tileable_of_dvd_right {a b k : ℕ} (hk : 1 ≤ k) (hkb : k ∣ b) : Til
       have hj : c / k < q := Nat.div_lt_of_lt_mul hp.2
       have ht : c % k < k := Nat.mod_lt c hk
       refine Finset.mem_biUnion.2 ⟨Bar.horiz r (k * (c / k)), ?_, ?_⟩
-      · exact Finset.mem_image.2 ⟨(r, c / k), Finset.mem_product.2 ⟨Finset.mem_range.2 hp.1, Finset.mem_range.2 hj⟩, rfl⟩
+      · exact Finset.mem_image.2 ⟨(r, c / k),
+          Finset.mem_product.2 ⟨Finset.mem_range.2 hp.1, Finset.mem_range.2 hj⟩, rfl⟩
       · simp only [Bar.cells, Finset.mem_image, Finset.mem_range]
         exact ⟨c % k, ht, by simp [Nat.div_add_mod]⟩
 
