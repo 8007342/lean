@@ -338,3 +338,18 @@ test('bold and italic marks become HTML, and no reader sees their stars', async 
     assert.doesNotMatch(text, /\*\*/, p.id);
   }
 });
+
+test('lines that start with a dash in an explanation are a real list on the page', () => {
+  let lists = 0;
+  for (const p of problems) {
+    const f = join(ROOT, `lean/explain/${p.id}.md`);
+    if (!existsSync(f)) continue;
+    const items = (readFileSync(f, 'utf8').match(/^- /gm) ?? []).length;
+    if (!items) continue;
+    lists++;
+    const html = read(`site/p/${p.id}/index.html`);
+    assert.doesNotMatch(html, /<p[^>]*>- /, p.id);
+    assert.ok((html.match(/<li>/g) ?? []).length >= items, p.id);
+  }
+  assert.ok(lists > 0);
+});

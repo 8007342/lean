@@ -5,9 +5,10 @@ import LeanBoard.Defs.Curl
 # Statement: spin can grow without end, and still nothing breaks
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
-Known mathematics: a flow of the kind that DiPerna and Majda used; see also Bardos and Titi (2010,
-https://doi.org/10.3934/dcdss.2010.3.185). Stated for this project, with the definitions of the Clay statements. It is
-not the prize problem, which is about viscosity above 0.
+Known mathematics. The flow is of a kind credited to DiPerna and Majda (1987). Yudovich (2000,
+https://doi.org/10.1063/1.1287066) is credited with the growth of its vorticity without end. For both see Bardos and
+Titi (2010, https://doi.org/10.3934/dcdss.2010.3.185). Stated for this project, with the definitions of the Clay
+statements. It is not the prize problem, which is about viscosity above 0.
 -/
 
 namespace ClayNavierStokes
