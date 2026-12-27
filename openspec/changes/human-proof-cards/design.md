@@ -105,11 +105,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `remainders` | `show`: `primes`, `add`, `nonzero`, `equation`, and its numbers | Remainders modulo p, and which primes have a solution of xⁿ + yⁿ = zⁿ |
 | `region` | `show`: `widths` (with `at`), `height`, `edge`; optional `c` | The region without zeros, to scale. The power of the logarithm and the least height come from the Lean |
 | `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows |
-| `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up |
+| `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up. For a set of times the caption names it: a time in `J`, or from 0 to `T` with or without the end |
 | `step` | | The derivative of v along u: v at a point, and a step further |
 | `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
 | `matrix` | `a`: 2 or 3 rows of whole numbers | The derivatives of a linear v, the diagonal marked, and its sum |
-| `timeaxis` | `rows`: one to three pairs [words, Lean], or `zoom: 2` | From which time on something is asked. If time 0 is in is read from the Lean: `≥ 0`, `> 0`, `v x 0 =`. `zoom`: time t of the new flow and ℓ²t of the old one |
+| `timeaxis` | `rows`: one to three pairs [words, Lean], or `sets: true`, or `zoom: 2` | At which times something is asked. The ends are read from the Lean: `≥ 0`, `> 0`, `v x 0 =`, `Icc 0 T`, `Ico 0 T`, and `T'` where the Lean says `T' > T`. For `∈ J` and `×ˢ J` an example is drawn, and the caption says so. `sets`: three examples of a set of times `J`. `zoom`: time t of the new flow and ℓ²t of the old one |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
