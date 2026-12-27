@@ -142,6 +142,8 @@ def build():
     f = [profile(u, STEP) for u in us]
     mirror = min(max(abs(profile(1 - u, p) - y) for u, y in zip(us, f)) for p in range(360))
     assert mirror < 0.004, "the wave on the wall has no front and no back"
+    # what touches an exact thing is exact too: the whole strip, and the cream picture on the wall inside its plain frame
+    over += ["wall-picture", "strip"] + [f"frame{k}" for k in range(3)] + [f"hole{k}{s}" for k in range(n) for s in (-1, 1)]
     return over
 
 

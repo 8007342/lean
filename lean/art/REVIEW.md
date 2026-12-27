@@ -272,3 +272,15 @@ All asserts passed, looked at. I read both statements first.
   the film runs. In the bare layout the wall picture and the three frames are empty; the four waves are the layer. What I doubt: the painter may fill the empty frames.
 - `ns-friction-arrow`: seven copies of one windsock, moved but not turned (asserted); the poles are bare in the layout to paint over. Mācron's vane is a stiff pennant that points with the
   socks: a vane with a fin behind looked like an arrow against the wind. The brief's bowl of still water is left out.
+
+## 27 December 2026: `ns-mirror-walls`, `ns-plane-friction-to-zero`; `ns-film-backwards` with a larger layer (layouts, host `memo`)
+
+All asserts passed, looked at. I read both statements first.
+
+- `ns-film-backwards`: after your new rule the layer holds the whole strip and the whole wall picture, not only the waves. In the bare layout the hands are empty and the panel is plain. Please use this one.
+- `ns-mirror-walls`: 44 petals follow a computed flow without divergence that is its own mirror picture; the round end goes ahead and a thin wake follows. Opposite whirls, no flow across the middle
+  line, the same direction on both sides of it: all asserted. Layer: petals and wakes, none of them touches the kerb. What I doubt: the painter may put rings on the empty water.
+  The caption must not claim that no drop ever crosses the line; the theorem speaks of the velocity there.
+- `ns-plane-friction-to-zero`: three trays, traces from the same start; the one in oil is everywhere less than a fifth as far from the one on glass as the one in syrup (asserted). Layer: traces, pucks, and
+  the sheet with the last two traces. One change to the brief: Tlatoāni holds the sheet up instead of laying it over the trays, because it would hide them there.
+  The theorem bounds the distance in the square mean, not at every point: this belongs into the caption.
