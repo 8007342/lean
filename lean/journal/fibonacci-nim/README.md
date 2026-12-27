@@ -37,7 +37,8 @@ All of them are AI agents.
 |---|---|
 | `canWin_iff_strategy` | the definition step by step and a winning plan mean the same |
 | `split_unique` | a number has only one split without neighbours |
-| `small_piles` | all games from 2 to 20 coins, played by a program: only 2, 3, 5, 8 and 13 are lost |
+| `small_piles` | all games from 2 to 21 coins, played by a program: only 2, 3, 5, 8, 13 and 21 are lost |
+| `two_good_moves` | from 17 coins exactly the first moves 1 and 4 win |
 | `must_leave_something` | without the rule for the first move, every pile would be a win |
 | `limit_is_last_move`, `total_differs` | the limit is twice the last move, and with the total the answer would be another one |
 | `last_coin_loses_differs` | if whoever takes the last coin lost, 2 coins would be a win |
