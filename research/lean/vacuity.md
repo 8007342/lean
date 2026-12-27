@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 56 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 57 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 30 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 31 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -28,6 +28,7 @@ statement says what its title says.
 | `Bonse` | a number with the property of 30; `n` at least 4 | tested before | `Bonse/Test.lean`: the ten numbers 1, 2, 3, 4, 6, 8, 12, 18, 24, 30; and `n = 4`, `n = 5` | the inequality is false for `n = 1, 2, 3`, proved. 60 does not have the property, because of 49, proved |
 | `ClassicalZeroFree` | height at least 3, inside the region | tested here | for every `c > 0` the region has points with `1/2 ≤ Re s < 1` | not only the known half-plane `Re s ≥ 1` |
 | `ClayDefinitionsSane` | none that could be empty (`c ≠ 0`) | no test needed | it is itself a set of tests of the definitions | two of its five parts say that no solution exists |
+| `ConwaySoldiers` | none; the armies for the rows 1 to 4 are part of the claim | tested before | `Soldiers/Moves.lean`: games with 2, 4, 8 and 20 pegs, played by Lean | if the jumped peg stayed on the board, two pegs would reach row 5, proved. A jump over an empty square or onto a peg is no move, proved |
 | `EnergyCancellation` | field without divergence; `v` with compact support | tested here | a wind `(1 + y², 0)` and a smooth bump | the function under the integral is not 0 everywhere, so gain and loss really cancel |
 | `Enstrophy` | a periodic solution in the plane | tested here | the exact solution `e^(-4π²νt) (sin 2πy, 0)`, checked without an existence theorem | its vorticity at the origin is never 0 |
 | `Erdos1084EasyUpperD2` | `n ≠ 0` | tested here | `n = 2` | `f` is a supremum, which Lean sets to 0 if there is no bound; there is a bound, and `f 2 2 ≥ 1` |
@@ -91,6 +92,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 56 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 57 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

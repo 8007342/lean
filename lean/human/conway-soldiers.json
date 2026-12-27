@@ -1,0 +1,228 @@
+{
+ "id": "conway-soldiers",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "Pegs and directions",
+   "math": "The board is graph paper without end. [[a|Armies $A$ and $B$ are finite sets of squares: those with a peg.]] A move has [[b|a square $(x, y)$ and a step $(dx, dy)$:]] [[c|right, left, up or down.]]",
+   "lean": {
+    "from": "Jump",
+    "mark": {
+     "a": "(A B : Finset (ℤ × ℤ)) : Prop",
+     "b": "∃ x y dx dy : ℤ,",
+     "c": "((dx, dy) = (1, 0) ∨ (dx, dy) = (-1, 0) ∨ (dx, dy) = (0, 1) ∨ (dx, dy) = (0, -1))"
+    }
+   },
+   "explain": "This definition is ours. It says when one move leads from $A$ to $B$. In $(x, y)$ the number $x$ says how far right the square is, and $y$ is its row. The sign `∨` reads “or”.",
+   "picture": {
+    "type": "fourways"
+   },
+   "miss": [
+    {
+     "words": "(0, -1)",
+     "text": "Down and sideways are allowed too.",
+     "here": "A move need not bring a peg higher."
+    },
+    {
+     "words": "Finset",
+     "text": "An army is finite, and no square has two pegs.",
+     "here": "A set has each square at most once."
+    }
+   ],
+   "ask": "May a peg jump in just these four directions, and not slantwise?"
+  },
+  {
+   "kind": "definition",
+   "title": "When a jump is allowed",
+   "math": "[[a|There is a peg on $(x, y)$,]] [[b|there is a peg on the neighbour square,]] and [[c|the square behind it is empty.]]",
+   "lean": {
+    "from": "Jump",
+    "mark": {
+     "a": "(x, y) ∈ A",
+     "b": "(x + dx, y + dy) ∈ A",
+     "c": "(x + 2 * dx, y + 2 * dy) ∉ A"
+    }
+   },
+   "explain": "The sign `∈` reads “is in”, and `∉` reads “is not in”. A square in $A$ is one with a peg.",
+   "picture": {
+    "type": "nojump"
+   },
+   "miss": [
+    {
+     "words": "2 * dx",
+     "text": "The peg goes exactly two squares far.",
+     "here": "It cannot jump over two pegs at once."
+    }
+   ],
+   "ask": "Are these the rules of peg solitaire: over one neighbour, onto an empty square?"
+  },
+  {
+   "kind": "definition",
+   "title": "What a jump does",
+   "math": "After the move, [[a|there is a peg on the square behind,]] and [[b|the two squares $(x, y)$ and $(x + dx, y + dy)$ are empty.]]",
+   "lean": {
+    "from": "Jump",
+    "mark": {
+     "a": "B = insert (x + 2 * dx, y + 2 * dy)",
+     "b": "((A.erase (x, y)).erase (x + dx, y + dy))"
+    }
+   },
+   "explain": "`insert` puts a square into the set, and `erase` takes one out. All other pegs stay where they are.",
+   "picture": {
+    "type": "onejump"
+   },
+   "miss": [
+    {
+     "words": ".erase (x + dx, y + dy)",
+     "text": "The peg that is jumped over goes.",
+     "here": "So each move costs one peg. If that peg stayed, two pegs could come to row 5."
+    }
+   ],
+   "ask": "Does the peg land behind its neighbour, and is the neighbour taken away?"
+  },
+  {
+   "kind": "definition",
+   "title": "The army at the start",
+   "math": "`CanReach m n` has two parts. First: there is [[a|an army $A$]] [[b|of $m$ pegs]] with [[c|every peg on row 0 or below.]]",
+   "lean": {
+    "from": "CanReach",
+    "mark": {
+     "a": [
+      "(m : ℕ) (n : ℤ) : Prop",
+      "∃ A B : Finset (ℤ × ℤ),"
+     ],
+     "b": "A.card = m",
+     "c": "(∀ p ∈ A, p.2 ≤ 0)"
+    }
+   },
+   "explain": "This definition is ours too. `A.card` is the number of pegs in $A$. `p.2` is the row of the square $p$.",
+   "picture": {
+    "type": "army"
+   },
+   "miss": [
+    {
+     "words": "p.2 ≤ 0",
+     "text": "The line lies between row 0 and row 1.",
+     "here": "So row 0 is just below the line, and the rows below it are −1, −2, and so on."
+    },
+    {
+     "words": "∃ A",
+     "text": "It says “some army of $m$ pegs”.",
+     "here": "It is not said that every army of $m$ pegs can do it."
+    }
+   ],
+   "ask": "Does the start have m pegs, all below the line and placed as one likes?"
+  },
+  {
+   "kind": "definition",
+   "title": "The goal",
+   "math": "Second: [[a|finitely many moves lead from $A$ to an army $B$,]] and [[b|$B$ has a peg on row $n$.]]",
+   "lean": {
+    "from": "CanReach",
+    "mark": {
+     "a": "Relation.ReflTransGen Jump A B",
+     "b": "∃ p ∈ B, p.2 = n"
+    }
+   },
+   "explain": "`Relation.ReflTransGen Jump` says that one gets from $A$ to $B$ by moves, one after the other. No move at all counts too.",
+   "picture": {
+    "type": "game",
+    "show": "row_two"
+   },
+   "miss": [
+    {
+     "words": "∃ p ∈ B",
+     "text": "Other pegs may be left.",
+     "here": "In the picture one peg is left, but the definition does not ask for that."
+    }
+   ],
+   "ask": "Is it enough that some peg stands on row n after finitely many moves?"
+  },
+  {
+   "kind": "piece",
+   "title": "Rows 1 to 4",
+   "math": "[[a|Row 1 can be reached with 2 pegs, row 2 with 4,]] [[b|row 3 with 8]] and [[c|row 4 with 20.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "CanReach 2 1 ∧ CanReach 4 2",
+     "b": "CanReach 8 3",
+     "c": "CanReach 20 4"
+    }
+   },
+   "explain": "In `CanReach m n` the first number counts the pegs, and the second is the row. The sign `∧` reads “and”.",
+   "picture": {
+    "type": "game",
+    "show": "twenty"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "CanReach 20 4",
+     "text": "It is not said that fewer pegs are not enough.",
+     "here": "The claim is only that 20 pegs can do it. It says nothing about 19."
+    }
+   ],
+   "ask": "Is it claimed that these numbers of pegs are enough, and nothing about fewer?"
+  },
+  {
+   "kind": "piece",
+   "title": "Row 5 and higher",
+   "math": "[[a|For every number $m$ of pegs and every row $n$ from 5 on:]] [[b|no army of $m$ pegs can bring a peg to row $n$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ m n, 5 ≤ n",
+     "b": "¬ CanReach m n"
+    }
+   },
+   "explain": "The sign `¬` reads “not”. `CanReach` says that some army can do it. So `¬ CanReach` says that no army can.",
+   "picture": {
+    "type": "weighing"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∀ m",
+     "text": "Armies without end are not covered.",
+     "here": "The number $m$ may be as large as one likes, but each army is finite."
+    }
+   ],
+   "ask": "Is it claimed that no finite army, however large, brings a peg to row 5 or higher?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|The rows 1 to 4 can be reached, with 2, 4, 8 and 20 pegs.]] [[b|Row 5 and all higher rows cannot be reached by any finite army.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "CanReach 2 1 ∧ CanReach 4 2 ∧ CanReach 8 3 ∧ CanReach 20 4",
+     "b": "∀ m n, 5 ≤ n → ¬ CanReach m n"
+    }
+   },
+   "explain": "These are the two pieces together. The army may be placed below the line as one likes.",
+   "noPicture": "The two parts have their own pictures on the two cards before this one.",
+   "miss": [
+    {
+     "words": "∧\n    ∀ m n",
+     "text": "Both parts are claimed.",
+     "here": "The first part has four games. The second is about all armies and all games."
+    }
+   ],
+   "ask": "Do our words say what the Lean says about the rows 1 to 4 and the rows from 5 on?"
+  },
+  {
+   "kind": "source",
+   "title": "Conway’s soldiers",
+   "math": "Row 4 can be reached, and row 5 cannot, however many pegs there are.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. As far as we know, it goes back to John H. Conway in 1961. Our search for the sources has not ended. Our search for earlier Lean proofs has not ended either. A program of ours found the moves of the four games, and Lean has played them. The definition of the game is ours. Antigravity, an AI agent by Google, proposed the theorem and sketched the known proof by weights. Claude, an AI of another make, proved it in Lean. Antigravity has not reported on an attack on the definition and the proof yet.",
+   "miss": [],
+   "ask": "Do you know this fact, that no army of pegs comes to row 5?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
