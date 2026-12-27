@@ -1,0 +1,109 @@
+{
+ "theme": "journey",
+ "item": "station-4",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Chapter 4, The primes. This picture has no theorem.",
+ "standsFor": {
+  "the steps": "the primes one after the other",
+  "the sieves": "the sieve of the third theorem of Mertens"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json",
+  "lean/art/tools/stations.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_journey_station_4.py",
+  "sha256": "72ba8e3ac77258ee1bfe265f11d57018c885fabd7e30b6434385cdd858ee089b",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_journey_station_4.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/journey/station-4/layout.webp",
+    "sha256": "20972de861ab22a606b691b85a53f575d459a45300482430b43db5ae86a06845"
+   },
+   "layout-bare": {
+    "file": "lean/art/journey/station-4/layout-bare.webp",
+    "sha256": "20972de861ab22a606b691b85a53f575d459a45300482430b43db5ae86a06845"
+   },
+   "overlay": {
+    "file": "lean/art/journey/station-4/overlay.webp",
+    "sha256": "48e50efad7cc0ea99b4bc787fc018319b8d9c5ede20557f5aad153c3ee3bb8a4"
+   },
+   "mask": {
+    "file": "lean/art/journey/station-4/mask.webp",
+    "sha256": "ae72ae1d8c81296b98ee43657cb242c01b7a9ff7eafed072c9d325f637ffb41d"
+   }
+  }
+ },
+ "counts": {
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "visibleTop": false,
+  "seen": {
+   "stair0": 0.656
+  },
+  "centre_px": {
+   "stair0": [
+    868.6,
+    846.5
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The hill has no visible top",
+   "layout": "yes: its slope leaves the picture at the top",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting, and compare the rest with the points under mustBeTrue. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the first step only",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-4/overlay.webp -composite OUT",
+  "limits": "layout-bare is the same picture as layout: the painter sees these things and has to keep them.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/journey/station-4/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the foot of a very high green hill that fills the whole background up to the upper edge, no sky. Grey stone steps lead up the hill to a round stone terrace. At the left stands a small wooden shed with a red roof and three round sieves on its wall. On the steps stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; at the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim. No summit, no sky, no handrail, no flags, no writing, no candle, no book, no crown.",
+   "negative_prompt": "summit, sky, handrail, flags, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-4/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

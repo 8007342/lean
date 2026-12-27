@@ -5,6 +5,7 @@
 """
 import math
 import os
+import shutil
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -222,7 +223,8 @@ def five():
     C.tla((-0.70, -0.10, 0), 1.15, facing=14, tail=-66)
     Y.look_down(-8)
     C.mac((0.85, -0.25, 0.01), 0.54, facing=-8, aim_r=(20, 14, 0), aim_l=(118, 26, 0))
-    return ["pole"] + lamps, {"pole": 0.2, **{n: 0.0 for n in lamps}}, {"poles": 1, "walls": 1}, ((0.0, -4.6, 1.5), (0.0, 0.6, 1.12), 34), (0.4, -0.6, 0.7)
+    rest = ["pole-foot"] + [f"arm{i}" for i in range(4)]
+    return ["pole"] + lamps + rest, {"pole": 0.2, **{n: 0.0 for n in lamps + rest}}, {"poles": 1, "walls": 1}, ((0.0, -4.6, 1.5), (0.0, 0.6, 1.12), 34), (0.4, -0.6, 0.7)
 
 
 def six():
@@ -305,6 +307,7 @@ def eight():
     for r, left in enumerate((3, 5, 2)):
         z = z0 + 0.10 + 0.095 * r
         S.capsule(f"bwire{r}", (a0, yf, z), (a1, yf, z), 0.005, (0.40, 0.36, 0.34))
+        beads.append(f"bwire{r}")
         for i in range(6):
             x = a0 + 0.055 + 0.062 * i if i < left else a1 - 0.055 - 0.062 * (5 - i)
             S.sphere(f"bead{r}{i}", (x, yf, z), (0.029,) * 3, (0.80, 0.34, 0.22) if r % 2 else (0.24, 0.56, 0.54))
@@ -315,11 +318,14 @@ def eight():
     rnd = __import__("random").Random(3)
     C.tla((-0.72, -0.20, 0), 1.05, facing=14, tail=-66)
     C.mac((0.98, -0.25, 0), 0.52, facing=-14, aim_r=(20, 14, 0), aim_l=(20, 14, 0))
-    return beads, {}, {"beadFrames": 1, "beads": 18}, ((0.0, -4.3, 1.55), (0.0, 0.7, 1.03), 35), (-0.3, -0.7, 0.6)
+    return beads, {f"bwire{r}": 0.1 for r in range(3)}, {"beadFrames": 1, "beads": 18}, ((0.0, -4.3, 1.55), (0.0, 0.7, 1.03), 35), (-0.3, -0.7, 0.6)
 
 
 def run(n):
     make = (one, two, three, four, five, six, seven, eight)[n - 1]
     C.start(False)
     every, least, out, cam, light = make()
-    hero.run(f"journey-station-{n}", lambda: {"every": every, "bare": [], "least": least, "out": out}, cam, light)
+    bare = every if n in (2, 5, 6, 8) else []               # in the others the painter sees these things and keeps them
+    hero.run(f"journey-station-{n}", lambda: {"every": every, "bare": bare, "least": least, "out": out}, cam, light)
+    if not bare:
+        shutil.copy(os.path.join(C.OUT, f"journey-station-{n}.png"), os.path.join(C.OUT, f"journey-station-{n}-bare.png"))

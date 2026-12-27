@@ -1,0 +1,119 @@
+{
+ "theme": "journey",
+ "item": "station-3",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Chapter 3, Counting and colouring. This picture has no theorem.",
+ "standsFor": {
+  "pots, trays and crates": "the things that are counted in this chapter"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json",
+  "lean/art/tools/stations.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_journey_station_3.py",
+  "sha256": "42340941b101a9a5a52ada607e05008a43145889634cb469bd6afbd330a4d540",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_journey_station_3.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/journey/station-3/layout.webp",
+    "sha256": "0414ede2d071785eae57c7d2a5b99f1a73ea2892c188aedce506941ea66e0e49"
+   },
+   "layout-bare": {
+    "file": "lean/art/journey/station-3/layout-bare.webp",
+    "sha256": "0414ede2d071785eae57c7d2a5b99f1a73ea2892c188aedce506941ea66e0e49"
+   },
+   "overlay": {
+    "file": "lean/art/journey/station-3/overlay.webp",
+    "sha256": "03c97a6a37755c75ed7a6c47c0057be911f713a71a95edfd670cf86d9ac0dbe8"
+   },
+   "mask": {
+    "file": "lean/art/journey/station-3/mask.webp",
+    "sha256": "405dcb2d4e83ba3a4ed22826bff63dfaa97201d2c1261a43cf954a37bfba3797"
+   }
+  }
+ },
+ "counts": {
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "doors": 1,
+  "door": "open",
+  "seen": {
+   "door0": 0.879,
+   "door1": 0.996
+  },
+  "centre_px": {
+   "door0": [
+    930.7,
+    543.5
+   ],
+   "door1": [
+    1051.5,
+    571.3
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The door is open",
+   "layout": "yes, wide open towards us",
+   "painting": null
+  },
+  {
+   "what": "No arrangement of another picture is copied exactly",
+   "layout": "yes: three pots, one tray and three crates, in no pattern",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting, and compare the rest with the points under mustBeTrue. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the open door",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-3/overlay.webp -composite OUT",
+  "limits": "layout-bare is the same picture as layout: the painter sees these things and has to keep them.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/journey/station-3/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a white wooden greenhouse with a gable roof, seen from the garden on a bright day. Its teal door stands wide open to the right. Inside are two wooden benches: three potted plants on the left one, a tray with seedlings and three crates on the right one; behind the house a paved courtyard with a cream wall. In the doorway stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; in front at the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim. No signs, no second door, no writing, no candle, no book, no crown.",
+   "negative_prompt": "signs, second door, closed door, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-3/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}
