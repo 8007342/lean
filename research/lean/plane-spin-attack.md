@@ -6,7 +6,8 @@
 
 ## Verdict: it stands
 
-We read every step and found no gap. The tests were weaker than the claim, so we added three hostile ones: `lean/LeanBoard/PlaneSpin/Attack.lean`.
+We found no gap. We read `MaxSpin.lean`, the maximum principle and the proof of `vorticity_equation` line by line. Of most smaller lemmas in `Proofs/Enstrophy/` we read
+only the statements; Lean checks their proofs. The tests were weaker than the claim, so we added three hostile ones: `lean/LeanBoard/PlaneSpin/Attack.lean`.
 
 **Built:** `MaxSpin`, `Test` and `Attack` with all project files that they import, one by one with `lean`, no error. Not run here: `lake build` and `check_proofs.lua`.
 **Axioms** (`#print axioms`, for each main theorem, the maximum principle and the tests): only `propext`, `Classical.choice`, `Quot.sound`.
