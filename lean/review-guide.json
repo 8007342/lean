@@ -1652,6 +1652,43 @@
    ]
   },
   {
+   "id": "ns-spin-grows-smooth",
+   "subject": "Fluid dynamics",
+   "level": "degree",
+   "know": "partial derivatives, the curl, and Euler’s equations of a fluid without friction",
+   "words": "There are fields $u_0$, $v$ and $p$ such that $(v,p)$ is a smooth solution of the Navier–Stokes equations with viscosity $0$ and without force on $\\mathbb{R}^3 \\times [0,\\infty)$, with the start $u_0$ and with period 1 in each coordinate, pressure included. For every $t \\ge 0$ there is a point $x$ with $|\\operatorname{curl} v(x,t)| \\ge 4\\pi^2 t$, and at every point $|\\operatorname{curl} v(x,t)| \\le 4\\pi^2(t+1)$.",
+   "bridge": "The “spin” is the length of the vector $\\operatorname{curl} v$. “Without end” is the lower bound $4\\pi^2 t$, and “nothing breaks” is the smooth solution for all times.",
+   "shows": "The greatest spin at each time, between its two bounds",
+   "tex": "4\\pi^2 t \\ \\le\\ |\\operatorname{curl} v(x,t)| \\ \\text{for some } x, \\qquad |\\operatorname{curl} v(x,t)| \\ \\le\\ 4\\pi^2 (t+1) \\ \\text{for all } x \\qquad (t \\ge 0)",
+   "lines": [
+    [
+     "theorem spin_grows_smooth : ∃ (u₀ : Space 3 → Space 3) (v : Space 3 → ℝ → Space 3) (p : Space 3 → ℝ → ℝ),",
+     "There are a field $u_0$ (the start), a velocity $v$ and a pressure $p$, in space, such that the following holds."
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v p ∧",
+     "They are a smooth periodic solution at all times $t \\ge 0$, with viscosity $0$, with force $0$, and with the start $u_0$. And:"
+    ],
+    [
+     "∀ t ≥ 0, (∃ x, 4 * Real.pi ^ 2 * t ≤ ‖curl (v · t) x‖) ∧ ∀ x, ‖curl (v · t) x‖ ≤ 4 * Real.pi ^ 2 * (t + 1)",
+     "At every time $t \\ge 0$ the curl has the length $4\\pi^2 t$ or more at some place $x$, and the length $4\\pi^2(t+1)$ or less at every place $x$."
+    ]
+   ],
+   "traps": [
+    "The first `0` is the viscosity and the second is the force. So there is no friction, and nothing pushes.",
+    "The place $x$ with strong spin may depend on the time. In the proof it is always the point $0$.",
+    "The flow comes first in the statement, and then all times. So it is one flow for all times, not another one for each time.",
+    "The length is the usual one in space, the root of the sum of the squares."
+   ],
+   "weak": [
+    "It is one flow, not a statement about all flows.",
+    "There is no friction. Clay’s problem asks for viscosity above 0.",
+    "It does not name the flow. The formula is in the proof.",
+    "The example is known, and the proof is short.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
