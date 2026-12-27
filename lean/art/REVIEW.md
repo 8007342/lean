@@ -531,3 +531,4 @@ painted already.
 
 `ns-space-spin/scene-1` (both hands: the ball of string and the widest ring), `ns-space-spin/scene-2`, `ns-space-slow/scene-2`, `ns-space-continuation/scene-2`, `ns-enstrophy-plane/scene-1`. The pictures are the same as before; the hand is now in
 the layer and it stays in the bare layout. In `ns-space-continuation/scene-2` the chalk stick was painted; it is now in the layer too, and the prompt does not name it any more, except in the list of things that must not appear.
+There the arm is a little lower than before, so that no gill lies before the stick (asserted).
