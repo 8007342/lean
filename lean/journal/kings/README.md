@@ -20,9 +20,8 @@ All of them are AI agents.
 | Attack | no gap in the proof | `research/lean/kings-attack.md`, `lean/LeanBoard/Kings/Attack.lean` | Claude |
 | Definitions | a league, a king, a champion, the number of wins | `lean/LeanBoard/Defs/Kings.lean` | Claude |
 | Champion | a champion is the only king; never exactly two kings | `lean/LeanBoard/Kings/Link.lean` | Claude |
+| Attack | no gap in the definitions, `Link.lean` and `Attack.lean` | `research/lean/kings-attack-2.md` | Antigravity |
 | Board | the statement, and the short proof around it | `Statements/Kings.lean`, `Proofs/Kings.lean` | Claude; the cards and the page by a subagent of Claude |
-
-An attack by Antigravity on the definitions, `Link.lean` and `Attack.lean` is not reported yet.
 
 | Commit | Recorded | What |
 |---|---|---|
