@@ -1,0 +1,4054 @@
+{
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (34 on the board at the measured commit, and 4 that are coming) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit cbec400",
+ "kinds": {
+  "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
+  "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
+  "station": "Rendered art, 1600 × 1000. The picture of one chapter of the guided path.",
+  "loop": "An animation of 4 to 8 seconds from a Blender block-out, painted by a local video model. Never starts by itself.",
+  "motion": "A stepped SVG picture: 3 to 6 frames drawn by the build, switched by the reader. No rendered art."
+ },
+ "status": {
+  "exists": "In use on the site today. quality says how it was made: hq (the pipeline of plan/art-pipeline.md) or old (before it).",
+  "remake": "In use today, and must be made again. reason says why.",
+  "missing": "Not made.",
+  "coming": "Written on a theme, not on an item: the theorem was not on the board at the measured commit. Its items are missing. A test does not ask for its page, and asks for everything else."
+ },
+ "vocabulary": {
+  "about": "Things that mean the same on every page. A theme may use them only with this meaning.",
+  "stones in a row": "the whole numbers, in order",
+  "something that glows gold": "a prime, or what a prime brings",
+  "water, or what moves like it": "a flow",
+  "a rope, a rail, a rim or a painted band": "a bound",
+  "running out of the picture": "for ever, or without end",
+  "a tray, a box or a basket": "a set",
+  "a cloth over something": "the theorem says nothing about this",
+  "teal arrows": "directions and steps, as in the canon of the characters",
+  "a sandglass": "a time that the proof vouches for"
+ },
+ "worlds": {
+  "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
+  "bench": "The benches and the pond of the greenhouse. The four Erdős problems.",
+  "courtyard": "The paved courtyard. Combinatorics and geometry.",
+  "hillside": "The garden hill. Mertens’ three theorems and Pólya–Vinogradov.",
+  "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
+  "grounds": "The quiet grounds: sand and still water. Inequalities and analysis.",
+  "water": "The water workshop, its stream, its roof and its winter. The Navier–Stokes pages.",
+  "workshop": "The old workshop of wood and brass. Fermat’s equations.",
+  "post-room": "The post room of the greenhouse. Computation.",
+  "greenhouse": "The main greenhouse. Pages about the site itself.",
+  "study": "The greenhouse study. Fermat’s margin.",
+  "lookout": "The lookout at the edge of the garden. The Millennium problems, which lie outside it."
+ },
+ "themes": {
+  "example-exists-prime-ge": {
+   "page": "theorem",
+   "world": "gate",
+   "place": "A path of stepping stones across a meadow, outside the garden gate, running over the horizon.",
+   "time": "dusk",
+   "light": "Deep teal sky, the last orange on the horizon. The glowing stones are the brightest things in the picture.",
+   "colours": [
+    "teal sky",
+    "warm stone grey",
+    "soft gold glow"
+   ],
+   "tlatoani": {
+    "wears": "The cream tunic with the teal border, and a small canvas satchel.",
+    "holds": "One white marker pebble: the number that the reader picks."
+   },
+   "macron": {
+    "arm": "A small lamp on the right arm, lit cyan.",
+    "does": "Runs ahead along the stones and points the lamp at the next glowing one."
+   },
+   "together": "Tlatoāni puts the pebble on any stone. Mācron answers by finding a glowing stone at that place or further on. Tlatoāni never wins by going further: that is the theorem.",
+   "metaphor": "Stones in a row are the whole numbers. A glowing stone is a prime. The pebble is n. The path never ends.",
+   "may": [
+    "stepping stones",
+    "glow",
+    "pebble",
+    "horizon",
+    "meadow grass",
+    "the garden gate behind them"
+   ],
+   "mayNot": [
+    "water or a pond (that is erdos-889-v0-gt-1)",
+    "seeds",
+    "stairs",
+    "a wall",
+    "daylight"
+   ],
+   "neighbours": [
+    "erdos-889-v0-gt-1",
+    "smooth-extension",
+    "mertens-first"
+   ],
+   "signature": {
+    "world": "gate",
+    "place": "meadow-path",
+    "time": "dusk",
+    "object": "glowing-stones",
+    "tlatoani": "marker-pebble",
+    "macron": "lamp-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "top",
+     "scene": "Mācron runs beside the path of stones that reaches over the horizon. It has just passed a glowing stone, and another glows further on.",
+     "purpose": "The whole claim in one look: there is always one more.",
+     "mustBeTrue": "The path does not end inside the picture. At least one glowing stone lies ahead of Mācron."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Close up, at the start of the path. Tlatoāni bends down and sets the white pebble on a stone that does not glow. Mācron, two stones behind, already looks along the path.",
+     "purpose": "The words “for every n”: somebody else chooses the stone, and any stone may be chosen.",
+     "mustBeTrue": "Exactly one pebble. The stone under it does not glow. At least one glowing stone is visible further along, none between the pebble and it is hidden."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Euclid’s trick as a thing to hold: Mācron has tied a bundle of marked sticks together with a cord and laid one extra stick on top. Tlatoāni tries the small measuring rods against it one after another, and each leaves the one extra stick over.",
+     "purpose": "Why n! + 1 leaves the remainder 1 for every number from 2 to n.",
+     "mustBeTrue": "Exactly one stick lies apart from the bundle. Every measuring rod on the bench is shorter than the bundle. No digits anywhere."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Tlatoāni sets the pebble three stones further on. Mācron runs past it and stops at the next glowing stone, lamp raised. The pebble moves again.",
+     "purpose": "∀ then ∃ as a game of two players: first the challenge, then the answer.",
+     "mustBeTrue": "In every round the stone where Mācron stops glows, and it is at or beyond the pebble. The pebble always moves first."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "The number line 0 to 31. Five frames, for n = 0, 7, 10, 20 and 24: the chosen n and the first prime at or after it (2, 7, 11, 23, 29).",
+     "purpose": "Try another number, and see that 7 itself counts.",
+     "mustBeTrue": "Computed by the build with the function nextPrime of scripts/pictures. For n = 7 the answer is 7."
+    },
+    {
+     "id": "motion-build",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2a",
+     "scene": "Boxes 1 to n, their product, one more, and the smallest factor above 1. Four frames, for n = 3, 4, 5 and 6.",
+     "purpose": "See n! + 1 being built, and that its smallest factor changes from n to n without a rule you can guess.",
+     "mustBeTrue": "Computed by the build: 7 and 7; 25 and 5; 121 and 11; 721 and 7."
+    }
+   ],
+   "stepPictures": {
+    "steps": 2,
+    "have": 1,
+    "missing": 1
+   }
+  },
+  "ns-square-blowup": {
+   "page": "theorem",
+   "world": "grounds",
+   "place": "The potting corner at the edge of the quiet grounds: one pot, one tall wooden pole, a brick wall.",
+   "time": "morning",
+   "light": "Clear cool morning light from the left, long soft shadows.",
+   "colours": [
+    "terracotta",
+    "leaf green",
+    "pale brick"
+   ],
+   "tlatoani": {
+    "wears": "The tunic, sleeves rolled up, and a gardening apron.",
+    "holds": "A notched measuring stick without digits."
+   },
+   "macron": {
+    "arm": "A tiny watering can.",
+    "does": "Waters the vine and jumps back as it shoots up."
+   },
+   "together": "Mācron feeds the vine, Tlatoāni measures it. The taller it is, the faster it grows, so the measuring stick is soon too short.",
+   "metaphor": "The vine is u. Its height feeds its own growth. The pole is the time 1/a that it never reaches.",
+   "may": [
+    "one vine",
+    "one pot",
+    "one pole",
+    "notched stick",
+    "watering can"
+   ],
+   "mayNot": [
+    "a staircase",
+    "a second plant",
+    "water in a channel (the flows)",
+    "a trellis on a wall (the zeta wall)"
+   ],
+   "neighbours": [
+    "mertens-second",
+    "zeta-classical-zero-free",
+    "ns-space-short-time"
+   ],
+   "signature": {
+    "world": "grounds",
+    "place": "potting-corner",
+    "time": "morning",
+    "object": "racing-vine",
+    "tlatoani": "notched-stick",
+    "macron": "watering-can-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A vine grows out of a pot, first almost flat, then steeper and steeper, and shoots out of the top of the picture. It comes close to the tall pole and does not reach it.",
+     "purpose": "Growth that feeds on itself has no finite ceiling.",
+     "mustBeTrue": "The vine gets steeper all the way. It leaves the picture at the top. It does not touch the pole."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The same corner seen in a round garden mirror that hangs upside down on the wall: in the mirror the vine is a straight line that comes down evenly to the floor. Tlatoāni points at the mirror, Mācron looks from the vine to the mirror and back.",
+     "purpose": "Turn it upside down: 1/u falls at a steady rate.",
+     "mustBeTrue": "The line in the mirror is straight. It meets the floor exactly below the pole."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The vine grows from the pot: slowly, then faster, then out of the picture. Mācron’s head follows it up. The picture resets with a soft fade.",
+     "purpose": "Feel the speed-up that a still picture cannot show.",
+     "mustBeTrue": "The speed of the tip never falls during the loop. The tip leaves the frame before it reaches the pole."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The curve a/(1 − at) for a = 1, with five frames at t = 0, 0.5, 0.75, 0.9 and 0.95: the values 1, 2, 4, 10 and 20, and below it 1/u = 1, 0.5, 0.25, 0.1, 0.05.",
+     "purpose": "Numbers for the same idea: 1/u comes down in a straight line while u races away.",
+     "mustBeTrue": "Values computed by the build from a/(1 − at)."
+    }
+   ],
+   "stepPictures": {
+    "steps": 1,
+    "have": 1,
+    "missing": 0
+   }
+  },
+  "mertens-first": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "A straight stone staircase up the garden hill, seen from the side.",
+   "time": "morning",
+   "light": "Bright morning, light from the right, the red handrail catches the sun.",
+   "colours": [
+    "grey stone",
+    "rail red",
+    "hill green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wide straw sun hat pushed back.",
+    "holds": "A knotted cord, to compare step and rail."
+   },
+   "macron": {
+    "arm": "A stick of chalk.",
+    "does": "Climbs and marks every step that it reaches."
+   },
+   "together": "Mācron climbs the uneven steps. Tlatoāni holds the cord from the rail to the step and finds that the gap never grows.",
+   "metaphor": "The staircase is the sum of log p over p. The smooth rail is log x. The cord is the bounded error.",
+   "may": [
+    "uneven stone steps",
+    "one smooth red rail",
+    "cord",
+    "chalk marks without digits"
+   ],
+   "mayNot": [
+    "a zigzag path (mertens-second)",
+    "sieves or jars (mertens-third)",
+    "lamps",
+    "a wall of leaves"
+   ],
+   "neighbours": [
+    "mertens-second",
+    "mertens-third",
+    "fermat-margin"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "stone-stair",
+    "time": "morning",
+    "object": "stair-and-rail",
+    "tlatoani": "knotted-cord",
+    "macron": "chalk-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A stone staircase climbs to the right, with high and low steps, wide and narrow ones. A smooth red handrail follows it all the way. Mācron climbs, Tlatoāni points.",
+     "purpose": "A jumpy sum that stays near a smooth curve.",
+     "mustBeTrue": "The steps are uneven. The rail is smooth. The gap between rail and steps is about the same at the bottom and at the top."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A big heap of numbered-looking but blank tiles lies at the foot of the stair, sorted into small piles by the size of the pile. Mācron counts one pile with its chalk, Tlatoāni weighs the whole heap on a hanging scale.",
+     "purpose": "Count the prime powers in n! one prime at a time, and compare with the size of n! itself.",
+     "mustBeTrue": "The piles get smaller from left to right. The tiles carry no digits or letters. One heap, one scale."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The staircase and log x, five frames for x = 10, 30, 100, 300 and 1000, with the difference written at each.",
+     "purpose": "The difference does not grow.",
+     "mustBeTrue": "Sums computed by the build with the law mertens1 of scripts/pictures. Every difference is between −2 and 2."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 2,
+    "missing": 2
+   }
+  },
+  "mertens-second": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "A zigzag footpath up the same hill, further along, with a bench at every turn. The top is in haze.",
+   "time": "golden-hour",
+   "light": "Low warm sun from behind the viewer, long shadows up the slope.",
+   "colours": [
+    "ochre earth",
+    "warm haze",
+    "bench brown"
+   ],
+   "tlatoani": {
+    "wears": "The tunic, the straw hat on its back, a walking staff.",
+    "holds": "The walking staff, with a ribbon tied on for every turn passed."
+   },
+   "macron": {
+    "arm": "A small flag on a stick.",
+    "does": "Plants a flag at every turn of the path."
+   },
+   "together": "They climb together. Every stretch gains less height than the one before, and they never arrive: there is no top to find.",
+   "metaphor": "Each stretch of path is 1/p for the next prime. The height reached is the sum. It grows for ever, ever more slowly.",
+   "may": [
+    "zigzag path",
+    "benches",
+    "small flags",
+    "haze instead of a summit"
+   ],
+   "mayNot": [
+    "stone steps or a handrail (mertens-first)",
+    "a summit",
+    "a ceiling of any kind",
+    "a vine (ns-square-blowup)"
+   ],
+   "neighbours": [
+    "mertens-first",
+    "ns-square-blowup",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "zigzag-path",
+    "time": "golden-hour",
+    "object": "path-with-flags",
+    "tlatoani": "ribbon-staff",
+    "macron": "flag-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "remake",
+     "where": "top",
+     "reason": "The picture in use is a second stone staircase. It is too close to mertens-first: two stairs for two theorems. The new scene keeps the idea and changes the place.",
+     "scene": "The zigzag path climbs the hill into haze. Five flags stand at five turns. The first stretch is steep and high, each next one gains less. Mācron plants the sixth flag, Tlatoāni looks up into the haze.",
+     "purpose": "A climb that never stops and never hurries.",
+     "mustBeTrue": "Each stretch gains less height than the one before, and more than nothing. No summit and no ceiling is visible. Flags counted: five standing, one in Mācron’s hand."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "At a bench, Tlatoāni lays the ribbons from the staff out in a row, longest first. Mācron sorts its flags the other way, and the two rows fit together like a zip.",
+     "purpose": "Summation by parts: trade a sum of products for the sum we know from Mertens’ first theorem.",
+     "mustBeTrue": "Two rows with the same number of pieces. One row falls in length, the other rises."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The sum of 1/p up to x beside log log x, for x = 10, 100, 1000, 10000 and 100000: the difference settles near 0.26.",
+     "purpose": "A difference that settles down has a limit.",
+     "mustBeTrue": "Computed by the build with the law mertens2. The last two differences agree to two places."
+    }
+   ],
+   "stepPictures": {
+    "steps": 3,
+    "have": 2,
+    "missing": 1
+   }
+  },
+  "mertens-third": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "The sieve shed at the foot of the hill: a workbench under a tiled roof, open to the garden.",
+   "time": "noon",
+   "light": "High sun outside, even shade under the roof, golden seeds bright against dark wood.",
+   "colours": [
+    "dark wood",
+    "seed gold",
+    "glass green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a canvas apron with a pocket.",
+    "holds": "A wooden scoop."
+   },
+   "macron": {
+    "arm": "A round hand sieve.",
+    "does": "Shakes each sieve in turn over its jar."
+   },
+   "together": "Tlatoāni pours, Mācron sieves. Each sieve takes away the multiples of one more prime. They look together at what is left in the last jar.",
+   "metaphor": "A sieve crosses out the multiples of one prime. What falls through all of them is the product of (1 − 1/p).",
+   "may": [
+    "round sieves",
+    "glass jars in a row",
+    "golden seeds",
+    "scoop"
+   ],
+   "mayNot": [
+    "baskets of fruit (the findings page)",
+    "seed trays with ribbons (erdos-835)",
+    "stairs",
+    "stones"
+   ],
+   "neighbours": [
+    "erdos-835",
+    "erdos-889-v0-gt-1",
+    "mertens-first"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "sieve-shed",
+    "time": "noon",
+    "object": "sieves-and-jars",
+    "tlatoani": "scoop",
+    "macron": "sieve-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Five glass jars stand in a row, each below a round sieve. Every jar holds fewer golden seeds than the one before, and the last still holds some.",
+     "purpose": "Sieve by every prime: less is left each time, never nothing.",
+     "mustBeTrue": "Five jars. The seed level falls from each jar to the next. The last jar is not empty."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Tlatoāni has split one heap of seeds on the bench into two smaller heaps with the scoop: a large one and a very small one. Mācron guards the very small one under an upturned glass.",
+     "purpose": "Split the logarithm: a main part that Mertens’ second theorem knows, and a small rest that adds up.",
+     "mustBeTrue": "Exactly two heaps. One is clearly much smaller, and it is the one under the glass."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Seeds fall through three sieves, one after the other, into three jars. Each jar fills less than the one before. Mācron shakes the last sieve, and a few seeds still fall.",
+     "purpose": "The sieve as a process: each prime removes a share of what the earlier ones left.",
+     "mustBeTrue": "The three levels fall from jar to jar, by less each time. Seeds are still falling into the last jar when the loop ends."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The numbers 1 to 210 as dots; four frames cross out the multiples of 2, then 3, then 5, then 7. The share left is written each time: 1/2, 1/3, 4/15, 8/35.",
+     "purpose": "The product of (1 − 1/p) as something you can count.",
+     "mustBeTrue": "Counts and fractions computed by the build."
+    }
+   ],
+   "stepPictures": {
+    "steps": 2,
+    "have": 2,
+    "missing": 0
+   }
+  },
+  "polya-vinogradov": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "The round threshing floor on a terrace of the hill: a flat circle of packed earth with a rim of rope.",
+   "time": "afternoon",
+   "light": "Clear afternoon, the floor pale, the teal arrows strong on it.",
+   "colours": [
+    "pale earth",
+    "arrow teal",
+    "rope tan"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a neck scarf against the wind.",
+    "holds": "A flat direction dial with marks and no letters."
+   },
+   "macron": {
+    "arm": "A gripper that carries one wooden arrow.",
+    "does": "Lays the arrows head to tail, one for each step."
+   },
+   "together": "Tlatoāni reads the next direction from the dial, Mācron lays the arrow. Both watch the rope: the walk never reaches it.",
+   "metaphor": "Each arrow is one value of the character. The directions repeat. The walk is the sum, the rope is the bound.",
+   "may": [
+    "wooden arrows of one length",
+    "rope rim",
+    "direction dial",
+    "one orange ball at the start"
+   ],
+   "mayNot": [
+    "compass letters",
+    "a clock face (schur-fermat-mod-p)",
+    "stepping stones",
+    "water"
+   ],
+   "neighbours": [
+    "schur-fermat-mod-p",
+    "ns-space-spin",
+    "ns-clay-definitions"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "threshing-floor",
+    "time": "afternoon",
+    "object": "arrow-walk",
+    "tlatoani": "direction-dial",
+    "macron": "arrow-gripper"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Nine teal arrows of the same length lie head to tail on the round floor. They wander in a loop away from an orange ball and back to it, well inside the rope rim.",
+     "purpose": "Steps in repeating directions do not get far.",
+     "mustBeTrue": "Nine arrows, all the same length. The chain is unbroken and stays inside the rim."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron has laid seven arrows in a full turn: a closed ring, back where it began. Tlatoāni holds the dial over the middle of the ring.",
+     "purpose": "Each wave cancels itself: steps that turn evenly through a full circle add up to nothing.",
+     "mustBeTrue": "Seven arrows, equal lengths, equal turns, and the last ends exactly where the first begins."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Mācron lays arrow after arrow. The chain wanders out, turns, and comes back near the ball. The rope rim is never touched.",
+     "purpose": "See the walk stay inside while it grows.",
+     "mustBeTrue": "At every frame the whole chain is inside the rim. The arrows keep one length."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The walk of the quadratic character modulo 23 after 5, 10, 15, 20 and 23 steps, with its distance from the start and the bound √23 · log 23.",
+     "purpose": "Real numbers for one prime: the distance is far below the bound, and after 23 steps it is 0.",
+     "mustBeTrue": "Computed by the build with the picture type character. After 23 steps the sum is 0."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 3,
+    "missing": 1
+   }
+  },
+  "zeta-zeros-near-height": {
+   "page": "theorem",
+   "world": "wall",
+   "place": "The foot of a very tall lamp pole at the end of the garden. The pole runs out of the top of the picture.",
+   "time": "blue-hour",
+   "light": "Just after sunset: a dark blue sky, the yellow lamps are the light of the picture.",
+   "colours": [
+    "night blue",
+    "lamp yellow",
+    "frame teal"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a short night cloak.",
+    "holds": "A light teal wooden frame, like an empty window."
+   },
+   "macron": {
+    "arm": "A lamplighter’s hook.",
+    "does": "Stands on a stool and counts the lamps inside the frame, touching each with the hook."
+   },
+   "together": "Tlatoāni holds the frame against the pole at some height. Mācron counts the lamps in it. Higher up there are a few more, never a crowd.",
+   "metaphor": "The pole is the critical line. A lamp is a zero. The frame is the window of height 1 around T. The count grows like log T.",
+   "may": [
+    "round lamps on one pole",
+    "one frame",
+    "stool",
+    "night sky"
+   ],
+   "mayNot": [
+    "posts in water (liouville-space)",
+    "a wall of leaves (zeta-classical-zero-free)",
+    "more than one pole",
+    "stars arranged in patterns"
+   ],
+   "neighbours": [
+    "liouville-space",
+    "zeta-classical-zero-free",
+    "zeta-zero-free-region"
+   ],
+   "signature": {
+    "world": "wall",
+    "place": "lamp-pole",
+    "time": "blue-hour",
+    "object": "lamps-in-a-frame",
+    "tlatoani": "window-frame",
+    "macron": "lamplighter-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Round yellow lamps sit one above the other on a tall pole that runs out of the picture. They come a little closer together the higher they are. A teal frame holds just three of them.",
+     "purpose": "Zeros never crowd: a window holds few.",
+     "mustBeTrue": "The frame holds exactly three lamps. The gaps shrink slowly towards the top. The pole does not end in the picture."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Mācron holds two hoops around one lamp cluster, a small one inside a large one. Tlatoāni compares the light at the middle with the light at the large hoop.",
+     "purpose": "Jensen’s bound: many zeros in the small disc would make the function tiny at the centre, compared with the edge.",
+     "mustBeTrue": "Exactly two hoops with the same centre. All counted lamps are inside the small one."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The window at T = 20, 50, 100, 500 and 1000 with the zeros of zeta in it, and the count beside log T.",
+     "purpose": "The count grows, slowly.",
+     "mustBeTrue": "Zeros computed by the build with the picture type zeros. Each count is written beside its window."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 2,
+    "missing": 3
+   }
+  },
+  "zeta-zero-free-region": {
+   "page": "theorem",
+   "world": "wall",
+   "place": "A long flower bed that runs straight to the horizon, with a strip of bare raked earth along its right edge.",
+   "time": "dawn-mist",
+   "light": "Early mist, pale pink light, white flowers bright against dark earth.",
+   "colours": [
+    "mist pink",
+    "earth brown",
+    "flower white"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and rubber garden boots.",
+    "holds": "A garden line: a cord stretched between two pegs."
+   },
+   "macron": {
+    "arm": "A narrow edging trowel.",
+    "does": "Walks the bare strip ahead of the cord and checks that no flower has crept into it."
+   },
+   "together": "Tlatoāni stretches the line, Mācron inspects. The strip gets narrower far away. It never closes.",
+   "metaphor": "The bed is the critical strip, laid flat. A white flower is a zero. The bare strip at the edge is the region without zeros.",
+   "may": [
+    "one long bed",
+    "white flowers",
+    "bare strip",
+    "cord and pegs",
+    "mist"
+   ],
+   "mayNot": [
+    "a wall (zeta-classical-zero-free)",
+    "a pole with lamps",
+    "a path that people walk on",
+    "stones"
+   ],
+   "neighbours": [
+    "zeta-classical-zero-free",
+    "zeta-zeros-near-height",
+    "smooth-extension"
+   ],
+   "signature": {
+    "world": "wall",
+    "place": "flower-bed-edge",
+    "time": "dawn-mist",
+    "object": "bare-strip-on-the-ground",
+    "tlatoani": "garden-line",
+    "macron": "edging-trowel"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The flower bed runs into the mist. Along its right edge the bare strip is wide near the viewer and thin far away, and it is still there where the mist takes it. Mācron walks in the strip. Tlatoāni holds the cord along its inner side.",
+     "purpose": "A border at the edge of the strip without a single zero.",
+     "mustBeTrue": "No flower stands in the bare strip. The strip gets thinner with distance and does not close inside the picture."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three watering cans of different sizes stand on a plank: a big one, a middle one and a small one. Mācron tips them together into one bowl, and the bowl is still not empty at the bottom. Tlatoāni watches the level.",
+     "purpose": "The 3-4-1 trick: three values of zeta taken together cannot be small, so none of them is too small.",
+     "mustBeTrue": "Exactly three cans, of three clearly different sizes. One bowl. The bowl holds water."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The region to scale at heights 10, 100, 1000 and 10000: the width of the border at each.",
+     "purpose": "How thin the border gets, in numbers.",
+     "mustBeTrue": "Widths computed by the build with the picture type region, from the powers of the logarithm in the Lean."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 3,
+    "missing": 1
+   }
+  },
+  "zeta-classical-zero-free": {
+   "page": "theorem",
+   "world": "wall",
+   "place": "The old garden wall: very tall, full of leaves and white flowers, with a bare strip of stone up its right side.",
+   "time": "golden-hour",
+   "light": "Evening sun from the left, warm on the leaves, the bare stone in clear light.",
+   "colours": [
+    "leaf green",
+    "stone cream",
+    "evening gold"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a gardener’s belt.",
+    "holds": "A long bamboo pointing cane."
+   },
+   "macron": {
+    "arm": "Small pruning shears.",
+    "does": "Stands on a stool and reaches into the bare strip to show that nothing grows there."
+   },
+   "together": "Tlatoāni points higher and higher with the cane. Mācron checks the strip at each place. It gets thinner, slowly.",
+   "metaphor": "The wall is the critical strip, standing up. A white flower is a zero. The bare stone strip is de la Vallée-Poussin’s region.",
+   "may": [
+    "one tall wall",
+    "leaves and white flowers",
+    "bare stone strip",
+    "stool",
+    "cane"
+   ],
+   "mayNot": [
+    "a flower bed on the ground (zeta-zero-free-region)",
+    "lamps",
+    "a ladder to the top",
+    "a vine in a pot (ns-square-blowup)"
+   ],
+   "neighbours": [
+    "zeta-zero-free-region",
+    "zeta-zeros-near-height",
+    "ns-square-blowup"
+   ],
+   "signature": {
+    "world": "wall",
+    "place": "garden-wall",
+    "time": "golden-hour",
+    "object": "bare-strip-on-the-wall",
+    "tlatoani": "pointing-cane",
+    "macron": "pruning-shears"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "The tall wall runs out of the top of the picture. Along its right side is a bare strip where nothing grows. It gets thinner towards the top and is still there.",
+     "purpose": "The classical border without zeros.",
+     "mustBeTrue": "Nothing grows in the strip. It is thinner at the top than at the bottom and does not close."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron lifts white flowers off a round patch of the wall, one at a time, and lays them in a row on the stool. Tlatoāni counts the row with the cane. The patch behind them is now smooth leaves.",
+     "purpose": "Take the zeros out, one at a time: what is left has none in the disc and can be measured.",
+     "mustBeTrue": "The patch is round. No flower is left inside it. The flowers on the stool can be counted: four."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three weights hang from one beam on the wall: three small ones on one hook, four on the next, one on the last. The beam does not tip below level.",
+     "purpose": "The inequality 3 + 4 cos θ + cos 2θ ≥ 0, as a balance that cannot go under.",
+     "mustBeTrue": "Hooks carry three, four and one weights, in this order. The beam is level or above."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The curve 3 + 4 cos θ + cos 2θ with five frames at θ = 0, 60°, 90°, 120° and 180°: the values 8, 4.5, 2, 0.5 and 0.",
+     "purpose": "The curve touches 0 and never goes below.",
+     "mustBeTrue": "Values computed by the build. The smallest is 0, at 180°."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 3,
+    "missing": 1
+   }
+  },
+  "ns-scaling": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The potter’s table in the water workshop: two painted plates, brushes, a bowl of white glaze.",
+   "time": "afternoon",
+   "light": "Soft window light from the right, the white spirals clear on blue glaze.",
+   "colours": [
+    "glaze blue",
+    "spiral white",
+    "clay brown"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a clay-stained apron.",
+    "holds": "A round magnifying lens on a handle."
+   },
+   "macron": {
+    "arm": "A pair of dividers.",
+    "does": "Measures the big spiral with the dividers and finds the same shape on the small plate."
+   },
+   "together": "Tlatoāni looks through the lens at the small plate and sees the big one. Mācron proves it with the dividers.",
+   "metaphor": "A plate is a flow. The small plate is the same flow, zoomed in and sped up. The same equations hold for both.",
+   "may": [
+    "two round plates",
+    "a spiral with three arms",
+    "lens",
+    "dividers"
+   ],
+   "mayNot": [
+    "real water",
+    "pinwheels (ns-space-spin)",
+    "a whirl in a basin (ns-enstrophy-plane)",
+    "more than two plates"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-spin",
+    "erdos-1084-easy-upper-d2"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "potters-table",
+    "time": "afternoon",
+    "object": "two-spiral-plates",
+    "tlatoani": "lens",
+    "macron": "dividers"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A big and a small round plate lie on the table. The same white spiral with three arms is painted on both.",
+     "purpose": "Zoom in and nothing new appears: the law is the same.",
+     "mustBeTrue": "Two plates. Both spirals have three arms and turn the same way. The small one is a copy of the big one."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Three bowls of glaze stand in a row: a flat dish, a soup bowl and a deep pot. Mācron pours the same small ladle into each. Tlatoāni marks the levels with a brush.",
+     "purpose": "What zooming does to the energy depends on the dimension: 1, 2 or 3.",
+     "mustBeTrue": "Exactly three vessels, of clearly different depth. One ladle."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Tlatoāni slides the lens slowly over the big plate. Inside the lens the spiral appears smaller and turning faster, and it is exactly the small plate beside it.",
+     "purpose": "Zoom in and speed up time together.",
+     "mustBeTrue": "The spiral in the lens has three arms and the turning sense of the plates. It turns faster than the big one, never slower."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The four terms of the equation as boxes, with frames for ℓ = 1, 2 and 4: every box gets the factor ℓ³.",
+     "purpose": "Every term gets the same factor, so the equation survives.",
+     "mustBeTrue": "Powers computed by the build with the picture type terms, from the powers in the Lean."
+    }
+   ],
+   "stepPictures": {
+    "steps": 3,
+    "have": 2,
+    "missing": 1
+   }
+  },
+  "ns-energy-cancellation": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The garden stream, where it runs slow and wide between two grassy banks.",
+   "time": "morning",
+   "light": "Fresh morning light through leaves, pink petals bright on dark water.",
+   "colours": [
+    "water green",
+    "petal pink",
+    "bank grass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic, hem tucked up, bare feet on the bank.",
+    "holds": "A small hanging balance with two pans."
+   },
+   "macron": {
+    "arm": "A short paddle.",
+    "does": "Stirs the water gently and watches the petals stretch."
+   },
+   "together": "Mācron stirs as much as it likes. Tlatoāni’s balance stays level: stirring moves the petals around and adds none.",
+   "metaphor": "A patch of petals is energy. The stream carries and stretches it. The total is what the balance shows, and it does not change.",
+   "may": [
+    "three patches of petals",
+    "a slow stream",
+    "balance",
+    "paddle"
+   ],
+   "mayNot": [
+    "a waterfall or rapids",
+    "a mill or sluice (ns-space-continuation)",
+    "stepping stones (erdos-889-v0-gt-1)",
+    "fish"
+   ],
+   "neighbours": [
+    "erdos-889-v0-gt-1",
+    "ns-space-continuation",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "slow-stream",
+    "time": "morning",
+    "object": "petal-patches",
+    "tlatoani": "balance",
+    "macron": "paddle"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Three pink patches of petals drift down the stream. The first is round, the second longer and thinner, the third very long and very thin.",
+     "purpose": "Carried along and stretched, with the same amount in each.",
+     "mustBeTrue": "Three patches. Each is longer and thinner than the one before, and they have about the same area."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Tlatoāni holds the balance over the stream: one pan holds petals scooped from upstream, the other the same from downstream. The beam is level. Mācron has stopped stirring and looks up at it.",
+     "purpose": "The work done by the flow on itself is a derivative of something that adds up to nothing.",
+     "mustBeTrue": "The beam is level. Both pans hold petals."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "One patch of petals drifts from left to right and stretches as it goes. The balance on the bank does not move.",
+     "purpose": "Shape changes, total does not.",
+     "mustBeTrue": "The area of the patch stays the same through the loop, within what the eye can tell. The balance stays level in every frame."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Five boxes with arrows of a flow without divergence; three frames show what flows into each box and what flows out.",
+     "purpose": "In equals out, box by box.",
+     "mustBeTrue": "Divergence computed from the drawn arrows by the picture type flow: 0 in every box."
+    }
+   ],
+   "stepPictures": {
+    "steps": 1,
+    "have": 1,
+    "missing": 0
+   }
+  },
+  "ns-periodic-uniqueness": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The marble-run bench in the water workshop: two wooden boards with the same winding groove.",
+   "time": "noon",
+   "light": "Flat bright light from above, no deep shadows, both boards equally lit.",
+   "colours": [
+    "board wood",
+    "ball teal",
+    "start-mark yellow"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a carpenter’s pencil behind one gill.",
+    "holds": "Both boards, one in each hand, side by side."
+   },
+   "macron": {
+    "arm": "Fine tongs.",
+    "does": "Sets a ball on the yellow start mark of each board at the same moment."
+   },
+   "together": "They start both balls the same way, again and again. The two balls are always at the same place.",
+   "metaphor": "A board is the law of the flow with its push. The start mark is the starting flow. One start has one future.",
+   "may": [
+    "two boards with one groove each",
+    "two teal balls",
+    "yellow start marks",
+    "tongs"
+   ],
+   "mayNot": [
+    "a fork in a groove",
+    "a third board",
+    "water",
+    "a maze (the P versus NP page)"
+   ],
+   "neighbours": [
+    "smooth-extension",
+    "p-in-np",
+    "ns-clay-definitions"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "marble-run-bench",
+    "time": "noon",
+    "object": "twin-groove-boards",
+    "tlatoani": "two-boards",
+    "macron": "tongs"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Two boards lie side by side. Each has the same winding groove with the same yellow mark at its start, and in each a teal ball has come to the same place.",
+     "purpose": "Same start, same push, same future.",
+     "mustBeTrue": "The two grooves are the same. The two balls are at the same place on their boards."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Tlatoāni has laid one board on top of the other, with a sheet of tracing paper between. Mācron lifts a corner: the two grooves leave one single line on the paper.",
+     "purpose": "Look at the difference of two solutions: if it starts at nothing, we want it to stay nothing.",
+     "mustBeTrue": "Exactly one line shows on the tracing paper."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "An empty glass jar stands under a tap that is turned off. Mācron watches it with folded arms. Tlatoāni holds a second empty jar beside it, to compare.",
+     "purpose": "No energy to start with, and nothing that can add any: none later.",
+     "mustBeTrue": "Both jars are empty. The tap does not drip."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The bound E(t) ≤ E(0) · e^(Ct) with frames for E(0) = 1, 0.1, 0.01 and 0: the curve sinks to the axis.",
+     "purpose": "Grönwall’s bound with numbers: start at 0 and you stay at 0.",
+     "mustBeTrue": "Curves computed by the build. For E(0) = 0 the curve is the axis."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 2,
+    "missing": 3
+   }
+  },
+  "ns-enstrophy-plane": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A round, shallow tiled basin in the water garden, no deeper than a finger.",
+   "time": "overcast",
+   "light": "Even grey daylight, no reflections, the whirl easy to see on the tiles.",
+   "colours": [
+    "tile violet",
+    "water grey",
+    "leaf yellow"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a light rain cape.",
+    "holds": "A handful of small yellow leaves, dropped one by one to show the turning."
+   },
+   "macron": {
+    "arm": "A tiny floating paddle wheel on a string.",
+    "does": "Lets the wheel float on the whirl and watches it turn more slowly."
+   },
+   "together": "Tlatoāni drops leaves, Mācron reads the wheel. Every reading is lower than the last or the same. Never higher.",
+   "metaphor": "The shallow basin is the plane. The whirl is the spin of the flow. The paddle wheel measures it, and the total can only fall.",
+   "may": [
+    "one round basin",
+    "a fading whirl",
+    "yellow leaves",
+    "one paddle wheel"
+   ],
+   "mayNot": [
+    "pinwheels in the air (ns-space-spin)",
+    "deep water or a tank (flows in space)",
+    "painted spirals on plates (ns-scaling)",
+    "a storm"
+   ],
+   "neighbours": [
+    "ns-space-spin",
+    "ns-scaling",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "round-basin",
+    "time": "overcast",
+    "object": "fading-whirl",
+    "tlatoani": "yellow-leaves",
+    "macron": "paddle-wheel-float"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Seen from a little above: a whirl in the shallow basin, marked by yellow leaves in a spiral that winds inward. The paddle wheel floats near the middle. Mācron holds its string, Tlatoāni drops a leaf.",
+     "purpose": "In the plane the total spin never grows.",
+     "mustBeTrue": "One whirl. The water is shallow: the tiles show through everywhere. Nothing in the picture stirs the water."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron lifts the paddle wheel out and holds it flat above the water. Tlatoāni shows with one finger that it can turn only one way round: about the upright axis.",
+     "purpose": "In the plane the spin has one number at each point, not three. That is why nothing can stretch it.",
+     "mustBeTrue": "The wheel lies flat. Exactly one axis is shown."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Six tiles of an exact flow with period 1, with ω² on each, at four times: the total falls from frame to frame.",
+     "purpose": "The total of ω² over one box, at four times.",
+     "mustBeTrue": "Computed by the build with the picture type tiles, show spin. The four totals never rise."
+    }
+   ],
+   "stepPictures": {
+    "steps": 3,
+    "have": 2,
+    "missing": 1
+   }
+  },
+  "ns-plane-global": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The long wave tray on trestles in the water workshop: a flat tray of water, as long as the bench.",
+   "time": "golden-hour",
+   "light": "Low sun along the tray, so every ripple throws a small shadow.",
+   "colours": [
+    "ripple green",
+    "tray copper",
+    "evening gold"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a towel over one shoulder.",
+    "holds": "A wooden comb with wide and narrow teeth, used to start the ripples, now at rest."
+   },
+   "macron": {
+    "arm": "A cork boat on a short rod.",
+    "does": "Rides the boat along the tray: bumpy at the near end, calm at the far end."
+   },
+   "together": "Tlatoāni has made waves of every size at once. They watch the small ones go first, and the tray can run as long as they like.",
+   "metaphor": "The flat tray is the plane. Ripples are the waves that make up the flow. Friction takes the smallest first. The tray has no end: for ever.",
+   "may": [
+    "one long flat tray",
+    "ripples of several sizes",
+    "comb",
+    "cork boat"
+   ],
+   "mayNot": [
+    "a lake with posts (liouville-space)",
+    "ice (ns-plane-frictionless)",
+    "a deep tank",
+    "a sandglass (ns-space-short-time)"
+   ],
+   "neighbours": [
+    "liouville-space",
+    "ns-plane-frictionless",
+    "ns-space-short-time"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "wave-tray",
+    "time": "golden-hour",
+    "object": "calming-ripples",
+    "tlatoani": "ripple-comb",
+    "macron": "cork-boat"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The tray runs from the near left to the far right and out of the picture. Near the viewer it is full of small sharp ripples on top of long ones. Further along only long, calm waves are left. Mācron’s cork boat sits on a calm one.",
+     "purpose": "In the plane a smooth flow can go on smoothly for ever.",
+     "mustBeTrue": "The small ripples are gone before the long ones. The tray does not end inside the picture. The water is flat and shallow."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Tlatoāni holds up the comb: only its five widest teeth are left, the fine ones are covered with a cloth. In the tray there are only five broad waves.",
+     "purpose": "Keep finitely many waves: a problem small enough to solve exactly.",
+     "mustBeTrue": "Five teeth are uncovered and five waves are in the tray."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Mācron tries to stand a playing card upright in the shallow tray, to make a wave turn over. The water is too flat for it: the card lies down. Tlatoāni smiles.",
+     "purpose": "The step that needs the plane: in flat water the spin cannot be stretched, so the steepness stays under control.",
+     "mustBeTrue": "The water is clearly shallow. The card lies flat."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Ripples of three sizes cross the tray. The smallest fade first, then the middle ones, and one long slow wave is left, going on.",
+     "purpose": "Friction takes the smallest waves first.",
+     "mustBeTrue": "The order of fading is smallest, middle, and the longest is still there at the end of the loop."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The speed across a simple flow built from 2, 4, 8 and 16 waves: four frames, each closer to the same curve.",
+     "purpose": "Let the number of waves grow: the pictures settle.",
+     "mustBeTrue": "Curves computed by the build with the picture type profile."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
+  },
+  "ns-space-short-time": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A deep glass tank on the workshop bench, full of clear water, with a sandglass beside it.",
+   "time": "morning",
+   "light": "Clear morning light through the tank, a ribbon of dye inside it.",
+   "colours": [
+    "glass clear",
+    "dye amber",
+    "bench wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and round wire spectacles on a cord.",
+    "holds": "A sandglass, just turned."
+   },
+   "macron": {
+    "arm": "A glass dropper.",
+    "does": "Lets one drop of amber dye into the tank and steps back."
+   },
+   "together": "Mācron starts the dye, Tlatoāni turns the sandglass. While the sand runs they can promise that the ribbon stays smooth. About later they promise nothing.",
+   "metaphor": "The deep tank is space. The dye ribbon is the flow. The sand is the short time that the proof vouches for.",
+   "may": [
+    "one deep tank",
+    "one dye ribbon",
+    "one sandglass",
+    "dropper"
+   ],
+   "mayNot": [
+    "a shallow tray or basin (flows in the plane)",
+    "a snow globe (ns-space-frictionless-short)",
+    "broken glass or a spill",
+    "a clock with digits"
+   ],
+   "neighbours": [
+    "ns-space-frictionless-short",
+    "ns-space-continuation",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "glass-tank",
+    "time": "morning",
+    "object": "dye-and-sandglass",
+    "tlatoani": "sandglass",
+    "macron": "dye-dropper"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "A smooth amber ribbon of dye curls in the deep tank. Beside the tank the sandglass runs, about half of its sand still above. Mācron watches the ribbon, Tlatoāni the sand.",
+     "purpose": "In space a smooth flow stays smooth for a short time.",
+     "mustBeTrue": "The ribbon has no break and no knot. Sand is still in the upper half of the glass. The picture shows nothing about what happens when the sand has run out."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Two sandglasses stand side by side: a large one beside a tank with a gentle ribbon, a small one beside a tank with a wilder, still smooth ribbon.",
+     "purpose": "The step that gives only a short time: the larger the start, the shorter the time we can promise.",
+     "mustBeTrue": "Two tanks and two sandglasses. The wilder ribbon has the smaller glass. Both ribbons are smooth."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 7",
+     "scene": "The sandglass has run out. A cloth hangs over the tank. Tlatoāni and Mācron stand before it and do not lift it.",
+     "purpose": "Honesty: the theorem says nothing about later times, and whether a flow always stays smooth is not settled.",
+     "mustBeTrue": "The tank is fully covered. No sand is left in the upper half."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The limit that the flow cannot pass, as a curve that rises with time and ends at a dot, for three sizes of the start: the dot comes earlier for the larger start.",
+     "purpose": "The time T that the proof gives, for three starts.",
+     "mustBeTrue": "Curves computed by the build with the picture type blowup, show T. After each dot the picture is empty."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
+  },
+  "ns-space-continuation": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The mill channel: a narrow stone channel with a wooden sluice gate and a level mark on the wall.",
+   "time": "afternoon",
+   "light": "Dappled afternoon light, the water level clear against the wet stone.",
+   "colours": [
+    "channel blue",
+    "wet stone",
+    "gate wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and tall rubber boots.",
+    "holds": "A level staff with one painted band."
+   },
+   "macron": {
+    "arm": "A crank handle.",
+    "does": "Opens the sluice gate a little further each time Tlatoāni nods."
+   },
+   "together": "Tlatoāni reads the level against the painted band. As long as the water stays below it, Mācron may open the next stretch of channel.",
+   "metaphor": "The channel is time. The level is the total steepness of the flow. Below the band, the flow goes on past the gate.",
+   "may": [
+    "one channel",
+    "one sluice gate",
+    "one painted band",
+    "crank",
+    "level staff"
+   ],
+   "mayNot": [
+    "a flood or a broken gate",
+    "a mill wheel that turns (spin)",
+    "a slow natural stream (ns-energy-cancellation)",
+    "a sandglass"
+   ],
+   "neighbours": [
+    "ns-energy-cancellation",
+    "ns-space-short-time",
+    "smooth-extension"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "mill-channel",
+    "time": "afternoon",
+    "object": "sluice-and-level-band",
+    "tlatoani": "level-staff",
+    "macron": "crank"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The channel runs away from the viewer. The sluice gate in the middle is open, and the water goes on behind it. On the wall the water stands a hand below the painted band. Tlatoāni holds the staff beside the band, Mācron’s crank is on the gate.",
+     "purpose": "A flow goes on as long as its total steepness stays bounded.",
+     "mustBeTrue": "The water level is below the band on both sides of the gate. The channel goes on behind the gate. Nothing overflows."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Mācron has gone a few steps back along the channel, to a spot before the gate, and starts a paper boat there. Tlatoāni waits beyond the gate to catch it.",
+     "purpose": "Start again shortly before the end, for long enough to get past it.",
+     "mustBeTrue": "The boat starts before the gate. Tlatoāni stands after the gate."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 7",
+     "scene": "Tlatoāni draws a second, higher band on the wall with chalk, then a third above it, and looks up the wall, which has no top in the picture.",
+     "purpose": "Turned around: at a breakdown the total steepness must pass every bound. The theorem does not say that this happens.",
+     "mustBeTrue": "Three bands, each higher. The water is below all of them."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two curves on a time axis: the old solution up to T as an open dot, the new one starting a little earlier and going past T. Three frames: old, new, joined.",
+     "purpose": "The old and the new flow are the same where both exist, so they join into one.",
+     "mustBeTrue": "Drawn by the picture type timeaxis from the ends in the Lean: Ico 0 T and T' > T."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
+  },
+  "ns-space-spin": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The roof terrace above the water workshop, with three pinwheels on a rail and wide sky.",
+   "time": "before-rain",
+   "light": "Grey-gold light before rain: dark clouds far off, the terrace still in sun. No lightning.",
+   "colours": [
+    "cloud slate",
+    "pinwheel amber",
+    "rail grey"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wind scarf.",
+    "holds": "A ribbon on a stick, which shows the wind."
+   },
+   "macron": {
+    "arm": "A small pinwheel of its own.",
+    "does": "Always turns to face the pinwheel that spins fastest."
+   },
+   "together": "Tlatoāni reads the wind, Mācron watches the fastest wheel. As long as that one wheel stays in bounds, they need not watch anything else.",
+   "metaphor": "A pinwheel shows the spin of the flow at one place. Only the fastest matters. If a flow breaks down, the fastest spin must have grown without bound.",
+   "may": [
+    "three pinwheels",
+    "a rail",
+    "ribbon on a stick",
+    "far clouds"
+   ],
+   "mayNot": [
+    "lightning or damage",
+    "a whirl in water (ns-enstrophy-plane)",
+    "painted spirals (ns-scaling)",
+    "a clock face",
+    "anything that shows a flow breaking down"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-scaling",
+    "polya-vinogradov"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "roof-terrace",
+    "time": "before-rain",
+    "object": "three-pinwheels",
+    "tlatoani": "wind-ribbon",
+    "macron": "pinwheel-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Three pinwheels stand on the terrace rail. One is a blur, one turns gently, one is nearly still. Mācron faces the blurred one and holds its own small pinwheel up beside it. Tlatoāni’s ribbon streams in the wind.",
+     "purpose": "Watch the largest spin: a smooth flow can only break down if it grows without bound.",
+     "mustBeTrue": "Exactly three pinwheels on the rail, with three clearly different speeds. Mācron faces the fastest. Nothing is broken, and no pinwheel is shown flying apart."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Tlatoāni measures a pinwheel with rings of string: a tiny ring, a middle ring and a wide ring around the same centre. Mācron holds the widest ring.",
+     "purpose": "Take means around a point at every scale: from the very small to the wide, the change adds up to only a logarithm.",
+     "mustBeTrue": "Three rings with one centre. Each is clearly larger than the one inside it."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 7",
+     "scene": "The terrace after the wind has dropped: all three pinwheels are still. Tlatoāni and Mācron look at the far clouds, which have not come nearer.",
+     "purpose": "What the theorem does not say: not that any flow breaks down, and not that the spin stays bounded.",
+     "mustBeTrue": "No pinwheel turns. The clouds are far. Nothing is damaged."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The wind rises and falls. The three pinwheels speed up and slow down, each in its own way. Mācron turns each time to the one that is fastest at that moment.",
+     "purpose": "At each moment take the highest spin: that is the function b(t) of the theorem.",
+     "mustBeTrue": "In every frame Mācron faces the pinwheel that turns fastest in that frame. All speeds stay finite: no wheel leaves its stick."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "1/√(1 − t) and 1/(1 − t) on one time axis, with the area under each shaded in four frames up to t = 0.5, 0.9, 0.99 and 0.999.",
+     "purpose": "A spin may become as large as you like and still have a finite total. The first curve has one, the second does not.",
+     "mustBeTrue": "Areas computed by the build with the picture type totals: the first stays below 2, the second grows without bound."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
+  },
+  "ns-space-slow": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The kitchen shelf of the workshop: a jar of honey, a wooden dipper, a small oil lamp.",
+   "time": "lamp-evening",
+   "light": "Warm lamp light in a dark room, the honey glowing.",
+   "colours": [
+    "honey amber",
+    "lamp orange",
+    "shadow indigo"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a woollen shawl.",
+    "holds": "A wooden honey dipper."
+   },
+   "macron": {
+    "arm": "A tiny spoon.",
+    "does": "Sits on the lid of a second jar and stirs a drop of honey, which comes to rest at once."
+   },
+   "together": "Mācron stirs gently and the honey calms before Tlatoāni can count to three. They do not try a hard stir: the theorem says nothing about it.",
+   "metaphor": "Honey is a flow whose steepness is small against its friction. Friction wins, the steepness can only fall, and the flow goes on for ever.",
+   "may": [
+    "one honey jar",
+    "dipper",
+    "small spoon",
+    "one oil lamp"
+   ],
+   "mayNot": [
+    "bees",
+    "a hard stir or a splash",
+    "clear water",
+    "a candle on a desk (the Fermat’s margin pages)"
+   ],
+   "neighbours": [
+    "fermat-margin",
+    "ns-space-short-time",
+    "p-in-np"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "kitchen-shelf",
+    "time": "lamp-evening",
+    "object": "honey-jar",
+    "tlatoani": "honey-dipper",
+    "macron": "tiny-spoon"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Honey runs from Tlatoāni’s dipper in one slow smooth thread into the jar. The surface below is nearly flat already. Mācron sits on the second lid and holds its spoon still.",
+     "purpose": "A flow with little steepness at the start stays smooth for ever.",
+     "mustBeTrue": "One thread of honey, smooth and unbroken. The surface in the jar is calm. Nobody stirs hard."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A small brass balance on the shelf: on one pan a big spoon of honey, on the other a small feather. The honey side is down.",
+     "purpose": "Friction wins: below a certain size, what friction takes away is more than what the flow can add.",
+     "mustBeTrue": "The honey pan is lower. Exactly one feather."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "Mācron holds up a thimble next to the big honey jar. Tlatoāni points at the thimble.",
+     "purpose": "How small is the bound: the start must be this small, and the theorem is silent about anything larger.",
+     "mustBeTrue": "The thimble is far smaller than the jar. Both hold honey."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The rate at which the total steepness can grow at most, as a curve over its size: below zero up to a dot. Four frames start at four sizes below the dot and slide down.",
+     "purpose": "Below the dot the steepness can only fall.",
+     "mustBeTrue": "Curve computed by the build from the two constants in the Lean. Every start in the frames is left of the dot."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
+  },
+  "ns-plane-frictionless": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The garden pond, frozen flat, with a smooth curling stone and curved traces on the ice.",
+   "time": "winter-morning",
+   "light": "Clear cold winter morning, pale blue shadows, breath in the air.",
+   "colours": [
+    "ice blue",
+    "snow white",
+    "stone granite"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a long knitted scarf in cream and teal.",
+    "holds": "A second curling stone, by its handle."
+   },
+   "macron": {
+    "arm": "A small ice brush.",
+    "does": "Glides ahead of the stone on its feet and keeps the ice clear."
+   },
+   "together": "Tlatoāni sends the stone, Mācron clears its way. With nothing to slow it, it goes on. They watch the trace: it may curve sharply, but it has a place at every moment.",
+   "metaphor": "Ice is a flow without friction. The flat pond is the plane. The trace may get steep. It never becomes infinite.",
+   "may": [
+    "flat ice",
+    "one or two curling stones",
+    "curved traces",
+    "ice brush",
+    "scarf",
+    "snow on the banks"
+   ],
+   "mayNot": [
+    "open water or ripples (ns-plane-global)",
+    "a snow globe (ns-space-frictionless-short)",
+    "cracks in the ice",
+    "skates with blades drawn as weapons"
+   ],
+   "neighbours": [
+    "ns-space-frictionless-short",
+    "ns-plane-global",
+    "liouville-space"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "frozen-pond",
+    "time": "winter-morning",
+    "object": "curling-stone-on-ice",
+    "tlatoani": "second-stone",
+    "macron": "ice-brush"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "A curling stone glides across the frozen pond and leaves a long curved trace that runs out of the picture. Mācron brushes the ice ahead of it. Tlatoāni stands at the edge in the scarf and holds the second stone.",
+     "purpose": "In the plane a smooth flow can go on for ever, even without friction.",
+     "mustBeTrue": "The ice is flat and whole. The trace is one unbroken curve and leaves the picture. The stone is still moving: no stop mark."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A small red ribbon is frozen onto the stone. On the ice behind, the same red ribbon shows in three earlier places of the trace, as three flags. It is the same ribbon each time, the same size.",
+     "purpose": "The flow carries its spin along: the value does not change on the way.",
+     "mustBeTrue": "Three flags and the ribbon on the stone, all of the same size and colour."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two traces on the ice. One is a spiral that tightens quickly, and Mācron follows it round and round, still on its feet. The other, drawn in chalk, runs straight into the bank.",
+     "purpose": "Fast growth, but no infinity: a double exponential is steep and has a value at every time.",
+     "mustBeTrue": "The spiral stays on the ice. Only the chalk trace reaches the bank."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two ways to grow: e^(e^t) − e, which has a value at every time, and 1/(1 − t), which has none at t = 1. Five frames at t = 0.5, 0.9, 1, 1.5 and 2.",
+     "purpose": "Steep but finite, beside a real blow-up.",
+     "mustBeTrue": "Values computed by the build. From t = 1 on, the second curve has no value and the frame says so."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
+  },
+  "ns-space-frictionless-short": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The window sill of the workshop in winter, with a snow globe on it and frost on the pane.",
+   "time": "winter-dusk",
+   "light": "Blue dusk outside, one warm lamp inside, the globe lit from within the room.",
+   "colours": [
+    "dusk blue",
+    "globe glass",
+    "rust red"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "The snow globe, in both hands, just set down."
+   },
+   "macron": {
+    "arm": "A padded mitten.",
+    "does": "Has shaken a second, smaller globe much harder, and watches its snow race."
+   },
+   "together": "They shake two globes, one gently and one hard. For the gentle one they can promise calm snow for longer. For the hard one only for a moment. For neither do they promise anything after that.",
+   "metaphor": "A globe is a flow in space without friction. The shake is the start. The larger the start, the shorter the time that the proof vouches for.",
+   "may": [
+    "two snow globes",
+    "frost on the window",
+    "scarf",
+    "mitten",
+    "one lamp"
+   ],
+   "mayNot": [
+    "a sandglass (ns-space-short-time)",
+    "a frozen pond (ns-plane-frictionless)",
+    "a cracked globe",
+    "anything that shows a breakdown"
+   ],
+   "neighbours": [
+    "ns-space-short-time",
+    "ns-plane-frictionless",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "winter-window-sill",
+    "time": "winter-dusk",
+    "object": "two-snow-globes",
+    "tlatoani": "big-globe",
+    "macron": "mitten"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Two snow globes stand on the sill. In the large one the snow drifts in wide slow curls. In the small one, which Mācron has just put down, it races in tight curls. Both are whole. Tlatoāni looks from one to the other.",
+     "purpose": "Without friction, in space: smooth for a short time, shorter for a larger start.",
+     "mustBeTrue": "Exactly two globes, both unbroken. The snow moves faster in the small one. Neither shows calm, settled snow: the picture is taken inside the short time."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Mācron stacks four wooden rings on a peg and has a fifth in its hand that has no place: the peg is full. Tlatoāni holds the peg steady.",
+     "purpose": "The danger: the bound for some derivatives seems to need one derivative more than we have.",
+     "mustBeTrue": "Four rings on the peg and one in the hand. The peg has no free room."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Both globes are covered by one cloth. On the sill beside them lies a folded letter with a wax seal, unopened.",
+     "purpose": "What happens after T: the theorem is silent, and a proof of 2026 by others says that some such flows break down later.",
+     "mustBeTrue": "Both globes are fully covered. The seal is whole. No writing is visible."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The time that the proof gives, against the size of the start, with five frames for five sizes: the time gets shorter and is never 0.",
+     "purpose": "The larger the start, the shorter the time. It never reaches 0.",
+     "mustBeTrue": "Curve computed by the build from the formula in the Lean. Every value is above 0."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 0,
+    "missing": 5
+   }
+  },
+  "ns-clay-definitions": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The tile bench of the water workshop: a wooden box with four equal compartments, and five test tiles on a tray.",
+   "time": "noon",
+   "light": "Bright even light, the teal arrows crisp on pale wood.",
+   "colours": [
+    "pale wood",
+    "arrow teal",
+    "tile cream"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a pencil behind one gill.",
+    "holds": "A tray with five plain test tiles."
+   },
+   "macron": {
+    "arm": "A rubber stamp without letters.",
+    "does": "Tries each test tile in the box and stamps the ones that fit."
+   },
+   "together": "Tlatoāni hands over one test after the other. Mācron tries it against the definitions. Some fit and some must not fit: both are results.",
+   "metaphor": "The box with its repeating compartments is Clay’s definition of a flow that repeats. A test tile is an example that must pass, or one that must fail.",
+   "may": [
+    "one box with four compartments",
+    "one arrow in each",
+    "five test tiles",
+    "stamp"
+   ],
+   "mayNot": [
+    "a trophy, a medal or a prize",
+    "more than five tiles",
+    "a marble run (ns-periodic-uniqueness)",
+    "arrows laid in a chain (polya-vinogradov)"
+   ],
+   "neighbours": [
+    "ns-periodic-uniqueness",
+    "polya-vinogradov",
+    "mathlib-sperner"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "tile-bench",
+    "time": "noon",
+    "object": "four-compartment-box",
+    "tlatoani": "tray-of-five-tiles",
+    "macron": "blank-stamp"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A wooden box has four equal compartments, and in each lies the same teal arrow, at the same place and in the same direction.",
+     "purpose": "A flow that repeats: the same in every box.",
+     "mustBeTrue": "Four compartments of equal size. Four arrows, the same in place, length and direction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The tray with five test tiles. Three lie on the left, stamped. Two lie on the right, unstamped, and one of these clearly does not fit the box: it is too large. Mācron holds the stamp over the next.",
+     "purpose": "Something is a solution, and not everything is: a definition that accepts everything would be worthless.",
+     "mustBeTrue": "Five tiles in all. At least one fits and is stamped, and at least one does not fit and is not."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Two boxes side by side. In the first every compartment has the same water level. In the second the level climbs like stairs from compartment to compartment, and Tlatoāni shakes its head gently.",
+     "purpose": "Why the pressure must repeat too: a pressure that climbs from box to box would push a flow that repeats.",
+     "mustBeTrue": "The first box has four equal levels. The second has four different levels, rising."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Six tiles with period 1; four frames show the flow at rest, a constant flow, a flow that does not repeat, and one that compresses. Each frame says which test it is and whether it passes.",
+     "purpose": "The five tests, one after the other.",
+     "mustBeTrue": "Drawn by the picture types tiles and flow. Pass and fail follow the Lean of each test."
+    }
+   ],
+   "stepPictures": {
+    "steps": 2,
+    "have": 1,
+    "missing": 1
+   }
+  },
+  "ns-ladyzhenskaya": {
+   "page": "theorem",
+   "world": "grounds",
+   "place": "The raked sand garden behind the greenhouse: a flat bed of pale sand with a wooden border.",
+   "time": "noon",
+   "light": "High sun, short shadows that show how steep each mound is.",
+   "colours": [
+    "sand pale",
+    "shadow violet",
+    "border wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wide straw hat.",
+    "holds": "A wooden sand rake."
+   },
+   "macron": {
+    "arm": "A small trowel.",
+    "does": "Pats the sides of the narrow mound, which have to be steep."
+   },
+   "together": "They build two mounds from the same sand. Tlatoāni rakes the wide low one, Mācron builds the narrow one and finds it cannot be made without steep sides.",
+   "metaphor": "The flat bed is the plane. The height of the sand is the speed of the flow. Gathering it in a small spot costs steep sides.",
+   "may": [
+    "flat raked sand",
+    "two mounds",
+    "rake",
+    "trowel"
+   ],
+   "mayNot": [
+    "a workbench",
+    "a thin spike or a cup (ns-sobolev-six)",
+    "water",
+    "footprints as a path"
+   ],
+   "neighbours": [
+    "ns-sobolev-six",
+    "liouville-space",
+    "erdos-1084-easy-upper-d2"
+   ],
+   "signature": {
+    "world": "grounds",
+    "place": "sand-garden",
+    "time": "noon",
+    "object": "two-mounds",
+    "tlatoani": "rake",
+    "macron": "trowel"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "remake",
+     "where": "top",
+     "reason": "The picture in use shows two heaps of sand on a workbench, and ns-sobolev-six shows sand on the same workbench. The new scene moves this one outdoors, onto flat ground, which also says “plane”.",
+     "scene": "Two mounds in the raked sand garden: one low and wide with gentle sides, one narrow and tall with steep sides. Tlatoāni rests the rake by the low one, Mācron pats the tall one.",
+     "purpose": "In the plane, a flow gathered in a small spot is paid for with steep sides.",
+     "mustBeTrue": "Two mounds. The narrow one is taller and its sides are clearly steeper. The ground around them is flat."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Tlatoāni rakes the garden once from left to right and once from front to back. The two sets of lines cross at the tall mound.",
+     "purpose": "Use the square of the speed, and bound it along each of the two directions in turn.",
+     "mustBeTrue": "Exactly two directions of rake lines, at a right angle."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "One bump made narrower in four frames, with the two sides of the inequality as bars: both grow, and the left stays below the right.",
+     "purpose": "Squeeze the bump and watch both sides.",
+     "mustBeTrue": "Bars computed by the build with the picture type profile for a fixed constant C. The left bar is never the longer one."
+    }
+   ],
+   "stepPictures": {
+    "steps": 1,
+    "have": 1,
+    "missing": 0
+   }
+  },
+  "ns-sobolev-six": {
+   "page": "theorem",
+   "world": "grounds",
+   "place": "The sand bench inside the potting shed: a funnel on a tripod over a workbench.",
+   "time": "lamp-evening",
+   "light": "One hanging lamp above the bench, the thin spike bright, the shed dark around it.",
+   "colours": [
+    "spike sand",
+    "cup teal",
+    "shed dark"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a dust scarf loose round the neck.",
+    "holds": "The cord that opens the funnel."
+   },
+   "macron": {
+    "arm": "A small teal cup.",
+    "does": "Holds the cup beside the spike: all the sand of the spike would fit in it."
+   },
+   "together": "Tlatoāni lets the sand run into a spike as thin and high as it will go. Mācron shows how little sand that is.",
+   "metaphor": "The height of the sand is the size of the flow. A peak may be as high as you like if it is thin. What the theorem limits is the amount in the cup, not the height.",
+   "may": [
+    "one thin spike",
+    "one funnel",
+    "one teal cup",
+    "one lamp"
+   ],
+   "mayNot": [
+    "a second heap (ns-ladyzhenskaya)",
+    "a sandglass (ns-space-short-time)",
+    "daylight",
+    "the sand garden"
+   ],
+   "neighbours": [
+    "ns-ladyzhenskaya",
+    "ns-space-short-time",
+    "mertens-third"
+   ],
+   "signature": {
+    "world": "grounds",
+    "place": "sand-bench",
+    "time": "lamp-evening",
+    "object": "sand-spike-and-cup",
+    "tlatoani": "funnel-cord",
+    "macron": "teal-cup"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A very thin spike of sand rises from the bench, high above Tlatoāni’s head. All of it would fit into the small teal cup beside it.",
+     "purpose": "Steepness limits how much is large, not how high the peak is.",
+     "mustBeTrue": "One spike, much taller than wide. One cup, clearly large enough for the sand of the spike."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Three cups of different shape stand in a row under the lamp. Mācron pours the same sand from one to the next, and only the middle one is filled exactly to the rim.",
+     "purpose": "Why the number six: only one exponent is left unchanged when the picture is zoomed.",
+     "mustBeTrue": "Three cups. Exactly one is full to the rim."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A bump zoomed by ℓ = 1, 2 and 4, with the two sides of the inequality for the exponents 4, 6 and 8: only for 6 do both sides change by the same factor.",
+     "purpose": "Six is the exponent that survives zooming.",
+     "mustBeTrue": "Factors computed by the build with the picture type profile, show powers."
+    }
+   ],
+   "stepPictures": {
+    "steps": 2,
+    "have": 2,
+    "missing": 0
+   }
+  },
+  "liouville-space": {
+   "page": "theorem",
+   "world": "grounds",
+   "place": "The still lake at the far end of the grounds, with a row of posts in the water and a short pier.",
+   "time": "dawn",
+   "light": "First light, no wind, the water a mirror.",
+   "colours": [
+    "mirror grey",
+    "ring white",
+    "dawn peach"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a light morning wrap.",
+    "holds": "A spirit level, laid on the pier rail."
+   },
+   "macron": {
+    "arm": "A fishing float on a line.",
+    "does": "Stands very still on a lily pad and holds the float at the height of the rings."
+   },
+   "together": "They check post after post. The white ring is at the same height on each. Nothing they do finds a difference.",
+   "metaphor": "The water level is a function in perfect balance. The rings are its values. Bounded everywhere and in balance: then it is the same everywhere.",
+   "may": [
+    "a flat lake",
+    "a row of posts with one white ring each",
+    "pier",
+    "lily pad",
+    "spirit level"
+   ],
+   "mayNot": [
+    "ripples or waves (ns-plane-global)",
+    "ice (ns-plane-frictionless)",
+    "lamps on a pole (zeta-zeros-near-height)",
+    "a boat"
+   ],
+   "neighbours": [
+    "ns-plane-global",
+    "ns-plane-frictionless",
+    "zeta-zeros-near-height"
+   ],
+   "signature": {
+    "world": "grounds",
+    "place": "still-lake",
+    "time": "dawn",
+    "object": "ringed-posts",
+    "tlatoani": "spirit-level",
+    "macron": "float-on-a-line"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A wide lake lies perfectly flat up to the hills. A row of posts stands in the water, each with a white ring at the same height above it.",
+     "purpose": "In balance and bounded: the same everywhere.",
+     "mustBeTrue": "The water is flat. Every post has one ring, all at the same height."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron holds a hoop flat on the water around one post. Tlatoāni holds a much wider hoop around the same post. The water inside both is equally flat.",
+     "purpose": "The value at a point is the mean over any ball around it, so a wide ball controls the slope at its centre.",
+     "mustBeTrue": "Two hoops with the same centre, one clearly wider."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Far out on the lake Tlatoāni sees the row of posts go on to the horizon. The rings become dots and stay on one level line.",
+     "purpose": "Take the ball as large as you like: the slope at the centre is squeezed to zero.",
+     "mustBeTrue": "The posts go on to the horizon. Their rings lie on one straight level line."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Half circles of radius 1, 2, 4 and 8 round one point, with the bound for the slope at the point beside each: it halves each time.",
+     "purpose": "A larger ball gives a smaller bound.",
+     "mustBeTrue": "Bounds computed by the build for a function bounded by 1."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 2,
+    "missing": 3
+   }
+  },
+  "smooth-extension": {
+   "page": "theorem",
+   "world": "grounds",
+   "place": "A bend of the gravel walk in the grounds, crossed by one chalk line.",
+   "time": "afternoon",
+   "light": "Mild afternoon sun, the grey and the yellow gravel clearly different.",
+   "colours": [
+    "gravel grey",
+    "gravel yellow",
+    "chalk white"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and gardening gloves.",
+    "holds": "A chalk line reel."
+   },
+   "macron": {
+    "arm": "A small gravel roller.",
+    "does": "Rolls the new yellow stretch flat, right up to the chalk line."
+   },
+   "together": "Tlatoāni marks where the old walk ends. Mācron lays the new one so that width, direction and bend all carry over. They look along it for a kink and find none.",
+   "metaphor": "The grey walk is a function up to a point. The chalk line is that point. The yellow walk carries it on with every derivative matching.",
+   "may": [
+    "one gravel walk in one bend",
+    "one chalk line across it",
+    "two colours of gravel",
+    "roller",
+    "reel"
+   ],
+   "mayNot": [
+    "stepping stones (the number line of the site)",
+    "a fork or a second walk",
+    "a gate or a sluice",
+    "a flower bed with a bare strip"
+   ],
+   "neighbours": [
+    "example-exists-prime-ge",
+    "ns-space-continuation",
+    "zeta-zero-free-region"
+   ],
+   "signature": {
+    "world": "grounds",
+    "place": "gravel-walk-bend",
+    "time": "afternoon",
+    "object": "walk-across-a-chalk-line",
+    "tlatoani": "chalk-reel",
+    "macron": "gravel-roller"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "One garden walk runs through the picture in a smooth bend. A thin line crosses it. Before the line it is grey, after it yellow, and it goes on with the same width, direction and bend.",
+     "purpose": "What settles down in every way can be carried on smoothly.",
+     "mustBeTrue": "One walk. No corner and no change of width at the line."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron lays out a row of gravel patches along the chalk line, each smaller than the one before, with a board between them. Tlatoāni checks each with the reel before the next is laid.",
+     "purpose": "Borel’s lemma: any list of derivatives is met by some smooth function, built one term at a time with terms that shrink fast.",
+     "mustBeTrue": "At least five patches, each clearly smaller than the last."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "A curve up to a, and four frames of a continuation that matches the value, then also the slope, then also the bend, then everything.",
+     "purpose": "Each matched derivative removes one kind of corner.",
+     "mustBeTrue": "Curves drawn by the picture type curve. The last frame has no visible join."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 2,
+    "missing": 2
+   }
+  },
+  "erdos-1084-easy-upper-d2": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "The pot bench in the greenhouse: a wide workbench with round terracotta pots.",
+   "time": "sunny-morning",
+   "light": "Bright greenhouse sun through the glass roof, clear round shadows under the pots.",
+   "colours": [
+    "terracotta",
+    "soil dark",
+    "greenhouse green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a gardening apron.",
+    "holds": "A short stick exactly one pot wide: the unit."
+   },
+   "macron": {
+    "arm": "A lifting clamp.",
+    "does": "Carries one more pot and looks for room beside the middle one."
+   },
+   "together": "Mācron wants to add a pot that touches the middle one. Tlatoāni has already measured with the stick: the ring is full.",
+   "metaphor": "A pot is a point with its circle of width 1. Pots that touch are points exactly 1 apart. Only six fit round one.",
+   "may": [
+    "equal round pots",
+    "the unit stick",
+    "one extra pot"
+   ],
+   "mayNot": [
+    "seed trays (erdos-835)",
+    "pots joined by vines (the map of the theorems)",
+    "pots of different size",
+    "plates"
+   ],
+   "neighbours": [
+    "erdos-835",
+    "ns-scaling",
+    "ns-ladyzhenskaya"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "pot-bench",
+    "time": "sunny-morning",
+    "object": "ring-of-pots",
+    "tlatoani": "unit-stick",
+    "macron": "lifting-clamp"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Seven pots stand close together on the bench, one in the middle and six around it. Mācron tries to add one more, but the ring is full.",
+     "purpose": "Only so many points can be exactly 1 from one point.",
+     "mustBeTrue": "Seven equal pots: one in the middle, six round it, each touching the middle one. The extra pot is outside the ring."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Tlatoāni has laid three sticks on the bench from one pot, like the ribs of a fan that opens upwards, cutting the space above the pot into three equal slices. Mācron peers along one slice.",
+     "purpose": "Cut “upwards” into three slices of 60 degrees.",
+     "mustBeTrue": "Exactly three slices, equal, all on the upper side of the pot."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Mācron tries to put two pots into the same slice, both touching the pot at the tip. They bump into each other. Tlatoāni holds the unit stick between them: it does not fit.",
+     "purpose": "Two arrows in one slice end too close together.",
+     "mustBeTrue": "Two pots in one slice, both touching the tip pot, and they overlap or collide."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "Sets of 3, 4, 7 and 10 points at least 1 apart, with their pairs at distance exactly 1 counted, beside 3n.",
+     "purpose": "Count the pairs and compare with 3n.",
+     "mustBeTrue": "Counts computed by the build with the picture type plane. Every count is below 3n."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 2,
+    "missing": 4
+   }
+  },
+  "erdos-835": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "The ribbon table in the greenhouse: seed trays in a row and a rack of ribbon spools.",
+   "time": "afternoon",
+   "light": "Warm afternoon light from the side, the ribbon colours strong.",
+   "colours": [
+    "ribbon violet",
+    "tray wood",
+    "seed brown"
+   ],
+   "tlatoani": {
+    "wears": "The tunic, with three spare ribbons over one arm.",
+    "holds": "The rack of spools, with one peg empty."
+   },
+   "macron": {
+    "arm": "A ribbon threader.",
+    "does": "Up to three Mācrons tie ribbons. One holds the last tray and has no colour left for it."
+   },
+   "together": "The Mācrons colour tray after tray by the rule. Tlatoāni counts colours and sees one tray too many.",
+   "metaphor": "A tray is a set of k numbers out of 2k. Trays that differ in one seed must get different ribbons. The question is how many colours are needed.",
+   "may": [
+    "seed trays with the same number of seeds",
+    "ribbons",
+    "spool rack",
+    "at most three Mācrons"
+   ],
+   "mayNot": [
+    "sieves and jars (mertens-third)",
+    "pots (erdos-1084-easy-upper-d2)",
+    "tiles of three colours on a floor (mathlib-sperner)",
+    "more than five Mācrons"
+   ],
+   "neighbours": [
+    "mertens-third",
+    "mathlib-sperner",
+    "erdos-1084-easy-upper-d2"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "ribbon-table",
+    "time": "afternoon",
+    "object": "ribboned-seed-trays",
+    "tlatoani": "spool-rack",
+    "macron": "ribbon-threader"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Five seed trays lie on the table, each with six seeds and a ribbon of its own colour. Mācron holds up a sixth tray without a ribbon.",
+     "purpose": "One colour too few.",
+     "mustBeTrue": "Every tray holds the same number of seeds. Exactly one tray has no ribbon."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "All trays with a violet ribbon stand together on a shelf. Tlatoāni takes any small handful of seeds and finds exactly one violet tray that holds them all.",
+     "purpose": "One colour class is a Steiner system: every smaller set lies in exactly one tray of that colour.",
+     "mustBeTrue": "Exactly one tray is picked out. All trays on the shelf have the same ribbon colour."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "A Mācron sits before a tall stack of trays and works through them one by one, moving each to a second stack. The first stack is nearly gone. Tlatoāni brings tea.",
+     "purpose": "Each standard case is refuted by a finite search: long, and it ends.",
+     "mustBeTrue": "Two stacks. The stack still to do is small and clearly finite."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "For k = 3, 4, 5, 6, 7 and 8, the divisibility test of step 2: a row of small checks, passed or failed.",
+     "purpose": "Counting alone rules out k = 3, 5, 7 and 8.",
+     "mustBeTrue": "Computed by the build. The test fails for 3, 5, 7, 8 and passes for 4 and 6."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "erdos-889-v0-gt-1": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "The greenhouse pond, crossed by a row of flat stepping stones.",
+   "time": "noon",
+   "light": "Bright midday light on water, the seeds small and clear on grey stone.",
+   "colours": [
+    "pond green",
+    "stone grey",
+    "seed yellow and blue"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wide straw hat.",
+    "holds": "A sorting tray with small compartments, one kind of seed in each."
+   },
+   "macron": {
+    "arm": "A basket.",
+    "does": "Crosses the stones and picks up only seeds of a kind that is not yet in the basket."
+   },
+   "together": "Mācron collects, Tlatoāni keeps the sorting tray on the bank. A stone that brings two new kinds at once delights them both.",
+   "metaphor": "A stone is a number. A seed is a prime factor. A seed is new if no earlier stone had its kind.",
+   "may": [
+    "stepping stones across water",
+    "seeds of several colours",
+    "basket",
+    "sorting tray"
+   ],
+   "mayNot": [
+    "glowing stones (example-exists-prime-ge)",
+    "dusk",
+    "petals on the water (ns-energy-cancellation)",
+    "ice"
+   ],
+   "neighbours": [
+    "example-exists-prime-ge",
+    "ns-energy-cancellation",
+    "mertens-third"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "pond-stones",
+    "time": "noon",
+    "object": "seeds-on-stones",
+    "tlatoani": "sorting-tray",
+    "macron": "basket"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "top",
+     "scene": "Mācron crosses the pond on stepping stones with a basket. The next stone holds two seeds, one yellow and one blue. The other stones hold one seed or none.",
+     "purpose": "Soon one number brings two new primes at once.",
+     "mustBeTrue": "Exactly one stone with two different seeds. The others have one or none."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "One very large seed lies on a stone. Tlatoāni holds the sorting tray open: it has no compartment that large. Mācron reaches for the seed.",
+     "purpose": "Large primes are always new: a prime larger than the walk so far cannot have been met.",
+     "mustBeTrue": "One seed is clearly larger than every seed in the tray."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The walk from n = 10, 14, 20 and 33: the numbers n, n + 1, … and under each the primes that are new there, until one number has two.",
+     "purpose": "Try a start and see where two new primes arrive.",
+     "mustBeTrue": "Computed by the build with the picture types divides and factors."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
+   }
+  },
+  "erdos-269-infinite": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "The long packing table at the bright end of the greenhouse, with a row of open crates.",
+   "time": "late-morning",
+   "light": "Very bright light at the far end, into which the row of crates disappears.",
+   "colours": [
+    "crate pine",
+    "drop gold",
+    "glare white"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a packing apron.",
+    "holds": "A glass jar, in which the drops of light gather."
+   },
+   "macron": {
+    "arm": "A crate hook.",
+    "does": "Lifts each crate to show that the one before fits inside."
+   },
+   "together": "Mācron nests the crates, Tlatoāni catches the drops. The jar fills towards a level that no fraction marks.",
+   "metaphor": "A crate is the least common multiple so far: each holds all before it. A drop is 1 over it. The jar is the sum.",
+   "may": [
+    "open crates that grow",
+    "drops of light that shrink",
+    "one glass jar"
+   ],
+   "mayNot": [
+    "jars under sieves (mertens-third)",
+    "a honey jar",
+    "seeds",
+    "an end to the row"
+   ],
+   "neighbours": [
+    "mertens-third",
+    "ns-space-slow",
+    "loomis-whitney"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "packing-table",
+    "time": "late-morning",
+    "object": "nested-crates-and-drops",
+    "tlatoani": "glass-jar",
+    "macron": "crate-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "Tlatoāni gathers golden light in a glass jar. A row of open crates, each big enough to hold the one before, runs into bright light. Over each crate hangs a drop of light, each smaller than the last.",
+     "purpose": "A sum of ever smaller pieces that is never a fraction.",
+     "mustBeTrue": "Crates only grow. Drops only shrink. The row does not end."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Tlatoāni holds the jar against a ruler with evenly spaced notches. The level of light lies between two notches. Mācron brings a ruler with finer notches, and the level lies between two of those as well.",
+     "purpose": "Small tails are enough: a number that every fine ruler misses by a little, and never by nothing, is not a fraction.",
+     "mustBeTrue": "Two rulers, the second with finer notches. The level is on no notch of either."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The row of crates seen from above with two ribbons laid across the table, cutting it into a near part, a middle part and a far part. Mācron stands in the middle part.",
+     "purpose": "Adding up three zones: the next few terms, the middle stretch and the far tail, each small for its own reason.",
+     "mustBeTrue": "Exactly two ribbons and three parts."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The least common multiples for the primes 2, 3, 5, 7, 11 in five frames: 2, 6, 30, 210, 2310, and the sum of their reciprocals so far.",
+     "purpose": "How fast the crates grow and the drops shrink.",
+     "mustBeTrue": "Computed by the build with the picture type smooth, show lcm and sum."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "loomis-whitney": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A corner of the courtyard where three white boards meet: two walls and the floor.",
+   "time": "lantern-evening",
+   "light": "Three lanterns, one for each direction, so the body throws three sharp shadows.",
+   "colours": [
+    "block orange",
+    "board white",
+    "shadow charcoal"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a dark evening cape.",
+    "holds": "A lantern on a pole."
+   },
+   "macron": {
+    "arm": "A stick of charcoal.",
+    "does": "Traces the edge of each shadow on its board."
+   },
+   "together": "Tlatoāni lights the body from three sides, Mācron traces the three shadows. From the three outlines alone they can say how large the body can be at most.",
+   "metaphor": "The body is a set in space. Each shadow is its projection onto a wall. Small shadows mean a small body.",
+   "may": [
+    "one body of blocks",
+    "three white boards",
+    "three shadows",
+    "lantern",
+    "charcoal"
+   ],
+   "mayNot": [
+    "crates in a row (erdos-269-infinite)",
+    "a tower of blocks on a workbench (the home page)",
+    "daylight",
+    "a fourth shadow"
+   ],
+   "neighbours": [
+    "erdos-269-infinite",
+    "mathlib-sperner",
+    "ns-sobolev-six"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "three-board-corner",
+    "time": "lantern-evening",
+    "object": "body-and-three-shadows",
+    "tlatoani": "pole-lantern",
+    "macron": "charcoal"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "top",
+     "scene": "A body made of orange blocks hangs in the corner of three white boards. It throws one dark shadow on each board.",
+     "purpose": "A body cannot be large if its three shadows are small.",
+     "mustBeTrue": "One body. Exactly three shadows, one on each board."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Mācron slices the block body into flat layers, like a loaf, and lays them side by side. Tlatoāni holds the lantern over one layer and looks at its two thin shadows.",
+     "purpose": "Use the tool twice: first inside each layer, then across the layers.",
+     "mustBeTrue": "The layers together have as many blocks as the body. One layer is lit."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Boxes with sides 1×1×1, 2×1×1, 2×2×1 and 3×2×1: the volume squared beside the product of the three shadow areas.",
+     "purpose": "For a box the two sides are equal. That is the extreme case.",
+     "mustBeTrue": "Computed by the build with the picture type shadows."
+    }
+   ],
+   "stepPictures": {
+    "steps": 3,
+    "have": 1,
+    "missing": 2
+   }
+  },
+  "mathlib-sperner": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles.",
+   "time": "noon",
+   "light": "Sun straight above, flat bright colours, no shadows across the tiles.",
+   "colours": [
+    "tile red",
+    "tile teal",
+    "tile yellow"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a tiler’s knee pads.",
+    "holds": "A bag with corner studs in three colours."
+   },
+   "macron": {
+    "arm": "A spool of white thread.",
+    "does": "Walks from the outside through one door after another and leaves the thread behind it."
+   },
+   "together": "Tlatoāni sets the coloured studs by the rule. Mācron follows doors with the thread and ends in a tile with all three colours, every time.",
+   "metaphor": "A stud is the colour of a vertex. A door is a side with the first two colours. Doors lead in from the edge to a small triangle with all three.",
+   "may": [
+    "small triangular tiles in one big triangle",
+    "studs in exactly three colours",
+    "one white thread"
+   ],
+   "mayNot": [
+    "a fourth colour",
+    "ribbons (erdos-835)",
+    "square tiles",
+    "a hedge maze (the P versus NP page)"
+   ],
+   "neighbours": [
+    "erdos-835",
+    "ns-clay-definitions",
+    "fermat-right-triangle"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "mosaic-floor",
+    "time": "noon",
+    "object": "three-colour-triangle",
+    "tlatoani": "bag-of-studs",
+    "macron": "thread-spool"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Seen from above at an angle: the big triangle of sixteen small tiles, with a coloured stud at every corner point. Mācron stands in one small tile whose three studs are red, teal and yellow, the thread trailing back to the edge. Tlatoāni kneels at the side with the bag.",
+     "purpose": "Colour by the rule, and some small triangle gets all three colours.",
+     "mustBeTrue": "Sixteen small triangles. The three big corners have three different colours. Each side of the big triangle uses only the colours of its two ends. The tile where Mācron stands has all three. The number of such tiles in the picture is odd."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Close up on three small tiles. In each, the sides whose two studs are red and teal carry a tiny open door of wood. One tile has one door, one has two, one has none.",
+     "purpose": "Count doors: a tile with all colours has exactly one, any other has none or two.",
+     "mustBeTrue": "Doors stand only on red–teal sides. The tile with one door has all three colours. The others do not."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Mācron enters from the outer side through a door, crosses tile after tile through doors only, and stops in a tile with three colours. The thread lies behind it.",
+     "purpose": "The door walk: you cannot be trapped, so you arrive.",
+     "mustBeTrue": "The walk starts on the outer side, passes only red–teal sides, uses no door twice, and ends in a tile with all three colours."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Three colourings of the triangle of side 3 that keep the rule; for each, the tiles with all three colours are counted, and each count is odd.",
+     "purpose": "Change the colours, keep the rule: the count stays odd.",
+     "mustBeTrue": "Drawn and counted by the picture type triangulation, which refuses colours that break the rule."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 0,
+    "missing": 7
+   }
+  },
+  "p-in-np": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The sorting desk of the greenhouse post room, under a wall of pigeonholes.",
+   "time": "lamp-evening",
+   "light": "A green-shaded desk lamp, warm on the desk, the pigeonholes in half shade.",
+   "colours": [
+    "desk olive",
+    "envelope cream",
+    "bead brass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a clerk’s sleeve guards.",
+    "holds": "A sealed envelope: the certificate."
+   },
+   "macron": {
+    "arm": "A bead frame.",
+    "does": "Puts the envelope aside unopened, works the answer out on the beads, and shows a green token."
+   },
+   "together": "Tlatoāni offers a hint in the envelope. Mācron can answer this kind of question by itself, so the hint is not needed, and the check is as quick as the answer.",
+   "metaphor": "The bead frame is a machine that answers quickly. The envelope is a certificate. A checker may ignore the certificate when it can answer alone: so P lies inside NP.",
+   "may": [
+    "one sealed envelope",
+    "one bead frame",
+    "green and red tokens without marks",
+    "pigeonholes"
+   ],
+   "mayNot": [
+    "anything that suggests the larger question is answered",
+    "an opened envelope",
+    "a maze or a tree of choices (the P versus NP page)",
+    "a trophy"
+   ],
+   "neighbours": [
+    "ns-space-slow",
+    "ns-periodic-uniqueness",
+    "erdos-835"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "sorting-desk",
+    "time": "lamp-evening",
+    "object": "sealed-envelope-and-beads",
+    "tlatoani": "sealed-envelope",
+    "macron": "bead-frame"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Mācron sits at the desk behind the bead frame and holds up a green token. The sealed envelope lies at the edge of the desk, pushed aside. Tlatoāni, who brought it, looks amused.",
+     "purpose": "What is quick to answer is quick to check.",
+     "mustBeTrue": "The envelope is sealed. Exactly one token is held up. The picture shows one small desk: nothing in it suggests that P versus NP is settled."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "A small bead frame stands inside the frame of a larger one, like a drawer. Mācron works the small one through the bars of the large one.",
+     "purpose": "A machine inside a machine: the checker runs the answering machine as a part of itself.",
+     "mustBeTrue": "Two bead frames, one fully inside the other."
+    },
+    {
+     "id": "scene-2",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "The wall of pigeonholes. A small group of them is fenced with a teal cord. The rest of the wall is in shade, and a paper question mark shape hangs there without any writing.",
+     "purpose": "Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it.",
+     "mustBeTrue": "The fenced group is inside the wall and smaller than it. No text. The shape is a plain cut-out."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Tlatoāni holds out the envelope. Mācron takes it, lays it down unopened, works the beads, and lifts the green token.",
+     "purpose": "The certificate is empty: nothing in it was used.",
+     "mustBeTrue": "The envelope is never opened in the loop. The token rises only after the beads have moved."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "n² and 2ⁿ for n = 5, 10, 20 and 40, as bars on a scale that folds.",
+     "purpose": "What “polynomial time” keeps out.",
+     "mustBeTrue": "Computed by the build with the picture type growth."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
+  },
+  "fermat-right-triangle": {
+   "page": "theorem",
+   "world": "workshop",
+   "place": "The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size.",
+   "time": "morning",
+   "light": "Dusty morning sunbeams through a small window, wood shavings on the bench.",
+   "colours": [
+    "oak brown",
+    "shaving cream",
+    "tile slate"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a leather carpenter’s apron.",
+    "holds": "One square slate tile."
+   },
+   "macron": {
+    "arm": "A try square.",
+    "does": "Takes from each wooden triangle a smaller one of the same kind, and then a smaller one again."
+   },
+   "together": "Tlatoāni asks whether the tile can have the area of a triangle. Mācron shows that one such triangle would give a smaller one, and that one a smaller one: whole numbers cannot go down for ever.",
+   "metaphor": "A wooden triangle is a right triangle with whole sides. The slate tile is a square. From one triangle whose area is a square, a smaller one follows: infinite descent.",
+   "may": [
+    "wooden right triangles of falling size",
+    "one square slate tile",
+    "try square",
+    "shavings"
+   ],
+   "mayNot": [
+    "a staircase (the Fermat’s margin descent picture)",
+    "a book, a quill or a candle (the Fermat’s margin pages)",
+    "triangular floor tiles in colours (mathlib-sperner)",
+    "digits on a ruler"
+   ],
+   "neighbours": [
+    "fermat-margin",
+    "mathlib-sperner",
+    "schur-fermat-mod-p"
+   ],
+   "signature": {
+    "world": "workshop",
+    "place": "carpenters-corner",
+    "time": "morning",
+    "object": "shrinking-set-squares",
+    "tlatoani": "slate-tile",
+    "macron": "try-square"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Five wooden right triangles lie in a row on the bench, each smaller than the one before. Mācron holds the smallest and looks for one smaller still. Tlatoāni holds the slate tile over the largest: it does not match.",
+     "purpose": "No right triangle with whole sides has a square for its area.",
+     "mustBeTrue": "Five triangles, all with a right angle, each strictly smaller than the last. One square tile. The row ends: there is a smallest one."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Mācron planes a large rough triangle down to a neat small one of the same shape. The shavings fall as equal strips.",
+     "purpose": "Make x and y coprime: divide out what the sides share, and the shape stays.",
+     "mustBeTrue": "Two triangles of the same shape, one smaller."
+    },
+    {
+     "id": "loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Mācron sets the try square on a triangle, and a smaller triangle comes off it. Again, and again. At the fourth the piece is as small as one grid square of the bench, and Mācron stops and shrugs.",
+     "purpose": "The descent: each step gives a strictly smaller whole number, and that cannot go on.",
+     "mustBeTrue": "Each triangle is strictly smaller than the one before. The loop shows a last one: it does not go on shrinking for ever."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "x⁴ − y⁴ for x, y from 1 to 4 as a grid, with the squares among the values marked: only the zeros on the diagonal.",
+     "purpose": "Look for a square in a small table, and find none.",
+     "mustBeTrue": "Computed by the build with the picture type grid."
+    }
+   ],
+   "stepPictures": {
+    "steps": 4,
+    "have": 1,
+    "missing": 3
+   }
+  },
+  "schur-fermat-mod-p": {
+   "page": "theorem",
+   "world": "workshop",
+   "place": "The clock corner of the old workshop: a bench with clock faces that have marks and no digits.",
+   "time": "lamp-evening",
+   "light": "A brass work lamp on an arm, small bright reflections on gear wheels.",
+   "colours": [
+    "brass",
+    "face ivory",
+    "thread red, blue and green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a watchmaker’s loupe pushed up on the forehead.",
+    "holds": "Three threads, red, blue and green."
+   },
+   "macron": {
+    "arm": "A winding key.",
+    "does": "Sets three pegs on a clock face and joins them with a thread of one colour."
+   },
+   "together": "Tlatoāni colours all the links between the marks with three threads. Mācron always finds a triangle in one colour, and reads from it three remainders that solve the equation.",
+   "metaphor": "The marks of a clock face are the remainders modulo a prime. A triangle of one colour gives x, y, z with xⁿ + yⁿ = zⁿ in remainders. So remainders can never prove Fermat.",
+   "may": [
+    "clock faces with marks only",
+    "pegs",
+    "threads in three colours",
+    "gear wheels",
+    "winding key"
+   ],
+   "mayNot": [
+    "digits or Roman numerals",
+    "arrows on a round floor (polya-vinogradov)",
+    "pinwheels",
+    "wooden triangles (fermat-right-triangle)"
+   ],
+   "neighbours": [
+    "polya-vinogradov",
+    "fermat-right-triangle",
+    "mathlib-sperner"
+   ],
+   "signature": {
+    "world": "workshop",
+    "place": "clock-corner",
+    "time": "lamp-evening",
+    "object": "threaded-clock-face",
+    "tlatoani": "three-threads",
+    "macron": "winding-key"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "A large clock face without digits lies on the bench, with thirteen marks. Three pegs stand at three marks and are joined by one red thread into a triangle. Mācron tightens the last peg. Tlatoāni holds the other two threads.",
+     "purpose": "Fermat’s equation has solutions in remainders.",
+     "mustBeTrue": "Thirteen marks, no digits. Exactly three pegs, joined by a thread of one colour. The marks under the pegs are positions a, b and a + b counted round the face."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "Six pegs on a small face, every pair joined by a thread in red or blue. Mācron pulls one triangle tight: all three of its threads are red.",
+     "purpose": "Triangles of one colour: with enough points, some triangle has all its sides in one colour.",
+     "mustBeTrue": "Six pegs, fifteen threads, two colours, and the marked triangle has three threads of one colour."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "For n = 3 and the primes 7, 13, 19 and 31: the cubes modulo p round a clock, and a solution of x³ + y³ = z³ with none of them 0, where there is one.",
+     "purpose": "Small primes may have no solution. Large ones always do.",
+     "mustBeTrue": "Computed by the build with the picture type remainders. A frame without a solution says so."
+    }
+   ],
+   "stepPictures": {
+    "steps": 3,
+    "have": 0,
+    "missing": 3
+   }
+  },
+  "journey": {
+   "page": "journey",
+   "world": "gate",
+   "place": "The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model.",
+   "time": "early-morning",
+   "light": "First clear light of a day that is about to begin, dew on the grass.",
+   "colours": [
+    "gate green",
+    "dew silver",
+    "map-table wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the canvas satchel of the first station.",
+    "holds": "The gate, held open."
+   },
+   "macron": {
+    "arm": "A small signal flag.",
+    "does": "Stands on the map table and moves a wooden marker along the model path, one station at a time."
+   },
+   "together": "Tlatoāni opens the way and waits. Mācron shows where the reader is. Neither pulls: the reader walks.",
+   "metaphor": "The garden is the site. A station is a theorem. The marker is the reader’s place, kept in the reader’s own browser.",
+   "may": [
+    "the gate",
+    "the map table with a model of the eight worlds",
+    "one wooden marker",
+    "signal flag"
+   ],
+   "mayNot": [
+    "a finish line, a trophy or a medal",
+    "a score",
+    "other visitors",
+    "any landmark of a Millennium problem inside the garden"
+   ],
+   "neighbours": [
+    "home",
+    "example-exists-prime-ge",
+    "millennium"
+   ],
+   "signature": {
+    "world": "gate",
+    "place": "garden-gate",
+    "time": "early-morning",
+    "object": "map-table",
+    "tlatoani": "open-gate",
+    "macron": "signal-flag"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/learn/",
+     "scene": "The open garden gate. Tlatoāni holds it and looks at the viewer. Beside it Mācron stands on the map table and points its flag at the first model stone of a tiny path.",
+     "purpose": "You are welcome, and this is where it starts.",
+     "mustBeTrue": "The gate is open. Exactly one marker is on the map table, at the start of the path."
+    },
+    {
+     "id": "kernel-loop",
+     "kind": "loop",
+     "status": "missing",
+     "where": "/learn/ and /learn/how-lean-checks/",
+     "scene": "On the map table stands a small wooden gauge: a frame with one opening. Mācron pushes wooden blocks through it one by one. A block that fits goes onto a tower. One block does not fit, and Mācron hands it back to Tlatoāni, who nods.",
+     "purpose": "What the Lean kernel does: a small, strict test that every step must pass. It does not judge whether the tower is the one you wanted.",
+     "mustBeTrue": "Only blocks that passed the gauge are on the tower. The block that does not fit is never placed. The gauge does not change."
+    },
+    {
+     "id": "station-1",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 1",
+     "scene": "Just outside the gate at dusk: the first stepping stones, one glowing. The satchel hangs on the gatepost.",
+     "purpose": "Chapter 1, First steps.",
+     "mustBeTrue": "At least one stone glows. The path leads away from the gate."
+    },
+    {
+     "id": "station-2",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 2",
+     "scene": "The old workshop in morning light: set squares on one wall, clock faces without digits on the other.",
+     "purpose": "Chapter 2, Fermat’s whole numbers.",
+     "mustBeTrue": "No digits. No book and no candle: those belong to Fermat’s margin."
+    },
+    {
+     "id": "station-3",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 3",
+     "scene": "The greenhouse door seen from the garden, with pots, trays and crates visible inside on the benches, and the courtyard beyond.",
+     "purpose": "Chapter 3, Counting and colouring.",
+     "mustBeTrue": "The door is open. No arrangement of another picture is copied exactly."
+    },
+    {
+     "id": "station-4",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 4",
+     "scene": "The foot of the hill: the first stone step, the sieve shed to one side, the round floor above.",
+     "purpose": "Chapter 4, The primes.",
+     "mustBeTrue": "The hill has no visible top."
+    },
+    {
+     "id": "station-5",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 5",
+     "scene": "The far end of the garden at blue hour: the tall wall and the lamp pole.",
+     "purpose": "Chapter 5, The zeta function.",
+     "mustBeTrue": "The pole and the wall run out of the top of the picture."
+    },
+    {
+     "id": "station-6",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 6",
+     "scene": "The quiet grounds: the sand garden in front, the still lake behind.",
+     "purpose": "Chapter 6, Tools of analysis.",
+     "mustBeTrue": "The lake is flat. The sand is raked."
+    },
+    {
+     "id": "station-7",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 7",
+     "scene": "The door of the water workshop, with the stream running past it and the roof terrace above.",
+     "purpose": "Chapter 7, Flows.",
+     "mustBeTrue": "The water is calm. Nothing is broken or flooded."
+    },
+    {
+     "id": "station-8",
+     "kind": "station",
+     "status": "missing",
+     "where": "/learn/, chapter 8",
+     "scene": "The lit window of the post room in the evening, seen from the garden: the pigeonholes inside, a bead frame on the sill.",
+     "purpose": "Chapter 8, Machines.",
+     "mustBeTrue": "One bead frame. No writing on the pigeonholes."
+    }
+   ]
+  },
+  "home": {
+   "page": "home",
+   "world": "greenhouse",
+   "place": "The main bench of the greenhouse.",
+   "time": "sunny-day",
+   "light": "Full greenhouse sun.",
+   "colours": [
+    "block wood",
+    "leaf green",
+    "glass light"
+   ],
+   "tlatoani": {
+    "wears": "The tunic.",
+    "holds": "One small wooden block, tested with both hands."
+   },
+   "macron": {
+    "arm": "The plain arm.",
+    "does": "Stands on the tower and points to the next free place."
+   },
+   "together": "Tlatoāni tests each block, Mācron places it.",
+   "metaphor": "A block is a checked step. The tower is what has been proved.",
+   "may": [
+    "wooden blocks",
+    "one tower"
+   ],
+   "mayNot": [
+    "a gauge frame (the journey’s kernel loop)",
+    "a magnifying glass (Human Needed)"
+   ],
+   "neighbours": [
+    "journey",
+    "human-needed",
+    "loomis-whitney"
+   ],
+   "signature": {
+    "world": "greenhouse",
+    "place": "main-bench",
+    "time": "sunny-day",
+    "object": "block-tower",
+    "tlatoani": "test-block",
+    "macron": "plain-arm"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/",
+     "scene": "Tlatoāni tests a small wooden block with both hands. Beside it a tower of blocks grows on the workbench. Mācron stands on the tower and points to the next free place.",
+     "purpose": "Every step is tested before it is used.",
+     "mustBeTrue": "One tower. One block in Tlatoāni’s hands."
+    }
+   ]
+  },
+  "human-needed": {
+   "page": "human-needed",
+   "world": "greenhouse",
+   "place": "The shelf wall of the greenhouse.",
+   "time": "soft-day",
+   "light": "Soft daylight.",
+   "colours": [
+    "shelf wood",
+    "lens brass",
+    "block plain"
+   ],
+   "tlatoani": {
+    "wears": "The tunic.",
+    "holds": "A magnifying glass, held out to the viewer."
+   },
+   "macron": {
+    "arm": "The plain arm.",
+    "does": "Holds out one plain wooden block."
+   },
+   "together": "Both offer the viewer a thing to look at closely.",
+   "metaphor": "A plain block is a statement that no person has read yet.",
+   "may": [
+    "magnifying glass",
+    "plain blocks on a shelf"
+   ],
+   "mayNot": [
+    "a tower",
+    "ticks or stamps on the blocks"
+   ],
+   "neighbours": [
+    "home",
+    "ns-scaling",
+    "findings"
+   ],
+   "signature": {
+    "world": "greenhouse",
+    "place": "shelf-wall",
+    "time": "soft-day",
+    "object": "offered-block-and-lens",
+    "tlatoani": "offered-lens",
+    "macron": "offered-block"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/human-needed/ (chosen in lean/art/pictures.json as “review”; measured on 2026-12-27: the landing page does not show it)",
+     "scene": "Tlatoāni holds out a magnifying glass and Mācron a plain wooden block. On the shelf behind them eight more plain blocks wait.",
+     "purpose": "An invitation to read.",
+     "mustBeTrue": "Eight blocks on the shelf and one in Mācron’s hands. No block is marked."
+    }
+   ]
+  },
+  "findings": {
+   "page": "findings",
+   "world": "greenhouse",
+   "place": "A side bench with two baskets.",
+   "time": "day",
+   "light": "Even daylight.",
+   "colours": [
+    "fruit orange",
+    "fruit teal",
+    "basket straw"
+   ],
+   "tlatoani": {
+    "wears": "The tunic.",
+    "holds": "Nothing: compares with open hands."
+   },
+   "macron": {
+    "arm": "The plain arm.",
+    "does": "Points at one basket."
+   },
+   "together": "They compare two baskets that must not be mixed.",
+   "metaphor": "What we measured and what we believe are kept apart.",
+   "may": [
+    "two baskets",
+    "fruits of two colours"
+   ],
+   "mayNot": [
+    "jars and sieves",
+    "seeds"
+   ],
+   "neighbours": [
+    "mertens-third",
+    "erdos-889-v0-gt-1",
+    "home"
+   ],
+   "signature": {
+    "world": "greenhouse",
+    "place": "side-bench",
+    "time": "day",
+    "object": "two-baskets",
+    "tlatoani": "open-hands",
+    "macron": "pointing"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/findings/",
+     "scene": "Two baskets stand far apart. The left holds only orange fruits, the right only teal ones.",
+     "purpose": "Two kinds of result, kept apart.",
+     "mustBeTrue": "No fruit of the other colour in either basket."
+    }
+   ]
+  },
+  "graph": {
+   "page": "graph",
+   "world": "greenhouse",
+   "place": "The vine bench: pots in three rows.",
+   "time": "day",
+   "light": "Even daylight.",
+   "colours": [
+    "vine green",
+    "terracotta",
+    "bench wood"
+   ],
+   "tlatoani": {
+    "wears": "Not in the picture.",
+    "holds": "Not in the picture."
+   },
+   "macron": {
+    "arm": "The plain arm.",
+    "does": "One Mācron walks along a vine, another looks on."
+   },
+   "together": "Two Mācrons follow what rests on what.",
+   "metaphor": "A pot is a theorem. A vine says that one proof uses another.",
+   "may": [
+    "pots joined by vines"
+   ],
+   "mayNot": [
+    "a ring of touching pots (erdos-1084-easy-upper-d2)"
+   ],
+   "neighbours": [
+    "erdos-1084-easy-upper-d2",
+    "home",
+    "ns-square-blowup"
+   ],
+   "signature": {
+    "world": "greenhouse",
+    "place": "vine-bench",
+    "time": "day",
+    "object": "pots-joined-by-vines",
+    "tlatoani": "absent",
+    "macron": "walking-a-vine"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "/graph/",
+     "scene": "Seven pots stand in three rows: four on a bench, two on the floor, one in front. Vines lead from the bench to the middle pots and from there to the front pot.",
+     "purpose": "What rests on what.",
+     "mustBeTrue": "Seven pots: four, two, one. Vines only lead downwards from row to row."
+    }
+   ]
+  },
+  "centilean": {
+   "page": "centilean",
+   "world": "greenhouse",
+   "place": "The greenhouse terrace, at a chess table.",
+   "time": "hazy-day",
+   "light": "Bright haze.",
+   "colours": [
+    "fog white",
+    "board dark and light",
+    "terrace stone"
+   ],
+   "tlatoani": {
+    "wears": "The tunic.",
+    "holds": "Nothing: thinks."
+   },
+   "macron": {
+    "arm": "The plain arm.",
+    "does": "Sits beside Tlatoāni, on the same side of the board."
+   },
+   "together": "They play on the same side.",
+   "metaphor": "The other side is what we do not know. Nobody sits there.",
+   "may": [
+    "one chessboard",
+    "fog"
+   ],
+   "mayNot": [
+    "an opponent",
+    "a clock"
+   ],
+   "neighbours": [
+    "home",
+    "schur-fermat-mod-p",
+    "journey"
+   ],
+   "signature": {
+    "world": "greenhouse",
+    "place": "terrace-chess-table",
+    "time": "hazy-day",
+    "object": "chessboard-and-fog",
+    "tlatoani": "thinking",
+    "macron": "sitting-beside"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "old",
+     "where": "/centilean/",
+     "scene": "Tlatoāni and Mācron sit side by side at a chessboard. On the other side of the table there is only white fog.",
+     "purpose": "We play against what we do not know.",
+     "mustBeTrue": "Nobody in the fog. Both friends on the same side."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "/centilean/, at the outline of a proof",
+     "scene": "The same table from above: the pieces of one side stand in a planned row of moves, and the squares for the next three moves are marked with small plain cards.",
+     "purpose": "An outline: the moves are planned, and each still has to be played.",
+     "mustBeTrue": "Exactly three plain cards. Still nobody opposite."
+    }
+   ]
+  },
+  "fermat-margin": {
+   "page": "fermat-margin",
+   "world": "study",
+   "place": "A greenhouse study with an old desk and a large book.",
+   "time": "sunlit-afternoon",
+   "light": "Sun through glass, and one candle.",
+   "colours": [
+    "parchment",
+    "ink brown",
+    "candle gold"
+   ],
+   "tlatoani": {
+    "wears": "The tunic.",
+    "holds": "The book with the written margins, or a sheet of parchment."
+   },
+   "macron": {
+    "arm": "A white quill.",
+    "does": "Holds up the quill, shelves books, works a small gate for coins, holds up blank cards, pins notes."
+   },
+   "together": "They read an old book with only the tools of its time.",
+   "metaphor": "The margin is what Fermat could have known. Modern things lie apart, left out.",
+   "may": [
+    "old books",
+    "quill",
+    "candle",
+    "parchment",
+    "bronze coins",
+    "blank cards",
+    "cork board"
+   ],
+   "mayNot": [
+    "wooden set squares (fermat-right-triangle)",
+    "clock faces (schur-fermat-mod-p)",
+    "readable writing"
+   ],
+   "neighbours": [
+    "fermat-right-triangle",
+    "schur-fermat-mod-p",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "study",
+    "place": "old-desk",
+    "time": "sunlit-afternoon",
+    "object": "book-with-margins",
+    "tlatoani": "old-book",
+    "macron": "quill"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/",
+     "scene": "Tlatoāni reads a large open book whose margins are full of notes. Mācron holds up a white quill.",
+     "purpose": "The workbench as a whole.",
+     "mustBeTrue": "No readable text. One book, one quill."
+    },
+    {
+     "id": "library",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/library/",
+     "scene": "A small bookshelf with five old books. Mācron carries a sixth. A modern tablet lies apart on a crate.",
+     "purpose": "What the era library holds, and what it leaves out.",
+     "mustBeTrue": "Five books on the shelf, one carried. The tablet is apart."
+    },
+    {
+     "id": "checker",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/checker/",
+     "scene": "A small wooden gate between two groups of bronze coins: five wait, five have passed. A glowing chip lies apart on a slate tray.",
+     "purpose": "The check that lets only old tools through.",
+     "mustBeTrue": "Five and five coins. The chip is apart."
+    },
+    {
+     "id": "descent",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/",
+     "scene": "Tlatoāni at the top of a wooden staircase whose steps get smaller and end on a red rug. Mācron at the bottom points at the floor.",
+     "purpose": "Descent ends.",
+     "mustBeTrue": "The steps shrink and the stair ends on the floor."
+    },
+    {
+     "id": "judges",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/judges/",
+     "scene": "Three Mācrons on a bench hold up blank cards, two teal and one coral.",
+     "purpose": "Three judges, who may disagree.",
+     "mustBeTrue": "Three Mācrons, three cards, two of one colour."
+    },
+    {
+     "id": "observations",
+     "kind": "hero",
+     "status": "exists",
+     "quality": "hq",
+     "where": "/fermat-margin/observations/",
+     "scene": "A cork board with forty-eight notes in six rows of eight. Mācron pins one, Tlatoāni holds a magnifying glass.",
+     "purpose": "Every observation is kept.",
+     "mustBeTrue": "Forty-eight notes, six by eight."
+    }
+   ]
+  },
+  "millennium": {
+   "page": "millennium",
+   "world": "lookout",
+   "place": "The lookout at the edge of the garden: a low wall, a brass telescope on a stand, and far landmarks beyond the garden.",
+   "time": "clear-late-afternoon",
+   "light": "Very clear air, far things sharp and small, the garden in warm light.",
+   "colours": [
+    "far blue",
+    "brass",
+    "wall stone"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the travel satchel, unopened.",
+    "holds": "The telescope, or a hand shading the eyes."
+   },
+   "macron": {
+    "arm": "A small spyglass.",
+    "does": "Stands on the wall and looks at the same far thing."
+   },
+   "together": "They look. They do not set out. The far thing stays far in every picture.",
+   "metaphor": "A Millennium problem is a landmark outside the garden. We have a view of it from here, and a few stones laid in its direction. We have not been there.",
+   "may": [
+    "the lookout wall",
+    "telescope",
+    "spyglass",
+    "one far landmark in each picture"
+   ],
+   "mayNot": [
+    "either friend at, on or near a landmark",
+    "a flag on a landmark",
+    "a road that reaches it",
+    "a trophy, medal or prize",
+    "anything from a theorem scene in the foreground"
+   ],
+   "neighbours": [
+    "journey",
+    "zeta-zeros-near-height",
+    "p-in-np"
+   ],
+   "signature": {
+    "world": "lookout",
+    "place": "lookout-wall",
+    "time": "clear-late-afternoon",
+    "object": "telescope-and-far-landmark",
+    "tlatoani": "telescope",
+    "macron": "spyglass"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/",
+     "scene": "The lookout with the telescope. Seven far landmarks stand along the horizon, small. Both friends are at the wall, inside the garden.",
+     "purpose": "Seven problems, seen from here.",
+     "mustBeTrue": "Seven landmarks, all far. Both friends are on the garden side of the wall."
+    },
+    {
+     "id": "navier-stokes",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/navier-stokes/",
+     "scene": "Through the gap in the hills: a far, wide river that runs towards a haze where its course cannot be seen. In the foreground only the wall and the telescope.",
+     "purpose": "Does a smooth flow stay smooth? The picture shows a question, not an answer.",
+     "mustBeTrue": "The river is far and unbroken where it can be seen. The haze hides the rest: neither calm water nor a fall is shown there."
+    },
+    {
+     "id": "riemann",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/riemann/",
+     "scene": "A far ridge at dusk with a row of small lights along its crest, running out of sight to both sides. Tlatoāni looks through the telescope, Mācron counts on its fingers.",
+     "purpose": "Do all the zeros lie on one line? The page, not the picture, says what others have released and what it means.",
+     "mustBeTrue": "Every visible light is on the crest. The row leaves the picture on both sides. Nothing in the picture says that the question is answered or not answered."
+    },
+    {
+     "id": "p-vs-np",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/p-vs-np/",
+     "scene": "A far hedge maze on a hillside, seen from above through the telescope: its paths are plain to see from here, and nobody is in it.",
+     "purpose": "Checking a path is quick. Whether finding one is always quick is not settled.",
+     "mustBeTrue": "The maze is far and empty. No path through it is marked."
+    },
+    {
+     "id": "bsd",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/bsd/",
+     "scene": "A far bay whose shore has the shape of the curve y² = x³ − x, with a few small boats at anchor on it.",
+     "purpose": "Points on a curve.",
+     "mustBeTrue": "The shore has two parts: a closed loop and an open branch. A handful of boats, all on the shore line."
+    },
+    {
+     "id": "yang-mills",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/yang-mills/",
+     "scene": "A far field of fence posts in a regular grid, with wires between neighbours. One small square of four wires glints in the sun.",
+     "purpose": "A field on a lattice.",
+     "mustBeTrue": "A regular grid. Exactly one square of four wires is lit."
+    },
+    {
+     "id": "hodge",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/hodge/",
+     "scene": "A far ring-shaped island in a lake, with a low wall running once around its tube.",
+     "purpose": "Shapes inside shapes.",
+     "mustBeTrue": "One ring-shaped island. One closed wall."
+    },
+    {
+     "id": "poincare",
+     "kind": "hero",
+     "status": "missing",
+     "where": "/millennium/poincare/",
+     "scene": "A far round hill with a loop of rope lying on it, drawn tight to a small coil. A path from the garden leads there, and its gate stands open.",
+     "purpose": "The one that Clay counts as solved, by others.",
+     "mustBeTrue": "One round hill. The rope is one closed loop. The friends are still at the lookout."
+    }
+   ]
+  },
+  "ns-space-helicity": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/HelicityConserved.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "The mirror alcove of the water workshop in winter: two tall glass cylinders, one on each side of a standing mirror.",
+   "time": "winter-noon",
+   "light": "Cold bright snow light from a high window, the two ribbons clear in the glass.",
+   "colours": [
+    "ribbon crimson",
+    "mirror silver",
+    "snow light"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "A hand mirror, held beside one cylinder."
+   },
+   "macron": {
+    "arm": "A ribbon wand.",
+    "does": "Stirs one cylinder so that the ribbon winds like a corkscrew, and compares it with its image in the mirror."
+   },
+   "together": "Mācron winds, Tlatoāni mirrors. The winding in the glass and the winding in the mirror turn opposite ways, and neither changes its sense while they watch.",
+   "metaphor": "A ribbon that winds forward like a corkscrew is a flow whose speed and spin point the same way. Its mirror image has the opposite sign. Without friction the total over the box, the helicity, stays what it was.",
+   "may": [
+    "two glass cylinders",
+    "one corkscrew ribbon in each, of opposite sense",
+    "one standing mirror",
+    "hand mirror",
+    "scarf"
+   ],
+   "mayNot": [
+    "a count of turns or of links: the helicity is an average over the box, any real number, not a count",
+    "pinwheels (ns-space-spin)",
+    "a snow globe (ns-space-frictionless-short)",
+    "knots that come undone or tighten"
+   ],
+   "neighbours": [
+    "ns-space-spin",
+    "ns-space-frictionless-short",
+    "ns-scaling"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "mirror-alcove",
+    "time": "winter-noon",
+    "object": "corkscrew-and-mirror-image",
+    "tlatoani": "hand-mirror",
+    "macron": "ribbon-wand"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Two tall glass cylinders stand left and right of a mirror. In the left one a crimson ribbon winds upward like a right-handed corkscrew. In the right one it winds the other way, exactly as the mirror shows it. Mācron holds the wand over the left, Tlatoāni the hand mirror beside the right.",
+     "purpose": "A flow has a handedness in total, and without friction it keeps it.",
+     "mustBeTrue": "The two windings have opposite sense, and each is the mirror image of the other. No turns are numbered or marked for counting. No linked rings in this picture."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that explains what the helicity measures",
+     "scene": "On the bench two thin smoke rings hang linked through each other, and beside them two that are not linked. Tlatoāni points from the linked pair to the corkscrew cylinder behind.",
+     "purpose": "Where the idea comes from: for two thin rings of whirl, the helicity is tied to how they are linked.",
+     "mustBeTrue": "One linked pair and one unlinked pair, four rings. The theorem on this page is about the integral over the box, which can be positive, negative or 0; the caption must say so (captionMust).",
+     "captionMust": "This is the simplest case. For a smooth flow the helicity is an integral over the whole box: any real number, not a count of links."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Three exact flows with period 1 as arrows in tiles, one frame each: a corkscrew flow, its mirror image, and a plain shear. Under each the integral of speed times spin over one box: a positive number, the same number with a minus sign, and 0.",
+     "purpose": "The helicity is a number with a sign. Mirror the flow and the sign turns.",
+     "mustBeTrue": "The three integrals are computed by the build from the drawn fields with the curl of the Lean. The second is exactly minus the first. The third is 0."
+    }
+   ]
+  },
+  "ns-plane-friction-to-zero": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroPlane.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "The long trial table of the water workshop: three flat trays side by side, with thick syrup, thin oil, and a bare polished glass plate.",
+   "time": "winter-afternoon",
+   "light": "Low winter sun along the trays, each trace a clear line.",
+   "colours": [
+    "syrup amber",
+    "oil straw",
+    "glass clear"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "A sheet of tracing paper, to lay one trace over another."
+   },
+   "macron": {
+    "arm": "A small oil can.",
+    "does": "Thins the liquid in a tray, sends the same puck off the same way, and looks at the new trace."
+   },
+   "together": "They send the same puck three times. The thinner the liquid, the closer its trace lies to the one on bare glass, along the whole tray.",
+   "metaphor": "A flat tray is the plane. The liquid is the friction. The bare glass is no friction. With less and less friction the flow comes as close as you like to the frictionless one, up to any time you fix.",
+   "may": [
+    "three flat trays",
+    "one puck and one trace on each",
+    "tracing paper",
+    "oil can",
+    "scarf"
+   ],
+   "mayNot": [
+    "ice or a curling stone (ns-plane-frictionless)",
+    "a honey jar (ns-space-slow)",
+    "deep jars (ns-space-friction-to-zero)",
+    "ripples in water (ns-plane-global)"
+   ],
+   "neighbours": [
+    "ns-plane-frictionless",
+    "ns-space-friction-to-zero",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "three-tray-table",
+    "time": "winter-afternoon",
+    "object": "three-traces-on-trays",
+    "tlatoani": "tracing-paper",
+    "macron": "oil-can"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Three long flat trays run away from the viewer. In each a puck has left one curved trace from the same start. The trace in syrup bends away early, the one in thin oil stays near the one on glass, and Tlatoāni lays tracing paper over the last two: they nearly cover each other.",
+     "purpose": "Less friction, and the flow in the plane tends to the frictionless one.",
+     "mustBeTrue": "Three trays, three traces, the same start. Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray. No two traces are drawn as exactly equal."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that bounds the difference of the two flows",
+     "scene": "Mācron holds a string between the puck on oil and the puck on glass, stopped at the same moment. Tlatoāni holds a shorter string from an earlier try with thinner oil.",
+     "purpose": "Measure the distance between the two flows at one time, and see it shrink with the friction.",
+     "mustBeTrue": "Two strings, the one for the thinner oil clearly shorter."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "For an exact flow in the plane: the squared mean distance to the frictionless flow at one fixed time, for viscosity 0.1, 0.01 and 0.001, beside C times the square of the viscosity.",
+     "purpose": "Ten times less friction, a hundred times less squared distance at most.",
+     "mustBeTrue": "Computed by the build for a flow with a known formula. Every value is at most the bound. C is one number for the three frames."
+    }
+   ]
+  },
+  "ns-space-friction-to-zero": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Statement on branch work/4100-flow, lean/LeanBoard/Statements/FrictionToZeroSpace.lean, read on 2026-12-27. Not on the board at the measured commit.",
+   "world": "water",
+   "place": "A rack of three deep glass jars by the frosted window of the water workshop.",
+   "time": "frost-morning",
+   "light": "Pale frosty morning light through the jars, three ribbons of dye.",
+   "colours": [
+    "dye violet",
+    "frost white",
+    "rack wood"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and the long knitted scarf.",
+    "holds": "The rack, turned so that the three jars can be compared."
+   },
+   "macron": {
+    "arm": "A thinning pipette.",
+    "does": "Starts the same drop of dye in each jar at the same moment, beside a small running sandglass."
+   },
+   "together": "Three jars, from thick to thin to none. While the sand runs, the three ribbons look more and more alike, at every place in the jar. About the time after the sand they say nothing.",
+   "metaphor": "A deep jar is space. The sandglass is the one short time that holds for every friction. Inside it, the flows with little friction lie close to the frictionless one everywhere at once.",
+   "may": [
+    "three deep jars in one rack",
+    "one dye ribbon in each",
+    "one small sandglass, running",
+    "pipette",
+    "scarf"
+   ],
+   "mayNot": [
+    "flat trays (ns-plane-friction-to-zero)",
+    "a single tank (ns-space-short-time)",
+    "snow globes (ns-space-frictionless-short)",
+    "a jar after the sand has run out"
+   ],
+   "neighbours": [
+    "ns-plane-friction-to-zero",
+    "ns-space-short-time",
+    "ns-space-frictionless-short"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "jar-rack",
+    "time": "frost-morning",
+    "object": "three-dye-jars",
+    "tlatoani": "held-rack",
+    "macron": "thinning-pipette"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Three deep jars stand in a rack. In each a violet ribbon of dye curls from the same starting drop. The ribbons in the second and third jar are nearly the same shape. A small sandglass beside the rack still runs.",
+     "purpose": "In space, for a short time, less friction brings the flow close to the frictionless one, everywhere.",
+     "mustBeTrue": "Three jars. Sand is still in the upper half of the glass. The second ribbon is closer in shape to the third than the first is. All three ribbons are smooth."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that finds one time for every friction",
+     "scene": "Three sandglasses of different size stand before the three jars. Tlatoāni takes the smallest and sets it in front of all three.",
+     "purpose": "One time T that works for every viscosity: take the shortest that any of them needs.",
+     "mustBeTrue": "Three sandglasses of three sizes. The one chosen is the smallest."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "The bound C times the square root of the viscosity, for viscosity 0.1, 0.01, 0.0001 and 0: the room that the theorem leaves between the two flows at every point.",
+     "purpose": "The room shrinks with the friction, more slowly than in the plane, and is 0 at viscosity 0.",
+     "mustBeTrue": "Computed by the build. The frames say that C is a number that exists and is not named by the theorem: the bars show the shape, with C set to 1, and the caption says so."
+    }
+   ]
+  },
+  "ns-space-same-at-every-height": {
+   "page": "theorem",
+   "coming": true,
+   "comingNote": "Being proved on 2026-12-27. The id and the statement are not fixed: this key is a placeholder, and the theme must be read again against the locked statement before any picture is made.",
+   "world": "water",
+   "place": "The rain pillar in the yard of the water workshop: a tall glass column built of equal clear rings, one on another.",
+   "time": "rain-afternoon",
+   "light": "Soft grey rain light, the same pattern of dye showing in every ring.",
+   "colours": [
+    "rain grey",
+    "dye green",
+    "ring glass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a rain cape.",
+    "holds": "A plumb line, hung beside the column."
+   },
+   "macron": {
+    "arm": "A little ladder hook.",
+    "does": "Climbs a small ladder and finds the same pattern at each ring."
+   },
+   "together": "Tlatoāni holds the plumb line, Mācron climbs. At every height the pattern is the one below. Such a flow is as tame as a flow in the plane, and goes on.",
+   "metaphor": "A flow in space that does not change with the height is, at every level, the same picture. It behaves like a flow in the plane, with one more number carried along.",
+   "may": [
+    "one tall column of equal rings",
+    "the same pattern in each ring",
+    "plumb line",
+    "small ladder"
+   ],
+   "mayNot": [
+    "a pattern that changes with the height: the theorem says nothing about those",
+    "a lamp pole (zeta-zeros-near-height)",
+    "a stack of plates of different size",
+    "anything that suggests all flows in space"
+   ],
+   "neighbours": [
+    "zeta-zeros-near-height",
+    "ns-plane-global",
+    "ns-space-short-time"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "rain-pillar",
+    "time": "rain-afternoon",
+    "object": "column-of-equal-rings",
+    "tlatoani": "plumb-line",
+    "macron": "ladder-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The tall column of clear rings runs out of the top of the picture. In each ring the same green whirl of dye shows, at the same place. Mācron is half way up the ladder, Tlatoāni holds the plumb line.",
+     "purpose": "A flow that looks the same at every height does not break down.",
+     "mustBeTrue": "Every visible ring shows the same pattern at the same place. The column does not end in the picture. Nothing is broken."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "the step that reduces the flow to the plane",
+     "scene": "Tlatoāni has lifted one ring out and laid it flat on the bench beside the shallow round basin of the plane theorems. Mācron looks from one to the other.",
+     "purpose": "One level tells everything: the problem becomes one in the plane.",
+     "mustBeTrue": "One ring on the bench. The column behind it is otherwise whole."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "the claim",
+     "scene": "Arrows of an exact flow in three boxes at three heights: the same in each. A fourth frame shows a flow that changes with the height, marked “not covered”.",
+     "purpose": "What the condition means, and what it leaves out.",
+     "mustBeTrue": "Drawn by the picture type flow from one field. The three boxes are equal. The fourth frame differs and carries the words."
+    }
+   ]
+  }
+ }
+}
