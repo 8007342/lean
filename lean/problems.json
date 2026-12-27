@@ -2365,6 +2365,47 @@
       }
     },
     {
+      "id": "kings",
+      "title": "Kings of a league",
+      "status": "statement",
+      "latex": "\\text{no champion} \\implies \\text{at least } 3 \\text{ kings}",
+      "source": "H. G. Landau, 1953; D. L. Silverman and J. W. Moon, 1961 and 1962; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Kings.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/Kings.lean: a league, a king, a champion, and the number of wins. The proof about most wins and three kings is in lean/LeanBoard/Kings/Tournament.lean. The part on champions is in Link.lean, with the proof that no league has exactly two kings.",
+      "decl": "Kings.kings",
+      "module": "Kings",
+      "plain": "In a league every two teams play once, and nobody draws. A team is a king if it can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and a team with the most wins is one. If no team has beaten all others, there are at least three kings.",
+      "known": "H. G. Landau, 1953, for one king. D. L. Silverman asked about three kings in 1961, and J. W. Moon answered in 1962. The word “king” comes from S. B. Maurer, 1980. We could not open these papers, and know them from Moon’s book of 1968 and later papers.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The whole theorem was proved in Lean before us, in PaperLib, a collection by Google DeepMind. It has all four parts, and also proves that there are never exactly two kings. Ours adds no new theorem, but a statement that is easy to read, an explanation, and cards for review.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the part on champions. Antigravity has not yet reported on its attack on these.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph/Tournament.lean",
+            "note": "isKing_of_forall_outDegree_le, exists_isKing, eq_of_isKing_of_inDegree_eq_zero, exists_three_isKing_of_forall_inDegree_pos and ncard_isKing_ne_two. We read it and did not build it."
+          },
+          {
+            "label": "J. W. Moon, “Topics on Tournaments”, 1968",
+            "url": "https://www.gutenberg.org/ebooks/42833",
+            "note": "One king and three kings, as exercises. We read it at Project Gutenberg."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section 3 is about kings."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md",
+            "note": "Verdict: it stands."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
