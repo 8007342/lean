@@ -1,0 +1,164 @@
+{
+ "theme": "p-in-np",
+ "item": "scene-2",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 6 of the page: the easy inclusion tests the definitions. Whether P and NP are equal is open, and the page does not help to settle it.",
+ "standsFor": {
+  "the fenced pigeonholes": "P",
+  "the closed curtain": "nobody knows whether NP has more"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/PInNP.lean",
+  "lean/explain/p-in-np.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_p_in_np_scene_2.py",
+  "sha256": "c7d73e8d67dd4df6dde3deac64a17b01c27ea2c4747824db20ec46fc98faf6f5",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_p_in_np_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/p-in-np/scene-2/layout.webp",
+    "sha256": "6e5a52811603abfea25629f7986f35ab7c88babd7e23fadcc5ee401f52a4bb58"
+   },
+   "layout-bare": {
+    "file": "lean/art/p-in-np/scene-2/layout-bare.webp",
+    "sha256": "1d8db2906346afb45f2f22ec94d04592b978282a9273498a3f9c8faca95779f8"
+   },
+   "overlay": {
+    "file": "lean/art/p-in-np/scene-2/overlay.webp",
+    "sha256": "9c3081126f531b41d25ee408831c5285478cc58000d124862480438cde0fb562"
+   },
+   "mask": {
+    "file": "lean/art/p-in-np/scene-2/mask.webp",
+    "sha256": "b3a94987cf9390944737fca779d864768733cb7f698ec3aaa8509ff927518b2e"
+   }
+  }
+ },
+ "counts": {
+  "pigeonholesInTheCord": 30,
+  "pigeonholesOutside": 0,
+  "curtains": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "holesInTheFence": 30,
+  "holesOutside": 0,
+  "curtain": "closed",
+  "seen": {
+   "cord0": 0.971,
+   "cord-pin0": 0.825,
+   "cord1": 0.961,
+   "cord-pin1": 0.835,
+   "cord2": 0.973,
+   "cord-pin2": 0.834,
+   "cord3": 0.965,
+   "cord-pin3": 0.84
+  },
+  "centre_px": {
+   "cord0": [
+    587.5,
+    461.5
+   ],
+   "cord-pin0": [
+    381.9,
+    462.0
+   ],
+   "cord1": [
+    795.1,
+    309.9
+   ],
+   "cord-pin1": [
+    793.3,
+    462.1
+   ],
+   "cord2": [
+    587.4,
+    159.0
+   ],
+   "cord-pin2": [
+    798.0,
+    158.5
+   ],
+   "cord3": [
+    380.0,
+    310.1
+   ],
+   "cord-pin3": [
+    376.8,
+    158.4
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The fenced group can be seen completely",
+   "layout": "yes: 30 pigeonholes, with the cord all round. 0.961 or more of each side of the cord is seen",
+   "painting": null
+  },
+  {
+   "what": "The curtain is closed",
+   "layout": "yes, at the front and at the side",
+   "painting": null
+  },
+  {
+   "what": "Nothing shows whether there are more pigeonholes behind it",
+   "layout": "yes: every pigeonhole in the picture is inside the cord. Outside the cord there is only bare wall, and then the curtain",
+   "painting": null
+  },
+  {
+   "what": "No text and no question mark",
+   "layout": "yes",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. A pigeonhole outside the cord, a gap in the curtain, or a bulge, a light or a shadow behind it rejects the candidate: that would answer the open question.",
+ "overlay": {
+  "what": "the teal cord with its four pins",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/p-in-np/scene-2/overlay.webp -composite OUT",
+  "limits": "The pigeonholes themselves are not in the overlay. Count them: 6 columns and 5 rows, all inside the cord.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/p-in-np/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the back wall of a greenhouse post room on a lamp-lit evening. On the plain olive green wall hangs one small wooden shelf with six columns and five rows of pigeonholes with some cream paper. Right of it hangs one heavy, plain, dark wine red curtain in deep folds from the ceiling to the floor; it is fully closed, and nothing can be seen behind it. At the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right, and a loose cream tunic with teal stepped trim. In front of the curtain stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna. No second shelf, no rope, no light behind the curtain, no gap in the curtain, no question mark, no writing, no candle, no book, no crown.",
+   "negative_prompt": "second shelf, rope, light behind the curtain, gap in the curtain, open curtain, question mark, door, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/p-in-np/scene-2/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

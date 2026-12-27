@@ -1,0 +1,155 @@
+{
+ "theme": "journey",
+ "item": "station-5",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Chapter 5, The zeta function. This picture has no theorem.",
+ "standsFor": {
+  "the tall wall": "the critical strip",
+  "the lamps on the pole": "zeros at different heights"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json",
+  "lean/art/tools/stations.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_journey_station_5.py",
+  "sha256": "bf0c36ad9fd708815898a5d6038d9739d480b95965582425cd211bed5c504f99",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_journey_station_5.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/journey/station-5/layout.webp",
+    "sha256": "9ee853dac62a5f2c2e293d482c218ea8b3419ca6ddb6a5683d0581120427ccfc"
+   },
+   "layout-bare": {
+    "file": "lean/art/journey/station-5/layout-bare.webp",
+    "sha256": "0dc0bd0f90341acfa3ae4dc72b79b1ebd9485fbc7922c7489929388388bd5a79"
+   },
+   "overlay": {
+    "file": "lean/art/journey/station-5/overlay.webp",
+    "sha256": "e574e931b18af37fd97cbbc06e157d918493e604b9ea4cdd82e8e253a8f7708c"
+   },
+   "mask": {
+    "file": "lean/art/journey/station-5/mask.webp",
+    "sha256": "83152470cea04dccf9005688746f814d8347d8b708f8ff4f9bd7831eabdd23ec"
+   }
+  }
+ },
+ "counts": {
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "poles": 1,
+  "walls": 1,
+  "seen": {
+   "pole": 0.96,
+   "lamp0": 0.999,
+   "lamp1": 0.988,
+   "lamp2": 1.0,
+   "lamp3": 0.996,
+   "pole-foot": 0.915,
+   "arm0": 0.748,
+   "arm1": 0.73,
+   "arm2": 0.729,
+   "arm3": 0.725
+  },
+  "centre_px": {
+   "pole": [
+    1309.4,
+    371.0
+   ],
+   "lamp0": [
+    1227.5,
+    537.3
+   ],
+   "lamp1": [
+    1387.4,
+    394.6
+   ],
+   "lamp2": [
+    1233.9,
+    230.7
+   ],
+   "lamp3": [
+    1397.3,
+    42.9
+   ],
+   "pole-foot": [
+    1300.3,
+    761.9
+   ],
+   "arm0": [
+    1267.0,
+    524.6
+   ],
+   "arm1": [
+    1350.2,
+    381.1
+   ],
+   "arm2": [
+    1274.3,
+    217.7
+   ],
+   "arm3": [
+    1359.1,
+    29.2
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The pole and the wall run out of the top of the picture",
+   "layout": "yes, both",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting, and compare the rest with the points under mustBeTrue. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the lamp pole with its lamps",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-5/overlay.webp -composite OUT",
+  "limits": "layout-bare does not show these things.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/journey/station-5/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the far end of a garden at blue hour. A very tall wall of violet grey stone with a little ivy at its foot stands at the left and runs out of the picture at the top. In front of it stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim; right of it stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna. At the right is empty blue evening sky over a dark lawn with a pale path. No lamp pole, no lamps, no moon, no stars, no tower, no writing, no candle, no book, no crown.",
+   "negative_prompt": "lamp pole, lamps, moon, stars, tower, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-5/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}
