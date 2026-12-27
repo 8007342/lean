@@ -263,6 +263,12 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `placelist` | | The list of the Fibonacci numbers with their places, and the split of 12 |
 | `whowins` | | The piles with 2 to 13 coins, who can force a win, and the Fibonacci numbers |
 | `wholegame` | | A strip of boards: one game from 12 coins in which the first player always takes the smallest part |
+| `games` | `show`: `pairs` or `wins` | A league of four teams as arrows, with a table of all games, or with the number of wins |
+| `twoways` | | A king and each other team, one step or two steps away |
+| `champion` | `show`: `all` or `only` | A league with a champion: its wins, or why no other team is a king |
+| `crowns` | | A league with exactly three kings, with the number of wins of each team |
+| `without` | | A draw, and a league without end: two cases without a king |
+| `nextking` | | How the proof finds three kings, one after the other |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

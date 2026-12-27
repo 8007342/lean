@@ -19,7 +19,7 @@ test('who can force a win is as in Lean: Attack.lean and the table of small pile
   const N = 34, win = Array.from({ length: N + 1 }, () => Array(2 * N + 1).fill(false)); for (let n = 1; n <= N; n++) for (let limit = 1; limit <= 2 * N; limit++) for (let k = 1; k <= Math.min(n, limit); k++) if (!win[n - k][2 * k]) win[n][limit] = true;
   for (let n = 0; n <= N; n++) for (let limit = 0; limit <= 2 * N; limit++) assert.equal(canWin(n, limit), win[n][limit], `${n} ${limit}`);
   const lost = []; for (let n = 2; n <= N; n++) if (!allowed(n, n).some((k) => winningStart(n, k))) lost.push(n); assert.deepEqual(lost, [2, 3, 5, 8, 13, 21, 34]);
-  const s = source('FibNim/Attack.lean'); assert.ok(s.includes('n ∉ [2, 3, 5, 8, 13]')); assert.ok(s.includes('WinningStart 4 1 ∧ ¬ WinningStart 4 2 ∧ ¬ WinningStart 4 3')); assert.deepEqual([1, 2, 3, 4].map((k) => winningStart(4, k)), [true, false, false, false]);
+  const s = source('FibNim/Attack.lean'); assert.ok(s.includes('∀ n < 22, 2 ≤ n → ((∃ k, WinningStart n k) ↔ n ∉ [2, 3, 5, 8, 13, 21])')); assert.ok(s.includes('WinningStart 17 k ↔ k = 1 ∨ k = 4')); assert.deepEqual(allowed(17, 17).filter((k) => winningStart(17, k)), [1, 4]); assert.ok(s.includes('WinningStart 4 1 ∧ ¬ WinningStart 4 2 ∧ ¬ WinningStart 4 3')); assert.deepEqual([1, 2, 3, 4].map((k) => winningStart(4, k)), [true, false, false, false]);
   assert.ok(s.includes('¬ CanWin (9 - 3 - 1) (2 * 1) ∧ CanWin (9 - 3 - 1) (2 * (3 + 1))')); assert.equal(canWin(5, 2), false); assert.equal(canWin(5, 8), true); assert.equal(winningStart(1, 1), false);
 });
 test('the split has no neighbours, there is only one, and its smallest part is a winning first move', () => {

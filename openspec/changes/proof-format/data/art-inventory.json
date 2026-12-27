@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (58: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (59: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4205,6 +4205,88 @@
     "missing": 5
    }
   },
+  "kings": {
+    "page": "theorem",
+    "world": "courtyard",
+    "place": "Four wooden posts at the edge of the courtyard lawn, with coloured ribbons tied from post to post.",
+    "time": "windy-afternoon",
+    "light": "Bright light with quick cloud shadows. The ribbons flutter a little.",
+    "colours": [
+     "brick red",
+     "chalk white",
+     "lawn green"
+    ],
+    "tlatoani": {
+     "wears": "A brick red sash over a white shirt.",
+     "holds": "The end of a ribbon."
+    },
+    "macron": {
+     "arm": "A small clip for ribbons.",
+     "does": "Ties a ribbon to a post."
+    },
+    "together": "Tlatoāni walks along the ribbons from one post, and tries to come to each other post with two ribbons at most. Mācron ties the last ribbon. From one of the four posts it cannot be done.",
+    "metaphor": "The posts are the teams, and each ribbon is a game. A pennant at one end shows which way it was won. A king is a post from which every other post is one or two ribbons away.",
+    "may": [
+     "four posts with a ribbon between every two",
+     "a small pennant at one end of each ribbon",
+     "a wreath of leaves on a post"
+    ],
+    "mayNot": [
+     "a crown, a throne or a real king",
+     "two ribbons between the same posts, or two posts without one",
+     "a cup or medals: a king is not the best team",
+     "letters or digits on the posts",
+     "trees in rows (hidden-orchard-squares)"
+    ],
+    "neighbours": [
+     "fibonacci-nim",
+     "conway-soldiers",
+     "mathlib-sperner"
+    ],
+    "signature": {
+     "world": "courtyard",
+     "place": "posts-at-the-lawn",
+     "time": "windy-afternoon",
+     "object": "ribbons-between-four-posts",
+     "tlatoani": "ribbon-end",
+     "macron": "ribbon-clip"
+    },
+    "items": [
+     {
+      "id": "hero",
+      "kind": "hero",
+      "status": "missing",
+      "where": "top",
+      "scene": "The four posts from a little above, with six ribbons. Tlatoāni stands at one post and looks along a ribbon to a second post, and from there to a third.",
+      "purpose": "A king comes to every other team in one or two steps.",
+      "mustBeTrue": "Exactly four posts and six ribbons, one between every two posts. Each ribbon has a pennant at one end only.",
+      "captionMust": "Every two posts have one ribbon. From a king, every other post is one or two ribbons away."
+     },
+     {
+      "id": "scene-1",
+      "kind": "scene",
+      "status": "missing",
+      "where": "step 7",
+      "scene": "Three posts with a wreath of leaves each, seen close. A ribbon leads from the third to the second, and one from the second to the first. The fourth post stands behind without a wreath.",
+      "purpose": "The third king is not the first.",
+      "mustBeTrue": "Three wreaths on three different posts. The pennants show that the second beat the first, and the third beat the second."
+     },
+     {
+      "id": "motion",
+      "kind": "motion",
+      "status": "missing",
+      "where": "step 2",
+      "scene": "The league of four teams. For one team after the other, its answers to the three others light up.",
+      "purpose": "How to see who is a king.",
+      "mustBeTrue": "Computed by the build as in tools/figures/kings-answer.lua, from Kings/Attack.lean. For A, B and D three answers light up, and for C only two."
+     }
+    ],
+    "stepPictures": {
+     "steps": 10,
+     "have": 6,
+     "missing": 4
+    }
+   },
   "p-in-np": {
    "page": "theorem",
    "world": "post-room",

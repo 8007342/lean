@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kings of a league · Lean progress board</title><meta name="description" content="In a league every two teams play once, and nobody draws. A team is a king if it can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and a team with the most wins is one. If no team has beaten all others, there are at least three kings. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#9b2335;--ad:#f2a3ab"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">59 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 59 known theorems</p><ol><li><span>Statement in Lean</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 59</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:59"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><details class="grp" open><summary>Combinatorics and geometry <span class="gn">8 of 8 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/hidden-orchard-squares/"><span class="mn">Hidden squares in the orchard</span> <span class="mc">An orchard with a tree at every whole-number point. Somewhere stands a square of trees, as large as you like, and you can see none of them.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/lattice-polygons/"><span class="mn">Only squares live on graph paper</span> <span class="mc">Which regular polygons have all corners on the crossings of graph paper? Only squares. From any other, one could make smaller and smaller ones without end.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/bar-tiling/"><span class="mn">Bars on a board</span> <span class="mc">Can bars of 4 squares cover a board of 6 by 6? The number of squares fits, and still it cannot be done. Four colours show why.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/conway-soldiers/"><span class="mn">Conway’s soldiers</span> <span class="mc">An army of pegs jumps over a line. With 20 pegs it comes to the fourth row. No army, however large, comes to the fifth.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/fibonacci-nim/"><span class="mn">Fibonacci Nim</span> <span class="mc">A game with one pile of coins. Split the pile into Fibonacci numbers and take the smallest part. Then you win, unless the pile is a Fibonacci number itself.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/kings/" aria-current="page"><span class="mn">Kings of a league</span> <span class="mc">“I beat you, or I beat a team that beat you.” A team that can say this to everyone is a king. Every league has one, and no league has exactly two.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A league of four teams. Each arrow goes from the winner to the loser." focusable="false">
+<path class="sa" d="M58 18L102 18M96 21.6 L102 18 L96 14.4"/>
+<path class="sa" d="M54.7 26.2L105.3 73.8M98.4 72.3 L105.3 73.8 L103.4 67"/>
+<path class="sa" d="M114 30L114 70M110.4 64 L114 70 L117.6 64"/>
+<path class="sa" d="M105.3 26.2L54.7 73.8M56.6 67 L54.7 73.8 L61.6 72.3"/>
+<path class="sa" d="M102 82L58 82M64 78.4 L58 82 L64 85.6"/>
+<path class="sa" d="M46 70L46 30M49.6 36 L46 30 L42.4 36"/>
+<circle class="ft" cx="46" cy="18" r="9"/>
+<circle class="ft" cx="114" cy="18" r="9"/>
+<circle class="ft" cx="114" cy="82" r="9"/>
+<circle class="ft" cx="46" cy="82" r="9"/>
+</svg></div><div>
+<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Kings of a league</h1></div></div>
+<section aria-label="The result in words"><p class="lead">In a league every two teams play once, and nobody draws. A team is a king if it can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and a team with the most wins is one. If no team has beaten all others, there are at least three kings.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> H. G. Landau, 1953, for one king. D. L. Silverman asked about three kings in 1961, and J. W. Moon answered in 1962. The word “king” comes from S. B. Maurer, 1980. We could not open these papers, and know them from Moon’s book of 1968 and later papers.</p>
+<p>Check it at: <a href="https://www.gutenberg.org/ebooks/42833">J. W. Moon, “Topics on Tournaments”, 1968</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the part on champions. Antigravity attacked these and found no gap.</p>
+<p>Other Lean proofs: The whole theorem was proved in Lean before us, in PaperLib, a collection by Google DeepMind. It has all four parts, and also proves that there are never exactly two kings. Ours adds no new theorem, but a statement that is easy to read, an explanation, and cards for review. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>9104d4307617302cac38095ab4fd346825dab0b20dbc9bb8bef94f5679efefcf</code></dd></div>
+<div><dt>Fingerprint of the definitions in Kings.lean (SHA-256)</dt><dd><code>5d7d5f8e1f181bc3db5b1f3f4ef97de3478caffc5ae9fa43f921983dbcdf99c8</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 16:20 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: in Lean there is a league of four teams with exactly three kings, and one with a champion as the only king. If draws were allowed, two teams that drew would have no king.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/50b6e994279c14b03322a69dd1ee9ce9547d1ec8/lean/LeanBoard/Kings/Attack.lean#L35">test 1</a>, <a href="https://github.com/8007342/lean/blob/50b6e994279c14b03322a69dd1ee9ce9547d1ec8/lean/LeanBoard/Kings/Attack.lean#L57">test 2</a>, <a href="https://github.com/8007342/lean/blob/50b6e994279c14b03322a69dd1ee9ce9547d1ec8/lean/LeanBoard/Kings/Attack.lean#L69">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Kings.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/kings/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>no champion</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mtext>at least </mtext><mn>3</mn><mtext> kings</mtext></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\text{no champion} \implies \text{at least } 3 \text{ kings}</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Kings.lean">H. G. Landau, 1953; D. L. Silverman and J. W. Moon, 1961 and 1962; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>kings</code></summary><div class="target" id="statement-Kings">
+<pre class="shiki stmt"><code><span class="h3">/-- **Kings of a league.** In a league with finitely many teams, and at least one, every two teams have played once,</span>
+<span class="h3">and nobody drew. A team is a *king* if for every other team it has beaten that team, or has beaten someone who has. So</span>
+<span class="h3">a king can answer every other team: "I beat you, or I beat a team that beat you." Then:</span>
+
+<span class="h3">1. **There is always a king.**</span>
+<span class="h3">2. **A team with the most wins is a king.** If several teams share the most wins, each of them is one.</span>
+<span class="h3">3. If a team has beaten all others (a champion), then it is the only king.</span>
+<span class="h3">4. **If there is no champion, then there are at least three different kings.**</span>
+
+<span class="h3">So a league never has exactly two kings. A king need not have the most wins. Our tests show both, and a league with</span>
+<span class="h3">exactly three kings (`LeanBoard/Kings/Link.lean` and `Attack.lean`).</span>
+
+<span class="h3">Why three? Take a king `x`. It is no champion, so some teams have beaten it. The one of them with the most wins against</span>
+<span class="h3">the others of them is a king too: call it `y`. In the same way there is a king `z` among the teams that have beaten `y`.</span>
+<span class="h3">And `z` is not `x`, because `x` has lost to `y`. -/</span>
+<span class="h2">theorem</span><span class="h4"> kings</span> {Team : <span class="h2">Type</span>} [Finite Team] [Nonempty Team] {beats : Team → Team → <span class="h2">Prop</span>} (h : IsLeague beats) :
+    (∃ k, IsKing beats k) ∧
+    (∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k) ∧
+    (∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧
+    ((¬ ∃ c, IsChampion beats c) →
+      ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Kings"><details class="decl" open><summary>Lean definition: <code>IsLeague</code></summary>
+<div class="target" id="decl-IsLeague"><pre class="shiki stmt"><code><span class="h3">/-- Every two different teams have played once, and nobody drew: one of the two has beaten the other, and not the other</span>
+<span class="h3">way round. And no team has beaten itself. -/</span>
+<span class="h2">def</span><span class="h4"> IsLeague</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) : <span class="h2">Prop</span> :=
+  (∀ a, ¬ beats a a) ∧ ∀ a b, a ≠ b → (beats a b ∧ ¬ beats b a) ∨ (beats b a ∧ ¬ beats a b)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>IsKing</code></summary>
+<div class="target" id="decl-IsKing"><pre class="shiki stmt"><code><span class="h3">/-- Team `k` is a king: for every other team `t`, either `k` has beaten `t`, or `k` has beaten some team `m` that has</span>
+<span class="h3">beaten `t`. -/</span>
+<span class="h2">def</span><span class="h4"> IsKing</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (k : Team) : <span class="h2">Prop</span> :=
+  ∀ t, t ≠ k → beats k t ∨ ∃ m, beats k m ∧ beats m t</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>IsChampion</code></summary>
+<div class="target" id="decl-IsChampion"><pre class="shiki stmt"><code><span class="h3">/-- Team `c` is a champion: it has beaten every other team. -/</span>
+<span class="h2">def</span><span class="h4"> IsChampion</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (c : Team) : <span class="h2">Prop</span> :=
+  ∀ t, t ≠ c → beats c t</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>wins</code></summary>
+<div class="target" id="decl-wins"><pre class="shiki stmt"><code><span class="h3">/-- The number of wins of team `a`: how many teams it has beaten. (`ncard` counts the elements of a finite set.) -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> wins</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (a : Team) : ℕ :=
+  {t | beats a t}.ncard</code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 500 344" width="500" height="344" role="group" aria-label="Kings of a league: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="kings" data-b="kings.exists_king"><path d="M250 30C250 44 250 44 250 58"/><path class="ah" d="M250 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings" data-b="kings.king_iff_of_champion"><path d="M250 30C250 44 420 44 420 58"/><path class="ah" d="M420 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings" data-b="kings.three_kings"><path d="M250 30C250 44 80 44 80 58"/><path class="ah" d="M80 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_king" data-b="kings.king_of_most_wins"><path d="M250 86C250 100 301.3 100 301.3 114"/><path class="ah" d="M301.3 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.king_of_most_wins" data-b="kings.isKing_of_max_outDeg"><path d="M301.3 142C301.3 164 342 164 342 186V230C342 244 181.7 244 181.7 258"/><path class="ah" d="M181.7 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.isKing_of_max_outDeg" data-b="kings.reaches_in_two_of_max"><path d="M181.7 286C181.7 300 227.7 300 227.7 314"/><path class="ah" d="M227.7 314l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings" data-b="kings.three_kings_of_no_undefeated"><path d="M80 86C80 100 131.3 100 131.3 114"/><path class="ah" d="M131.3 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings_of_no_undefeated" data-b="kings.exists_king_of_max_wins"><path d="M131.3 158C131.3 172 80 172 80 186"/><path class="ah" d="M80 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings_of_no_undefeated" data-b="kings.exists_next_king"><path d="M131.3 158C131.3 172 250 172 250 186"/><path class="ah" d="M250 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_king_of_max_wins" data-b="kings.isKing_of_max_outDeg"><path d="M80 230C80 244 181.7 244 181.7 258"/><path class="ah" d="M181.7 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_next_king" data-b="kings.reaches_in_two_of_max"><path d="M250 214C250 236 273.7 236 273.7 258V286C273.7 300 227.7 300 227.7 314"/><path class="ah" d="M227.7 314l-4 -7h8z"/></g>
+<a href="#decl-kings" class="n theorem" data-n="kings"><rect x="135" y="2" width="230" height="28" rx="6"/><text x="250" y="21"><tspan x="250">Kings of a league</tspan></text></a>
+<a href="#decl-exists_king" class="n lemma" data-n="kings.exists_king"><rect x="171" y="58" width="158" height="28" rx="6"/><text x="250" y="77" class="m"><tspan x="250">exists_king</tspan></text></a>
+<a href="#decl-king_of_most_wins" class="n lemma" data-n="kings.king_of_most_wins"><rect x="222.3" y="114" width="158" height="28" rx="6"/><text x="301.3" y="133" class="m"><tspan x="301.3">king_of_most_wins</tspan></text></a>
+<a href="#decl-isKing_of_max_outDeg" class="n lemma" data-n="kings.isKing_of_max_outDeg"><rect x="102.7" y="258" width="158" height="28" rx="6"/><text x="181.7" y="277" class="m"><tspan x="181.7">isKing_of_max_outDeg</tspan></text></a>
+<a href="#decl-reaches_in_two_of_max" class="n lemma" data-n="kings.reaches_in_two_of_max"><rect x="148.7" y="314" width="158" height="28" rx="6"/><text x="227.7" y="333" class="m"><tspan x="227.7">reaches_in_two_of_max</tspan></text></a>
+<a href="#decl-king_iff_of_champion" class="n lemma" data-n="kings.king_iff_of_champion"><rect x="341" y="58" width="158" height="28" rx="6"/><text x="420" y="77" class="m"><tspan x="420">king_iff_of_champion</tspan></text></a>
+<a href="#decl-three_kings" class="n lemma" data-n="kings.three_kings"><rect x="1" y="58" width="158" height="28" rx="6"/><text x="80" y="77" class="m"><tspan x="80">three_kings</tspan></text></a>
+<a href="#decl-three_kings_of_no_undefeated" class="n lemma" data-n="kings.three_kings_of_no_undefeated"><rect x="52.3" y="114" width="158" height="44" rx="6"/><text x="131.3" y="133" class="m"><tspan x="131.3">three_kings_of_no_</tspan><tspan x="131.3" dy="16">undefeated</tspan></text></a>
+<a href="#decl-exists_king_of_max_wins" class="n lemma" data-n="kings.exists_king_of_max_wins"><rect x="1" y="186" width="158" height="44" rx="6"/><text x="80" y="205" class="m"><tspan x="80">exists_king_of_max_</tspan><tspan x="80" dy="16">wins</tspan></text></a>
+<a href="#decl-exists_next_king" class="n lemma" data-n="kings.exists_next_king"><rect x="171" y="186" width="158" height="28" rx="6"/><text x="250" y="205" class="m"><tspan x="250">exists_next_king</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 346 360" width="346" height="360" role="group" aria-label="Kings of a league: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e logic" data-a="kings" data-b="kings.exists_king"><path d="M230 30C230 44 255 44 255 58"/><path class="ah" d="M255 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings" data-b="kings.king_iff_of_champion"><path d="M230 30C230 44 344 44 344 58V86C344 100 344 100 344 114V158C344 172 344 172 344 186V230C344 244 269 244 269 258"/><path class="ah" d="M269 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings" data-b="kings.three_kings"><path d="M230 30C230 44 91 44 91 58"/><path class="ah" d="M91 58l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_king" data-b="kings.king_of_most_wins"><path d="M255 86C255 100 255 100 255 114"/><path class="ah" d="M255 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.king_of_most_wins" data-b="kings.isKing_of_max_outDeg"><path d="M255 142C255 164 330 164 330 186V230C330 244 91 244 91 258"/><path class="ah" d="M91 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.isKing_of_max_outDeg" data-b="kings.reaches_in_two_of_max"><path d="M91 286C91 300 135.5 300 135.5 314"/><path class="ah" d="M135.5 314l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings" data-b="kings.three_kings_of_no_undefeated"><path d="M91 86C91 100 91 100 91 114"/><path class="ah" d="M91 114l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings_of_no_undefeated" data-b="kings.exists_king_of_max_wins"><path d="M91 158C91 172 77 172 77 186"/><path class="ah" d="M77 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.three_kings_of_no_undefeated" data-b="kings.exists_next_king"><path d="M91 158C91 172 241 172 241 186"/><path class="ah" d="M241 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_king_of_max_wins" data-b="kings.isKing_of_max_outDeg"><path d="M77 230C77 244 91 244 91 258"/><path class="ah" d="M91 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="kings.exists_next_king" data-b="kings.reaches_in_two_of_max"><path d="M241 214C241 236 180 236 180 258V286C180 300 135.5 300 135.5 314"/><path class="ah" d="M135.5 314l-4 -7h8z"/></g>
+<a href="#decl-kings" class="n theorem" data-n="kings"><rect x="115" y="2" width="230" height="28" rx="6"/><text x="230" y="21"><tspan x="230">Kings of a league</tspan></text></a>
+<a href="#decl-exists_king" class="n lemma" data-n="kings.exists_king"><rect x="179" y="58" width="152" height="28" rx="6"/><text x="255" y="77" class="m"><tspan x="255">exists_king</tspan></text></a>
+<a href="#decl-king_of_most_wins" class="n lemma" data-n="kings.king_of_most_wins"><rect x="179" y="114" width="152" height="28" rx="6"/><text x="255" y="133" class="m"><tspan x="255">king_of_most_wins</tspan></text></a>
+<a href="#decl-isKing_of_max_outDeg" class="n lemma" data-n="kings.isKing_of_max_outDeg"><rect x="15" y="258" width="152" height="28" rx="6"/><text x="91" y="277" class="m"><tspan x="91">isKing_of_max_outDeg</tspan></text></a>
+<a href="#decl-reaches_in_two_of_max" class="n lemma" data-n="kings.reaches_in_two_of_max"><rect x="59.5" y="314" width="152" height="44" rx="6"/><text x="135.5" y="333" class="m"><tspan x="135.5">reaches_in_two_of_</tspan><tspan x="135.5" dy="16">max</tspan></text></a>
+<a href="#decl-king_iff_of_champion" class="n lemma" data-n="kings.king_iff_of_champion"><rect x="193" y="258" width="152" height="28" rx="6"/><text x="269" y="277" class="m"><tspan x="269">king_iff_of_champion</tspan></text></a>
+<a href="#decl-three_kings" class="n lemma" data-n="kings.three_kings"><rect x="15" y="58" width="152" height="28" rx="6"/><text x="91" y="77" class="m"><tspan x="91">three_kings</tspan></text></a>
+<a href="#decl-three_kings_of_no_undefeated" class="n lemma" data-n="kings.three_kings_of_no_undefeated"><rect x="15" y="114" width="152" height="44" rx="6"/><text x="91" y="133" class="m"><tspan x="91">three_kings_of_no_</tspan><tspan x="91" dy="16">undefeated</tspan></text></a>
+<a href="#decl-exists_king_of_max_wins" class="n lemma" data-n="kings.exists_king_of_max_wins"><rect x="1" y="186" width="152" height="44" rx="6"/><text x="77" y="205" class="m"><tspan x="77">exists_king_of_max_</tspan><tspan x="77" dy="16">wins</tspan></text></a>
+<a href="#decl-exists_next_king" class="n lemma" data-n="kings.exists_next_king"><rect x="165" y="186" width="152" height="28" rx="6"/><text x="241" y="205" class="m"><tspan x="241">exists_next_king</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (9 lemmas). <a href="/graph/#kings">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>In a league every two teams play once, and nobody draws. When is a team a <em>king</em>? If it can say to every other team: &quot;I beat you, or I beat a team that beat you.&quot;</p>
+<p><strong>There is always a king. A team with the most wins is one. If a team has beaten all others, it is the only king. If there is no such team, there are at least three kings.</strong></p>
+<p>This is known mathematics. H. G. Landau found in 1953 that there is a king. Three kings were a problem of D. L. Silverman in 1961, and J. W. Moon solved it in 1962. The word &quot;king&quot; comes from S. B. Maurer, 1980. We could not open these four papers, and know them from <button type="button" class="ref" popovertarget="pv-ref-paper-kings-moon" title="Paper or source: J. W. Moon, 1968">Moon's book of 1968</button> and later papers.</p>
+<p><strong>It is not new in Lean either.</strong> The whole theorem was proved there before us, <button type="button" class="ref" popovertarget="pv-ref-paper-kings-paperlib" title="Paper or source: The theorem in PaperLib">in PaperLib</button>, a collection by Google DeepMind. It has every part: the most wins, the champion as the only king, the three kings, and never exactly two. <button type="button" class="ref" popovertarget="pv-ref-paper-kings-search" title="Paper or source: Our search">Our search</button> says what else we found.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Find the kings yourself <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Here are four teams. Take one team after the other. Does it have an answer to each of the three others?</p>
+<p>Only two answers count: &quot;I beat you&quot; and &quot;I beat a team that beat you&quot;. A longer chain does not count.</p>
+<p>Try it before you read on. Then look at the next step.</p><figure><svg viewBox="0 0 310 148" role="img" aria-label="A league of four teams, with an arrow for each of the six games. A beat B and C. B beat C and D. C beat D. D beat A.">
+<path d="M41 24L111 24M104 28.2 L111 24 L104 19.8" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M36.6 34.6L115.4 113.4M107.5 111.4 L115.4 113.4 L113.4 105.5" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M126 39L126 109M121.8 102 L126 109 L130.2 102" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M115.4 34.6L36.6 113.4M38.6 105.5 L36.6 113.4 L44.5 111.4" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M111 124L41 124M48 119.8 L41 124 L48 128.2" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M26 109L26 39M30.2 46 L26 39 L21.8 46" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="26" cy="24" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="26" y="29" text-anchor="middle">A</text>
+<text x="172" y="44">A beat B and C</text>
+<circle cx="126" cy="24" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="126" y="29" text-anchor="middle">B</text>
+<text x="172" y="74">B beat C and D</text>
+<circle cx="126" cy="124" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="126" y="129" text-anchor="middle">C</text>
+<text x="172" y="104">C beat D</text>
+<circle cx="26" cy="124" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="26" y="129" text-anchor="middle">D</text>
+<text x="172" y="134">D beat A</text>
+</svg>
+<figcaption>Four teams and six games. Each arrow goes from the winner to the loser. Which of the teams are kings?</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>isKing_iff</code></summary>
+<div class="target" id="decl-isKing_iff"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><div id="code-isKing_iff"><pre class="shiki stmt"><code><span class="h3">/-- "King" means the same in both files. -/</span>
+<span class="h2">lemma</span><span class="h4"> isKing_iff</span> (h : IsLeague beats) (k : Team) : _root_.Kings.IsKing beats k ↔ IsKing (toTournament h) k := Iff.rfl</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toTournament" title="Lean definition: toTournament"><code>toTournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p><p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Three kings, and one team that is none <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>A, B and D are kings, and C is not. Two things may surprise you.</p>
+<ul><li><strong>A king may have few wins.</strong> D has won only once. But it beat A, and A beat the two others.</li>
+<li><strong>The number of wins does not decide.</strong> C has one win too, and it is no king.</li></ul>
+<p>Still, the wins help. A and B have two wins each, and nobody has more. The next step shows that such a team is always a king.</p><figure><svg viewBox="0 0 310 146" role="img" aria-label="The answers of each team to the three others. A beat B. A beat C. A beat B, and B beat D. B beat D, and D beat A. B beat C. B beat D. C beat D, and D beat A. C has no answer to B. C beat D. D beat A. D beat A, and A beat B. D beat A, and A beat C. A, B and D are kings, and C is not.">
+<circle cx="18" cy="22" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="18" y="27" text-anchor="middle">A</text>
+<text x="44" y="27">A beat B</text>
+<text x="116" y="27">A beat C</text>
+<text x="188" y="27">A, B, D</text>
+<text x="306" y="27" text-anchor="end">king</text>
+<circle cx="18" cy="56" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="18" y="61" text-anchor="middle">B</text>
+<text x="44" y="61">B, D, A</text>
+<text x="116" y="61">B beat C</text>
+<text x="188" y="61">B beat D</text>
+<text x="306" y="61" text-anchor="end">king</text>
+<circle cx="18" cy="90" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="18" y="95" text-anchor="middle">C</text>
+<text x="44" y="95">C, D, A</text>
+<text x="116" y="95">none for B</text>
+<text x="188" y="95">C beat D</text>
+<text x="306" y="95" text-anchor="end">no king</text>
+<circle cx="18" cy="124" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="18" y="129" text-anchor="middle">D</text>
+<text x="44" y="129">D beat A</text>
+<text x="116" y="129">D, A, B</text>
+<text x="188" y="129">D, A, C</text>
+<text x="306" y="129" text-anchor="end">king</text>
+</svg>
+<figcaption>The answers of each team. “A, B, D” means: A beat B, and B beat D. C has no answer to B, because C beat only D, and D did not beat B.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-3"><h3>A team with the most wins is a king <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Say that team <math><mi>u</mi></math> has no answer to team <math><mi>v</mi></math>. So <math><mi>u</mi></math> did not beat <math><mi>v</mi></math>. Nobody drew, so <math><mi>v</mi></math> beat <math><mi>u</mi></math>.</p>
+<p>Now take any team that <math><mi>u</mi></math> has beaten. It did not beat <math><mi>v</mi></math>, or else <math><mi>u</mi></math> would have an answer. So <math><mi>v</mi></math> beat it too.</p>
+<p>Then <math><mi>v</mi></math> has beaten every team that <math><mi>u</mi></math> has beaten, and also <math><mi>u</mi></math> itself. <strong>So <math><mi>v</mi></math> has more wins than <math><mi>u</mi></math>.</strong> A team with the most wins has an answer to everyone.</p>
+<p>If several teams share the most wins, each of them is a king.</p><figure><svg viewBox="0 0 310 160" role="img" aria-label="Team u has beaten three teams. Team v has beaten u, and the same three teams. So u has 3 wins and v has at least 4.">
+<path d="M64 96.7L145.7 65.6M140.6 72 L145.7 65.6 L137.6 64.1" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M246 96.7L164.3 65.6M172.4 64.1 L164.3 65.6 L169.4 72" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="155" cy="62" r="8" style="fill:none;stroke:var(--ink)"/>
+<path d="M65 102L145 102M138 106.2 L145 102 L138 97.8" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M245 102L165 102M172 97.8 L165 102 L172 106.2" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="155" cy="102" r="8" style="fill:none;stroke:var(--ink)"/>
+<path d="M64 107.3L145.7 138.4M137.6 139.9 L145.7 138.4 L140.6 132" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M246 107.3L164.3 138.4M169.4 132 L164.3 138.4 L172.4 139.9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="155" cy="142" r="8" style="fill:none;stroke:var(--ink)"/>
+<path d="M252 90C225 20 85 20 57 88M55.8 79.9 L57 88 L63.5 83.1" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="50" cy="102" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="50" y="107" text-anchor="middle">u</text>
+<circle cx="260" cy="102" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="260" y="107" text-anchor="middle">v</text>
+<text x="50" y="136" text-anchor="middle">3 wins</text>
+<text x="260" y="136" text-anchor="middle">at least 4</text>
+<text x="155" y="22" text-anchor="middle">v beat u too</text>
+</svg>
+<figcaption>If u has no answer to v, then v has beaten u and every team that u has beaten. So v has more wins than u.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>reaches_in_two_of_max</code></summary>
+<div class="target" id="decl-reaches_in_two_of_max"><pre class="shiki stmt"><code><span class="h3">/-- General subtournament lemma: a player `u ∈ S` with the most wins *against `S`* reaches every</span>
+<span class="h3">other player in `S` in at most two steps (staying inside `S`). -/</span>
+<span class="h2">lemma</span><span class="h4"> reaches_in_two_of_max</span> {V : <span class="h2">Type</span>*} (T : Tournament V) [DecidableRel T.beat]
+    {S : Finset V} {u : V} (hu : u ∈ S)
+    (hmax : ∀ x ∈ S, (outIn T S x).card ≤ (outIn T S u).card) :
+    ∀ v ∈ S, v ≠ u → T.beat u v ∨ ∃ w ∈ S, T.beat u w ∧ T.beat w v := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outIn" title="Lean definition: outIn"><code>outIn</code></button></p><details class="pf"><summary>Lean proof, 22 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-reaches_in_two_of_max"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of reaches_in_two_of_max"><code>  classical
+  intro v hv hvu
+  by_cases huv : T.beat u v
+  · exact Or.inl huv
+  · right
+<span class="h2">    have</span> hvu_beat : T.beat v u := (T.total v u hvu).resolve_right huv
+    by_contra hnone
+    push Not at hnone
+<span class="h2">    have</span> hsub : insert u (outIn T S u) ⊆ outIn T S v := <span class="h2">by</span>
+      intro w hw
+      rw [Finset.mem_insert] at hw
+      rcases hw <span class="h2">with</span> rfl | hw
+      · exact Finset.mem_filter.<span class="h1">2</span> ⟨hu, hvu_beat⟩
+      · obtain ⟨hwS, huw⟩ := Finset.mem_filter.<span class="h1">1</span> hw
+<span class="h2">        have</span> hwv : w ≠ v := <span class="h2">fun</span> heq => huv (heq ▸ huw)
+<span class="h2">        have</span> hvw : T.beat v w := (T.total v w hwv.symm).resolve_right (hnone w hwS huw)
+        exact Finset.mem_filter.<span class="h1">2</span> ⟨hwS, hvw⟩
+<span class="h2">    have</span> hnotmem : u ∉ outIn T S u := <span class="h2">fun</span> h => T.irrefl u (Finset.mem_filter.<span class="h1">1</span> h).<span class="h1">2</span>
+<span class="h2">    have</span> hcard := Finset.card_le_card hsub
+    rw [Finset.card_insert_of_notMem hnotmem] at hcard
+<span class="h2">    have</span> := hmax v hv
+    omega</code></pre>
+<p class="small"><a href="#lean-Tournament">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>isKing_of_max_outDeg</code></summary>
+<div class="target" id="decl-isKing_of_max_outDeg"><pre class="shiki stmt"><code><span class="h3">/-- **Landau's king theorem:** any player with the most wins is a king. -/</span>
+<span class="h2">theorem</span><span class="h4"> isKing_of_max_outDeg</span> {V : <span class="h2">Type</span>*} [Fintype V] (T : Tournament V) [DecidableRel T.beat]
+    {u : V} (hmax : ∀ v, (outSet T v).card ≤ (outSet T u).card) : IsKing T u := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outSet" title="Lean definition: outSet"><code>outSet</code></button></p><details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-isKing_of_max_outDeg"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of isKing_of_max_outDeg"><code>  intro v hvu
+<span class="h2">  have</span> h := reaches_in_two_of_max T (S := Finset.univ) (Finset.mem_univ u)
+    (<span class="h2">fun</span> x _ => <span class="h2">by</span> simpa [outIn, outSet] <span class="h2">using</span> hmax x) v (Finset.mem_univ v) hvu
+  rcases h <span class="h2">with</span> h1 | ⟨w, -, h1, h2⟩
+  · exact Or.inl h1
+  · exact Or.inr ⟨w, h1, h2⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-reaches_in_two_of_max" title="Lean lemma, proved here: reaches_in_two_of_max"><code>reaches_in_two_of_max</code></button></p><p class="small"><a href="#lean-Tournament">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>king_of_most_wins</code></summary>
+<div class="target" id="decl-king_of_most_wins"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A team with the most wins is a king. -/</span>
+<span class="h2">theorem</span><span class="h4"> king_of_most_wins</span> [Finite Team] (h : IsLeague beats) {k : Team} (hk : ∀ t, wins beats t ≤ wins beats k) :
+    _root_.Kings.IsKing beats k := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><details class="pf"><summary>Lean proof, 9 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-king_of_most_wins"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of king_of_most_wins"><code><span class="h2">  have</span> := Fintype.ofFinite Team
+<span class="h2">  have</span> : DecidableRel (toTournament h).beat := <span class="h2">fun</span> _ _ => Classical.dec _
+<span class="h2">  have</span> e : ∀ t, wins beats t = (outSet (toTournament h) t).card := <span class="h2">fun</span> t => <span class="h2">by</span>
+    rw [wins, ← Set.ncard_coe_finset]
+    congr <span class="h1">1</span>
+    ext s
+    refine Iff.trans ?_ (@Finset.mem_filter _ _ (_) _ _).symm
+    exact (and_iff_right (Finset.mem_univ s)).symm
+  exact isKing_of_max_outDeg (toTournament h) <span class="h2">fun</span> t => <span class="h2">by</span> rw [← e, ← e]; exact hk t</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-isKing_of_max_outDeg" title="Lean lemma, proved here: isKing_of_max_outDeg"><code>isKing_of_max_outDeg</code></button></p><p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>There is always a king <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>In a league with finitely many teams, and at least one, some team has the most wins. It is a king by the last step.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_king_of_max_wins</code></summary>
+<div class="target" id="decl-exists_king_of_max_wins"><pre class="shiki stmt"><code><span class="h3">/-- Every nonempty finite tournament has a king with maximum out-degree. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_king_of_max_wins</span> {V : <span class="h2">Type</span>*} [Fintype V] [Nonempty V]
+    (T : Tournament V) [DecidableRel T.beat] :
+    ∃ u, IsKing T u ∧ ∀ v, (outSet T v).card ≤ (outSet T u).card := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outSet" title="Lean definition: outSet"><code>outSet</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_king_of_max_wins"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_king_of_max_wins"><code>  obtain ⟨u, -, hmax⟩ := Finset.exists_max_image (Finset.univ : Finset V)
+    (<span class="h2">fun</span> v => (outSet T v).card) Finset.univ_nonempty
+  exact ⟨u, isKing_of_max_outDeg T (<span class="h2">fun</span> v => hmax v (Finset.mem_univ v)),
+<span class="h2">    fun</span> v => hmax v (Finset.mem_univ v)⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-isKing_of_max_outDeg" title="Lean lemma, proved here: isKing_of_max_outDeg"><code>isKing_of_max_outDeg</code></button></p><p class="small"><a href="#lean-Tournament">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>exists_king</code></summary>
+<div class="target" id="decl-exists_king"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- There is a king. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_king</span> [Finite Team] [Nonempty Team] (h : IsLeague beats) : ∃ k, _root_.Kings.IsKing beats k := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_king"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_king"><code>  obtain ⟨k, hk⟩ := Finite.exists_max (wins beats)
+  exact ⟨k, king_of_most_wins h hk⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-king_of_most_wins" title="Lean lemma, proved here: king_of_most_wins"><code>king_of_most_wins</code></button></p><p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>A champion is the only king <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>Here a champion is a team that has beaten all others. It can say &quot;I beat you&quot; to everyone, so it is a king.</p>
+<p>No other team is one. To answer the champion, a team must beat it, or beat a team that beat it. But nobody has beaten the champion.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>king_iff_of_champion</code></summary>
+<div class="target" id="decl-king_iff_of_champion"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A champion is a king, and the only one. -/</span>
+<span class="h2">theorem</span><span class="h4"> king_iff_of_champion</span> (h : IsLeague beats) {c : Team} (hc : IsChampion beats c) (k : Team) :
+    _root_.Kings.IsKing beats k ↔ k = c := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-king_iff_of_champion"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of king_iff_of_champion"><code>  constructor
+  · intro hk
+    by_contra hne
+    rcases hk c (Ne.symm hne) <span class="h2">with</span> h1 | ⟨m, -, h1⟩
+    · exact (toTournament h).asym _ _ h1 (hc k hne)
+    · exact (toTournament h).asym _ _ h1 (hc m <span class="h2">fun</span> e => h.<span class="h1">1</span> c (<span class="h2">by</span> rwa [e] at h1))
+  · rintro rfl
+    exact <span class="h2">fun</span> t ht => Or.inl (hc t ht)</code></pre>
+<p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-6"><h3>From one king to the next <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>Now say that there is no champion. Take a king <math><mi>x</mi></math>. Some teams have beaten it.</p>
+<p>Look only at those teams, as if they were a league of their own. Let <math><mi>y</mi></math> have the most wins in this small league. Then <math><mi>y</mi></math> has an answer to each team in it, by the step about the most wins.</p>
+<p>What about the others? <strong>To <math><mi>x</mi></math>, <math><mi>y</mi></math> says &quot;I beat you&quot;. To a team that lost to <math><mi>x</mi></math>, it says &quot;I beat <math><mi>x</mi></math>, and <math><mi>x</mi></math> beat you&quot;.</strong> So <math><mi>y</mi></math> is a king of the whole league.</p><figure><svg viewBox="0 0 310 160" role="img" aria-label="Left, the teams that have beaten x, with y among them. Right, the teams that have lost to x. An arrow goes from y to x, and one from x to the right box. Inside the left box, y comes to every team in one or two steps.">
+<rect x="8" y="26" width="92" height="126" rx="8" style="fill:none;stroke:var(--line)"/>
+<rect x="214" y="26" width="88" height="126" rx="8" style="fill:none;stroke:var(--line)"/>
+<text x="54" y="18" text-anchor="middle">beat x</text>
+<text x="258" y="18" text-anchor="middle">lost to x</text>
+<path d="M68.2 58.8L142.8 84.2M134.8 85.9 L142.8 84.2 L137.5 77.9" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M172 89L213 89M206 93.2 L213 89 L206 84.8" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M47.6 67.5L38.3 87M37.5 78.8 L38.3 87 L45.1 82.5" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M40.9 101.8L64.4 121.6M56.3 120.3 L64.4 121.6 L61.7 113.8" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="34" cy="96" r="8" style="fill:none;stroke:var(--ink)"/>
+<circle cx="72" cy="128" r="8" style="fill:none;stroke:var(--ink)"/>
+<circle cx="242" cy="62" r="8" style="fill:none;stroke:var(--ink)"/>
+<circle cx="272" cy="90" r="8" style="fill:none;stroke:var(--ink)"/>
+<circle cx="240" cy="122" r="8" style="fill:none;stroke:var(--ink)"/>
+<circle cx="54" cy="54" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="54" y="59" text-anchor="middle">y</text>
+<circle cx="157" cy="89" r="13" style="fill:var(--ink);fill-opacity:0;stroke:var(--ink)"/><text x="157" y="94" text-anchor="middle">x</text>
+</svg>
+<figcaption>Team y has beaten x. Inside the left box y has an answer to each team. The teams on the right have lost to x, so there y can say: I beat x, and x beat you.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_next_king</code></summary>
+<div class="target" id="decl-exists_next_king"><pre class="shiki stmt"><code><span class="h3">/-- **Next-king step:** if some player beat `u`, then a player `w` with the most wins *among those</span>
+<span class="h3">who beat `u`* is a king of the whole tournament (and beats `u`). -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_next_king</span> {V : <span class="h2">Type</span>*} [Fintype V] (T : Tournament V) [DecidableRel T.beat]
+    {u : V} (hbeaten : ∃ x, T.beat x u) :
+    ∃ w, T.beat w u ∧ IsKing T w := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><details class="pf"><summary>Lean proof, 15 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_next_king"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_next_king"><code>  obtain ⟨x₀, hx₀⟩ := hbeaten
+<span class="h2">  have</span> hne : (inSet T u).Nonempty := ⟨x₀, Finset.mem_filter.<span class="h1">2</span> ⟨Finset.mem_univ x₀, hx₀⟩⟩
+  obtain ⟨w, hw_mem, hmax⟩ := Finset.exists_max_image (inSet T u)
+    (<span class="h2">fun</span> x => (outIn T (inSet T u) x).card) hne
+<span class="h2">  have</span> hwu : T.beat w u := (Finset.mem_filter.<span class="h1">1</span> hw_mem).<span class="h1">2</span>
+  refine ⟨w, hwu, <span class="h2">fun</span> v hvw => ?_⟩
+  by_cases hvu : v = u
+  · exact Or.inl (hvu ▸ hwu)
+  · by_cases hv_in : v ∈ inSet T u
+    · rcases reaches_in_two_of_max T hw_mem hmax v hv_in hvw <span class="h2">with</span> h1 | ⟨z, -, h1, h2⟩
+      · exact Or.inl h1
+      · exact Or.inr ⟨z, h1, h2⟩
+    · <span class="h2">have</span> hnot : ¬ T.beat v u := <span class="h2">fun</span> h => hv_in (Finset.mem_filter.<span class="h1">2</span> ⟨Finset.mem_univ v, h⟩)
+<span class="h2">      have</span> huv : T.beat u v := (T.total u v (Ne.symm hvu)).resolve_right hnot
+      exact Or.inr ⟨u, hwu, huv⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-reaches_in_two_of_max" title="Lean lemma, proved here: reaches_in_two_of_max"><code>reaches_in_two_of_max</code></button></p><p class="small"><a href="#lean-Tournament">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-7"><h3>The third king is not the first <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>Do the same again. Some team has beaten <math><mi>y</mi></math>, because there is no champion. Among the teams that beat <math><mi>y</mi></math> we find a king <math><mi>z</mi></math>.</p>
+<p>Could <math><mi>z</mi></math> be the team <math><mi>x</mi></math> again? No: <math><mi>x</mi></math> lost to <math><mi>y</mi></math>, and <math><mi>z</mi></math> beat <math><mi>y</mi></math>. <strong>So <math><mi>x</mi></math>, <math><mi>y</mi></math> and <math><mi>z</mi></math> are three different kings.</strong></p>
+<p>A fourth step need not give a new king. In our league of four teams there are exactly three. So &quot;at least three&quot; is the best that one can say.</p><figure><svg viewBox="0 0 310 110" role="img" aria-label="Three kings of the league above. x is A, y is D and z is B. y has beaten x, and z has beaten y.">
+<path d="M140 60L70 60M77 55.8 L70 60 L77 64.2" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<path d="M240 60L170 60M177 55.8 L170 60 L177 64.2" style="fill:none;stroke:var(--ink);stroke-width:1.4"/>
+<circle cx="55" cy="60" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="55" y="65" text-anchor="middle">A</text>
+<circle cx="155" cy="60" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="155" y="65" text-anchor="middle">D</text>
+<circle cx="255" cy="60" r="13" style="fill:var(--ink);fill-opacity:.12;stroke:var(--ink)"/><text x="255" y="65" text-anchor="middle">B</text>
+<text x="55" y="30" text-anchor="middle">x</text>
+<text x="155" y="30" text-anchor="middle">y</text>
+<text x="255" y="30" text-anchor="middle">z</text>
+<text x="55" y="96" text-anchor="middle">lost to y</text>
+<text x="255" y="96" text-anchor="middle">beat y</text>
+</svg>
+<figcaption>The three kings that this way finds in the league above: first A, then D, then B. The first has lost to y and the third has beaten y, so they are not the same.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>three_kings_of_no_undefeated</code></summary>
+<div class="target" id="decl-three_kings_of_no_undefeated"><pre class="shiki stmt"><code><span class="h3">/-- **Moon's three-kings theorem (1962):** in every nonempty finite tournament where no player won</span>
+<span class="h3">every game, there exist three pairwise distinct kings `k₁, k₂, k₃` with `k₃ → k₂ → k₁`. -/</span>
+<span class="h2">theorem</span><span class="h4"> three_kings_of_no_undefeated</span> {V : <span class="h2">Type</span>*} [Fintype V] [Nonempty V]
+    (T : Tournament V) (hno : ∀ u, ∃ v, T.beat v u) :
+    ∃ k₁ k₂ k₃ : V,
+      k₁ ≠ k₂ ∧ k₂ ≠ k₃ ∧ k₃ ≠ k₁ ∧
+      T.beat k₂ k₁ ∧ T.beat k₃ k₂ ∧
+      IsKing T k₁ ∧ IsKing T k₂ ∧ IsKing T k₃ := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_kings_of_no_undefeated"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_kings_of_no_undefeated"><code>  classical
+  obtain ⟨k₁, hk₁, -⟩ := exists_king_of_max_wins T
+  obtain ⟨k₂, h21, hk₂⟩ := exists_next_king T (hno k₁)
+  obtain ⟨k₃, h32, hk₃⟩ := exists_next_king T (hno k₂)
+<span class="h2">  have</span> h12 : k₁ ≠ k₂ := <span class="h2">fun</span> h => T.irrefl k₁ (h ▸ h21)
+<span class="h2">  have</span> h23 : k₂ ≠ k₃ := <span class="h2">fun</span> h => T.irrefl k₂ (h ▸ h32)
+<span class="h2">  have</span> h31 : k₃ ≠ k₁ := <span class="h2">fun</span> h => T.asym k₂ k₁ h21 (h ▸ h32)
+  exact ⟨k₁, k₂, k₃, h12, h23, h31, h21, h32, hk₁, hk₂, hk₃⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-exists_king_of_max_wins" title="Lean lemma, proved here: exists_king_of_max_wins"><code>exists_king_of_max_wins</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_next_king" title="Lean lemma, proved here: exists_next_king"><code>exists_next_king</code></button></p><p class="small"><a href="#lean-Tournament">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>three_kings</code></summary>
+<div class="target" id="decl-three_kings"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Without a champion there are at least three kings. -/</span>
+<span class="h2">theorem</span><span class="h4"> three_kings</span> [Finite Team] [Nonempty Team] (h : IsLeague beats) (hno : ¬ ∃ c, IsChampion beats c) :
+    ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ _root_.Kings.IsKing beats x ∧ _root_.Kings.IsKing beats y ∧
+      _root_.Kings.IsKing beats z := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_kings"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_kings"><code><span class="h2">  have</span> := Fintype.ofFinite Team
+  obtain ⟨x, y, z, hxy, hyz, hzx, -, -, hx, hy, hz⟩ := three_kings_of_no_undefeated (toTournament h) <span class="h2">fun</span> u => <span class="h2">by</span>
+    by_contra! hu
+    exact hno ⟨u, <span class="h2">fun</span> t ht => ((toTournament h).total u t ht.symm).resolve_right (hu t)⟩
+  exact ⟨x, y, z, hxy, hyz, hzx, hx, hy, hz⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-three_kings_of_no_undefeated" title="Lean lemma, proved here: three_kings_of_no_undefeated"><code>three_kings_of_no_undefeated</code></button></p><p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-8"><h3>Never exactly two <a class="self" href="#proof-8" aria-label="Link to step 8">#</a></h3>
+<p>With a champion there is one king. Without a champion there are at least three. So no league has exactly two kings.</p>
+<p>A program of ours went through all leagues with up to five teams. The table shows what it found. It is only an example: the proof in Lean is for any finite number of teams.</p><figure><svg viewBox="0 0 310 178" role="img" aria-label="For each number of teams from 1 to 5, how many leagues have one, two, three, four or five kings. 1: 1, 0, 0, 0, 0; 2: 2, 0, 0, 0, 0; 3: 6, 0, 2, 0, 0; 4: 32, 0, 32, 0, 0; 5: 320, 0, 520, 120, 64. No league has two.">
+<text x="108" y="34" text-anchor="middle">1</text>
+<text x="152" y="34" text-anchor="middle">2</text>
+<text x="196" y="34" text-anchor="middle">3</text>
+<text x="240" y="34" text-anchor="middle">4</text>
+<text x="284" y="34" text-anchor="middle">5</text>
+<text x="196" y="14" text-anchor="middle">kings</text>
+<text x="8" y="34">teams</text>
+<text x="24" y="60" text-anchor="middle">1</text>
+<text x="108" y="60" text-anchor="middle">1</text>
+<text x="152" y="60" text-anchor="middle"></text>
+<text x="196" y="60" text-anchor="middle"></text>
+<text x="240" y="60" text-anchor="middle"></text>
+<text x="284" y="60" text-anchor="middle"></text>
+<text x="24" y="86" text-anchor="middle">2</text>
+<text x="108" y="86" text-anchor="middle">2</text>
+<text x="152" y="86" text-anchor="middle">0</text>
+<text x="196" y="86" text-anchor="middle"></text>
+<text x="240" y="86" text-anchor="middle"></text>
+<text x="284" y="86" text-anchor="middle"></text>
+<text x="24" y="112" text-anchor="middle">3</text>
+<text x="108" y="112" text-anchor="middle">6</text>
+<text x="152" y="112" text-anchor="middle">0</text>
+<text x="196" y="112" text-anchor="middle">2</text>
+<text x="240" y="112" text-anchor="middle"></text>
+<text x="284" y="112" text-anchor="middle"></text>
+<text x="24" y="138" text-anchor="middle">4</text>
+<text x="108" y="138" text-anchor="middle">32</text>
+<text x="152" y="138" text-anchor="middle">0</text>
+<text x="196" y="138" text-anchor="middle">32</text>
+<text x="240" y="138" text-anchor="middle">0</text>
+<text x="284" y="138" text-anchor="middle"></text>
+<text x="24" y="164" text-anchor="middle">5</text>
+<text x="108" y="164" text-anchor="middle">320</text>
+<text x="152" y="164" text-anchor="middle">0</text>
+<text x="196" y="164" text-anchor="middle">520</text>
+<text x="240" y="164" text-anchor="middle">120</text>
+<text x="284" y="164" text-anchor="middle">64</text>
+<rect x="131" y="20" width="42" height="152" rx="8" style="fill:var(--ink);fill-opacity:.08;stroke:none"/>
+<path d="M8 42H302" style="stroke:var(--line);fill:none"/>
+</svg>
+<figcaption>A program went through all leagues with up to five teams and counted the kings. Each row is a number of teams. The grey column, two kings, has only zeros.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>not_exactly_two</code></summary>
+<div class="target" id="decl-not_exactly_two"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **No league has exactly two kings.** -/</span>
+<span class="h2">theorem</span><span class="h4"> not_exactly_two</span> [Finite Team] (h : IsLeague beats) :
+    ¬ ∃ a b, a ≠ b ∧ ∀ k, _root_.Kings.IsKing beats k ↔ k = a ∨ k = b := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_exactly_two"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_exactly_two"><code>  rintro ⟨a, b, hab, hk⟩
+<span class="h2">  have</span> : Nonempty Team := ⟨a⟩
+  by_cases hc : ∃ c, IsChampion beats c
+  · obtain ⟨c, hc⟩ := hc
+<span class="h2">    have</span> h1 := (king_iff_of_champion h hc a).<span class="h1">1</span> ((hk a).<span class="h1">2</span> (Or.inl rfl))
+<span class="h2">    have</span> h2 := (king_iff_of_champion h hc b).<span class="h1">1</span> ((hk b).<span class="h1">2</span> (Or.inr rfl))
+    exact hab (h1.trans h2.symm)
+  · obtain ⟨x, y, z, hxy, hyz, hzx, hx, hy, hz⟩ := three_kings h hc
+    rcases (hk x).<span class="h1">1</span> hx <span class="h2">with</span> rfl | rfl &#x3C;;> rcases (hk y).<span class="h1">1</span> hy <span class="h2">with</span> rfl | rfl &#x3C;;> rcases (hk z).<span class="h1">1</span> hz <span class="h2">with</span> rfl | rfl &#x3C;;>
+      simp_all</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-king_iff_of_champion" title="Lean lemma, proved here: king_iff_of_champion"><code>king_iff_of_champion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-three_kings" title="Lean lemma, proved here: three_kings"><code>three_kings</code></button></p><p class="small"><a href="#lean-Link">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-9"><h3>What it does not say <a class="self" href="#proof-9" aria-label="Link to step 9">#</a></h3>
+<ul><li><strong>It needs a winner in every game.</strong> If two teams drew and there are no others, neither is a king.</li>
+<li><strong>It needs at least one team, and only finitely many.</strong> Take teams 0, 1, 2, 3 and so on without end, and let the larger number always win. Then no team has an answer to the next one. <button type="button" class="ref" popovertarget="pv-ref-paper-kings-tests" title="Paper or source: The tests, in Lean">Our tests</button> have an example for each condition.</li>
+<li><strong>A king is not the best team.</strong> The word means only: an answer to everyone. A king may have lost most of its games.</li>
+<li><strong>It does not say which numbers of kings are possible.</strong> It says only that two is not.</li></ul>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-10"><h3>Who proved it <a class="self" href="#proof-10" aria-label="Link to step 10">#</a></h3>
+<p>Antigravity, an AI of Google, proposed the theorem with two kings, and then proved it in Lean with three. Claude, an AI of Anthropic, <button type="button" class="ref" popovertarget="pv-ref-paper-kings-attack" title="Paper or source: The attack on the proof">attacked that proof</button> and found no gap. Claude also wrote the definitions for the statement, the part on champions, the proof that two kings alone never happen, and this page. <button type="button" class="ref" popovertarget="pv-ref-paper-kings-attack-2" title="Paper or source: The attack on the definitions">Antigravity attacked these</button> on 27 December 2026, and found no gap. No person has read the statement.</p>
+<p>Our proof adds no new mathematics, and no new theorem to Lean. PaperLib had all of it before. What we add is a statement that is easy to read, this explanation, the cards for people who review the statement, and tests with small leagues.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 15:50 UTC</td><td>No gaps of its own left in <code>Tournament</code></td><td><a href="https://github.com/8007342/lean/commit/fe4c8c635cf55b895f90b2a4ee0d0e14600d4f63">fe4c8c6</a></td></tr>
+<tr><td>27 December 2026, 16:03 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/50b6e994279c14b03322a69dd1ee9ce9547d1ec8">50b6e99</a></td></tr>
+<tr><td>27 December 2026, 16:03 UTC</td><td>No gaps of its own left in <code>Link</code>, the main proof</td><td><a href="https://github.com/8007342/lean/commit/50b6e994279c14b03322a69dd1ee9ce9547d1ec8">50b6e99</a></td></tr>
+<tr><td>27 December 2026, 16:19 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/3d8e4727da6225d7db5abb6af349a97588fbfed8">3d8e472</a></td></tr>
+<tr><td>27 December 2026, 16:20 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/83cb468ac0615872be480662cdcb1214b746e78e">83cb468</a></td></tr>
+</tbody></table></div>
+<p>The statement and the first version of the proof arrive in the same commit. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for sources and for earlier Lean proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md">research/lean/games-prior-art.md</a>.</span></li>
+<li>The attack on the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md">research/lean/kings-attack.md</a>.</span></li>
+<li>The attack on the definitions, and on the parts about the champion and about two kings. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack-2.md">research/lean/kings-attack-2.md</a>.</span></li>
+<li>The hostile tests, with small leagues. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Kings/Attack.lean">lean/LeanBoard/Kings/Attack.lean</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/kings/README.md">lean/journal/kings/README.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The extra Lean checks of the second attack. The report describes them, but the code is not in the repository.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the part on champions. Antigravity attacked these and found no gap.</p>
+<p><strong>Elsewhere.</strong> The whole theorem was proved in Lean before us, in PaperLib, a collection by Google DeepMind. It has all four parts, and also proves that there are never exactly two kings. Ours adds no new theorem, but a statement that is easy to read, an explanation, and cards for review.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph/Tournament.lean">The theorem in Lean, in PaperLib</a>. isKing_of_forall_outDegree_le, exists_isKing, eq_of_isKing_of_inDegree_eq_zero, exists_three_isKing_of_forall_inDegree_pos and ncard_isKing_ne_two. We read it and did not build it.</li>
+<li><a href="https://www.gutenberg.org/ebooks/42833">J. W. Moon, “Topics on Tournaments”, 1968</a>. One king and three kings, as exercises. We read it at Project Gutenberg.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md">Our search</a>. Where we looked, and what we could not open. Section 3 is about kings.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md">The attack on the proof, by Claude</a>. Verdict: it stands.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack-2.md">The attack on the definitions, by Antigravity</a>. Verdict: sound. It built the files and checked small leagues in Lean.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-Kings"><p class="small"><a href="/blob/56d3d67c7f57a67ead826e5dc4542b50bf72523b.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Kings
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: kings of a league</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Stated for this project, with the definitions in `LeanBoard/Defs/Kings.lean`.</span>
+
+<span class="h3">Known mathematics, not new. H. G. Landau, 1953: there is a king. D. L. Silverman (problem, 1961) and J. W. Moon</span>
+<span class="h3">(solution, 1962): three kings. The word "king" comes from S. B. Maurer, 1980. We opened none of these papers. We know</span>
+<span class="h3">them from J. W. Moon's book "Topics on Tournaments", 1968, and from later papers. The whole theorem was in Lean before</span>
+<span class="h3">us: `PaperLib/Combinatorics/Digraph/Tournament.lean` in google-deepmind/formal-papers. See section 3 of</span>
+<span class="h3">`research/lean/games-prior-art.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Kings</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Kings</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-Kings"><p class="small"><a href="/blob/694182aae0b82ef646f8d95173def5706801b63d.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definition: a league, its kings, and the number of wins</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project. Tests in</span>
+<span class="h3">`LeanBoard/Kings/Attack.lean`.</span>
+
+<span class="h3">`Team` is the collection of all teams. `beats a b` says that team `a` has beaten team `b`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Kings</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Kings</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Kings"><p class="small"><a href="/blob/b7a80cca965946ec2d72490b9dbd7942ce89f507.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Kings
+<span class="h2">import</span> LeanBoard.Kings.Link
+
+<span class="h3">/-!</span>
+<span class="h3"># Kings of a league</span>
+
+<span class="h3">The proof is by Antigravity (Google), in `LeanBoard/Kings/Tournament.lean`. Claude (Anthropic) attacked it, wrote the</span>
+<span class="h3">definitions in `Defs/Kings.lean`, and added the step between the two and the part on champions in</span>
+<span class="h3">`LeanBoard/Kings/Link.lean`. The hostile tests are in `LeanBoard/Kings/Attack.lean`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Kings</code></pre>
+<details class="decl" open><summary>Lean statement: <code>kings</code></summary>
+<div class="target" id="decl-kings"><pre class="shiki stmt"><code><span class="h3">/-- **Kings of a league.** In a league with finitely many teams, and at least one, every two teams have played once,</span>
+<span class="h3">and nobody drew. A team is a *king* if for every other team it has beaten that team, or has beaten someone who has. So</span>
+<span class="h3">a king can answer every other team: "I beat you, or I beat a team that beat you." Then:</span>
+
+<span class="h3">1. **There is always a king.**</span>
+<span class="h3">2. **A team with the most wins is a king.** If several teams share the most wins, each of them is one.</span>
+<span class="h3">3. If a team has beaten all others (a champion), then it is the only king.</span>
+<span class="h3">4. **If there is no champion, then there are at least three different kings.**</span>
+
+<span class="h3">So a league never has exactly two kings. A king need not have the most wins. Our tests show both, and a league with</span>
+<span class="h3">exactly three kings (`LeanBoard/Kings/Link.lean` and `Attack.lean`).</span>
+
+<span class="h3">Why three? Take a king `x`. It is no champion, so some teams have beaten it. The one of them with the most wins against</span>
+<span class="h3">the others of them is a king too: call it `y`. In the same way there is a king `z` among the teams that have beaten `y`.</span>
+<span class="h3">And `z` is not `x`, because `x` has lost to `y`. -/</span>
+<span class="h2">theorem</span><span class="h4"> kings</span> {Team : <span class="h2">Type</span>} [Finite Team] [Nonempty Team] {beats : Team → Team → <span class="h2">Prop</span>} (h : IsLeague beats) :
+    (∃ k, IsKing beats k) ∧
+    (∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k) ∧
+    (∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧
+    ((¬ ∃ c, IsChampion beats c) →
+      ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z) :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-kings"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of kings"><code>  ⟨LeanBoard.Kings.exists_king h, <span class="h2">fun</span> _ hk => LeanBoard.Kings.king_of_most_wins h hk,
+<span class="h2">    fun</span> _ hc k => LeanBoard.Kings.king_iff_of_champion h hc k, LeanBoard.Kings.three_kings h⟩</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> Kings</code></pre></div></details>
+<details class="file"><summary>Lemma isKing_iff <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Link"><p class="small"><a href="/blob/0fd37481e1271464d988f5a020d67b42f7680bb0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Kings
+<span class="h2">import</span> LeanBoard.Kings.Tournament
+
+<span class="h3">/-!</span>
+<span class="h3"># Kings of a league: from the trusted definitions to the proof</span>
+
+<span class="h3">`toTournament` turns a league in the sense of `Defs/Kings.lean` into a `Tournament` of `Tournament.lean`. Then the four</span>
+<span class="h3">parts of the trusted statement follow. `not_exactly_two` puts the last two parts together: no league has exactly two</span>
+<span class="h3">kings.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Kings
+
+<span class="h2">namespace</span> LeanBoard.Kings
+
+<span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre>
+<details class="decl" open><summary>Lean definition: <code>toTournament</code></summary>
+<div class="target" id="decl-toTournament"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- A league as a `Tournament`. -/</span>
+<span class="h2">def</span><span class="h4"> toTournament</span> (h : IsLeague beats) : Tournament Team <span class="h2">where</span>
+  beat := beats
+  irrefl := h.<span class="h1">1</span>
+  total a b hab := (h.<span class="h1">2</span> a b hab).imp And.left And.left
+  asym a b hab hba := <span class="h2">by</span>
+<span class="h2">    have</span> hne : a ≠ b := <span class="h2">fun</span> e => h.<span class="h1">1</span> a (<span class="h2">by</span> rw [← e] at hab; exact hab)
+    rcases h.<span class="h1">2</span> a b hne <span class="h2">with</span> h1 | h1
+    · exact h1.<span class="h1">2</span> hba
+    · exact h1.<span class="h1">2</span> hab</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-isKing_iff" title="Lean lemma, proved here: isKing_iff"><code>isKing_iff</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean statement: <code>wins_eq</code></summary>
+<div class="target" id="decl-wins_eq"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {Team : <span class="h2">Type</span>} {beats : Team → Team → <span class="h2">Prop</span>}</code></pre><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> wins_eq</span> [Fintype Team] [DecidableRel beats] (a : Team) :
+    wins beats a = (Finset.univ.filter (beats a)).card := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-wins_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of wins_eq"><code>  rw [wins, ← Set.ncard_coe_finset]
+  congr <span class="h1">1</span>
+  ext t
+  simp</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-king_of_most_wins" title="Lean lemma, proved here: king_of_most_wins"><code>king_of_most_wins</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_king" title="Lean lemma, proved here: exists_king"><code>exists_king</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-king_iff_of_champion" title="Lean lemma, proved here: king_iff_of_champion"><code>king_iff_of_champion</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-three_kings" title="Lean lemma, proved here: three_kings"><code>three_kings</code></button>, shown in full in step 7.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-not_exactly_two" title="Lean lemma, proved here: not_exactly_two"><code>not_exactly_two</code></button>, shown in full in step 8.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Kings</code></pre></div></details>
+<details class="file"><summary>Lemma reaches_in_two_of_max <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Tournament"><p class="small"><a href="/blob/d3fba7e7721c9f8c2892689822bb6ae66db59545.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib.Data.Finset.Max
+<span class="h2">import</span> Mathlib.Data.Fintype.Basic
+<span class="h2">import</span> Mathlib.Tactic
+
+<span class="h3">/-!</span>
+<span class="h3"># Tournament kings (Landau 1953; Moon 1962; Maurer 1980)</span>
+
+<span class="h3">In a finite round-robin tournament where every pair of distinct players meets once with no draws,</span>
+<span class="h3">a **king** is a player `u` who can reach every other player `v` in at most two steps: either `u`</span>
+<span class="h3">beat `v`, or `u` beat some player `w` who beat `v`.</span>
+
+<span class="h3">Main theorems:</span>
+<span class="h3">* `isKing_of_max_outDeg`: every player with the most wins is a king (so every nonempty finite</span>
+<span class="h3">  tournament has at least one king).</span>
+<span class="h3">* `exists_next_king`: if `u` is a king and not undefeated, some player `w` who beat `u` is also</span>
+<span class="h3">  a king (take `w` with the most wins among those who beat `u`).</span>
+<span class="h3">* `three_kings_of_no_undefeated` (Moon 1962): if no player won every game, there are at least</span>
+<span class="h3">  **three pairwise distinct kings** — in fact `k₃ → k₂ → k₁`, where `k₁` has the most wins,</span>
+<span class="h3">  `k₂` beats `k₁`, and `k₃` beats `k₂` (and cannot equal `k₁` by asymmetry!).</span>
+<span class="h3">* `three_le_card_kings`: cardinality form `3 ≤ (Finset.univ.filter (IsKing T)).card`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LeanBoard.Kings</code></pre>
+<details class="decl" open><summary>Lean definition: <code>Tournament</code></summary>
+<div class="target" id="decl-Tournament"><pre class="shiki stmt"><code><span class="h3">/-- A round-robin tournament: every pair of distinct players plays once, with no draws. -/</span>
+<span class="h2">structure</span><span class="h4"> Tournament</span> (V : <span class="h2">Type</span>*) <span class="h2">where</span>
+  beat : V → V → <span class="h2">Prop</span>
+  irrefl : ∀ v, ¬ beat v v
+  total : ∀ u v, u ≠ v → beat u v ∨ beat v u
+  asym : ∀ u v, beat u v → ¬ beat v u</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>Tournament.IsKing</code></summary>
+<div class="target" id="decl-Tournament.IsKing"><pre class="shiki stmt"><code><span class="h3">/-- Player `u` is a king: every other player is beaten by `u` directly or in two steps. -/</span>
+<span class="h2">def</span><span class="h4"> IsKing</span> {V : <span class="h2">Type</span>*} (T : Tournament V) (u : V) : <span class="h2">Prop</span> :=
+  ∀ v, v ≠ u → T.beat u v ∨ ∃ w, T.beat u w ∧ T.beat w v</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>outSet</code></summary>
+<div class="target" id="decl-outSet"><pre class="shiki stmt"><code><span class="h3">/-- Players that `u` beat. -/</span>
+<span class="h2">def</span><span class="h4"> outSet</span> {V : <span class="h2">Type</span>*} [Fintype V] (T : Tournament V) [DecidableRel T.beat] (u : V) : Finset V :=
+  Finset.univ.filter (T.beat u)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>inSet</code></summary>
+<div class="target" id="decl-inSet"><pre class="shiki stmt"><code><span class="h3">/-- Players that beat `u`. -/</span>
+<span class="h2">def</span><span class="h4"> inSet</span> {V : <span class="h2">Type</span>*} [Fintype V] (T : Tournament V) [DecidableRel T.beat] (u : V) : Finset V :=
+  Finset.univ.filter (<span class="h2">fun</span> x => T.beat x u)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p></div></details>
+<details class="decl" open><summary>Lean definition: <code>outIn</code></summary>
+<div class="target" id="decl-outIn"><pre class="shiki stmt"><code><span class="h3">/-- Players inside a subset `S` that `u` beat. -/</span>
+<span class="h2">def</span><span class="h4"> outIn</span> {V : <span class="h2">Type</span>*} (T : Tournament V) [DecidableRel T.beat] (S : Finset V) (u : V) : Finset V :=
+  S.filter (T.beat u)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-reaches_in_two_of_max" title="Lean lemma, proved here: reaches_in_two_of_max"><code>reaches_in_two_of_max</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-isKing_of_max_outDeg" title="Lean lemma, proved here: isKing_of_max_outDeg"><code>isKing_of_max_outDeg</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_king_of_max_wins" title="Lean lemma, proved here: exists_king_of_max_wins"><code>exists_king_of_max_wins</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_next_king" title="Lean lemma, proved here: exists_next_king"><code>exists_next_king</code></button>, shown in full in step 6.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-three_kings_of_no_undefeated" title="Lean lemma, proved here: three_kings_of_no_undefeated"><code>three_kings_of_no_undefeated</code></button>, shown in full in step 7.</p>
+<details class="decl" open><summary>Lean statement: <code>three_le_card_kings</code></summary>
+<div class="target" id="decl-three_le_card_kings"><pre class="shiki stmt"><code><span class="h3">/-- Cardinality form: every nonempty finite tournament with no undefeated player has at least `3`</span>
+<span class="h3">kings. -/</span>
+<span class="h2">theorem</span><span class="h4"> three_le_card_kings</span> {V : <span class="h2">Type</span>*} [Fintype V] [Nonempty V]
+    (T : Tournament V) [DecidablePred (IsKing T)] (hno : ∀ u, ∃ v, T.beat v u) :
+<span class="h1">    3</span> ≤ (Finset.univ.filter (IsKing T)).card := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_le_card_kings"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_le_card_kings"><code>  classical
+  obtain ⟨k₁, k₂, k₃, h12, h23, h31, -, -, hk₁, hk₂, hk₃⟩ := three_kings_of_no_undefeated T hno
+<span class="h2">  have</span> hsub : ({k₁, k₂, k₃} : Finset V) ⊆ Finset.univ.filter (IsKing T) := <span class="h2">by</span>
+    intro x hx
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
+    rcases hx <span class="h2">with</span> rfl | rfl | rfl &#x3C;;> exact Finset.mem_filter.<span class="h1">2</span> ⟨Finset.mem_univ _, <span class="h2">by</span> assumption⟩
+<span class="h2">  have</span> hcard : ({k₁, k₂, k₃} : Finset V).card = <span class="h1">3</span> := <span class="h2">by</span>
+    rw [Finset.card_insert_of_notMem (<span class="h2">by</span> simp [h12, h31.symm]),
+      Finset.card_insert_of_notMem (<span class="h2">by</span> simp [h23]), Finset.card_singleton]
+  exact hcard ▸ Finset.card_le_card hsub</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-three_kings_of_no_undefeated" title="Lean lemma, proved here: three_kings_of_no_undefeated"><code>three_kings_of_no_undefeated</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>isKing_of_undefeated</code></summary>
+<div class="target" id="decl-isKing_of_undefeated"><pre class="shiki stmt"><code><span class="h3">/-- An undefeated player is always a king (and every other player loses to them in 1 step). -/</span>
+<span class="h2">theorem</span><span class="h4"> isKing_of_undefeated</span> {V : <span class="h2">Type</span>*} (T : Tournament V) {u : V}
+    (hund : ∀ v, v ≠ u → T.beat u v) : IsKing T u :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-isKing_of_undefeated"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of isKing_of_undefeated"><code><span class="h2">  fun</span> v hv => Or.inl (hund v hv)</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Kings</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-IsLeague" role="dialog" aria-labelledby="pv-decl-IsLeague-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsLeague" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsLeague-h" tabindex="-1" autofocus><code>IsLeague</code></h3>
+<p>Every two different teams have played once, and nobody drew: one of the two has beaten the other, and not the other way round. And no team has beaten itself.</p><pre class="plain stmt"><code>def IsLeague {Team : Type} (beats : Team → Team → Prop) : Prop :=
+  (∀ a, ¬ beats a a) ∧ ∀ a b, a ≠ b → (beats a b ∧ ¬ beats b a) ∨ (beats b a ∧ ¬ beats a b)</code></pre>
+<p><a href="#decl-IsLeague">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-IsKing" role="dialog" aria-labelledby="pv-decl-IsKing-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsKing" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsKing-h" tabindex="-1" autofocus><code>IsKing</code></h3>
+<p>Team <code>k</code> is a king: for every other team <code>t</code>, either <code>k</code> has beaten <code>t</code>, or <code>k</code> has beaten some team <code>m</code> that has beaten <code>t</code>.</p><pre class="plain stmt"><code>def IsKing {Team : Type} (beats : Team → Team → Prop) (k : Team) : Prop :=
+  ∀ t, t ≠ k → beats k t ∨ ∃ m, beats k m ∧ beats m t</code></pre>
+<p><a href="#decl-IsKing">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-IsChampion" role="dialog" aria-labelledby="pv-decl-IsChampion-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsChampion" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsChampion-h" tabindex="-1" autofocus><code>IsChampion</code></h3>
+<p>Team <code>c</code> is a champion: it has beaten every other team.</p><pre class="plain stmt"><code>def IsChampion {Team : Type} (beats : Team → Team → Prop) (c : Team) : Prop :=
+  ∀ t, t ≠ c → beats c t</code></pre>
+<p><a href="#decl-IsChampion">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-wins" role="dialog" aria-labelledby="pv-decl-wins-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-wins" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-wins-h" tabindex="-1" autofocus><code>wins</code></h3>
+<p>The number of wins of team <code>a</code>: how many teams it has beaten. (<code>ncard</code> counts the elements of a finite set.)</p><pre class="plain stmt"><code>noncomputable def wins {Team : Type} (beats : Team → Team → Prop) (a : Team) : ℕ :=
+  {t | beats a t}.ncard</code></pre>
+<p><a href="#decl-wins">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-kings-moon" role="dialog" aria-labelledby="pv-ref-paper-kings-moon-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-moon" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-moon-h" tabindex="-1" autofocus>J. W. Moon, 1968</h3>
+
+<p>“Topics on Tournaments”. It has one king and three kings as exercises, with all arrows turned round, and names Landau, Silverman and Moon as the sources. We read it at Project Gutenberg.</p><p><a href="https://www.gutenberg.org/ebooks/42833" target="_blank" rel="noopener">Open the source on www.gutenberg.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-kings-paperlib" role="dialog" aria-labelledby="pv-ref-paper-kings-paperlib-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-paperlib" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-paperlib-h" tabindex="-1" autofocus>The theorem in PaperLib</h3>
+
+<p><code>isKing_of_forall_outDegree_le</code>: the most wins makes a king. <code>eq_of_isKing_of_inDegree_eq_zero</code>: a champion is the only king. <code>exists_three_isKing_of_forall_inDegree_pos</code>: three kings if every team lost a game. <code>ncard_isKing_ne_two</code>: never exactly two. We read it as it was on 24 December 2026, and did not build it.</p><p><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph/Tournament.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-kings-search" role="dialog" aria-labelledby="pv-ref-paper-kings-search-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-search" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-search-h" tabindex="-1" autofocus>Our search</h3>
+
+<p>The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-toTournament" role="dialog" aria-labelledby="pv-decl-toTournament-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toTournament" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toTournament-h" tabindex="-1" autofocus><code>toTournament</code></h3>
+<p>A league as a <code>Tournament</code>.</p><pre class="plain stmt"><code>def toTournament (h : IsLeague beats) : Tournament Team where
+  beat := beats
+  irrefl := h.1
+  total a b hab := (h.2 a b hab).imp And.left And.left
+  asym a b hab hba := by
+    have hne : a ≠ b := fun e =&gt; h.1 a (by rw [← e] at hab; exact hab)
+    rcases h.2 a b hne with h1 | h1
+    · exact h1.2 hba
+    · exact h1.2 hab</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-toTournament">Full code, in Link.lean</a></p></div>
+<div popover class="pv" id="pv-decl-Tournament.IsKing" role="dialog" aria-labelledby="pv-decl-Tournament.IsKing-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Tournament.IsKing" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Tournament.IsKing-h" tabindex="-1" autofocus><code>Tournament.IsKing</code></h3>
+<p>Player <code>u</code> is a king: every other player is beaten by <code>u</code> directly or in two steps.</p><pre class="plain stmt"><code>def IsKing {V : Type*} (T : Tournament V) (u : V) : Prop :=
+  ∀ v, v ≠ u → T.beat u v ∨ ∃ w, T.beat u w ∧ T.beat w v</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-Tournament.IsKing">Full code, in Tournament.lean</a></p></div>
+<div popover class="pv" id="pv-decl-Tournament" role="dialog" aria-labelledby="pv-decl-Tournament-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Tournament" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Tournament-h" tabindex="-1" autofocus><code>Tournament</code></h3>
+<p>A round-robin tournament: every pair of distinct players plays once, with no draws.</p><pre class="plain stmt"><code>structure Tournament (V : Type*) where
+  beat : V → V → Prop
+  irrefl : ∀ v, ¬ beat v v
+  total : ∀ u v, u ≠ v → beat u v ∨ beat v u
+  asym : ∀ u v, beat u v → ¬ beat v u</code></pre>
+<p><a href="#decl-Tournament">Full code, in Tournament.lean</a></p></div>
+<div popover class="pv" id="pv-decl-outIn" role="dialog" aria-labelledby="pv-decl-outIn-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-outIn" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-outIn-h" tabindex="-1" autofocus><code>outIn</code></h3>
+<p>Players inside a subset <code>S</code> that <code>u</code> beat.</p><pre class="plain stmt"><code>def outIn {V : Type*} (T : Tournament V) [DecidableRel T.beat] (S : Finset V) (u : V) : Finset V :=
+  S.filter (T.beat u)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-outIn">Full code, in Tournament.lean</a></p></div>
+<div popover class="pv" id="pv-decl-outSet" role="dialog" aria-labelledby="pv-decl-outSet-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-outSet" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-outSet-h" tabindex="-1" autofocus><code>outSet</code></h3>
+<p>Players that <code>u</code> beat.</p><pre class="plain stmt"><code>def outSet {V : Type*} [Fintype V] (T : Tournament V) [DecidableRel T.beat] (u : V) : Finset V :=
+  Finset.univ.filter (T.beat u)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-outSet">Full code, in Tournament.lean</a></p></div>
+<div popover class="pv" id="pv-decl-reaches_in_two_of_max" role="dialog" aria-labelledby="pv-decl-reaches_in_two_of_max-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-reaches_in_two_of_max" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-reaches_in_two_of_max-h" tabindex="-1" autofocus><code>reaches_in_two_of_max</code></h3>
+<p>General subtournament lemma: a player <code>u ∈ S</code> with the most wins <em>against <code>S</code></em> reaches every other player in <code>S</code> in at most two steps (staying inside <code>S</code>).</p><pre class="plain stmt"><code>lemma reaches_in_two_of_max {V : Type*} (T : Tournament V) [DecidableRel T.beat]
+    {S : Finset V} {u : V} (hu : u ∈ S)
+    (hmax : ∀ x ∈ S, (outIn T S x).card ≤ (outIn T S u).card) :
+    ∀ v ∈ S, v ≠ u → T.beat u v ∨ ∃ w ∈ S, T.beat u w ∧ T.beat w v := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outIn" title="Lean definition: outIn"><code>outIn</code></button></p><p><a href="#decl-reaches_in_two_of_max">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-isKing_of_max_outDeg" role="dialog" aria-labelledby="pv-decl-isKing_of_max_outDeg-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-isKing_of_max_outDeg" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-isKing_of_max_outDeg-h" tabindex="-1" autofocus><code>isKing_of_max_outDeg</code></h3>
+<p><strong>Landau's king theorem:</strong> any player with the most wins is a king.</p><pre class="plain stmt"><code>theorem isKing_of_max_outDeg {V : Type*} [Fintype V] (T : Tournament V) [DecidableRel T.beat]
+    {u : V} (hmax : ∀ v, (outSet T v).card ≤ (outSet T u).card) : IsKing T u := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outSet" title="Lean definition: outSet"><code>outSet</code></button></p><p><a href="#decl-isKing_of_max_outDeg">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-king_of_most_wins" role="dialog" aria-labelledby="pv-decl-king_of_most_wins-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-king_of_most_wins" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-king_of_most_wins-h" tabindex="-1" autofocus><code>king_of_most_wins</code></h3>
+<p>A team with the most wins is a king.</p><pre class="plain stmt"><code>theorem king_of_most_wins [Finite Team] (h : IsLeague beats) {k : Team} (hk : ∀ t, wins beats t ≤ wins beats k) :
+    _root_.Kings.IsKing beats k := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-wins" title="Lean definition: wins"><code>wins</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-king_of_most_wins">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-exists_king_of_max_wins" role="dialog" aria-labelledby="pv-decl-exists_king_of_max_wins-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_king_of_max_wins" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_king_of_max_wins-h" tabindex="-1" autofocus><code>exists_king_of_max_wins</code></h3>
+<p>Every nonempty finite tournament has a king with maximum out-degree.</p><pre class="plain stmt"><code>theorem exists_king_of_max_wins {V : Type*} [Fintype V] [Nonempty V]
+    (T : Tournament V) [DecidableRel T.beat] :
+    ∃ u, IsKing T u ∧ ∀ v, (outSet T v).card ≤ (outSet T u).card := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outSet" title="Lean definition: outSet"><code>outSet</code></button></p><p><a href="#decl-exists_king_of_max_wins">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-exists_next_king" role="dialog" aria-labelledby="pv-decl-exists_next_king-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_next_king" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_next_king-h" tabindex="-1" autofocus><code>exists_next_king</code></h3>
+<p><strong>Next-king step:</strong> if some player beat <code>u</code>, then a player <code>w</code> with the most wins <em>among those who beat <code>u</code></em> is a king of the whole tournament (and beats <code>u</code>).</p><pre class="plain stmt"><code>theorem exists_next_king {V : Type*} [Fintype V] (T : Tournament V) [DecidableRel T.beat]
+    {u : V} (hbeaten : ∃ x, T.beat x u) :
+    ∃ w, T.beat w u ∧ IsKing T w := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-exists_next_king">Full code, in step 6</a></p></div>
+<div popover class="pv" id="pv-decl-three_kings_of_no_undefeated" role="dialog" aria-labelledby="pv-decl-three_kings_of_no_undefeated-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-three_kings_of_no_undefeated" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-three_kings_of_no_undefeated-h" tabindex="-1" autofocus><code>three_kings_of_no_undefeated</code></h3>
+<p><strong>Moon's three-kings theorem (1962):</strong> in every nonempty finite tournament where no player won every game, there exist three pairwise distinct kings <code>k₁, k₂, k₃</code> with <code>k₃ → k₂ → k₁</code>.</p><pre class="plain stmt"><code>theorem three_kings_of_no_undefeated {V : Type*} [Fintype V] [Nonempty V]
+    (T : Tournament V) (hno : ∀ u, ∃ v, T.beat v u) :
+    ∃ k₁ k₂ k₃ : V,
+      k₁ ≠ k₂ ∧ k₂ ≠ k₃ ∧ k₃ ≠ k₁ ∧
+      T.beat k₂ k₁ ∧ T.beat k₃ k₂ ∧
+      IsKing T k₁ ∧ IsKing T k₂ ∧ IsKing T k₃ := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament" title="Lean definition: Tournament"><code>Tournament</code></button></p><p><a href="#decl-three_kings_of_no_undefeated">Full code, in step 7</a></p></div>
+<div popover class="pv" id="pv-decl-king_iff_of_champion" role="dialog" aria-labelledby="pv-decl-king_iff_of_champion-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-king_iff_of_champion" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-king_iff_of_champion-h" tabindex="-1" autofocus><code>king_iff_of_champion</code></h3>
+<p>A champion is a king, and the only one.</p><pre class="plain stmt"><code>theorem king_iff_of_champion (h : IsLeague beats) {c : Team} (hc : IsChampion beats c) (k : Team) :
+    _root_.Kings.IsKing beats k ↔ k = c := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-king_iff_of_champion">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-three_kings" role="dialog" aria-labelledby="pv-decl-three_kings-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-three_kings" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-three_kings-h" tabindex="-1" autofocus><code>three_kings</code></h3>
+<p>Without a champion there are at least three kings.</p><pre class="plain stmt"><code>theorem three_kings [Finite Team] [Nonempty Team] (h : IsLeague beats) (hno : ¬ ∃ c, IsChampion beats c) :
+    ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ _root_.Kings.IsKing beats x ∧ _root_.Kings.IsKing beats y ∧
+      _root_.Kings.IsKing beats z := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsChampion" title="Lean definition: IsChampion"><code>IsChampion</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-three_kings">Full code, in step 7</a></p></div>
+<div popover class="pv" id="pv-ref-paper-kings-tests" role="dialog" aria-labelledby="pv-ref-paper-kings-tests-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-tests" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-tests-h" tabindex="-1" autofocus>The tests, in Lean</h3>
+
+<p><code>three_exactly</code>: a league with exactly three kings. <code>king_with_few_wins</code>: a king with one win. <code>draw_breaks</code>, <code>no_teams</code> and <code>infinite_breaks</code>: without each condition there need not be a king.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Kings/Attack.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-kings-attack" role="dialog" aria-labelledby="pv-ref-paper-kings-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-attack-h" tabindex="-1" autofocus>The attack on the proof</h3>
+
+<p>Claude looked at draws, at leagues without teams and without end, and at the claim that the three kings are different. It stands.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-kings-attack-2" role="dialog" aria-labelledby="pv-ref-paper-kings-attack-2-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-kings-attack-2" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-kings-attack-2-h" tabindex="-1" autofocus>The attack on the definitions</h3>
+
+<p>Antigravity looked at the number of wins, at leagues with one team and with two, at draws, and at the part on champions. It found no gap.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/kings-attack-2.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-isKing_iff" role="dialog" aria-labelledby="pv-decl-isKing_iff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-isKing_iff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-isKing_iff-h" tabindex="-1" autofocus><code>isKing_iff</code></h3>
+<p>&quot;King&quot; means the same in both files.</p><pre class="plain stmt"><code>lemma isKing_iff (h : IsLeague beats) (k : Team) : _root_.Kings.IsKing beats k ↔ IsKing (toTournament h) k := Iff.rfl</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsKing" title="Lean definition: IsKing"><code>IsKing</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toTournament" title="Lean definition: toTournament"><code>toTournament</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-isKing_iff">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-exists_king" role="dialog" aria-labelledby="pv-decl-exists_king-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_king" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_king-h" tabindex="-1" autofocus><code>exists_king</code></h3>
+<p>There is a king.</p><pre class="plain stmt"><code>theorem exists_king [Finite Team] [Nonempty Team] (h : IsLeague beats) : ∃ k, _root_.Kings.IsKing beats k := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-exists_king">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-not_exactly_two" role="dialog" aria-labelledby="pv-decl-not_exactly_two-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_exactly_two" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_exactly_two-h" tabindex="-1" autofocus><code>not_exactly_two</code></h3>
+<p><strong>No league has exactly two kings.</strong></p><pre class="plain stmt"><code>theorem not_exactly_two [Finite Team] (h : IsLeague beats) :
+    ¬ ∃ a b, a ≠ b ∧ ∀ k, _root_.Kings.IsKing beats k ↔ k = a ∨ k = b := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsLeague" title="Lean definition: IsLeague"><code>IsLeague</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Tournament.IsKing" title="Lean definition: Tournament.IsKing"><code>Tournament.IsKing</code></button></p><p><a href="#decl-not_exactly_two">Full code, in step 8</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

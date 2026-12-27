@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: Kings of a league · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#9b2335;--ad:#f2a3ab"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">59 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 59 known theorems</p><ol><li><span>Statement in Lean</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>59 of 59</b><span class="mb" aria-hidden="true"><i style="flex:59"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 59</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:59"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">8 of 8 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/kings/">1 The claim</a></li><li><a href="/human-needed/kings/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/kings/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Kings of a league</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> Every two teams of a league have played once, and nobody drew. A king can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and every team with the most wins is one. A team that has beaten all others is the only king. Without such a team there are at least three kings.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<details class="signs" open><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>S.ncard</code></dt><dd>How many elements the set <math><mi>S</mi></math> has, each counted once. For an infinite set it is 0.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<dl class="read"><div><dt><code>theorem kings {Team : Type} [Finite Team] [Nonempty Team] {beats : Team → Team → Prop} (h : IsLeague beats) :</code></dt><dd>For every league with finitely many teams, and at least one:</dd></div>
+<div><dt><code>(∃ k, IsKing beats k) ∧</code></dt><dd>there is a king;</dd></div>
+<div><dt><code>(∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k) ∧</code></dt><dd>every team <math><mi>k</mi></math> is a king if no team has more wins than <span class="keep"><math><mi>k</mi></math>;</span></dd></div>
+<div><dt><code>(∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧</code></dt><dd>if a team <math><mi>c</mi></math> has beaten all others, then <math><mi>c</mi></math> is a king, and no other team is one;</dd></div>
+<div><dt><code>((¬ ∃ c, IsChampion beats c) →</code></dt><dd>and if no team has beaten all others,</dd></div>
+<div><dt><code>∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z)</code></dt><dd>then there are three different teams <span class="keep"><math><mi>x</mi></math>,</span> <span class="keep"><math><mi>y</mi></math>,</span> <span class="keep"><math><mi>z</mi></math>,</span> and all three are kings.</dd></div></dl>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>No team has beaten itself. Of every two different teams, exactly one has beaten the other. So every two teams have one result, and nobody drew.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsLeague in Lean"><code><span class="h3">/-- Every two different teams have played once, and nobody drew: one of the two has beaten the other, and not the other</span>
+<span class="h3">way round. And no team has beaten itself. -/</span>
+<span class="h2">def</span><span class="h4"> IsLeague</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) : <span class="h2">Prop</span> :=
+  (∀ a, ¬ beats a a) ∧ ∀ a b, a ≠ b → (beats a b ∧ ¬ beats b a) ∨ (beats b a ∧ ¬ beats a b)</code></pre>
+<p>For every other team <span class="keep"><math><mi>t</mi></math>:</span> team <math><mi>k</mi></math> has beaten <span class="keep"><math><mi>t</mi></math>,</span> or <math><mi>k</mi></math> has beaten some team <math><mi>m</mi></math> that has beaten <span class="keep"><math><mi>t</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsKing in Lean"><code><span class="h3">/-- Team `k` is a king: for every other team `t`, either `k` has beaten `t`, or `k` has beaten some team `m` that has</span>
+<span class="h3">beaten `t`. -/</span>
+<span class="h2">def</span><span class="h4"> IsKing</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (k : Team) : <span class="h2">Prop</span> :=
+  ∀ t, t ≠ k → beats k t ∨ ∃ m, beats k m ∧ beats m t</code></pre>
+<p>Team <math><mi>c</mi></math> has beaten every other team.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsChampion in Lean"><code><span class="h3">/-- Team `c` is a champion: it has beaten every other team. -/</span>
+<span class="h2">def</span><span class="h4"> IsChampion</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (c : Team) : <span class="h2">Prop</span> :=
+  ∀ t, t ≠ c → beats c t</code></pre>
+<p>The number of teams that team <math><mi>a</mi></math> has beaten. For an infinite number of beaten teams this is 0, but the claim is about finitely many teams.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of wins in Lean"><code><span class="h3">/-- The number of wins of team `a`: how many teams it has beaten. (`ncard` counts the elements of a finite set.) -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> wins</span> {Team : <span class="h2">Type</span>} (beats : Team → Team → <span class="h2">Prop</span>) (a : Team) : ℕ :=
+  {t | beats a t}.ncard</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li><code>IsLeague</code> does not allow a draw. Every two teams have one winner.</li>
+<li>A king needs one team in between at most. A longer chain does not count.</li>
+<li>The claim about most wins goes one way. A king need not have the most wins.</li>
+<li>A champion here has beaten all others. To have the most wins is less than that.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **Kings of a league.** In a league with finitely many teams, and at least one, every two teams have played once,</span>
+<span class="h3">and nobody drew. A team is a *king* if for every other team it has beaten that team, or has beaten someone who has. So</span>
+<span class="h3">a king can answer every other team: "I beat you, or I beat a team that beat you." Then:</span>
+
+<span class="h3">1. **There is always a king.**</span>
+<span class="h3">2. **A team with the most wins is a king.** If several teams share the most wins, each of them is one.</span>
+<span class="h3">3. If a team has beaten all others (a champion), then it is the only king.</span>
+<span class="h3">4. **If there is no champion, then there are at least three different kings.**</span>
+
+<span class="h3">So a league never has exactly two kings. A king need not have the most wins. Our tests show both, and a league with</span>
+<span class="h3">exactly three kings (`LeanBoard/Kings/Link.lean` and `Attack.lean`).</span>
+
+<span class="h3">Why three? Take a king `x`. It is no champion, so some teams have beaten it. The one of them with the most wins against</span>
+<span class="h3">the others of them is a king too: call it `y`. In the same way there is a king `z` among the teams that have beaten `y`.</span>
+<span class="h3">And `z` is not `x`, because `x` has lost to `y`. -/</span>
+<span class="h2">theorem</span><span class="h4"> kings</span> {Team : <span class="h2">Type</span>} [Finite Team] [Nonempty Team] {beats : Team → Team → <span class="h2">Prop</span>} (h : IsLeague beats) :
+    (∃ k, IsKing beats k) ∧
+    (∀ k, (∀ t, wins beats t ≤ wins beats k) → IsKing beats k) ∧
+    (∀ c, IsChampion beats c → ∀ k, IsKing beats k ↔ k = c) ∧
+    ((¬ ∃ c, IsChampion beats c) →
+      ∃ x y z, x ≠ y ∧ y ≠ z ∧ z ≠ x ∧ IsKing beats x ∧ IsKing beats y ∧ IsKing beats z) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/50b6e994279c14b03322a69dd1ee9ce9547d1ec8/lean/LeanBoard/Statements/Kings.lean">Kings.lean</a>, <a href="https://github.com/8007342/lean/blob/50b6e994279c14b03322a69dd1ee9ce9547d1ec8/lean/LeanBoard/Defs/Kings.lean">Kings.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/kings/answer/">Next: 10 questions</a> <a href="/human-needed/kings/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/kings/">the proof, explained</a>.</p></footer>
+</body></html>
