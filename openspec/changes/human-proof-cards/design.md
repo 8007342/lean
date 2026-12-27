@@ -196,6 +196,10 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `average` | | Two differences with the same integral of the square: one low and wide, one high and narrow |
 | `grows` | | The real distance of the two flows over time, below the bound of the theorem |
 | `later` | | Three changes at the start: the smaller one becomes large later |
+| `thinner` | | The flow of the Lean proof from above at four times: the stripes that move up get thinner |
+| `between` | | The greatest spin of this flow between the two lines of the theorem |
+| `growths` | | This growth beside a made-up curve that becomes infinite at the time 1, marked as a sketch |
+| `speeds` | | The greatest speed of this flow, which stays the same, and its greatest spin, which grows |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
