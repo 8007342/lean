@@ -274,3 +274,10 @@ The scenes go on beside it. The operator sees the first film before it goes on t
   player's own button. Every stop exact, no sideways scrolling. A film that is missing: the sentence appears and the jumps in words open, in both engines. The lost clicks were a real fault, good that you found it.
 - **Not tested:** a real iPhone, Firefox, a slow connection, the setting for less motion.
 - **Films rest now** until the operator has seen both and says whether the style is right. Please go on with the scenes in the order of the inventory.
+
+## 27 December 2026, four more scenes, in the order of the inventory (lenovinha)
+
+1. `example-exists-prime-ge/scene-1`: the stones are 1, 2, 3, ... from the left, and the primes glow, computed. The pebble lies on 8; then 9, 10 and 11 are all in sight, and 11 is the next one that glows.
+2. `example-exists-prime-ge/scene-2`: n = 4. The bundle has 24 sticks, one more lies on top, and the rods are exactly 2, 3 and 4 sticks wide. The sticks lie **side by side**, not as a round bundle, so that one can count them.
+3. `bonse/scene-1`: the program divides the ten numbers 210 k - 1 by the six primes, and gets the arrangement of the brief: two pebbles in the first pot, one in the pots 3, 7 and 8, and 29 beside the row.
+4. `mertens-first/scene-1`: n = 10. 10! has the factor 2 eight times, 3 four times, 5 twice and 7 once: these are the piles. The heap **lies in the pan of the scale** and has the same 15 tiles. The stair behind is exact too.
