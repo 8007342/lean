@@ -1,5 +1,5 @@
 // Pictures with points and shapes: triangulations, a box with its shadows, the length of a vector, how much a linear map stretches.
-import { and, dot, lineTo, near, refuse, text, upTo } from './base.mjs';
+import { and, cell, dec, dot, lineTo, near, refuse, ring, text, upTo } from './base.mjs';
 
 /** A triangle cut into side² small ones. `points[row][i]`: place, and the shares of the corners 0 (left), 1 (right), 2 (top). A share is 0
  *  exactly if the point lies in the hull of the other two corners. `cells` are triples of [row, i]. */
@@ -82,7 +82,35 @@ function stretch({ matrix }) {
     `An example in the plane: a linear map with the rows (${matrix.map((r) => r.join(', ').replaceAll('-', '−')).join(') and (')}). On the left are all vectors of length 1. On the right is where they go. The longest one there has length ${near(norm)}, and that is the norm.`];
 }
 
+/** The faces, edges and corners of the box [0,1]³, each as its corners, and if it belongs to the set {x | ∀ i, x i ∈ I}, where I is the interval of the Lean. */
+export function parts(kind) {
+  const has = (v) => (v > 0 || kind[1] === 'c') && (v < 1 || kind[2] === 'c'), all = upTo(27).map((n) => [n % 3, Math.floor(n / 3) % 3, Math.floor(n / 9)].map((v) => [0, 1, 0.5][v]));
+  return all.map((mid) => ({ size: mid.filter((v) => v === 0.5).length, mid, corners: upTo(8).map((n) => [n & 1, (n >> 1) & 1, n >> 2]).filter((c) => c.every((v, i) => mid[i] === 0.5 || mid[i] === v)), is: mid.every(has) })).filter((p) => p.size < 3);
+}
+function cube(_, lean) {
+  const no = refuse('cube'), kind = lean.replace(/\s+/g, ' ').match(/\{x : Space 3 \| ∀ i, x i ∈ (?:Set\.)?(I[co][co]) \(0 : ℝ\) 1\}/)?.[1];
+  if (!kind) no('“{x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}” is not in this Lean');
+  const s = 104, P = ([x, y, z]) => [44 + (x + y * 0.52) * s, 156 - (z + y * 0.36) * s], all = parts(kind), next = ([x, y, z]) => P([x + 1, y, z]), of = (n) => all.filter((p) => p.size === n), round = ([a, b, c, d]) => [a, b, d, c].map(P);
+  const edge = (p, at, cls) => lineTo(p.corners.map(at), cls), beside = of(1).filter((p) => p.corners.some((c) => c[0] === 1));
+  const body = beside.map((p) => edge(p, next, 'off')).join('') + of(2).filter((p) => p.is).map((p) => lineTo(round(p.corners), 'pane', 'Z')).join('') + of(1).map((p) => edge(p, P, p.is ? 'line strong' : 'line dash')).join('') + of(0).map((p) => (p.is ? dot : ring)(...P(p.mid))).join('')
+    + text(P([0, 0, 0])[0], 178, '0') + text(P([1, 0, 0])[0], 178, '1') + text(P([0.5, 0, 0])[0], 178, 'x₁', 'num') + text(P([0, 0.5, 0])[0] + 16, P([0, 0.5, 0])[1] + 9, 'x₂', 'num') + text(26, P([0, 0, 1])[1] + 5, '1') + text(26, P([0, 0, 0])[1] + 5, '0') + text(26, P([0, 0, 0.5])[1] + 5, 'x₃', 'num') + text(...P([1.62, 0, 0]).map((v, i) => v + (i ? 22 : 0)), 'the next box');
+  const name = { '0.5,0.5,0': 'the lower', '0.5,0.5,1': 'the upper', '0,0.5,0.5': 'the left', '1,0.5,0.5': 'the right', '0.5,0,0.5': 'the front', '0.5,1,0.5': 'the back' }, faces = (is) => of(2).filter((p) => p.is === is).map((p) => name[p.mid]), [yes, out] = [true, false].map(faces), n = (k) => of(k).filter((p) => p.is).length;
+  const words = `${yes.length ? `The tinted faces belong to the box: ${and(yes)}.` : 'No face belongs to the box.'} ${n(1) ? `So do the ${n(1)} thick edges.` : 'No edge does.'} A full corner is in, and an empty one is out.${out.length ? ' The dashed edges are out.' : ''}`;
+  return [320, 186, `A box with three directions. In it: ${yes.length ? and(yes) : 'no'} face${yes.length === 1 ? '' : 's'}. Not in it: ${out.length ? and(out) : 'none'}.`, body, `${words} The pale lines are the next box to the right.`];
+}
+/** The field ((1 − r²)², 0, 0) inside the ball of radius 1, and 0 outside: ∫|Du|^k over space. Only one coordinate changes, so the size of Du is the slope in r. */
+export const steepness = (k, n = 20000) => { let s = 0; for (const i of upTo(n)) { const r = (i + 0.5) / n; s += ((4 * r * (1 - r * r)) ** k * 4 * Math.PI * r * r) / n; } return s; };
+function brackets({ C }) {
+  if (!(Number.isInteger(C) && C >= 2 && C <= 5)) refuse('brackets')('"C" must be a whole number from 2 to 5, because 1³ = 1 hides the difference');
+  const I = steepness(2), rows = [['(C · ∫ |Du|²)³', (C * I) ** 3], ['C · ∫ (|Du|²)³', C * steepness(6)], ['C · (∫ |Du|²)³', C * I ** 3]].map(([s, v]) => [s, dec(v, 0)]);
+  if (new Set(rows.map((r) => r[1])).size < 3) refuse('brackets')('two of the values are the same');
+  return [320, 128, `Three formulas with their values: ${and(rows.map(([s, v]) => `${s} is about ${v}`))}.`, rows.map(([s, v], i) => cell(6, 6 + i * 40, 196, 32, s, 'in') + text(220, 27 + i * 40, '≈') + text(236, 27 + i * 40, v, 'num', 'start')).join(''),
+    `Three places for the third power, with C = ${C} and one example field u. For it, ∫ |Du|² is about ${dec(I, 2)}. The three values differ. Only one of these formulas is in the Lean.`];
+}
+
 export const geometry = {
+  cube: { needs: [], draw: cube },
+  brackets: { needs: ['C'], about: () => ['C * (∫ x, ‖fderiv ℝ u x‖ ^ 2) ^ 3'], draw: brackets },
   triangulation: { needs: ['show'], shows: Object.keys(TRIANGLES), about: (p) => [TRIANGLES[p.show]], draw: triangulation },
   shadows: { needs: ['sides', 'show'], shows: ['pairs', 'left', 'right', 'both'], about: () => ['f x y * g y z * h x z', '(∫⁻ x, ∫⁻ y, f x y ^ 2) * (∫⁻ y, ∫⁻ z, g y z ^ 2) * ∫⁻ x, ∫⁻ z, h x z ^ 2'], draw: shadows },
   length: { needs: ['coords'], about: () => ['EuclideanSpace ℝ (Fin n)'], draw: length },

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardData } from './human-cards.mjs';
 import { cardPicture } from './human-pictures.mjs';
-import { FLOWS, ball, disc, divergence, flows, powers, ratio, timesIn, vorticity, wavePressure, waveSpin, zeroIn, zoomed } from './pictures/flows.mjs';
+import { FLOWS, ball, disc, divergence, flows, powers, ratio, speeds, steep, timesIn, vorticity, wavePressure, waveSpin, zeroIn, zoomed } from './pictures/flows.mjs';
 import { guide, lean } from './site-review.mjs';
 
 const close = (a, b, e = 1e-5) => assert.ok(Math.abs(a - b) < e, `${a} and ${b}`), some = [[0.1, 0.27], [0.4, 0.9], [-0.3, 0.55]];
@@ -56,6 +56,18 @@ test('a set of times: the ends are read from the Lean, and an example of J is ca
   const tile = (show, text) => cardPicture({ type: 'tiles', show }, text).match(/<figcaption>(.*?),? in the plane/)[1];
   assert.equal(tile('solution', def), 'An example at one time in J'); assert.equal(tile('flow', claim), 'An example at one time t with 0 ≤ t &lt; T'); assert.equal(tile('flow', claim.replace('Ico', 'Icc')), 'An example at one time t with 0 ≤ t ≤ T');
   assert.equal(tile('solution', leanOf('ns-clay-definitions', 14)), 'An example at one time', 'Clay’s own definition has all times');
+});
+test('steepness is not speed: both are computed from the field that is drawn', () => {
+  for (const [x, y] of some) { close(steep(FLOWS.wind, x, y), 0); close(steep(FLOWS.shear, x, y), 2); close(steep(FLOWS.turn, x, y), 1); close(steep(FLOWS.spread, x, y), 1); }
+  assert.deepEqual(speeds(FLOWS.wind, 0.5), [3, 3]); assert.deepEqual(speeds(FLOWS.shear, 0.5), [0, 1]);
+  const L = leanOf('ns-space-slow', 14), m = cardPicture({ type: 'flow', f: 'steep' }, L), cap = m.match(/<figcaption>(.*)</)[1], words = [...m.matchAll(/<text[^>]*>([^<]*)</g)].map((x) => x[1]);
+  assert.deepEqual(words, ['speed 3', 'size of derivative 0', 'speed 0 to 1', 'size of derivative 2']); assert.match(cap, /squares of the two sizes are 0 and 4\./);
+  // The arrows as drawn: 25 equal ones, then rows that differ. An arrow is 7 for speed 1, and the shear is 0 in the middle row.
+  const long = [...m.matchAll(/d="M(\S+) (\S+) L(\S+) (\S+) M/g)].map(([, a, b, c, d]) => [Number(c) - Number(a), Number(d) - Number(b)]); assert.equal(long.length, 45);
+  for (const [a, b] of long.slice(0, 25)) { close(a, 21, 0.11); close(b, 0); } assert.deepEqual([...new Set(long.slice(25).map((v) => Math.round(v[0] * 5) / 5))].sort((a, b) => a - b), [-5.6, -2.8, 2.8, 5.6]);
+  assert.throws(() => cardPicture({ type: 'flow', f: 'steep' }, L.replace('‖fderiv ℝ u₀ x‖', '‖u₀ x‖')), /not in this Lean/);
+  const start = cardPicture({ type: 'tiles', show: 'start' }, leanOf('ns-space-slow', 12)); assert.match(start, /This flow is smooth, and its divergence is 0\. The card is about such flows in space\./); assert.throws(() => cardPicture({ type: 'tiles', show: 'start' }, 'InitialVelocityCondition u₀'), /not in this Lean/);
+  assert.doesNotMatch(cardPicture({ type: 'tiles', show: 'start' }, leanOf('ns-space-slow', 5)), /The card is about/);
 });
 test('a picture is refused where the Lean is another one', () => {
   const claim = leanOf('ns-scaling', 9), other = (from, to) => { assert.ok(claim.includes(from)); return claim.replace(from, to); };

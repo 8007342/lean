@@ -19,7 +19,7 @@ Cauchy's estimate bounds the derivative by the size of $\zeta$ on a circle, divi
 lean: one_le_zeta_product, lower_bound
 figure: zeta-zero-free-region-cosine
 
-For every angle, $3 + 4\cos\theta + \cos 2\theta = 2(1 + \cos\theta)^2 \ge 0$. Applied to the prime factors of zeta, this gives for $\sigma > 1$
+For every angle, $3 + 4\cos\theta + \cos 2\theta$ is equal to $2(1 + \cos\theta)^2$, so it is at least $0$. Applied to the prime factors of zeta, this gives for $\sigma > 1$
 $$\zeta(\sigma)^3\, |\zeta(\sigma + it)|^4\, |\zeta(\sigma + 2it)| \ge 1.$$
 
 The first factor is at most a constant over $(\sigma - 1)^3$, and the last at most a constant times $L$. So $|\zeta(\sigma + it)|^4 L \ge b\,(\sigma-1)^3$ for some $b > 0$.

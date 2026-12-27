@@ -121,6 +121,9 @@
 <div><dt><code>{α : Sort*}</code></dt><dd><code>α</code> may be any kind of thing, for example a number or a vector.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<section class="like"><h2>Is there anything like this?</h2>
+<p>Yes: take ν = 1 and a flow that starts as (sin 2πx₂, 0) and is slowed down by friction. At the origin it spins at every time, so ω is not 0 everywhere.</p>
+<p class="small">An AI wrote this check, and Lean accepted it: <a href="https://github.com/8007342/lean/blob/a88e8fe19063b0db3dedde37b0e26d8167c77da3/lean/LeanBoard/Vacuity/Flows.lean#L118">test 1</a>, <a href="https://github.com/8007342/lean/blob/a88e8fe19063b0db3dedde37b0e26d8167c77da3/lean/LeanBoard/Vacuity/Flows.lean#L113">test 2</a>. It does not tell you if the Lean means what the mathematics says.</p></section>
 
 <section class="ask"><h2>Do our words say what the Lean says: the integral of ω² over one box never grows, without force?</h2>
 <div id="card" data-js hidden data-key="99b2d76b7735c67a" data-n="15" data-next="/human-needed/ns-enstrophy-plane/answer/16/">

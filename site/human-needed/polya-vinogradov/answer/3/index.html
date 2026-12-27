@@ -69,6 +69,7 @@
 <div><dt><code>√x</code></dt><dd>The square root of <span class="keep"><math><mi>x</mi></math>.</span></dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>χ.IsPrimitive →</code></p><p><code>A → B</code> says nothing about the case where <math><mi>A</mi></math> is false.</p><p>So for a character that is not primitive nothing is claimed. The theorem is also known for all characters but the principal ones.</p></div>
 <section class="ask"><h2>Is the claim limited to primitive characters with modulus q &gt; 1?</h2>
 <div id="card" data-js hidden data-key="b39d9a88365b701a" data-n="3" data-next="/human-needed/polya-vinogradov/answer/4/">

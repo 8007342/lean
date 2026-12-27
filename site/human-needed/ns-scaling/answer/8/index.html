@@ -92,6 +92,7 @@
 <div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>u (l ^ 2 * t) (l • x)</code></p><p>The time gets <math><msup><mi>ℓ</mi><mn>2</mn></msup></math> and the place gets <span class="keep"><math><mi>ℓ</mi></math>.</span></p><p>With <math><mrow><mi>ℓ</mi><mo>&gt;</mo><mn>1</mn></mrow></math> the picture shrinks in space and runs faster. With <math><mrow><mi>ℓ</mi><mo>&lt;</mo><mn>1</mn></mrow></math> it is the other way round.</p></div>
 <section class="ask"><h2>Is there a factor ℓ in front, ℓ² at the time and ℓ at the place?</h2>
 <div id="card" data-js hidden data-key="524ca4eaa6258ba1" data-n="8" data-next="/human-needed/ns-scaling/answer/9/">

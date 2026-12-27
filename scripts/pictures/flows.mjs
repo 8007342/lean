@@ -3,6 +3,7 @@
 // a picture that is not about that Lean stops the build. Each type gives [width, height, text alternative, drawing, caption].
 import { esc } from '../site-lib.mjs';
 import { and as list, upTo } from './base.mjs';
+import { largest } from './geometry.mjs';
 
 const text = (x, y, s, cls = '', anchor = 'middle') => `<text x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}"${cls ? ` class="${cls}"` : ''}>${esc(s)}</text>`;
 const r1 = (v) => String(Number(Number(v).toFixed(1)));
@@ -28,12 +29,18 @@ export const FLOWS = {
   faster: (x, y, t) => [t, t / 2],
   eddy: (x, y) => { const b = bump(Math.hypot(x, y)); return [-y * b, x * b]; }, // a turn that is 0 outside the unit disc
   waves: (x, y) => [S(y), S(x)], // period 1; with the pressure below it solves the equations without friction, and with it both only fade
+  wind: () => [3, 0],
+  shear: (x, y) => [2 * y, 0], // slow where it is drawn, but its speed changes from place to place
   along: (x, y) => [x * y, 0], // the field v of the card “The transport term”
 };
 export const wavePressure = (x, y) => C(x) * C(y), waveSpin = (x, y) => 2 * Math.PI * (C(x) - C(y));
 const slope = (f, i, j, x, y, h = 1e-4) => (j ? f(x, y + h)[i] - f(x, y - h)[i] : f(x + h, y)[i] - f(x - h, y)[i]) / (2 * h);
 /** The divergence and the vorticity of a flow at a point, from its values. */
 export const divergence = (f, x, y) => slope(f, 0, 0, x, y) + slope(f, 1, 1, x, y), vorticity = (f, x, y) => slope(f, 1, 0, x, y) - slope(f, 0, 1, x, y);
+/** The size of the derivative at a point: the largest stretch of a unit vector. */
+export const steep = (f, x, y) => largest([0, 1].map((i) => [0, 1].map((j) => slope(f, i, j, x, y)))).norm;
+/** The least and the largest speed in the box [−half, half]². */
+export const speeds = (f, half, n = 40) => { const all = upTo(n + 1).flatMap((i) => upTo(n + 1).map((j) => Math.hypot(...f(half * ((2 * i) / n - 1), half * ((2 * j) / n - 1))))); return [Math.min(...all), Math.max(...all)]; };
 /** The energy of ℓ u(ℓx) in dimension n, if that of u is 1: the square of the first ℓ, and one 1/ℓ for each direction. */
 export const zoomed = (l, n) => l ** 2 * (1 / l) ** n;
 
@@ -47,12 +54,12 @@ function box(f, x0, y0, w, { m = 5, scale, half = 1, cls = 'line' }) {
   return out;
 }
 // Boxes side by side, three in a row, each [flow, scale, first line, second line, m].
-function boxes(all) {
+function boxes(all, half = 1) {
   const per = Math.min(3, all.length), w = per === 1 ? 170 : per === 2 ? 146 : 98, gap = 11, left = (320 - per * w - (per - 1) * gap) / 2, tall = w + 44;
-  const body = all.map(([f, scale, a, b, m = per === 3 ? 4 : 5], i) => { const row = Math.floor(i / per), n = Math.min(per, all.length - row * per), x = left + (i % per) * (w + gap) + ((per - n) * (w + gap)) / 2, y = 4 + row * tall; return box(f, x, y, w, { m, scale }) + text(x + w / 2, y + w + 16, a, 'num') + text(x + w / 2, y + w + 32, b); }).join('');
+  const body = all.map(([f, scale, a, b, m = per === 3 ? 4 : 5], i) => { const row = Math.floor(i / per), n = Math.min(per, all.length - row * per), x = left + (i % per) * (w + gap) + ((per - n) * (w + gap)) / 2, y = 4 + row * tall; return box(f, x, y, w, { m, scale, half }) + text(x + w / 2, y + w + 16, a, 'num') + text(x + w / 2, y + w + 32, b); }).join('');
   return [320, Math.ceil(all.length / per) * tall, body];
 }
-const at = (f, t) => (x, y) => f(x, y, t);
+const at = (f, t) => (x, y) => f(x, y, t), HALF = 0.5; // the part of the plane in the picture “steep”: side 1
 const DRAWN = {
   rest(lean) {
     need('flow', lean, 'nu 0 0 0 0');
@@ -81,6 +88,12 @@ const DRAWN = {
     const [a, b] = [FLOWS.turn, FLOWS.spread], [p, q] = [a, b].map((f) => num(divergence(f, 0.3, 0.2)));
     return [[[a, 20, 'allowed', `divergence ${p}`], [b, 20, 'not allowed', `divergence ${q}`]], `Two smooth flows in the plane: a turn with divergence ${p}, which is allowed, and one that spreads out with divergence ${q}, which is not.`, `Both flows are smooth. The left one only turns: as much flows into each small region as out of it. In the right one more flows out than in, so it fails the first condition.`];
   },
+  steep(lean) {
+    need('flow', lean, '‖fderiv ℝ u₀ x‖ ^ 2');
+    const all = [FLOWS.wind, FLOWS.shear].map((f) => { const v = [[0.1, 0.2], [-0.4, 0.3], [0, 0]].map(([x, y]) => steep(f, x, y)), [a, b] = speeds(f, HALF); if (Math.max(...v) - Math.min(...v) > 1e-6) throw new Error('the picture “flow”: the size of the derivative is not the same everywhere, so one number does not say it'); return { size: num(v[0]), square: num(v[0] ** 2), speed: num(b - a) === '0' ? num(a) : `${num(a)} to ${num(b)}` }; });
+    return [[[FLOWS.wind, 7, `speed ${all[0].speed}`, `size of derivative ${all[0].size}`], [FLOWS.shear, 7, `speed ${all[1].speed}`, `size of derivative ${all[1].size}`]], `Two flows in a square of side 1. Left: speed ${all[0].speed}, derivative of size ${all[0].size}. Right: speed ${all[1].speed}, derivative of size ${all[1].size}.`,
+      `Two flows in the plane, with arrows to the same scale. On the left all arrows are equal. On the right they are short, and change from row to row. The squares of the two sizes are ${all[0].square} and ${all[1].square}.`, HALF];
+  },
   zoom(lean) {
     need('flow', lean, 'l • u (l ^ 2 * t) (l • x)');
     const l = 2, f = FLOWS.eddy, g = (x, y) => f(l * x, l * y).map((v) => l * v);
@@ -93,7 +106,7 @@ const DRAWN = {
   },
 };
 function flow({ f }, lean) {
-  const [all, label, caption] = pick('flow', 'f', DRAWN, f)(lean), [w, h, body] = boxes(all);
+  const [all, label, caption, half] = pick('flow', 'f', DRAWN, f)(lean), [w, h, body] = boxes(all, half);
   return [w, h, label, body, caption];
 }
 // The derivative of v along u: two points, one step of the way of u apart.
@@ -108,7 +121,7 @@ function step(p, lean) {
 // ---- tiles ---------------------------------------------------------------------------------------------
 const TILE = {
   value: { need: ['EuclideanSpace.single i 1'], label: 'Six tiles with the same pattern of arrows. The arrow at x is the same one tile to the right and one tile up.' },
-  start: { need: ['IsOnePeriodic u₀'], label: 'Six tiles with the same pattern of arrows.' },
+  start: { need: [/IsOnePeriodic u₀|InitialVelocityConditionPeriodic u₀/], label: 'Six tiles with the same pattern of arrows.' },
   solution: { need: ['IsOnePeriodic (v · t)', 'IsOnePeriodic (p · t)'], label: 'Two rows of three tiles. Above, the arrows of the velocity repeat. Below, the dots of the pressure repeat.' },
   flow: { need: [/ExistenceAndSmoothnessPeriodic \S+ \S+ \S+ v p|PeriodicSolutionOn \([^()]+\) \S+ \S+ v p/], label: 'Two rows of three tiles. Above, the arrows of the velocity repeat. Below, the dots of the pressure repeat.' },
   spin: { need: ['Set.Ico (0 : ℝ) 1', 'vorticity (v · t) x ^ 2'], label: 'Six tiles with the same pattern of squares. One tile is marked: its left and lower edges are in, the other two are not.' },
@@ -128,7 +141,7 @@ function tiles({ show }, lean) {
   if (both) out += text(160, y0 + w + 17, 'the velocity', 'num') + text(160, y0 + 2 * w + gap + 17, 'the pressure', 'num');
   const set = timesIn(show === 'flow' ? squash(lean).match(/PeriodicSolutionOn \([^()]+\) \S+ \S+ v p/)?.[0] ?? '' : lean), when = !both || !set ? '' : set.J ? ' in J' : ` t with 0 ≤ t ${set.last ? '≤' : '<'} ${set.to}`;
   const caption = { value: 'An example in the plane with period 1. One step to the next tile, to the right or up, leads to the same arrow. On a card about any kind of value, the arrow stands for f(x).',
-    start: 'An example in the plane: every tile has side 1 and shows the same arrows. The arrows go on like this without end, so they do not become short far away.',
+    start: 'An example in the plane: every tile has side 1 and shows the same arrows. The arrows go on like this without end, so they do not become short far away.' + (/IsOnePeriodic u₀/.test(lean) ? '' : ` This flow is smooth, and its divergence is ${num(divergence(FLOWS.waves, 0.3, 0.2))}. The card is about such flows in space.`),
     solution: `An example at one time${when}, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns must repeat, the arrows and the dots.`,
     flow: `An example at one time${when}, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns repeat, the arrows and the dots.`,
     spin: `An example at one time. The size of a square shows ω² at that point. Only the marked tile is added up. Its thick edges, where a coordinate is 0, are in. Its dashed edges, where one is 1, are out.` }[show];

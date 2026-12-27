@@ -70,6 +70,7 @@
 <div><dt><code>HasCompactSupport f</code></dt><dd><math><mi>f</mi></math> is 0 outside a closed and bounded region.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∃ C : ℝ</code></p><p>“There is” gives no value.</p><p>The statement does not say how large <math><mi>C</mi></math> is.</p></div>
 <section class="ask"><h2>Is C chosen before u, so that one C serves every field in dimension 3?</h2>
 <div id="card" data-js hidden data-key="fd79e5c4eb6f70c3" data-n="2" data-next="/human-needed/ns-sobolev-six/answer/3/">

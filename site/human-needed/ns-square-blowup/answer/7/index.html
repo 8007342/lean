@@ -73,6 +73,9 @@
 <div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<section class="like"><h2>Is there anything like this?</h2>
+<p>Yes: take a = 2 and u(t) = 2/(1 − 2t), with T = 1/2. It starts at 2, and at t = 1/4 it has reached 4.</p>
+<p class="small">An AI wrote this check, and Lean accepted it: <a href="https://github.com/8007342/lean/blob/a88e8fe19063b0db3dedde37b0e26d8167c77da3/lean/LeanBoard/Vacuity/Analysis.lean#L196">the test</a>. It does not tell you if the Lean means what the mathematics says.</p></section>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>(u : ℝ → ℝ)</code></p><p>The unknown <math><mi>u</mi></math> is one number that changes with time.</p><p>The theorem says nothing about the Navier–Stokes equations, or about any fluid.</p></div>
 <section class="ask"><h2>Do our three sentences say what the three parts of the Lean say, no more and no less?</h2>
 <div id="card" data-js hidden data-key="1a2565204508bc3d" data-n="7" data-next="/human-needed/ns-square-blowup/answer/8/">

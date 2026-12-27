@@ -15,6 +15,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT, REPO, read, esc, day, origin, proofFiles } from './site-lib.mjs';
+import { ASKED, exampleRow } from './human-examples.mjs';
 
 const DIR = 'lean/journal/evidence';
 const json = (f) => (existsSync(join(ROOT, DIR, f)) ? JSON.parse(read(`${DIR}/${f}`)) : {});
@@ -123,6 +124,8 @@ ${p.check.level === 'kernel-checked' ? `<div><dt>Replayed in the kernel by leanc
 <div><dt>Versions</dt><dd>Lean ${esc(p.check.toolchain?.split(':v').pop() ?? '')}, Mathlib <code>${esc(p.check.mathlibRev?.slice(0, 10) ?? '')}</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p>` : '';
   if (checked) out.push(row(cls(checked), '', 'What Lean checked', line(checked) + facts));
+  const like = module && exampleRow(p.id);
+  if (like) out.push(row('info', '', ASKED, like));
   if (read1) out.push(row(cls(read1), '', p.review ? 'What a person checked' : 'What nobody has checked',
     `${line(read1)}
 <p>Read <a href="#statement">the statement</a>, or <a href="${REPO}/blob/main/lean/LeanBoard/Statements/${module}.lean">its file on GitHub</a>.${reviewSlot(p)}</p>`));
