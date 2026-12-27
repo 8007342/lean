@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (41: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (42: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -3153,6 +3153,89 @@
     "steps": 6,
     "have": 0,
     "missing": 6
+   }
+  },
+  "reduction-to-np": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood.",
+   "time": "windy-afternoon",
+   "light": "Quick changing light from a high window, with leaves moving outside.",
+   "colours": [
+    "paper cream",
+    "ribbon plum",
+    "brass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a cloth cap.",
+    "holds": "One end of a long paper ribbon with pressed dots on it: the certificate."
+   },
+   "macron": {
+    "arm": "A pair of paper scissors.",
+    "does": "Cuts the ribbon exactly at the brass mark."
+   },
+   "together": "Tlatoāni pulls the ribbon straight along the table. Mācron cuts at the mark. The first part goes into a small slot in the wall, behind which the checker sits. The rest stays on the floor.",
+   "metaphor": "The ribbon is the hint that shall prove a yes. The brass mark is the limit that the checker of B allows. A ribbon that is shorter than the mark is not touched. The slot is as wide as the mark, so the checker never sees too much.",
+   "may": [
+    "one long ribbon with dots",
+    "one brass mark in the table",
+    "a slot in the wall",
+    "a short rest on the floor"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "letters or digits on the ribbon",
+    "a cut at a random place: the mark decides",
+    "a trophy or an open door: P versus NP is not answered here"
+   ],
+   "neighbours": [
+    "reduction-to-p",
+    "p-in-np",
+    "loomis-whitney"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "cutting-table",
+    "time": "windy-afternoon",
+    "object": "ribbon-and-brass-mark",
+    "tlatoani": "ribbon-end",
+    "macron": "paper-scissors"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The cutting table from the side. The ribbon lies straight across the brass mark. Mācron’s scissors stand exactly at the mark, half closed. In the wall behind, the slot waits.",
+     "purpose": "A hint that is too long is cut to the length that counts.",
+     "mustBeTrue": "One ribbon and one mark. The scissors are at the mark. The ribbon reaches beyond the mark, and both its ends can be seen.",
+     "captionMust": "That a yes of B is quick to check is a condition."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two ribbons on the table. The short one ends before the mark and lies whole. The long one is cut at the mark, and its rest lies apart.",
+     "purpose": "A short hint is not changed. A long one is cut.",
+     "mustBeTrue": "The first ribbon has no cut. The second is cut at the mark. The kept part is as long as the way to the mark."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The third machine at work for a limit of 3 and the certificate 10110: it takes one mark and one symbol in turn. After three marks it throws the last two symbols away.",
+     "purpose": "How a machine that cannot count cuts a word: with one mark for each symbol.",
+     "mustBeTrue": "Computed by the build. Three marks at the start. Kept 101, thrown away 10."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
    }
   },
   "fermat-right-triangle": {

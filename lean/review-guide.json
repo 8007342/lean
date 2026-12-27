@@ -685,6 +685,50 @@
    ]
   },
   {
+   "id": "reduction-to-np",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what NP is, and what a reduction between problems is",
+   "words": "Let $A$ and $B$ be yes-or-no questions about finite strings of bits. Suppose that there is a function $f$ from strings to strings that one machine computes in polynomial time, and that for every string $x$ the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes. Suppose also that $B$ is in NP: a yes of $B$ can be confirmed in polynomial time with a certificate of polynomial length. Then $A$ is in NP.",
+   "bridge": "“$A$ reduces to $B$” means that such a function $f$ exists. “A yes is quick to check” means in NP: there are a polynomial $p$ and a checker that runs in polynomial time, and the answer for $x$ is yes exactly when the checker accepts $x$ with some certificate of length at most $p(|x|)$. That $B$ has this is a condition.",
+   "shows": "What is claimed, for all questions $A$ and $B$",
+   "tex": "\\bigl(\\forall x:\\ A(x) = \\text{yes} \\iff B(f(x)) = \\text{yes}\\bigr),\\ f \\text{ in polynomial time},\\ B \\in \\mathrm{NP} \\;\\Longrightarrow\\; A \\in \\mathrm{NP}",
+   "lines": [
+    [
+     "theorem np_of_reduces_to_np {A B : DecisionProblem}",
+     "Let $A$ and $B$ be decision problems: yes-or-no questions about finite strings of bits."
+    ],
+    [
+     "(hAB : PolyTimeManyOneReduces A B)",
+     "Assume that $A$ reduces to $B$ in polynomial time. The questions of $A$ are turned into questions of $B$."
+    ],
+    [
+     "(hB : B ∈ NP) :",
+     "Assume that $B$ is in NP."
+    ],
+    [
+     "A ∈ NP",
+     "Then $A$ is in NP."
+    ]
+   ],
+   "traps": [
+    "The direction matters. In `PolyTimeManyOneReduces A B` the questions of $A$ become questions of $B$. With the two exchanged, the statement would be another one.",
+    "The limit for the certificate is a polynomial in the length of $x$ for $A$, and in the length of $f(x)$ for $B$. The proof has to deal with certificates between the two. The statement does not mention them.",
+    "The definition of NP says nothing about what a checker does with a certificate that is too long. It may accept one although the answer is no.",
+    "A yes and a no are treated differently in NP. For a yes some certificate is accepted, and for a no none of the allowed length is.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It does not say that $B$ is in NP. That is a condition.",
+    "It does not say that $A$ or $B$ is quick to answer, or that one of them is not.",
+    "It says nothing about whether P and NP are equal.",
+    "It says nothing about NP-complete questions, and not that there is one.",
+    "Only one question may be asked of $B$, and its answer is taken as it is. Reductions that ask many questions are not covered.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Others proved this in Lean before us."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",

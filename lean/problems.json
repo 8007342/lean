@@ -1405,6 +1405,47 @@
       }
     },
     {
+      "id": "reduction-to-np",
+      "title": "If A reduces to B, and a yes of B is quick to check, then so is a yes of A",
+      "status": "statement",
+      "latex": "A \\le_p B,\\ B \\in \\mathrm{NP} \\implies A \\in \\mathrm{NP}",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ReductionToNP.lean",
+      "notes": "A and B are yes-or-no questions about finite strings of bits. A reduction turns every question of A, in polynomial time, into one question of B with the same answer. NP holds the questions where a yes can be checked in polynomial time, with a short certificate. That B is in NP is a condition of the theorem, not a result. The machines are those of Mathlib. It does not say whether P and NP are equal.",
+      "decl": "ComplexityClasses.np_of_reduces_to_np",
+      "module": "ReductionToNP",
+      "plain": "Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Now suppose that a quick translator turns each question of A into a question of B with the same answer. If a yes of B is quick to check, then a yes of A is too: translate the question, and check the hint for the translated one. One thing must be watched. The hint may be longer than the checker for B allows, and a hint that is too long might fool that checker. So the new checker first cuts it to the right length. The theorem does not say that A or B is quick to answer.",
+      "known": "Known, a textbook step, and proved in Lean by others before us. We prove it for our own definitions, because later statements about NP-complete problems rest on it. It says nothing about whether P and NP are equal.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "Others proved this in Lean before us. The project lean-np-hardness by solresol has it, dated 8 September 2026, with the same machines as ours. There a checker may never accept a false certificate, however long, so nothing has to be cut. The collection open-math-agents has it too, credited to Sy-Zhang, with nearly the same definitions as ours. It rejects a certificate that is too long, where our proof cuts it. Pierre Senellart has a version of it in logic, where no machine is run. We searched public code on GitHub, among it the full text of 17 collections of proofs for formal-conjectures. We could not search the Palomar registry. We read these statements and proofs, and built none of them.",
+        "made": "Proved here by Claude, with machines that Claude wrote for it. The proof puts machines in a row, and that step comes from the theorem before this one, which GitHub Copilot and Claude proved. Before it wrote the proof, Claude had read the statement in open-math-agents and the first two lines of the proof there. No code was copied. Another AI, of another make, has not yet attacked this proof.",
+        "links": [
+          {
+            "label": "lean-np-hardness, by solresol",
+            "url": "https://github.com/solresol/lean-np-hardness/blob/8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6/LeanNPHardness/VerifierTransport.lean#L56",
+            "note": "Lean, with Mathlib’s machines. The theorem is InNP.of_reduction, 8 September 2026. We read it and did not build it."
+          },
+          {
+            "label": "open-math-agents: np_of_reduces",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/8afc9a70198f3af27315ea64c3e877808f5e045a/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L4771",
+            "note": "Lean, with Mathlib’s machines, credited to Sy-Zhang. We could not read the date of the file. We read it and did not build it."
+          },
+          {
+            "label": "descriptive-complexity, by Pierre Senellart",
+            "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/FixedPointReductionClosure.lean#L207",
+            "note": "Lean. NP and the reductions are written in logic. The theorem is mem_NP_of_lfpReduction. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/composition-prior-art.md",
+            "note": "Where we looked, what we read, and what we could not open."
+          }
+        ]
+      }
+    },
+    {
       "id": "mertens-first",
       "title": "Mertens’ first theorem",
       "status": "statement",
