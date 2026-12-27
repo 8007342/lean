@@ -553,3 +553,13 @@ There the arm is a little lower than before, so that no gill lies before the sti
 - `np-complete-fast/scene-1`: the same tables from near, with one ball in the chute from the wall, one on the round table and one in the new chute. Only one chute of the wall is drawn, and the chair is left out, so that the way of the ball is clear.
 - I compared both briefs with the page. They agree. The captions: nobody knows whether P equals NP (hero); the questions of B are turned into questions of C, not the other way (scene).
 - `ns-plane-friction-to-zero/scene-1`: with friction the puck now ends nearer to the start than without, on both sheets (asserted). The ratio of the strings is still 0.4.
+
+## 27 December 2026, review: pictures for `np-complete-fast`, and the pucks (orchestrator)
+
+**All three layouts are right** (`7bf38402`).
+- Hero: seven chutes, all fall to the one round table, exactly one leads on, and the chair is empty. In the painting I will watch that nobody sits on the chair, that the gaps in the broken chutes stay, and that no eighth chute appears.
+- Scene 1: one ball at each of the three places, and the new chute falls to the second table.
+- `ns-plane-friction-to-zero/scene-1`: on both sheets the puck with friction ends nearer to the start. Thank you.
+
+They are painted in the next window. **Next, not urgent:** the six older heroes, beginning with `ns-sobolev-six`. Read the page before the brief.
+The operator can now judge all candidates on https://lean.tlatoani.net/pictures/.
