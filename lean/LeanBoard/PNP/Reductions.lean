@@ -1,4 +1,4 @@
-import LeanBoard.Defs.PNP
+import LeanBoard.PNP.Wrapper
 
 namespace ComplexityClasses
 
@@ -173,5 +173,20 @@ theorem stack_length_le_of_evalsToInTime (tm : Turing.FinTM2)
     (final.stk k).length ≤ (start.stk k).length + machinePushBound tm * m :=
   (stack_length_le_after_steps tm h k).trans
     (Nat.add_le_add_left (Nat.mul_le_mul_left _ h.steps_le_m) _)
+
+/-- Move a word from the temporary stack onto an embedded machine's input stack. -/
+def handoffToEmbeddedInput (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (word : List Bool) :
+    StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (pairCfg inputAlphabet .restore tm.initialState none (fun _ => []) [] word.reverse)
+      (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        ({ l := some tm.main
+           var := tm.initialState
+           stk := Function.update (fun _ => []) tm.k₀
+             (word.map inputAlphabet.invFun) })
+        none (pairExtraStacks [] [])))
+      (word.length + 1) := by
+  simpa [List.reverse_reverse] using
+    (pairRestoreRun tm inputAlphabet word.reverse tm.initialState none (fun _ => []))
 
 end ComplexityClasses
