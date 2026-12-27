@@ -4,7 +4,7 @@ Take the number 30. Seven numbers between 1 and 30 have no common factor with it
 
 This is known mathematics. S. Schatunowsky proved it in 1893, [as a later paper reports](ref:paper-bonse-king). P. Wolfskehl proved it in 1901, [with the full list](ref:paper-bonse-list). The reason behind it is an inequality, and the theorem states that too. The inequality is by H. Bonse, 1907. We could not open any of these three papers.
 
-In Lean it was not new either. [Another project](ref:paper-bonse-patel) has a stronger inequality for large primes, public by 21 October 2026. We read it and did not build it. It does not name the number 30.
+In Lean it was not new either. Meta's project atlas-lean has [the inequality](ref:paper-bonse-atlas), dated 5 October 2026, and [the fact about 30](ref:paper-bonse-atlas-30), dated 22 November 2026. We missed both at first, because we had not searched that project. [Another project](ref:paper-bonse-patel) has a stronger inequality for large primes, public by 21 October 2026. We read these files and did not build them.
 
 ## Thirty, and then sixty
 lean: thirty_ok

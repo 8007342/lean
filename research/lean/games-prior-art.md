@@ -150,7 +150,7 @@ On 27 December 2026, the full text of all files, for names and for shapes of the
 - `rjwalters/lean-genius`, `cdf4f0f`; `dwrensha/compfiles`, `4c1009c`.
 - Tau Ceti, `28c6021`; its roadmap, by the search of GitHub.
 - `google-deepmind/formal-papers` (PaperLib), `a83cc06`.
-- `facebookresearch/atlas-lean`, `59c1512`: only the names of its 660,357 files, and its pull requests by the search of GitHub.
+- `facebookresearch/atlas-lean`, `59c1512`: the text of all 74,815 Lean files in `library`, and its pull requests by the search of GitHub.
 - Isabelle: Archive of Formal Proofs of 26 December 2026. HOL Light, `c5a0d88`. Metamath `set.mm`.
 - Rocq and Mizar: by web search and the search of GitHub only.
 - GitHub repositories by name, and the web.

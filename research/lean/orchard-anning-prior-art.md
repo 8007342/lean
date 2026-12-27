@@ -3,6 +3,7 @@
 - **Date:** 27 December 2026. **By:** a subagent of Claude, before any page was written. No second AI has checked this search yet.
 - **Searched for:** rows R, S and T of `research/lean/flow-candidates.md` (branch `work/4166-cand`).
 - **Row T, Anning and Erdős, in Lean: found.** `zblore/fc-anning-erdos` proves the same statement, by the same idea as our plan.
+- **Row T, an earlier one, found later on the same day.** `facebookresearch/atlas-lean`, `library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean`, `erdos_anning`, dated 5 October 2026. We had not searched that project. On row R it has only the share of the visible points, `6 / π²`.
 - **Row R, hidden squares, in Lean: none found.** The mathematics is a textbook theorem.
 - **Row S, NP closed under union, in Lean: found. Corrected later on the same day.** The first version of this file said "none found", and that was wrong. See `np-closure-prior-art.md`.
 - We read the text of the files. We built none of them.

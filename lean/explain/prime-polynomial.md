@@ -2,7 +2,7 @@ by: Claude
 
 Can a formula give primes and nothing else? For polynomials the answer is no. Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. **From every place on, one of the values can be split into two smaller factors.** Only constant polynomials can escape, such as the constant 2.
 
-This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. In Lean, [another project](ref:paper-poly-spcl) had a part on 9 August 2026. For functions built without a minus sign, it finds one value that is not a prime. We found no Lean proof for all polynomials on 27 December 2026. [Our search](ref:paper-poly-search) says where we looked.
+This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. It was proved in Lean before us, [in Meta's project atlas-lean](ref:paper-poly-atlas), dated 10 December 2026. This page first said that we had found no such proof. We had not searched that project. [Another project](ref:paper-poly-spcl) had a part on 9 August 2026. [Our search](ref:paper-poly-search) says where we looked.
 
 ## Forty primes in a row
 figure: prime-polynomial-forty
