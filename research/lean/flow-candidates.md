@@ -111,3 +111,57 @@ Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2
 
 - Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
 - **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).
+
+## Three candidates outside the flows (Antigravity, 27 December 2026)
+
+Three short theorems outside Navier–Stokes and Euler (one in primes, one in P vs NP, one in Erdős's geometry), each with a clear picture and roughly 120–260 lines of Lean. **Proposal only — no proof yet.**
+
+| Statement in plain words | Who has it in Lean | Hardest step for us, size | What a first-time reader gains |
+|---|---|---|---|
+| **R (Primes). Hidden squares of any size in Euclid's orchard.** Stand at `(0, 0)` looking across the integer grid `(x, y)` (`x, y ≥ 1`). A tree at `(x, y)` is hidden by a closer integer tree on the same ray iff `gcd(x, y) > 1`. Even though `6/π² ≈ 60.8%` of all trees are visible, for every `k` there is a `k × k` square where not a single tree can be seen from the origin (smallest `2 × 2` clearing: `(14, 20)`, blocked by `(7, 10)`, `(2, 3)`, `(3, 4)`, `(5, 7)`). | None found in Mathlib (`Mathlib/Analysis/Convex/Visible.lean` is convex/affine visibility, not integer lattice `gcd`), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or `lefttosolve2/open-math-agents` (`0c8db0c`, file-name list only). Distinct from Pólya's orchard (`lean-lattice-sightlines`, trunk radius blocking rays). *Bare square-free density `6/π²` was skipped because `TauCeti` already proves `\|Q(x) - 6x/π²\| ≤ 2√x + 5/3` in `TauCeti/NumberTheory/Explicit/MultiplicativeFunctions/Squarefree/ResidueClass.lean:233`.* | Iterate `Nat.chineseRemainder` over `k` pairwise-coprime row/column products of `k²` distinct primes (`Nat.nth Nat.Prime`), plus the 4-line geometric equivalence `blocked_iff_one_lt_gcd` and the concrete `2 × 2` witness `(14, 20)`. **120–180 lines.** | A 2D grid of visible and hidden dots radiating from `(0, 0)`, with an entire dark `k × k` square hidden behind closer trees because every dot inside shares a prime factor with its coordinates. |
+| **S (P vs NP). `NP` is closed under union (`NP_union`).** If puzzles `A` and `B` each have a fast checker for short hints, then "`A` or `B`" (`fun x => A x \|\| B x`) also has a fast checker for short hints. | Not in Mathlib, not in `LeanBoard/PNP/`, not in `TauCetiProject/TauCeti` (`0866f4c`; `TauCeti/Computability/ComplexityClasses.lean` has definitions and `_iff` lemmas only), not found in `solresol/lean-np-hardness` (`8c84bfb`, file-name list only). **Gap before claiming "none found":** `lefttosolve2/open-math-agents` (`0c8db0c`) has ~50 files under `proofs/ComplexityTheory.NP_ne_coNP.*`, `P_ne_NP.*`, and `opg-p-vs-np.*` (only file names inspected), and web search mentions custom-model complexity repos (`conn-lean`, `pnp-lean`) not read at source. | Build a polynomial-time branching `Turing.FinTM2` verifier that reads a 1-bit tag (`false :: w` → `A`, `true :: w` → `B`, `[]` → `false`), trims `w` to `pA \|x\|` or `pB \|x\|` (reusing `LeanBoard/PNP/{Wrapper,Composition,Trim,Counting}.lean` so an overlong witness under `1 + pA \|x\| + pB \|x\|` cannot trick `R_A` or `R_B`), and bounds total steps. **180–260 lines.** | A forked hallway with a 1-bit signpost on the front of the hint routing `(x, w)` to checker `A` or checker `B`. |
+| **T (Erdős). Anning–Erdős theorem (1945): every infinite integer-distance set in the plane lies on one line.** If infinitely many points in `ℝ²` have whole-number distances between every pair, all of them lie on a single straight line. | Not in Mathlib, `TauCeti` (`0866f4c`), `formal-conjectures-proofs` (`3ebbe22`), or `open-math-agents` (`0c8db0c`, file-name list). **Earlier Lean 4 proof cited on Palomar:** `google-deepmind/formal-conjectures` (`43e3765`, `FormalConjectures/Wikipedia/ErdosUlamProblem.lean:79-88`) states `erdos_ulam_problem.variants.anning_erdos` with `sorry` and cites `PALOMAR-2026-11-09-000002` (Palomar is unreachable from this host, so that proof was not read). *Other Erdős classics skipped: Erdős–Szekeres is in Mathlib (`Archive.Wiedijk100Theorems.AscendingDescendingSequences`); Hadwiger–Nelson / Moser spindle is in `vasnesterov/HadwigerNelson` (`ad78435`) plus OAI26; Sylvester–Gallai has a public Lean 4 formalization.* | Pick three non-collinear points `A, B, C`, translate `A = 0`, fix integer differences `k = ‖P‖ - ‖P - B‖` (`\|k\| ≤ ‖B‖`) and `m = ‖P‖ - ‖P - C‖` (`\|m\| ≤ ‖C‖`), solve the `2 × 2` linear system `2⟪P, B⟫ = 2k r + (‖B‖² - k²)`, `2⟪P, C⟫ = 2m r + (‖C‖² - m²)` for `P = r • u + v`, and substitute into `‖P‖² = r²`: either `v = 0` (forcing `P = 0` via Cauchy–Schwarz equality on both lines `AB` and `AC`) or `‖v‖² > 0` so the quadratic has at most 2 real roots `r`. Zero conic machinery needed. **120–180 lines.** | Three non-collinear anchor points `A, B, C` generate two finite families of hyperbola branches; every other point must sit on an intersection, leaving only finitely many possible spots. |
+
+### Statement sketches (no proof yet)
+
+**R — Euclid's orchard (`BlockedFromOrigin`, `exists_hidden_square`):**
+
+```lean
+def BlockedFromOrigin (x y : ℕ) : Prop :=
+  ∃ a b : ℕ, 0 < a ∧ a < x ∧ 0 < b ∧ b < y ∧ a * y = b * x
+
+theorem blocked_iff_one_lt_gcd {x y : ℕ} (hx : 0 < x) (hy : 0 < y) :
+    BlockedFromOrigin x y ↔ 1 < Nat.gcd x y
+
+theorem exists_hidden_square (k : ℕ) :
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ ∀ i < k, ∀ j < k, BlockedFromOrigin (x + i) (y + j)
+```
+
+**S — `NP` closed under union (using `LeanBoard/Defs/PNP.lean`):**
+
+```lean
+theorem NP_union {A B : DecisionProblem} (hA : A ∈ NP) (hB : B ∈ NP) :
+    (fun x => A x || B x) ∈ NP
+```
+
+**T — Anning–Erdős (exact upstream signature from `FormalConjectures/Wikipedia/ErdosUlamProblem.lean:81-87`):**
+
+```lean
+theorem erdos_ulam_problem.variants.anning_erdos
+    (S : Set (EuclideanSpace ℝ (Fin 2))) (hinf : S.Infinite)
+    (hd : ∀ p ∈ S, ∀ q ∈ S, ∃ n : ℤ, dist p q = (n : ℝ)) :
+    ∃ a b : EuclideanSpace ℝ (Fin 2), a ≠ b ∧
+      S ⊆ {x | ∃ t : ℝ, x = a + t • (b - a)}
+```
+
+### Recommendation
+
+- **R (Euclid's orchard hidden squares)** first if we want a vivid 2D picture and no Lean prior art found in the repos searched here.
+- **T (Anning–Erdős)** if we want a famous Erdős name matching `formal-conjectures` verbatim (crediting Palomar `PALOMAR-2026-11-09-000002` as cited upstream).
+- **S (`NP_union`)** if we want to grow the P vs NP section next (after checking the bodies of OMA's `ComplexityTheory.*` files first).
+
+### Search scope & gaps (27 December 2026)
+
+- **Checked at source / pinned commits:** local Mathlib (`packages/mathlib/Mathlib`), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), `vasnesterov/HadwigerNelson` (`ad78435`).
+- **File-name list only (`git ls-tree -r --name-only HEAD`):** `lefttosolve2/open-math-agents` (`0c8db0c`), `solresol/lean-np-hardness` (`8c84bfb`).
+- **Gaps / not searched:** Palomar registry unreachable (`PALOMAR-2026-11-09-000002` not read); bodies of `open-math-agents` `ComplexityTheory.*` files not read; `conn-lean` and `pnp-lean` mentioned in web search were not cloned.
