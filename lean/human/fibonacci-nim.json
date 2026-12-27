@@ -1,0 +1,224 @@
+{
+ "id": "fibonacci-nim",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "One move",
+   "math": "Two players take coins from one pile in turn. [[a|There are $n$ coins left, and there is a limit.]] [[b|A move takes $k$ coins: at least 1, at most the limit, at most $n$.]] [[c|Then $n - k$ coins are left, and the next limit is $2k$.]]",
+   "lean": {
+    "from": "CanWin",
+    "mark": {
+     "a": "(n limit : ℕ) : Prop",
+     "b": "∃ k, ∃ _ : 1 ≤ k ∧ k ≤ limit ∧ k ≤ n",
+     "c": "(n - k) (2 * k)"
+    }
+   },
+   "explain": "This definition is ours. `CanWin n limit` will mean: the player whose turn it is can force a win. This card asks only about the rules for one move. The next card asks about winning.",
+   "picture": {
+    "type": "onemove"
+   },
+   "miss": [
+    {
+     "words": "2 * k",
+     "text": "The limit is twice what was taken just now.",
+     "here": "It is not twice what a player has taken all in all. So the limit can also become smaller again."
+    },
+    {
+     "words": "1 ≤ k",
+     "text": "Nobody may pass.",
+     "here": "Each move takes at least one coin, so the game comes to an end."
+    }
+   ],
+   "ask": "Is this a move of the game: at least one coin, at most twice what the other player just took?"
+  },
+  {
+   "kind": "definition",
+   "title": "Who can force a win",
+   "math": "A player can force a win if [[a|there is an allowed move]] after which [[b|the other player cannot force a win.]]",
+   "lean": {
+    "from": "CanWin",
+    "mark": {
+     "a": "∃ k, ∃ _ : 1 ≤ k ∧ k ≤ limit ∧ k ≤ n",
+     "b": "¬ CanWin (n - k) (2 * k)"
+    }
+   },
+   "explain": "The sign `¬` reads “not”. Another way to say “can force a win” is: there is a plan that wins, whatever the other player does. Lean has proved that both mean the same, for every limit of at least 1.",
+   "picture": {
+    "type": "gametree"
+   },
+   "miss": [
+    {
+     "words": "k ≤ n",
+     "text": "Whoever takes the last coin wins.",
+     "here": "With no coins left there is no allowed move. So the player whose turn it is has lost."
+    },
+    {
+     "words": "CanWin (n - k)",
+     "text": "The definition uses itself.",
+     "here": "It asks the same about the pile after the move. This pile is smaller each time, so the asking comes to an end."
+    }
+   ],
+   "ask": "Is this what “can force a win” means, if whoever takes the last coin wins?"
+  },
+  {
+   "kind": "definition",
+   "title": "A winning first move",
+   "math": "The first player takes $k$ of $n$ coins. This is a winning first move if three things hold. [[a|It takes at least one coin.]] [[b|It leaves at least one.]] [[c|Then the other player cannot force a win.]]",
+   "lean": {
+    "from": "WinningStart",
+    "mark": {
+     "a": [
+      "(n k : ℕ) : Prop",
+      "1 ≤ k"
+     ],
+     "b": "k < n",
+     "c": "¬ CanWin (n - k) (2 * k)"
+    }
+   },
+   "explain": "This definition is ours too. The first move has no move before it, so it has a rule of its own.",
+   "picture": {
+    "type": "firsttakes"
+   },
+   "miss": [
+    {
+     "words": "k < n",
+     "text": "The first player may not take the whole pile.",
+     "here": "Without this rule the first player would take everything and win at once."
+    },
+    {
+     "words": "¬ CanWin",
+     "text": "One of the two players can always force a win.",
+     "here": "If the player whose turn it is cannot, then the other one can."
+    }
+   ],
+   "ask": "Is this a good first move by the rules: some coins are left, and the other player cannot force a win?"
+  },
+  {
+   "kind": "definition",
+   "title": "A split without neighbours",
+   "math": "`IsSplit J n` says that $n$ is a sum of Fibonacci numbers. [[a|$J$ is a set of places in the list of these numbers.]] [[b|All places are 2 or more, and no two are neighbours.]] [[c|The numbers at these places add up to $n$.]]",
+   "lean": {
+    "from": "IsSplit",
+    "mark": {
+     "a": "(J : Finset ℕ) (n : ℕ) : Prop",
+     "b": "(∀ j ∈ J, 2 ≤ j ∧ j + 1 ∉ J)",
+     "c": "∑ j ∈ J, Nat.fib j = n"
+    }
+   },
+   "explain": "In the list 0, 1, 1, 2, 3, 5, 8, 13 and so on, each number is the sum of the two before it. `Nat.fib j` is the number at place $j$. The sum 5 = 3 + 2 is no split, because 3 and 2 are neighbours.",
+   "picture": {
+    "type": "placelist"
+   },
+   "miss": [
+    {
+     "words": "Nat.fib j",
+     "text": "A place is not the number itself.",
+     "here": "The list begins with place 0: the numbers are 0, 1, 1, 2. So the number at place 6 is 8."
+    },
+    {
+     "words": "2 ≤ j",
+     "text": "The places 0 and 1 are left out.",
+     "here": "The number 0 is no help, and the number 1 stands in the list twice. This way it is used only once."
+    }
+   ],
+   "ask": "Does this say: n is a sum of different Fibonacci numbers, and no two of them are neighbours in the list?"
+  },
+  {
+   "kind": "piece",
+   "title": "Who wins",
+   "math": "[[a|Let the pile have $n \\ge 2$ coins.]] [[b|There is a winning first move]] [[c|exactly if $n$ is no Fibonacci number.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(n : ℕ) (hn : 2 ≤ n)",
+     "b": "(∃ k, WinningStart n k)",
+     "c": "↔ ¬ ∃ j, n = Nat.fib j) ∧"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. So the claim has two directions. If $n$ is a Fibonacci number, no first move wins, and the second player can force a win.",
+   "picture": {
+    "type": "whowins"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "2 ≤ n",
+     "text": "The claim is for piles of 2 or more coins.",
+     "here": "With 1 coin there is no allowed first move, because one coin must be left."
+    },
+    {
+     "level": "changes",
+     "words": "∃ k",
+     "text": "It says that the first player can win.",
+     "here": "It does not say that every first move wins. After a bad move the second player can win."
+    }
+   ],
+   "ask": "Is it claimed that the first player can force a win exactly if n is no Fibonacci number?"
+  },
+  {
+   "kind": "piece",
+   "title": "How to win",
+   "math": "[[a|If $n$ is no Fibonacci number,]] [[b|there is a split of $n$ without neighbours,]] and [[c|its smallest part is a winning first move.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(¬ ∃ j, n = Nat.fib j) →",
+     "b": "∃ J, IsSplit J n",
+     "c": "∃ m ∈ J, (∀ j ∈ J, m ≤ j) ∧ WinningStart n (Nat.fib m)"
+    }
+   },
+   "explain": "Here $m$ is the smallest place in $J$, and `Nat.fib m` is the number at this place. An example: 12 = 8 + 3 + 1, so take 1 coin.",
+   "picture": {
+    "type": "wholegame"
+   },
+   "miss": [
+    {
+     "words": "WinningStart n (Nat.fib m)",
+     "text": "Only the first move is named.",
+     "here": "The picture shows a whole game, but the claim speaks of the first move."
+    },
+    {
+     "words": "∃ J",
+     "text": "It is not said that other first moves lose.",
+     "here": "The claim gives one winning move. It does not say that there is only one."
+    }
+   ],
+   "ask": "Is it claimed that to take the smallest part of such a split is a winning first move?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|For every pile of $n \\ge 2$ coins:]] [[b|the first player can force a win exactly if $n$ is no Fibonacci number.]] [[c|Then the smallest part of a split without neighbours is a winning first move.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(n : ℕ) (hn : 2 ≤ n)",
+     "b": "((∃ k, WinningStart n k) ↔ ¬ ∃ j, n = Nat.fib j)",
+     "c": "((¬ ∃ j, n = Nat.fib j) →\n      ∃ J, IsSplit J n ∧ ∃ m ∈ J, (∀ j ∈ J, m ≤ j) ∧ WinningStart n (Nat.fib m))"
+    }
+   },
+   "explain": "These are the two pieces together. The first one says who can force a win. The second one names a first move.",
+   "noPicture": "The two parts have their own pictures on the two cards before this one.",
+   "miss": [
+    {
+     "words": "∧\n    ((¬",
+     "text": "Both parts are claimed.",
+     "here": "The sign `∧` reads “and”. The second part speaks only of piles from which the first player can win."
+    }
+   ],
+   "ask": "Do our words say what the Lean says about who can force a win, and with which first move?"
+  },
+  {
+   "kind": "source",
+   "title": "Fibonacci Nim",
+   "math": "The first player can force a win exactly if the number of coins is no Fibonacci number.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. As far as we know, it goes back to M. J. Whinihan in 1963. Our search for the sources has not ended. Our search for earlier Lean proofs has not ended either. Antigravity, an AI agent by Google, proved the theorem in Lean. Claude, an AI of another make, searched this proof for mistakes and found no gap. Claude also wrote the definitions, and proved that they fit the proof. No other AI has attacked these definitions yet.",
+   "miss": [],
+   "ask": "Do you know this fact about the game and the Fibonacci numbers?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

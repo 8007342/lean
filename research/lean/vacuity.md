@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 57 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 58 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 31 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 32 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -37,6 +37,7 @@ statement says what its title says.
 | `Erdos889V0Gt1` | `n` is not one of 8 exceptions | tested here | `n = 5` | the supremum is taken where infinity is allowed, so it has no false 0 |
 | `EulerPlane` | allowed periodic start | tested before | `Euler2D/Test.lean`: `(sin 2πy, sin 4πx)` | the solution must begin with the given start. A single shear flow would stay as it is for ever; from this start every solution must change, proved |
 | `EulerSpaceShortTime` | allowed periodic start | tested before | `Euler2D/SpaceTest.lean`: `(sin 2πy, sin 4πx, 0)` | as for `EulerPlane`; `T > 0` is demanded |
+| `FibonacciNim` | `2 ≤ n`; in the second part, `n` is no Fibonacci number | tested before | `FibNim/Attack.lean`: `small_piles` plays all games from 2 to 20 coins, and `split_twelve` is the split of 12 | if the first player could take the whole pile, every pile would be a win, proved. With twice the total of the other player as the limit, 6 coins would be lost, proved |
 | `HiddenOrchardSquares` | none; for `k = 0` it says nothing | tested before | `Orchard/Test.lean`: for `k = 2` the square at `(14, 20)`, with the four trees in front of it | the same words fail for other squares: no square at `(1, 1)` with `k = 2` is hidden, proved. The nearest one for `k = 2` is at `(14, 20)`, proved |
 | `LatticePolygons` | a regular polygon in the plane; all coordinates are fractions | tested before | `Scherrer/Attack.lean`: the squares at `(0, 0)`, `(1, 0)`, `(1, 1)`, `(0, 1)` and at `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)` | both conditions are needed: without fractions there is a regular polygon for every `n ≥ 3`, proved. In space there is a triangle with whole-number corners, proved |
 | `NPUnion` | `A` and `B` in NP | tested before | `PNP/UnionAttack.lean`: “the word is exactly 1” and “the word is exactly 0”; also “there is a 1” and “there is a 0” | the union of the first two is neither of them, and it says no for some words, proved. The same for the intersection of the other two. All four are in P too; we have no test with a problem that is not known to be in P |
@@ -92,6 +93,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 57 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 58 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

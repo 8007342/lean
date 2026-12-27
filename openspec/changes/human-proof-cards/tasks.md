@@ -45,6 +45,7 @@
 - [x] 2b.27 Cards and pictures for the number 30 and Bonse's inequality: `thirty`, `sixty`, `tenkind`, `fromzero`, `race`
 - [x] 2b.28 Cards and pictures for bars on a board: `twobars`, `kept`, `mixture`, `tones`, `cutoff`
 - [x] 2b.29 Cards and pictures for Conway's soldiers: `fourways`, `nojump`, `onejump`, `army`, `game`, `weighing`
+- [x] 2b.30 Cards and pictures for Fibonacci Nim: `onemove`, `gametree`, `firsttakes`, `placelist`, `whowins`, `wholegame`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)
