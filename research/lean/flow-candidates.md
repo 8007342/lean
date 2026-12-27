@@ -111,3 +111,64 @@ Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2
 
 - Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
 - **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).
+
+## Next proposal after U, V (Antigravity, 27 December 2026)
+
+Three fresh non-flow candidates (**W** is the #1 pick — primes; **X** is the #2 pick — combinatorics/tiling; **Y** is the #3 pick — primes), each roughly 90–180 lines of Lean. **Proposal only — no proof yet.**
+
+| Statement in plain words | Who has it in Lean | Hardest step for us, size | What a first-time reader gains |
+|---|---|---|---|
+| **W (Primes — #1 pick). Bonse's inequality (1907).** For every `n ≥ 4`, the product of the first `n` primes is strictly greater than the square of the `(n + 1)`-th prime (`p_1 ⋯ p_n > p_{n+1}²`). It fails for `n = 1, 2, 3` (`2 < 9`, `6 < 25`, `30 < 49`) and switches permanently at `n = 4` (`2 · 3 · 5 · 7 = 210 > 121 = 11²`). | None found in local Mathlib v4.37.1 (`packages/mathlib/Mathlib`, which has `Mathlib/NumberTheory/Primorial.lean` only), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`, only `PrimorialPrime.lean`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or web search. | Purely elementary pigeonhole (no Bertrand's postulate or Stirling): for `n ≥ 10`, let `k = (n - 2) / 2 ≥ 4` (so `2k + 2 ≤ n` and `p_k ≥ 2k + 3` by oddness from `p_4 = 11`, giving `n - k + 1 < p_k`). Among the `p_k - 1` integers `j * A - 1` (`1 ≤ j < p_k`, `A = ∏_{i < k} p_i`), none is divisible by `p_0, …, p_{k-1}` and each of the `n - k` primes `p_k, …, p_{n-1}` divides at most one, so some `j * A - 1 ≥ 2` has a prime factor `q ≥ p_n`. Then `p_n ≤ q < p_k * A = ∏_{i ≤ k} p_i < ∏_{k < i < n} p_i`, whence `p_n² < ∏_{i < n} p_i`. Verify `n = 4..9` directly (up to `p_9 = 29`). **120–170 lines.** | Two growing bars as primes are added — the square `p_{n+1}²` leads at `n = 1, 2, 3` (`9 > 2`, `25 > 6`, `49 > 30`), then at `n = 4` the primorial `210` overtakes `121` and pulls away forever, with the pigeonhole list `j · A - 1` showing why the next prime is trapped below the first half of the product. |
+| **X (Combinatorics / Tiling — #2 pick). De Bruijn's `1 × k` bar-tiling theorem (1969).** An `a × b` grid rectangle can be tiled by non-overlapping horizontal or vertical `1 × k` bars (`k ≥ 1`) if and only if `k` divides `a` or `k` divides `b`. Area divisibility (`k ∣ a * b`) is not enough: a `6 × 6` board has area `36` divisible by `4`, yet cannot be tiled by `1 × 4` bars. | None found in local Mathlib v4.37.1 (`Mathlib/Combinatorics/Tiling/Tile.lean` defines general protosets only), `TauCetiProject/TauCeti` (`0866f4c`, lozenge tilings and De Bruijn graphs only), `google-deepmind/formal-conjectures` (`43e3765`, weak/periodic tilings only), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or web search. | `(←)` slices the rectangle into parallel rows or columns of bars. `(→)` for `k ≥ 2`, weights cell `(r, c)` by `ζ ^ (r + c)` with `ζ = Complex.exp (2 * π * I / k)`: every `1 × k` bar sums to `ζ^(r+c) * ∑_{t < k} ζ^t = 0`, so the whole tiled rectangle sums to `0`; factoring `∑_{rect} ζ^(r+c) = (∑_{r < a} ζ^r) * (∑_{c < b} ζ^c) = 0` in `ℂ` forces `ζ^a = 1 ∨ ζ^b = 1`, hence `k ∣ a ∨ k ∣ b` via `Complex.exp_eq_one_iff`. **130–180 lines.** | A `6 × 6` grid painted in `4` diagonal cyclic stripes — every `1 × 4` bar covers one square of each color, yet the board has 10 squares of one color and only 8 of another, making a tiling impossible even though `4 ∣ 36`. |
+| **Y (Primes — #3 pick). Goldbach's prime-generating polynomial theorem (1752).** No non-constant polynomial `f ∈ ℤ[X]` produces only prime numbers (even up to sign) for all integers `n ≥ N`. Even Euler's famous `n² + n + 41`, which yields `40` consecutive primes for `n = 0, …, 39`, must eventually hit a composite (`n = 40` gives `1681 = 41²`). | None found in local Mathlib v4.37.1, `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`, only `GoldbachConjecture.lean`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or web search. | If `(f.eval N).natAbs` is not prime, take `n = N`. Otherwise let `p = (f.eval N).natAbs` (prime, `p ≥ 2`). By `Polynomial.sub_dvd_eval_sub`, `p ∣ (f.eval (N + k * p)).natAbs` for every `k : ℕ`; if all were prime, every `N + k * p` (`k < 2 * f.natDegree + 1`) would satisfy `f.eval (N + k * p) = ±p`, giving `2 * d + 1` distinct roots of the nonzero polynomial `(f - C p) * (f + C p)` of degree `2 * d`, contradicting `Polynomial.card_roots`. **90–130 lines.** | Euler's `n² + n + 41` lighting up 40 primes in a row (`41, 43, 47, …, 1601`) before crashing at `n = 40` into `41²` — illustrating how the value `p = \|f(N)\|` echoes every `p` steps along the number line and forces a composite multiple. |
+
+### Statement sketches (no proof yet)
+
+**W — Bonse's inequality (1907)** (0-indexed `Nat.nth Nat.Prime`, where `Nat.nth Nat.Prime 0 = 2`):
+
+```lean
+theorem bonse_inequality {n : ℕ} (hn : 4 ≤ n) :
+    (Nat.nth Nat.Prime n) ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i
+```
+
+*Test plan:* verify the three failures `n = 1, 2, 3` (`2 < 9`, `6 < 25`, `30 < 49`), the sharp threshold `n = 4` (`121 < 210`), and `n = 5` (`169 < 2310`).
+
+**X — De Bruijn's `1 × k` bar-tiling theorem (1969):**
+
+```lean
+inductive Bar (k : ℕ) where
+  | horiz (r c : ℕ) : Bar k
+  | vert  (r c : ℕ) : Bar k
+
+def Bar.cells {k : ℕ} : Bar k → Finset (ℕ × ℕ)
+  | .horiz r c => (Finset.range k).image (fun t => (r, c + t))
+  | .vert  r c => (Finset.range k).image (fun t => (r + t, c))
+
+def rect (a b : ℕ) : Finset (ℕ × ℕ) :=
+  Finset.range a ×ˢ Finset.range b
+
+def TileableByBars (a b k : ℕ) : Prop :=
+  ∃ T : Finset (Bar k),
+    (T : Set (Bar k)).PairwiseDisjoint Bar.cells ∧
+    T.biUnion Bar.cells = rect a b
+
+theorem debruijn_bar_tiling {a b k : ℕ} (hk : 1 ≤ k) :
+    TileableByBars a b k ↔ k ∣ a ∨ k ∣ b
+```
+
+*Test plan:* positive witnesses `TileableByBars 4 6 2` and `TileableByBars 6 4 4`; killer area-divisible counterexample `¬ TileableByBars 6 6 4` (`4 ∣ 36` yet `4 ∤ 6`), plus `¬ TileableByBars 5 5 3` and `¬ TileableByBars 3 5 2`.
+
+**Y — Goldbach's prime-generating polynomial theorem (1752):**
+
+```lean
+theorem no_prime_generating_polynomial (f : Polynomial ℤ)
+    (hf : 0 < f.natDegree) (N : ℕ) :
+    ∃ n : ℕ, N ≤ n ∧ ¬ Nat.Prime (f.eval (n : ℤ)).natAbs
+```
+
+*Test plan:* Euler's polynomial `X ^ 2 + X + 41` produces primes for all `n ∈ Finset.range 40` and hits `41 ^ 2` at `n = 40`; constant polynomial `C 2` always produces prime `2` (showing `0 < f.natDegree` is necessary).
+
+### Search scope & gaps (27 December 2026)
+
+- **Pinned commits checked:** local Mathlib `v4.37.1` (`packages/mathlib/Mathlib`, which has `Mathlib/NumberTheory/Primorial.lean` and `Mathlib/Combinatorics/Tiling/Tile.lean`, neither containing W, X, or Y; Helly/Radon and Frobenius 2-coin McNugget were skipped because they are already in Mathlib), `TauCetiProject/TauCeti` (`0866f4c`, has lozenge tilings and De Bruijn graphs, none of W/X/Y), `google-deepmind/formal-conjectures` (`43e3765`, only `PrimorialPrime.lean`, `EulerBrick.lean`, `GoldbachConjecture.lean`, weak/periodic tilings — none of W/X/Y), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`, no hits), plus web search (no Lean 4 / Mathlib formalization found).
+- **Gaps / not searched:** `lefttosolve2/open-math-agents` returned HTTP 429 on clone in this pass (file-name tree was not refreshed for X/Y; earlier check only scanned for Bonse), Palomar registry unreachable, and full-text search across OMA, Isabelle AFP, Rocq, and GitHub code has not been run yet (run the wider search before any site page says "none found").
