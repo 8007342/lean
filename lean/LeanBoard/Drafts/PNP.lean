@@ -63,94 +63,110 @@ def alwaysAcceptVerifier : (List Bool × List Bool) → Bool := fun _ => true
 
 open Turing.TM2.Stmt
 
-abbrev ExtensionPhase := Bool
-
-def extendAlphabet (tm : Turing.FinTM2) : tm.K ⊕ Bool → Type
+def embedAlphabet {K' : Type} (tm : Turing.FinTM2) (Γ' : K' → Type) :
+    tm.K ⊕ K' → Type
   | .inl k => tm.Γ k
-  | .inr _ => Unit
+  | .inr k => Γ' k
 
-def extendStmt (tm : Turing.FinTM2) :
+def embedStmt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
+    (tm : Turing.FinTM2) :
     Turing.TM2.Stmt tm.Γ tm.Λ tm.σ →
-      Turing.TM2.Stmt (extendAlphabet tm) (tm.Λ ⊕ ExtensionPhase) tm.σ
-  | .push k f q => .push (.inl k) f (extendStmt tm q)
-  | .peek k f q => .peek (.inl k) f (extendStmt tm q)
-  | .pop k f q => .pop (.inl k) f (extendStmt tm q)
-  | .load f q => .load f (extendStmt tm q)
-  | .branch f q₁ q₂ => .branch f (extendStmt tm q₁) (extendStmt tm q₂)
-  | .goto f => .goto (fun s => .inl (f s))
+      Turing.TM2.Stmt (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ')
+  | .push k f q => .push (.inl k) (fun s => f s.1) (embedStmt tm q)
+  | .peek k f q =>
+      .peek (.inl k) (fun s o => (f s.1 o, s.2)) (embedStmt tm q)
+  | .pop k f q =>
+      .pop (.inl k) (fun s o => (f s.1 o, s.2)) (embedStmt tm q)
+  | .load f q => .load (fun s => (f s.1, s.2)) (embedStmt tm q)
+  | .branch f q₁ q₂ =>
+      .branch (fun s => f s.1) (embedStmt tm q₁) (embedStmt tm q₂)
+  | .goto f => .goto (fun s => .inl (f s.1))
   | .halt => .halt
 
-def extendTM (tm : Turing.FinTM2) : Turing.FinTM2 := by
+def embedTM {K' : Type} [DecidableEq K'] [Fintype K'] {Γ' : K' → Type}
+    {Λ' σ' : Type} [Fintype Λ'] [Fintype σ'] (tm : Turing.FinTM2)
+    (k₀' : K') [Fintype (Γ' k₀')] (main' : Λ') (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ')) :
+    Turing.FinTM2 := by
   letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ K') := inferInstance
   letI : Fintype tm.K := tm.kFin
   letI : Fintype tm.Λ := tm.ΛFin
   letI : Fintype tm.σ := tm.σFin
-  letI : Fintype (tm.Γ tm.k₀) := tm.Γk₀Fin
-  letI : Fintype (extendAlphabet tm (.inl tm.k₀)) := by
-    change Fintype (tm.Γ tm.k₀)
-    exact tm.Γk₀Fin
+  letI : Fintype (embedAlphabet tm Γ' (.inr k₀')) := by
+    change Fintype (Γ' k₀')
+    infer_instance
   exact {
-    K := tm.K ⊕ Bool
-    k₀ := .inl tm.k₀
+    K := tm.K ⊕ K'
+    k₀ := .inr k₀'
     k₁ := .inl tm.k₁
-    Γ := extendAlphabet tm
-    Λ := tm.Λ ⊕ ExtensionPhase
-    main := .inl tm.main
-    σ := tm.σ
-    initialState := tm.initialState
+    Γ := embedAlphabet tm Γ'
+    Λ := tm.Λ ⊕ Λ'
+    main := .inr main'
+    σ := tm.σ × σ'
+    initialState := (tm.initialState, initialState')
     m
-      | .inl l => extendStmt tm (tm.m l)
-      | .inr _ => .halt
+      | .inl l => embedStmt tm (tm.m l)
+      | .inr l => prog l
   }
 
-def extendStacks {tm : Turing.FinTM2} (S : ∀ k, List (tm.Γ k)) :
-    ∀ k : tm.K ⊕ Bool, List (extendAlphabet tm k)
+def embedStacks {K' : Type} {Γ' : K' → Type} {tm : Turing.FinTM2}
+    (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k)) :
+    ∀ k : tm.K ⊕ K', List (embedAlphabet tm Γ' k)
   | .inl k => S k
-  | .inr _ => []
+  | .inr k => T k
 
-def extendCfg {tm : Turing.FinTM2} (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ) :
-    Turing.TM2.Cfg (extendAlphabet tm) (tm.Λ ⊕ ExtensionPhase) tm.σ where
+def embedCfg {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
+    {tm : Turing.FinTM2} (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+    (s' : σ') (T : ∀ k, List (Γ' k)) :
+    Turing.TM2.Cfg (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ') where
   l := c.l.map Sum.inl
-  var := c.var
-  stk := extendStacks c.stk
+  var := (c.var, s')
+  stk := embedStacks c.stk T
 
-private theorem extendStacks_update {tm : Turing.FinTM2}
-    (S : ∀ k, List (tm.Γ k)) (k : tm.K) (xs : List (tm.Γ k)) :
-    extendStacks (Function.update S k xs) =
-      Function.update (extendStacks S) (Sum.inl k) xs := by
+private theorem embedStacks_update_left {K' : Type} [DecidableEq K']
+    {Γ' : K' → Type} {tm : Turing.FinTM2} [DecidableEq tm.K]
+    (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k))
+    (k : tm.K) (xs : List (tm.Γ k)) :
+    embedStacks (Function.update S k xs) T =
+      Function.update (embedStacks S T) (Sum.inl k) xs := by
   funext i
   cases i with
   | inl j =>
       by_cases h : j = k
       · subst j
-        simp [extendStacks, extendAlphabet, Function.update]
-      · have h' : (Sum.inl j : tm.K ⊕ Bool) ≠ Sum.inl k := by
+        simp [embedStacks, embedAlphabet, Function.update]
+      · have h' : (Sum.inl j : tm.K ⊕ K') ≠ Sum.inl k := by
           intro heq
           exact h (Sum.inl.inj heq)
-        simp [extendStacks, extendAlphabet, Function.update, h, h']
-  | inr b => simp [extendStacks, extendAlphabet, Function.update]
+        simp [embedStacks, embedAlphabet, Function.update, h, h']
+  | inr b => simp [embedStacks, embedAlphabet, Function.update]
 
-theorem extendTM_stepAux (tm : Turing.FinTM2)
+theorem embedTM_stepAux {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
+    {Λ' σ' : Type} (tm : Turing.FinTM2) [DecidableEq tm.K]
     (s : Turing.TM2.Stmt tm.Γ tm.Λ tm.σ) (v : tm.σ)
-    (S : ∀ k, List (tm.Γ k)) :
-    Turing.TM2.stepAux (extendStmt tm s) v (extendStacks S) =
-      extendCfg (Turing.TM2.stepAux s v S) := by
-  induction s generalizing v S with
+    (s' : σ') (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k)) :
+    Turing.TM2.stepAux (embedStmt (Λ' := Λ') (σ' := σ') tm s) (v, s')
+        (embedStacks S T) =
+      embedCfg (Λ' := Λ') (σ' := σ') (Turing.TM2.stepAux s v S) s' T := by
+  induction s generalizing v s' S T with
   | push k f q ih =>
-      simpa [extendStmt, Turing.TM2.stepAux, extendCfg, extendAlphabet,
-        extendStacks, extendStacks_update] using ih v (Function.update S k (f v :: S k))
+      simpa [embedStmt, Turing.TM2.stepAux, embedCfg, embedAlphabet,
+        embedStacks, embedStacks_update_left] using
+        ih v s' (Function.update S k (f v :: S k)) T
   | peek k f q ih =>
-      simpa [extendStmt, Turing.TM2.stepAux, extendCfg, extendStacks,
-        extendAlphabet] using ih (f v (S k).head?) S
+      simpa [embedStmt, Turing.TM2.stepAux, embedCfg, embedStacks,
+        embedAlphabet] using ih (f v (S k).head?) s' S T
   | pop k f q ih =>
-      simpa [extendStmt, Turing.TM2.stepAux, extendCfg, extendAlphabet,
-        extendStacks, extendStacks_update] using ih (f v (S k).head?) (Function.update S k (S k).tail)
+      simpa [embedStmt, Turing.TM2.stepAux, embedCfg, embedAlphabet,
+        embedStacks, embedStacks_update_left] using
+        ih (f v (S k).head?) s' (Function.update S k (S k).tail) T
   | load f q ih =>
-      simpa [extendStmt, Turing.TM2.stepAux, extendCfg, extendStacks,
-        extendAlphabet] using ih (f v) S
+      simpa [embedStmt, Turing.TM2.stepAux, embedCfg, embedStacks,
+        embedAlphabet] using ih (f v) s' S T
   | branch f q₁ q₂ ih₁ ih₂ =>
       by_cases h : f v = true <;>
-        simp [extendStmt, Turing.TM2.stepAux, extendCfg, h, ih₁, ih₂]
+        simp [embedStmt, Turing.TM2.stepAux, embedCfg, h, ih₁, ih₂]
   | goto f =>
       rfl
   | halt =>
