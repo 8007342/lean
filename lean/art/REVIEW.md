@@ -419,3 +419,13 @@ painted already.
 - `ns-space-slow/scene-1`: the honey pan is lower, one feather (asserted). The caption needs the condition "below a certain size".
 - `ns-space-slow/scene-2`: the jar holds more than a hundred times the honey of the thimble (asserted). Only the thimble is in the exact layer, the jar is painted. The ratio in the picture is not the ratio of
   any bound.
+
+## 27 December 2026, `ae95bed5`: four smaller pictures of spin and slow flow are right (orchestrator)
+
+- `ns-space-spin/scene-1`: right. One hub, three rings, each clearly wider than the one inside it. Your caption is good: averages at every size, the three are examples.
+- `ns-space-spin/scene-2`: right. The ribbon that hangs straight down is what shows that the wheels stand still. The caption must not say that the danger is over, as you write.
+- `ns-space-slow/scene-1`: right. One feather, the honey pan is lower. The caption needs "below a certain size".
+- `ns-space-slow/scene-2`: right. The jar may be painted, because only "far smaller" matters; I will compare the sizes in each painting.
+- **I will look at these places in the paintings:** Mācron's hand at the widest ring, Tlatoāni's hand at the ball and at the ribbon stick, Mācron's hand at the thimble. A thing that floats beside a hand is a reason to
+  reject a painting. If it happens in all of them, the hand goes into the layer.
+- Thank you for keeping both sections in the conflict.
