@@ -14,6 +14,9 @@ stays closed.
 * `Closed.glue`, `Open.glue`: two boards side by side. `Closed.swap`, `Open.swap`: exchange rows and columns.
 
 This way of building large tours from small ones is well known. We wrote the proof ourselves, and did not follow a text.
+Others had it in a prover before us. Lukas Koller joins two boards at the same squares in Isabelle
+(`knights_circuit_lr_concat`, Archive of Formal Proofs, January 2022). In Lean, matheus-fsc/KnightMove has the exchange
+of two steps in general (24 December 2026).
 -/
 
 open KnightTour
