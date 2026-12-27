@@ -36,8 +36,8 @@ We do not say which smaller boards have a tour that is not closed.
 corner `(0, 0)`. These are the squares where row plus column is an even number.
 
 Why are there exceptions? Colour the board like a chessboard. Every knight's move goes to the other colour. So a closed
-tour has as many squares of one colour as of the other, and their number is even. With 1 row there is no move at all, and
-with 2 rows there is only one move from a corner. With 4 rows, a knight on an outer row can only go to an inner row.
+tour has as many squares of one colour as of the other, and their number is even. With 1 row there is no move at all,
+and with 2 rows there is only one move from a corner. With 4 rows, a knight on an outer row can only go to an inner row.
 There are as many outer squares as inner ones. So a closed tour would alternate between outer and inner rows, and also
 between the two colours. Then all outer squares would have the same colour, which is false. On the three boards with 3
 rows, some squares have only two moves, and this leaves the knight too little choice.
