@@ -33,6 +33,9 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
   Tlatoāni, and `reach`, which turns an arm until the hand is at a point.
 - `blockout_knight_tour.py`: the hero of `knight-tour`. The tour is read from lean/LeanBoard/Knight/Tour.lean.
 - `blockout_l_tiles.py`: the hero of `l-tiles`. The 21 slabs are compared with lean/figures/l-tiles-eight.html.
+- `blockout_conway_soldiers.py`: the hero of `conway-soldiers`. It plays the 19 moves of the Lean file, so the position is a real one.
+- `blockout_peg_solitaire.py`: the hero of `peg-solitaire`: 33 hollows and 32 marbles, one of them in the air.
+- `blockout_lights_out.py`: the hero of `lights-out`: 25 niches, and the five lamps that one press turns on.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.

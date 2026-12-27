@@ -192,7 +192,7 @@ def build():
     far = CY + N * U / 2
     C.mac((CX + 0.16, far + 0.40, 0), 0.5, facing=-6, aim_r=(96, 0, 58), aim_l=(30, 22, 0), mood="puzzled")
     hand = world("mac-hand_r")
-    ninth = Vector((hand.x, far - U / 2, 1.02))             # over the far row of the board
+    ninth = Vector((hand.x, far - U / 2, 1.19))             # over the far row of the board
     bar("ninth", ninth, True)
     fork(hand, ninth)
     beads, rods = tally(Vector((1.27, 0.47, 0.29)), -8, 40, count)

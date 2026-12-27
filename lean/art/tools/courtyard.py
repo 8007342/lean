@@ -143,3 +143,27 @@ def reach(side, target, prefix="tla"):
         step *= 0.6
     left(best[1], best[2])
     return round(best[0], 3)
+
+
+def lathe(name, loc, profile, color, n=32):
+    """A turned thing as one object: profile is [(radius, height), ...] from below to above; it starts and ends with radius 0."""
+    x, y, z = loc
+    v, f = [], []
+    for r, h in profile:
+        v += [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n), z + h) for i in range(n)]
+    for k in range(len(profile) - 1):
+        f += [(k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n, (k + 1) * n + i) for i in range(n)]
+    f += [tuple(range(n - 1, -1, -1)), tuple(range(len(v) - n, len(v)))]
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    me.validate()
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    return S._finish(o, name, color)
+
+
+def front(name, pts, y0, y1, color):
+    """A flat thing that stands upright and faces the viewer: pts are (x, z), against the clock; it goes from y0 (near) to y1 (far)."""
+    n = len(pts)
+    v = [(x, y0, z) for x, z in pts] + [(x, y1, z) for x, z in pts]
+    return mesh(name, v, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, n + i, n + (i + 1) % n, (i + 1) % n) for i in range(n)], color)

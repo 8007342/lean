@@ -52,3 +52,15 @@ Files: `lean/art/knight-tour/hero/`, `lean/art/l-tiles/hero/`. Not painted.
 4. `l-tiles`, what I chose: the pot has a wooden ring with two handles. His arms do not reach the third row, and when he leans further his head hides a slab.
    The slab of the first step is dark, as on the page. The three other tones only tell neighbours apart.
 5. What I doubt: in `l-tiles` only the end of the tail is seen, at the left behind the tunic. In both pictures he looks down, so the smile is half hidden.
+
+## 27 December 2026, `conway-soldiers`, `peg-solitaire`, `lights-out`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. Also **`bar-tiling` again**: the ninth bar is higher now, and the whole antenna is seen. Its words in the inventory say eight bars and exact beads.
+
+1. `conway-soldiers`, must be true: at most one peg on a tile, **yes**. The single peg on row 4, **yes**. Row 5 empty, **yes**, all 11 tiles.
+   It is a position that one can really reach. The program plays the 19 moves of the Lean file, with 24 more pegs on tiles that the game never touches.
+2. `conway-soldiers`, what I added: the tray holds exactly 19 pegs, one for each move. The tones of the tiles are the weights for the goal (0, 5): the nearer, the darker.
+3. `peg-solitaire`, must be true: 33 hollows in the right rows, **yes**. The marble in the air comes from (3, 1), and that hollow is empty, **yes**. 32 marbles, **yes**. (3, 3) empty, **yes**.
+4. `peg-solitaire`, what I doubt: the marble in the air hides a part of its neighbour (3, 2), because we look from above. The tail is behind the rim of the fountain, and the prompt says so.
+5. `lights-out`, must be true: 25 niches, **yes**. Exactly the five lamps, **yes**. The finger goes up between two columns, so no other lamp is touched or hidden.
+6. `lights-out`, for the painter: the overlay has no glow on the plaster. It has to be painted around the five lamps after the overlay is laid.
