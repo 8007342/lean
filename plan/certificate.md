@@ -82,16 +82,30 @@ Not needed: Ladyzhenskaya, Sobolev six, the criterion of Beale, Kato and Majda. 
 for small examples. A spectral method reaches 10⁻¹¹; turbulent flows are out of reach, since the exponent grows with the steepness of the flow.
 Possible gains, not needed now: use a part of `D ≥ 4π²S` as damping (a smaller threshold pays for it); treat the mean apart.
 
-## 4. An example with numbers
+## 4. Two examples with numbers
 
-`Example.lean`: `ν = 1`, start `u₀ = (sin 2πx₁, sin 2πx₂, sin 2πx₀)`, `w = e^(-4π²t) u₀`, `q = 0`, `T = 1/10`. With `g = e^(-4π²t)`: `G = 2πg`, `H = 4π²g`, `R = 4π²g⁴`, and
+Waves `(sin 2πx₁, sin 2πx₂, sin 2πx₀)` with a strength `a`, viscosity 1, in `Example.lean`.
+
+**These starts were in reach before, on paper.** Toromi's `global_of_strict_entry` asks `∑ |û(k)|/|k| < 2` (viscosity 1, period 2π). In those units the start is
+`(a/2π)(sin y₁, sin y₂, sin y₀)`: six waves with `|k| = 1` and `|û(k)| = a/4π`, sum `3a/2π`. That is 0.48 for `a = 1`, 0.14 for `a = 3/10`, and below 2 up to `a = 4π/3 ≈ 4.2`.
+(By `negative_h1_lattice` his bound on the total steepness is about `371 ν²` in our units; here it is `6π²a²`.) So the examples show how a certificate works, not a flow that nobody could settle.
+
+**Strength 3/10, from the trusted theorem** (`gentle_global`, by `ClayNavierStokes.space_certificate`):
+
+| `G` | `H` | `R` | `T` | `E/2` | left side of `h` | allowed | `∫‖∇u₀‖²` |
+|---|---|---|---|---|---|---|---|
+| 19/10 | 12 | 1/3 | 7/100 | 27/400 | `(7/100) e^2.282 ≈ 0.69`, in Lean `< 1` | 16 | in Lean `> 1.7`; the slow theorem allows 1 |
+
+**Strength 1, from the finer form** `certificate_global_log` (`waves_global`):
+
+Start `u₀ = (sin 2πx₁, sin 2πx₂, sin 2πx₀)`, `w = e^(-4π²t) u₀`, `q = 0`, `T = 1/10`. With `g = e^(-4π²t)`: `G = 2πg`, `H = 4π²g`, `R = 4π²g⁴`, and
 
     B = e^((2/π + 2)(1 - g) + 2t) (1/25 + (3/4)(1 - g⁴)),   largest value about 12.8, allowed 16.
 
 - `w` is not an exact flow, for any pressure (`not_exact`).
 - `∫‖∇u₀‖² > 19`, where `ns3d_slow_global` allows 1 (`waves_steep`).
 - The start changes along every line (`waves_change`), so the theorems on flows that are the same at every height do not give it.
-- **Room.** Little: with this `w` and bounds of this form, waves a tenth stronger do not pass. The constant form (`certificate_global`) does not reach strength 1: its exponent would be `(8π + 8π² + 1) · 3/4`, about 79. By hand, it reaches strength 0.35.
+- **Room.** Little: with this `w` and bounds of this form, waves a tenth stronger do not pass. The constant form (`certificate_global`) does not reach strength 1: its exponent would be `(8π + 8π² + 1) · 3/4`, about 79. By hand, it reaches strength 0.35; it is used above for 3/10.
 
 ## 5. Lemmas, hardest first: all proved
 
@@ -110,6 +124,6 @@ the trusted pair is `lean/LeanBoard/{Statements,Proofs}/SpaceCertificate.lean` (
 | **C**, **C1**, **C2** | `certificate`, `certificate_const`, `certificate_global`, `certificate_global_log` | `Theorem.lean` | section 1 |
 | **C3** | `ball`, `global_open` | `Ball.lean` | the starts whose flow is smooth for ever form an open set in H¹ |
 | Test | `stirred_global` | `Test.lean` | starts too steep for `ns3d_slow_global` that change along each axis, by the certificate |
-| Example | `waves_global` | `Example.lean` | section 4 |
+| Examples | `gentle_global`, `waves_global` | `Example.lean` | section 4 |
 
-**What the test does not show.** Its approximate flow is an exact one (`r = 0`), and the size of `δ` is not computed. The example of section 4 has both, `r ≠ 0` and numbers.
+**What the test does not show.** Its approximate flow is an exact one (`r = 0`), and the size of `δ` is not computed. The examples of section 4 have both, `r ≠ 0` and numbers.
