@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fractions as coordinates: Only squares live on graph paper · Human Needed</title><meta name="description" content="Question 6 of 9. Must both coordinates of every corner be fractions, with whole numbers as a special case?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#8a3324;--ad:#f2b09c"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">53 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 53 known theorems</p><ol><li><span>Statement in Lean</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 53</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:53"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">7 of 7 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/lattice-polygons/">1 The claim</a></li><li><a href="/human-needed/lattice-polygons/compare/">2 Compare</a></li><li><a href="/human-needed/lattice-polygons/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Only squares live on graph paper. <strong>Question 6 of 9</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Fractions as coordinates</h1>
+<div class="far" aria-hidden="true"><i style="width:67%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>Suppose that <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;both coordinates of every corner<span class="vh"> (end of a) </span></mark> are <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;fractions.<span class="vh"> (end of b) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> lattice_polygons</span> {n : ℕ} [NeZero n] {v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)} (hv : IsRegularPolygon v)
+    (hq : <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>∀ k i,<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>∃ q : ℚ, v k i = q<span class="vh"> (end of b) </span></mark>) : n = <span class="h1">4</span></code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>v k i</code> is a coordinate of the corner <span class="keep"><math><mi>k</mi></math>:</span> <math><mi>i</mi></math> is 0 for the first and 1 for the second. <code>ℚ</code> is the set of all fractions, such as <span class="keep"><math><mrow><mn>3</mn><mi>/</mi><mn>4</mn></mrow></math>.</span> <code>hq</code> is only a name for the condition.</p>
+<figure class="pic"><svg viewBox="0 0 320 204" role="img" aria-label="A triangle on graph paper with three sides of the length 4. Two corners are on crossings. The top corner lies between two lines, at the height 3.46."><path class="off" d="M66.0 170.0 L66.0 34.0"/><path class="off" d="M100.0 170.0 L100.0 34.0"/><path class="off" d="M134.0 170.0 L134.0 34.0"/><path class="off" d="M168.0 170.0 L168.0 34.0"/><path class="off" d="M202.0 170.0 L202.0 34.0"/><path class="off" d="M236.0 170.0 L236.0 34.0"/><path class="off" d="M270.0 170.0 L270.0 34.0"/><path class="off" d="M66.0 170.0 L270.0 170.0"/><path class="off" d="M66.0 136.0 L270.0 136.0"/><path class="off" d="M66.0 102.0 L270.0 102.0"/><path class="off" d="M66.0 68.0 L270.0 68.0"/><path class="off" d="M66.0 34.0 L270.0 34.0"/><path class="line strong" d="M100.0 170.0 L236.0 170.0 L168.0 52.2 Z"/><g class="dot"><circle cx="100.0" cy="170.0" r="4"/></g><g class="dot"><circle cx="236.0" cy="170.0" r="4"/></g><g class="dot"><circle cx="168.0" cy="52.2" r="4"/></g><text x="96" y="190" text-anchor="middle" class="num">(0, 0)</text><text x="240" y="190" text-anchor="middle" class="num">(4, 0)</text><path class="line dash" d="M176.0 52.2 L276.0 52.2"/><text x="280" y="57.220545085316346" text-anchor="start" class="num">3.46…</text></svg>
+<figcaption>A triangle with three sides of the length 4. Its top corner misses the crossings. The height is the root of 12, about 3.46, and this is no fraction.</figcaption></figure>
+<details class="signs"><summary>The definition of <code>IsRegularPolygon</code></summary><p>The <math><mi>n</mi></math> points <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from <math><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></math> back to <span class="keep"><math><msub><mi>v</mi><mn>0</mn></msub></math>.</span> Regular stars meet this too.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsRegularPolygon in Lean"><code><span class="h2">def</span><span class="h4"> IsRegularPolygon</span> {n : ℕ} [NeZero n] (v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)) : <span class="h2">Prop</span> :=
+<span class="h1">  3</span> ≤ n ∧ (∀ j k, v j = v k → j = k) ∧ (∃ c, ∃ r : ℝ, ∀ k, dist (v k) c = r) ∧ ∃ s : ℝ, ∀ k, dist (v k) (v (k + <span class="h1">1</span>)) = s</code></pre></details>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mrow><msub><mi>v</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow></math> be the corners of a regular polygon in the plane, with <span class="keep"><math><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow></math>.</span> Suppose that both coordinates of every corner are fractions. Then <span class="keep"><math><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math>:</span> the polygon is a square.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>dist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> a real number.</dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>ℚ</code></p><p>Fractions are allowed, not only whole numbers.</p><p>Whole numbers are fractions too. So the crossings on graph paper are one case of this.</p></div>
+<section class="ask"><h2>Must both coordinates of every corner be fractions, with whole numbers as a special case?</h2>
+<div id="card" data-js hidden data-key="9d3ef7abc4ebb16b" data-n="6" data-next="/human-needed/lattice-polygons/answer/7/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/lattice-polygons/answer/7/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/lattice-polygons/answer/5/">Back</a> <a href="/human-needed/lattice-polygons/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/lattice-polygons/">the proof, explained</a>.</p></footer>
+</body></html>

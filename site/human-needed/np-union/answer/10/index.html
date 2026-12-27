@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“Or” stays in NP: “Or” and “and” of two questions in NP are in NP · Human Needed</title><meta name="description" content="Question 10 of 14. Is it claimed that a yes of “A or B” can be confirmed quickly, and not that it can be found quickly?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#20607a;--ad:#93cfe8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">53 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 53 known theorems</p><ol><li><span>Statement in Lean</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 53</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:53"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">7 of 7 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/np-union/">1 The claim</a></li><li><a href="/human-needed/np-union/compare/">2 Compare</a></li><li><a href="/human-needed/np-union/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">“Or” and “and” of two questions in NP are in NP. <strong>Question 10 of 14</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">“Or” stays in NP</h1>
+<div class="far" aria-hidden="true"><i style="width:71%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>Then this question <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;is in NP too:<span class="vh"> (end of a) </span></mark> each yes can be confirmed in polynomial time, with a short certificate.</p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> np_union_inter</span> {A B : DecisionProblem} (hA : A ∈ NP) (hB : B ∈ NP) :
+    (<span class="h2">fun</span> x => A x || B x) <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>∈ NP<span class="vh"> (end of a) </span></mark> ∧ (<span class="h2">fun</span> x => A x &#x26;&#x26; B x) ∈ NP</code></pre></div>
+<p><strong>How to read the marked part.</strong> Why? The certificate begins with one more bit. It says whose certificate follows. Then the checker of <math><mi>A</mi></math> or of <math><mi>B</mi></math> does the work. A certificate that is too long is cut first.</p>
+<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>NP</code></p><p>The decision problems <math><mi>L</mi></math> with a polynomial <math><mi>p</mi></math> and a checker <math><mi>R</mi></math> that runs in polynomial time. For every <math><mi>x</mi></math> the answer is yes exactly when <math><mi>R</mi></math> accepts <math><mi>x</mi></math> with some <math><mi>w</mi></math> of length at most <span class="keep"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NP in Lean"><code><span class="h2">def</span><span class="h4"> NP</span> : Set DecisionProblem :=
+  { L | ∃ p : Polynomial ℕ, ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTimeVerifier R ∧
+      ∀ x, L x = <span class="h1">true</span> ↔
+        ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) = <span class="h1">true</span> }</code></pre></div>
+<figure class="pic"><svg viewBox="0 0 320 188" role="img" aria-label="The certificate 0101 begins with 0. Its rest 101 goes to the checker of A. The certificate 101 begins with 1. Its rest 01 goes to the checker of B."><text x="4" y="84" text-anchor="start" class="num">first bit?</text><path class="line strong" d="M44.0 68.0 L84.0 48.0"/><path class="line strong" d="M77.0 47.7 L84.0 48.0 L80.0 53.7"/><path class="line strong" d="M44.0 92.0 L84.0 138.0"/><path class="line strong" d="M82.5 131.2 L84.0 138.0 L77.4 135.6"/><text x="50" y="50" text-anchor="middle" class="num">0</text><rect class="hit" x="92" y="34" width="22" height="26" rx="4"/><text x="103" y="52" text-anchor="middle" class="num">0</text><rect class="in" x="118" y="34" width="22" height="26" rx="4"/><text x="129" y="52" text-anchor="middle" class="num">1</text><rect class="in" x="142" y="34" width="22" height="26" rx="4"/><text x="153" y="52" text-anchor="middle" class="num">0</text><rect class="in" x="166" y="34" width="22" height="26" rx="4"/><text x="177" y="52" text-anchor="middle" class="num">1</text><path class="line" d="M194 47 H226 M220 43 L226 47 L220 51"/><rect class="off" x="230" y="27" width="84" height="40" rx="4"/><text x="272" y="52" text-anchor="middle" class="num">asks A</text><text x="92" y="80" text-anchor="start">rest for A: 101</text><text x="50" y="122" text-anchor="middle" class="num">1</text><rect class="hit" x="92" y="126" width="22" height="26" rx="4"/><text x="103" y="144" text-anchor="middle" class="num">1</text><rect class="in" x="118" y="126" width="22" height="26" rx="4"/><text x="129" y="144" text-anchor="middle" class="num">0</text><rect class="in" x="142" y="126" width="22" height="26" rx="4"/><text x="153" y="144" text-anchor="middle" class="num">1</text><path class="line" d="M194 139 H226 M220 135 L226 139 L220 143"/><rect class="off" x="230" y="119" width="84" height="40" rx="4"/><text x="272" y="144" text-anchor="middle" class="num">asks B</text><text x="92" y="172" text-anchor="start">rest for B: 01</text></svg>
+<figcaption>Two certificates for “A or B”. The first bit is new. If it is 0, the rest is for the checker of A. If it is 1, the rest is for the checker of B.</figcaption></figure>
+<figure class="pic"><svg viewBox="0 0 320 150" role="img" aria-label="The certificate 011. Without the cut the checker of A gets 11 and says yes. With the cut it gets 1 and says no."><text x="8" y="18" text-anchor="start" class="num">without a cut</text><rect class="hit" x="8" y="28" width="22" height="26" rx="4"/><text x="19" y="46" text-anchor="middle" class="num">0</text><rect class="in" x="34" y="28" width="22" height="26" rx="4"/><text x="45" y="46" text-anchor="middle" class="num">1</text><rect class="in" x="58" y="28" width="22" height="26" rx="4"/><text x="69" y="46" text-anchor="middle" class="num">1</text><path class="line" d="M100 41 H140 M134 37 L140 41 L134 45"/><text x="148" y="46" text-anchor="start">A’s checker says yes</text><text x="8" y="92" text-anchor="start" class="num">with the cut</text><rect class="hit" x="8" y="102" width="22" height="26" rx="4"/><text x="19" y="120" text-anchor="middle" class="num">0</text><rect class="in" x="34" y="102" width="22" height="26" rx="4"/><text x="45" y="120" text-anchor="middle" class="num">1</text><path class="line strong" d="M59 98 V132"/><rect class="off" x="64" y="102" width="22" height="26" rx="4"/><text x="75" y="120" text-anchor="middle" class="num">1</text><path class="line" d="M100 115 H140 M134 111 L140 115 L134 119"/><text x="148" y="120" text-anchor="start">A’s checker says no</text></svg>
+<figcaption>Why there is a cut. A allows certificates of 1 bit at most. Its checker accepts all with two bits, and these do not count. Without the cut, one of them would trick us.</figcaption></figure>
+<details class="signs"><summary>The definition of <code>DecisionProblem</code></summary><p>A decision problem: a rule that gives an answer, yes (<code>true</code>) or no (<code>false</code>), to every finite string of bits.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of DecisionProblem in Lean"><code><span class="h2">abbrev</span><span class="h4"> DecisionProblem</span> := List Bool → Bool</code></pre></details>
+<details class="signs"><summary>The definition of <code>IsPolyTimeVerifier</code></summary><p>The same for a question about two strings <math><mi>x</mi></math> and <span class="keep"><math><mi>w</mi></math>.</span> They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeVerifier in Lean"><code><span class="h2">def</span><span class="h4"> IsPolyTimeVerifier</span> (R : (List Bool × List Bool) → Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingProd
+      (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+    Computability.encodingBoolBool.encode
+    R)</code></pre></details>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mi>A</mi></math> and <math><mi>B</mi></math> be yes-or-no questions about finite strings of bits, and let both be in NP: a yes can be confirmed in polynomial time with a certificate of polynomial length. Then the question “is the answer of <math><mi>A</mi></math> or of <math><mi>B</mi></math> yes?” is in NP, and the question “are the answers of <math><mi>A</mi></math> and of <math><mi>B</mi></math> both yes?” is in NP.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>fun x =&gt; …</code></dt><dd>The function <math><mrow><mi>x</mi><mo>↦</mo><mi>…</mi></mrow></math></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+
+<div class="miss changes"><p><strong>This changes the meaning:</strong> <code>B x) ∈ NP ∧</code></p><p>Nobody finds a certificate here.</p><p>A machine only tests one that is given. The claim says nothing about how to find one, or how long that takes.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>A x ||</code></p><p>The two checkers may have different limits.</p><p>Each has its own time and its own length of certificate. The new checker needs one limit that is enough for both.</p></div>
+<section class="ask"><h2>Is it claimed that a yes of “A or B” can be confirmed quickly, and not that it can be found quickly?</h2>
+<div id="card" data-js hidden data-key="da5ea77bbc44b3e4" data-n="10" data-next="/human-needed/np-union/answer/11/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/np-union/answer/11/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/np-union/answer/9/">Back</a> <a href="/human-needed/np-union/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/np-union/">the proof, explained</a>.</p></footer>
+</body></html>
