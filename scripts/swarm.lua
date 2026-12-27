@@ -76,16 +76,9 @@ local function count_history(journal, me)
   end
   return mine, all
 end
-local function active(p, me)
-  local n = 0
-  for w in (read(TMP .. "/workers.txt") or ""):gmatch("[^\n]+") do
-    if w ~= me and read(TMP .. "/active/" .. w) == key(p) then n = n + 1 end
-  end
-  return n
-end
 
 -- What to try next. Fewest own tries first; a slow worker (`after` > 0) prefers lemmas that others have
--- already failed on; then the lemma with the fewest workers on it.
+-- already failed on.
 local function better(a, b)
   for i = 1, #a do if a[i] ~= b[i] then return a[i] < b[i] end end
   return false
@@ -128,7 +121,7 @@ local function needed(p, held, live)
   return live[name] and not held[name] and not solved(p)
 end
 
-local function choose(me, w)
+local function choose(me, w, busy)
   local mine, all = count_history(read(DIR .. "/attempts.jsonl"), me)
   -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
   -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
@@ -136,14 +129,14 @@ local function choose(me, w)
   local best, rank, later
   for i, p in ipairs(current()) do
     local n = name_of(p)
-    if not needed(p, held, live) then goto skip end
+    if busy[p] or not needed(p, held, live) then goto skip end
     local m, others = mine[n] or 0, (all[n] or 0) - (mine[n] or 0)
     -- A replay worker hands in answers written beforehand (for example outlines by a planner), one file per try.
     if w.style == "replay" and not read(TMP .. "/replay/" .. me) and not read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. (m + 1) .. ".txt") then goto skip end
     if m < w.attempts and ready(p) then
       -- `strict`: two workers share one model, so the slow one leaves it to the quick one until enough tries failed.
       if w.strict and others < w.after then later = p; goto skip end
-      local r = { others < w.after and 1 or 0, order[n] and order[n].pos or math.huge, m, active(p, me), i }
+      local r = { others < w.after and 1 or 0, order[n] and order[n].pos or math.huge, m, i }
       if not rank or better(r, rank) then best, rank = p, r end
     end
     ::skip::
@@ -367,13 +360,28 @@ local function record_plan(id, parent, count, dropped)
   for k = 1, count do gaps[k] = ('"sub/%s.%d"'):format(id, k) end
   local line = ('{"id":"%s","parent":"%s","gaps":[%s],"at":"%s","dropped":%s}\n')
     :format(id, name_of(parent), table.concat(gaps, ","), os.date("!%Y-%m-%dT%H:%M:%SZ"), tostring(dropped))
-  local journal = assert(io.open(path(DIR .. "/plans.jsonl"), "a"))
-  assert(journal:write(line))
-  assert(journal:close())
+  local journal = DIR .. "/plans.jsonl"
+  local out, rc = run("flock -o " .. q(TMP .. "/plans.lock") .. " sh -ec "
+    .. q("printf '%s' " .. q(line) .. " >> " .. q(journal)))
+  assert(rc == 0, "could not record swarm plan: " .. out)
+end
+
+-- Hold one lock across the index updates. Each rename gives readers a complete file.
+local function append_indexes(lock, updates)
+  local commands = {}
+  for _, update in ipairs(updates) do
+    local file, line = q(update[1]), q(update[2])
+    local temporary = q(update[1] .. ".new")
+    commands[#commands + 1] = "if [ -e " .. file .. " ]; then cat " .. file .. "; fi > " .. temporary
+    commands[#commands + 1] = "printf '%s' " .. line .. " >> " .. temporary
+    commands[#commands + 1] = "mv -f -- " .. temporary .. " " .. file
+  end
+  return "flock -o " .. q(lock) .. " sh -ec " .. q(table.concat(commands, "\n"))
 end
 
 local function try_sketch(me, p, file, a, b, decl, ns, text)
   if depth(p) >= MAX_DEPTH then return nil, "This lemma is already a part of a part: prove it in full, without `sorry`." end
+  -- The worker holds the job lock for p through the count update and publication.
   local n = tonumber(read(TMP .. "/sketch/" .. key(p) .. ".count") or "0") or 0
   if n >= MAX_OUTLINES then return nil, "Enough outlines of this lemma are waiting: prove it in full, without `sorry`." end
   local body, err, helpers = proof_of((text:gsub("%f[%w_]sorry%f[^%w_]", "SKETCHGAP")), decl)
@@ -430,20 +438,21 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   write(TMP .. "/sketch/" .. key(p) .. ".count", tostring(n))
   write(TMP .. "/sketch/" .. id .. ".lean", outline)
   write(TMP .. "/sketch/" .. id .. ".head", head); write(TMP .. "/sketch/" .. id .. ".tail", tail)
-  local f = assert(io.open(path(TMP .. "/subs.txt"), "a"))
+  local parts = {}
   for k, st in ipairs(said) do
     local part = TMP .. "/sub/" .. id .. "." .. k .. ".lean"
     write(part, head .. sketch.stub(names[k], st) .. tail)
     write(TMP .. "/sketch/" .. id .. "." .. k .. ".stub", sketch.stub(names[k], st))
-    f:write(part .. "\n")
+    parts[#parts + 1] = part .. "\n"
   end
-  f:close()
-  f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
+  if hit then write(TMP .. "/sketch/" .. id .. ".failed", "") end
   record_plan(id, p, #said, hit ~= nil)
-  if hit then
-    write(TMP .. "/sketch/" .. id .. ".failed", "")
-    return nil, hit
-  end
+  local out, rc = run(append_indexes(TMP .. "/sketch.lock", {
+    { TMP .. "/subs.txt", table.concat(parts) },
+    { TMP .. "/sketches.txt", id .. "\t" .. p .. "\t" .. #said .. "\n" },
+  }))
+  assert(rc == 0, "could not publish sketch indexes: " .. out)
+  if hit then return nil, hit end
   return #said
 end
 
@@ -487,7 +496,14 @@ local function assemble_all(commit)
   end
 end
 
-local function worker(me, minutes, commit)
+local JOB_BUSY = 75
+local function reserve(lock, command)
+  local _, status, code = os.execute("cd " .. q(ROOT) .. " && flock -n -E " .. JOB_BUSY
+    .. " -o " .. q(lock) .. " " .. command)
+  return status == "exit" and code or 128 + code
+end
+
+local function worker(me, stop, commit, job, expected_try)
   math.randomseed(os.time(), #me)
   local fleet = DIR .. "/fleet.json"
   local get = function(k, d) return field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|." .. k .. " // " .. d) end
@@ -497,99 +513,121 @@ local function worker(me, minutes, commit)
     notes = get("reads_notes", "false") == "true", complete = get("complete", "null") ~= "null" and get("complete", '""') or nil, sketch = get("sketch", "false") == "true", strict = get("strict", "false") == "true", extra = field(fleet, ".workers[]|select(.name==" .. '"' .. me .. '"' .. ")|(.extra // {})|tojson") }
   assert(w.style == "auto" or allowed(w.url), "only the Tillandsias inference service or the forge's router is allowed")
   if w.style == "auto" then w.rounds, w.attempts = #AUTOMATIC, 1 end
-  local stop, failures, waiting = os.time() + 60 * minutes, 0, false
-  while os.time() < stop do
-    local p, try = choose(me, w)
-    if not p then break end
-    if w.style ~= "auto" and w.style ~= "replay" and not loaded(w) then
-      -- Models take turns on the card: a worker waits for the shift in which its model is loaded.
-      if not waiting then print(me, "waiting for its model to be loaded"); waiting = true end
-      run("sleep 30"); goto next
-    end
-    waiting = false
-    if try == "later" then run("sleep 20"); goto next end
-    if not needed(p) then goto next end
-    write(TMP .. "/active/" .. me, key(p))
-    local name = name_of(p)
-    local file, rc = lemma_text(p, commit); assert(rc == 0 and file, "no such file: " .. p)
-    local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. p)
-    local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
-    local ns = file:match("\nnamespace (%S+)")
-    local doc_text = file:match("Paper proof%.(.-)%-/") or ""
-    slow = 0
-    local t0, tokens, cut, rounds, result, pause, credit = os.time(), 0, 0, 0, "failed", nil, nil
-    local messages
-    if w.style == "steps" then
-      local whole
-      result, whole, rounds, tokens, pause = steps(me, w, p, file, a, b, decl, ns, stop)
-      if result == "proved" then result = accept(me, p, whole) end
-    elseif w.style ~= "auto" then
-      local system, task = prompts.request(w.model, file, doc_text, SYSTEM)
-      task = task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc_text:sub(1, 250))
-      local notes = w.notes and read(TMP .. "/notes/" .. key(p))
-      if notes then task = task .. "\n\nA colleague's last try, which Lean rejected. Use what is right in it, or take another way:\n" .. notes end
-      messages = add(me, system and add(me, "[]", "system", system) or "[]", "user", task)
-    end
-    for round = 1, w.style == "steps" and 0 or w.rounds do
-      if not needed(p) then result = "dropped"; break end
-      rounds = round
-      local body, err, helpers, text
-      if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
+  local failures, waiting, busy = 0, false, {}
+  if not job then
+    assert(select(2, run("mkdir -p " .. q(TMP .. "/jobs"))) == 0)
+    while os.time() < stop do
+      local p, attempt = choose(me, w, busy)
+      if not p and not next(busy) then break end
+      if not p or attempt == "later" then
+        busy = {}
+        run("sleep 5")
+      elseif w.style ~= "auto" and w.style ~= "replay" and not loaded(w) then
+        if not waiting then print(me, "waiting for its model to be loaded"); waiting = true end
+        run("sleep 30")
       else
-        local n, reason
-        if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. try .. ".txt") or read(TMP .. "/replay/" .. me) or "", 0, "stop"
-        else text, n, reason, pause = ask(me, w, messages, p) end
-        tokens = tokens + n
-        if not text then result = reason == "dropped" and "dropped" or "service"; break end
-        if not needed(p) then result = "dropped"; break end
-        if reason == "length" then cut = cut + 1 end
-        body, err, helpers = proof_of(text, decl)
-        local bad = body and refused((helpers or "") .. "\n" .. body)
-        if bad then body, err = nil, "The proof uses `" .. bad .. "`, which is not allowed." end
-        if not body and w.sketch and err and err:find("`sorry`", 1, true) then
-          local parts, why = try_sketch(me, p, file, a, b, decl, ns, text)
-          if parts then result = "sketched"; print(me, name, "outline accepted, " .. parts .. " gaps are now lemmas of their own"); break end
-          err = why
+        waiting = false
+        local command = "lua " .. q(path("scripts/swarm.lua")) .. " job " .. q(me)
+          .. " " .. stop .. " " .. q(commit) .. " " .. q(p) .. " " .. attempt
+        local rc = reserve(TMP .. "/jobs/" .. key(p) .. ".lock", command)
+        if rc == JOB_BUSY then
+          busy[p] = true
+        else
+          busy = {}
+          if rc == 3 then
+            failures = failures + 1
+            if failures == 3 then os.exit(3) end
+            run("sleep 30")
+          elseif rc == 0 then
+            failures = 0
+          else
+            error("swarm job failed with exit status " .. rc .. ": " .. p)
+          end
         end
-      end
-      if body then
-        local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
-        local at = file:sub(1, start):match("()\n/%-%-.-%-/\n$") or start
-        local whole = file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1)
-        local ok, out = lean(me, whole, ns .. "." .. decl)
-        if ok then
-          result = accept(me, p, whole)
-          if w.style == "replay" and result == "proved" then credit = w.complete or w.model end
-          break
-        end
-        err = "Lean rejected it:\n" .. out:sub(1, 2500)
-        if w.style ~= "auto" then write(TMP .. "/notes/" .. key(p), "```lean\n" .. (helpers .. "\n" .. body):sub(1, 4000) .. "\n```\n" .. err:sub(1, 1500)) end
-      end
-      if text then
-        messages = add(me, messages, "assistant", text:gsub("<think>.-</think>", ""):sub(1, 6000))
-        messages = add(me, messages, "user", err .. (round < w.rounds and experts(question_after(err)) or "")
-          .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
       end
     end
-    write(TMP .. "/active/" .. me, "")
-    if (result == "failed" or result == "service") and not needed(p) then result = "dropped" end
-    if result == "service" and pause then
-      print(me, name, "no room for the model right now, waiting " .. pause .. " s")
-      run("sleep " .. pause)
-    elseif result == "service" then
-      -- Says nothing about the model, so no attempt is recorded. Three in a row end this worker.
-      failures = failures + 1
-      print(me, name, "no answer from the inference service (" .. failures .. ")")
-      if failures == 3 then os.exit(3) end
-      run("sleep 30")
+    return
+  end
+  -- Recheck after acquiring the lock: another worker may have finished since selection.
+  local p, try = job, expected_try
+  local mine = count_history(read(DIR .. "/attempts.jsonl"), me)
+  if os.time() >= stop or (mine[name_of(p)] or 0) + 1 ~= try or not needed(p) or not ready(p) then
+    return
+  end
+  local name = name_of(p)
+  local file, rc = lemma_text(p, commit); assert(rc == 0 and file, "no such file: " .. p)
+  local a, b = file:find(":= by\n  sorry\n", 1, true); assert(a, "expected one sorry in " .. p)
+  local decl = file:sub(1, a):match(".*\ntheorem ([^%s({%[:]+)")
+  local ns = file:match("\nnamespace (%S+)")
+  local doc_text = file:match("Paper proof%.(.-)%-/") or ""
+  slow = 0
+  local t0, tokens, cut, rounds, result, pause, credit = os.time(), 0, 0, 0, "failed", nil, nil
+  local messages
+  if w.style == "steps" then
+    local whole
+    result, whole, rounds, tokens, pause = steps(me, w, p, file, a, b, decl, ns, stop)
+    if result == "proved" then result = accept(me, p, whole) end
+  elseif w.style ~= "auto" then
+    local system, task = prompts.request(w.model, file, doc_text, SYSTEM)
+    task = task .. experts(file:sub(1, a - 1):match("\n(theorem .*)$") .. " " .. doc_text:sub(1, 250))
+    local notes = w.notes and read(TMP .. "/notes/" .. key(p))
+    if notes then task = task .. "\n\nA colleague's last try, which Lean rejected. Use what is right in it, or take another way:\n" .. notes end
+    messages = add(me, system and add(me, "[]", "system", system) or "[]", "user", task)
+  end
+  for round = 1, w.style == "steps" and 0 or w.rounds do
+    if not needed(p) then result = "dropped"; break end
+    rounds = round
+    local body, err, helpers, text
+    if w.style == "auto" then body, helpers = AUTOMATIC[round], ""
     else
-      failures = 0
-      local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
-      f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"too_slow":%d,"seconds":%d,"at":"%s"}\n')
-        :format(name, me, credit or w.model, try, result, rounds, tokens, cut, slow, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
-      print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
+      local n, reason
+      if w.style == "replay" then text, n, reason = read(TMP .. "/replay/" .. me .. "/" .. key(p) .. "." .. try .. ".txt") or read(TMP .. "/replay/" .. me) or "", 0, "stop"
+      else text, n, reason, pause = ask(me, w, messages, p) end
+      tokens = tokens + n
+      if not text then result = reason == "dropped" and "dropped" or "service"; break end
+      if not needed(p) then result = "dropped"; break end
+      if reason == "length" then cut = cut + 1 end
+      body, err, helpers = proof_of(text, decl)
+      local bad = body and refused((helpers or "") .. "\n" .. body)
+      if bad then body, err = nil, "The proof uses `" .. bad .. "`, which is not allowed." end
+      if not body and w.sketch and err and err:find("`sorry`", 1, true) then
+        local parts, why = try_sketch(me, p, file, a, b, decl, ns, text)
+        if parts then result = "sketched"; print(me, name, "outline accepted, " .. parts .. " gaps are now lemmas of their own"); break end
+        err = why
+      end
     end
-    ::next::
+    if body then
+      local start = file:sub(1, a):find("\ntheorem [^\n]*" .. decl:gsub("%p", "%%%0"))
+      local at = file:sub(1, start):match("()\n/%-%-.-%-/\n$") or start
+      local whole = file:sub(1, at) .. helpers .. "\n" .. file:sub(at + 1, a - 1) .. ":= by\n" .. body .. "\n" .. file:sub(b + 1)
+      local ok, out = lean(me, whole, ns .. "." .. decl)
+      if ok then
+        result = accept(me, p, whole)
+        if w.style == "replay" and result == "proved" then credit = w.complete or w.model end
+        break
+      end
+      err = "Lean rejected it:\n" .. out:sub(1, 2500)
+      if w.style ~= "auto" then write(TMP .. "/notes/" .. key(p), "```lean\n" .. (helpers .. "\n" .. body):sub(1, 4000) .. "\n```\n" .. err:sub(1, 1500)) end
+    end
+    if text then
+      messages = add(me, messages, "assistant", text:gsub("<think>.-</think>", ""):sub(1, 6000))
+      messages = add(me, messages, "user", err .. (round < w.rounds and experts(question_after(err)) or "")
+        .. "\nFix the proof and reply with the whole corrected proof in one ```lean block.")
+    end
+  end
+  if (result == "failed" or result == "service") and not needed(p) then result = "dropped" end
+  if result == "service" and pause then
+    print(me, name, "no room for the model right now, waiting " .. pause .. " s")
+    run("sleep " .. pause)
+  elseif result == "service" then
+    -- Says nothing about the model, so no attempt is recorded. Three in a row end this worker.
+    print(me, name, "no answer from the inference service")
+    os.exit(3)
+  else
+    local f = assert(io.open(path(DIR .. "/attempts.jsonl"), "a"))
+    f:write(('{"lemma":"%s","worker":"%s","model":"%s","attempt":%d,"result":"%s","rounds":%d,"tokens":%d,"cut_off":%d,"too_slow":%d,"seconds":%d,"at":"%s"}\n')
+      :format(name, me, credit or w.model, try, result, rounds, tokens, cut, slow, os.time() - t0, os.date("!%Y-%m-%dT%H:%M:%SZ"))); f:close()
+    print(me, name, "attempt " .. try, result, rounds .. " rounds", tokens .. " tokens", (os.time() - t0) .. " s")
   end
 end
 
@@ -631,13 +669,11 @@ local commands = {}
 function commands.start()
   local minutes = tonumber(arg[2] or "25")
   local commit = read(TMP .. "/commit")
-  run("mkdir -p " .. TMP .. "/sketch " .. TMP .. "/sub " .. TMP .. "/replay " .. TMP .. "/solved " .. TMP .. "/notes " .. TMP .. "/active " .. TMP .. "/chat " .. TMP .. "/check " .. TMP .. "/log")
+  run("mkdir -p " .. TMP .. "/sketch " .. TMP .. "/sub " .. TMP .. "/replay " .. TMP .. "/solved " .. TMP .. "/notes " .. TMP .. "/chat " .. TMP .. "/check " .. TMP .. "/log")
   if not commit then commit = run("git rev-parse HEAD"):gsub("%s", ""); write(TMP .. "/commit", commit) end
   local names = run("jq -r '.workers[]|select(.off|not)|.name' " .. q(DIR .. "/fleet.json"))
-  write(TMP .. "/workers.txt", names)
   local pids = {}
   for me in names:gmatch("[^\n]+") do
-    write(TMP .. "/active/" .. me, "")
     local pid = run("lua " .. q(arg[0]) .. " worker " .. q(me) .. " " .. minutes .. " " .. commit .. " >> " .. q(TMP .. "/log/" .. me) .. " 2>&1 < /dev/null & echo $!")
     pids[#pids + 1] = pid:match("%d+")
   end
@@ -651,7 +687,8 @@ function commands.start()
   commands.report()
 end
 function commands.needed() os.exit(needed(arg[2]) and 0 or 1) end
-function commands.worker() worker(arg[2], tonumber(arg[3]), arg[4]) end
+function commands.worker() worker(arg[2], os.time() + 60 * tonumber(arg[3]), arg[4]) end
+function commands.job() worker(arg[2], tonumber(arg[3]), arg[4], arg[5], tonumber(arg[6])) end
 function commands.report()
   local f = q(DIR .. "/attempts.jsonl")
   print("worker | attempts | proved | dropped | replies cut off | tokens | minutes")
@@ -663,6 +700,33 @@ function commands.report()
   io.write((run("jq -rs '[.[]|select(.result==\"proved\")][]|[.lemma,.worker,.at]|join(\" | \")' " .. f)))
 end
 commands["self-test"] = function()
+  -- Run the competing process while the first process still holds the same lock.
+  local lock = os.tmpname()
+  local first = reserve(lock, "sh -c " .. q(
+    "flock -n -E " .. JOB_BUSY .. " " .. q(lock) .. " true; test $? -eq " .. JOB_BUSY))
+  local after = reserve(lock, "true")
+  os.remove(lock)
+  assert(first == 0 and after == 0, "a job lock must exclude a second process and release on exit")
+  print("ok: job reservations exclude a second process and release on exit")
+  local _, mkdir_rc = run("mkdir -p " .. q(TMP))
+  assert(mkdir_rc == 0)
+  local directory, mktemp_rc = run("mktemp -d " .. q(TMP .. "/index-test.XXXXXX"))
+  assert(mktemp_rc == 0)
+  directory = directory:gsub("%s+$", "")
+  local index = directory .. "/index"
+  local function publish(line)
+    return append_indexes(index .. ".lock", { { index, line }, { index .. ".second", line } })
+  end
+  local _, published = run(publish("first\n") .. " & first=$!\n"
+    .. publish("second\n") .. " & second=$!\nwait \"$first\" && wait \"$second\"")
+  local lines, mirror = read(index), read(index .. ".second")
+  os.remove(path(index))
+  os.remove(path(index .. ".second"))
+  os.remove(path(index .. ".lock"))
+  os.remove(path(directory))
+  assert(published == 0 and lines == mirror and (lines == "first\nsecond\n" or lines == "second\nfirst\n"),
+    "both sketch writers must publish complete indexes in the same order")
+  print("ok: two sketch writers publish complete indexes in the same order")
   local mine, all = count_history([[
 {"lemma":"P/A","worker":"one","result":"dropped"}
 {"lemma":"P/A","worker":"one","result":"sketched"}
