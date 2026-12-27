@@ -168,6 +168,7 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `windy` | | The same layers without wind and with it, and the integral of the squared speed for both |
 | `cubed` | | The time E / (2ν³), with the numbers read from the Lean, as a curve and a table for four viscosities |
 | `early` | | For two viscosities, a line of time: the part where trouble is not excluded, and the part where it cannot begin |
+| `carry` | | A certificate for f(x) serves for x: a string with a divisor as certificate, and one for which every certificate is refused |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
