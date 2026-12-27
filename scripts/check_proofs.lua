@@ -69,14 +69,20 @@ end
 
 -- Wraps a Lean command so that it notes its own start and end, and waits when the host has no memory for it just now
 -- (exit 69, `runtime_busy`: nothing ran, so there is no verdict to lose). After about 5 minutes it gives up as before.
+-- Lake repeats one harmless warning ("imports `Mathlib` ... designed for use with the module system") along every
+-- import path. That was 1.4 million lines, 250 MB, and it filled the /tmp of a forge (2026-12-27). Only that line is left out,
+-- while it is written; every other line stays, and the exit code is that of the command, not of the filter.
+local NOISE = "^warning: .*: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; "
+  .. "consider adding `module` to the start of this file$"
 local stamps = {}
 local function lean(cmd, name, attrs)
   local tmp = os.tmpname()
   stamps[#stamps + 1] = { tmp = tmp, name = name, attrs = attrs }
   local t = q(tmp)
-  return ("( n=0; while :; do s=$(date +%%s%%N); %s >%s.out 2>&1; rc=$?; e=$(date +%%s%%N); "
+  return ("( n=0; while :; do s=$(date +%%s%%N); { { %s; } 2>&1; echo $? >%s.rc; } | grep -v -e %s >%s.out; "
+    .. "rc=$(cat %s.rc); rc=${rc:-1}; e=$(date +%%s%%N); "
     .. "if [ $rc = 69 ] && [ $n -lt 20 ] && grep -q runtime_busy %s.out; then n=$((n+1)); sleep 15; else break; fi; done; "
-    .. "echo $s $e $rc $n >%s; cat %s.out; rm -f %s.out; exit $rc )"):format(cmd, t, t, t, t, t)
+    .. "echo $s $e $rc $n >%s; cat %s.out; rm -f %s.out %s.rc; exit $rc )"):format(cmd, t, q(NOISE), t, t, t, t, t, t, t)
 end
 -- True when the output says that Lean did not run at all (the host refused or could not start it): no verdict.
 local function not_run(out)
