@@ -64,6 +64,10 @@ in makedotfun/pvsnp (`f814137`, 27 November 2026), with Mathlib's machines. It s
 in PierreSenellart/descriptive-complexity (`675b430`, Apache 2.0). The reductions there are written in logic.
 cslib-frontier has the same form for SAT and three other problems in `Fagin/Ordered/Completeness.lean`, also with reductions in logic.
 
+[`not_polyTime_iff_P_ne_NP`](https://github.com/lefttosolve2/open-math-agents/blob/68bf044d7ab35bae89426f2b54bbc0418b7edcdd/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L5176)
+in open-math-agents (`68bf044d`, copy of 23 December 2026, by Sy-Zhang, with parts by others named there), with Mathlib's machines: explicit 3-SAT is outside P exactly when P ≠ NP.
+That is statement 1 for one language. It has two assumptions, `H1` and `H2`; both have their own proof files in the same project (we saw them, without `sorry`, and did not build them). `satL_complete`, just above it, says that this language is NP-complete.
+
 **As two halves.** One half is the definition of NP-complete. The other is "NP is closed under reductions". These have the second half:
 
 - cslib-frontier, `PolyTimeReducible.mem_NP` in `Classes/NP/Witness.lean`, line 359;
@@ -97,8 +101,8 @@ It defines P, NP and NP-complete. Its list of things to do says: "An NP complete
 - **Isabelle:** all of the Archive at `1ee6551`. Outside `Cook_Levin` we found neither statement.
 - **Rocq:** the two libraries of uds-psl. **Agda:** `desi-ivanov/agda-kp-np`, none found.
 - **Metamath, Mizar, HOL Light, ACL2:** our copies do not contain the word "NP-complete". So none found, 27 December 2026. Of ACL2 we have only a part.
-- **open-math-agents** (`8afc9a70`): not finished. Of 446 files whose names point to complexity classes, GitHub gave us 201 before it refused more. In those: none found.
-  They have single NP-complete problems, such as `univNPComplete` and `denseSatDec`. The other 245 files were not read.
+- **open-math-agents:** first (`8afc9a70`) GitHub gave us only 201 of 446 files. Then we found a full copy on our disk (`68bf044d`, 23 December 2026) and searched the text of all its 176,571 Lean files:
+  642 use words of this subject. A small program listed their statements about "P = NP" or "P ≠ NP". One is statement 1 for 3-SAT, see above. We found no statement for every B. Files added after 23 December were seen only in part.
 - **Not searched:** GitHub's search of all code, which needs an account, and the Palomar registry.
 - **Books:** the Isabelle file names items 2 and 3 of Theorem 2.8 in Arora and Barak, "Computational Complexity: A Modern Approach". We did not open the book.
 
