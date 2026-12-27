@@ -58,15 +58,15 @@ claims less for us and said so in the text.
 | ns-clay-definitions | Five tests of the definitions | Formal Conjectures, `const_solution` | Second test, part of the first | part |
 | ns-periodic-uniqueness | Every dimension, viscosity ≥ 0 | NavierStokesAndEuler, `classical_uniqueness_on_Icc` | Dimension 3, viscosity > 0 | exists |
 | ns-sobolev-six | L² gradient to L⁶ in space | Mathlib, `SobolevInequality` | General case | stronger |
-| mertens-first | log x + O(1) | Tau Ceti; PrimeNumberTheoremAnd; Mathlib PR 41394; Isabelle; HOL Light; Metamath | Explicit constants | stronger (was unknown) |
+| mertens-first | log x + O(1) | Tau Ceti; PrimeNumberTheoremAnd; Mathlib PR 41394; Isabelle; HOL Light; Metamath (`rplogsum`) | Explicit constants | stronger (was unknown) |
 | loomis-whitney | Dimension 3, for functions | BlowupZoo, `tripleSliceBound`; HOL Light | Same after squaring | exists (was unknown) |
-| polya-vinogradov | Primitive characters, some constant | Tau Ceti; grh-lean; Isabelle | Explicit; every non-principal character | stronger (was exists) |
-| mertens-second | Some M, error O(1/log x) | As for the first theorem, without HOL Light and Metamath | M identified, explicit error | stronger (was unknown) |
+| polya-vinogradov | Primitive characters, some constant | Tau Ceti; grh-lean; Isabelle; HOL Light | Explicit; every non-principal character | stronger (was exists) |
+| mertens-second | Some M, error O(1/log x) | As for the first theorem, without Metamath; HOL Light `MERTENS_RECIP` | M identified (not in HOL Light), explicit error | stronger (was unknown) |
 | smooth-extension | Smooth extension past an endpoint | NavierStokesAndEuler, `extension_contDiff` | Bounded derivatives instead of limits; more variables | exists |
 | zeta-zeros-near-height | Distinct zeros, Re s ≥ 1/2 | Tau Ceti; IEANTN, `zeta_local_zero_count` | Whole strip, with multiplicity | stronger (was unknown) |
 | liouville-space | Smooth bounded harmonic functions | Tau Ceti, `apply_eq_apply_of_bounded`; PDEAtlas | Two derivatives; values in a normed space | stronger (was part) |
-| zeta-zero-free-region | Ninth power of the logarithm | Tau Ceti; strongpnt; YinkaiYu; Isabelle | First power | stronger |
-| mertens-third | Some positive limit | Tau Ceti; PrimeNumberTheoremAnd; Mathlib PR 41394; Isabelle | Limit identified (Lean), with a rate | stronger (was unknown) |
+| zeta-zero-free-region | Ninth power of the logarithm | Tau Ceti; strongpnt; YinkaiYu; Isabelle; HOL Light `ZF_ZETA_LINE` (ninth power) | First power | stronger |
+| mertens-third | Some positive limit | Tau Ceti; PrimeNumberTheoremAnd; Mathlib PR 41394; Isabelle; HOL Light `MERTENS_PRODUCT_LOG` (a bound for the logarithm, constant not named) | Limit identified (Lean), with a rate | stronger (was unknown) |
 | zeta-classical-zero-free | First power of the logarithm | AxiomMath/DedekindZetaZeroFree (Oct 2026); Tau Ceti, strongpnt and others | No zeros with real part above 31/32; the others the same up to the constant | stronger (was exists) |
 
 Not proofs, though they look like it: the closed pull requests 2504, 2548, 2565, 2712, 2804, 3073, 3089, 3234 and 3320 of Formal
@@ -86,11 +86,31 @@ project (`413c156727`); Metamath `set.mm` (`8780e96268`); MathComp Analysis (`ad
 
 **Not searched or not reachable:**
 - GitHub code search needs a login that we did not have. A proof in a small repository with an unhelpful name can be missing here.
-- Mizar and Reservoir were not searched. For Rocq we searched only the two projects above.
+- Reservoir was not searched. For the other proof systems see section 3a.
 - `erdosproblems.com` answers but refuses automated reading. We used its public database (`teorth/erdosproblems`) instead.
 - `palomar-registry.org`, `projecteuclid.org`, `eudml.org`, `dlmf.nist.gov`, `encyclopediaofmath.org`, `mathworld.wolfram.com`, `terrytao.wordpress.com` and
   `aeb.win.tue.nl` could not be opened. That is why several references are to Wikipedia. A person should replace them with the papers.
   (On 26 December 2026 `aeb.win.tue.nl` opened, and we read its page on Johnson graphs.)
+
+## 3a. Other proof systems
+
+Since 27 December 2026 the search covers Isabelle, Rocq, HOL Light, Metamath and Mizar for all 34 theorems. Antigravity made it:
+`research/lean/prior-art-other-provers.md`. We read each find that is on a page in its source again: the statement, the commit, no gap in that file, and not
+inside a comment. Nothing was run. The label `formal` is about Lean only, so these finds do not change it.
+
+**What we changed in that report's reading:**
+
+| Entry | Find | Why it is less, or not on the page |
+|---|---|---|
+| mathlib-sperner | Mizar SIMPLEX1:46 and 47 | Any corners, but only repeated barycentric subdivision, so not every triangulation. "Part", not "yes" |
+| smooth-extension | HOL Light `SMOOTH_EXTENSION_PAST_HYPERPLANE` | The function must be 0 outside a bounded part of space. Values in ℝᴺ only. "Part", not "yes" |
+| ns-periodic-uniqueness | HOL Light `NS_PERIODIC_UNIQUENESS` | Three dimensions and ν > 0 only, up to a fixed time |
+| mertens-third | HOL Light `MERTENS_PRODUCT_LOG` | Our limit follows from it in a short step, done on paper only |
+| ns-energy-cancellation | HOL Light `NSE_FLUX_INTEGRAL_ZERO`, `NSPU_FLUX_INTEGRAL_ZERO` | Left out. They say that the integral of one derivative of the whole energy flux is 0. The term (u·∇)v is not isolated |
+| schur-fermat-mod-p | Isabelle `schur_number_4` | Left out. Four colours only, so neither the colouring theorem nor the statement modulo a prime |
+
+**Gaps:** the copy of the Mizar library that was read ends in 2012, so later articles can be missing. For Rocq, only four projects were read. For Isabelle, the
+Archive of Formal Proofs was read, and the main library mostly through its index. HOL4, ACL2, PVS, Agda and Idris were not searched.
 
 ## 4. How to repeat it
 

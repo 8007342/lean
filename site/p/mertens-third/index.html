@@ -49,7 +49,7 @@
 <p>Check it at: <a href="https://en.wikipedia.org/wiki/Mertens%27_theorems">Mertens’ theorems on Wikipedia</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Stated by one cloud agent (Claude) and proved by another. It uses our proof of the second theorem.</p>
-<p>Other Lean proofs: Several Lean projects prove more: that the number is e to the power of minus Euler’s constant, and how fast the product approaches it. We prove only that there is such a positive number. Isabelle has the rate, with the constant given by a sum over primes. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: Several Lean projects prove more: that the number is e to the power of minus Euler’s constant, and how fast the product approaches it. We prove only that there is such a positive number. Isabelle has the rate, with the constant given by a sum over primes. HOL Light has a closely related bound, for the primes between two numbers. Our theorem follows from it in a short step, which we did on paper only. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>a08898b7494abdb6e0926b93767328f6862c47d9418961884f821d9b67806c9d</code></dd></div>
@@ -264,13 +264,14 @@ git switch -c my-attempt 65e9b87</code></pre>
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-stronger">A stronger result is proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Stated by one cloud agent (Claude) and proved by another. It uses our proof of the second theorem.</p>
-<p><strong>Elsewhere.</strong> Several Lean projects prove more: that the number is e to the power of minus Euler’s constant, and how fast the product approaches it. We prove only that there is such a positive number. Isabelle has the rate, with the constant given by a sum over primes.</p>
-<p class="small">Searched on 23 December 2026.</p>
+<p><strong>Elsewhere.</strong> Several Lean projects prove more: that the number is e to the power of minus Euler’s constant, and how fast the product approaches it. We prove only that there is such a positive number. Isabelle has the rate, with the constant given by a sum over primes. HOL Light has a closely related bound, for the primes between two numbers. Our theorem follows from it in a short step, which we did on paper only.</p>
+<p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/SumPrimeReciprocals.lean">Mathlib: the sum of 1/p diverges</a>. It follows from this that the product tends to 0, without a rate.</li>
 <li><a href="https://github.com/TauCetiProject/TauCeti/blob/5bfb6b7ff5fb7804c4e02463a0f4598899a7fdb2/TauCeti/NumberTheory/Mertens/Basic.lean#L856">Tau Ceti: Mertens’ third theorem</a>. The limit, with its value. We read the statement in the source and did not build it.</li>
 <li><a href="https://github.com/leanprover-community/mathlib4/pull/41394">Mathlib pull request 41394</a>. All three theorems, by Terence Tao and others. Open, not merged. We read the statements and found no gap (“sorry”) in its files.</li>
 <li><a href="https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/471f10c8164d59ed782680c5cd5d884e632e43c9/PrimeNumberTheoremAnd/IEANTN/Mertens.lean">PrimeNumberTheoremAnd: Mertens</a>. All three theorems, at the last version that had this file. We read the statement in the source and did not build it.</li>
 <li><a href="https://github.com/isabelle-prover/mirror-afp-devel/blob/3ef660024a0d0e7b88304166a401e81b25c5ffca/thys/Prime_Distribution_Elementary/PNT_Consequences.thy">Isabelle: Mertens’ third theorem</a>. In the Archive of Formal Proofs. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/jrh13/hol-light/blob/c5a0d88b2d138039a37a7656c879bacaaab98c5c/Sieve/primes.ml#L393">HOL Light: MERTENS_PRODUCT_LOG</a>. The logarithm of the product, for the primes between two numbers, with an error. It does not name the constant. The file is from 6 November 2026. Found by Antigravity, an AI agent. We read the statement and did not run it.</li>
 <li><a href="https://en.wikipedia.org/wiki/Mertens%27_theorems">Mertens’ theorems on Wikipedia</a>. The three theorems, with Mertens’ paper: J. reine angew. Math. 78 (1874), pages 46–62. We read the article, not the paper.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
