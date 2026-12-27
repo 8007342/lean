@@ -669,6 +669,161 @@ def pairRestoreRun (tm : Turing.FinTM2)
       simpa [next, nextStacks, List.length, List.reverse_cons, List.map_append,
         Function.update] using htrans
 
+/-- Runs the pair wrapper from its encoded input to the embedded initial configuration. -/
+def pairWrapperRun (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool) :
+    StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (Turing.initList (pairTM tm inputAlphabet)
+        (x.map Sum.inl ++ w.map Sum.inr))
+      (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        (Turing.initList tm (x.map inputAlphabet.invFun)) none
+        (pairExtraStacks [] [])))
+      (2 * (x.length + w.length) + 3) := by
+  let emptyStacks : ∀ k, List (tm.Γ k) := fun _ => []
+  have hstart :
+      Turing.initList (pairTM tm inputAlphabet)
+        (x.map Sum.inl ++ w.map Sum.inr) =
+      pairCfg inputAlphabet .moveLeft tm.initialState none emptyStacks
+        (x.map Sum.inl ++ w.map Sum.inr) [] := by
+    apply tm2Cfg_ext
+    · rfl
+    · rfl
+    · intro k
+      cases k with
+      | inl k =>
+          simp [Turing.initList, pairTM, pairCfg, pairExtraStacks,
+            embedTM, embedAlphabet, embedStacks, emptyStacks]
+      | inr k =>
+          cases k <;>
+            simp [Turing.initList, pairTM, pairCfg, pairExtraStacks,
+              embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+              emptyStacks] <;> rfl
+  have hcore :
+      ({ l := some tm.main
+         var := tm.initialState
+         stk := Function.update emptyStacks tm.k₀
+           (List.map inputAlphabet.invFun x ++ emptyStacks tm.k₀) } :
+        Turing.TM2.Cfg tm.Γ tm.Λ tm.σ) =
+      Turing.initList tm (x.map inputAlphabet.invFun) := by
+    apply tm2Cfg_ext
+    · rfl
+    · rfl
+    · intro k
+      by_cases hk : k = tm.k₀
+      · subst k
+        simp [Turing.initList, Function.update, emptyStacks]
+      · simp [Turing.initList, Function.update, emptyStacks, hk]
+  have hfinish :
+      ((some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        ({ l := some tm.main
+           var := tm.initialState
+           stk := Function.update emptyStacks tm.k₀
+             (List.map inputAlphabet.invFun (x.reverse.reverse) ++
+               emptyStacks tm.k₀) } : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+          none (pairExtraStacks [] []))) : Option (pairTM tm inputAlphabet).Cfg) =
+      ((some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        (Turing.initList tm (x.map inputAlphabet.invFun)) none
+        (pairExtraStacks [] []))) : Option (pairTM tm inputAlphabet).Cfg) := by
+    apply congrArg some
+    apply tm2Cfg_ext
+    · rfl
+    · rfl
+    · intro k
+      cases k with
+      | inl k =>
+          have hk := congrArg (fun c => c.stk k) hcore
+          change Function.update emptyStacks tm.k₀
+              (List.map inputAlphabet.invFun (x.reverse.reverse) ++ emptyStacks tm.k₀) k =
+            (Turing.initList tm (x.map inputAlphabet.invFun)).stk k
+          simpa [emptyStacks, List.reverse_reverse] using hk
+      | inr k =>
+          cases k <;>
+            simp [embedCfg, embedStacks, pairExtraStacks, emptyStacks] <;> rfl
+  have hleft := pairMoveLeftRun tm inputAlphabet x w tm.initialState none
+    emptyStacks []
+  cases w with
+  | nil =>
+      have hright : StateTransition.EvalsToInTime
+          (Turing.FinTM2.step (pairTM tm inputAlphabet))
+          (pairCfg inputAlphabet .restore tm.initialState none emptyStacks [] x.reverse)
+          (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+            ({ l := some tm.main
+               var := tm.initialState
+               stk := Function.update emptyStacks tm.k₀
+                 (List.map inputAlphabet.invFun (x.reverse.reverse) ++
+                   emptyStacks tm.k₀) } : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+            none (pairExtraStacks [] [])))
+          (x.length + 1) := by
+        simpa [List.length_reverse] using
+          pairRestoreRun tm inputAlphabet x.reverse tm.initialState none emptyStacks
+      have hjoined := StateTransition.EvalsToInTime.trans
+        (Turing.FinTM2.step (pairTM tm inputAlphabet))
+        (x.length + 1) (x.length + 1)
+        (pairCfg inputAlphabet .moveLeft tm.initialState none emptyStacks
+          (x.map Sum.inl) [])
+        (pairCfg inputAlphabet .restore tm.initialState none emptyStacks []
+          x.reverse)
+        (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+          ({ l := some tm.main
+             var := tm.initialState
+             stk := Function.update emptyStacks tm.k₀
+               (List.map inputAlphabet.invFun (x.reverse.reverse) ++
+                 emptyStacks tm.k₀) } : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+            none (pairExtraStacks [] [])))
+        (by simpa [pairPhaseAfterLeft] using hleft) hright
+      refine ⟨⟨hjoined.toEvalsTo.steps, ?_⟩, ?_⟩
+      · rw [hstart, ← hfinish]
+        simpa [List.map] using hjoined.toEvalsTo.evals_in_steps
+      · have hbound := hjoined.steps_le_m
+        exact hbound.trans (by omega)
+  | cons b w =>
+      have hmiddle := pairDiscardRightRun tm inputAlphabet (b :: w)
+        tm.initialState (some (.inr b)) emptyStacks x.reverse
+      have hright : StateTransition.EvalsToInTime
+          (Turing.FinTM2.step (pairTM tm inputAlphabet))
+          (pairCfg inputAlphabet .restore tm.initialState none emptyStacks [] x.reverse)
+          (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+            ({ l := some tm.main
+               var := tm.initialState
+               stk := Function.update emptyStacks tm.k₀
+                 (List.map inputAlphabet.invFun (x.reverse.reverse) ++
+                   emptyStacks tm.k₀) } : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+            none (pairExtraStacks [] [])))
+          (x.length + 1) := by
+        simpa [List.length_reverse] using
+          pairRestoreRun tm inputAlphabet x.reverse tm.initialState none emptyStacks
+      have hjoined := StateTransition.EvalsToInTime.trans
+        (Turing.FinTM2.step (pairTM tm inputAlphabet))
+        (x.length + 1) ((b :: w).length + 1)
+        (pairCfg inputAlphabet .moveLeft tm.initialState none emptyStacks
+          (x.map Sum.inl ++ (b :: w).map Sum.inr) [])
+        (pairCfg inputAlphabet .discardRight tm.initialState
+          (some (.inr b)) emptyStacks ((b :: w).map Sum.inr) x.reverse)
+        (some (pairCfg inputAlphabet .restore tm.initialState none emptyStacks []
+          x.reverse))
+        (by simpa [pairPhaseAfterLeft] using hleft) hmiddle
+      have hjoined := StateTransition.EvalsToInTime.trans
+        (Turing.FinTM2.step (pairTM tm inputAlphabet))
+        ((b :: w).length + 1 + (x.length + 1)) (x.length + 1)
+        (pairCfg inputAlphabet .moveLeft tm.initialState none emptyStacks
+          (x.map Sum.inl ++ (b :: w).map Sum.inr) [])
+        (pairCfg inputAlphabet .restore tm.initialState none emptyStacks []
+          x.reverse)
+        (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+          ({ l := some tm.main
+             var := tm.initialState
+             stk := Function.update emptyStacks tm.k₀
+               (List.map inputAlphabet.invFun (x.reverse.reverse) ++
+                 emptyStacks tm.k₀) } : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+            none (pairExtraStacks [] [])))
+        hjoined hright
+      refine ⟨⟨hjoined.toEvalsTo.steps, ?_⟩, ?_⟩
+      · rw [hstart, ← hfinish]
+        exact hjoined.toEvalsTo.evals_in_steps
+      · have hbound := hjoined.steps_le_m
+        simp only [List.length] at hbound ⊢
+        omega
+
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
   K := Bool
