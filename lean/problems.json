@@ -647,6 +647,52 @@
       }
     },
     {
+      "id": "ns-space-slow",
+      "title": "In space, a flow with little steepness at the start stays smooth for ever",
+      "status": "statement",
+      "latex": "u_0 \\in C^\\infty(\\mathbb{R}^3;\\mathbb{R}^3) \\text{ periodic},\\ \\operatorname{div} u_0 = 0,\\ \\nu > 0,\\ \\int_{[0,1)^3} \\|\\nabla u_0\\|^2\\,dx \\le \\nu^2 \\implies \\exists\\, v, p \\in C^\\infty(\\mathbb{R}^3 \\times [0,\\infty)) \\text{ periodic}:\\ \\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p,\\ \\operatorname{div} v = 0,\\ v(\\cdot,0) = u_0",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NS3DSlow.lean",
+      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. The condition is on the start only. It is not claimed that the bound is the best one. Nothing is said about a start above it, so this is not the Clay problem, which is about every start. The size of the gradient is its operator norm. Its square is at most the sum of the squares of the nine partial derivatives, so the theorem also holds if that sum is used. We argue this last step; it is not proved in Lean.",
+      "decl": "ClayNavierStokes.ns3d_slow_global",
+      "module": "NS3DSlow",
+      "plain": "Take a smooth flow in space that repeats in every direction. Measure at the start how steeply its velocity changes from place to place, square it, and add it up over one box. This is the total steepness. If it is small enough, the flow can go on smoothly for ever. “Small enough” means: at most the square of the viscosity, which says how strong the friction is. The speed itself has no limit: a wind that is the same everywhere has no steepness, and it may be as fast as you like. For a start above the bound the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+      "known": "Known for a long time. In 1934 Jean Leray had a theorem of this kind for flows in all of space, and in 1964 Hiroshi Fujita and Tosio Kato had one too. We know both from later papers. For flows that repeat, a paper by Carlo Morosi and Livio Pizzocchero of 2009 even gives a number. And it was proved in Lean before us: Konstantinos Tsantakos published such a proof in November 2026.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "A Lean project called theorem-b, by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither statement contains the other. We read its statements and did not build it. We looked at public code and papers, and not at every file of the large libraries.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. Claude stated it, and a subagent of Claude proved it. The proof also uses many steps of the two theorems on short times and on going on. Antigravity proved some of those.",
+        "links": [
+          {
+            "label": "theorem-b",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b",
+            "note": "Lean, by Konstantinos Tsantakos, Apache-2.0. Its text says that Claude models wrote the Lean. The theorem is theorem_B_community_periodic_data_ens. We did not build it."
+          },
+          {
+            "label": "periodic-ns-classical-continuation",
+            "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation",
+            "note": "Lean, by Benjamin Frohman, Apache-2.0. The theorem for small starts is there under one condition that the file names and does not prove. We did not build it."
+          },
+          {
+            "label": "Morosi and Pizzocchero: explicit numbers",
+            "url": "https://arxiv.org/abs/0909.3707",
+            "note": "A paper on flows that repeat, without Lean. By our own conversion its bound is close to ours. We read the result, not the whole proof."
+          },
+          {
+            "label": "A review of Leray’s work",
+            "url": "https://arxiv.org/abs/1708.09787",
+            "note": "Corollary 3.13 there is about small starts in all of space. We read that part, not Leray’s own paper."
+          },
+          {
+            "label": "Fujita and Kato, 1964",
+            "url": "https://doi.org/10.1007/BF00276188",
+            "note": "We did not read this paper. We name it after later papers that describe it."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-sobolev-six",
       "title": "Sobolev’s inequality in space",
       "status": "statement",
