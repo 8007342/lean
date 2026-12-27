@@ -162,3 +162,15 @@ Live since 03:50: the spin criterion (`ns-space-spin`), clearer cards, and credi
 | The parity test, `work/4060-ptst` | Nothing pushed | Big Pickle, if there is allowance |
 
 A theorem goes on the board only after: a search for earlier proofs, an attack by an AI of another make, the full kernel check, and its cards.
+
+## State, 2026-12-27, 06:05 UTC (37 theorems live, 37 of 37 kernel-checked, 0 read by a person)
+
+Live since 05:10 (`6f333fa5`): `ns-space-helicity`, `ns-plane-friction-to-zero`, `ns-space-friction-to-zero`, and the specification of the Proof Format.
+
+| Goal | State | Who, next |
+|---|---|---|
+| **Proof Format** (`openspec/changes/proof-format/START.md`) | Designed: 79 requirements, a mock-up, themes, a journey | An agent on another computer builds it (operator). It pushes work branches; Claude reviews and releases |
+| Attack on the two friction theorems | Open. They went live after a review by the other prover only; helicity was attacked in full | Codex: `research/lean/inviscid-attack.md` |
+| Flows that look the same at every height (`plan/ns-after-bkm.md`, section 6) | D1 and D3 proved, `67bfc375` on `work/4101-hght` | Antigravity: D2, D4, D5, D6 |
+| Reductions (`plan/p-reductions.md`) | Growth, handoff and halt redirection proved | Copilot: the machine that holds both |
+| Swarm (`openspec/changes/swarm-live-work`) | 1.1 to 1.3 merged; 2.1 done, not pushed (its `/tmp` was full) | Codex |
