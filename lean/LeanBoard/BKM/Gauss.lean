@@ -129,7 +129,7 @@ lemma stein {l : Fin n} {H : Space n → ℝ} (hH : Differentiable ℝ H) (hc : 
     _ = ∫ z, fderiv ℝ H z (EuclideanSpace.single l 1) * dens z := by rw [key, neg_neg]
     _ = _ := integral_congr_ae (.of_forall fun z => mul_comm _ _)
 
-private lemma D_coord (j l : Fin n) (z : Space n) : D l (fun z : Space n => z j) z = if j = l then 1 else 0 := by
+lemma D_coord (j l : Fin n) (z : Space n) : D l (fun z : Space n => z j) z = if j = l then 1 else 0 := by
   have h := ((EuclideanSpace.proj (𝕜 := ℝ) j : Space n →L[ℝ] ℝ).hasFDerivAt (x := z)).fderiv
   refine (congrArg (fun A => A (EuclideanSpace.single l 1)) h : D l (fun z : Space n => z j) z = _).trans ?_
   simp [Pi.single_apply]

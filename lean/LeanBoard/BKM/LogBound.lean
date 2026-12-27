@@ -5,8 +5,8 @@ import LeanBoard.BKM.Holder
 # `K1`: the maximum of the spin bounds the gradient, up to a logarithm
 
 `Δvₐ` is a sum of first derivatives of the spin. The Gaussian mean of `f = ∂ⱼvₐ` at the scale `r` is `f` at `r = 0`.
-Near 0 `f` is Hölder continuous; in between, two integrations by parts give `|F'(r)| ≤ 6 max|ω| / r`; at `r = 6` the mean is
-at most half of `max|∇v|`. No singular integral is needed. Plan: `plan/bkm.md`.
+Near 0 `f` is Hölder continuous; in between, two integrations by parts give `|F'(r)| ≤ 6 max|ω| / r`; at `r = 6` the
+mean is at most half of `max|∇v|`. No singular integral is needed. Plan: `plan/bkm.md`.
 -/
 
 open Set MeasureTheory Filter Topology ClayNavierStokes
