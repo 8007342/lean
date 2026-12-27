@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { declarations, named, math } from './proof-page.mjs';
 import { ROOT, REPO, read, esc, day, shell, picture, themes, motif, accentStyle } from './site-lib.mjs';
+import { KINDS, LEVELS, bare, cardData, checkCards, common, markLean, markMath } from './human-cards.mjs';
 
 const PAGE = 'https://lean.tlatoani.net/human-needed/';
 export const guide = () => JSON.parse(read('lean/review-guide.json'));
@@ -18,8 +19,12 @@ export const facts = () => ({
   imports: (file) => [...read(`lean/${file}`).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((m) => `LeanBoard/Defs/${m[1]}.lean`),
 });
 let known;
-// The files that fix what a theorem says: its statement, then the definitions it uses.
-const filesOf = (id, f) => { const s = `LeanBoard/Statements/${f.modules[id]}.lean`; return [s, ...f.imports(s)]; };
+// The files that fix what a theorem says: its statement, then the definitions it uses, also those that a file of definitions imports.
+export function filesOf(id, f) {
+  const all = new Set([`LeanBoard/Statements/${f.modules[id]}.lean`]);
+  for (const file of all) for (const d of f.imports(file)) all.add(d); // a Set also visits what is added on the way
+  return [...all];
+}
 
 // The review of the statement as it is now, or null. An old one does not count: the hashes must be the locked ones.
 // A statement means what its definitions make it mean, so an entry also names those: "defs": { "<file>": "<sha256>" }.
@@ -63,9 +68,13 @@ export function minutes(words, lines, r = guide().reading) {
 }
 export function lengthOf(t, plain, g = guide()) {
   const { claim, defs } = lean(t.id), n = (s) => s.trim().split(/\s+/).filter(Boolean).length, lines = (s) => s.split('\n').length;
-  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...t.questions];
+  const cards = cardsOf(t, g)?.flatMap((c) => [c.title, bare(c.math), c.explain, c.ask, ...c.miss.flatMap((w) => [w.text, w.here])]);
+  const texts = [plain, t.words, t.bridge ?? '', ...t.lines.map((l) => l[1]), ...defs.map((d) => g.definitions[d.key]), ...t.traps, ...t.weak, ...(cards ?? t.questions)];
   return { words: texts.reduce((a, s) => a + n(s), 0), lines: lines(claim) + defs.reduce((a, d) => a + lines(d.body), 0) };
 }
+
+// The cards of a theorem, checked, or null when it has none: then its questions are those of the guide, on one page.
+const cardsOf = (t, g) => { const data = cardData(t.id); return data && checkCards(data, { id: t.id, code: lean(t.id), pieces: t.lines.map(([c]) => c), readings: g.definitions }); };
 
 // ---- the answer: a GitHub issue, or a text to send -----------------------------------------------------
 export const TEMPLATE = 'statement-review.yml';
@@ -139,9 +148,10 @@ export function lean(id, f = (known ??= facts())) {
   }));
   // named() takes a one-letter name for a variable where it looks like one. Here all of them are definitions.
   const letters = (code, self) => [...all.values()].filter((d) => d.name.length === 1 && d.name !== self && new RegExp(`(?<![\\p{L}\\p{N}_'.])${d.name}(?![\\p{L}\\p{N}_'])`, 'u').test(code));
-  const used = new Set(), look = (code, self) => { for (const d of [...named(code, all, self, false), ...letters(code, self)]) if (!used.has(d)) { used.add(d); look(d.body, d.name); } };
+  const uses = (code, self) => [...new Set([...named(code, all, self, false), ...letters(code, self)])]; // directly
+  const used = new Set(), look = (code, self) => { for (const d of uses(code, self)) if (!used.has(d)) { used.add(d); look(d.body, d.name); } };
   look(L.slice(t.at, t.split).join('\n'), t.name);
-  return { files: [stmt, ...defs], context: L.filter((l) => /^variable /.test(l)), whole: L.slice(t.start, t.end).join('\n'),
+  return { uses, files: [stmt, ...defs], context: L.filter((l) => /^variable /.test(l)), whole: L.slice(t.start, t.end).join('\n'),
     claim: L.slice(t.at, t.split).join('\n').replace(/\s*:=(\s*by)?\s*$/, ''), defs: [...all.values()].filter((d) => used.has(d)) };
 }
 
@@ -190,8 +200,8 @@ const steps = [['', 'The claim'], ['compare/', 'Compare'], ['answer/', 'Answer']
 
 // One entry with everything its three pages need. The version is looked up once: it asks git.
 function item(t, p, f, g) {
-  const code = lean(t.id, f), n = lengthOf(t, p.plain, g);
-  return { t, p: { ...p, title: t.title ?? p.title }, href: `${HOME}${t.id}/`, code, version: versionOf(code.files, f.lock), date: reviewOf(t.id, f)?.date, minutes: minutes(n.words, n.lines, g.reading) };
+  const code = lean(t.id, f), n = lengthOf(t, p.plain, g), cards = cardsOf(t, g);
+  return { cards, t: cards ? { ...t, questions: cards.map((c) => c.ask) } : t, p: { ...p, title: t.title ?? p.title }, href: `${HOME}${t.id}/`, code, version: versionOf(code.files, f.lock), date: reviewOf(t.id, f)?.date, minutes: minutes(n.words, n.lines, g.reading) };
 }
 
 function landing(items, f, g) {
@@ -247,7 +257,7 @@ ${done.length ? `
 }
 
 // What the three pages of a statement share: the way back, the three steps, the name, and the end.
-function stepPage(x, step, th, { title, description, heading, body, script = false }) {
+function stepPage(x, step, th, { title, description, heading, kicker = '', body, script = false }) {
   const { t, p, href, date } = x;
   const read = date && step ? `<p class="note">A person read this statement on ${day(date)}. ${SECOND}</p>` : '';
   return shell({
@@ -257,13 +267,13 @@ function stepPage(x, step, th, { title, description, heading, body, script = fal
 <main id="main">
 <p class="all"><a href="${HOME}"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol>${steps.map(([s, name], i) => `<li><a href="${href}${s}"${i === step ? ' aria-current="step"' : ''}>${i + 1} ${name}</a></li>`).join('')}</ol></nav>
-${heading ? `<p class="kicker">${esc(p.title)}</p>\n` : ''}<h1>${esc(heading ?? p.title)}</h1>
+${heading ? `<p class="kicker">${esc(p.title)}${kicker}</p>\n` : ''}<h1>${esc(heading ?? p.title)}</h1>
 ${read}${body}
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/${esc(t.id)}/">the proof, explained</a>.</p></footer>`,
   });
 }
 
-const claimPage = (x, th) => stepPage(x, 0, th, {
+const claimPage = (x, th, g, colour) => stepPage(x, 0, th, {
   title: '', description: 'Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.',
   body: `<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. ${x.date ? 'Somebody has checked that the translation says what we mean, and a second look still helps.' : 'Nobody has checked yet that the translation says what we mean.'} You can, in three short steps. You need no Lean. <a href="${HOME}">What is this about?</a></p>
 <p>You should know ${esc(x.t.know)}. About ${x.minutes} minutes of reading in all, estimated from the length. Not for you? <a href="${HOME}">Choose another</a>.</p>
@@ -276,6 +286,9 @@ const claimPage = (x, th) => stepPage(x, 0, th, {
 ${x.t.bridge ? `<h2>How the two fit together</h2>\n<p>${inline(x.t.bridge)}</p>\n` : ''}<h2>Weak points we know of</h2>
 ${list(x.t.weak)}
 <p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+${signsFold(allCode(x), glossaryOf(x, g))}${definitionsFold(x, g, colour)}
 <p class="on">${go(`${x.href}compare/`, 'Next: compare it with Lean')}</p>`,
 });
 
@@ -290,12 +303,22 @@ ${code.defs.map((d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.co
 const whole = ({ code }, colour) => `${code.context.map((c) => box(colour, c, 'The variables of the statement')).join('')}${box(colour, code.whole, 'The whole statement in Lean')}
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>`;
 
+const allCode = ({ code }) => [code.claim, ...code.defs.map((d) => d.code)].join('\n');
+// With cards there are more signs to explain, on all three steps.
+const glossaryOf = (x, g) => (x.cards ? { ...g, glossary: [...g.glossary, ...common().signs] } : g);
+// The signs in this code, in a fold. `first` is the code whose signs come first. On a card no section is above the fold, so nothing in it
+// is a heading.
+function signsFold(code, g, { open = false, first = '', heading = true } = {}) {
+  const { rows, junk } = signsIn(code, g), top = new Set(first ? signsIn(first, g).rows : []);
+  return `<details class="signs"${open ? ' open' : ''}><summary>What do the signs mean?</summary>
+${pieces([...rows.filter((r) => top.has(r)), ...rows.filter((r) => !top.has(r))].map((r) => r.slice(0, 2).map(inline)))}
+${junk ? `${heading ? '<h3>Lean never says “undefined”</h3>' : '<p><strong>Lean never says “undefined”.</strong></p>'}${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}` : ''}</details>`;
+}
+const definitionsFold = (x, g, colour) => (x.code.defs.length ? `\n<details class="signs"><summary>${x.code.defs.length === 1 ? 'The definition' : 'The definitions'} in Lean</summary>\n${definitions(x, g, colour)}</details>` : '');
+
 function comparePage(x, th, g, colour) {
   const { t, code, version } = x, school = t.level === 'school', cuts = cutPieces(code.claim, t.lines.map(([c]) => c), t.id);
-  const { rows, junk } = signsIn([code.claim, ...code.defs.map((d) => d.code)].join('\n'), g);
-  const signs = `<details class="signs"${school ? ' open' : ''}><summary>What do the signs mean?</summary>
-${pieces(rows.map((r) => r.slice(0, 2).map(inline)))}
-${junk ? `<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inline(s)}</p>`).join('\n')}` : ''}</details>`;
+  const signs = signsFold(allCode(x), glossaryOf(x, g), { open: school });
   const lines = pieces(t.lines.map(([, r], i) => [`<code>${esc(cuts[i])}</code>`, inline(r)]));
   return stepPage(x, 1, th, {
     title: 'Compare: ', description: 'Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.', heading: 'Does the Lean say the same?',
@@ -303,7 +326,7 @@ ${junk ? `<h3>Lean never says “undefined”</h3>${g.junk.map((s) => `<p>${inli
 <h2>Piece by piece</h2>
 <p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
 ${school ? `${signs}\n${lines}` : `${lines}\n${signs}`}
-${code.defs.length ? `<h2>Names defined for this statement</h2>\n${definitions(x, g, colour)}` : ''}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
+${!code.defs.length ? '' : x.cards ? `<h2>Names defined for this statement</h2>\n<p>The questions in step 3 show these again, piece by piece.</p>${definitionsFold(x, g, colour)}\n` : `<h2>Names defined for this statement</h2>\n${definitions(x, g, colour)}`}${t.traps.length ? `<h2>Easy to miss</h2>\n${list(t.traps)}\n` : ''}<details><summary>The exact text, for people who read Lean</summary>
 ${whole(x, colour)}
 <p>Files: ${code.files.map((f) => fileLink(f, version)).join(', ')}. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
 <p class="on">${go(`${x.href}answer/`, `Next: ${t.questions.length} questions`)} <a href="${x.href}">Back: the claim</a></p>`,
@@ -314,7 +337,7 @@ const fileLink = (file, version) => `<a href="${REPO}/blob/${version.commit}/lea
 // The fields are hidden until site/human.js serves them, and stand in no form: the page itself sends nothing.
 // [data-js] is shown and [data-nojs] hidden when the script runs.
 function answerPage(x, th, g, f, colour) {
-  const { t, p, code, version } = x, n = t.questions.length;
+  const { t, code } = x, n = t.questions.length;
   const choice = (i) => ['Yes', 'No', 'Not sure'].map((a) => `<label><input type="radio" name="q${i}" value="${a}"> ${a}</label>`).join('');
   return stepPage(x, 2, th, {
     title: 'Answer: ', description: `Step 3 of 3. ${upper(word(n))} questions: yes, no or not sure.`, heading: 'What do you think?', script: true,
@@ -327,7 +350,12 @@ ${t.questions.map((q, i) => `<fieldset><legend>${i + 1}. ${esc(q)}</legend><div 
 ${whole(x, colour)}
 ${code.defs.length ? definitions(x, g, colour) : ''}<p><a href="${x.href}compare/">All the explanations</a></p></details>
 
-<h2>Send your answers</h2>
+${sendPart(x, g, f)}
+<p><a href="${x.href}compare/">Back: compare</a></p>`,
+  });
+}
+// How to send the answers. site/human.js writes them into the link and into the text to copy.
+const sendPart = ({ t, p, code, version }, g, f) => `<h2>Send your answers</h2>
 <p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
 <p id="cut" class="note" role="status" hidden></p>
 <div class="send">${go(issueUrl(t, p, version), 'Answer on GitHub (new tab)', ' id="github" target="_blank" rel="noopener"')}
@@ -336,10 +364,58 @@ ${code.defs.length ? definitions(x, g, colour) : ''}<p><a href="${x.href}compare
 <p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
 <pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">${esc(plainText(t, p, version))}</pre></details></div>
 <p><a class="sent" href="${HOME}thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: ${code.files.map((file) => `${fileLink(file, version)}, fingerprint <code title="${f.lock[file]}">${f.lock[file].slice(0, 12)}…</code>`).join('; ')}. If the text changes, it needs a new reader.</p>
-<p><a href="${x.href}compare/">Back: compare</a></p>`,
+<p class="small">Your answer counts for this exact text only: ${code.files.map((file) => `${fileLink(file, version)}, fingerprint <code title="${f.lock[file]}">${f.lock[file].slice(0, 12)}…</code>`).join('; ')}. If the text changes, it needs a new reader.</p>`;
+
+// ---- the cards ----------------------------------------------------------------------------------------
+const cardHref = (x, n) => (n > x.cards.length ? `${x.href}send/` : `${x.href}answer/${n > 1 ? `${n}/` : ''}`);
+// The choices are kept for these questions about these files: another text or another question is another key.
+const cardKey = (x) => createHash('sha256').update(plainText(x.t, x.p, x.version)).digest('hex').slice(0, 16);
+/** A warning, just above the question. The level is a word and a sign, not only a colour. */
+export const warning = (w) => `<div class="miss ${w.level}"><p><strong>${LEVELS[w.level]}:</strong> <code>${esc(w.words)}</code></p><p>${inline(w.text)}</p><p>${inline(w.here)}</p></div>`;
+
+/** One card. Everything that the question needs is on it, in this order: the two texts, how to read the marked part, the definitions
+ *  it uses, a picture, what is closed, the warnings, the question. */
+function cardPage(x, c, th, g, colour) {
+  const { t, p, code } = x, next = cardHref(x, c.n + 1), last = c.n === c.of, source = c.kind === 'source';
+  const definition = (d) => `<p>${inline(g.definitions[d.key])}</p>${box(colour, d.body, `The definition of ${d.name} in Lean`)}`;
+  const lean = markLean(box(colour, c.text, c.lean.from === 'statement' ? 'The statement in Lean' : `The definition of ${c.lean.from} in Lean`), c.text, c.found);
+  const signs = signsFold([c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), glossaryOf(x, g), { first: c.found.map(([a, b]) => c.text.slice(a, b)).join('\n'), heading: false });
+  return stepPage(x, 2, th, {
+    title: `${c.title}: `, description: `Question ${c.n} of ${c.of}. ${c.ask.replace(/`/g, '')}`, heading: c.title, script: true, kicker: `. <strong>Question ${c.n} of ${c.of}</strong>, ${KINDS[c.kind]}`,
+    body: `<div class="far" aria-hidden="true"><i style="width:${Math.round((100 * c.n) / c.of)}%"></i></div>
+<p class="does">${source ? 'This theorem …' : 'Does this …'}</p>
+<div class="side"><p class="cap">${source ? 'In words' : 'In mathematics'}</p><p>${markMath(c.math, inline)}</p></div>
+<p class="does">${source ? '… and its Lean. Where do they come from?' : '… mean this?'}</p>
+<div class="side"><p class="cap">In Lean, ${c.lean.from === 'statement' ? 'the claim' : `the definition of <code>${esc(c.lean.from)}</code>`}</p>${lean}</div>
+<p>${c.kind === 'definition' || c.kind === 'piece' ? '<strong>How to read the marked part.</strong> ' : ''}${inline(c.explain)}</p>
+${source && p.sourceUrl ? `<p><a href="${esc(p.sourceUrl)}">The Lean file in that collection</a></p>\n` : ''}${c.uses.length ? `<div class="uses"><p class="cap">Defined for this theorem</p>${c.uses.map((d) => `<p class="name"><code>${esc(d.name)}</code></p>${definition(d)}`).join('\n')}</div>\n` : ''}${c.pic}
+${c.deeper.map((d) => `<details class="signs"><summary>The definition of <code>${esc(d.name)}</code></summary>${definition(d)}</details>`).join('\n')}
+${c.kind === 'whole' || source ? '' : `<details class="signs"><summary>The whole claim in words</summary><p>${inline(t.words)}</p></details>\n`}${signs}
+${c.miss.map(warning).join('\n')}
+<section class="ask"><h2>${inline(c.ask)}</h2>
+${c.unsure ? `<p>${inline(c.unsure)}</p>\n` : ''}<div id="card" data-js hidden data-key="${cardKey(x)}" data-n="${c.n}" data-next="${esc(next)}">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">${source ? 'Yes' : 'Yes, the same'}</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p>${go(next, last ? 'Go on: send your answers' : 'Next question')}</p></div></section>
+<p class="on"><a href="${c.n > 1 ? cardHref(x, c.n - 1) : `${x.href}compare/`}">Back${c.n > 1 ? '' : ': compare'}</a> <a href="${cardHref(x, c.of + 1)}">Stop here and send what I have</a></p>`,
   });
 }
+
+/** The end of the walk: every answer with a way back to its card, and how to send them. */
+const sendPage = (x, th, g, f) => stepPage(x, 2, th, {
+  title: 'Send: ', description: 'The end of step 3. Look at your answers and send them.', heading: 'Your answers', script: true,
+  body: `<p>${upper(word(x.cards.length))} questions. You may leave some out. Choose a question to see it again<span data-js hidden> or to change your answer</span>.</p>
+<div id="answers" data-key="${cardKey(x)}">
+<ol class="given">${x.cards.map((c) => `<li><a href="${cardHref(x, c.n)}">${esc(c.title)}</a><span data-js hidden data-n="${c.n}"></span></li>`).join('\n')}</ol>
+<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
+</div>
+
+${sendPart(x, g, f)}
+<p><a href="${cardHref(x, x.cards.length)}">Back: the last question</a></p>`,
+});
 const upper = (s) => s[0].toUpperCase() + s.slice(1);
 
 function thanksPage() {
@@ -362,7 +438,8 @@ ${pic ? `<figure class="scene">${pic}</figure>` : ''}
   });
 }
 
-/** [[path, html]]: the landing page, three pages for each statement with a checked proof, and the thanks.
+/** [[path, html]]: the landing page, three pages for each statement with a checked proof, and the thanks. With cards, step 3 is
+ *  one page for each card and one to send.
  *  `f` and `g` can be given to see the pages with other reviews or another guide. */
 export function humanPages(colour, f = (known ??= facts()), g = guide()) {
   const th = themes(), all = proved(f);
@@ -371,5 +448,6 @@ export function humanPages(colour, f = (known ??= facts()), g = guide()) {
   const items = new Map(g.theorems.flatMap((t) => { const p = all.find((q) => q.id === t.id); return p ? [[t.id, item(t, p, f, g)]] : []; }));
   const at = (path, html) => [`site${path}index.html`, html];
   return [at(HOME, landing(items, f, g)), at(`${HOME}thanks/`, thanksPage()),
-    ...[...items.values()].flatMap((x) => [at(x.href, claimPage(x, th)), at(`${x.href}compare/`, comparePage(x, th, g, colour)), at(`${x.href}answer/`, answerPage(x, th, g, f, colour))])];
+    ...[...items.values()].flatMap((x) => [at(x.href, claimPage(x, th, g, colour)), at(`${x.href}compare/`, comparePage(x, th, g, colour)), 
+      ...(x.cards ? [...x.cards.map((c) => at(cardHref(x, c.n), cardPage(x, c, th, g, colour))), at(`${x.href}send/`, sendPage(x, th, g, f))] : [at(`${x.href}answer/`, answerPage(x, th, g, f, colour))])])];
 }
