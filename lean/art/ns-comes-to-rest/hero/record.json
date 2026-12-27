@@ -1,0 +1,135 @@
+{
+ "theme": "ns-comes-to-rest",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: for a smooth periodic flow with viscosity ν ≥ 0 and no outside force, given for 0 ≤ t ≤ T, take away the mean velocity of the start. The integral of the square of what is left is at the time t at most exp(-8π²νt) times its value at the start.",
+ "standsFor": {
+  "the faint swirl in the tea": "the stirring: the flow without its mean velocity. It fades",
+  "the trolley on straight rails": "the mean velocity: friction inside the tea does not change it",
+  "the stick, out of the tea": "no outside force",
+  "the metronome": "equal times: in each of them the bound shrinks by the same factor"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_comes_to_rest.py",
+  "sha256": "de894714c737abc3878ba9e07407e3225f61ac8bf1fca265c3145ed51e6baecc",
+  "run": "blender-python lean/art/tools/blockout_ns_comes_to_rest.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-comes-to-rest/hero/layout.webp",
+    "sha256": "4ea85dbba9572d8b876e1d6162b99a3d423ad272f4d61b70c013764d4b3ff5fe"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-comes-to-rest/hero/layout-bare.webp",
+    "sha256": "15ef7dcaef95a59ba8c01a4a271f075ec736ce551954d81dea983d5b0b7c6a95"
+   },
+   "overlay": {
+    "file": "lean/art/ns-comes-to-rest/hero/overlay.webp",
+    "sha256": "6e3a505743f3d9f120cd6b7cce71677a68f66caf4e7a0f393f6743c94454facc"
+   },
+   "mask": {
+    "file": "lean/art/ns-comes-to-rest/hero/mask.webp",
+    "sha256": "a041246fd7a147d64c98cc46d017c775719afac00f1653f43fa0aca780a8478f"
+   }
+  }
+ },
+ "counts": {
+  "glasses": 1,
+  "swirls": 1,
+  "streaks": 9,
+  "sticks": 1,
+  "rails": 2,
+  "metronomes": 1,
+  "partSeen": {
+   "swirl": 0.95
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "One glass, one swirl, a calm surface",
+   "layout": "yes, asserted: all streaks turn about the axis of the one glass, on a level surface",
+   "painting": null
+  },
+  {
+   "what": "The stick is out of the tea",
+   "layout": "yes, asserted: it is held up more than two glass widths away",
+   "painting": null
+  },
+  {
+   "what": "The trolley stands on straight rails",
+   "layout": "yes: two straight rails that leave the picture on both sides, asserted",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the tea has no streaks, and lay overlay.webp over the painting: the faint streaks of one swirl. They must lie inside the glass. No foam, no whirlpool, no steam that hides the tea. The rails go on at both sides. The metronome has no scale.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-comes-to-rest/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-comes-to-rest/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1791,
+    1792,
+    1793,
+    1794
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a long glass corridor in the late afternoon, with low warm sun through a row of equal tall panes with green frames, green shrubs outside, pale stone flags with even stripes of sunlight, green plants in terracotta pots. Two straight parallel brass rails run along the floor from the left edge to the right edge of the picture. On the rails rolls one wooden tea trolley with brass wheels and a wooden handle at its left end. On the trolley stands one tall plain cylindrical glass of clear amber tea with a level, smooth, calm surface. On the left beside the trolley walks the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; it holds up one thin wooden stirring stick, away from the glass, its upper end wet with tea. On the trolley beside the glass sits the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, with its legs stretched forward; at its side on the trolley stands one small brass metronome without a scale. No writing, no digits, no marks, no arrows, no crown. The tea is still and plain: no rings, no ripples, no whirlpool, no drops, no foam, no leaves. No spoon, no cup, no buffer on the rails.",
+   "negative_prompt": "whirlpool, foam, spill, splash, rings, spoon, cup, teapot, tea leaves, end of the rails, buffer, clock face, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2002,
+   "verdict": "recommended",
+   "checked": "straight rails, nothing extra",
+   "render": "7bf7d2e5e2978ed72b9a544ca2eee7d7cc75ae2e0b4a354f26ef8021ed44f640",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6e3a505743f3d9f120cd6b7cce71677a68f66caf4e7a0f393f6743c94454facc",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "fae7c329df38037c6556467734f9bdab7800f990e1fbf6b99cc9262b38bd2189"
+  },
+  {
+   "n": 2,
+   "seed": 2003,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "048888cbed0eec7f8e6dbbdaa149d42333c5016e8adec6c6c31981233a582b2c",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6e3a505743f3d9f120cd6b7cce71677a68f66caf4e7a0f393f6743c94454facc",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "b9c866950f89d193b88878b17cdef48654352bf0aacbdfcb5925b9e1ad228b15"
+  }
+ ],
+ "rejected": {
+  "2001": "a metronome on the floor, a third rail",
+  "2004": "curved rails"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

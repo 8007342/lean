@@ -159,8 +159,8 @@ if __name__ == "__main__":
     bpy.context.scene.display.light_direction = Vector((0.1, 0.25, 0.96)).normalized()      # white light from the roof
     C.shot(NAME, (0.0, -3.0, 2.55), (0.02, 0.4, 0.52), 46)
     got = measure(*facts)
-    two = ["chalk-line", "thermo-red"]                          # the gap between these two is the picture: exact layers for them
-    got["partSeen"] = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, two, two).items()}
+    two = ["chalk-line", "thermo-red"]                          # the gap between these two is the picture: exact layers for them, and a bare layout without them
+    got["partSeen"] = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, two, two, bare=two).items()}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
     print("ok:blockout", NAME)

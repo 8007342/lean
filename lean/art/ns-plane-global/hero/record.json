@@ -2,7 +2,7 @@
  "theme": "ns-plane-global",
  "item": "hero",
  "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layer",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says that in the plane, with viscosity ν > 0 and no outside force, every smooth periodic start without divergence has a flow that stays smooth for all times.",
  "standsFor": {
   "the long flat tray": "the plane; along the tray the picture shows time. The ripples at the near end are the start, the far end is later. In the theorem the flow fades in time, not along a tray; the caption says this",
@@ -11,12 +11,24 @@
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_plane_global.py",
-  "sha256": "df14e51f343d642cf0d32826e354d93039d70234e9f933fa5eddf15a3a27999c",
+  "sha256": "f6869d3a9d9eee561667667ef95c7c293b290683da1706929f0d059d6c758e69",
   "run": "blender-python lean/art/tools/blockout_ns_plane_global.py OUT_DIR",
   "files": {
    "layout": {
     "file": "lean/art/ns-plane-global/hero/layout.webp",
-    "sha256": "227452401f0daed571698acf9724141f61b91c33e36a47dc445cf132a68ef6af"
+    "sha256": "afa7e6c5e577d812da64de9e385082cdc2f35703fb79fdb677c9bde2fae08872"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-plane-global/hero/layout-bare.webp",
+    "sha256": "2ae882d4fdaf8a36551af77db6b273dcdada2753f4cb2f2b783abe412d685740"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-global/hero/overlay.webp",
+    "sha256": "38f3c44266c86e8610160b942398992521515f3dcaa5662f8e30c45b555a6327"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-global/hero/mask.webp",
+    "sha256": "a8e95cb06fa88926fe0d9c9a16cfcbf6df553d7990680eea798da72efef349e9"
    }
   }
  },
@@ -52,7 +64,10 @@
   "size_px": [
    1600,
    1000
-  ]
+  ],
+  "partSeen": {
+   "water": 0.841
+  }
  },
  "mustBeTrue": [
   {
@@ -71,15 +86,18 @@
    "painting": null
   }
  ],
- "checkThePainting": "The short ripples stop well before the boat and do not come back. One tray, one boat, one comb that does not touch the water. The tray leaves the picture at the right.",
- "overlay": null,
+ "checkThePainting": "Paint over layout-bare.webp, where the tray is empty and dry, and lay overlay.webp over the painting: the water with its computed waves. The layer must meet the copper rim on both sides without a gap; reject a painting whose tray has moved, or that has water of its own. The short ripples stop well before the boat and do not come back. One tray, one boat, one comb that does not touch the water. The tray leaves the picture at the right.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-plane-global/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
    "inputs": [
     "Quote-Anchors-Hold.png 72fe39ab0051",
-    "lean/art/ns-plane-global/hero/layout.webp"
+    "lean/art/ns-plane-global/hero/layout-bare.webp"
    ],
    "models": "lean/art/models.json",
    "seeds": [
@@ -89,17 +107,95 @@
     1724
    ],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden water workshop at golden hour, with low warm sunlight through the windows, plank walls and a plank floor, green plants in terracotta pots on a shelf. A very long, flat, shallow copper tray full of clear green water stands on wooden trestles; it runs from the near left to the far right and out of the picture. At the near end the water has many small sharp ripples on top of long waves; towards the middle the small ripples fade away, and from there to the far end the water has only long, smooth, calm waves. On the left behind the tray stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail hidden behind the tray, so that no tail is seen, a loose cream tunic with teal stepped trim, with a golden towel over one shoulder; it holds one dark wooden comb with wide and narrow teeth at rest in the air, away from the water. On the calm water floats a small cork boat with a pointed bow, and in it stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. No writing, no digits, no marks, no arrows, no crown. No sail, no mast, no second boat, no sandglass.",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden workshop at golden hour, with low warm sunlight through the windows, plank walls and a plank floor, green plants in terracotta pots on a shelf. A very long, flat, shallow copper tray stands on wooden trestles; it runs from the near left to the far right and out of the picture. The tray is empty and dry: one sees its smooth, plain, polished copper floor everywhere. On the left behind the tray stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail hidden behind the tray, so that no tail is seen, a loose cream tunic with teal stepped trim, with a golden towel over one shoulder; it holds one dark wooden comb with wide and narrow teeth at rest in the air above the tray. In the tray, further back, is a small cork boat with a pointed bow, and in it stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. No writing, no digits, no marks, no arrows, no crown. The tray and the floor are dry: no liquid, no puddles, no rings, no ripples, no splashes, no drops. No sail, no mast, no second boat, no sandglass.",
    "negative_prompt": "ripples at the far end, stormy water, splashes, striped cloth, fabric, end of the tray, lake, ice, deep tank, sail, mast, second boat, sandglass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1861,
+   "verdict": "recommended",
+   "checked": "the computed waves, small ripples gone before the long ones (exact layer); dry floor; the tray goes on out of the picture",
+   "render": "386db270660b49d2ff81ce7502ee78e4dbf9fcb4cc3be7f753c1d896643c9185",
+   "overlay": "overlay.webp",
+   "overlaySha256": "38f3c44266c86e8610160b942398992521515f3dcaa5662f8e30c45b555a6327",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "7e6da8b31f008855828ec3e781b0a2f7163e2969b89b16df5cceb6dd8508fbc1"
+  },
+  {
+   "n": 2,
+   "seed": 1863,
+   "verdict": "right",
+   "checked": "as candidate 1; three small drops on the floor",
+   "render": "50c0f54a0f45549f45a6e2c0b844131ff0d2942ea7580123f4c4950923277db2",
+   "overlay": "overlay.webp",
+   "overlaySha256": "38f3c44266c86e8610160b942398992521515f3dcaa5662f8e30c45b555a6327",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "81d37ced1d48756b973ed46d2b3798db31f5d4f3a71868a392f04e58fd75a680"
+  }
+ ],
+ "earlierRounds": [
+  {
+   "blockout": {
+    "script": "lean/art/tools/blockout_ns_plane_global.py",
+    "sha256": "df14e51f343d642cf0d32826e354d93039d70234e9f933fa5eddf15a3a27999c",
+    "run": "blender-python lean/art/tools/blockout_ns_plane_global.py OUT_DIR",
+    "files": {
+     "layout": {
+      "file": "lean/art/ns-plane-global/hero/layout.webp",
+      "sha256": "227452401f0daed571698acf9724141f61b91c33e36a47dc445cf132a68ef6af"
+     }
+    }
+   },
+   "steps": [
+    {
+     "workflow": "lean/art/workflows/qwen-edit-layout.json",
+     "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+     "inputs": [
+      "Quote-Anchors-Hold.png 72fe39ab0051",
+      "lean/art/ns-plane-global/hero/layout.webp"
+     ],
+     "models": "lean/art/models.json",
+     "seeds": [
+      1721,
+      1722,
+      1723,
+      1724
+     ],
+     "steps": 4,
+     "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden water workshop at golden hour, with low warm sunlight through the windows, plank walls and a plank floor, green plants in terracotta pots on a shelf. A very long, flat, shallow copper tray full of clear green water stands on wooden trestles; it runs from the near left to the far right and out of the picture. At the near end the water has many small sharp ripples on top of long waves; towards the middle the small ripples fade away, and from there to the far end the water has only long, smooth, calm waves. On the left behind the tray stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail hidden behind the tray, so that no tail is seen, a loose cream tunic with teal stepped trim, with a golden towel over one shoulder; it holds one dark wooden comb with wide and narrow teeth at rest in the air, away from the water. On the calm water floats a small cork boat with a pointed bow, and in it stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. No writing, no digits, no marks, no arrows, no crown. No sail, no mast, no second boat, no sandglass.",
+     "negative_prompt": "ripples at the far end, stormy water, splashes, striped cloth, fabric, end of the tray, lake, ice, deep tank, sail, mast, second boat, sandglass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+     "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+    }
+   ],
+   "overlay": null,
+   "candidates": [],
+   "rejected": {
+    "1721": "rings of falling drops instead of waves; the workshop is flooded",
+    "1722": "rings of a falling drop instead of the computed waves; short glints at the far end",
+    "1723": "rings, flooded",
+    "1724": "rings, drops, flooded, a tail"
+   },
+   "painted": {
+    "date": "2026-12-27",
+    "by": "orchestrator, on macuahuitl",
+    "workflow": "lean/art/workflows/qwen-edit-layout.json",
+    "size_px": [
+     1408,
+     880
+    ],
+    "shipped_px": [
+     1600,
+     1000
+    ]
+   }
+  }
+ ],
  "rejected": {
-  "1721": "rings of falling drops instead of waves; the workshop is flooded",
-  "1722": "rings of a falling drop instead of the computed waves; short glints at the far end",
-  "1723": "rings, flooded",
-  "1724": "rings, drops, flooded, a tail"
+  "1862": "puddles on the floor, the end of the tray shows",
+  "1864": "drops on the floor, the end of the tray shows"
  },
  "painted": {
   "date": "2026-12-27",

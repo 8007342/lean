@@ -1,0 +1,136 @@
+{
+ "theme": "ns-space-short-time",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says that in space, with viscosity ν > 0 and no outside force, every smooth periodic start without divergence has a time T > 0 and a flow that stays smooth for 0 ≤ t ≤ T.",
+ "standsFor": {
+  "the deep tank": "space, with all three directions",
+  "the ribbon of dye": "the flow: smooth, in one piece",
+  "the sandglass, half run": "the short time T that the proof vouches for. It is not over yet",
+  "what is not in the picture": "the time after the last grain: the theorem says nothing about it, and the caption must say so"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_short_time.py",
+  "sha256": "a8d6718121e2d4074e199e003850c7059258ede777821a2356fa31169a999fec",
+  "run": "blender-python lean/art/tools/blockout_ns_space_short_time.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-space-short-time/hero/layout.webp",
+    "sha256": "7978f83faf1cbe5c1c19d61314c0fe735f6ce18c7dd81985cc61764ceff4d393"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-short-time/hero/layout-bare.webp",
+    "sha256": "b96f215428b73b1226b4a0565498499d0081b0c99396cf8c6663b69f1ddf83e6"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-short-time/hero/overlay.webp",
+    "sha256": "61826308945f275def09c8f82c4e618ab94d9b3e5afb084e8f1c87a4befc8aed"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-short-time/hero/mask.webp",
+    "sha256": "0e8a8fd0e57564a0a650f0ee7510fef5ab0978dff6764f7d2e1bd1599b9ab816"
+   }
+  }
+ },
+ "counts": {
+  "tanks": 1,
+  "ribbons": 1,
+  "sandglasses": 1,
+  "sandAbove": 0.5,
+  "ribbonSeen": 1,
+  "ribbonToItselfPx": 68,
+  "size_px": [
+   1600,
+   1000
+  ],
+  "partSeen": {
+   "ribbon": 1,
+   "sand-up": 1,
+   "sand-down": 0.968
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The ribbon has no break and no knot",
+   "layout": "yes, asserted: one smooth curve that does not cross or touch itself in the picture, see ribbonToItselfPx",
+   "painting": null
+  },
+  {
+   "what": "Sand is still in the upper half of the glass",
+   "layout": "yes, asserted: the sand above and the sand below have the same volume",
+   "painting": null
+  },
+  {
+   "what": "The picture shows nothing about what happens when the sand has run out",
+   "layout": "yes by eye: one tank, one moment, nothing broken or spilled",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the tank has only clear water and the sandglass is empty, and lay overlay.webp over the painting: it brings the ribbon, the sand and its thin stream. One ribbon, no second one and no shadow of it on the glass; one sandglass with its waist where the layout has it, or the sand lies outside the glass.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-short-time/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-short-time/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1751,
+    1752,
+    1753,
+    1754
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden workshop on a clear morning, with bright light through three windows, plank walls, a dry plank floor and green plants in terracotta pots. On a long dark wooden bench stands one deep rectangular glass tank with thin brass edges, filled almost to the top with clear, still, pale blue water; there is nothing in the water. Left of the tank stands one wooden sandglass with two empty clear glass bulbs. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail hidden behind the bench, so that no tail is seen, a loose cream tunic with teal stepped trim, with round brass wire spectacles on a cord; one hand rests on top of the sandglass. On the right on a small wooden box stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one glass dropper with a teal rubber ball in one hand and looks at the tank. No writing, no digits, no marks, no arrows, no crown. The water is perfectly still: no rings, no ripples, no drops, no bubbles, nothing in it. No fish, no plants in the tank, no sand, no clock.",
+   "negative_prompt": "fish, bubbles, water plants, ribbon, dye cloud, second sandglass, broken glass, spill, clock, snow globe, rings, ripples, drops, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1893,
+   "verdict": "recommended",
+   "checked": "nothing extra",
+   "render": "ebf51f9c55cde92a0abf38f3b876ee9ff5fbd2ec25d7257b62be303430685288",
+   "overlay": "overlay.webp",
+   "overlaySha256": "61826308945f275def09c8f82c4e618ab94d9b3e5afb084e8f1c87a4befc8aed",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "6bdf675ab27241faee7735f24d98bad9d63a72dc42e12a7693f55540919345d6"
+  },
+  {
+   "n": 2,
+   "seed": 1892,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "642f66b213cf2cd8334ce40c4ed34337ac2169f6978a5622a4a41f584919d38d",
+   "overlay": "overlay.webp",
+   "overlaySha256": "61826308945f275def09c8f82c4e618ab94d9b3e5afb084e8f1c87a4befc8aed",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "2945d5efb2c12ce1eea434a72996a5b08a798b9f087cf5e31b224a677f3bd25f"
+  }
+ ],
+ "rejected": {
+  "1894": "right as well, but the others are clearer"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}
