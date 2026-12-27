@@ -78,7 +78,14 @@ order-preserving handoff run, the exact final configuration, and the composed
 polynomial bound. Small checks should include empty `x`, empty `f x`, and a
 simple identity reduction before using the general theorem.
 
-## What comes next (a plan, nothing here is proved by us)
+## What comes next (the plan as it was on 27 December 2026)
+
+**State: steps 1 and 2 are proved** on `work/4118-npcl`. The definitions are in `lean/LeanBoard/Defs/NPComplete.lean`, their
+easy facts in `PNP/Hardness.lean`, and the closure of NP in `PNP/ClosureNP.lean` (`NP_of_reduces_to_NP`). One change to the plan:
+the new checker does not reject a certificate that is too long, it cuts it to the first `p (|f x|)` symbols. That
+does the work of the test, and needs no second answer. The machines are in `FirstWord.lean` (`(x, w) ↦ (f x, w)`),
+`Counting.lean` (counts to `p (|f x|)`) and `Trim.lean` (cuts). Not on the board. No NP-complete problem is shown to
+exist here; open-math-agents had the closure before us.
 
 1. **NP-hardness as a definition.** `NPHard B := ∀ A ∈ NP, PolyTimeManyOneReduces A B`, and `NPComplete B := B ∈ NP ∧ NPHard B`.
    With `PolyTimeManyOneReduces.trans` one line gives: if `B` is hard and `B` reduces to `C`, then `C` is hard. A definition
