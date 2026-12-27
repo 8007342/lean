@@ -236,3 +236,8 @@ waits for an attack by Codex or Antigravity (`research/lean/certificate-attack.m
 enough approximate flow proves that the exact one is smooth for ever. Each had a verdict by an AI of another make first (Codex: two, `research/lean/` note still local;
 Antigravity: two, `research/lean/closure-np-attack.md` and `certificate-attack.md`). Antigravity also found that our "371 times" compared two measures of steepness.
 **Lesson:** before two bounds are compared, write down the norm of each. Next: a page that joins the two chapters (`work/4136-join`), row C (`work/4114-spin`).
+
+**For the operator to decide:** the page "What can a calculation prove about a flow?" (`work/4136-join`, `lean/questions.json`) answers the question if flows and P vs NP
+are connected: they share a picture, the certificate, and we know of no theorem that connects them. It would add one line to the menu of every page. To decide: the title,
+the words in the menu, and whether it goes live. Codex is asked to check it against the papers first.
+**In work:** the greatest spin in the plane never grows (`work/4114-spin`, proved by Antigravity; review and trusted pair by Claude on `work/4137-mspn`).
