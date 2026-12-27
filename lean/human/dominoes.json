@@ -1,0 +1,263 @@
+{
+ "id": "dominoes",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The board",
+   "math": "A square is a pair: its row and its column. The board has [[a|the rows $0$ to $m - 1$]] and [[b|the columns $0$ to $n - 1$.]]",
+   "lean": {
+    "from": "board",
+    "mark": {
+     "a": "Finset.range m",
+     "b": "×ˢ Finset.range n"
+    }
+   },
+   "explain": "This definition is ours. `Finset.range m` is the set of the numbers from 0 to $m - 1$. The sign `×ˢ` forms all pairs.",
+   "picture": {
+    "type": "domboard"
+   },
+   "miss": [
+    {
+     "words": "Finset.range m",
+     "text": "Rows and columns are counted from 0.",
+     "here": "So the first square is $(0, 0)$, in the upper left corner."
+    }
+   ],
+   "ask": "Is this a board with m rows and n columns?"
+  },
+  {
+   "kind": "definition",
+   "title": "A domino",
+   "math": "A domino $D$ covers two squares. [[a|One of them is some square $(r, c)$.]] The other one is [[b|the next one in the same row,]] or [[c|the next one in the same column.]]",
+   "lean": {
+    "from": "IsDomino",
+    "mark": {
+     "a": "∃ r c, D = {(r, c),",
+     "b": "(r, c + 1)} ∨",
+     "c": "D = {(r, c), (r + 1, c)}"
+    }
+   },
+   "explain": "This definition is ours too. The sign `∃` reads “there is”, and `∨` reads “or”. The brackets `{ }` list the squares.",
+   "picture": {
+    "type": "dompair"
+   },
+   "miss": [
+    {
+     "words": "(r, c + 1)",
+     "text": "A domino may be turned.",
+     "here": "It lies in a row or in a column, and never at a slant."
+    }
+   ],
+   "ask": "Does a domino cover exactly two squares that are next to each other?"
+  },
+  {
+   "kind": "definition",
+   "title": "Dominoes cover the squares",
+   "math": "Dominoes can cover the squares $R$ if there is a set $T$ like this. [[a|Everything in $T$ is a domino.]] [[b|No domino lies outside $R$.]] [[c|Every square of $R$ is in exactly one domino.]]",
+   "lean": {
+    "from": "Covered",
+    "mark": {
+     "a": "∃ T : Finset (Finset (ℕ × ℕ)), (∀ D ∈ T, IsDomino D) ∧",
+     "b": "(∀ D ∈ T, D ⊆ R) ∧",
+     "c": "∀ x ∈ R, ∃! D, D ∈ T ∧ x ∈ D"
+    }
+   },
+   "explain": "This definition is ours too. $R$ stands for any set of squares, for example a board without some of them. The sign `∃!` reads “there is exactly one”.",
+   "picture": {
+    "type": "domcover"
+   },
+   "miss": [
+    {
+     "words": "∃! D",
+     "text": "Exactly one means two things.",
+     "here": "There is no gap, and no two dominoes overlap."
+    },
+    {
+     "words": "D ⊆ R",
+     "text": "A missing square stays empty.",
+     "here": "It is not in $R$, so no domino may lie on it."
+    }
+   ],
+   "ask": "Is this what it means to cover squares with dominoes?"
+  },
+  {
+   "kind": "definition",
+   "title": "As many dark as light squares",
+   "math": "Colour the square in row $x_1$ and column $x_2$ [[a|dark if $x_1 + x_2$ is even,]] and [[b|light if it is odd.]] [[c|There are as many of the one as of the other in $R$.]]",
+   "lean": {
+    "from": "SameNumber",
+    "mark": {
+     "a": [
+      "(R.filter fun x => [[(x.1 + x.2) % 2 = 0]]"
+     ],
+     "b": [
+      "(R.filter fun x => [[(x.1 + x.2) % 2 = 1]]"
+     ],
+     "c": "[[).card =]] (R.filter"
+    }
+   },
+   "explain": "This definition is ours too. `% 2` is the remainder after division by 2. `filter` keeps some of the squares, and `card` counts them.",
+   "picture": {
+    "type": "domcolour"
+   },
+   "miss": [
+    {
+     "words": "(x.1 + x.2) % 2 = 0",
+     "text": "These are the colours of a chessboard.",
+     "here": "Squares that are next to each other have different colours. The corner $(0, 0)$ is dark."
+    }
+   ],
+   "ask": "Does it say that there are as many dark as light squares?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which boards the first part is about",
+   "math": "Take [[a|any board with at least two rows and at least two columns.]] Take away [[b|any squares of it,]] but [[c|at most three.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m n, 2 ≤ m → 2 ≤ n →",
+     "b": "∀ S ⊆ board m n,",
+     "c": "S.card ≤ 3 →"
+    }
+   },
+   "explain": "$S$ is the set of the missing squares. The sign `⊆` says that all of them are on the board, and `card` is their number.",
+   "picture": {
+    "type": "domthree"
+   },
+   "miss": [
+    {
+     "words": "∀ S ⊆ board m n",
+     "text": "The missing squares may be anywhere.",
+     "here": "They may be next to each other or far apart. There may also be none at all."
+    },
+    {
+     "words": "2 ≤ m",
+     "text": "A board with a single row is left out.",
+     "here": "There the claim would be false. Take a row of four squares without the two in the middle: one dark and one light square are left, far apart."
+    }
+   ],
+   "ask": "Does this allow at most three missing squares, wherever they are?"
+  },
+  {
+   "kind": "piece",
+   "title": "At most three missing squares",
+   "math": "On such a board [[a|dominoes can cover the rest]] [[b|exactly if]] [[c|as many dark as light squares are left.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(Covered (board m n \\ S)",
+     "b": "↔",
+     "c": "SameNumber (board m n \\ S)))"
+    }
+   },
+   "explain": "The sign `\\` takes squares away: `board m n \\ S` is the board without the squares in $S$. The sign `↔` reads “exactly if”.",
+   "picture": {
+    "type": "domiff"
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "Two things are claimed.",
+     "here": "If the numbers are equal, there is a covering. If they are not, there is none."
+    },
+    {
+     "words": "SameNumber (board m n \\ S)",
+     "text": "On a board with an odd number of squares, one or three must be missing.",
+     "here": "With none or two missing squares an odd number is left. Then the numbers of dark and light squares cannot be equal."
+    }
+   ],
+   "ask": "Is it claimed that these two numbers alone decide?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which boards the second part is about",
+   "math": "Take [[a|any board with at least two rows and at least two columns.]] It must have [[b|an even number of squares,]] and [[c|not exactly four.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∧ [[∀ m n, 2 ≤ m → 2 ≤ n →]] Even (m * n)",
+     "b": "[[Even (m * n) →]] m * n ≠ 4",
+     "c": "m * n ≠ 4 →"
+    }
+   },
+   "explain": "$m \\cdot n$ is the number of squares. With at least two rows and two columns, only the board 2 by 2 has exactly four.",
+   "picture": {
+    "type": "domeven"
+   },
+   "miss": [
+    {
+     "words": "Even (m * n)",
+     "text": "Boards with an odd number of squares are left out.",
+     "here": "If four squares are missing there, an odd number is left. So the numbers of dark and light squares are never equal."
+    },
+    {
+     "words": "m * n ≠ 4",
+     "text": "The board 2 by 2 is left out.",
+     "here": "Without four squares nothing is left of it, and there is nothing to cover."
+    }
+   ],
+   "ask": "Are these the boards with an even number of squares, without 2 by 2 and without single rows and columns?"
+  },
+  {
+   "kind": "piece",
+   "title": "Four missing squares",
+   "math": "On each such board there are [[a|some four squares]] with this property. Without them [[b|as many dark as light squares are left,]] but [[c|dominoes cannot cover the rest.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ S ⊆ board m n, S.card = 4 ∧",
+     "b": "[[SameNumber (board m n \\ S) ∧]] ¬ Covered",
+     "c": "¬ Covered (board m n \\ S)"
+    }
+   },
+   "explain": "The sign `∃` reads “there is”, and `¬` reads “not”.",
+   "picture": {
+    "type": "domfour"
+   },
+   "miss": [
+    {
+     "words": "∃ S ⊆ board m n, S.card = 4",
+     "text": "It says some four squares, not any four.",
+     "here": "For many other choices of four squares a covering exists."
+    }
+   ],
+   "ask": "Is it claimed that on every such board some four squares spoil it?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|With at most three missing squares, dominoes can cover the rest exactly if as many dark as light squares are left.]] [[b|With four missing squares this can fail,]] [[c|on every board with an even number of squares except 2 by 2.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m n, 2 ≤ m → 2 ≤ n → ∀ S ⊆ board m n, S.card ≤ 3 → (Covered (board m n \\ S) ↔ SameNumber (board m n \\ S)))",
+     "b": "∃ S ⊆ board m n, S.card = 4 ∧ SameNumber (board m n \\ S) ∧ ¬ Covered (board m n \\ S)",
+     "c": "∧ [[∀ m n, 2 ≤ m → 2 ≤ n → Even (m * n) → m * n ≠ 4 →]] ∃ S"
+    }
+   },
+   "explain": "These are both parts together. The sign `∧` between them reads “and”: both are claimed, and both for boards with at least two rows and two columns.",
+   "noPicture": "Both parts have their own pictures on the cards before this one.",
+   "miss": [
+    {
+     "words": "∧ ∀ m n, 2 ≤ m → 2 ≤ n → Even (m * n)",
+     "text": "The second part shows that three is the limit.",
+     "here": "In the first part one cannot write four instead of three."
+    }
+   ],
+   "ask": "Do our words say what the two parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Dominoes and missing squares",
+   "math": "With at most three missing squares, dominoes can cover the rest exactly if as many dark as light squares are left. With four it can fail.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "For two missing squares this is known, by Ralph Gomory, published in 1973. It was proved in Lean before us, by another project in December 2026. For three missing squares it follows in a few lines from a theorem on paths of 1982. That theorem is in Lean too, in one more project. We found no text and no earlier proof that says it for three. We could not search inside all files of GitHub, nor in the Palomar registry of proofs, so we may have missed one. Antigravity, an AI agent by Google, proved the first part in Lean. Claude, an AI of another make, wrote the definitions on these cards and proved the second part. The main idea of the first part is also by Claude.",
+   "miss": [],
+   "ask": "Do you know this fact about dominoes?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

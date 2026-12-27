@@ -1,0 +1,890 @@
+{
+ "theme": "mathlib-sperner",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: if a triangle (in any dimension: a simplex) is cut into small ones and the corner points are coloured by Sperner's rule, then the number of small triangles with all colours is odd; so there is at least one.",
+ "standsFor": {
+  "the big mosaic triangle of 16 tiles": "the triangle, cut into small triangles",
+  "the 15 studs in red, teal and yellow": "the colours of the corner points. The rule: a point on a side of the big triangle has the colour of one of the two ends of this side; a point inside may have any of the three",
+  "the tile of Mācron": "a small triangle with all three colours, which the theorem promises",
+  "the white thread": "the way to it: it goes only through doors, that is, through edges with a red and a teal end. It is a way to see one such tile, and not the proof in Lean"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/Sperner.lean",
+  "lean/art/mathlib-sperner/layout.json"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_sperner.py",
+  "sha256": "6190362967002f3aea7679ba3eeb034ffe95b84e73f81d237f4043679d00a4e2",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+  },
+  "run": "blender-python lean/art/tools/blockout_sperner.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/mathlib-sperner/hero/layout.webp",
+    "sha256": "de2f205393826f4efa08091c8f18d0f1eb64ad74ae0e72ca37d2cca9d0a7451c"
+   },
+   "layout-bare": {
+    "file": "lean/art/mathlib-sperner/hero/layout-bare.webp",
+    "sha256": "91ae078b89683ec7bc0eaba1d785ac93f1457f21bf2231eedd7ffa384e6947fa"
+   },
+   "overlay": {
+    "file": "lean/art/mathlib-sperner/hero/overlay.webp",
+    "sha256": "1b15378fcd110be9b8cf69122b6e6f452bbd6bd9a28d0ad6920e89c7aa90abd8"
+   },
+   "mask": {
+    "file": "lean/art/mathlib-sperner/hero/mask.webp",
+    "sha256": "1407d8706fc9b9d6502d682ad2bced3e56096d4f25ae448ae71e2841f53b3bee"
+   }
+  }
+ },
+ "counts": {
+  "tiles": 16,
+  "studsOnTheFloor": 15,
+  "studsByColour": {
+   "red": 6,
+   "teal": 4,
+   "yellow": 5
+  },
+  "tilesWithThreeColours": 3,
+  "threads": 1,
+  "doorsOnTheWay": 4,
+  "studsInTheBag": 6,
+  "tlatoani": 1,
+  "macron": 1,
+  "bags": 1,
+  "spools": 1,
+  "digits": 0,
+  "corners": "red: front left, teal: far, yellow: front right"
+ },
+ "onTheLayout": {
+  "corners_px": {
+   "red": [
+    169.6,
+    854.4
+   ],
+   "teal": [
+    723.0,
+    287.5
+   ],
+   "yellow": [
+    1227.1,
+    854.4
+   ]
+  },
+  "studs": [
+   {
+    "point": "103",
+    "colour": "red",
+    "px": [
+     963.2,
+     849.3
+    ],
+    "pixels": 1296,
+    "part_seen": 0.982,
+    "centre_px": [
+     962.3,
+     853.7
+    ]
+   },
+   {
+    "point": "112",
+    "colour": "yellow",
+    "px": [
+     828.4,
+     676.1
+    ],
+    "pixels": 1007,
+    "part_seen": 0.932,
+    "centre_px": [
+     827.9,
+     679.8
+    ]
+   },
+   {
+    "point": "121",
+    "colour": "yellow",
+    "px": [
+     712.2,
+     526.8
+    ],
+    "pixels": 838,
+    "part_seen": 0.92,
+    "centre_px": [
+     711.9,
+     530.3
+    ]
+   },
+   {
+    "point": "130",
+    "colour": "red",
+    "px": [
+     611.0,
+     396.7
+    ],
+    "pixels": 698,
+    "part_seen": 0.901,
+    "centre_px": [
+     610.7,
+     400.2
+    ]
+   },
+   {
+    "point": "202",
+    "colour": "red",
+    "px": [
+     698.1,
+     849.3
+    ],
+    "pixels": 1299,
+    "part_seen": 0.986,
+    "centre_px": [
+     697.9,
+     853.7
+    ]
+   },
+   {
+    "point": "211",
+    "colour": "red",
+    "px": [
+     582.9,
+     676.1
+    ],
+    "pixels": 1007,
+    "part_seen": 0.932,
+    "centre_px": [
+     582.9,
+     679.7
+    ]
+   },
+   {
+    "point": "220",
+    "colour": "teal",
+    "px": [
+     483.7,
+     526.8
+    ],
+    "pixels": 841,
+    "part_seen": 0.917,
+    "centre_px": [
+     483.7,
+     530.3
+    ]
+   },
+   {
+    "point": "301",
+    "colour": "red",
+    "px": [
+     433.0,
+     849.3
+    ],
+    "pixels": 1299,
+    "part_seen": 0.977,
+    "centre_px": [
+     433.3,
+     853.6
+    ]
+   },
+   {
+    "point": "310",
+    "colour": "teal",
+    "px": [
+     337.5,
+     676.1
+    ],
+    "pixels": 1020,
+    "part_seen": 0.926,
+    "centre_px": [
+     337.9,
+     679.7
+    ]
+   },
+   {
+    "point": "400",
+    "colour": "red",
+    "px": [
+     167.9,
+     849.3
+    ],
+    "pixels": 1315,
+    "part_seen": 0.978,
+    "centre_px": [
+     168.9,
+     853.6
+    ]
+   },
+   {
+    "point": "040",
+    "colour": "teal",
+    "px": [
+     722.8,
+     282.5
+    ],
+    "pixels": 604,
+    "part_seen": 0.899,
+    "centre_px": [
+     722.5,
+     285.8
+    ]
+   },
+   {
+    "point": "031",
+    "colour": "teal",
+    "px": [
+     824.7,
+     396.7
+    ],
+    "pixels": 703,
+    "part_seen": 0.907,
+    "centre_px": [
+     824.3,
+     400.2
+    ]
+   },
+   {
+    "point": "022",
+    "colour": "yellow",
+    "px": [
+     940.7,
+     526.8
+    ],
+    "pixels": 842,
+    "part_seen": 0.924,
+    "centre_px": [
+     940.0,
+     530.4
+    ]
+   },
+   {
+    "point": "013",
+    "colour": "yellow",
+    "px": [
+     1073.9,
+     676.1
+    ],
+    "pixels": 1015,
+    "part_seen": 0.934,
+    "centre_px": [
+     1072.9,
+     679.8
+    ]
+   },
+   {
+    "point": "004",
+    "colour": "yellow",
+    "px": [
+     1228.3,
+     849.3
+    ],
+    "pixels": 1306,
+    "part_seen": 0.982,
+    "centre_px": [
+     1226.8,
+     853.7
+    ]
+   }
+  ],
+  "tiles": [
+   {
+    "points": [
+     "400",
+     "310",
+     "301"
+    ],
+    "colours": [
+     "red",
+     "teal",
+     "red"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      169.6,
+      854.4
+     ],
+     [
+      338.7,
+      681.2
+     ],
+     [
+      434.0,
+      854.4
+     ]
+    ],
+    "part_seen": 0.849
+   },
+   {
+    "points": [
+     "310",
+     "220",
+     "211"
+    ],
+    "colours": [
+     "teal",
+     "teal",
+     "red"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      338.7,
+      681.2
+     ],
+     [
+      484.4,
+      531.9
+     ],
+     [
+      583.5,
+      681.2
+     ]
+    ],
+    "part_seen": 0.854
+   },
+   {
+    "points": [
+     "301",
+     "211",
+     "202"
+    ],
+    "colours": [
+     "red",
+     "red",
+     "red"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      434.0,
+      854.4
+     ],
+     [
+      583.5,
+      681.2
+     ],
+     [
+      698.4,
+      854.4
+     ]
+    ],
+    "part_seen": 0.902
+   },
+   {
+    "points": [
+     "301",
+     "211",
+     "310"
+    ],
+    "colours": [
+     "red",
+     "red",
+     "teal"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      434.0,
+      854.4
+     ],
+     [
+      583.5,
+      681.2
+     ],
+     [
+      338.7,
+      681.2
+     ]
+    ],
+    "part_seen": 0.851
+   },
+   {
+    "points": [
+     "220",
+     "130",
+     "121"
+    ],
+    "colours": [
+     "teal",
+     "red",
+     "yellow"
+    ],
+    "allThree": true,
+    "corners_px": [
+     [
+      484.4,
+      531.9
+     ],
+     [
+      611.4,
+      401.8
+     ],
+     [
+      712.4,
+      531.9
+     ]
+    ],
+    "part_seen": 0.438
+   },
+   {
+    "points": [
+     "211",
+     "121",
+     "112"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      583.5,
+      681.2
+     ],
+     [
+      712.4,
+      531.9
+     ],
+     [
+      828.3,
+      681.2
+     ]
+    ],
+    "part_seen": 0.909
+   },
+   {
+    "points": [
+     "211",
+     "121",
+     "220"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "teal"
+    ],
+    "allThree": true,
+    "corners_px": [
+     [
+      583.5,
+      681.2
+     ],
+     [
+      712.4,
+      531.9
+     ],
+     [
+      484.4,
+      531.9
+     ]
+    ],
+    "part_seen": 0.603
+   },
+   {
+    "points": [
+     "202",
+     "112",
+     "103"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "red"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      698.4,
+      854.4
+     ],
+     [
+      828.3,
+      681.2
+     ],
+     [
+      962.8,
+      854.4
+     ]
+    ],
+    "part_seen": 0.903
+   },
+   {
+    "points": [
+     "202",
+     "112",
+     "211"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "red"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      698.4,
+      854.4
+     ],
+     [
+      828.3,
+      681.2
+     ],
+     [
+      583.5,
+      681.2
+     ]
+    ],
+    "part_seen": 0.902
+   },
+   {
+    "points": [
+     "130",
+     "040",
+     "031"
+    ],
+    "colours": [
+     "red",
+     "teal",
+     "teal"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      611.4,
+      401.8
+     ],
+     [
+      723.0,
+      287.5
+     ],
+     [
+      824.7,
+      401.8
+     ]
+    ],
+    "part_seen": 0.902
+   },
+   {
+    "points": [
+     "121",
+     "031",
+     "022"
+    ],
+    "colours": [
+     "yellow",
+     "teal",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      712.4,
+      531.9
+     ],
+     [
+      824.7,
+      401.8
+     ],
+     [
+      940.4,
+      531.9
+     ]
+    ],
+    "part_seen": 0.905
+   },
+   {
+    "points": [
+     "121",
+     "031",
+     "130"
+    ],
+    "colours": [
+     "yellow",
+     "teal",
+     "red"
+    ],
+    "allThree": true,
+    "corners_px": [
+     [
+      712.4,
+      531.9
+     ],
+     [
+      824.7,
+      401.8
+     ],
+     [
+      611.4,
+      401.8
+     ]
+    ],
+    "part_seen": 0.907
+   },
+   {
+    "points": [
+     "112",
+     "022",
+     "013"
+    ],
+    "colours": [
+     "yellow",
+     "yellow",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      828.3,
+      681.2
+     ],
+     [
+      940.4,
+      531.9
+     ],
+     [
+      1073.1,
+      681.2
+     ]
+    ],
+    "part_seen": 0.909
+   },
+   {
+    "points": [
+     "112",
+     "022",
+     "121"
+    ],
+    "colours": [
+     "yellow",
+     "yellow",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      828.3,
+      681.2
+     ],
+     [
+      940.4,
+      531.9
+     ],
+     [
+      712.4,
+      531.9
+     ]
+    ],
+    "part_seen": 0.898
+   },
+   {
+    "points": [
+     "103",
+     "013",
+     "004"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      962.8,
+      854.4
+     ],
+     [
+      1073.1,
+      681.2
+     ],
+     [
+      1227.1,
+      854.4
+     ]
+    ],
+    "part_seen": 0.903
+   },
+   {
+    "points": [
+     "103",
+     "013",
+     "112"
+    ],
+    "colours": [
+     "red",
+     "yellow",
+     "yellow"
+    ],
+    "allThree": false,
+    "corners_px": [
+     [
+      962.8,
+      854.4
+     ],
+     [
+      1073.1,
+      681.2
+     ],
+     [
+      828.3,
+      681.2
+     ]
+    ],
+    "part_seen": 0.902
+   }
+  ],
+  "threadCrosses": [
+   {
+    "edge": [
+     "400",
+     "310"
+    ],
+    "px": [
+     257.4,
+     764.4
+    ]
+   },
+   {
+    "edge": [
+     "301",
+     "310"
+    ],
+    "px": [
+     384.5,
+     764.4
+    ]
+   },
+   {
+    "edge": [
+     "211",
+     "310"
+    ],
+    "px": [
+     461.1,
+     681.2
+    ]
+   },
+   {
+    "edge": [
+     "211",
+     "220"
+    ],
+    "px": [
+     532.2,
+     603.9
+    ]
+   }
+  ],
+  "tilesOnTheThread": [
+   [
+    "400",
+    "310",
+    "301"
+   ],
+   [
+    "301",
+    "211",
+    "310"
+   ],
+   [
+    "310",
+    "220",
+    "211"
+   ],
+   [
+    "211",
+    "121",
+    "220"
+   ]
+  ],
+  "thread": {
+   "pixels": 5680,
+   "part_seen": 0.949,
+   "centre_px": [
+    335.1,
+    724.9
+   ]
+  },
+  "size_px": [
+   1600,
+   1000
+  ],
+  "note": "Pixels of the 1600 by 1000 layout, y downwards. Names of points as in layout.json. part_seen: the pixels of the thing that are seen, divided by its pixels when it stands alone. A stud covers corners of tiles, so a tile that nothing else covers has about 0.9. Mācron covers about half of the tile behind him; all of its studs stay visible."
+ },
+ "mustBeTrue": [
+  {
+   "what": "Sixteen small triangles",
+   "layout": "yes, 16, read back from a flat render; the least visible one is behind Mācron (0.438), and its three studs are seen",
+   "painting": null
+  },
+  {
+   "what": "The three big corners have three different colours",
+   "layout": "yes: red, teal, yellow",
+   "painting": null
+  },
+  {
+   "what": "Each side of the big triangle uses only the colours of its two ends",
+   "layout": "yes, the script checks the rule for all 15 points",
+   "painting": null
+  },
+  {
+   "what": "The tile where Mācron stands has all three",
+   "layout": "yes: 211 red, 220 teal, 121 yellow",
+   "painting": null
+  },
+  {
+   "what": "The number of such tiles in the picture is odd",
+   "layout": "yes, 3: 220-130-121; 211-121-220; 121-031-130",
+   "painting": null
+  },
+  {
+   "what": "The studs, the tile of Mācron and the way of the thread are those of layout.json",
+   "layout": "yes: the script reads them from the file, and follows the thread over the floor: it enters through the outer side 400-310 and is on exactly the four tiles of threadWalk, in this order. All 15 studs are seen (0.899 or more)",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. Painted joints must lie under the exact joints: a second line beside one, a painted stud that shows beside an exact one, a fourth colour, square tiles or a second mosaic reject the candidate. Mācron's feet must be inside his tile (points 211, 121, 220), and he must cover no stud. The six studs in the bag may be another number, but only red, teal and yellow.",
+ "overlay": {
+  "what": "15 studs, the 30 joints between the tiles, and the white thread",
+  "how": [
+   "Paint from layout-bare.webp. It has the tiles, but no studs on the floor and no thread, so the model has no studs to count.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping. For a larger picture scale overlay.webp by the same factor.",
+   "Run the command. overlay.webp is transparent except where the exact things are seen. What stands in front of them on the layout is cut out already.",
+   "mask.webp is the same area in white on black, for a workflow that wants a mask: white is what no model may repaint afterwards.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/mathlib-sperner/hero/overlay.webp -composite OUT",
+  "limits": "The surface of the tiles is painted and not in the overlay. The end of the thread goes up to the spool in Mācron's hand: if the painting moves the hand, reject the candidate. The overlay has no shadows, and at noon it needs almost none.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back, but for the soft shadows of the exact things (mean difference under 0.6 per cent)."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/mathlib-sperner/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a sunny walled courtyard at noon, seen from above at a slant, with flat bright colours and almost no shadows. The ground is plain pale sand; at the back is a low cream wall with a terracotta foot. In the middle of the ground lies one very large flat triangle, a mosaic of exactly sixteen small smooth stone triangles in two quiet greys, a darker and a lighter one, with thin dark straight joints and a dark edge, exactly as in picture 2. The mosaic is clean and empty but for the robot, and it is the sharpest thing in the picture. On one of its tiles stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. It holds one small wooden spool of white thread in one hand. At the right behind the mosaic, on the sand, kneels the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim. It has brown leather knee pads on both knees. One hand points to the mosaic, the other rests on an open brown leather tiler's bag that holds a few round glass studs in only three colours: red, teal and yellow. At the wall stand a low wooden bench with a terracotta jug and green plants in terracotta pots. There are no studs, no dots and no thread on the mosaic. No other colours of studs, no square tiles, no paving stones, no second mosaic, no pattern on the tiles, no ribbons, no hedge maze, no writing, no candle, no book, no crown.",
+   "negative_prompt": "studs on the mosaic, dots, extra tiles, missing tiles, square tiles, paving, patterned tiles, second mosaic, blue studs, green studs, fourth colour, ribbons, hedge maze, long shadows, evening light, candle, book, digits, numbers, letters, text, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt. With another renderer keep the prompt, the seeds and the input, and write down the workflow that you used."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/mathlib-sperner/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

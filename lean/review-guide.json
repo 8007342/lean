@@ -2673,6 +2673,45 @@
    ]
   },
   {
+   "id": "dominoes",
+   "subject": "Combinatorics",
+   "level": "school",
+   "know": "rows and columns of a board, and even and odd numbers",
+   "words": "Take some squares away from a board that is coloured dark and light like a chessboard. The board has at least two rows and two columns. Can dominoes cover the rest? If at most three squares are missing, they can exactly if as many dark as light squares are left. If four squares are missing, equal numbers are not always enough. On every board with an even number of squares, except 2 by 2, some four squares show this.",
+   "bridge": "A square is a pair $(r, c)$, its row and its column, both counted from 0. It is dark if $r + c$ is even. The set $S$ holds the missing squares.",
+   "shows": "What is claimed, with $d$ dark and $l$ light squares left after the squares in $S$ are taken away",
+   "tex": "|S| \\le 3:\\; \\text{can be covered} \\iff d = l. \\qquad |S| = 4:\\; d = l \\text{ is not always enough}",
+   "lines": [
+    [
+     "theorem dominoes :",
+     "The claim has no conditions of its own. It has two parts:"
+    ],
+    [
+     "(∀ m n, 2 ≤ m → 2 ≤ n → ∀ S ⊆ board m n, S.card ≤ 3 → (Covered (board m n \\ S) ↔ SameNumber (board m n \\ S))) ∧",
+     "take any board with at least two rows and two columns, and take at most three squares away; then dominoes can cover the rest exactly if as many dark as light squares are left;"
+    ],
+    [
+     "∀ m n, 2 ≤ m → 2 ≤ n → Even (m * n) → m * n ≠ 4 →",
+     "and take any board with at least two rows and two columns, with an even number of squares, but not 2 by 2;"
+    ],
+    [
+     "∃ S ⊆ board m n, S.card = 4 ∧ SameNumber (board m n \\ S) ∧ ¬ Covered (board m n \\ S)",
+     "then there are four squares such that without them as many dark as light squares are left, but dominoes cannot cover them."
+    ]
+   ],
+   "traps": [
+    "The missing squares may be anywhere, next to each other or far apart.",
+    "Both sides must be at least 2. A single row of four squares without the two in the middle cannot be covered, although the numbers are equal.",
+    "The second part says “some four squares”, and not “any four squares”. Many choices of four squares do no harm.",
+    "On a board with an odd number of squares the numbers can be equal only if one or three squares are missing."
+   ],
+   "weak": [
+    "It does not say which choices of four squares are bad.",
+    "It does not count the coverings.",
+    "Two missing squares were proved in Lean before us, and three follow from an older theorem on paths."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2847,6 +2886,10 @@
   "Bricks:IsBrick": "The set of cells $B$ is one brick with the sides $a$. It may be turned, and it begins at some cell $p$.",
   "Bricks:Fills": "Bricks with the sides $a$ fill the box with the sides $A$: none sticks out, and every cell of the box is in exactly one brick.",
   "Bricks:IsMultiple": "The brick can be turned so that each of its sides divides the side of the box in the same direction.",
-  "Bricks:Harmonic": "Of any two sides of the brick, one divides the other."
+  "Bricks:Harmonic": "Of any two sides of the brick, one divides the other.",
+  "Dominoes:board": "The board with $m$ rows and $n$ columns. A square is a pair: its row and its column, both counted from 0.",
+  "Dominoes:IsDomino": "The set $D$ consists of two squares next to each other, in one row or in one column.",
+  "Dominoes:Covered": "Dominoes can cover the squares $R$: none lies outside $R$, and every square of $R$ is in exactly one domino.",
+  "Dominoes:SameNumber": "There are as many dark as light squares in $R$. A square is dark if its row and its column add up to an even number."
  }
 }
