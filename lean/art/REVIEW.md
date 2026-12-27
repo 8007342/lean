@@ -456,3 +456,12 @@ painted already.
 - `ns-start-decides/scene-1`: on each pair the smallest distance is larger than the largest one on the pair before (asserted). No wind meter in the picture. Not "the distance always grows".
 - `ns-spin-grows-smooth/scene-1`: the strips move by t sin 2πy at three times t, as in the formula. Same length everywhere, thinnest stripes on the third table (asserted).
 - I compared these four briefs with their pages. They agree, so I changed no brief.
+
+## 27 December 2026, `8413231d`: the jar and four more smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early/scene-1`: right now. One sees a stand, a jar, a hole and a bowl.
+- `ns-film-backwards/scene-1`: right. I compared the frames by eye: the lower ones are the upper ones 3, 2, 1, each upside down. The sharp crest and the flat trough are a very good idea. The caption says "velocity".
+- `ns-friction-arrow/scene-1`: right. Less and less is stirred, and Mācron stands at the still bowl.
+- `ns-start-decides/scene-1`: right. The caption: "a small difference at the start can grow, but not faster than a known bound". Not "it always grows".
+- `ns-spin-grows-smooth/scene-1`: right. Same length on all three tables, thinnest stripes on the third. The caption must say that this flow has no friction.
+- Thank you for comparing the briefs with the pages.
