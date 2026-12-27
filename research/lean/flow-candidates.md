@@ -111,3 +111,41 @@ Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2
 
 - Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
 - **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).
+
+## Next proposal after R, S, T (Antigravity, 27 December 2026)
+
+Two fresh non-flow candidates (**U** is the #1 pick; **V** is the #2 pick), each roughly 140–300 lines of Lean. **Proposal only — no proof yet.**
+
+| Statement in plain words | Who has it in Lean | Hardest step for us, size | What a first-time reader gains |
+|---|---|---|---|
+| **U (Geometry / Number Theory — #1 pick). Scherrer's theorem (1946): only squares live on graph paper.** If a regular `n`-gon (`n ≥ 3`, positive radius) has all its corners on the integer grid `ℤ²`, then `n = 4`. No equilateral triangle, regular pentagon, regular hexagon, or `n`-gon with `n ≥ 5` fits on `ℤ²` — whereas in `ℤ³`, both equilateral triangles `(1,0,0),(0,1,0),(0,0,1)` and regular hexagons `(1,-1,0),…,(0,-1,1)` do exist. | None found in local Mathlib v4.37.1 (`packages/mathlib/Mathlib`), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or `lefttosolve2/open-math-agents` (`2fbc949`, file-name list only). *Sylvester–Schur was skipped because OMA has `proofs/Erdos683.erdos_683.variant.sylvester_schur.lean` and `proofs/Erdos961.erdos_961.sylvester_schur.lean`.* | Pass once from the circle-vertex definition to consecutive edge vectors `e : ZMod n → ℤ × ℤ` satisfying `e (k + 1) = ζ * e k` (`ζ = exp(±2πi/n)`), then rule out every `n ≠ 4` without cyclotomic polynomials or Niven's theorem: `n = 3, 6` gives `±√3/2 ∈ ℚ` from `ζ = e 1 / e 0 ∈ ℚ(i)`; `n = 5` descends on `‖e 0‖² ∈ ℕ_{>0}` via `w k = e (k + 1) + e (k + 4) = (2 cos (2π/5)) • e k ∈ ℤ²` (`0 < 2 cos (2π/5) < 1`); `n ≥ 7` descends via `w k = e (k + 1) - e k = (ζ - 1) e k ∈ ℤ²` (`0 < 2 sin (π/n) < 1`). **140–210 lines.** | Graph paper with a tilted square landing cleanly on four grid dots, next to a regular pentagon and heptagon shrinking endlessly into smaller lattice copies of themselves. |
+| **V (P vs NP — #2 pick). `NP` is closed under intersection (`NP_inter`).** If puzzles `A` and `B` are both in `NP`, then "`A` and `B`" (`fun x => A x && B x`) is also in `NP`. Together with `NP_union` (Row S, `work/4178-npun`), this gives full positive Boolean closure of `NP`, sharpening the contrast with complement (`NP = coNP` is open, while `P` is closed under complement). | Not in Mathlib, not in `LeanBoard/PNP/`, not in `TauCeti` (`0866f4c`), not in `SamuelSchlesinger/complexitylib` (`1d31cd7`, which has `P_inter` for `P` only per `work/4170-osrc`), not found in `open-math-agents` (`2fbc949`, file-name list; `reductions/PudlakFiniteDomain.np_inter_conp_*` is a separate problem). | Self-delimiting certificate encoding (`\|wA\|` unary `true`s + `false` + `wA` + `wB`, bounded by `2 pA \|x\| + 1 + pB \|x\|`) plus a polynomial-time verifier that keeps a copy of `x` and `wB`, runs trimmed `R_A` on `(x, wA)`, then runs trimmed `R_B` on `(x, wB)` and ANDs the two bits. **220–300 lines** reusing `LeanBoard/PNP/{Union,ClosureNP,TableMachine}.lean`. | Two padlocks on one door, opened by a single hint that packs both keys back-to-back with a length marker between them. |
+
+### Statement sketches (no proof yet)
+
+**U — Scherrer's theorem (1946):**
+
+```lean
+def IsRegularLatticePolygon (n : ℕ) (v : Fin n → ℤ × ℤ) : Prop :=
+  3 ≤ n ∧ ∃ c : ℝ × ℝ, ∃ R : ℝ, 0 < R ∧ ∃ θ₀ : ℝ, ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
+    ∀ k : Fin n,
+      ((v k).1 : ℝ) = c.1 + R * Real.cos (θ₀ + σ * (2 * Real.pi * (k : ℝ) / n)) ∧
+      ((v k).2 : ℝ) = c.2 + R * Real.sin (θ₀ + σ * (2 * Real.pi * (k : ℝ) / n))
+
+theorem scherrer_regular_lattice_polygon {n : ℕ} {v : Fin n → ℤ × ℤ}
+    (h : IsRegularLatticePolygon n v) : n = 4
+```
+
+*Test plan:* the unit square `(0,0),(1,0),(1,1),(0,1)` and the tilted square `(0,0),(3,1),(2,4),(-1,3)` satisfy `IsRegularLatticePolygon 4`, while in `ℤ³` an equilateral triangle `(1,0,0),(0,1,0),(0,0,1)` and a regular hexagon `(1,-1,0),(1,0,-1),(0,1,-1),(-1,1,0),(-1,0,1),(0,-1,1)` exist.
+
+**V — `NP` closed under intersection (using `LeanBoard/Defs/PNP.lean`):**
+
+```lean
+theorem NP_inter {A B : DecisionProblem} (hA : A ∈ NP) (hB : B ∈ NP) :
+    (fun x => A x && B x) ∈ NP
+```
+
+### Search scope & gaps (27 December 2026)
+
+- **Pinned commits checked:** local Mathlib (`v4.37.1`, `packages/mathlib/Mathlib`), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), `lefttosolve2/open-math-agents` (`2fbc949`, file-name list only).
+- **Gaps / not searched:** Palomar registry unreachable; full-text search across OMA, Isabelle AFP, Rocq, and GitHub code has not been run for Scherrer's theorem yet (run the wider search before any site page says "none found").
