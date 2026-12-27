@@ -10,7 +10,8 @@ Before you write "none found" on a page, follow section 0.
    file names and the text of each collection below. Then search for the shape of the statement.
 2. **Always these:** Mathlib with its Archive and `docs/1000.yaml`; `lefttosolve2/open-math-agents` (its files are named after the statements of
    Formal Conjectures); `google-deepmind/formal-conjectures` and `ChironTheCentaur/formal-conjectures-proofs`; `cslib-community/cslib-frontier`;
-   `rjwalters/lean-genius`; Compfiles; Tau Ceti; the Palomar registry. Outside Lean: the Isabelle Archive of Formal Proofs, HOL Light, Metamath,
+   **`facebookresearch/atlas-lean`** (`library/MathlibExt`, `library/CSLibExt`; older commits have these folders at the top);
+   `google-deepmind/formal-papers` (PaperLib); `rjwalters/lean-genius`; Compfiles; Tau Ceti; the Palomar registry. Outside Lean: the Isabelle Archive of Formal Proofs, HOL Light, Metamath,
    and what can be reached of Rocq and Mizar. **If a project has moved, search the new place too.** Its README or its last commits say so.
 3. **Let a second AI, of another make, try to refute it.** Give it the statement and the sentence "none found", not our reasons. Its report is kept in
    `research/lean/`, with what it rejected and where it could not look.
@@ -25,6 +26,10 @@ the upstream name, in a public collection that we had not opened. How to list th
 
 On 27 December we wrote "none found" for "NP is closed under union", in a research file. It was in `cslib-frontier` since 9 November at the latest. We had
 searched `complexitylib`, the place that this project had left. No page had said it yet: `research/lean/np-closure-prior-art.md`.
+
+On 27 December we also found `facebookresearch/atlas-lean`, with 74,815 Lean files. It had four of our theorems before us: Anning and Erdős, Bonse's
+inequality, the numbers like 30, and the prime polynomials. One page had said "we found no Lean proof". To read its text, fetch only one folder: clone as
+above, then `git sparse-checkout set --no-cone '/library/'` and `git checkout HEAD`.
 
 Status: search of 23 December 2026, by an AI model (Claude). "Read" means that the statement was read in its source at the
 commit named in section 3. **Nothing was built or replayed here**, so "proved elsewhere" means: the theorem is in the source and we found

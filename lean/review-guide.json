@@ -2333,6 +2333,84 @@
    ]
   },
   {
+   "id": "conway-soldiers",
+   "subject": "Games",
+   "level": "school",
+   "know": "graph paper, and the jumps of peg solitaire",
+   "words": "Pegs stand on squares below a line, and jump as in peg solitaire. Armies of 2, 4, 8 and 20 pegs can bring a peg to the rows 1, 2, 3 and 4 above the line. No finite army can bring a peg to row 5 or higher.",
+   "bridge": "An army is a finite set of squares. A square is a pair of whole numbers: how far right, and which row. All pegs start on row 0 or below.",
+   "shows": "What is claimed, for the rows 1 to 4 and for all higher rows",
+   "tex": "\\text{rows } 1, 2, 3, 4 \\text{ with } 2, 4, 8, 20 \\text{ pegs}; \\quad \\text{rows } 5, 6, 7, \\ldots \\text{ never}",
+   "lines": [
+    [
+     "theorem conway_soldiers :",
+     "This is claimed:"
+    ],
+    [
+     "CanReach 2 1 ∧ CanReach 4 2 ∧",
+     "some army of 2 pegs can reach row 1, some army of 4 pegs can reach row 2,"
+    ],
+    [
+     "CanReach 8 3 ∧ CanReach 20 4 ∧",
+     "some army of 8 pegs can reach row 3, and some army of 20 pegs can reach row 4;"
+    ],
+    [
+     "∀ m n, 5 ≤ n → ¬ CanReach m n",
+     "and for every number $m$ of pegs and every row $n \\ge 5$: no army of $m$ pegs can reach row $n$."
+    ]
+   ],
+   "traps": [
+    "In `CanReach m n` the first number counts the pegs, and the second is the row.",
+    "`CanReach` says that some army can do it. It does not say that every army of this size can.",
+    "Row 0 is below the line. The first row above it is row 1.",
+    "The pegs that are left over do not matter. It is enough that one peg stands on the row."
+   ],
+   "weak": [
+    "It does not say that fewer than 20 pegs are not enough for row 4. That is known, and not proved here.",
+    "It is about finite armies only.",
+    "The mathematics is from 1961."
+   ]
+  },
+  {
+   "id": "fibonacci-nim",
+   "subject": "Games",
+   "level": "school",
+   "know": "sums of whole numbers, and a game for two players",
+   "words": "Two players take coins from a pile of $n \\ge 2$ coins. The first player can force a win exactly if $n$ is no Fibonacci number. Then a winning first move is the smallest part of a split of $n$ into Fibonacci numbers that are no neighbours.",
+   "bridge": "“Can force a win” is defined step by step: some allowed move leaves a position from which the other player cannot force a win.",
+   "shows": "What is claimed: who can force a win, and with which first move",
+   "tex": "\\text{some first move wins from } n \\;\\Longleftrightarrow\\; n \\notin \\{1, 2, 3, 5, 8, 13, \\ldots\\}",
+   "lines": [
+    [
+     "theorem fibonacci_nim (n : ℕ) (hn : 2 ≤ n) :",
+     "For every pile of $n \\ge 2$ coins:"
+    ],
+    [
+     "((∃ k, WinningStart n k) ↔ ¬ ∃ j, n = Nat.fib j) ∧",
+     "there is a winning first move exactly if $n$ is no Fibonacci number;"
+    ],
+    [
+     "((¬ ∃ j, n = Nat.fib j) →",
+     "and if $n$ is no Fibonacci number,"
+    ],
+    [
+     "∃ J, IsSplit J n ∧ ∃ m ∈ J, (∀ j ∈ J, m ≤ j) ∧ WinningStart n (Nat.fib m))",
+     "then $n$ has a split without neighbours, and its smallest part is a winning first move."
+    ]
+   ],
+   "traps": [
+    "`Nat.fib j` is the Fibonacci number at place $j$. The list begins 0, 1, 1, 2, 3, 5.",
+    "$J$ is a set of places, and not of the numbers at these places.",
+    "`WinningStart n k` asks that some coins are left: the first player may not take the whole pile.",
+    "The limit for a move is twice the last move. It is not twice all that was taken."
+   ],
+   "weak": [
+    "It does not say that there is only one winning first move.",
+    "It says nothing about a pile of 1 coin. There the first player has no allowed move.",
+    "The mathematics is from 1963."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2473,6 +2551,11 @@
   "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.",
   "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too.",
   "BarTiling:IsBar": "The set $B$ is a bar of $k$ squares. It lies in one row, in $k$ columns that follow each other. Or it stands in one column, in $k$ rows that follow each other.",
-  "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$."
+  "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$.",
+  "Soldiers:Jump": "One move leads from the army $A$ to the army $B$. A peg on $(x, y)$ jumps over a peg on a neighbour square, right, left, up or down. The square behind is empty, and the peg lands there. The jumped peg is taken away.",
+  "Soldiers:CanReach": "There is an army $A$ of $m$ pegs, all on row 0 or below. Finitely many moves lead from $A$ to an army $B$ with a peg on row $n$.",
+  "FibonacciNim:CanWin": "There are $n$ coins left, and the player whose turn it is may take at most $\\mathit{limit}$ of them. This player can take some $k$ of the coins, at least 1, so that the other cannot force a win. The other then has $n - k$ coins and the limit $2k$.",
+  "FibonacciNim:WinningStart": "To take $k$ of $n$ coins takes at least one coin and leaves at least one. After that, the other player cannot force a win.",
+  "FibonacciNim:IsSplit": "$J$ is a set of places in the list of Fibonacci numbers. All places are 2 or more, and no two follow each other. The Fibonacci numbers at these places add up to $n$."
  }
 }
