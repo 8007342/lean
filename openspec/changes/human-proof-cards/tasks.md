@@ -22,7 +22,8 @@
 - [x] 2b.3 The length of a long statement, and one short statement recommended
 - [x] 2b.4 Long Lean shows the lines around the marks; closed definitions on the source card
 - [x] 2b.5 Focus, marks by ear, contrast of the pictures
-- [ ] 2b.6 A real screen reader, Safari, Firefox, 200% zoom
+- [x] 2b.6 Pictures for the box, the steepness, the place of a power and the start of a slow flow. No picture where it would mislead: a real number that is no fraction, smoothness, measurability, a constant function, any complete normed space
+- [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)
 - [ ] 3.1 Cards inside proofs and for drafts

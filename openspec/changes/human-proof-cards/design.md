@@ -97,6 +97,8 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `triangulation` | `show`: `corners`, `complex`, `fill`, `colours`, `rule`, `full`, `count`; `side`, or `colours` as one text of digits for each row from the top | A triangle cut into small ones. Colours that break Sperner's rule are refused |
 | `shadows` | `sides` (three), `show`: `pairs`, `left`, `right`, `both` | A box and its three shadows, the volume squared and the product of the areas |
 | `length` | `coords` (three) | A vector as the diagonal of a box, with its length |
+| `cube` | | The box of side 1 in space, with a neighbour. Which faces, edges and corners belong to it is computed from the interval in the Lean: `Ico`, `Icc`, `Ioc` or `Ioo` |
+| `brackets` | `C` | One example field, and three places for the third power with their values. All three look alike: the reader finds the one in the Lean |
 | `stretch` | `matrix` (2 × 2) | The circle of vectors of length 1 and its image, with the longest vector |
 | `zeros` | `T`, `show`: `zeta`, `right`, `window`, `finite`, `count` | The critical strip near height T with the zeros of ζ, which the build computes |
 | `curve` | `show`: `before`, `root`, `limit`, `one`, `two` | A function up to a, its limit there, √(−x) which is excluded, and smooth functions that continue it |
@@ -111,7 +113,7 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `character` | `show`: `values`, `stretch`, `sum`, `product` (with `q`, `order` 2 or 4), or `sizes` (with `at`) | A character modulo a prime, its sums over a stretch, and the bound for C = 1 |
 | `remainders` | `show`: `primes`, `add`, `nonzero`, `equation`, and its numbers | Remainders modulo p, and which primes have a solution of xⁿ + yⁿ = zⁿ |
 | `region` | `show`: `widths` (with `at`), `height`, `edge`; optional `c` | The region without zeros, to scale. The power of the logarithm and the least height come from the Lean |
-| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows |
+| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `steep`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows. `steep`: a fast uniform wind and a slow shear at one scale, each with its speed and the size of its derivative, computed from the field that is drawn |
 | `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up. For a set of times the caption names it: a time in `J`, or from 0 to `T` with or without the end |
 | `step` | | The derivative of v along u: v at a point, and a step further |
 | `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
