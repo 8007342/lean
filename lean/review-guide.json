@@ -771,6 +771,53 @@
    ]
   },
   {
+   "id": "np-complete-fast",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what P and NP are, and what a reduction is (a quick way to turn one question into another)",
+   "words": "Let $B$ be a yes-or-no question about finite strings of bits. Suppose that $B$ is NP-complete: $B$ is in NP, and every question in NP reduces to $B$ in polynomial time. Then three things hold. First, $B$ is in P exactly when P and NP are equal. Second, a question $A$ is in NP exactly when $A$ reduces to $B$. Third, if $B$ reduces to a question $C$ in NP, then $C$ is NP-complete.",
+   "bridge": "“$B$ has a fast answer” means that $B$ is in P: one machine answers it, in at most a polynomial number of steps. “Enough for all of NP” means that then every question in NP is in P, so that P = NP. That $B$ is NP-complete is a condition. No such $B$ is shown here.",
+   "shows": "What is claimed, for every NP-complete $B$",
+   "tex": "B \\text{ NP-complete} \\;\\Longrightarrow\\; (B \\in \\mathrm{P} \\iff \\mathrm{P} = \\mathrm{NP}) \\qquad B \\text{ NP-complete} \\;\\Longrightarrow\\; \\forall A:\\ (A \\in \\mathrm{NP} \\iff A \\text{ reduces to } B) \\qquad B \\text{ NP-complete},\\ C \\in \\mathrm{NP},\\ B \\text{ reduces to } C \\;\\Longrightarrow\\; C \\text{ NP-complete}",
+   "lines": [
+    [
+     "theorem np_complete_fast {B : DecisionProblem}",
+     "Let $B$ be a decision problem: a yes-or-no question about finite strings of bits."
+    ],
+    [
+     "(hB : NPComplete B) :",
+     "Assume that $B$ is NP-complete: it is in NP, and every problem in NP reduces to it."
+    ],
+    [
+     "(B ∈ P ↔ P = NP) ∧",
+     "Then $B$ is in P exactly when P and NP are equal, and"
+    ],
+    [
+     "(∀ A : DecisionProblem, A ∈ NP ↔ PolyTimeManyOneReduces A B) ∧",
+     "a decision problem $A$ is in NP exactly when $A$ reduces to $B$, and"
+    ],
+    [
+     "(∀ C ∈ NP, PolyTimeManyOneReduces B C → NPComplete C)",
+     "for every $C$ in NP: if $B$ reduces to $C$, then $C$ is NP-complete."
+    ]
+   ],
+   "traps": [
+    "The direction matters. In `PolyTimeManyOneReduces A B` the questions of $A$ become questions of $B$. So $B$ is the harder one, or they are equally hard.",
+    "“NP-complete” has two halves: $B$ is in NP, and $B$ is NP-hard. For “if $B$ is in P, then P = NP” only the hard half is needed.",
+    "The first part says “exactly when”. It does not say that either side is true.",
+    "In the third part the reduction goes from the known problem $B$ to the new one, $C$. The other direction would show nothing new.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It shows no NP-complete problem, and does not say that there is one. That is the theorem of Cook and Levin, which is not proved here.",
+    "It says nothing about whether P and NP are equal, and nothing about whether $B$ is in P.",
+    "“In P” is not “quick in practice”. Any polynomial is allowed as a limit for the time.",
+    "Only one question may be asked of $B$, and its answer is taken as it is. Reductions that ask many questions are not covered.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Others proved all three parts in Lean before us."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -2850,6 +2897,8 @@
   "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$.",
   "Reductions:IsPolyTimeStringFunction": "One machine computes the function $f$ from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.",
   "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.",
+  "NPComplete:NPHard": "Every problem $A$ in NP reduces to $B$ in polynomial time. Each $A$ may have its own rule. $B$ need not be in NP.",
+  "NPComplete:NPComplete": "The problem $B$ is in NP, and it is NP-hard: every problem in NP reduces to $B$.",
   "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too.",
   "BarTiling:IsBar": "The set $B$ is a bar of $k$ squares. It lies in one row, in $k$ columns that follow each other. Or it stands in one column, in $k$ rows that follow each other.",
   "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$.",

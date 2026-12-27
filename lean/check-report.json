@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T18:44:12Z",
+  "checkedAt": "2026-12-27T22:29:51Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -210,6 +210,7 @@
     "LeanBoard/PNP/Composition.lean": "e3cc230e9777be3929e3208c423b81ce7c3258d7be3e5232c0c1a47f5aaec86f",
     "LeanBoard/PNP/CompositionTest.lean": "b74f67c35461041feab784c8a6ba158f2f4e3f003bb1a54ebf98db99c064dd01",
     "LeanBoard/PNP/Counting.lean": "798ddd11130b9a16b21afc9dbbf81af74dc00d37c06c99c0acab9e865689bceb",
+    "LeanBoard/PNP/FastTest.lean": "592b7def4da20dbddf44fdeaf84fe66e018e0ff7dd1d8e95e5c548a5580abccf",
     "LeanBoard/PNP/FirstWord.lean": "9642af995367617ab550a68a03c7d36fcf6a40d3ed2e710d99efdfe00553f4aa",
     "LeanBoard/PNP/Hardness.lean": "56ef7ebab8a1c74715ba063771a9a8fa051ca8790fe08250e60d9e8f11898af0",
     "LeanBoard/PNP/Inclusion.lean": "33eddd6f43dae80bed7a8041d6fd4d29a66b9a92c1ce57cc0eb7fd044a821558",
@@ -322,6 +323,7 @@
     "LeanBoard/Proofs/MertensSecond/Tail.lean": "3ba77493c55209621d96e0c5e79381073351653be2b16e2ebae8511883ef7b23",
     "LeanBoard/Proofs/MertensThird.lean": "f219ac1d652bbda0fc82525316cd121ba522a9e1d6a1745c7e22384acd0aaccf",
     "LeanBoard/Proofs/MirrorWalls.lean": "d157a87d8ecb6e6aceab6394d44974a5543794618c239b8b68ec06cfaa393c45",
+    "LeanBoard/Proofs/NPCompleteFast.lean": "bc4db53729b65a05ca9bc8094b22e016154b8b2ffcd0b288f15031bd921cbf1c",
     "LeanBoard/Proofs/NPUnion.lean": "681404e87eda59d44103ffd82449151732b13310af74ecd70e48d751ac44e8e1",
     "LeanBoard/Proofs/NS2D.lean": "85f5f51a8f254ce836e7529444923f6f0d2fb429af0fa6f471874d7dcd2c3dcb",
     "LeanBoard/Proofs/NS3DContinuation.lean": "c137485fe90b4dfef557b592fae2bfbfe92947976cfbce4653bcdcd142d0f358",
@@ -434,6 +436,7 @@
     "LeanBoard/Statements/MertensSecond.lean": "531614c481c7dbd31651875420e0c92c6efb45613a014791006c95fc7d33e827",
     "LeanBoard/Statements/MertensThird.lean": "a08898b7494abdb6e0926b93767328f6862c47d9418961884f821d9b67806c9d",
     "LeanBoard/Statements/MirrorWalls.lean": "18c613e0bcd5332c8dd0cec2cae7e10213cbb7b389393812622f06b5a04d5c5b",
+    "LeanBoard/Statements/NPCompleteFast.lean": "b17938e9b79e38525209a181b3fb7ba2f787dd25f5f1ba0ad5dcb08fe82e917b",
     "LeanBoard/Statements/NPUnion.lean": "100ab0eaab4a2275f68f95760d261c4367885f63210fb470d6d1158ca32cdbac",
     "LeanBoard/Statements/NS2D.lean": "5ed08bc59d03ded3ae2e7398f96b4618890506bd9c058e482ba8bbb11012779b",
     "LeanBoard/Statements/NS3DContinuation.lean": "9c046dcea80890b4c4de0399fc43d5c49ec88b4d4bfde161843427a44022780a",
@@ -474,7 +477,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "0de576c2e3ccf296376bc8572a604bd38cbe153fa5039768d82eff42a29aa05a"
+    "statements.lock": "02f1fc67f896f0b8c456471614a21a22a85dd6a5205347bd49aa512c22b449a5"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -746,6 +749,13 @@
     "np-union": {
       "decl": "ComplexityClasses.np_union_inter",
       "module": "NPUnion",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "np-complete-fast": {
+      "decl": "ComplexityClasses.np_complete_fast",
+      "module": "NPCompleteFast",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""

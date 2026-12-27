@@ -29,9 +29,13 @@ for (const box of document.querySelectorAll(".film[data-stops]")) {
   };
   const watch = () => {
     if (goal !== null && v.currentTime >= stops[goal]) { v.pause(); seek(stops[goal]); at = goal; goal = null; say(); }
-    else if (!v.paused) requestAnimationFrame(watch);
+    else if (!v.paused) {
+      if (goal === null && here() !== at) { at = here(); say(); }                        // the counter follows a film that plays on
+      requestAnimationFrame(watch);
+    }
   };
   v.addEventListener("play", () => {
+    out?.setAttribute("aria-live", goal === null ? "off" : "polite");                    // not every jump read aloud while it plays on
     if (v.src) return requestAnimationFrame(watch);
     v.pause();
     load().then(() => v.play()).catch(() => {});

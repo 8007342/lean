@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 65 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 66 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 39 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 39 tested already, 7 need no test, 1 rests on a theorem that is not proved here.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -42,6 +42,7 @@ statement says what its title says.
 | `Kings` | a league: no draws, finitely many teams, at least one; in the last part, no champion | tested before | `Kings/Attack.lean`: `four_league` has four teams and no champion, and `one_exactly` is a league with a champion | with a draw, without teams, or with infinitely many teams there need not be a king, all three proved |
 | `KnightTour` | `1 ≤ m ≤ n` for closed tours; both sides at least 5 for all tours; an odd number of squares for the ends | tested before | `Knight/Tour.lean`: `closed_six` and `open_five` are written out, and Lean tried each move | lists that break one rule each are no tours, proved in `Knight/Test.lean`. One square has a tour and no closed one, and 3 by 3 has no tour at all, both proved |
 | `LatticePolygons` | a regular polygon in the plane; all coordinates are fractions | tested before | `Scherrer/Attack.lean`: the squares at `(0, 0)`, `(1, 0)`, `(1, 1)`, `(0, 1)` and at `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)` | both conditions are needed: without fractions there is a regular polygon for every `n ≥ 3`, proved. In space there is a triangle with whole-number corners, proved |
+| `NPCompleteFast` | `B` is NP-complete | known, not proved here | none. That there is an NP-complete problem is the theorem of Cook and Levin, which is not in our Lean | the opposite is tested: `PNP/FastTest.lean` has a problem in P that is not NP-complete, and for it the second and the third part are false. A proof of the Cook–Levin theorem, or of its easy form with a problem about machines, would close this row |
 | `NPUnion` | `A` and `B` in NP | tested before | `PNP/UnionAttack.lean`: “the word is exactly 1” and “the word is exactly 0”; also “there is a 1” and “there is a 0” | the union of the first two is neither of them, and it says no for some words, proved. The same for the intersection of the other two. All four are in P too; we have no test with a problem that is not known to be in P |
 | `PInNP` | `P ⊆ NP` (no condition; empty if P were) | tested before | `PNP/Test.lean`: “is the first bit 1?” | P is not empty, and it has a question with an answer that depends on the input. The two constant questions are in P too. We did not prove that some question is outside P |
 | `ExistsPrimeGe` | none | no test needed | holds for every `n` | the prime must be at least `n`, so no fixed prime does |
@@ -100,6 +101,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 65 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 66 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
