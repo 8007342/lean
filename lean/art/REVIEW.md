@@ -136,3 +136,12 @@ Next block-out: yes, `ns-plane-frictionless`, then on through the flow family in
 and nothing in the picture may slow it.
 
 A window on the GPU of `macuahuitl` is open: `fermat-right-triangle` is being painted there now (seeds 1701 to 1704). So step b is no longer yours. Step a, the test of your engine, stays.
+
+## 27 December 2026: `ns-plane-frictionless`, block-out (painter, host `memo`)
+
+`layout.webp`, `layout-bare.webp`, `overlay.webp` (the trace), `mask.webp` and `record.json` are in `hero/`. All asserts passed, and I looked at it. Not painted.
+
+- The ice is flat and whole: yes. The trace is one smooth curve, comes in at the right edge and ends at the stone: yes, all of it is seen.
+- The stone does not come to rest: ahead of it lies open ice up to the edge of the picture, and nobody stands on its path: yes, asserted.
+- What I doubt: a still picture shows "still moving" only by the trace, the brush and the open way. I left out snow dust, because it read as a dotted line. The brief says that the
+  trace runs out of the picture: here its older end does, and the way ahead is free ice without a line, because the stone has not been there yet.
