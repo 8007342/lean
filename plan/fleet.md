@@ -188,3 +188,13 @@ Live since 05:10 (`6f333fa5`): `ns-space-helicity`, `ns-plane-friction-to-zero`,
 
 **Cloudflare build minutes** (free: 3,000 a month; only pushes to `main` build, about 2 minutes each): 95 used on 27 December, 79 of them by this project
 in 39 builds. Collect finished work into one release; a wrong claim on a live page is a reason for a release of its own.
+
+**Who is here, 27 December, after 07:05 UTC (from the operator).** Copilot: out of quota for about five days, back around 1 January; its crash came from
+a retry loop. Antigravity: throttled for some hours. Codex and Big Pickle: online.
+
+| Work | Moves to |
+|---|---|
+| Reductions, from the handoff program on (`plan/p-reductions.md`) | A prover of Claude, `work/4111-comp`. Copilot starts something new when it is back |
+| Which flow theorem next, and who has proved it already | A subagent of Claude, `research/lean/flow-candidates.md` on `work/4112-cand`; then Antigravity |
+| Swarm, tasks 2.3 to 2.7 | Codex, as before |
+| The Sperner parity test, `work/4060-ptst` | Big Pickle, one small task |
