@@ -894,6 +894,47 @@
       }
     },
     {
+      "id": "ns-space-trouble-early",
+      "title": "In a flow with friction, trouble can only come early",
+      "status": "statement",
+      "latex": "(v,p) \\text{ a smooth periodic solution in } \\mathbb{R}^3 \\text{ on } [0,T),\\ \\nu > 0,\\ T > \\frac{1}{2\\nu^3} \\int_{[0,1)^3} |u_0(x)|^2\\,dx \\implies v \\text{ goes on smoothly for all } t \\ge 0",
+      "source": "Known theorem (Jean Leray, 1934, for all of space); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/TroubleOnlyEarly.lean",
+      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. The flow is assumed to be smooth for all times before T, and T has to be later than the time in the statement. It is not said that a flow lasts that long. So this is not the Clay problem, which asks whether every start has a smooth flow for ever.",
+      "decl": "ClayNavierStokes.trouble_only_early",
+      "module": "TroubleOnlyEarly",
+      "plain": "Friction uses up the energy of a flow. So a flow that nobody pushes must be slow at some moment, and from a slow moment on nothing can go wrong. This theorem turns that into a time that you can work out from the start. Take a smooth flow in space that repeats in every direction. Add up its squared speed over one box, and divide by twice the third power of the friction. If the flow is still smooth after that time, it stays smooth for ever. So a breakdown, if there is one, comes no later. The theorem does not say that there is one, and not that there is none. What can happen before that time is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+      "known": "Known mathematics. For flows in all of space, the idea goes back to Jean Leray’s paper of 1934. We know that from later texts. In Lean, Tau Ceti had it for all of space before us, on 7 December 2026. The theorem does not settle Clay’s prize problem, because it says nothing about the time before.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "For flows in all of space, Tau Ceti proved this in Lean before us, on 7 December 2026. Its solutions satisfy the equations in an averaged sense, which is a wider class than ours. It gives the time as some constant, times the square of the energy, divided by the fifth power of the viscosity. It does not name the constant. Ours is about smooth flows that repeat, and its time has no unknown constant. For flows that repeat we found no formal proof on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. The proof uses three earlier theorems of this site: a flow comes to rest, a flow with little steepness lasts, and two flows with the same start agree. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
+        "links": [
+          {
+            "label": "Tau Ceti: smooth from some time on",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76",
+            "note": "Lean, all of space, 7 December 2026. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "A review of Leray’s work",
+            "url": "https://arxiv.org/abs/1708.09787",
+            "note": "By Wojciech Ożański and Benjamin Pooley. Tau Ceti names Theorem 4.12 there as its source. We took that from Tau Ceti’s file."
+          },
+          {
+            "label": "Jean Leray, 1934",
+            "url": "https://doi.org/10.1007/bf02547354",
+            "note": "Acta Mathematica 63. We did not read this paper. We name it after later texts that describe it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row B. Where we looked, and what we could not open."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-frictionless-short",
       "title": "In space, a smooth flow without friction stays smooth for a short time",
       "status": "statement",

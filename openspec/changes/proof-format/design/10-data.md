@@ -126,5 +126,5 @@ Four levels, so that every phase can be released:
   `id:` line to every step (a slug of the title) and writes the level-0 JSON. It changes no other character of the `.md`. A test
   confirms that every page built at level 0 has the same step texts, the same Lean blocks and the same addresses as before.
 - Levels 1 to 3 are written by hand (people or agents), family by family (tasks). The build computes the level of each page, shows it
-  on `/progress/` as "Proof Format: 12 of 40 complete", and fails only when a file claims a higher level than it has.
+  on `/progress/` as "Proof Format: 12 of 41 complete", and fails only when a file claims a higher level than it has.
 - A theorem added later starts at level 1 at least: the new-theorem test (1.9) asks for it.

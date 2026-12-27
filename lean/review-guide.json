@@ -1316,6 +1316,58 @@
    ]
   },
   {
+   "id": "ns-space-trouble-early",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space, and integrals over a box",
+   "words": "Let $\\nu > 0$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations in space without force, for $0 \\le t < T$, periodic with period 1 in each coordinate, with the start $u_0$. Let $E$ be the integral of $|u_0|^2$ over the unit box, and suppose that $T > E/(2\\nu^3)$. Then there is a smooth periodic solution $(v',p')$ without force for all $t \\ge 0$, with the same start, and $v' = v$ for $0 \\le t < T$.",
+   "bridge": "“Trouble” means that a smooth flow cannot go on. “Early” means no later than the time $E/(2\\nu^3)$. The statement says it the other way round: a flow that is smooth before some $T$ beyond that time goes on for ever.",
+   "shows": "The condition on the time $T$, and what follows from it, for a flow that is smooth for $0 \\le t < T$",
+   "tex": "\\frac{1}{2\\nu^3} \\int_{[0,1)^3} |u_0(x)|^2\\,dx < T \\quad\\Longrightarrow\\quad v \\text{ goes on smoothly for all } t \\ge 0",
+   "lines": [
+    [
+     "theorem trouble_only_early {nu T : ℝ} (hnu : 0 < nu)",
+     "Let $\\nu > 0$ be the viscosity, or friction, and let $T$ be a time."
+    ],
+    [
+     "{u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}",
+     "Let $u_0$ be a flow in space, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t < T$, with the start $u_0$. `Ico 0 T` holds the times from 0 up to $T$, without $T$ itself."
+    ],
+    [
+     "(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T) :",
+     "Assume also that $T$ is later than $E/(2\\nu^3)$, where $E$ is the integral of $|u_0(x)|^2$ over the box $[0,1)^3$."
+    ],
+    [
+     "∃ v' p', NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v' p' ∧",
+     "Then there are a velocity $v'$ and a pressure $p'$ that are a smooth periodic solution for all times $t \\ge 0$, with the same viscosity and the same start. The `0` is the outside force: it is 0 everywhere and at all times."
+    ],
+    [
+     "∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t",
+     "And before $T$ the new velocity is the old one, at every place."
+    ]
+   ],
+   "traps": [
+    "That the flow is smooth up to $T$ is a condition. The theorem does not say that any flow lasts that long.",
+    "Nothing is assumed about the time $T$ itself, not even that the flow stays bounded near it.",
+    "In $E/(2\\nu^3)$ a size of the box is hidden: it has side 1. For a box of side $L$, with $E$ the integral over that box, the time is $LE/(2\\nu^3)$. This is our own conversion, not proved in Lean.",
+    "$E$ counts the mean velocity too. A strong even wind makes $E$ large, although it does no harm. So the time is not the best one.",
+    "Only the velocity stays the same before $T$. The pressures $p$ and $p'$ may differ by a number that depends on the time.",
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same."
+   ],
+   "weak": [
+    "It says nothing about what happens before $E/(2\\nu^3)$. It does not say that some flow breaks down there, and not that none does. This is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+    "The time can be very long. For water in a box of one metre, with a speed of about 10 centimetres per second, it is about 160 million years. This is worked out by hand from the formula. A second theorem in our files gives a much shorter time, about 4 days here. It is not part of this statement.",
+    "It does not say that the time is the best one.",
+    "It does not say at which moment the flow becomes slow.",
+    "The flow repeats in a box, there is no outside force, and the viscosity is above 0. For all of space, others proved a theorem of this kind before us.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures. The one with a set of times is our own."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
