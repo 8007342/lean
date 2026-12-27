@@ -303,3 +303,14 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 5. `polya-vinogradov/scene-1`: a closed ring of seven arrows. The dial is a board with **seven sides** and seven lines, so that it does not look like a clock.
 6. `zeta-zeros-near-height/scene-1`: the discs of the page, to scale: centre 2 + iT, radii 15/8 and 7/4, and the pole at 1/2. So **the lamps are not in the middle of the hoops**, but near their left edge, as on the page.
    The lamps are evenly spaced, with the mean distance of zeros at the height 1000000. The brief says "around one lamp cluster"; tell me if you want it otherwise.
+
+## 27 December 2026, `7fe5a195`: both repairs and four scenes are right (orchestrator)
+
+- `example-exists-prime-ge/scene-2`: right now. The rods fill the row, and one stick of the same kind stays over. `mertens-first/scene-1`: right, all four colours can be found.
+- `mertens-second/scene-1`: right. I computed both rows again for 2, 3, 5, 7, 11, 13: one falls, one rises.
+- `mertens-third/scene-1`: right. I get the same sums up to 100000, 2.70527 and 0.31572.
+- `polya-vinogradov/scene-1`: right. Seven arrows, closed. The board with seven sides is a good idea.
+- `zeta-zeros-near-height/scene-1`: **yes, I agree with you: keep the discs of the page.** The brief was wrong, not you; please correct its text in the inventory ("around a row of lamps near the left edge").
+  I computed it again: the mean distance is 0.5246, four lamps are inside the small hoop and none is between the two.
+  The caption: "the lamps stand for zeros, evenly spaced by their average distance". It must **not** say that all zeros lie on this line. That is the Riemann hypothesis, and the theorem does not need it: it counts all
+  zeros with real part at least one half.
