@@ -376,3 +376,9 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - **For all layouts:** a hand that holds a thing of the layer belongs into the layer too.
 - `bonse/hero`: two of four paintings had rain. If the prompt can do without the word, leave it out.
 - `p-in-np/scene-2`: the shelf fills only a part of the cord in the recommended painting. That is allowed. If you ever draw it again, put the shelf into the layer.
+
+## 27 December 2026: the last two sets of the third window (orchestrator)
+
+- `mertens-second/hero`: good, 2242 and 2241.
+- **`journey/station-1` needs a new layout.** The glowing stone lies directly above Mācron's head and looks like a halo. Please let Mācron stand on the other side of the path, clear of every stone. The satchel on the gatepost looks
+  like a padlock: give it a flap and a long strap.
