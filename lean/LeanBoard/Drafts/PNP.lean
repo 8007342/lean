@@ -126,6 +126,7 @@ def embedCfg {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
 
 private theorem embedStacks_update_left {K' : Type} [DecidableEq K']
     {Γ' : K' → Type} {tm : Turing.FinTM2} [DecidableEq tm.K]
+    [DecidableEq (tm.K ⊕ K')]
     (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k))
     (k : tm.K) (xs : List (tm.Γ k)) :
     embedStacks (Function.update S k xs) T =
@@ -144,6 +145,7 @@ private theorem embedStacks_update_left {K' : Type} [DecidableEq K']
 
 theorem embedTM_stepAux {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
     {Λ' σ' : Type} (tm : Turing.FinTM2) [DecidableEq tm.K]
+    [DecidableEq (tm.K ⊕ K')]
     (s : Turing.TM2.Stmt tm.Γ tm.Λ tm.σ) (v : tm.σ)
     (s' : σ') (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k)) :
     Turing.TM2.stepAux (embedStmt (Λ' := Λ') (σ' := σ') tm s) (v, s')
@@ -171,6 +173,31 @@ theorem embedTM_stepAux {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
       rfl
   | halt =>
       rfl
+
+theorem embedTM_step {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2) (k₀' : K')
+    [Fintype (Γ' k₀')] (main' : Λ') (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ'))
+    (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ) (s' : σ')
+    (T : ∀ k, List (Γ' k)) :
+    Turing.FinTM2.step (embedTM tm k₀' main' initialState' prog)
+        (embedCfg (Λ' := Λ') (σ' := σ') c s' T) =
+      (Turing.FinTM2.step tm c).map
+        (fun c' => embedCfg (Λ' := Λ') (σ' := σ') c' s' T) := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ K') :=
+    (embedTM tm k₀' main' initialState' prog).kDecidableEq
+  cases c with
+  | mk l v S =>
+      cases l with
+      | none => rfl
+      | some l =>
+          simp only [Turing.FinTM2.step, Turing.TM2.step, embedCfg, Option.map, embedTM]
+          apply congrArg some
+          simpa [embedCfg, Option.map] using
+            (embedTM_stepAux (Λ' := Λ') (σ' := σ') tm (tm.m l) v s' S T)
 
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
