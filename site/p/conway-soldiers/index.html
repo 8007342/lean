@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway’s soldiers · Lean progress board</title><meta name="description" content="Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No army of pegs, however large, ever reaches the fifth. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#1f5c8a;--ad:#9cc9f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">58 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 58 known theorems</p><ol><li><span>Statement in Lean</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 58</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:58"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><details class="grp" open><summary>Combinatorics and geometry <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/hidden-orchard-squares/"><span class="mn">Hidden squares in the orchard</span> <span class="mc">An orchard with a tree at every whole-number point. Somewhere stands a square of trees, as large as you like, and you can see none of them.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/lattice-polygons/"><span class="mn">Only squares live on graph paper</span> <span class="mc">Which regular polygons have all corners on the crossings of graph paper? Only squares. From any other, one could make smaller and smaller ones without end.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/bar-tiling/"><span class="mn">Bars on a board</span> <span class="mc">Can bars of 4 squares cover a board of 6 by 6? The number of squares fits, and still it cannot be done. Four colours show why.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/conway-soldiers/" aria-current="page"><span class="mn">Conway’s soldiers</span> <span class="mc">An army of pegs jumps over a line. With 20 pegs it comes to the fourth row. No army, however large, comes to the fifth.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/fibonacci-nim/"><span class="mn">Fibonacci Nim</span> <span class="mc">A game with one pile of coins. Split the pile into Fibonacci numbers and take the smallest part. Then you win, unless the pile is a Fibonacci number itself.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An army of 20 pegs below the line. One peg can come to row 4. The empty ring on row 5 stays empty for ever." focusable="false">
+<path class="sl" d="M10 10h140"/>
+<path class="sl" d="M10 20h140"/>
+<path class="sl" d="M10 30h140"/>
+<path class="sl" d="M10 40h140"/>
+<path class="sl" d="M10 50h140"/>
+<path class="sl" d="M10 60h140"/>
+<path class="sl" d="M10 70h140"/>
+<path class="sl" d="M10 80h140"/>
+<path class="sl" d="M10 90h140"/>
+<path class="sl" d="M10 100h140"/>
+<path class="si" d="M10 50h140"/>
+<circle class="fi" cx="45" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="55" r="3.6"/>
+<circle class="fi" cx="65" cy="55" r="3.6"/>
+<circle class="fi" cx="75" cy="55" r="3.6"/>
+<circle class="fi" cx="85" cy="55" r="3.6"/>
+<circle class="fi" cx="95" cy="55" r="3.6"/>
+<circle class="fi" cx="105" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="65" r="3.6"/>
+<circle class="fi" cx="75" cy="65" r="3.6"/>
+<circle class="fi" cx="85" cy="65" r="3.6"/>
+<circle class="fi" cx="95" cy="65" r="3.6"/>
+<circle class="fi" cx="105" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="75" r="3.6"/>
+<circle class="fi" cx="75" cy="75" r="3.6"/>
+<circle class="fi" cx="85" cy="75" r="3.6"/>
+<circle class="fi" cx="95" cy="75" r="3.6"/>
+<circle class="fi" cx="105" cy="75" r="3.6"/>
+<circle class="fi" cx="65" cy="85" r="3.6"/>
+<circle class="fi" cx="85" cy="85" r="3.6"/>
+<circle class="fa" cx="85" cy="15" r="4.2"/>
+<circle class="sa dash" cx="85" cy="5" r="4"/>
+</svg></div><div>
+<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Conway’s soldiers</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No army of pegs, however large, ever reaches the fifth.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> J. H. Conway, 1961. The year is from a paper by Bell, Hirschberg and Guerrero-Garcia, who cite a personal message of John Beasley. We did not find a paper by Conway himself on it.</p>
+<p>Check it at: <a href="https://arxiv.org/abs/math/0612612">Bell, Hirschberg and Guerrero-Garcia, 2007</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Antigravity, an AI of Google, proposed it and sketched the known proof by weights. Claude, an AI of Anthropic, wrote the definition and proved it in Lean. Antigravity attacked both and found no gap.</p>
+<p>Other Lean proofs: Both halves were proved in Isabelle before us, by Vincent Bürgin in January 2022. That proof also covers armies without end. We found no proof in Lean. It is known that 2, 4, 8 and 20 are the smallest armies for the rows 1 to 4. We do not prove that part. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>de8edad91e96abdbf50d30590a1a2c723a1bb2ea158b08ed882d57ae275b0040</code></dd></div>
+<div><dt>Fingerprint of the definitions in Soldiers.lean (SHA-256)</dt><dd><code>7031c1cd1a2824042fafc3eaceb0387473f9c09723fb6ef42071550ffd845b97</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:51 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: Lean has played a game with 20 pegs and 19 moves, and the last peg is on row 4. If the jumped peg stayed on the board, two pegs would come to row 5. So that rule is needed.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/39d33e9f5ed91c468f11a617b0597584deac0fb9/lean/LeanBoard/Soldiers/Moves.lean#L79">test 1</a>, <a href="https://github.com/8007342/lean/blob/39d33e9f5ed91c468f11a617b0597584deac0fb9/lean/LeanBoard/Soldiers/Test.lean#L58">test 2</a>, <a href="https://github.com/8007342/lean/blob/39d33e9f5ed91c468f11a617b0597584deac0fb9/lean/LeanBoard/Soldiers/Test.lean#L44">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ConwaySoldiers.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/conway-soldiers/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>pegs reach row </mtext><mn>4</mn><mo separator="true">,</mo><mtext> and never row </mtext><mn>5</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\text{pegs reach row } 4, \text{ and never row } 5</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ConwaySoldiers.lean">J. H. Conway, 1961; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>conway_soldiers</code></summary><div class="target" id="statement-ConwaySoldiers">
+<pre class="shiki stmt"><code><span class="h3">/-- **Conway's soldiers: row 4 yes, row 5 no** (J. H. Conway, 1961). Draw a line on a sheet of graph paper without</span>
+<span class="h3">end. Put as many pegs as you like on squares below the line, at most one on each square, but only finitely many. A</span>
+<span class="h3">move is a jump, as in peg solitaire: a peg jumps over a neighbour, up, down, left or right, onto the empty square</span>
+<span class="h3">behind it, and the jumped peg is taken away. How far above the line can a peg come?</span>
+
+<span class="h3">**Row 1 can be reached with 2 pegs, row 2 with 4, row 3 with 8 and row 4 with 20. No army, however large, ever brings a</span>
+<span class="h3">peg to row 5 or higher.** (`CanReach m n` says that some army of `m` pegs can bring a peg to row `n`. The rows below the</span>
+<span class="h3">line have the numbers 0, -1, -2, ….) We do not say here that fewer pegs are not enough for the rows 1 to 4. Armies with</span>
+<span class="h3">infinitely many pegs are not covered.</span>
+
+<span class="h3">Why not row 5? Give every square a weight. A chosen square on row 5 weighs 1, and with every step away from it the</span>
+<span class="h3">weight is multiplied by `g = 0.618…`, that is 1 divided by the golden ratio. Because of `g + g² = 1`, no jump makes</span>
+<span class="h3">the army heavier. And all squares below the line, infinitely many, together weigh exactly 1. So a finite army weighs</span>
+<span class="h3">less than 1, and it can never pay for a peg on the chosen square. -/</span>
+<span class="h2">theorem</span><span class="h4"> conway_soldiers</span> : CanReach <span class="h1">2</span><span class="h1"> 1</span> ∧ CanReach <span class="h1">4</span><span class="h1"> 2</span> ∧ CanReach <span class="h1">8</span><span class="h1"> 3</span> ∧ CanReach <span class="h1">20</span><span class="h1"> 4</span> ∧
+    ∀ m n, <span class="h1">5</span> ≤ n → ¬ CanReach m n := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Soldiers"><details class="decl" open><summary>Lean definition: <code>Jump</code></summary>
+<div class="target" id="decl-Jump"><pre class="shiki stmt"><code><span class="h3">/-- One move leads from the army `A` to the army `B`. A peg on the square `(x, y)` jumps over its neighbour. The step</span>
+<span class="h3">`(dx, dy)` to this neighbour goes right, left, up or down.</span>
+<span class="h3">* There is a peg on `(x, y)`, and there is one on the neighbour square `(x + dx, y + dy)`.</span>
+<span class="h3">* The next square in the same direction is empty.</span>
+<span class="h3">* The peg lands there, and the peg that it jumped over is taken away. `erase` takes a square out of the set, and</span>
+<span class="h3">  `insert` puts one in.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> Jump</span> (A B : Finset (ℤ × ℤ)) : <span class="h2">Prop</span> :=
+  ∃ x y dx dy : ℤ, ((dx, dy) = (<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (-<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (<span class="h1">0</span>, <span class="h1">1</span>) ∨ (dx, dy) = (<span class="h1">0</span>, -<span class="h1">1</span>)) ∧
+    (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ∉ A ∧
+    B = insert (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ((A.erase (x, y)).erase (x + dx, y + dy))</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>CanReach</code></summary>
+<div class="target" id="decl-CanReach"><pre class="shiki stmt"><code><span class="h3">/-- Some army of `m` pegs, all of them on row 0 or below at the start, can bring a peg to row `n` by finitely many</span>
+<span class="h3">moves. (`Relation.ReflTransGen Jump A B` says that finitely many moves, or none, lead from `A` to `B`.) -/</span>
+<span class="h2">def</span><span class="h4"> CanReach</span> (m : ℕ) (n : ℤ) : <span class="h2">Prop</span> :=
+  ∃ A B : Finset (ℤ × ℤ), A.card = m ∧ (∀ p ∈ A, p.<span class="h1">2</span> ≤ <span class="h1">0</span>) ∧ Relation.ReflTransGen Jump A B ∧ ∃ p ∈ B, p.<span class="h1">2</span> = n</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button></p></div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 684 384" width="684" height="384" role="group" aria-label="Conway’s soldiers: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="fibonacci-nim" data-b="conway-soldiers"><path d="M404.4 46C404.4 60 404.4 60 404.4 74"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_four"><path d="M404.4 102C404.4 116 250 116 250 130"/><path class="ah" d="M250 130l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_one"><path d="M404.4 102C404.4 116 420 116 420 130"/><path class="ah" d="M420 130l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_three"><path d="M404.4 102C404.4 116 590 116 590 130"/><path class="ah" d="M590 130l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_two"><path d="M404.4 102C404.4 116 682 116 682 130V158C682 172 604 172 604 186"/><path class="ah" d="M604 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.not_reach"><path d="M404.4 102C404.4 116 80 116 80 130"/><path class="ah" d="M80 130l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_four" data-b="conway-soldiers.canReach_of_run"><path d="M250 158C250 172 512 172 512 186V214C512 228 590 228 590 242"/><path class="ah" d="M590 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.canReach_of_run" data-b="conway-soldiers.reach_of_run"><path d="M590 270C590 284 590 284 590 298"/><path class="ah" d="M590 298l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.reach_of_run" data-b="conway-soldiers.jump_of_play"><path d="M590 326C590 340 590 340 590 354"/><path class="ah" d="M590 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_one" data-b="conway-soldiers.canReach_of_run"><path d="M420 158C420 172 512 172 512 186V214C512 228 590 228 590 242"/><path class="ah" d="M590 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_three" data-b="conway-soldiers.canReach_of_run"><path d="M590 158C590 172 512 172 512 186V214C512 228 590 228 590 242"/><path class="ah" d="M590 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_two" data-b="conway-soldiers.canReach_of_run"><path d="M604 214C604 228 590 228 590 242"/><path class="ah" d="M590 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.army_lt_one"><path d="M80 158C80 172 80 172 80 186"/><path class="ah" d="M80 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.reach_weight"><path d="M80 158C80 172 420 172 420 186"/><path class="ah" d="M420 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.weight_self"><path d="M80 158C80 172 250 172 250 186"/><path class="ah" d="M250 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.army_lt_one" data-b="conway-soldiers.half_plane_weighs_one"><path d="M80 214C80 228 250 228 250 242"/><path class="ah" d="M250 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.army_lt_one" data-b="conway-soldiers.weight_pos"><path d="M80 214C80 228 80 228 80 242"/><path class="ah" d="M80 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.half_plane_weighs_one" data-b="conway-soldiers.g_sq"><path d="M250 270C250 284 402.2 284 402.2 298V326C402.2 340 420 340 420 354"/><path class="ah" d="M420 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.half_plane_weighs_one" data-b="conway-soldiers.row_sum"><path d="M250 270C250 284 140.2 284 140.2 298"/><path class="ah" d="M140.2 298l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_sum" data-b="conway-soldiers.g_lt_one"><path d="M140.2 326C140.2 340 250 340 250 354"/><path class="ah" d="M250 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_sum" data-b="conway-soldiers.g_pos"><path d="M140.2 326C140.2 340 80 340 80 354"/><path class="ah" d="M80 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.weight_pos" data-b="conway-soldiers.g_pos"><path d="M80 270C80 284 48.2 284 48.2 298V326C48.2 340 80 340 80 354"/><path class="ah" d="M80 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.reach_weight" data-b="conway-soldiers.jump_weight"><path d="M420 214C420 228 420 228 420 242"/><path class="ah" d="M420 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.jump_weight" data-b="conway-soldiers.three_in_line"><path d="M420 270C420 284 310.2 284 310.2 298"/><path class="ah" d="M310.2 298l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_lt_one"><path d="M310.2 326C310.2 340 250 340 250 354"/><path class="ah" d="M250 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_pos"><path d="M310.2 326C310.2 340 80 340 80 354"/><path class="ah" d="M80 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_sq"><path d="M310.2 326C310.2 340 420 340 420 354"/><path class="ah" d="M420 354l-4 -7h8z"/></g>
+<a href="/p/fibonacci-nim/" class="n theorem away" data-n="fibonacci-nim"><rect x="325.4" y="2" width="158" height="44" rx="6"/><text x="404.4" y="21"><tspan x="404.4">Fibonacci Nim</tspan><tspan class="sub" x="404.4" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-conway_soldiers" class="n theorem" data-n="conway-soldiers"><rect x="289.4" y="74" width="230" height="28" rx="6"/><text x="404.4" y="93"><tspan x="404.4">Conway’s soldiers</tspan></text></a>
+<a href="#decl-row_four" class="n lemma" data-n="conway-soldiers.row_four"><rect x="171" y="130" width="158" height="28" rx="6"/><text x="250" y="149" class="m"><tspan x="250">row_four</tspan></text></a>
+<a href="#decl-canReach_of_run" class="n lemma" data-n="conway-soldiers.canReach_of_run"><rect x="511" y="242" width="158" height="28" rx="6"/><text x="590" y="261" class="m"><tspan x="590">canReach_of_run</tspan></text></a>
+<a href="#decl-reach_of_run" class="n lemma" data-n="conway-soldiers.reach_of_run"><rect x="511" y="298" width="158" height="28" rx="6"/><text x="590" y="317" class="m"><tspan x="590">reach_of_run</tspan></text></a>
+<a href="#decl-jump_of_play" class="n lemma" data-n="conway-soldiers.jump_of_play"><rect x="511" y="354" width="158" height="28" rx="6"/><text x="590" y="373" class="m"><tspan x="590">jump_of_play</tspan></text></a>
+<a href="#decl-row_one" class="n lemma" data-n="conway-soldiers.row_one"><rect x="341" y="130" width="158" height="28" rx="6"/><text x="420" y="149" class="m"><tspan x="420">row_one</tspan></text></a>
+<a href="#decl-row_three" class="n lemma" data-n="conway-soldiers.row_three"><rect x="511" y="130" width="158" height="28" rx="6"/><text x="590" y="149" class="m"><tspan x="590">row_three</tspan></text></a>
+<a href="#decl-row_two" class="n lemma" data-n="conway-soldiers.row_two"><rect x="525" y="186" width="158" height="28" rx="6"/><text x="604" y="205" class="m"><tspan x="604">row_two</tspan></text></a>
+<a href="#decl-not_reach" class="n lemma" data-n="conway-soldiers.not_reach"><rect x="1" y="130" width="158" height="28" rx="6"/><text x="80" y="149" class="m"><tspan x="80">not_reach</tspan></text></a>
+<a href="#decl-army_lt_one" class="n lemma" data-n="conway-soldiers.army_lt_one"><rect x="1" y="186" width="158" height="28" rx="6"/><text x="80" y="205" class="m"><tspan x="80">army_lt_one</tspan></text></a>
+<a href="#decl-half_plane_weighs_one" class="n lemma" data-n="conway-soldiers.half_plane_weighs_one"><rect x="171" y="242" width="158" height="28" rx="6"/><text x="250" y="261" class="m"><tspan x="250">half_plane_weighs_one</tspan></text></a>
+<a href="#decl-g_lt_one" class="n lemma" data-n="conway-soldiers.g_lt_one"><rect x="171" y="354" width="158" height="28" rx="6"/><text x="250" y="373" class="m"><tspan x="250">g_lt_one</tspan></text></a>
+<a href="#decl-g_pos" class="n lemma" data-n="conway-soldiers.g_pos"><rect x="1" y="354" width="158" height="28" rx="6"/><text x="80" y="373" class="m"><tspan x="80">g_pos</tspan></text></a>
+<a href="#decl-g_sq" class="n lemma" data-n="conway-soldiers.g_sq"><rect x="341" y="354" width="158" height="28" rx="6"/><text x="420" y="373" class="m"><tspan x="420">g_sq</tspan></text></a>
+<a href="#decl-row_sum" class="n lemma" data-n="conway-soldiers.row_sum"><rect x="61.2" y="298" width="158" height="28" rx="6"/><text x="140.2" y="317" class="m"><tspan x="140.2">row_sum</tspan></text></a>
+<a href="#decl-weight_pos" class="n lemma" data-n="conway-soldiers.weight_pos"><rect x="1" y="242" width="158" height="28" rx="6"/><text x="80" y="261" class="m"><tspan x="80">weight_pos</tspan></text></a>
+<a href="#decl-reach_weight" class="n lemma" data-n="conway-soldiers.reach_weight"><rect x="341" y="186" width="158" height="28" rx="6"/><text x="420" y="205" class="m"><tspan x="420">reach_weight</tspan></text></a>
+<a href="#decl-jump_weight" class="n lemma" data-n="conway-soldiers.jump_weight"><rect x="341" y="242" width="158" height="28" rx="6"/><text x="420" y="261" class="m"><tspan x="420">jump_weight</tspan></text></a>
+<a href="#decl-three_in_line" class="n lemma" data-n="conway-soldiers.three_in_line"><rect x="231.2" y="298" width="158" height="28" rx="6"/><text x="310.2" y="317" class="m"><tspan x="310.2">three_in_line</tspan></text></a>
+<a href="#decl-weight_self" class="n lemma" data-n="conway-soldiers.weight_self"><rect x="171" y="186" width="158" height="28" rx="6"/><text x="250" y="205" class="m"><tspan x="250">weight_self</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 238 1184" width="238" height="1184" role="group" aria-label="Conway’s soldiers: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="fibonacci-nim" data-b="conway-soldiers"><path d="M122 46C122 60 122 60 122 74"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_four"><path d="M122 102C122 116 166 116 166 130V158C166 172 119 172 119 186"/><path class="ah" d="M119 186l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_one"><path d="M122 102C122 116 180 116 180 130V158C180 172 208 172 208 186V214C208 228 133 228 133 242"/><path class="ah" d="M133 242l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_three"><path d="M122 102C122 116 194 116 194 130V158C194 172 222 172 222 186V214C222 228 222 228 222 242V270C222 284 144.5 284 144.5 298"/><path class="ah" d="M144.5 298l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.row_two"><path d="M122 102C122 116 208 116 208 130V158C208 172 236 172 236 186V214C236 228 236 228 236 242V270C236 284 233.5 284 233.5 298V326C233.5 340 161 340 161 354"/><path class="ah" d="M161 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers" data-b="conway-soldiers.not_reach"><path d="M122 102C122 116 77 116 77 130"/><path class="ah" d="M77 130l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_four" data-b="conway-soldiers.canReach_of_run"><path d="M119 214C119 228 44 228 44 242V270C44 284 55.5 284 55.5 298V326C55.5 340 72 340 72 354V382C72 396 194 396 194 410V438C194 452 208 452 208 466V494C208 508 161 508 161 522"/><path class="ah" d="M161 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.canReach_of_run" data-b="conway-soldiers.reach_of_run"><path d="M161 550C161 564 208 564 208 578V622C208 636 222 636 222 650V678C222 692 161 692 161 706"/><path class="ah" d="M161 706l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.reach_of_run" data-b="conway-soldiers.jump_of_play"><path d="M161 734C161 748 222 748 222 762V790C222 804 236 804 236 818V846C236 860 236 860 236 874V902C236 916 161 916 161 930"/><path class="ah" d="M161 930l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_one" data-b="conway-soldiers.canReach_of_run"><path d="M133 270C133 284 55.5 284 55.5 298V326C55.5 340 72 340 72 354V382C72 396 194 396 194 410V438C194 452 208 452 208 466V494C208 508 161 508 161 522"/><path class="ah" d="M161 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_three" data-b="conway-soldiers.canReach_of_run"><path d="M144.5 326C144.5 340 72 340 72 354V382C72 396 194 396 194 410V438C194 452 208 452 208 466V494C208 508 161 508 161 522"/><path class="ah" d="M161 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_two" data-b="conway-soldiers.canReach_of_run"><path d="M161 382C161 396 194 396 194 410V438C194 452 208 452 208 466V494C208 508 161 508 161 522"/><path class="ah" d="M161 522l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.army_lt_one"><path d="M77 158C77 172 2 172 2 186V214C2 228 2 228 2 242V270C2 284 13.5 284 13.5 298V326C13.5 340 30 340 30 354V382C30 396 77 396 77 410"/><path class="ah" d="M77 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.reach_weight"><path d="M77 158C77 172 16 172 16 186V214C16 228 16 228 16 242V270C16 284 27.5 284 27.5 298V326C27.5 340 44 340 44 354V382C44 396 166 396 166 410V438C166 452 105 452 105 466"/><path class="ah" d="M105 466l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.not_reach" data-b="conway-soldiers.weight_self"><path d="M77 158C77 172 30 172 30 186V214C30 228 30 228 30 242V270C30 284 41.5 284 41.5 298V326C41.5 340 58 340 58 354V382C58 396 180 396 180 410V438C180 452 194 452 194 466V494C194 508 72 508 72 522V550C72 564 194 564 194 578V622C194 636 208 636 208 650V678C208 692 72 692 72 706V734C72 748 208 748 208 762V790C208 804 222 804 222 818V846C222 860 222 860 222 874V902C222 916 72 916 72 930V958C72 972 194 972 194 986V1014C194 1028 206.7 1028 206.7 1042V1070C206.7 1084 219.4 1084 219.4 1098V1126C219.4 1140 161 1140 161 1154"/><path class="ah" d="M161 1154l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.army_lt_one" data-b="conway-soldiers.half_plane_weighs_one"><path d="M77 438C77 452 16 452 16 466V494C16 508 44 508 44 522V550C44 564 91 564 91 578"/><path class="ah" d="M91 578l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.army_lt_one" data-b="conway-soldiers.weight_pos"><path d="M77 438C77 452 2 452 2 466V494C2 508 2 508 2 522V550C2 564 2 564 2 578V622C2 636 2 636 2 650V678C2 692 2 692 2 706V734C2 748 2 748 2 762V790C2 804 77 804 77 818"/><path class="ah" d="M77 818l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.half_plane_weighs_one" data-b="conway-soldiers.g_sq"><path d="M91 622C91 636 30 636 30 650V678C30 692 44 692 44 706V734C44 748 180 748 180 762V790C180 804 194 804 194 818V846C194 860 44 860 44 874V902C44 916 58 916 58 930V958C58 972 180 972 180 986V1014C180 1028 166 1028 166 1042V1070C166 1084 130.4 1084 130.4 1098"/><path class="ah" d="M130.4 1098l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.half_plane_weighs_one" data-b="conway-soldiers.row_sum"><path d="M91 622C91 636 16 636 16 650V678C16 692 30 692 30 706V734C30 748 91 748 91 762"/><path class="ah" d="M91 762l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_sum" data-b="conway-soldiers.g_lt_one"><path d="M91 790C91 804 180 804 180 818V846C180 860 30 860 30 874V902C30 916 44 916 44 930V958C44 972 91 972 91 986"/><path class="ah" d="M91 986l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.row_sum" data-b="conway-soldiers.g_pos"><path d="M91 790C91 804 166 804 166 818V846C166 860 16 860 16 874V902C16 916 28.5 916 28.5 930V958C28.5 972 2 972 2 986V1014C2 1028 77 1028 77 1042"/><path class="ah" d="M77 1042l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.weight_pos" data-b="conway-soldiers.g_pos"><path d="M77 846C77 860 16 860 16 874V902C16 916 28.5 916 28.5 930V958C28.5 972 2 972 2 986V1014C2 1028 77 1028 77 1042"/><path class="ah" d="M77 1042l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.reach_weight" data-b="conway-soldiers.jump_weight"><path d="M105 494C105 508 58 508 58 522V550C58 564 180 564 180 578V622C180 636 119 636 119 650"/><path class="ah" d="M119 650l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.jump_weight" data-b="conway-soldiers.three_in_line"><path d="M119 678C119 692 58 692 58 706V734C58 748 194 748 194 762V790C194 804 208 804 208 818V846C208 860 133 860 133 874"/><path class="ah" d="M133 874l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_lt_one"><path d="M133 902C133 916 44 916 44 930V958C44 972 91 972 91 986"/><path class="ah" d="M91 986l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_pos"><path d="M133 902C133 916 28.5 916 28.5 930V958C28.5 972 2 972 2 986V1014C2 1028 77 1028 77 1042"/><path class="ah" d="M77 1042l-4 -7h8z"/></g>
+<g class="e logic" data-a="conway-soldiers.three_in_line" data-b="conway-soldiers.g_sq"><path d="M133 902C133 916 58 916 58 930V958C58 972 180 972 180 986V1014C180 1028 166 1028 166 1042V1070C166 1084 130.4 1084 130.4 1098"/><path class="ah" d="M130.4 1098l-4 -7h8z"/></g>
+<a href="/p/fibonacci-nim/" class="n theorem away" data-n="fibonacci-nim"><rect x="46" y="2" width="152" height="44" rx="6"/><text x="122" y="21"><tspan x="122">Fibonacci Nim</tspan><tspan class="sub" x="122" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-conway_soldiers" class="n theorem" data-n="conway-soldiers"><rect x="7" y="74" width="230" height="28" rx="6"/><text x="122" y="93"><tspan x="122">Conway’s soldiers</tspan></text></a>
+<a href="#decl-row_four" class="n lemma" data-n="conway-soldiers.row_four"><rect x="43" y="186" width="152" height="28" rx="6"/><text x="119" y="205" class="m"><tspan x="119">row_four</tspan></text></a>
+<a href="#decl-canReach_of_run" class="n lemma" data-n="conway-soldiers.canReach_of_run"><rect x="85" y="522" width="152" height="28" rx="6"/><text x="161" y="541" class="m"><tspan x="161">canReach_of_run</tspan></text></a>
+<a href="#decl-reach_of_run" class="n lemma" data-n="conway-soldiers.reach_of_run"><rect x="85" y="706" width="152" height="28" rx="6"/><text x="161" y="725" class="m"><tspan x="161">reach_of_run</tspan></text></a>
+<a href="#decl-jump_of_play" class="n lemma" data-n="conway-soldiers.jump_of_play"><rect x="85" y="930" width="152" height="28" rx="6"/><text x="161" y="949" class="m"><tspan x="161">jump_of_play</tspan></text></a>
+<a href="#decl-row_one" class="n lemma" data-n="conway-soldiers.row_one"><rect x="57" y="242" width="152" height="28" rx="6"/><text x="133" y="261" class="m"><tspan x="133">row_one</tspan></text></a>
+<a href="#decl-row_three" class="n lemma" data-n="conway-soldiers.row_three"><rect x="68.5" y="298" width="152" height="28" rx="6"/><text x="144.5" y="317" class="m"><tspan x="144.5">row_three</tspan></text></a>
+<a href="#decl-row_two" class="n lemma" data-n="conway-soldiers.row_two"><rect x="85" y="354" width="152" height="28" rx="6"/><text x="161" y="373" class="m"><tspan x="161">row_two</tspan></text></a>
+<a href="#decl-not_reach" class="n lemma" data-n="conway-soldiers.not_reach"><rect x="1" y="130" width="152" height="28" rx="6"/><text x="77" y="149" class="m"><tspan x="77">not_reach</tspan></text></a>
+<a href="#decl-army_lt_one" class="n lemma" data-n="conway-soldiers.army_lt_one"><rect x="1" y="410" width="152" height="28" rx="6"/><text x="77" y="429" class="m"><tspan x="77">army_lt_one</tspan></text></a>
+<a href="#decl-half_plane_weighs_one" class="n lemma" data-n="conway-soldiers.half_plane_weighs_one"><rect x="15" y="578" width="152" height="44" rx="6"/><text x="91" y="597" class="m"><tspan x="91">half_plane_weighs_</tspan><tspan x="91" dy="16">one</tspan></text></a>
+<a href="#decl-g_lt_one" class="n lemma" data-n="conway-soldiers.g_lt_one"><rect x="15" y="986" width="152" height="28" rx="6"/><text x="91" y="1005" class="m"><tspan x="91">g_lt_one</tspan></text></a>
+<a href="#decl-g_pos" class="n lemma" data-n="conway-soldiers.g_pos"><rect x="1" y="1042" width="152" height="28" rx="6"/><text x="77" y="1061" class="m"><tspan x="77">g_pos</tspan></text></a>
+<a href="#decl-g_sq" class="n lemma" data-n="conway-soldiers.g_sq"><rect x="54.4" y="1098" width="152" height="28" rx="6"/><text x="130.4" y="1117" class="m"><tspan x="130.4">g_sq</tspan></text></a>
+<a href="#decl-row_sum" class="n lemma" data-n="conway-soldiers.row_sum"><rect x="15" y="762" width="152" height="28" rx="6"/><text x="91" y="781" class="m"><tspan x="91">row_sum</tspan></text></a>
+<a href="#decl-weight_pos" class="n lemma" data-n="conway-soldiers.weight_pos"><rect x="1" y="818" width="152" height="28" rx="6"/><text x="77" y="837" class="m"><tspan x="77">weight_pos</tspan></text></a>
+<a href="#decl-reach_weight" class="n lemma" data-n="conway-soldiers.reach_weight"><rect x="29" y="466" width="152" height="28" rx="6"/><text x="105" y="485" class="m"><tspan x="105">reach_weight</tspan></text></a>
+<a href="#decl-jump_weight" class="n lemma" data-n="conway-soldiers.jump_weight"><rect x="43" y="650" width="152" height="28" rx="6"/><text x="119" y="669" class="m"><tspan x="119">jump_weight</tspan></text></a>
+<a href="#decl-three_in_line" class="n lemma" data-n="conway-soldiers.three_in_line"><rect x="57" y="874" width="152" height="28" rx="6"/><text x="133" y="893" class="m"><tspan x="133">three_in_line</tspan></text></a>
+<a href="#decl-weight_self" class="n lemma" data-n="conway-soldiers.weight_self"><rect x="85" y="1154" width="152" height="28" rx="6"/><text x="161" y="1173" class="m"><tspan x="161">weight_self</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (19 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#conway-soldiers">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Draw a line on graph paper. Below it, put pegs on as many squares as you like, one on each square. Then play as in peg solitaire: a peg jumps over a neighbour onto the empty square behind it. The jumped peg is taken away. How far above the line can a peg come?</p>
+<p><strong>With 20 pegs one can reach row 4. No army of pegs, however large, ever reaches row 5.</strong> The rows are counted from the line upwards. For the rows 1, 2 and 3 there are games with 2, 4 and 8 pegs.</p>
+<p>This is known mathematics. The puzzle and the proof are by J. H. Conway, 1961. The year is from <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-bell" title="Paper or source: Bell, Hirschberg and Guerrero-Garcia, 2007">a later paper</button>, which we read. A computer had checked both halves before us: <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-isabelle" title="Paper or source: The proof in Isabelle">Vincent Bürgin's proof in Isabelle</button>, of January 2022. We found no proof in Lean on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p>It is also known that 2, 4, 8 and 20 are the smallest numbers of pegs for these rows. The same paper says so. <strong>We do not prove that part.</strong></p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>A small game first <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Two pegs are enough for row 1: one jumps up over the other. For row 2, take four pegs. After three moves one of them is left, and it stands on row 2.</p>
+<p>A peg may jump up, down, left or right, but not slantwise. Each move costs one peg. For row 3 our game needs 8 pegs and seven moves.</p><figure><svg viewBox="0 0 326 116" role="img" aria-label="Four boards. Four pegs start below the line: three on row 0, and one under the right one of them. Move 1: from (0, −1) over (0, 0) to (0, 1). Move 2: from (−2, 0) over (−1, 0) to (0, 0). Move 3: from (0, 0) over (0, 1) to (0, 2). The last peg is on row 2.">
+<path style="fill:none;stroke:var(--line)" d="M10 26h60M10 46h60M10 66h60M10 86h60M10 106h60M10 26v80M30 26v80M50 26v80M70 26v80"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M10 66h60"/>
+<circle cx="20" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="40" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="60" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="60" cy="96" r="6.5" style="fill:var(--ink)"/>
+<text x="40" y="17" text-anchor="middle">start</text>
+<path style="fill:none;stroke:var(--line)" d="M92 26h60M92 46h60M92 66h60M92 86h60M92 106h60M92 26v80M112 26v80M132 26v80M152 26v80"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M92 66h60"/>
+<circle cx="142" cy="56" r="6.5" style="fill:var(--ink)"/>
+<circle cx="102" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="122" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="142" cy="96" r="6.5" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M136.8 70.8l10.4 10.4m0 -10.4l-10.4 10.4"/>
+<circle cx="142" cy="56" r="8.2" style="fill:none;stroke:var(--ink)"/>
+<text x="122" y="17" text-anchor="middle">move 1</text>
+<path style="fill:none;stroke:var(--line)" d="M174 26h60M174 46h60M174 66h60M174 86h60M174 106h60M174 26v80M194 26v80M214 26v80M234 26v80"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M174 66h60"/>
+<circle cx="224" cy="56" r="6.5" style="fill:var(--ink)"/>
+<circle cx="224" cy="76" r="6.5" style="fill:var(--ink)"/>
+<circle cx="184" cy="76" r="6.5" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M198.8 70.8l10.4 10.4m0 -10.4l-10.4 10.4"/>
+<circle cx="224" cy="76" r="8.2" style="fill:none;stroke:var(--ink)"/>
+<text x="204" y="17" text-anchor="middle">move 2</text>
+<path style="fill:none;stroke:var(--line)" d="M256 26h60M256 46h60M256 66h60M256 86h60M256 106h60M256 26v80M276 26v80M296 26v80M316 26v80"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M256 66h60"/>
+<circle cx="306" cy="36" r="6.5" style="fill:var(--ink)"/>
+<circle cx="306" cy="76" r="6.5" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M300.8 50.8l10.4 10.4m0 -10.4l-10.4 10.4"/>
+<circle cx="306" cy="36" r="8.2" style="fill:none;stroke:var(--ink)"/>
+<text x="286" y="17" text-anchor="middle">move 3</text>
+</svg>
+<figcaption>Four pegs and three moves. The thick line lies between row 0 and row 1. A ring marks the peg that has just landed. The dashed circle is where it came from, and the cross is the peg that is taken away.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>row_one</code></summary>
+<div class="target" id="decl-row_one"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> row_one</span> : CanReach <span class="h1">2</span><span class="h1"> 1</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-row_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of row_one"><code>  canReach_of_run {(<span class="h1">0</span>, -<span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">0</span>)} [(<span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>)] (<span class="h1">0</span>, <span class="h1">1</span>) (<span class="h2">by</span> decide) (<span class="h2">by</span> decide +kernel)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-canReach_of_run" title="Lean lemma, proved here: canReach_of_run"><code>canReach_of_run</code></button></p><p class="small"><a href="#lean-Moves">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>row_two</code></summary>
+<div class="target" id="decl-row_two"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> row_two</span> : CanReach <span class="h1">4</span><span class="h1"> 2</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-row_two"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of row_two"><code>  canReach_of_run {(-<span class="h1">2</span>, <span class="h1">0</span>), (-<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, -<span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">0</span>)} [(<span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>)] (<span class="h1">0</span>, <span class="h1">2</span>)
+    (<span class="h2">by</span> decide) (<span class="h2">by</span> decide +kernel)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-canReach_of_run" title="Lean lemma, proved here: canReach_of_run"><code>canReach_of_run</code></button></p><p class="small"><a href="#lean-Moves">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>row_three</code></summary>
+<div class="target" id="decl-row_three"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> row_three</span> : CanReach <span class="h1">8</span><span class="h1"> 3</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-row_three"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of row_three"><code>  canReach_of_run {(-<span class="h1">2</span>, <span class="h1">0</span>), (-<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, -<span class="h1">3</span>), (<span class="h1">0</span>, -<span class="h1">2</span>), (<span class="h1">0</span>, -<span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">0</span>), (<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">2</span>, <span class="h1">0</span>)}
+    [(<span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">2</span>, <span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, -<span class="h1">3</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>)] (<span class="h1">0</span>, <span class="h1">3</span>)
+    (<span class="h2">by</span> decide) (<span class="h2">by</span> decide +kernel)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-canReach_of_run" title="Lean lemma, proved here: canReach_of_run"><code>canReach_of_run</code></button></p><p class="small"><a href="#lean-Moves">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>Twenty pegs and nineteen moves <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>This is a whole game that ends on row 4. The army has 20 pegs in four rows. Play it with coins on graph paper, if you like.</p>
+<p>A program of ours found the moves. For the proof this does not matter. Lean plays the game itself, checks that every jump is allowed, and sees where the last peg stands.</p>
+<p>One might hope that a larger army comes to row 5. The rest of the page shows why this fails, for every army and every game.</p><figure><svg viewBox="0 0 348 560" role="img" aria-label="Twenty boards: the army of 20 pegs, and the board after each of the 19 moves. The squares are pairs: how far right, and which row. Move 1: from (0, −1) over (0, 0) to (0, 1). Move 2: from (−2, 0) over (−1, 0) to (0, 0). Move 3: from (0, −3) over (0, −2) to (0, −1). Move 4: from (−1, −2) over (−1, −1) to (−1, 0). Move 5: from (−3, −1) over (−2, −1) to (−1, −1). Move 6: from (−4, 0) over (−3, 0) to (−2, 0). Move 7: from (2, −2) over (1, −2) to (0, −2). Move 8: from (−2, −3) over (−2, −2) to (−2, −1). Move 9: from (−1, −1) over (−1, 0) to (−1, 1). Move 10: from (2, −1) over (2, 0) to (2, 1). Move 11: from (1, −1) over (1, 0) to (1, 1). Move 12: from (−2, −1) over (−2, 0) to (−2, 1). Move 13: from (0, 0) over (0, 1) to (0, 2). Move 14: from (2, 1) over (1, 1) to (0, 1). Move 15: from (0, −2) over (0, −1) to (0, 0). Move 16: from (0, 1) over (0, 2) to (0, 3). Move 17: from (−2, 1) over (−1, 1) to (0, 1). Move 18: from (0, 0) over (0, 1) to (0, 2). Move 19: from (0, 2) over (0, 3) to (0, 4). One peg is left, on row 4.">
+<path style="fill:none;stroke:var(--line)" d="M8 20h77M8 31h77M8 42h77M8 53h77M8 64h77M8 75h77M8 86h77M8 97h77M8 108h77M8 20v88M19 20v88M30 20v88M41 20v88M52 20v88M63 20v88M74 20v88M85 20v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M8 64h77"/>
+<circle cx="13.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="24.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="24.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<text x="46.5" y="15" text-anchor="middle">start</text>
+<path style="fill:none;stroke:var(--line)" d="M93 20h77M93 31h77M93 42h77M93 53h77M93 64h77M93 75h77M93 86h77M93 97h77M93 108h77M93 20v88M104 20v88M115 20v88M126 20v88M137 20v88M148 20v88M159 20v88M170 20v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M93 64h77"/>
+<circle cx="142.5" cy="58.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="98.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="109.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="109.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="80.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M139.6 66.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="142.5" cy="58.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="131.5" y="15" text-anchor="middle">move 1</text>
+<path style="fill:none;stroke:var(--line)" d="M178 20h77M178 31h77M178 42h77M178 53h77M178 64h77M178 75h77M178 86h77M178 97h77M178 108h77M178 20v88M189 20v88M200 20v88M211 20v88M222 20v88M233 20v88M244 20v88M255 20v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M178 64h77"/>
+<circle cx="227.5" cy="58.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="183.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="194.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="194.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="216.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="216.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="69.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M213.6 66.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="227.5" cy="69.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="216.5" y="15" text-anchor="middle">move 2</text>
+<path style="fill:none;stroke:var(--line)" d="M263 20h77M263 31h77M263 42h77M263 53h77M263 64h77M263 75h77M263 86h77M263 97h77M263 108h77M263 20v88M274 20v88M285 20v88M296 20v88M307 20v88M318 20v88M329 20v88M340 20v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M263 64h77"/>
+<circle cx="312.5" cy="58.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="268.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="279.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="69.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="279.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="301.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="80.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="301.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="91.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="102.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="102.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M309.6 88.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="312.5" cy="80.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="301.5" y="15" text-anchor="middle">move 3</text>
+<path style="fill:none;stroke:var(--line)" d="M8 132h77M8 143h77M8 154h77M8 165h77M8 176h77M8 187h77M8 198h77M8 209h77M8 220h77M8 132v88M19 132v88M30 132v88M41 132v88M52 132v88M63 132v88M74 132v88M85 132v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M8 176h77"/>
+<circle cx="57.5" cy="170.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="13.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="24.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="24.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="214.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="203.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M43.6 189.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="46.5" cy="181.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="46.5" y="127" text-anchor="middle">move 4</text>
+<path style="fill:none;stroke:var(--line)" d="M93 132h77M93 143h77M93 154h77M93 165h77M93 176h77M93 187h77M93 198h77M93 209h77M93 220h77M93 132v88M104 132v88M115 132v88M126 132v88M137 132v88M148 132v88M159 132v88M170 132v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M93 176h77"/>
+<circle cx="142.5" cy="170.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="98.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="109.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="214.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="109.5" cy="192.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M117.6 189.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="131.5" cy="192.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="131.5" y="127" text-anchor="middle">move 5</text>
+<path style="fill:none;stroke:var(--line)" d="M178 132h77M178 143h77M178 154h77M178 165h77M178 176h77M178 187h77M178 198h77M178 209h77M178 220h77M178 132v88M189 132v88M200 132v88M211 132v88M222 132v88M233 132v88M244 132v88M255 132v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M178 176h77"/>
+<circle cx="227.5" cy="170.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="216.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="216.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="214.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="183.5" cy="181.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M191.6 178.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="205.5" cy="181.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="216.5" y="127" text-anchor="middle">move 6</text>
+<path style="fill:none;stroke:var(--line)" d="M263 132h77M263 143h77M263 154h77M263 165h77M263 176h77M263 187h77M263 198h77M263 209h77M263 220h77M263 132v88M274 132v88M285 132v88M296 132v88M307 132v88M318 132v88M329 132v88M340 132v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M263 176h77"/>
+<circle cx="312.5" cy="170.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="301.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="181.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="301.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="192.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="203.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="214.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="203.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M320.6 200.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="312.5" cy="203.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="301.5" y="127" text-anchor="middle">move 7</text>
+<path style="fill:none;stroke:var(--line)" d="M8 244h77M8 255h77M8 266h77M8 277h77M8 288h77M8 299h77M8 310h77M8 321h77M8 332h77M8 244v88M19 244v88M30 244v88M41 244v88M52 244v88M63 244v88M74 244v88M85 244v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M8 288h77"/>
+<circle cx="57.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="315.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="326.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M32.6 312.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="35.5" cy="304.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="46.5" y="239" text-anchor="middle">move 8</text>
+<path style="fill:none;stroke:var(--line)" d="M93 244h77M93 255h77M93 266h77M93 277h77M93 288h77M93 299h77M93 310h77M93 321h77M93 332h77M93 244v88M104 244v88M115 244v88M126 244v88M137 244v88M148 244v88M159 244v88M170 244v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M93 288h77"/>
+<circle cx="131.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="315.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="304.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M128.6 290.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="131.5" cy="282.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="131.5" y="239" text-anchor="middle">move 9</text>
+<path style="fill:none;stroke:var(--line)" d="M178 244h77M178 255h77M178 266h77M178 277h77M178 288h77M178 299h77M178 310h77M178 321h77M178 332h77M178 244v88M189 244v88M200 244v88M211 244v88M222 244v88M233 244v88M244 244v88M255 244v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M178 288h77"/>
+<circle cx="216.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="238.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="315.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="304.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M246.6 290.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="249.5" cy="282.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="216.5" y="239" text-anchor="middle">move 10</text>
+<path style="fill:none;stroke:var(--line)" d="M263 244h77M263 255h77M263 266h77M263 277h77M263 288h77M263 299h77M263 310h77M263 321h77M263 332h77M263 244v88M274 244v88M285 244v88M296 244v88M307 244v88M318 244v88M329 244v88M340 244v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M263 288h77"/>
+<circle cx="301.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="334.5" cy="282.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="293.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="304.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="315.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="323.5" cy="304.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M320.6 290.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="323.5" cy="282.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="301.5" y="239" text-anchor="middle">move 11</text>
+<path style="fill:none;stroke:var(--line)" d="M8 356h77M8 367h77M8 378h77M8 389h77M8 400h77M8 411h77M8 422h77M8 433h77M8 444h77M8 356v88M19 356v88M30 356v88M41 356v88M52 356v88M63 356v88M74 356v88M85 356v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M8 400h77"/>
+<circle cx="35.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="68.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="79.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="405.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="416.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="427.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="416.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M32.6 402.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="35.5" cy="394.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="46.5" y="351" text-anchor="middle">move 12</text>
+<path style="fill:none;stroke:var(--line)" d="M93 356h77M93 367h77M93 378h77M93 389h77M93 400h77M93 411h77M93 422h77M93 433h77M93 444h77M93 356v88M104 356v88M115 356v88M126 356v88M137 356v88M148 356v88M159 356v88M170 356v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M93 400h77"/>
+<circle cx="142.5" cy="383.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="131.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="153.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="164.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="416.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="427.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="405.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M139.6 391.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="142.5" cy="383.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="131.5" y="351" text-anchor="middle">move 13</text>
+<path style="fill:none;stroke:var(--line)" d="M178 356h77M178 367h77M178 378h77M178 389h77M178 400h77M178 411h77M178 422h77M178 433h77M178 444h77M178 356v88M189 356v88M200 356v88M211 356v88M222 356v88M233 356v88M244 356v88M255 356v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M178 400h77"/>
+<circle cx="227.5" cy="383.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="205.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="216.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="416.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="427.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="249.5" cy="394.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M235.6 391.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="227.5" cy="394.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="216.5" y="351" text-anchor="middle">move 14</text>
+<path style="fill:none;stroke:var(--line)" d="M263 356h77M263 367h77M263 378h77M263 389h77M263 400h77M263 411h77M263 422h77M263 433h77M263 444h77M263 356v88M274 356v88M285 356v88M296 356v88M307 356v88M318 356v88M329 356v88M340 356v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M263 400h77"/>
+<circle cx="312.5" cy="383.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="290.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="301.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="394.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="405.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="427.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M309.6 413.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="312.5" cy="405.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="301.5" y="351" text-anchor="middle">move 15</text>
+<path style="fill:none;stroke:var(--line)" d="M8 468h77M8 479h77M8 490h77M8 501h77M8 512h77M8 523h77M8 534h77M8 545h77M8 556h77M8 468v88M19 468v88M30 468v88M41 468v88M52 468v88M63 468v88M74 468v88M85 468v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M8 512h77"/>
+<circle cx="57.5" cy="484.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="35.5" cy="506.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="46.5" cy="506.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="517.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="57.5" cy="506.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M54.6 492.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="57.5" cy="484.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="46.5" y="463" text-anchor="middle">move 16</text>
+<path style="fill:none;stroke:var(--line)" d="M93 468h77M93 479h77M93 490h77M93 501h77M93 512h77M93 523h77M93 534h77M93 545h77M93 556h77M93 468v88M104 468v88M115 468v88M126 468v88M137 468v88M148 468v88M159 468v88M170 468v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M93 512h77"/>
+<circle cx="142.5" cy="484.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="506.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="142.5" cy="517.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="120.5" cy="506.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M128.6 503.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="142.5" cy="506.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="131.5" y="463" text-anchor="middle">move 17</text>
+<path style="fill:none;stroke:var(--line)" d="M178 468h77M178 479h77M178 490h77M178 501h77M178 512h77M178 523h77M178 534h77M178 545h77M178 556h77M178 468v88M189 468v88M200 468v88M211 468v88M222 468v88M233 468v88M244 468v88M255 468v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M178 512h77"/>
+<circle cx="227.5" cy="484.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="495.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="227.5" cy="517.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M224.6 503.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="227.5" cy="495.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="216.5" y="463" text-anchor="middle">move 18</text>
+<path style="fill:none;stroke:var(--line)" d="M263 468h77M263 479h77M263 490h77M263 501h77M263 512h77M263 523h77M263 534h77M263 545h77M263 556h77M263 468v88M274 468v88M285 468v88M296 468v88M307 468v88M318 468v88M329 468v88M340 468v88"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M263 512h77"/>
+<circle cx="312.5" cy="473.5" r="3.6" style="fill:var(--ink)"/>
+<circle cx="312.5" cy="495.5" r="3.6" style="fill:none;stroke:var(--ink);stroke-dasharray:2 1.6"/>
+<path style="fill:none;stroke:var(--ink)" d="M309.6 481.6l5.8 5.8m0 -5.8l-5.8 5.8"/>
+<circle cx="312.5" cy="473.5" r="5.3" style="fill:none;stroke:var(--ink)"/>
+<text x="301.5" y="463" text-anchor="middle">move 19</text>
+</svg>
+<figcaption>The whole game, line by line from left to right. Each move takes one peg away, so 19 moves leave one peg. It stands on row 4. The marks are those of the picture before.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>row_four</code></summary>
+<div class="target" id="decl-row_four"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> row_four</span> : CanReach <span class="h1">20</span><span class="h1"> 4</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-row_four"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of row_four"><code>  canReach_of_run twenty nineteenMoves (<span class="h1">0</span>, <span class="h1">4</span>) (<span class="h2">by</span> decide +kernel) (<span class="h2">by</span> decide +kernel)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-canReach_of_run" title="Lean lemma, proved here: canReach_of_run"><code>canReach_of_run</code></button></p><p class="small"><a href="#lean-Moves">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>canReach_of_run</code></summary>
+<div class="target" id="decl-canReach_of_run"><pre class="shiki stmt"><code><span class="h3">/-- A game that Lean has played shows that the row can be reached. -/</span>
+<span class="h2">theorem</span><span class="h4"> canReach_of_run</span> (A : Finset (ℤ × ℤ)) (ms : List (ℤ × ℤ × ℤ × ℤ)) (p : ℤ × ℤ) (hA : ∀ p ∈ A, p.<span class="h1">2</span> ≤ <span class="h1">0</span>)
+    (h : run A ms = some {p}) : CanReach A.card p.<span class="h1">2</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-run" title="Lean definition: run"><code>run</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-canReach_of_run"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of canReach_of_run"><code>  ⟨A, {p}, rfl, hA, reach_of_run h, p, Finset.mem_singleton_self p, rfl⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-reach_of_run" title="Lean lemma, proved here: reach_of_run"><code>reach_of_run</code></button></p><p class="small"><a href="#lean-Moves">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>A weight for every square <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Choose a square on row 5, the goal. Give every square a weight. The goal weighs 1. With each step away from it, right, left, up or down, the weight is multiplied by one fixed number <math><mi>g</mi></math>.</p>
+<p>Which number? Look at a peg that is two steps below the goal, and jumps up over a peg one step below it. Before the jump the two weigh <math><mrow><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mi>g</mi></mrow></math>. After it, one peg on the goal weighs 1. We want nothing to be lost and nothing to be won:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><mi>g</mi><mo>=</mo><mn>1.</mn></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>g^2 + g = 1.</code></pre></details></div>
+<p class="cont">This gives <math><mrow><mi>g</mi><mo>=</mo><mn>0.618</mn><mi>…</mi></mrow></math>, which is 1 divided by the golden ratio.</p>
+<p>An army weighs as much as its pegs together.</p><figure><svg viewBox="0 0 310 212" role="img" aria-label="The squares of the rows 5 to −1 in seven columns. The square in the middle of row 5 has the weight 1. Its neighbours have the weight g, the next ones g squared, and so on. On row 0, under the chosen square, the weight is g to the fifth power, 0.090.">
+<rect x="54" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="68" y="27" text-anchor="middle">g³</text>
+<rect x="82" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="96" y="27" text-anchor="middle">g²</text>
+<rect x="110" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="124" y="27" text-anchor="middle">g</text>
+<rect x="138" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.45;stroke:var(--line)"/>
+<text x="152" y="27" text-anchor="middle">1</text>
+<rect x="166" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="180" y="27" text-anchor="middle">g</text>
+<rect x="194" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="208" y="27" text-anchor="middle">g²</text>
+<rect x="222" y="8" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="236" y="27" text-anchor="middle">g³</text>
+<text x="48" y="27" text-anchor="end">row 5</text>
+<text x="260" y="27">1.000</text>
+<rect x="54" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="68" y="55" text-anchor="middle">g⁴</text>
+<rect x="82" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="96" y="55" text-anchor="middle">g³</text>
+<rect x="110" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="124" y="55" text-anchor="middle">g²</text>
+<rect x="138" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="152" y="55" text-anchor="middle">g</text>
+<rect x="166" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="180" y="55" text-anchor="middle">g²</text>
+<rect x="194" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="208" y="55" text-anchor="middle">g³</text>
+<rect x="222" y="36" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="236" y="55" text-anchor="middle">g⁴</text>
+<text x="48" y="55" text-anchor="end">row 4</text>
+<text x="260" y="55">0.618</text>
+<rect x="54" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="68" y="83" text-anchor="middle">g⁵</text>
+<rect x="82" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="96" y="83" text-anchor="middle">g⁴</text>
+<rect x="110" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="124" y="83" text-anchor="middle">g³</text>
+<rect x="138" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="152" y="83" text-anchor="middle">g²</text>
+<rect x="166" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="180" y="83" text-anchor="middle">g³</text>
+<rect x="194" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="208" y="83" text-anchor="middle">g⁴</text>
+<rect x="222" y="64" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="236" y="83" text-anchor="middle">g⁵</text>
+<text x="48" y="83" text-anchor="end">row 3</text>
+<text x="260" y="83">0.382</text>
+<rect x="54" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="68" y="111" text-anchor="middle">g⁶</text>
+<rect x="82" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="96" y="111" text-anchor="middle">g⁵</text>
+<rect x="110" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="124" y="111" text-anchor="middle">g⁴</text>
+<rect x="138" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.106;stroke:var(--line)"/>
+<text x="152" y="111" text-anchor="middle">g³</text>
+<rect x="166" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="180" y="111" text-anchor="middle">g⁴</text>
+<rect x="194" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="208" y="111" text-anchor="middle">g⁵</text>
+<rect x="222" y="92" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="236" y="111" text-anchor="middle">g⁶</text>
+<text x="48" y="111" text-anchor="end">row 2</text>
+<text x="260" y="111">0.236</text>
+<rect x="54" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="68" y="139" text-anchor="middle">g⁷</text>
+<rect x="82" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="96" y="139" text-anchor="middle">g⁶</text>
+<rect x="110" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="124" y="139" text-anchor="middle">g⁵</text>
+<rect x="138" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.066;stroke:var(--line)"/>
+<text x="152" y="139" text-anchor="middle">g⁴</text>
+<rect x="166" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="180" y="139" text-anchor="middle">g⁵</text>
+<rect x="194" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="208" y="139" text-anchor="middle">g⁶</text>
+<rect x="222" y="120" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="236" y="139" text-anchor="middle">g⁷</text>
+<text x="48" y="139" text-anchor="end">row 1</text>
+<text x="260" y="139">0.146</text>
+<rect x="54" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.01;stroke:var(--line)"/>
+<text x="68" y="167" text-anchor="middle">g⁸</text>
+<rect x="82" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="96" y="167" text-anchor="middle">g⁷</text>
+<rect x="110" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="124" y="167" text-anchor="middle">g⁶</text>
+<rect x="138" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.041;stroke:var(--line)"/>
+<text x="152" y="167" text-anchor="middle">g⁵</text>
+<rect x="166" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="180" y="167" text-anchor="middle">g⁶</text>
+<rect x="194" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="208" y="167" text-anchor="middle">g⁷</text>
+<rect x="222" y="148" width="28" height="28" style="fill:var(--ink);fill-opacity:0.01;stroke:var(--line)"/>
+<text x="236" y="167" text-anchor="middle">g⁸</text>
+<text x="48" y="167" text-anchor="end">row 0</text>
+<text x="260" y="167">0.090</text>
+<rect x="54" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.006;stroke:var(--line)"/>
+<text x="68" y="195" text-anchor="middle">g⁹</text>
+<rect x="82" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.01;stroke:var(--line)"/>
+<text x="96" y="195" text-anchor="middle">g⁸</text>
+<rect x="110" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="124" y="195" text-anchor="middle">g⁷</text>
+<rect x="138" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.025;stroke:var(--line)"/>
+<text x="152" y="195" text-anchor="middle">g⁶</text>
+<rect x="166" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.015;stroke:var(--line)"/>
+<text x="180" y="195" text-anchor="middle">g⁷</text>
+<rect x="194" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.01;stroke:var(--line)"/>
+<text x="208" y="195" text-anchor="middle">g⁸</text>
+<rect x="222" y="176" width="28" height="28" style="fill:var(--ink);fill-opacity:0.006;stroke:var(--line)"/>
+<text x="236" y="195" text-anchor="middle">g⁹</text>
+<text x="48" y="195" text-anchor="end">row −1</text>
+<text x="260" y="195">0.056</text>
+<path style="fill:none;stroke:var(--ink);stroke-width:2.2" d="M54 148h196"/>
+</svg>
+<figcaption>The chosen square is in the middle of row 5. With each step away from it the weight is multiplied by g. The numbers on the right belong to the middle column.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>g_sq</code></summary>
+<div class="target" id="decl-g_sq"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> g_sq</span> : g + g ^ <span class="h1">2</span> = <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-g_sq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of g_sq"><code><span class="h2">  have</span> h := Real.goldenRatio_sq
+<span class="h2">  have</span> h0 := Real.goldenRatio_ne_zero
+  unfold g
+  generalize Real.goldenRatio = f at h h0 ⊢
+  field_simp
+  linarith</code></pre>
+<p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>weight_self</code></summary>
+<div class="target" id="decl-weight_self"><div id="code-weight_self"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> weight_self</span> (t : ℤ × ℤ) : weight t t = <span class="h1">1</span> := <span class="h2">by</span> simp [weight, steps]</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-steps" title="Lean definition: steps"><code>steps</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>No jump makes the army heavier <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>There are three kinds of jumps, seen from the goal.</p>
+<ul><li><strong>Towards it.</strong> The three squares have the weights <math><msup><mi>g</mi><mrow class="tml-sml-pad"><mi>d</mi><mo>+</mo><mn>2</mn></mrow></msup></math>, <math><msup><mi>g</mi><mrow class="tml-sml-pad"><mi>d</mi><mo>+</mo><mn>1</mn></mrow></msup></math> and <math><msup><mi>g</mi><mi class="tml-sml-pad">d</mi></msup></math>. By the choice of <math><mi>g</mi></math> the weight stays the same.</li>
+<li><strong>Past it.</strong> The peg jumps from one side to the other, over the nearest square of its row or column. It ends as far away as it began. The weight of the peg in the middle is lost.</li>
+<li><strong>Away from it.</strong> The peg ends on a lighter square than the one it came from. Weight is lost again.</li></ul>
+<p>So the weight of the army never grows, in any game.</p><figure><svg viewBox="0 0 310 226" role="img" aria-label="Three jumps on the row of the chosen square. Towards it: 1.000 before, 1.000 after. Past it: 1.618 before, 0.618 after. Away from it: 1.618 before, 0.382 after.">
+<rect x="10" y="40" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="25" y="60" text-anchor="middle">g²</text>
+<rect x="40" y="40" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="55" y="60" text-anchor="middle">g</text>
+<rect x="70" y="40" width="30" height="30" style="fill:var(--ink);fill-opacity:0.45;stroke:var(--line)"/>
+<text x="85" y="60" text-anchor="middle">1</text>
+<rect x="100" y="40" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="115" y="60" text-anchor="middle">g</text>
+<rect x="130" y="40" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="145" y="60" text-anchor="middle">g²</text>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M25 37Q55 8 85 37"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M77 35.2 L85 37 L82.9 29.1"/>
+<text x="172" y="42">towards it</text>
+<text x="172" y="64">1.000 → 1.000</text>
+<rect x="10" y="114" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="25" y="134" text-anchor="middle">g²</text>
+<rect x="40" y="114" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="55" y="134" text-anchor="middle">g</text>
+<rect x="70" y="114" width="30" height="30" style="fill:var(--ink);fill-opacity:0.45;stroke:var(--line)"/>
+<text x="85" y="134" text-anchor="middle">1</text>
+<rect x="100" y="114" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="115" y="134" text-anchor="middle">g</text>
+<rect x="130" y="114" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="145" y="134" text-anchor="middle">g²</text>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M55 111Q85 82 115 111"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M107 109.2 L115 111 L112.9 103.1"/>
+<text x="172" y="116">past it</text>
+<text x="172" y="138">1.618 → 0.618</text>
+<rect x="10" y="188" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="25" y="208" text-anchor="middle">g²</text>
+<rect x="40" y="188" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="55" y="208" text-anchor="middle">g</text>
+<rect x="70" y="188" width="30" height="30" style="fill:var(--ink);fill-opacity:0.45;stroke:var(--line)"/>
+<text x="85" y="208" text-anchor="middle">1</text>
+<rect x="100" y="188" width="30" height="30" style="fill:var(--ink);fill-opacity:0.278;stroke:var(--line)"/>
+<text x="115" y="208" text-anchor="middle">g</text>
+<rect x="130" y="188" width="30" height="30" style="fill:var(--ink);fill-opacity:0.172;stroke:var(--line)"/>
+<text x="145" y="208" text-anchor="middle">g²</text>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M85 185Q115 156 145 185"/>
+<path style="fill:none;stroke:var(--ink);stroke-width:1.6" d="M137 183.2 L145 185 L142.9 177.1"/>
+<text x="172" y="190">away from it</text>
+<text x="172" y="212">1.618 → 0.382</text>
+</svg>
+<figcaption>The square with 1 is the chosen one. The numbers on the right are the weight of the two pegs before the jump, and of the one peg after it. Only the jump towards the chosen square loses nothing.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>three_in_line</code></summary>
+<div class="target" id="decl-three_in_line"><pre class="shiki stmt"><code><span class="h3">/-- Three squares in a line, seen from the target: the third weighs at most as much as the other two. -/</span>
+<span class="h2">lemma</span><span class="h4"> three_in_line</span> (d e : ℤ) (he : e = <span class="h1">1</span> ∨ e = -<span class="h1">1</span>) :
+    g ^ (d + <span class="h1">2</span> * e).natAbs ≤ g ^ d.natAbs + g ^ (d + e).natAbs := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-three_in_line"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of three_in_line"><code><span class="h2">  have</span> h1 := pow_pos g_pos d.natAbs
+<span class="h2">  have</span> h2 := pow_pos g_pos (d + e).natAbs
+  by_cases h : d.natAbs = (d + <span class="h1">2</span> * e).natAbs + <span class="h1">2</span> ∧ (d + e).natAbs = (d + <span class="h1">2</span> * e).natAbs + <span class="h1">1</span>
+  · rw [h.<span class="h1">1</span>, h.<span class="h1">2</span>]
+    refine le_of_eq ?_
+<span class="h2">    calc</span> g ^ (d + <span class="h1">2</span> * e).natAbs = g ^ (d + <span class="h1">2</span> * e).natAbs * (g + g ^ <span class="h1">2</span>) := <span class="h2">by</span> rw [g_sq, mul_one]
+      _ = _ := <span class="h2">by</span> ring
+  · <span class="h2">have</span> h3 : g ^ (d + <span class="h1">2</span> * e).natAbs ≤ g ^ d.natAbs :=
+      pow_le_pow_of_le_one g_pos.le g_lt_one.le (<span class="h2">by</span> rcases he <span class="h2">with</span> rfl | rfl &#x3C;;> omega)
+    linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-g_pos" title="Lean lemma, proved here: g_pos"><code>g_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_lt_one" title="Lean lemma, proved here: g_lt_one"><code>g_lt_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_sq" title="Lean lemma, proved here: g_sq"><code>g_sq</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>jump_weight</code></summary>
+<div class="target" id="decl-jump_weight"><pre class="shiki stmt"><code><span class="h3">/-- **No move makes an army heavier.** -/</span>
+<span class="h2">lemma</span><span class="h4"> jump_weight</span> (t : ℤ × ℤ) {A B : Finset (ℤ × ℤ)} (h : Jump A B) : ∑ p ∈ B, weight t p ≤ ∑ p ∈ A, weight t p := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><details class="pf"><summary>Lean proof, 25 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-jump_weight"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of jump_weight"><code>  obtain ⟨x, y, dx, dy, hd, hp, hq, hz, rfl⟩ := h
+<span class="h2">  have</span> hne : (x + dx, y + dy) ≠ (x, y) := <span class="h2">fun</span> h => <span class="h2">by</span>
+    simp only [Prod.mk.injEq] at h hd
+    omega
+<span class="h2">  have</span> key : weight t (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ≤ weight t (x, y) + weight t (x + dx, y + dy) := <span class="h2">by</span>
+    simp only [weight, steps, pow_add]
+    simp only [Prod.mk.injEq] at hd
+    rcases hd <span class="h2">with</span> ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    · <span class="h2">have</span> h := mul_le_mul_of_nonneg_right (three_in_line (x - t.<span class="h1">1</span>) <span class="h1">1</span> (Or.inl rfl)) (pow_pos g_pos (y - t.<span class="h1">2</span>).natAbs).le
+      rw [add_mul] at h
+      convert h <span class="h2">using</span><span class="h1"> 4</span> &#x3C;;> ring_nf
+    · <span class="h2">have</span> h := mul_le_mul_of_nonneg_right (three_in_line (x - t.<span class="h1">1</span>) (-<span class="h1">1</span>) (Or.inr rfl))
+        (pow_pos g_pos (y - t.<span class="h1">2</span>).natAbs).le
+      rw [add_mul] at h
+      convert h <span class="h2">using</span><span class="h1"> 4</span> &#x3C;;> ring_nf
+    · <span class="h2">have</span> h := mul_le_mul_of_nonneg_left (three_in_line (y - t.<span class="h1">2</span>) <span class="h1">1</span> (Or.inl rfl)) (pow_pos g_pos (x - t.<span class="h1">1</span>).natAbs).le
+      rw [mul_add] at h
+      convert h <span class="h2">using</span><span class="h1"> 4</span> &#x3C;;> ring_nf
+    · <span class="h2">have</span> h := mul_le_mul_of_nonneg_left (three_in_line (y - t.<span class="h1">2</span>) (-<span class="h1">1</span>) (Or.inr rfl))
+        (pow_pos g_pos (x - t.<span class="h1">1</span>).natAbs).le
+      rw [mul_add] at h
+      convert h <span class="h2">using</span><span class="h1"> 4</span> &#x3C;;> ring_nf
+  rw [Finset.sum_insert <span class="h2">fun</span> h => hz (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase h)),
+    ← Finset.add_sum_erase A _ hp, ← Finset.add_sum_erase (A.erase (x, y)) _ (Finset.mem_erase.<span class="h1">2</span> ⟨hne, hq⟩)]
+  linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-g_pos" title="Lean lemma, proved here: g_pos"><code>g_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-three_in_line" title="Lean lemma, proved here: three_in_line"><code>three_in_line</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>reach_weight</code></summary>
+<div class="target" id="decl-reach_weight"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> reach_weight</span> (t : ℤ × ℤ) {A B : Finset (ℤ × ℤ)} (h : Relation.ReflTransGen Jump A B) :
+    ∑ p ∈ B, weight t p ≤ ∑ p ∈ A, weight t p := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-reach_weight"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of reach_weight"><code>  induction h <span class="h2">with</span>
+  | refl => exact le_rfl
+  | tail _ h ih => exact (jump_weight t h).trans ih</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-jump_weight" title="Lean lemma, proved here: jump_weight"><code>jump_weight</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>All squares below the line weigh exactly 1 <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>Now put a peg on every square below the line, without end. How much would they weigh together?</p>
+<p>Row 0 has the square straight under the goal, five steps away, with the weight <math><msup><mi>g</mi><mn class="tml-sml-pad">5</mn></msup></math>. To both sides the weights get smaller and smaller, and the whole row weighs <math><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup></math>. The next row is one step further away, so it weighs <math><msup><mi>g</mi><mn class="tml-sml-pad">3</mn></msup></math>, and so on. The sum of all rows is</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mo>+</mo><msup><mi>g</mi><mn class="tml-sml-pad">3</mn></msup><mo>+</mo><msup><mi>g</mi><mn class="tml-sml-pad">4</mn></msup><mo>+</mo><mi>⋯</mi><mo>=</mo><mfrac><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup><mrow><mn>1</mn><mo>−</mo><mi>g</mi></mrow></mfrac><mo>=</mo><mn>1.</mn></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>g^2 + g^3 + g^4 + \cdots = \frac{g^2}{1 - g} = 1.</code></pre></details></div>
+<p class="cont">The last step uses <math><mrow><mn>1</mn><mo>−</mo><mi>g</mi><mo>=</mo><msup><mi>g</mi><mn class="tml-sml-pad">2</mn></msup></mrow></math> once more. <strong>All squares below the line together weigh as much as the goal alone.</strong></p><figure><svg viewBox="0 0 320 96" role="img" aria-label="A bar of length 1, cut into parts. Row 0 weighs 0.382, row −1 weighs 0.236, row −2 weighs 0.146, row −3 weighs 0.090, and so on without end. Together they fill the bar.">
+<rect x="10" y="34" width="114.6" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<text x="67.3" y="56" text-anchor="middle">0.382</text>
+<text x="67.3" y="86" text-anchor="middle">row 0</text>
+<rect x="124.6" y="34" width="70.8" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<text x="160" y="56" text-anchor="middle">0.236</text>
+<text x="160" y="86" text-anchor="middle">−1</text>
+<rect x="195.4" y="34" width="43.8" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<text x="217.3" y="56" text-anchor="middle">0.146</text>
+<text x="217.3" y="86" text-anchor="middle">−2</text>
+<rect x="239.2" y="34" width="27.1" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<rect x="266.2" y="34" width="16.7" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<rect x="282.9" y="34" width="10.3" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<rect x="293.3" y="34" width="6.4" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<rect x="299.7" y="34" width="3.9" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<rect x="303.6" y="34" width="2.4" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<rect x="306.1" y="34" width="1.5" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<rect x="307.6" y="34" width="0.9" height="34" style="fill:var(--ink);fill-opacity:.3;stroke:var(--ink)"/>
+<rect x="308.5" y="34" width="0.6" height="34" style="fill:var(--ink);fill-opacity:.1;stroke:var(--ink)"/>
+<path style="fill:none;stroke:var(--ink)" d="M10 26v-8h300v8"/>
+<text x="160" y="13" text-anchor="middle">all together: 1</text>
+</svg>
+<figcaption>The weight of whole rows, seen from a square on row 5. Row 0 weighs g², row −1 weighs g³, and so on. All rows together fill the bar of length 1.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>row_sum</code></summary>
+<div class="target" id="decl-row_sum"><pre class="shiki stmt"><code><span class="h3">/-- One row, seen from its square `a`: `… + g² + g + 1 + g + g² + …`. -/</span>
+<span class="h2">lemma</span><span class="h4"> row_sum</span> (a : ℤ) : HasSum (<span class="h2">fun</span> x : ℤ => g ^ (x - a).natAbs) ((<span class="h1">1</span> - g)⁻¹ + g * (<span class="h1">1</span> - g)⁻¹) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-row_sum"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of row_sum"><code><span class="h2">  have</span> h := hasSum_geometric_of_lt_one g_pos.le g_lt_one
+<span class="h2">  have</span> h0 : HasSum (<span class="h2">fun</span> x : ℤ => g ^ x.natAbs) ((<span class="h1">1</span> - g)⁻¹ + g * (<span class="h1">1</span> - g)⁻¹) := <span class="h2">by</span>
+    refine HasSum.of_nat_of_neg_add_one (<span class="h2">by</span> simpa <span class="h2">using</span> h) ?_
+    convert h.mul_left g <span class="h2">using</span><span class="h1"> 2</span><span class="h2"> with</span> n
+    rw [← pow_succ']
+    congr <span class="h1">1</span>
+  exact (Equiv.subRight a).hasSum_iff.<span class="h1">2</span> h0</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-g_pos" title="Lean lemma, proved here: g_pos"><code>g_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_lt_one" title="Lean lemma, proved here: g_lt_one"><code>g_lt_one</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>half_plane_weighs_one</code></summary>
+<div class="target" id="decl-half_plane_weighs_one"><pre class="shiki stmt"><code><span class="h3">/-- **The whole half plane weighs exactly 1**: all squares on row 0 and below, seen from a square on row 5. -/</span>
+<span class="h2">theorem</span><span class="h4"> half_plane_weighs_one</span> (a : ℤ) : HasSum (<span class="h2">fun</span> p : {p : ℤ × ℤ // p.<span class="h1">2</span> ≤ <span class="h1">0</span>} => weight (a, <span class="h1">5</span>) p) <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><details class="pf"><summary>Lean proof, 30 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-half_plane_weighs_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of half_plane_weighs_one"><code><span class="h2">  have</span> h := hasSum_geometric_of_lt_one g_pos.le g_lt_one
+<span class="h2">  have</span> hr := row_sum a
+<span class="h2">  have</span> hc := h.mul_left (g ^ <span class="h1">5</span>)
+<span class="h2">  have</span> n1 : (<span class="h1">0</span> : ℤ → ℝ) ≤ <span class="h2">fun</span> x => g ^ (x - a).natAbs := <span class="h2">fun</span> x => (pow_pos g_pos _).le
+<span class="h2">  have</span> n2 : (<span class="h1">0</span> : ℕ → ℝ) ≤ <span class="h2">fun</span> y => g ^ <span class="h1">5</span> * g ^ y := <span class="h2">fun</span> y => (mul_pos (pow_pos g_pos _) (pow_pos g_pos _)).le
+<span class="h2">  have</span> hs := hr.summable.mul_of_nonneg hc.summable n1 n2
+<span class="h2">  have</span> h1 := hr.mul hc hs
+<span class="h2">  have</span> e : ((<span class="h1">1</span> - g)⁻¹ + g * (<span class="h1">1</span> - g)⁻¹) * (g ^ <span class="h1">5</span> * (<span class="h1">1</span> - g)⁻¹) = <span class="h1">1</span> := <span class="h2">by</span>
+<span class="h2">    have</span> h2 : <span class="h1">1</span> - g = g ^ <span class="h1">2</span> := <span class="h2">by</span> linarith [g_sq]
+<span class="h2">    have</span> h3 := g_pos.ne'
+    rw [h2]
+    field_simp
+    linarith [g_sq]
+  rw [e] at h1
+<span class="h2">  let</span> E : {p : ℤ × ℤ // p.<span class="h1">2</span> ≤ <span class="h1">0</span>} ≃ ℤ × ℕ :=
+    { toFun := <span class="h2">fun</span> p => (p.<span class="h1">1</span>.<span class="h1">1</span>, (-p.<span class="h1">1</span>.<span class="h1">2</span>).toNat)
+      invFun := <span class="h2">fun</span> q => ⟨(q.<span class="h1">1</span>, -(q.<span class="h1">2</span> : ℤ)), <span class="h2">by</span> simp⟩
+      left_inv := <span class="h2">fun</span> p => <span class="h2">by</span>
+        obtain ⟨⟨x, y⟩, hy⟩ := p
+        simp only [Subtype.mk.injEq, Prod.mk.injEq, true_and]
+        simp only at hy
+        omega
+      right_inv := <span class="h2">fun</span> q => <span class="h2">by</span> simp }
+  refine (E.hasSum_iff.<span class="h1">2</span> h1).congr_fun ?_
+  rintro ⟨⟨x, y⟩, hy⟩
+  simp only at hy
+  simp only [Function.comp_apply, weight, steps, E, Equiv.coe_fn_mk]
+  rw [← pow_add, ← pow_add]
+  congr <span class="h1">1</span>
+  omega</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-g_pos" title="Lean lemma, proved here: g_pos"><code>g_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_lt_one" title="Lean lemma, proved here: g_lt_one"><code>g_lt_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_sq" title="Lean lemma, proved here: g_sq"><code>g_sq</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-row_sum" title="Lean lemma, proved here: row_sum"><code>row_sum</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-6"><h3>A finite army is too light <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>A finite army leaves out some squares below the line. So it weighs less than 1. A peg on the goal weighs 1 alone. No jump adds weight, so no game leads from the army to the goal.</p>
+<p>The goal was any square on row 5, so the whole row is out of reach. Seen from a higher row, all weights below the line are smaller still. So the higher rows are out of reach too.</p>
+<p>Why does this not forbid row 4? Take a goal on row 4. Then all squares below the line weigh <math><mrow><mn>1.618</mn><mi>…</mi></mrow></math> together. That is more than 1, so an army can be heavy enough. This remark is not part of the Lean proof.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>army_lt_one</code></summary>
+<div class="target" id="decl-army_lt_one"><pre class="shiki stmt"><code><span class="h3">/-- **A finite army on row 0 and below weighs less than 1**, seen from a square on row 5. -/</span>
+<span class="h2">theorem</span><span class="h4"> army_lt_one</span> (a : ℤ) {A : Finset (ℤ × ℤ)} (hA : ∀ p ∈ A, p.<span class="h1">2</span> ≤ <span class="h1">0</span>) : ∑ p ∈ A, weight (a, <span class="h1">5</span>) p &#x3C; <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><details class="pf"><summary>Lean proof, 15 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-army_lt_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of army_lt_one"><code>  classical
+<span class="h3">  -- one more square `q` in the half plane</span>
+  obtain ⟨n, hn⟩ : ∃ n : ℕ, ((<span class="h1">0</span> : ℤ), -(n : ℤ)) ∉ A := <span class="h2">by</span>
+    by_contra! h
+    exact Set.infinite_of_injective_forall_mem (f := <span class="h2">fun</span> n : ℕ => ((<span class="h1">0</span> : ℤ), -(n : ℤ)))
+      (<span class="h2">fun</span> m n h => <span class="h2">by</span> simpa <span class="h2">using</span> h) h A.finite_toSet
+<span class="h2">  have</span> hB : ∀ p ∈ insert ((<span class="h1">0</span> : ℤ), -(n : ℤ)) A, p.<span class="h1">2</span> ≤ <span class="h1">0</span> := <span class="h2">by</span>
+    intro p hp
+    rcases Finset.mem_insert.<span class="h1">1</span> hp <span class="h2">with</span> rfl | hp
+    · simp
+    · exact hA p hp
+<span class="h2">  have</span> h1 := sum_le_hasSum ((insert ((<span class="h1">0</span> : ℤ), -(n : ℤ)) A).subtype <span class="h2">fun</span> p => p.<span class="h1">2</span> ≤ <span class="h1">0</span>) (<span class="h2">fun</span> p _ => (weight_pos _ _).le)
+    (half_plane_weighs_one a)
+  rw [Finset.sum_subtype_of_mem (<span class="h2">fun</span> p => weight (a, <span class="h1">5</span>) p) hB, Finset.sum_insert hn] at h1
+  linarith [weight_pos (a, <span class="h1">5</span>) ((<span class="h1">0</span> : ℤ), -(n : ℤ))]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-weight_pos" title="Lean lemma, proved here: weight_pos"><code>weight_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-half_plane_weighs_one" title="Lean lemma, proved here: half_plane_weighs_one"><code>half_plane_weighs_one</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>not_reach</code></summary>
+<div class="target" id="decl-not_reach"><pre class="shiki stmt"><code><span class="h3">/-- **No finite army reaches row 5 or a higher one.** -/</span>
+<span class="h2">theorem</span><span class="h4"> not_reach</span> (m : ℕ) {n : ℤ} (hn : <span class="h1">5</span> ≤ n) : ¬ CanReach m n := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_reach"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_reach"><code>  rintro ⟨A, B, -, hA, hAB, ⟨a, y⟩, hp, rfl⟩
+<span class="h2">  have</span> h1 : (<span class="h1">1</span> : ℝ) ≤ ∑ p ∈ B, weight (a, y) p := <span class="h2">by</span>
+    rw [← weight_self (a, y)]
+    exact Finset.single_le_sum (f := weight (a, y)) (<span class="h2">fun</span> p _ => (weight_pos _ _).le) hp
+<span class="h3">  -- seen from a higher row, the army is even lighter</span>
+<span class="h2">  have</span> h2 : ∑ p ∈ A, weight (a, y) p ≤ ∑ p ∈ A, weight (a, <span class="h1">5</span>) p := <span class="h2">by</span>
+    refine Finset.sum_le_sum <span class="h2">fun</span> p hp => pow_le_pow_of_le_one g_pos.le g_lt_one.le ?_
+<span class="h2">    have</span> := hA p hp
+    simp only [steps]
+    simp only at hn
+    omega
+  exact absurd (h1.trans ((reach_weight (a, y) hAB).trans h2)) (not_le.<span class="h1">2</span> (army_lt_one a hA))</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-g_pos" title="Lean lemma, proved here: g_pos"><code>g_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-g_lt_one" title="Lean lemma, proved here: g_lt_one"><code>g_lt_one</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight_pos" title="Lean lemma, proved here: weight_pos"><code>weight_pos</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight_self" title="Lean lemma, proved here: weight_self"><code>weight_self</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-reach_weight" title="Lean lemma, proved here: reach_weight"><code>reach_weight</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-army_lt_one" title="Lean lemma, proved here: army_lt_one"><code>army_lt_one</code></button></p><p class="small"><a href="#lean-Weights">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-7"><h3>What it does not say <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<ul><li><strong>It does not say that fewer than 20 pegs are not enough.</strong> This is known. <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-bell" title="Paper or source: Bell, Hirschberg and Guerrero-Garcia, 2007">The paper that we read</button> names a book by John Beasley for it. Simple weights only show that at least 19 pegs are needed.</li>
+<li><strong>It is about finite armies.</strong> An army without end cannot reach row 5 with finitely many moves either. The proof in Isabelle shows that. Ours does not.</li>
+<li><strong>It is about these four jumps.</strong> With slantwise jumps it is another game.</li></ul>
+<p><button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-tests" title="Paper or source: The tests, in Lean">Our tests</button> show that the rule about the jumped peg matters. If that peg stayed on the board, two pegs would come to row 5.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-8"><h3>Who proved it <a class="self" href="#proof-8" aria-label="Link to step 8">#</a></h3>
+<p>Antigravity, an AI of Google, proposed the theorem and sketched the known proof by weights. Claude, an AI of Anthropic, wrote the definition, the proof in Lean, and this page. <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-attack" title="Paper or source: The attack, by Antigravity">Antigravity then attacked</button> the definition and the proof, on 27 December 2026. It found no gap. No person has read the statement.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 15:07 UTC</td><td>The proof, without gaps</td><td><a href="https://github.com/8007342/lean/commit/39d33e9f5ed91c468f11a617b0597584deac0fb9">39d33e9</a></td></tr>
+<tr><td>27 December 2026, 15:33 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/fa7d05c6b4dd8772d9b7f259f6857038cede66fc">fa7d05c</a></td></tr>
+<tr><td>27 December 2026, 15:50 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/cd48d3f2ffb4382ab5b02a41d768ccd2ef76ceb0">cd48d3f</a></td></tr>
+<tr><td>27 December 2026, 15:51 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/d8694b9321e7d3f06e1e25615dd1b1aef2597553">d8694b9</a></td></tr>
+</tbody></table></div>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for sources and for earlier computer proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md">research/lean/games-prior-art.md</a>.</span></li>
+<li>The attack on the definition and the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md">research/lean/soldiers-attack.md</a>.</span></li>
+<li>The four games, with every move. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Soldiers/Moves.lean">lean/LeanBoard/Soldiers/Moves.lean</a>.</span></li>
+<li>The hostile tests. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Soldiers/Test.lean">lean/LeanBoard/Soldiers/Test.lean</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/conway-soldiers/README.md">lean/journal/conway-soldiers/README.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The program that found the moves. Lean checks the moves, so the proof does not need it.</li>
+<li>The seven extra Lean checks of the attack. The report describes them, but the code is not in the repository.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-none">No other Lean proof found</span></p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and sketched the known proof by weights. Claude, an AI of Anthropic, wrote the definition and proved it in Lean. Antigravity attacked both and found no gap.</p>
+<p><strong>Elsewhere.</strong> Both halves were proved in Isabelle before us, by Vincent Bürgin in January 2022. That proof also covers armies without end. We found no proof in Lean. It is known that 2, 4, 8 and 20 are the smallest armies for the rows 1 to 4. We do not prove that part.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/Vuenc/Conways-Soldiers-Isabelle">The proof in Isabelle, by Vincent Bürgin</a>. Rows 4 and 5. We read it at commit 6cd9073 and did not build it.</li>
+<li><a href="https://arxiv.org/abs/math/0612612">Bell, Hirschberg and Guerrero-Garcia, 2007</a>. On the smallest armies. We read it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md">The attack, by Antigravity</a>. Verdict: sound. It built the files and tried seven more checks in Lean.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-ConwaySoldiers"><p class="small"><a href="/blob/549a2b0d0b1396539f00823c73e0e05d122eddf6.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Soldiers
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: Conway's soldiers</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics, not new. Stated for this project, with the definition in `LeanBoard/Defs/Soldiers.lean`.</span>
+
+<span class="h3">The year 1961 is from Bell, Hirschberg and Guerrero-Garcia (2007), who cite a personal message of J. Beasley. Proved in</span>
+<span class="h3">Isabelle before us, both halves, by V. Bürgin, 2022: https://github.com/Vuenc/Conways-Soldiers-Isabelle. We found no</span>
+<span class="h3">Lean proof on 27 December 2026: `research/lean/games-prior-art.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Soldiers</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Soldiers</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-Soldiers"><p class="small"><a href="/blob/27e6f9c78b7efc459a179df1334cca394db77c8f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definition: the game of Conway's soldiers</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project. Tests in</span>
+<span class="h3">`LeanBoard/Soldiers/Test.lean`.</span>
+
+<span class="h3">The board is a sheet of graph paper without end. A square is a pair `(x, y)` of whole numbers: `x` says how far to the</span>
+<span class="h3">right it is, and `y` is its row. Rows with larger numbers are higher up. An army is a finite set of squares: those</span>
+<span class="h3">with a peg on them. So there is at most one peg on a square.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Soldiers</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Soldiers</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ConwaySoldiers"><p class="small"><a href="/blob/ff7e408d488a28a621e704f69424d6c33ddf7a9e.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Soldiers
+<span class="h2">import</span> LeanBoard.Soldiers.Weights
+<span class="h2">import</span> LeanBoard.Soldiers.Moves
+
+<span class="h3">/-!</span>
+<span class="h3"># Conway's soldiers</span>
+
+<span class="h3">Proposed by Antigravity (Google), with a sketch of the known proof by weights. Proved by Claude (Anthropic): row 5 in</span>
+<span class="h3">`LeanBoard/Soldiers/Weights.lean`, and the games for the rows 1 to 4 in `LeanBoard/Soldiers/Moves.lean`. The tests are</span>
+<span class="h3">in `LeanBoard/Soldiers/Test.lean`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Soldiers</code></pre>
+<details class="decl" open><summary>Lean statement: <code>conway_soldiers</code></summary>
+<div class="target" id="decl-conway_soldiers"><pre class="shiki stmt"><code><span class="h3">/-- **Conway's soldiers: row 4 yes, row 5 no** (J. H. Conway, 1961). Draw a line on a sheet of graph paper without</span>
+<span class="h3">end. Put as many pegs as you like on squares below the line, at most one on each square, but only finitely many. A</span>
+<span class="h3">move is a jump, as in peg solitaire: a peg jumps over a neighbour, up, down, left or right, onto the empty square</span>
+<span class="h3">behind it, and the jumped peg is taken away. How far above the line can a peg come?</span>
+
+<span class="h3">**Row 1 can be reached with 2 pegs, row 2 with 4, row 3 with 8 and row 4 with 20. No army, however large, ever brings a</span>
+<span class="h3">peg to row 5 or higher.** (`CanReach m n` says that some army of `m` pegs can bring a peg to row `n`. The rows below the</span>
+<span class="h3">line have the numbers 0, -1, -2, ….) We do not say here that fewer pegs are not enough for the rows 1 to 4. Armies with</span>
+<span class="h3">infinitely many pegs are not covered.</span>
+
+<span class="h3">Why not row 5? Give every square a weight. A chosen square on row 5 weighs 1, and with every step away from it the</span>
+<span class="h3">weight is multiplied by `g = 0.618…`, that is 1 divided by the golden ratio. Because of `g + g² = 1`, no jump makes</span>
+<span class="h3">the army heavier. And all squares below the line, infinitely many, together weigh exactly 1. So a finite army weighs</span>
+<span class="h3">less than 1, and it can never pay for a peg on the chosen square. -/</span>
+<span class="h2">theorem</span><span class="h4"> conway_soldiers</span> : CanReach <span class="h1">2</span><span class="h1"> 1</span> ∧ CanReach <span class="h1">4</span><span class="h1"> 2</span> ∧ CanReach <span class="h1">8</span><span class="h1"> 3</span> ∧ CanReach <span class="h1">20</span><span class="h1"> 4</span> ∧
+    ∀ m n, <span class="h1">5</span> ≤ n → ¬ CanReach m n :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-conway_soldiers"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of conway_soldiers"><code>  ⟨LeanBoard.Soldiers.row_one, LeanBoard.Soldiers.row_two, LeanBoard.Soldiers.row_three, LeanBoard.Soldiers.row_four,
+<span class="h2">    fun</span> m _ hn => LeanBoard.Soldiers.not_reach m hn⟩</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> Soldiers</code></pre></div></details>
+<details class="file"><summary>Lemma jump_of_play <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Moves"><p class="small"><a href="/blob/78eeb6a7b2947d805836b5e30ecbc4ec94129d12.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Soldiers
+
+<span class="h3">/-!</span>
+<span class="h3"># Conway's soldiers: rows 1 to 4 can be reached</span>
+
+<span class="h3">`run A ms` plays a list of moves and stops with `none` at the first one that the rules forbid. A move `(x, y, dx, dy)`</span>
+<span class="h3">is the jump from `(x, y)` over `(x + dx, y + dy)`. `canReach_of_run` says that such a game is one in the sense of</span>
+<span class="h3">`Defs/Soldiers.lean`. Then Lean plays four games, with 2, 4, 8 and 20 pegs. A program of ours found the moves by a</span>
+<span class="h3">search backwards from the end. We do not claim here that fewer pegs are not enough.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Soldiers
+
+<span class="h2">namespace</span> LeanBoard.Soldiers</code></pre>
+<details class="decl" open><summary>Lean definition: <code>play</code></summary>
+<div class="target" id="decl-play"><pre class="shiki stmt"><code><span class="h3">/-- One move, if the rules allow it. -/</span>
+<span class="h2">def</span><span class="h4"> play</span> (A : Finset (ℤ × ℤ)) : ℤ × ℤ × ℤ × ℤ → Option (Finset (ℤ × ℤ))
+  | (x, y, dx, dy) =>
+<span class="h2">    if</span> ((dx, dy) = (<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (-<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (<span class="h1">0</span>, <span class="h1">1</span>) ∨ (dx, dy) = (<span class="h1">0</span>, -<span class="h1">1</span>)) ∧
+      (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ∉ A
+<span class="h2">    then</span> some (insert (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ((A.erase (x, y)).erase (x + dx, y + dy)))
+<span class="h2">    else</span> none</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>run</code></summary>
+<div class="target" id="decl-run"><pre class="shiki stmt"><code><span class="h3">/-- A list of moves. -/</span>
+<span class="h2">def</span><span class="h4"> run</span> (A : Finset (ℤ × ℤ)) : List (ℤ × ℤ × ℤ × ℤ) → Option (Finset (ℤ × ℤ))
+  | [] => some A
+  | m :: ms => (play A m).bind <span class="h2">fun</span> B => run B ms</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-play" title="Lean definition: play"><code>play</code></button></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>jump_of_play</code></summary>
+<div class="target" id="decl-jump_of_play"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> jump_of_play</span> {A B : Finset (ℤ × ℤ)} {m : ℤ × ℤ × ℤ × ℤ} (h : play A m = some B) : Jump A B := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-play" title="Lean definition: play"><code>play</code></button></p><details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-jump_of_play"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of jump_of_play"><code>  obtain ⟨x, y, dx, dy⟩ := m
+  simp only [play] at h
+  split at h
+  · rename_i hc
+    exact ⟨x, y, dx, dy, hc.<span class="h1">1</span>, hc.<span class="h1">2</span>.<span class="h1">1</span>, hc.<span class="h1">2</span>.<span class="h1">2</span>.<span class="h1">1</span>, hc.<span class="h1">2</span>.<span class="h1">2</span>.<span class="h1">2</span>, (Option.some.inj h).symm⟩
+  · exact absurd h (<span class="h2">by</span> simp)</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>reach_of_run</code></summary>
+<div class="target" id="decl-reach_of_run"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> reach_of_run</span> {ms : List (ℤ × ℤ × ℤ × ℤ)} : ∀ {A B : Finset (ℤ × ℤ)}, run A ms = some B →
+    Relation.ReflTransGen Jump A B := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-run" title="Lean definition: run"><code>run</code></button></p><details class="pf"><summary>Lean proof, 9 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-reach_of_run"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of reach_of_run"><code>  induction ms <span class="h2">with</span>
+  | nil =>
+      intro A B h
+      cases Option.some.inj h
+      exact .refl
+  | cons m ms ih =>
+      intro A B h
+      obtain ⟨C, hC, h⟩ := Option.bind_eq_some_iff.<span class="h1">1</span> h
+      exact .head (jump_of_play hC) (ih h)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-jump_of_play" title="Lean lemma, proved here: jump_of_play"><code>jump_of_play</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-canReach_of_run" title="Lean lemma, proved here: canReach_of_run"><code>canReach_of_run</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-row_one" title="Lean lemma, proved here: row_one"><code>row_one</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-row_two" title="Lean lemma, proved here: row_two"><code>row_two</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-row_three" title="Lean lemma, proved here: row_three"><code>row_three</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean definition: <code>twenty</code></summary>
+<div class="target" id="decl-twenty"><pre class="shiki stmt"><code><span class="h3">/-- The army of 20 pegs that reaches row 4. -/</span>
+<span class="h2">def</span><span class="h4"> twenty</span> : Finset (ℤ × ℤ) :=
+  {(-<span class="h1">4</span>, <span class="h1">0</span>), (-<span class="h1">3</span>, <span class="h1">0</span>), (-<span class="h1">2</span>, <span class="h1">0</span>), (-<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, <span class="h1">0</span>), (<span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">2</span>, <span class="h1">0</span>),
+    (-<span class="h1">3</span>, -<span class="h1">1</span>), (-<span class="h1">2</span>, -<span class="h1">1</span>), (-<span class="h1">1</span>, -<span class="h1">1</span>), (<span class="h1">0</span>, -<span class="h1">1</span>), (<span class="h1">1</span>, -<span class="h1">1</span>), (<span class="h1">2</span>, -<span class="h1">1</span>),
+    (-<span class="h1">2</span>, -<span class="h1">2</span>), (-<span class="h1">1</span>, -<span class="h1">2</span>), (<span class="h1">0</span>, -<span class="h1">2</span>), (<span class="h1">1</span>, -<span class="h1">2</span>), (<span class="h1">2</span>, -<span class="h1">2</span>),
+    (-<span class="h1">2</span>, -<span class="h1">3</span>), (<span class="h1">0</span>, -<span class="h1">3</span>)}</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>nineteenMoves</code></summary>
+<div class="target" id="decl-nineteenMoves"><pre class="shiki stmt"><code><span class="h3">/-- Its 19 moves. -/</span>
+<span class="h2">def</span><span class="h4"> nineteenMoves</span> : List (ℤ × ℤ × ℤ × ℤ) :=
+  [(<span class="h1">0</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, -<span class="h1">3</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">1</span>, -<span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">3</span>, -<span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>), (-<span class="h1">4</span>, <span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">2</span>, -<span class="h1">2</span>, -<span class="h1">1</span>, <span class="h1">0</span>),
+    (-<span class="h1">2</span>, -<span class="h1">3</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">1</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">2</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">1</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">2</span>, -<span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">2</span>, <span class="h1">1</span>, -<span class="h1">1</span>, <span class="h1">0</span>),
+    (<span class="h1">0</span>, -<span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">1</span>, <span class="h1">0</span>, <span class="h1">1</span>), (-<span class="h1">2</span>, <span class="h1">1</span>, <span class="h1">1</span>, <span class="h1">0</span>), (<span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">0</span>, <span class="h1">1</span>), (<span class="h1">0</span>, <span class="h1">2</span>, <span class="h1">0</span>, <span class="h1">1</span>)]</code></pre>
+</div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-row_four" title="Lean lemma, proved here: row_four"><code>row_four</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Soldiers</code></pre></div></details>
+<details class="file"><summary>Lemma g_pos <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Weights"><p class="small"><a href="/blob/48e12bad4bd79b3dad8eb1d6d5a3c5244bb016e8.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Soldiers
+
+<span class="h3">/-!</span>
+<span class="h3"># Conway's soldiers: row 5 is out of reach</span>
+
+<span class="h3">Choose a target square on row 5. Give every square a weight: a power of `g = 0.618…`, which is 1 divided by the golden</span>
+<span class="h3">ratio. The exponent is the number of steps from the square to the target. So the target weighs 1, its neighbours weigh</span>
+<span class="h3">`g`, and so on. The number `g` has the property `g + g² = 1`.</span>
+
+<span class="h3">* `jump_weight`: no move makes an army heavier. A jump straight towards the target keeps the weight: two pegs with the</span>
+<span class="h3">  weights `g^(d+2)` and `g^(d+1)` become one with the weight `g^d`. All other jumps lose weight.</span>
+<span class="h3">* `half_plane_weighs_one`: all squares on row 0 and below, infinitely many, together weigh exactly 1.</span>
+<span class="h3">* `army_lt_one`: so a finite army there weighs less than 1. A peg on the target would weigh 1 alone.</span>
+<span class="h3">* `not_reach`: so no finite army reaches row 5, or a higher one.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Soldiers
+
+<span class="h2">namespace</span> LeanBoard.Soldiers</code></pre>
+<details class="decl" open><summary>Lean definition: <code>g</code></summary>
+<div class="target" id="decl-g"><pre class="shiki stmt"><code><span class="h3">/-- `g = 0.618…`, 1 divided by the golden ratio. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> g</span> : ℝ := Real.goldenRatio⁻¹</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>g_pos</code></summary>
+<div class="target" id="decl-g_pos"><div id="code-g_pos"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> g_pos</span> : <span class="h1">0</span> &#x3C; g := inv_pos.<span class="h1">2</span> Real.goldenRatio_pos</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>g_lt_one</code></summary>
+<div class="target" id="decl-g_lt_one"><div id="code-g_lt_one"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> g_lt_one</span> : g &#x3C; <span class="h1">1</span> := inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-g_sq" title="Lean lemma, proved here: g_sq"><code>g_sq</code></button>, shown in full in step 3.</p>
+<details class="decl" open><summary>Lean definition: <code>steps</code></summary>
+<div class="target" id="decl-steps"><pre class="shiki stmt"><code><span class="h3">/-- The number of steps from the square `p` to the target `t`, right, left, up or down. -/</span>
+<span class="h2">def</span><span class="h4"> steps</span> (t p : ℤ × ℤ) : ℕ := (p.<span class="h1">1</span> - t.<span class="h1">1</span>).natAbs + (p.<span class="h1">2</span> - t.<span class="h1">2</span>).natAbs</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>weight</code></summary>
+<div class="target" id="decl-weight"><pre class="shiki stmt"><code><span class="h3">/-- The weight of a square. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> weight</span> (t p : ℤ × ℤ) : ℝ := g ^ steps t p</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-steps" title="Lean definition: steps"><code>steps</code></button></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>weight_pos</code></summary>
+<div class="target" id="decl-weight_pos"><div id="code-weight_pos"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> weight_pos</span> (t p : ℤ × ℤ) : <span class="h1">0</span> &#x3C; weight t p := pow_pos g_pos _</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-weight_self" title="Lean lemma, proved here: weight_self"><code>weight_self</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-three_in_line" title="Lean lemma, proved here: three_in_line"><code>three_in_line</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-jump_weight" title="Lean lemma, proved here: jump_weight"><code>jump_weight</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-reach_weight" title="Lean lemma, proved here: reach_weight"><code>reach_weight</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-row_sum" title="Lean lemma, proved here: row_sum"><code>row_sum</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-half_plane_weighs_one" title="Lean lemma, proved here: half_plane_weighs_one"><code>half_plane_weighs_one</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-army_lt_one" title="Lean lemma, proved here: army_lt_one"><code>army_lt_one</code></button>, shown in full in step 6.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-not_reach" title="Lean lemma, proved here: not_reach"><code>not_reach</code></button>, shown in full in step 6.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Soldiers</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-CanReach" role="dialog" aria-labelledby="pv-decl-CanReach-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-CanReach" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-CanReach-h" tabindex="-1" autofocus><code>CanReach</code></h3>
+<p>Some army of <code>m</code> pegs, all of them on row 0 or below at the start, can bring a peg to row <code>n</code> by finitely many moves. (<code>Relation.ReflTransGen Jump A B</code> says that finitely many moves, or none, lead from <code>A</code> to <code>B</code>.)</p><pre class="plain stmt"><code>def CanReach (m : ℕ) (n : ℤ) : Prop :=
+  ∃ A B : Finset (ℤ × ℤ), A.card = m ∧ (∀ p ∈ A, p.2 ≤ 0) ∧ Relation.ReflTransGen Jump A B ∧ ∃ p ∈ B, p.2 = n</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button></p><p><a href="#decl-CanReach">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-Jump" role="dialog" aria-labelledby="pv-decl-Jump-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-Jump" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-Jump-h" tabindex="-1" autofocus><code>Jump</code></h3>
+<p>One move leads from the army <code>A</code> to the army <code>B</code>. A peg on the square <code>(x, y)</code> jumps over its neighbour. The step <code>(dx, dy)</code> to this neighbour goes right, left, up or down. * There is a peg on <code>(x, y)</code>, and there is one on the neighbour square <code>(x + dx, y + dy)</code>. * The next square in the same direction is empty. * The peg lands there, and the peg that it jumped over is taken away. <code>erase</code> takes a square out of the set, and <code>insert</code> puts one in.</p><pre class="plain stmt"><code>def Jump (A B : Finset (ℤ × ℤ)) : Prop :=
+  ∃ x y dx dy : ℤ, ((dx, dy) = (1, 0) ∨ (dx, dy) = (-1, 0) ∨ (dx, dy) = (0, 1) ∨ (dx, dy) = (0, -1)) ∧
+    (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + 2 * dx, y + 2 * dy) ∉ A ∧
+    B = insert (x + 2 * dx, y + 2 * dy) ((A.erase (x, y)).erase (x + dx, y + dy))</code></pre>
+<p><a href="#decl-Jump">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-soldiers-bell" role="dialog" aria-labelledby="pv-ref-paper-soldiers-bell-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-soldiers-bell" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-soldiers-bell-h" tabindex="-1" autofocus>Bell, Hirschberg and Guerrero-Garcia, 2007</h3>
+
+<p>“The minimum size required of a solitaire army”, Integers 7. It gives Conway and the year 1961, and the smallest armies 2, 4, 8 and 20. For the year it cites a personal message of John Beasley. We read it on arXiv.</p><p><a href="https://arxiv.org/abs/math/0612612" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-soldiers-isabelle" role="dialog" aria-labelledby="pv-ref-paper-soldiers-isabelle-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-soldiers-isabelle" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-soldiers-isabelle-h" tabindex="-1" autofocus>The proof in Isabelle</h3>
+
+<p>By Vincent Bürgin, January 2022. It has a game with 20 coins that reaches row 4. It also proves that no army reaches row 5 with finitely many moves, not even an army without end. We read it and did not build it.</p><p><a href="https://github.com/Vuenc/Conways-Soldiers-Isabelle" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-soldiers-search" role="dialog" aria-labelledby="pv-ref-paper-soldiers-search-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-soldiers-search" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-soldiers-search-h" tabindex="-1" autofocus>Our search</h3>
+
+<p>The sources on paper and the earlier computer proofs, for this theorem and two others. It says what we opened and what we could not open.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-canReach_of_run" role="dialog" aria-labelledby="pv-decl-canReach_of_run-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-canReach_of_run" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-canReach_of_run-h" tabindex="-1" autofocus><code>canReach_of_run</code></h3>
+<p>A game that Lean has played shows that the row can be reached.</p><pre class="plain stmt"><code>theorem canReach_of_run (A : Finset (ℤ × ℤ)) (ms : List (ℤ × ℤ × ℤ × ℤ)) (p : ℤ × ℤ) (hA : ∀ p ∈ A, p.2 ≤ 0)
+    (h : run A ms = some {p}) : CanReach A.card p.2 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-run" title="Lean definition: run"><code>run</code></button></p><p><a href="#decl-canReach_of_run">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-run" role="dialog" aria-labelledby="pv-decl-run-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-run" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-run-h" tabindex="-1" autofocus><code>run</code></h3>
+<p>A list of moves.</p><pre class="plain stmt"><code>def run (A : Finset (ℤ × ℤ)) : List (ℤ × ℤ × ℤ × ℤ) → Option (Finset (ℤ × ℤ))
+  | [] =&gt; some A
+  | m :: ms =&gt; (play A m).bind fun B =&gt; run B ms</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-play" title="Lean definition: play"><code>play</code></button></p><p><a href="#decl-run">Full code, in Moves.lean</a></p></div>
+<div popover class="pv" id="pv-decl-reach_of_run" role="dialog" aria-labelledby="pv-decl-reach_of_run-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-reach_of_run" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-reach_of_run-h" tabindex="-1" autofocus><code>reach_of_run</code></h3>
+<pre class="plain stmt"><code>lemma reach_of_run {ms : List (ℤ × ℤ × ℤ × ℤ)} : ∀ {A B : Finset (ℤ × ℤ)}, run A ms = some B →
+    Relation.ReflTransGen Jump A B := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-run" title="Lean definition: run"><code>run</code></button></p><p><a href="#decl-reach_of_run">Full code, in Moves.lean</a></p></div>
+<div popover class="pv" id="pv-decl-g" role="dialog" aria-labelledby="pv-decl-g-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-g" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-g-h" tabindex="-1" autofocus><code>g</code></h3>
+<p><code>g = 0.618…</code>, 1 divided by the golden ratio.</p><pre class="plain stmt"><code>noncomputable def g : ℝ := Real.goldenRatio⁻¹</code></pre>
+<p><a href="#decl-g">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-steps" role="dialog" aria-labelledby="pv-decl-steps-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-steps" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-steps-h" tabindex="-1" autofocus><code>steps</code></h3>
+<p>The number of steps from the square <code>p</code> to the target <code>t</code>, right, left, up or down.</p><pre class="plain stmt"><code>def steps (t p : ℤ × ℤ) : ℕ := (p.1 - t.1).natAbs + (p.2 - t.2).natAbs</code></pre>
+<p><a href="#decl-steps">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-weight" role="dialog" aria-labelledby="pv-decl-weight-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-weight" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-weight-h" tabindex="-1" autofocus><code>weight</code></h3>
+<p>The weight of a square.</p><pre class="plain stmt"><code>noncomputable def weight (t p : ℤ × ℤ) : ℝ := g ^ steps t p</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-steps" title="Lean definition: steps"><code>steps</code></button></p><p><a href="#decl-weight">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-g_pos" role="dialog" aria-labelledby="pv-decl-g_pos-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-g_pos" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-g_pos-h" tabindex="-1" autofocus><code>g_pos</code></h3>
+<pre class="plain stmt"><code>lemma g_pos : 0 &lt; g := inv_pos.2 Real.goldenRatio_pos</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p><a href="#decl-g_pos">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-g_lt_one" role="dialog" aria-labelledby="pv-decl-g_lt_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-g_lt_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-g_lt_one-h" tabindex="-1" autofocus><code>g_lt_one</code></h3>
+<pre class="plain stmt"><code>lemma g_lt_one : g &lt; 1 := inv_lt_one_of_one_lt₀ Real.one_lt_goldenRatio</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p><a href="#decl-g_lt_one">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-g_sq" role="dialog" aria-labelledby="pv-decl-g_sq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-g_sq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-g_sq-h" tabindex="-1" autofocus><code>g_sq</code></h3>
+<pre class="plain stmt"><code>lemma g_sq : g + g ^ 2 = 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p><a href="#decl-g_sq">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-three_in_line" role="dialog" aria-labelledby="pv-decl-three_in_line-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-three_in_line" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-three_in_line-h" tabindex="-1" autofocus><code>three_in_line</code></h3>
+<p>Three squares in a line, seen from the target: the third weighs at most as much as the other two.</p><pre class="plain stmt"><code>lemma three_in_line (d e : ℤ) (he : e = 1 ∨ e = -1) :
+    g ^ (d + 2 * e).natAbs ≤ g ^ d.natAbs + g ^ (d + e).natAbs := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p><a href="#decl-three_in_line">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-jump_weight" role="dialog" aria-labelledby="pv-decl-jump_weight-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-jump_weight" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-jump_weight-h" tabindex="-1" autofocus><code>jump_weight</code></h3>
+<p><strong>No move makes an army heavier.</strong></p><pre class="plain stmt"><code>lemma jump_weight (t : ℤ × ℤ) {A B : Finset (ℤ × ℤ)} (h : Jump A B) : ∑ p ∈ B, weight t p ≤ ∑ p ∈ A, weight t p := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-jump_weight">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-row_sum" role="dialog" aria-labelledby="pv-decl-row_sum-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-row_sum" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-row_sum-h" tabindex="-1" autofocus><code>row_sum</code></h3>
+<p>One row, seen from its square <code>a</code>: <code>… + g² + g + 1 + g + g² + …</code>.</p><pre class="plain stmt"><code>lemma row_sum (a : ℤ) : HasSum (fun x : ℤ =&gt; g ^ (x - a).natAbs) ((1 - g)⁻¹ + g * (1 - g)⁻¹) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-g" title="Lean definition: g"><code>g</code></button></p><p><a href="#decl-row_sum">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-weight_pos" role="dialog" aria-labelledby="pv-decl-weight_pos-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-weight_pos" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-weight_pos-h" tabindex="-1" autofocus><code>weight_pos</code></h3>
+<pre class="plain stmt"><code>lemma weight_pos (t p : ℤ × ℤ) : 0 &lt; weight t p := pow_pos g_pos _</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-weight_pos">Full code, in Weights.lean</a></p></div>
+<div popover class="pv" id="pv-decl-half_plane_weighs_one" role="dialog" aria-labelledby="pv-decl-half_plane_weighs_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-half_plane_weighs_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-half_plane_weighs_one-h" tabindex="-1" autofocus><code>half_plane_weighs_one</code></h3>
+<p><strong>The whole half plane weighs exactly 1</strong>: all squares on row 0 and below, seen from a square on row 5.</p><pre class="plain stmt"><code>theorem half_plane_weighs_one (a : ℤ) : HasSum (fun p : {p : ℤ × ℤ // p.2 ≤ 0} =&gt; weight (a, 5) p) 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-half_plane_weighs_one">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-weight_self" role="dialog" aria-labelledby="pv-decl-weight_self-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-weight_self" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-weight_self-h" tabindex="-1" autofocus><code>weight_self</code></h3>
+<pre class="plain stmt"><code>lemma weight_self (t : ℤ × ℤ) : weight t t = 1 := by simp [weight, steps]</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-steps" title="Lean definition: steps"><code>steps</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-weight_self">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-reach_weight" role="dialog" aria-labelledby="pv-decl-reach_weight-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-reach_weight" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-reach_weight-h" tabindex="-1" autofocus><code>reach_weight</code></h3>
+<pre class="plain stmt"><code>lemma reach_weight (t : ℤ × ℤ) {A B : Finset (ℤ × ℤ)} (h : Relation.ReflTransGen Jump A B) :
+    ∑ p ∈ B, weight t p ≤ ∑ p ∈ A, weight t p := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-reach_weight">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-army_lt_one" role="dialog" aria-labelledby="pv-decl-army_lt_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-army_lt_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-army_lt_one-h" tabindex="-1" autofocus><code>army_lt_one</code></h3>
+<p><strong>A finite army on row 0 and below weighs less than 1</strong>, seen from a square on row 5.</p><pre class="plain stmt"><code>theorem army_lt_one (a : ℤ) {A : Finset (ℤ × ℤ)} (hA : ∀ p ∈ A, p.2 ≤ 0) : ∑ p ∈ A, weight (a, 5) p &lt; 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-weight" title="Lean definition: weight"><code>weight</code></button></p><p><a href="#decl-army_lt_one">Full code, in step 6</a></p></div>
+<div popover class="pv" id="pv-ref-paper-soldiers-tests" role="dialog" aria-labelledby="pv-ref-paper-soldiers-tests-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-soldiers-tests" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-soldiers-tests-h" tabindex="-1" autofocus>The tests, in Lean</h3>
+
+<p><code>jump_card</code>: each move costs one peg. <code>over_empty</code> and <code>onto_peg</code>: two jumps that are not allowed. <code>down_and_sideways</code>: three that are. <code>keep_reaches_five</code>: if the jumped peg stayed, two pegs would come to row 5.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Soldiers/Test.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-soldiers-attack" role="dialog" aria-labelledby="pv-ref-paper-soldiers-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-soldiers-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-soldiers-attack-h" tabindex="-1" autofocus>The attack, by Antigravity</h3>
+
+<p>It tried slantwise jumps, jumps from an empty square, and armies without pegs. It checked the weights in all four directions, and the four games. It built the files and tried seven more checks in Lean. No gap.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-play" role="dialog" aria-labelledby="pv-decl-play-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-play" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-play-h" tabindex="-1" autofocus><code>play</code></h3>
+<p>One move, if the rules allow it.</p><pre class="plain stmt"><code>def play (A : Finset (ℤ × ℤ)) : ℤ × ℤ × ℤ × ℤ → Option (Finset (ℤ × ℤ))
+  | (x, y, dx, dy) =&gt;
+    if ((dx, dy) = (1, 0) ∨ (dx, dy) = (-1, 0) ∨ (dx, dy) = (0, 1) ∨ (dx, dy) = (0, -1)) ∧
+      (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + 2 * dx, y + 2 * dy) ∉ A
+    then some (insert (x + 2 * dx, y + 2 * dy) ((A.erase (x, y)).erase (x + dx, y + dy)))
+    else none</code></pre>
+<p><a href="#decl-play">Full code, in Moves.lean</a></p></div>
+<div popover class="pv" id="pv-decl-jump_of_play" role="dialog" aria-labelledby="pv-decl-jump_of_play-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-jump_of_play" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-jump_of_play-h" tabindex="-1" autofocus><code>jump_of_play</code></h3>
+<pre class="plain stmt"><code>lemma jump_of_play {A B : Finset (ℤ × ℤ)} {m : ℤ × ℤ × ℤ × ℤ} (h : play A m = some B) : Jump A B := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Jump" title="Lean definition: Jump"><code>Jump</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-play" title="Lean definition: play"><code>play</code></button></p><p><a href="#decl-jump_of_play">Full code, in Moves.lean</a></p></div>
+<div popover class="pv" id="pv-decl-row_one" role="dialog" aria-labelledby="pv-decl-row_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-row_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-row_one-h" tabindex="-1" autofocus><code>row_one</code></h3>
+<pre class="plain stmt"><code>theorem row_one : CanReach 2 1 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-row_one">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-row_two" role="dialog" aria-labelledby="pv-decl-row_two-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-row_two" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-row_two-h" tabindex="-1" autofocus><code>row_two</code></h3>
+<pre class="plain stmt"><code>theorem row_two : CanReach 4 2 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-row_two">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-row_three" role="dialog" aria-labelledby="pv-decl-row_three-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-row_three" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-row_three-h" tabindex="-1" autofocus><code>row_three</code></h3>
+<pre class="plain stmt"><code>theorem row_three : CanReach 8 3 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-row_three">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-row_four" role="dialog" aria-labelledby="pv-decl-row_four-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-row_four" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-row_four-h" tabindex="-1" autofocus><code>row_four</code></h3>
+<pre class="plain stmt"><code>theorem row_four : CanReach 20 4 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-row_four">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-not_reach" role="dialog" aria-labelledby="pv-decl-not_reach-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_reach" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_reach-h" tabindex="-1" autofocus><code>not_reach</code></h3>
+<p><strong>No finite army reaches row 5 or a higher one.</strong></p><pre class="plain stmt"><code>theorem not_reach (m : ℕ) {n : ℤ} (hn : 5 ≤ n) : ¬ CanReach m n := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-not_reach">Full code, in step 6</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
