@@ -2801,6 +2801,62 @@
       }
     },
     {
+      "id": "dominoes",
+      "title": "Dominoes and missing squares",
+      "status": "statement",
+      "latex": "\\begin{aligned} &m, n \\ge 2,\\; \\text{board with } m \\text{ rows and } n \\text{ columns, without the squares in } S \\\\ &|S| \\le 3 \\Rightarrow (\\text{dominoes can cover the rest} \\iff \\text{as many dark as light squares are left}) \\\\ &mn \\text{ even},\\; mn \\ne 4 \\Rightarrow \\text{for some } S \\text{ with } |S| = 4\\text{:} \\\\ &\\qquad \\text{as many dark as light squares are left, but dominoes cannot cover the rest} \\end{aligned}",
+      "source": "R. Gomory, published 1973, for two missing squares; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Dominoes.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/Dominoes.lean: a board, a domino, squares that dominoes can cover, and as many dark as light squares. The proofs are in lean/LeanBoard/Gomory/. Tiling.lean puts in two new rows, Bases.lean has the 65 small boards, and Main.lean goes from large boards to small ones. Link.lean has the four missing squares.",
+      "decl": "Dominoes.dominoes",
+      "module": "Dominoes",
+      "plain": "Take some squares away from a board that is coloured like a chessboard. Can dominoes cover the rest? Each domino covers two neighbouring squares, one dark and one light. So as many dark as light squares must be left. If at most three squares are missing, this is also enough, wherever they are. The board may have any size, with at least two rows and two columns. With four missing squares it is not always enough. Every board with an even number of squares, except 2 by 2, has such an example.",
+      "known": "For two missing squares this is a theorem of R. Gomory, published in 1973. We know it from Wikipedia, and did not open the book that has it. For three missing squares it follows in a few lines from a theorem on paths by Itai, Papadimitriou and Szwarcfiter, 1982. We found no text that says it for three.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Two missing squares were proved in Lean before us, for all boards, on 11 December 2026. That the numbers of dark and light squares must be equal was proved in Isabelle in 2008, and in Lean too. The theorem on paths, from which three missing squares follow, has been in Lean since 21 October 2026. On 27 December 2026 we found no proof in a prover that says it for three missing squares. We could not search inside all files of GitHub, nor in the Palomar registry of proofs.",
+        "made": "Antigravity, an AI of Google, proved the part with at most three missing squares in Lean. The argument with two new rows is by Claude, an AI of Anthropic. Claude also wrote the readable statement and proved the part with four missing squares. Claude attacked the proof and found no gap. So the attack is not independent for the argument with two new rows.",
+        "links": [
+          {
+            "label": "xerj-math-formalizations, in Lean",
+            "url": "https://github.com/miolini/xerj-math-formalizations",
+            "note": "Theorem gomory_iff, 11 December 2026: two missing squares, on all boards with an even number of squares and sides of at least 2. We read the theorem and did not build it."
+          },
+          {
+            "label": "gomory-theorem, in Lean",
+            "url": "https://github.com/TuriMath/gomory-theorem",
+            "note": "4 December 2026: two missing squares on the board with 8 rows and 8 columns. We read the theorem and did not build it."
+          },
+          {
+            "label": "GridHam2D-Lean, in Lean",
+            "url": "https://github.com/zzyzek/GridHam2D-Lean",
+            "note": "Theorem ips_characterization, 21 October 2026: which two squares can be joined by a path through all squares. Three missing squares follow from it. We read the theorem and did not build it."
+          },
+          {
+            "label": "Fun With Tilings, in Isabelle",
+            "url": "https://www.isa-afp.org/entries/FunWithTilings.html",
+            "note": "T. Nipkow and L. Paulson, 2008: what dominoes cover has as many dark as light squares."
+          },
+          {
+            "label": "Mutilated chessboard problem, Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Mutilated_chessboard_problem",
+            "note": "It tells the theorem of Gomory for the board with 8 rows and 8 columns. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/domino-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/domino-attack.md",
+            "note": "Verdict: it stands. A second program looked at all boards with sides from 2 to 6."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
