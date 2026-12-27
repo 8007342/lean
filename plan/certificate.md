@@ -69,9 +69,9 @@ Not needed: Ladyzhenskaya, Sobolev six, the criterion of Beale, Kato and Majda. 
 
 | `a` | exponent with constant `G`, `H` | room for `Y(0)/ν²` | exponent with fading `G(t)`, `H(t)` | room for `Y(0)/ν²` |
 |---|---|---|---|---|
-| 1 | 5.3 | 0.08 | 2.7 | 1 |
-| 3 | 26 | 10⁻¹⁰ | 8 | 5 · 10⁻³ |
-| 10 | 113 | 10⁻⁴⁸ | 27 | 5 · 10⁻¹¹ |
+| 1 | 5.3 | 0.08 | 2.3 | 1.6 |
+| 3 | 25 | 4 · 10⁻¹⁰ | 7.6 | 8 · 10⁻³ |
+| 10 | 113 | 10⁻⁴⁸ | 26 | 7 · 10⁻¹¹ |
 
 (By hand: `G ≈ 2πA`, `H ≈ 4π²A`, fading like `exp(-4π²νt)`.) The total `(3/ν)∫R` must fit into the same room. So the barrier form with `G(t)` matters, and Corollary C1 is
 for small examples. A spectral method reaches 10⁻¹¹; turbulent flows are out of reach, since the exponent grows with the steepness of the flow.
