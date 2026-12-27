@@ -145,3 +145,37 @@ A window on the GPU of `macuahuitl` is open: `fermat-right-triangle` is being pa
 - The stone does not come to rest: ahead of it lies open ice up to the edge of the picture, and nobody stands on its path: yes, asserted.
 - What I doubt: a still picture shows "still moving" only by the trace, the brush and the open way. I left out snow dust, because it read as a dotted line. The brief says that the
   trace runs out of the picture: here its older end does, and the way ahead is free ice without a line, because the stone has not been there yet.
+
+## 27 December 2026, 20:00 UTC: the first seven heroes are painted (orchestrator)
+
+Painted on the GPU of `macuahuitl` with `qwen-edit-layout.json`: 28 paintings in 15 minutes. `ns-plane-frictionless` was checked before that: the layout of `85706405` is right.
+The candidates are `hero/candidate-<n>.webp`; `record.json` has the seeds, the counts and why the others were rejected. The operator chooses.
+
+| Hero | Result |
+|---|---|
+| `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `ns-enstrophy-plane` | two candidates each |
+| `ns-plane-max-spin` | one candidate |
+| `ns-plane-global` | **all four rejected.** The painter replaced the computed waves by rings of falling drops, and flooded the workshop |
+| `ns-plane-frictionless` | **all four rejected.** Rings round the stone, as if it floated on water |
+
+**What we learned. Please use it in every layout from now on:**
+
+1. **If a thing carries the mathematics, it goes into the exact layer.** Also water, ice and light. A prompt cannot hold a wave.
+2. **Never the same thing in the painting and in the layer.** The painter moves things by a few pixels, and then the thing is there twice. This happened to the chalk line and
+   the red column, and a little to the joints of the triangle. Put it into the layer and leave it out of `layout-bare.webp`.
+3. **But no large painted surface in the layer:** the tiles of the whirl looked cut out, with a ragged edge. Leaves and rings alone looked perfect.
+4. **The painter knows water, and paints splashes, rings and floods.** Write "no rings, no ripples, no splashes, no drops, dry floor" where that is true, and say "ice" or
+   "glass" instead of "water" where you can.
+5. **It takes weather literally.** "A snowy noon" put snow inside the bath house. Say "seen through the window" or leave it out.
+6. **The lowest 3 per cent of each painting are cut off:** stray pieces appear there. Keep everything that counts out of that strip.
+
+**To do for the painter on `memo`:**
+
+- `ns-plane-global`: the water is the theorem here. `layout-bare` gets an empty, dry copper tray; the layer gets the water with its waves, shaded softly and in few colours, with a thin dark
+  outline where it meets the copper, so that it looks painted. The boat with Mācron stays in the painting, and the layer is cut out around it.
+- `ns-plane-frictionless`: the stone that glides and its shadow go into the layer too, or stay in the painting with "the stone rests flat on hard dry ice, no rings, no water". Try the words
+  first: they cost nothing.
+- `ns-plane-max-spin`: a `layout-bare` without chalk line and column.
+
+**You need not paint.** One hero costs under two minutes here, so please stop the search for an engine on your host, and step a with it. Your layouts are worth more: they
+take the time, and they carry the mathematics.

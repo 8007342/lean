@@ -2,7 +2,7 @@
  "theme": "ns-plane-max-spin",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says that in the plane, for a flow that is given and has viscosity ν ≥ 0 and no outside force, spin that lies between two bounds everywhere at one time stays between them at all later times.",
  "standsFor": {
   "the warm patch": "the spin: the redder a tile, the more spin there. The middle is the greatest spin",
@@ -15,66 +15,132 @@
   "sha256": "9278febeb0207a8d4ac3b253ff8b99d0fbbd5dfeaa1558d18bdd7ad20e69432a",
   "run": "blender-python lean/art/tools/blockout_ns_plane_max_spin.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-plane-max-spin/hero/layout.webp", "sha256": "85c98487353b23a03c5cb99a9f9d7006873d16e0d3cdb79a03b6bf97e2fe1565"},
-   "overlay": {"file": "lean/art/ns-plane-max-spin/hero/overlay.webp", "sha256": "2455e088b9aea47d2445859ce1e26659d2257bd187c2446eed8febadd67a5500"},
-   "mask": {"file": "lean/art/ns-plane-max-spin/hero/mask.webp", "sha256": "a064e804791c8b90ebc78838aa4994e96b2dd719de48309f3e0f20d5cd4f50ac"}
+   "layout": {
+    "file": "lean/art/ns-plane-max-spin/hero/layout.webp",
+    "sha256": "85c98487353b23a03c5cb99a9f9d7006873d16e0d3cdb79a03b6bf97e2fe1565"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-max-spin/hero/overlay.webp",
+    "sha256": "2455e088b9aea47d2445859ce1e26659d2257bd187c2446eed8febadd67a5500"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-max-spin/hero/mask.webp",
+    "sha256": "a064e804791c8b90ebc78838aa4994e96b2dd719de48309f3e0f20d5cd4f50ac"
+   }
   }
  },
  "counts": {
- "warmPatches": 1,
- "thermometers": 1,
- "slates": 1,
- "chalkLines": 1,
- "tiles": 200,
- "tilesSeen": 176,
- "tilesHiddenBy": {
-  "rim-long-1": 20,
-  "thermo-bulb": 1,
-  "thermo-red": 3
- },
- "px": {
-  "chalkLine": [
-   764,
-   406
+  "warmPatches": 1,
+  "thermometers": 1,
+  "slates": 1,
+  "chalkLines": 1,
+  "tiles": 200,
+  "tilesSeen": 176,
+  "tilesHiddenBy": {
+   "rim-long-1": 20,
+   "thermo-bulb": 1,
+   "thermo-red": 3
+  },
+  "px": {
+   "chalkLine": [
+    764,
+    406
+   ],
+   "reading": [
+    762,
+    509
+   ],
+   "hottest": [
+    764,
+    668
+   ]
+  },
+  "size_px": [
+   1600,
+   1000
   ],
-  "reading": [
-   762,
-   509
-  ],
-  "hottest": [
-   764,
-   668
-  ]
+  "partSeen": {
+   "chalk-line": 1,
+   "thermo-red": 0.952
+  }
  },
- "size_px": [
-  1600,
-  1000
- ],
- "partSeen": {
-  "chalk-line": 1.0,
-  "thermo-red": 0.952
- }
-},
  "mustBeTrue": [
-  {"what": "One warm patch, strongest in the middle", "layout": "yes, asserted: the colour of each tile falls with its distance from one tile, and only that tile has the strongest red", "painting": null},
-  {"what": "The water is shallow, and the tiles show through", "layout": "yes: 3 cm at the scale of a figure 1.15 m tall; tiles seen by rays from the camera, see counts", "painting": null},
-  {"what": "Nothing in the picture heats the water", "layout": "yes by eye: a glass tube with a dull bulb; no fire, tap or kettle", "painting": null},
-  {"what": "The reading is not above the line", "layout": "yes, asserted in the scene and in the picture: the red column ends a little below the chalk line, right in front of the slate", "painting": null}
+  {
+   "what": "One warm patch, strongest in the middle",
+   "layout": "yes, asserted: the colour of each tile falls with its distance from one tile, and only that tile has the strongest red",
+   "painting": null
+  },
+  {
+   "what": "The water is shallow, and the tiles show through",
+   "layout": "yes: 3 cm at the scale of a figure 1.15 m tall; tiles seen by rays from the camera, see counts",
+   "painting": null
+  },
+  {
+   "what": "Nothing in the picture heats the water",
+   "layout": "yes by eye: a glass tube with a dull bulb; no fire, tap or kettle",
+   "painting": null
+  },
+  {
+   "what": "The reading is not above the line",
+   "layout": "yes, asserted in the scene and in the picture: the red column ends a little below the chalk line, right in front of the slate",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout.webp; if the line or the column has moved a little, overlay.webp puts both back exactly. The red column ends below the chalk line, with empty glass above it. One patch, no glow from the thermometer. If the model moves the column or the line, reject the painting.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-plane-max-spin/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-plane-max-spin/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-max-spin/hero/layout.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-max-spin/hero/layout.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1731, 1732, 1733, 1734],
+   "seeds": [
+    1731,
+    1732,
+    1733,
+    1734
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright old bath house on a snowy noon, with cool white light from above, thin white steam, pale blue walls, stone floor slabs, a wooden bench with rolled cloths and a basket, green plants in terracotta pots. In the middle lies a shallow pool with a white marble rim, no deeper than a finger, and its floor of small square blue tiles shows clearly through the thin water everywhere. One soft warm red patch lies in the water near the back edge, strongest in its middle tile and fading to blue on all sides. In its middle stands upright one long clear glass thermometer with a small dull bulb and a thin red column that ends well below the top, with empty glass above it. Behind the pool stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim, with a peach bath cloth over one shoulder; it holds with both hands one dark slate in a wooden frame with exactly one straight white chalk line. The end of the red column is a little lower than the chalk line. On the right on the marble rim stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds the top of the thermometer with a thin wooden rod. No writing, no digits, no marks, no arrows, no crown. The thermometer does not glow. No scale on the thermometer, no fire, no tap, no kettle, no paddle wheel, no leaves.",
    "negative_prompt": "glowing rod, heating element, fire, flames, tap, kettle, lava, second red patch, deep water, scale marks, second chalk line, paddle wheel, yellow leaves, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1733,
+   "verdict": "recommended",
+   "checked": "one chalk line; one red column that ends below it, with empty glass above; one patch, strongest at the thermometer; no ripples; tiles seen everywhere. Painted without the exact layer, because the painting already has both lines, a few pixels away",
+   "render": "f884d1648a6c5364eac75d82766fd090e825749118c915d9991c3ded980e5941",
+   "overlay": null,
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "a7b0537ca7ae859cd49ef382a64fa9791c0b8b748fdc76163310bc7e22864de3"
+  }
+ ],
+ "rejected": {
+  "1731": "rings in the water round the thermometer",
+  "1732": "rings in the water, snow on the head",
+  "1734": "dark mirror picture in the water",
+  "all": "snow lies inside the bath house: \"snowy noon\" was read too literally"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
