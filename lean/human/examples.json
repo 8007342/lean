@@ -687,6 +687,32 @@
     }
    ]
   },
+  "dominoes": {
+   "kind": "tested",
+   "words": "Yes: in Lean, boards of 8 by 8, 5 by 9 and 9 by 9 with two or three missing squares are covered. 4 by 4 without four squares cannot be. With a single row the claim would be false.",
+   "tests": [
+    {
+     "file": "LeanBoard/Gomory/Test.lean",
+     "at": "theorem ok_8x8_two"
+    },
+    {
+     "file": "LeanBoard/Gomory/Test.lean",
+     "at": "theorem ok_9x9_three"
+    },
+    {
+     "file": "LeanBoard/Gomory/Test.lean",
+     "at": "theorem ok_5x9_three"
+    },
+    {
+     "file": "LeanBoard/Gomory/Test.lean",
+     "at": "theorem four_missing_fail_4x4"
+    },
+    {
+     "file": "LeanBoard/Gomory/Test.lean",
+     "at": "theorem one_by_four_fail"
+    }
+   ]
+  },
   "peg-solitaire": {
    "kind": "tested",
    "words": "Yes: Lean replays 31 whole games, jump by jump. A diagonal jump, a jump off the board and a jump over an empty hole are refused. So is a game without its last jump.",
