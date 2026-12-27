@@ -207,6 +207,14 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `twoplanes` | | Why there is a wall at 1/2: the places 1/2 and −1/2 are mirror pictures and one period apart |
 | `slides` | | Whirls between the two walls, with arrows that slide along them |
 | `besides` | | These whirls beside a flow whose start is not its own mirror picture, and which streams across |
+| `coordinates` | | Two points on squared paper and their distance, from the squares |
+| `wholepoints` | | The points (n, 0) on a line, which go on without end |
+| `everypair` | | A triangle, and the table of all nine distances of p and q |
+| `wholeornot` | | A triangle that passes, and a square with side 1 that fails |
+| `throughtwo` | | The line through a and b, with some values of t |
+| `onlysome` | | A set S inside one line, with empty places between its points |
+| `eightpoints` | | Eight points on a circle with whole-number distances, in exact numbers |
+| `anchors` | | Three fixed points, a further point, and the two differences of its distances |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
