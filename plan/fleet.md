@@ -207,4 +207,23 @@ we finish our own proof, and its page must say so.
 **Released `062e769a`:** the reduction theorem (39 theorems). **Next release, on `work/4124-intg`:** a flow with friction comes to rest, trouble can only come
 early, and NP is closed under reductions. All three are proved and their statements read. Each waits for an attack by Codex (`work/4116-catk`), its page
 (`work/4121-rstn`) and its cards (`work/4120-tcrd`, `work/4123-ecrd`). Only then the lock and the kernel check.
-**Question to the operator:** a theorem "a good enough approximate flow certifies a smooth one for ever", which would link the two Millennium chapters.
+
+### Small jobs for Big Pickle (27 December, 08:20 UTC)
+
+Take one at a time, from the top. Each is about half an hour, needs no other job, and may be left out. Branch `work/4125-smal` from `dev`; push after each.
+
+1. **Five triangles for the painting forge.** `lean/LeanBoard/Vacuity/Triangles.lean`: the right triangles 20-21-29, 7-24-25, 8-15-17, 5-12-13, 3-4-5. Prove by
+   `norm_num` or `decide`: each has a right angle, the areas 210, 84, 60, 30, 6 fall, none of the areas is a square, and no two have the same shape. The
+   picture of `fermat-right-triangle` then uses exactly these shapes.
+2. **Remainders for the 11-mark dial.** `lean/LeanBoard/Vacuity/SchurSmall.lean`, by `decide`: in `ZMod 7` there are no x, y, z other than 0 with
+   x³ + y³ = z³, and in `ZMod 11` there are. So the "for all large primes" in the theorem of Schur is needed.
+3. **A first-time reader.** Read `site/p/reduction-to-p/index.html` as somebody who knows no Lean. Write the three hardest sentences, and what you would
+   say instead, into `research/lean/reader-notes.md`.
+
+**The operator said go (27 December, 08:25 UTC)** for "a good enough approximate flow certifies a smooth one": the search on `work/4126-cert`, the plan and the proof
+on `work/4127-cprf`. The operator is away for some hours. Releases follow the standing approval: all gates, and an attack by an AI of another make first
+(Codex on `work/4116-catk`, or Antigravity on `work/4128-aatk`). Pictures wait for the operator: the choice and the licence.
+
+**Found before the release:** Toromi (Adam Hyland, 10 December 2026) has "trouble only early" and the certificate, with its converse, in Lean for repeating flows of
+viscosity 1. Our page said "none found": corrected on `work/4129-corr`, the card on `work/4130-ccor`. The certificate theorem for every viscosity is proved
+(`work/4127-cprf`); its page will say "known". **Lesson:** a project that a search note only lists is not read. Open its main theorems before a page says "none found".

@@ -49,7 +49,7 @@
 <div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> smooth_extension</span> {F : <span class="h2">Type</span>*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : ℝ → F} {a : ℝ}
     (hf : ContDiffOn ℝ ∞ f (Iio a)) (h : ∀ k : ℕ, ∃ l, Tendsto (iteratedDeriv k f) (𝓝[&#x3C;] a) (𝓝 l)) :
     ∃ g : ℝ → F, ContDiff ℝ ∞ g ∧ EqOn g f (Iio a)</code></pre></div>
-<p>This wording is ours, and we have no book to compare it with. The main step is known as Borel’s lemma: a smooth function can have any list of numbers as its derivatives at one point. For that lemma we read the article on Wikipedia, and not the original papers.</p>
+<p>This wording is ours, and we have no book to compare it with. The main step is known as Borel’s lemma: a smooth function can have any list of numbers as its derivatives at one point. For that lemma we read the article on Wikipedia, and not the original papers. The project NavierStokesAndEuler has a Lean proof of the same kind of extension. It asks that all derivatives stay bounded near the end, and we ask that each one has a limit.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SmoothExtension.lean">Our Lean file with this statement</a></p>
 
 

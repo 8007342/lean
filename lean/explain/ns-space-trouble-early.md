@@ -6,11 +6,13 @@ be the energy at the start: the squared speed, added up over one box. Suppose th
 $$T > \frac{E}{2\nu^3}.$$
 Then the flow goes on smoothly for ever.
 
-So if a flow breaks down at all, it does so no later than at the time $E/(2\nu^3)$. This time can be worked out from the start alone.
+So if a flow breaks down at all, it does so no later than at the time $E/(2\nu^3)$. This time can be worked out from the start alone. We do not claim that it is the best one.
 
 **What it does not say.** It does not say that some flow breaks down, and not that none does. Whether a flow can break down before that time is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here does not say if the claim is right or wrong.
 
-This is known mathematics. For flows in all of space it goes back to [Jean Leray, 1934](ref:paper-leray-structure). [A Lean proof in Tau Ceti](ref:paper-tauceti-eventual) had it for all of space before us. Ours is about flows that repeat.
+This is known mathematics. For flows in all of space it goes back to [Jean Leray, 1934](ref:paper-leray-structure). In Lean, others had it before us. For flows that repeat it is in [Toromi, by Adam Hyland](ref:paper-toromi-endpoint), for viscosity $1$ and mean velocity $0$. The time there is shorter than $E/(2\nu^3)$. For all of space it is in [Tau Ceti](ref:paper-tauceti-eventual).
+
+Ours says it for every viscosity and every mean velocity at once. That is a small addition, because new units and a moving frame lead from Toromi’s theorem to the others. We made that step on paper only.
 
 The plan: friction uses up the energy, so the flow has to be slow at some moment. From a slow moment on, all is well.
 
@@ -37,7 +39,7 @@ The two theorems measure the steepness in two ways. The one here is never smalle
 
 ## One flow, not two
 
-There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it is the given one.
+There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it has the velocity of the given one. The pressures may differ by a number that depends on the time.
 
 Nothing is assumed about the time $T$ itself. That the flow stays bounded near $T$ comes out of the proof.
 
@@ -55,5 +57,7 @@ The numbers here are worked out by hand from the formulas in the Lean. Take wate
 That is not early at all. But [the flow comes to rest](ref:paper-ns-comes-to-rest), and it does so quickly. If the proof uses this too, the time becomes
 $$\frac{1 + \ln(4\pi^2 E'/\nu^2)}{8\pi^2\nu}.$$
 Here $E'$ is the energy without the mean velocity, and $4\pi^2E'$ is at least $\nu^2$. For the same water this gives about $4$ days. [This form is proved in Lean too](ref:paper-early-more), as a second theorem in our files.
+
+[Toromi](ref:paper-toromi-endpoint) has a better number in the first formula. By our own conversion its time is about $E/(742\,\nu^3)$. For the same water that is about $430\,000$ years. We did not see the form with the logarithm there.
 
 [A test in Lean](ref:paper-early-test) has a flow that meets the conditions, and that is too steep at the start for the theorem on little steepness.

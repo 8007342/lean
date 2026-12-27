@@ -10,7 +10,7 @@ It holds in the plane, in space, and in every other dimension $n$.
 
 The flow is assumed. The theorem does not say that a smooth flow lasts. In space that is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here is true either way: it speaks about the times before a breakdown, if there is one.
 
-This is known mathematics. [Theorem-b](ref:paper-theorem-b-decay) had it in Lean before us for small starts in space. In other units, its rate is the same.
+This is known mathematics. In Lean, others had it before us for flows in space. [A pulso, by Adam Hyland](ref:paper-apulso-decay), has it for every start, with viscosity $1$ and mean velocity $0$. [Theorem-b](ref:paper-theorem-b-decay) has it for small starts. In other units, both rates are the same as ours. Ours adds every dimension, and says it for every viscosity and every mean velocity at once.
 
 The plan: find out what friction takes away in each moment, and show that this is at least a fixed share of what is left.
 
