@@ -236,10 +236,11 @@ function M.view(snap)
     else v.facts[id] = "todo" end
   end
   for _, r in ipairs(snap.records) do
-    v.spent = v.spent + r.tokens
+    local prover_attempt = r.worker ~= "assembler" and r.result ~= "dropped" and r.result ~= "sketched"
+    if prover_attempt then v.spent = v.spent + r.tokens end
     if not seen[r.lemma] then
       v.orphan_attempts = v.orphan_attempts + 1
-    elseif r.result == "failed" then
+    elseif prover_attempt and r.result == "failed" then
       v.attempts[r.lemma] = (v.attempts[r.lemma] or 0) + 1
       v.by_worker[r.lemma] = v.by_worker[r.lemma] or {}
       v.by_worker[r.lemma][r.worker] = (v.by_worker[r.lemma][r.worker] or 0) + 1
@@ -699,7 +700,7 @@ function M.ranks(v)
       rank[it.id] = { pos = pos, key = it.key }
     end
   end
-  return rank, held
+  return rank, held, live
 end
 
 local function lean_runner(id)
@@ -830,13 +831,15 @@ local function self_test()
       records = { { lemma = "A/Three", worker = "w1", result = "failed", tokens = 10 },
         { lemma = "A/Three", worker = "w2", result = "failed", tokens = 5 },
         { lemma = "A/Two", worker = "w1", result = "sketched", tokens = 7 },
+        { lemma = "A/Two", worker = "w1", result = "dropped", tokens = 13 },
+        { lemma = "A/Two", worker = "assembler", result = "failed", tokens = 21 },
         { lemma = "A/One", worker = "w1", result = "proved", tokens = 3 } },
       attacks = {} }
     local v = M.view(snap)
     local r = M.recorded(v)
-    check("view: 1 proved, 1 working, 2 need a plan; closed 2; 4 open; 1 proved and 1 open plan, 1 dropped; 2 failed, 25 tokens",
+    check("view: 1 proved, 1 working, 2 need a plan; closed 2; 4 open; 1 proved and 1 open plan, 1 dropped; 2 failed, 18 budget tokens",
       r.proved == 1 and r.working == 1 and r.needsPlan == 2 and r.closed == 2 and r.open == 4 and r.plansProved == 1
-      and r.plansAlive == 1 and r.plansDropped == 1 and r.failed == 2 and r.spent == 25 and v.by_worker["A/Three"].w2 == 1)
+      and r.plansAlive == 1 and r.plansDropped == 1 and r.failed == 2 and r.spent == 18 and v.by_worker["A/Three"].w2 == 1)
     check("advise: checker, the open gap, write a plan, write a plan",
       M.advise(v, "A/One").what == "handToChecker" and M.advise(v, "A/Two").id == "sub/A__Two.s1.2"
       and M.advise(v, "A/Three").what == "writePlan" and M.advise(v, "A/Four").what == "writePlan")
@@ -847,7 +850,7 @@ local function self_test()
     snap.records[#snap.records + 1] = { lemma = "sub/A__Four.s1.1", worker = "w2", result = "failed", tokens = 2 }
     local with_orphan = M.view(snap)
     check("view: an unknown gap counts as an orphan, a dropped plan's gap stays known",
-      with_orphan.orphan_attempts == 1 and with_orphan.spent == 38
+      with_orphan.orphan_attempts == 1 and with_orphan.spent == 31
       and not with_orphan.attempts["sub/unknown.1"] and with_orphan.attempts["sub/A__Four.s1.1"] == 1)
     snap.records[#snap.records] = nil
     snap.records[#snap.records] = nil
@@ -863,11 +866,11 @@ local function self_test()
       and #M.pick(v3) == 2)
     snap.attacks = { ["A/Three"] = { outcome = "hit" } }
     check("a refuted goal statement: statement suspect", M.advise(M.view(snap), "A/Three").what == "statementSuspect")
-    snap.attacks, snap.budget = {}, 25
+    snap.attacks, snap.budget = {}, 18
     do
       snap.budget = nil
       local rank, held = M.ranks(M.view(snap))
-      snap.budget = 25
+      snap.budget = 18
       check("ranks: the open gap first, the closed goal held, the gap of the dropped outline held",
         rank["sub/A__Two.s1.2"].pos == 1 and held["A/One"] == "closed" and held["sub/A__Four.s1.1"] and not held["A/Two"])
     end
