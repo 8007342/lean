@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (39: the 38 of the measured commit, and reduction-to-p) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and reduction-to-p",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (41: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -1669,6 +1669,171 @@
     "steps": 6,
     "have": 0,
     "missing": 6
+   }
+  },
+  "ns-comes-to-rest": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The long glass corridor of the water workshop, with rails in the floor for a small tea trolley.",
+   "time": "late-afternoon",
+   "light": "Low sun through a row of tall panes, even stripes of light on the floor.",
+   "colours": [
+    "tea amber",
+    "rail brass",
+    "pane green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic with the sleeves rolled up.",
+    "holds": "A long wooden stirring stick, just lifted out of the tea."
+   },
+   "macron": {
+    "arm": "A little brass metronome.",
+    "does": "Sits on the trolley and beats equal times."
+   },
+   "together": "Tlatoāni has stirred the tea once and walks beside the trolley. Mācron beats the time. At each beat the swirl is weaker by the same share, and the trolley rolls on at the same speed.",
+   "metaphor": "The swirl in the glass is the stirring, the flow without its mean. The trolley is the mean wind: friction inside the tea never slows it. The equal beats are the clock of the theorem.",
+   "may": [
+    "one tall tea glass with one swirl",
+    "a trolley on straight rails",
+    "the metronome",
+    "one stirring stick, out of the tea"
+   ],
+   "mayNot": [
+    "a round basin or floating leaves (ns-enstrophy-plane)",
+    "a honey jar or a spoon (ns-space-slow)",
+    "tea that spills or foams",
+    "a second stir while the glass comes to rest: nobody pushes from outside",
+    "a trolley that brakes or speeds up"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-slow",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "glass-corridor",
+    "time": "late-afternoon",
+    "object": "tea-glass-on-a-trolley",
+    "tlatoani": "stirring-stick",
+    "macron": "metronome"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The trolley rolls along the corridor with one tall tea glass on it. Fine streaks in the tea show a wide, weak swirl. Tlatoāni walks beside it and holds the stick up, dripping. Mācron sits next to the glass with its metronome.",
+     "purpose": "Left alone, the stirring fades, and the mean motion goes on.",
+     "mustBeTrue": "One glass, one swirl, a calm surface. The stick is out of the tea. The trolley stands on straight rails.",
+     "captionMust": "That the flow stays smooth is assumed."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The same trolley, seen from the side at two places of the corridor. In the first the tea swirls, in the second it is flat. The trolley is the same.",
+     "purpose": "Friction stops the differences and not the common motion.",
+     "mustBeTrue": "Two moments of one trolley, one glass in each. The second surface is flat. No stick in the glass."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact layers: the wave sin(2πy) at the times 0, T, 2T and 3T, with T = ln 2/(8π²ν). Beside it a bar with what is left: 1, 1/2, 1/4, 1/8.",
+     "purpose": "The same share goes away in the same time.",
+     "mustBeTrue": "Computed by the build from the formula in RestTest.lean. The height of the wave is multiplied by 1/√2 from one frame to the next."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
+   }
+  },
+  "ns-space-trouble-early": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A long straight canal behind the water workshop, with mist over its first stretch.",
+   "time": "clearing-morning",
+   "light": "White mist on the left, and clear low sun on the right.",
+   "colours": [
+    "mist white",
+    "canal slate",
+    "post red"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a light rain cape, open.",
+    "holds": "A long boat pole, laid across the knees and not in use."
+   },
+   "macron": {
+    "arm": "A small bell.",
+    "does": "Sits at the bow and rings once, as the boat passes the post."
+   },
+   "together": "The two drift in a flat boat that nobody pushes. They have come out of the mist and pass a red-and-white post. Behind the post the canal is clear as far as one can see.",
+   "metaphor": "The mist is the time about which the theorem says nothing. The post stands at the time that the energy and the friction decide. A boat that passes the post has clear water for ever. The boat has only the push of the start, and friction uses it up.",
+   "may": [
+    "one flat boat",
+    "one red-and-white post",
+    "mist before the post only",
+    "one small bell"
+   ],
+   "mayNot": [
+    "rocks, a waterfall or a wreck in the mist: the theorem does not say that anything is there",
+    "a clear view through the mist: the theorem does not say that nothing is there",
+    "a sluice or a crank (ns-space-continuation)",
+    "an engine, a sail or a pushing pole"
+   ],
+   "neighbours": [
+    "ns-space-continuation",
+    "ns-comes-to-rest",
+    "liouville-space"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "mist-canal",
+    "time": "clearing-morning",
+    "object": "striped-post-at-the-edge-of-mist",
+    "tlatoani": "resting-boat-pole",
+    "macron": "boat-bell"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Seen from the bank: the canal runs from white mist on the left to clear air on the right. The striped post stands where the mist ends. The flat boat has just passed it. Mācron rings the bell, and Tlatoāni looks ahead.",
+     "purpose": "Past a certain time nothing can go wrong. Before it, the theorem is silent.",
+     "mustBeTrue": "The mist ends at the post. Nothing can be seen in the mist. The water after the post is smooth. The pole is not in the water.",
+     "captionMust": "What happens before that time is not settled."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "On the boat: a glass jar with a small hole stands on the planks, and water drips from it into a bowl. It is nearly empty. Mācron looks at the level.",
+     "purpose": "The energy is a budget. It runs out, so a slow moment has to come.",
+     "mustBeTrue": "One jar and one hole. Nobody fills the jar. The level is low and not zero."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The energy of the sliding layers for ν = 1 and E = 0.1, and the line that falls from E to 0 at E/(2ν³). A dot moves along the curve and stops where the total steepness is ν².",
+     "purpose": "A slow moment comes before the budget is used up.",
+     "mustBeTrue": "Computed by the build from the formula in RestTest.lean. The dot stops at t = ln(4π²E)/(8π²), about 0.0174, before 0.05."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
    }
   },
   "ns-plane-frictionless": {

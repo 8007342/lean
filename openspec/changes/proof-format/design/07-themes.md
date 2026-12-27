@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 47 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 49 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -84,7 +84,7 @@ again in the quality of the new one is decision D2.
 | `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
-| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
+| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
 | `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
@@ -113,6 +113,8 @@ again in the quality of the new one is decision D2.
 | ns-space-continuation | The mill channel: a narrow stone channel with a wooden sluice gate and a level mark on the wall. (afternoon) | A level staff with one painted band. | A crank handle. | sluice-and-level-band | ns-energy-cancellation, ns-space-short-time, smooth-extension |
 | ns-space-spin | The roof terrace above the water workshop, with three pinwheels on a rail and wide sky. (before-rain) | A ribbon on a stick, which shows the wind. | A small pinwheel of its own. | three-pinwheels | ns-enstrophy-plane, ns-scaling, polya-vinogradov |
 | ns-space-slow | The kitchen shelf of the workshop: a jar of honey, a wooden dipper, a small oil lamp. (lamp-evening) | A wooden honey dipper. | A tiny spoon. | honey-jar | fermat-margin, ns-space-short-time, p-in-np |
+| ns-comes-to-rest | The long glass corridor of the water workshop, with rails in the floor for a small tea trolley. (late-afternoon) | A long wooden stirring stick, just lifted out of the tea. | A little brass metronome. | tea-glass-on-a-trolley | ns-enstrophy-plane, ns-space-slow, ns-plane-global |
+| ns-space-trouble-early | A long straight canal behind the water workshop, with mist over its first stretch. (clearing-morning) | A long boat pole, laid across the knees and not in use. | A small bell. | striped-post-at-the-edge-of-mist | ns-space-continuation, ns-comes-to-rest, liouville-space |
 | ns-plane-frictionless | The garden pond, frozen flat, with a smooth curling stone and curved traces on the ice. (winter-morning) | A second curling stone, by its handle. | A small ice brush. | curling-stone-on-ice | ns-space-frictionless-short, ns-plane-global, liouville-space |
 | ns-space-frictionless-short | The window sill of the workshop in winter, with a snow globe on it and frost on the pane. (winter-dusk) | The snow globe, in both hands, just set down. | A padded mitten. | two-snow-globes | ns-space-short-time, ns-plane-frictionless, ns-space-slow |
 | ns-clay-definitions | The tile bench of the water workshop: a wooden box with four equal compartments, and five test tiles on a tray. (noon) | A tray with five plain test tiles. | A rubber stamp without letters. | four-compartment-box | ns-periodic-uniqueness, polya-vinogradov, mathlib-sperner |
@@ -149,17 +151,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 27 |
+| hero | 30 | 2 | 29 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 40 |
-| scene | 0 | 0 | 56 |
+| motion | 0 | 0 | 42 |
+| scene | 0 | 0 | 58 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. Small step graphs missing on the 39 pages of the board: 137 of 178 steps.
+Rendered pictures missing: 95. Loops missing: 12. Stepped pictures missing: 42. Small step graphs missing on the 41 pages of the board: 147 of 190 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-18: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p.
+20: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -236,6 +238,12 @@ Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. 
 | ns-space-slow | scene-1 | scene | M | step 2 | Friction wins: below a certain size, what friction takes away is more than what the flow can add. |
 | ns-space-slow | scene-2 | scene | M | step 6 | How small is the bound: the start must be this small, and the theorem is silent about anything larger. |
 | ns-space-slow | motion | motion | M | step 2 | Below the dot the steepness can only fall. |
+| ns-comes-to-rest | hero | hero | M | top | Left alone, the stirring fades, and the mean motion goes on. |
+| ns-comes-to-rest | scene-1 | scene | M | step 1 | Friction stops the differences and not the common motion. |
+| ns-comes-to-rest | motion | motion | M | step 4 | The same share goes away in the same time. |
+| ns-space-trouble-early | hero | hero | M | top | Past a certain time nothing can go wrong. Before it, the theorem is silent. |
+| ns-space-trouble-early | scene-1 | scene | M | step 2 | The energy is a budget. It runs out, so a slow moment has to come. |
+| ns-space-trouble-early | motion | motion | M | step 2 | A slow moment comes before the budget is used up. |
 | ns-plane-frictionless | hero | hero | M | top | In the plane a smooth flow can go on for ever, even without friction. |
 | ns-plane-frictionless | scene-1 | scene | M | step 2 | The flow carries its spin along: the value does not change on the way. |
 | ns-plane-frictionless | scene-2 | scene | M | step 4 | Fast growth, but no infinity: a double exponential is steep and has a value at every time. |
