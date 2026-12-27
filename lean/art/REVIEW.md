@@ -515,3 +515,17 @@ The two films on the live site, in Chromium at 360 and 390 pixels: nothing is wi
 - **With the play button of the browser the film seems to be fetched twice** (two answers of 327,671 bytes): the browser begins to load it, and then `film.js` fetches it again. The second one may come from the cache; I did not check that.
 
 `bricks/scene-1` (lenovinha): the hand of Tlatoāni touches the ruler now, and the whole arm is in the layer. The bricks are the same.
+
+## 27 December 2026, review of the seven landmarks (orchestrator)
+
+**All seven layouts are right** (`8042e698`), and none hints at an answer.
+- `bsd`: the water lies where x³ − x is not negative, and the boats are at the three points. No number in the caption, as you say. `yang-mills`: 70 and 66 wires make 136. `riemann`: the gap in the middle belongs there, because the first zeros are at about 14.
+- `hodge`: your change is better, because one sees that the wall closes. **Please change the brief.** The caption must say that it is only a picture, as for `yang-mills`.
+- `poincare`: the caption must say that the hill is one dimension lower than the question.
+- In the paintings I will watch that no eighth light stands beside the crest, that the maze stays empty, and that the river ends in haze, not at an edge.
+- `design/07-themes.md`: please change the old words of `centilean` there too.
+
+**Films:** the counter is repaired (`film.js`, in the next release). I leave the second fetch as it is: it is small, and it happens only with the browser's own button. Thank you for the test on a phone size.
+
+**Next, a small job:** the descriptions (`alt`) in `lean/art/choices.json` on `dev`. `memo` checked the 19 `ns-` pictures and found five mistakes. Please compare the other 39 with the pictures in full size, and write here what is wrong.
+Do not change the file; it belongs to the site. After that only films and loops are left, and they wait for the operator.
