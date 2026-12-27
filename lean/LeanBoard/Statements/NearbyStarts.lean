@@ -25,9 +25,9 @@ time. That is why a weather forecast is possible for a while. The factor grows w
 That is why a forecast fades. It really happens: in our test `drift_shear_grows` (`LeanBoard/Stability/Test.lean`) a
 change as small as you like grows to an ordinary size, only later if it is smaller.
 
-If the two starts are equal, the distance stays 0 up to the time `T`: this is uniqueness. The bound `G` is needed for one
-of the two flows only. The theorem holds in every dimension, with and without friction, and for a large distance too. The
-two flows are given: it is not shown that they exist up to the time `T`. -/
+If the two starts are equal, the distance stays 0 up to the time `T`: this is uniqueness. The bound `G` is needed for
+one of the two flows only. The theorem holds in every dimension, with and without friction, and for a large distance
+too. The two flows are given: it is not shown that they exist up to the time `T`. -/
 theorem nearby_starts {n : ℕ} {nu T G : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {u₀ w₀ : Space n → Space n}
     {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
     (hv : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) (hw : PeriodicSolutionOn (Icc 0 T) nu w₀ w q)
