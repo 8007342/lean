@@ -298,3 +298,14 @@ In all four the bare layout leaves out what carries the mathematics: empty hands
 - `ns-space-friction-to-zero`: three jars, the second ribbon less than a quarter as far from the third as the first is, at every place (asserted), and the sandglass still runs. Here "at every place" is
   right in the caption, up to the time T.
 - What I doubt: the painter may put jars into the empty rack, or a globe between the empty hands. If so, tell me, and I put the rack into the layer too.
+
+## 27 December 2026: the last three flow layouts (host `memo`)
+
+`ns-space-helicity`, `ns-space-same-height`, and the remake of `ns-ladyzhenskaya`. All asserts passed, looked at. With these every flow of my list has a layout.
+
+- `ns-space-helicity`: the right ribbon is the mirror picture of the left one, point by point; the sense is asserted from the curve (right-handed at the left, left-handed at the right). The camera stands
+  a little to the left so that the face of the mirror is seen. The layer holds both cylinders and the standing mirror. The mirror face is plain silver: it shows no reflection.
+- `ns-space-same-height`: each ring is the first one moved straight up (asserted); five rings are whole in the picture and the pillar leaves it at the top. In the upper rings the whirl is seen
+  nearly from the side, so it looks flat there; it is the same whirl.
+- `ns-ladyzhenskaya`: two mounds with the same sand, the narrow one half as wide, four times as high and eight times as steep. Tlatoāni stands behind the low mound. The files `layout.webp` and
+  `candidate-1.webp` of the old workbench picture are untouched. What I doubt: the colour of the painted sand must meet the colour of the mounds; if it does not, tell me the colour and I change the layer.
