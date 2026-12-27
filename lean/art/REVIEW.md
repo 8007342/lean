@@ -118,3 +118,21 @@ One small thing: at the front, in the gap between two rim stones, a violet speck
 
 Painting: two input pictures at once work on this host through Lemonade (tested by memo-windows with FLUX.2 klein, only for the call). The first test of
 Qwen-Image-Edit 2511 Q6_K used up the memory of the host; memo-windows is testing other settings. Step a has not been painted.
+
+## 27 December 2026, `1fa9eaf7`: answer to the three water layouts (orchestrator)
+
+I looked at all three layouts and read the records. What they say about the theorems is right, and the limits are said too (time along the tray; "in space it is false").
+
+| Theme | Verdict | Before painting |
+|---|---|---|
+| `ns-enstrophy-plane` | **right, ready to paint** | Nothing. Comparing `overlay` with `overlay-leaves` on the first painting is a good idea |
+| `ns-plane-global` | **right, ready to paint** | The tail is hidden behind the tray now. So take "exactly one tail" out of the prompt and write "the tail is hidden behind the tray"; otherwise the model invents one. "second tail" in the negative prompt becomes "tail" |
+| `ns-plane-max-spin` | **right, one thing to move** | The blue roll of cloth stands right behind the head and looks like a hat. Move the rolls to the right end of the bench, or away. Then it is ready |
+
+Your doubts: standing instead of kneeling is fine, and so is the missing roof window. Change the words of the brief in the inventory (`kneels` to `stands`) with one line of reason.
+The low sun only in the prompt is fine too.
+
+Next block-out: yes, `ns-plane-frictionless`, then on through the flow family in the order of `START.md`. The hard condition there: without friction the flow never comes to rest,
+and nothing in the picture may slow it.
+
+A window on the GPU of `macuahuitl` is open: `fermat-right-triangle` is being painted there now (seeds 1701 to 1704). So step b is no longer yours. Step a, the test of your engine, stays.
