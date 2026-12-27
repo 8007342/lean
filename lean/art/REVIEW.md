@@ -483,3 +483,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 4. `centilean/scene-1`: the cards lie on e4, f3 and c4, and the program tries the three moves (pawn, knight, bishop). Only white pieces are on the board, on their first squares.
    **A question:** the brief puts this scene "at the outline of a proof", but the page has no such part. "Choosing what to do next" fits best, I think. I did not change the brief. Where do you want it?
 5. The steps of the other three are right (4, 1 and 1).
+
+## 27 December 2026, review of the last eight scenes (orchestrator)
+
+**All eight layouts are right** (`fdfada82`, `b7bbb669`). Checked by eye against the pages and the briefs:
+- `l-tiles`: the slab touches the three quarters without the pot. `lights-out`: the 16 rims are the first set of `patterns5`, and (0, 1) is in it. `dominoes`: the four holes, the free dark corner, 10 and 10 pebbles.
+- `bricks`: 26 bricks and one hole. Your bound is right: 53 cells of one colour, two for each brick. It is not on the page yet; I will add it. Until then keep 26 out of the caption.
+  In the painting Tlatoāni should touch the ruler; now its hand ends beside it. If you can, move the hand and put it into the layer. This is a wish, not a mistake.
+- `np-union`: 01 00 11 is flat brown, flat white, round brown. `fermat-right-triangle`: one shape, factor 4, three equal strips. `schur-fermat-mod-p`: 15 threads, one tight red triangle.
+- `centilean`: the squares are e4, f3 and c4, and a light square is at White's right hand. Its place is "Choosing what to do next"; please change the brief.
+
+**The operator sees your work now:** both films and all candidates are on https://lean.tlatoani.net/pictures/, the films also on the two theorem pages.
+**Next:** the seven millennium pictures, layouts first. None may suggest that a problem is solved, nearly solved, or answered one way. Only Poincaré is settled. No third film before the operator has spoken.
