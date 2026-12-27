@@ -111,3 +111,121 @@ Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2
 
 - Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
 - **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).
+
+## Next proposal (Antigravity, 27 December 2026): Rows AC, AD, AE
+
+Proposed after `research/lean/atlas-paperlib-check.md` (27 December 2026). All three candidates were screened **by content** (`rg`) against full shallow clones of both required corpora — `facebookresearch/atlas-lean` (`59c15124e53acaaffcf98f9888fad4b827fa182e`, `library/`, excluding `WantedExt/`) and `google-deepmind/formal-papers` (`a83cc06f548cf3e81555fba2de928e8d66fbe8e5`, `PaperLib/`) — plus local Mathlib `v4.37.1` and web checks. None of the three appears in either corpus.
+
+| Row | Title | Picture for a pupil | Est. lines | Content search (`atlas-lean` / `formal-papers` / Mathlib) |
+|---|---|---|---|---|
+| **AC** | **Golomb's L-tromino tiling** (`2ⁿ × 2ⁿ` minus any one square) | A `4 × 4` or `8 × 8` board with one missing square, cut into four quadrants with one central L-tile bridging the three full quadrants. | 120–180 | None found in `atlas-lean`, `formal-papers`, or Mathlib. Note: `edemaine/lean-trominoes` is undecidability of *infinite-plane* tiling, not Golomb's punctured `2ⁿ × 2ⁿ` board. |
+| **AD** | **Tower of Hanoi exact minimum** (`2ⁿ − 1` moves) | Three pegs with `3–4` disks showing the recursive sandwich: move `n − 1` disks aside (`2ⁿ⁻¹ − 1`), move the largest once (`+1`), move `n − 1` disks back (`2ⁿ⁻¹ − 1`). | 120–180 | None found in `atlas-lean` or Mathlib; `formal-papers` mentions *Hanoi graphs* only in two graph-parameter citations (`GrundyDomination.lean`, `SeymourThomasDuality.lean`). |
+| **AE** | **Knight's tour parity & witnesses** (no closed tour on odd × odd; explicit `6 × 6` closed & `5 × 5` open) | A `5 × 5` checkerboard (13 dark, 12 light squares; every jump flips colour) next to a drawn `6 × 6` closed knight's tour loop and a `5 × 5` open path. | 130–200 | None found in `atlas-lean` or Mathlib. Near find in `formal-papers`: `KnightGraph.lean` proves bipartiteness & word-representability (no tour theorems), and `PrinceGraph.lean` covers *k*-princes (not knights). |
+
+### Statement sketches (no proof yet)
+
+**AC — Golomb's L-Tromino Tiling Theorem (1954):**
+
+```lean
+abbrev Cell := ℤ × ℤ
+
+/-- An L-tromino is a 2×2 square minus one corner cell. -/
+def IsLTromino (t : Finset Cell) : Prop :=
+  ∃ x y : ℤ, ∃ c ∈ ({(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)} : Finset Cell),
+    t = ({(x, y), (x + 1, y), (x, y + 1), (x + 1, y + 1)} : Finset Cell).erase c
+
+def Board (n : ℕ) : Finset Cell :=
+  (Finset.range (2 ^ n)).biUnion fun i =>
+    (Finset.range (2 ^ n)).image fun j => ((i : ℤ), (j : ℤ))
+
+def IsLTrominoTiling (S : Finset Cell) (T : Finset (Finset Cell)) : Prop :=
+  (∀ t ∈ T, IsLTromino t) ∧
+  (T : Set (Finset Cell)).PairwiseDisjoint id ∧
+  T.biUnion id = S
+
+theorem golomb_tromino (n : ℕ) (hn : 1 ≤ n) {hole : Cell} (hh : hole ∈ Board n) :
+    ∃ T, IsLTrominoTiling ((Board n).erase hole) T
+```
+
+*Proof sketch:* Induction on `n ≥ 1`. For `n = 1`, the punctured `2 × 2` board is itself a single L-tromino. For `n + 1`, split `Board (n + 1)` into four `2ⁿ × 2ⁿ` quadrants; place one L-tromino across the three inner corners of the three quadrants that do not contain `hole`, then tile each of the four punctured `2ⁿ × 2ⁿ` quadrants by IH.
+*Test plan:* Explicit `2 × 2` and `4 × 4` tilings; converse divisibility lemma (`∀ S T, IsLTrominoTiling S T → 3 ∣ S.card`), showing `3 × 3` minus one square cannot be tiled; hostile checks that straight `1 × 3` bars fail `IsLTromino`, overlapping tiles fail `PairwiseDisjoint`, and `n = 0` (`1 × 1` minus its cell) needs `1 ≤ n` or the empty tiling `∅`.
+
+**AD — Tower of Hanoi Exact Minimum `2ⁿ − 1` Moves (Lucas 1883):**
+
+```lean
+inductive Peg | A | B | C deriving DecidableEq
+
+/-- State maps each disk `d : Fin n` (0 = smallest) to the peg currently holding it. -/
+abbrev State (n : ℕ) := Fin n → Peg
+
+/-- A legal move transfers a disk `d` from `src` to `dst` when no smaller disk sits on either peg. -/
+def LegalMove {n : ℕ} (s s' : State n) : Prop :=
+  ∃ d : Fin n, ∃ dst : Peg, s d ≠ dst ∧
+    (∀ e : Fin n, e < d → s e ≠ s d ∧ s e ≠ dst) ∧
+    s' = Function.update s d dst
+
+/-- `Reaches k s₀ s₁`: `s₁` is reached from `s₀` in exactly `k` legal moves. -/
+inductive Reaches {n : ℕ} : ℕ → State n → State n → Prop
+  | refl (s) : Reaches 0 s s
+  | step {k s₀ s₁ s₂} : LegalMove s₀ s₁ → Reaches k s₁ s₂ → Reaches (k + 1) s₀ s₂
+
+theorem tower_of_hanoi (n : ℕ) :
+    Reaches (2 ^ n - 1) (fun _ => .A) (fun _ => .C) ∧
+    ∀ k, Reaches k (fun _ => .A) (fun _ => .C) → 2 ^ n - 1 ≤ k
+```
+
+*Proof sketch:* Both bounds by induction on `n` generalized over any distinct pair of pegs `(src, dst)` (with spare peg `aux`). Upper bound: move top `n − 1` disks `src → aux`, move disk `n − 1` `src → dst`, move top `n − 1` disks `aux → dst` (`(2^(n-1) - 1) + 1 + (2^(n-1) - 1) = 2^n - 1`). Lower bound: consider the first move of the largest disk `n − 1` (`src → dst'`); before it, all `n − 1` smaller disks must sit on the third peg, and consider the last move of disk `n − 1`, after which all `n − 1` smaller disks move from the remaining peg to `dst` — giving at least `(2^(n-1) - 1) + 1 + (2^(n-1) - 1)` moves.
+*Test plan:* `n = 0` takes `0` moves; `n = 1` takes `1` move; `n = 2` takes `3` moves and fails in `2`; `n = 3` takes `7` moves and fails in `6`; hostile check that dropping the "no larger on smaller" guard lets `n = 2` finish in `2` moves.
+
+**AE — Knight's Tour Parity & Witnesses (Odd × Odd Impossibility + `6 × 6` Closed / `5 × 5` Open):**
+
+```lean
+abbrev Sq (m n : ℕ) := Fin m × Fin n
+
+def KnightMove {m n : ℕ} (p q : Sq m n) : Prop :=
+  let dx := (p.1 : ℤ) - q.1
+  let dy := (p.2 : ℤ) - q.2
+  (dx.natAbs = 1 ∧ dy.natAbs = 2) ∨ (dx.natAbs = 2 ∧ dy.natAbs = 1)
+
+def IsOpenTour {m n : ℕ} (path : List (Sq m n)) : Prop :=
+  path.length = m * n ∧ path.Nodup ∧ path.IsChain KnightMove
+
+def IsClosedTour {m n : ℕ} (path : List (Sq m n)) : Prop :=
+  IsOpenTour path ∧ match path with
+    | [] => False
+    | h :: _ => KnightMove (path.getLast (by simp)) h
+
+theorem knights_tour :
+    (∀ m n, Odd m → Odd n → ¬ ∃ path : List (Sq m n), IsClosedTour path) ∧
+    (∃ path : List (Sq 6 6), IsClosedTour path) ∧
+    (∃ path : List (Sq 5 5), IsOpenTour path)
+```
+
+*Proof sketch:* Every `KnightMove` flips `(p.1 + p.2) % 2`. Along any closed tour of length `L`, consecutive squares alternate parity and wrap back to the start, so `L` must be even (`Even (m * n)`). When `m` and `n` are both odd, `m * n` is odd — contradiction. The `6 × 6` closed tour and `5 × 5` open tour are verified directly by `decide +kernel`.
+*Test plan:* `1 × 1` has no closed tour (even though a 1-square list is trivially an open tour); `3 × 3` has an isolated center `(1, 1)` (no open or closed tour); `5 × 5` has an open tour (`25` squares) but no closed tour; `6 × 6` has a closed tour (`36` squares) returning to the start; hostile check that removing the wrap-around edge breaks `IsClosedTour` (since `5 × 5` allows an open tour).
+
+### Content-search record (27 December 2026)
+
+- **Pinned corpora cloned shallowly and searched by content (`rg`):**
+  - `facebookresearch/atlas-lean` at `59c15124e53acaaffcf98f9888fad4b827fa182e`, `library/` (excluding `WantedExt/`).
+  - `google-deepmind/formal-papers` at `a83cc06f548cf3e81555fba2de928e8d66fbe8e5`, `PaperLib/`.
+  - Local Mathlib `v4.37.1` (`lean/.lake/packages/mathlib/Mathlib`).
+  - Also web-screened `cslib-frontier`, `open-math-agents`, `EconCSLib`, `edemaine/lean-trominoes`, and general Lean 4 repos.
+- **Exact content-search terms run:** `tromino|triomino|golomb|deficient.*(board|chess|grid|square)|punctured.*(board|chess|grid|square)|mutilated`, `l_tile|ltile|three_cell|3.?omino|right.?tromino|corner.?tromino`, `hanoi`, `tower.*hanoi|hanoi.*move|three.?peg|disk.*smaller`, `knight.*tour|knights.?tour`, `\bknight\b`, `streamline|bernoulli.*(head|pressure|energy|euler|velocity|fluid|flow)`, `passive.?scalar|advection.?diffusion`, `15.?puzzle|fifteen.?puzzle|sliding.?(tile|puzzle)|sam.?loyd`, `happy.?ending|esther.?klein|convex.?quad`, `gale.?shapley|stable.?matching|stable.?marriage`, `josephus`, `sylvester.?gallai|ordinary.?line`, `mcnugget|frobenius.?coin|sylvester.*coin|ab - a - b`, `\bchomp\b`, `gas.?station|circular.?tour|empty.?tank|deficit.*tour|shift.*prefix.*nonneg`, `raney|gas_station|fuel_tank|nonneg.*cyclic|cyclic.*prefix`, `erdos.?szekeres|convexPosition`.
+- **Nearest finds opened and read at source (for AC, AD, AE):**
+  - **AC:** `formal-papers/PaperLib/Combinatorics/BoardTiling/` contains 1D interval partitions (`Basic.lean`), rectangle-tile divisibility (`RectTiling.lean`), T-tetromino Walkup admissibility (`Tetromino.lean`, `TetrominoWalkup.lean`), and Aztec diamonds (`AztecDiamond/`). `atlas-lean` has only Golomb rulers and Golomb-like sequences. Zero L-tromino / punctured `2ⁿ × 2ⁿ` results.
+  - **AD:** `formal-papers/PaperLib/Combinatorics/SimpleGraph/SierpinskiGraph/GrundyDomination.lean` (lines 23, 557) and `Combinatorics/GraphMinor/SeymourThomasDuality.lean` (line 62) mention *Hanoi graphs* in docstrings/references only. Zero game/move formalizations.
+  - **AE:** `formal-papers/PaperLib/Combinatorics/Chessboard/KnightGraph.lean` defines `knightGraph` and proves checkerboard bipartiteness (`knightGraph_isBipartiteWith`) and word-representability, with no tour or Hamiltonian theorems. `PrinceGraph.lean` (lines 571–591) proves `not_isHamiltonian_princeGraph_of_even` for *k*-prince graphs (not knights). `atlas-lean` has `SnortKnightGraph.lean`, `KnightVelocity.lean`, and `KnightDistance.lean` (zero tour/Hamiltonian results).
+- **Candidates ruled out by this search (skipped):**
+  - **Bernoulli's law along streamlines:** `atlas-lean/library/tests/PhyslibExtTest/EarthScience/BernoulliStreamline.lean` (calls `EarthScience.kinetic_directional_deriv` and notes both Bernoulli theorems apply along a streamline).
+  - **Passive-scalar advection–diffusion:** Armstrong & Vicol Lean 4 formalizations of fractal homogenization and anomalous regularization (found via web search).
+  - **15-puzzle / sliding tiles:** `formal-papers/PaperLib/Combinatorics/SlidingPuzzle/{Basic,ThreeCycle}.lean`.
+  - **Gale–Shapley stable matching:** `atlas-lean` (`CSLibExtTest/.../GaleShapleyTests.lean`, `MathlibExt/GameTheory/StableStrategyproofMenOptimal.lean`), `formal-papers` (`PaperLib/Optimization/GameTheory/StableMatching.lean`, `Combinatorics/Optimization/StableMatching.lean`), plus `EconCSLib`/`cslib-frontier`.
+  - **Josephus problem:** `atlas-lean` (`MathlibExtTest/NumberTheory/Josephus*.lean`, `JosephusEliminationGrundy.lean`) and `formal-papers` (`PaperLib/Combinatorics/Enumerative/Josephus/Basic.lean`).
+  - **Sylvester–Gallai theorem:** `atlas-lean` (`MathlibExt/Geometry/Euclidean/SylvesterGallai.lean`) and `formal-papers` (`PaperLib/Combinatorics/Configuration/SylvesterGallai.lean`).
+  - **Chicken McNugget / Frobenius coin:** `atlas-lean` (`MathlibExt/NumberTheory/SylvesterCoinTheorem.lean`) and `formal-papers` (`PaperLib/NumberTheory/Diophantine/FrobeniusThreshold.lean`).
+  - **Chomp:** `atlas-lean` (`MathlibExt/GameTheory/Chomp.lean`).
+  - **Non-crossing straight-line matching (2-opt):** `formal-papers` (`PaperLib/Geometry/Euclidean/NoncrossingTour/Basic.lean` already has `not_segmentsNoncrossing_swap_and_dist_lt`).
+  - **Steady NS is constant:** already implied by our own Row Q (`LeanBoard/Decay/NoRhythm.lean`).
+  - **Backup noted (not selected):** *Gas stations on a circle* (`∑ g_i ≥ ∑ c_i →` starting station finishes the loop) had zero direct hits, though `atlas-lean/library/MathlibExt/Probability/KacSpitzer.lean` treats cyclic partial sums of finite real words.
+- **Search gaps (honest limits):** Not searched at source in this pass: Isabelle AFP, HOL Light, Rocq, Metamath, Palomar registry, and unindexed private GitHub repos. Run the wider source search before any site page says "none found".
