@@ -11,7 +11,7 @@
   "the white thread": "the way to it: it goes only through doors, that is, through edges with a red and a teal end. It is a way to see one such tile, and not the proof in Lean"
  },
  "source": [
-  "lean/LeanBoard/Statements/MathlibSperner.lean",
+  "lean/LeanBoard/Statements/Sperner.lean",
   "lean/art/mathlib-sperner/layout.json"
  ],
  "blockout": {
@@ -813,7 +813,7 @@
    1600,
    1000
   ],
-  "note": "Pixels of the 1600 by 1000 layout, y downwards. Names of points as in layout.json. part_seen: the pixels of the thing that are seen, divided by its pixels when it stands alone. A stud covers corners of tiles, so a tile that nothing else covers has about 0.9. Mācron covers more than half of the tile behind him; all of its studs stay visible."
+  "note": "Pixels of the 1600 by 1000 layout, y downwards. Names of points as in layout.json. part_seen: the pixels of the thing that are seen, divided by its pixels when it stands alone. A stud covers corners of tiles, so a tile that nothing else covers has about 0.9. Mācron covers about half of the tile behind him; all of its studs stay visible."
  },
  "mustBeTrue": [
   {
@@ -857,7 +857,7 @@
    "mask.webp is the same area in white on black, for a workflow that wants a mask: white is what no model may repaint afterwards.",
    "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
   ],
-  "command": "magick PAINTING -resize 1600x1000! lean/art/mathlib-sperner/hero/overlay.webp -composite OUT",
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/mathlib-sperner/hero/overlay.webp -composite OUT",
   "limits": "The surface of the tiles is painted and not in the overlay. The end of the thread goes up to the spool in Mācron's hand: if the painting moves the hand, reject the candidate. The overlay has no shadows, and at noon it needs almost none.",
   "checked": "The overlay on layout-bare.webp gives layout.webp back, but for the soft shadows of the exact things (mean difference under 0.6 per cent)."
  },
@@ -883,7 +883,7 @@
   },
   {
    "step": "lay the overlay over the painting",
-   "command": "magick PAINTING -resize 1600x1000! lean/art/mathlib-sperner/hero/overlay.webp -composite OUT"
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/mathlib-sperner/hero/overlay.webp -composite OUT"
   }
  ],
  "candidates": []
