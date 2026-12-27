@@ -6,7 +6,9 @@ import LeanBoard.Defs.Soldiers
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics, not new. Stated for this project, with the definition in `LeanBoard/Defs/Soldiers.lean`.
 
-Prior art: to be filled in from the search on `work/4213-gsrc`.
+The year 1961 is from Bell, Hirschberg and Guerrero-Garcia (2007), who cite a personal message of J. Beasley. Proved in
+Isabelle before us, both halves, by V. Bürgin, 2022: https://github.com/Vuenc/Conways-Soldiers-Isabelle. We found no
+Lean proof on 27 December 2026: `research/lean/games-prior-art.md`.
 -/
 
 namespace Soldiers

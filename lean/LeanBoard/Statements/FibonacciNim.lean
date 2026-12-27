@@ -6,7 +6,8 @@ import LeanBoard.Defs.FibonacciNim
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics, not new. Stated for this project, with the definitions in `LeanBoard/Defs/FibonacciNim.lean`.
 
-Prior art: to be filled in from the search on `work/4213-gsrc`.
+Proved in Lean before us, for every limit of the first move: `library/MathlibExt/GameTheory/FibonacciNim.lean` in
+https://github.com/facebookresearch/atlas-lean, December 2026. More in `research/lean/games-prior-art.md`.
 -/
 
 namespace FibonacciNim
