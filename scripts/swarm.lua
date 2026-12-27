@@ -365,6 +365,19 @@ local function record_plan(id, parent, count, dropped)
   assert(journal:close())
 end
 
+-- Hold one lock across the index updates. Each rename gives readers a complete file.
+local function append_indexes(lock, updates)
+  local commands = {}
+  for _, update in ipairs(updates) do
+    local file, line = q(update[1]), q(update[2])
+    local temporary = q(update[1] .. ".new")
+    commands[#commands + 1] = "if [ -e " .. file .. " ]; then cat " .. file .. "; fi > " .. temporary
+    commands[#commands + 1] = "printf '%s' " .. line .. " >> " .. temporary
+    commands[#commands + 1] = "mv -f -- " .. temporary .. " " .. file
+  end
+  return "flock -o " .. q(lock) .. " sh -ec " .. q(table.concat(commands, "\n"))
+end
+
 local function try_sketch(me, p, file, a, b, decl, ns, text)
   if depth(p) >= MAX_DEPTH then return nil, "This lemma is already a part of a part: prove it in full, without `sorry`." end
   local n = tonumber(read(TMP .. "/sketch/" .. key(p) .. ".count") or "0") or 0
@@ -423,20 +436,21 @@ local function try_sketch(me, p, file, a, b, decl, ns, text)
   write(TMP .. "/sketch/" .. key(p) .. ".count", tostring(n))
   write(TMP .. "/sketch/" .. id .. ".lean", outline)
   write(TMP .. "/sketch/" .. id .. ".head", head); write(TMP .. "/sketch/" .. id .. ".tail", tail)
-  local f = assert(io.open(path(TMP .. "/subs.txt"), "a"))
+  local parts = {}
   for k, st in ipairs(said) do
     local part = TMP .. "/sub/" .. id .. "." .. k .. ".lean"
     write(part, head .. sketch.stub(names[k], st) .. tail)
     write(TMP .. "/sketch/" .. id .. "." .. k .. ".stub", sketch.stub(names[k], st))
-    f:write(part .. "\n")
+    parts[#parts + 1] = part .. "\n"
   end
-  f:close()
-  f = assert(io.open(path(TMP .. "/sketches.txt"), "a")); f:write(id .. "\t" .. p .. "\t" .. #said .. "\n"); f:close()
+  if hit then write(TMP .. "/sketch/" .. id .. ".failed", "") end
   record_plan(id, p, #said, hit ~= nil)
-  if hit then
-    write(TMP .. "/sketch/" .. id .. ".failed", "")
-    return nil, hit
-  end
+  local out, rc = run(append_indexes(TMP .. "/sketch.lock", {
+    { TMP .. "/subs.txt", table.concat(parts) },
+    { TMP .. "/sketches.txt", id .. "\t" .. p .. "\t" .. #said .. "\n" },
+  }))
+  assert(rc == 0, "could not publish sketch indexes: " .. out)
+  if hit then return nil, hit end
   return #said
 end
 
@@ -692,6 +706,25 @@ commands["self-test"] = function()
   os.remove(lock)
   assert(first == 0 and after == 0, "a job lock must exclude a second process and release on exit")
   print("ok: job reservations exclude a second process and release on exit")
+  local _, mkdir_rc = run("mkdir -p " .. q(TMP))
+  assert(mkdir_rc == 0)
+  local directory, mktemp_rc = run("mktemp -d " .. q(TMP .. "/index-test.XXXXXX"))
+  assert(mktemp_rc == 0)
+  directory = directory:gsub("%s+$", "")
+  local index = directory .. "/index"
+  local function publish(line)
+    return append_indexes(index .. ".lock", { { index, line }, { index .. ".second", line } })
+  end
+  local _, published = run(publish("first\n") .. " & first=$!\n"
+    .. publish("second\n") .. " & second=$!\nwait \"$first\" && wait \"$second\"")
+  local lines, mirror = read(index), read(index .. ".second")
+  os.remove(path(index))
+  os.remove(path(index .. ".second"))
+  os.remove(path(index .. ".lock"))
+  os.remove(path(directory))
+  assert(published == 0 and lines == mirror and (lines == "first\nsecond\n" or lines == "second\nfirst\n"),
+    "both sketch writers must publish complete indexes in the same order")
+  print("ok: two sketch writers publish complete indexes in the same order")
   local mine, all = count_history([[
 {"lemma":"P/A","worker":"one","result":"dropped"}
 {"lemma":"P/A","worker":"one","result":"sketched"}
