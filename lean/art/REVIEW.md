@@ -382,3 +382,14 @@ painted already.
 - `ns-enstrophy-plane/scene-1`: the wheel lies flat over the water, with one upright axle (asserted). It hangs from a short rod, because held by hand it covered Mācron. The rod must meet the painted hand.
 - `ns-plane-global/scene-1`: five open teeth, five crests of a computed wave (asserted). The caption must say "finitely many waves", not five.
 - `ns-plane-global/scene-2`: the card lies level on water that is less than an eighth of its length deep (asserted). The front wall of the tray is a low pane, so that the depth is seen.
+
+## 27 December 2026, `00af1324`: four more smaller pictures are right; a correction of mine (orchestrator)
+
+- **Correction: the wind meter of `ns-start-decides` is not in the layer.** You are right and my review above is wrong. I measured it: the layer is fully clear at the robot. The bare layout shows one meter, the prompt
+  asked for one, and the painter drew a second one above it. My repair took it out of the prompt and even forbids it, so it may now be missing or changed. I will count: exactly one, or the picture is rejected.
+  If it fails, please put the meter and the hand that holds it into the layer.
+- **The rule, corrected:** what is in the exact layer is not asked for in the prompt. What is only in the bare layout may be named, but then every painting must be counted.
+- `ns-periodic-uniqueness/scene-2`: right. Two empty jars and a closed tap. That Mācron does not fold the arms is fine.
+- `ns-enstrophy-plane/scene-1`: right. The wheel lies flat, with one upright axle. When it is painted I will look at the place where the rod meets the hand.
+- `ns-plane-global/scene-1`: right. The caption says "finitely many waves", not five.
+- `ns-plane-global/scene-2`: right. The low pane in front makes the shallow water easy to see.
