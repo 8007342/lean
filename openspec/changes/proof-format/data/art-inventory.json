@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (49: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (51: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -28,7 +28,7 @@
  },
  "worlds": {
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
-  "bench": "The benches and the pond of the greenhouse. The four Erdős problems.",
+  "bench": "The benches and the pond of the greenhouse. The five Erdős pages.",
   "courtyard": "The paved courtyard. Combinatorics and geometry.",
   "hillside": "The garden hill. Mertens’ three theorems and Pólya–Vinogradov.",
   "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
@@ -3112,6 +3112,88 @@
     "missing": 4
    }
   },
+  "anning-erdos": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "A long gravel strip beside the greenhouse wall, where young vines are tied to pegs.",
+   "time": "fresh-forenoon",
+   "light": "Even, bright light from one side, with short clear shadows.",
+   "colours": [
+    "indigo",
+    "gravel grey",
+    "vine green"
+   ],
+   "tlatoani": {
+    "wears": "A short indigo work jacket with rolled sleeves.",
+    "holds": "A measuring chain with links of equal length."
+   },
+   "macron": {
+    "arm": "A small wooden mallet.",
+    "does": "Sets the next peg."
+   },
+   "together": "Tlatoāni lays the chain between two pegs, and it fits a whole number of links. Mācron sets the next peg, again in the same straight row.",
+   "metaphor": "The pegs are the points, and a link of the chain is the length 1. The row goes on without end, so all pegs stand on one line. The pegs do not have equal gaps: the theorem does not ask for that.",
+   "may": [
+    "one long straight row of pegs that runs out of the picture",
+    "one measuring chain",
+    "one mallet",
+    "one small triangle of three pegs apart from the row"
+   ],
+   "mayNot": [
+    "a peg beside the long row",
+    "equal gaps between all pegs",
+    "stones in a row: they mean the whole numbers (erdos-889-v0-gt-1)",
+    "round pots (erdos-1084-easy-upper-d2)",
+    "letters or numbers on the pegs"
+   ],
+   "neighbours": [
+    "erdos-1084-easy-upper-d2",
+    "erdos-269-infinite",
+    "hidden-orchard-squares"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "vine-strip",
+    "time": "fresh-forenoon",
+    "object": "pegs-in-one-row",
+    "tlatoani": "measuring-chain",
+    "macron": "peg-mallet"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "A long straight row of pegs in the gravel, with different gaps, runs out of the picture. Tlatoāni and Mācron stretch the chain between two of the pegs. In front, three pegs stand apart as a small triangle.",
+     "purpose": "Infinitely many points with whole distances stand in one row. A few points need not.",
+     "mustBeTrue": "The pegs of the row are exactly on one line. The chain ends exactly at two pegs. The triangle has a right angle and sides as 3, 4 and 5."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three pegs form a triangle. Around them lie a few single pegs, scattered. Mācron holds up the mallet and finds no place for another one.",
+     "purpose": "Three pegs that are not in one row leave room for only a few more.",
+     "mustBeTrue": "The three pegs are not on one line. The other pegs are few."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The table of the pairs k and m fills up, one row at a time, for the triangle 3, 4, 5. Beside it stand the points of the plane that belong to the row.",
+     "purpose": "Each pair of differences has at most two points.",
+     "mustBeTrue": "Computed by the build as in tools/figures/anning-erdos-pairs.lua. In all 43 points, and no box has more than two."
+    }
+   ],
+   "stepPictures": {
+    "steps": 9,
+    "have": 2,
+    "missing": 7
+   }
+  },
   "erdos-835": {
    "page": "theorem",
    "world": "bench",
@@ -3545,6 +3627,88 @@
     "steps": 7,
     "have": 0,
     "missing": 7
+   }
+  },
+  "hidden-orchard-squares": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps.",
+   "time": "bare-branch-morning",
+   "light": "Clear, low light after the leaves have fallen, so that the thin trunks stand out.",
+   "colours": [
+    "bark brown",
+    "moss green",
+    "pale sky blue"
+   ],
+   "tlatoani": {
+    "wears": "A moss green scarf over the tunic.",
+    "holds": "A long sighting cord, stretched from the eye to a tree."
+   },
+   "macron": {
+    "arm": "A clip with small tags.",
+    "does": "Hangs a softly golden tag on each hidden tree."
+   },
+   "together": "Tlatoāni stands at the corner of the orchard and stretches the cord to a tree. Another tree stands in its way. Mācron walks behind it and hangs a tag on the tree that cannot be seen from the corner.",
+   "metaphor": "The trees are the points with whole numbers. The cord is a line of sight. The golden tag is the prime of a tree. Four trees with four different tags are the hidden square.",
+   "may": [
+    "one orchard of thin trees in straight rows",
+    "one cord that touches a nearer tree",
+    "four tagged trees in a square"
+   ],
+   "mayNot": [
+    "thick trunks: the trees are as thin as points",
+    "a hedge or a wall in front of the square",
+    "fruit that glows: gold is only on the tags",
+    "all trees hidden: most can be seen",
+    "letters or numbers on the tags"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "loomis-whitney",
+    "anning-erdos"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "young-orchard",
+    "time": "bare-branch-morning",
+    "object": "four-tagged-trees",
+    "tlatoani": "sighting-cord",
+    "macron": "tag-clip"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The orchard from a little above. Tlatoāni stands small at the near corner with the cord. Far behind, four trees in a square carry softly golden tags. Mācron stands beside them.",
+     "purpose": "Four trees that cannot be seen from the corner, although the orchard is open.",
+     "mustBeTrue": "The trees stand in straight rows with equal gaps. The cord meets a nearer tree before it reaches a tagged one. Exactly four trees have tags.",
+     "captionMust": "The picture is not to scale: the nearest hidden square starts at (14, 20)."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Four small trees in pots stand in a square on the courtyard floor. Mācron hangs a tag of another shape on each. Tlatoāni looks along one row and then along one column.",
+     "purpose": "Every tree gets its own prime.",
+     "mustBeTrue": "Four trees, four tags, all with different shapes."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The lines of sight to the four trees at (14, 20), (14, 21), (15, 20) and (15, 21), one after the other. Each has the nearer tree on it.",
+     "purpose": "For each tree of the square you can check the tree in front of it.",
+     "mustBeTrue": "Computed by the build. The nearer trees are (7, 10), (2, 3), (3, 4) and (5, 7)."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 2,
+    "missing": 5
    }
   },
   "p-in-np": {

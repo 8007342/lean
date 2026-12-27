@@ -25,7 +25,7 @@ Look at the whole flow in the mirror. At the place $x$ we then see the velocity
 $$w(x,t) = M\,v(Mx,t).$$
 It obeys the same equations, with the same viscosity. Its pressure is the mirror picture of the pressure. The equations do not know left from right.
 
-The proof goes through the terms one by one. In the friction term the sign changes twice, so it does not change. In the term $(v\cdot\nabla)v$ the velocity across the mirror and the slope across the mirror both change their signs. Together that is no change.
+The proof goes through the terms one by one. The friction term takes two derivatives. Each derivative across the mirror changes the sign once, so two of them leave it as it was. In the term $(v\cdot\nabla)v$ the velocity across the mirror and the slope across the mirror both change their signs. Together that is no change.
 
 ## A start has only one flow
 lean: mirror_symmetry_preserved
@@ -51,7 +51,7 @@ figure: ns-mirror-walls-slide
 
 Do not think of the side of a cup. A fluid with friction sticks to a real wall, so it is at rest there. The mirror wall does not hold it. It stops only the part of the velocity across the wall.
 
-And it does not brake. [Another fact in Lean](ref:paper-mirror-slide), `wall_lets_slide`, says so: right at the wall, the speed along it does not change as you step away. A wall that brakes would show a slope there.
+And it does not brake. [Another fact in Lean](ref:paper-mirror-slide), `wall_lets_slide`, says so: draw a graph of the speed along the wall, against the distance from it. Right at the wall this graph is level, so friction does not drag there. A wall that brakes slows the layer beside it, and then the graph has a slope.
 
 So this theorem says nothing about a flow in a real pipe or cup. That is another condition.
 
@@ -71,4 +71,4 @@ Each of these three has [a counterexample in Lean](ref:paper-mirror-attack).
 
 ## Who proved it
 
-Antigravity, an AI of Google, proved the theorem. Claude, an AI of Anthropic, [attacked the proof](ref:paper-mirror-attack) and found no gap. The first test flows only faded, so Claude added one whose whirls move. Claude also wrote the statement and this page. No person has read the statement yet.
+Antigravity, an AI of Google, proved the theorem. Claude, an AI of Anthropic, [attacked the proof](ref:paper-mirror-attack) and found no gap. In the first tests the whirls stay in place, and friction only makes them weaker. So Claude added a test whose whirls move along the wall. Claude also wrote the statement and this page. No person has read the statement yet.
