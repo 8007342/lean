@@ -474,6 +474,101 @@ def pairMoveLeftRun (tm : Turing.FinTM2)
         hfirst hrest
       simpa [next, List.reverse_cons, List.append_assoc, Nat.add_assoc] using htrans
 
+private theorem pairStacks_discardRight {tm : Turing.FinTM2}
+    [DecidableEq tm.K] [DecidableEq (tm.K ⊕ Bool)]
+    (S : ∀ k, List (tm.Γ k)) (rest : List (Bool ⊕ Bool))
+    (aux : List Bool) (b : Bool) :
+    Function.update
+        (embedStacks (Γ' := pairStackAlphabet) S
+          (pairExtraStacks (Sum.inr b :: rest) aux))
+        (Sum.inr false) rest =
+      embedStacks (Γ' := pairStackAlphabet) S (pairExtraStacks rest aux) := by
+  funext i
+  cases i with
+  | inl k =>
+      simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+  | inr k =>
+      cases k <;> simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+
+private theorem pairStacks_emptyRight {tm : Turing.FinTM2}
+    [DecidableEq tm.K] [DecidableEq (tm.K ⊕ Bool)]
+    (S : ∀ k, List (tm.Γ k)) (aux : List Bool) :
+    Function.update
+        (embedStacks (Γ' := pairStackAlphabet) S (pairExtraStacks [] aux))
+        (Sum.inr false) [] =
+      embedStacks (Γ' := pairStackAlphabet) S (pairExtraStacks [] aux) := by
+  funext i
+  cases i with
+  | inl k => simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+  | inr k => cases k <;> simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+
+def pairDiscardRightRun (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (w : List Bool)
+    (s : tm.σ) (remembered : Option (Bool ⊕ Bool))
+    (S : ∀ k, List (tm.Γ k)) (aux : List Bool) :
+    StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (pairCfg inputAlphabet .discardRight s remembered S (w.map Sum.inr) aux)
+      (some (pairCfg inputAlphabet .restore s none S [] aux))
+      (w.length + 1) := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ Bool) := (pairTM tm inputAlphabet).kDecidableEq
+  induction w generalizing remembered with
+  | nil =>
+      apply evalsToInTimeOneStep
+      simp [pairTM, pairProgram, pairCfg, pairExtraStacks,
+        embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+        Turing.FinTM2.step, Turing.TM2.step, Turing.TM2.stepAux]
+      apply congrArg some
+      apply tm2Cfg_ext
+      · rfl
+      · rfl
+      · intro k
+        cases k with
+        | inl k => simp [embedStacks, Function.update] <;> rfl
+        | inr k =>
+            cases k with
+            | false =>
+                exact congrArg (fun t => t (Sum.inr false))
+                  (pairStacks_emptyRight S aux)
+            | true => simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+  | cons b w ih =>
+      let next := pairCfg inputAlphabet .discardRight s (some (.inr b)) S
+        (w.map Sum.inr) aux
+      have hfirst :
+          StateTransition.EvalsToInTime
+            (Turing.FinTM2.step (pairTM tm inputAlphabet))
+            (pairCfg inputAlphabet .discardRight s remembered S
+              ((b :: w).map Sum.inr) aux)
+            (some next) 1 := by
+        apply evalsToInTimeOneStep
+        simp [next, pairTM, pairProgram, pairCfg, pairExtraStacks,
+          embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+          pairStacks_discardRight, Function.update,
+          Turing.FinTM2.step, Turing.TM2.step, Turing.TM2.stepAux]
+        apply congrArg some
+        apply tm2Cfg_ext
+        · rfl
+        · rfl
+        · intro k
+          cases k with
+          | inl k => simp [embedStacks, Function.update] <;> rfl
+          | inr k =>
+              cases k with
+              | false =>
+                  exact congrArg (fun t => t (Sum.inr false))
+                    (pairStacks_discardRight S (List.map Sum.inr w) aux b)
+              | true => simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+      have hrest := ih (some (.inr b))
+      have htrans := StateTransition.EvalsToInTime.trans
+        (Turing.FinTM2.step (pairTM tm inputAlphabet)) 1 (w.length + 1)
+        (pairCfg inputAlphabet .discardRight s remembered S
+          ((b :: w).map Sum.inr) aux)
+        (pairCfg inputAlphabet .discardRight s (some (.inr b)) S
+          (w.map Sum.inr) aux)
+        (some (pairCfg inputAlphabet .restore s none S [] aux))
+        hfirst hrest
+      simpa [next, List.length] using htrans
+
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
   K := Bool
