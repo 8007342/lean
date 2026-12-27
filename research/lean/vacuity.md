@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 34 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 37 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 9 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 12 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -48,6 +48,9 @@ statement says what its title says.
 | `NS3DContinuation` | solution before `T`, bounded gradient | tested before | `NS3D/ContinuationTest.lean`: a shear flow; its corollary on breakdown has no example, see note 4 | the new solution must agree with the old one before `T` |
 | `NS3DShortTime` | allowed periodic start | tested before | `NS3D/ContinuationTest.lean`: `(sin 2πy, 0, 0)` | as for `NS2D`; `T > 0` is demanded |
 | `NS3DSlow` | allowed start, small gradient | tested before | `NS3D/SlowFlowTest.lean`: any start, slowed down enough | as for `NS2D` |
+| `HelicityConserved` | a solution without friction on `[0, T]` | tested before | `Helicity/ChangingTest.lean`: `(sin 2πz, cos 2πz, sin 2πx)`, a flow that must change | its helicity is `2π`, so the law is not `0 = 0`; the integral exists, proved. With friction the law is false, proved |
+| `FrictionToZeroPlane` | allowed periodic start; two solutions from it | tested before | `Inviscid/Test.lean`: layers that slide, with and without friction | their distance is not 0, and for small `ν` it is at least a multiple of `ν²`, proved. The existence of the two solutions stands in other statements |
+| `FrictionToZeroSpace` | allowed periodic start | tested before | `Inviscid/Test.lean`: the same layers in space | `T > 0` is demanded, and the solutions exist by the statement itself |
 | `PeriodicUniqueness` | two solutions with the same start and force | tested here | the fading shear flow with the pressures 0 and 1 | the two pairs differ, but by the theorem itself their velocities cannot |
 | `PolyaVinogradov` | primitive character, `q > 1` | tested here | the quadratic character modulo 3 | not examined |
 | `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
@@ -69,6 +72,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 34 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 37 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
