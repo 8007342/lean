@@ -22,6 +22,7 @@ import packing_table as T  # noqa: E402
 
 NAME, UNIT, TOP, RULERS = "erdos-269-infinite-scene-1", 0.40, 0.42, (3, 7)
 LEVEL = TOP + UNIT * float(T.total())
+LONG = 2.2                                                  # units on a ruler: the level lies between two notches of each
 PINE, NOTCH, GOLD, GLASS = (0.86, 0.70, 0.46), (0.28, 0.20, 0.16), (1.0, 0.86, 0.46), (0.88, 0.94, 0.95)
 
 
@@ -29,6 +30,7 @@ def build():
     v = T.total()
     parts = {b: float(v * b) % 1 for b in RULERS}
     assert all(0.3 < p < 0.7 for p in parts.values()), parts
+    assert all(math.floor(v * b) >= 1 and math.floor(v * b) + 1 <= LONG * b for b in RULERS), "a notch below and a notch above"
     C.start(False)
     S.box("floor", (0, 0, -0.05), (30, 30, 0.1), (0.76, 0.73, 0.64), bevel=0)
     S.box("glass", (0, 2.6, 2), (30, 0.05, 6), (0.92, 0.95, 0.90), bevel=0)
@@ -44,9 +46,9 @@ def build():
     C.torus("jar-rim", (0, y, TOP + h), r, 0.016, (0.70, 0.82, 0.84))
     names = ["light", "jar", "jar-rim"]
     for b, x in zip(RULERS, (-0.33, 0.33)):
-        S.box(f"ruler{b}", (x, y, TOP + UNIT), (0.16, 0.03, 2 * UNIT + 0.02), PINE, bevel=0.003)
+        S.box(f"ruler{b}", (x, y, TOP + LONG * UNIT / 2), (0.16, 0.03, LONG * UNIT), PINE, bevel=0.003)
         names.append(f"ruler{b}")
-        for i in range(1, 2 * b):                           # a notch at every whole number of 1/b
+        for i in range(1, int(LONG * b) + 1):               # a notch at every whole number of 1/b, also above the level
             S.box(f"notch{b}-{i}", (x, y - 0.0165, TOP + UNIT * i / b), (0.13, 0.006, 0.009), NOTCH, bevel=0)
             names.append(f"notch{b}-{i}")
         S.capsule(f"thread{b}", (math.copysign(r, x), y - 0.03, LEVEL), (x + math.copysign(0.10, x), y - 0.03, LEVEL), 0.005, (0.80, 0.16, 0.14))
@@ -63,7 +65,7 @@ def build():
 def after():
     z = [hero.on_picture((x, -0.13, LEVEL))[1] for x in (-0.4, 0.0, 0.4)]
     assert max(z) - min(z) < 1e-6, "the level is a level line in the picture"
-    gap = {b: min(abs(hero.on_picture((0.33, -0.1165, TOP + UNIT * i / b))[1] - z[0]) * S.H for i in range(1, 2 * b)) for b in RULERS}
+    gap = {b: min(abs(hero.on_picture((0.33, -0.1165, TOP + UNIT * i / b))[1] - z[0]) * S.H for i in range(1, int(LONG * b) + 1)) for b in RULERS}
     assert min(gap.values()) > 6, gap
     return {"nearestNotchPx": {str(b): round(g, 1) for b, g in gap.items()}}
 

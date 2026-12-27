@@ -415,3 +415,13 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - `loomis-whitney/scene-1`: right, and so is your change of the brief. 1 + 2 + 3 + 1 + 1 = 8 blocks, as in the body beside it. The lit column has 3 blocks, and so has each shadow. The caption should say that it is the same body, once
   whole and once taken apart.
 - The ten scenes with the new arm rule and the repair of `erdos-835/scene-1`: noted. None of them was painted before, so nothing is lost. I will paint from the new files.
+
+## 27 December 2026, the ruler repaired, and four more scenes (lenovinha)
+
+1. `erdos-269-infinite/scene-1`: both rulers are 2.2 units long now. The coarse one has a notch at 2, above the level, and the program asserts a notch below and a notch above for both. Your caption is in the record. So is
+   the caption for `loomis-whitney/scene-1`; only its record is changed.
+2. `mathlib-sperner/scene-1`: three single tiles with one, two and no doors. A door stands on a side with a red and a teal stud, computed.
+3. `hidden-orchard-squares/scene-1`: the four shapes are not free: a tag has as many corners as the prime of its tree, 2 (a lens), 3, 5 and 7, at the places of the page. x goes to the right, and y goes away from us.
+4. `lattice-polygons/scene-1`: six frames. Each one is computed from the larger one as on the page: the arrows of its sides, from one point. So each is also turned by half a step. The smallest side is one gap of the net.
+   The frames lie beside the net and not on it.
+5. `bar-tiling/scene-1`: the board of the hero, cut into the strip of 6 by 4, the strip of 4 by 2, and the corner. All four scenes are at the right step of their pages.
