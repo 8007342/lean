@@ -38,13 +38,13 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-sobolev-six/">1 The claim</a></li><li><a href="/human-needed/ns-sobolev-six/compare/">2 Compare</a></li><li><a href="/human-needed/ns-sobolev-six/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Sobolev’s inequality in space. <strong>Question 2 of 8</strong>, a piece of the claim</p>
-<h1>One constant for all fields</h1>
+<p class="kicker" id="where">Sobolev’s inequality in space. <strong>Question 2 of 8</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">One constant for all fields</h1>
 <div class="far" aria-hidden="true"><i style="width:25%"></i></div>
 <p class="does">Does this …</p>
-<div class="side"><p class="cap">In mathematics</p><p>There is <mark class="m-a"><b>a</b>&#8288;one real number <math><mi>C</mi></math></mark> that works for <mark class="m-b"><b>b</b>&#8288;every field <math><mrow><mi>u</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mn>3</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mn>3</mn></msup></mrow></math></mark> with the conditions that follow.</p></div>
+<div class="side"><p class="cap">In mathematics</p><p>There is <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;one real number <math><mi>C</mi></math><span class="vh"> (end of a) </span></mark> that works for <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;every field <math><mrow><mi>u</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mn>3</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mn>3</mn></msup></mrow></math><span class="vh"> (end of b) </span></mark> with the conditions that follow.</p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> sobolev_six</span> : <mark class="m-a"><b>a</b>∃ C : ℝ</mark>, <mark class="m-b"><b>b</b>∀ u : Space </mark><span class="h1"><mark class="m-b">3</mark></span><mark class="m-b"> → Space </mark><span class="h1"><mark class="m-b">3</mark></span>, ContDiff ℝ <span class="h1">1</span> u → HasCompactSupport u →
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> sobolev_six</span> : <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>∃ C : ℝ<span class="vh"> (end of a) </span></mark>, <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>∀ u : Space </mark><span class="h1"><mark class="m-b">3</mark></span><mark class="m-b"> → Space </mark><span class="h1"><mark class="m-b">3<span class="vh"> (end of b) </span></mark></span>, ContDiff ℝ <span class="h1">1</span> u → HasCompactSupport u →
     ∫ x, ‖u x‖ ^ <span class="h1">6</span> ≤ C * (∫ x, ‖fderiv ℝ u x‖ ^ <span class="h1">2</span>) ^ <span class="h1">3</span></code></pre></div>
 <p><strong>How to read the marked part.</strong> <code>∃ C</code> reads “there is a <span class="keep"><math><mi>C</mi></math>”,</span> and <code>∀ u</code> reads “for every <span class="keep"><math><mi>u</mi></math>”.</span> <code>∃ C</code> comes first, so <math><mi>C</mi></math> may not depend on <span class="keep"><math><mi>u</mi></math>.</span> <code>Space 3 → Space 3</code> is a function that gives each point of space a vector with three coordinates.</p>
 <div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></div>
@@ -72,7 +72,7 @@
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∃ C : ℝ</code></p><p>“There is” gives no value.</p><p>The statement does not say how large <math><mi>C</mi></math> is.</p></div>
 <section class="ask"><h2>Is C chosen before u, so that one C serves every field in dimension 3?</h2>
-<div id="card" data-js hidden data-key="70a02f389ecbe63f" data-n="2" data-next="/human-needed/ns-sobolev-six/answer/3/">
+<div id="card" data-js hidden data-key="fd79e5c4eb6f70c3" data-n="2" data-next="/human-needed/ns-sobolev-six/answer/3/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>

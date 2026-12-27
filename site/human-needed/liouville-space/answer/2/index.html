@@ -38,13 +38,13 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/liouville-space/">1 The claim</a></li><li><a href="/human-needed/liouville-space/compare/">2 Compare</a></li><li><a href="/human-needed/liouville-space/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Liouville’s theorem in every dimension. <strong>Question 2 of 7</strong>, a piece of the claim</p>
-<h1>It is smooth</h1>
+<p class="kicker" id="where">Liouville’s theorem in every dimension. <strong>Question 2 of 7</strong>, a piece of the claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">It is smooth</h1>
 <div class="far" aria-hidden="true"><i style="width:29%"></i></div>
 <p class="does">Does this …</p>
-<div class="side"><p class="cap">In mathematics</p><p>Let <math><mi>f</mi></math> <mark class="m-a"><b>a</b>&#8288;have continuous derivatives of every order.</mark></p></div>
+<div class="side"><p class="cap">In mathematics</p><p>Let <math><mi>f</mi></math> <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;have continuous derivatives of every order.<span class="vh"> (end of a) </span></mark></p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} <mark class="m-a"><b>a</b>(hf : ContDiff ℝ ∞ f)</mark> (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(hf : ContDiff ℝ ∞ f)<span class="vh"> (end of a) </span></mark> (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
     (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y</code></pre></div>
 <p><strong>How to read the marked part.</strong> <code>ContDiff ℝ m f</code> says that <math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> it says so for every finite order. It is a separate condition here, beside <span class="keep"><math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p>
 

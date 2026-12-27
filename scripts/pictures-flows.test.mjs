@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardData } from './human-cards.mjs';
 import { cardPicture } from './human-pictures.mjs';
-import { FLOWS, ball, disc, divergence, flows, powers, ratio, vorticity, wavePressure, waveSpin, zeroIn, zoomed } from './pictures/flows.mjs';
+import { FLOWS, ball, disc, divergence, flows, powers, ratio, timesIn, vorticity, wavePressure, waveSpin, zeroIn, zoomed } from './pictures/flows.mjs';
 import { guide, lean } from './site-review.mjs';
 
 const close = (a, b, e = 1e-5) => assert.ok(Math.abs(a - b) < e, `${a} and ${b}`), some = [[0.1, 0.27], [0.4, 0.9], [-0.3, 0.55]];
@@ -41,6 +41,21 @@ test('time 0 is in or out as the Lean says', () => {
   for (const [s, want] of [['∀ x, ∀ t ≥ 0, divergence (v · t) x = 0', 'in'], ['(Ici 0 ×ˢ univ)', 'in'], ['∀ t > 0, ∀ x, deriv', 'out'], ['∀ x, v x 0 = u₀ x', 'only'], ['∀ x, f x', null]]) assert.equal(zeroIn(s), want, s);
   const m = cardPicture({ type: 'timeaxis', rows: [['A', '∀ t > 0, P'], ['B', '∀ t ≥ 0, Q']] }, '∀ t > 0, P ∧ ∀ t ≥ 0, Q');
   assert.match(m, /<figcaption>A: every time after 0, but not time 0 itself\. B: time 0 and every later time\./); assert.equal(m.split('<circle class="out"').length, 2);
+});
+test('a set of times: the ends are read from the Lean, and an example of J is called one', () => {
+  for (const [s, want] of [['PeriodicSolutionOn (Icc 0 T) nu', { to: 'T', last: true }], ['∀ t ∈ Ico 0 T, P', { to: 'T', last: false }], ["(Icc 0 T') nu", { to: "T'", last: true }], ['∀ x, ∀ t ∈ J, P', { J: true, last: true }], ['(univ ×ˢ J)', { J: true, last: true }], ['x i ∈ Ico (0 : ℝ) 1', null], ['∀ t ≥ 0, P', null]]) assert.deepEqual(timesIn(s), want, s);
+  const draw = (rows, text) => cardPicture({ type: 'timeaxis', rows }, text), count = (m, s) => m.split(s).length - 1;
+  const claim = "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p) : ∃ T' > T, ∃ v' p', PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t", two = [['v and p', 'PeriodicSolutionOn (Ico 0 T)'], ["v' and p'", "PeriodicSolutionOn (Icc 0 T')"]];
+  const m = draw(two, claim); assert.match(m, /<figcaption>v and p: the times from 0 to T, but not T itself\. v(?:'|&#39;) and p(?:'|&#39;): the times from 0 to T(?:'|&#39;), with T/); assert.equal(count(m, '<circle class="out"'), 1);
+  assert.equal(count(draw([two[0]].map(([s, l]) => [s, l.replace('Ico', 'Icc')]), claim.replace('Ico', 'Icc')), '<circle class="out"'), 0);
+  assert.throws(() => draw(two, claim.replace("T' > T", "T' > 0")), /“T' > T” is not in this Lean/); assert.throws(() => draw([['A', '∀ t ∈ J, P'], two[0]], `∀ t ∈ J, P ${claim}`), /does not stand beside T/);
+  const def = 'structure PeriodicSolutionOn (J : Set ℝ) : ∀ x, ∀ t ∈ J, derivWithin (v x ·) J t + fderiv ℝ (v · t) x (v x t) = nu • Δ (v · t) x - gradient (p · t) x\n ∀ x, v x 0 = u₀ x\n ∀ t ∈ J, IsOnePeriodic (v · t)\n ∀ t ∈ J, IsOnePeriodic (p · t)';
+  assert.match(draw([['the equation', '∀ x, ∀ t ∈ J, derivWithin'], ['v = u₀', '∀ x, v x 0 = u₀ x']], def), /The equation: every time in J\. v = u₀: time 0 only\. The thick line is an example of J\. It may be another set of times\./);
+  const sets = cardPicture({ type: 'timeaxis', sets: true }, def); assert.match(sets, /J may also be another set of times/); assert.equal(count(sets, '<circle class="out"'), 1); assert.throws(() => cardPicture({ type: 'timeaxis', sets: true }, claim), /“\(J : Set ℝ\)” is not in this Lean/);
+  const left = cardPicture({ type: 'terms', show: 'left' }, def); assert.equal(count(left, '<rect'), 4, 'no box for a force'); assert.doesNotMatch(left, /outside/);
+  const tile = (show, text) => cardPicture({ type: 'tiles', show }, text).match(/<figcaption>(.*?),? in the plane/)[1];
+  assert.equal(tile('solution', def), 'An example at one time in J'); assert.equal(tile('flow', claim), 'An example at one time t with 0 ≤ t &lt; T'); assert.equal(tile('flow', claim.replace('Ico', 'Icc')), 'An example at one time t with 0 ≤ t ≤ T');
+  assert.equal(tile('solution', leanOf('ns-clay-definitions', 14)), 'An example at one time', 'Clay’s own definition has all times');
 });
 test('a picture is refused where the Lean is another one', () => {
   const claim = leanOf('ns-scaling', 9), other = (from, to) => { assert.ok(claim.includes(from)); return claim.replace(from, to); };

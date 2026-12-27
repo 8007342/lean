@@ -38,13 +38,20 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-clay-definitions/">1 The claim</a></li><li><a href="/human-needed/ns-clay-definitions/compare/">2 Compare</a></li><li><a href="/human-needed/ns-clay-definitions/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Clay’s Navier–Stokes statements: tests of the definitions. <strong>Question 20 of 21</strong>, the whole claim</p>
-<h1>The five tests together</h1>
+<p class="kicker" id="where">Clay’s Navier–Stokes statements: tests of the definitions. <strong>Question 20 of 21</strong>, the whole claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">The five tests together</h1>
 <div class="far" aria-hidden="true"><i style="width:95%"></i></div>
 <p class="does">Does this …</p>
 <div class="side"><p class="cap">In mathematics</p><p>Without force: (1) A fluid at rest is a solution of bounded energy, from allowed data. (2) A constant flow with pressure 0 is a periodic solution, from an allowed start. (3) In dimension 3, the start <math><mrow><mi>x</mi><mo>↦</mo><mi>x</mi></mrow></math> has no solution, whatever the force. (4) If the pressure need not repeat, <math><mrow><mi>t</mi><mspace width="0.1667em"></mspace><mi>c</mi></mrow></math> with pressure <math><mrow><mo form="prefix" stretchy="false">−</mo><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>c</mi><mo separator="true">,</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></mrow></math> is a solution that starts at rest. (5) If the pressure must repeat, <math><mrow><mi>t</mi><mspace width="0.1667em"></mspace><mi>c</mi></mrow></math> is no solution for <span class="keep"><math><mrow><mi>c</mi><mo>≠</mo><mn>0</mn></mrow></math>.</span></p></div>
 <p class="does">… mean this?</p>
-<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean, its beginning"><code><span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
+<span class="h3">    -- rest is a solution on all of space, from allowed data</span>
+    (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (<span class="h1">0</span> : Space n → Space n) ∧
+      ForceConditionDecay (<span class="h1">0</span> : Space n → ℝ → Space n) ∧
+      NavierStokesExistenceAndSmoothnessRn (n := n) nu <span class="h1">0</span><span class="h1"> 0</span><span class="h1"> 0</span><span class="h1"> 0</span>) ∧
+<span class="h3">    -- a constant flow is a periodic solution</span>
+<span class="gap">… 11 lines left out …</span></code></pre>
+<details class="full"><summary>Show all 17 lines</summary><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> clay_definitions_sane</span> :
 <span class="h3">    -- rest is a solution on all of space, from allowed data</span>
     (∀ (n : ℕ) (nu : ℝ), InitialVelocityConditionDecay (<span class="h1">0</span> : Space n → Space n) ∧
       ForceConditionDecay (<span class="h1">0</span> : Space n → ℝ → Space n) ∧
@@ -60,7 +67,7 @@
       (<span class="h2">fun</span> _ t => t • c) (<span class="h2">fun</span> x _ => -inner ℝ c x)) ∧
 <span class="h3">    -- a periodic pressure rules that out</span>
     (∀ (n : ℕ) (nu : ℝ) (c : Space n), c ≠ <span class="h1">0</span> →
-      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu <span class="h1">0</span><span class="h1"> 0</span> (<span class="h2">fun</span> _ t => t • c) p)</code></pre></div>
+      ¬ ∃ p, NavierStokesExistenceAndSmoothnessPeriodic nu <span class="h1">0</span><span class="h1"> 0</span> (<span class="h2">fun</span> _ t => t • c) p)</code></pre></details></div>
 <p>The sign <code>∧</code> (“and”) joins the five parts, so all five are claimed. Tests 1, 2, 4 and 5 are for every dimension <span class="keep"><math><mi>n</mi></math>,</span> and test 3 is for dimension 3. All are for every real <span class="keep"><math><mi>ν</mi></math>.</span> Lines that begin with <code>--</code> are remarks for people, and Lean skips them.</p>
 <div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>Space</code></p><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
 <p class="name"><code>InitialVelocityConditionDecay</code></p><p>Also, every derivative of <math><msub><mi>u</mi><mn>0</mn></msub></math> decays faster than any power: for all <math><mi>m</mi></math> and <math><mi>K</mi></math> there is <math><mi>C</mi></math> with <span class="keep"><math><mrow><mi>|</mi><msup><mi>D</mi><mi class="tml-sml-pad">m</mi></msup><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mi>C</mi><mi>/</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>K</mi></msup></mrow></math>.</span> The word <code>extends</code> means “and all the conditions of”.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityConditionDecay in Lean"><code><span class="h2">structure</span><span class="h4"> InitialVelocityConditionDecay</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
@@ -174,7 +181,7 @@
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∧</code></p><p>Five tests can rule out some mistakes in a definition. They cannot show that it has none.</p><p>This theorem proves none of Clay’s four statements, and it is no step towards one.</p></div>
 <section class="ask"><h2>Do our five sentences say what the five parts of the Lean say, no more and no less?</h2>
-<div id="card" data-js hidden data-key="4342d9fffaa8bbe5" data-n="20" data-next="/human-needed/ns-clay-definitions/answer/21/">
+<div id="card" data-js hidden data-key="d240d4528a2df9f1" data-n="20" data-next="/human-needed/ns-clay-definitions/answer/21/">
 <p id="said" class="note" hidden></p>
 <div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
 <div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
