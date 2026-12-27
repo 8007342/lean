@@ -51,7 +51,7 @@
     (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
     (hw : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f w q) :
     ∀ t ≥ <span class="h1">0</span>, ∀ x, v x t = w x t</code></pre></div>
-<p>We wrote this statement for this project. We believe that it is textbook material, but we have not compared it with a certain book. The definition of a solution comes from a public collection by Google DeepMind. Clay’s text says that uniqueness of weak solutions is not known. That is another question than this one.</p>
+<p>We wrote this statement for this project. We believe that it is textbook material, but we have not compared it with a certain book. The definition of a solution comes from a public collection by Google DeepMind. Clay’s text says that uniqueness of weak solutions is not known. That is another question than this one. In three dimensions, Lean proofs were there before ours: in NavierStokesAndEuler, in theorem-b, and by Benjamin Frohman. Ours covers every dimension, and a force also when the viscosity is 0.</p>
 <p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PeriodicUniqueness.lean">Our Lean file with this statement</a></p>
 
 <details class="signs"><summary>The definition of <code>Space</code></summary><p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre></details>
