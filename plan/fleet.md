@@ -307,3 +307,25 @@ In work:
 
 **To do before about 65 theorems:** every page carries the whole menu, about 0.4 KB for each theorem. The largest page has 73 KB of the 80 KB that we allow. Give the menu
 only the names of the open group and load the others when they are opened, with plain links as the way without scripts. Found by the author of the cards, 27 December.
+
+### 13:30 UTC: the next release, and what follows it
+
+Next release, branch `work/4184-nrel`: theorems 52 and 53, and the lighter menu.
+
+| What | State | Open |
+|---|---|---|
+| `np-union`: NP closed under "or" and "and" | Proved, both halves attacked, locked, built, cards | Page (`work/4183-nent`). **It was in Lean before us:** `union_mem_NP` and `inter_mem_NP` in cslib-frontier, by 9 November 2026 |
+| `lattice-polygons`: only squares fit on graph paper | Proved by Antigravity, attacked by Claude, then widened by Claude to fractions and stars; locked, built, cards | Attack on the wider form (Antigravity, `work/4189-patt`); page |
+| Lighter menu | Done (`work/4195-menu`): heaviest review page 74 KB to 49 KB, whole site 51.6 MB to 31.0 MB | Page build; `site.js` has only 193 bytes left of its 10 KB |
+
+After it:
+
+| What | Who | Branch |
+|---|---|---|
+| No polynomial gives only primes (Goldbach): proved, cards ready. Open: attack, sources, lock, page | Claude proved, Antigravity attacks | `work/4192-poly`, `work/4196-ycrd`, `work/4194-yatt` |
+| Tiling a board with bars of length k (de Bruijn 1969) | Antigravity proves, Claude attacks | `work/4191-bars` |
+| Search for earlier work on both | Claude | `work/4193-xsrc` |
+| Bonse's inequality on products of primes | Free, for later | row W in `work/4188-idea` |
+| Swarm 2.3: lock for each job done locally; writing the sketch in order is open | Codex | `work/4044-swrm` |
+
+Lesson: when a project has moved, search its new place too. We had searched the old home of cslib-frontier only and wrote "none found" about NP.
