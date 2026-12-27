@@ -1886,6 +1886,113 @@
       }
     },
     {
+      "id": "bonse",
+      "title": "30 is the last number of its kind",
+      "status": "statement",
+      "latex": "n > 30 \\implies \\exists m,\\ 1 < m < n,\\ \\gcd(m,n) = 1,\\ m \\text{ not prime}; \\qquad p_1 p_2 \\cdots p_n > p_{n+1}^2 \\quad (n \\ge 4)",
+      "source": "S. Schatunowsky, 1893, and P. Wolfskehl, 1901, for the number 30; H. Bonse, 1907, for the inequality; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Bonse.lean",
+      "notes": "Three parts in one statement: 30 has the property, no larger number has it, and Bonse's inequality from n = 4 on. Lean counts the primes from 0, so Nat.nth Nat.Prime n is the prime after the first n. The numbers up to 30 with the property are listed in lean/LeanBoard/Bonse/Test.lean.",
+      "decl": "Bonse.bonse",
+      "module": "Bonse",
+      "plain": "Look at all numbers between 1 and 30 that have no common factor with 30. They are 7, 11, 13, 17, 19, 23 and 29, and all are primes. No number larger than 30 has this property. For 60, the number 49 spoils it. The reason is an inequality: from the first four primes on, their product is larger than the square of the next prime.",
+      "known": "S. Schatunowsky proved the fact about 30 in 1893, as a later paper reports, and P. Wolfskehl did so independently in 1901. The inequality is by H. Bonse, 1907. We could not open these three papers.",
+      "elsewhere": {
+        "formal": "stronger",
+        "searched": "2026-12-27",
+        "text": "A stronger inequality was proved in Lean before us, in the project thatnealpatel/proofs, public by 21 October 2026. From the prime 13 on, it has the cube where Bonse has the square. Another theorem in that file gives the fact about 30 for all numbers above 60. That file does not name the number 30 or Schatunowsky. Ours adds Bonse’s own form, the number 30, and a proof with pigeonholes.",
+        "made": "Antigravity, an AI of Google, proposed it and sketched the proof with pigeonholes. Claude, an AI of Anthropic, proved it in Lean, and found a shorter second proof with Bertrand’s postulate. Codex, an AI of OpenAI, attacked it and found no gap. It read the files and did not run Lean.",
+        "links": [
+          {
+            "label": "A stronger inequality in Lean",
+            "url": "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74",
+            "note": "cube_le_primorial, and further down the theorem named conjecture. We read the file and did not build it. How both compare with ours, we worked out on paper."
+          },
+          {
+            "label": "King and Pambuccian, 2025",
+            "url": "https://arxiv.org/abs/2506.08256",
+            "note": "Names Schatunowsky, 1893. We read it."
+          },
+          {
+            "label": "OEIS A048597",
+            "url": "https://oeis.org/A048597",
+            "note": "The ten numbers, with Schatunowsky and Wolfskehl. We read it."
+          },
+          {
+            "label": "P. Wolfskehl, 1901",
+            "url": "https://doi.org/10.1007/BF01454264",
+            "note": "Two pages in Mathematische Annalen 54. We could not open them."
+          },
+          {
+            "label": "Wikipedia: Bonse’s inequality",
+            "url": "https://en.wikipedia.org/wiki/Bonse%27s_inequality",
+            "note": "Names Bonse’s paper of 1907, which we could not open."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prime-polynomial",
+      "title": "No polynomial gives only primes",
+      "status": "statement",
+      "latex": "f(n) = a_0 + a_1 n + \\dots + a_d n^d,\\ d \\ge 1,\\ a_d \\ne 0 \\implies \\forall N\\ \\exists n \\ge N:\\ f(n) = b\\,c,\\ |b|, |c| > 1",
+      "source": "C. Goldbach, 1752, as later books report; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PrimePolynomial.lean",
+      "notes": "The polynomial is written out as a sum with whole numbers a 0 to a d in front. The conclusion is stronger than “not a prime”: it leaves out the values 0, 1 and −1 and primes with a minus sign. The proof gives more, values with as many different prime factors as one likes: many_prime_factors in lean/LeanBoard/PrimePoly/Composite.lean.",
+      "decl": "PrimePolynomial.prime_polynomial",
+      "module": "PrimePolynomial",
+      "plain": "Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. The values are not all primes, unless the polynomial is constant. From every place on, one of the values is a product of two whole numbers larger than 1 in size. Euler’s n² + n + 41 gives forty primes in a row. Then comes 41 · 41.",
+      "known": "Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A part was proved in Lean before us, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants by plus, times and powers, without a minus sign. It finds one value that is not a prime. We found no Lean proof for all polynomials. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question.",
+        "made": "Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.",
+        "links": [
+          {
+            "label": "A part, in the project SPCL",
+            "url": "https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589",
+            "note": "The theorem prop_2_2_i. We read it and did not build it."
+          },
+          {
+            "label": "The paper to SPCL",
+            "url": "https://arxiv.org/abs/2608.08643",
+            "note": "Asks if functions such as 2^(2^n) + 1 can give only primes. Polynomials are its easy case. We read it."
+          },
+          {
+            "label": "MathWorld: prime-generating polynomials",
+            "url": "https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html",
+            "note": "Names Goldbach, without a year. We read it."
+          },
+          {
+            "label": "Jones, Sato, Wada and Wiens, 1976",
+            "url": "https://doi.org/10.2307/2318339",
+            "note": "The polynomial in 26 variables. We could not open the paper."
+          },
+          {
+            "label": "Pąk and Kaliszyk, 2022",
+            "url": "https://arxiv.org/abs/2204.12311",
+            "note": "A polynomial in ten variables for the primes, proved in Mizar. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md",
+            "note": "Verdict: sound. It built the files and tried ten more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
       "id": "mertens-first",
       "title": "Mertens’ first theorem",
       "status": "statement",

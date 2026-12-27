@@ -2142,6 +2142,85 @@
    ]
   },
   {
+   "id": "bonse",
+   "subject": "Whole numbers and primes",
+   "level": "school",
+   "know": "primes, and what a common factor is",
+   "words": "All numbers between 1 and 30 that have no common factor with 30 are primes. If any number $n$ has this property, then $n \\le 30$. And for every $n \\ge 4$, the product of the first $n$ primes is larger than the square of the next prime.",
+   "bridge": "The claim has three parts, joined by “and”. The third part is the reason for the second one. Lean counts the primes from 0, so its prime number $n$ is the one after the first $n$ primes.",
+   "shows": "The third part of the claim, with $p_1 = 2$, $p_2 = 3$ and so on",
+   "tex": "p_{n+1}^2 < p_1 p_2 \\cdots p_n \\qquad (n \\ge 4)",
+   "lines": [
+    [
+     "theorem bonse : (∀ m, 1 < m → m < 30 → Nat.Coprime m 30 → Nat.Prime m) ∧",
+     "First part: every $m$ between 1 and 30 that has no common factor with 30 is a prime."
+    ],
+    [
+     "(∀ n, (∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m) → n ≤ 30) ∧",
+     "Second part: if a number $n$ has the same property, then $n$ is at most 30."
+    ],
+    [
+     "∀ n, 4 ≤ n → Nat.nth Nat.Prime n ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+     "Third part: for $n$ from 4 on, the square of the next prime is smaller than the product of the first $n$ primes."
+    ]
+   ],
+   "traps": [
+    "`Nat.nth Nat.Prime n` counts from 0: `Nat.nth Nat.Prime 0` is 2, and `Nat.nth Nat.Prime 4` is 11.",
+    "`Finset.range n` is the list from 0 to $n - 1$. So the product has the first $n$ primes, and the prime with the number $n$ is the next one.",
+    "The property is easy to have for very small numbers. For 0, 1 and 2 no number lies between 1 and $n$.",
+    "The second part does not say that every number up to 30 has the property. The number 10 does not have it, because of 9."
+   ],
+   "weak": [
+    "It does not list the smaller numbers with the property. A test does.",
+    "The inequality is far from sharp. A stronger one is proved in Lean elsewhere.",
+    "The mathematics is from 1893 and 1907."
+   ]
+  },
+  {
+   "id": "prime-polynomial",
+   "subject": "Whole numbers and primes",
+   "level": "school",
+   "know": "primes, powers, and what a polynomial is",
+   "words": "Let $f(n) = a_0 + a_1 n + \\dots + a_d n^d$ with whole numbers $a_0, \\dots, a_d$, where $d \\ge 1$ and $a_d \\ne 0$. Then for every $N$ there is an $n \\ge N$ such that $f(n)$ is a product of two whole numbers, both larger than 1 in size.",
+   "bridge": "The claim does not use the word “prime”. A prime is never such a product, and a prime with a minus sign is not either. So the values are not all primes, wherever one begins.",
+   "shows": "What is claimed, for every such polynomial",
+   "tex": "f(n) = \\sum_{i=0}^{d} a_i n^i,\\ d \\ge 1,\\ a_d \\ne 0 \\;\\Longrightarrow\\; \\forall N\\ \\exists n \\ge N\\ \\exists b, c \\in \\mathbb{Z}:\\ |b| > 1,\\ |c| > 1,\\ f(n) = b\\,c",
+   "lines": [
+    [
+     "theorem prime_polynomial {d : ℕ} (hd : 1 ≤ d)",
+     "Let $d$ be a whole number that is at least 1."
+    ],
+    [
+     "{a : ℕ → ℤ} (ha : a d ≠ 0)",
+     "Let $a_0, a_1, a_2, \\dots$ be whole numbers, and let $a_d$ not be 0."
+    ],
+    [
+     "(N : ℕ) :\n    ∃ n ≥ N,",
+     "Then for every $N$ there is an $n$ that is at least $N$,"
+    ],
+    [
+     "∃ b c : ℤ, 1 < |b| ∧ 1 < |c| ∧",
+     "and there are whole numbers $b$ and $c$, both larger than 1 in size,"
+    ],
+    [
+     "∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i = b * c",
+     "such that the value $a_0 + a_1 n + \\dots + a_d n^d$ is $b \\cdot c$."
+    ]
+   ],
+   "traps": [
+    "`Finset.range (d + 1)` is the list from 0 to $d$. So the sum has $d + 1$ parts.",
+    "`a` goes on for ever, but only $a_0$ to $a_d$ are used.",
+    "The letter `n` stands for 0, 1, 2 and so on, not for negative numbers.",
+    "“Not a prime” would be a weaker claim. The values 0, 1 and −1 are not primes, but they do not count here."
+   ],
+   "weak": [
+    "It does not say where the first such value is.",
+    "It is about one variable. In several variables a polynomial can have exactly the primes as its positive values.",
+    "It does not say that there are only finitely many primes among the values.",
+    "The mathematics was known. Later books give it to Goldbach, 1752."
+   ]
+  },
+  {
    "id": "hidden-orchard-squares",
    "subject": "Elementary number theory",
    "level": "school",

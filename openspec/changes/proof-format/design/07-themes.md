@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 61 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 63 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -81,7 +81,7 @@ again in the quality of the new one is decision D2.
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
 | `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
 | `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons |
-| `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
+| `hillside` | The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov. | bonse, prime-polynomial, mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
 | `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
@@ -97,6 +97,8 @@ again in the quality of the new one is decision D2.
 |---|---|---|---|---|---|
 | example-exists-prime-ge | A path of stepping stones across a meadow, outside the garden gate, running over the horizon. (dusk) | One white marker pebble: the number that the reader picks. | A small lamp on the right arm, lit cyan. | glowing-stones | erdos-889-v0-gt-1, smooth-extension, mertens-first |
 | ns-square-blowup | The potting corner at the edge of the quiet grounds: one pot, one tall wooden pole, a brick wall. (morning) | A notched measuring stick without digits. | A tiny watering can. | racing-vine | mertens-second, zeta-classical-zero-free, ns-space-short-time |
+| bonse | The open hilltop with a row of paired stone piles, seen from the side. (clear-after-rain) | A string with seven golden beads. | A small padded stone cradle. | paired-stone-piles | mertens-first, prime-polynomial, erdos-269-infinite |
+| prime-polynomial | A straight lane with a line of milestones over the back of the hill, between low hedges. (windy-forenoon) | A pacing rope with one knot for each step. | A paint brush with a wide flat head. | milestones-with-a-returning-stripe | bonse, example-exists-prime-ge, polya-vinogradov |
 | mertens-first | A straight stone staircase up the garden hill, seen from the side. (morning) | A knotted cord, to compare step and rail. | A stick of chalk. | stair-and-rail | mertens-second, mertens-third, fermat-margin |
 | mertens-second | A zigzag footpath up the same hill, further along, with a bench at every turn. The top is in haze. (golden-hour) | The walking staff, with a ribbon tied on for every turn passed. | A small flag on a stick. | path-with-flags | mertens-first, ns-square-blowup, ns-space-slow |
 | mertens-third | The sieve shed at the foot of the hill: a workbench under a tiled roof, open to the garden. (noon) | A wooden scoop. | A round hand sieve. | sieves-and-jars | erdos-835, erdos-889-v0-gt-1, mertens-first |
@@ -163,17 +165,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 41 |
+| hero | 30 | 2 | 43 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 54 |
-| scene | 0 | 0 | 70 |
+| motion | 0 | 0 | 56 |
+| scene | 0 | 0 | 72 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 119. Loops missing: 12. Stepped pictures missing: 54. Small step graphs missing on the 53 pages of the board: 211 of 273 steps.
+Rendered pictures missing: 123. Loops missing: 12. Stepped pictures missing: 56. Small step graphs missing on the 55 pages of the board: 220 of 288 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-32: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
+34: bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -189,6 +191,12 @@ Rendered pictures missing: 119. Loops missing: 12. Stepped pictures missing: 54.
 | ns-square-blowup | scene-1 | scene | M | step 1 | Turn it upside down: 1/u falls at a steady rate. |
 | ns-square-blowup | loop | loop | M | step 1 | Feel the speed-up that a still picture cannot show. |
 | ns-square-blowup | motion | motion | M | step 1 | Numbers for the same idea: 1/u comes down in a straight line while u races away. |
+| bonse | hero | hero | M | top | One quantity passes the other and stays ahead. |
+| bonse | scene-1 | scene | M | step 4 | More pots than pebbles, so some pots stay empty. |
+| bonse | motion | motion | M | step 3 | The moment when the product passes the square. |
+| prime-polynomial | hero | hero | M | top | The primes do not go on for ever, because an old factor comes back in equal steps. |
+| prime-polynomial | scene-1 | scene | M | step 3 | The old prime factors stay, and a new one comes each time. |
+| prime-polynomial | motion | motion | M | step 2 | The factor comes back at every landing. |
 | mertens-first | hero | hero | E old | top | A jumpy sum that stays near a smooth curve. |
 | mertens-first | scene-1 | scene | M | step 2 | Count the prime powers in n! one prime at a time, and compare with the size of n! itself. |
 | mertens-first | motion | motion | M | step 4 | The difference does not grow. |
