@@ -368,12 +368,12 @@ test('a browser that refuses to keep anything, or gives back nonsense, changes n
 const TESTED = { kind: 'tested', words: 'Yes: take n = 5.', tests: [{ file: 'LeanBoard/Vacuity/NumberTheory.lean', at: 'theorem chi3_primitive' }] };
 test('every statement has an example or a reason, and each test is in its Lean file', () => {
   const all = examples(), ids = g.theorems.map((t) => t.id), problems = JSON.parse(read('lean/problems.json')).problems;
-  assert.equal(ids.length, 38); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
+  assert.equal(ids.length, 39); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
   assert.throws(() => checkAll([...ids, 'new-one']), /examples\.json: new-one has no entry/);
   assert.throws(() => checkAll(ids.slice(1)), new RegExp(`${ids[0]}: there is no such statement`));
   // The kinds are those of the table that was written with the tests.
   const rows = new Map([...read('research/lean/vacuity.md').matchAll(/^\| `(\w+)` \|[^|]*\| ([^|]+?) \|/gm)].map((m) => [m[1], m[2]]));
-  assert.equal(rows.size, 38);
+  assert.equal(rows.size, 39);
   for (const p of problems.filter((x) => x.module)) { const said = rows.get(p.module); assert.equal(all[p.id].kind, /trivial/.test(said) ? 'trivial' : /^no test/.test(said) ? 'none' : 'tested', `${p.id}: ${said}`); }
 });
 
@@ -404,4 +404,14 @@ test('the example stands on the card of the whole claim and on the theorem page,
   }
   assert.equal(exampleRow('new-one'), ''); assert.throws(() => exampleNote('new-one', ''), /has no entry/);
   assert.match(all['liouville-space'].words, /^Only constant functions/);
+});
+
+test('the Lean on a card is broken into lines at every width, so that no mark is cut off', () => {
+  const css = read('site/review.css'), at = css.indexOf('main pre{white-space:pre-wrap'); assert.ok(at > 0); assert.equal((css.slice(0, at).match(/\{/g) ?? []).length, (css.slice(0, at).match(/\}/g) ?? []).length, 'the rule stands outside of any @media');
+});
+test('the link on the source card says whose Lean file it is', () => {
+  for (const p of JSON.parse(read('lean/problems.json')).problems.filter((x) => x.module && x.sourceUrl)) {
+    const n = JSON.parse(read(`lean/human/${p.id}.json`)).cards.length, page = read(`site/human-needed/${p.id}/answer/${n}/index.html`), ours = p.sourceUrl.startsWith('https://github.com/8007342/lean/');
+    assert.equal(page.includes('Our Lean file with this statement'), ours, p.id); assert.equal(page.includes('The Lean file in that collection'), !ours, p.id);
+  }
 });

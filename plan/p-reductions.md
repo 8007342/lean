@@ -1,6 +1,10 @@
 # Reductions carry polynomial time back
 
-Plan only. Prove that if `A` has a polynomial-time many-one reduction to `B`
+**State, 27 December 2026: proved** in `lean/LeanBoard/PNP/Composition.lean` (`P_of_reduces_to_P`, `PolyTimeManyOneReduces.trans`),
+with tests in `CompositionTest.lean`. Not on the board: an AI of another make has to attack it first. Others proved composition
+before us: `research/lean/composition-prior-art.md`. The text below is the plan as it was; "What comes next" is at the end.
+
+The plan was: prove that if `A` has a polynomial-time many-one reduction to `B`
 and `B` is in P, then `A` is in P. This is a closure property of the draft
 machine definitions, not a claim about P versus NP.
 
@@ -73,3 +77,24 @@ The remaining formal obligations are the output-stack growth lemma, the
 order-preserving handoff run, the exact final configuration, and the composed
 polynomial bound. Small checks should include empty `x`, empty `f x`, and a
 simple identity reduction before using the general theorem.
+
+## What comes next (a plan, nothing here is proved by us)
+
+1. **NP-hardness as a definition.** `NPHard B := ∀ A ∈ NP, PolyTimeManyOneReduces A B`, and `NPComplete B := B ∈ NP ∧ NPHard B`.
+   With `PolyTimeManyOneReduces.trans` one line gives: if `B` is hard and `B` reduces to `C`, then `C` is hard. A definition
+   alone does not show that a hard problem exists. That is the Cook–Levin theorem, a far larger piece of work, which others have.
+2. **NP is closed under reductions.** If `A` reduces to `B` by `f` and `B` is in NP with checker `R` and polynomial `p`, then `A`
+   is in NP. The checker for `A` gets `(x, w)` and asks `R (f x, w)`. Three pieces are missing:
+   - *A machine for `(x, w) ↦ (f x, w)`.* Put `w` aside, run the machine of `f` on `x`, put the pair together again.
+     `embedTMRedirectHalt` runs the machine of `f`; the passes before and after it are like those in `Composition.lean`.
+   - *Composition over the alphabet of pairs.* `compInPolyTime` wants bits between the two machines, and a pair is written in
+     `Bool ⊕ Bool`. The spare stack and the symbol in transit must be allowed any finite alphabet with at least one symbol.
+   - *The length of the certificate.* This is the trap. The bound for `A` must be a polynomial in `|x|`, for example
+     `p (|x| + c * t(|x|))`. That can be larger than `p (|f x|)`, so a longer `w` could be accepted that does not count for `B`.
+     The new checker must therefore also test `|w| ≤ p (|f x|)`, which needs a machine that counts to a polynomial.
+     Without this test the proof is wrong, not only incomplete.
+3. **Order.** The definitions and the one-line lemma, then the general alphabet, then the counting machine, then the closure.
+   Read the prior art first: open-math-agents has `np_of_reduces` and `coNP_of_reduces` at the commit named in the research note.
+
+Checks for step 2: the empty certificate; a word `f x` much shorter than `x`; the identity reduction; and a checker that accepts
+only certificates that are too long for `B`, which must give "no".

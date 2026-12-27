@@ -25,8 +25,8 @@ with matching marks, and a warning where a reader could slip. The operator, on 2
 > a fantastic place to learn LEAN and how it works :D so we shall take them from Prime larger than N, by the hand, all the way to
 > Navier Stokes, Fermats, Riehmann, and P vs NP ;)
 
-Today a theorem page tells its proof in steps of prose. 41 of 172 steps have a small graph, none has a worked example as data, the Lean
-of a step is not matched to the words, 17 of 38 theorem pages have no rendered picture, and nothing leads a newcomer from one theorem to the next.
+Today a theorem page tells its proof in steps of prose. 41 of 178 steps have a small graph, none has a worked example as data, the Lean
+of a step is not matched to the words, 18 of 39 theorem pages have no rendered picture, and nothing leads a newcomer from one theorem to the next.
 
 ## For whom
 
@@ -76,5 +76,5 @@ It replaces the part of `proof-shows` that is not built (two views, story and re
 When built: `scripts/build-pages.mjs`, `scripts/proof-page.mjs`, `scripts/pictures/`, new `scripts/proof-*.mjs`; new `site/proof.css`,
 `site/proof.js`, `site/learn/`; `lean/explain/*.md` (more lines), new `lean/proof/`, `lean/journey.json`, `lean/art/inventory.json`,
 `lean/reports.json`; `lean/human/common.json` (more signs); `.github/ISSUE_TEMPLATE/` (two forms); `CLAUDE.md` (the list of hand-written
-files, and the needs of a new theorem); `site/art/` (about 89 pictures and 12 loops, over many GPU windows).
+files, and the needs of a new theorem); `site/art/` (about 91 pictures and 12 loops, over many GPU windows).
 Twelve decisions wait for the operator or have a default: `design.md`, section 5.

@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 38 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 39 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 13 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 14 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -54,6 +54,7 @@ statement says what its title says.
 | `NS3DSameHeight` | allowed periodic start, the same at every height; `ν ≥ 0` | tested before | `HeightIndep/Test.lean`: a corkscrew that drifts, `(sin 2πy, 1, cos 2πy)` | it rises and falls, and it changes with time for every `ν ≥ 0`, proved. For `h = 1` only, every periodic flow would pass, so it matters that `h` is any real number |
 | `PeriodicUniqueness` | two solutions with the same start and force | tested here | the fading shear flow with the pressures 0 and 1 | the two pairs differ, but by the theorem itself their velocities cannot |
 | `PolyaVinogradov` | primitive character, `q > 1` | tested here | the quadratic character modulo 3 | not examined |
+| `ReductionToP` | `A` reduces to `B`; `B` in P | tested before, **trivial example only** | `PNP/CompositionTest.lean`: every `A` reduces to itself; `PNP/Test.lean`: “is the first bit 1?” is in P | the reduction is a real condition: “always yes” does not reduce to “always no”, proved. No reduction between two different problems is tested in Lean |
 | `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
 | `SmoothExtension` | smooth before `a`, all derivatives converge | tested here | `eˣ` before 0 and 0 from there on, which jumps at 0 | the function itself is not its own extension |
 | `SobolevSix` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
@@ -73,6 +74,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 38 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 39 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

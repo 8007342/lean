@@ -15,10 +15,11 @@ import { layered } from './pictures/heights.mjs';
 import { limits } from './pictures/limits.mjs';
 import { machines } from './pictures/machines.mjs';
 import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
+import { reductions } from './pictures/reductions.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

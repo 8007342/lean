@@ -1,19 +1,7 @@
+import LeanBoard.Defs.Reductions
 import LeanBoard.PNP.Wrapper
 
 namespace ComplexityClasses
-
-/-- One machine computes `f` in polynomial time, from strings of bits to strings of bits. -/
-def IsPolyTimeStringFunction (f : List Bool → List Bool) : Prop :=
-  Nonempty (Turing.TM2ComputableInPolyTime
-    (Computability.encodingList Bool).encode
-    (Computability.encodingList Bool).encode
-    f)
-
-/-- Polynomial-time many-one reducibility on binary decision problems. -/
-def PolyTimeManyOneReduces (A B : DecisionProblem) : Prop :=
-  ∃ f : List Bool → List Bool,
-    IsPolyTimeStringFunction f ∧
-    ∀ x, A x = true ↔ B (f x) = true
 
 /-- Embed a statement while redirecting any nested halt to a handoff label. -/
 def embedStmtRedirectHalt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}

@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (38 at the measured commit) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems)",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (39: the 38 of the measured commit, and reduction-to-p) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and reduction-to-p",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -2843,9 +2843,9 @@
     "a trophy"
    ],
    "neighbours": [
-    "ns-space-slow",
+    "reduction-to-p",
     "ns-periodic-uniqueness",
-    "erdos-835"
+    "ns-space-slow"
    ],
    "signature": {
     "world": "post-room",
@@ -2900,6 +2900,88 @@
      "scene": "n² and 2ⁿ for n = 5, 10, 20 and 40, as bars on a scale that folds.",
      "purpose": "What “polynomial time” keeps out.",
      "mustBeTrue": "Computed by the build with the picture type growth."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 0,
+    "missing": 6
+   }
+  },
+  "reduction-to-p": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood.",
+   "time": "rainy-morning",
+   "light": "Soft grey light through wet panes, and one small lamp over each desk.",
+   "colours": [
+    "petrol teal",
+    "card white",
+    "punch brass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a short post apron.",
+    "holds": "A white card with three pressed flowers on it: the question."
+   },
+   "macron": {
+    "arm": "A brass punch.",
+    "does": "Translates: it reads the flower card and punches a strip of paper, which goes down the slide to the second desk."
+   },
+   "together": "Tlatoāni brings a question in flowers. Nobody at the counter can answer flowers. Mācron turns it into a punched strip, and the small answering box on the second desk reads strips and shows a green or a red token.",
+   "metaphor": "The flower card is a question of A. The punched strip is the same question, turned into one of B. The answering box is the machine for B. The two in a row are one machine for A. The strip may be longer than the card, but not without limit, because each press of the punch makes only a few holes.",
+   "may": [
+    "one card with pressed flowers",
+    "one punched strip, folded in loose folds, with a clear end",
+    "an answering box with a green and a red token",
+    "the slide between the two desks"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "letters or words on the card or on the strip",
+    "a strip that runs out of the picture: that would mean without end",
+    "anything that suggests that every question is easy, or that P versus NP is answered"
+   ],
+   "neighbours": [
+    "p-in-np",
+    "fermat-margin",
+    "erdos-835"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "foreign-letters-counter",
+    "time": "rainy-morning",
+    "object": "flower-card-and-punched-strip",
+    "tlatoani": "flower-card",
+    "macron": "brass-punch"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Tlatoāni stands at the first desk and holds out the flower card. Mācron punches a paper strip. The strip lies in loose folds on the slide, and its first end has reached the answering box on the second desk, which shows a green token.",
+     "purpose": "Translate, then ask: two quick machines in a row are one quick machine.",
+     "mustBeTrue": "Two desks, one card, one strip. The strip is longer than the card, and both its ends can be seen. Exactly one token is shown. No letters or digits.",
+     "captionMust": "That the second machine is quick is a condition. The theorem does not say that it is."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Close up on the punch. Mācron has pressed three times. The strip has three groups of holes, two holes in each. The small flower card lies beside it.",
+     "purpose": "In each step a machine writes at most a fixed number of symbols. So a quick translator cannot write an enormous text.",
+     "mustBeTrue": "Three groups of holes, the same number in each. The strip ends inside the picture."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "For n = 10, 20 and 40, with p(n) = n², q(m) = m² and c = 1: the limits for the steps of the translator, for the length of the translated question, for the way between the machines, and for the steps of the second machine. Beside them, crossed out, the wrong sum p(n) + q(n).",
+     "purpose": "The second machine counts its time in the length of the translated question.",
+     "mustBeTrue": "Computed by the build with the picture type growth. For n = 10 the numbers are 100, 110, 222 and 12100, together 12422, and the wrong sum is 200."
     }
    ],
    "stepPictures": {
