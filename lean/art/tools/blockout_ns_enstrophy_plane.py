@@ -152,7 +152,7 @@ def build():
     # Tlatoāni behind the rim on the left; the root moves so that the hand is over the leaf that was just laid
     a = math.radians(HAND_ANGLE)
     laid = Vector((RINGS[-1][0] * math.cos(a), RINGS[-1][0] * math.sin(a), WATER_Z))
-    root = C.tla((-1.0, 0.95, 0), 1.12, facing=38, aim_l=(58, 4, 4), aim_r=(24, 14, 0), tail=-40, head_tilt=-4)
+    root = C.tla((-1.0, 0.95, 0), 1.12, facing=38, aim_l=(58, 4, 4), aim_r=(24, 14, 0), tail=42, head_tilt=-4)     # the tail swings out to the left, where it is seen
     cape()
     h = world("tla-hand1")
     root.location += Vector((laid.x - 0.05 - h.x, laid.y + 0.1 - h.y, 0))
@@ -197,7 +197,7 @@ if __name__ == "__main__":
     leaves, tiles, _ = build()
     bpy.context.scene.display.light_direction = Vector((-0.1, 0.3, 0.95)).normalized()      # even light from above
     C.SKY = OVERCAST
-    C.shot(NAME, (0.1, -3.0, 2.75), (0.02, 0.22, 0.52), 47)
+    C.shot(NAME, (-0.05, -3.15, 2.85), (-0.17, 0.24, 0.52), 41)
     got = measure(leaves, tiles)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)

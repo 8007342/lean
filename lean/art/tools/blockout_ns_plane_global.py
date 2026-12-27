@@ -28,7 +28,7 @@ START, DIRECTION = Vector((-1.35, -0.75, 0)), Vector((0.83, 0.56, 0)).normalized
 SIDE = Vector((-DIRECTION.y, DIRECTION.x, 0))
 COPPER, COPPER_D, OAK, OAK_D = (0.8, 0.48, 0.3), (0.62, 0.34, 0.2), (0.5, 0.33, 0.19), (0.36, 0.22, 0.13)
 RIPPLE, RIPPLE_L, RIPPLE_D = (0.36, 0.68, 0.6), (0.72, 0.88, 0.76), (0.24, 0.53, 0.5)
-EVENING, PLANK, PLANK_D, FLOOR, TOWEL = (1.0, 0.82, 0.5), (0.72, 0.52, 0.33), (0.64, 0.45, 0.28), (0.66, 0.5, 0.34), (0.96, 0.92, 0.82)
+EVENING, PLANK, PLANK_D, FLOOR, TOWEL = (1.0, 0.82, 0.5), (0.72, 0.52, 0.33), (0.64, 0.45, 0.28), (0.66, 0.5, 0.34), (0.95, 0.74, 0.36)
 
 
 def amplitude(a0, wave, s):
@@ -64,10 +64,10 @@ def tray():
 
 
 def water():
-    """A height field in strips of flat colour: crests light, troughs dark, so that the ripples can be read."""
+    """A height field, shaded by its slope in many small steps as if lit from the side: water, not striped cloth."""
     n, step = int(LENGTH / 0.0125), 0.0125
     z0 = TOP - 0.05
-    groups = {RIPPLE_L: [], RIPPLE: [], RIPPLE_D: []}
+    tones, steps, groups = (RIPPLE_D, RIPPLE, RIPPLE_L), 24, {}
     vs = []
     for i in range(n + 1):
         s = i * step
@@ -76,7 +76,11 @@ def water():
     for i in range(n):
         s = (i + 0.5) * step
         slope = (height(s + 0.004) - height(s - 0.004)) / 0.008
-        groups[RIPPLE_L if slope < -0.05 else RIPPLE_D if slope > 0.05 else RIPPLE].append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
+        t = 1 - math.tanh(2.2 * slope)                       # 0 dark, 1 middle, 2 light
+        t = round(t / 2 * steps) / steps * 2
+        a, b, f = (tones[0], tones[1], t) if t <= 1 else (tones[1], tones[2], t - 1)
+        c = tuple(round(x + (y - x) * f, 4) for x, y in zip(a, b))
+        groups.setdefault(c, []).append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1))
     for k, (c, faces) in enumerate(groups.items()):
         me = bpy.data.meshes.new(f"water{k}")
         me.from_pydata(vs, [], faces)
@@ -105,7 +109,7 @@ def room():
         plant(f"pot{j}", x, 5.15, 0.78, r, h)
     plant("floorpot", -2.35, 1.6, 0, 0.26, 0.38)
     plant("frontpot", 1.75, -0.75, 0, 0.24, 0.34)
-    C.basket("basket", -2.0, 0.55, 0.0, 0.2, 0.28)
+    C.basket("basket", 2.6, 0.2, 0.0, 0.2, 0.28)
 
 
 def plant(name, x, y, z, r, h):
@@ -123,17 +127,35 @@ def world(name):
 
 def comb(at_hand, ang):
     """A wooden comb with wide and narrow teeth, at rest in the hand."""
-    parts = [S.box("comb-back", (0, 0, 0), (0.34, 0.03, 0.06), OAK, bevel=0.01)]
+    parts = [S.box("comb-back", (0, 0, 0), (0.34, 0.03, 0.06), OAK_D, bevel=0.01)]
     x, k = -0.155, 0
     while x < 0.16:
-        parts.append(S.box(f"tooth{k}", (x, 0, -0.07), (0.022 if x < 0 else 0.009, 0.02, 0.09), OAK, bevel=0.002))
+        parts.append(S.box(f"tooth{k}", (x, 0, -0.07), (0.022 if x < 0 else 0.009, 0.02, 0.09), OAK_D, bevel=0.002))
         x += 0.052 if x < 0 else 0.021
         k += 1
     root = bpy.data.objects.new("comb", None)
     bpy.context.scene.collection.objects.link(root)
     for o in parts:
         o.parent = root
+    root.scale = (1.3,) * 3
     root.location, root.rotation_euler = at_hand, (0, math.radians(-8), math.radians(ang))
+
+
+def hull(p, ang):
+    """A cork boat with a pointed bow, a flat stern and a raised edge."""
+    half = [(0.36, 0.0), (0.27, 0.075), (0.14, 0.135), (-0.02, 0.155), (-0.16, 0.14), (-0.24, 0.105)]
+    ring = half + [(x, -y) for x, y in reversed(half[1:])]
+    a = math.radians(ang)
+    turn = lambda x, y, z, f: (p.x + f * (x * math.cos(a) - y * math.sin(a)), p.y + f * (x * math.sin(a) + y * math.cos(a)), p.z + z)
+    n = len(ring)
+    vs = [turn(x, y, z, f) for z, f in ((-0.02, 0.72), (0.1, 1.0), (0.1, 0.86), (0.065, 0.84)) for x, y in ring]
+    faces = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(3) for i in range(n)]
+    me = bpy.data.meshes.new("boat")
+    me.from_pydata(vs, [], faces + [tuple(range(n - 1, -1, -1))])
+    o = bpy.data.objects.new("boat", me)
+    bpy.context.scene.collection.objects.link(o)
+    o.data.materials.append(S.mat((0.8, 0.58, 0.36)))
+    C.poly("deck", [turn(x, y, 0.066, 0.845) for x, y in ring], (0.93, 0.78, 0.56))
 
 
 def check():
@@ -155,18 +177,16 @@ def build():
     assert crest > gone, "the boat is where only the long wave is left"
     p = at(crest, 0.02, TOP - 0.05 + height(crest))
     ang = math.degrees(math.atan2(DIRECTION.y, DIRECTION.x))
-    boat = S.sphere("boat", p + Vector((0, 0, 0.03)), (0.24, 0.16, 0.06), (0.82, 0.63, 0.42))
-    boat.rotation_euler = (0, 0, math.radians(ang))
-    S.cyl("deck", p + Vector((0, 0, 0.07)), 0.13, 0.03, (0.9, 0.74, 0.52))
+    hull(p, ang)
     C.mac(p + Vector((0, 0, 0.085)), 0.46, facing=-28, aim_r=(30, 40, 0), aim_l=(30, 40, 0), mood="happy")
     # Tlatoāni at the near end, behind the tray, a towel over one shoulder, the comb at rest
     q = at(0.72, HALF + 0.42, 0)
-    C.tla(q, 1.2, facing=14, aim_r=(52, 6, 4), aim_l=(64, 12, -8), tail=55, head_turn=12)
-    comb(world("tla-hand-1") + Vector((0.02, -0.05, -0.02)), 20)
+    C.tla(q, 1.2, facing=14, aim_r=(78, 24, 0), aim_l=(40, 14, 0), tail=48, head_turn=12)
+    comb(world("tla-hand-1") + Vector((0.03, -0.06, -0.03)), 6)      # held clear above the rim, teeth down, at rest
     body = bpy.data.objects["tla-body"]
-    for k, (y, z, t) in enumerate(((-0.13, 0.52, 14), (0.0, 0.69, 88), (0.13, 0.54, 166))):
-        o = S.box(f"tla-towel{k}", (0, 0, 0), (0.13, 0.02, 0.3 if k != 1 else 0.24), TOWEL, bevel=0.008)
-        o.parent, o.location, o.rotation_euler = body, (0.16, y, z), (math.radians(-t if k != 1 else 90), 0, 0)
+    for k, (y, z, t) in enumerate(((-0.215, 0.53, 14), (-0.03, 0.735, 88), (0.15, 0.54, 166))):
+        o = S.box(f"tla-towel{k}", (0, 0, 0), (0.14, 0.025, 0.38 if k != 1 else 0.34), TOWEL, bevel=0.008)
+        o.parent, o.location, o.rotation_euler = body, (0.13, y, z), (math.radians(-t if k != 1 else 90), 0, 0)
     return gone, left, crest
 
 
@@ -185,7 +205,7 @@ if __name__ == "__main__":
     os.makedirs(C.OUT, exist_ok=True)
     facts = build()
     bpy.context.scene.display.light_direction = Vector((0.6, 0.45, 0.5)).normalized()       # low sun along the tray
-    C.shot(NAME, (0.1, -3.4, 2.5), (0.12, 0.6, 0.62), 40)
+    C.shot(NAME, (-0.05, -3.7, 2.65), (-0.18, 0.5, 0.6), 35)
     got = measure(*facts)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
