@@ -1,0 +1,53 @@
+# Draft for .github/ISSUE_TEMPLATE/page-problem.yml. The pages fill the fields theorem, where, version and kind in through the
+# address (scripts/proof-report.mjs, FIELDS). Keep the ids the same: a test checks it. Design: openspec/changes/proof-format/design/05-bugs.md.
+name: Something on a page is wrong
+description: An explanation, a picture, an animation, a credit or the page itself on https://lean.tlatoani.net is wrong or broken.
+title: "Page problem: "
+labels: ["page-problem"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. **This issue is public, and so is your GitHub name.** The first four fields were filled in by the page.
+
+        If the *Lean statement* says something else than the page claims, please use the form “This statement does not match” instead.
+  - type: input
+    id: theorem
+    attributes:
+      label: Page or theorem
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page
+  - type: textarea
+    id: version
+    attributes:
+      label: Version
+      description: "Filled in by the page: the commit."
+      render: text
+  - type: input
+    id: kind
+    attributes:
+      label: Kind
+      description: "One of: explanation wrong, example wrong, picture wrong, animation wrong, how to read the Lean is wrong, credit missing or wrong, page broken, hard to use, other."
+    validations:
+      required: true
+  - type: textarea
+    id: differs
+    attributes:
+      label: What is wrong?
+      description: "For a picture: what it shows, and what would be true. For a credit: who should be named, with a link and a date. For a broken page: your browser, the width of the window, and what you did."
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: "Stronger: a proposed fix (optional)"
+      description: "The sentence as it should read, the right number, the link to the earlier work, or a sketch in words of the right picture."
+  - type: input
+    id: credit
+    attributes:
+      label: May our public record name you, and how?
+      description: Leave this empty if you do not want to be named there.

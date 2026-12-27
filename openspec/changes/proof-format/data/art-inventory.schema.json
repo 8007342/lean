@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Themes and inventory of pictures and animations",
+ "type": "object",
+ "required": ["about", "measured", "kinds", "status", "vocabulary", "worlds", "themes"],
+ "properties": {
+  "themes": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": ["page", "world", "place", "time", "light", "colours", "tlatoani", "macron", "together", "metaphor", "may", "mayNot", "neighbours", "signature", "items"],
+    "properties": {
+     "page": { "enum": ["theorem", "journey", "home", "human-needed", "findings", "graph", "centilean", "fermat-margin", "millennium"] },
+     "world": { "type": "string", "description": "A key of worlds." },
+     "colours": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "type": "string" } },
+     "tlatoani": { "type": "object", "required": ["wears", "holds"] },
+     "macron": { "type": "object", "required": ["arm", "does"] },
+     "may": { "type": "array", "minItems": 1 },
+     "mayNot": { "type": "array", "minItems": 2 },
+     "neighbours": { "type": "array", "minItems": 3, "maxItems": 3, "description": "The three themes with which this one is most easily confused. Each is a key of themes, or an item written as <theme>-<item id>." },
+     "signature": {
+      "type": "object", "required": ["world", "place", "time", "object", "tlatoani", "macron"],
+      "description": "Six short words in lower case with hyphens. The rule of distance (design/07-themes.md, section 2) is tested on these.",
+      "additionalProperties": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+     },
+     "stepPictures": { "type": "object", "required": ["steps", "have", "missing"], "description": "Theorem pages only. Steps of lean/explain/<id>.md, and how many have a figure: line." },
+     "items": {
+      "type": "array", "minItems": 1,
+      "items": {
+       "type": "object",
+       "required": ["id", "kind", "status", "where", "scene", "purpose", "mustBeTrue"],
+       "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "kind": { "enum": ["hero", "scene", "station", "loop", "motion"] },
+        "status": { "enum": ["exists", "remake", "missing"] },
+        "quality": { "enum": ["hq", "old"], "description": "Needed when status is exists." },
+        "reason": { "type": "string", "description": "Needed when status is remake." },
+        "where": { "type": "string" },
+        "scene": { "type": "string" },
+        "purpose": { "type": "string" },
+        "mustBeTrue": { "type": "string" }
+       },
+       "allOf": [
+        { "if": { "properties": { "status": { "const": "exists" } } }, "then": { "required": ["quality"] } },
+        { "if": { "properties": { "status": { "const": "remake" } } }, "then": { "required": ["reason"] } }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}
