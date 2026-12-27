@@ -1416,6 +1416,47 @@
       }
     },
     {
+      "id": "ns-spin-grows-smooth",
+      "title": "Spin can grow without end, and still nothing breaks",
+      "status": "statement",
+      "latex": "v=\\bigl(\\sin 2\\pi y,\\,0,\\,\\sin 2\\pi(x-t\\sin 2\\pi y)\\bigr):\\qquad 4\\pi^2t\\ \\le\\ \\max_{x}|\\operatorname{curl}v(x,t)|\\ \\le\\ 4\\pi^2(t+1)\\quad\\text{for all } t\\ge 0",
+      "source": "Known example; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpinGrowsSmooth.lean",
+      "notes": "Dimension 3, periodic flow, viscosity 0, no outside force, all times t from 0 on. The statement says that there is such a flow; the formula shows the one in the proof. The spin is the length of the curl, which is twice the speed of turning. It is one flow without friction, so it is not the Clay problem.",
+      "decl": "ClayNavierStokes.spin_grows_smooth",
+      "module": "SpinGrowsSmooth",
+      "plain": "Picture water in layers that slide over each other. Some of it also rises and some sinks, in a pattern of stripes. The layers pull these stripes thinner and thinner. So rising water comes closer and closer to sinking water, and the water spins harder and harder. The theorem says that the greatest spin passes every number as time goes on. And still the flow stays smooth for ever. Its spin grows about like a straight line: at every time it has a finite value. A breakdown would need something infinite at a finite time. So a growing spin alone does not mean that a flow breaks. This is one flow in space, without friction, that nothing pushes from outside. In the plane it cannot happen: there the greatest spin never grows.",
+      "known": "Known mathematics. Claude Bardos and Edriss Titi write that Ronald DiPerna and Andrew Majda introduced this kind of flow in 1987. They also write that V. I. Yudovich used it to show that the spin grows to infinity, in a paper of 2000. We could not open the paper of 1987. The theorem is about one flow without friction, so it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 26 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the files on fluids. The nearest find is by Benjamin Frohman, dated 10 November 2026. It has sliding layers as an exact flow, with the exact greatest spin. There nothing rises or sinks, so the spin never grows. Other projects have flows whose spin gets infinite at a finite time. That is a breakdown, and this is the opposite. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short: the flow has a formula.",
+        "made": "Proved by Claude (Anthropic), an AI. The flow was a test for another theorem of ours before. We asked Antigravity (Google), an AI of another make, to attack the proof. When this was written, on 27 December 2026, there was no answer yet. A subagent of Claude made the search and wrote this page.",
+        "links": [
+          {
+            "label": "Our search, and the sources",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/spin-grows-prior-art.md",
+            "note": "Which projects, the nearest finds, and which papers we could open."
+          },
+          {
+            "label": "Bardos and Titi, 2010",
+            "url": "https://arxiv.org/abs/0906.2029",
+            "note": "Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations. It has this flow with its formula. We read these parts of the version on arXiv."
+          },
+          {
+            "label": "Yudovich, 2000",
+            "url": "https://doi.org/10.1063/1.1287066",
+            "note": "On the loss of smoothness of the solutions of the Euler equations. We read the summary only. It speaks of infinite growth of the vorticity."
+          },
+          {
+            "label": "DiPerna and Majda, 1987",
+            "url": "https://doi.org/10.1007/BF01214424",
+            "note": "Oscillations and concentrations in weak solutions of the incompressible fluid equations. We could not open it. Bardos and Titi say that it introduced this flow."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-certificate",
       "title": "An approximate flow can show that the exact one lasts for ever",
       "status": "statement",

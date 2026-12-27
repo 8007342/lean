@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (47: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (48: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -2244,6 +2244,87 @@
     "steps": 6,
     "have": 1,
     "missing": 5
+   }
+  },
+  "ns-spin-grows-smooth": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The felt maker’s corner beside the bath house, with a long low table.",
+   "time": "quiet-forenoon",
+   "light": "Even white light from a high window.",
+   "colours": [
+    "magenta",
+    "undyed wool",
+    "charcoal"
+   ],
+   "tlatoani": {
+    "wears": "A felt coat with thin magenta stripes.",
+    "holds": "A striped scarf, pulled long between both hands."
+   },
+   "macron": {
+    "arm": "A flat wooden pusher.",
+    "does": "Pushes the felt strips along the table, each by its own amount."
+   },
+   "together": "Mācron slides the strips, and the painted stripes get thinner. Tlatoāni counts them and looks for a tear. There is none.",
+   "metaphor": "The strips are the layers, and the painted stripes are the rising and the sinking water. Sliding makes the stripes thin, and nothing tears. Felt can tear in the end, and this flow cannot: the picture stops there.",
+   "may": [
+    "one row of felt strips side by side, with stripes painted across them",
+    "one striped scarf",
+    "one flat pusher"
+   ],
+   "mayNot": [
+    "a torn cloth: nothing breaks here",
+    "a storm or a whirl with one centre",
+    "a thermometer (ns-plane-max-spin)",
+    "letters or numbers on the felt"
+   ],
+   "neighbours": [
+    "ns-plane-max-spin",
+    "ns-space-same-height",
+    "ns-space-spin"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "felt-makers-corner",
+    "time": "quiet-forenoon",
+    "object": "sliding-felt-strips",
+    "tlatoani": "striped-scarf",
+    "macron": "flat-pusher"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The long table from above and from the side. The felt strips are shifted against each other like a wave, and the painted stripes run across them, thin and close. Tlatoāni pulls the scarf long. Mācron pushes one strip.",
+     "purpose": "Thinner and thinner, and nothing tears.",
+     "mustBeTrue": "The stripes go on without a gap from strip to strip. Nothing is torn.",
+     "captionMust": "This is one flow, without friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Three small tables in a row with the same felt. On the first the strips are even, on the second shifted a little, on the third shifted much.",
+     "purpose": "Sliding makes the stripes thin.",
+     "mustBeTrue": "The strips have the same length on all three tables. The painted stripes are thinnest on the third."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The three squares of the figure as one moving picture, from the time 0 to 3, with the greatest spin as a rising line beside it.",
+     "purpose": "The spin grows and has a value at every time.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-spin-grows-smooth-stripes.lua and ns-spin-grows-smooth-line.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 2,
+    "missing": 4
    }
   },
   "ns-plane-frictionless": {
