@@ -181,7 +181,8 @@ theorem trouble_only_early_log {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → S
   nlinarith [mul_le_mul_of_nonneg_left h2 (by positivity : 0 ≤ 2 * nu)]
 
 /-- For one start: a smooth solution for ever exists exactly if one exists on some `[0, T)` with
-`T > (∫ ‖u₀‖²) / (2 ν³)`. So for this start the question is about a finite stretch of time. It stays open. -/
+`T > (∫ ‖u₀‖²) / (2 ν³)`. So for this start the question is about a finite stretch of time. Whether every
+start has one is not settled. -/
 theorem global_iff_past_early {nu : ℝ} (hnu : 0 < nu) (u₀ : Space 3 → Space 3) :
     (∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) ↔
       ∃ T v p, (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T ∧
