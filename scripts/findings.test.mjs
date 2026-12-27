@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { days, elsewhereCounts, noneFound } from './site-findings.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -53,6 +54,40 @@ test('what is not claimed stands on the findings and on the home page', () => {
   const t = text(page);
   for (const s of ['No Millennium problem is proved here.', 'We are behind the best.', 'Not that we can show.', 'What this does not show', 'does not mean that ours was the first']) assert.ok(t.includes(s), s);
   for (const p of F.prove.predictions.filter((x) => x.verdict === 'failed')) assert.ok(page.includes(p.got.slice(0, 20)), p.idea);
+});
+
+test('the sentence about proofs elsewhere counts every proof exactly once', () => {
+  const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  const total = (s) => [...s.matchAll(/For (\w+)(?: of them)? /g)].reduce((a, [, w]) => a + (words.includes(w) ? words.indexOf(w) : Number(w)), 0);
+  const checked = problems.filter((p) => p.check);
+  assert.equal(total(noneFound(problems)), checked.length);
+  assert.equal(elsewhereCounts(problems).reduce((a, n) => a + n, 0), checked.length);
+  // The same on the two pages, beside the number of proofs that each of them names.
+  assert.ok(text(home).includes(`Here are ${checked.length} proofs`));
+  for (const h of [home, page]) assert.ok(text(h).includes(noneFound(problems)));
+  // Every kind has its own words, and a new kind without words stops the build.
+  const as = (...kinds) => kinds.map((formal, i) => ({ ...checked[i], elsewhere: { formal } }));
+  assert.equal(total(noneFound(as('exists', 'stronger', 'part', 'none', 'unknown'))), 5);
+  assert.throws(() => noneFound(as('exists', 'new kind')), /in no group/);
+});
+
+test('the page says how old its numbers are, and the days come from the data', () => {
+  assert.equal(days(['2026-12-27', '2026-12-23', '2026-12-27T10:00:00Z']), '23 and 27 December 2026');
+  assert.equal(days(['2026-12-22', '2026-12-23', '2026-12-27']), '22, 23 and 27 December 2026');
+  assert.equal(days(['2026-12-30', '2027-01-02']), '30 December 2026 and 2 January 2027');
+  assert.equal(days(['2026-12-22']), '22 December 2026');
+  const t = text(page), checked = problems.filter((p) => p.check), report = JSON.parse(read('lean/check-report.json'));
+  assert.ok(t.includes(`the last full kernel check was on ${days([report.checkedAt])}`));
+  assert.ok(t.includes(`the proofs of others on ${days(checked.map((p) => p.elsewhere.searched).filter(Boolean))}`));
+  assert.ok(t.includes(`were measured on ${days([F.search, F.prove, F.speed].flatMap((x) => x.measured))}`));
+  assert.doesNotMatch(t, /as of \d/i);
+  // The notes behind the numbers name the same days.
+  const [, month, a, b] = read(F.search.stats.source).match(/Runs of (\d{4}-\d\d)-(\d\d) and (\d\d)/);
+  assert.deepEqual(F.search.measured, [`${month}-${a}`, `${month}-${b}`]);
+  for (const s of F.speed.steps) {
+    const row = read(F.speed.source).split('\n').find((l) => /^\| 20/.test(l) && l.includes(`| ${s.before} s | ${s.after} s`));
+    assert.ok(row && F.speed.measured.includes(row.slice(2, 12)), s.name);
+  }
 });
 
 test('all checked theorems are in the table and on the progress page', () => {

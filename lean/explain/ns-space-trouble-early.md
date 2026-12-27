@@ -35,11 +35,16 @@ lean: global_of_slow_moment
 
 Now use [the theorem on flows with little steepness](ref:paper-ns-space-slow). It says: if the total steepness at the start is at most $\nu^2$, then a smooth flow goes on for ever. Take the flow at the moment $s$ as a new start. From there one smooth solution lasts for ever.
 
-The two theorems measure the steepness in two ways. The one here is never smaller than the one there, so the condition fits.
+The two theorems measure the steepness in two ways. Look at one place in the flow, and take one step of length $1$ at a time:
+
+- **On this page,** the step goes along each side of the box in turn. $S$ adds up the squares of these three changes of the velocity.
+- **In the other theorem,** the step may go in any direction. Only the direction with the largest change counts, and that change is squared.
+
+Here “change” means the derivative in that direction. The second number is never larger than the first, by the Cauchy–Schwarz inequality. Both are then added up over the box. So if $S \le \nu^2$, the condition of the other theorem holds too. Our file proves this step in Lean.
 
 ## One flow, not two
 
-There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it has the velocity of the given one. The pressures may differ by a number that depends on the time.
+There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it has the velocity of the given one. The pressures need not be the same. Only differences of pressure between places push the flow. So at each moment one may add a number to the pressure, the same number at every place, and the flow does not notice.
 
 Nothing is assumed about the time $T$ itself. That the flow stays bounded near $T$ comes out of the proof.
 
@@ -56,7 +61,9 @@ The numbers here are worked out by hand from the formulas in the Lean. Take wate
 
 That is not early at all. But [the flow comes to rest](ref:paper-ns-comes-to-rest), and it does so quickly. If the proof uses this too, the time becomes
 $$\frac{1 + \ln(4\pi^2 E'/\nu^2)}{8\pi^2\nu}.$$
-Here $E'$ is the energy without the mean velocity, and $4\pi^2E'$ is at least $\nu^2$. For the same water this gives about $4$ days. [This form is proved in Lean too](ref:paper-early-more), as a second theorem in our files.
+Here $E'$ is the energy without the mean velocity. This form is for a start with $4\pi^2E' \ge \nu^2$. That is one of two cases, and not a law for all flows. In the other case, $4\pi^2E' < \nu^2$, the logarithm is left out, and the time is $1/(8\pi^2\nu)$. The theorem in Lean has both cases in one formula: it takes the larger of $1$ and $4\pi^2E'/\nu^2$.
+
+The water is in the first case. For it this gives about $4$ days. [This form is proved in Lean too](ref:paper-early-more), as a second theorem in our files.
 
 [Toromi](ref:paper-toromi-endpoint) has a better number in the first formula. By our own conversion its time is about $E/(742\,\nu^3)$. For the same water that is about $430\,000$ years. We did not see the form with the logarithm there.
 

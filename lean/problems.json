@@ -186,7 +186,7 @@
     },
     {
       "id": "erdos-269-infinite",
-      "title": "Erdős 269: the infinite-P case is irrational",
+      "title": "Erdős 269: with infinitely many primes, the sum is irrational",
       "status": "statement",
       "latex": "P \\text{ an infinite set of primes} \\implies \\sum_{n\\ge 1} \\frac{1}{[a_1,\\dots,a_n]} \\notin \\mathbb{Q}",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
@@ -882,7 +882,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "For flows in space that repeat, this was proved in Lean before us. The project is A pulso, by Adam Hyland. The proof is dated 26 December 2026, less than a day before ours. It covers every start, small or not, for as long as the flow lasts. In other units, its rate is the same as ours. It takes the viscosity 1 and the mean velocity 0. Its main step, the exact balance of the energy, is in the project Toromi, by the same author, dated 10 December 2026. Other viscosities above 0 and other mean velocities follow on paper. The project theorem-b, by Konstantinos Tsantakos, had the theorem for small starts by 2 September 2026. That theorem also says that the flow exists for all times. Ours assumes the flow. What ours adds is every dimension, and every viscosity and mean velocity at once, in the definitions of Clay’s problem. For other dimensions we found no formal proof on 27 December 2026. We first wrote here that we had found none for every smooth flow. That was wrong. Our search had looked at A pulso by words only. An AI agent (Claude) found the theorem when it read the files. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "For flows in space that repeat, this was proved in Lean before us. The project is A pulso, by Adam Hyland. The proof is dated 26 December 2026, less than a day before ours. It covers every start, small or not, for as long as the flow lasts. Its box has side 2π, and ours has side 1. If we change its lengths to ours, its rate is our rate. It takes the viscosity 1 and the mean velocity 0. Its main step, the exact balance of the energy, is in the project Toromi, by the same author, dated 10 December 2026. Other viscosities above 0 and other mean velocities follow on paper. The project theorem-b, by Konstantinos Tsantakos, had the theorem for small starts by 2 September 2026. That theorem also says that the flow exists for all times. Ours assumes the flow. What ours adds is every dimension, and every viscosity and mean velocity at once, in the definitions of Clay’s problem. For other dimensions we found no formal proof on 27 December 2026. We first wrote here that we had found none for every smooth flow. That was wrong. Our search had looked at A pulso by words only. An AI agent (Claude) found the theorem when it read the files. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. Another subagent of Claude wrote this page. Then Codex, an AI of another make (OpenAI), read the sources of the statement and the proof. It found nothing that stands against the statement. It did not make a second proof.",
         "links": [
           {
@@ -1416,6 +1416,47 @@
       }
     },
     {
+      "id": "ns-spin-grows-smooth",
+      "title": "Spin can grow without end, and still nothing breaks",
+      "status": "statement",
+      "latex": "v=\\bigl(\\sin 2\\pi y,\\,0,\\,\\sin 2\\pi(x-t\\sin 2\\pi y)\\bigr):\\qquad 4\\pi^2t\\ \\le\\ \\max_{x}|\\operatorname{curl}v(x,t)|\\ \\le\\ 4\\pi^2(t+1)\\quad\\text{for all } t\\ge 0",
+      "source": "Known example; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpinGrowsSmooth.lean",
+      "notes": "Dimension 3, periodic flow, viscosity 0, no outside force, all times t from 0 on. The statement says that there is such a flow; the formula shows the one in the proof. The spin is the length of the curl, which is twice the speed of turning. It is one flow without friction, so it is not the Clay problem.",
+      "decl": "ClayNavierStokes.spin_grows_smooth",
+      "module": "SpinGrowsSmooth",
+      "plain": "Picture water in layers that slide over each other. Some of it also rises and some sinks, in a pattern of stripes. The layers pull these stripes thinner and thinner. So rising water comes closer and closer to sinking water, and the water spins harder and harder. The theorem says that the greatest spin passes every number as time goes on. And still the flow stays smooth for ever. Its spin grows about like a straight line: at every time it has a finite value. A breakdown would need something infinite at a finite time. So a growing spin alone does not mean that a flow breaks. This is one flow in space, without friction, that nothing pushes from outside. In the plane it cannot happen: there the greatest spin never grows.",
+      "known": "Known mathematics. Claude Bardos and Edriss Titi write that Ronald DiPerna and Andrew Majda introduced this kind of flow in 1987. They also write that V. I. Yudovich used it to show that the spin grows to infinity, in a paper of 2000. We could not open the paper of 1987. The theorem is about one flow without friction, so it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 26 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the files on fluids. The nearest find is by Benjamin Frohman, dated 10 November 2026. It has sliding layers as an exact flow, with the exact greatest spin. There nothing rises or sinks, so the spin never grows. Other projects have flows whose spin gets infinite at a finite time. That is a breakdown, and this is the opposite. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short: the flow has a formula.",
+        "made": "Proved by Claude (Anthropic), an AI. The flow was a test for another theorem of ours before. Antigravity (Google), an AI of another make, attacked the proof on 27 December 2026 and found no gap. We changed two sentences of the description after its report. A subagent of Claude made the search and wrote this page.",
+        "links": [
+          {
+            "label": "Our search, and the sources",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/spin-grows-prior-art.md",
+            "note": "Which projects, the nearest finds, and which papers we could open."
+          },
+          {
+            "label": "Bardos and Titi, 2010",
+            "url": "https://arxiv.org/abs/0906.2029",
+            "note": "Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations. It has this flow with its formula. We read these parts of the version on arXiv."
+          },
+          {
+            "label": "Yudovich, 2000",
+            "url": "https://doi.org/10.1063/1.1287066",
+            "note": "On the loss of smoothness of the solutions of the Euler equations. We read the summary only. It speaks of infinite growth of the vorticity."
+          },
+          {
+            "label": "DiPerna and Majda, 1987",
+            "url": "https://doi.org/10.1007/BF01214424",
+            "note": "Oscillations and concentrations in weak solutions of the incompressible fluid equations. We could not open it. Bardos and Titi say that it introduced this flow."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-certificate",
       "title": "An approximate flow can show that the exact one lasts for ever",
       "status": "statement",
@@ -1481,7 +1522,7 @@
       "elsewhere": {
         "formal": "stronger",
         "searched": "2026-12-27",
-        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. NavierStokesAndEuler has a version without compact support, and a HOL Light project has it with constant 4.",
+        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. Our theorem is for flows that are zero outside a bounded region. The project NavierStokesAndEuler does not need that. There it is enough that the integral of the squared speed is finite. A project in HOL Light, another proof language, gives a number for the constant. Its inequality is the one with roots: the sixth root of ∫|u|⁶ is at most 4 times the square root of ∫|Du|². Ours says only that some constant exists.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -1522,7 +1563,7 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "This was proved in Lean before, several times. Two of these proofs use the same machines as ours, from Mathlib. The one by AItoBit is dated 25 September 2026, and the collection of Google DeepMind links to it. The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines, the same way to write two strings as one, and the same bound for the hint. Other Lean projects have the theorem for tape machines. Complexitylib is one of them, and had it by March 2026. In Isabelle it is part of Frank Balbach’s work on the Cook–Levin theorem, an entry of 2023. In Rocq it is in the complexity library of Saarland University, for another model of computation. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "text": "This was proved in Lean before, several times. Two of these proofs use the same machines as ours, from Mathlib. The one by AItoBit is dated 25 September 2026, and the collection of Google DeepMind links to it. The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines as ours. The machine that checks a yes gets the question and the hint as one string, with a mark on each symbol. This too is the same in both. So is the limit for the length of the hint: a polynomial in the length of the question. Other Lean projects have the theorem for tape machines. Complexitylib is one of them, and had it by March 2026. In Isabelle it is part of Frank Balbach’s work on the Cook–Levin theorem, an entry of 2023. In Rocq it is in the complexity library of Saarland University, for another model of computation. We searched public code on GitHub by words, and read statements. We built none of it.",
         "made": "Proved here by GitHub Copilot, an AI agent. It wrote the definitions and built the machine that skips the hint. Claude wrote the plan in steps. Antigravity reviewed the definitions and found no wrong one. A subagent of Claude moved the proof to its place, added a test and wrote this page. Copilot’s notes do not name the two earlier proofs with the same machines. They do name the collection that links to one of them. We compared the code of our proof with both, line by line. Only everyday lines are the same, such as an import.",
         "links": [
           {

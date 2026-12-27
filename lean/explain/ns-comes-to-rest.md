@@ -10,7 +10,7 @@ It holds in the plane, in space, and in every other dimension $n$.
 
 The flow is assumed. The theorem does not say that a smooth flow lasts. In space that is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here is true either way: it speaks about the times before a breakdown, if there is one.
 
-This is known mathematics. In Lean, others had it before us for flows in space. [A pulso, by Adam Hyland](ref:paper-apulso-decay), has it for every start, with viscosity $1$ and mean velocity $0$. [Theorem-b](ref:paper-theorem-b-decay) has it for small starts. In other units, both rates are the same as ours. Ours adds every dimension, and says it for every viscosity and every mean velocity at once.
+This is known mathematics. In Lean, others had it before us for flows in space. [A pulso, by Adam Hyland](ref:paper-apulso-decay), has it for every start, with viscosity $1$ and mean velocity $0$. [Theorem-b](ref:paper-theorem-b-decay) has it for small starts. Both use a box of side $2\pi$, and there the energy falls like $e^{-2\nu t}$. Our box has side $1$, so it is $2\pi$ times shorter. In a shorter box everything fades faster, by the square of this number: $2\nu\cdot(2\pi)^2 = 8\pi^2\nu$. So the rates are the same. A proof for viscosity $1$ covers every $\nu > 0$ on paper, with another unit of time. Ours adds every dimension, and says it for every viscosity and every mean velocity at once.
 
 The plan: find out what friction takes away in each moment, and show that this is at least a fixed share of what is left.
 
@@ -24,7 +24,12 @@ So friction does not stop the wind. It stops only the differences from the wind.
 ## What friction takes away
 lean: energy_balance
 
-How fast does $F$ change? The part where the flow carries itself along adds up to zero over the box. So does the pressure. This is [the cancellation of the energy](ref:paper-ns-energy-cancellation). Only friction is left:
+How fast does $F$ change? The equation has three parts that could change it. Two of them add nothing, because the flow has no sources and repeats:
+
+- **The flow carries itself along.** This only moves the stirring from one place to another. What leaves the box on one side comes in on the other.
+- **The pressure pushes.** What it gives in one place, it takes away in another.
+
+Each of the two adds up to zero over the box. That is [another theorem of this site](ref:paper-ns-energy-cancellation). Only friction is left:
 $$F'(t) = -2\nu\,S(t), \qquad S = \sum_i \int_{[0,1)^n} |\partial_i v|^2\,dx.$$
 $S$ is the total steepness: how strongly the velocity changes from place to place. This is an equation and not only a bound. So $F$ never grows, and it falls quickly where the flow is steep.
 
@@ -35,7 +40,9 @@ Could the stirring be large and the steepness tiny? Then friction would do almos
 $$4\pi^2 F \le S.$$
 The reason is simple. A flow that is not the same everywhere has to go up and down again within a length of $1$. The gentlest way to do that is one sine wave across the box.
 
-The proof writes the flow as [a sum of waves](ref:fourier-modes-space). Each derivative multiplies a wave by $2\pi k_i$. The constant wave, $k = 0$, is the mean velocity, and it is taken away. Every other wave has $|k|^2 \ge 1$. This fact is called [the Poincaré–Wirtinger inequality](ref:poincare-wirtinger).
+The proof writes the flow as [a sum of waves](ref:fourier-modes-space). Each wave has a list of whole numbers $k = (k_1, \dots, k_n)$. The number $k_i$ counts how often the wave goes up and down along side $i$ of the box, and its sign gives the direction. The derivative in direction $i$ makes the wave $2\pi|k_i|$ times as large. So a wave with the share $a$ in $F$ has the share $4\pi^2|k|^2 a$ in $S$, where $|k|^2 = k_1^2 + \dots + k_n^2$.
+
+The wave with $k = 0$ is the same everywhere. It is the mean velocity, and it is taken away. Every other wave has $|k|^2 \ge 1$, so its share in $S$ is at least $4\pi^2 a$. This fact is called [the Poincaré–Wirtinger inequality](ref:poincare-wirtinger).
 
 ## The same share in the same time
 lean: comes_to_rest

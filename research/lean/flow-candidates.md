@@ -31,7 +31,7 @@ were known to us by name, and nobody had read their theorems. The other rows wer
 | **L. Circulation is kept** (Kelvin), without friction. | Yes: [Tau Ceti][ci], 1 Dec. 2026. Any flow with bounded steepness, so also repeating ones. | The paths of the particles. 400–600 | A lovely picture (smoke rings), but done, and in general form. |
 | **M. In the plane without friction, the total squared spin is kept.** | Whole plane: [Tau Ceti][ca]. Repeating: none found. | Integrate `vorticity_carried`. 60–120 | A good remark on the page of C, not a page of its own. |
 | **N. Without friction the film can run backwards.** | None found as a theorem about flows. | Change signs; no analysis. 60–120 | Strong contrast with A: friction gives time its direction. |
-| **O. Spin can grow without end, and still nothing breaks.** | The example is known (DiPerna–Majda shear flow; [Bardos–Titi][bt], 2010). In Lean as a theorem: ours only, in `HeightIndep/Test.lean`; none found elsewhere. | State it well; `stretch_spin` is proved. 30–60 | Growth is not breakdown. It stops a common wrong idea. |
+| **O. Spin can grow without end, and still nothing breaks.** | The example is known (DiPerna–Majda shear flow; [Bardos–Titi][bt], 2010, who credit the growing spin to Yudovich, 2000; see `spin-grows-prior-art.md`). In Lean as a theorem: ours only, in `HeightIndep/Test.lean`; none found elsewhere. | State it well; `stretch_spin` is proved. 30–60 | Growth is not breakdown. It stops a common wrong idea. |
 
 Smaller finds: that the fluid keeps its volume is in [Tau Ceti][vo]. We looked at Poincaré's return theorem for steady flows (400–600 lines, none found), but
 it needs the paths of the particles too.

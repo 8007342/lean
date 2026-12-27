@@ -10,18 +10,34 @@ export const findings = () => JSON.parse(read('lean/findings.json'));
 // "23 December 2026" on every computer: a Node with only the American locale would write "December 23, 2026".
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const day = (iso) => { const d = new Date(iso); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+// Some days in one phrase: "23 and 27 December 2026", "30 December 2026 and 2 January 2027".
+export function days(list) {
+  const all = [...new Set(list.map((d) => d.slice(0, 10)))].sort();
+  return all.map((d, i) => { const next = all[i + 1]; return next?.slice(0, 7) === d.slice(0, 7) ? String(Number(d.slice(8))) : day(d); })
+    .reduce((s, d, i) => (i === 0 ? d : `${s}${i === all.length - 1 ? ' and' : ','} ${d}`), '');
+}
 // Plain text with formulas between dollar signs.
 const tex = (s) => s.split('$').map((t, i) => (i % 2 ? math(t) : esc(t))).join('');
 const num = (n) => n.toLocaleString('en-US');
 const pct = (x) => `${(100 * x).toFixed(1)} %`;
 const pts = (x) => `${x < 0 ? '−' : '+'}${Math.abs(100 * x).toFixed(1)}`;
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
-// How many of the checked theorems have a Lean proof elsewhere, and for how many we found none.
-export function noneFound(problems) {
+// How many of the checked theorems have a Lean proof elsewhere, all of it or a part, and for how many we found none.
+// Every checked theorem is in exactly one group, so that the numbers in the sentence add up to the number of proofs.
+const GROUPS = [
+  [['exists', 'stronger'], () => 'the same result, or a stronger one, is proved in Lean elsewhere'],
+  [['part'], () => 'we found only a part, or a special case, in Lean elsewhere'],
+  [['none'], () => 'we found no other Lean proof'],
+  [['unknown'], () => 'we have not searched yet'],
+];
+export function elsewhereCounts(problems) {
   const list = problems.filter((p) => status(p).id === 'checked');
-  const n = (...k) => list.filter((p) => k.includes(p.elsewhere.formal)).length;
-  const none = n('none');
-  return `For ${n('exists', 'stronger')} of them the same result, or a stronger one, is proved in Lean elsewhere.${none ? ` For ${word(none)} we found no other Lean proof.` : ''}`;
+  for (const p of list) if (!GROUPS.some(([k]) => k.includes(p.elsewhere.formal))) throw new Error(`${p.id}: "${p.elsewhere.formal}" is in no group of the sentence about proofs elsewhere`);
+  return GROUPS.map(([k]) => list.filter((p) => k.includes(p.elsewhere.formal)).length);
+}
+export function noneFound(problems) {
+  const counts = elsewhereCounts(problems);
+  return GROUPS.map(([, say], i) => [counts[i], say]).filter(([n]) => n).map(([n, say], i) => `For ${word(n)}${i ? '' : ' of them'} ${say()}.`).join(' ');
 }
 export const word = (n) => words[n] ?? num(n);
 const upper = (s) => s[0].toUpperCase() + s.slice(1);
@@ -109,11 +125,15 @@ export function findingsPage(problems, th, data, shell) {
     return `<div class="cmp" role="img" aria-label="${esc(title)}. ${esc(arms.map(([k, l]) => `${l}: ${sum(k)} seconds in all`).join('; '))}. The table below has every run."><p class="ctitle">${esc(title)}</p><p class="legend">${arms.map(([, l, c]) => `<span><i class="${c}"></i>${esc(l)}</span>`).join('')}</p>
 ${rows.map(([, n, v]) => arms.map(([k, , c], i) => `<div class="crow${i ? ' next' : ''}"><span class="name">${i ? '' : esc(n)}</span><span class="ctrack"><span class="hb ${c}" style="width:${(100 * v[k] / maxS).toFixed(1)}%"></span></span><span class="val">${v[k]} s</span></div>`).join('\n')).join('\n')}</div>`; };
   const A = V.agents;
+  // The page has numbers of different ages, and says which is which. All the days come from the data.
+  const checkedOn = day(report.checkedAt), searchedOn = days(checked.map((p) => p.elsewhere.searched).filter(Boolean));
+  const measuredOn = days([S, P, V].flatMap((x) => x.measured));
   const failed = P.predictions.filter((p) => p.verdict === 'failed').length;
 
   const body = `<main id="main" class="wide find">
-<header class="fhead"><p class="kicker">Findings, as of ${day(F.asOf)}</p><h1>What we found, and how it compares</h1>
-<p class="lead">Two things are on this site: Lean proofs of ${checked.length} known theorems, and measurements of the tools that helped to write them. This page puts each beside what others have done, and says where we are behind.</p></header>
+<header class="fhead"><p class="kicker">Findings</p><h1>What we found, and how it compares</h1>
+<p class="lead">Two things are on this site: Lean proofs of ${checked.length} known theorems, and measurements of the tools that helped to write them. This page puts each beside what others have done, and says where we are behind.</p>
+<p class="small">The numbers are not all of the same age. <strong>The theorems</strong> are counted again whenever this page is built, and the last full kernel check was on ${checkedOn}. We looked for the proofs of others on ${searchedOn}. <strong>Our tools</strong> were measured on ${measuredOn}, when there were fewer theorems. Those numbers are not updated. The published numbers of others were read on ${day(F.othersRead)}.</p></header>
 ${picture('findings', '(min-width:60rem) 40rem, 100vw') ? `<figure class="scene fpic">${picture('findings', '(min-width:60rem) 40rem, 100vw')}<figcaption>Two baskets: what others have, and what is ours. We keep them apart.</figcaption></figure>` : ''}
 <div class="note"><p><strong>No new mathematics is claimed.</strong> Every theorem here was known. <strong>${unread(problems)}</strong> No Millennium problem is proved here. Each number of ours comes from a small number of runs on one computer.</p>
 ${legendOrigin()}</div>
@@ -121,7 +141,7 @@ ${legendOrigin()}</div>
 
 <section id="glance"><h2>At a glance</h2><div class="glance">
 <div><p class="big">${checked.length}</p><p><strong>known theorems have a Lean proof here</strong> that the Lean kernel replayed. ${noneFound(problems)} ${origin('here')}</p><p><a href="#theorems">The table</a></p></div>
-<div><p class="big">${a1.n10} → ${a2.n10}</p><p><strong>questions of ${all.questions} for which our search shows the right lemma</strong> in its first ten, since we added a second model. ${origin('measured')} Without the rule that lets the search refuse, it is 624 → 667. The best published system is well ahead. ${origin('known')}</p><p><a href="#search">The comparison</a></p></div>
+<div><p class="big">${a1.n10} → ${a2.n10}</p><p><strong>questions of ${all.questions} for which our search shows the right lemma</strong> in its first ten, since we added a second model. ${origin('measured')} The search may also say that it found nothing close enough, and then a right answer can stay hidden. If it must always show a list, it is ${all.search.first_raw.n10} → ${all.search.fused_raw.n10}. The best published system is well ahead. ${origin('known')}</p><p><a href="#search">The comparison</a></p></div>
 <div><p class="big">238 → 234 s</p><p><strong>to prove four theorems, without and with that better search on offer.</strong> No agent used it, so this says nothing about its effect. ${origin('measured')}</p><p><a href="#proving">What failed</a></p></div>
 <div><p class="big">${V.steps[2].before} → ${V.steps[2].after} s</p><p><strong>to replay the proofs in the kernel</strong> while we work. The slow check still decides what counts as proved. ${origin('measured')}</p><p><a href="#speed">Before and after</a></p></div>
 </div></section>
@@ -130,7 +150,7 @@ ${legendOrigin()}</div>
 <p>${origin('known')} for the mathematics, ${origin('here')} for the Lean proof. <em>Lean</em> is a language in which a computer can check a proof. Its <em>kernel</em> is the small program that decides. <em>Mathlib</em> is Lean’s common library of mathematics, and our proofs build on it. Together they have ${num(lines)} lines and ${num(lemmas)} lemmas and theorems.</p>
 <div class="cmp" role="img" aria-label="Lean proofs elsewhere: ${esc(kinds.map((k) => `${FORMAL[k]}: ${by(k).length}`).join('; '))}."><p class="ctitle">Is there a Lean proof elsewhere? ${checked.length} theorems</p>
 ${kinds.map((k) => `<div class="crow long"><span class="name">${esc(FORMAL[k])}</span><span class="ctrack"><span class="hb k1" style="width:${(100 * by(k).length / checked.length).toFixed(1)}%"></span></span><span class="val">${by(k).length}</span></div>`).join('\n')}</div>
-<p class="small">We searched on 23 and 27 December 2026. Then an AI agent of another make tried to refute the result, and found earlier proofs that we had missed. For proofs elsewhere we read the statement and looked for gaps in the source, but built none of them. Where we found no other proof, that does not mean that ours was the first. ${src('plan/prior-art.md', 'How we searched, and where we could not')}. A year in the table is that of the theorem. The reference beside it is a page for a general reader, most often on Wikipedia, that we opened on ${day(F.asOf)}, and not always the original paper.</p>
+<p class="small">We searched on ${searchedOn}. Then an AI agent of another make tried to refute the result, and found earlier proofs that we had missed. For proofs elsewhere we read the statement and looked for gaps in the source, but built none of them. Where we found no other proof, that does not mean that ours was the first. ${src('plan/prior-art.md', 'How we searched, and where we could not')}. A year in the table is that of the theorem. The reference beside it is a page for a general reader, most often on Wikipedia, that we opened, and not always the original paper.</p>
 ${reviewCall(problems)}
 ${kinds.map((k) => `<h3>${esc(FORMAL[k])} <span class="count">${by(k).length}</span></h3>
 ${table(['Theorem', 'The known result', 'In Lean elsewhere', 'Our proof'], by(k).map(row), 'theorems')}`).join('\n')}
@@ -194,7 +214,7 @@ ${table(['Agent', 'No search tool', 'With some search tools', 'With the best one
 ${V.steps.map((s) => `<div class="crow"><span class="name">${esc(s.name)}</span><span class="ctrack">${[0.1, 1, 10, 100].map((g) => `<i class="gl" style="left:${x(g)}%"></i>`).join('')}<i class="bridge" style="left:${x(s.after)}%;width:${(x(s.before) - x(s.after)).toFixed(1)}%"></i><i class="pt k0" style="left:${x(s.before)}%"></i><i class="pt k1" style="left:${x(s.after)}%"></i></span><span class="val">${s.before} → ${s.after}</span></div>`).join('\n')}
 <div class="crow scale" aria-hidden="true"><span class="name"></span><span class="ctrack">${[0.1, 1, 10, 100].map((g) => `<span style="left:${x(g)}%">${g} s</span>`).join('')}</span><span class="val"></span></div></div>
 ${more('The same numbers as a table', table(['Step', 'Before', 'After', 'What changed'], V.steps.map((s) => [esc(s.name), secs(s.before), secs(s.after), esc(s.how)])))}
-<p>The full check has not become fast: ${V.full.seconds} s for ${V.full.proofs} proofs, and about ${V.full.minutesNow} minutes today, with the false proofs that it must refuse. The two replays were compared on ${V.compared.verdicts} verdicts and never disagreed. That is an alarm bell, not a proof. ${src(V.source, 'How it was measured')}.</p>
+<p>The full check has not become fast: ${V.full.seconds} s for ${V.full.proofs} proofs, and about ${V.full.minutesNow} minutes with the false proofs that it must refuse. We measured this on ${days(V.measured)}. Now there are ${checked.length} proofs, and we have not put a newer time here. The two replays were compared on ${V.compared.verdicts} verdicts and never disagreed. That is an alarm bell, not a proof. ${src(V.source, 'How it was measured')}.</p>
 <h3>Several agents at once</h3>
 ${table(['Run', 'Time', 'Tokens'], [
     ['A zero-free region of zeta, four parts: one agent', `${A.one.seconds} s`, num(A.one.tokens)],
