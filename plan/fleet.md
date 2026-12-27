@@ -286,3 +286,21 @@ core was in Lean before (`mirror_invariant`, 24 November 2026), and the page say
 - Lesson: test flows that only fade keep every symmetry without the theorem. A test should fail, or at least be hard, without the claim.
 - Next: Clay's text of 23 December on the pages for Riemann and for Birch and Swinnerton-Dyer (`work/4165-clay`); candidates outside the flows (Antigravity, `work/4166-cand`).
 - Waiting for the operator: the page on flows and P versus NP (`work/4136-join`), the picture licence, the choice of pictures.
+
+### 12:55 UTC: 51 theorems
+
+Live (`main` b2aba757, 873 pages compared, 0 differ). Two that are not about flows, both after a proposal by Antigravity:
+
+- `anning-erdos` (idea by Antigravity, proved by Claude, attacked by Antigravity). In Lean before us: `zblore/fc-anning-erdos`, 7 November 2026. Ours adds a bound.
+- `hidden-orchard-squares` (proved by Antigravity, attacked by Claude). None found in Lean before.
+- The prize pages quote Clay from Clay's own site; the Birch and Swinnerton-Dyer page has the claims of 19 and 25 December. Their descriptions follow the date of the data now (found by Antigravity's reader's test).
+- Lesson: "we could not read it" must be tried once more by another way before it goes into a locked statement. The proof was public under another name.
+
+In work:
+
+| What | Who | Branch |
+|---|---|---|
+| NP closed under "or" and "and": proved, locked, built here. Open: attack on the second half, cards, page | Antigravity, Claude | `work/4184-nrel` |
+| Only squares fit on graph paper (Scherrer 1946) | Antigravity proves, Claude attacks | `work/4181-scho` |
+| Search for earlier work on both | Claude | `work/4182-ssrc`, `work/4183-nent` |
+| Swarm 2.3 to 2.7 | Codex, asked for a sign of life at 12:47 | `work/4044-swrm` |
