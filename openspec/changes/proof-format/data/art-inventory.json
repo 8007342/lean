@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (44: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (45: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -2000,6 +2000,88 @@
     "steps": 7,
     "have": 1,
     "missing": 6
+   }
+  },
+  "ns-film-backwards": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A dark room beside the bath house, with a white wall and a lantern that throws pictures on it.",
+   "time": "film-night",
+   "light": "Only the lantern beam, with dust in it, and the pale picture on the wall.",
+   "colours": [
+    "slate grey",
+    "lantern cream",
+    "silver"
+   ],
+   "tlatoani": {
+    "wears": "A long grey coat with the collar turned up.",
+    "holds": "A strip of film against the light, with three pictures on it."
+   },
+   "macron": {
+    "arm": "A small crank.",
+    "does": "Turns the crank of the lantern, first one way and then the other."
+   },
+   "together": "Mācron runs the strip forwards, then backwards. Tlatoāni looks at the wall and cannot say which way was the right one.",
+   "metaphor": "The strip is the flow, and the crank is time. Without friction both directions show a flow that obeys the equations. The room says nothing about how to start such a flow by hand.",
+   "may": [
+    "one strip of film with three pictures of a wave",
+    "one lantern with one crank",
+    "a wave on the wall",
+    "an empty bench"
+   ],
+   "mayNot": [
+    "a cup of tea or a glass that breaks: these have friction or are no fluid",
+    "a clock with an arrow in one direction",
+    "a hand mirror (ns-space-helicity)",
+    "letters or numbers on the film"
+   ],
+   "neighbours": [
+    "ns-comes-to-rest",
+    "ns-plane-frictionless",
+    "ns-space-helicity"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "lantern-room",
+    "time": "film-night",
+    "object": "film-strip-and-lantern",
+    "tlatoani": "film-strip",
+    "macron": "lantern-crank"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The dark room from the side. The lantern throws a smooth wave on the wall. Mācron has the crank in his hand. Tlatoāni holds the end of the strip against the beam and compares it with the wall.",
+     "purpose": "The same film, in both directions.",
+     "mustBeTrue": "The three pictures on the strip show the same wave, moved along a little each time. Nothing on the wall shows which way the film runs.",
+     "captionMust": "This is about flows without friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two strips lie side by side on the bench. On the second one the pictures come in the opposite order, and each wave is turned upside down.",
+     "purpose": "The velocity has to turn as well.",
+     "mustBeTrue": "The second strip is the first in the opposite order, with each wave turned upside down."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact flow of the figure, forwards from the time 0 to 1/4, and then the film run backwards.",
+     "purpose": "Both directions obey the equations.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-film-backwards-strips.lua. Backwards, the wave is turned upside down and moves to the left."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
    }
   },
   "ns-plane-frictionless": {
