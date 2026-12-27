@@ -40,7 +40,7 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/erdos-1084-easy-upper-d2/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/erdos-1084-easy-upper-d2/compare/">2 Compare</a></li><li><a href="/human-needed/erdos-1084-easy-upper-d2/answer/">3 Answer</a></li></ol></nav>
 <h1>Erdős 1084: easy upper bound in the plane</h1>
 <p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
-<p>You should know points and distances in the plane. About 10 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p>You should know points and distances in the plane. About 20 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
 <h2>In everyday words</h2>
 <div class="says"><div><p class="lead">Put n points in the plane, no two closer than 1. Count the pairs that are exactly 1 apart. However you place the points, there are fewer than 3n such pairs.</p>
 <p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Seven points, each with a circle of width 1. Two circles touch exactly when their points are 1 apart. Here there are 12 such pairs, fewer than 3 times 7." focusable="false">
@@ -84,7 +84,25 @@
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
-<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>⨆ k, …</code></dt><dd>The supremum over all <span class="keep"><math><mi>k</mi></math>:</span> the smallest value that is not exceeded for any <span class="keep"><math><mi>k</mi></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>{x ∈ S | …}</code></dt><dd>Those <math><mi>x</mi></math> in <math><mi>S</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>ℝ≥0∞</code></dt><dd>The real numbers from 0 on, with infinity added.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>#S</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>s.sym2</code></dt><dd>The pairs of things from <span class="keep"><math><mi>s</mi></math>,</span> without an order. A thing paired with itself is one of them.</dd></div>
+<div><dt><code>dist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> a real number.</dd></div>
+<div><dt><code>edist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> as a number from 0 to infinity.</dd></div>
+<div><dt><code>s.Pairwise R</code></dt><dd>The relation <math><mi>R</mi></math> holds between any two different things in <span class="keep"><math><mi>s</mi></math>.</span></dd></div>
+<div><dt><code>ℝ^ d</code></dt><dd>Space with <math><mi>d</mi></math> dimensions and the usual distance. This is a name, not a power.</dd></div>
+<div><dt><code>(v · t)</code></dt><dd>The dot marks the input that stays open: <code>(v · t)</code> is the function <span class="keep"><math><mrow><mi>x</mi><mo>↦</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 </details>
 <details class="signs"><summary>The definitions in Lean</summary>
 <p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>

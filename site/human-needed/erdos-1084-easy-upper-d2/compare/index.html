@@ -49,9 +49,29 @@
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
-<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>⨆ k, …</code></dt><dd>The supremum over all <span class="keep"><math><mi>k</mi></math>:</span> the smallest value that is not exceeded for any <span class="keep"><math><mi>k</mi></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>{x ∈ S | …}</code></dt><dd>Those <math><mi>x</mi></math> in <math><mi>S</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>ℝ≥0∞</code></dt><dd>The real numbers from 0 on, with infinity added.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>#S</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>s.sym2</code></dt><dd>The pairs of things from <span class="keep"><math><mi>s</mi></math>,</span> without an order. A thing paired with itself is one of them.</dd></div>
+<div><dt><code>dist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> a real number.</dd></div>
+<div><dt><code>edist x y</code></dt><dd>The distance between <math><mi>x</mi></math> and <span class="keep"><math><mi>y</mi></math>,</span> as a number from 0 to infinity.</dd></div>
+<div><dt><code>s.Pairwise R</code></dt><dd>The relation <math><mi>R</mi></math> holds between any two different things in <span class="keep"><math><mi>s</mi></math>.</span></dd></div>
+<div><dt><code>ℝ^ d</code></dt><dd>Space with <math><mi>d</mi></math> dimensions and the usual distance. This is a name, not a power.</dd></div>
+<div><dt><code>(v · t)</code></dt><dd>The dot marks the input that stays open: <code>(v · t)</code> is the function <span class="keep"><math><mrow><mi>x</mi><mo>↦</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 </details>
 <h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
 <p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>
 <p><code>s.sym2</code> is the set of unordered pairs from <code>s</code>, including each point paired with itself. The filter keeps the pairs at distance exactly 1, so a point paired with itself, at distance 0, drops out. <code>#</code> counts.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of unitDistNum in Lean"><code><span class="h3">/-- The number of pairs of points of a finite set `s` in a metric space that are distance 1 apart.</span>
 <span class="h3">-/</span>
@@ -66,6 +86,7 @@
 <span class="h3">points in `ℝ^d` make. -/</span>
 <span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> f</span> (d n : ℕ) : ℕ :=
   ⨆ (s : Finset (ℝ^ d)) (_ : s.card = n) (_ : IsSeparated' <span class="h1">1</span> (s : Set (ℝ^ d))), unitDistNum s</code></pre>
+</details>
 <h2>Easy to miss</h2>
 <ul><li><strong>In Lean, the supremum of an unbounded set of natural numbers is 0</strong>, and the bound would then be true for a bad reason. Here <math><mi>n</mi></math> points have at most <math><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo fence="true">)</mo></mrow></math> pairs, so the supremum is a real maximum. We checked in Lean that <math><mi>f</mi></math> is at least the count of every allowed set.</li></ul>
 <details><summary>The exact text, for people who read Lean</summary>
@@ -74,6 +95,6 @@
 <span class="h6">  sorry</span></code></pre>
 <p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
 <p>Files: <a href="https://github.com/8007342/lean/blob/063218684778309258a0967f2beb854ecd1cb74d/lean/LeanBoard/Statements/Erdos1084EasyUpperD2.lean">Erdos1084EasyUpperD2.lean</a>, <a href="https://github.com/8007342/lean/blob/063218684778309258a0967f2beb854ecd1cb74d/lean/LeanBoard/Defs/Erdos1084.lean">Erdos1084.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
-<p class="on"><a class="btn go" href="/human-needed/erdos-1084-easy-upper-d2/answer/">Next: 3 questions</a> <a href="/human-needed/erdos-1084-easy-upper-d2/">Back: the claim</a></p>
+<p class="on"><a class="btn go" href="/human-needed/erdos-1084-easy-upper-d2/answer/">Next: 10 questions</a> <a href="/human-needed/erdos-1084-easy-upper-d2/">Back: the claim</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/erdos-1084-easy-upper-d2/">the proof, explained</a>.</p></footer>
 </body></html>
