@@ -40,7 +40,7 @@
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/erdos-835/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/erdos-835/compare/">2 Compare</a></li><li><a href="/human-needed/erdos-835/answer/">3 Answer</a></li></ol></nav>
 <h1>Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</h1>
 <p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
-<p>You should know the chromatic number of a graph. About 10 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p>You should know the chromatic number of a graph. About 15 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
 <h2>In everyday words</h2>
 <div class="says"><div><p class="lead">Take all the k-element subsets of 2k objects, and colour them so that two subsets differing by a single swap get different colours. For k from 3 to 8, k + 1 colours are never enough.</p>
 <p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A small case: the six pairs from {1, 2, 3, 4}. Two are joined when they share one number. Opposite pairs share none, so three colours are enough here." focusable="false">
@@ -78,7 +78,13 @@
 <details class="signs"><summary>What do the signs mean?</summary>
 <dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
 <div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
-<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div></dl>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>{s : A // …}</code></dt><dd>Those <math><mi>s</mi></math> of the kind <math><mi>A</mi></math> for which the condition after <code>//</code> holds.</dd></div>
+<div><dt><code>#S</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>S ∩ T</code></dt><dd>What is in both sets.</dd></div>
+<div><dt><code>G.chromaticNumber</code></dt><dd>The least number of colours for the vertices of the graph <span class="keep"><math><mi>G</mi></math>,</span> if joined ones must differ. It may be infinity.</dd></div></dl>
 </details>
 <details class="signs"><summary>The definitions in Lean</summary>
 <p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: Liouville’s theorem in every dimension · Human Needed</title><meta name="description" content="Step 3 of 3. Three questions: yes, no or not sure.">
+<title>The function and its space: Liouville’s theorem in every dimension · Human Needed</title><meta name="description" content="Question 1 of 7. Is f defined on all of n-dimensional space, with real values, for every n?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#455a64;--ad:#b0c4ce"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,51 +38,43 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/liouville-space/">1 The claim</a></li><li><a href="/human-needed/liouville-space/compare/">2 Compare</a></li><li><a href="/human-needed/liouville-space/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">Liouville’s theorem in every dimension</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Is this Liouville’s theorem for harmonic functions as you know it?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. Is the assumption that f is smooth acceptable, given that we say so?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Is the order of “there is M” and “for all x” right?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>Let <math><mi>f</mi></math> be a smooth real function on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> everywhere, and let <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math> for some <span class="keep"><math><mi>M</mi></math>.</span> Then <math><mi>f</mi></math> is constant. This holds for every <span class="keep"><math><mi>n</mi></math>.</span></p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- A smooth function on `n`-dimensional space whose Laplacian is 0 everywhere, and which is bounded, is constant. -/</span>
-<span class="h2">theorem</span><span class="h4"> liouville_space</span> {n : ℕ} {f : EuclideanSpace ℝ (Fin n) → ℝ} (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
-    (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p><a href="/human-needed/liouville-space/compare/">All the explanations</a></p></details>
+<p class="kicker">Liouville’s theorem in every dimension. <strong>Question 1 of 7</strong>, a piece of the claim</p>
+<h1>The function and its space</h1>
+<div class="far" aria-hidden="true"><i style="width:14%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><b>a</b>&#8288;Let <math><mi>n</mi></math> be a natural number</mark> and let <mark class="m-b"><b>b</b>&#8288;<math><mrow><mi>f</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo>→</mo><mi>ℝ</mi></mrow></math> be a function on the whole space.</mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> liouville_space</span> <mark class="m-a"><b>a</b>{n : ℕ}</mark> <mark class="m-b"><b>b</b>{f : EuclideanSpace ℝ (Fin n) → ℝ}</mark> (hf : ContDiff ℝ ∞ f) (hΔ : ∀ x, Δ f x = <span class="h1">0</span>)
+    (hb : ∃ M, ∀ x, |f x| ≤ M) : ∀ x y, f x = f y</code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>Fin n</code> is the set <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math>,</span> so a point of <code>EuclideanSpace ℝ (Fin n)</code> has <math><mi>n</mi></math> real coordinates. The word <code>EuclideanSpace</code> stands for the usual distance, the root of the sum of squares. The Laplacian belongs to this distance.</p>
+<figure class="pic"><svg viewBox="0 0 320 62" role="img" aria-label="Full dots: 0, 1, 2, 3, 4, 5, 6, 7 and 8. The line goes on to the right without end."><path class="line" d="M23.0 24 H43.3"/><g class="dot"><circle cx="15.0" cy="24" r="8.0"/></g><text x="15.0" y="50" text-anchor="middle" class="num">0</text><path class="line" d="M59.3 24 H79.5"/><g class="dot"><circle cx="51.3" cy="24" r="8.0"/></g><text x="51.3" y="50" text-anchor="middle" class="num">1</text><path class="line" d="M95.5 24 H115.8"/><g class="dot"><circle cx="87.5" cy="24" r="8.0"/></g><text x="87.5" y="50" text-anchor="middle" class="num">2</text><path class="line" d="M131.8 24 H152.0"/><g class="dot"><circle cx="123.8" cy="24" r="8.0"/></g><text x="123.8" y="50" text-anchor="middle" class="num">3</text><path class="line" d="M168.0 24 H188.3"/><g class="dot"><circle cx="160.0" cy="24" r="8.0"/></g><text x="160.0" y="50" text-anchor="middle" class="num">4</text><path class="line" d="M204.3 24 H224.5"/><g class="dot"><circle cx="196.3" cy="24" r="8.0"/></g><text x="196.3" y="50" text-anchor="middle" class="num">5</text><path class="line" d="M240.5 24 H260.8"/><g class="dot"><circle cx="232.5" cy="24" r="8.0"/></g><text x="232.5" y="50" text-anchor="middle" class="num">6</text><path class="line" d="M276.8 24 H297.0"/><g class="dot"><circle cx="268.8" cy="24" r="8.0"/></g><text x="268.8" y="50" text-anchor="middle" class="num">7</text><path class="line" d="M313.0 24 H318"/><g class="dot"><circle cx="305.0" cy="24" r="8.0"/></g><text x="305.0" y="50" text-anchor="middle" class="num">8</text></svg>
+<figcaption>Full dots are the whole numbers. The first one is 0. The line goes on to the right without end.</figcaption></figure>
 
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20Liouville%E2%80%99s%20theorem%20in%20every%20dimension&amp;theorem=Liouville%E2%80%99s%20theorem%20in%20every%20dimension%20(liouville-space)&amp;commit=1612c17ccd8d32ed1f417fa1004d887c0d26e5d0&amp;hash=LeanBoard%2FStatements%2FLiouvilleSpace.lean%2081f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf&amp;answers=1.%20Is%20this%20Liouville%E2%80%99s%20theorem%20for%20harmonic%20functions%20as%20you%20know%20it%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20the%20assumption%20that%20f%20is%20smooth%20acceptable%2C%20given%20that%20we%20say%20so%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20the%20order%20of%20%E2%80%9Cthere%20is%20M%E2%80%9D%20and%20%E2%80%9Cfor%20all%20x%E2%80%9D%20right%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: Liouville’s theorem in every dimension
-https://lean.tlatoani.net/human-needed/liouville-space/
-Commit: 1612c17ccd8d32ed1f417fa1004d887c0d26e5d0
-Hash:
-LeanBoard/Statements/LiouvilleSpace.lean 81f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf
-
-1. Is this Liouville’s theorem for harmonic functions as you know it?
-Yes / no / not sure: 
-
-2. Is the assumption that f is smooth acceptable, given that we say so?
-Yes / no / not sure: 
-
-3. Is the order of “there is M” and “for all x” right?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/1612c17ccd8d32ed1f417fa1004d887c0d26e5d0/lean/LeanBoard/Statements/LiouvilleSpace.lean">LiouvilleSpace.lean</a>, fingerprint <code title="81f30c39b82d3b5e70fa692833635fdaf3ce6bce0d3ea2ee35c6ce020af09ebf">81f30c39b82d…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/liouville-space/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <math><mi>f</mi></math> be a smooth real function on <math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with <math><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>f</mi><mo>=</mo><mn>0</mn></mrow></math> everywhere, and let <math><mrow><mi>|</mi><mi>f</mi><mi>|</mi><mo>≤</mo><mi>M</mi></mrow></math> for some <span class="keep"><math><mi>M</mi></math>.</span> Then <math><mi>f</mi></math> is constant. This holds for every <span class="keep"><math><mi>n</mi></math>.</span></p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>|a|</code></dt><dd>The absolute value of <span class="keep"><math><mi>a</mi></math>:</span> its distance from 0.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>ContDiff ℝ m f</code></dt><dd><math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> that is every order. <code>ContDiffOn</code> asks it on one set only.</dd></div>
+<div><dt><code>Δ f x</code></dt><dd>The Laplacian of <math><mi>f</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the sum of the second derivatives in perpendicular directions.</dd></div></dl>
+<p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>{n : ℕ}</code></p><p>In Lean the natural numbers start at 0, not at 1.</p><p>For <math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math> the space is a single point, and there every function is constant.</p></div>
+<section class="ask"><h2>Is f defined on all of n-dimensional space, with real values, for every n?</h2>
+<div id="card" data-js hidden data-key="8a8b8880ce53c2c2" data-n="1" data-next="/human-needed/liouville-space/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/liouville-space/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/liouville-space/compare/">Back: compare</a> <a href="/human-needed/liouville-space/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/liouville-space/">the proof, explained</a>.</p></footer>
 </body></html>

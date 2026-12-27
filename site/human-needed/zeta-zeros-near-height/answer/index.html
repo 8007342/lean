@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: How many zeros zeta has near a given height · Human Needed</title><meta name="description" content="Step 3 of 3. Four questions: yes, no or not sure.">
+<title>One constant for all heights: How many zeros zeta has near a given height · Human Needed</title><meta name="description" content="Question 1 of 9. Is C chosen before T, so that one C serves every real T from 2 on?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#6b3fa0;--ad:#c4a3f0"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,57 +38,48 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/zeta-zeros-near-height/">1 The claim</a></li><li><a href="/human-needed/zeta-zeros-near-height/compare/">2 Compare</a></li><li><a href="/human-needed/zeta-zeros-near-height/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">How many zeros zeta has near a given height</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Is the window right: Re s ≥ 1/2 and Im s within 1/2 of T?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. Is it clear enough that each zero counts once, whatever its multiplicity?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Is “at most C log T zeros near height T” a fair name for this?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>4. Is T ≥ 2 a sensible start?</legend><div class="choices" data-js hidden><label><input type="radio" name="q4" value="Yes"> Yes</label><label><input type="radio" name="q4" value="No"> No</label><label><input type="radio" name="q4" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>There is a constant <math><mi>C</mi></math> such that for every real <span class="keep"><math><mrow><mi>T</mi><mo>≥</mo><mn>2</mn></mrow></math>,</span> the set of zeros <math><mi>s</mi></math> of <math><mi>ζ</mi></math> with <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math> and <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>−</mo><mi>T</mi><mi>|</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math> is finite and has at most <math><mrow><mi>C</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>T</mi></mrow></math> elements. A multiple zero counts once.</p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- One constant `C` works for every height `T ≥ 2`: the zeros `s` of the Riemann zeta function with `1/2 ≤ Re s` and</span>
-<span class="h3">`|Im s - T| ≤ 1/2` are finite in number, and there are at most `C log T` of them. Each zero is counted once. -/</span>
-<span class="h2">theorem</span><span class="h4"> zeta_zeros_near_height</span> : ∃ C : ℝ, ∀ T : ℝ, <span class="h1">2</span> ≤ T →
+<p class="kicker">How many zeros zeta has near a given height. <strong>Question 1 of 9</strong>, a piece of the claim</p>
+<h1>One constant for all heights</h1>
+<div class="far" aria-hidden="true"><i style="width:11%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>There is <mark class="m-a"><b>a</b>&#8288;one real number <math><mi>C</mi></math></mark> that works for <mark class="m-b"><b>b</b>&#8288;every real <span class="keep"><math><mrow><mi>T</mi><mo>≥</mo><mn>2</mn></mrow></math>.</span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> zeta_zeros_near_height</span> : <mark class="m-a"><b>a</b>∃ C : ℝ</mark>, <mark class="m-b"><b>b</b>∀ T : ℝ, </mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> ≤ T →</mark>
     {s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.Finite ∧
-      ({s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.ncard : ℝ) ≤ C * Real.log T := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p><a href="/human-needed/zeta-zeros-near-height/compare/">All the explanations</a></p></details>
+      ({s : ℂ | riemannZeta s = <span class="h1">0</span> ∧ <span class="h1">1</span> / <span class="h1">2</span> ≤ s.re ∧ |s.im - T| ≤ <span class="h1">1</span> / <span class="h1">2</span>}.ncard : ℝ) ≤ C * Real.log T</code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>∃ C</code> reads “there is a <span class="keep"><math><mi>C</mi></math>”,</span> and <code>∀ T</code> reads “for every <span class="keep"><math><mi>T</mi></math>”.</span> <code>∃ C</code> comes first, so <math><mi>C</mi></math> may not depend on <span class="keep"><math><mi>T</mi></math>.</span> The arrow <code>→</code> reads “then”. The number <math><mi>T</mi></math> is real, not only whole, and <math><mrow><mi>T</mi><mo>=</mo><mn>2</mn></mrow></math> is included.</p>
+<figure class="pic"><svg viewBox="0 0 320 238" role="img" aria-label="Above, one C for all three examples. Below, each example has its own C."><text x="6" y="16" text-anchor="start" class="num">the claim: one C for every T</text><rect class="hit" x="136" y="26" width="48" height="32" rx="4"/><text x="160" y="47" text-anchor="middle" class="num">C</text><path class="line" d="M160 58 L58 78"/><path class="line" d="M160 58 L160 78"/><path class="line" d="M160 58 L262 78"/><rect class="in" x="12" y="78" width="92" height="32" rx="4"/><text x="58" y="99" text-anchor="middle" class="num">T = 2</text><rect class="in" x="114" y="78" width="92" height="32" rx="4"/><text x="160" y="99" text-anchor="middle" class="num">T = 14</text><rect class="in" x="216" y="78" width="92" height="32" rx="4"/><text x="262" y="99" text-anchor="middle" class="num">T = 111.5</text><path class="off" d="M4 124 H316"/><text x="6" y="146" text-anchor="start">not the claim: a C for each T</text><rect class="out" x="34" y="156" width="48" height="30" rx="4"/><text x="58" y="176" text-anchor="middle" class="num">C₁</text><path class="line" d="M58 186 V200"/><rect class="out" x="136" y="156" width="48" height="30" rx="4"/><text x="160" y="176" text-anchor="middle" class="num">C₂</text><path class="line" d="M160 186 V200"/><rect class="out" x="238" y="156" width="48" height="30" rx="4"/><text x="262" y="176" text-anchor="middle" class="num">C₃</text><path class="line" d="M262 186 V200"/><rect class="in" x="12" y="200" width="92" height="32" rx="4"/><text x="58" y="221" text-anchor="middle" class="num">T = 2</text><rect class="in" x="114" y="200" width="92" height="32" rx="4"/><text x="160" y="221" text-anchor="middle" class="num">T = 14</text><rect class="in" x="216" y="200" width="92" height="32" rx="4"/><text x="262" y="221" text-anchor="middle" class="num">T = 111.5</text></svg>
+<figcaption>Above is the order in the Lean: first C, then every T. The same C must serve them all. Below is the other order, where C may change with T.</figcaption></figure>
+<figure class="pic"><svg viewBox="0 0 320 66" role="img" aria-label="The real numbers from 2 on. 2 itself is one of them."><path class="line" d="M4 30 H126"/><path class="line strong" d="M142 30 H310 M302 23 L311 30 L302 37"/><g class="dot"><circle cx="134.0" cy="30.0" r="8"/></g><path class="line" d="M30 25 V35"/><text x="30" y="58" text-anchor="middle">0</text><path class="line" d="M82 25 V35"/><text x="82" y="58" text-anchor="middle">1</text><text x="134" y="58" text-anchor="middle" class="num">2</text><path class="line" d="M186 25 V35"/><text x="186" y="58" text-anchor="middle" class="num">3</text><path class="line" d="M238 25 V35"/><text x="238" y="58" text-anchor="middle" class="num">4</text><path class="line" d="M290 25 V35"/><text x="290" y="58" text-anchor="middle" class="num">5</text></svg>
+<figcaption>T may be any real number on the thick line, also one between two whole numbers. The full dot says that 2 itself is allowed. Everything to the left of it is left out.</figcaption></figure>
 
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20How%20many%20zeros%20zeta%20has%20near%20a%20given%20height&amp;theorem=How%20many%20zeros%20zeta%20has%20near%20a%20given%20height%20(zeta-zeros-near-height)&amp;commit=d1b5600cc408b27ab8f5ffb99d9a95194f070692&amp;hash=LeanBoard%2FStatements%2FZetaZeros.lean%202070362a5d0f5a6776276d32c715523126c1cddd9547e7fbf7e6430e96b02a9c&amp;answers=1.%20Is%20the%20window%20right%3A%20Re%20s%20%E2%89%A5%201%2F2%20and%20Im%20s%20within%201%2F2%20of%20T%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Is%20it%20clear%20enough%20that%20each%20zero%20counts%20once%2C%20whatever%20its%20multiplicity%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20%E2%80%9Cat%20most%20C%20log%20T%20zeros%20near%20height%20T%E2%80%9D%20a%20fair%20name%20for%20this%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A4.%20Is%20T%20%E2%89%A5%202%20a%20sensible%20start%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: How many zeros zeta has near a given height
-https://lean.tlatoani.net/human-needed/zeta-zeros-near-height/
-Commit: d1b5600cc408b27ab8f5ffb99d9a95194f070692
-Hash:
-LeanBoard/Statements/ZetaZeros.lean 2070362a5d0f5a6776276d32c715523126c1cddd9547e7fbf7e6430e96b02a9c
-
-1. Is the window right: Re s ≥ 1/2 and Im s within 1/2 of T?
-Yes / no / not sure: 
-
-2. Is it clear enough that each zero counts once, whatever its multiplicity?
-Yes / no / not sure: 
-
-3. Is “at most C log T zeros near height T” a fair name for this?
-Yes / no / not sure: 
-
-4. Is T ≥ 2 a sensible start?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/d1b5600cc408b27ab8f5ffb99d9a95194f070692/lean/LeanBoard/Statements/ZetaZeros.lean">ZetaZeros.lean</a>, fingerprint <code title="2070362a5d0f5a6776276d32c715523126c1cddd9547e7fbf7e6430e96b02a9c">2070362a5d0f…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/zeta-zeros-near-height/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>There is a constant <math><mi>C</mi></math> such that for every real <span class="keep"><math><mrow><mi>T</mi><mo>≥</mo><mn>2</mn></mrow></math>,</span> the set of zeros <math><mi>s</mi></math> of <math><mi>ζ</mi></math> with <math><mrow><mi>Re</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>≥</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math> and <math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>Im</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>s</mi><mo>−</mo><mi>T</mi><mi>|</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow></math> is finite and has at most <math><mrow><mi>C</mi><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>T</mi></mrow></math> elements. A multiple zero counts once.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>(p : ℝ)</code>, with <math><mi>p</mi></math> a natural number</dt><dd>The same number, now seen as a real number. Other kinds of number work the same way.</dd></div>
+<div><dt><code>Real.log x</code></dt><dd>The natural logarithm of <span class="keep"><math><mi>x</mi></math>,</span> with base <span class="keep"><math><mi>e</mi></math>.</span></dd></div>
+<div><dt><code>|a|</code></dt><dd>The absolute value of <span class="keep"><math><mi>a</mi></math>:</span> its distance from 0.</dd></div>
+<div><dt><code>{s : ℂ | …}</code></dt><dd>The set of all complex numbers <math><mi>s</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>S.ncard</code></dt><dd>How many elements the set <math><mi>S</mi></math> has, each counted once. For an infinite set it is 0.</dd></div>
+<div><dt><code>s.re</code> and <code>s.im</code></dt><dd>The real part and the imaginary part of the complex number <span class="keep"><math><mi>s</mi></math>.</span></dd></div>
+<div><dt><code>riemannZeta s</code></dt><dd>The Riemann zeta function at <span class="keep"><math><mi>s</mi></math>,</span> continued to the whole plane.</dd></div></dl>
+<p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>∃ C : ℝ</code></p><p>“There is” gives no value.</p><p>The statement does not say how large <math><mi>C</mi></math> is.</p></div>
+<section class="ask"><h2>Is C chosen before T, so that one C serves every real T from 2 on?</h2>
+<div id="card" data-js hidden data-key="982fac2c60c890b9" data-n="1" data-next="/human-needed/zeta-zeros-near-height/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/zeta-zeros-near-height/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/zeta-zeros-near-height/compare/">Back: compare</a> <a href="/human-needed/zeta-zeros-near-height/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/zeta-zeros-near-height/">the proof, explained</a>.</p></footer>
 </body></html>

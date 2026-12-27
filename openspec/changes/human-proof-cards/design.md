@@ -52,6 +52,8 @@ The operator's words: only accepting that the piece looks correct moves to the n
 - Each card is a page of its own, so the browser itself starts at the top. No script moves the focus.
 - `site/human.js` had a limit of 4 KB and was at 4.0. Keeping answers from page to page, listing them and putting the lines into what is sent took 1.6 KB more.
   The limit is now 6 KB. One file is still better than two: both use the same store, link and text.
+- **The old form is gone.** Since every statement has cards, the page with all questions at once was removed, with its part of `site/human.js` and the list
+  `questions` in `lean/review-guide.json`. A new statement needs its cards before the site builds.
 
 ## 3. Easy to miss
 
@@ -68,7 +70,7 @@ evaluates in a test, so that a warning about Lean cannot be wrong unnoticed. The
 
 ## 4. Pictures
 
-Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`), with a few starting numbers in the data. Every other
+Each card may name one picture from a small set drawn by the build as inline SVG (`scripts/human-pictures.mjs`, with the types in `scripts/pictures/`), with a few starting numbers in the data. Every other
 number is computed by the build or read from the Lean on the card. The build writes the caption and the text alternative. No picture is better than one that shows something else.
 
 | `type` | Needs | Shows |
@@ -81,12 +83,41 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `outside` | `to` | The numbers 0 … `to`, those in the set `{…}` of the Lean struck out |
 | `bound` | `f`, `name`, `from`, `to` | Bars above the bound `1 < …` of the Lean, for each n that is not left out |
 | `implies` | `if`, `then`, `not` | Two boxes: what is claimed, and the case where nothing is claimed |
-| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` for `ℝ` | Which numbers a letter may stand for. What is left out is an empty dot |
+| `line` | `set` (`ℕ`, `ℤ`, `ℝ`); `to` for whole numbers, with optional `without`, `atLeast`, `only: "prime"`; `above` or `atLeast` for `ℝ`; nothing more for `ℝ≥0∞` | Which numbers a letter may stand for. What is left out is an empty dot |
 | `series` | `f`, `x`, optional `minus: true` | One x: the term of each prime as a bar, or the factors of a product. With `minus`: the whole sum above what is taken away once |
 | `points` | `f`, `at` (3 to 9 numbers), `C` if the claim has such a constant | A few x: a dot for the value, and the room or the limit that the theorem gives it |
 | `grid` | `to` (2 to 4) | x⁴ − y⁴ for small x and y |
+| `triangulation` | `show`: `corners`, `complex`, `fill`, `colours`, `rule`, `full`, `count`; `side`, or `colours` as one text of digits for each row from the top | A triangle cut into small ones. Colours that break Sperner's rule are refused |
+| `shadows` | `sides` (three), `show`: `pairs`, `left`, `right`, `both` | A box and its three shadows, the volume squared and the product of the areas |
+| `length` | `coords` (three) | A vector as the diagonal of a box, with its length |
+| `stretch` | `matrix` (2 × 2) | The circle of vectors of length 1 and its image, with the longest vector |
+| `zeros` | `T`, `show`: `zeta`, `right`, `window`, `finite`, `count` | The critical strip near height T with the zeros of ζ, which the build computes |
+| `curve` | `show`: `before`, `root`, `limit`, `one`, `two` | A function up to a, its limit there, √(−x) which is excluded, and smooth functions that continue it |
+| `saddle` | `at` (two) | How x₁² − x₂² bends in the two directions, and that the sum is 0 |
+| `oneforall` | `letter`, `over`, `examples` (three) | "There is C, for every u" beside the other order |
+| `smooth` | `without` (primes not in P), `show`: `numbers`, `list`, `lcm` (with `n`), `sum`, `extra` | The numbers built from the primes of P, their list, its least common multiples, and the sum |
+| `subsets` | `n`, `k`, and `sets` or `pairs` or neither | Which sets are vertices of J(n, k), which two are joined, or what the two numbers in the name are |
+| `colours` | `k` (2 or 3) | J(2k, k) with the fewest colours, found by trying all |
+| `beyond` | `is`, `to` | Which values pass `> k + 1` or `< 3 * n` at the end of a statement |
+| `plane` | `show`: `pairs`, `unit`, `apart`, `allowed` (with `n`), `most`, `below`; `sets` (names in `SHAPES`) | Small sets of points: full lines at distance 1, dashed ones longer, thick ones shorter |
+| `ruler` | `to` | The distance from (0, 0), by Pythagoras |
+| `character` | `show`: `values`, `stretch`, `sum`, `product` (with `q`, `order` 2 or 4), or `sizes` (with `at`) | A character modulo a prime, its sums over a stretch, and the bound for C = 1 |
+| `remainders` | `show`: `primes`, `add`, `nonzero`, `equation`, and its numbers | Remainders modulo p, and which primes have a solution of xⁿ + yⁿ = zⁿ |
+| `region` | `show`: `widths` (with `at`), `height`, `edge`; optional `c` | The region without zeros, to scale. The power of the logarithm and the least height come from the Lean |
+| `flow` | `f`: `rest`, `constant`, `spread`, `speedup`, `turn`, `squeeze`, `zoom` or `five` | Arrows in one to five boxes. The divergence and the vorticity are computed from the arrows |
+| `tiles` | `show`: `value`, `start`, `solution`, `flow` or `spin` | A pattern with period 1 on six tiles: the arrows, the pressure, or ω² with the one tile that is added up |
+| `step` | | The derivative of v along u: v at a point, and a step further |
+| `terms` | `show`: `left`, `right`, `force` or `scale` | The equation as boxes with their signs. `scale`: the power of ℓ that each box gets, computed from the powers in the Lean |
+| `matrix` | `a`: 2 or 3 rows of whole numbers | The derivatives of a linear v, the diagonal marked, and its sum |
+| `timeaxis` | `rows`: one to three pairs [words, Lean], or `zoom: 2` | From which time on something is asked. If time 0 is in is read from the Lean: `≥ 0`, `> 0`, `v x 0 =`. `zoom`: time t of the new flow and ℓ²t of the old one |
+| `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
+| `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
+| `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
+| `shared` | | What two solutions have in common, read from the two conditions of the Lean |
 
-`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture.
+`f` is a function in `FUNCTIONS` of that file; a test compares it with the definition. For `series` and `points`, `f` is a law in `LAWS` there, and the words of the law must stand in the Lean of the card. A `C` that is too small is refused, and so are rounded numbers that do not add up. The card for the source has no picture. The build wants a picture on every other card, or the reason for none in `noPicture`. A card may have two pictures, as a list.
+
+A new type is an entry `{ needs, shows, about, draw }` in a file of `scripts/pictures/`. `about` lists the Lean that must stand on the card. The head of `scripts/human-pictures.mjs` explains the four, and a test asks for a row in this table.
 
 ## 5. Data: `lean/human/<id>.json`
 
@@ -114,7 +145,8 @@ checks and stops. This is the final format, after the pilot and a try on five fi
 | `lean.from` | yes | `statement`, or the name of a definition. **The Lean is never copied into the data**: the card shows the whole text from the Lean file |
 | `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters (`a`, `b`, `c`) |
 | `explain` | yes | How to read the marked Lean |
-| `picture` | no | Section 4 |
+| `picture` | but for `source` | Section 4 |
+| `noPicture` | instead of `picture` | Why no picture shows the marked part honestly, in a sentence. The reader does not see it |
 | `miss` | no | At most two warnings, see below |
 | `ask` | yes | The question, ending in "?". It is also sent as text: `` `code` `` is allowed, `$` is not. Write `x ≥ 1` with the sign itself |
 | `unsure` | no | One sentence below the question, for example that "Not sure" is a good answer |
@@ -157,8 +189,10 @@ It does not see a condition without a name, such as `1 ≤ x →`.
 
 ## 6. What is sent
 
-The same GitHub form as now: the commit, the hashes, each question with its answer, and the reader's lines as "Question 4: …" in
-the field for remarks. There the old rule for long texts applies: the address stays below 4,000 characters (human-needed, section 10), what is cut is
+The same GitHub form as now: the commit, the hashes, the answers, and the reader's lines as "Question 4: …" in the field for remarks. **The address holds
+the number and the title of each card, not its question**, and the address of the pages above them. With the whole questions, the 21 cards of
+`ns-clay-definitions` took 4,689 characters. With the titles they take about 2,500. The commit, the hashes, the number and the title say exactly which question was
+answered: the cards at that commit hold it in full. So a long statement needs no parts. The text to copy has the whole questions. There the old rule for long texts applies: the address stays below 4,000 characters (human-needed, section 10), what is cut is
 announced, no answer is cut, and the text to copy is always complete. A test tries the longest lines on every card. An answer counts for these exact hashes only.
 
 ## 7. Later
