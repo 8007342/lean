@@ -16,8 +16,8 @@ open Set MeasureTheory
 namespace ClayNavierStokes
 
 /-- **The criterion of Beale, Kato and Majda.** Let a smooth periodic solution in space be given for the times
-`0 ≤ t < T`, with viscosity `nu ≥ 0`, and let its spin be at most `b(t)` everywhere at the time `t`, where `b` has a
-finite integral over `[0, T)`. Then there is a smooth periodic solution up to some later time `T' > T` with the same
+`0 ≤ t < T`, with viscosity `nu ≥ 0` and without outside force. Let its spin be at most `b(t)` everywhere at the time
+`t`, where `b` has a finite integral over `[0, T)`. Then there is a smooth periodic solution up to some later time `T' > T` with the same
 velocity before `T`. With `nu = 0` this is about Euler's equations. It does not say that such a `b` always exists. -/
 theorem beale_kato_majda {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {u₀ : Space 3 → Space 3}
     {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ} (hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p) {b : ℝ → ℝ}
