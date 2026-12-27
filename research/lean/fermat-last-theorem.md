@@ -246,6 +246,7 @@ Commit `86225c8` (2026-12-21), https://github.com/ImperialCollegeLondon/FLT. All
 - I found no Lean repository for n = 5 or n = 7 by elementary means, or for x^4 - y^4 = z^2. A
   text search of the downloaded repositories above found no `x ^ 4 - y ^ 4 = z ^ 2` pattern. [O]
   GitHub code search needs a login, so this is weak evidence. Inf.
+  **Corrected on 27 December 2026:** there is one for x^4 - y^4 = z^2, `not_fermat_4_minus` by joelcanary (19 November 2026).
 - Buzzard's wider reaction ("tells us nothing about mathematics", none of it can enter Mathlib) came
   only through search summaries of thenextweb.com and others. Unverified.
 

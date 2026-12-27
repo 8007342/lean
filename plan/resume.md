@@ -87,8 +87,8 @@ Read this first in a new session, then `plan/cloud-and-local.md` and `plan/roadm
 - **Frontier pages carry the most detail:** how each step was found and proved, how sure we are of each step, and idea, pictures, graphs, animations, LaTeX and
   Lean in reading order, with tooltips and definitions pinned in the right dock. As many Tlatoāni and Mācron pictures as needed. Traces and
   provenance feed these pages.
-- **We have no original theorem.** Proposed labels: *New result* (no proof found anywhere: none), *First formal proof we found* (only `erdos-269-infinite`),
-  *Known, formalised here* (the other 21). Never call something new without a prior-art search and an expert's check.
+- **We have no original theorem.** Proposed labels: *New result* (no proof found anywhere: none), *First formal proof we found* (now none: `erdos-269-infinite` had an earlier one),
+  *Known, formalised here* (all of them). Never call something new without a prior-art search and an expert's check.
 
 **Not answered yet, so do not assume:** whether `main` may be released without asking each time (until then stop at `dev`), whether pictures may be published
 without the operator seeing them, how many cloud agents at once (keep to three), who reviews the statements, and a GitHub login for code search.

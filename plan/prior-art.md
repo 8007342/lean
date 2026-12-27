@@ -1,6 +1,25 @@
 # Prior art: formal proofs of our problems elsewhere
 
-A later search, which corrects this one for Erdős 835 and others: `research/lean/prior-art-2026-12-27.md`.
+**Corrected twice.** First by `research/lean/prior-art-2026-12-27.md`. Then by Antigravity, an AI agent of another make, which tried to refute that
+table and did: `research/lean/prior-art-attack.md`. Every theorem here that had "none found" for the whole statement has an earlier Lean proof.
+Before you write "none found" on a page, follow section 0.
+
+## 0. Rule: before a page says "none found"
+
+1. **Search by the upstream name.** Take the name of the statement in its source, such as `erdos_269.variants.infinite`, and look for it in the
+   file names and the text of each collection below. Then search for the shape of the statement.
+2. **Always these four:** `lefttosolve2/open-math-agents` (its files are named after the statements of Formal Conjectures),
+   `ChironTheCentaur/formal-conjectures-proofs`, the Palomar registry, and Tau Ceti.
+3. **Let a second AI, of another make, try to refute it.** Give it the statement and the sentence "none found", not our reasons. Its report is kept in
+   `research/lean/`, with what it rejected and where it could not look.
+4. **Read each find in the source** before it goes on a page: the statement, its conditions, its date, and any `sorry`.
+5. **Until 1 to 4 are done, the page says "not searched yet".** After that it says "we found none", with the date and the places we could not search.
+   Never "first".
+6. **When we were wrong, the page says so**, says what was missed, and names who found it.
+
+**Why.** On 23 and 27 December 2026 we wrote that Erdős 269 (infinitely many primes) had no other Lean proof. It had one since 27 November, under
+the upstream name, in a public collection that we had not opened. How to list that collection without all its files: clone it with
+`--filter=blob:none --no-checkout`, then `git ls-tree -r --name-only HEAD`.
 
 Status: search of 23 December 2026, by an AI model (Claude). "Read" means that the statement was read in its source at the
 commit named in section 3. **Nothing was built or replayed here**, so "proved elsewhere" means: the theorem is in the source and we found
@@ -8,26 +27,30 @@ no `sorry` in its file. Links and notes for each problem are in `lean/problems.j
 
 ## 1. Result
 
+These are the results of 23 December. Items 1 and 4 were wrong.
+
 1. Of our 23 entries, 10 have a stronger result proved in Lean elsewhere, 10 have the same result or its main case, 2 are partly proved, and 1 has no other proof that we found.
 2. The nine entries marked "Not searched yet" all have a Lean proof elsewhere. Five of them are proved there in a stronger form.
 3. **Erdős 889 was marked "none" and is now "exists".** The same statement has a Lean proof in `synsis/CanonLeanBridge`.
-4. Only **Erdős 269 (infinitely many primes)** has no other proof that we found.
+4. ~~Only Erdős 269 (infinitely many primes) has no other proof that we found.~~ It has one, of 27 November 2026, by ysanatomic in open-math-agents.
 5. A Lean proof of the Riemann hypothesis has been public since 20 November 2026. Two `known` texts said that nobody had found a
-   zero-free region of fixed width. They now say what was released, who checked it and what is missing.
+   zero-free region of fixed width. They now say what was released, who checked it and what is missing. Such a region was in fact public in
+   Lean since 12 October 2026: `AxiomMath/DedekindZetaZeroFree`.
 
 ## 2. Table
 
+The table is that of 23 December, with the rows changed that Antigravity’s report of 27 December corrected.
 `formal` is the label in `lean/problems.json`. When a result elsewhere covers the main case but not all of ours, we chose the label that
 claims less for us and said so in the text.
 
 | Problem | What we prove | Best formal proof elsewhere | How it compares | `formal` |
 |---|---|---|---|---|
 | example-exists-prime-ge | A prime above every number | Mathlib, `Nat.exists_infinite_primes` | Same | exists |
-| erdos-1084-easy-upper-d2 | f₂(n) < 3n | PALOMAR-2026-12-13-000011, linked by Formal Conjectures; page not opened | Stronger: 3n − c√n | stronger |
-| erdos-889-v0-gt-1 | v₀(n) > 1 with eight exceptions | CanonLeanBridge, `erdos_889.variants.v0_gt_1` | Same statement and definitions | exists (was none) |
-| erdos-269-infinite | The sum is irrational for infinitely many primes | None found | | none |
+| erdos-1084-easy-upper-d2 | f₂(n) < 3n | open-math-agents (26 and 27 Nov 2026); ChironTheCentaur/formal-conjectures-proofs (30 Nov, 5 Dec 2026) | The same statement, and 3n − c√n | stronger |
+| erdos-889-v0-gt-1 | v₀(n) > 1 with eight exceptions | open-math-agents (26 Nov 2026); CanonLeanBridge, `erdos_889.variants.v0_gt_1` | Same statement and definitions | exists (was none) |
+| erdos-269-infinite | The sum is irrational for infinitely many primes | open-math-agents, by ysanatomic (27 Nov 2026) | Same statement | exists (was none) |
 | mathlib-sperner | The number of cells with all colours is odd, for a simplex with any corners | `Solpin-manai/sperner-lean`, standard simplex; see `plan/sperner.md` | Ours follows from it by a change of coordinates | exists |
-| erdos-835 | χ(J(2k,k)) > k + 1 for k = 3 to 8 | `stokes/erdos835-palomar`, k + 1 composite | Covers 3, 5, 7, 8, not 4 and 6 | part |
+| erdos-835 | χ(J(2k,k)) > k + 1 for k = 3 to 8 | `ibrahimmian36/veles` (1 Oct 2026); open-math-agents (27 Nov 2026) | Same statement | exists (was part) |
 | ns-square-blowup | u′ = u² blows up at 1/a | BlowupZoo, `PowerODE.blowup` | More general: u^p, p > 1 | exists |
 | ns-scaling | Scaling law, every dimension, no force | BlowupZoo, `dilate_residual`, `kineticEnergy_dilate` | Dimension 3 only, but with a force | exists (was unknown) |
 | ns-energy-cancellation | ∫⟨(u·∇)v, v⟩ = 0 | PDEAtlas, `integral_inner_advection_eq_zero` | Same conditions, more general values | exists (was unknown) |
@@ -44,7 +67,7 @@ claims less for us and said so in the text.
 | liouville-space | Smooth bounded harmonic functions | Tau Ceti, `apply_eq_apply_of_bounded`; PDEAtlas | Two derivatives; values in a normed space | stronger (was part) |
 | zeta-zero-free-region | Ninth power of the logarithm | Tau Ceti; strongpnt; YinkaiYu; Isabelle | First power | stronger |
 | mertens-third | Some positive limit | Tau Ceti; PrimeNumberTheoremAnd; Mathlib PR 41394; Isabelle | Limit identified (Lean), with a rate | stronger (was unknown) |
-| zeta-classical-zero-free | First power of the logarithm | The same as for the ninth power | Same up to the constant | exists (was unknown) |
+| zeta-classical-zero-free | First power of the logarithm | AxiomMath/DedekindZetaZeroFree (Oct 2026); Tau Ceti, strongpnt and others | No zeros with real part above 31/32; the others the same up to the constant | stronger (was exists) |
 
 Not proofs, though they look like it: the closed pull requests 2504, 2548, 2565, 2712, 2804, 3073, 3089, 3234 and 3320 of Formal
 Conjectures (March 2026) mark Erdős 269, 835, 889 and 1084 as "formally solved". We read all nine changes: they only change a label, and link no proof. `e-271828/riemann-von-mangoldt-formalized` defines the

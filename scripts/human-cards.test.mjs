@@ -36,6 +36,9 @@ test('broken data stops the build, and the message says where and what', () => {
     ['a definition without a reading', null, /the definition v has no reading: add “Erdos889:v”/, { readings: { 'Erdos889:v₀': 'x' } }],
     ['a long sentence', (d) => { d.cards[0].explain = 'word '.repeat(26); }, /card 1 .*a sentence of 26 words, and 25 is the most/],
     ['no question', (d) => { d.cards[0].ask = 'Look at $n$'; }, /card 1 .*"ask" must end in a question mark/],
+    ['a mark that has no colour', (d) => { const c = d.cards[0]; c.math = c.math.replace('[[a|', '[[d|'); c.lean.mark.d = c.lean.mark.a; delete c.lean.mark.a; }, /card 1 .*the mark d has no colour/],
+    ['a question about our words', (d) => { d.cards[0].ask = 'Is it clear that n is a number?'; }, /card 1 .*asks if something is clear/],
+    ['a reason for “yes”', (d) => { d.cards[0].explain = 'Why it holds: every number has one.'; }, /card 1 .*why the claim is true/],
     ['an unknown warning', (d) => { d.cards[0].miss[0].common = 'xy'; }, /card 1 .*there is no warning “xy”/],
     ['a warning that does not say what happens here', (d) => { delete d.cards[0].miss[0].here; }, /needs "here"/],
     ['a warning about words that are not there', (d) => { d.cards[0].miss[0].words = '1 / 0'; }, /“1 \/ 0” is not in the Lean/],
@@ -365,12 +368,12 @@ test('a browser that refuses to keep anything, or gives back nonsense, changes n
 const TESTED = { kind: 'tested', words: 'Yes: take n = 5.', tests: [{ file: 'LeanBoard/Vacuity/NumberTheory.lean', at: 'theorem chi3_primitive' }] };
 test('every statement has an example or a reason, and each test is in its Lean file', () => {
   const all = examples(), ids = g.theorems.map((t) => t.id), problems = JSON.parse(read('lean/problems.json')).problems;
-  assert.equal(ids.length, 33); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
+  assert.equal(ids.length, 34); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
   assert.throws(() => checkAll([...ids, 'new-one']), /examples\.json: new-one has no entry/);
   assert.throws(() => checkAll(ids.slice(1)), new RegExp(`${ids[0]}: there is no such statement`));
   // The kinds are those of the table that was written with the tests.
   const rows = new Map([...read('research/lean/vacuity.md').matchAll(/^\| `(\w+)` \|[^|]*\| ([^|]+?) \|/gm)].map((m) => [m[1], m[2]]));
-  assert.equal(rows.size, 33);
+  assert.equal(rows.size, 34);
   for (const p of problems.filter((x) => x.module)) { const said = rows.get(p.module); assert.equal(all[p.id].kind, /trivial/.test(said) ? 'trivial' : /^no test/.test(said) ? 'none' : 'tested', `${p.id}: ${said}`); }
 });
 

@@ -53,7 +53,7 @@ private lemma integral_torus_eq_box {g : Space 3 → ℂ} (hper : IsOnePeriodic 
     Measure.univ_pi_Ico_ae_eq_Icc.symm
 
 /-- **Parseval** for a smooth periodic function on `ℝ³`. -/
-private lemma hasSum_sq_fourierCoeff3D {g : Space 3 → ℂ} (hg : Continuous g) (hper : IsOnePeriodic g) :
+lemma hasSum_sq_fourierCoeff3D {g : Space 3 → ℂ} (hg : Continuous g) (hper : IsOnePeriodic g) :
     HasSum (fun k => ‖fourierCoeff3D g k‖ ^ 2) (∫ x in box 3, ‖g x‖ ^ 2) := by
   let G : C(UnitAddTorus (Fin 3), ℂ) := ⟨liftTorus3 g, continuous_liftTorus3 hg hper⟩
   have h := UnitAddTorus.hasSum_sq_mFourierCoeff (ContinuousMap.toLp 2 volume ℂ G)
@@ -191,7 +191,7 @@ theorem lap3_contDiff {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) : ContDiff
 theorem lap3_periodic {g : Space 3 → ℂ} (hg : IsOnePeriodic g) : IsOnePeriodic (lap3 g) := fun x i =>
   Finset.sum_congr rfl fun _ _ => partialDeriv3_isOnePeriodic (partialDeriv3_isOnePeriodic hg) x i
 
-private lemma fourierCoeff3D_lap3 {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) (hper : IsOnePeriodic g) (k : Freq3) :
+lemma fourierCoeff3D_lap3 {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) (hper : IsOnePeriodic g) (k : Freq3) :
     fourierCoeff3D (lap3 g) k = ((-((2 * Real.pi) ^ 2 * freqNormSq3 k) : ℝ) : ℂ) * fourierCoeff3D g k := by
   have h : fourierCoeff3D (lap3 g) k = ∑ l, fourierCoeff3D (partialDeriv3 l (partialDeriv3 l g)) k := by
     simp only [fourierCoeff3D, lap3, Finset.mul_sum]

@@ -22,6 +22,7 @@ All of them are AI agents.
 | N7 | P lies in NP | `PNP/Inclusion.lean` | GitHub Copilot |
 | Tests | the constant questions are in P, one of them in NP directly | `PNP/Test.lean` | GitHub Copilot |
 | Test | "is the first bit 1?" is in P, and by the theorem in NP | `PNP/Test.lean` | a subagent of Claude |
+| Afterwards | a question in P and its opposite are both in NP: `mem_NP_and_complement_of_mem_P` | `PNP/Complement.lean` | GitHub Copilot |
 | Board | the locked statement, the texts, the cards | `Statements/PInNP.lean` | a subagent of Claude |
 
 The proof was moved out of the draft file without a change to its steps. The definitions kept their Lean code and got new comments.
@@ -37,6 +38,7 @@ The proof was moved out of the draft file without a change to its steps. The def
 | `9815aef`, `96b589a`, `9d60e1d`, `ae9aa59` | 2026-12-27, 01:33 to 02:15 | N4 and N5 |
 | `62de334` | 2026-12-27, 02:40 | N6 |
 | `ac1259b` | 2026-12-27, 03:01 | N7 |
+| `6220df0`, `daa6a02` | 2026-12-27, 03:57 and 04:13 | the opposite question |
 
 ## The definitions, looked at once more before the lock
 

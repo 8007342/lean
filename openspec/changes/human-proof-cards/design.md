@@ -148,6 +148,9 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `limit` | `x`: one to five bits, `lengths`: up to four | For p(n) = 2n, which lengths of w are allowed and which are too long |
 | `serve` | `strings`: three strings of bits | Three inputs with a line to the same p and R |
 | `inside` | | P in a box inside NP, with a question mark in the rest of NP |
+| `paddle` | `axes`: two of 1, 2, 3 | Two wheels that turn about these axes, each with its curl, computed from the flow by the formula of the Lean |
+| `roof` | | For an exact flow: the size of the curl at four places and five times, under a curve b(t) |
+| `totals` | | 1/√(1 − t) and 1/(1 − t): the total under the first stays finite, under the second not |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
@@ -181,7 +184,7 @@ checks and stops. This is the final format, after the pilot and a try on five fi
 | `title` | yes | The heading of the card and its name on the end page: a few words, not a question |
 | `math` | yes | The mathematics, with marks `[[a\|…]]`. A full stop or comma after the marked words belongs inside the mark, else it can begin a line |
 | `lean.from` | yes | `statement`, or the name of a definition. **The Lean is never copied into the data**: the card shows the whole text from the Lean file |
-| `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters (`a`, `b`, `c`) |
+| `lean.mark` | `definition`, `piece` | For each letter a piece of that Lean, or a list of pieces. Spaces and line breaks count as the same. A piece must occur exactly once: `": [[ℕ∞]] :="` marks only what is inside the brackets, and the rest says which one. Marks may not overlap, and both sides need the same letters. There are three, `a`, `b` and `c`, because only these have a colour; a letter may stand twice |
 | `explain` | yes | How to read the marked Lean |
 | `picture` | but for `source` | Section 4 |
 | `noPicture` | instead of `picture` | Why no picture shows the marked part honestly, in a sentence. The reader does not see it |

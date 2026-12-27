@@ -49,6 +49,8 @@ The definition of NP also asks for a polynomial that limits the length of [the c
 
 So $L$ is in NP.
 
+The opposite question, with yes and no exchanged, is quick to answer as well: the same machine does it, with its answer read the other way round. GitHub Copilot proved this in Lean, and so [both the question and its opposite are in NP](ref:paper-pnp-complement): `mem_NP_and_complement_of_mem_P`.
+
 ## Why prove something so easy?
 
 It tests the definitions. A small mistake in them can make NP empty, or make it contain every question. Then a statement about P and NP in Lean would say something else than we think. With this theorem, a definition of NP that is too small for P is excluded. Other mistakes are not.

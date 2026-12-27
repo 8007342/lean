@@ -31,7 +31,7 @@ Candidates drawn from the research file. Check each is still needed before start
    - Erdős 269 `variants.infinite` (infinite-P case irrational)
    - Mathlib good first issue: Sperner's lemma (proved elsewhere in Lean 4 on 2026-12-02, not in Mathlib: `plan/sperner.md`)
    - Erdős 835 (χ(J(2k,k)) > k+1 for 3 ≤ k ≤ 8, finite cases)
-   Check first whether each is still unproved: this field moved fast in late 2026.
+   Check first whether each is still unproved: this field moved fast in late 2026. The rule is `plan/prior-art.md`, section 0.
 3. **Lean + Local Experts runtime.** OpenSpec change `lean-local-experts-runtime`. Phase 0 is
    done (`proved` is now trustworthy), except `lake comparator`, which needs `bwrap`.
 4. **Navier-Stokes ladder, first rungs.** Port the four Clay variants as separate statements,

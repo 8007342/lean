@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 33 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 34 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 8 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 9 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -44,6 +44,7 @@ statement says what its title says.
 | `MertensThird` | none | no test needed | a limit | the limit must be positive, so 0 is excluded |
 | `NavierStokesScaling` | a solution, `l > 0` | tested here | a vortex that spreads, an exact solution, with `l = 2` | its energy is finite and not 0, so the energy law is not `0 = 0` there; see note 3 |
 | `NS2D` | allowed periodic start | tested before | `NS2D/GlobalTest.lean`: `(sin 2πy, 0)` | the solution must begin with the given start, so rest does not do |
+| `BealeKatoMajda` | solution before `T`, spin at most an integrable `b` | tested before | `BKM/CriterionTest.lean`: layers that slide, for every viscosity from 0 on | their spin is not 0; the new solution must agree with the old one before `T` |
 | `NS3DContinuation` | solution before `T`, bounded gradient | tested before | `NS3D/ContinuationTest.lean`: a shear flow; its corollary on breakdown has no example, see note 4 | the new solution must agree with the old one before `T` |
 | `NS3DShortTime` | allowed periodic start | tested before | `NS3D/ContinuationTest.lean`: `(sin 2πy, 0, 0)` | as for `NS2D`; `T > 0` is demanded |
 | `NS3DSlow` | allowed start, small gradient | tested before | `NS3D/SlowFlowTest.lean`: any start, slowed down enough | as for `NS2D` |
@@ -62,10 +63,12 @@ statement says what its title says.
 1. The sum in `Erdos269` starts at `n = 0` in Lean, with the term `1/1`, while its description starts at `n = 1`. So Lean's sum is
    1 more. That does not change whether it is irrational. The definition is copied from formal-conjectures and stays.
 2. The condition `x ≠ 0` in `FermatRightTriangle` is not needed: `x = 0` gives `-y⁴ = z²`, which forces `y = z = 0`. A condition too
-   many makes the statement a little weaker than it could be, not empty. This was seen by hand; there is no Lean proof of it here.
+   many makes the statement a little weaker than it could be, not empty. There is no Lean proof of it
+   here, but there is one elsewhere: `not_fermat_4_minus`, by joelcanary (19 November 2026), asks only that `y` and `z` are not 0.
 3. For flows of infinite energy, such as periodic ones, the energy part of `NavierStokesScaling` reads `0 = 0`. Its
    description says so.
-4. `ns3d_breakdown`, a corollary in `Proofs/NS3DContinuation.lean`, assumes a solution that cannot be continued. Whether one exists is not
-   settled, so nobody can give an example. It is not one of the 33 statements.
+4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
+   cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 34 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
