@@ -110,7 +110,7 @@ const TILE = {
   value: { need: ['EuclideanSpace.single i 1'], label: 'Six tiles with the same pattern of arrows. The arrow at x is the same one tile to the right and one tile up.' },
   start: { need: ['IsOnePeriodic u₀'], label: 'Six tiles with the same pattern of arrows.' },
   solution: { need: ['IsOnePeriodic (v · t)', 'IsOnePeriodic (p · t)'], label: 'Two rows of three tiles. Above, the arrows of the velocity repeat. Below, the dots of the pressure repeat.' },
-  flow: { need: [/ExistenceAndSmoothnessPeriodic \S+ \S+ \S+ v p/], label: 'Two rows of three tiles. Above, the arrows of the velocity repeat. Below, the dots of the pressure repeat.' },
+  flow: { need: [/ExistenceAndSmoothnessPeriodic \S+ \S+ \S+ v p|PeriodicSolutionOn \([^()]+\) \S+ \S+ v p/], label: 'Two rows of three tiles. Above, the arrows of the velocity repeat. Below, the dots of the pressure repeat.' },
   spin: { need: ['Set.Ico (0 : ℝ) 1', 'vorticity (v · t) x ^ 2'], label: 'Six tiles with the same pattern of squares. One tile is marked: its left and lower edges are in, the other two are not.' },
 };
 function tiles({ show }, lean) {
@@ -126,10 +126,11 @@ function tiles({ show }, lean) {
   if (show === 'value') { const [x, y] = [0.3, 0.3], [a, b] = FLOWS.waves(x, y).map((v) => v * 24); for (const [i, j] of [[0, 0], [1, 0], [0, 1]]) out += `<circle class="hit" cx="${X(x + i)}" cy="${Y(y + j)}" r="16"/>${arrow(X(x + i) - a / 2, Y(y + j) + b / 2, a, -b, 'line strong')}`; out += [['x', 0, 0], ['x + e₁', 1, 0], ['x + e₂', 0, 1]].map(([s, i, j]) => `<rect class="hit" x="${X(x + i) + 16}" y="${Y(y + j) - 11}" width="${s.length * 8 + 6}" height="20" rx="4"/>${text(X(x + i) + 20, Y(y + j) + 4, s, 'num', 'start')}`).join(''); }
   if (show === 'spin') out += path(`M${X(1)} ${Y(1)} V${Y(0)} H${X(2)}`, 'line strong') + path(`M${X(1)} ${Y(1)} H${X(2)} V${Y(0)}`, 'line dash') + text(X(1), Y(0) + 17, '0') + text(X(2), Y(0) + 17, '1');
   if (both) out += text(160, y0 + w + 17, 'the velocity', 'num') + text(160, y0 + 2 * w + gap + 17, 'the pressure', 'num');
+  const set = timesIn(show === 'flow' ? squash(lean).match(/PeriodicSolutionOn \([^()]+\) \S+ \S+ v p/)?.[0] ?? '' : lean), when = !both || !set ? '' : set.J ? ' in J' : ` t with 0 ≤ t ${set.last ? '≤' : '<'} ${set.to}`;
   const caption = { value: 'An example in the plane with period 1. One step to the next tile, to the right or up, leads to the same arrow. On a card about any kind of value, the arrow stands for f(x).',
     start: 'An example in the plane: every tile has side 1 and shows the same arrows. The arrows go on like this without end, so they do not become short far away.',
-    solution: 'An example at one time, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns must repeat, the arrows and the dots.',
-    flow: 'An example at one time, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns repeat, the arrows and the dots.',
+    solution: `An example at one time${when}, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns must repeat, the arrows and the dots.`,
+    flow: `An example at one time${when}, in the plane. Every tile has side 1. Full dots are high pressure, and the others are low. Both patterns repeat, the arrows and the dots.`,
     spin: `An example at one time. The size of a square shows ω² at that point. Only the marked tile is added up. Its thick edges, where a coordinate is 0, are in. Its dashed edges, where one is 1, are out.` }[show];
   return [320, 2 * w + y0 + (both ? gap + 26 : show === 'spin' ? 24 : 6), T.label, out, caption];
 }
@@ -147,7 +148,7 @@ function terms({ show }, lean) {
   const s = squash(lean), v = /fderiv ℝ \(v · t\)|\bv p\b/.test(s) ? 'v' : 'u', signs = ['', '+', '=', '−', '+'];
   const names = [`∂ₜ${v}`, `(${v}·∇)${v}`, `ν∆${v}`, '∇p', 'f'], hit = { left: [0, 1], right: [2, 3, 4], force: [4], scale: [0, 1, 2, 3] };
   const on = pick('terms', 'show', hit, show);
-  if (show === 'left') need('terms', lean, ') t + fderiv ℝ (');
+  if (show === 'left' && !/(\)| J) t \+ fderiv ℝ \(/.test(s)) need('terms', lean, ') t + fderiv ℝ (');
   if (show === 'right') need('terms', lean, `• Δ (${s.includes('(u t) x') ? 'u t' : 'v · t'}) x - gradient (`);
   const force = show === 'force' ? /Periodic nu u₀ 0 v p/.test(s) || need('terms', lean, 'nu u₀ 0 v p') : / \+ f x t/.test(s), five = force || show === 'force', p = show === 'scale' ? powers(lean) : null;
   if (p && new Set(p).size !== 1) throw new Error(`the picture “terms”: the terms get different powers of ℓ, ${p.join(', ')}`);
@@ -176,7 +177,12 @@ function matrix({ a }, lean) {
 // ---- time from 0 on -----------------------------------------------------------------------------------
 /** Is time 0 in? Read from the Lean itself: “t ≥ 0” and “Ici 0” hold it, “t > 0” does not, and “v x 0 =” is about time 0 alone. */
 export const zeroIn = (s) => (/≥ 0|Ici 0/.test(s) ? 'in' : /> 0/.test(s) ? 'out' : /\bx 0 =/.test(s) ? 'only' : null);
-function timeaxis({ rows, zoom }, lean) {
+/** A set of times in the Lean: `Icc 0 T` with its end, `Ico 0 T` without it, or a set `J` that can be any. Else null. */
+export function timesIn(s) {
+  const m = s.match(/\b(Icc|Ico) 0 (T'?)(?![\w'])/);
+  return m ? { to: m[2], last: m[1] === 'Icc' } : /(∈|×ˢ) J\b/.test(s) ? { J: true, last: true } : null;
+}
+function timeaxis({ rows, zoom, sets }, lean) {
   const x = (t) => 24 + t * 54, tick = (t, y) => path(`M${x(t)} ${y - 5} V${y + 5}`), ray = (y, from) => path(`M${from} ${y} H308 M300 ${y - 6} L309 ${y} L300 ${y + 6}`, 'line strong');
   if (zoom !== undefined) {
     need('timeaxis', lean, '‖l • u (l ^ 2 * t) (l • x)‖', '‖u (l ^ 2 * t) x‖'); if (zoom !== 2) throw new Error('the picture “timeaxis”: "zoom" can only be 2, else the arrows do not fit');
@@ -184,13 +190,36 @@ function timeaxis({ rows, zoom }, lean) {
     return [320, 152, `The new flow at the times ${list(pairs.map((t) => num(t)))} is compared with the old flow at ${list(pairs.map((t) => num(l * l * t)))}.`, axis(36, 'new flow') + axis(110, 'old flow') + pairs.map((t) => full(x(t), 36) + full(x(l * l * t), 110) + arrow(x(t) + (x(l * l * t) - x(t)) * 0.12, 45, (x(l * l * t) - x(t)) * 0.76, 54)).join('') + upTo(6).map((t) => text(x(t), 136, t)).join(''),
       `An example with ℓ = ${l}. The energy of the new flow at time t is compared with that of the old flow at time ${l * l}t. So time ${num(pairs[1])} goes with time ${num(l * l * pairs[1])}, and time 1 with time ${l * l}.`];
   }
-  if (!Array.isArray(rows) || !rows.length || rows.length > 3) throw new Error('the picture “timeaxis”: it needs "rows", one to three pairs [words, Lean], or "zoom"');
+  // From 0 to an end that is in or out. The thin line is the time that is not in the set.
+  const stretch = (y, to, last) => path(`M${x(to) + 6} ${y} H308`) + path(`M${x(0)} ${y} H${last ? x(to) : x(to) - 6}`, 'line strong') + full(x(0), y, 6) + (last ? full : empty)(x(to), y, 6);
+  if (sets !== undefined) {
+    need('timeaxis', lean, '(J : Set ℝ)'); if (sets !== true) throw new Error('the picture “timeaxis”: "sets" can only be true');
+    const y = (i) => 34 + i * 46, name = (i, s) => text(x(0) - 14, y(i) - 14, s, 'num', 'start');
+    return [320, 162, 'Three lines of time: all times from 0 on, the times from 0 to T with T, and the times from 0 to T without T.', name(0, 'J = [0, ∞)') + ray(y(0), x(0)) + full(x(0), y(0), 6) + name(1, 'J = [0, T]') + stretch(y(1), 3, true) + name(2, 'J = [0, T)') + stretch(y(2), 3, false) + text(x(0), y(2) + 24, 0) + text(x(3), y(2) + 24, 'T') + text(300, y(2) + 24, 't'),
+      'Three examples of a set J, drawn thick: all times from 0 on, up to T with T, and up to T without T. A full dot is in, an empty one is out. J may also be another set of times.'];
+  }
+  if (!Array.isArray(rows) || !rows.length || rows.length > 3) throw new Error('the picture “timeaxis”: it needs "rows", one to three pairs [words, Lean], or "sets", or "zoom"');
+  if (rows.some(([, s]) => timesIn(s))) return someTimes(rows, lean, { x, ray, stretch, tick });
   const zero = rows.map(([, s]) => { need('timeaxis', lean, squash(s)); return zeroIn(s) ?? (() => { throw new Error(`the picture “timeaxis”: “${s}” does not say what happens at time 0`); })(); });
   const y = (i) => 34 + i * 46, end = y(rows.length - 1);
   const body = rows.map(([s], i) => text(x(0) - 14, y(i) - 14, s, 'num', 'start') + (zero[i] === 'only' ? path(`M${x(0)} ${y(i)} H308`) : ray(y(i), x(0) + (zero[i] === 'out' ? 6 : 0))) + upTo(5).map((t) => (t ? tick(t, y(i)) : '')).join('') + (zero[i] === 'out' ? empty(x(0), y(i), 6) : full(x(0), y(i), 6))).join('') + upTo(5).map((t) => text(x(t), end + 24, t)).join('') + text(300, end + 24, 't');
   const says = { in: 'time 0 and every later time', out: 'every time after 0, but not time 0 itself', only: 'time 0 only' };
   const caption = rows.map(([s], i) => `${s === 'the equation' ? 'The equation' : s}: ${says[zero[i]]}.`).join(' ');
   return [320, end + 34, `Time from 0 on. ${caption}`, body, `${caption}${zero.some((z) => z !== 'only') ? ' The thick line goes on to the right without end.' : ''} Times before 0 play no part.`];
+}
+
+// Rows of which at least one is about a set of times that ends.
+function someTimes(rows, lean, { x, ray, stretch, tick }) {
+  const wrong = (why) => { throw new Error(`the picture “timeaxis”: ${why}`); }, y = (i) => 34 + i * 46, end = y(rows.length - 1);
+  const all = rows.map(([, s]) => { need('timeaxis', lean, squash(s)); return timesIn(s) ?? { zero: zeroIn(s) ?? wrong(`“${s}” does not say at which times`) }; }), J = all.some((r) => r.J), later = all.some((r) => r.to === "T'");
+  if (J && all.some((r) => r.to)) wrong('J can be any set of times, so it does not stand beside T');
+  if (later) need('timeaxis', lean, "T' > T");
+  const place = (r) => (r.to === "T'" ? 4 : 3), named = later || all.some((r) => r.to === 'T');
+  const body = rows.map(([s], i) => { const r = all[i]; return text(x(0) - 14, y(i) - 14, s, 'num', 'start') + (r.to || r.J ? stretch(y(i), place(r), r.last) : r.zero === 'only' ? path(`M${x(0)} ${y(i)} H308`) + full(x(0), y(i), 6) : ray(y(i), x(0) + (r.zero === 'out' ? 6 : 0)) + (r.zero === 'out' ? empty : full)(x(0), y(i), 6)) + (later && r.to !== "T'" && r.zero !== 'only' ? '' : later ? tick(3, y(i)) : ''); }).join('')
+    + text(x(0), end + 24, 0) + (named ? text(x(3), end + 24, 'T') : '') + (later ? text(x(4), end + 24, "T'") : '') + text(300, end + 24, 't');
+  const says = (r) => (r.J ? 'every time in J' : r.to ? `the times from 0 to ${r.to}, ${r.last ? `with ${r.to}` : `but not ${r.to} itself`}` : { in: 'time 0 and every later time', out: 'every time after 0, but not time 0 itself', only: 'time 0 only' }[r.zero]);
+  const caption = rows.map(([s], i) => `${s === 'the equation' ? 'The equation' : s}: ${says(all[i])}.`).join(' ');
+  return [320, end + 34, `Time from 0 on. ${caption}`, body, `${caption} ${J ? 'The thick line is an example of J. It may be another set of times.' : later ? "T' is later than T. How much later is only an example." : 'Where T lies is only an example.'}`];
 }
 
 // ---- the energy ---------------------------------------------------------------------------------------
