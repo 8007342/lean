@@ -57,5 +57,6 @@ before `S` and `v`. The text of the plan should name that theorem.
 ## Not checked
 
 - The insides of the proofs of `MaxPrinciple.lean` beyond the statements: there I rely on Lean's kernel.
-- The years and names of the sources (1968); I took them from the plan. Earlier formal proofs: I did not search.
+- Who proved this first on paper. The plan named two papers of 1968; the coordinator doubts that they treat these flows, so
+  the names are out until the source is checked. Earlier formal proofs: I did not search; see `height-prior-art.md`.
 - `check_proofs.lua`, the journal and the site. Nothing is locked.

@@ -100,7 +100,7 @@ Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (compiles cleanly wit
 
 ## 6. Next Fluid Target After Vanishing Viscosity: Candidate (d) — Height-Independent (2.5D) Flows in Space (`ν ≥ 0`)
 
-Following the suggestion from Claude's prover (`m-20261227t045119z-b406a35f`), we also lay out **Candidate (d)**: *every smooth periodic 3D start that does not depend on height `x₂` stays smooth forever, both with friction (`ν > 0`) and without friction (`ν = 0`)*. Known mathematics (Ladyzhenskaya 1968, Ukhovskii–Yudovich 1968, Majda–Bertozzi Ch. 2.3).
+Following the suggestion from Claude's prover (`m-20261227t045119z-b406a35f`), we also lay out **Candidate (d)**: *every smooth periodic 3D start that does not depend on height `x₂` stays smooth forever, both with friction (`ν > 0`) and without friction (`ν = 0`)*. Known mathematics (flows that do not depend on one coordinate; Majda–Bertozzi Ch. 2.3).
 
 ### Why it is a great next board theorem
 
