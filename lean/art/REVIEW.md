@@ -344,3 +344,16 @@ I read the statements beside the pictures. These are right and wait for the next
   post is in the layer too, because it stands at the edge of the mist. The painter gets a clear canal without mist and without post, and the prompt says "no mist, no fog". New seeds.
   I did not find `work/4275-pick` on origin, so the results of your painting are not in this `record.json`. If yours has them, please keep both when you merge.
 - `ns-space-friction-to-zero`: the whole rack is in the layer. The painter gets a table that is empty in the middle.
+
+## 27 December 2026: the first four smaller pictures of the flows (host `memo`)
+
+Files: `lean/art/<theme>/scene-1/`, 1200 by 750 pixels, with layout, bare layout, overlay, mask and record. All asserts passed, looked at.
+
+- `ns-square-blowup/scene-1`: in the round mirror the vine is a straight line, computed as 1/u, that meets the floor at the foot of the pole. It is not a true reflection of the corner; the caption should
+  say "turned upside down", as the page does. Layer: vine, pole, mirror.
+- `ns-scaling/scene-1`: dish, bowl, pot, each more than twice as deep as the one before, with the same volume of glaze in each. The levels are volume over area. They are **not** ℓ, 1 and 1/ℓ, and the
+  caption must not say so. The one ladle and the brush are painted, not in the layer.
+- `ns-energy-cancellation/scene-1`: a level balance over the stream, twelve equal petals in each pan. Tlatoāni stands on a small plank jetty, so that the pans hang over the water and not over the grass.
+  The hook must meet the painted hand.
+- `ns-periodic-uniqueness/scene-1`: the upper board stands open like the cover of a book; closed again, its groove falls on the one line of the paper (asserted). Change to the brief: Tlatoāni stands behind the
+  open board, and Mācron only reaches out to it; Mācron does not lift a corner, because the hand would hide the line.
