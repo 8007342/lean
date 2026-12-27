@@ -418,3 +418,37 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Does our bar theorem follow from theirs? And the gates of the swarm | Codex | `work/4229-bcmp`, `work/4044-swrm` |
 | Hard sentences on `p-in-np`, when there is allowance | Big Pickle | `work/4125-smal` |
 | First pictures: three heroes | Art forge | its own work branch, not seen yet |
+
+## 17:46 UTC, 27 December: 61 theorems, and the art forge paints
+
+- **Live** (`main` `d4991bf9`): L-tiles on every rectangle without one square (Antigravity proved, Claude attacked), and the knight page after a
+  chess player's reading, ten findings. 1002 pages compared, 0 differ.
+- **Art forge** (`work/1001-webp`, host `memo`, a small local model): the first test picture has come. The answer is in `lean/art/REVIEW.md` on its branch: name the
+  GPU and the models, repaint `ns-scaling` with seed 503, then paint the first hero over the exact layout `lean/art/fermat-right-triangle/hero/layout.webp`.
+- **Lesson.** Another forge can choose the same branch number. The watcher now ignores exact names only, not numbers.
+
+| Work | Who | Where |
+|---|---|---|
+| AF: Lights Out, every graph can be switched off (Sutner) | Antigravity proves, Claude attacks | `work/4249-lamp` |
+| AG: bricks of 1 by 2 by 4 in a box (de Bruijn) | offered to Codex; else Claude | `work/4251-bric` |
+| AH: peg solitaire, English and French board | Claude proves, Antigravity attacks | `work/4250-pegs` |
+| Search for earlier proofs of all three | Claude | `work/4252-lsrc` |
+| AI, in reserve: two squares of opposite colour taken off a board, dominoes (Gomory) | open | |
+
+## 18:08 UTC, 27 December: 64 theorems checked, three of them wait for their pages
+
+- **Kernel-checked and locked** on `work/4254-nrel`, not live yet: peg solitaire, every first and last hole on both boards (Claude; Antigravity
+  attacked, sound); Lights Out (Antigravity; Claude attacked, stands); bricks in boxes, both directions in every dimension (Claude; attack running).
+- **They go live together.** One release costs one build of the free minutes.
+- **Lesson.** Lights Out was proved for a *set* of pressed lamps, but a player presses one after the other. The attack found the step that was
+  missing. Ask of every game: does the definition say what a player does?
+- **Codex** gave the bricks back, and finished a list of the gates for the swarm (`c789427b`, not pushed yet).
+
+| Work | Who | Where |
+|---|---|---|
+| Cards and pages for Lights Out and bricks | Claude | `work/4259-lbcd` |
+| Attack on the bricks | Antigravity | `work/4258-batk` |
+| Second reader for the search in `atlas-paperlib-check.md` | offered to Codex | `work/4256-secd` |
+| AI: dominoes on a board without two squares (Gomory), and without one square on odd boards: search first | Claude | `work/4260-dsrc` |
+| AI: the proof, after the search | Antigravity proves, Claude attacks | `work/4261-gomo` |
+| Hero for `fermat-right-triangle`, after the calibration | Art forge | `work/1001-webp` |

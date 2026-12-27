@@ -283,6 +283,35 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `ltable` | | A table of small boards: always covered, or not |
 | `lfive` | | 5 by 5 with two different missing squares |
 | `lquarters` | | 8 by 8 cut into quarters, with the tile in the middle |
+| `pboard` | `show`: `english`, `french` | A board of peg solitaire, with the numbers of its rows and columns |
+| `pline` | | The four ways to put three holes in a line |
+| `pjump` | | One jump, before and after |
+| `preach` | | The start of a game and its first three jumps, board by board |
+| `pwhole` | | A whole game with 31 jumps, from the Lean files |
+| `pfive` | | The five last holes on the English board, with the middle empty at the start |
+| `pany` | | The last holes on the English board for one other first hole |
+| `pfrench` | | The last holes on the French board for one first hole |
+| `pthree` | | The French board with three colours, as numbers |
+| `psixteen` | | The first empty holes of the French board that work |
+| `lamppress` | | One press on a small graph of lamps, before and after |
+| `lamplist` | | Three presses, board by board, with one lamp twice |
+| `lampoff` | | A position on 3 rows, and the presses that switch it off |
+| `lampboard` | | The neighbours of a lamp in the corner, at the edge and inside |
+| `lampdrawn` | | Rows of 0 and 1, and the set that they describe |
+| `lampsets` | `show`: `4`, `5` | The sets of lamps for the board with 4 or with 5 rows, read from the Lean |
+| `lampeven` | | Lit lamps in a set: an odd and an even number |
+| `lampall` | | A graph with all lamps lit, and how often each lamp changes |
+| `lampthree` | | Three positions on 3 rows, with the lamps to press |
+| `lamprule` | `show`: `4`, `5` | A position that can be switched off, and one that cannot, with the numbers in the sets |
+| `lampcount` | | One position in 16, and one in 4 |
+| `brickturned` | | Two bricks in the plane, one of them turned |
+| `brickfill` | | A box in the plane, filled with bricks |
+| `brickrows` | | A multiple in space, filled in straight rows |
+| `brickchain` | | The sides of four bricks: harmonic or not |
+| `bricksides` | | A brick in the plane and one in space |
+| `brickboth` | | All small boxes that two bricks fill, and which are multiples |
+| `brickcube` | | A cube and a brick: the volume fits, and it is no multiple |
+| `bricksome` | | The box 1 by 5 by 6, filled with bricks of 1 by 2 by 3 |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

@@ -2648,6 +2648,159 @@
       }
     },
     {
+      "id": "peg-solitaire",
+      "title": "Peg solitaire",
+      "status": "statement",
+      "latex": "\\begin{aligned} &\\text{English board, hole } (3,3) \\text{ empty: the last peg can stand in } (3,3), (0,3), (6,3), (3,0), (3,6) \\text{ only} \\\\ &\\text{French board, hole } (3,3) \\text{ empty: never a single peg} \\\\ &\\text{English, hole } (r,c) \\text{ empty: last peg in } (r',c') \\iff 3 \\mid r - r' \\text{ and } 3 \\mid c - c' \\\\ &\\text{French, hole } (r,c) \\text{ empty: some single last peg} \\iff \\text{exactly one of } r, c \\text{ is a multiple of } 3 \\\\ &\\text{and then: last peg in } (r',c') \\iff 3 \\mid r + r' \\text{ and } 3 \\mid c + c' \\end{aligned}",
+      "source": "Known argument by classes of holes: G. Bell, who credits a book by J. Beasley; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PegSolitaire.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/PegSolitaire.lean: the two boards, a jump, and what can be reached by jumps. The proofs are in lean/LeanBoard/Solitaire/. Invariant.lean shows why other last holes are impossible. Replay.lean has the program that checks a written game, and Games.lean has the 31 games.",
+      "decl": "PegSolitaire.peg_solitaire",
+      "module": "PegSolitaire",
+      "plain": "Every hole of a board has a peg, except one. A peg jumps in a straight line over the peg next to it, into an empty hole, and the peg that was jumped over is taken away. Can one end with a single peg, and where can it stand? The theorem answers this for every first empty hole, on the English board with 33 holes and on the French board with 37. With the middle empty at the start, the last peg can stand in five holes of the English board. On the French board one can then never end with a single peg.",
+      "known": "The argument is in papers by George Bell, who credits a book by John Beasley for it. They give the rule for the English board as a condition that must hold, and they say that the French board with the middle empty is impossible. The list of the 16 first holes is in the French Wikipedia, without a proof. We found no text that states the full answers.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "On 27 December 2026 we found no proof for these two boards, in Lean or in another prover. The nearest work is also in Lean: the project verified-math-results shows for a family of other boards that every first and every last hole works. We could not search inside all files of GitHub, nor in the Palomar registry of proofs.",
+        "made": "Antigravity, an AI of Google, proposed the theorem for the case that the middle is empty at the start. Claude, an AI of Anthropic, proved it in Lean and added the parts about all other first holes. A program of ours found the games, and Lean checked every jump. Antigravity then attacked the proof and found no gap.",
+        "links": [
+          {
+            "label": "G. Bell, arXiv 1608.01609",
+            "url": "https://arxiv.org/abs/1608.01609",
+            "note": "Section 2 has the argument by classes, and the French board with the middle empty. We opened it."
+          },
+          {
+            "label": "G. Bell, arXiv 0903.3696",
+            "url": "https://arxiv.org/abs/0903.3696",
+            "note": "The rule for the English board, as a condition that must hold, and the five holes. We opened it."
+          },
+          {
+            "label": "J. Beasley, arXiv 0811.0851",
+            "url": "https://arxiv.org/abs/0811.0851",
+            "note": "Table 1 has last holes on the French board for three first holes. We opened it."
+          },
+          {
+            "label": "The French Wikipedia, “Solitaire (casse-tête)”",
+            "url": "https://fr.wikipedia.org/wiki/Solitaire_(casse-t%C3%AAte)",
+            "note": "The 16 first holes of the French board, without a proof."
+          },
+          {
+            "label": "verified-math-results, in Lean",
+            "url": "https://github.com/shad0wtime/verified-math-results",
+            "note": "Theorem greatUniversal, about other boards. We read it and did not build it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lamps-bricks-pegs-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AH is about peg solitaire."
+          },
+          {
+            "label": "The attack on the proof, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/solitaire-attack.md",
+            "note": "Verdict: sound. Its own program replayed all 1,001 jumps."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lights-out",
+      "title": "Lights Out",
+      "status": "statement",
+      "latex": "\\begin{aligned} &\\text{any finite graph:}\\; \\text{all lamps lit} \\Rightarrow \\text{can be switched off} \\\\ &3 \\times 3:\\; \\text{every position can} \\\\ &4 \\times 4:\\; b \\text{ can} \\iff b \\text{ has an even number of lit lamps in each of } Q_1, Q_2, Q_3, Q_4 \\\\ &5 \\times 5:\\; b \\text{ can} \\iff b \\text{ has an even number of lit lamps in each of } R_1, R_2 \\\\ &\\text{positions that can:}\\; 4096 \\text{ of } 2^{16} \\text{ for } 4 \\times 4,\\; 8388608 \\text{ of } 2^{25} \\text{ for } 5 \\times 5 \\end{aligned}",
+      "source": "K. Sutner, 1989, for all lamps lit; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LightsOut.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/LightsOut.lean: one press, a list of presses, a position that can be switched off, the boards, and the four and the two sets of lamps. The proofs are in lean/LeanBoard/LightsOut/. Defs.lean has all graphs, and Grids.lean has the three boards. Link.lean shows that single presses, one after the other, reach the same as a set of presses.",
+      "decl": "LightsOut.lights_out",
+      "module": "LightsOut",
+      "plain": "If you press a lamp, it changes, and so do all its neighbours: lit lamps go out, and dark lamps go on. Can one switch off all lamps? If all of them are lit at the start, it always works, whatever lamps are neighbours. On the board with 3 rows of 3 lamps every position works. On the boards with 4 and 5 rows only some do. The theorem says exactly which: certain sets of lamps must each have an even number of lit ones. It also counts them.",
+      "known": "The part about all lamps lit is a theorem of K. Sutner, 1989. We could not open his paper. We read the theorem in a paper by William Boyles, arXiv 2201.03452. The rule with even numbers is known too, in a general form. We found no text that names the sets and the numbers for these two boards in one theorem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "The part about all lamps lit was proved in Lean before us, twice: in yamagishi-math on 21 November 2026, and in lights-out-lean on 27 December 2026. The first one also has the general rule and the general count. On 27 December 2026 we found no theorem that names the sets and the number of positions for the board with 4 or with 5 rows. We could not search inside all files of GitHub, nor in the Palomar registry of proofs.",
+        "made": "Antigravity, an AI of Google, proposed the theorem and proved it in Lean, for sets of pressed lamps. Claude, an AI of Anthropic, wrote the readable statement with single presses, and proved that both say the same. Claude also attacked the proof and found no gap.",
+        "links": [
+          {
+            "label": "yamagishi-math, in Lean",
+            "url": "https://github.com/yamagishi-lab/yamagishi-math",
+            "note": "Theorems all_on_solvable, mem_range_iff and card_range, 21 November 2026. We read it and did not build it."
+          },
+          {
+            "label": "lights-out-lean, in Lean",
+            "url": "https://github.com/AshishBora/lights-out-lean",
+            "note": "Theorem sutner_f2, 27 December 2026. We read it and did not build it."
+          },
+          {
+            "label": "oeis-a353071, in Lean",
+            "url": "https://github.com/0x-Apollyon/oeis-a353071",
+            "note": "Theorem nullity_five: on the board with 5 rows there are four sets of presses that change nothing. We read it and did not build it."
+          },
+          {
+            "label": "W. Boyles, arXiv 2201.03452",
+            "url": "https://arxiv.org/abs/2201.03452",
+            "note": "It quotes the theorem of Sutner. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lamps-bricks-pegs-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AF is about Lights Out."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lights-out-attack.md",
+            "note": "Verdict: it stands. One step was missing between the game and the proof, and it was added."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bricks",
+      "title": "Bricks in boxes",
+      "status": "statement",
+      "latex": "\\begin{aligned} &\\text{brick } a = (a_1, \\dots, a_n),\\; \\text{box } A = (A_1, \\dots, A_n),\\; \\text{all sides whole and positive} \\\\ &a \\text{ harmonic}:\\; \\text{for all } i, j:\\; a_i \\mid a_j \\text{ or } a_j \\mid a_i \\\\ &A \\text{ multiple of } a:\\; \\text{for some order } \\sigma \\text{ of the sides:}\\; a_{\\sigma(i)} \\mid A_i \\text{ for all } i \\\\ &a \\text{ harmonic} \\iff \\text{every box that } a \\text{ fills is a multiple of } a \\\\ &a \\text{ harmonic} \\Rightarrow (a \\text{ fills } A \\iff A \\text{ is a multiple of } a) \\\\ &a \\text{ not harmonic} \\Rightarrow a \\text{ fills some box that is not a multiple of } a \\end{aligned}",
+      "source": "N. G. de Bruijn, “Filling boxes with bricks”, 1969; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Bricks.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/Bricks.lean: a brick that may be turned, a filled box, a multiple of a brick, and a harmonic brick. The proofs are in lean/LeanBoard/Bricks/. Harmonic.lean shows what harmonic bricks cannot fill, with complex numbers. Boxes.lean fills the boxes.",
+      "decl": "Bricks.bricks",
+      "module": "Bricks",
+      "plain": "Fill a box with bricks of one size. All sides are whole numbers. The bricks may be turned, but they stay parallel to the sides of the box. The easy way is to lay them all the same way, in straight rows. Can turning some of the bricks fill other boxes too? This depends on the brick. Nothing is gained exactly if, of any two of its sides, one divides the other, as in 1, 2, 4. This holds in the plane, in space, and in any number of dimensions.",
+      "known": "The theorem is by N. G. de Bruijn, 1969. We could not open his paper. We know it from “Tilings” by Federico Ardila and Richard Stanley, arXiv math/0501170, and from Wikipedia.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "One direction was proved in Lean before us, in every dimension: a box filled with such bricks is a multiple of the brick. It is in two projects of December 2026. The second one also has “exactly if” in the plane. On 27 December 2026 we found no proof of “exactly if” beyond the plane, and none about the bricks that can fill other boxes. We could not search inside all files of GitHub, nor in the Palomar registry of proofs.",
+        "made": "Antigravity, an AI of Google, proposed the theorem. Claude, an AI of Anthropic, proved it in Lean, in every dimension. We did not use the two earlier proofs. Antigravity then attacked the proof and found no gap.",
+        "links": [
+          {
+            "label": "de-bruijn-brick-theorem, in Lean",
+            "url": "https://github.com/TuriMath/de-bruijn-brick-theorem",
+            "note": "Theorem main, 3 December 2026: one direction, in every dimension. The bricks may stand at any real position. We read it and did not build it."
+          },
+          {
+            "label": "xerj-math-formalizations, in Lean",
+            "url": "https://github.com/miolini/xerj-math-formalizations",
+            "note": "Theorems debruijn_harmonic_brick and debruijn_2d_iff, 13 December 2026: one direction in every dimension, and “exactly if” in the plane. We read it and did not build it."
+          },
+          {
+            "label": "F. Ardila and R. Stanley, “Tilings”",
+            "url": "https://arxiv.org/abs/math/0501170",
+            "note": "It describes the theorem of de Bruijn. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lamps-bricks-pegs-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AG is about bricks."
+          },
+          {
+            "label": "The attack on the proof, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bricks-attack.md",
+            "note": "Verdict: sound. Its own program agreed on 17 small boxes."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
