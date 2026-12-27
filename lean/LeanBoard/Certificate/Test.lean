@@ -107,7 +107,7 @@ private lemma size_smul {u : Space 3 → Space 3} (hu : ContDiff ℝ ∞ u) (δ 
       δ ^ 2 * ‖fderiv ℝ u x (EuclideanSpace.single i 1)‖ ^ 2 := fun i x => by
     have h1 : fderiv ℝ (fun x => δ • u x) x (EuclideanSpace.single i 1) = δ • D i u x := congrFun (D_smul hu δ i) x
     rw [h1, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, D]
-  simp only [size, steepness, h, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, integral_const_mul]
+  simp only [size_eq, steepness, h, norm_smul, mul_pow, Real.norm_eq_abs, sq_abs, integral_const_mul]
   rw [← Finset.mul_sum]
   ring
 
@@ -164,7 +164,7 @@ example {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) (c : Space 3) : ∃ G H,
   obtain ⟨G, hG⟩ := exists_fderiv_bound_Icc hT ha.smooth ha.periodic
   obtain ⟨H, hH⟩ := exists_second_bound hT ha.smooth ha.periodic
   refine ⟨G, H, ha, hG, hH, fun t ht => by simp [residual_eq_zero h ht], ?_⟩
-  have e : size (fun x => loud nu c x 0 - loud nu c x 0) = 0 := by simp [size, steepness]
+  have e : size (fun x => loud nu c x 0 - loud nu c x 0) = 0 := by simp [size]
   rw [e]
   simp
   positivity

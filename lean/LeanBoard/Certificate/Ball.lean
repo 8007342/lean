@@ -28,7 +28,7 @@ theorem isApprox_of_nsOn {nu T : ℝ} {v : Space 3 → ℝ → Space 3} {p : Spa
 /-- An exact solution misses nothing. -/
 theorem residual_eq_zero {nu T : ℝ} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ} (h : NSOn nu (Icc 0 T) v p)
     {t : ℝ} (ht : t ∈ Icc 0 T) (x : Space 3) : residual nu T v p x t = 0 := by
-  rw [residual, (h t ht).eqn x]
+  rw [ClayNavierStokes.residual, (h t ht).eqn x]
   abel
 
 /-- On `[0, T]` the second derivative of a smooth periodic field is bounded. -/
@@ -86,7 +86,7 @@ private lemma energy_le {u v : Space 3 → Space 3} (hu : Continuous u) (hv : Co
     nlinarith [sq_nonneg (‖u x - v x‖ - ‖v x‖)]
   rw [integral_add (integrableOn_box k1) (integrableOn_box k2), integral_const_mul, integral_const_mul] at h1
   have h3 := steepness_nonneg fun x => u x - v x
-  simp only [size]
+  simp only [size_eq]
   linarith
 
 /-- **The starts whose flow is smooth for ever form an open set,** for every viscosity `ν > 0`: with a start, all starts

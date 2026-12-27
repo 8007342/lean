@@ -17,8 +17,11 @@ smooth on all of `[0, T]` and stays close to `w`. All constants are explicit.
   is smooth for ever.
 
 **This does not settle the prize problem.** A certificate speaks about one start and the starts near it. Nothing here
-says that every start has one. The idea is known (Chernyshenko, Constantin, Robinson and Titi, 2007). Plan:
-`plan/certificate.md`.
+says that every start has one. 
+**Known, not new.** The idea is of Chernyshenko, Constantin, Robinson and Titi (2007). In Lean, *Toromi* by Adam Hyland
+(10 December 2026, https://github.com/Protonk/toromi) already has such a certificate and its converse: a flow that lasts
+for ever has one. It is for viscosity 1 and mean velocity 0, in another norm. The theorem here is for every viscosity
+and every mean velocity, with Clay's definitions. Nothing was copied. Plan: `plan/certificate.md`.
 -/
 
 open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D LeanBoard.BKM LeanBoard.Decay
@@ -132,7 +135,7 @@ theorem certificate {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space 3 →
     have h2 : 0 ≤ ∫ x in box 3, ‖v x t - w x t‖ ^ 2 := integral_nonneg fun x => by positivity
     have h3 := steepness_le sv sw
     have h4 := hW t htT
-    simp only [dist, size] at h1
+    simp only [dist, size_eq] at h1
     refine (integral_fderiv_sq_le_steepness (sv.of_le (by simp))).trans ?_
     linarith
   exact ⟨v, p, h, bar T hT le_rfl v p h.nsOn h.initial_condition⟩

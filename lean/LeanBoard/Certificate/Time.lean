@@ -1,5 +1,6 @@
 import Mathlib
 import LeanBoard.BKM.Calculus
+import LeanBoard.Defs.ApproximateFlow
 import LeanBoard.Certificate.Space
 import LeanBoard.NS3D.TimeSet
 
@@ -18,22 +19,8 @@ open scoped ContDiff Laplacian
 
 namespace LeanBoard.Certificate
 
-/-- An approximate flow on `[0, T]`: a smooth periodic field without divergence, and a smooth periodic function in the
-place of the pressure. No equation is asked. -/
-structure IsApprox (T : ℝ) (w : Space 3 → ℝ → Space 3) (q : Space 3 → ℝ → ℝ) : Prop where
-  smooth : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => w z.1 z.2) (univ ×ˢ Icc 0 T)
-  smooth_q : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => q z.1 z.2) (univ ×ˢ Icc 0 T)
-  periodic : ∀ t ∈ Icc 0 T, IsOnePeriodic (w · t)
-  periodic_q : ∀ t ∈ Icc 0 T, IsOnePeriodic (q · t)
-  div_free : ∀ t ∈ Icc 0 T, ∀ x, divergence (w · t) x = 0
-
-/-- What is missing in the equation: `r = ∂ₜw + (w·∇)w - νΔw + ∇q`. -/
-noncomputable def residual (nu T : ℝ) (w : Space 3 → ℝ → Space 3) (q : Space 3 → ℝ → ℝ) (x : Space 3) (t : ℝ) :
-    Space 3 :=
-  derivWithin (w x ·) (Icc 0 T) t + fderiv ℝ (w · t) x (w x t) - nu • Δ (w · t) x + gradient (q · t) x
-
-/-- The energy plus the steepness of a field: the square of its H¹ norm. -/
-noncomputable def size (u : Space 3 → Space 3) : ℝ := (∫ x in box 3, ‖u x‖ ^ 2) + steepness u
+/-- The size is the energy plus the steepness. -/
+theorem size_eq (u : Space 3 → Space 3) : size u = (∫ x in box 3, ‖u x‖ ^ 2) + steepness u := rfl
 
 /-- The square of the H¹ distance of two flows at the time `t`. -/
 noncomputable def dist (v w : Space 3 → ℝ → Space 3) (t : ℝ) : ℝ := size fun x => v x t - w x t
@@ -175,7 +162,7 @@ private lemma difference_eq {nu T S : ℝ} (hS : 0 < S) (hST : S ≤ T) {w : Spa
     rw [fderiv_fun_sub (sp.differentiable (by simp) x) (sq.differentiable (by simp) x), map_sub]
   have hs : ∀ (A B : Space 3 →L[ℝ] Space 3) y, (A - B) y = A y - B y := fun _ _ _ => rfl
   rw [e1, e2, force, lap, gr]
-  simp only [adv, residual, fd, hs, map_sub, smul_sub]
+  simp only [adv, ClayNavierStokes.residual, fd, hs, map_sub, smul_sub]
   abel
 
 /-- **T2.** The distance to the approximate flow stays below the barrier, as long as the true flow exists. -/
@@ -224,7 +211,7 @@ theorem dist_le_barrier {nu T S : ℝ} (hnu : 0 < nu) (hS : 0 < S) (hST : S ≤ 
     have hsteep : steepness (fun x => v x t - w x t) ≤ 16 * nu ^ 2 := by
       refine le_trans ?_ hle
       have : 0 ≤ ∫ x in box 3, ‖v x t - w x t‖ ^ 2 := integral_nonneg fun x => by positivity
-      simp only [dist, size]
+      simp only [dist, size_eq]
       linarith
     simp only [fun x => difference_eq hS hST ha hv hts x]
     exact total_rate hnu se sw hr sπ (pe t hts) (ha.periodic t htT) pπ de (ha.div_free t htT) (hG t htT) (hH t htT)
