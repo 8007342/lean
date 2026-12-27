@@ -1,0 +1,147 @@
+{
+ "theme": "millennium",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "This page has no theorem of its own. It shows the seven Millennium problems from afar.",
+ "standsFor": {
+  "the seven landmarks": "the seven Millennium problems",
+  "the wall": "the edge of the garden, that is, of what the site proves",
+  "the telescope": "a view, not a way"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_millennium.py",
+  "sha256": "a45e5f0261250bd916582a186230d9001740f19183224af75311e1caea85895d",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_millennium.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/millennium/hero/layout.webp",
+    "sha256": "5ebea02329ad57ee42f60ec4c8dec3f14aa8749a83fea7831cb1f6105fafd5fa"
+   },
+   "layout-bare": {
+    "file": "lean/art/millennium/hero/layout-bare.webp",
+    "sha256": "5368cd308e74fea1af03caa31b47a628f94a297dd524e9615b1f736addcd6af3"
+   },
+   "overlay": {
+    "file": "lean/art/millennium/hero/overlay.webp",
+    "sha256": "bcc08994380f341df49266623d5f5f23ecba3100880af7c17eaa418c046871d6"
+   },
+   "mask": {
+    "file": "lean/art/millennium/hero/mask.webp",
+    "sha256": "66f7473514b3caae48f5467c80b0347d22e6dcef81eef78c0eeafed95b69df88"
+   }
+  }
+ },
+ "counts": {
+  "landmarks": 7,
+  "telescopes": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "landmarks": 7,
+  "friendsOnTheGardenSide": 2,
+  "seen": {
+   "mark0": 1.0,
+   "mark1": 1.0,
+   "mark2": 1.0,
+   "mark3": 1.0,
+   "mark4": 1.0,
+   "mark5": 1.0,
+   "mark6": 1.0
+  },
+  "centre_px": {
+   "mark0": [
+    157.5,
+    300.5
+   ],
+   "mark1": [
+    390.1,
+    309.9
+   ],
+   "mark2": [
+    585.3,
+    293.1
+   ],
+   "mark3": [
+    817.4,
+    301.2
+   ],
+   "mark4": [
+    1011.8,
+    302.2
+   ],
+   "mark5": [
+    1239.6,
+    310.5
+   ],
+   "mark6": [
+    1440.3,
+    284.7
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Seven landmarks, all far",
+   "layout": "yes: 7, all on the horizon and all seen in full. They have about the same height and the same colour, so none is more than the others",
+   "painting": null
+  },
+  {
+   "what": "Both friends are on the garden side of the wall",
+   "layout": "yes: Tlatoāni stands before the wall, and Mācron on top of it, as the inventory says",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. An eighth landmark, a road, a flag or a bridge rejects the candidate. One tail; the gills are seen from the side.",
+ "overlay": {
+  "what": "the seven landmarks",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/hero/overlay.webp -composite OUT",
+  "limits": "The forms of the landmarks mean nothing: no form belongs to a certain problem.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/millennium/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a lookout terrace at the edge of a garden in the clear late afternoon, warm light in front, and very clear cool air beyond. A low wall of pale stone runs across the picture. Beyond it lies a wide, empty, soft green land down to a flat blue horizon under a large pale sky. In front of the wall stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and a closed canvas satchel; it is seen from the side and looks out over the wall to the right. Right of it stands one brass telescope on a wooden tripod. On the wall stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna, turned away from us, with a small brass spyglass. No buildings, no towers, no mountains, no road, no bridge, no flags on the horizon, no writing, no candle, no book, no crown.",
+   "negative_prompt": "buildings, towers, mountains, road, bridge, flags, ships, trophy, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/millennium/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

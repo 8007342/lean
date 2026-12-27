@@ -40,6 +40,12 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
   covering are read from the published drawings; the split of 12, the kings and the filling of the chest are computed.
 - `blockout_hidden_orchard_squares.py`, `blockout_lattice_polygons.py`, `blockout_anning_erdos.py`: the heroes of these themes. The orchard is to
   scale: 315 trees, and the program finds the hidden square itself.
+- `hero.py`: what the newer heroes have in common: the camera, the draft, the exact layers and the limits. `postroom.py`: the post room, with desks,
+  pigeonholes, an envelope and a window.
+- `blockout_bonse.py`, `blockout_prime_polynomial.py`, `blockout_zeta_zero_free_region.py`, `blockout_mertens_second.py`: the heroes on the hill and at the bed.
+  The piles of `bonse` have logarithms as heights, and the zigzag of `mertens-second` climbs by 1/p.
+- `blockout_p_in_np.py`, `blockout_np_union.py`, `blockout_reduction_to_p.py`, `blockout_reduction_to_np.py`: the heroes in the post room.
+- `blockout_journey.py`, `blockout_millennium.py`: the heroes of these two pages.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.

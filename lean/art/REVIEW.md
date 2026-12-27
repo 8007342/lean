@@ -143,3 +143,21 @@ Please repair the layer only: camera and `layout-bare` stay as they are, so the 
 2. `anning-erdos`: a thin red string goes round the three pegs. It is in the overlay, and `layout-bare` is the same file as before.
 3. `hidden-orchard-squares`: the caption in the inventory now says that the picture is to scale.
 4. Records of other themes name the hash of `exact.py` with which they were made. That program has a new, optional part (`frames`); without it, it does what it did.
+
+## 27 December 2026, ten more heroes, layouts (lenovinha)
+
+`bonse`, `prime-polynomial`, `zeta-zero-free-region`, `mertens-second`, `p-in-np`, `np-union`, `reduction-to-p`, `reduction-to-np`, `journey`, `millennium`. Files: `lean/art/<theme>/hero/`. Not painted.
+What must be true is answered in each `record.json`, point by point. All answers are yes. Here is only what I chose, and what I doubt.
+
+1. `bonse`: the piles are exact, with **logarithms**. The slab for the prime p is ln p thick. So the pile with 2, 3, 5 and 7 is as high as the logarithm of 210, and the pale one has two slabs for 11.
+   A caption should say it: the last product is about a hundred times the last square, and the picture shows it about twice as high.
+2. `prime-polynomial`: the polynomial of the page, n*n + 1. The stripes begin at stone 1 and come every four stones. **The stones 3, 7 and 11 are even too and have no stripe**: the stripe marks the steps of the
+   proof, not every multiple of 2. The caption must not say more.
+3. `zeta-zero-free-region`: the bare strip never closes. It is not to scale: with the power 9 of the theorem it would be too thin to see. The flowers mirror each other in the middle line, as zeros do, so there is a
+   bare part at the left edge too. Some flowers are on the middle line and some are not, so that the picture says nothing about the Riemann hypothesis.
+4. `mertens-second`: the climbs have the exact ratio 1/2, 1/3, 1/5, 1/7, 1/11, 1/13. The hill fades into the haze while it still rises. The old pictures of this theme are untouched.
+5. P and NP: nothing says that the question is settled. In `reduction-to-np` the slot in the wall is exactly as wide as the ribbon up to the mark. In `p-in-np`, `np-union` and the two reductions
+   Tlatoāni stands behind a table, so **the tail is hidden**, and the prompts say so.
+6. `journey`: the model path has 11 stones. That is not the number of stations. Tell me the number if it shall be.
+7. `millennium`: Tlatoāni is seen from the side, for he looks out. The seven landmarks have the same colour and about the same height, and their forms mean nothing.
+8. What I doubt: in `reduction-to-np` one looks along the scissors, so they open only a little in the picture. The flag of Mācron in `journey` is small. In `np-union` the hand of Tlatoāni is beside the box, not on it.
