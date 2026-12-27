@@ -49,4 +49,4 @@ def build():
 
 if __name__ == "__main__":
     C.SKY = (0.26, 0.28, 0.46)
-    hero.run(NAME, build, ((0.12, -2.35, 4.75), (0.12, 0.47, 0.0), 42), (0.5, -0.2, 0.85), size=hero.SCENE)
+    hero.run(NAME, build, ((0.12, -2.45, 4.75), (0.12, 0.37, 0.0), 41), (0.5, -0.2, 0.85), size=hero.SCENE)

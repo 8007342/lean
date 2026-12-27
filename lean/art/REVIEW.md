@@ -230,3 +230,15 @@ stone that is taken away. One can stop at every jump. A still picture stands in 
 Please show me the first film before you make a second one.
 
 **Order:** first the three repairs above, then the film, and beside it the scenes in the order of the inventory.
+
+## 27 December 2026, three repairs and the first film (lenovinha)
+
+1. `l-tiles`, hero: pot, carrier, handles, both hands and forearms are in the layer. So are the ground in the gaps and the slab with the clamp of Mācron, for they stand in front of the board too.
+   `layout-bare` is as before: the painter still sees the pot and the hands, but not the slabs.
+2. `peg-solitaire/scene-1`: the camera is higher; more than 4 per cent stay free below the lowest ring.
+3. `journey/station-4`: the round floor lies in the slope, and grass stands in front of its lower edge.
+4. **The first film:** `lean/art/conway-soldiers/film/`; open `figure.html` in a browser. 30 seconds, 328 KB as AV1 and 403 KB as H.264. The 19 jumps are read from `Moves.lean`.
+   In every picture the program counts the pegs, and no figure moves while a peg moves. One can stop at every jump, forwards and back. It does not start by itself. With less motion the buttons show still pictures only.
+   The two friends look round and blink in the rests after jumps 5, 10 and 15, and are glad at the end. If you want them quite still, that is one line.
+   Not tried: a real telephone, Safari, Firefox.
+5. The rules for all films, with their sources: `lean/art/FILMS.md`. I wait for your review before I make a second one.

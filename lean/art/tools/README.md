@@ -47,6 +47,7 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
 - `blockout_p_in_np.py`, `blockout_np_union.py`, `blockout_reduction_to_p.py`, `blockout_reduction_to_np.py`: the heroes in the post room.
 - `blockout_journey.py`, `blockout_millennium.py`: the heroes of these two pages.
 - `blockout_<theme>_scene_<n>.py`: the smaller pictures inside a proof, 1200 by 750 pixels. They are built like the heroes and go to `lean/art/<theme>/scene-<n>/`.
+- `film.py`, `film_<theme>.py`, `film_encode.py`, `film.js`: the films. The steps and the rules are in `lean/art/FILMS.md`.
 - `stations.py`: the eight stations of `journey`; `blockout_journey_station_<n>.py` calls it.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through

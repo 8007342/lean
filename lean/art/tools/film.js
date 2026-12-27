@@ -1,0 +1,42 @@
+// Stops at every jump. <figure class="film" data-fps="24" data-stops="0 59 89 ..."> with a <video controls> and two buttons, [data-step="-1"] and [data-step="1"].
+// Without this file the film still plays with the controls of the browser. It never starts by itself.
+for (const box of document.querySelectorAll(".film[data-stops]")) {
+  const v = box.querySelector("video"), out = box.querySelector("output");
+  const stops = box.dataset.stops.split(" ").map(f => (Number(f) + 0.5) / Number(box.dataset.fps));
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let at = 0, goal = null, ready = null;
+  const here = () => Math.max(0, stops.filter(s => s <= v.currentTime + 0.01).length - 1);
+  const say = () => { if (out) out.textContent = `${at} / ${stops.length - 1}`; };
+  const seek = t => { v.currentTime = t; };
+  const load = () => ready ??= new Promise(ok => {
+    if (v.readyState > 0) return ok();
+    v.addEventListener("loadedmetadata", ok, { once: true });
+    v.preload = "auto";
+    v.load();
+  });
+  const watch = () => {
+    if (goal !== null && v.currentTime >= stops[goal]) { v.pause(); seek(stops[goal]); at = goal; goal = null; say(); }
+    else if (!v.paused) requestAnimationFrame(watch);
+  };
+  v.addEventListener("play", () => requestAnimationFrame(watch));
+  v.addEventListener("seeked", () => {
+    if (goal === null) { at = here(); say(); }
+  });
+  box.addEventListener("click", async e => {
+    const b = e.target.closest("[data-step]");
+    if (!b) return;
+    const from = goal ?? here();
+    const next = Math.min(stops.length - 1, Math.max(0, from + Number(b.dataset.step)));
+    await load();
+    v.pause();
+    if (Number(b.dataset.step) > 0 && !still.matches && next > from) {
+      if (goal !== null) seek(stops[goal]);
+      goal = next;
+      v.play().catch(() => { goal = null; seek(stops[next]); });
+    } else {                                      // back, or for people who want less motion: only the still pictures
+      goal = null;
+      seek(stops[next]);
+    }
+  });
+  say();
+}
