@@ -34,6 +34,8 @@ The first one is `lean/art/conway-soldiers/film/`.
 - **The volume stays the same** when a thing is pressed flat or stretched, and never more than about a fifth *.
 - **About one second for a step,** then a short stop. After 3 to 6 steps a longer rest *.
 - **The camera stands still.** No zoom, no turning round the scene: this makes some people ill, and a moving camera makes the file three times as large.
+- **What is taken away stays in sight,** in a tray, so that one can count it at the end.
+- Glass and stone do not bend: only soft things are pressed flat.
 - **No flashing.** Never more than three flashes in a second.
 - **A loop is honest.** The last picture leads to the first without a jump. A game that has ended does not start again by itself: it stops.
 - **If only before and after matter, take still pictures.** Film is for *how* it changes. Studies find that many advantages of animation go away when a still picture tells the same

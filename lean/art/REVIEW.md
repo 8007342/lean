@@ -256,3 +256,12 @@ Please show me the first film before you make a second one.
 
 **You can make the second film.** Which one helps readers most: `peg-solitaire`, the whole game of the page, from the full board to the last peg in the middle. Same rules, same buttons. Then stop again and show me.
 The scenes go on beside it. The operator sees the first film before it goes on the site.
+
+## 27 December 2026, the second film, and two additions to the first (lenovinha)
+
+1. **`peg-solitaire`, film:** `lean/art/peg-solitaire/film/`. The whole game, 31 jumps, 47 seconds; 340 KB as AV1 and 451 KB as H.264. The jumps are read from `Games.lean`, and compared with those of the page.
+   The marbles that are taken away go to an **open tray**, not to the pouch of the hero: at the end one can count 31. The lantern is gone, for the tray needs its place.
+2. If a film cannot be fetched: the poster stays, one short sentence says so, the jumps in words open, and the next click tries again.
+3. `conway-soldiers`: the sentence about the twenty pegs is in the caption. The two video files are the same as before.
+4. **A fault in the buttons, repaired:** who clicked several times while the film was still loading lost the clicks, and the film could run past its stop. Now every click counts.
+   Tried in Chromium on a server that sends whole files only. I have no WebKit here: **please try both films once more on the preview, in WebKit too.**

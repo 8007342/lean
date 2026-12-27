@@ -62,6 +62,7 @@ with open(f"{OUT}/film.json", "w") as h:
     h.write("\n")
 stops = " ".join(str(f) for f in film["stops"])
 steps = "\n".join(f"      <li>{a} over {b} to {c}</li>" for a, b, c in ([f"({x}, {y})".replace("-", "\u2212") for x, y in j] for j in film.get("jumpsFromOverTo", [])))
+note = f"<p>{film['names']}</p>" if "names" in film else ""
 h = film["size_px"][1] * WIDTH // film["size_px"][0]
 with open(f"{OUT}/figure.html", "w") as page:
     page.write(f"""<!doctype html>
@@ -75,8 +76,9 @@ with open(f"{OUT}/figure.html", "w") as page:
     <source src="film-{WIDTH}.h264.mp4" type='video/mp4; codecs="avc1.640028"'>
   </video>
   <p><button type="button" data-step="-1" aria-label="One jump back">\u25c0</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Next jump">\u25b6</button></p>
+  <p data-failed role="status" hidden>The film could not be loaded. The jumps are written below.</p>
   <figcaption id="film-text">{film["text"]}
-    <details><summary>The jumps in words</summary><ol>
+    <details><summary>The jumps in words</summary>{note}<ol>
 {steps}
     </ol></details>
   </figcaption>

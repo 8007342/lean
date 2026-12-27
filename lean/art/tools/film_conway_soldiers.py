@@ -136,7 +136,9 @@ def build():
         return None
     return last, check, {"title": "Nineteen jumps to row 4",
                          "text": f"{len(start)} pegs stand behind a rope. In {len(moves)} jumps, each over a neighbour that is then taken away, one peg comes to row 4. "
-                                 "The dark blue tile behind it, in row 5, stays empty: no army reaches it.",
+                                 "The dark blue tile behind it, in row 5, stays empty: no army reaches it. "
+                                 "Twenty of the pegs would be enough; the others only stand there.",
+                         "names": "A place is (column, row). Row 0 is the first one behind the rope, and rows 1 to 5 are on the other side.",
                          "jumps": len(moves), "pegs": len(start), "source": "lean/LeanBoard/Soldiers/Moves.lean", "jumpsFromOverTo": [[(x, y), (x + a, y + b), (x + 2 * a, y + 2 * b)] for x, y, a, b in moves],
                          "framesOfTheJumps": times, "stops": [0] + [fe for fe, _, n in states if n][:-1] + [last - 1], "chapters": [0] + [t[0] for t in times[GROUP::GROUP]], "positionsChecked": len(states)}
 
