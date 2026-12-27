@@ -37,13 +37,21 @@ export function linking(a, b) {
 }
 /** Two rings of radius 1: one lies flat around the origin, the other stands upright `away` to the right. */
 export const rings = (away, n = 160) => { const t = upTo(n).map((i) => (i * TAU) / n); return [t.map((s) => [Math.cos(s), Math.sin(s), 0]), t.map((s) => [0, away + Math.cos(s), Math.sin(s)])]; };
+/** The steps [from, to] of a closed curve as a few long runs, so that a page need not hold hundreds of paths. */
+function joined(steps) {
+  const runs = [];
+  for (const [p, q] of steps) if (runs.at(-1)?.at(-1) === p) runs.at(-1).push(q); else runs.push([p, q]);
+  if (runs.length > 1 && runs.at(-1).at(-1) === runs[0][0]) runs[0] = [...runs.pop(), ...runs[0].slice(1)]; // over the place where the list begins
+  else if (runs.length === 1 && runs[0].at(-1) === runs[0][0]) runs[0].push(runs[0][1]); // no seam in a whole ring
+  return runs;
+}
 function links() {
   const all = [[1, 56, 'linked'], [2.5, 184, 'not linked']].map(([away, x0, name]) => {
     const two = rings(away), count = Math.abs(linking(...two)), whole = Math.round(count), at = (x) => { const [a, b] = place(x); return [x0 + 34 * a, 66 + 34 * b]; };
     if (Math.abs(count - whole) > 0.01) refuse('links')(`the rings are linked ${count} times, and that is no whole number`);
     // A ring has a gap where the other one passes in front of it. The first axis comes towards the reader.
     const seen = two.map((c) => c.map((x) => [x, at(x)])), hidden = ([x, [u, v]], other) => seen[other].some(([y, [r, s]]) => y[0] > x[0] + 1e-6 && Math.hypot(u - r, v - s) < 5);
-    const body = seen.map((c, i) => c.map((x, k) => [x, c[(k + 1) % c.length]]).filter(([x, y]) => !hidden(x, 1 - i) && !hidden(y, 1 - i)).map(([x, y]) => lineTo([x[1], y[1]], 'line strong')).join('')).join('');
+    const body = seen.map((c, i) => joined(c.map((x, k) => [x, c[(k + 1) % c.length]]).filter(([x, y]) => !hidden(x, 1 - i) && !hidden(y, 1 - i)).map(([x, y]) => [x[1], y[1]])).map((run) => lineTo(run, 'line strong')).join('')).join('');
     return { whole, body: body + text(x0 + 17 * away, 128, name) + text(x0 + 17 * away, 148, `number ${whole}`, 'num') };
   });
   return [320, 156, `Two pairs of rings. The first two are linked, with the number ${all[0].whole}. The other two are not, with the number ${all[1].whole}.`, all.map((a) => a.body).join(''),

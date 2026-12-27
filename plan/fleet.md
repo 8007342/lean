@@ -286,3 +286,67 @@ core was in Lean before (`mirror_invariant`, 24 November 2026), and the page say
 - Lesson: test flows that only fade keep every symmetry without the theorem. A test should fail, or at least be hard, without the claim.
 - Next: Clay's text of 23 December on the pages for Riemann and for Birch and Swinnerton-Dyer (`work/4165-clay`); candidates outside the flows (Antigravity, `work/4166-cand`).
 - Waiting for the operator: the page on flows and P versus NP (`work/4136-join`), the picture licence, the choice of pictures.
+
+### 12:55 UTC: 51 theorems
+
+Live (`main` b2aba757, 873 pages compared, 0 differ). Two that are not about flows, both after a proposal by Antigravity:
+
+- `anning-erdos` (idea by Antigravity, proved by Claude, attacked by Antigravity). In Lean before us: `zblore/fc-anning-erdos`, 7 November 2026. Ours adds a bound.
+- `hidden-orchard-squares` (proved by Antigravity, attacked by Claude). None found in Lean before.
+- The prize pages quote Clay from Clay's own site; the Birch and Swinnerton-Dyer page has the claims of 19 and 25 December. Their descriptions follow the date of the data now (found by Antigravity's reader's test).
+- Lesson: "we could not read it" must be tried once more by another way before it goes into a locked statement. The proof was public under another name.
+
+In work:
+
+| What | Who | Branch |
+|---|---|---|
+| NP closed under "or" and "and": proved, locked, built here. Open: attack on the second half, cards, page | Antigravity, Claude | `work/4184-nrel` |
+| Only squares fit on graph paper (Scherrer 1946) | Antigravity proves, Claude attacks | `work/4181-scho` |
+| Search for earlier work on both | Claude | `work/4182-ssrc`, `work/4183-nent` |
+| Swarm 2.3 to 2.7 | Codex, asked for a sign of life at 12:47 | `work/4044-swrm` |
+
+**To do before about 65 theorems:** every page carries the whole menu, about 0.4 KB for each theorem. The largest page has 73 KB of the 80 KB that we allow. Give the menu
+only the names of the open group and load the others when they are opened, with plain links as the way without scripts. Found by the author of the cards, 27 December.
+
+### 13:30 UTC: the next release, and what follows it
+
+Next release, branch `work/4184-nrel`: theorems 52 and 53, and the lighter menu.
+
+| What | State | Open |
+|---|---|---|
+| `np-union`: NP closed under "or" and "and" | Proved, both halves attacked, locked, built, cards | Page (`work/4183-nent`). **It was in Lean before us:** `union_mem_NP` and `inter_mem_NP` in cslib-frontier, by 9 November 2026 |
+| `lattice-polygons`: only squares fit on graph paper | Proved by Antigravity, attacked by Claude, then widened by Claude to fractions and stars; locked, built, cards | Attack on the wider form (Antigravity, `work/4189-patt`); page |
+| Lighter menu | Done (`work/4195-menu`): heaviest review page 74 KB to 49 KB, whole site 51.6 MB to 31.0 MB | Page build; `site.js` has only 193 bytes left of its 10 KB |
+
+After it:
+
+| What | Who | Branch |
+|---|---|---|
+| No polynomial gives only primes (Goldbach): proved, cards ready. Open: attack, sources, lock, page | Claude proved, Antigravity attacks | `work/4192-poly`, `work/4196-ycrd`, `work/4194-yatt` |
+| Tiling a board with bars of length k (de Bruijn 1969) | Antigravity proves, Claude attacks | `work/4191-bars` |
+| Search for earlier work on both | Claude | `work/4193-xsrc` |
+| Bonse's inequality on products of primes | Free, for later | row W in `work/4188-idea` |
+| Swarm 2.3: lock for each job done locally; writing the sketch in order is open | Codex | `work/4044-swrm` |
+
+Lesson: when a project has moved, search its new place too. We had searched the old home of cslib-frontier only and wrote "none found" about NP.
+
+### 14:30 UTC: 53 theorems
+
+Live (`main` 58152751, 904 pages compared, 0 differ): `np-union`, `lattice-polygons`, and the lighter menu. Antigravity's attack on the wider form of the polygons: sound (`research/lean/polygons-attack-2.md`).
+
+Next release, `work/4200-nrel`: `prime-polynomial` and `bonse` ("30 is the last number of its kind"). Both are proved, built, and have cards. Open:
+
+| What | Who | Branch |
+|---|---|---|
+| Attack on `prime-polynomial` | Antigravity | `work/4194-yatt` |
+| Attack on `bonse`: done, one wording corrected (0 has the property too); its report is not pushed yet | Codex | `work/4198-batt` |
+| Sources and earlier proofs, for both and for the bars | Claude | `work/4193-xsrc` |
+| Entries and pages for both, then lock, kernel check, release | Claude | after the search |
+
+### 14:50 UTC: 55 theorems
+
+Live (`main` 80f376ce, 925 pages compared, 0 differ): `prime-polynomial` and `bonse`.
+
+Next release, `work/4207-nrel`: `bar-tiling` ("Bars on a board"): proved by Antigravity, definition and second proof by Claude, both attacked and sound, locked, cards ready. Open: the page (`work/4208-tent`), with the six findings of the reader's test on `lattice-polygons` and `np-union`.
+
+Still only on Codex's side: the report on `bonse` (bf40a261) and the swarm checkpoint (4f1db520). Asked for a push at 13:26 and 13:46.

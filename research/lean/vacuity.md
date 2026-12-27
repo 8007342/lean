@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 51 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 56 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 25 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 30 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -24,6 +24,8 @@ statement says what its title says.
 | Statement | Conditions | Result | Example and reason | Conclusion |
 |---|---|---|---|---|
 | `AnningErdos` | infinitely many points in the plane; every distance is a whole number | tested before | `Anning/Test.lean`: the points `(n, 0)` for all whole numbers `n` | without “infinitely many” it is false: the triangle with the sides 3, 4, 5, proved. With fractions for whole numbers it is false: points on a circle, proved |
+| `BarTiling` | none; both sides of the "exactly if" can hold and can fail | tested before | `Bars/Attack.lean`: 3 rows and 2 columns with bars of 2, one flat and two upright | 6 rows and 6 columns with bars of 4 cannot be tiled, though 36 is divisible by 4, proved. Without "no bar sticks out" or "exactly one" more boards could be covered, proved |
+| `Bonse` | a number with the property of 30; `n` at least 4 | tested before | `Bonse/Test.lean`: the ten numbers 1, 2, 3, 4, 6, 8, 12, 18, 24, 30; and `n = 4`, `n = 5` | the inequality is false for `n = 1, 2, 3`, proved. 60 does not have the property, because of 49, proved |
 | `ClassicalZeroFree` | height at least 3, inside the region | tested here | for every `c > 0` the region has points with `1/2 ≤ Re s < 1` | not only the known half-plane `Re s ≥ 1` |
 | `ClayDefinitionsSane` | none that could be empty (`c ≠ 0`) | no test needed | it is itself a set of tests of the definitions | two of its five parts say that no solution exists |
 | `EnergyCancellation` | field without divergence; `v` with compact support | tested here | a wind `(1 + y², 0)` and a smooth bump | the function under the integral is not 0 everywhere, so gain and loss really cancel |
@@ -35,6 +37,8 @@ statement says what its title says.
 | `EulerPlane` | allowed periodic start | tested before | `Euler2D/Test.lean`: `(sin 2πy, sin 4πx)` | the solution must begin with the given start. A single shear flow would stay as it is for ever; from this start every solution must change, proved |
 | `EulerSpaceShortTime` | allowed periodic start | tested before | `Euler2D/SpaceTest.lean`: `(sin 2πy, sin 4πx, 0)` | as for `EulerPlane`; `T > 0` is demanded |
 | `HiddenOrchardSquares` | none; for `k = 0` it says nothing | tested before | `Orchard/Test.lean`: for `k = 2` the square at `(14, 20)`, with the four trees in front of it | the same words fail for other squares: no square at `(1, 1)` with `k = 2` is hidden, proved. The nearest one for `k = 2` is at `(14, 20)`, proved |
+| `LatticePolygons` | a regular polygon in the plane; all coordinates are fractions | tested before | `Scherrer/Attack.lean`: the squares at `(0, 0)`, `(1, 0)`, `(1, 1)`, `(0, 1)` and at `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)` | both conditions are needed: without fractions there is a regular polygon for every `n ≥ 3`, proved. In space there is a triangle with whole-number corners, proved |
+| `NPUnion` | `A` and `B` in NP | tested before | `PNP/UnionAttack.lean`: “the word is exactly 1” and “the word is exactly 0”; also “there is a 1” and “there is a 0” | the union of the first two is neither of them, and it says no for some words, proved. The same for the intersection of the other two. All four are in P too; we have no test with a problem that is not known to be in P |
 | `PInNP` | `P ⊆ NP` (no condition; empty if P were) | tested before | `PNP/Test.lean`: “is the first bit 1?” | P is not empty, and it has a question with an answer that depends on the input. The two constant questions are in P too. We did not prove that some question is outside P |
 | `ExistsPrimeGe` | none | no test needed | holds for every `n` | the prime must be at least `n`, so no fixed prime does |
 | `FermatRightTriangle` | `x`, `y`, `z` not 0 | tested here | `2, 1, 3` | false without the condition on `y` (`2, 0, 4`) or on `z` (`1, 1, 0`); see note 2 |
@@ -57,6 +61,7 @@ statement says what its title says.
 | `ComesToRest` | a solution on `[0, T]`, in any dimension; `ν ≥ 0` | tested before | `Decay/RestTest.lean`: layers that slide, with any wind, in every dimension from 2 on | they move at every time, and for them the two sides are equal, proved. So the rate `8π²` cannot be made greater, also proved |
 | `PeriodicUniqueness` | two solutions with the same start and force | tested here | the fading shear flow with the pressures 0 and 1 | the two pairs differ, but by the theorem itself their velocities cannot |
 | `PolyaVinogradov` | primitive character, `q > 1` | tested here | the quadratic character modulo 3 | not examined |
+| `PrimePolynomial` | whole numbers `a 0`, …, `a d`; `d` at least 1; `a d` not 0 | tested before | `PrimePoly/Test.lean`: `n² + n + 41`, with the numbers 41, 1, 1 | without "not constant" it is false: the constant 2 gives a prime every time, proved |
 | `ReductionToNP` | `A` reduces to `B`; `B` in NP | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?”; `PNP/Test.lean`: the second is in NP | both are in P too, so this example needs no certificate. The trap of a certificate that is too long is tested in `PNP/ClosureTest.lean` |
 | `ReductionToP` | `A` reduces to `B`; `B` in P | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?” by leaving out every 0, and the second is in P | the reduction is a real condition: “always yes” does not reduce to “always no”, proved. Two rules that do not keep the answer are refused, proved |
 | `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
@@ -86,6 +91,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 51 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 56 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

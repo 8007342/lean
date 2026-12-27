@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (51: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (56: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -30,7 +30,7 @@
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
   "bench": "The benches and the pond of the greenhouse. The five Erdős pages.",
   "courtyard": "The paved courtyard. Combinatorics and geometry.",
-  "hillside": "The garden hill. Mertens’ three theorems and Pólya–Vinogradov.",
+  "hillside": "The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov.",
   "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
   "grounds": "The quiet grounds: sand and still water. Inequalities and analysis.",
   "water": "The water workshop, its stream, its roof and its winter. The Navier–Stokes pages.",
@@ -243,6 +243,169 @@
     "steps": 1,
     "have": 1,
     "missing": 0
+   }
+  },
+  "bonse": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "The open hilltop with a row of paired stone piles, seen from the side.",
+   "time": "clear-after-rain",
+   "light": "Low clear light after rain. The wet stones shine, and the sky behind is pale.",
+   "colours": [
+    "wet slate",
+    "pale limestone",
+    "honey gold"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a short oiled rain cape, folded back.",
+    "holds": "A string with seven golden beads."
+   },
+   "macron": {
+    "arm": "A small padded stone cradle.",
+    "does": "Carries a slab to the top of a dark pile."
+   },
+   "together": "Tlatoāni counts the seven golden beads. Mācron adds slabs to the dark piles from left to right. At the fourth pair the dark pile passes the pale one, and it stays ahead.",
+   "metaphor": "The dark pile is the product of the first primes. The pale pile is the square of the next prime. The seven beads are the seven primes below 30 that have no common factor with 30.",
+   "may": [
+    "six pairs of piles, one dark and one pale in each",
+    "a string with seven golden beads",
+    "puddles after the rain"
+   ],
+   "mayNot": [
+    "a staircase or a handrail (mertens-first)",
+    "a zigzag path (mertens-second)",
+    "sieves or jars (mertens-third)",
+    "a balance: nothing is weighed here",
+    "piles that fall over"
+   ],
+   "neighbours": [
+    "mertens-first",
+    "prime-polynomial",
+    "erdos-269-infinite"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "hilltop-row-of-piles",
+    "time": "clear-after-rain",
+    "object": "paired-stone-piles",
+    "tlatoani": "seven-gold-beads",
+    "macron": "stone-cradle"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The row of six pairs on the hilltop. On the left the pale pile of each pair is higher. From the fourth pair on, the dark one is higher, and the last dark pile leaves the picture at the top. Tlatoāni stands at the fourth pair with the beads, and Mācron lifts a slab.",
+     "purpose": "One quantity passes the other and stays ahead.",
+     "mustBeTrue": "Six pairs. In the first three the pale pile is higher, in the last three the dark one. Exactly seven golden beads.",
+     "captionMust": "The race is why no number above 30 is like 30."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Ten small pots stand in a row on a flat stone. Six golden pebbles lie in some of the pots. Mācron looks into a pot that is empty.",
+     "purpose": "More pots than pebbles, so some pots stay empty.",
+     "mustBeTrue": "Ten pots, six golden pebbles. The first pot holds two pebbles, three other pots hold one each, and one pebble lies beside the row. Six pots are empty."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The two bars for n = 1 to 6, one pair in each frame: the product of the first n primes and the square of the next prime.",
+     "purpose": "The moment when the product passes the square.",
+     "mustBeTrue": "Computed by the build as in tools/figures/bonse-bars.lua. The numbers are 2 and 9, 6 and 25, 30 and 49, 210 and 121, 2310 and 169, 30030 and 289."
+    }
+   ],
+   "stepPictures": {
+    "steps": 8,
+    "have": 3,
+    "missing": 5
+   }
+  },
+  "prime-polynomial": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "A straight lane with a line of milestones over the back of the hill, between low hedges.",
+   "time": "windy-forenoon",
+   "light": "Quick clouds, with patches of sun that wander over the lane.",
+   "colours": [
+    "chalk white",
+    "hedge green",
+    "striped teal"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wind scarf.",
+    "holds": "A pacing rope with one knot for each step."
+   },
+   "macron": {
+    "arm": "A paint brush with a wide flat head.",
+    "does": "Paints a teal stripe on a milestone."
+   },
+   "together": "Tlatoāni lays the pacing rope from one striped stone to the next. It always fits. Mācron paints the stripe on the stone where the rope ends.",
+   "metaphor": "The milestones are the places 0, 1, 2 and so on. A golden glow marks a prime value. The rope is the jump of v times v, and the stripe is the factor v that comes back.",
+   "may": [
+    "one straight row of equal milestones",
+    "a golden glow in some stones",
+    "teal stripes at equal distances",
+    "stones without glow far out"
+   ],
+   "mayNot": [
+    "a staircase or a handrail (mertens-first)",
+    "ribbons or flags at turns (mertens-second)",
+    "stepping stones in a meadow (example-exists-prime-ge)",
+    "a row in which every stone glows up to the horizon: that is what cannot be"
+   ],
+   "neighbours": [
+    "bonse",
+    "example-exists-prime-ge",
+    "polya-vinogradov"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "milestone-lane",
+    "time": "windy-forenoon",
+    "object": "milestones-with-a-returning-stripe",
+    "tlatoani": "pacing-rope",
+    "macron": "stripe-brush"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The lane with its milestones runs up and over the hill. The stones near the front glow golden. A teal stripe is on every fourth stone, and behind the first one no striped stone glows. Tlatoāni and Mācron stretch the rope between two striped stones.",
+     "purpose": "The primes do not go on for ever, because an old factor comes back in equal steps.",
+     "mustBeTrue": "All stones stand at equal distances. The striped stones are four gaps apart. Of the striped ones only the first glows. Not all stones without a stripe glow."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three milestones side by side, each larger than the one before. The first has one stripe, the second has two in different colours, the third has three. Mācron paints the newest stripe.",
+     "purpose": "The old prime factors stay, and a new one comes each time.",
+     "mustBeTrue": "One, two and three stripes. The colours of the earlier stripes come back on the later stones, in the same order. No digits."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The line of numbers for n² + 1. The jump of 4 is made three times, from 1 to 5, to 9 and to 13. At each landing the value is split into 2 and the other factor.",
+     "purpose": "The factor comes back at every landing.",
+     "mustBeTrue": "Computed by the build as in tools/figures/prime-polynomial-steps.lua. The values are 2, 26, 82 and 170."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 3,
+    "missing": 4
    }
   },
   "mertens-first": {
@@ -3711,6 +3874,172 @@
     "missing": 5
    }
   },
+  "lattice-polygons": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The sunny corner of the courtyard where a square net of cords is stretched over the paving stones.",
+   "time": "high-summer-noon",
+   "light": "Strong light from above, so that the cords throw thin, straight shadows.",
+   "colours": [
+    "brick red",
+    "cord white",
+    "warm stone grey"
+   ],
+   "tlatoani": {
+    "wears": "A wide straw hat.",
+    "holds": "A handful of short brick red rods of equal length."
+   },
+   "macron": {
+    "arm": "A ring of small round weights.",
+    "does": "Sets a weight on a crossing of the cords."
+   },
+   "together": "Tlatoāni lays the red rods from crossing to crossing. Four of them make a tilted square that fits. Mācron holds an eight-sided frame above the net and finds no way to set all its corners on crossings.",
+   "metaphor": "The net is the graph paper, and its crossings are the points with whole numbers. The weights are the corners. Inside the eight-sided frame hang smaller and smaller ones: that is the way the proof shrinks the polygon.",
+   "may": [
+    "one square net of cords with equal gaps",
+    "one tilted square of four rods, with weights on its corners",
+    "one eight-sided frame, held above the net",
+    "smaller eight-sided frames inside it"
+   ],
+   "mayNot": [
+    "a triangle of tiles in three colours (mathlib-sperner)",
+    "three boards with shadows (loomis-whitney)",
+    "trees or tags (hidden-orchard-squares)",
+    "a triangle, a pentagon or a hexagon with all corners on crossings: that is what cannot be",
+    "a net with triangular gaps"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "loomis-whitney",
+    "hidden-orchard-squares"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "cord-net",
+    "time": "high-summer-noon",
+    "object": "square-of-rods-on-a-net",
+    "tlatoani": "red-rods",
+    "macron": "corner-weights"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The net of cords from a little above. In front a tilted square of four red rods, with a weight on each corner. Behind it Mācron holds the eight-sided frame, and Tlatoāni looks through it at the net.",
+     "purpose": "The square fits on the crossings. The other polygons do not.",
+     "mustBeTrue": "The net has equal square gaps. All four corners of the square are on crossings: from one to the next it is three gaps one way and one gap the other way. The eight-sided frame does not lie on the net.",
+     "captionMust": "Tilted squares fit too."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Eight-sided frames of red rods, one inside the other, each smaller than the one before. The smallest is as small as one gap of the net. Mācron looks for a still smaller one.",
+     "purpose": "The polygon would shrink for ever, and whole numbers do not allow that.",
+     "mustBeTrue": "All frames have eight equal sides. Each side is about three quarters of the side of the next larger frame."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The eight sides of an octagon as arrows. One after the other they move to one point. Their tips are joined and give a smaller octagon. Then it begins again with that one.",
+     "purpose": "How a polygon on the crossings gives a smaller one.",
+     "mustBeTrue": "Computed by the build as in tools/figures/lattice-polygons-smaller.lua. The factor is 2 sin(180°/8), about 0.77."
+    }
+   ],
+   "stepPictures": {
+    "steps": 9,
+    "have": 3,
+    "missing": 6
+   }
+  },
+  "bar-tiling": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A square board of paving stones, sunk a hand deep into the courtyard floor.",
+   "time": "late-summer-evening-sun",
+   "light": "Low warm light from the side, so that the edges of the stones show.",
+   "colours": [
+    "plum",
+    "lilac grey",
+    "sandstone"
+   ],
+   "tlatoani": {
+    "wears": "Rolled-up sleeves and a mason’s apron.",
+    "holds": "A tally frame with four rows of beads."
+   },
+   "macron": {
+    "arm": "A flat lifting fork.",
+    "does": "Carries a long wooden bar over the board."
+   },
+   "together": "Mācron lays a bar on the board, first flat and then upright. Tlatoāni moves one bead in each of the four rows every time. At the end the four rows of beads do not fit the board.",
+   "metaphor": "The stones have four shades in diagonal stripes. A bar always covers one of each shade, and the tally frame says so. The board itself has more stones of one shade than of another.",
+   "may": [
+    "one board of 6 by 6 stones in four shades",
+    "loose wooden bars of four stones’ length",
+    "diagonal stripes",
+    "a tally frame with four rows of beads"
+   ],
+   "mayNot": [
+    "a finished tiling of the 6 by 6 board: that is what cannot be",
+    "a triangle of tiles in three colours (mathlib-sperner)",
+    "a net of cords (lattice-polygons)",
+    "ribbons or seed trays (erdos-835)",
+    "digits on the stones"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "lattice-polygons",
+    "erdos-835"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "sunken-stone-board",
+    "time": "late-summer-evening-sun",
+    "object": "bars-on-a-striped-board",
+    "tlatoani": "four-row-tally-frame",
+    "macron": "lifting-fork"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The striped board from a little above. A few bars lie on it, flat and upright. Some stones stay free, and no bar fits there. Mācron holds one more bar above the board, and Tlatoāni looks at the tally frame.",
+     "purpose": "The number of stones fits, and still the bars cannot cover the board.",
+     "mustBeTrue": "The board has 6 by 6 stones. The four shades follow each other in every row and in every column. Each bar covers four stones in a line and lies wholly on the board. No two bars overlap, and the board is not covered.",
+     "captionMust": "Every bar covers one stone of each shade."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Strips of stones, four stones wide, are pulled away from the board to the right and to the front. A small corner of 2 by 2 stones stays behind, and Tlatoāni kneels beside it.",
+     "purpose": "Only the corner that is left over matters.",
+     "mustBeTrue": "The corner has 2 by 2 stones, with two stones of one shade on its diagonal. The fourth shade is missing. One strip has 6 by 4 stones, the other 4 by 2."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The board of 6 by 6 squares. One colour after the other lights up, and its squares are counted: 9, 10, 9 and 8.",
+     "purpose": "The four colours are not equally frequent.",
+     "mustBeTrue": "Computed by the build as in tools/figures/bar-tiling-colours.lua. The counts are 9, 10, 9 and 8."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 4,
+    "missing": 3
+   }
+  },
   "p-in-np": {
    "page": "theorem",
    "world": "post-room",
@@ -3973,6 +4302,89 @@
     "steps": 5,
     "have": 1,
     "missing": 4
+   }
+  },
+  "np-union": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The parcel window of the greenhouse post room, with two small brass doors side by side in the wall.",
+   "time": "starry-evening",
+   "light": "Lamp light from inside, and a dark blue sky with stars behind the window.",
+   "colours": [
+    "night blue",
+    "brass",
+    "parcel brown"
+   ],
+   "tlatoani": {
+    "wears": "A long night blue apron.",
+    "holds": "A small open box with two compartments."
+   },
+   "macron": {
+    "arm": "A wax seal with two sides, one flat and one round.",
+    "does": "Presses a mark on a note, flat for the left door and round for the right one."
+   },
+   "together": "Tlatoāni holds the box to the light. Two short notes lie in it, one in each compartment. Mācron puts a flat mark on the first note and a round mark on the second. Behind each brass door sits a checker who reads only the notes with the mark of that door.",
+   "metaphor": "The two doors are the questions A and B. A note is a hint. For “or” one note is enough, and its mark says for which door it is. For “and” both notes must be there. How the checkers find their answer is not shown.",
+   "may": [
+    "two brass doors, one with a flat sign and one with a round sign",
+    "one box with two compartments",
+    "two short notes",
+    "one seal"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "a long ribbon or scissors (reduction-to-np)",
+    "letters or digits on the doors",
+    "a third door that is locked or open: “not” and P versus NP are not answered here"
+   ],
+   "neighbours": [
+    "reduction-to-np",
+    "reduction-to-p",
+    "p-in-np"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "parcel-window",
+    "time": "starry-evening",
+    "object": "two-brass-doors-and-notes",
+    "tlatoani": "two-part-box",
+    "macron": "two-sided-seal"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The parcel window at night. The two brass doors are in the middle, each with its sign. In front, the open box with two notes, one with a flat mark and one with a round mark. Mācron lifts the seal.",
+     "purpose": "One note for each question, and a mark that says for which.",
+     "mustBeTrue": "Two doors and two notes. Each mark has the form of the sign on one door. The two marks are different.",
+     "captionMust": "The theorem says nothing about P versus NP."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The box from above. The notes of both compartments are cut into small pieces and lie in one row. Each piece has its mark. Mācron points at one piece with a round mark.",
+     "purpose": "Two hints in one: every bit has a mark that says whose it is.",
+     "mustBeTrue": "Each piece has exactly one mark. All pieces with a flat mark come first."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The machine for “and” on the strings 10, 11 and 00: it copies the string, asks A, keeps the copy or puts 1 in its place, and asks B.",
+     "purpose": "How two questions are asked one after the other, although the first one uses up its input.",
+     "mustBeTrue": "Computed by the build as in tools/figures/np-union-ask-twice.lua. The last answer is yes only for 10."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 2,
+    "missing": 5
    }
   },
   "fermat-right-triangle": {

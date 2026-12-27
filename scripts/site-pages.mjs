@@ -2,7 +2,7 @@
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
 import { centileanTop, centileanAround } from './site-measures.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, groupItem, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
@@ -131,8 +131,8 @@ ${m.ours.length ? `<ul>${m.ours.map((id) => `<li><a href="/p/${esc(id)}/">${esc(
 export function fallback() {
   const groups = menuGroups();
   const body = `<main id="main"><h1>All problems</h1>
-<p class="lead">The list lives in the menu at the top left of every page, and as cards on the <a href="/">home page</a>. This page is a plain copy. It works without JavaScript.</p>
-${groups.map((g) => `<h2>${esc(g.title)}</h2><p class="small">${esc(g.blurb)} Here: ${groupCount(g)}.</p><ul>${g.items.map(([h, t, s, c]) => `<li><a href="${h}">${esc(t)}</a>. ${esc(c)} <span class="small">${esc(s.text)}.</span></li>`).join('')}</ul>`).join('\n')}
+<p class="lead">These are all theorems and problems on this site, group by group. The menu of every page leads here. The <a href="/">home page</a> shows them as cards. This page works without JavaScript.</p>
+${groups.map((g) => `<section class="names" id="${g.id}"><h2>${esc(g.title)}</h2><p class="small">${esc(g.blurb)} Here: ${groupCount(g)}.</p>\n<ul>${g.items.map((x) => groupItem(x)).join('')}</ul></section>`).join('\n')}
 </main>`;
   return shell({ title: 'All problems · Lean progress board', description: 'A plain list of every problem on the Lean progress board.', current: '/problems/', body });
 }

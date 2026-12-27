@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schatunowsky, 1893, and Bonse, 1907: 30 is the last number of its kind · Human Needed</title><meta name="description" content="Question 7 of 7. Do you know these facts, about the number 30 or about the primes?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#7a4a00;--ad:#f0c46a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">56 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 56 known theorems</p><ol><li><span>Statement in Lean</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 56</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:56"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/bonse/">1 The claim</a></li><li><a href="/human-needed/bonse/compare/">2 Compare</a></li><li><a href="/human-needed/bonse/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">30 is the last number of its kind. <strong>Question 7 of 7</strong>, the source</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Schatunowsky, 1893, and Bonse, 1907</h1>
+<div class="far" aria-hidden="true"><i style="width:100%"></i></div>
+<p class="does">This theorem …</p>
+<div class="side"><p class="cap">In words</p><p>The number 30 is the last of its kind. From <math><mrow><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math> on, the square of the next prime is smaller than the product of the first <math><mi>n</mi></math> primes.</p></div>
+<p class="does">… and its Lean. Where do they come from?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> bonse</span> : (∀ m, <span class="h1">1</span> &#x3C; m → m &#x3C; <span class="h1">30</span> → Nat.Coprime m <span class="h1">30</span> → Nat.Prime m) ∧
+    (∀ n, (∀ m, <span class="h1">1</span> &#x3C; m → m &#x3C; n → Nat.Coprime m n → Nat.Prime m) → n ≤ <span class="h1">30</span>) ∧
+    ∀ n, <span class="h1">4</span> ≤ n → Nat.nth Nat.Prime n ^ <span class="h1">2</span> &#x3C; ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i</code></pre></div>
+<p>This is known mathematics. S. Schatunowsky proved the fact about 30 in 1893, as a later paper reports, and P. Wolfskehl in 1901. The inequality is by H. Bonse, 1907. We could not open these three papers. In Lean, the project thatnealpatel/proofs has a stronger inequality for large primes, public by 21 October 2026. Antigravity, an AI agent by Google, proposed the theorem and sketched a proof. Claude, an AI of another make, proved it in Lean. Codex, an AI by OpenAI, attacked it on 27 December 2026 and found no gap. It read the files and did not run Lean.</p>
+<p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Bonse.lean">Our Lean file with this statement</a></p>
+
+
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>p.Prime</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> is a prime”: at least 2, and divided only by 1 and itself.</dd></div>
+<div><dt><code>∏ p ∈ S, f p</code></dt><dd>The product of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all <math><mi>p</mi></math> in the finite set <span class="keep"><math><mi>S</mi></math>.</span> For an empty set it is 1.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Nat.nth A</code></dt><dd>The list of the natural numbers that meet the condition <span class="keep"><math><mi>A</mi></math>,</span> from the smallest up, counted from 0.</dd></div></dl>
+</details>
+
+
+<section class="ask"><h2>Do you know these facts, about the number 30 or about the primes?</h2>
+<p>If you do not know them, “Not sure” is the right answer.</p>
+<div id="card" data-js hidden data-key="3f23f5d369e7082a" data-n="7" data-next="/human-needed/bonse/send/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/bonse/send/">Go on: send your answers</a></p></div></section>
+<p class="on"><a href="/human-needed/bonse/answer/6/">Back</a> <a href="/human-needed/bonse/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/bonse/">the proof, explained</a>.</p></footer>
+</body></html>

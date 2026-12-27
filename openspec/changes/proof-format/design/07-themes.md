@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 59 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 64 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -80,13 +80,13 @@ again in the quality of the new one is decision D2.
 |---|---|---|
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
 | `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
-| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares |
-| `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
+| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares, lattice-polygons, bar-tiling |
+| `hillside` | The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov. | bonse, prime-polynomial, mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
 | `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
-| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np |
+| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np, np-union |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
 | `study` | The greenhouse study. Fermat’s margin. | fermat-margin |
 | `lookout` | The lookout at the edge of the garden. The Millennium problems, which lie outside it. | millennium |
@@ -97,6 +97,8 @@ again in the quality of the new one is decision D2.
 |---|---|---|---|---|---|
 | example-exists-prime-ge | A path of stepping stones across a meadow, outside the garden gate, running over the horizon. (dusk) | One white marker pebble: the number that the reader picks. | A small lamp on the right arm, lit cyan. | glowing-stones | erdos-889-v0-gt-1, smooth-extension, mertens-first |
 | ns-square-blowup | The potting corner at the edge of the quiet grounds: one pot, one tall wooden pole, a brick wall. (morning) | A notched measuring stick without digits. | A tiny watering can. | racing-vine | mertens-second, zeta-classical-zero-free, ns-space-short-time |
+| bonse | The open hilltop with a row of paired stone piles, seen from the side. (clear-after-rain) | A string with seven golden beads. | A small padded stone cradle. | paired-stone-piles | mertens-first, prime-polynomial, erdos-269-infinite |
+| prime-polynomial | A straight lane with a line of milestones over the back of the hill, between low hedges. (windy-forenoon) | A pacing rope with one knot for each step. | A paint brush with a wide flat head. | milestones-with-a-returning-stripe | bonse, example-exists-prime-ge, polya-vinogradov |
 | mertens-first | A straight stone staircase up the garden hill, seen from the side. (morning) | A knotted cord, to compare step and rail. | A stick of chalk. | stair-and-rail | mertens-second, mertens-third, fermat-margin |
 | mertens-second | A zigzag footpath up the same hill, further along, with a bench at every turn. The top is in haze. (golden-hour) | The walking staff, with a ribbon tied on for every turn passed. | A small flag on a stick. | path-with-flags | mertens-first, ns-square-blowup, ns-space-slow |
 | mertens-third | The sieve shed at the foot of the hill: a workbench under a tiled roof, open to the garden. (noon) | A wooden scoop. | A round hand sieve. | sieves-and-jars | erdos-835, erdos-889-v0-gt-1, mertens-first |
@@ -137,9 +139,12 @@ again in the quality of the new one is decision D2.
 | loomis-whitney | A corner of the courtyard where three white boards meet: two walls and the floor. (lantern-evening) | A lantern on a pole. | A stick of charcoal. | body-and-three-shadows | erdos-269-infinite, mathlib-sperner, ns-sobolev-six |
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
 | hidden-orchard-squares | The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps. (bare-branch-morning) | A long sighting cord, stretched from the eye to a tree. | A clip with small tags. | four-tagged-trees | mathlib-sperner, loomis-whitney, anning-erdos |
+| lattice-polygons | The sunny corner of the courtyard where a square net of cords is stretched over the paving stones. (high-summer-noon) | A handful of short brick red rods of equal length. | A ring of small round weights. | square-of-rods-on-a-net | mathlib-sperner, loomis-whitney, hidden-orchard-squares |
+| bar-tiling | A square board of paving stones, sunk a hand deep into the courtyard floor. (late-summer-evening-sun) | A tally frame with four rows of beads. | A flat lifting fork. | bars-on-a-striped-board | mathlib-sperner, lattice-polygons, erdos-835 |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
 | reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
+| np-union | The parcel window of the greenhouse post room, with two small brass doors side by side in the wall. (starry-evening) | A small open box with two compartments. | A wax seal with two sides, one flat and one round. | two-brass-doors-and-notes | reduction-to-np, reduction-to-p, p-in-np |
 | fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
@@ -161,17 +166,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 39 |
+| hero | 30 | 2 | 44 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 52 |
-| scene | 0 | 0 | 68 |
+| motion | 0 | 0 | 57 |
+| scene | 0 | 0 | 73 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52. Small step graphs missing on the 51 pages of the board: 200 of 257 steps.
+Rendered pictures missing: 125. Loops missing: 12. Stepped pictures missing: 57. Small step graphs missing on the 56 pages of the board: 223 of 295 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-30: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
+35: bar-tiling, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np, np-union.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -187,6 +192,12 @@ Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52.
 | ns-square-blowup | scene-1 | scene | M | step 1 | Turn it upside down: 1/u falls at a steady rate. |
 | ns-square-blowup | loop | loop | M | step 1 | Feel the speed-up that a still picture cannot show. |
 | ns-square-blowup | motion | motion | M | step 1 | Numbers for the same idea: 1/u comes down in a straight line while u races away. |
+| bonse | hero | hero | M | top | One quantity passes the other and stays ahead. |
+| bonse | scene-1 | scene | M | step 4 | More pots than pebbles, so some pots stay empty. |
+| bonse | motion | motion | M | step 3 | The moment when the product passes the square. |
+| prime-polynomial | hero | hero | M | top | The primes do not go on for ever, because an old factor comes back in equal steps. |
+| prime-polynomial | scene-1 | scene | M | step 3 | The old prime factors stay, and a new one comes each time. |
+| prime-polynomial | motion | motion | M | step 2 | The factor comes back at every landing. |
 | mertens-first | hero | hero | E old | top | A jumpy sum that stays near a smooth curve. |
 | mertens-first | scene-1 | scene | M | step 2 | Count the prime powers in n! one prime at a time, and compare with the size of n! itself. |
 | mertens-first | motion | motion | M | step 4 | The difference does not grow. |
@@ -328,6 +339,12 @@ Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52.
 | hidden-orchard-squares | hero | hero | M | top | Four trees that cannot be seen from the corner, although the orchard is open. |
 | hidden-orchard-squares | scene-1 | scene | M | step 2 | Every tree gets its own prime. |
 | hidden-orchard-squares | motion | motion | M | step 5 | For each tree of the square you can check the tree in front of it. |
+| lattice-polygons | hero | hero | M | top | The square fits on the crossings. The other polygons do not. |
+| lattice-polygons | scene-1 | scene | M | step 3 | The polygon would shrink for ever, and whole numbers do not allow that. |
+| lattice-polygons | motion | motion | M | step 2 | How a polygon on the crossings gives a smaller one. |
+| bar-tiling | hero | hero | M | top | The number of stones fits, and still the bars cannot cover the board. |
+| bar-tiling | scene-1 | scene | M | step 3 | Only the corner that is left over matters. |
+| bar-tiling | motion | motion | M | step 2 | The four colours are not equally frequent. |
 | p-in-np | hero | hero | M | top | What is quick to answer is quick to check. |
 | p-in-np | scene-1 | scene | M | step 2 | A machine inside a machine: the checker runs the answering machine as a part of itself. |
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |
@@ -339,6 +356,9 @@ Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52.
 | reduction-to-np | hero | hero | M | top | A hint that is too long is cut to the length that counts. |
 | reduction-to-np | scene-1 | scene | M | step 4 | A short hint is not changed. A long one is cut. |
 | reduction-to-np | motion | motion | M | step 3 | How a machine that cannot count cuts a word: with one mark for each symbol. |
+| np-union | hero | hero | M | top | One note for each question, and a mark that says for which. |
+| np-union | scene-1 | scene | M | step 4 | Two hints in one: every bit has a mark that says whose it is. |
+| np-union | motion | motion | M | step 3 | How two questions are asked one after the other, although the first one uses up its input. |
 | fermat-right-triangle | hero | hero | M | top | No right triangle with whole sides has a square for its area. |
 | fermat-right-triangle | scene-1 | scene | M | step 1 | Make x and y coprime: divide out what the sides share, and the shape stays. |
 | fermat-right-triangle | loop | loop | M | step 4 | The descent: each step gives a strictly smaller whole number, and that cannot go on. |

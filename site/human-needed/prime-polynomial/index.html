@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No polynomial gives only primes · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#00665c;--ad:#6fd6c8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">56 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 56 known theorems</p><ol><li><span>Statement in Lean</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>56 of 56</b><span class="mb" aria-hidden="true"><i style="flex:56"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 56</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:56"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/prime-polynomial/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/prime-polynomial/compare/">2 Compare</a></li><li><a href="/human-needed/prime-polynomial/answer/">3 Answer</a></li></ol></nav>
+<h1>No polynomial gives only primes</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know primes, powers, and what a polynomial is. About 15 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. The values are not all primes, unless the polynomial is constant. From every place on, one of the values is a product of two whole numbers larger than 1 in size. Euler’s n² + n + 41 gives forty primes in a row. Then comes 41 · 41.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Take one value of a polynomial and go on in equal jumps. At every landing the same factor comes back." focusable="false">
+<path class="sl" d="M8 78 H154"/>
+<path class="sa" d="M14 72 Q36 4 58 72"/>
+<path class="sa" d="M58 72 Q80 4 102 72"/>
+<path class="sa" d="M102 72 Q124 4 146 72"/>
+<circle class="fa" cx="14" cy="78" r="6"/>
+<circle class="si" cx="25" cy="78" r="3"/>
+<circle class="si" cx="36" cy="78" r="3"/>
+<circle class="si" cx="47" cy="78" r="3"/>
+<circle class="fa" cx="58" cy="78" r="6"/>
+<circle class="si" cx="69" cy="78" r="3"/>
+<circle class="si" cx="80" cy="78" r="3"/>
+<circle class="si" cx="91" cy="78" r="3"/>
+<circle class="fa" cx="102" cy="78" r="6"/>
+<circle class="si" cx="113" cy="78" r="3"/>
+<circle class="si" cx="124" cy="78" r="3"/>
+<circle class="si" cx="135" cy="78" r="3"/>
+<circle class="fa" cx="146" cy="78" r="6"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">Let <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>a</mi><mn>0</mn></msub><mo>+</mo><msub><mi>a</mi><mn>1</mn></msub><mi>n</mi><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>a</mi><mi>d</mi></msub><msup><mi>n</mi><mi>d</mi></msup></mrow></math> with whole numbers <span class="keep"><math><mrow><msub><mi>a</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>a</mi><mi>d</mi></msub></mrow></math>,</span> where <math><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow></math> and <span class="keep"><math><mrow><msub><mi>a</mi><mi>d</mi></msub><mo>≠</mo><mn>0</mn></mrow></math>.</span> Then for every <math><mi>N</mi></math> there is an <math><mrow><mi>n</mi><mo>≥</mo><mi>N</mi></mrow></math> such that <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is a product of two whole numbers, both larger than 1 in size.</p>
+<details><summary>What is claimed, for every such polynomial</summary><div class="formula parts"><div><math display="block" class="tml-display" style="display:block math;"><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo>=</mo><mrow><munderover><mo movablelimits="false">∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>d</mi></munderover></mrow><msub><mi>a</mi><mi>i</mi></msub><msup><mi>n</mi><mi>i</mi></msup><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>d</mi><mo>≥</mo><mn>1</mn><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>a</mi><mi>d</mi></msub><mo>≠</mo><mn>0</mn><mspace width="0.2778em"></mspace></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>∀</mi><mi>N</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∃</mi><mi>n</mi><mo>≥</mo><mi>N</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∃</mi><mi>b</mi><mo separator="true">,</mo><mi>c</mi><mo>∈</mo><mi>ℤ</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mi>b</mi><mi>|</mi><mo>&gt;</mo><mn>1</mn><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mi>c</mi><mi>|</mi><mo>&gt;</mo><mn>1</mn><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>b</mi><mspace width="0.1667em"></mspace><mi>c</mi></mrow></math></div></div></details>
+<h2>How the two fit together</h2>
+<p>The claim does not use the word “prime”. A prime is never such a product, and a prime with a minus sign is not either. So the values are not all primes, wherever one begins.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It does not say where the first such value is.</li>
+<li>It is about one variable. In several variables a polynomial can have exactly the primes as its positive values.</li>
+<li>It does not say that there are only finitely many primes among the values.</li>
+<li>The mathematics was known. Later books give it to Goldbach, 1752.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>(p : ℝ)</code>, with <math><mi>p</mi></math> a natural number</dt><dd>The same number, now seen as a real number. Other kinds of number work the same way.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>∑ p ∈ S, f p</code></dt><dd>The sum of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all <math><mi>p</mi></math> in the finite set <span class="keep"><math><mi>S</mi></math>.</span> It ends before the next <code>-</code> or <code>+</code> outside brackets.</dd></div>
+<div><dt><code>|a|</code></dt><dd>The absolute value of <span class="keep"><math><mi>a</mi></math>:</span> its distance from 0.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div></dl>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/prime-polynomial/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/prime-polynomial/">the proof, explained</a>.</p></footer>
+</body></html>

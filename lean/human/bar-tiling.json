@@ -1,0 +1,191 @@
+{
+ "id": "bar-tiling",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A bar",
+   "math": "[[a|A bar $B$ is a set of $k$ squares in a line.]] It lies flat, [[b|in one row $r$ and in the columns $c, c+1, \\dots, c+k-1$.]] Or it stands upright, [[c|in one column $c$ and in the rows $r, r+1, \\dots, r+k-1$.]]",
+   "lean": {
+    "from": "IsBar",
+    "mark": {
+     "a": "(k : ℕ) (B : Set (ℕ × ℕ)) : Prop",
+     "b": "∃ r c, B = {p | p.1 = r ∧ c ≤ p.2 ∧ p.2 < c + k}",
+     "c": "B = {p | p.2 = c ∧ r ≤ p.1 ∧ p.1 < r + k}"
+    }
+   },
+   "explain": "This definition is ours. A square is a pair `p`: `p.1` is its row, and `p.2` is its column. The sign `∨` reads “or”.",
+   "picture": {
+    "type": "twobars"
+   },
+   "miss": [
+    {
+     "words": "ℕ × ℕ",
+     "text": "Rows and columns are counted from 0.",
+     "here": "So the first row is row 0, and the first column is column 0."
+    },
+    {
+     "words": "∨",
+     "text": "For $k = 1$ both kinds are the same.",
+     "here": "A bar with one square is flat and upright at once. It is one set, so it is not counted twice."
+    }
+   ],
+   "ask": "Is a bar a line of k squares, flat or upright?"
+  },
+  {
+   "kind": "definition",
+   "title": "Bars inside the board",
+   "math": "The board has $a$ rows and $b$ columns. A tiling is [[a|a collection $T$ of pieces.]] [[b|Every piece is a bar of $k$ squares,]] and [[c|no bar sticks out of the board.]]",
+   "lean": {
+    "from": "CanTile",
+    "mark": {
+     "a": [
+      "(a b k : ℕ) : Prop",
+      "∃ T : Set (Set (ℕ × ℕ)),"
+     ],
+     "b": "(∀ B ∈ T, IsBar k B)",
+     "c": "(∀ B ∈ T, ∀ p ∈ B, p.1 < a ∧ p.2 < b)"
+    }
+   },
+   "explain": "This definition is ours too. It says that each square of each bar has a row below $a$ and a column below $b$. The next card has the last condition.",
+   "picture": {
+    "type": "kept",
+    "show": "out"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "IsBar k B",
+     "text": "Only bars, and all of the same length.",
+     "here": "Other rectangles, such as 2 rows by 2 columns, are not allowed."
+    },
+    {
+     "words": "p.1 < a",
+     "text": "The rows are 0 to $a - 1$.",
+     "here": "So there are $a$ of them. The columns are counted in the same way."
+    }
+   ],
+   "ask": "Must every piece be a bar of k squares that lies wholly on the board?"
+  },
+  {
+   "kind": "definition",
+   "title": "No gap and no overlap",
+   "math": "And [[a|every square of the board]] is in [[b|exactly one bar.]]",
+   "lean": {
+    "from": "CanTile",
+    "mark": {
+     "a": "∀ r < a, ∀ c < b",
+     "b": "∃! B, B ∈ T ∧ (r, c) ∈ B"
+    }
+   },
+   "explain": "`(r, c)` is the square in row $r$ and column $c$. The sign `∈` reads “is in”.",
+   "picture": {
+    "type": "kept",
+    "show": "once"
+   },
+   "miss": [
+    {
+     "words": "∃!",
+     "text": "The sign `∃!` means “there is exactly one”.",
+     "here": "So there is at least one bar, and there are not two. Without the `!`, bars could lie over each other."
+    }
+   ],
+   "ask": "Is every square of the board in one bar, and never in two?"
+  },
+  {
+   "kind": "piece",
+   "title": "The board and the bars",
+   "math": "Take [[a|a board with $a$ rows and $b$ columns, and bars of $k$ squares.]] The claim is about one question: [[b|can the bars tile the board?]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(a b k : ℕ)",
+     "b": "CanTile a b k"
+    }
+   },
+   "explain": "`CanTile` is the definition of the last two cards. The claim itself is on the next card.",
+   "picture": {
+    "type": "mixture"
+   },
+   "miss": [
+    {
+     "words": "CanTile",
+     "text": "Flat and upright bars may be mixed.",
+     "here": "The same tiling may use both kinds, as in the picture."
+    },
+    {
+     "words": "k : ℕ",
+     "text": "$k = 0$ is included.",
+     "here": "A bar without squares covers nothing. So such bars tile only a board without squares."
+    }
+   ],
+   "ask": "Is the claim about all boards and all lengths of the bars, with flat and upright bars mixed?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which boards",
+   "math": "The bars can tile the board [[a|exactly if]] [[b|$k$ divides $a$ or $k$ divides $b$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "CanTile a b k [[↔]]",
+     "b": "k ∣ a ∨ k ∣ b"
+    }
+   },
+   "explain": "`k ∣ a` reads “$k$ divides $a$”: $a$ is a multiple of $k$. The arrow `↔` claims both directions. If $k$ divides a side, there is a tiling. If it divides no side, there is none.",
+   "picture": {
+    "type": "tones"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "k ∣ a ∨ k ∣ b",
+     "text": "A side must be divisible, and not only the area.",
+     "here": "For 6 rows, 6 columns and $k = 4$ the area is 36. That is divisible by 4, but 6 is not. So there is no tiling."
+    },
+    {
+     "words": "∨",
+     "text": "The sign `∨` includes “both”.",
+     "here": "One divisible side is enough, and both may be divisible."
+    }
+   ],
+   "ask": "Is a tiling claimed to exist exactly if k divides one of the two sides?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Take a board with $a$ rows and $b$ columns, and bars of $k$ squares.]] [[b|The bars can tile the board]] [[c|exactly if $k$ divides $a$ or $b$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(a b k : ℕ)",
+     "b": "CanTile a b k",
+     "c": "↔ k ∣ a ∨ k ∣ b"
+    }
+   },
+   "explain": "These are all the pieces together. If $k$ divides a side, one lays all bars along that side. That no mixture helps in the other cases is the surprise.",
+   "picture": {
+    "type": "cutoff"
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "It is not said how many tilings there are.",
+     "here": "The claim is only whether there is one."
+    }
+   ],
+   "ask": "Do our words say what the Lean says about boards and bars?"
+  },
+  {
+   "kind": "source",
+   "title": "De Bruijn and Klarner, 1969",
+   "math": "Bars of $k$ squares tile a board exactly if $k$ divides one of its sides.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. N. G. de Bruijn and D. A. Klarner proved more general facts, both in 1969. We could not open their papers. We know them through a text by F. Ardila and R. Stanley, arXiv math/0501170. On 27 December 2026 we searched for a Lean proof and did not find the full theorem, but we may have missed one. The nearest one we found counts the tilings of boards with one side between $k$ and $2k$. Antigravity, an AI agent by Google, proved the theorem in Lean. Claude, an AI of another make, attacked that proof and found no gap. Claude also wrote the definition and a second proof, by colours. Antigravity attacked these two on the same day and found no gap.",
+   "miss": [],
+   "ask": "Do you know this fact, that bars tile a board only if their length divides a side?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

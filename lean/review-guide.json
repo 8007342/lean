@@ -729,6 +729,48 @@
    ]
   },
   {
+   "id": "np-union",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what NP is (yes-or-no questions where a yes is quick to check)",
+   "words": "Let $A$ and $B$ be yes-or-no questions about finite strings of bits, and let both be in NP: a yes can be confirmed in polynomial time with a certificate of polynomial length. Then the question “is the answer of $A$ or of $B$ yes?” is in NP, and the question “are the answers of $A$ and of $B$ both yes?” is in NP.",
+   "bridge": "“A yes is quick to check” means in NP: there are a polynomial $p$ and a checker that runs in polynomial time, and the answer for $x$ is yes exactly when the checker accepts $x$ with some certificate of length at most $p(|x|)$. The Lean writes a question as a function with the values true and false. “Or” is `||`, and “and” is `&&`.",
+   "shows": "What is claimed, for all questions $A$ and $B$",
+   "tex": "A \\in \\mathrm{NP},\\ B \\in \\mathrm{NP} \\;\\Longrightarrow\\; (A \\text{ or } B) \\in \\mathrm{NP} \\ \\text{ and } \\ (A \\text{ and } B) \\in \\mathrm{NP}",
+   "lines": [
+    [
+     "theorem np_union_inter {A B : DecisionProblem}",
+     "Let $A$ and $B$ be decision problems: yes-or-no questions about finite strings of bits."
+    ],
+    [
+     "(hA : A ∈ NP) (hB : B ∈ NP) :",
+     "Assume that $A$ is in NP and that $B$ is in NP."
+    ],
+    [
+     "(fun x => A x || B x) ∈ NP ∧",
+     "Then the question that asks for each $x$ “does $A$ or $B$ say yes?” is in NP, and"
+    ],
+    [
+     "(fun x => A x && B x) ∈ NP",
+     "the question that asks for each $x$ “do $A$ and $B$ both say yes?” is in NP."
+    ]
+   ],
+   "traps": [
+    "Both questions are asked about the same string $x$. It is not one string for $A$ and another for $B$.",
+    "“Or” is the ordinary one. If both say yes, the answer is yes.",
+    "The definition of NP says nothing about what a checker does with a certificate that is too long. It may accept one although the answer is no. The proof has to deal with that. The statement does not mention it.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It says nothing about whether P and NP are equal.",
+    "It says nothing about “not”. Whether the opposite of every question in NP is in NP is not known.",
+    "It does not say that $A$ or $B$ is quick to answer, or that one of them is not.",
+    "That $A$ and $B$ are in NP is a condition.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Others proved this in Lean before us."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -2100,6 +2142,85 @@
    ]
   },
   {
+   "id": "bonse",
+   "subject": "Whole numbers and primes",
+   "level": "school",
+   "know": "primes, and what a common factor is",
+   "words": "All numbers between 1 and 30 that have no common factor with 30 are primes. If any number $n$ has this property, then $n \\le 30$. And for every $n \\ge 4$, the product of the first $n$ primes is larger than the square of the next prime.",
+   "bridge": "The claim has three parts, joined by “and”. The third part is the reason for the second one. Lean counts the primes from 0, so its prime number $n$ is the one after the first $n$ primes.",
+   "shows": "The third part of the claim, with $p_1 = 2$, $p_2 = 3$ and so on",
+   "tex": "p_{n+1}^2 < p_1 p_2 \\cdots p_n \\qquad (n \\ge 4)",
+   "lines": [
+    [
+     "theorem bonse : (∀ m, 1 < m → m < 30 → Nat.Coprime m 30 → Nat.Prime m) ∧",
+     "First part: every $m$ between 1 and 30 that has no common factor with 30 is a prime."
+    ],
+    [
+     "(∀ n, (∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m) → n ≤ 30) ∧",
+     "Second part: if a number $n$ has the same property, then $n$ is at most 30."
+    ],
+    [
+     "∀ n, 4 ≤ n → Nat.nth Nat.Prime n ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+     "Third part: for $n$ from 4 on, the square of the next prime is smaller than the product of the first $n$ primes."
+    ]
+   ],
+   "traps": [
+    "`Nat.nth Nat.Prime n` counts from 0: `Nat.nth Nat.Prime 0` is 2, and `Nat.nth Nat.Prime 4` is 11.",
+    "`Finset.range n` is the list from 0 to $n - 1$. So the product has the first $n$ primes, and the prime with the number $n$ is the next one.",
+    "The property is easy to have for very small numbers. For 0, 1 and 2 no number lies between 1 and $n$.",
+    "The second part does not say that every number up to 30 has the property. The number 10 does not have it, because of 9."
+   ],
+   "weak": [
+    "It does not list the smaller numbers with the property. A test does.",
+    "The inequality is far from sharp. A stronger one is proved in Lean elsewhere.",
+    "The mathematics is from 1893 and 1907."
+   ]
+  },
+  {
+   "id": "prime-polynomial",
+   "subject": "Whole numbers and primes",
+   "level": "school",
+   "know": "primes, powers, and what a polynomial is",
+   "words": "Let $f(n) = a_0 + a_1 n + \\dots + a_d n^d$ with whole numbers $a_0, \\dots, a_d$, where $d \\ge 1$ and $a_d \\ne 0$. Then for every $N$ there is an $n \\ge N$ such that $f(n)$ is a product of two whole numbers, both larger than 1 in size.",
+   "bridge": "The claim does not use the word “prime”. A prime is never such a product, and a prime with a minus sign is not either. So the values are not all primes, wherever one begins.",
+   "shows": "What is claimed, for every such polynomial",
+   "tex": "f(n) = \\sum_{i=0}^{d} a_i n^i,\\ d \\ge 1,\\ a_d \\ne 0 \\;\\Longrightarrow\\; \\forall N\\ \\exists n \\ge N\\ \\exists b, c \\in \\mathbb{Z}:\\ |b| > 1,\\ |c| > 1,\\ f(n) = b\\,c",
+   "lines": [
+    [
+     "theorem prime_polynomial {d : ℕ} (hd : 1 ≤ d)",
+     "Let $d$ be a whole number that is at least 1."
+    ],
+    [
+     "{a : ℕ → ℤ} (ha : a d ≠ 0)",
+     "Let $a_0, a_1, a_2, \\dots$ be whole numbers, and let $a_d$ not be 0."
+    ],
+    [
+     "(N : ℕ) :\n    ∃ n ≥ N,",
+     "Then for every $N$ there is an $n$ that is at least $N$,"
+    ],
+    [
+     "∃ b c : ℤ, 1 < |b| ∧ 1 < |c| ∧",
+     "and there are whole numbers $b$ and $c$, both larger than 1 in size,"
+    ],
+    [
+     "∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i = b * c",
+     "such that the value $a_0 + a_1 n + \\dots + a_d n^d$ is $b \\cdot c$."
+    ]
+   ],
+   "traps": [
+    "`Finset.range (d + 1)` is the list from 0 to $d$. So the sum has $d + 1$ parts.",
+    "`a` goes on for ever, but only $a_0$ to $a_d$ are used.",
+    "The letter `n` stands for 0, 1, 2 and so on, not for negative numbers.",
+    "“Not a prime” would be a weaker claim. The values 0, 1 and −1 are not primes, but they do not count here."
+   ],
+   "weak": [
+    "It does not say where the first such value is.",
+    "It is about one variable. In several variables a polynomial can have exactly the primes as its positive values.",
+    "It does not say that there are only finitely many primes among the values.",
+    "The mathematics was known. Later books give it to Goldbach, 1752."
+   ]
+  },
+  {
    "id": "hidden-orchard-squares",
    "subject": "Elementary number theory",
    "level": "school",
@@ -2133,6 +2254,82 @@
     "It does not say how far away the square is. A bound is another theorem, `hidden_square_with_bound`.",
     "The trees are points. With thick trunks more would be hidden, and that is another question.",
     "The mathematics is a textbook theorem."
+   ]
+  },
+  {
+   "id": "lattice-polygons",
+   "subject": "Geometry and whole numbers",
+   "level": "school",
+   "know": "coordinates in the plane, fractions, and what a regular polygon is",
+   "words": "Let $v_0, \\dots, v_{n-1}$ be the corners of a regular polygon in the plane, with $n \\ge 3$. Suppose that both coordinates of every corner are fractions. Then $n = 4$: the polygon is a square.",
+   "bridge": "“Regular” is defined by distances. All corners are different, all are on one circle, and all sides are equally long, also the side from the last corner to the first. Lean proves that this gives exactly the usual regular polygons, and the regular stars.",
+   "shows": "What is claimed, for every regular polygon in the plane",
+   "tex": "v_0, \\dots, v_{n-1} \\text{ regular in the plane},\\quad v_k \\in \\mathbb{Q}^2 \\text{ for all } k \\;\\Longrightarrow\\; n = 4",
+   "lines": [
+    [
+     "theorem lattice_polygons {n : ℕ} [NeZero n] {v : Fin n → EuclideanSpace ℝ (Fin 2)}",
+     "Let $n$ be a whole number that is not 0, and let $v_0, \\dots, v_{n-1}$ be points of the plane."
+    ],
+    [
+     "(hv : IsRegularPolygon v)",
+     "Assume that they are the corners of a regular polygon, one after the other."
+    ],
+    [
+     "(hq : ∀ k i, ∃ q : ℚ, v k i = q) :",
+     "Assume that each coordinate of each corner is a fraction."
+    ],
+    [
+     "n = 4",
+     "Then there are four corners. With the definition, this means a square."
+    ]
+   ],
+   "traps": [
+    "`Fin n` counts from 0 to $n-1$, and then begins again. So the side from the last corner to the first is counted.",
+    "The centre and the radius need not be fractions. Only the corners have to.",
+    "The definition lets regular stars pass, such as the star with five points. The theorem says that they do not fit either.",
+    "The plane is part of the claim. In space a triangle with equal sides can have whole-number corners."
+   ],
+   "weak": [
+    "It does not say which squares fit. That squares fit at all is a test, and not part of the statement.",
+    "It says nothing about polygons that are not regular.",
+    "It is about the grid of squares. On a grid of triangles, triangles and hexagons do fit.",
+    "The mathematics is from 1878 and 1946."
+   ]
+  },
+  {
+   "id": "bar-tiling",
+   "subject": "Tilings",
+   "level": "school",
+   "know": "rows and columns, and what “divides” means",
+   "words": "A board with $a$ rows and $b$ columns can be tiled with bars of $k$ squares exactly if $k$ divides $a$ or $k$ divides $b$. The bars lie flat or stand upright, and both kinds may be mixed.",
+   "bridge": "“Tiled” is defined with sets of squares. Every bar is a line of $k$ squares, no bar sticks out, and every square of the board is in exactly one bar.",
+   "shows": "What is claimed, for all boards and all lengths of the bars",
+   "tex": "\\text{bars of } k \\text{ squares tile the board } a \\times b \\;\\Longleftrightarrow\\; k \\mid a \\ \\text{ or } \\ k \\mid b",
+   "lines": [
+    [
+     "theorem bar_tiling (a b k : ℕ) :",
+     "For all whole numbers $a$, $b$ and $k$:"
+    ],
+    [
+     "CanTile a b k",
+     "the board with $a$ rows and $b$ columns can be tiled with bars of $k$ squares"
+    ],
+    [
+     "↔ k ∣ a ∨ k ∣ b",
+     "exactly if $k$ divides $a$ or $k$ divides $b$."
+    ]
+   ],
+   "traps": [
+    "`↔` claims both directions: if $k$ divides a side, there is a tiling, and if not, there is none.",
+    "`k ∣ a` reads “$k$ divides $a$”. It is a claim, and not a fraction.",
+    "The numbers may be 0. A board without squares is tiled by no bars, and 0 is divisible by every $k$.",
+    "For $k = 0$ a bar has no squares. Then only an empty board can be tiled, and 0 divides only 0."
+   ],
+   "weak": [
+    "It does not say how many tilings there are.",
+    "It is about bars only, and not about other rectangles as tiles.",
+    "It is about whole boards. A board with missing squares is another question.",
+    "The mathematics is from 1969."
    ]
   },
   {
@@ -2273,6 +2470,9 @@
   "PNP:P": "The decision problems that one machine answers in polynomial time.",
   "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$.",
   "Reductions:IsPolyTimeStringFunction": "One machine computes the function $f$ from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.",
-  "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes."
+  "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.",
+  "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too.",
+  "BarTiling:IsBar": "The set $B$ is a bar of $k$ squares. It lies in one row, in $k$ columns that follow each other. Or it stands in one column, in $k$ rows that follow each other.",
+  "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$."
  }
 }

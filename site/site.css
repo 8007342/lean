@@ -91,13 +91,15 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .menu ul{list-style:none;margin:0;padding:0}
 .menu nav>ul>li>a,.grp>summary{display:block;padding:.5rem .7rem;line-height:1.35;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:600;cursor:pointer;list-style:none}
 .menu nav a:hover,.grp>summary:hover{background:var(--wash)}
-.grp>summary{position:relative;padding-right:2rem}
-.grp>summary::after{content:"+";position:absolute;right:.7rem;top:.5rem;color:var(--soft)}
+.menu .grp>summary,.menu a.grp{position:relative;padding-right:2rem}
+a.grp::after{content:"→"}
+.grp>summary::after{content:"+"}
+.grp>summary::after,a.grp::after{position:absolute;right:.7rem;top:.5rem;color:var(--soft)}
 .grp{margin:.1rem 0}
 .gn{display:block;color:var(--soft);font-size:.82rem;font-weight:400}
 .grp[open]>summary::after{content:"−"}
 .grp ul{padding:0 0 .4rem .2rem}
-.grp li a{display:block;padding:.45rem .2rem .45rem .7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
+.grp li a,.names li a{display:block;padding:.45rem .2rem .45rem .7rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem;line-height:1.35}
 .menu a[aria-current=page],.menu a[aria-current=true]{background:var(--wash);box-shadow:inset 3px 0 var(--link)}
 @media (prefers-reduced-motion:no-preference){.menu[open] nav{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(-1.5rem);opacity:0}}}
 
@@ -125,6 +127,8 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--soft);font-size:.9rem}
 .mk i:last-child:not(.on){border-color:var(--no);border-style:dashed}
 .mk .on{background:currentColor}
 @media (forced-colors:active){.mb i,.mk .on{forced-color-adjust:none;background:CanvasText}}
+.names ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr))}
+.names li a:hover{background:var(--wash)}
 /* On a wide window the menu stays open at the left. Without ::details-content it stays behind its button. */
 @supports selector(::details-content){@media screen and (min-width:80rem){
 :root{--side:19rem}

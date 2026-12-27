@@ -222,6 +222,35 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `crossways` | | The same tree with one tree on the line and one beside it, and the two products for each |
 | `foursights` | | The hidden square at (14, 20) and the four trees in front of it |
 | `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
+| `truth` | `show`: `or` or `and` | The four cases of yes and no, and the answer of A or B, or of A and B |
+| `testpair` | `show`: `apart` or `joined` | The two test problems of the Lean on four strings, alone or with “or” and “and” |
+| `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
+| `toolong` | | A certificate that is too long, without the cut and with it |
+| `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |
+| `tofro` | | Six equal steps to and fro between two points: why the corners must be different |
+| `oncircle` | | A square on a circle, and a rhombus that is on none |
+| `unequal` | | A rectangle on a circle: why the sides must be equal |
+| `closing` | | Five corners, with the side from the last one back to the first |
+| `fivestar` | | The star with five points, which meets the definition |
+| `manysides` | | Regular polygons with 3, 4, 5 and 6 corners |
+| `almost` | | A triangle with equal sides on graph paper, whose top corner misses the crossings |
+| `tilted` | | A tilted square with all corners on crossings |
+| `spacetriangle` | | A triangle with equal sides and whole-number corners in space |
+| `spelled` | | The sum of a small polynomial, line by line, for one place |
+| `constanttwo` | | The constant 2, a prime at every place: why the polynomial must not be constant |
+| `odds` | | The values of 2 n + 1, a place N, and a value behind it that is no prime |
+| `echo` | | The values of n² + n + 41 in steps of 41², each a product with 41 |
+| `forty` | | Euler's forty primes in a row, and then 41 · 41 |
+| `thirty` | | The numbers 1 to 30 without those that share a factor with 30: only primes are left |
+| `sixty` | | The same for 60, where 49 is left and is no prime |
+| `tenkind` | | The ten numbers with the property of 30, found by computer up to 1000 |
+| `fromzero` | | The first four primes with Lean's numbers 0 to 3, their product, and the square of the next |
+| `race` | | The product of the first n primes and the square of the next, for n = 1 to 5 |
+| `twobars` | | A flat and an upright bar on a board, with rows and columns counted from 0 |
+| `kept` | `show`: `out` or `once` | What the conditions of a tiling keep out: a bar that sticks out, or a gap and an overlap |
+| `mixture` | | A board with 3 rows and 2 columns, covered by one flat and two upright bars |
+| `tones` | | The 6 by 6 board in 4 slanting colours, how often each occurs, and one bar |
+| `cutoff` | | A larger board after cutting off strips, with the colours in the corner that is left |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

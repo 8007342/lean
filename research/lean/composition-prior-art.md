@@ -67,6 +67,8 @@ The file names contain "P_ne_NP" because that project files its partial results 
   samuelburbulla/formal-conjectures-proofs (`96ec2e53`): no use of `FinTM2` or `TM2ComputableInPolyTime`.
   See "Second search" for the others.
 - Tau Ceti: only an issue that states the intention (TauCetiRoadmap 5450). cslib-frontier: a plan for a port (issue 7942).
+  **Added later on 27 December:** we had read only the issue. The project itself has `PolyTimeReducible.mem_P`, `PolyTimeReducible.mem_NP` and
+  `compl_mem_P`, for machines with several tapes (`24e9daa7`, `CslibFrontier/Computability/Complexity/`). So it has both closure theorems too.
 - Not opened in the first search: solresol, starpos, Senellart, Phylliida, alonamaloh, AEjonanonymous. All were opened in the second.
 - The dates of the files in open-math-agents could not be read (server errors), so we do not say who among all these was earliest.
 

@@ -1099,5 +1099,209 @@
     "kind": "paper",
     "text": "`nearest_two_square`: a hidden square of four trees whose first corner is not farther than $(14, 20)$ starts at $(14, 20)$ or at $(20, 14)$. The distance is the straight one. It is not part of the statement.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Attack.lean"
+  },
+  "paper-union-cslib": {
+    "label": "NP under “or” and “and” in cslib-frontier",
+    "kind": "paper",
+    "text": "Lean proofs by Samuel Schlesinger, for machines with several tapes. The theorems are `union_mem_NP` and `inter_mem_NP`. They count hints: the number for “or” is a sum, and the number for “and” is a product. The file was there on 9 November 2026. We read it and did not build it.",
+    "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Classes/NP/Closure.lean#L53"
+  },
+  "paper-union-senellart": {
+    "label": "NP under “or” and “and” in logic",
+    "kind": "paper",
+    "text": "Lean proofs in the project descriptive-complexity by Pierre Senellart, added on 17 December 2026. The theorems are `sup_mem_NP` and `inf_mem_NP`. There NP is written in logic, and no machine runs. We read the statements and did not build them.",
+    "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/HierarchyBoolean.lean#L200"
+  },
+  "paper-union-reduction": {
+    "label": "A hint that is too long",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in NP, then $A$ is in NP. Its proof is the first one here that cuts a hint.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-np/"
+  },
+  "paper-union-tests": {
+    "label": "Our tests for “or” and “and”, in Lean",
+    "kind": "paper",
+    "text": "`cut_is_needed`: without the cut, a hint that is too long tricks the checker for “or”. `union_of_singletons` and `inter_new`: examples in which the new question is neither $A$ nor $B$. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/UnionAttack.lean"
+  },
+  "paper-union-complement": {
+    "label": "“Not” for P, in Lean",
+    "kind": "paper",
+    "text": "`complement_mem_P`: if a question is in P, then so is the opposite question. The machine is the same, and its last bit is turned round. By GitHub Copilot.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/Complement.lean"
+  },
+  "paper-union-attack": {
+    "label": "The attack on “or”",
+    "kind": "paper",
+    "text": "Claude’s report on the proof by Antigravity. It looked at the stacks in every branch, the empty hint, the time, the order of the bits and the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-union-attack.md"
+  },
+  "paper-inter-attack": {
+    "label": "The attack on “and”",
+    "kind": "paper",
+    "text": "Antigravity’s report on the proof by Claude. It looked at the marks, at strings without the right form, at a $B$ that always says the same, at the time, and at the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-inter-attack.md"
+  },
+  "paper-union-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, what we found, and why the first search was wrong.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-closure-prior-art.md"
+  },
+  "paper-lattice-lucas": {
+    "label": "Édouard Lucas, 1878",
+    "kind": "paper",
+    "text": "“Théorème sur la géométrie des quinconces”, two pages in the Bulletin of the French Mathematical Society. The centres of the squares of a chessboard are never the corners of a triangle with equal sides or of a regular hexagon. We read it.",
+    "url": "https://www.numdam.org/article/BSMF_1878__6__9_1.pdf"
+  },
+  "paper-lattice-retold": {
+    "label": "Dvornicich, Veneziano and Zannier",
+    "kind": "paper",
+    "text": "“Classification of rational angles in plane lattices”. An appendix retells Scherrer’s proof of 1946, by ever smaller polygons, for every plane grid. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/2005.13598"
+  },
+  "paper-lattice-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The places that we searched in Lean, Isabelle, HOL Light and Metamath, the sources on paper, and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md"
+  },
+  "paper-lattice-niven": {
+    "label": "Niven’s theorem in Mathlib",
+    "kind": "paper",
+    "text": "Take an angle that is a fraction of a full turn. If its cosine is a fraction, then the cosine is $0$, $\\pm\\tfrac12$ or $\\pm1$. The same is true for the sine. In Mathlib: `niven` and `niven_sin`. Our second proof is `eq_four_by_niven`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Niven.lean"
+  },
+  "paper-lattice-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`tilted_ok`: the tilted square. `star_ok`: the star with five points meets the definition. `irrational_ok`: without fractions there is a regular polygon for every number of corners. `space_hexagon`: a regular hexagon in space. The triangle in space is in the file `Test.lean`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Attack.lean"
+  },
+  "paper-lattice-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Claude asked if the definition catches every regular polygon and nothing else, and checked both ways of making a smaller polygon.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md"
+  },
+  "paper-lattice-attack-2": {
+    "label": "The attack on the wider form",
+    "kind": "paper",
+    "text": "Antigravity proved in Lean which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour. Nothing else.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md"
+  },
+  "paper-bonse-king": {
+    "label": "King and Pambuccian, 2025",
+    "kind": "paper",
+    "text": "A paper about a variant of the theorem. It says: “Schatunowsky’s 1893 theorem, that 30 is the largest number all of whose totatives are primes”. We read it. We found no copy of Schatunowsky’s own text.",
+    "url": "https://arxiv.org/abs/2506.08256"
+  },
+  "paper-bonse-list": {
+    "label": "The ten numbers in the OEIS",
+    "kind": "paper",
+    "text": "Sequence A048597: 1, 2, 3, 4, 6, 8, 12, 18, 24, 30. It names Schatunowsky and Wolfskehl, who proved it independently. We read the entry.",
+    "url": "https://oeis.org/A048597"
+  },
+  "paper-bonse-patel": {
+    "label": "A stronger inequality in Lean",
+    "kind": "paper",
+    "text": "`cube_le_primorial`: for $m \\ge 12$ the product of all primes up to $m$ is at least $(m+1)^3$. The file is about a guess of Reinhard Zumkeller. Its last theorem also gives the fact about 30, for all numbers above 60. That is our own remark, on paper.",
+    "url": "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74"
+  },
+  "paper-bonse-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`all_of_the_kind`: the positive numbers with the property. `zero_of_the_kind`: the number 0. `fails_one`, `fails_two` and `fails_three`: the inequality is false for $n = 1, 2, 3$. `sixty_fails`: 49 spoils it for 60.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Bonse/Test.lean"
+  },
+  "paper-bonse-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-poly-spcl": {
+    "label": "A part, in the project SPCL",
+    "kind": "paper",
+    "text": "`prop_2_2_i`: take a function built from $n$ and positive constants by $+$, $\\cdot$ and powers. If it agrees with a polynomial and is not constant, some value is not a prime. We read it and did not build it.",
+    "url": "https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589"
+  },
+  "paper-poly-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-poly-jones": {
+    "label": "Jones, Sato, Wada and Wiens, 1976",
+    "kind": "paper",
+    "text": "“Diophantine representation of the set of prime numbers”, American Mathematical Monthly 83, pages 449 to 464. We could not open it. We know the 26 variables from Wikipedia.",
+    "url": "https://doi.org/10.2307/2318339"
+  },
+  "paper-poly-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`euler_primes`: forty primes. `euler_forty`: $41 \\cdot 41$. `constant_fails`: the constant 2. `triangular_composite`: $n(n+1)/2$. `positive_only_at_zeros`: how a polynomial can have positive values at chosen places only.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PrimePoly/Test.lean"
+  },
+  "paper-poly-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity looked at the sum, the two conditions, the values 0 and ±1, and the steps of $v^2$. It built the files and tried ten more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md"
+  },
+  "paper-lattice-kinds": {
+    "label": "Which figures are let in, in Lean",
+    "kind": "paper",
+    "text": "`exact_classification`, by Antigravity. The corners are one point, turned again and again by $m$ parts of a full turn cut into $n$ parts. Here $m$ and $n$ have no common factor.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Classification.lean"
+  },
+  "paper-bars-bruijn": {
+    "label": "N. G. de Bruijn, 1969",
+    "kind": "paper",
+    "text": "“Filling boxes with bricks”, American Mathematical Monthly 76, pages 37 to 40. It is about bricks in boxes of any dimension. We could not open it.",
+    "url": "https://doi.org/10.2307/2316785"
+  },
+  "paper-bars-klarner": {
+    "label": "D. A. Klarner, 1969",
+    "kind": "paper",
+    "text": "“Packing a rectangle with congruent N-ominoes”, Journal of Combinatorial Theory 7, pages 107 to 115. We could not open it.",
+    "url": "https://doi.org/10.1016/S0021-9800(69)80044-X"
+  },
+  "paper-bars-ardila": {
+    "label": "Ardila and Stanley: Tilings",
+    "kind": "paper",
+    "text": "A text by Federico Ardila and Richard Stanley. It gives the rule for all rectangles as tiles, names de Bruijn and Klarner, and says that both used roots of unity. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/math/0501170"
+  },
+  "paper-bars-oma": {
+    "label": "Counting some tilings, in Lean",
+    "kind": "paper",
+    "text": "In open-math-agents, after a paper by Aggarwal and Ram. It counts the tilings of a board with $m$ rows by bars of $k$ squares, for $m = k$ and for $k < m < 2k$. It does not state our theorem. That the theorem follows for these boards, we saw on paper.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean"
+  },
+  "paper-bars-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-bars-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`mixed`: 3 rows and 2 columns with flat and upright bars. `area_is_not_enough`: 6 rows and 6 columns with bars of 4. `sticks_out` and `overlap`: the two conditions on the bars are needed. `colours_six`: 10 squares of one colour, 8 of another.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Bars/Attack.lean"
+  },
+  "paper-bars-attack": {
+    "label": "The attack on the proof with arrows",
+    "kind": "paper",
+    "text": "Claude looked for bars that stick out, overlap or count twice, and checked the sums and the cases with bars of 0 and 1 squares. It stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md"
+  },
+  "paper-bars-attack-2": {
+    "label": "The attack on the definition and the colours",
+    "kind": "paper",
+    "text": "Antigravity tried gaps, overlaps, other shapes and stray bars, and checked each step of the proof by colours. It built the files and tried eight more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack-2.md"
   }
 }

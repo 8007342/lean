@@ -493,6 +493,92 @@
     }
    ]
   },
+  "np-union": {
+   "kind": "tested",
+   "words": "Yes: “is it exactly 1?” or “is it exactly 0?” is a new question about a string, and it is in NP. So is “is there a 1 in it, and a 0?”. All of these are in P as well, so the examples are easy ones.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/UnionAttack.lean",
+     "at": "theorem union_of_singletons"
+    },
+    {
+     "file": "LeanBoard/PNP/UnionAttack.lean",
+     "at": "theorem inter_new"
+    }
+   ]
+  },
+  "lattice-polygons": {
+   "kind": "tested",
+   "words": "Yes: the tilted square with the corners (0, 0), (3, 1), (2, 4) and (−1, 3). If the coordinates need not be fractions, there is a regular polygon for every number of corners from 3 on. In space there is a triangle with whole-number corners.",
+   "tests": [
+    {
+     "file": "LeanBoard/Scherrer/Attack.lean",
+     "at": "theorem tilted_ok"
+    },
+    {
+     "file": "LeanBoard/Scherrer/Attack.lean",
+     "at": "theorem irrational_ok"
+    },
+    {
+     "file": "LeanBoard/Scherrer/Test.lean",
+     "at": "theorem space_equilateral_triangle"
+    }
+   ]
+  },
+  "prime-polynomial": {
+   "kind": "tested",
+   "words": "Yes: Euler’s n² + n + 41. It gives primes for n = 0 to 39, and 41 · 41 at n = 40. The constant 2 shows that “not constant” is needed.",
+   "tests": [
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem euler_composite"
+    },
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem euler_primes"
+    },
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem constant_fails"
+    }
+   ]
+  },
+  "bonse": {
+   "kind": "tested",
+   "words": "Yes: exactly ten numbers from 1 on have the property of 30. They are 1, 2, 3, 4, 6, 8, 12, 18, 24 and 30. For n = 4 the inequality says that 121 is smaller than 210.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem all_of_the_kind"
+    },
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem holds_four"
+    },
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem fails_three"
+    }
+   ]
+  },
+  "bar-tiling": {
+   "kind": "tested",
+   "words": "Yes: bars of 2 squares cover a board with 3 rows and 2 columns, one flat and two upright. Bars of 4 squares do not cover a board with 6 rows and 6 columns.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem mixed"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem area_is_not_enough"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem overlap"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."
