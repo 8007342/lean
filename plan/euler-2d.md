@@ -79,13 +79,17 @@ about how long the smooth flow lasts. It is the counterpart of `ns-space-short-t
 
 ## 6. Earlier Lean proofs (search of 27 December 2026)
 
+**Added later the same day:** a wider search found closer theorems, for smooth flows in the whole plane: `mcoiculescu/NonUniqueEuler`
+(`exists_isSmoothSolAll`, 22 October 2026) and `x-jn/log-euler-dini` (`global_euler`, 26 December 2026). For the short time in space, two theorems of
+Benjamin Frohman give ours. The full list is in `lean/journal/euler-2d/README.md`. The table below is the first search.
+
 Shallow clones, text search for `vorticity`, `Yudovich`, `Wolibner`, `Biot-Savart`, `Beale-Kato-Majda`, `2D`, `Fin 2`. Nothing was built.
 
 | Repository | Commit | What is there |
 |---|---|---|
 | `openai/NavierStokesAndEuler` | `f9e8bc5b38` | Euler in **space** on ℝ³: files on local solutions, a logarithmic gradient bound and Beale–Kato–Majda. `logarithmic_gradient_bound` is its logarithmic estimate. We found no global theorem in the plane |
 | `teddytennant/ns-euler`, `cadamcat/navier-stokes-breakdown-lean4` | `c489a7492f`, `09775a129f` | share file names with the first; nothing on the plane found |
-| `choi-hj1/Euler_Nonuniqueness` | `f74556285a` | **Closest.** Euler in the whole plane ℝ², vorticity form, weak solutions. `exists_global_eulerSolution_of_bounded_initialDatum`: a global weak solution for bounded vorticity with compact support (Yudovich's existence). Its main theorem claims two weak solutions with one unbounded start. We found no theorem that a smooth start stays smooth, and nothing periodic |
+| `choi-hj1/Euler_Nonuniqueness` | `f74556285a` | Closest in this table. Euler in the whole plane ℝ², vorticity form, weak solutions. `exists_global_eulerSolution_of_bounded_initialDatum`: a global weak solution for bounded vorticity with compact support (Yudovich's existence). Its main theorem claims two weak solutions with one unbounded start. We found no theorem that a smooth start stays smooth, and nothing periodic |
 | `uda-lab/leray-hopf` | `e704400f2f` | nothing on Euler in the plane found |
 
 **What to credit on the page.**
