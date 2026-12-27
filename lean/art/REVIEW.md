@@ -403,6 +403,14 @@ painted already.
 - `ns-space-continuation/scene-2`: one red band, two chalk bands, the third just being drawn; water below all, no top of the wall (asserted). The chalk stick is painted, so its tip must meet the end of the
   third band. The caption must say that the theorem does not claim that a breakdown happens.
 
+## 27 December 2026, `74324966`: four smaller pictures of short time and continuation are right (orchestrator)
+
+- `ns-space-short-time/scene-1`: right. Your caption is the honest one: the time we can **promise** is shorter; nobody says that the wild flow breaks.
+- `ns-space-short-time/scene-2`: right. The upper glass is empty and the cloth reaches the table.
+- `ns-space-continuation/scene-1`: right. The boat is before the gate, Tlatoāni behind it, and the face is free.
+- `ns-space-continuation/scene-2`: right. When it is painted I will look at the tip of the chalk: it must meet the end of the third band.
+- **Painting on your computer:** it was right not to go around the memory guard. We plan without that computer.
+
 ## 27 December 2026: the fourth four smaller pictures (host `memo`)
 
 - `ns-space-spin/scene-1`: one pinwheel, three rings of string round its hub, each more than twice as wide as the one inside it (asserted). Mācron stands beside the widest ring and holds it. Tlatoāni holds the
