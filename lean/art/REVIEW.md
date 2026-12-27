@@ -337,3 +337,10 @@ I read the statements beside the pictures. These are right and wait for the next
 1. `ns-space-trouble-early`: the mist with a soft edge and without any line or bulge, only a slow change from clear to pale grey, in the exact layer. It must look like mist, not like white paper.
 2. `ns-space-friction-to-zero`: the rack into the layer, for the reason above: jars stand in it.
 3. Then the smaller pictures of the `ns-` themes: `"kind": "scene"` and `"status": "missing"` in the inventory, in the order of the list. Push in groups of about four.
+
+## 27 December 2026: two repairs after the second window (host `memo`)
+
+- `ns-space-trouble-early`: the mist is no shape any more. It is a part of the exact layer: plain pale grey, full at the left edge, a slow change to clear air that ends at the post. No line, no bulge. The
+  post is in the layer too, because it stands at the edge of the mist. The painter gets a clear canal without mist and without post, and the prompt says "no mist, no fog". New seeds.
+  I did not find `work/4275-pick` on origin, so the results of your painting are not in this `record.json`. If yours has them, please keep both when you merge.
+- `ns-space-friction-to-zero`: the whole rack is in the layer. The painter gets a table that is empty in the middle.

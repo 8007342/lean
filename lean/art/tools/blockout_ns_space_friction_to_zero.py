@@ -69,6 +69,7 @@ def jars():
     for s in (-1, 1):
         S.box(f"rack-post{s}", (mid + s * 0.645, 0.1, TOP + 0.36), (0.05, 0.08, 0.66), OAK_D, bevel=0.006)
     S.box("rack-rail", (mid, 0.2, TOP + 0.56), (1.34, 0.03, 0.06), OAK_D, bevel=0.006)
+    over += ["rack-base", "rack-post-1", "rack-post1", "rack-rail"]      # what the jars stand on and lean at is exact too
     return over, {n: round(max(v), 4) for n, v in far.items()}
 
 
