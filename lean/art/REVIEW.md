@@ -281,3 +281,14 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 2. `example-exists-prime-ge/scene-2`: n = 4. The bundle has 24 sticks, one more lies on top, and the rods are exactly 2, 3 and 4 sticks wide. The sticks lie **side by side**, not as a round bundle, so that one can count them.
 3. `bonse/scene-1`: the program divides the ten numbers 210 k - 1 by the six primes, and gets the arrangement of the brief: two pebbles in the first pot, one in the pots 3, 7 and 8, and 29 beside the row.
 4. `mertens-first/scene-1`: n = 10. 10! has the factor 2 eight times, 3 four times, 5 twice and 7 once: these are the piles. The heap **lies in the pan of the scale** and has the same 15 tiles. The stair behind is exact too.
+
+## 27 December 2026, `ea463259`: three scenes are right, one needs a change (orchestrator)
+
+- `example-exists-prime-ge/scene-1`: right. The glowing stones are 2, 3, 5, 7, 11, 13, 17, 19; the pebble lies on 8, and 9 and 10 are in sight.
+- `bonse/scene-1`: right. I computed it again: 209 = 11 · 19, 17 divides 629, 13 divides 1469, 23 divides 1679, and 29 divides none of the ten.
+- `mertens-first/scene-1`: right, your reading is good: the same tiles once in piles and once on the scale. One wish: the single violet tile is hidden in the heap. Please lay it on top, then a reader can find all four colours.
+- `example-exists-prime-ge/scene-2`: **please change it.** The row of 24 sticks side by side is a good idea, and the rods of 2, 3 and 4 are right. But the extra stick is yellow, angular, and lies across the
+  others: it looks like a fourth measuring rod, five sticks long. The reader must see that it is **one more stick of the same kind**, and that it is what is **left over**.
+  So: same wood, same roundness, same length and same direction as the 24, at the right end of the row, with a clear gap and outside the cords. Then one sees at once: the rods fill the row exactly, and one stick
+  stays over. The blue rod lies at the right end of the row, just before the gap. Mācron's cord ends must not cross the gap. The extra stick belongs in the exact layer.
+  The brief says "on top"; beside the row is better, and you may change it.
