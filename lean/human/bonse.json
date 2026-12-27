@@ -1,0 +1,182 @@
+{
+ "id": "bonse",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "The number 30",
+   "math": "Take [[a|every number $m$ between 1 and 30]] that [[b|has no common factor with 30.]] It [[c|is a prime.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m, 1 < m → m < 30",
+     "b": "Nat.Coprime m 30",
+     "c": "Nat.Coprime m 30 → [[Nat.Prime m]]"
+    }
+   },
+   "explain": "This is the first of three parts. The arrows `→` read “then”. What stands before the last arrow is a condition on $m$.",
+   "picture": {
+    "type": "thirty"
+   },
+   "miss": [
+    {
+     "words": "Nat.Coprime m 30",
+     "text": "`Nat.Coprime` means “no common factor but 1”.",
+     "here": "The number 1 divides every number, so it does not count as a common factor."
+    },
+    {
+     "words": "1 < m",
+     "text": "The number 1 is left out.",
+     "here": "It has no common factor with 30, and it is not a prime."
+    }
+   ],
+   "ask": "Is every number between 1 and 30 that has no common factor with 30 said to be a prime?"
+  },
+  {
+   "kind": "piece",
+   "title": "The same property for any number",
+   "math": "Take [[a|any number $n$]] with this property: [[b|every number between 1 and $n$ that has no common factor with $n$ is a prime.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "([[∀ n,]] (∀ m,",
+     "b": "(∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m)"
+    }
+   },
+   "explain": "This is the first half of the second part. It is the property of 30 from the last card, with $n$ in the place of 30.",
+   "picture": {
+    "type": "sixty"
+   },
+   "miss": [
+    {
+     "words": "Nat.Prime m) → n",
+     "text": "The property is only a condition here.",
+     "here": "It is not claimed that every $n$ has it."
+    },
+    {
+     "words": "Nat.Coprime m n",
+     "text": "Nothing is asked of numbers that share a factor with $n$.",
+     "here": "For $n = 60$ these are 4 and 6, for example. That they are no primes does no harm."
+    }
+   ],
+   "ask": "Is this the property of 30 from the last card, now for any number?"
+  },
+  {
+   "kind": "piece",
+   "title": "None above 30",
+   "math": "If a number $n$ has [[a|the property,]] then [[b|$n$ is at most 30.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m)",
+     "b": "(∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m) → [[n ≤ 30]]"
+    }
+   },
+   "explain": "This is the second half of the second part. With the first part it says that 30 is the largest number with the property.",
+   "picture": {
+    "type": "tenkind"
+   },
+   "miss": [
+    {
+     "words": "n ≤ 30",
+     "text": "Not every number up to 30 has the property.",
+     "here": "The number 10 does not: 9 has no common factor with 10, and it is no prime."
+    },
+    {
+     "words": "∀ n, (∀ m",
+     "text": "Small numbers and 0 are included.",
+     "here": "For $n$ = 0, 1 and 2 there is no number between 1 and $n$. So the property holds, and the claim is true for them."
+    }
+   ],
+   "ask": "Is it claimed that no number larger than 30 has the property?"
+  },
+  {
+   "kind": "piece",
+   "title": "A product and a square",
+   "math": "Take [[a|the product of the first $n$ primes]] and [[b|the square of the next prime.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∏ i ∈ Finset.range n, Nat.nth Nat.Prime i",
+     "b": "Nat.nth Nat.Prime n ^ 2"
+    }
+   },
+   "explain": "The third part speaks about these two numbers. `Nat.nth Nat.Prime i` is the prime with the number $i$. `∏` multiplies, and `^ 2` is the square.",
+   "picture": {
+    "type": "fromzero"
+   },
+   "miss": [
+    {
+     "words": "Nat.nth Nat.Prime n",
+     "text": "Lean counts the primes from 0.",
+     "here": "The prime 2 has the number 0, and 3 has the number 1. So the prime with the number $n$ comes right after the first $n$ primes."
+    },
+    {
+     "common": "range-stops-before",
+     "words": "Finset.range n",
+     "here": "So the product takes the primes with the numbers 0 to $n - 1$. These are $n$ primes."
+    }
+   ],
+   "ask": "Are these the product of the first n primes and the square of the prime that comes next?"
+  },
+  {
+   "kind": "piece",
+   "title": "Bonse’s inequality",
+   "math": "[[a|For every $n$ from 4 on,]] [[b|the square of the next prime is smaller than the product of the first $n$ primes.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ n, 4 ≤ n",
+     "b": "Nat.nth Nat.Prime n ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i"
+    }
+   },
+   "explain": "This is the whole third part. It is the reason why the second part is true.",
+   "picture": {
+    "type": "race"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "4 ≤ n",
+     "text": "For $n = 1, 2, 3$ it is false.",
+     "here": "There the square is larger: 9 and 2, 25 and 6, 49 and 30."
+    }
+   ],
+   "ask": "Is the square claimed to be smaller than the product for every n from 4 on?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Between 1 and 30, all numbers with no common factor with 30 are primes.]] [[b|No larger number has this property.]] [[c|From $n = 4$ on, the square of the next prime is smaller than the product of the first $n$ primes.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m, 1 < m → m < 30 → Nat.Coprime m 30 → Nat.Prime m)",
+     "b": "(∀ n, (∀ m, 1 < m → m < n → Nat.Coprime m n → Nat.Prime m) → n ≤ 30)",
+     "c": "∀ n, 4 ≤ n → Nat.nth Nat.Prime n ^ 2 < ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i"
+    }
+   },
+   "explain": "These are the three parts together. The sign `∧` between them reads “and”.",
+   "noPicture": "Each of the three parts has its own picture on the cards before this one.",
+   "miss": [
+    {
+     "words": "∧",
+     "text": "All three parts are claimed.",
+     "here": "Each holds by itself. The third is not a condition for the second."
+    }
+   ],
+   "ask": "Do our words say what the Lean says in its three parts?"
+  },
+  {
+   "kind": "source",
+   "title": "Bonse, 1907",
+   "math": "The number 30 is the last of its kind. From $n = 4$ on, the square of the next prime is smaller than the product of the first $n$ primes.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. As far as we know, the inequality goes back to H. Bonse in 1907. We have not opened his paper yet. We do not know yet who found the fact about 30 first. We have not searched for earlier Lean proofs yet. Antigravity, an AI agent by Google, proposed the theorem and sketched a proof. Claude, an AI of another make, proved it in Lean. Nobody has reported on an attack on the statement and the proof yet.",
+   "miss": [],
+   "ask": "Do you know these facts, about the number 30 or about the primes?",
+   "unsure": "If you do not know them, “Not sure” is the right answer."
+  }
+ ]
+}
