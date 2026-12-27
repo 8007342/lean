@@ -139,7 +139,8 @@ theorem trouble_only_early_of_wait {nu T a : ℝ} (hnu : 0 < nu) (ha : 0 ≤ a) 
 on `[0, T)`, with start `u₀`, where `T > (∫ ‖u₀‖²) / (2 ν³)`. Then there is a smooth periodic solution for all
 times `t ≥ 0`, in Clay's own sense, with the same start and the same velocity before `T`.
 
-This does not settle the prize problem: that a smooth solution lasts until `(∫ ‖u₀‖²) / (2 ν³)` is assumed, not proved. -/
+This does not settle the prize problem: that a smooth solution lasts until `(∫ ‖u₀‖²) / (2 ν³)` is assumed, not
+proved. -/
 theorem trouble_only_early {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
     {p : Space 3 → ℝ → ℝ} (h : HalfOpenNavierStokesPeriodic nu T u₀ v p)
     (hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T) :
