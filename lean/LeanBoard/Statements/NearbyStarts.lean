@@ -5,9 +5,10 @@ import LeanBoard.Defs.PeriodicSolutionOn
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics: an energy estimate and Grönwall's inequality. In Lean, Tau Ceti
-(https://github.com/TauCetiProject/TauCeti) has theorems of this kind with friction in all of space. This one is for
-flows that repeat, in every dimension, with and without friction, with the definitions of the Clay statements and a
-set of times. It is not the prize problem: the two flows are assumed.
+(https://github.com/TauCetiProject/TauCeti) has the same bound in all of space, with and without friction. OpenAI's
+NavierStokesAndEuler has it there without friction. This one is for flows that repeat, in every dimension, with and
+without friction, with the definitions of the Clay statements and a set of times. It is not the prize problem: the two
+flows are assumed.
 -/
 
 open Set MeasureTheory
