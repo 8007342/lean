@@ -105,13 +105,13 @@
 <p>Check it at: <a href="https://arxiv.org/abs/math/0501170">Ardila and Stanley: Tilings</a>; <a href="https://doi.org/10.2307/2316785">N. G. de Bruijn, 1969</a>; <a href="https://doi.org/10.1016/S0021-9800(69)80044-X">D. A. Klarner, 1969</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Antigravity, an AI of Google, proposed it and proved it with roots of unity, as in the known papers. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definition and a second proof that only counts colours. Antigravity attacked these and found no gap.</p>
-<p>Other Lean proofs: For some boards it follows from a Lean proof in open-math-agents, after a paper by Aggarwal and Ram. That proof counts the tilings if one side is k, or between k and 2k. It does not state our theorem. For all boards we found no formal proof, in Lean or elsewhere. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: The hard half was proved in Lean before us, for every board. It is in the project formal-papers by Google DeepMind, public since 4 December 2026. That theorem is wider than ours: it allows many kinds of rectangles as tiles, and not only bars. The easy half is not stated there on its own. It follows from lemmas in the same file, which put tiled boards side by side. We worked that out on paper. We first wrote here that we had found no proof for all boards. That was wrong: we had not searched that project. We read the statement and did not build it. An earlier find in open-math-agents counts the tilings of some boards. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
-<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>55ac1f8e07febd0e8fee631abd987dfbd9ad3e053510c8732c4744a5e833b0c9</code></dd></div>
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>4adec1814bf2b8ec5fb3598d7c184cc5b496c1f23f6bfa061dd2e0d27c8a0dc3</code></dd></div>
 <div><dt>Fingerprint of the definitions in BarTiling.lean (SHA-256)</dt><dd><code>c9c65d15fd4d35d331e1d7c887ff3f3c6da3853cb45fd06b2d6c2b697e3637aa</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:51 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 16:11 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -233,7 +233,7 @@
 <p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (15 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#bar-tiling">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a board of squares, with <math><mi>a</mi></math> rows and <math><mi>b</mi></math> columns. Take bars that cover <math><mi>k</mi></math> squares in a line. A bar may lie flat or stand upright. When can such bars cover the whole board, with no gap and no overlap?</p>
 <p><strong>Exactly if <math><mi>k</mi></math> divides one of the two sides.</strong> It is not enough that <math><mi>k</mi></math> divides the number of squares. A board with 6 rows and 6 columns has 36 squares, and <math><mrow><mn>36</mn><mo>=</mo><mn>9</mn><mo>⋅</mo><mn>4</mn></mrow></math>. But nine bars of 4 squares cannot cover it, however one mixes flat and upright ones.</p>
-<p>This is known mathematics. <button type="button" class="ref" popovertarget="pv-ref-paper-bars-bruijn" title="Paper or source: N. G. de Bruijn, 1969">N. G. de Bruijn</button> and <button type="button" class="ref" popovertarget="pv-ref-paper-bars-klarner" title="Paper or source: D. A. Klarner, 1969">D. A. Klarner</button> proved more general facts, both in 1969. We could not open their papers, and know them from <button type="button" class="ref" popovertarget="pv-ref-paper-bars-ardila" title="Paper or source: Ardila and Stanley: Tilings">a later text</button>. In Lean, <button type="button" class="ref" popovertarget="pv-ref-paper-bars-oma" title="Paper or source: Counting some tilings, in Lean">another project</button> counts the tilings of some boards. The theorem follows from that count if one side is between <math><mi>k</mi></math> and <math><mrow><mn>2</mn><mi>k</mi></mrow></math>. We found no Lean proof of the full theorem on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-bars-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p>This is known mathematics. <button type="button" class="ref" popovertarget="pv-ref-paper-bars-bruijn" title="Paper or source: N. G. de Bruijn, 1969">N. G. de Bruijn</button> and <button type="button" class="ref" popovertarget="pv-ref-paper-bars-klarner" title="Paper or source: D. A. Klarner, 1969">D. A. Klarner</button> proved more general facts, both in 1969. We could not open their papers, and know them from <button type="button" class="ref" popovertarget="pv-ref-paper-bars-ardila" title="Paper or source: Ardila and Stanley: Tilings">a later text</button>. The hard half was proved in Lean before us, for all boards, <button type="button" class="ref" popovertarget="pv-ref-paper-bars-paperlib" title="Paper or source: The hard half, in Lean, before us">in Google DeepMind's project formal-papers</button>. It is public since 4 December 2026. This page first said that we had found no such proof. That was wrong: we had not searched that project. <button type="button" class="ref" popovertarget="pv-ref-paper-bars-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
 <p>There are two proofs here. The one with colours is easier to see, so it comes first. The board uses the other one, with roots of unity.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>The easy half <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
@@ -723,7 +723,8 @@
 <p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-canTile_iff" title="Lean lemma, proved here: canTile_iff"><code>canTile_iff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-debruijn_bar_tiling" title="Lean lemma, proved here: debruijn_bar_tiling"><code>debruijn_bar_tiling</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-tileable_zero_iff" title="Lean lemma, proved here: tileable_zero_iff"><code>tileable_zero_iff</code></button></p><p class="small"><a href="#lean-Colours">Notes in the file</a></p></div></details></div></details></div></li>
 <li class="pstep" id="proof-6"><h3>What it does not say <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
 <ul><li><strong>It does not count the tilings.</strong> It only says if there is one.</li>
-<li><strong>It is about bars.</strong> For other rectangles, such as 2 by 3, the rule is longer. Ardila and Stanley give it.</li>
+<li><strong>It is about bars.</strong> For other rectangles, such as 2 by 3, the rule is longer. Ardila and Stanley give it. The earlier Lean proof covers a part of that rule as well.</li>
+<li><strong>It is not the first Lean proof of the hard half.</strong> That one is older, and wider than ours.</li>
 <li><strong>It is about whole boards.</strong> A board with some squares missing is another question.</li></ul>
 <p><button type="button" class="ref" popovertarget="pv-ref-paper-bars-tests" title="Paper or source: The tests, in Lean">Our tests</button> prove the mixed tiling and the board with 36 squares. They also show that the theorem would be false if bars could overlap or stick out.</p>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
@@ -734,12 +735,11 @@
 <h3 id="dates">Dates on record</h3>
 <div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
 <tr><td>27 December 2026, 14:23 UTC</td><td>No gaps of its own left in <code>Tiling</code></td><td><a href="https://github.com/8007342/lean/commit/64dac3d3bf2f1bece9e8185a228e5dac09882c39">64dac3d</a></td></tr>
-<tr><td>27 December 2026, 14:36 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/cfa31bdcd3634c366dadfd2f9196d97034845cf5">cfa31bd</a></td></tr>
 <tr><td>27 December 2026, 14:36 UTC</td><td>No gaps of its own left in <code>Colours</code>, the main proof</td><td><a href="https://github.com/8007342/lean/commit/cfa31bdcd3634c366dadfd2f9196d97034845cf5">cfa31bd</a></td></tr>
-<tr><td>27 December 2026, 14:49 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/6f9cac51af1300bae9b2604a9ced81f037256a77">6f9cac5</a></td></tr>
 <tr><td>27 December 2026, 14:55 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/c9464999a19b1172e44c7a866d01c1838f252e82">c946499</a></td></tr>
+<tr><td>27 December 2026, 16:10 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/fa2c266f16957df99b8f1f7684b008e7d95b6e80">fa2c266</a></td></tr>
 </tbody></table></div>
-<p>The statement and the first version of the proof arrive in the same commit. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
 <h3 id="records">What else was kept</h3>
 <ul><li>The search for sources and for earlier Lean proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">research/lean/bars-polynomial-prior-art.md</a>.</span></li>
 <li>The attack on the proof with roots of unity. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md">research/lean/bar-tiling-attack.md</a>.</span></li>
@@ -755,20 +755,21 @@
 </section>
 
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
-<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it with roots of unity, as in the known papers. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definition and a second proof that only counts colours. Antigravity attacked these and found no gap.</p>
-<p><strong>Elsewhere.</strong> For some boards it follows from a Lean proof in open-math-agents, after a paper by Aggarwal and Ram. That proof counts the tilings if one side is k, or between k and 2k. It does not state our theorem. For all boards we found no formal proof, in Lean or elsewhere. We did not search all of GitHub.</p>
+<p><strong>Elsewhere.</strong> The hard half was proved in Lean before us, for every board. It is in the project formal-papers by Google DeepMind, public since 4 December 2026. That theorem is wider than ours: it allows many kinds of rectangles as tiles, and not only bars. The easy half is not stated there on its own. It follows from lemmas in the same file, which put tiled boards side by side. We worked that out on paper. We first wrote here that we had found no proof for all boards. That was wrong: we had not searched that project. We read the statement and did not build it. An earlier find in open-math-agents counts the tilings of some boards.</p>
 <p class="small">Searched on 27 December 2026.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://arxiv.org/abs/math/0501170">Ardila and Stanley: Tilings</a>. States the theorem of de Bruijn and Klarner for all rectangles as tiles. We read it.</li>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/BoardTiling/RectTiling.lean#L786">The hard half in Lean, in formal-papers</a>. For every board, and for many rectangles as tiles. Public since 4 December 2026. We read the statement and did not build it.</li>
+<li><a href="https://arxiv.org/abs/math/0501170">Ardila and Stanley: Tilings</a>. States the theorem of de Bruijn and Klarner for all rectangles as tiles. We read it.</li>
 <li><a href="https://doi.org/10.2307/2316785">N. G. de Bruijn, 1969</a>. “Filling boxes with bricks”. We could not open the paper.</li>
 <li><a href="https://doi.org/10.1016/S0021-9800(69)80044-X">D. A. Klarner, 1969</a>. “Packing a rectangle with congruent N-ominoes”. We could not open the paper.</li>
-<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean">Counting some tilings, in open-math-agents</a>. The nearest Lean statement that we found. Its proof is in the same project. We read the statement and built nothing.</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean">Counting some tilings, in open-math-agents</a>. Only for boards with one side of k squares, or between k and 2k. Its proof is in the same project. We read the statement and built nothing.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md">The attack on the proof with roots of unity, by Claude</a>. Verdict: it stands.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack-2.md">The attack on the definition and the colours, by Antigravity</a>. Verdict: sound. It built the files and tried eight more checks in Lean.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
-<div class="target" id="file-statement-BarTiling"><p class="small"><a href="/blob/7f3b9b33223ba632b8fd5c01ced6361ad01db33a.txt">The whole file as plain text</a></p>
+<div class="target" id="file-statement-BarTiling"><p class="small"><a href="/blob/1b2809bfbfa206df7709b0415d3cf73a6fb60c37.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.BarTiling
 
 <span class="h3">/-!</span>
@@ -778,9 +779,10 @@
 <span class="h3">Stated for this project, with the definition in `LeanBoard/Defs/BarTiling.lean`.</span>
 
 <span class="h3">Known mathematics, not new. N. G. de Bruijn, 1969, and D. A. Klarner, 1969. We opened neither paper. We know them from</span>
-<span class="h3">F. Ardila and R. Stanley, "Tilings", arXiv math/0501170. We searched for the theorem in Lean on 27 December 2026 and</span>
-<span class="h3">did not find it in full. The nearest is `arxiv-2206.04437` in open-math-agents, for boards with one side between `k`</span>
-<span class="h3">and `2k`: section 1 of `research/lean/bars-polynomial-prior-art.md`.</span>
+<span class="h3">F. Ardila and R. Stanley, "Tilings", arXiv math/0501170. The hard half ("only if") was proved in Lean before us, for</span>
+<span class="h3">every board and for more general tiles: `dvd_width_or_dvd_height_of_isPerfectlyTileableBy` in</span>
+<span class="h3">https://github.com/google-deepmind/formal-papers, `PaperLib/Combinatorics/BoardTiling/RectTiling.lean`, December 2026.</span>
+<span class="h3">More in `research/lean/atlas-paperlib-check.md`.</span>
 <span class="h3">-/</span>
 
 <span class="h2">namespace</span> BarTiling</code></pre>
@@ -1160,11 +1162,11 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-bars-ardila-h" tabindex="-1" autofocus>Ardila and Stanley: Tilings</h3>
 
 <p>A text by Federico Ardila and Richard Stanley. It gives the rule for all rectangles as tiles, names de Bruijn and Klarner, and says that both used roots of unity. We read it on arXiv.</p><p><a href="https://arxiv.org/abs/math/0501170" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
-<div popover class="pv" id="pv-ref-paper-bars-oma" role="dialog" aria-labelledby="pv-ref-paper-bars-oma-h"><div class="pvbar"><span class="small">Paper or source</span>
-<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bars-oma" popovertargetaction="hide">Close</button></div>
-<h3 id="pv-ref-paper-bars-oma-h" tabindex="-1" autofocus>Counting some tilings, in Lean</h3>
+<div popover class="pv" id="pv-ref-paper-bars-paperlib" role="dialog" aria-labelledby="pv-ref-paper-bars-paperlib-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bars-paperlib" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-bars-paperlib-h" tabindex="-1" autofocus>The hard half, in Lean, before us</h3>
 
-<p>In open-math-agents, after a paper by Aggarwal and Ram. It counts the tilings of a board with <math><mi>m</mi></math> rows by bars of <math><mi>k</mi></math> squares, for <math><mrow><mi>m</mi><mo>=</mo><mi>k</mi></mrow></math> and for <math><mrow><mi>k</mi><mo>&lt;</mo><mi>m</mi><mo>&lt;</mo><mn>2</mn><mi>k</mi></mrow></math>. It does not state our theorem. That the theorem follows for these boards, we saw on paper.</p><p><a href="https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<p><code>dvd_width_or_dvd_height_of_isPerfectlyTileableBy</code>, in formal-papers by Google DeepMind. Say every tile has a width that <math><mi>p</mi></math> divides, or a height that <math><mi>q</mi></math> divides. Then <math><mi>p</mi></math> divides the width of the tiled board, or <math><mi>q</mi></math> divides its height. For bars, take <math><mrow><mi>p</mi><mo>=</mo><mi>q</mi><mo>=</mo><mi>k</mi></mrow></math>. We read the statement and did not build it.</p><p><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/BoardTiling/RectTiling.lean#L786" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-bars-search" role="dialog" aria-labelledby="pv-ref-paper-bars-search-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bars-search" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-bars-search-h" tabindex="-1" autofocus>Our search</h3>

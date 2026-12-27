@@ -1,5 +1,8 @@
 # Earlier formal proofs of helicity conservation for 3D Euler, 27 December 2026
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No helicity of a flow there. atlas-lean has Kelvin's theorem on circulation.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 > **Corrected later the same day, by Claude. There is an earlier Lean proof, in Tau Ceti.** `TauCeti/Analysis/PDE/Incompressible/Helicity.lean`,
 > theorem `IsEulerHsSolution.integral_inner_eq_of_vorticity_eq`, commit `97b6b74706`, 5 December 2026: helicity is conserved for flows without
 > friction and of finite energy in all of space. It is also in the commit `017645e` that is named below as checked. It is not about flows that

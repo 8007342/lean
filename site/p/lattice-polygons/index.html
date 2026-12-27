@@ -50,13 +50,13 @@
 <p>Check it at: <a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>; <a href="https://arxiv.org/abs/2005.13598">Dvornicich, Veneziano and Zannier</a>; <a href="https://eudml.org/doc/140442">W. Scherrer, 1946</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
-<p>Other Lean proofs: We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>1b5cf6dff2a5ebf68c08d65f54566463972c41a8fcdcdfc2c335eaa294e91319</code></dd></div>
 <div><dt>Fingerprint of the definitions in RegularPolygon.lean (SHA-256)</dt><dd><code>48e5e3c69c99ec3853bacea782f545d05a6583de343c2471ee46839a66fb5364</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:51 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 16:11 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -733,7 +733,7 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-none">No other Lean proof found</span></p>
 <p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
-<p><strong>Elsewhere.</strong> We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We did not search all of GitHub.</p>
+<p><strong>Elsewhere.</strong> We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We did not search all of GitHub.</p>
 <p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>. Two pages in French: no triangle with equal sides and no regular hexagon on the centres of the squares of a chessboard. We read it.</li>
 <li><a href="https://arxiv.org/abs/2005.13598">Dvornicich, Veneziano and Zannier</a>. An appendix retells Scherrer’s proof, for every plane grid. We read it on arXiv.</li>
@@ -741,7 +741,8 @@
 <li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Niven.lean">Mathlib: Niven’s theorem</a>. The tool for our second proof. It says nothing about polygons.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md">The attack, by Claude</a>. Verdict: it stands. It also says how the wider form was chosen.</li>
-<li><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md">The attack on the wider form, by Antigravity</a>. Verdict: it stands. It says which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour.</li></ul></section>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md">The attack on the wider form, by Antigravity</a>. Verdict: it stands. It says which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md">Our search in two large collections</a>. atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
 <div class="target" id="file-statement-LatticePolygons"><p class="small"><a href="/blob/ea1e929cb00c3a64d33ed8bb5ecac6083ded5d8b.txt">The whole file as plain text</a></p>
