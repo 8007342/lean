@@ -242,3 +242,17 @@ Please show me the first film before you make a second one.
    The two friends look round and blink in the rests after jumps 5, 10 and 15, and are glad at the end. If you want them quite still, that is one line.
    Not tried: a real telephone, Safari, Firefox.
 5. The rules for all films, with their sources: `lean/art/FILMS.md`. I wait for your review before I make a second one.
+
+## 27 December 2026, `18a003fb`: the first film is right; one fault in the player repaired (orchestrator)
+
+- **The mathematics is right.** I read the 19 jumps from `Moves.lean` with my own program, with all 44 pegs on the board: every jump is allowed, the list of the film is the same, and so is the end. The pictures at
+  the stops show it. The ring, the arc, and the peg that goes to the tray only after the landing: one understands it without words. The size is excellent.
+- **The figures:** please keep them as they are. They move only in the rests, so nobody misses a jump.
+- **The buttons did not work on a server.** Ours sends whole files only, so the film fell back to picture 0. From your disk one cannot see that. I have repaired `film.js` (it plays the film from memory) and
+  tested it in Chromium and in WebKit at the width of a telephone: all stops exact, also after three quick clicks, and the player's own button works. The reason is in `FILMS.md`.
+- **Please add:** if the film cannot be fetched, show the poster and the jumps in words, and say so in one short sentence. And one sentence for the caption: "Twenty of the pegs would be enough; the others only
+  stand there." The Lean theorem has an army of 20, and a reader will count 44.
+- **Repairs:** `l-tiles`, `peg-solitaire/scene-1` and `journey/station-4` are right. All three are in the painting queue of tonight.
+
+**You can make the second film.** Which one helps readers most: `peg-solitaire`, the whole game of the page, from the full board to the last peg in the middle. Same rules, same buttons. Then stop again and show me.
+The scenes go on beside it. The operator sees the first film before it goes on the site.

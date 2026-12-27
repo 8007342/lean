@@ -49,6 +49,9 @@ Sources: [Lasseter 1987](https://www.cs.cmu.edu/afs/cs/academic/class/15462-f09/
 - For people who ask their device for less motion the buttons go from still picture to still picture, and nothing plays.
 - The same things are said in words below the film.
 - No sound track.
+- **Our server sends whole files only, never parts of them** (it answers 200 where a player asks for a range and expects 206; tested on the live site and in the preview, 27 December 2026).
+  Without parts one cannot jump in a film, and Safari may refuse to play it. So `film.js` fetches the whole film after the first click and plays it from memory. This is one more reason
+  to keep films small. Test every film on the preview, never as a file on the disk: from the disk the buttons work even without this.
 
 ## Rules for the files
 

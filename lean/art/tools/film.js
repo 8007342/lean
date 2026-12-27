@@ -8,17 +8,25 @@ for (const box of document.querySelectorAll(".film[data-stops]")) {
   const here = () => Math.max(0, stops.filter(s => s <= v.currentTime + 0.01).length - 1);
   const say = () => { if (out) out.textContent = `${at} / ${stops.length - 1}`; };
   const seek = t => { v.currentTime = t; };
-  const load = () => ready ??= new Promise(ok => {
-    if (v.readyState > 0) return ok();
-    v.addEventListener("loadedmetadata", ok, { once: true });
+  // The server sends whole files only, never parts of them. So the film is fetched once, after the first click, and played from memory. Otherwise one cannot jump in it, and Safari may refuse it.
+  const load = () => ready ??= (async () => {
+    const source = [...v.querySelectorAll("source")].find(s => v.canPlayType(s.type));
+    const film = await (await fetch(source.src)).blob();
+    const known = new Promise((ok, no) => { v.addEventListener("loadedmetadata", ok, { once: true }); v.addEventListener("error", no, { once: true }); });
     v.preload = "auto";
+    v.src = URL.createObjectURL(film);
     v.load();
-  });
+    await known;
+  })();
   const watch = () => {
     if (goal !== null && v.currentTime >= stops[goal]) { v.pause(); seek(stops[goal]); at = goal; goal = null; say(); }
     else if (!v.paused) requestAnimationFrame(watch);
   };
-  v.addEventListener("play", () => requestAnimationFrame(watch));
+  v.addEventListener("play", () => {
+    if (v.src) return requestAnimationFrame(watch);
+    v.pause();
+    load().then(() => v.play());
+  });
   v.addEventListener("seeked", () => {
     if (goal === null) { at = here(); say(); }
   });
