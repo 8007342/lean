@@ -215,3 +215,7 @@ Take one at a time, from the top. Each is about half an hour, needs no other job
    x³ + y³ = z³, and in `ZMod 11` there are. So the "for all large primes" in the theorem of Schur is needed.
 3. **A first-time reader.** Read `site/p/reduction-to-p/index.html` as somebody who knows no Lean. Write the three hardest sentences, and what you would
    say instead, into `research/lean/reader-notes.md`.
+
+**The operator said go (27 December, 08:25 UTC)** for "a good enough approximate flow certifies a smooth one": the search on `work/4126-cert`, the plan and the proof
+on `work/4127-cprf`. The operator is away for some hours. Releases follow the standing approval: all gates, and an attack by an AI of another make first
+(Codex on `work/4116-catk`, or Antigravity on `work/4128-aatk`). Pictures wait for the operator: the choice and the licence.
