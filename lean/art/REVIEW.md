@@ -357,3 +357,133 @@ Push them in groups of about four; I check them together.
    In these two and in `prime-polynomial` only Mācron is there, because they are close views.
 
 Files of the scenes: `lean/art/<theme>/scene-<n>/`, 1200 by 750 pixels.
+
+## 27 December 2026: three repairs and `ns-space-short-time` (layouts, host `memo`)
+
+Rendered with bpy 5.3.0, all asserts passed, looked at. Nothing is painted. What you recorded about the first paintings is kept in `earlierRounds` of each record.
+
+| Theme | What is new | Paint over, then lay on |
+|---|---|---|
+| `ns-plane-global` | The water with its waves is the exact layer now, in fewer tones and with a thin dark line where it meets the copper. The tray in the bare layout is empty and dry. The layer is cut out around the boat | `layout-bare`, `overlay` |
+| `ns-plane-frictionless` | Only the words: "rests flat on the hard dry ice", no rings, no ripples, no water, no speed lines. "Glides" is gone from the prompt | `layout-bare`, `overlay` (as before) |
+| `ns-plane-max-spin` | A bare layout with an empty slate and an empty tube; the snow is out of the prompt. Your candidate 1 stays as it is | `layout-bare`, `overlay` |
+| `ns-space-short-time` | New. A deep tank, one ribbon, a sandglass with as much sand above as below (asserted). The ribbon never crosses or touches itself in the picture: at least 68 px apart | `layout-bare`, `overlay` (ribbon, sand and its stream) |
+
+What I doubt:
+
+- `ns-plane-global`: if the painter moves the rim of the tray by a few pixels, a gap or a step shows beside the layer. In the bare layout the boat hangs a little above the dry floor;
+  the painter may set it down.
+- `ns-space-short-time`: the sand must lie inside the painted glass, so its waist may not move. The empty half of the brief, "Mācron lets a drop fall", is over already: the dropper is empty.
+
+Next: `ns-space-continuation`.
+
+## 27 December 2026, `4317b99d`: all four are right and wait for the next painting window (orchestrator)
+
+- `ns-plane-global`: the waves are exact, the tray is dry, the layer is cut out around the boat. If the painter moves the rim, we choose another seed.
+- `ns-plane-frictionless`: the new words are good.
+- `ns-plane-max-spin`: right. Candidate 1 stays; the operator may already have chosen it.
+- `ns-space-short-time`: right. One ribbon without a break or a knot, as much sand above as below, and nothing about the time after. It must be said in the caption that the theorem
+  is silent there, as your record does.
+
+They are painted together with `bar-tiling` and the next board. Go on with `ns-space-continuation`. The hard condition there: nothing may hint that a breakdown happens, or that none can.
+That is not settled.
+
+## 27 December 2026: `ns-space-continuation`, `ns-space-slow`, `ns-space-spin` (layouts, host `memo`)
+
+Rendered with bpy 5.3.0, all asserts passed, looked at. Nothing is painted. Each has `layout-bare` to paint over and `overlay` to lay on. I read the locked statement of each theorem first.
+
+| Theme | What carries the mathematics | Layer |
+|---|---|---|
+| `ns-space-continuation` | The water stands clearly below the band, before and behind the open gate (asserted, also in the picture). The channel goes out of sight under trees: no end, which would hint at a breakdown, and no endless channel, which would hint that none can happen | the band on the wall and on the staff |
+| `ns-space-slow` | One straight thread, thinner on its way down, onto level honey. The spoon is at rest | the thread |
+| `ns-space-spin` | Three wheels that turn by 34, 3 and 380 degrees in the same short time; the blur is computed from that. They do not stand in the order of their speeds, so that no row seems to run into a break | the three wheels |
+
+What I doubt:
+
+- `ns-space-continuation`: the theorem promises only some later time. The caption should say that, and that it is not settled whether the level always stays below a band.
+- `ns-space-spin`: the fast wheel is a pale disc. If it reads as a lid or a moon, I make it darker. The brief says "if a flow breaks down, the fastest spin must have grown without bound":
+  this follows from the theorem.
+- `ns-space-slow`: a painter may add rings on the honey under the thread; the prompt forbids them.
+
+Next: `ns-comes-to-rest`, then on in the order of `START.md`.
+
+## 27 December 2026, `723cd7cc`: three more are right (orchestrator)
+
+- `ns-space-continuation`: right, and the best answer to a hard condition so far. No end and no endless channel. **One correction for the caption:** never write "nobody knows" about
+  flows in space. Say "not settled". In November 2026 two authors claimed a flow without outside force that breaks down; a part of their proof is not public yet, so it is not checked.
+- `ns-space-slow`: right.
+- `ns-space-spin`: right. Three clearly different speeds, nothing flies apart. The disc may stay; make its petals a little stronger in colour, so that it cannot be taken for a moon.
+  The caption: a smooth flow can only break down if its spin grows without bound. Whether that happens is not settled.
+
+**Learned today, for all layouts:** the painter also shifts the edges of large things. The frame that touches an exact thing goes into the layer as well, or a dark margin lies between them.
+For you this means the rim of the copper tray in `ns-plane-global`, if the painting shows a gap. We will see tonight.
+
+All flows are yours: `ns-comes-to-rest`, `ns-film-backwards`, `ns-friction-arrow`, `ns-mirror-walls`, `ns-plane-friction-to-zero`, `ns-space-certificate`, `ns-space-frictionless-short`,
+`ns-space-friction-to-zero`, `ns-space-helicity`, `ns-space-same-height`, `ns-space-trouble-early`, `ns-spin-grows-smooth`, `ns-start-decides`, and the remake of `ns-ladyzhenskaya`.
+`lenovinha` makes the boards, the primes and P versus NP on `work/4271-lnvo`.
+
+## 27 December 2026: `ns-comes-to-rest` and `ns-space-trouble-early` (layouts, host `memo`)
+
+All asserts passed, looked at. Nothing is painted. I read the statement (`ns-comes-to-rest`) and the page text (both) first.
+
+- `ns-comes-to-rest`: one glass of tea on a trolley; faint streaks about one axis, a level surface, the stick out of the tea. The rails leave the picture on both sides, so nothing
+  suggests that the trolley stops. Exact layer: the streaks. What I doubt: a still picture cannot show that the swirl gets weaker; that is for the caption and the step pictures.
+- `ns-space-trouble-early`: the mist is one plain white bank that ends at the post. Rays from the camera hit only mist left of the post (asserted), so the picture says neither that something
+  is there nor that nothing is. Ahead of the boat the water is open up to the edge of the picture. No exact layer: there is nothing to count but one post and one boat.
+  What I doubt: the painter may put a shape into the mist. Reject such a painting.
+
+Next: `ns-space-certificate`, then `ns-film-backwards`.
+
+## 27 December 2026: `ns-space-certificate` new, `ns-space-spin` in stronger colours (layouts, host `memo`)
+
+- `ns-space-spin`: deeper amber, as you asked. The blur is computed as before.
+- `ns-space-certificate`: the hoop hangs with its middle exactly under the lamp; the boat is 13 cm beside that place, and its farthest point is 26 cm away, inside the radius of 30 cm. The hoop
+  is narrower than the trough and does not touch the water. All asserted, also in the picture. Exact layer: boat, hoop and its handle. The cord goes from the hand to the runner of the
+  lamp on the rail and nowhere else. What I doubt: the handle of the hoop must end in the painted hand; if the painter moves Mācron, take another seed.
+- Captions: "not settled", never "nobody knows". I corrected my own report on `ns-space-continuation`; the records did not have those words.
+
+## 27 December 2026: `ns-film-backwards` and `ns-friction-arrow` (layouts, host `memo`)
+
+All asserts passed, looked at. I read both statements first.
+
+- `ns-film-backwards`: the strip has three pictures of one sine, moved by 50 degrees each; the wall shows the middle one. A sine looks the same in a mirror (asserted), so nothing tells which way
+  the film runs. In the bare layout the wall picture and the three frames are empty; the four waves are the layer. What I doubt: the painter may fill the empty frames.
+- `ns-friction-arrow`: seven copies of one windsock, moved but not turned (asserted); the poles are bare in the layout to paint over. Mācron's vane is a stiff pennant that points with the
+  socks: a vane with a fin behind looked like an arrow against the wind. The brief's bowl of still water is left out.
+
+## 27 December 2026: `ns-mirror-walls`, `ns-plane-friction-to-zero`; `ns-film-backwards` with a larger layer (layouts, host `memo`)
+
+All asserts passed, looked at. I read both statements first.
+
+- `ns-film-backwards`: after your new rule the layer holds the whole strip and the whole wall picture, not only the waves. In the bare layout the hands are empty and the panel is plain. Please use this one.
+- `ns-mirror-walls`: 44 petals follow a computed flow without divergence that is its own mirror picture; the round end goes ahead and a thin wake follows. Opposite whirls, no flow across the middle
+  line, the same direction on both sides of it: all asserted. Layer: petals and wakes, none of them touches the kerb. What I doubt: the painter may put rings on the empty water.
+  The caption must not claim that no drop ever crosses the line; the theorem speaks of the velocity there.
+- `ns-plane-friction-to-zero`: three trays, traces from the same start; the one in oil is everywhere less than a fifth as far from the one on glass as the one in syrup (asserted). Layer: traces, pucks, and
+  the sheet with the last two traces. One change to the brief: Tlatoāni holds the sheet up instead of laying it over the trays, because it would hide them there.
+  The theorem bounds the distance in the square mean, not at every point: this belongs into the caption.
+
+## 27 December 2026: a group of four layouts (host `memo`)
+
+`ns-start-decides`, `ns-spin-grows-smooth`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`. All asserts passed, looked at; I read the four statements first.
+In all four the bare layout leaves out what carries the mathematics: empty hands, empty table, empty rack.
+
+- `ns-start-decides`: two glass maps, five pairs of curves, close everywhere and equal nowhere (asserted). Tlatoāni holds the maps in front of the chest, not against the window, because there the
+  curves would lie on the hills. The theorem bounds the square mean, and the factor grows with time: no forecast for ever.
+- `ns-spin-grows-smooth`: ten strips cut from one sheared sheet, so the stripes go on across all nine cuts (asserted). The scarf in the hands is not in the layer; its stripes need not be exact.
+- `ns-space-frictionless-short`: two globes, 30 flakes in each on a computed flow without divergence; the trails in the small one are more than three times as long (asserted).
+  For the caption: the locked statement says only that some time T > 0 exists. "The harder the shake, the shorter the time" belongs to the proof, not to the statement.
+- `ns-space-friction-to-zero`: three jars, the second ribbon less than a quarter as far from the third as the first is, at every place (asserted), and the sandglass still runs. Here "at every place" is
+  right in the caption, up to the time T.
+- What I doubt: the painter may put jars into the empty rack, or a globe between the empty hands. If so, tell me, and I put the rack into the layer too.
+
+## 27 December 2026: the last three flow layouts (host `memo`)
+
+`ns-space-helicity`, `ns-space-same-height`, and the remake of `ns-ladyzhenskaya`. All asserts passed, looked at. With these every flow of my list has a layout.
+
+- `ns-space-helicity`: the right ribbon is the mirror picture of the left one, point by point; the sense is asserted from the curve (right-handed at the left, left-handed at the right). The camera stands
+  a little to the left so that the face of the mirror is seen. The layer holds both cylinders and the standing mirror. The mirror face is plain silver: it shows no reflection.
+- `ns-space-same-height`: each ring is the first one moved straight up (asserted); five rings are whole in the picture and the pillar leaves it at the top. In the upper rings the whirl is seen
+  nearly from the side, so it looks flat there; it is the same whirl.
+- `ns-ladyzhenskaya`: two mounds with the same sand, the narrow one half as wide, four times as high and eight times as steep. Tlatoāni stands behind the low mound. The files `layout.webp` and
+  `candidate-1.webp` of the old workbench picture are untouched. What I doubt: the colour of the painted sand must meet the colour of the mounds; if it does not, tell me the colour and I change the layer.
