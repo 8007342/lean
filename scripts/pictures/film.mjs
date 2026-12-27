@@ -22,14 +22,14 @@ export function balance(v, p, [x, y, t]) {
 }
 export const left = (nu, t) => Math.exp(-4 * PI ** 2 * nu * t);
 
-const T = 0.5, FRAMES = upTo(5).map((i) => (T * i) / 4), W = 56, name = (t) => ['0', '1/8', '1/4', '3/8', '1/2'][Math.round(t * 8)];
+export const T = 0.5, FRAMES = upTo(5).map((i) => (T * i) / 4), W = 56, name = (t) => ['0', '1/8', '1/4', '3/8', '1/2'][Math.round(t * 8)];
 // One strip of film: five pictures with arrows for the velocity and a dot for the leaf. The small boxes are the holes of the film.
-function strip(y0, v, at) {
+export function strip(y0, v, at) {
   return FRAMES.map((t, i) => { const x0 = 6 + 62 * i, P = ([x, y]) => [x0 + W * x, y0 + W * (1 - y)], [lx, ly] = P(at(t));
     return `<rect class="off" x="${x0}" y="${y0}" width="${W}" height="${W}"/>` + upTo(5).flatMap((k) => [y0 - 7, y0 + W + 3].map((y) => `<rect class="off" x="${x0 + 3 + 11 * k}" y="${y}" width="6" height="4"/>`)).join('')
       + [0.2, 0.5, 0.8].flatMap((x) => [0.12, 0.31, 0.5, 0.69, 0.88].map((y) => { const [px, py] = P([x, y]), [a, b] = v(x, y, t); return Math.hypot(px - lx, py - ly) < 9 ? '' : arrow([px - 4 * a, py + 4 * b], [px + 4 * a, py - 4 * b], 'line'); })).join('') + dot(n1(lx), n1(ly), 4.5); }).join('');
 }
-const under = (y, names) => names.map((s, i) => text(6 + 62 * i + W / 2, y, s)).join('');
+export const under = (y, names) => names.map((s, i) => text(6 + 62 * i + W / 2, y, s)).join('');
 function strips({ show }, lean) {
   need('strips', lean, GIVEN); const one = `${text(6, 14, 'the film', 'num', 'start')}${strip(32, drift, leaf)}${under(112, FRAMES.map((t) => `t = ${name(t)}`))}`;
   if (show === 'given') return [320, 122, `Five pictures of a flow, from the time 0 to the time ${name(T)}. Arrows show the velocity. A leaf moves up and to the right.`, one, `An example with T = ${name(T)}: a wind blows upwards and carries layers along. The arrows are the velocity. The dot is a leaf in the flow. The arrows change from picture to picture.`];

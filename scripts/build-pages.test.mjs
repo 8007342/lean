@@ -328,3 +328,13 @@ test('a theorem proved elsewhere says that it is not proved here, has no check m
     assert.doesNotMatch(html.replace(/This theorem is not proved here\./g, ''), /\bwe (have )?(solved|proved) (it|the theorem|Fermat)/i);
   }
 });
+
+test('bold and italic marks become HTML, and no reader sees their stars', async () => {
+  const { emphasis } = await import('./proof-page.mjs');
+  assert.equal(emphasis('**So \uE0000\uE001 grows.** An *old* remark'), '<strong>So \uE0000\uE001 grows.</strong> An <em>old</em> remark');
+  assert.equal(emphasis('2 * G * t and a*b*c'), '2 * G * t and a*b*c');
+  for (const p of problems) {
+    const text = read(`site/p/${p.id}/index.html`).replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<code[\s\S]*?<\/code>/g, '');
+    assert.doesNotMatch(text, /\*\*/, p.id);
+  }
+});

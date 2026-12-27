@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (45: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (47: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -2082,6 +2082,168 @@
     "steps": 5,
     "have": 1,
     "missing": 4
+   }
+  },
+  "ns-friction-arrow": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A bare hill top with a row of windsocks, above the bath house.",
+   "time": "steady-wind-day",
+   "light": "High thin cloud, soft light, one even wind.",
+   "colours": [
+    "umber",
+    "sand",
+    "pale sky"
+   ],
+   "tlatoani": {
+    "wears": "A long umber coat, pressed flat by the wind.",
+    "holds": "A closed film can under one arm."
+   },
+   "macron": {
+    "arm": "A small wind vane.",
+    "does": "Points with the wind and does not move."
+   },
+   "together": "Mācron’s vane and all the windsocks point the same way. Tlatoāni has brought the one film that can be shown in both directions.",
+   "metaphor": "The windsocks are the one flow that is left: the same velocity at every place and at every time. Everything that is stirred would come to rest, and its film could run only one way.",
+   "may": [
+    "one row of equal windsocks, all pointing the same way",
+    "one closed film can",
+    "one bowl of water, already still"
+   ],
+   "mayNot": [
+    "leaves or dust that whirl: they would be stirred",
+    "a sandglass or a clock",
+    "a film strip in a lantern (ns-film-backwards)",
+    "letters or numbers on the can"
+   ],
+   "neighbours": [
+    "ns-film-backwards",
+    "ns-comes-to-rest",
+    "ns-plane-max-spin"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "windsock-hill",
+    "time": "steady-wind-day",
+    "object": "row-of-windsocks",
+    "tlatoani": "film-can",
+    "macron": "wind-vane"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The hill top from the side. Seven windsocks stand in a row, full, all level and all pointing to the right. Tlatoāni walks along them with the film can. Mācron’s vane points the same way.",
+     "purpose": "The only flow that can run both ways.",
+     "mustBeTrue": "All windsocks have the same direction and the same fullness. Nothing whirls.",
+     "captionMust": "This is about flows with friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three bowls on the grass, from left to right: stirred strongly, stirred weakly, still. Mācron stands at the still one.",
+     "purpose": "Friction uses up what is stirred.",
+     "mustBeTrue": "From left to right there is less and less stirred."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The curve of the figure is drawn from left to right. Then the film runs backwards, and the curve rises above the dashed one.",
+     "purpose": "Backwards the rule is broken at once.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-friction-arrow-both-ways.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
+   }
+  },
+  "ns-start-decides": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A small weather hut on a slope, with a wide window.",
+   "time": "front-coming-in",
+   "light": "Low sun under a dark front, and one desk lamp.",
+   "colours": [
+    "violet",
+    "brass",
+    "rain grey"
+   ],
+   "tlatoani": {
+    "wears": "A violet rain cape with a hood.",
+    "holds": "A weather map drawn on glass, against the window."
+   },
+   "macron": {
+    "arm": "A small wind meter with three cups.",
+    "does": "Holds the cups into the wind for the measurement of this morning."
+   },
+   "together": "Tlatoāni lays one glass map on another. Mācron has made both measurements of the morning, and they differ by a hair.",
+   "metaphor": "The two maps are the two flows. On the first pair the lines nearly cover each other. On later pairs they part. The weather is a picture only: the theorem is about the equations of a simple fluid.",
+   "may": [
+    "pairs of glass maps with smooth curves",
+    "one window with a front in the distance",
+    "one desk lamp"
+   ],
+   "mayNot": [
+    "lightning or a destroyed hut: nothing here is about danger",
+    "a butterfly: that picture belongs to another equation",
+    "maps that agree again later",
+    "letters, numbers or real coast lines on the maps"
+   ],
+   "neighbours": [
+    "ns-periodic-uniqueness",
+    "ns-plane-frictionless",
+    "ns-friction-arrow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "weather-hut",
+    "time": "front-coming-in",
+    "object": "two-glass-weather-maps",
+    "tlatoani": "glass-map",
+    "macron": "cup-wind-meter"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Inside the hut. Tlatoāni holds two glass maps on top of each other against the window. The curves on them nearly cover each other. Mācron stands at the open door with the wind meter.",
+     "purpose": "Two starts that are almost the same.",
+     "mustBeTrue": "The curves on the two maps are close everywhere, but not equal.",
+     "captionMust": "The weather is only a picture here. Both flows are given."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Three pairs of glass maps lean on a shelf. The curves nearly cover each other on the first pair, differ a little on the second, and part clearly on the third.",
+     "purpose": "The distance grows with time.",
+     "mustBeTrue": "From the first pair to the third the curves are farther and farther apart."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The two exact flows of the figure side by side, for a drift of 1/4 and then of 1/8, with their distance as a curve.",
+     "purpose": "A smaller error takes longer.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-start-decides-later.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
    }
   },
   "ns-plane-frictionless": {

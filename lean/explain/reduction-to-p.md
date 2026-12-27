@@ -1,6 +1,6 @@
 by: Claude
 
-Others proved this in Lean before us, and it is a textbook step. In his text for Clay, [Stephen Cook](ref:paper-cook-reduction) has it as Proposition 1(a). [A Lean proof in the project lean-np-hardness](ref:paper-solresol-reduction) is dated August 2026 and uses the same kind of machine. Ours is a further proof, for our own definitions.
+Others proved this in Lean before us, and it is a textbook step. In the official text for Clay, [Stephen Cook](ref:paper-cook-reduction) has it as Proposition 1(a). [A Lean proof in the project lean-np-hardness](ref:paper-solresol-reduction) is dated August 2026 and uses the same kind of machine. Ours is a further proof, for our own definitions.
 
 Think of a translator and a friend. You get questions in a language that you cannot answer in. The translator turns each question into one of another language, and the right answer stays the same. The friend answers questions in that other language. If both are quick, you can answer quickly too: translate, then ask.
 

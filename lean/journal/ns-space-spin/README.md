@@ -15,7 +15,7 @@ Searched on 2026-12-27, before the last steps were proved. We read statements, a
 
 | Project | What it has | What it does not have |
 |---|---|---|
-| [Benjamin Frohman](https://github.com/BenFrohman/periodic-ns-classical-continuation/blob/af36bd2/PeriodicNSContinuation/BKMFinal.lean#L28) `af36bd2`, Apache-2.0 | `periodicBKMCriterion`, dated 31 October 2026: the criterion for smooth periodic flows, without an open condition | viscosity 0: his proposition begins with `0 < ν`. Several of its steps allow 0 |
+| [Benjamin Frohman](https://github.com/BenFrohman/periodic-ns-classical-continuation/blob/af36bd2/PeriodicNSContinuation/BKMFinal.lean#L28) `af36bd2`, Apache-2.0 | `periodicBKMCriterion`, dated 31 October 2026: the criterion for smooth periodic flows, without an open condition | viscosity 0: the proposition begins with `0 < ν`. Several of its steps allow 0 |
 | [OpenAI](https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerBKM.lean#L20) `f9e8bc5` | `vorticityIntegral_unbounded`, dated 10 September 2026: the criterion without friction, in all of space, for finite energy | periodic flows, and friction |
 | [EulerBlowupPublic](https://github.com/mcoiculescu/EulerBlowupPublic) `fd3a158` | a periodic flow without friction that breaks down (arXiv 2611.26772) | the criterion: its README says that Corollary 8.3 cites it, and that it is not formalized there |
 
