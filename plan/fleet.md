@@ -304,3 +304,6 @@ In work:
 | Only squares fit on graph paper (Scherrer 1946) | Antigravity proves, Claude attacks | `work/4181-scho` |
 | Search for earlier work on both | Claude | `work/4182-ssrc`, `work/4183-nent` |
 | Swarm 2.3 to 2.7 | Codex, asked for a sign of life at 12:47 | `work/4044-swrm` |
+
+**To do before about 65 theorems:** every page carries the whole menu, about 0.4 KB for each theorem. The largest page has 73 KB of the 80 KB that we allow. Give the menu
+only the names of the open group and load the others when they are opened, with plain links as the way without scripts. Found by the author of the cards, 27 December.
