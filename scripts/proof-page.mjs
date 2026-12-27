@@ -133,6 +133,19 @@ export function named(code, all, self, inProof) {
   });
 }
 
+// Two files may define the same name, as Defs/Dominoes.lean and Gomory/Tiling.lean do with `board`. Which one does the code of file `f` mean?
+// The one that it writes with its namespace. Else the one of the file itself, of its namespace, or of its side: a statement and its definitions
+// cannot use the proof, and a proof has its own.
+export function meant(list, f, code, all, self) {
+  const ahead = (g) => g.role === 'stmt' || g.role === 'defs', space = (g) => /^namespace (\S+)$/m.exec(g.src)?.[1];
+  const full = (x) => space(x.file) && new RegExp(`(?<![${WORD}])${quote(space(x.file).split('.').at(-1))}\\.${quote(x.bare)}(?![${WORD}])`, 'u').test(code), rules = [full, (x) => x.file === f, (x) => space(x.file) === space(f), (x) => ahead(x.file) === ahead(f)];
+  const found = [...all.values()].filter((x) => list.includes(x) || (x.name !== self && list.some((y) => y.bare && y.bare === x.bare) && full(x)));
+  return found.filter((x) => {
+    const same = found.filter((y) => x.bare && y.bare === x.bare);
+    return same.length < 2 ? ahead(x.file) || !ahead(f) : rules.reduce((g, rule) => (g.some(rule) ? g.filter(rule) : g), same).includes(x);
+  });
+}
+
 // ---- the page ----------------------------------------------------------------------------------------
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const chip = (label, body) => body.length ? `<p class="small">${label} ${body.join(', ')}</p>` : '';
@@ -251,7 +264,8 @@ export class ProofPage {
   where(d) { return d.home === 'claim' ? 'with the statement' : d.home === 'file' ? `in ${d.file.id}.lean` : `in step ${d.home}`; }
   // A private declaration can be used in its own file only.
   seen(f) { return (x) => x.file === f || !/^(?:@\[[^\]]*\]\s*)*private /.test(x.file.lines[x.at]); }
-  uses(d) { return named(d.file.lines.slice(d.at, d.split ?? d.end).join('\n'), this.all, d.name, false).filter(this.seen(d.file)); }
+  uses(d) { return this.named(d.file, d.at, d.split ?? d.end, d.name, false); }
+  named(f, from, to, self, inProof) { const code = f.lines.slice(from, to).join('\n'); return meant(named(code, this.all, self, inProof).filter(this.seen(f)), f, code, this.all, self); }
 
   // A declaration of a very long proof that no step shows: its statement, or the whole definition, without colours.
   brief(d) {
@@ -290,7 +304,7 @@ ${defs.replace('in this statement', 'it uses')}</div></details>`;
     if (this.long && f.role === 'lemma' && proof.length > LONG) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
 <div class="target" id="${id}">${context}${this.code(f, d.start, d.split, 'class="shiki stmt"')}
 ${defs}${this.proofAway(d)}</div></details>`;
-    const used = named(proof.join('\n'), this.all, d.name, true).filter((x) => x.split !== undefined).filter(this.seen(f));
+    const used = this.named(f, d.split, d.end, d.name, true).filter((x) => x.split !== undefined);
     const notes = f.role === 'lemma' && /^\/-!/m.test(f.src) && d.home !== 'file' ? `<p class="small"><a href="#lean-${f.id}">Notes in the file</a></p>` : '';
     if (!proof.length) return `<details class="decl" open><summary>Lean statement: <code>${esc(d.name)}</code></summary>
 <div class="target" id="${id}">${context}<div id="code-${esc(d.name)}">${this.code(f, d.start, d.split, 'class="shiki stmt"')}</div>
@@ -310,7 +324,7 @@ ${chip('The proof uses:', used.map((x) => (this.long ? `<a href="#decl-${esc(x.n
     const t = stmt.decls[0];
     const defs = this.files.filter((f) => f.role === 'defs');
     const context = stmt.lines.findIndex((l) => /^variable /.test(l));
-    const own = named(stmt.lines.slice(t.at, t.split).join('\n'), this.all, t.name, false).filter((x) => x.split === undefined);
+    const own = this.named(stmt, t.at, t.split, t.name, false).filter((x) => x.split === undefined);
     return `<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
 <div class="beside"><div>${formula}</div>
 <div class="inlean claim"><h3 id="claim">In Lean</h3>
