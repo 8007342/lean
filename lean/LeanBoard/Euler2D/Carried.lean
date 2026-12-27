@@ -5,8 +5,9 @@ import LeanBoard.NS3D.TimeSet
 # What the flow carries
 
 `E5` and `E7` of `plan/euler-2d.md`. `E7`: along a flow without friction the vorticity does not change, and its
-derivatives change only by products with derivatives of the flow. One rule gives all of it (`along_dx`): if `F` changes along the
-flow by `R`, then `∂ᵢF` changes by `∂ᵢR - ∑ⱼ ∂ᵢvⱼ ∂ⱼF`. `E5`: a quantity with a slower growth than a barrier stays below it.
+derivatives change only by products with derivatives of the flow. One rule gives all of it (`along_dx`): if `F` changes
+along the flow by `R`, then `∂ᵢF` changes by `∂ᵢR - ∑ⱼ ∂ᵢvⱼ ∂ⱼF`. `E5`: a quantity that grows more slowly than a barrier
+stays below it.
 -/
 
 open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D

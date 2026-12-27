@@ -5,8 +5,8 @@ import LeanBoard.Euler2D.Carried
 # A bound on every `[0, T]` for flows without friction in the plane
 
 `E8` of `plan/euler-2d.md`. Three barriers, one after the other: for the vorticity `ω`, which is carried unchanged; for
-`∇ω`, where the logarithmic estimate gives `y' ≤ C y (1 + log y)`, so `y` stays below a double exponential; and for `∇²ω`,
-where the inequality is linear. The velocity itself is never bounded: the mean velocity is free.
+`∇ω`, where the logarithmic estimate gives `y' ≤ C y (1 + log y)`, so `y` stays below a double exponential; and for
+`∇²ω`, where the inequality is linear. The velocity itself is never bounded: the mean velocity is free.
 -/
 
 open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D
@@ -109,8 +109,8 @@ private lemma exists_grad_bound : ∃ C : ℝ, 0 < C ∧ GradBound C := by
   refine ⟨C, hC, fun u hu => ⟨fun W G δ hδ hδ1 hW hG i j x => ?_, fun G H hG hH i m j x => ?_⟩⟩
   · obtain ⟨h0, h1⟩ := lap_comp hu
     fin_cases j
-    · exact h _ (fun x => -vorticity u x) 1 (comp_smooth hu 0) (vorticity_smooth hu).neg (comp_per hu 0) (congrFun h0) W G
-        δ hδ hδ1 (fun x => by rw [abs_neg]; exact hW x) (fun j x => by rw [pd_neg, abs_neg]; exact hG j x) i x
+    · exact h _ (fun x => -vorticity u x) 1 (comp_smooth hu 0) (vorticity_smooth hu).neg (comp_per hu 0) (congrFun h0)
+        W G δ hδ hδ1 (fun x => by rw [abs_neg]; exact hW x) (fun j x => by rw [pd_neg, abs_neg]; exact hG j x) i x
     · exact h _ _ 0 (comp_smooth hu 1) (vorticity_smooth hu) (comp_per hu 1) (congrFun h1) W G δ hδ hδ1 hW hG i x
   · have hw := vorticity_smooth hu
     obtain ⟨h0, h1⟩ := lap_comp hu
@@ -211,8 +211,8 @@ private lemma om_joint2 (hv : NSOn 0 (Ico 0 S) v p) (i l : Fin 2) :
 
 private lemma single_le {ι : Type} [Fintype ι] (f : ι → ℝ) (a : ι) {q : ℝ} (hq : 0 ≤ q) (h : ∑ a, f a ^ 2 ≤ q ^ 2) :
     |f a| ≤ q :=
-  abs_le_of_sq_le_sq ((Finset.single_le_sum (f := fun a => f a ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ a)).trans h)
-    hq
+  abs_le_of_sq_le_sq
+    ((Finset.single_le_sum (f := fun a => f a ^ 2) (fun _ _ => sq_nonneg _) (Finset.mem_univ a)).trans h) hq
 
 /-- The vorticity does not grow. (The barrier rises a little, because it must be strict.) -/
 private lemma barrier0 (hv : NSOn 0 (Ico 0 S) v p) {W : ℝ} (hW : ∀ x, |vorticity (v · 0) x| ≤ W) :

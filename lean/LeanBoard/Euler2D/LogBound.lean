@@ -4,9 +4,9 @@ import LeanBoard.Euler2D.Defs
 # The logarithmic estimate, with Gaussian means
 
 `E6` of `plan/euler-2d.md`. Let `Δψ = ∂ₗw`. The Gaussian mean of `f = ∂ⱼψ` at the scale `r` changes with `r` by `r`
-times the mean of `Δf = ∂ⱼ∂ₗw`. One integration by parts bounds this by the maximum of `∇w`, two bound it by `2 max|w| / r`.
-The first serves for `r < δ`, the second for `δ < r < 4`, and at `r = 4` the mean is small against the maximum of `∇ψ`.
-No singular integral is needed.
+times the mean of `Δf = ∂ⱼ∂ₗw`. One integration by parts bounds this by the maximum of `∇w`, two bound it by
+`2 max|w| / r`. The first serves for `r < δ`, the second for `δ < r < 4`, and at `r = 4` the mean is small against the
+maximum of `∇ψ`. No singular integral is needed.
 -/
 
 open Set MeasureTheory Filter Topology ClayNavierStokes ProbabilityTheory
