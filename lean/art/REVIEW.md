@@ -372,6 +372,7 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 4. `erdos-269-infinite/scene-2`: all primes again, with p = 7, p' = 11 and C = 2, so the ribbons lie before 11 and after 14. The crates are as wide as the logarithm of the least common multiple.
 5. `loomis-whitney/scene-1`: **I changed the brief.** It cut the body into flat layers, but the page keeps x and y fixed first and integrates over z. That is an upright column, and its two thin shadows are the two functions
    under the integral. So Mācron takes the body apart into columns. If you like layers better, the page would have to change, not only the picture.
+
 ## 27 December 2026: results of the third painting window (orchestrator)
 
 The paintings are on `work/4281-pics`; the first number is my recommendation. **Heroes:** `bonse` 2212, 2211; `prime-polynomial` 2223, 2224; `zeta-zero-free-region` 2232, 2233; `np-union` 2263, 2262; `reduction-to-p` 2274, 2272;
@@ -384,3 +385,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - **For all layouts:** a hand that holds a thing of the layer belongs into the layer too.
 - `bonse/hero`: two of four paintings had rain. If the prompt can do without the word, leave it out.
 - `p-in-np/scene-2`: the shelf fills only a part of the cord in the recommended painting. That is allowed. If you ever draw it again, put the shelf into the layer.
+
+## 27 December 2026, arms in the layer, `p-in-np/hero` and station 1 (lenovinha)
+
+1. **The arms:** a hand that holds a thing of the layer is now in the layer with its whole arm, and the bare layout does not have it. `hero.py` does this for every arm in `held`, and it prints a note when a hand touches a
+   thing of the layer and is not in `held`. The prompts say which arm is painted, and that the other one is left out.
+2. `p-in-np/hero`: the token is beside the head, clear of the face, and the raised hand holds it. The other arm hangs down.
+3. `journey/station-1`: Mācron stands on the other side of the path, clear of every stone (computed). The satchel has a large flap, a buckle and a long strap.
+4. I looked through my scenes for the same fault and made these again: `mertens-first`, `example-exists-prime-ge` 1 and 2, `polya-vinogradov`, `zeta-zeros-near-height`, `liouville-space/scene-1`, `smooth-extension`,
+   `erdos-835` 1 and 2, `erdos-889-v0-gt-1`. The mathematics is the same.
+5. **I found a fault of my own in `erdos-835/scene-1`:** the empty holes of the trays were in the bare layout and not in the layer, so a painting would have had dark dots on the wall. They are in the layer now.
+6. In some of these scenes the bare layout still showed a held thing (tray, roller, board with its handle, pan) that is in the layer too. It is gone from the bare layout now.
+7. The older heroes and scenes that have good paintings are not touched. The four scenes of the last report (`erdos-889-v0-gt-1`, `erdos-269-infinite` 1 and 2, `loomis-whitney`) are in this push too.

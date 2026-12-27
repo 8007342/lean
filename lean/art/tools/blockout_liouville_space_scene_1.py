@@ -70,7 +70,7 @@ def build():
     print("hand left", Y.reach(-1, g + Vector((0.12, 0, 0.35))))
     S.capsule("wide-handle", Y.world("tla-hand-1"), g, 0.013, (0.24, 0.52, 0.56))
     every += hoops
-    return {"every": every, "over": every + ["small-handle", "wide-handle"], "bare": hoops + ["small-handle", "wide-handle"], "least": {n: 0.3 for n in every},
+    return {"held": [(-1, "tla"), (1, "mac")], "every": every, "over": every + ["small-handle", "wide-handle"], "bare": hoops + ["small-handle", "wide-handle"], "least": {n: 0.3 for n in every},
             "out": {"hoops": 2, "radii": [SMALL, WIDE], "wideIsTwiceTheSmall": True, "sameCentre": True, "water": "one level surface", "posts": 4}}
 
 

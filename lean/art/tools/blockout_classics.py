@@ -121,12 +121,15 @@ def hold(obj, joint, offset=(0, 0, 0)):
     return obj
 
 
+HELD = {}                                                   # name of a part -> its arm: an arm of the exact layer stays apart from the body
+
+
 def seamless(prefix):
-    """Joins the parts of a figure that have the same colour, so that no outline runs across a face or a sleeve."""
+    """Joins the parts of a figure that have the same colour, so that no outline runs across a face or a sleeve. An arm in HELD is joined only with itself."""
     groups = {}
     for o in list(bpy.data.objects):
         if o.name.startswith(prefix + "-") and o.type == "MESH":
-            groups.setdefault(o.data.materials[0].name, []).append(o)
+            groups.setdefault((o.data.materials[0].name, HELD.get(o.name)), []).append(o)
     for key, parts in groups.items():
         bpy.ops.object.select_all(action="DESELECT")
         for o in parts:

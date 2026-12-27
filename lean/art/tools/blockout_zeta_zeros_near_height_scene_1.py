@@ -69,7 +69,7 @@ def build():
     bpy.data.objects["tla-arm_r"].rotation_euler = [math.radians(v) for v in (-24, 64, 0)]        # he points at the bead on the edge
     every = hoops + inside
     more = [n for n in lamps if n not in inside]
-    return {"every": every, "over": every + more + ["pole", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
+    return {"held": [(-1, "mac")], "every": every, "over": every + more + ["pole", "bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "bare": every + more + ["bead-middle", "bead-edge", "wire", "peg0", "peg1", "peg2"], "least": {n: 0.5 for n in every},
             "out": {"hoops": 2, "radii": [big, small], "distanceOfThePoleFromTheCentre": off, "lampsInTheSmallHoop": len(inside), "lampsBetweenTheHoops": 0, "distanceOfTheLamps": round(d, 4), "atTheHeight": T}}
 
 

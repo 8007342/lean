@@ -74,7 +74,7 @@ def build():
     for j, v in enumerate(walls):
         S.box(f"tray-wall{j}", (v, c.y, c.z + 0.035), (0.014, 0.26, 0.07), wood, bevel=0.002)
     every = names + [big]
-    return {"every": every, "over": every + ["tray", "tray-back", "tray-front"] + [f"tray-wall{j}" for j in range(len(walls))], "bare": every, "least": {n: 0.5 for n in every},
+    return {"held": [(-1, "tla"), (1, "tla")], "every": every, "over": every + ["tray", "tray-back", "tray-front"] + [f"tray-wall{j}" for j in range(len(walls))], "bare": every + ["tray", "tray-back", "tray-front"] + [f"tray-wall{j}" for j in range(len(walls))], "least": {n: 0.5 for n in every},
             "out": {"walk": WALK, "stepsBefore": k, "inTheTray": met, "onTheStone": new}}
 
 
