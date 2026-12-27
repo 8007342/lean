@@ -340,7 +340,7 @@ export function localGraph(problem) {
   const link = (n) => (n.kind === 'context' ? `/graph/#${n.id}` : n.p === t.p ? `#decl-${n.name}` : n.kind === 'theorem' ? `/p/${n.p.id}/` : n.href);
   const own = [...t.map.values()].filter((n) => n.kind === 'lemma' && n.p === t.p).length, named = [...t.map.values()].filter((n) => n.kind === 'mathlib').length;
   return `<div class="glocal">${two((wide) => mapOf(t, { mathlib: false, link, wide }))}
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? '<span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
+<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? 'A line like this <span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
 }
 
 // ---- the words ----------------------------------------------------------------------------------------------

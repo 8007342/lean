@@ -36,9 +36,11 @@ lean: output_length_le, stack_length_le_of_evalsToInTime, machinePushBound
 
 This is the step that is easy to miss. The friend’s time is counted in the length of the question that the friend gets. That is the length of $f(x)$, not the length of $x$. If the translator could turn a short question into an enormous one, a quick friend would not help.
 
-But a quick translator cannot write much. In one step a machine can put only a fixed number $c$ of symbols on a stack. That number belongs to the machine and not to the input. Let $n$ be the length of $x$, and let $p(n)$ be the limit for the steps of $F$. Then $f(x)$ has at most $n + c \cdot p(n)$ symbols.
+But a quick translator cannot write much. In one step a machine can put only a fixed number $c$ of symbols on a stack. That number belongs to the machine and not to the input. Let $n$ be the length of $x$, and let $p(n)$ be the limit for the steps of $F$. So in all its steps together $F$ writes at most $c \cdot p(n)$ new symbols.
 
-That is again a polynomial in $n$. Why is the $n$ there? A machine may use one and the same stack for input and output. Then the $n$ symbols of the question lie there from the start, and they can be part of the answer. A machine that changes nothing writes no symbol at all, and its output still has length $n$.
+There may be $n$ more. A machine may use one and the same stack for input and output. Then the $n$ symbols of the question lie there from the start, and they can be part of the answer. A machine that changes nothing writes no symbol at all, and its output still has length $n$.
+
+Together, $f(x)$ has at most $n + c \cdot p(n)$ symbols. That is again a polynomial in $n$.
 
 ## Add up the time
 lean: join_outputsInTime, compInPolyTime
@@ -47,7 +49,7 @@ Let $q(m)$ be the limit for the steps of $G$ on a question of length $m$. Put $m
 
 $$p(n) + (2m + 2) + q(m)$$
 
-steps. Here $q$ is put on top of $p$: it is $q(m)$ and not $q(n)$. A polynomial of a polynomial is a polynomial, so this is one too.
+steps. Here $q$ is put on top of $p$: it is $q(m)$ and not $q(n)$. And $m$ is itself a polynomial in $n$. If you put one polynomial into another, for example $n^2 + 1$ into $m^3$, you get a polynomial again. So the whole sum is one polynomial in $n$.
 
 An example. Let $p(n) = n^2$, $q(m) = m^2$ and $c = 1$. Take a question of length $n = 10$.
 
