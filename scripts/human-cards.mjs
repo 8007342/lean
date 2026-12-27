@@ -117,16 +117,18 @@ export function unasked(cards, claim) {
   return out;
 }
 
-const open = (letter, first, tie = '') => `<mark class="m-${letter}">${first ? `<b>${letter}</b>${tie}` : ''}`;
+// A browser does not say that a <mark> begins, so words that only a screen reader finds stand at both ends.
+const unseen = (s) => `<span class="vh">${s}</span>`, ends = (letter) => unseen(` (end of ${letter}) `);
+const open = (letter, first, tie = '') => `<mark class="m-${letter}">${first ? `${unseen('mark ')}<b>${letter}</b>${unseen(': ')}${tie}` : ''}`;
 /** The mathematics with its marks; `inline` writes the text between them. &#8288; keeps the letter on the line of its first word. */
-export const markMath = (s, inline) => s.split(/(\[\[[a-z]\|[\s\S]*?\]\])/).map((x) => { const m = x.match(/^\[\[([a-z])\|([\s\S]*)\]\]$/); return m ? `${open(m[1], true, '&#8288;')}${inline(m[2])}</mark>` : inline(x); }).join('');
+export const markMath = (s, inline) => s.split(/(\[\[[a-z]\|[\s\S]*?\]\])/).map((x) => { const m = x.match(/^\[\[([a-z])\|([\s\S]*)\]\]$/); return m ? `${open(m[1], true, '&#8288;')}${inline(m[2])}${ends(m[1])}</mark>` : inline(x); }).join('');
 
 /** Coloured Lean with marks. The colours stand in <span>s, and a mark may begin or end inside one, so it is closed before each tag
  *  and opened again after it. Line breaks and the spaces that begin a line are not marked. */
 export function markLean(html, text, found) {
   const src = text.trimEnd(), m = html.match(/^(<pre[^>]*>(?:<code>)?)([\s\S]*?)((?:<\/code>)?<\/pre>\s*)$/), named = new Set();
   let i = 0, now = null, out = '';
-  const close = () => { if (now) out += '</mark>'; now = null; };
+  const close = () => { if (now) out += `${i === now[1] ? ends(now[2]) : ''}</mark>`; now = null; };
   for (const [t] of m[2].matchAll(/<[^>]+>|&#?\w+;|[\s\S]/g)) {
     if (t.length > 1 && t[0] === '<') { close(); out += t; continue; }
     const want = /^\s*$/.test(src.slice(src.lastIndexOf('\n', i - 1) + 1, i + 1)) || src[i] === '\n' ? null : found.find(([a, b]) => i >= a && i < b);
@@ -136,6 +138,24 @@ export function markLean(html, text, found) {
   close();
   if (i !== src.length) throw new Error('the coloured Lean is not the Lean: marks would be in the wrong place');
   return m[1] + out + m[3];
+}
+
+const GAP = 3, HEAD = 6; // so many lines in a row are worth leaving out; so many lines stay where nothing is marked
+/** The first line of a long Lean text and the lines around its marks, or null when nothing is worth leaving out. `html` is what markLean gives:
+ *  it closes everything at a line break, so whole lines can go. */
+export function around(html, text, found) {
+  const L = text.trimEnd().split('\n'), line = (i) => text.slice(0, i).split('\n').length - 1, keep = new Set(found.length ? [0] : L.keys().filter((i) => i < HEAD));
+  // A neighbour that is a remark does not help, and half a remark confuses.
+  const code = blank(text).split('\n'), near = (i) => { if (code[i]?.trim()) keep.add(i); };
+  for (const [a, b] of found) { const [p, q] = [line(a), line(b - 1)]; near(p - 1); near(q + 1); for (let i = p; i <= q; i++) keep.add(i); }
+  const [, head, body, tail] = html.match(/^(<pre[^>]*>(?:<code>)?)([\s\S]*?)((?:<\/code>)?<\/pre>\s*)$/), rows = body.split('\n'), out = [];
+  if (rows.length !== L.length) throw new Error('the coloured Lean has other lines than the Lean');
+  let gone = 0;
+  for (let i = 0; i < L.length;) {
+    let j = i; while (j < L.length && !keep.has(j)) j++;
+    if (j - i >= GAP) { out.push(`<span class="gap">… ${j - i} lines left out …</span>`); gone += j - i; i = j; } else out.push(rows[i++]);
+  }
+  return gone ? head + out.join('\n') + tail : null;
 }
 
 // node scripts/human-cards.mjs [<file.json> …]     checks these files, or all in lean/human/, and says all that is wrong

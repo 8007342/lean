@@ -94,5 +94,6 @@ test('the signs that were read wrongly are read rightly', () => {
   const has = (code, yes, no) => { const r = rows(code); for (const s of yes) assert.ok(r.includes(s), `${code}: ${s} is missing`); for (const s of no) assert.ok(!r.includes(s), `${code}: ${s} does not belong here`); };
   has("∑' n, f n", ["`∑' n, f n`"], ['`∑ p ∈ S, f p`']); has('∑ n ∈ S, f n', ['`∑ p ∈ S, f p`'], ["`∑' n, f n`"]);
   has('(s : Finset (ℝ^ d))', ['`ℝ^ d`'], ['`x ^ 4`']); has('x ^ n + 1', ['`x ^ 4`'], ['`ℝ^ d`']);
+  has('∀ t ∈ Icc 0 T, P', ['`Icc a b`'], ['`Ico a b`']); has('∀ t ∈ Ico 0 T, P', ['`Ico a b`'], ['`Icc a b`']); has('Finset.Icc 0 n', [], ['`Icc a b`']);
   has('{s : Finset (Fin n) // #s = k}', ['`{s : A // …}`', '`#S`', '`Fin n`'], ['`{x y : ℤ}`']); has('theorem t {x y : ℤ} : x = y', ['`{x y : ℤ}`'], ['`{s : A // …}`']);
 });
