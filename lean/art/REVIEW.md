@@ -515,3 +515,14 @@ painted already.
   friction serves for every viscosity. One sandglass in front of all three jars says exactly that.
 - **Hands in the layer, older layouts:** please redo only those that are not painted yet and where a hand meets a thing of the layer: `ns-space-spin` 1 and 2, `ns-space-slow` 2, `ns-space-continuation` 2,
   `ns-enstrophy-plane` 1. The heroes with good paintings stay as they are.
+
+## 27 December 2026: the last five smaller pictures of the flow family (host `memo`)
+
+- `ns-sobolev-six/scene-1`: the same volume of sand in three cups (asserted): the first about half full, the middle one full exactly to the rim, in the third the sand stands above the rim. Brief: Mācron does not pour, so that
+  all three cups can be compared at once.
+- `ns-space-helicity/scene-1`: four rings. The linking numbers are computed with the integral of Gauss: −1 (linked once) and 0. The rings stand on sticks and do not hang. The caption must say that most smooth flows have no such rings.
+- `ns-plane-friction-to-zero/scene-1`: two sheets. The blue trace (no friction) is the same on both; the string at the right is 0.4 times as long, as is the friction (asserted). The strings lie on the sheets and nobody holds them,
+  because their length carries the mathematics. The caption: the distance in the theorem is a mean over the whole flow.
+- `ns-space-friction-to-zero/scene-1`: one sandglass in front of three jars. **I corrected the brief:** it said "take the shortest that any of them needs". The page says that the bound does not need the friction.
+- `ns-space-same-height/scene-1`: one ring on the bench, the same whirl in the flat basin and in every ring of the pillar (asserted).
+- In the inventory I changed the scene text of the first four, and for `ns-space-friction-to-zero` also the purpose and what must be true.
