@@ -75,6 +75,19 @@ SHALL be read as marks, with their beginning and end. Text in pictures SHALL hav
 - **WHEN** a reader presses an answer with the keyboard
 - **THEN** the next page opens with the focus on its heading, and a screen reader says the heading and "Question 5 of 13"
 
+### Requirement: Is there anything like this
+The card for the whole claim SHALL say, before its question, whether anything meets the conditions of the theorem, with the example and a link to its
+Lean test. Where only trivial examples are possible, or no test is needed, it SHALL say that and why. The theorem page SHALL show the same words, and
+SHALL say that an AI and Lean checked this, not a person, and that it does not show that the statement means what its title says.
+
+#### Scenario: Only constants are possible
+- **WHEN** a reader opens the card for the whole claim of Liouville's theorem
+- **THEN** it says that only constant functions meet all conditions, and that this is what the theorem itself says
+
+#### Scenario: A test is renamed or a statement is new
+- **WHEN** a test named in `lean/human/examples.json` is not in its Lean file, or a statement has no entry there
+- **THEN** the build stops and says which
+
 ### Requirement: Warnings where they matter
 A card SHALL show the traps of Lean that concern its piece, as "Easy to miss" or, where a value that is not excluded gets an unusual result,
 as "This changes the meaning". The level SHALL be told by a word, not by colour alone.
