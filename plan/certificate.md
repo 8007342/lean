@@ -1,5 +1,7 @@
 # Plan: an approximate flow as a certificate
 
+**The first stage is proved, 27 December 2026** (theorem C, C1, C2, C3 and the test; section 5). The second stage is only an outline.
+
 - **Date:** 27 December 2026, by an AI agent (Claude). **Branch:** `work/4127-cprf`. **Lean:** `lean/LeanBoard/Certificate/`.
 - The search for earlier proofs runs apart (`work/4126-cert`). The idea is old: a posteriori regularity (Chernyshenko, Constantin, Robinson
   and Titi 2007; Dashti and Robinson 2008; Morosi and Pizzocchero from 2011 on). No "first" claims.
@@ -16,7 +18,7 @@ Everything repeats with period 1, `n = 3`, no outside force, `ν > 0`, `T > 0`, 
 
 **Theorem C (barrier form).** Let `B` be a function on `[0, T]` with
 
-    Y(0) < B(0),   B' > (4G + 2H + ν) B + 3R/ν,   B < 16 ν².
+    Y(0) < B(0),   B' > (4G + 2H + ν) B + 3R/ν,   B ≤ 16 ν².
 
 Then the smooth solution from `u₀` exists on all of `[0, T]`, and `Y(t) ≤ B(t)` there.
 
@@ -90,16 +92,21 @@ Then the starts that have a smooth flow for ever could be listed by a program (a
    The early time has a logarithm; `E/(2ν³)` is rational and serves.
 5. **Sizes, guessed:** approximation 400–700 lines, projection 100, the checker and its soundness 400–800. The hardest step is 2, uniform convergence together with one time derivative.
 
-## 5. Lemmas, hardest first
+## 5. Lemmas, hardest first: all proved
 
-| ID | Lean name | Content | Lines |
+Files in `lean/LeanBoard/Certificate/`, together about 1000 lines.
+
+| ID | Lean name | File | Content |
 |---|---|---|---|
-| **S1** | `osc_sq_le` | `∃ c, ∀ x, ‖e x - c‖² ≤ 52/(2π)⁴ ∫‖Δe‖²` | 100 |
-| **S2** | `integral_adv_laplacian` | the identity for `∫⟨(a·∇)e, Δe⟩`, and Green | 80 |
-| **S3** | `steepness_rate` | step 2 at one time | 150 |
-| **S4** | `energy_rate` | step 1 at one time | 60 |
-| **T1** | `dist_hasDerivAt` | `Y' = 2∫⟨∂ₜe, e⟩ - 2∫⟨∂ₜe, Δe⟩` for `0 < t < S` | 80 |
-| **T2** | `dist_le_barrier` | step 4 | 60 |
-| **T3** | `extend_to` | bounded on every `[0, S]` gives a solution on `[0, T]` | 60 |
-| **C** | `certificate`, `certificate_const`, `certificate_global` | Theorem C, C1, C2 | 100 |
-| **C3** | `ball` | Corollary C3 and the test | 120 |
+| **S1** | `osc_sq_le` | `Sup.lean` | `∃ c, ∀ x, ‖e x - c‖² ≤ 52/(2π)⁴ ∫‖Δe‖²` |
+| **S2** | `green`, `integral_adv_laplacian` | `Space.lean` | Green, and the identity for `∫⟨(a·∇)e, Δe⟩` |
+| **S3** | `steepness_rate` | `Space.lean` | step 2 at one time |
+| **S4** | `energy_rate`, `total_rate` | `Space.lean` | steps 1 and 3 at one time |
+| **T1** | `size_hasDerivWithinAt` | `Time.lean` | `Y' = 2∫⟨∂ₜe, e⟩ - 2∫⟨∂ₜe, Δe⟩` for `0 < t < S` |
+| **T2** | `dist_le_barrier` | `Time.lean` | step 4. The rate is needed only for `t > 0`: since `Y(0) < B(0)`, the curve may start a little later |
+| **T3** | `extend_to` | `Theorem.lean` | one bound for all `[0, S]` gives a solution on `[0, T]` |
+| **C**, **C1**, **C2** | `certificate`, `certificate_const`, `certificate_global`, `certificate_global_log` | `Theorem.lean` | section 1 |
+| **C3** | `ball`, `global_open` | `Ball.lean` | the starts whose flow is smooth for ever form an open set in H¹ |
+| Test | `stirred_global` | `Test.lean` | starts too steep for `ns3d_slow_global` that change along each axis, by the certificate |
+
+**What the test does not show.** Its approximate flow is an exact one (`r = 0`), and the size of `δ` is not computed. A certificate with `r ≠ 0` and explicit numbers is the first task of the second stage.

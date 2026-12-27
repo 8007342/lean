@@ -51,7 +51,7 @@ private lemma slice_joint {J : Set ℝ} (ht : t ∈ J)
     (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => f z.1 z.2) (univ ×ˢ J)) : ContDiff ℝ ∞ (f · t) :=
   slice_contDiff ht fun x => hf (x, t) ⟨mem_univ _, ht⟩
 
-private lemma D_joint' {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
+theorem D_joint' {J : Set ℝ} (hJ : UniqueDiffOn ℝ J)
     (hf : ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => f z.1 z.2) (univ ×ˢ J)) (i : Fin 3) :
     ContDiffOn ℝ ∞ (fun z : Space 3 × ℝ => D i (f · z.2) z.1) (univ ×ˢ J) := by
   have h := (hf.fderivWithin (m := ∞) (uniqueDiffOn_univ.prod hJ) (by simp)).clm_apply

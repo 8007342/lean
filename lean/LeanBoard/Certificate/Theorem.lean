@@ -101,8 +101,8 @@ private lemma steepness_le {v w : Space 3 → Space 3} (hv : ContDiff ℝ ∞ v)
 /-- **An approximate flow as a certificate.** Let `ν > 0`, `T > 0`, let `u₀` be an allowed start, and `(w, q)` an
 approximate flow on `[0, T]`. Let `G`, `H` bound the first and the second derivative of `w` at every point, and `R` the
 integral of the squared residual over one box, at each time. If a function `B` starts above the H¹ distance of `u₀` and
-`w(0)`, grows faster than `(4G + 2H + ν) B + 3R/ν`, and is never above `16 ν²`, then the smooth solution from `u₀` exists
-on all of `[0, T]`, and its squared H¹ distance to `w` is at most `B`. -/
+`w(0)`, grows faster than `(4G + 2H + ν) B + 3R/ν`, and is never above `16 ν²`, then the smooth solution from `u₀`
+exists on all of `[0, T]`, and its squared H¹ distance to `w` is at most `B`. -/
 theorem certificate {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space 3 → Space 3}
     (hu₀ : InitialVelocityConditionPeriodic u₀) {w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}
     (ha : IsApprox T w q) {G H R B B' : ℝ → ℝ}
