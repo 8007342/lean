@@ -295,7 +295,7 @@
   "paper-clay-plane": {
     "label": "Clay’s text on two dimensions",
     "kind": "paper",
-    "text": "Charles Fefferman wrote the official description of the prize problem. He says that in two dimensions the results have been known for a long time, and names Olga Ladyzhenskaya’s book The Mathematical Theory of Viscous Incompressible Flows (second edition, 1969). He adds that this gives no hint about three dimensions, because the main difficulties are absent in two. We read this part of his text, not the book.",
+    "text": "Charles Fefferman wrote the official description of the prize problem. The text says that in two dimensions the results have been known for a long time, and names Olga Ladyzhenskaya’s book The Mathematical Theory of Viscous Incompressible Flows (second edition, 1969). The text adds that this gives no hint about three dimensions, because the main difficulties are absent in two. We read this part of the text, not the book.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
   },
   "paper-ns-plane-test": {
@@ -329,7 +329,7 @@
   "paper-clay-short-time": {
     "label": "Clay’s text on short times",
     "kind": "paper",
-    "text": "Charles Fefferman wrote the official description of the prize problem. He says that in three dimensions the statements are known if all times are replaced by a small interval of time that depends on the start. He also says that if a flow breaks down at some time, its velocity becomes unbounded near that time. We read this part of his text.",
+    "text": "Charles Fefferman wrote the official description of the prize problem. The text says that in three dimensions the statements are known if all times are replaced by a small interval of time that depends on the start. It also says that if a flow breaks down at some time, its velocity becomes unbounded near that time. We read this part of the text.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
   },
   "paper-leray-review": {
@@ -416,7 +416,7 @@
   "paper-cook-pvsnp": {
     "label": "Cook’s text on P versus NP",
     "kind": "paper",
-    "text": "Stephen Cook wrote the official description of the prize problem. He defines P with Turing machines, and NP with a relation that is quick to check. On page 2 he says that it is trivial to show that P lies in NP: the checker for $L$ ignores its second input. We read this part of the text.",
+    "text": "Stephen Cook wrote the official description of the prize problem. Cook defines P with Turing machines, and NP with a relation that is quick to check. Page 2 says that it is trivial to show that P lies in NP: the checker for $L$ ignores its second input. We read this part of the text.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
   },
   "paper-pnp-test": {
@@ -683,7 +683,7 @@
   "paper-apulso-decay": {
     "label": "The energy fades, in A pulso",
     "kind": "paper",
-    "text": "A Lean theorem by Adam Hyland, dated 26 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. As long as the flow lasts, its energy falls at least like $e^{-2t}$, in a box of side $2\\pi$. In our units this is our rate. The balance of the energy behind it is in his project Toromi, dated 10 December 2026. We read both and did not build them. Our proof does not use them.",
+    "text": "A Lean theorem by Adam Hyland, dated 26 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. As long as the flow lasts, its energy falls at least like $e^{-2t}$, in a box of side $2\\pi$. In our units this is our rate. The balance of the energy behind it is in the project Toromi, by the same author, dated 10 December 2026. We read both and did not build them. Our proof does not use them.",
     "url": "https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82"
   },
   "paper-tauceti-eventual": {
@@ -824,11 +824,59 @@
     "text": "Claude’s tests of Antigravity’s theorem. `drift_reverses`: a flow that changes in time, and its film run backwards. `velocity_must_turn`: the opposite order alone is not enough. The file is not part of the proof.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/EulerReverse/Attack.lean"
   },
-  "paper-film-friction-arrow": {
+  "paper-ns-friction-arrow": {
     "label": "Friction gives time its direction",
     "kind": "paper",
-    "text": "`only_rest_reverses`: let $\\nu > 0$. If a flow and its film run backwards both obey the equations, each with any pressure, then the velocity is one constant. `reverse_neg_viscosity`: the film run backwards has the friction $-\\nu$. The file is not part of the proof of this page.",
-    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/EulerReverse/Friction.lean"
+    "text": "Another theorem of this site. Let $\\nu > 0$. If a flow and its film run backwards both obey the equations, each with any pressure, then the velocity is one constant. It holds in every dimension.",
+    "url": "https://lean.tlatoani.net/p/ns-friction-arrow/"
+  },
+  "paper-ns-film-backwards": {
+    "label": "Without friction the film can run backwards",
+    "kind": "paper",
+    "text": "Another theorem of this site. Take a smooth periodic flow without friction and without force. Its film, run backwards, obeys the same equations, with the same pressure in each picture. It holds in every dimension.",
+    "url": "https://lean.tlatoani.net/p/ns-film-backwards/"
+  },
+  "paper-arrow-test": {
+    "label": "Hostile tests, in Lean",
+    "kind": "paper",
+    "text": "`drift_reverses`: without friction a flow that is no steady wind runs both ways, so $\\nu > 0$ is needed. `reversed_shear_not_ns_any`: sliding layers with friction cannot run backwards, whatever the pressure. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/EulerReverse/Attack.lean"
+  },
+  "paper-arrow-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity, an AI of Google, tried to break the proof of Claude on 27 December 2026. It looked at every dimension, at the two ends of the time, and at the freely chosen pressures. Verdict: sound. It read the theorem in the library, not the later statement.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/arrow-attack.md"
+  },
+  "paper-near-tauceti": {
+    "label": "The same bound in Tau Ceti",
+    "kind": "paper",
+    "text": "The Lean theorem `IsNavierStokesHsSolution.eLpNorm_sub_le`, of 8 December 2026. It is about flows of finite energy in all of space, in every dimension from $2$ on, for $\\nu \\ge 0$. The slope $G$ may change with time. We read the statement and did not build it.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374"
+  },
+  "paper-near-openai": {
+    "label": "OpenAI’s bound without friction",
+    "kind": "paper",
+    "text": "The Lean theorem `l2_energy_bound`, in a repository of 8 September 2026. It has the same factor $e^{2Gt}$. It is about smooth flows without friction in all of three-dimensional space. We read it and did not build it.",
+    "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106"
+  },
+  "paper-near-frohman": {
+    "label": "The inequality for flows that repeat",
+    "kind": "paper",
+    "text": "The Lean theorem `cellEnergy_deriv_le` by Benjamin Frohman, of 11 November 2026. It says $E' \\le 2G\\,E$ for the distance $E$ of two smooth periodic flows in three dimensions, for $\\nu \\ge 0$. The project uses it to show that there is only one flow. We read it and did not build it.",
+    "url": "https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness/blob/2b8a065/NSTorusUniqueness/Energy.lean#L256"
+  },
+  "paper-near-zoo": {
+    "label": "BlowupZoo: two different forces",
+    "kind": "paper",
+    "text": "The Lean theorem `l2Norm_sub_le`, published on 1 December 2026. The two flows may have different forces, and the bound adds up their difference. The flows are in three-dimensional space and are $0$ outside a bounded region. We read it and did not build it.",
+    "url": "https://github.com/lean-dojo/BlowupZoo/blob/4b2cf4d/NavierStokes/Experiments/Dependence.lean#L597"
+  },
+  "paper-near-test": {
+    "label": "The test with the drift, in Lean",
+    "kind": "paper",
+    "text": "`drift_shear_grows`, by Antigravity: for each drift $a \\ne 0$ the distance is $a^2$ at the start and $a^2 + 2$ at the time $1/(2|a|)$. Both flows are exact and have no friction. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Stability/Test.lean"
   },
   "paper-pnp-complement": {
     "label": "The opposite question, in Lean",
