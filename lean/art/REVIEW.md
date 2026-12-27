@@ -80,3 +80,28 @@ the winding key: a notch then shows in its peg.
 `lean/art/tools/exact.py` makes such layers for any block-out. Use it for the rings, leaves and tiles of `ns-enstrophy-plane` too: 24 leaves are too many for a painter.
 
 Order for painting, when the test picture has been judged: `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, then the flows.
+
+## 27 December 2026, `01adf14d`: three block-outs, rendered here (orchestrator)
+
+All asserts of all three passed. The renders are in `hero/draft.webp` of each theme.
+
+**`ns-enstrophy-plane`: right, and ready for its layers.** All gills and the one tail are seen; 194 of 241 tiles are seen; 24 leaves on three closed rings; the string hangs slack.
+One small thing: at the front, in the gap between two rim stones, a violet speck shows through (near pixel 873, 925). Close the gap. Then make `layout.webp`, `layout-bare.webp`,
+`overlay.webp`, `mask.webp` and `record.json` with `exact.py`. The overlay holds the tiles, rings and leaves, not the wheel's string or the figures.
+
+**`ns-plane-global`: nearly there.** The comb, the towel and the boat can be read now. The near end, the gills and the tail are seen. Boat at 2.7, ripples gone at 1.56. Two things:
+
+- Thin dark lines run across all of the water, also where it should be calm. They come from the edges of the strips, and they look like small ripples that never go away: the opposite of
+  the theorem. Make the water one mesh with smooth shading, and leave it out of the outline drawing.
+- The dark spots on the far rim, left of the boat, are still there (near pixel 1020, 455).
+
+**`ns-plane-max-spin`: a new round for the thermometer; the rest is good.** The pool, the tiles, the one warm patch, the slate and the figures are right.
+
+- **It looks as if the thermometer heats the water.** A thin rod, red over its whole length, with a glowing ball in the reddest place: everyone will read a heating rod. "Nothing in the
+  picture heats the water" is in the brief, and the theorem says that the hottest spot only cools. Make it a thick clear glass tube with a pale back, a small dull bulb, and a red
+  column that ends well below the top, with empty glass above it.
+- **The reading and the chalk line cannot be compared.** They are 550 px apart, on two objects at different angles. The sentence of the picture is "the reading is a little below the
+  line", so both must be side by side. A proposal: move the warm patch towards the back edge, let the thermometer stand upright in its middle, and let Tlatoāni hold the slate
+  just behind it. Then the line and the top of the column are neighbours, and one sees the gap.
+- The patch must still fade out inside the pool on every side, also at the back edge.
+- The colour is at its maximum on several tiles, so the hottest place looks like an area, a little to the left of the bulb. Let only the middle tile have the strongest red.
