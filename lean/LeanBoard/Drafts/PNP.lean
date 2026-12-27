@@ -824,6 +824,166 @@ def pairWrapperRun (tm : Turing.FinTM2)
         simp only [List.length] at hbound ⊢
         omega
 
+private theorem polynomialNatEval_mono (p : Polynomial ℕ) : Monotone p.eval := by
+  intro a b hab
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq =>
+      simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n c =>
+      simp only [Polynomial.eval_monomial]
+      gcongr
+
+private theorem pairEmbed_haltList (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (out : List (tm.Γ tm.k₁)) :
+    embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        (Turing.haltList tm out) none (pairExtraStacks [] []) =
+      Turing.haltList (pairTM tm inputAlphabet) out := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ Bool) := (pairTM tm inputAlphabet).kDecidableEq
+  apply tm2Cfg_ext
+  · rfl
+  · rfl
+  · intro k
+    cases k with
+    | inl k =>
+        by_cases hk : k = tm.k₁
+        · subst k
+          simp [Turing.haltList, embedCfg, embedStacks, pairTM, embedTM] <;> rfl
+        · have hk' : (Sum.inl k : tm.K ⊕ Bool) ≠ Sum.inl tm.k₁ := by
+            intro heq
+            exact hk (Sum.inl.inj heq)
+          simp [Turing.haltList, embedCfg, embedStacks, pairTM, embedTM, hk, hk'] <;> rfl
+    | inr k =>
+        cases k <;>
+          simp [Turing.haltList, embedCfg, embedStacks, pairExtraStacks,
+            pairTM, embedTM] <;> rfl
+
+def pairTM_outputsInTime (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool)
+    (out : List (tm.Γ tm.k₁)) {m : ℕ}
+    (h : Turing.TM2OutputsInTime tm (x.map inputAlphabet.invFun) (some out) m) :
+    Turing.TM2OutputsInTime (pairTM tm inputAlphabet)
+      (x.map Sum.inl ++ w.map Sum.inr) (some out)
+      (2 * (x.length + w.length) + 3 + m) := by
+  let extraStacks := pairExtraStacks [] []
+  letI : Fintype (pairStackAlphabet false) := by
+    change Fintype (Bool ⊕ Bool)
+    infer_instance
+  let pairInput : List ((pairTM tm inputAlphabet).Γ (pairTM tm inputAlphabet).k₀) := by
+    change List (Bool ⊕ Bool)
+    exact x.map Sum.inl ++ w.map Sum.inr
+  have hpre := pairWrapperRun tm inputAlphabet x w
+  have hpre' : StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (Turing.initList (pairTM tm inputAlphabet) pairInput)
+      (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        (Turing.initList tm (x.map inputAlphabet.invFun)) none extraStacks))
+      (2 * (x.length + w.length) + 3) := by
+    exact hpre
+  have hsim := embedTM_evalsToInTime tm false PairPhase.moveLeft none
+    (pairProgram tm inputAlphabet) none extraStacks h
+  have hsim' :
+      StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+        (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+          (Turing.initList tm (x.map inputAlphabet.invFun)) none extraStacks)
+        (Option.map (fun c => embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+          c none extraStacks) (some (Turing.haltList tm out))) m := by
+    convert hsim using 1 <;> rfl
+  have hjoined := StateTransition.EvalsToInTime.trans
+    (Turing.FinTM2.step (pairTM tm inputAlphabet))
+    (2 * (x.length + w.length) + 3) m
+    (Turing.initList (pairTM tm inputAlphabet) pairInput)
+    (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+      (Turing.initList tm (x.map inputAlphabet.invFun)) none extraStacks)
+    (Option.map (fun c => embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+      c none extraStacks) (some (Turing.haltList tm out)))
+    hpre' hsim'
+  have hfinish :
+      Option.map (fun c => embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        c none extraStacks) (some (Turing.haltList tm out)) =
+      Option.map (Turing.haltList (pairTM tm inputAlphabet)) (some out) := by
+    simp only [Option.map]
+    exact congrArg some (pairEmbed_haltList tm inputAlphabet out)
+  refine ⟨⟨hjoined.toEvalsTo.steps, ?_⟩, ?_⟩
+  · rw [← hfinish]
+    exact hjoined.toEvalsTo.evals_in_steps
+  · simpa [Nat.add_comm] using hjoined.steps_le_m
+
+set_option backward.isDefEq.respectTransparency false in
+noncomputable def pairTM_firstProjectionInPolyTime {f : List Bool → Bool}
+    (decider : Turing.TM2ComputableInPolyTime
+      (Computability.encodingList Bool).encode
+      Computability.encodingBoolBool.encode f) :
+    Turing.TM2ComputableInPolyTime
+      (Computability.encodingProd
+        (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+      Computability.encodingBoolBool.encode
+      (fun pair : List Bool × List Bool => f pair.1) := by
+  refine {
+    tm := pairTM decider.tm decider.inputAlphabet
+    inputAlphabet := Equiv.refl (Bool ⊕ Bool)
+    outputAlphabet := decider.outputAlphabet
+    time := 2 * Polynomial.X + 3 + decider.time
+    outputsFun := ?_
+  }
+  intro pair
+  rcases pair with ⟨x, w⟩
+  let pairEncoding := Computability.encodingProd
+    (Computability.encodingList Bool) (Computability.encodingList Bool)
+  let n := (pairEncoding.encode (x, w)).length
+  have hlength : n = x.length + w.length := by
+    simp [n, pairEncoding, Computability.encodingProd, Computability.encodingList]
+  have hx : x.length ≤ n := by
+    rw [hlength]
+    omega
+  have hpoly := polynomialNatEval_mono decider.time hx
+  have hbase : Turing.TM2OutputsInTime decider.tm
+      (x.map decider.inputAlphabet.invFun)
+      (some (List.map decider.outputAlphabet.invFun [f x]))
+      (decider.time.eval x.length) := by
+    simpa [Computability.encodingList, Computability.encodingBoolBool,
+      Computability.encodeBool] using decider.outputsFun x
+  have hrun := pairTM_outputsInTime decider.tm decider.inputAlphabet x w
+    (List.map decider.outputAlphabet.invFun [f x]) hbase
+  let pairInput : List ((pairTM decider.tm decider.inputAlphabet).Γ
+      (pairTM decider.tm decider.inputAlphabet).k₀) := by
+    change List (Bool ⊕ Bool)
+    exact x.map Sum.inl ++ w.map Sum.inr
+  have hinput :
+      List.map (Equiv.refl (Bool ⊕ Bool)).invFun
+        ((Computability.encodingProd
+          (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+          (x, w)) = pairInput := by
+    simp [pairInput, Computability.encodingProd, Computability.encodingList,
+      Equiv.refl] <;> rfl
+  have houtput :
+      List.map decider.outputAlphabet.invFun
+        (Computability.encodingBoolBool.encode (f x)) =
+      List.map decider.outputAlphabet.invFun [f x] := by
+    simp [Computability.encodingBoolBool, Computability.encodeBool]
+  refine ⟨⟨hrun.toEvalsTo.steps, ?_⟩, ?_⟩
+  · rw [hinput]
+    rw [houtput]
+    exact hrun.toEvalsTo.evals_in_steps
+  · have hfirst :
+        2 * (x.length + w.length) + 3 + decider.time.eval x.length ≤
+          2 * n + 3 + decider.time.eval n := by
+      rw [← hlength]
+      exact Nat.add_le_add_left hpoly _
+    have hencoded :
+        ((Computability.encodingProd
+          (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+          (x, w)).length = x.length + w.length := by
+      simp [Computability.encodingProd, Computability.encodingList]
+    have hfinal :
+        2 * n + 3 + decider.time.eval n ≤
+          (2 * Polynomial.X + 3 + decider.time).eval
+            ((Computability.encodingProd
+              (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+              (x, w)).length := by
+      rw [hencoded, ← hlength]
+      simp
+    exact hrun.steps_le_m.trans (hfirst.trans hfinal)
+
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
   K := Bool
