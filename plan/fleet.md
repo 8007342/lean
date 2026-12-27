@@ -100,3 +100,18 @@ Being the first with a result matters little; our way of working and the layer f
 | Claude's agents | All cards on one branch, `work/4064-crds`; tests and board statements for the 3D theorems | Release of all cards; board entries for 3D after the audit |
 
 A statement goes on the board only after: the audit, the prior-art search, a test with a flow that is not constant, and a full check.
+
+## State on 2026-12-27, 00:56 UTC
+
+**Released** (`main` `12da19e`): question cards for all 29 theorems; answers about a shared definition can be kept; the two theorems in space
+`ns-space-short-time` and `ns-space-continuation`. Full check 29 of 29. The swarm's plans survive the cache (`719a9c3`).
+
+| Who | Now | Then |
+|---|---|---|
+| Codex | H4: attack the cards, `research/lean/cards-audit.md` on `work/4078-atk4` | `swarm-live-work` 1.2, then group 2: stop work that is no longer needed |
+| Antigravity | `research/lean/ns-3d-local-prior-art.md` for both theorems in space, on `work/4077-part` | Words audit of `mathlib-sperner`, `ns-plane-global`, `ns-space-*` |
+| Copilot | `plan/p-in-np.md`, N1 to N3 in general form | N4 to N7 |
+| Big Pickle | B1, clean-up of the Sperner files | |
+| Claude's agents | "Slow flows in space stay smooth for ever": from the continuation theorem | board entry and cards |
+
+Short time and continuation were released with our own dated search for earlier work; Antigravity's survey may still correct it.
