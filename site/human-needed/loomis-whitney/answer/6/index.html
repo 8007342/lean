@@ -64,6 +64,9 @@
 <div><dt><code>ℝ≥0∞</code></dt><dd>The real numbers from 0 on, with infinity added.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<section class="like"><h2>Is there anything like this?</h2>
+<p>Yes: take a box with sides 1, 1 and 1, and let f, g and h be 1 on its shadows and 0 elsewhere. Then both sides are 1.</p>
+<p class="small">An AI wrote this check, and Lean accepted it: <a href="https://github.com/8007342/lean/blob/a88e8fe19063b0db3dedde37b0e26d8167c77da3/lean/LeanBoard/Vacuity/Analysis.lean#L162">the test</a>. It does not tell you if the Lean means what the mathematics says.</p></section>
 
 <section class="ask"><h2>Do our words say no more and no less than the Lean, with the same powers and no constant?</h2>
 <div id="card" data-js hidden data-key="3bb1519951bd9229" data-n="6" data-next="/human-needed/loomis-whitney/answer/7/">

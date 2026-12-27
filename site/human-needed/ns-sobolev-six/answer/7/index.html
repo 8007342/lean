@@ -69,6 +69,9 @@
 <div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<section class="like"><h2>Is there anything like this?</h2>
+<p>Yes: take a smooth field that is (1, 0, 0) near the origin and 0 far away. The integral on the left is above 0 for it, so C must be above 0 too.</p>
+<p class="small">An AI wrote this check, and Lean accepted it: <a href="https://github.com/8007342/lean/blob/a88e8fe19063b0db3dedde37b0e26d8167c77da3/lean/LeanBoard/Vacuity/Analysis.lean#L65">the test</a>. It does not tell you if the Lean means what the mathematics says.</p></section>
 
 <section class="ask"><h2>Do our words say no more and no less than the Lean, with the powers 6, 2 and 3?</h2>
 <div id="card" data-js hidden data-key="fd79e5c4eb6f70c3" data-n="7" data-next="/human-needed/ns-sobolev-six/answer/8/">

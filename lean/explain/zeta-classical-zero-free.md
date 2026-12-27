@@ -23,7 +23,7 @@ lean: neg_re_logDeriv_zeta_le_pole, three_four_one, inv_norm_zeta_le, zeta_in_di
 figure: zeta-classical-zero-free-pull
 
 - Near $1$, $-\frac{\zeta'}{\zeta}(\sigma) \le \frac{1}{\sigma - 1} + C$, because the pole is simple.
-- For $\sigma > 1$, $-\frac{\zeta'}{\zeta}$ is the sum of $\Lambda(n)\,n^{-s}$. As $3 + 4\cos\theta + \cos 2\theta = 2(1+\cos\theta)^2 \ge 0$,
+- For $\sigma > 1$, $-\frac{\zeta'}{\zeta}$ is the sum of $\Lambda(n)\,n^{-s}$. As $3 + 4\cos\theta + \cos 2\theta$ is equal to $2(1+\cos\theta)^2$, it is at least $0$. So
 $$-3\,\frac{\zeta'}{\zeta}(\sigma) - 4 \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + it) - \operatorname{Re}\frac{\zeta'}{\zeta}(\sigma + 2it) \ge 0.$$
 - In a disc of radius $\frac12$ round $\sigma + it$, zeta is at most $C|t|$. At the centre it is at least $(\sigma - 1)/C$.
 

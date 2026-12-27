@@ -67,6 +67,7 @@
 <div><dt><code>riemannZeta s</code></dt><dd>The Riemann zeta function at <span class="keep"><math><mi>s</mi></math>,</span> continued to the whole plane.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>3 ≤ |s.im| →</code></p><p><code>A → B</code> says nothing about the case where <math><mi>A</mi></math> is false.</p><p>So nothing is claimed for heights between <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow></math> and 3.</p></div>
 <section class="ask"><h2>Are all heights from 3 up and from −3 down included, and no others?</h2>
 <div id="card" data-js hidden data-key="7757a900b9d9ac66" data-n="2" data-next="/human-needed/zeta-zero-free-region/answer/3/">

@@ -17,3 +17,4 @@ For everybody who writes `lean/human/<id>.json`. Learned from the first five fil
 8. **The card for the source** asks what only a person can know, says what we know and from where, and names what the source has and we do not.
 9. **No words of the project:** no "smoke test", "board entry", "toolchain", "pinned".
 10. Sentences up to 25 words. Read it aloud as somebody who has never seen Lean.
+11. **The example in `examples.json`** says what to take, in the words of the card, and one thing that can be seen in it. It never says that the statement is right.

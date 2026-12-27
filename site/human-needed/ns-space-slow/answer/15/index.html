@@ -129,6 +129,7 @@
 <div><dt><code>{α : Sort*}</code></dt><dd><code>α</code> may be any kind of thing, for example a number or a vector.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>‖fderiv ℝ u₀ x‖</code></p><p>The condition is on the start <math><msub><mi>u</mi><mn>0</mn></msub></math> only.</p><p>Nothing is assumed about the flow at later times.</p></div>
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>≤ nu ^ 2</code></p><p>Above the bound the theorem says nothing.</p><p>It does not say that such a flow breaks down. It does not say either that <math><msup><mi>ν</mi><mn>2</mn></msup></math> is the best bound.</p></div>
 <section class="ask"><h2>Is the bound asked of the start alone, and is a total of exactly ν² still allowed?</h2>

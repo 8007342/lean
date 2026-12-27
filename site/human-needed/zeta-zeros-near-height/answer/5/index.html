@@ -69,6 +69,7 @@
 <div><dt><code>S.ncard</code></dt><dd>How many elements the set <math><mi>S</mi></math> has, each counted once. For an infinite set it is 0.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>.ncard</code></p><p>For an infinite set <code>ncard</code> gives 0, so a bound on <code>ncard</code> alone would say nothing about such a set.</p><p>Here <code>.Finite</code> is claimed for the same set, so this case is excluded.</p></div>
 <section class="ask"><h2>Does the Lean claim that the set is finite, as a part of the result and not as a condition?</h2>
 <div id="card" data-js hidden data-key="982fac2c60c890b9" data-n="5" data-next="/human-needed/zeta-zeros-near-height/answer/6/">

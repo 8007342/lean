@@ -69,6 +69,7 @@
 <div><dt><code>HasCompactSupport f</code></dt><dd><math><mi>f</mi></math> is 0 outside a closed and bounded region.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∫ x, ‖u x‖ ^ 6</code></p><p>Lean gives an integral that does not exist the value 0.</p><p>That does not happen here: <math><mrow><mi>|</mi><mi>u</mi><msup><mi>|</mi><mn>6</mn></msup></mrow></math> is continuous and zero outside a bounded region.</p></div>
 <section class="ask"><h2>Is it the integral of the sixth power of the length, over the whole space?</h2>
 <div id="card" data-js hidden data-key="fd79e5c4eb6f70c3" data-n="4" data-next="/human-needed/ns-sobolev-six/answer/5/">

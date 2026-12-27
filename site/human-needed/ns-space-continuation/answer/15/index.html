@@ -111,6 +111,7 @@
 <div><dt><code>{α : Sort*}</code></dt><dd><code>α</code> may be any kind of thing, for example a number or a vector.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>v' x t = v x t</code></p><p>Only the velocity is compared, not the pressure.</p><p>The equation has only the gradient of the pressure. So <math><mi>p</mi></math> and <math><msup><mi>p</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> may differ by a number that depends on the time.</p></div>
 <section class="ask"><h2>Is it enough that the velocity stays the same before T, and that nothing is said about the pressure?</h2>
 <div id="card" data-js hidden data-key="2d21177a14ae1615" data-n="15" data-next="/human-needed/ns-space-continuation/answer/16/">

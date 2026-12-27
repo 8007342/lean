@@ -20,7 +20,9 @@
    "lean": { "from": "statement", "mark": { "a": "(hx : x ≠ 0)", "b": "(hy : y ≠ 0)", "c": "(hz : z ≠ 0)" } },
    "explain": "Each condition before the colon is an assumption. For $x = 1, y = 0, z = 1$ we get $1^4 - 0^4 = 1^2$; for $x = 1, y = 1, z = 0$ we get $1^4 - 1^4 = 0^2$.",
    "picture": { "type": "line", "set": "ℤ", "to": 5, "without": 0 },
-   "miss": [],
+   "miss": [
+    {"words": "(hx : x ≠ 0)", "text": "This one condition is not needed. If $x = 0$, the left side is $-y^4$, which is below 0, and no square is below 0.", "here": "So the claim says a little less than it could. We saw this by hand, and have no Lean proof of it."}
+   ],
    "ask": "Do these three assumptions rule out 0 for every one of x, y, and z?"
   },
   {
