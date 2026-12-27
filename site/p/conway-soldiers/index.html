@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conway’s soldiers · Lean progress board</title><meta name="description" content="Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No finite army of pegs, however large, ever reaches the fifth. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
-<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"><link rel="stylesheet" href="/pictures.css"><script defer src="/film.js"></script></head>
 <body class="themed" style="--a:#1f5c8a;--ad:#9cc9f0"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,43 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An army of 20 pegs below the line. One peg can come to row 4. The empty ring on row 5 stays empty for ever." focusable="false">
-<path class="sl" d="M10 10h140"/>
-<path class="sl" d="M10 20h140"/>
-<path class="sl" d="M10 30h140"/>
-<path class="sl" d="M10 40h140"/>
-<path class="sl" d="M10 50h140"/>
-<path class="sl" d="M10 60h140"/>
-<path class="sl" d="M10 70h140"/>
-<path class="sl" d="M10 80h140"/>
-<path class="sl" d="M10 90h140"/>
-<path class="sl" d="M10 100h140"/>
-<path class="si" d="M10 50h140"/>
-<circle class="fi" cx="45" cy="55" r="3.6"/>
-<circle class="fi" cx="55" cy="55" r="3.6"/>
-<circle class="fi" cx="65" cy="55" r="3.6"/>
-<circle class="fi" cx="75" cy="55" r="3.6"/>
-<circle class="fi" cx="85" cy="55" r="3.6"/>
-<circle class="fi" cx="95" cy="55" r="3.6"/>
-<circle class="fi" cx="105" cy="55" r="3.6"/>
-<circle class="fi" cx="55" cy="65" r="3.6"/>
-<circle class="fi" cx="65" cy="65" r="3.6"/>
-<circle class="fi" cx="75" cy="65" r="3.6"/>
-<circle class="fi" cx="85" cy="65" r="3.6"/>
-<circle class="fi" cx="95" cy="65" r="3.6"/>
-<circle class="fi" cx="105" cy="65" r="3.6"/>
-<circle class="fi" cx="65" cy="75" r="3.6"/>
-<circle class="fi" cx="75" cy="75" r="3.6"/>
-<circle class="fi" cx="85" cy="75" r="3.6"/>
-<circle class="fi" cx="95" cy="75" r="3.6"/>
-<circle class="fi" cx="105" cy="75" r="3.6"/>
-<circle class="fi" cx="65" cy="85" r="3.6"/>
-<circle class="fi" cx="85" cy="85" r="3.6"/>
-<circle class="fa" cx="85" cy="15" r="4.2"/>
-<circle class="sa dash" cx="85" cy="5" r="4"/>
-</svg></div><div>
-<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Conway’s soldiers</h1></div></div>
+<figure class="scene"><img src="/art/conway-soldiers-800.webp" srcset="/art/conway-soldiers-800.webp 800w, /art/conway-soldiers.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Pegs stand on a tiled board behind a rope. On the other side one peg stands alone on the fourth row, and the dark blue tile behind it is empty. The pink axolotl looks at it. The small robot stands at the rope, and beside the board is a tray with pegs that were taken away."><figcaption>The fifth row stays empty, however large the army is.</figcaption></figure><div class="under"><p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Conway’s soldiers</h1></div>
 <section aria-label="The result in words"><p class="lead">Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No finite army of pegs, however large, ever reaches the fifth.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -244,7 +210,71 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (19 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#conway-soldiers">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#conway-soldiers">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An army of 20 pegs below the line. One peg can come to row 4. The empty ring on row 5 stays empty for ever." focusable="false">
+<path class="sl" d="M10 10h140"/>
+<path class="sl" d="M10 20h140"/>
+<path class="sl" d="M10 30h140"/>
+<path class="sl" d="M10 40h140"/>
+<path class="sl" d="M10 50h140"/>
+<path class="sl" d="M10 60h140"/>
+<path class="sl" d="M10 70h140"/>
+<path class="sl" d="M10 80h140"/>
+<path class="sl" d="M10 90h140"/>
+<path class="sl" d="M10 100h140"/>
+<path class="si" d="M10 50h140"/>
+<circle class="fi" cx="45" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="55" r="3.6"/>
+<circle class="fi" cx="65" cy="55" r="3.6"/>
+<circle class="fi" cx="75" cy="55" r="3.6"/>
+<circle class="fi" cx="85" cy="55" r="3.6"/>
+<circle class="fi" cx="95" cy="55" r="3.6"/>
+<circle class="fi" cx="105" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="65" r="3.6"/>
+<circle class="fi" cx="75" cy="65" r="3.6"/>
+<circle class="fi" cx="85" cy="65" r="3.6"/>
+<circle class="fi" cx="95" cy="65" r="3.6"/>
+<circle class="fi" cx="105" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="75" r="3.6"/>
+<circle class="fi" cx="75" cy="75" r="3.6"/>
+<circle class="fi" cx="85" cy="75" r="3.6"/>
+<circle class="fi" cx="95" cy="75" r="3.6"/>
+<circle class="fi" cx="105" cy="75" r="3.6"/>
+<circle class="fi" cx="65" cy="85" r="3.6"/>
+<circle class="fi" cx="85" cy="85" r="3.6"/>
+<circle class="fa" cx="85" cy="15" r="4.2"/>
+<circle class="sa dash" cx="85" cy="5" r="4"/>
+</svg></div><figcaption class="small">An army of 20 pegs below the line. One peg can come to row 4. The empty ring on row 5 stays empty for ever.</figcaption></figure><figure class="film" data-fps="24" data-stops="0 59 89 119 149 179 231 261 291 321 351 403 433 463 493 523 575 605 635 725">
+  <video controls muted playsinline preload="none" width="960" height="600" poster="/films/conway-soldiers/poster.webp" aria-describedby="film-text-conway-soldiers">
+    <source src="/films/conway-soldiers/film-960.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+    <source src="/films/conway-soldiers/film-960.h264.mp4" type='video/mp4; codecs="avc1.640028"'>
+  </video>
+  <p><button type="button" data-step="-1" aria-label="One jump back">◀</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Next jump">▶</button></p>
+  <p data-failed role="status" hidden>The film could not be loaded. The jumps are written below.</p>
+  <figcaption id="film-text-conway-soldiers">44 pegs stand behind a rope. In 19 jumps, each over a neighbour that is then taken away, one peg comes to row 4. The dark blue tile behind it, in row 5, stays empty: no army reaches it. Twenty of the pegs would be enough; the others only stand there.
+    <details><summary>The jumps in words</summary><p>A place is (column, row). Row 0 is the first one behind the rope, and rows 1 to 5 are on the other side.</p><ol>
+      <li>(0, −1) over (0, 0) to (0, 1)</li>
+      <li>(−2, 0) over (−1, 0) to (0, 0)</li>
+      <li>(0, −3) over (0, −2) to (0, −1)</li>
+      <li>(−1, −2) over (−1, −1) to (−1, 0)</li>
+      <li>(−3, −1) over (−2, −1) to (−1, −1)</li>
+      <li>(−4, 0) over (−3, 0) to (−2, 0)</li>
+      <li>(2, −2) over (1, −2) to (0, −2)</li>
+      <li>(−2, −3) over (−2, −2) to (−2, −1)</li>
+      <li>(−1, −1) over (−1, 0) to (−1, 1)</li>
+      <li>(2, −1) over (2, 0) to (2, 1)</li>
+      <li>(1, −1) over (1, 0) to (1, 1)</li>
+      <li>(−2, −1) over (−2, 0) to (−2, 1)</li>
+      <li>(0, 0) over (0, 1) to (0, 2)</li>
+      <li>(2, 1) over (1, 1) to (0, 1)</li>
+      <li>(0, −2) over (0, −1) to (0, 0)</li>
+      <li>(0, 1) over (0, 2) to (0, 3)</li>
+      <li>(−2, 1) over (−1, 1) to (0, 1)</li>
+      <li>(0, 0) over (0, 1) to (0, 2)</li>
+      <li>(0, 2) over (0, 3) to (0, 4)</li>
+    </ol></details>
+  </figcaption>
+</figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Draw a line on graph paper. Below it, put pegs on as many squares as you like, one on each square. Then play as in peg solitaire: a peg jumps over a neighbour onto the empty square behind it. The jumped peg is taken away. How far above the line can a peg come?</p>
 <p><strong>With 20 pegs one can reach row 4. No finite army of pegs, however large, ever reaches row 5.</strong> The rows are counted from the line upwards. For the rows 1, 2 and 3 there are games with 2, 4 and 8 pegs.</p>
 <p>This is known mathematics. The puzzle and the proof are by J. H. Conway, 1961. The year is from <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-bell" title="Paper or source: Bell, Hirschberg and Guerrero-Garcia, 2007">a later paper</button>, which we read. A computer had checked both halves before us: <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-isabelle" title="Paper or source: The proof in Isabelle">Vincent Bürgin's proof in Isabelle</button>, of January 2022. We found no proof in Lean on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-soldiers-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
@@ -1431,5 +1461,5 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-decl-not_reach-h" tabindex="-1" autofocus><code>not_reach</code></h3>
 <p><strong>No finite army reaches row 5 or a higher one.</strong></p><pre class="plain stmt"><code>theorem not_reach (m : ℕ) {n : ℤ} (hn : 5 ≤ n) : ¬ CanReach m n := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CanReach" title="Lean definition: CanReach"><code>CanReach</code></button></p><p><a href="#decl-not_reach">Full code, in step 6</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

@@ -200,8 +200,8 @@ test('at most 10 KB of script, and no request to another site', () => {
   for (const f of pages()) {
     const html = read(f);
     assert.doesNotMatch(html, /<script[^>]+src="https?:/); assert.doesNotMatch(html, /<link[^>]+href="https?:/); assert.doesNotMatch(html, /<img[^>]+src="https?:/);
-    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/(answer(\/\d+)?|send)|thanks)\/index\.html$/.test(f) ? ['/human.js'] : [];
-    assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /human.js where people choose or answer, and where the answers are cleared`);
+    const more = f === 'site/graph/index.html' ? ['/graph.js'] : f === 'site/human-needed/index.html' || /^site\/human-needed\/(.*\/(answer(\/\d+)?|send)|thanks)\/index\.html$/.test(f) ? ['/human.js'] : html.includes('<figure class="film"') ? ['/film.js'] : [];
+    assert.equal((html.match(/<script/g) ?? []).length, 1 + more.length, `${f}: one script only, /graph.js on the graph page, /film.js beside a film, /human.js where people choose or answer, and where the answers are cleared`);
     for (const s of more) assert.ok(html.includes(`<script defer src="${s}"></script>`), f);
   }
   assert.doesNotMatch(read('site/site.css'), /url\(["']?https?:|@import/);
@@ -391,4 +391,18 @@ test('a page with a painting names its licence once, and no other page does', as
   const painted = pages.filter(([, h]) => h.includes('src="/art/'));
   assert.ok(painted.length > 10);
   for (const [f, h] of pages) assert.equal(h.split('rel="license"').length - 1, h.includes('src="/art/') ? 1 : 0, f);
+});
+
+test('the page of new pictures shows every candidate, and no film starts by itself or loads before it is asked for', () => {
+  const list = JSON.parse(read('lean/art/choices.json')), chosen = JSON.parse(read('lean/art/pictures.json')), html = read('site/pictures/index.html');
+  assert.equal(new Set(list.map((c) => c.n)).size, list.length);
+  for (const c of list) {
+    assert.ok(c.alt.length > 40 && c.candidates.includes(c.recommended), c.theme);
+    for (const n of c.candidates) { assert.ok(html.includes(`src="/art/choose/${c.n}-${n}.webp"`)); assert.ok(existsSync(join(ROOT, `site/art/choose/${c.n}-${n}.webp`))); }
+  }
+  for (const [k, p] of Object.entries(chosen)) if (p.trial) assert.ok(list.some((c) => c.theme === k && c.place === 'hero' && p.candidate === `hero:${c.recommended}`), k);
+  for (const f of pages()) for (const [v] of read(f).matchAll(/<video[\s\S]*?<\/video>/g)) {
+    assert.match(v, /preload="none"/); assert.doesNotMatch(v, /autoplay/);
+    for (const [, src] of v.matchAll(/(?:src|poster)="([^"]+)"/g)) assert.ok(existsSync(join(ROOT, 'site', src)), src);
+  }
 });

@@ -102,7 +102,8 @@ export function picture(key, sizes, lazy = false) {
 // The top of a page: the chosen picture above the title, or the drawing beside it.
 export function hero(key, t, text) {
   const pic = picture(key, '(min-width:50rem) 48rem, 100vw');
-  return pic ? `<figure class="scene">${pic}</figure><div class="under">${text}</div>` : `<div class="hero"><div class="motif">${motif(t)}</div><div>\n${text}</div></div>`;
+  const under = pictures()[key]?.caption;
+  return pic ? `<figure class="scene">${pic}${under ? `<figcaption>${esc(under)}</figcaption>` : ''}</figure><div class="under">${text}</div>` : `<div class="hero"><div class="motif">${motif(t)}</div><div>\n${text}</div></div>`;
 }
 // The drawing, further down, for a page whose top is a picture.
 export const drawing = (key, t) => (pictures()[key] ? `<figure class="drawing"><div class="motif">${motif(t)}</div><figcaption class="small">${esc(t.caption)}</figcaption></figure>` : '');
@@ -114,7 +115,7 @@ export const set = (s) => { site = s; };
 export const get = () => site;
 export const WORKBENCHES = ['lean/measures.json', 'lean/fermat-margin.json'];
 const HUMAN = '/human-needed/';
-const EXTRA = [[HUMAN, 'Human Needed'], ['/findings/', 'Findings'], ['/graph/', 'Map of the theorems']];
+const EXTRA = [[HUMAN, 'Human Needed'], ['/findings/', 'Findings'], ['/graph/', 'Map of the theorems'], ['/pictures/', 'New pictures and films']];
 
 // The way from a claim to a statement a mathematician can rely on. The menu shows it as four marks, filled when done.
 // It says nothing about difficulty, and a Millennium problem has no marks, so it cannot look nearly done.

@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,14 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three paths from one start. The full one has no friction, the two dashed ones have some. The theorem limits the distance, and less friction gives a smaller limit." focusable="false">
-<circle class="si" cx="16" cy="66" r="4"/>
-<path class="sa" d="M20 66 C46 66 52 24 82 24 S120 52 146 40"/>
-<path class="si" d="M20 66 C46 66 54 34 83 34 S120 57 146 49" stroke-dasharray="5 4"/>
-<path class="si" d="M20 66 C46 66 58 52 85 52 S120 68 146 68" stroke-dasharray="2 5"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>In the plane, a flow with little friction stays close to the one without</h1></div></div>
+<figure class="scene"><img src="/art/ns-plane-friction-to-zero-800.webp" srcset="/art/ns-plane-friction-to-zero-800.webp 800w, /art/ns-plane-friction-to-zero.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Three long trays lie side by side: dark syrup, golden oil and clear glass. In each a red puck has left one curved trace. The pink axolotl holds a sheet of tracing paper with two lines that nearly cover each other."><figcaption>This is one example. The theorem puts a limit on the distance, as an average over one tile, and the limit shrinks with the friction. It does not say that the flows are closer at every place each time.</figcaption></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In the plane, a flow with little friction stays close to the one without</h1></div>
 <section aria-label="The result in words"><p class="lead">Honey has much friction, water has little. What if a fluid had none? Take a flow in the plane, in a pattern that repeats like the tiles of a floor. Start the same flow twice, once with a little friction and once with none. No outside force acts. Fix any length of time. In that time the distance between them is at most a fixed number times the friction. The number depends on the start and on the length of time. So with half the friction, the promised limit is half as large. Distance here is a kind of average over one tile: the square root of the total of the squares. At a single place the two flows may be further apart. There are no walls here. Along a wall a real fluid sticks and makes thin layers, and with walls this question is a different and much harder one.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -392,7 +387,12 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (7 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#ns-plane-friction-to-zero">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#ns-plane-friction-to-zero">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three paths from one start. The full one has no friction, the two dashed ones have some. The theorem limits the distance, and less friction gives a smaller limit." focusable="false">
+<circle class="si" cx="16" cy="66" r="4"/>
+<path class="sa" d="M20 66 C46 66 52 24 82 24 S120 52 146 40"/>
+<path class="si" d="M20 66 C46 66 54 34 83 34 S120 57 146 49" stroke-dasharray="5 4"/>
+<path class="si" d="M20 66 C46 66 58 52 85 52 S120 68 146 68" stroke-dasharray="2 5"/>
+</svg></div><figcaption class="small">Three paths from one start. The full one has no friction, the two dashed ones have some. The theorem limits the distance, and less friction gives a smaller limit.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a smooth flow <math><msub><mi>u</mi><mn>0</mn></msub></math> in the plane, without divergence, that repeats with period <math><mn>1</mn></math> in both directions. Start it twice: once with viscosity <math><mi>ν</mi></math>, once with viscosity <math><mn>0</mn></math>. Call the two flows <math><mi>v</mi></math> and <math><msub><mi>v</mi><mn>0</mn></msub></math>. Both are smooth for all times.</p>
 <p>Fix a time <math><mi>T</mi></math>. The theorem says that up to <math><mi>T</mi></math></p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo movablelimits="false">∫</mo><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">[</mo><mn>0,1</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>2</mn></msup></mrow></msub><mi>|</mi><mi>v</mi><mo>−</mo><msub><mi>v</mi><mn>0</mn></msub><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo>≤</mo><mi>C</mi><mspace width="0.1667em"></mspace><msup><mi>ν</mi><mn>2</mn></msup><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\int_{[0,1)^2} |v - v_0|^2\,dx \le C\,\nu^2 .</code></pre></details></div>
@@ -1203,5 +1203,5 @@ lua scripts/check_proofs.lua</code></pre>
           NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v₀ p₀ →
           ∀ t ∈ Icc 0 T, (∫ x in box 2, ‖v x t - v₀ x t‖ ^ 2) ≤ C * nu ^ 2 := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-InitialVelocityConditionPeriodic" title="Lean definition: InitialVelocityConditionPeriodic"><code>InitialVelocityConditionPeriodic</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NavierStokesExistenceAndSmoothnessPeriodic" title="Lean definition: NavierStokesExistenceAndSmoothnessPeriodic"><code>NavierStokesExistenceAndSmoothnessPeriodic</code></button></p><p><a href="#decl-inviscid_limit_2d_global">Full code, in step 5</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

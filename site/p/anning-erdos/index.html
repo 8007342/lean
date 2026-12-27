@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,19 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Five points on a line, with whole-number distances. A sixth stands off the line. Its distances to two of the five are whole, 4 and 5. The three pale ones are not." focusable="false">
-<path class="si" d="M2 82 H158"/>
-<path class="sl" d="M59 22 L72 82 M59 22 L111 82 M59 22 L137 82"/>
-<path class="sa" d="M59 22 L20 82 M59 22 L59 82"/>
-<circle class="fa" cx="20" cy="82" r="5"/>
-<circle class="fa" cx="59" cy="82" r="5"/>
-<circle class="fa" cx="72" cy="82" r="5"/>
-<circle class="fa" cx="111" cy="82" r="5"/>
-<circle class="fa" cx="137" cy="82" r="5"/>
-<circle class="fi" cx="59" cy="22" r="5"/>
-</svg></div><div>
-<p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Whole-number distances force a line</h1></div></div>
+<figure class="scene"><img src="/art/anning-erdos-800.webp" srcset="/art/anning-erdos-800.webp 800w, /art/anning-erdos.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Pegs stand in one long straight row with different gaps and run out of the picture. The small robot has stretched a chain between two of them. In front three pegs stand apart and are joined by a red cord into a triangle."></figure><div class="under"><p class="kicker">Erdős problems · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Whole-number distances force a line</h1></div>
 <section aria-label="The result in words"><p class="lead">Put infinitely many points in the plane, so that the distance between any two of them is a whole number. Then all the points are on one straight line. For finitely many points this is false: a triangle with the sides 3, 4 and 5 is an example. With fractions as distances it is false too: there are infinitely many such points on a circle.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -146,7 +136,17 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (8 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#anning-erdos">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#anning-erdos">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Five points on a line, with whole-number distances. A sixth stands off the line. Its distances to two of the five are whole, 4 and 5. The three pale ones are not." focusable="false">
+<path class="si" d="M2 82 H158"/>
+<path class="sl" d="M59 22 L72 82 M59 22 L111 82 M59 22 L137 82"/>
+<path class="sa" d="M59 22 L20 82 M59 22 L59 82"/>
+<circle class="fa" cx="20" cy="82" r="5"/>
+<circle class="fa" cx="59" cy="82" r="5"/>
+<circle class="fa" cx="72" cy="82" r="5"/>
+<circle class="fa" cx="111" cy="82" r="5"/>
+<circle class="fa" cx="137" cy="82" r="5"/>
+<circle class="fi" cx="59" cy="22" r="5"/>
+</svg></div><figcaption class="small">Five points on a line, with whole-number distances. A sixth stands off the line. Its distances to two of the five are whole, 4 and 5. The three pale ones are not.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Put points on a sheet of paper so that every distance between two of them is a whole number. Three points are easy: a triangle with the sides <math><mn>3</mn></math>, <math><mn>4</mn></math> and <math><mn>5</mn></math>. How far can you go?</p>
 <p><strong>With infinitely many points, all of them are on one straight line.</strong> Let <math><mi>S</mi></math> be an infinite set of points in the plane. Suppose that the distance <math><mrow><mi>|</mi><mi>p</mi><mo>−</mo><mi>q</mi><mi>|</mi></mrow></math> is a whole number for all <math><mi>p</mi></math> and <math><mi>q</mi></math> in <math><mi>S</mi></math>. Then there are two points <math><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow></math> with</p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>S</mi><mo>⊆</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mspace width="0.1667em"></mspace><mi>a</mi><mo>+</mo><mi>t</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.2778em"></mspace><mo lspace="0.2222em" rspace="0.2222em">:</mo><mspace width="0.2778em"></mspace><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.1667em"></mspace><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>S \subseteq \{\, a + t\,(b-a) \;:\; t \in \mathbb{R} \,\}.</code></pre></details></div>
@@ -821,5 +821,5 @@ lua scripts/check_proofs.lua</code></pre>
 <p><strong>The theorem of Anning and Erdős (1945).</strong></p><pre class="plain stmt"><code>theorem on_a_line {S : Set E} (hinf : S.Infinite) (hd : ∀ p ∈ S, ∀ q ∈ S, ∃ n : ℤ, dist p q = n) :
     ∃ a b : E, a ≠ b ∧ S ⊆ {x | ∃ t : ℝ, x = a + t • (b - a)} := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p><p><a href="#decl-on_a_line">Full code, in step 5</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

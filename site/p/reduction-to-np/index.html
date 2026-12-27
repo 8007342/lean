@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,16 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A certificate that is too long for the checker of B. The new checker keeps the first symbols, up to the limit, and drops the others." focusable="false">
-<path class="sa" d="M12 38 H84 V62 H12 Z M36 38 V62 M60 38 V62"/>
-<path class="si" d="M84 38 H148 M84 62 H148 M108 38 V62 M132 38 V62" stroke-dasharray="3 4"/>
-<path class="si" d="M84 16 V84"/>
-<circle class="ft" cx="24" cy="50" r="3.5"/>
-<circle class="ft" cx="48" cy="50" r="3.5"/>
-<circle class="ft" cx="72" cy="50" r="3.5"/>
-</svg></div><div>
-<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>If A reduces to B, and a yes of B is quick to check, then so is a yes of A</h1></div></div>
+<figure class="scene"><img src="/art/reduction-to-np-800.webp" srcset="/art/reduction-to-np-800.webp 800w, /art/reduction-to-np.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A long violet ribbon with pale dots lies on a table across a thin brass mark. The small robot stands at the mark with scissors, and the pink axolotl looks on. A long narrow slot is in the wall behind them."><figcaption>That a yes of B is quick to check is a condition.</figcaption></figure><div class="under"><p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>If A reduces to B, and a yes of B is quick to check, then so is a yes of A</h1></div>
 <section aria-label="The result in words"><p class="lead">Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Now suppose that a quick translator turns each question of A into a question of B with the same answer. If a yes of B is quick to check, then a yes of A is too: translate the question, and check the hint for the translated one. One thing must be watched. The hint may be longer than the checker for B allows, and a hint that is too long might fool that checker. So the new checker first cuts it to the right length. The theorem does not say that A or B is quick to answer.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -233,7 +226,14 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (15 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#reduction-to-np">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#reduction-to-np">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A certificate that is too long for the checker of B. The new checker keeps the first symbols, up to the limit, and drops the others." focusable="false">
+<path class="sa" d="M12 38 H84 V62 H12 Z M36 38 V62 M60 38 V62"/>
+<path class="si" d="M84 38 H148 M84 62 H148 M108 38 V62 M132 38 V62" stroke-dasharray="3 4"/>
+<path class="si" d="M84 16 V84"/>
+<circle class="ft" cx="24" cy="50" r="3.5"/>
+<circle class="ft" cx="48" cy="50" r="3.5"/>
+<circle class="ft" cx="72" cy="50" r="3.5"/>
+</svg></div><figcaption class="small">A certificate that is too long for the checker of B. The new checker keeps the first symbols, up to the limit, and drops the others.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Others proved this in Lean before us, and it is a textbook step. <button type="button" class="ref" popovertarget="pv-ref-paper-solresol-np" title="Paper or source: NP and reductions in lean-np-hardness">A Lean proof in the project lean-np-hardness</button> is dated September 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-oma-np" title="Paper or source: NP and reductions in open-math-agents">Another one</button> is in the collection open-math-agents. Ours is a further proof, for our own definitions.</p>
 <p>NP is about questions where a yes can be checked. You get the question and a hint, <button type="button" class="ref" popovertarget="pv-ref-certificate" title="Term: Certificate">the certificate</button>. If the answer is yes, some short certificate convinces the checker. If it is no, none does. Finding the certificate may be hard. Only checking it must be quick.</p>
 <p>Think again of <button type="button" class="ref" popovertarget="pv-ref-paper-reduction-to-p" title="Paper or source: If B is easy, then A is easy">the translator and the friend</button>. This time the friend cannot answer every question. But the friend can check a short note that explains why the answer is yes. A question comes in your language, with a note. You let the translator turn the question over, and the friend reads the note.</p>
@@ -2088,5 +2088,5 @@ lua scripts/check_proofs.lua</code></pre>
       (Computability.encodingProd (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
       (fun a : Counted =&gt; (a.1, a.2.1.take a.2.2)) where</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-only" title="Lean definition: only"><code>only</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-outputsRefl" title="Lean definition: outputsRefl"><code>outputsRefl</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-tableOutputs" title="Lean definition: tableOutputs"><code>tableOutputs</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Sym" title="Lean definition: Sym"><code>Sym</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Counted" title="Lean definition: Counted"><code>Counted</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Counted.encode" title="Lean definition: Counted.encode"><code>Counted.encode</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-Sym.toPair" title="Lean definition: Sym.toPair"><code>Sym.toPair</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-trimTM" title="Lean definition: trimTM"><code>trimTM</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-trimSplit" title="Lean definition: trimSplit"><code>trimSplit</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-trimPut" title="Lean definition: trimPut"><code>trimPut</code></button></p><p><a href="#decl-trimInPolyTime">Full code, in step 3</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

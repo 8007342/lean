@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,13 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three points on a dashed clock face, joined into a triangle: three remainders that satisfy the equation." focusable="false">
-<circle class="si" cx="80" cy="50" r="36" stroke-dasharray="3 4"/>
-<path class="sa" d="M80 14 L111 68 L49 68 Z"/>
-<circle class="ft" cx="80" cy="14" r="4"/><circle class="ft" cx="111" cy="68" r="4"/><circle class="ft" cx="49" cy="68" r="4"/>
-</svg></div><div>
-<p class="kicker">Fermat’s equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Schur’s theorem: Fermat’s equation modulo a prime</h1></div></div>
+<figure class="scene"><img src="/art/schur-fermat-mod-p-800.webp" srcset="/art/schur-fermat-mod-p-800.webp 800w, /art/schur-fermat-mod-p.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A large clock face without digits, with eleven marks, lies on a workbench. Three pegs stand at three of the marks, and one red thread joins them into a triangle. The small robot tightens a peg, and the pink axolotl holds a blue and a green spool."></figure><div class="under"><p class="kicker">Fermat’s equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Schur’s theorem: Fermat’s equation modulo a prime</h1></div>
 <section aria-label="The result in words"><p class="lead">A tempting way to prove Fermat’s Last Theorem is to look only at remainders: show that the equation has no solution in the remainders modulo some prime. This theorem shuts that door. For every exponent, all large primes have such solutions in remainders. So whatever proves Fermat must look at the whole numbers themselves.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -104,7 +100,11 @@
 <li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (4 lemmas).</li>
 <li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
 </ul>
-<p class="small"><a href="/graph/#schur-fermat-mod-p">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p class="small"><a href="/graph/#schur-fermat-mod-p">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three points on a dashed clock face, joined into a triangle: three remainders that satisfy the equation." focusable="false">
+<circle class="si" cx="80" cy="50" r="36" stroke-dasharray="3 4"/>
+<path class="sa" d="M80 14 L111 68 L49 68 Z"/>
+<circle class="ft" cx="80" cy="14" r="4"/><circle class="ft" cx="111" cy="68" r="4"/><circle class="ft" cx="49" cy="68" r="4"/>
+</svg></div><figcaption class="small">Three points on a dashed clock face, joined into a triangle: three remainders that satisfy the equation.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Fix an exponent <math><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow></math>. We show that every large enough prime <math><mi>p</mi></math> has remainders <math><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi></mrow></math>, none of them <math><mn>0</mn></math>, with <math><mrow><msup><mi>x</mi><mi class="tml-sml-pad">n</mi></msup><mo>+</mo><msup><mi>y</mi><mi class="tml-sml-pad">n</mi></msup><mo>≡</mo><msup><mi>z</mi><mi class="tml-sml-pad">n</mi></msup><mo></mo><mspace width="0.4444em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mpadded lspace="0"><mi>mod</mi></mpadded><mspace width="0.3333em"></mspace><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The idea is Schur’s: colour the remainders by which “kind” of <math><mi>n</mi></math>-th power they are, and find one colour that contains a sum.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Triangles of one colour <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
@@ -383,5 +383,5 @@ lua scripts/check_proofs.lua</code></pre>
     ∃ N : ℕ, ∀ p : ℕ, p.Prime → N &lt; p →
       ∃ x y z : ZMod p, x ≠ 0 ∧ y ≠ 0 ∧ z ≠ 0 ∧ x ^ n + y ^ n = z ^ n := by</code></pre>
 <p><a href="#decl-exists_nonzero_fermat_mod_prime">Full code, in step 3</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>
