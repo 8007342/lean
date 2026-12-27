@@ -2297,6 +2297,42 @@
    ]
   },
   {
+   "id": "bar-tiling",
+   "subject": "Tilings",
+   "level": "school",
+   "know": "rows and columns, and what “divides” means",
+   "words": "A board with $a$ rows and $b$ columns can be tiled with bars of $k$ squares exactly if $k$ divides $a$ or $k$ divides $b$. The bars lie flat or stand upright, and both kinds may be mixed.",
+   "bridge": "“Tiled” is defined with sets of squares. Every bar is a line of $k$ squares, no bar sticks out, and every square of the board is in exactly one bar.",
+   "shows": "What is claimed, for all boards and all lengths of the bars",
+   "tex": "\\text{bars of } k \\text{ squares tile the board } a \\times b \\;\\Longleftrightarrow\\; k \\mid a \\ \\text{ or } \\ k \\mid b",
+   "lines": [
+    [
+     "theorem bar_tiling (a b k : ℕ) :",
+     "For all whole numbers $a$, $b$ and $k$:"
+    ],
+    [
+     "CanTile a b k",
+     "the board with $a$ rows and $b$ columns can be tiled with bars of $k$ squares"
+    ],
+    [
+     "↔ k ∣ a ∨ k ∣ b",
+     "exactly if $k$ divides $a$ or $k$ divides $b$."
+    ]
+   ],
+   "traps": [
+    "`↔` claims both directions: if $k$ divides a side, there is a tiling, and if not, there is none.",
+    "`k ∣ a` reads “$k$ divides $a$”. It is a claim, and not a fraction.",
+    "The numbers may be 0. A board without squares is tiled by no bars, and 0 is divisible by every $k$.",
+    "For $k = 0$ a bar has no squares. Then only an empty board can be tiled, and 0 divides only 0."
+   ],
+   "weak": [
+    "It does not say how many tilings there are.",
+    "It is about bars only, and not about other rectangles as tiles.",
+    "It is about whole boards. A board with missing squares is another question.",
+    "The mathematics is from 1969."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2435,6 +2471,8 @@
   "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$.",
   "Reductions:IsPolyTimeStringFunction": "One machine computes the function $f$ from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.",
   "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.",
-  "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too."
+  "RegularPolygon:IsRegularPolygon": "The $n$ points $v_0, \\dots, v_{n-1}$ of the plane are the corners of a regular polygon, one after the other. There are at least three, and no two are the same. All are on one circle. All sides have the same length, also the one from $v_{n-1}$ back to $v_0$. Regular stars meet this too.",
+  "BarTiling:IsBar": "The set $B$ is a bar of $k$ squares. It lies in one row, in $k$ columns that follow each other. Or it stands in one column, in $k$ rows that follow each other.",
+  "BarTiling:CanTile": "There is a collection $T$ of bars, each with $k$ squares. No bar has a square outside the board with $a$ rows and $b$ columns. Every square of the board is in exactly one bar of $T$."
  }
 }

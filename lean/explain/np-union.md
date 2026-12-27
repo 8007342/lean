@@ -1,6 +1,6 @@
 by: Claude
 
-Take two yes-or-no questions about the same string of bits, $A$ and $B$. From them make two new ones: “is $A$ or $B$ a yes?”, and “are $A$ and $B$ both a yes?”. **Suppose that a yes of $A$ and a yes of $B$ are quick to check. Then so is a yes of each new question.** The questions where a yes is quick to check make up the class NP.
+Take two yes-or-no questions about the same string of bits, $A$ and $B$. From them make two new ones: “is $A$ or $B$ a yes?”, and “are $A$ and $B$ both a yes?”. **Suppose that a yes of $A$ and a yes of $B$ are quick to check. Then so is a yes of each new question.** The questions where a yes is quick to check make up the class NP. “Quick” means here that the number of steps is at most [a polynomial](ref:polynomial-time) in the length of the string.
 
 **This says nothing about P versus NP.** It does not say that a question in NP is quick to answer, or that one is not.
 
@@ -19,15 +19,15 @@ A hint has a limited length, and $A$ and $B$ have different limits. A hint that 
 ## One machine with two inside
 lean: branchTM, branchInPolyTime, NP_union
 
-In Lean one must build a machine that does this. It holds both checkers. It puts $x$ and the hint aside, looks at the first bit, and starts the checker that the bit names. The other one never runs, and its stacks stay empty.
+In Lean one must build a machine that does this. It holds both checkers. Its memory is a few stacks: piles of bits, where only the top one can be reached. The new machine puts $x$ and the hint aside, looks at the first bit, and starts the checker that the bit names. The other one never runs, and its stacks stay empty.
 
-Moving the bits takes about $2n$ steps for an input of length $n$. Then one checker runs. So the new machine runs in [polynomial time](ref:polynomial-time) too.
+Moving the bits takes about $2n$ steps for an input of length $n$. Then one checker runs. So the new machine is quick too.
 
 ## “And” for quick answers first
 lean: scanInPolyTime, copyInPolyTime, P_inter
 figure: np-union-ask-twice
 
-For “and”, both checkers must run on the same input. The first one uses it up. So a copy is needed.
+For “and”, both checkers must run on the same input. The first one may use it up: the input is a stack, and to reach the next bit the machine takes the top one off. So a copy is needed.
 
 Look first at P, the questions that are quick to answer. Let $A$ and $B$ be in P. The machine works like this:
 
@@ -40,7 +40,7 @@ The last answer is a yes exactly if both are. And if $B$ never says no, then “
 ## Two hints in one
 lean: mix, part, part_mix, part_isPolyTime
 
-For “$A$ and $B$” the hint must hold two hints. Written one after the other, nobody could see where the first one ends. So each bit gets a mark in front: $0$ for $A$, and $1$ for $B$. The hints $10$ and $1$ become $01\,00\,11$.
+For “$A$ and $B$” the hint must hold two hints. Written one after the other, nobody could see where the first one ends. So each bit gets a mark in front: $0$ for $A$, and $1$ for $B$. Take the hints $10$ for $A$ and $1$ for $B$. The first becomes the pairs $01$ and $00$, and the second becomes the pair $11$. Together this is $01\;00\;11$.
 
 Each checker reads only the bits with its own mark. Then its hint is cut to its own length. A string without this form does no harm. Whatever a checker reads, it accepts only a true yes.
 

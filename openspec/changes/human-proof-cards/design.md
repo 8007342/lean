@@ -246,6 +246,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `tenkind` | | The ten numbers with the property of 30, found by computer up to 1000 |
 | `fromzero` | | The first four primes with Lean's numbers 0 to 3, their product, and the square of the next |
 | `race` | | The product of the first n primes and the square of the next, for n = 1 to 5 |
+| `twobars` | | A flat and an upright bar on a board, with rows and columns counted from 0 |
+| `kept` | `show`: `out` or `once` | What the conditions of a tiling keep out: a bar that sticks out, or a gap and an overlap |
+| `mixture` | | A board with 3 rows and 2 columns, covered by one flat and two upright bars |
+| `tones` | | The 6 by 6 board in 4 slanting colours, how often each occurs, and one bar |
+| `cutoff` | | A larger board after cutting off strips, with the colours in the corner that is left |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
