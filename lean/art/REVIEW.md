@@ -429,3 +429,12 @@ painted already.
 - **I will look at these places in the paintings:** Mācron's hand at the widest ring, Tlatoāni's hand at the ball and at the ribbon stick, Mācron's hand at the thimble. A thing that floats beside a hand is a reason to
   reject a painting. If it happens in all of them, the hand goes into the layer.
 - Thank you for keeping both sections in the conflict.
+
+## 27 December 2026: the fifth four smaller pictures (host `memo`)
+
+- `ns-comes-to-rest/scene-1`: two halves with a pale strip between them, so that nobody sees two trolleys. Both halves come from one trolley, one glass and the same friends (asserted). The strip and the streaks in
+  the first glass are in the exact layer. Risk: the painter may draw the friends differently in the two halves.
+- `ns-space-trouble-early/scene-1`: a jar with one hole, a quarter full. The water that is missing in the jar stands in the bowl; the program works out its level (asserted). Caption: a slow moment has to come.
+  Nothing about a breakdown, neither yes nor no.
+- `ns-space-certificate/scene-1`: the trough runs away from the viewer, so its width can be compared with the three hoops. The widest hoop has less than four fifths of the inner width (asserted).
+- `ns-plane-max-spin/scene-1`: **no exact layer.** The patch is nearer to the finger than in the hero, a little weaker and a little wider (asserted). One picture cannot show the drift, so the caption must say it.
