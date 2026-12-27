@@ -17,6 +17,7 @@ import bpy  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from mathutils import Vector  # noqa: E402
 import blockout_classics as C  # noqa: E402
+import exact  # noqa: E402
 import scene as S  # noqa: E402
 
 NAME = "ns-plane-max-spin"
@@ -25,7 +26,7 @@ DEPTH, WATER = 0.03, 0.04                                  # depth of the water;
 NX, NY = round(2 * HX / T), round(2 * HY / T)
 WARM = Vector((-HX + (9 + 0.5) * 2 * HX / NX, -HY + (6 + 0.5) * 2 * HY / NY, 0))      # exactly the middle of one tile, towards the back edge
 WIDTH = 0.165                                              # of the warm patch
-READING = 0.93                                              # the reading as a part of the height of the chalk line above the rim
+READING = 0.98                                              # the reading as a part of the height of the chalk line above the rim
 BLUE, BLUE_D, EMBER, GROUT = (0.42, 0.64, 0.8), (0.35, 0.56, 0.74), (0.95, 0.27, 0.13), (0.72, 0.8, 0.85)
 MARBLE, MARBLE_D, WALL, WALL_D, FLOOR, FLOOR_D = (0.93, 0.92, 0.9), (0.84, 0.85, 0.85), (0.86, 0.9, 0.92), (0.78, 0.84, 0.88), (0.8, 0.82, 0.83), (0.74, 0.77, 0.79)
 BULB, COLUMN = (0.5, 0.3, 0.27), (0.8, 0.12, 0.12)
@@ -158,6 +159,8 @@ if __name__ == "__main__":
     bpy.context.scene.display.light_direction = Vector((0.1, 0.25, 0.96)).normalized()      # white light from the roof
     C.shot(NAME, (0.0, -3.0, 2.55), (0.02, 0.4, 0.52), 46)
     got = measure(*facts)
+    two = ["chalk-line", "thermo-red"]                          # the gap between these two is the picture: exact layers for them
+    got["partSeen"] = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, two, two).items()}
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump(got, f, indent=1)
     print("ok:blockout", NAME)

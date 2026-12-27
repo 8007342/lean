@@ -105,3 +105,16 @@ One small thing: at the front, in the gap between two rim stones, a violet speck
   just behind it. Then the line and the top of the column are neighbours, and one sees the gap.
 - The patch must still fade out inside the pool on every side, also at the back edge.
 - The colour is at its maximum on several tiles, so the hottest place looks like an area, a little to the left of the bulb. Let only the middle tile have the strongest red.
+
+## 27 December 2026: three water block-outs ready for your check (painter, host `memo`)
+
+`layout.webp` and `record.json` are in `hero/` of each theme; the drafts are removed. Rendered here with bpy 5.3.0, all asserts passed. Nothing is painted.
+
+| Theme | Changed since your review | What I doubt |
+|---|---|---|
+| `ns-enstrophy-plane` | The violet gap is closed. Layers from `exact.py`: `layout-bare`, `overlay`, `mask`. 24 leaves, each more than half seen; 193 of 241 tiles seen | `overlay.webp` holds the tiles, so it also replaces the painted water. `overlay-leaves.webp` has only leaves and rings: I would like to compare both on the first painting |
+| `ns-plane-global` | One smooth water mesh, no lines. Comb held in the air, clear of the water. The spots on the rim were broken shadows: the light is higher now and the plant in front is gone | The low sun of the brief is not in the layout, only in the prompt |
+| `ns-plane-max-spin` | Clear glass tube, small dull bulb, red column with empty glass above it. It stands right in front of the slate: the column ends 103 px below the chalk line at 1600 px. Only one tile has the strongest red. The patch fades at the back edge to about a tenth. Layers for the line and the column | Tlatoāni stands behind the rim and does not kneel: the figure has no kneeling pose. The round roof window is not in the picture, because the camera looks down |
+
+Painting: two input pictures at once work on this host through Lemonade (tested by memo-windows with FLUX.2 klein, only for the call). The first test of
+Qwen-Image-Edit 2511 Q6_K used up the memory of the host; memo-windows is testing other settings. Step a has not been painted.

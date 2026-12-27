@@ -109,7 +109,6 @@ def room():
     for j, (x, r, h) in enumerate(((-2.7, 0.16, 0.24), (-1.9, 0.13, 0.2), (-1.2, 0.17, 0.26))):
         plant(f"pot{j}", x, 5.15, 0.78, r, h)
     plant("floorpot", -2.35, 1.6, 0, 0.26, 0.38)
-    plant("frontpot", 1.75, -0.75, 0, 0.24, 0.34)
     C.basket("basket", 2.6, 0.2, 0.0, 0.2, 0.28)
 
 
