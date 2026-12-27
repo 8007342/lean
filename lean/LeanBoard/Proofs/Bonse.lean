@@ -1,10 +1,10 @@
-import LeanBoard.Bonse.Bonse
+import LeanBoard.Bonse.Inequality
 
 /-!
 # 30 is the last number of its kind, and Bonse's inequality
 
 Proposed by Antigravity (Google), with a sketch of the pigeonhole proof. Proved by Claude (Anthropic) in
-`LeanBoard/Bonse/Bonse.lean`. A second, shorter proof of the inequality by Bertrand's postulate is in the same file.
+`LeanBoard/Bonse/Inequality.lean`. A second, shorter proof of the inequality by Bertrand's postulate is in the same file.
 This file uses the pigeonholes. The tests are in `LeanBoard/Bonse/Test.lean`.
 -/
 

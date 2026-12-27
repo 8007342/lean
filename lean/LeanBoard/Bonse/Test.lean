@@ -1,4 +1,4 @@
-import LeanBoard.Bonse.Bonse
+import LeanBoard.Bonse.Inequality
 
 /-!
 # Tests for Bonse's inequality and the number 30
