@@ -111,3 +111,75 @@ Non-triviality test: the 2D Taylor–Green vortex `e^(-8π²νt) (sin 2πx cos 2
 
 - Searched at source (sparse/blobless clones, keyword grep): `Protonk/toromi` (`21497d2`), `Protonk/a-pulso` (`2b29e5a`), `TauCetiProject/TauCeti` (`0866f4c`), `AKINTECH-Driven/theorem-b` (`36102a6`), `BenFrohman/periodic-ns-classical-continuation` (`af36bd2`), `lean-dojo/PDEAtlas` (`214af29`).
 - **Not searched in this pass:** `lefttosolve2/open-math-agents` (skipped due to earlier HTTP 429 rate-limit) and Palomar registry (not accessible).
+
+## Next proposal after W, X, Y (Antigravity, 27 December 2026)
+
+Three fresh, pupil-friendly candidates away from flows and primes — **a game (Z), a graph (AA), and a puzzle (AB)** — each roughly 90–190 lines of Lean. **Proposal only — no proof yet.**
+
+| Statement in plain words | Who has it in Lean | Hardest step for us, size | What a first-time reader gains |
+|---|---|---|---|
+| **Z (Game — #1 pick). Fibonacci Nim (Whinihan 1963).** Start with a pile of `n ≥ 2` coins. On the first move take `1` to `n − 1` coins; on every later move take `1` up to **twice** as many coins as the previous player took. Whoever takes the last coin wins. **Theorem:** the first player can force a win if and only if `n` is **not** a Fibonacci number. | None found in local Mathlib v4.37.1 (`Mathlib/Data/Nat/Fib/Zeckendorf.lean` already has Zeckendorf's theorem!), `TauCetiProject/TauCeti` (`28c6021`), `google-deepmind/formal-conjectures` (`624d63e`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), `cslib-community/cslib-frontier` (`40cc929`), `rjwalters/lean-genius` (`cdf4f0f`), `lefttosolve2/open-math-agents` (`db71727`, tree scan), or web search. | Prove the invariant `FibNimWinning n cap ↔ smallestZeck n ≤ cap` for `n, cap ≥ 1`, reusing `Nat.zeckendorf`: taking `k = smallestZeck n = F_j` either empties the pile or leaves next term `≥ F_{j+2} > 2 * F_j = 2 * k`; when `cap < F_j`, every move `k ≤ cap` leaves a smallest term `≤ 2 * k` by a 6-line induction splitting `F_j = F_{j-1} + F_{j-2}`. Setting `cap = n - 1` finishes it. **110–160 lines.** | A row of coins broken into non-adjacent Fibonacci blocks (for `12`: `8 + 3 + 1`): grab the smallest block, and your opponent can never double across the gap to swallow the next block. |
+| **AA (Graph — #2 pick). Every round-robin tournament has a king — and two if no team is undefeated (Landau 1953 / Maurer 1980).** In a nonempty finite league where every pair of distinct teams plays once with no draws, a **king** is a team `u` such that for every other team `v`, either `u` beat `v`, or `u` beat some team `w` who beat `v`. **Theorem:** every team with the most wins is a king; and if no team won every game, there are at least **two** kings. | None found in local Mathlib v4.37.1, `TauCetiProject/TauCeti` (`28c6021`), `google-deepmind/formal-conjectures` (`624d63e`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), `cslib-community/cslib-frontier` (`40cc929`), `rjwalters/lean-genius` (`cdf4f0f`), `lefttosolve2/open-math-agents` (`db71727`, tree scan), or web search. | Pick `u` maximizing out-degree; if some `x ≠ u` is unreachable in `≤ 2` steps, `x` beats `u` and every out-neighbor of `u`, giving `deg⁺(x) ≥ deg⁺(u) + 1`, contradiction. For the second king, take `w` with max out-degree inside `B = {x \| x beats u}`: `w` is a king of `B`, beats `u` in `1` step, and beats every `y` beaten by `u` in `2` steps (`w → u → y`). **90–130 lines.** | A league table drawn as arrows — the top scorer rules in at most two hops, and when nobody goes undefeated, a runner-up inside the upset circle claims a second crown. |
+| **AB (Puzzle — #3 pick). Conway's Soldiers (1961): row 5 is impossible.** Start with any finite army of pegs on the lower half-plane `y ≤ 0` of graph paper. Each move jumps one peg orthogonally over an adjacent peg into an empty square, removing the jumped peg. **Theorem:** no finite sequence of jumps can ever land a peg on row `y = 5` (or higher), whereas rows `1, 2, 3, 4` are all reachable (`2, 4, 8, 20` pegs). | None found in local Mathlib v4.37.1, `TauCetiProject/TauCeti` (`28c6021`), `google-deepmind/formal-conjectures` (`624d63e`, only `Conway99Graph.lean`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), `cslib-community/cslib-frontier` (`40cc929`), `rjwalters/lean-genius` (`cdf4f0f`), `lefttosolve2/open-math-agents` (`db71727`, tree scan), or web search. | Set `r = (√5 − 1) / 2` (`0 < r < 1`, `r² + r = 1`) and weight cell `p` by `r ^ (‖p.1 - t.1‖₁ + ‖p.2 - t.2‖₁)`. Every jump changes total weight by `0` (straight toward `target`), `-r^(d-1)` (crossing an axis), or `r^(d+2) - r^(d+1) - r^d < 0` (away). Any finite set in `{y ≤ 0}` sits in a finite box whose geometric sum is strictly `< r^(t.2) * (1 + r) / (1 - r)² = r^(t.2 - 5) * r * (1 + r) ≤ 1` (since `(1 - r)² = r⁴` and `r + r² = 1`), while `target` alone weighs `1`. **140–190 lines.** | Graph paper split at `y = 0`, glowing with golden-ratio weights radiating from `(0, 5)`: jumps can at best break even, and the entire infinite lower half-plane sums to `1`, so no finite army can ever pay `1` to reach row 5. |
+
+### Statement sketches (no proof yet)
+
+**Z — Fibonacci Nim (Whinihan 1963):**
+
+```lean
+/-- Can the player to move force a win from `n` coins when allowed to take `1..cap`? -/
+def FibNimWinning (n cap : ℕ) : Prop :=
+  ∃ k : ℕ, 1 ≤ k ∧ k ≤ min n cap ∧ ¬ FibNimWinning (n - k) (2 * k)
+termination_by n
+
+theorem fibonacci_nim {n : ℕ} (hn : 2 ≤ n) :
+    FibNimWinning n (n - 1) ↔ ¬ ∃ j : ℕ, n = Nat.fib j
+```
+
+*Test plan:* losing starts `n = 2, 3, 5, 8`; winning starts `n = 4, 6, 7` (with first winning moves `1, 1, 2`).
+
+**AA — Tournament King (Landau 1953 / Maurer 1980):**
+
+```lean
+structure Tournament (V : Type*) where
+  beat : V → V → Prop
+  irrefl : ∀ v, ¬ beat v v
+  total : ∀ u v, u ≠ v → beat u v ∨ beat v u
+  asym : ∀ u v, beat u v → ¬ beat v u
+
+def IsKing {V : Type*} (T : Tournament V) (u : V) : Prop :=
+  ∀ v, v ≠ u → T.beat u v ∨ ∃ w, T.beat u w ∧ T.beat w v
+
+theorem exists_king_of_max_wins {V : Type*} [Fintype V] [Nonempty V]
+    (T : Tournament V) [DecidableRel T.beat] :
+    (∃ u, IsKing T u ∧ ∀ v, (Finset.univ.filter (T.beat v)).card ≤
+      (Finset.univ.filter (T.beat u)).card) ∧
+    ((∀ u, ∃ v, v ≠ u ∧ T.beat v u) → ∃ u w, u ≠ w ∧ IsKing T u ∧ IsKing T w)
+```
+
+*Test plan:* 3-team cycle (all 3 are kings, no undefeated team); 4-team league with one undefeated champion (unique king); 4-team league with no undefeated team (at least 2 kings).
+
+**AB — Conway's Soldiers (1961):**
+
+```lean
+abbrev Cell := ℤ × ℤ
+
+inductive Jump (S S' : Finset Cell) : Prop
+  | step (p d : Cell) (hd : d ∈ ({(1, 0), (-1, 0), (0, 1), (0, -1)} : Finset Cell))
+      (hp : p ∈ S) (hmid : p + d ∈ S) (hland : p + (2 : ℤ) • d ∉ S)
+      (hS' : S' = insert (p + (2 : ℤ) • d) ((S.erase p).erase (p + d))) : Jump S S'
+
+def Reachable : Finset Cell → Finset Cell → Prop := Relation.ReflTransGen Jump
+
+theorem conway_soldiers {S S' : Finset Cell} (hinit : ∀ p ∈ S, p.2 ≤ 0)
+    (hreach : Reachable S S') {target : Cell} (ht : 5 ≤ target.2) :
+    target ∉ S'
+```
+
+*Test plan:* 1-move witness reaching `(0, 1)` from `{(0, -1), (0, 0)}` (`2` pegs); 3-move witness reaching `(0, 2)` from `{(0, -1), (0, 0), (1, 0), (2, 0)}` (`4` pegs).
+
+### Search scope & gaps (27 December 2026)
+
+- **Ruled out by prior art (skipped):** Chomp (`Game Theory Lean`), Wythoff's game (Palomar registry / `Game Theory Lean`), Dirac's theorem (Palomar), Rédei's theorem (`machinemathematics.org`), Friendship Theorem (`Mathlib` `Archive/Wiedijk100Theorems/FriendshipGraphs.lean`).
+- **Pinned commits checked:** local Mathlib `v4.37.1` (`packages/mathlib/Mathlib`), `TauCetiProject/TauCeti` (`28c6021`), `google-deepmind/formal-conjectures` (`624d63e`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), **`cslib-community/cslib-frontier` (`40cc929`)**, `rjwalters/lean-genius` (`cdf4f0f`), `lefttosolve2/open-math-agents` (`db71727`, tree scan — refreshed cleanly, no HTTP 429), plus web search. Zero hits for Z, AA, or AB.
+- **Gaps / not searched:** Palomar registry unreachable directly (only via web search hits); full-text search across Isabelle AFP, HOL Light, Metamath, Rocq, and all of GitHub code not run yet (run the wider search before any site page says "none found").
