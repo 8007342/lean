@@ -198,3 +198,8 @@ a retry loop. Antigravity: throttled for some hours. Codex and Big Pickle: onlin
 | Which flow theorem next, and who has proved it already | A subagent of Claude, `research/lean/flow-candidates.md` on `work/4112-cand`; then Antigravity |
 | Swarm, tasks 2.3 to 2.7 | Codex, as before |
 | The Sperner parity test, `work/4060-ptst` | Big Pickle, one small task |
+
+**Next flow theorems** (`research/lean/flow-candidates.md`). A, a flow with friction comes to rest, then B, trouble can only come early: a second prover of
+Claude, `work/4113-rest`. C, in the plane the greatest spin never grows: Antigravity, `work/4114-spin`. The painting forge has its own part in
+`openspec/changes/proof-format/START.md`. Composition of machines was proved by others before us (`research/lean/composition-prior-art.md`);
+we finish our own proof, and its page must say so.
