@@ -18,6 +18,32 @@ statements with a checked proof that no person has read.
 - **WHEN** a reader is on `/human-needed/example-exists-prime-ge/compare/`
 - **THEN** the menu item has `aria-current="true"`, and on `/human-needed/` it has `aria-current="page"`
 
+### Requirement: A menu that does not grow
+The menu of a page SHALL name only the theorems of the group that the page belongs to. Every other group SHALL be one
+link, with its count, to its list on `/problems/`. So a page SHALL NOT grow with the number of theorems in other groups.
+`/problems/` SHALL name every theorem and problem once, each in its group.
+
+#### Scenario: a page of no group
+- **WHEN** a hundred theorems are added to any group
+- **THEN** the menu on the home page and on every Human Needed page changes only in its counts
+
+#### Scenario: without a script
+- **WHEN** a reader without JavaScript follows a group in the menu
+- **THEN** they arrive at the list of that group on `/problems/`
+
+#### Scenario: with a script
+- **WHEN** a reader opens a group in the menu
+- **THEN** its names appear in the menu, taken from `/problems/`, which is loaded at most once for each page; the page does not move and the
+  focus stays where it was
+
+#### Scenario: find a theorem
+- **WHEN** a reader types into "Find a theorem"
+- **THEN** all theorems of all groups are searched, and the number found is announced
+
+#### Scenario: the list does not load
+- **WHEN** `/problems/` cannot be loaded
+- **THEN** each group still holds a link to its list, and the search says that the list did not load instead of a number
+
 ### Requirement: Landing page for people who know nothing about the project
 `/human-needed/` SHALL say what is wanted, what a reader would do and how long the reading is, before any list. It
 SHALL use the copy of the design, with all numbers computed by the build.
