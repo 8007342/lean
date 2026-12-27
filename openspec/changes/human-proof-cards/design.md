@@ -187,6 +187,10 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `turns` | `show`: `any` or `last` | One picture of a flow and the same with all arrows turned: high and low pressure stay |
 | `same` | | The terms of the equation without friction at one place, forwards and backwards |
 | `stirs` | | With friction: the strength of a flow, of its film run backwards, and of a real flow from the same start |
+| `bars` | | The stirring of sliding layers with friction at five times: it shrinks |
+| `fading` | | Strips of film with friction: the arrows get shorter, and backwards they get longer |
+| `steady` | | Strips of film of a steady wind, forwards and backwards |
+| `squeeze` | | The stirring at the start, at the end, and at the start again, by the factor of `comes_to_rest` twice |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
