@@ -2648,6 +2648,32 @@
       }
     },
     {
+      "id": "peg-solitaire",
+      "title": "Peg solitaire",
+      "status": "statement",
+      "latex": "\\begin{aligned} &\\text{English board, hole } (3,3) \\text{ empty: the last peg can stand in } (3,3), (0,3), (6,3), (3,0), (3,6) \\text{ only} \\\\ &\\text{French board, hole } (3,3) \\text{ empty: never a single peg} \\\\ &\\text{English, hole } (r,c) \\text{ empty: last peg in } (r',c') \\iff 3 \\mid r - r' \\text{ and } 3 \\mid c - c' \\\\ &\\text{French, hole } (r,c) \\text{ empty: some single last peg} \\iff \\text{exactly one of } r, c \\text{ is a multiple of } 3 \\\\ &\\text{and then: last peg in } (r',c') \\iff 3 \\mid r + r' \\text{ and } 3 \\mid c + c' \\end{aligned}",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PegSolitaire.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/PegSolitaire.lean: the two boards, a jump, and what can be reached by jumps. The proofs are in lean/LeanBoard/Solitaire/. Invariant.lean shows why other last holes are impossible. Replay.lean has the program that checks a written game, and Games.lean has the 31 games.",
+      "decl": "PegSolitaire.peg_solitaire",
+      "module": "PegSolitaire",
+      "plain": "Every hole of a board has a peg, except one. A peg jumps in a straight line over the peg next to it, into an empty hole, and the peg that was jumped over is taken away. Can one end with a single peg, and where can it stand? The theorem answers this for every first empty hole, on the English board with 33 holes and on the French board with 37. With the middle empty at the start, the last peg can stand in five holes of the English board. On the French board one can then never end with a single peg.",
+      "known": "The proof by three colours is old and well known. The search for its sources is not finished.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "A short search on 27 December 2026 found no proof in Lean or in Isabelle. A longer search is still running, and this text will change with it. We could not search inside all files of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed the theorem for the case that the middle is empty at the start. Claude, an AI of Anthropic, proved it in Lean and added the parts about all other first holes. A program of ours found the games, and Lean checked every jump.",
+        "links": [
+          {
+            "label": "Our short search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/next-candidates.md",
+            "note": "Section AH, by Antigravity: where it looked, and its sketch of the proof."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
