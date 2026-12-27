@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,14 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three floors with the same flow on each. The arrow is the air that rises: it does the same on every floor." focusable="false">
-<path class="si" d="M16 26 C40 14 56 14 80 26 S120 38 144 26"/>
-<path class="si" d="M16 54 C40 42 56 42 80 54 S120 66 144 54"/>
-<path class="si" d="M16 82 C40 70 56 70 80 82 S120 94 144 82"/>
-<path class="sa" d="M48 90 V8 M42 16 L48 8 L54 16"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>In space, a flow that is the same at every height never breaks down</h1></div></div>
+<figure class="scene"><img src="/art/ns-space-same-height-800.webp" srcset="/art/ns-space-same-height-800.webp 800w, /art/ns-space-same-height.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A tall column of clear rings runs out of the top of the picture. In each ring the same green whirl shows at the same place. The small robot stands on a ladder, and the pink axolotl holds a plumb line."><figcaption>The water may also rise and sink, as long as it does the same at every height. About flows that change with the height the theorem says nothing.</figcaption></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In space, a flow that is the same at every height never breaks down</h1></div>
 <section aria-label="The result in words"><p class="lead">Picture a tall building with the same wind on every floor. At one spot the air may blow north, and also rise. Then it does the same at that spot on every other floor. Take a smooth flow in space of this kind. It repeats in every direction, and no outside force acts. The theorem says that such a flow can go on smoothly for ever. It works with any amount of friction, and also with none. And the flow stays the same on every floor. The level part of the motion is a flow in the plane, and there smooth flows last. It carries the rising and sinking along with it. Most flows in space change with the height, and about those the theorem says nothing.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -383,7 +378,16 @@
 <a href="/p/ns-space-continuation/#decl-halfOpen_energy_le" class="n lemma away" data-n="ns-space-continuation.halfOpen_energy_le"><rect x="155" y="1498" width="152" height="44" rx="6"/><text x="231" y="1517" class="m"><tspan x="231">halfOpen_energy_le</tspan><tspan class="sub" x="231" dy="16">from In space, a flow…</tspan></text></a>
 <a href="#decl-global_of_every_time3" class="n lemma" data-n="ns-space-same-height.global_of_every_time3"><rect x="169" y="690" width="152" height="44" rx="6"/><text x="245" y="709" class="m"><tspan x="245">global_of_every_</tspan><tspan x="245" dy="16">time3</tspan></text></a>
 <a href="/p/ns-space-continuation/#decl-NSOn.pressure_eq" class="n lemma away" data-n="ns-space-continuation.NSOn.pressure_eq"><rect x="169" y="1570" width="152" height="44" rx="6"/><text x="245" y="1589" class="m"><tspan x="245">NSOn.pressure_eq</tspan><tspan class="sub" x="245" dy="16">from In space, a flow…</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (40 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 41. A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#ns-space-same-height">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (40 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 41.</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#ns-space-same-height">Walk through the whole graph</a>, with 4 theorems from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Three floors with the same flow on each. The arrow is the air that rises: it does the same on every floor." focusable="false">
+<path class="si" d="M16 26 C40 14 56 14 80 26 S120 38 144 26"/>
+<path class="si" d="M16 54 C40 42 56 42 80 54 S120 66 144 54"/>
+<path class="si" d="M16 82 C40 70 56 70 80 82 S120 94 144 82"/>
+<path class="sa" d="M48 90 V8 M42 16 L48 8 L54 16"/>
+</svg></div><figcaption class="small">Three floors with the same flow on each. The arrow is the air that rises: it does the same on every floor.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a smooth flow <math><msub><mi>u</mi><mn>0</mn></msub></math> in space, without divergence, that repeats with period <math><mn>1</mn></math> in every direction. Let it be the same at every height: <math><msub><mi>u</mi><mn>0</mn></msub></math> does not depend on the third coordinate <math><msub><mi>x</mi><mn>3</mn></msub></math>. Its third component need not be <math><mn>0</mn></math>, so the fluid may rise and sink. No outside force acts, and the viscosity is any <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>.</p>
 <p>The theorem says that a smooth periodic solution starts from <math><msub><mi>u</mi><mn>0</mn></msub></math> and lasts for all times <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>. It is the same at every height at every time.</p>
 <p>This is known mathematics. Such flows are called <button type="button" class="ref" popovertarget="pv-ref-two-and-a-half" title="Term: Two-and-a-half-dimensional">two-and-a-half-dimensional</button>. <button type="button" class="ref" popovertarget="pv-ref-paper-bardos" title="Paper or source: A paper of 2012 on flows with a symmetry">A paper of 2012</button> says that <button type="button" class="ref" popovertarget="pv-ref-paper-majda-bertozzi" title="Paper or source: The book of Majda and Bertozzi">a book by Majda and Bertozzi</button> reduces them to flows in the plane. We could not open the book, and we do not know who proved it first. With friction, <button type="button" class="ref" popovertarget="pv-ref-paper-oma-height" title="Paper or source: An earlier Lean proof, with friction">a Lean proof</button> was there before ours.</p>
@@ -1525,5 +1529,5 @@ lua scripts/check_proofs.lua</code></pre>
     {p : Space 3 → ℝ → ℝ} (hv : NSOn nu (Icc 0 S) v p) (h0 : IsHeightIndep (v · 0)) :
     ∀ t ∈ Icc 0 S, IsHeightIndep (p · t) := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsHeightIndep" title="Lean definition: IsHeightIndep"><code>IsHeightIndep</code></button></p><p><a href="#decl-pressure_height_indep">Full code, in step 1</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

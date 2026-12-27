@@ -1,0 +1,142 @@
+{
+ "theme": "ns-spin-grows-smooth",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem gives a smooth periodic flow in space without friction and without outside force, for all times, whose greatest spin grows beyond every bound as time goes on, and yet is finite at each time.",
+ "standsFor": {
+  "the felt strips that slide against each other": "layers of the flow that move past each other at different speeds, for ever",
+  "the stripes across them, thin and close where the strips have moved most": "the spin: it grows as the stripes are drawn out",
+  "no strip is torn": "the flow is smooth at every time"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_spin_grows_smooth.py",
+  "sha256": "221b3818b64c814d6eaad23e68ce47277a6d97f50147223689504f2dafbccd22",
+  "run": "blender-python lean/art/tools/blockout_ns_spin_grows_smooth.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-spin-grows-smooth/hero/layout.webp",
+    "sha256": "13f1d8ac27036b4cea47bcf6dc9f8f4de4b2dae2bd74970f6eb858801b98d6e0"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-spin-grows-smooth/hero/layout-bare.webp",
+    "sha256": "becbfea0d2320d49c85b43444fc21cdf6044017314acd71c0336bfcf3d4fd1a1"
+   },
+   "overlay": {
+    "file": "lean/art/ns-spin-grows-smooth/hero/overlay.webp",
+    "sha256": "a328ba02b2b16000b358a4e5de270549e151e7eaf062ff4cb58f77db3f305c21"
+   },
+   "mask": {
+    "file": "lean/art/ns-spin-grows-smooth/hero/mask.webp",
+    "sha256": "49677b570997832f6f3af2ab0264c94be2cd0eeec7117d56f0696c95d53ecc9b"
+   }
+  }
+ },
+ "counts": {
+  "strips": 10,
+  "stripesAcross": 20,
+  "largestShiftM": 0.3,
+  "scarves": 1,
+  "pushers": 1,
+  "partSeen": {
+   "felt0": 1,
+   "felt1": 0.852,
+   "felt2": 0.844,
+   "felt3": 0.837,
+   "felt4": 0.832,
+   "felt5": 0.824,
+   "felt6": 0.817,
+   "felt7": 0.807,
+   "felt8": 0.797,
+   "felt9": 0.799
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "The stripes go on without a gap from strip to strip",
+   "layout": "yes, asserted at all nine cuts: the strips are cut from one sheared sheet",
+   "painting": null
+  },
+  {
+   "what": "Nothing is torn",
+   "layout": "yes: ten whole strips",
+   "painting": null
+  },
+  {
+   "what": "The strips have clearly moved against each other",
+   "layout": "yes, asserted: where they have moved most, by more than two breadths of a stripe between neighbours",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: ten felt strips with 20 magenta stripes across. The table must be empty in the painting. This is growth without end, not a breakdown: the caption must say that the spin is finite at each time.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-spin-grows-smooth/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-spin-grows-smooth/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1871,
+    1872,
+    1873,
+    1874
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright felt maker's workshop in clear even morning light, with white walls and a floor of grey-brown boards, seen from slightly above; on the right behind a low wooden rack with five rolls of plain cream and charcoal felt, on the left a round basket with balls of cream wool. In front stands one large low wooden table with a plain smooth top; the table is completely empty from edge to edge. Behind the table on the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a cream felt coat with thin magenta stripes; it pulls one narrow cream scarf with magenta cross stripes long between both hands. On the right on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; with both hands it holds one wooden pusher with a cross bar and a long thin rod that points to the left. No writing, no digits, no marks, no arrows, no crown. Nothing lies on the table: no cloth, no felt, no carpet, no stripes.",
+   "negative_prompt": "cloth on the table, carpet, stripes on the table, torn cloth, scissors, loom, second scarf, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2161,
+   "verdict": "recommended",
+   "checked": "the stripes of the felt from the exact layer; the strip in the hands has the same stripes",
+   "render": "88bb97d5e8f4b6d9a70fcb57d687d4694985bd41ca0630b6368ad65fce79d6fb",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a328ba02b2b16000b358a4e5de270549e151e7eaf062ff4cb58f77db3f305c21",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "1ed9e613c325c52ed9a946feea366ce00c89b3325aea6976bce8b15e510bcab8"
+  },
+  {
+   "n": 2,
+   "seed": 2162,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "89b265508819a1cc8d1c0f387d1d2fb0fda21791e6e9f27b1fd362ab2a344ea8",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a328ba02b2b16000b358a4e5de270549e151e7eaf062ff4cb58f77db3f305c21",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "c2bab9abd7f8fa0f1d42064cf0f212563099ff8697143faa1169d4b437b0f3bc"
+  }
+ ],
+ "rejected": {
+  "2163": "the strip in the hands has lost its stripes",
+  "2164": "right as well, the strip is pale"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

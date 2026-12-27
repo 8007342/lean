@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,14 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two rings of spin that are linked. A flow without friction can bend and stretch them. It cannot pull them apart." focusable="false">
-<path class="sa" d="M83 32.3 A26 26 0 1 1 76.6 27.3"/>
-<path class="si" d="M77 67.7 A26 26 0 1 1 83.4 72.7"/>
-<path class="sa" d="M33 54 L38 47 L43 54"/>
-<path class="si" d="M117 46 L122 53 L127 46"/>
-</svg></div><div>
-<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>In space, a flow without friction keeps its helicity</h1></div></div>
+<figure class="scene"><img src="/art/ns-space-helicity-800.webp" srcset="/art/ns-space-helicity-800.webp 800w, /art/ns-space-helicity.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Two glass cylinders stand left and right of a mirror. A red ribbon winds upward in each of them, one way in the left one and the other way in the right one. The small robot points a wand at the left one, and the pink axolotl stands behind the right one."></figure><div class="under"><p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In space, a flow without friction keeps its helicity</h1></div>
 <section aria-label="The result in words"><p class="lead">Think of two rings that are linked, like two links of a chain. Bend them, stretch them, move them: as long as neither breaks, they stay linked. In a fluid without friction the same holds for its lines of spin, the lines about which the fluid turns. The flow carries them along and cannot pull them through each other. A single number keeps a record of this. At each place, multiply the speed along the axis of the spin by the size of the spin, and add this up over the box. The sum is called the helicity. The theorem says that it never changes, as long as the flow is smooth. For most flows it is not a count of links. It is more like an average of how much the lines wind around each other. With friction the lines can break and join anew, and then the number can change.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -504,7 +499,16 @@
 <a href="#decl-polar" class="n lemma" data-n="ns-space-helicity.polar"><rect x="459" y="1338" width="152" height="28" rx="6"/><text x="535" y="1357" class="m"><tspan x="535">polar</tspan></text></a>
 <a href="#decl-slice" class="n lemma" data-n="ns-space-helicity.slice"><rect x="309" y="1410" width="152" height="28" rx="6"/><text x="385" y="1429" class="m"><tspan x="385">slice</tspan></text></a>
 <a href="/p/ns-space-continuation/#decl-hasDerivWithinAt_energy_Icc" class="n lemma away" data-n="ns-space-continuation.hasDerivWithinAt_energy_Icc"><rect x="473" y="1410" width="152" height="60" rx="6"/><text x="549" y="1429" class="m"><tspan x="549">hasDerivWithinAt_</tspan><tspan x="549" dy="16">energy_Icc</tspan><tspan class="sub" x="549" dy="16">from In space, a flow…</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (17 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#ns-space-helicity">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (17 lemmas).</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#ns-space-helicity">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two rings of spin that are linked. A flow without friction can bend and stretch them. It cannot pull them apart." focusable="false">
+<path class="sa" d="M83 32.3 A26 26 0 1 1 76.6 27.3"/>
+<path class="si" d="M77 67.7 A26 26 0 1 1 83.4 72.7"/>
+<path class="sa" d="M33 54 L38 47 L43 54"/>
+<path class="si" d="M117 46 L122 53 L127 46"/>
+</svg></div><figcaption class="small">Two rings of spin that are linked. A flow without friction can bend and stretch them. It cannot pull them apart.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take a smooth flow <math><mi>v</mi></math> in space that repeats with period <math><mn>1</mn></math> in every direction. It has no friction and no outside force. Its <button type="button" class="ref" popovertarget="pv-ref-vorticity-space" title="Term: Vorticity in space">vorticity</button> <math><mrow><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi></mrow></math> says how the fluid turns at each point. We look at one number, the <button type="button" class="ref" popovertarget="pv-ref-helicity" title="Term: Helicity">helicity</button></p>
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∫</mo><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">[</mo><mn>0,1</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>3</mn></msup></mrow></msub><mi>v</mi><mo>⋅</mo><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>H(t) = \int_{[0,1)^3} v\cdot\operatorname{curl} v\,dx .</code></pre></details></div>
 <p class="cont">The theorem says that <math><mi>H</mi></math> does not change while the flow stays smooth.</p>
@@ -1497,5 +1501,5 @@ lua scripts/check_proofs.lua</code></pre>
     ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, inner ℝ (v x t) (curl (v · t) x) =
       ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, inner ℝ (v x 0) (curl (v · 0) x) := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Space" title="Lean definition: Space"><code>Space</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-curl" title="Lean definition: curl"><code>curl</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><p><a href="#decl-helicity_conserved_on">Full code, in Conserved.lean</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

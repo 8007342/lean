@@ -1,0 +1,255 @@
+{
+ "theme": "journey",
+ "item": "station-2",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Chapter 2, Fermat's whole numbers. This picture has no theorem.",
+ "standsFor": {
+  "the set squares": "right triangles",
+  "the clocks without digits": "counting round a circle, modulo a number"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json",
+  "lean/art/tools/stations.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_journey_station_2.py",
+  "sha256": "06ec0064884703cba98472c5fc418682df45eb47006af31b94c3cfebbf2a6313",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_journey_station_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/journey/station-2/layout.webp",
+    "sha256": "1a6dbee1fe2d9e8de44315cee0b2f5fb01a0d0e7708c4d9a8e14e46f090abd91"
+   },
+   "layout-bare": {
+    "file": "lean/art/journey/station-2/layout-bare.webp",
+    "sha256": "1434df96b90515161644bab4603f92a3578ee0152323d9036b977c2930c42398"
+   },
+   "overlay": {
+    "file": "lean/art/journey/station-2/overlay.webp",
+    "sha256": "d4ff3b793e959afbf5eadd9dd6d17f7ea4ade5f60eeee1c2e862e9e2ae1b7b28"
+   },
+   "mask": {
+    "file": "lean/art/journey/station-2/mask.webp",
+    "sha256": "7373695498348e66011793376546feb324ab0cda63ea5bac0b7ba3058928d289"
+   }
+  }
+ },
+ "counts": {
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "setSquares": 5,
+  "clocks": 4,
+  "digits": 0,
+  "seen": {
+   "square0": 1,
+   "square1": 0.934,
+   "square2": 1,
+   "square3": 1,
+   "square4": 1,
+   "hour0": 0.959,
+   "minute0": 0.986,
+   "clock-rim0": 0.283,
+   "clock-face0": 0.916,
+   "hour1": 0.968,
+   "minute1": 0.988,
+   "clock-rim1": 0.295,
+   "clock-face1": 0.879,
+   "hour2": 0.989,
+   "minute2": 0.975,
+   "clock-rim2": 0.27,
+   "clock-face2": 0.945,
+   "hour3": 0.957,
+   "minute3": 0.934,
+   "clock-rim3": 0.265,
+   "clock-face3": 0.937
+  },
+  "centre_px": {
+   "square0": [
+    580.3,
+    271.3
+   ],
+   "square1": [
+    600.4,
+    462
+   ],
+   "square2": [
+    360.8,
+    210.3
+   ],
+   "square3": [
+    367.8,
+    431.9
+   ],
+   "square4": [
+    221.8,
+    420.5
+   ],
+   "hour0": [
+    987.2,
+    273.6
+   ],
+   "minute0": [
+    1027.5,
+    268.9
+   ],
+   "clock-rim0": [
+    1016.7,
+    282.4
+   ],
+   "clock-face0": [
+    1005.5,
+    283.9
+   ],
+   "hour1": [
+    979.9,
+    482.2
+   ],
+   "minute1": [
+    975.3,
+    450.6
+   ],
+   "clock-rim1": [
+    996.5,
+    465.9
+   ],
+   "clock-face1": [
+    987.1,
+    469.1
+   ],
+   "hour2": [
+    1251.2,
+    307.4
+   ],
+   "minute2": [
+    1257.8,
+    357.3
+   ],
+   "clock-rim2": [
+    1247,
+    324.1
+   ],
+   "clock-face2": [
+    1236.7,
+    325.5
+   ],
+   "hour3": [
+    1440.5,
+    264.8
+   ],
+   "minute3": [
+    1462.2,
+    253.6
+   ],
+   "clock-rim3": [
+    1456.6,
+    279.7
+   ],
+   "clock-face3": [
+    1451.5,
+    281.7
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "No digits",
+   "layout": "yes: the four clock faces have two hands and nothing else",
+   "painting": null
+  },
+  {
+   "what": "No book and no candle: those belong to Fermat’s margin",
+   "layout": "yes",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting, and compare the rest with the points under mustBeTrue. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the five set squares and the four clocks",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-2/overlay.webp -composite OUT",
+  "limits": "layout-bare does not show these things.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/journey/station-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the corner of an old workshop in morning light, two plain sand coloured walls and a wooden floor. In the middle stands a wooden workbench with two planks. On the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; right of the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim. The walls are empty. No clocks, no tools on the wall, no pictures, no window, no writing, no candle, no book, no crown.",
+   "negative_prompt": "clocks, tools on the wall, pictures, window, numerals, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-2/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2382,
+   "verdict": "recommended",
+   "checked": "set squares and clock faces without digits (exact layer)",
+   "render": "d3e3382e39e20eef3bad4a53654269ec1613514309a82c4462ef9abef4a0b1a3",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d4ff3b793e959afbf5eadd9dd6d17f7ea4ade5f60eeee1c2e862e9e2ae1b7b28",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "4bb6e2c4701df1e6a3b58d9ffddcc896a7eb4b428fb2c243e0f4463be99180d3"
+  },
+  {
+   "n": 2,
+   "seed": 2383,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "3291446dfdbe24f949317d3821c9f5ba374d68911d1822008b5f903331fb8f9e",
+   "overlay": "overlay.webp",
+   "overlaySha256": "d4ff3b793e959afbf5eadd9dd6d17f7ea4ade5f60eeee1c2e862e9e2ae1b7b28",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "e3f2686ed452d7b62b286c311166c350ae2ee7d406e87f6fb2d35370b48d1a52"
+  }
+ ],
+ "rejected": {
+  "2381": "right as well"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

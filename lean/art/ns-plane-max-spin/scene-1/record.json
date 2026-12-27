@@ -1,0 +1,50 @@
+{
+ "theme": "ns-plane-max-spin",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 5 of the page: the bounds must hold at every place. A bound at one place is not kept, because stronger spin can arrive from elsewhere.",
+ "standsFor": {
+  "the warm patch": "the spin; its middle is the greatest spin",
+  "the finger in the cool corner": "one place, where the spin is small now and can grow when the patch arrives"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_plane_max_spin_scene_1.py",
+  "sha256": "a8377e9b0e536a280bc56f1aa9aabd029e1a90c5d55eb439481cd6b13f0623ab",
+  "run": "blender-python lean/art/tools/blockout_ns_plane_max_spin_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-plane-max-spin/scene-1/layout.webp", "sha256": "49afe8bd7111887b3a5110eb84f6c855e6919428c745a8e396cffb54a1c0e911"}
+  }
+ },
+ "counts": {
+ "warmPatches": 1,
+ "fingers": 1,
+ "greatestWarmthOverHero": 0.9,
+ "distanceInTheHeroM": 0.72,
+ "distanceNowM": 0.41,
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The patch comes nearer to the finger", "layout": "yes, asserted: 0.41 m from it, in the hero 0.72 m; the finger is still in cool water", "painting": null},
+  {"what": "The patch is not hotter than before", "layout": "yes, asserted: its greatest warmth is 0.9 of that in the hero, and it is a little wider", "painting": null}
+ ],
+ "checkThePainting": "This picture has no exact layer: the patch and the tiles are painted, as in the hero. Look for one patch, strongest in its middle, near the finger but not at it, and not redder than in the hero. One picture cannot show the drift, so the caption must say that the patch comes towards the finger. It must also keep the plane: in space the theorem is false.",
+ "overlay": null,
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-max-spin/scene-1/layout.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2131, 2132, 2133, 2134],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a bright old bath house at noon, with cool white light from above, pale blue walls, stone floor slabs, a wooden bench with rolled cloths and a basket, green plants in terracotta pots. In front lies a wide shallow pool with a white marble rim, no deeper than a finger, and its floor of small square blue tiles shows clearly through the thin water everywhere. One soft warm red patch lies in the water in the left half of the pool, strongest in its middle tile and fading to blue on all sides. The left back corner of the pool is cool and blue. Behind this corner stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim; it reaches down and dips the tip of one finger into the blue corner. On the back rim in the middle stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks at the red patch. No writing, no digits, no marks, no arrows, no crown. The water is perfectly still: no rings, no ripples, no drops, no mirror picture. The stone floor is dry and clean. No thermometer, no slate, no fire, no tap, no kettle, no paddle wheel, no leaves.",
+   "negative_prompt": "thermometer, slate, blackboard, second red patch, lava, fire, flames, tap, kettle, deep water, rings, ripples, paddle wheel, pinwheel, yellow leaves, arrow, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

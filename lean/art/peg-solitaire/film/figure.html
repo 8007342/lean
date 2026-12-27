@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A whole game of peg solitaire</title>
+<style>body{margin:0 auto;max-width:60rem;padding:1rem;font:1.1rem/1.5 system-ui} .film{margin:0} .film video{display:block;width:100%;height:auto;aspect-ratio:960/600}
+.film button{min-width:3rem;min-height:3rem;font:inherit} .film output{padding:0 1rem;font-variant-numeric:tabular-nums}</style>
+<!-- Made by lean/art/tools/film_encode.py. The figure below is what a page needs, with film.js. -->
+<figure class="film" data-fps="24" data-stops="0 59 89 119 149 179 231 261 291 321 351 403 433 463 493 523 575 605 635 665 695 747 777 807 837 867 919 949 979 1009 1039 1129">
+  <video controls muted playsinline preload="none" width="960" height="600" poster="poster.webp" aria-describedby="film-text">
+    <source src="film-960.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'>
+    <source src="film-960.h264.mp4" type='video/mp4; codecs="avc1.640028"'>
+  </video>
+  <p><button type="button" data-step="-1" aria-label="One jump back">◀</button><output aria-live="polite"></output><button type="button" data-step="1" aria-label="Next jump">▶</button></p>
+  <p data-failed role="status" hidden>The film could not be loaded. The jumps are written below.</p>
+  <figcaption id="film-text">32 marbles lie in 33 hollows, and only the middle is empty. In 31 jumps, each over a neighbour that is then taken away, 31 marbles go to the tray. The last one lies in the middle.
+    <details><summary>The jumps in words</summary><p>A hollow is (row, column), counted from 0; row 0 is the far one.</p><ol>
+      <li>(5, 3) over (4, 3) to (3, 3)</li>
+      <li>(4, 1) over (4, 2) to (4, 3)</li>
+      <li>(6, 2) over (5, 2) to (4, 2)</li>
+      <li>(6, 4) over (6, 3) to (6, 2)</li>
+      <li>(3, 2) over (4, 2) to (5, 2)</li>
+      <li>(6, 2) over (5, 2) to (4, 2)</li>
+      <li>(3, 0) over (3, 1) to (3, 2)</li>
+      <li>(4, 3) over (4, 2) to (4, 1)</li>
+      <li>(4, 0) over (4, 1) to (4, 2)</li>
+      <li>(4, 5) over (4, 4) to (4, 3)</li>
+      <li>(2, 4) over (3, 4) to (4, 4)</li>
+      <li>(0, 4) over (1, 4) to (2, 4)</li>
+      <li>(5, 4) over (4, 4) to (3, 4)</li>
+      <li>(0, 2) over (0, 3) to (0, 4)</li>
+      <li>(2, 4) over (3, 4) to (4, 4)</li>
+      <li>(2, 6) over (2, 5) to (2, 4)</li>
+      <li>(3, 6) over (3, 5) to (3, 4)</li>
+      <li>(4, 3) over (4, 4) to (4, 5)</li>
+      <li>(4, 6) over (4, 5) to (4, 4)</li>
+      <li>(3, 2) over (4, 2) to (5, 2)</li>
+      <li>(1, 2) over (2, 2) to (3, 2)</li>
+      <li>(2, 0) over (2, 1) to (2, 2)</li>
+      <li>(3, 4) over (2, 4) to (1, 4)</li>
+      <li>(0, 4) over (1, 4) to (2, 4)</li>
+      <li>(2, 2) over (3, 2) to (4, 2)</li>
+      <li>(5, 2) over (4, 2) to (3, 2)</li>
+      <li>(2, 3) over (2, 4) to (2, 5)</li>
+      <li>(3, 2) over (3, 3) to (3, 4)</li>
+      <li>(4, 4) over (3, 4) to (2, 4)</li>
+      <li>(2, 5) over (2, 4) to (2, 3)</li>
+      <li>(1, 3) over (2, 3) to (3, 3)</li>
+    </ol></details>
+  </figcaption>
+</figure>
+<script src="../../tools/film.js" defer></script>
+</html>

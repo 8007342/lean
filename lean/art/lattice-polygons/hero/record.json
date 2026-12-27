@@ -1,0 +1,238 @@
+{
+ "theme": "lattice-polygons",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: a regular polygon whose corners all have whole or fractional coordinates is a square. No other regular polygon fits on the crossings of a square net.",
+ "standsFor": {
+  "the net of cords": "graph paper. The crossings are the points with whole coordinates",
+  "the four red rods with a weight on each corner": "the square (0, 0), (3, 1), (2, 4), (-1, 3) of the statement, moved to (4, 1)",
+  "the blue frame with eight sides": "a regular octagon. It fits on no net, so it is held up"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/LatticePolygons.lean",
+  "lean/explain/lattice-polygons.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_lattice_polygons.py",
+  "sha256": "0dc44d1bef827381b3727d00376419cb92cb2700d44b158ea6298ca54b304b94",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_lattice_polygons.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/lattice-polygons/hero/layout.webp",
+    "sha256": "d1cf480486d9c085df6392a6dd32930d5fb3d41486b22d4d1c2c03c8797416fe"
+   },
+   "layout-bare": {
+    "file": "lean/art/lattice-polygons/hero/layout-bare.webp",
+    "sha256": "a71e2a1893f0c8fc58a0de02daa144f357fcaa4a57021887e3194d8c009ac9b1"
+   },
+   "overlay": {
+    "file": "lean/art/lattice-polygons/hero/overlay.webp",
+    "sha256": "025b1d7863239e905f3af60a7b2420c5e351a3bf12079659fbe6999ac78070a4"
+   },
+   "mask": {
+    "file": "lean/art/lattice-polygons/hero/mask.webp",
+    "sha256": "af6182c8c9187963527f974dc57f9d5ba3f6e3bac9965afa5240ab62539f5cef"
+   }
+  }
+ },
+ "counts": {
+  "cords": [
+   13,
+   8
+  ],
+  "rodsOfTheSquare": 4,
+  "weights": 4,
+  "sidesOfTheFrame": 8,
+  "looseRods": 3,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "cords": [
+   13,
+   8
+  ],
+  "corners": [
+   [
+    4,
+    1
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    3,
+    4
+   ]
+  ],
+  "corner_px": [
+   [
+    598.2,
+    885.5
+   ],
+   [
+    868.7,
+    815.3
+   ],
+   [
+    782.8,
+    633.3
+   ],
+   [
+    538.1,
+    689.5
+   ]
+  ],
+  "sidesOfTheFrame": 8,
+  "seen": {
+   "rod0": 0.857,
+   "rod1": 0.818,
+   "rod2": 0.858,
+   "rod3": 0.816,
+   "weight0": 0.996,
+   "weight1": 0.98,
+   "weight2": 0.92,
+   "weight3": 0.936,
+   "octa0": 0.986,
+   "octa1": 0.985,
+   "octa2": 0.987,
+   "octa3": 0.986,
+   "octa4": 0.988,
+   "octa5": 0.987,
+   "octa6": 0.983,
+   "octa7": 0.984,
+   "cordc0": 0.928,
+   "cordc1": 0.928,
+   "cordc2": 0.929,
+   "cordc3": 0.857,
+   "cordc4": 0.818,
+   "cordc5": 0.872,
+   "cordc6": 0.838,
+   "cordc7": 0.855,
+   "cordc8": 0.931,
+   "cordc9": 0.931,
+   "cordc10": 0.929,
+   "cordc11": 0.929,
+   "cordc12": 0.929,
+   "cordr0": 0.942,
+   "cordr1": 0.912,
+   "cordr2": 0.864,
+   "cordr3": 0.91,
+   "cordr4": 0.899,
+   "cordr5": 0.87,
+   "cordr6": 0.942,
+   "cordr7": 0.94
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The net has equal square gaps",
+   "layout": "yes: 13 cords one way and 8 the other, all at the same distance",
+   "painting": null
+  },
+  {
+   "what": "All four corners of the square are on crossings: from one to the next it is three gaps one way and one gap the other way",
+   "layout": "yes, at (4, 1), (7, 2), (6, 5), (3, 4), column first, from the near left. The program checks that all sides are equal and all angles right; 0.816 or more of each rod and weight is seen",
+   "painting": null
+  },
+  {
+   "what": "The eight-sided frame does not lie on the net",
+   "layout": "yes: it is a regular octagon, and Mācron holds it up on a long handle, behind the net",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. The painted ground inside the wooden frame must be plain stone: painted cords, rods or a grid beside the exact ones reject the candidate. The handle must end at the lower left corner of the octagon. One tail; the gills are partly behind the octagon, three on each side.",
+ "overlay": {
+  "what": "21 cords, 4 rods, 4 weights and the 8 sides of the octagon",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/lattice-polygons/hero/overlay.webp -composite OUT",
+  "limits": "The octagon lies over the figure of Tlatoāni. If the painting moves the head, reject it. The shadows of the cords on the stones are not in the overlay. The rim of the board is in the overlay too, about four pixels wider on the outside than in layout-bare, so that it covers a rim that the painter moved. The same holds for its short legs.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/lattice-polygons/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the sunny corner of a courtyard at high summer noon, with strong light from above. The ground is large warm grey paving stones; at the back is a low cream wall with a terracotta foot, and two green plants in terracotta pots. In front lies one large empty rectangular frame of thin brown wood on four very short legs; inside it one sees only the paving stones. Behind the frame stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right, and a loose cream tunic with teal stepped trim. It wears a wide straw hat with a brick red band and looks at us. At its left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; it holds one long thin wooden stick that points up to the right. On the ground at the right lie three thin brick red rods. No net, no grid, no cords, no ropes, no threads, no wires, nothing in front of the axolotl, no window, no hoop, no triangle, no trees, no writing, no candle, no book, no crown.",
+   "negative_prompt": "net, grid, mesh, cords, ropes, threads, wires, fence, window, hoop, polygon, triangle, chessboard, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/lattice-polygons/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1954,
+   "verdict": "recommended",
+   "checked": "all four corners of the red square on crossings, the blue octagon is held up (exact layer); three spare rods",
+   "render": "51f87c0a1d10a9106f543348d416f71a9713b8251391f4d94e1bb09d072fbfe2",
+   "overlay": "overlay.webp",
+   "overlaySha256": "025b1d7863239e905f3af60a7b2420c5e351a3bf12079659fbe6999ac78070a4",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "d797a306ca332867b16d6ca0992fa36acf58edc74b7fb284be4a277556e0f39b"
+  },
+  {
+   "n": 2,
+   "seed": 1951,
+   "verdict": "right",
+   "checked": "as candidate 1; a second bar along the near edge of the frame",
+   "render": "091e481929ab941afa8ef2b5aed5a88f253637d8a1dc3cbe181bdb066bdbfe57",
+   "overlay": "overlay.webp",
+   "overlaySha256": "025b1d7863239e905f3af60a7b2420c5e351a3bf12079659fbe6999ac78070a4",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "fd25d7710dc66b838d91cc24bc55d0af39fcf7c36d1e2924c4b896b03016591e"
+  }
+ ],
+ "rejected": {
+  "1952": "five spare rods, a second bar",
+  "1953": "a second bar along the near edge"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

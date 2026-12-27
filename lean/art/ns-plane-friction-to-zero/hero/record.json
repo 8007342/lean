@@ -1,0 +1,133 @@
+{
+ "theme": "ns-plane-friction-to-zero",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: for a smooth periodic start in the plane and a time T there is one number C for all viscosities ν ≥ 0, so that up to the time T the integral of the squared distance between the flow with viscosity ν and the flow without friction is at most C ν².",
+ "standsFor": {
+  "three trays: syrup, thin oil, bare glass": "three viscosities, the last one 0",
+  "the three traces from the same start": "the three flows. The theorem bounds their distance in the square mean over one box, not at every single point; the caption must say so",
+  "the tracing paper with the last two traces": "little friction: the flows nearly cover each other, up to the time T"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_plane_friction_to_zero.py",
+  "sha256": "b75f357af98a60a19b303e959672ebcbdcf82741269421ea1a55b067c27b5520",
+  "run": "blender-python lean/art/tools/blockout_ns_plane_friction_to_zero.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-plane-friction-to-zero/hero/layout.webp",
+    "sha256": "2be8093110122b1754f7256a878f8d2ea9718fefad53a4a75f4067d58afb12f6"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-plane-friction-to-zero/hero/layout-bare.webp",
+    "sha256": "6ca9f17cfb570069274219498ec3a045b169d09679e9a463c97f997df84b5532"
+   },
+   "overlay": {
+    "file": "lean/art/ns-plane-friction-to-zero/hero/overlay.webp",
+    "sha256": "630fd053c2508a5bc899562c91913d94575c50fb5c11f3cb34e09a0af6779f4a"
+   },
+   "mask": {
+    "file": "lean/art/ns-plane-friction-to-zero/hero/mask.webp",
+    "sha256": "48d5f672b49528342958e64b3a090d074c1209e8aa851bfc3f72489b7837654e"
+   }
+  }
+ },
+ "counts": {
+  "trays": 3,
+  "traces": 3,
+  "pucks": 3,
+  "farthestFromGlassM": {
+   "syrup": 0.353,
+   "oil": 0.039,
+   "glass": 0
+  },
+  "partSeen": {
+   "trace-syrup": 0.957,
+   "puck-syrup": 0.715,
+   "trace-oil": 0.966,
+   "puck-oil": 0.71,
+   "trace-glass": 0.96,
+   "puck-glass": 0.713,
+   "copy-oil": 0.946,
+   "copy-glass": 0.87,
+   "paper": 0.946
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "Three trays, three traces, the same start",
+   "layout": "yes, asserted",
+   "painting": null
+  },
+  {
+   "what": "Ordered by thinness, each trace is closer to the glass trace than the one before, at every place along the tray",
+   "layout": "yes, asserted at 100 places: the trace in oil is less than a fifth as far from it as the trace in syrup",
+   "painting": null
+  },
+  {
+   "what": "No two traces are drawn as exactly equal",
+   "layout": "yes, asserted",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the trays are empty of traces and the hands hold nothing, and lay overlay.webp over the painting: three traces with their starts and pucks, and the sheet with the last two traces. Each trace must lie in its own tray, and the sheet between the hands. Three trays, no fourth.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-plane-friction-to-zero/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-friction-to-zero/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1851,
+    1852,
+    1853,
+    1854
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden workshop on a cold clear winter morning, with low pale sun, plank walls and a plank floor. On a long dark wooden table lie exactly three long flat trays side by side, running away from the viewer: the left one has a wooden rim and a smooth level layer of dark amber syrup, the middle one has a wooden rim and a smooth level layer of thin straw-yellow oil, the right one is a plain pale blue polished glass plate without a rim. Their surfaces are smooth, plain and empty. On the right behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, with a long knitted scarf in cream and teal; it holds both hands up in front of the chest, as if to hold something flat between them; the hands are empty. On the left on the corner of the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one small brass oil can with a thin spout. No writing, no digits, no marks, no arrows, no crown. Nothing lies on the trays: no lines, no pucks, no drops, no rings, no ripples. No fourth tray, no ice, no jar.",
+   "negative_prompt": "lines on the trays, puck, drops, rings, ripples, ice, honey jar, fourth tray, paper with writing, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2144,
+   "verdict": "recommended",
+   "checked": "the trays from the exact layer; nothing extra",
+   "render": "ba9875e6045914958f92ff391c7af6b7322bdd6bd1db803bfcac9b1713339623",
+   "overlay": "overlay.webp",
+   "overlaySha256": "630fd053c2508a5bc899562c91913d94575c50fb5c11f3cb34e09a0af6779f4a",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "e9821900d04cfd399ef64b2c3bf9258fa3246f30dafc08af66454a09bdb60ae0"
+  }
+ ],
+ "rejected": {
+  "2143": "whirls near the edges",
+  "2141, 2142": "threads like straw in the tray of oil"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

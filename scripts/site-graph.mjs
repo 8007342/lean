@@ -340,7 +340,11 @@ export function localGraph(problem) {
   const link = (n) => (n.kind === 'context' ? `/graph/#${n.id}` : n.p === t.p ? `#decl-${n.name}` : n.kind === 'theorem' ? `/p/${n.p.id}/` : n.href);
   const own = [...t.map.values()].filter((n) => n.kind === 'lemma' && n.p === t.p).length, named = [...t.map.values()].filter((n) => n.kind === 'mathlib').length;
   return `<div class="glocal">${two((wide) => mapOf(t, { mathlib: false, link, wide }))}
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? 'A line like this <span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)}</li>${t.context.length ? `
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>` : ''}
+</ul>
+<p class="small"><a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
 }
 
 // ---- the words ----------------------------------------------------------------------------------------------
@@ -416,8 +420,8 @@ const LEGEND = `<ul class="glegend">
 <li><svg viewBox="0 0 34 22" aria-hidden="true"><rect class="here" x="2" y="3" width="30" height="16" rx="5"/></svg>${origin('here')} our theorem or lemma: known mathematics, with a Lean proof written here</li>
 <li><svg viewBox="0 0 34 22" aria-hidden="true"><rect class="lib" x="2" y="3" width="30" height="16"/></svg>${origin('known')} a theorem of Mathlib, Lean’s mathematics library. It hangs below the box whose proof uses it.</li>
 <li><svg viewBox="0 0 34 22" aria-hidden="true"><rect class="ctx" x="2" y="3" width="30" height="16" rx="8"/></svg>${origin('known')} context: a famous problem or an older result. It is not proved here.</li>
-<li><svg viewBox="0 0 34 22" aria-hidden="true"><path class="lo" d="M17 0V14"/><path class="ah" d="M17 21l-4 -7h8z"/></svg><strong>Logic.</strong> The proof above uses the theorem below. Lean recorded this.</li>
-<li><svg viewBox="0 0 34 22" aria-hidden="true"><path class="co" d="M17 0V22"/></svg><strong>Context.</strong> The two belong together. This is no proof of anything. We wrote these lines by hand.</li>
+<li><svg viewBox="0 0 34 22" aria-hidden="true"><path class="lo" d="M17 0V14"/><path class="ah" d="M17 21l-4 -7h8z"/></svg><strong>Solid line: logic.</strong> The proof above uses the theorem below. Lean recorded this.</li>
+<li><svg viewBox="0 0 34 22" aria-hidden="true"><path class="co" d="M17 0V22"/></svg><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything. We wrote these lines by hand.</li>
 </ul>`;
 
 export function graphPage(shell) {

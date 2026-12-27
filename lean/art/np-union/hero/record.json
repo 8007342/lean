@@ -1,0 +1,211 @@
+{
+ "theme": "np-union",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: if A and B are in NP, then \"A or B\" and \"A and B\" are in NP too.",
+ "standsFor": {
+  "the two brass doors": "the checkers of A and of B",
+  "a note": "a certificate",
+  "the flat and the round mark": "the extra bit that says whose certificate it is",
+  "the box with two compartments": "for \"and\" both certificates are there"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/NPUnion.lean",
+  "lean/explain/np-union.md",
+  "tools/figures/np-union-hints.lua"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_np_union.py",
+  "sha256": "4227a453aafdde24213ed0824a608800c60f9a947699340caa52fb24b8291f8e",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_np_union.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/np-union/hero/layout.webp",
+    "sha256": "a2c89713b02d543d774b4f058ee77a2e76e3510ffc8e4f0e2d487759a3aedff4"
+   },
+   "layout-bare": {
+    "file": "lean/art/np-union/hero/layout-bare.webp",
+    "sha256": "8ad317c0d9dbf3e1802a70f29d1947a589110d75ffbaed9312de6cd4395443df"
+   },
+   "overlay": {
+    "file": "lean/art/np-union/hero/overlay.webp",
+    "sha256": "3e64b924caaf5035c56480cf0406d6a23623e599eb37a83e05ab0ee5db699d8c"
+   },
+   "mask": {
+    "file": "lean/art/np-union/hero/mask.webp",
+    "sha256": "6914aa7cc1e130701b0c92fe0822a5d364716778d79600ac6338f640dde84b68"
+   }
+  }
+ },
+ "counts": {
+  "doors": 2,
+  "notes": 2,
+  "marks": 2,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "doors": 2,
+  "notes": 2,
+  "marks": {
+   "flat": {
+    "door": "flat",
+    "note": "flat"
+   },
+   "round": {
+    "door": "round",
+    "note": "round"
+   }
+  },
+  "seen": {
+   "door-flat": 0.951,
+   "sign-flat": 1,
+   "door-round": 0.916,
+   "sign-round": 1,
+   "note-flat": 0.887,
+   "mark-flat": 1,
+   "note-round": 0.843,
+   "mark-round": 1
+  },
+  "centre_px": {
+   "door-flat": [
+    704.4,
+    230.5
+   ],
+   "sign-flat": [
+    704,
+    202.5
+   ],
+   "door-round": [
+    907.8,
+    231.6
+   ],
+   "sign-round": [
+    909.2,
+    202.8
+   ],
+   "note-flat": [
+    717.2,
+    654.6
+   ],
+   "mark-flat": [
+    717,
+    637.5
+   ],
+   "note-round": [
+    900.4,
+    655.4
+   ],
+   "mark-round": [
+    900.9,
+    637.4
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Two doors and two notes",
+   "layout": "yes",
+   "painting": null
+  },
+  {
+   "what": "Each mark has the form of the sign on one door",
+   "layout": "yes: a flat bar and a round disc, each on one door and on one note, drawn by the same function",
+   "painting": null
+  },
+  {
+   "what": "The two marks are different",
+   "layout": "yes, in form and in colour",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. A third door, a third note, or writing on a note rejects the candidate. Nothing may suggest that P versus NP is settled.",
+ "overlay": {
+  "what": "the two doors with their signs, and the two notes with their marks",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/np-union/hero/overlay.webp -composite OUT",
+  "limits": "In layout-bare the doors have no signs, and the box is empty.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/np-union/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the parcel window of a greenhouse post room at night, warm lamp light inside. On the dark blue wall is one window with a wooden frame and a starry night sky at the left, and right of it two small plain brass doors side by side, both closed. In front stands one long wooden counter with one small open wooden box with two empty compartments. Behind the counter at the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, its tail is hidden behind the table, and it wears a loose cream tunic with teal stepped trim under a night blue apron. On the counter at the left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; it lifts a wooden stamp with brass ends. No paper in the box, no signs on the doors, no third door, no keyhole, no envelope, no writing, no candle, no book, no crown.",
+   "negative_prompt": "paper, envelope, signs on the doors, third door, keyhole, open door, ribbon, scissors, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/np-union/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2263,
+   "verdict": "recommended",
+   "checked": "both papers and both signs from the exact layer; one lamp",
+   "render": "f99384e80aacbe10d4a489f62dea8841f85e53e953455b44be958fe30510a190",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3e64b924caaf5035c56480cf0406d6a23623e599eb37a83e05ab0ee5db699d8c",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "2f2a2aec120c4a3399ae45ef2bfa10308cc05540302e0089de0166fe892b7be8"
+  },
+  {
+   "n": 2,
+   "seed": 2262,
+   "verdict": "right",
+   "checked": "as candidate 1; the lamp is above the picture",
+   "render": "efb309777cd3f7fa29afd650ef5e8f30f473653a3c2395e29dfd47475cb83e1a",
+   "overlay": "overlay.webp",
+   "overlaySha256": "3e64b924caaf5035c56480cf0406d6a23623e599eb37a83e05ab0ee5db699d8c",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "18b5f3f709f00ea566e92eeec351e5b54fbb4e745bcfdf58941dfc85929e25ec"
+  }
+ ],
+ "rejected": {
+  "2261": "an odd mouth",
+  "2264": "spots on the wall"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "theme": "ns-film-backwards",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: take a smooth periodic flow without friction and without outside force on the times from 0 to T. Its film run backwards, with every velocity turned round, is again a flow that obeys the same equations, with the same pressure as in the picture.",
+ "standsFor": {
+  "the strip with three pictures of one wave": "the flow at three times",
+  "the crank": "time, which can be turned both ways",
+  "the wave on the wall": "one moment of the film: it does not show which way the film runs"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_film_backwards.py",
+  "sha256": "1bd4288fb0a4b01e054232eb662f21f103a8bbf48e3eb2122986f80ca5f9a557",
+  "run": "blender-python lean/art/tools/blockout_ns_film_backwards.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-film-backwards/hero/layout.webp",
+    "sha256": "ce1b56ceed7b212927709286035b5b25d157fe8486ce4949b7d7e40b87882705"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-film-backwards/hero/layout-bare.webp",
+    "sha256": "70783d73856bdcd43bf715ac980e5fef7bcbeff471ee85ae49282db9b56b082a"
+   },
+   "overlay": {
+    "file": "lean/art/ns-film-backwards/hero/overlay.webp",
+    "sha256": "2af561878441e882c344b0951b022c8bee1ed35d51f89b10b0e7b93fc2b64fa0"
+   },
+   "mask": {
+    "file": "lean/art/ns-film-backwards/hero/mask.webp",
+    "sha256": "fba5d5a2cbb7a88835183418baee30633a7330ec1853fc8cdd2a1a3e24f43196"
+   }
+  }
+ },
+ "counts": {
+  "picturesOnTheStrip": 3,
+  "stepDegrees": 50,
+  "wavesInOnePicture": 1.5,
+  "wallShowsPicture": 2,
+  "lanterns": 1,
+  "cranks": 1,
+  "partSeen": {
+   "wave-wall": 0.969,
+   "wave0": 0.962,
+   "wave1": 0.96,
+   "wave2": 0.961
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "The three pictures on the strip show the same wave, moved along a little each time",
+   "layout": "yes, asserted: one sine, moved by 50 degrees from picture to picture",
+   "painting": null
+  },
+  {
+   "what": "Nothing on the wall shows which way the film runs",
+   "layout": "yes, asserted: the wave looks the same in a mirror, and the wall shows the middle picture of the three",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the panel on the wall is empty and the hands hold nothing, and lay overlay.webp over the painting: the wall picture with its wave, and the whole strip with its three pictures. The strip must reach from hand to hand, and the picture must lie inside the grey panel. No arrow, no foam or breaking crest, no numbers on the film.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-film-backwards/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-film-backwards/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1821,
+    1822,
+    1823,
+    1824
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a dark quiet room with walls of slate grey planks and a dark floor, lit only by an old projector lantern, with a little dust in its pale beam, a shelf with closed round silver film cans, an empty bench. On the back wall hangs one large plain grey panel, empty. In front of it stands a wooden table, and on it one old tin projector lantern with a chimney and a brass lens towards the wall. On the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a long slate grey coat with the collar turned up over a cream tunic; it stretches both hands forward in front of the chest, as if to hold something flat between them; the hands are empty. On the table beside the lantern stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one hand holds the crank of the lantern. No writing, no digits, no marks, no arrows, no crown. The panel on the wall is empty and plain. No film strip, no picture. No clock, no mirror, no cup, no screen with people.",
+   "negative_prompt": "waves, water, clock, mirror, cup, glass, breaking wave, foam, people on the screen, second lantern, film reel in motion, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2114,
+   "verdict": "recommended",
+   "checked": "the screen and the strip from the exact layer; the light comes out of the lens and goes to the screen",
+   "render": "c1219d81d138dace0d676bb6569fe8c9fdd0ac9824b7efde9901e97c3cd151e9",
+   "overlay": "overlay.webp",
+   "overlaySha256": "2af561878441e882c344b0951b022c8bee1ed35d51f89b10b0e7b93fc2b64fa0",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "e2190acf950eec5be1c57550dd47db8946caab2c90979bc0ae8450d2ba686611"
+  }
+ ],
+ "rejected": {
+  "2111 to 2113": "the light leaves the lamp through the chimney and misses the screen"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

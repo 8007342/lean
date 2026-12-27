@@ -1,0 +1,197 @@
+{
+ "theme": "example-exists-prime-ge",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The claim of the page: for every n there is a prime at n or after it. Somebody else chooses the stone.",
+ "standsFor": {
+  "the stones from the left": "1, 2, 3 and so on",
+  "the glowing stones": "the primes, computed",
+  "the white pebble": "the number that the reader picks, here 8"
+ },
+ "source": [
+  "lean/explain/example-exists-prime-ge.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_example_exists_prime_ge_scene_1.py",
+  "sha256": "e6e4433f89f8dd59586083a6a8d03329f0bf8756445f727884f1f7ba884d0a8f",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_example_exists_prime_ge_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/example-exists-prime-ge/scene-1/layout.webp",
+    "sha256": "6afa026f6d8f1e53e7140ee293a6dbcc78e8bcb986235e3942c315b7d06ae352"
+   },
+   "layout-bare": {
+    "file": "lean/art/example-exists-prime-ge/scene-1/layout-bare.webp",
+    "sha256": "afaa748604919c4abf6a0e19df51b958633d9b0fef2bfdf3aa4b4979d28c083f"
+   },
+   "overlay": {
+    "file": "lean/art/example-exists-prime-ge/scene-1/overlay.webp",
+    "sha256": "2828ff45b6ba8d0e616374ad1d89445e869effbc0bf38517a5390bb2ef9b0f32"
+   },
+   "mask": {
+    "file": "lean/art/example-exists-prime-ge/scene-1/mask.webp",
+    "sha256": "97587d954a9db66c02922c7267fb75a0faeaf4079e2a08244cb72f7a0202e618"
+   }
+  }
+ },
+ "counts": {
+  "pebbles": 1,
+  "stonesMeasured": 13,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "pebbles": 1,
+  "pebbleOnStone": 8,
+  "glows": false,
+  "nextGlowing": 11,
+  "glowingUpTo13": [
+   2,
+   3,
+   5,
+   7,
+   11,
+   13
+  ],
+  "seen": {
+   "stone1": 0.996,
+   "stone2": 0.956,
+   "stone3": 0.955,
+   "stone4": 0.999,
+   "stone5": 0.955,
+   "stone6": 1.0,
+   "stone7": 0.948,
+   "stone8": 0.889,
+   "stone9": 0.96,
+   "stone10": 0.999,
+   "stone11": 0.938,
+   "stone12": 1.0,
+   "stone13": 0.936,
+   "pebble": 1.0
+  },
+  "centre_px": {
+   "stone1": [
+    55.3,
+    597.2
+   ],
+   "stone2": [
+    167.7,
+    594.8
+   ],
+   "stone3": [
+    281.0,
+    589.9
+   ],
+   "stone4": [
+    393.4,
+    581.5
+   ],
+   "stone5": [
+    501.6,
+    566.6
+   ],
+   "stone6": [
+    603.5,
+    548.9
+   ],
+   "stone7": [
+    695.6,
+    525.0
+   ],
+   "stone8": [
+    775.5,
+    500.8
+   ],
+   "stone9": [
+    843.4,
+    470.9
+   ],
+   "stone10": [
+    895.1,
+    440.3
+   ],
+   "stone11": [
+    934.6,
+    409.4
+   ],
+   "stone12": [
+    961.8,
+    380.5
+   ],
+   "stone13": [
+    978.6,
+    351.9
+   ],
+   "pebble": [
+    776.4,
+    486.1
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Exactly one pebble",
+   "layout": "yes, on stone 8",
+   "painting": null
+  },
+  {
+   "what": "The stone under it does not glow",
+   "layout": "yes: 8 is not a prime",
+   "painting": null
+  },
+  {
+   "what": "A glowing stone further along, and none between is hidden",
+   "layout": "yes: 9, 10 and 11 are seen, and 11 is the next one that glows",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. A second pebble, or a stone that glows besides those of the overlay, rejects the candidate.",
+ "overlay": {
+  "what": "the first 13 stones, the shine round the primes, and the pebble",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/example-exists-prime-ge/scene-1/overlay.webp -composite OUT",
+  "limits": "The hand of Tlatoāni stands in front of stone 8 and is cut out of the overlay. The stones after 13 are not in the overlay.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/example-exists-prime-ge/scene-1/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a dark meadow at dusk with a few tufts of grass, a deep teal sky and a band of orange light on the horizon. A row of flat round stones runs from the lower left past the middle and far away to the horizon; some of them glow soft gold, the others are dull grey, exactly as in picture 2. Behind the row in the middle the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim, bends down and touches a grey stone with one hand. Behind the row at the left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna, with a small cyan lamp in one hand. No pebble, no other lights, no moon, no stars, no gate, no writing, no candle, no book, no crown.",
+   "negative_prompt": "pebble, moon, stars, gate, extra lights, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/example-exists-prime-ge/scene-1/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}
