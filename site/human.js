@@ -1,8 +1,7 @@
-// Human Needed (scripts/site-review.mjs): old addresses, and answers chosen on the page. Everything can be read and sent
-// without this file. It sends nothing: the choices go into the address of a link and into a text. They are kept in this
-// tab only (sessionStorage), so that a step back does not lose them, and the thanks page clears them.
+// Human Needed (scripts/site-review.mjs). Everything can be read and sent without this file. It sends nothing: the choices go into
+// the address of a link and into a text. They are kept in this tab only (sessionStorage).
 (() => {
-  // The landing page: an old address /review/#<id> arrives here as #<id>. Go on to the pages of that statement.
+  // An old address /review/#<id> arrives on the landing page as #<id>.
   const moveOn = () => {
     const row = document.getElementById(location.hash.slice(1));
     if (row && row.matches('main li[id]')) location.replace(row.querySelector('a').href);
@@ -10,55 +9,76 @@
   addEventListener('hashchange', moveOn);
   moveOn();
 
-  const $ = (id) => document.getElementById(id), KEY = 'human-needed';
+  // KEY: the answers. SAME: those about shared definitions, { <fingerprint>: [answer, line, title, id] }.
+  const $ = (id) => document.getElementById(id), KEY = 'human-needed', SAME = `${KEY}-same`, MOVED = `${KEY}-moved`;
   // The browser may refuse to keep anything. Then the pages work without it.
   const attempt = (f) => { try { return f(); } catch { return null; } };
-  if ($('thanks')) attempt(() => sessionStorage.setItem(KEY, '{}')); // {} is "cleared"; no entry is "never kept"
-
-  const kept = () => attempt(() => JSON.parse(sessionStorage.getItem(KEY)));
-  const keep = (key, more) => attempt(() => { const all = kept(); sessionStorage.setItem(KEY, JSON.stringify({ ...all, [key]: { ...all?.[key], ...more } })); return true; });
+  const read = (k) => attempt(() => JSON.parse(sessionStorage.getItem(k)));
+  const put = (k, v) => attempt(() => { sessionStorage.setItem(k, JSON.stringify(v)); return true; });
+  const drop = (k) => attempt(() => sessionStorage.removeItem(k));
+  const keep = (key, more) => { const all = read(KEY); return put(KEY, { ...all, [key]: { ...all?.[key], ...more } }); };
   const each = (what, f) => document.querySelectorAll(what).forEach(f);
   const serve = () => { each('main [data-js]', (e) => { e.hidden = false; }); each('main [data-nojs]', (e) => { e.hidden = true; }); };
 
-  // A card: { <its number>: [answer, line] }. Every answer opens the next page. If nothing can be kept, the page stays as without a script.
+  if ($('thanks')) {
+    put(KEY, {}); // {} is "cleared"; no entry is "never kept"
+    if (read(SAME)) serve();
+    $('forget')?.addEventListener('click', () => { drop(SAME); $('forgotten').textContent = 'Forgotten.'; });
+  }
+  // After an answer the next page begins at its heading.
+  if (read(MOVED)) { drop(MOVED); $('question')?.focus({ preventScroll: true }); }
+
+  // A card: { <its number>: [answer, line, title and id it was kept from] }
   const card = $('card');
   if (card) {
-    const { key, n, next } = card.dataset, line = $('line'), said = $('said');
-    const show = () => {
-      const [a, words] = kept()?.[key]?.[n] ?? ['', ''];
-      line.value = words;
-      said.hidden = !a;
-      said.textContent = a && `Your answer so far: ${a}. You can change it or press it again to go on.`;
-    };
+    const { key, n, next, same, id, title } = card.dataset, line = $('line'), said = $('said'), offer = $('offer');
     if (!keep(key)) return;
-    line.addEventListener('input', () => keep(key, { [n]: [kept()?.[key]?.[n]?.[0] ?? '', line.value] }));
-    card.addEventListener('click', ({ target }) => { if (target.value && target !== line) { keep(key, { [n]: [target.value, line.value] }); location.assign(next); } });
+    const now = () => read(KEY)?.[key]?.[n] ?? ['', ''];
+    const old = () => { const o = same && read(SAME)?.[same]; return o && o[3] !== id ? o : null; };
+    const goOn = (entry) => { keep(key, { [n]: entry }); put(MOVED, 1); location.assign(next); };
+    const show = () => {
+      const [a, words, from] = now(), o = !a && !words && old();
+      line.value = words;
+      if (offer) offer.hidden = !o;
+      if (o) $('offered').textContent = `You answered this in “${o[2]}”: ${o[0]}.${o[1].trim() && ` You wrote: “${o[1].trim()}”`} Keep it?`;
+      said.hidden = !a;
+      said.textContent = a && `Your answer so far: ${a}${from ? `, kept from “${from}”` : ''}. You can change it or press it again to go on.`;
+    };
+    line.addEventListener('input', () => { const [a, , ...from] = now(); keep(key, { [n]: [a, line.value, ...from] }); });
+    card.addEventListener('click', ({ target }) => {
+      if (!target.value || target === line) return;
+      if (same) put(SAME, { ...read(SAME), [same]: [target.value, line.value, title, id] });
+      goOn([target.value, line.value]);
+    });
+    offer?.addEventListener('click', ({ target: { value } }) => {
+      if (value === 'keep') goOn(old());
+      if (value === 'again') { offer.hidden = true; $('question').focus(); }
+    });
     addEventListener('pageshow', show);
     show();
     serve();
   }
 
-  // The end of the cards. `key` stands for the statement, its fingerprints and the questions.
+  // The end of the cards.
   const link = $('github'), take = $('take'), more = $('more'), cut = $('cut'), copy = $('copy'), copied = $('copied');
   if (!link) return;
-  const LIMIT = 4000; // characters of the whole address; see design.md, section 10, of the change human-needed
+  const LIMIT = 4000; // characters of the whole address
   const address = link.href, text = take.textContent, { key } = $('answers').dataset;
-  const given = (n) => kept()?.[key]?.[n] ?? [];
-  const fill = (s) => { let n = 0; return s.replace(/Yes \/ no \/ not sure: ?/g, (blank) => { const [a] = given(++n); return a ? `Answer: ${a}` : blank; }); };
+  const given = (n) => read(KEY)?.[key]?.[n] ?? [];
+  const fill = (s) => { let n = 0; return s.replace(/Yes \/ no \/ not sure: ?/g, (blank) => { const [a, , , from] = given(++n); return a ? `Answer: ${a}${from ? ` (kept from ${from})` : ''}` : blank; }); };
 
   const write = () => {
     const lines = [];
     each('#answers [data-n]', (e) => {
-      const { n } = e.dataset, [a, words] = given(n);
-      if (words?.trim()) lines.push(`Question ${n}: ${words.trim()}`);
-      e.textContent = (a || 'No answer yet') + (words?.trim() ? `. ${words.trim()}` : '');
+      const { n } = e.dataset, [a, words, from] = given(n), said = words?.trim();
+      if (said) lines.push(`Question ${n}: ${said}`);
+      e.textContent = (a || 'No answer yet') + (from ? `, kept from “${from}”` : '') + (said ? `. ${said}` : '');
     });
     const note = [...lines, more.value.trim()].filter(Boolean).join('\n'), url = new URL(address), q = url.searchParams;
     q.set('answers', fill(q.get('answers')));
     const chars = Array.from(note), fits = (n) => { q.set('remarks', chars.slice(0, n).join('') + (n < chars.length ? ' […]' : '')); return url.href.length <= LIMIT; };
-    let short = false;
-    if (note && !fits(chars.length)) {
-      short = true;
+    const short = !!note && !fits(chars.length);
+    if (short) {
       let lo = 0, hi = chars.length; // the longest beginning that fits
       while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (fits(mid)) lo = mid; else hi = mid; }
       fits(lo);
@@ -73,12 +93,7 @@
   };
 
   serve();
-  // Show what is kept, even if that is nothing.
-  const restore = () => {
-    const all = kept();
-    if (all) more.value = all[key]?.note ?? '';
-    write();
-  };
+  const restore = () => { const all = read(KEY); if (all) more.value = all[key]?.note ?? ''; write(); };
   $('answers').addEventListener('input', () => { write(); keep(key, { note: more.value }); });
   addEventListener('pageshow', restore); // a browser may bring old choices back
   restore();
