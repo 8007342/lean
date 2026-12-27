@@ -122,6 +122,11 @@ test('the script sends nothing, and keeps choices in the open tab only', () => {
   assert.ok(Buffer.byteLength(js) < 6144); // was 4 KB before the cards: design.md, section 2, of human-proof-cards
   assert.ok(statSync(join(ROOT, 'site/site.js')).size < 10240);
 });
+test('a long statement says so on its first page, and the landing page recommends a short easy one', () => {
+  for (const t of g.theorems) { const c = cardsOf(t.id), d = c.filter((x) => x.kind === 'definition').length, m = plain(at(`${t.id}/`)); assert.equal(m.includes(`This one is long: ${c.length} questions, ${d} of them about definitions. You may stop after any question and send what you have.`), c.length > 10, t.id); assert.equal(/This one is long/.test(m), c.length > 10, t.id); }
+  const [, title] = plain(front).match(/We recommend “(.+?)” as your first: it has only \w+ questions, and you only need to know/), id = front.match(/<a class="btn go" href="\/human-needed\/([^/]+)\//)[1], easy = g.theorems.filter((t) => t.level === 'school' && !reviewOf(t.id));
+  assert.equal(title, plain(esc(g.theorems.find((t) => t.id === id).title ?? proved.find((p) => p.id === id).title))); if (easy.length) assert.equal(cardsOf(id).length, Math.min(...easy.map((t) => cardsOf(t.id).length)));
+});
 test('the pages of a statement show the way: all statements, three steps, the name', () => {
   for (const t of g.theorems) for (const [j, s] of steps(t.id).entries()) {
     const i = Math.min(j, 2);
@@ -228,7 +233,7 @@ test('steps 1 and 2 have the signs and the definitions in folds', () => {
 });
 test('step 3 shows again the definitions of step 2', () => {
   for (const t of g.theorems) {
-    const names = (m) => new Set([...m.matchAll(/aria-label="(The definition of [^"]+)"/g)].map((x) => x[1])), again = new Set(cardsOf(t.id).flatMap((_, i) => [...names(at(`${t.id}/${steps(t.id)[i + 2]}`))]));
+    const names = (m) => new Set([...m.matchAll(/aria-label="(The definition of [^",]+)"/g)].map((x) => x[1])), again = new Set(cardsOf(t.id).flatMap((_, i) => [...names(at(`${t.id}/${steps(t.id)[i + 2]}`))]));
     assert.deepEqual([...again].sort(), [...names(at(`${t.id}/compare/`))].sort(), t.id); assert.equal(again.size, lean(t.id).defs.length, t.id);
   }
 });

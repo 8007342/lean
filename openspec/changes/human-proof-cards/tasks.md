@@ -16,5 +16,13 @@
 - [ ] 2.4 A second forge attacks each file: is a trap missing, does the mathematics side say more or less than the Lean?
 - [ ] 2.5 Cards for the 2D Navier-Stokes theorem before its page goes live
 
+## 2b. For the first-time reader
+- [x] 2b.1 Pictures for a set of times
+- [x] 2b.2 One card for one definition; an answer is offered in the next statement; where it comes from is sent
+- [x] 2b.3 The length of a long statement, and one short statement recommended
+- [x] 2b.4 Long Lean shows the lines around the marks; closed definitions on the source card
+- [x] 2b.5 Focus, marks by ear, contrast of the pictures
+- [ ] 2b.6 A real screen reader, Safari, Firefox, 200% zoom
+
 ## 3. Later (design section 7)
 - [ ] 3.1 Cards inside proofs and for drafts

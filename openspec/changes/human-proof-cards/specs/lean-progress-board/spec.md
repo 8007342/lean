@@ -31,6 +31,50 @@ A card SHALL offer yes, no and not sure with equal weight and none chosen in adv
 - **WHEN** a reader answers "no"
 - **THEN** they may write one line about what looks wrong, and go on or send what they have
 
+### Requirement: The same definition is asked once
+Where two statements ask the same card about a definition, an answer to one SHALL be offered on the other, and kept only when the reader
+says so. "The same" means the same Lean, marks, mathematics, words, warnings and question. The offer SHALL come from the open tab only.
+
+#### Scenario: A definition answered before
+- **WHEN** a reader answered a card in one statement and opens the same card in another
+- **THEN** the page says where and how they answered, with one button to keep the answer and one to look again, and nothing is filled in yet
+
+#### Scenario: An answer is kept
+- **WHEN** the reader keeps that answer
+- **THEN** the next card opens, and the end page, the link and the text all name the statement that the answer comes from
+
+#### Scenario: The reader has sent the answers
+- **WHEN** the thanks page opens
+- **THEN** the answers of every statement are gone, those about shared definitions stay in the tab to be offered, and a button forgets them too
+
+#### Scenario: One definition, two cards
+- **WHEN** two statements have different cards for the same marks in the same definition
+- **THEN** a test fails and names both
+
+### Requirement: The length is said at the start
+The first page of a statement with more than ten questions SHALL say how many there are, how many are about definitions, and that a reader may
+stop after any of them. The landing page SHALL recommend one short statement as the first, with a reason.
+
+#### Scenario: A long statement
+- **WHEN** a reader opens the first page of a statement with 21 questions
+- **THEN** one line says so before they begin
+
+### Requirement: The marked lines are in sight
+A long Lean text on a card SHALL show its first line and the lines around the marks, say how many lines are left out, and hold the whole text
+behind "Show all". On the card for the source the definitions SHALL be closed.
+
+#### Scenario: A mark near the end of a long definition
+- **WHEN** a marked line stands below many unmarked ones
+- **THEN** the marked line is shown without opening anything, and the whole text is one press away
+
+### Requirement: Cards by keyboard and by ear
+After an answer the focus SHALL be on the heading of the next page, which is read with the number of the question. The letters of the marks
+SHALL be read as marks, with their beginning and end. Text in pictures SHALL have a contrast of 4.5, and lines that carry meaning 3, light and dark.
+
+#### Scenario: An answer by keyboard
+- **WHEN** a reader presses an answer with the keyboard
+- **THEN** the next page opens with the focus on its heading, and a screen reader says the heading and "Question 5 of 13"
+
 ### Requirement: Warnings where they matter
 A card SHALL show the traps of Lean that concern its piece, as "Easy to miss" or, where a value that is not excluded gets an unusual result,
 as "This changes the meaning". The level SHALL be told by a word, not by colour alone.

@@ -49,7 +49,14 @@ The operator's words: only accepting that the piece looks correct moves to the n
 - "Stop here and send what I have" is on every card: a part is useful. The end page lists each answer with a link back to its card.
 - Answers stay in the tab (sessionStorage, as now). Without JavaScript the cards are plain pages with a link
   "Next question", and the end page shows the text to fill in. The same happens if the browser refuses to keep anything.
-- Each card is a page of its own, so the browser itself starts at the top. No script moves the focus.
+- Each card is a page of its own, so the browser itself starts at the top. After an answer the script puts the focus on the heading, without
+  scrolling. The heading is described by the line above it, so a screen reader says the title and "Question 4 of 13". It stays where it is on any other visit.
+- **The same definition is asked once.** The build gives a card about a definition a fingerprint of all that the reader sees: Lean, marks, mathematics, words, picture,
+  warnings, question, and the definitions it uses. If two statements have the same fingerprint, an answer to one is offered on the other. It is never filled in
+  by itself, because a reader who did not press did not answer. The page, the link and the text say "kept from ...". These answers stand apart from the others in
+  the tab (`human-needed-same`), else the thanks page would clear them just before they are useful. That page has a button that forgets them.
+  A warning's "here" must then be true in every statement with that definition: `scripts/human-cards.test.mjs` compares the cards.
+- More than ten questions are announced on the first page, with the number about definitions.
 - `site/human.js` had a limit of 4 KB and was at 4.0. Keeping answers from page to page, listing them and putting the lines into what is sent took 1.6 KB more.
   The limit is now 6 KB. One file is still better than two: both use the same store, link and text.
 - **The old form is gone.** Since every statement has cards, the page with all questions at once was removed, with its part of `site/human.js` and the list
@@ -184,6 +191,9 @@ also has a condition in it. Whoever writes the cards must still mark every condi
 `node scripts/human-cards.mjs` therefore also warns of each named condition `(hx : …)` that only the card for the whole claim marks, or none. A warning does not stop the build.
 It does not see a condition without a name, such as `1 ≤ x →`.
 
+- **Long Lean.** Three or more lines in a row that are far from a mark are left out, with their number, and the whole text is behind "Show all". The first line always
+  stays, and a remark next to a mark does not. Without marks the first six lines stay. On the card for the source all definitions are closed.
+- **Marks by ear.** A mark begins with "mark a" and ends with "end of a", in text that only a screen reader finds. Browsers do not announce `<mark>`.
 - `math`, `explain`, `ask`, `here`: sentences of at most 25 words. A formula or a piece of code counts as one word.
 - A theorem without a file keeps today's step 3. `writing.md` says how to write a card.
 
@@ -196,6 +206,8 @@ answered: the cards at that commit hold it in full. So a long statement needs no
 announced, no answer is cut, and the text to copy is always complete. A test tries the longest lines on every card. An answer counts for these exact hashes only.
 
 ## 7. Later
+
+Not tried yet: a real screen reader, Safari and Firefox, and zoom at 200%.
 
 The same cards for a definition or lemma inside a proof, for drafts that are still in doubt, and for the steps of a CentiLEAN outline. Several
 readers sharing the cards of one long statement. Not in this change.

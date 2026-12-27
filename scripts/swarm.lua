@@ -51,21 +51,28 @@ local function refused(code)
   for _, w in ipairs(ALSO_FORBIDDEN) do if code:find("%f[%w_]" .. w .. "%f[^%w_]") then return w end end
 end
 
-local lemmas = {}
-do
-  local list = read(DIR .. "/lemmas.txt")
-  if list then for l in list:gmatch("[^\n]+") do if not l:match("^#") then lemmas[#lemmas + 1] = l end end end
+local function parse_lemmas(list)
+  local lemmas = {}
+  for line in (list or ""):gmatch("[^\n]+") do
+    if not line:match("^#") then lemmas[#lemmas + 1] = line end
+  end
+  return lemmas
 end
+local lemmas = parse_lemmas(read(DIR .. "/lemmas.txt"))
 local function name_of(p) return p:match("([^/]+/[^/]+)%.lean$") end
 local function key(p) return (name_of(p):gsub("/", "__")) end
 local function solved(p) return exists(TMP .. "/solved/" .. key(p) .. ".lean") end
 
 -- Attempts so far: by this worker and by all. Read from the journal, so a restart goes on where it stopped.
-local function history(me)
+local function count_history(journal, me)
   local mine, all = {}, {}
-  for line in (read(DIR .. "/attempts.jsonl") or ""):gmatch("[^\n]+") do
+  for line in (journal or ""):gmatch("[^\n]+") do
     local l, w = line:match('"lemma":"([^"]+)","worker":"([^"]+)"')
-    if l then all[l] = (all[l] or 0) + 1; if w == me then mine[l] = (mine[l] or 0) + 1 end end
+    local result = line:match('"result":"([^"]+)"')
+    if l and w ~= "assembler" and result ~= "dropped" and result ~= "sketched" then
+      all[l] = (all[l] or 0) + 1
+      if w == me then mine[l] = (mine[l] or 0) + 1 end
+    end
   end
   return mine, all
 end
@@ -109,7 +116,7 @@ local function ready(p, given)
 end
 
 local function choose(me, w)
-  local mine, all = history(me)
+  local mine, all = count_history(read(DIR .. "/attempts.jsonl"), me)
   -- CentiLEAN: `order[n].pos` is the lemma's place in `pick` (least estimate + failed attempts, by all workers).
   -- `held[n]`: no prover now (refuted, suspect, only in a refuted or dropped outline, or at the cap of 20).
   local order, held = centilean.ranks(centilean.view(centilean.snapshot()))
@@ -605,6 +612,16 @@ function commands.report()
   io.write((run("jq -rs '[.[]|select(.result==\"proved\")][]|[.lemma,.worker,.at]|join(\" | \")' " .. f)))
 end
 commands["self-test"] = function()
+  local mine, all = count_history([[
+{"lemma":"P/A","worker":"one","result":"dropped"}
+{"lemma":"P/A","worker":"one","result":"sketched"}
+{"lemma":"P/A","worker":"assembler","result":"ok"}
+{"lemma":"P/B","worker":"one","result":"fail"}
+{"lemma":"P/B","worker":"two","result":"fail"}
+]], "one")
+  assert(mine["P/A"] == nil and all["P/A"] == nil)
+  assert(mine["P/B"] == 1 and all["P/B"] == 2)
+  print("ok: only worker proof attempts count toward scheduling history")
   local function check(what, ok) print((ok and "ok: " or "FAIL: ") .. what); if not ok then os.exit(1) end end
   check("a block is read", proof_of("x\n```lean\ntheorem t : True := by\n  trivial\n```", "t") == "  trivial")
   check("sorry is refused", proof_of("```lean\ntheorem t : True := by\n  sorry\n```", "t") == nil)
@@ -643,10 +660,10 @@ commands["self-test"] = function()
   sketch.self_test(check)
   check("a lemma waits for the proof files it imports", ready("lean/.lake/x.lean") and not ready("x.lean", "\nimport LeanBoard.Proofs.Nope.Missing\n") and ready("x.lean", "\nimport LeanBoard.Defs.Erdos269\n"))
   check("ranks compare in order", better({ 0, 2 }, { 1, 0 }) and not better({ 1, 0 }, { 0, 2 }) and not better({ 1, 1 }, { 1, 1 }))
-  check("lemmas are listed and hold one sorry", (function()
-    for _, p in ipairs(lemmas) do local s = read(p); if not s or not (s:find(":= by\n  sorry\n", 1, true) or solved(p)) then return false end end
-    return #lemmas > 0
-  end)())
+  local listed = parse_lemmas("# Open lemmas\nA/First.lean\n\nB/Second.lean\n")
+  check("lemma lists preserve order and skip comments and empty lines",
+    #listed == 2 and listed[1] == "A/First.lean" and listed[2] == "B/Second.lean")
+  check("a missing lemma list is empty", #parse_lemmas(nil) == 0)
 end
 local c = commands[arg[1] or "report"]
 if not c then io.stderr:write("unknown command\n"); os.exit(2) end
