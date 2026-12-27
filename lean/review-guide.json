@@ -2536,6 +2536,53 @@
    ]
   },
   {
+   "id": "peg-solitaire",
+   "subject": "Games",
+   "level": "school",
+   "know": "rows and columns of a board, and division with a remainder",
+   "words": "Every hole of a board has a peg, except one. A peg jumps in a straight line over the peg next to it, into an empty hole, and the peg that was jumped over is taken away. We ask in which hole a single last peg can stand. The claim answers this for the English board with 33 holes and the French board with 37, and for every first empty hole. With the middle empty at the start, five last holes are possible on the English board, and none on the French one.",
+   "bridge": "A hole is a pair: its row and its column, both counted from 0 to 6. The middle hole is $(3, 3)$.",
+   "shows": "What is claimed for any first hole $(r, c)$ and last hole $(r', c')$",
+   "tex": "\\begin{aligned} &\\text{English:}\\; 3 \\mid r - r' \\text{ and } 3 \\mid c - c' \\\\ &\\text{French:}\\; \\text{exactly one of } r, c \\text{ is a multiple of } 3,\\; 3 \\mid r + r' \\text{ and } 3 \\mid c + c' \\end{aligned}",
+   "lines": [
+    [
+     "theorem peg_solitaire :",
+     "The claim has no conditions of its own. It has five parts:"
+    ],
+    [
+     "(∀ q, CanEnd english (3, 3) q ↔ q ∈ ({(3, 3), (0, 3), (6, 3), (3, 0), (3, 6)} : Finset (ℕ × ℕ))) ∧",
+     "on the English board with the middle empty at the start, the last peg can stand in exactly these five holes;"
+    ],
+    [
+     "(¬ ∃ q, CanEnd french (3, 3) q) ∧",
+     "on the French board with the middle empty at the start, one can never end with a single peg;"
+    ],
+    [
+     "(∀ s ∈ english, ∀ q ∈ english, (CanEnd english s q ↔ s.1 % 3 = q.1 % 3 ∧ s.2 % 3 = q.2 % 3)) ∧",
+     "on the English board with any hole $s$ empty at the start, the last peg can stand in $q$ exactly if the two rows leave the same remainder after division by 3, and the two columns too;"
+    ],
+    [
+     "(∀ s ∈ french, ((∃ q, CanEnd french s q) ↔ (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2))) ∧",
+     "on the French board with the hole $s$ empty at the start, one can end with a single peg exactly if one of the two numbers of $s$ is a multiple of 3 and the other is not;"
+    ],
+    [
+     "∀ s ∈ french, ∀ q ∈ french, (3 ∣ s.1 ∧ ¬ 3 ∣ s.2) ∨ (¬ 3 ∣ s.1 ∧ 3 ∣ s.2) → (CanEnd french s q ↔ 3 ∣ s.1 + q.1 ∧ 3 ∣ s.2 + q.2)",
+     "and for such a hole $s$, the last peg can stand in $q$ exactly if the two rows add up to a multiple of 3, and the two columns too."
+    ]
+   ],
+   "traps": [
+    "Rows and columns are counted from 0. So the middle hole is $(3, 3)$, and the row 0 counts as a multiple of 3.",
+    "The first empty hole matters. On the French board 16 of the 37 holes work, and the middle one does not.",
+    "“Can end” means that there is a way to play. It does not mean that this way is easy to find.",
+    "The last part speaks only of first holes that work. For the others the part before it says that no single peg can be left."
+   ],
+   "weak": [
+    "It does not say how to win, and it does not count the ways.",
+    "It is about these two boards only.",
+    "It is known mathematics. The search for its sources is not finished."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2692,6 +2739,12 @@
   "LTiles:block": "The four squares of two rows and two columns: $(r, c)$, the square to the right of it, and the two squares below them.",
   "LTiles:IsL": "The set $t$ is a block of 2 by 2 without one of its four squares.",
   "LTiles:Covers": "All members of $T$ are L-shaped tiles. All their squares are on the board with $m$ rows and $n$ columns, and none is the missing square. Every other square of the board is in exactly one tile.",
-  "LTiles:AlwaysCovered": "Whichever single square of the board is taken away, there are tiles that cover the rest."
+  "LTiles:AlwaysCovered": "Whichever single square of the board is taken away, there are tiles that cover the rest.",
+  "PegSolitaire:english": "The English board: all holes $(r, c)$ with numbers from 0 to 6 of which the row or the column is 2, 3 or 4. These are 33 holes in the shape of a cross.",
+  "PegSolitaire:french": "The French board: the English one and four more holes, 37 in all.",
+  "PegSolitaire:InLine": "The holes $a$, $b$, $c$ lie next to each other in this order, in one row or in one column.",
+  "PegSolitaire:Jump": "One jump on the board $B$. The peg in $a$ jumps over the peg in $b$ into the empty hole $c$ behind it. The peg in $b$ is taken away.",
+  "PegSolitaire:Reach": "From the pegs $P$ one can come to the other pegs by jumps, one after the other. No jump at all counts too.",
+  "PegSolitaire:CanEnd": "At the start only the hole $s$ of the board is empty. One can play so that a single peg is left, and it stands in $q$."
  }
 }

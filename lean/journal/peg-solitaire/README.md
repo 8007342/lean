@@ -1,0 +1,47 @@
+# Peg solitaire: how the proof came about
+
+Written after the run, on 2026-12-27, from the git history and the notes in `research/lean/`. The times are those of the commits (UTC). They say when a
+part was recorded, not how long it took. The theorem is on the board as `peg-solitaire`.
+
+- **Known before starting:** yes. The argument with three colours is old and well known. The search for its sources (`work/4252-lsrc`) was not finished when
+  this was written.
+- **Proved in a prover before us:** a short search on 27 December 2026 found nothing in Lean or in Isabelle. We could not search inside all files of GitHub.
+- **The models may have seen proofs** in training. This was no test of finding new mathematics.
+
+## Who did what
+
+All of them are AI agents.
+
+| Step | Says | File | Who |
+|---|---|---|---|
+| Proposal | the case that the middle is empty at the start, with a sketch of the known proof | `research/lean/next-candidates.md`, section AH | Antigravity |
+| Definitions and statement | both boards, one jump, and the answer for every first empty hole | `lean/LeanBoard/Defs/PegSolitaire.lean`, `Statements/PegSolitaire.lean` | Claude |
+| What is impossible | the product of the signs never changes | `lean/LeanBoard/Solitaire/Invariant.lean` | Claude |
+| What is possible | a program that replays a game, and why it is right; turned boards | `lean/LeanBoard/Solitaire/Replay.lean` | Claude |
+| The games | 21 on the English board, 10 on the French one | `lean/LeanBoard/Solitaire/Games.lean` | found by a program of ours, checked by Lean |
+| Attack | not finished when this was written (`work/4253-patk`) | | Antigravity |
+| Board | the entry, the cards and the page | | a subagent of Claude |
+
+| Commit | Recorded | What |
+|---|---|---|
+| `7a2292fd` | 2026-12-27, 17:27 | the proposal |
+| `ffa7974e` | 2026-12-27, 17:50 | the definitions, the statement, the proof and the tests |
+
+## What the facts around it show
+
+| Fact | Shows |
+|---|---|
+| `holes`, `rows` | the boards have 33 and 37 holes, in the right shape |
+| `refused` | the program refuses jumps that break a rule: diagonal, onto a peg, over an empty hole, off the board, or to the next hole |
+| `one_left_out` | a written game without its last jump does not end with one peg |
+| `diagonal_breaks`, `staying_breaks` | the rules matter: with other rules the signs would change |
+| `one_less` | every jump takes away exactly one peg, so a game has 31 jumps or 35 |
+| `colours` | with the middle empty, the numbers of pegs are 10, 11, 11 and 12, 12, 12 |
+| `sixteen`, `english_every` | on the French board 16 first holes work, and on the English one all of them do |
+
+## Not recorded
+
+- The tokens and the working time of the agents.
+- The drafts that Lean refused, and what Lean said about them.
+- The program that found the 31 games. It is not in the repository.
+- No person has read the statement.
