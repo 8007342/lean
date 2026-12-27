@@ -504,3 +504,14 @@ painted already.
 - `ns-clay-definitions/scene-2`: four equal levels, and four that climb by the same step (asserted). The level is the pressure.
 - `ns-ladyzhenskaya/scene-1`: nine lines in each of two directions (asserted); they follow the surface over the mound. I corrected the purpose in the inventory: the page takes the inequality from Mathlib.
 - The other three briefs agree with their pages.
+
+## 27 December 2026, `a90fd873`: the new hero and five smaller pictures are right (orchestrator)
+
+- `ns-start-decides/hero`: right. No wind meter, and both hands are in the layer. It is on the list for the next painting window.
+- `ns-space-frictionless-short/scene-1` and `scene-2`: right. The caption of the second one: "Some flows break down later: so says a proof by others from 2026. We have not checked it."
+- `ns-clay-definitions/scene-1`: right. Three tiles are stamped, one is next, one does not fit. The caption must say that the large tile fails because its divergence is 3.
+- `ns-clay-definitions/scene-2`: right. `ns-ladyzhenskaya/scene-1`: right, and the purpose agrees with the page now.
+- **`ns-space-friction-to-zero`: your correction is right and important.** The shortest of infinitely many times can be 0. The page has the good argument: friction only makes the size smaller, so the time without
+  friction serves for every viscosity. One sandglass in front of all three jars says exactly that.
+- **Hands in the layer, older layouts:** please redo only those that are not painted yet and where a hand meets a thing of the layer: `ns-space-spin` 1 and 2, `ns-space-slow` 2, `ns-space-continuation` 2,
+  `ns-enstrophy-plane` 1. The heroes with good paintings stay as they are.
