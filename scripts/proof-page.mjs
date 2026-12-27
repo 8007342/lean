@@ -53,7 +53,7 @@ export function declarations(src) {
     while (L[end - 1] === '') end--;
     const kind = m[1];
     // An instance needs no name in Lean. Here it is called instance-1, instance-2, … in the order of the file.
-    const nameless = kind === 'instance' && /^\s*:/.test(m[2]);
+    const nameless = kind === 'instance' && /^\s*[:({[]/.test(m[2]);
     const name = nameless ? `instance-${out.filter((d) => d.nameless).length + 1}` : kind === 'notation' ? `notation-${m[2].match(/=>\s*(\S+)/)[1]}` : m[2].match(/^[^\s({[:]+/)[0].replace(/^\w+\.variants\./, '');
     const d = { kind, name, start, at: i, end, ...(nameless && { nameless }) };
     if (kind === 'theorem' || kind === 'lemma') {
