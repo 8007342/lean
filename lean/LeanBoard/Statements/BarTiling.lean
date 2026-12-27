@@ -10,7 +10,7 @@ Known mathematics, not new. N. G. de Bruijn, 1969, and D. A. Klarner, 1969. We o
 F. Ardila and R. Stanley, "Tilings", arXiv math/0501170. The hard half ("only if") was proved in Lean before us, for
 every board and for more general tiles: `dvd_width_or_dvd_height_of_isPerfectlyTileableBy` in
 https://github.com/google-deepmind/formal-papers, `PaperLib/Combinatorics/BoardTiling/RectTiling.lean`, December 2026.
-More in section 1 of `research/lean/bars-polynomial-prior-art.md`.
+More in `research/lean/atlas-paperlib-check.md`.
 -/
 
 namespace BarTiling
