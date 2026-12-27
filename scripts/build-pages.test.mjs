@@ -223,7 +223,7 @@ test('every picture of the characters has a description and a caption, and no wr
 });
 
 // ---- proof pages (plan/proofreading-ux.md) ----
-import { declarations, distinct, isLong, named } from './proof-page.mjs';
+import { declarations, distinct, isLong, meant, named } from './proof-page.mjs';
 const text = (html) => html.replace(/<[^>]+>/g, '').replace(/&(lt|gt|quot|amp|#x3C|#x26|#39);/g, (m, k) => ({ lt: '<', gt: '>', quot: '"', amp: '&', '#x3C': '<', '#x26': '&', '#39': "'" })[k]);
 const count = (s, x) => s.split(x).length - 1;
 const proofPages = problems.filter((p) => modules[p.id]).map((p) => {
@@ -256,6 +256,11 @@ test('a proof on the line of its statement is read, and a comment about the file
 test('an instance without a name gets a number, with or without arguments', () => {
   const src = 'instance : Inhabited Nat := ⟨0⟩\n\ninstance (n : Nat) : Decidable (n = 0) := by\n  infer_instance\n\ninstance named (n : Nat) : Decidable (n = 1) := by\n  infer_instance\n';
   assert.deepEqual(declarations(src).map((d) => d.name), ['instance-1', 'instance-2', 'named']);
+});
+test('two files define the same name: the code means its own one, or the one that it writes in full', () => {
+  const F = [['defs', 'Defs', 'namespace Tiles\ndef board : Nat := 1\ndef Good : Prop := board = 1\n'], ['lemma', 'Tools', 'namespace My.Tools\ndef board : Nat := 2\nlemma a : board = 2 := by\n  rfl\n'], ['main', 'Main', 'lemma b : board = 2 := by\n  rfl\n']].map(([role, id, src]) => ({ role, id, src, decls: declarations(src) }));
+  distinct(F); const all = new Map(F.flatMap((f) => f.decls.map((d) => [d.name, { ...d, file: f }]))), names = (f, code, self) => meant(named(code, all, self, false), f, code, all, self).map((d) => d.name);
+  assert.deepEqual([names(F[0], 'def Good : Prop := board = 1', 'Good'), names(F[1], 'lemma a : board = 2', 'a'), names(F[2], 'lemma b : board = 2', 'b'), names(F[2], 'lemma c : Tiles.board = 1', 'c')], [['board'], ['Tools.board'], ['Tools.board'], ['board']]);
 });
 test('every declaration has one home, with its whole code', () => {
   for (const x of proofPages) for (const d of x.decls) {
