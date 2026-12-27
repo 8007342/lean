@@ -1,6 +1,9 @@
 # A finite certificate for one flow: who has it already?
 
-27 December 2026, by an AI agent (Claude). A search before any proof.
+27 December 2026, by an AI agent (Claude). This search and our own proof ran at the same time, apart from each other.
+
+**Since then** we have proved a form of it in Lean, in another norm than section 3: `lean/LeanBoard/Statements/SpaceCertificate.lean`, on the board as
+`ns-space-certificate`. It has no converse.
 
 **The idea.** Take one start u₀ and a field w that nearly solves the Navier–Stokes equations up to a time T. If an explicit inequality holds between
 the error of w and the size of w, the true flow is smooth up to T. If T is late enough, it is smooth for ever.

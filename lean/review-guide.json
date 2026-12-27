@@ -1412,6 +1412,76 @@
    ]
   },
   {
+   "id": "ns-space-certificate",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in space, derivatives of vector fields, and integrals over a box",
+   "words": "Let $\\nu > 0$, and let $u_0$ be a smooth field in space without divergence, periodic with period 1 in each coordinate. Let $w$ and $q$ be smooth and periodic for $0 \\le t \\le T$, with $\\operatorname{div} w = 0$. Let $G$ and $H$ bound the operator norms of the first and second derivatives of $w$. Let $R$ bound the integral over the unit box of $|r|^2$, where $r = \\partial_t w + (w\\cdot\\nabla)w - \\nu\\Delta w + \\nabla q$. Let $Y_0$ be the squared $H^1$ size of $u_0 - w(0)$ over the box, and $E$ the integral of $|u_0|^2$. If $e^{(4G+2H+\\nu)T}(Y_0 + 3RT/\\nu) < 16\\nu^2$ and $T > E/(2\\nu^3)$, then there is a smooth periodic solution without force for all $t \\ge 0$ with the start $u_0$.",
+   "bridge": "The “approximate flow” is the pair $(w,q)$. It need not solve the equations. What it misses is $r$. “Can show” means: if the inequality holds, the exact flow is smooth for all $t \\ge 0$. If it fails, nothing follows.",
+   "shows": "The two conditions on the numbers, and what follows from them",
+   "tex": "e^{(4G+2H+\\nu)T}\\Big(Y_0+\\frac{3R}{\\nu}T\\Big)<16\\nu^2 \\ \\text{ and }\\ \\frac{E}{2\\nu^3}<T \\quad\\Longrightarrow\\quad \\text{a smooth flow from } u_0 \\text{ for all } t\\ge 0",
+   "lines": [
+    [
+     "theorem space_certificate {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3}",
+     "Let $\\nu > 0$ be the viscosity, or friction, let $T$ be a time, and let $u_0$ be a field in space."
+    ],
+    [
+     "(hu₀ : InitialVelocityConditionPeriodic u₀)",
+     "Assume that $u_0$ is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "{w : Space 3 → ℝ → Space 3} {q : Space 3 → ℝ → ℝ}",
+     "Let $w$ be a velocity and $q$ a pressure that change with time."
+    ],
+    [
+     "(hw : IsApprox T w q) {G H R : ℝ}",
+     "Assume that $(w,q)$ is an approximate flow for $0 \\le t \\le T$: smooth, periodic, and $w$ without divergence. Nothing is said about the equation of motion. Let $G$, $H$ and $R$ be three numbers."
+    ],
+    [
+     "(hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G)",
+     "Assume that the first derivative of $w$ in space has at most the size $G$, at every place and every time from 0 to $T$. The size is the operator norm."
+    ],
+    [
+     "(hH : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (fderiv ℝ (w · t)) x‖ ≤ H)",
+     "Assume the same for the second derivative, with $H$."
+    ],
+    [
+     "(hR : ∀ t ∈ Icc 0 T, ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖residual nu T w q x t‖ ^ 2 ≤ R)",
+     "Assume that the integral of $|r|^2$ over the box $[0,1)^3$ is at most $R$, at every time from 0 to $T$. Here $r$ is what $w$ and $q$ miss in the equation of motion."
+    ],
+    [
+     "(h : Real.exp ((4 * G + 2 * H + nu) * T) * (size (fun x => u₀ x - w x 0) + 3 * R / nu * T) < 16 * nu ^ 2)",
+     "Assume the inequality $e^{(4G+2H+\\nu)T}(Y_0 + \\frac{3R}{\\nu}T) < 16\\nu^2$. $Y_0$ is the size of $u_0 - w(0)$: the integral of its square over the box, plus the same for its three partial derivatives."
+    ],
+    [
+     "(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T) :",
+     "Assume also that $T$ is later than $E/(2\\nu^3)$, where $E$ is the integral of $|u_0(x)|^2$ over the box."
+    ],
+    [
+     "∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p",
+     "Then there are a velocity $v$ and a pressure $p$ that are a smooth periodic solution for all times $t \\ge 0$, with the start $u_0$. The `0` is the outside force: it is 0 everywhere and at all times."
+    ]
+   ],
+   "traps": [
+    "$w$ need not solve the equations. The pressure $q$ need not be the true pressure either; it may be 0.",
+    "`size` has no square root. It is the squared $H^1$ norm, so $Y_0$ is a squared distance.",
+    "$R$ bounds an integral at each time, and not an integral over time.",
+    "The derivative in time at $0$ and at $T$ is one-sided. That $T > 0$ is not written, but it follows from the condition on $T$, since $E \\ge 0$.",
+    "$E$ belongs to the true start $u_0$, not to $w$. It counts the mean velocity too.",
+    "The constants 4, 2, 3 and 16 are for period 1. For a box of another size they change.",
+    "`IsApprox`, `residual` and `size` are definitions made for this project."
+   ],
+   "weak": [
+    "It is about one start at a time. It does not say that every start has a smooth flow for ever. This is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+    "If the inequality fails, nothing follows. Toromi, a Lean project by Adam Hyland, has a certificate with a converse. This statement has none.",
+    "It does not say how to find a good approximate flow, or that there is one.",
+    "The conclusion does not say how close the exact flow stays to the approximate one. The proof does give a bound up to $T$.",
+    "It does not say that the constants are the best ones. For steep flows the factor $e^{(4G+2H+\\nu)T}$ is very large.",
+    "Others proved this in Lean before us, for viscosity 1 and mean velocity 0.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
@@ -1845,6 +1915,9 @@
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessRn": "Also, at each time $t \\ge 0$, $v$ is square-integrable (`MemLp … 2`), and one number $E$ bounds the integral of $|v|^2$ at all these times.",
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessPeriodic": "Also, $v$ and $p$ are periodic in space at every time $t \\ge 0$.",
   "PeriodicSolutionOn:PeriodicSolutionOn": "$(v,p)$ is a smooth periodic solution without force for the times in the set $J$. At all $x$ and all $t$ in $J$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p$ and $\\operatorname{div} v = 0$. At time 0, $v = u_0$. Both $v$ and $p$ are smooth on $\\mathbb{R}^n \\times J$ and periodic in space at every time in $J$. `derivWithin … J` is the time derivative, one-sided at an end of $J$.",
+  "ApproximateFlow:IsApprox": "$w$ stands in the place of the velocity and $q$ in the place of the pressure, for $0 \\le t \\le T$. Both are smooth in space and time together, up to both ends, and periodic in space with period 1. $w$ has divergence 0. The equation of motion is not asked for.",
+  "ApproximateFlow:residual": "What $w$ and $q$ miss in the equation of motion: $\\partial_t w + (w\\cdot\\nabla)w - \\nu\\Delta w + \\nabla q$. For an exact flow without force this is 0. `derivWithin … (Icc 0 T)` is the time derivative, one-sided at $t = 0$ and at $t = T$.",
+  "ApproximateFlow:size": "The integral of $|u|^2$ over the box $[0,1)^3$, plus the integrals of $|\\partial_i u|^2$ for the three directions. It is the square of the $H^1$ norm on the box; no root is taken. `EuclideanSpace.single i 1` is the unit vector in the direction $i$.",
   "Erdos889:v": "`(n + k).primeFactors` is the set of primes that divide $n+k$, each once. For $n + k = 0$ Lean takes the empty set, although every prime divides 0. `filter` keeps those $p$ that divide no $n+i$ with $i$ in `range k`, which is $0, 1, \\dots, k-1$. `card` counts them. For $k = 0$ nothing is excluded, so for $n > 0$, $v(n,0)$ is the number of primes that divide $n$; $v(0,0) = 0$.",
   "Erdos889:v₀": "The supremum of $v(n,k)$ over all natural $k$. It lives in `ℕ∞`, the natural numbers with infinity added, so an unbounded set would give infinity and not 0.",
   "Erdos269:HasPrimeFactorsIn": "$n > 0$, and every prime that divides $n$ is in $P$. The number 1 qualifies.",
