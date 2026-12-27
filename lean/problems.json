@@ -1257,6 +1257,52 @@
       }
     },
     {
+      "id": "ns-plane-max-spin",
+      "title": "In the plane, the greatest spin of a flow never grows",
+      "status": "statement",
+      "latex": "\\nu\\ge 0,\\ \\ 0\\le s\\le t,\\ \\ m\\le\\omega(x,s)\\le M\\ \\text{ for all } x\\in\\mathbb{R}^2 \\implies m\\le\\omega(x,t)\\le M\\ \\text{ for all } x\\in\\mathbb{R}^2,\\qquad \\omega=\\partial_1v_2-\\partial_2v_1",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PlaneMaxSpin.lean",
+      "notes": "Dimension 2, periodic flows, viscosity 0 or more, no outside force. In the formula, v is a smooth periodic solution for all times from 0 on. That there is one is a condition here, not a result. The bounds must hold at every place at the time s. In space the claim is false. This is about the plane, so it is not the Clay problem.",
+      "decl": "ClayNavierStokes.plane_max_spin",
+      "module": "PlaneMaxSpin",
+      "plain": "Think of a flow in the plane, like a thin layer of water, with a pattern that repeats in both directions. At each place the water spins at some speed, in one sense or the other. Now think of this spin as a temperature. Friction spreads it out, as heat spreads in a plate. So the hottest spot only cools, and the coldest only gets warmer. Without friction the water only carries its spin around. The theorem says: if the spin is between two numbers at every place, it stays between them at all later times. At one single place it can still grow, when stronger spin arrives from elsewhere. Nothing pushes the flow from outside, and there may be friction or none. In space the claim is false. There a flow can stretch its own spin and make it stronger. The theorem is about a flow that is given. It does not say that there is one; two other theorems here do.",
+      "known": "Known mathematics: the maximum principle for the equation of the spin in the plane. Parts of it were proved in Lean before us. Tau Ceti has the case without friction, dated 1 December 2026. A proof in open-math-agents, dated 18 December 2026, has such a bound for viscosity 1 as a step. The theorem is about the plane, so it does not settle Clay’s prize problem, which is about space.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Others had parts of this in Lean before us. Tau Ceti treats flows in the plane without friction, in a file of 1 December 2026. There each particle keeps its spin, so the greatest size of the spin is kept too. The flow need not repeat. Flows that repeat are covered as well, on any finite stretch of time; we argue this on paper. The collection open-math-agents has a proof credited to longvvy, dated 18 December 2026. It is about flows in space that repeat and are the same at every height, with viscosity 1. A flow in the plane is a special case. Its theorem says that some number bounds the upright spin. Its proof takes the greatest size at the start as this number. New units give every other viscosity above 0, again on paper. So ours adds little: one statement for every viscosity from 0 on, for both ends of the range, and for any two times. We found no such statement on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. The projects Toromi and A pulso, by Adam Hyland, bound the total squared spin, and not the greatest spin. We read the two files named here in the source. We built none of the code.",
+        "made": "Proved by Antigravity (Google), an AI. Claude, an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added three tests, because the first one did not test the carrying. Claude also wrote the statement, after the proof. The proof uses the equation of the spin, which subagents of Claude had proved for an earlier theorem. It also uses a rule on greatest values, by Antigravity, from another one. A subagent of Claude wrote this page. We did not use the code named here.",
+        "links": [
+          {
+            "label": "Tau Ceti: each particle keeps its spin",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L216",
+            "note": "Lean, Apache-2.0, 1 December 2026. Without friction. The greatest size is in the theorem eLpNorm_scalarVorticity_eq, in the same file. We read both and did not build them."
+          },
+          {
+            "label": "open-math-agents: a bound for the upright spin",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H2.R1.H1.R1.H1.lean#L332",
+            "note": "Lean, credited to longvvy, 18 December 2026, for viscosity 1. The step is the lemma called bound. We read it and did not build it."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/plane-spin-attack.md",
+            "note": "What was tried, and three added tests. Verdict: it stands."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row C of the table. It names what others had before we proved it."
+          },
+          {
+            "label": "Vorticity on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vorticity",
+            "note": "The definition, and the equation in the plane. Read in part."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-certificate",
       "title": "An approximate flow can show that the exact one lasts for ever",
       "status": "statement",
