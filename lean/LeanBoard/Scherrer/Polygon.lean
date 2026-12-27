@@ -228,7 +228,8 @@ theorem no_edges_six {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {e : ZMod 6 → ℤ �
     rw [show (2 * Real.pi / 6 : ℝ) = Real.pi / 3 by ring, Real.sin_pi_div_three]
   exact not_rat_sqrt_three_div_two ⟨q, hsin ▸ hq⟩
 
-/-- No regular pentagon lies on `ℤ²`: `w k = e (k + 1) + e (k + 4)` shrinks the edge length by `2 cos (2π/5) ∈ (0, 1)`. -/
+/-- No regular pentagon lies on `ℤ²`: `w k = e (k + 1) + e (k + 4)` shrinks the edge length by
+`2 cos (2π/5) ∈ (0, 1)`. -/
 theorem no_edges_five {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
     ∀ e : ZMod 5 → ℤ × ℤ, IsRegularLatticeEdges 5 σ e → False := by
   have hc_pos : 0 < 2 * Real.cos (2 * Real.pi / 5) := by
