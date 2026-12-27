@@ -1,5 +1,5 @@
--- The seven pictures of lean/explain/knight-tour.md and the small picture lean/motifs/knight-loop.svg. The tours are read from
--- lean/LeanBoard/Knight/{Tour,Large}.lean, and each square and each move is tried again here with the definitions of
+-- The eight pictures of lean/explain/knight-tour.md and the small picture lean/motifs/knight-loop.svg. The tours are read from
+-- lean/LeanBoard/Knight/{Tour,Large,All}.lean, and each square and each move is tried again here with the definitions of
 -- lean/LeanBoard/Defs/KnightTour.lean. Each picture has a small script knight-tour-*.lua that names it. A square is { row, column }, from 0.
 local L = require('ns_lib')
 return function(only)
@@ -92,9 +92,19 @@ for i = 1, at do T[#T + 1] = A[i] end; for i = 1, #M do T[#T + 1] = M[fwd and i 
 local function steps(bd, C, skip) local o, run = {}, {}; for i, s in ipairs(C) do local t = C[i % #C + 1]; run[#run + 1] = s; local miss = false; for _, e in ipairs(skip) do if eq(s, e[1]) and eq(t, e[2]) or eq(s, e[2]) and eq(t, e[1]) then miss = true end end; if miss then if #run > 1 then o[#o + 1] = bd.line(run) end; run = {} elseif i == #C then run[#run + 1] = t; o[#o + 1] = bd.line(run) end end; return table.concat(o) end
 local out1, out2, in1, in2 = { X, Y }, { A[#A], A[1] }, { X, M[1] }, { Y, M[#M] }; assert(move(in1[1], in1[2]) and move(in2[1], in2[2]))
 l, r, b = board(6, 5, 20, 22, 24), board(6, 5, 170, 22, 24), board(6, 10, 35, 194, 24)
-write('knight-tour-glue', 310, 344, 'Above, two boards with 6 rows and 5 columns, each with a closed tour. One step of each is dashed: ' .. names(out1) .. ' on the left one, and ' .. names(out2) .. ' on the right one. Below, one board with 6 rows and 10 columns. Two thick steps lead over the border: from ' .. name(in1[1]) .. ' to ' .. name(in1[2]) .. ', and from ' .. name(in2[1]) .. ' to ' .. name(in2[2]) .. '.',
+write('knight-tour-glue', 310, 344, 'Above, two boards with 6 rows and 5 columns, each with a closed tour. One step of each is dashed: ' .. names(out1) .. ' on the left one, and ' .. names(out2) .. ' on the right one. Below, one board with 6 rows and 10 columns. The columns of the right board have moved on by 5. Two thick steps lead over the border: from ' .. name(in1[1]) .. ' to ' .. name(in1[2]) .. ', and from ' .. name(in2[1]) .. ' to ' .. name(in2[2]) .. '.',
   { L.text(155, 15, 'before', 'middle'), l.grid, r.grid, steps(l, A, { out1 }), steps(r, A, { out2 }), l.line(out1, DASH), r.line(out2, DASH), L.text(155, 187, 'after', 'middle'), b.grid, steps(b, T, { in1, in2 }), b.line(in1, THICK), b.line(in2, THICK) },
   'Above: two closed tours of 6 by 5. The two dashed steps are taken out. Below: two new steps, drawn thick, make one closed tour of 6 by 10.')
+
+-- 3 rows: the tour of 3 by 10 loses the step (2, 8), (0, 9), and the strip of 3 by 4 goes in between
+local ten, strip = read('All', 'def tourTen :'), read('All', 'def strip :'); assert(isClosed(3, 10, ten) and isTour(3, 4, strip) and not isClosed(3, 4, strip)); local u, v = { 2, 8 }, { 0, 9 }; local cutAt
+for i = 1, #ten - 1 do if eq(ten[i], u) and eq(ten[i + 1], v) or eq(ten[i], v) and eq(ten[i + 1], u) then cutAt = i end end; assert(cutAt); local S2, W = {}, {}; for i, s in ipairs(strip) do S2[i] = { s[1], s[2] + 10 } end; fwd = eq(ten[cutAt], u)
+for i = 1, cutAt do W[#W + 1] = ten[i] end; for i = 1, #S2 do W[#W + 1] = S2[fwd and i or #S2 + 1 - i] end; for i = cutAt + 1, #ten do W[#W + 1] = ten[i] end; assert(isClosed(3, 14, W)); local n1, n2 = { u, S2[1] }, { v, S2[#S2] }; assert(move(n1[1], n1[2]) and move(n2[1], n2[2]))
+local again = false; for i = 1, #strip - 1 do if eq(strip[i], { 0, 3 }) and eq(strip[i + 1], { 2, 2 }) then again = true end end; assert(again)
+l, r, b = board(3, 10, 8, 22, 20), board(3, 4, 222, 22, 20), board(3, 14, 15, 116, 20)
+write('knight-tour-strip', 310, 186, 'Above, the board of 3 by 10 with a closed tour, and beside it a strip of 3 by 4 with a tour from ' .. name(strip[1]) .. ' to ' .. name(strip[#strip]) .. ', which is not closed. One step of the closed tour is dashed, from ' .. name(u) .. ' to ' .. name(v) .. '. Below, one board of 3 by 14 with a closed tour. Two thick steps lead into the strip: from ' .. name(n1[1]) .. ' to ' .. name(n1[2]) .. ', and from ' .. name(n2[1]) .. ' to ' .. name(n2[2]) .. '.',
+  { L.text(108, 15, '3 by 10', 'middle'), L.text(262, 15, 'the strip', 'middle'), l.grid, r.grid, steps(l, ten, { { u, v } }), l.line({ u, v }, DASH), r.line(strip), r.disc(strip[1], 4, true), r.disc(strip[#strip], 4), L.text(155, 109, '3 by 14', 'middle'), b.grid, steps(b, W, { n1, n2 }), b.line(n1, THICK), b.line(n2, THICK) },
+  'Above: a closed tour of 3 by 10, and the strip. Its tour goes from the full dot to the ring. Below: the dashed step is out, and two thick steps lead into the strip.')
 
 if only == 'knight-loop' then local bd = board(6, 6, 35, 5, 15); six[#six + 1] = six[1]; local q = {}; for i, s in ipairs(six) do q[i] = { bd.at(s) } end; local d = L.path(q):gsub('^M', 'M')
   local m = assert(io.open('lean/motifs/knight-loop.svg', 'w')); m:write('<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">\n<rect class="ft" x="35" y="5" width="90" height="90"/>\n<path class="sa" d="', d, '"/>\n</svg>\n'); m:close() end

@@ -400,3 +400,21 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | AE: no closed knight's tour on a board with an odd number of squares; tours on 6 by 6 and 5 by 5 | Claude proves, Antigravity attacks | `work/4234-knig` |
 | AD: the Tower of Hanoi needs exactly `2^n - 1` moves | whoever is free first, after the search | `work/4235-hano` |
 | Search for earlier work on all three, everywhere and not only in the two collections | Claude | `work/4236-hsrc` |
+
+## 17:16 UTC, 27 December: 60 theorems
+
+- **Released** (`main` `cc7c4832`): which boards have a closed knight's tour, the whole answer (Schwenk's theorem). Claude proved it,
+  Antigravity attacked it twice and found no gap. Also four sentences on `reduction-to-p` that Big Pickle found hard as a newcomer.
+- **Credit.** The gluing of two tours was in Isabelle (Koller, 2022) and in Lean (KnightMove, 24 December) before us. The page says so.
+- **AD is dropped.** The minimum for the Tower of Hanoi and its only shortest solution are both in Lean already.
+- **AC became larger.** The `2^n` board was in Lean before us. The theorem about all rectangles (Ash and Golomb, 2004) was not found there.
+- **Lesson.** `check_proofs.lua --changed` checks only theorems with an entry in `lean/problems.json`. For the others it says nothing.
+  So merge the entry first, and look for the verdict in `lean/check-report.json`.
+
+| Work | Who | Where |
+|---|---|---|
+| L-tiles on rectangles: proved; to do: attack and trusted pair | Antigravity proved, Claude attacks | `work/4242-defi`, `work/4244-tatk` |
+| Reader's test of the knight page | Antigravity | `work/4245-krea` |
+| Does our bar theorem follow from theirs? And the gates of the swarm | Codex | `work/4229-bcmp`, `work/4044-swrm` |
+| Hard sentences on `p-in-np`, when there is allowance | Big Pickle | `work/4125-smal` |
+| First pictures: three heroes | Art forge | its own work branch, not seen yet |
