@@ -541,11 +541,21 @@
       "plain": "Picture a fluid that moves in a plane, in a pattern that repeats like the tiles of a floor. It starts smoothly, it has some friction, and nobody pushes it. Then it can go on smoothly for ever: at no time does its speed become infinite or change with a jump. This is about the plane only. Whether the same is always true in space, without outside force, is not settled, and this says nothing about it.",
       "known": "Known for a long time. Clay’s own text on the prize problem says so, and names a book by Olga Ladyzhenskaya from 1969. Jean Leray studied flows in the whole plane in his thesis of 1933. Clay’s text adds that the result gives no hint about three dimensions, because the main difficulties are absent in two. In space, without outside force, the question is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
       "elsewhere": {
-        "formal": "none",
-        "searched": "2026-12-26",
-        "text": "In our search we found none: no other computer-checked proof that a smooth flow in the plane stays smooth. We looked at public code and papers for Lean, Isabelle, Rocq, HOL Light and others. That does not show that there is none. One large Lean library, PDEAtlas, we did not read file by file. The closest work is by Weinan Wang, from September 2026. It proves in Lean that weak solutions exist for all time in the plane, in any bounded region where the fluid sticks to the walls. A weak solution satisfies the equations in an averaged sense, and the summary of the paper does not say that it is smooth.",
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A Lean proof of a close theorem was there before ours, and our search of 26 December missed it. Tau Ceti treats flows in the whole plane, with finite energy, instead of flows that repeat. It proves that a solution exists on every stretch of time. It also proves that the solution keeps every degree of smoothness in space that the start has. These files are dated 10 December 2026. Its solutions satisfy the equations in an averaged sense, and no theorem there that we saw says that they are smooth in space and time together. So neither result contains the other. For flows that repeat we found no other Lean proof. Weinan Wang proved in Lean, in September 2026, that weak solutions exist for all time in bounded regions of the plane.",
         "made": "Stated and proved here by AI agents. Antigravity planned the steps. It proved the way from the flow to waves, the passage to infinitely many waves, and a step on the flow of heat that the proof does not use in the end. Subagents of Claude proved the other steps, and Claude joined the parts.",
         "links": [
+          {
+            "label": "Tau Ceti: solutions in the plane",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Planar/StrongSolution.lean#L139",
+            "note": "A solution exists on every finite stretch of time, also with an outside force. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "Tau Ceti: smoothness in the plane is kept",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Planar/SobolevRegularity.lean#L339",
+            "note": "Without outside force. If the start has a number of derivatives in the mean, so has the flow at every later time. We read the statement in the source and did not build it."
+          },
           {
             "label": "Weinan Wang: weak solutions in the plane, in Lean",
             "url": "https://arxiv.org/abs/2609.33033",
