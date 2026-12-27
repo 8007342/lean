@@ -6,18 +6,17 @@
  "says": "The theorem says: take two smooth periodic flows with the same viscosity ν ≥ 0, without outside force, on the times from 0 to T, and let G be a bound for the slope of one of them. Then the integral over one box of the squared difference of the two velocities is, at the time t, at most e^(2Gt) times what it was at the start.",
  "standsFor": {
   "the two glass maps on top of each other": "two flows from nearly the same start",
-  "the curves that nearly agree": "the distance of the two flows is small for a while. The theorem bounds it in the square mean over one box; the maps are only a picture of that",
-  "the wind meter": "what we measure of the start; it is never exact"
+  "the curves that nearly agree": "the distance of the two flows is small for a while. The theorem bounds it in the square mean over one box; the maps are only a picture of that"
  },
  "blockout": {
   "script": "lean/art/tools/blockout_ns_start_decides.py",
-  "sha256": "a7425662d0d26fca8283ca2df2cf17b74e969626e4d3f1b397ec1c6c2e50e3fd",
+  "sha256": "1f62063dc54af11e3f88234b58494dcb84ee5597d3d6c2e098235d5a02df610b",
   "run": "blender-python lean/art/tools/blockout_ns_start_decides.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-start-decides/hero/layout.webp", "sha256": "bf114b3ef86f3535609718374330743b28c11db0c3fd2a13462ad75635241fc5"},
-   "layout-bare": {"file": "lean/art/ns-start-decides/hero/layout-bare.webp", "sha256": "4d9d91e56624cb4cb91e6c4e80776dc8e8001d225602b5075f261980f148108e"},
-   "overlay": {"file": "lean/art/ns-start-decides/hero/overlay.webp", "sha256": "c576eacdded45f9ee27ee7959bc666d56d367defd1e0dc8f2dfe5633a0349f9a"},
-   "mask": {"file": "lean/art/ns-start-decides/hero/mask.webp", "sha256": "f2316fb483c629fe98c0b9a207c47cc138986e6be9222081c04f1514cf33f801"}
+   "layout": {"file": "lean/art/ns-start-decides/hero/layout.webp", "sha256": "39b551cd8a27882d69fd3eecfb1d7940b2a8e1b7811b0ec34687066300332b8f"},
+   "layout-bare": {"file": "lean/art/ns-start-decides/hero/layout-bare.webp", "sha256": "11550b966da6c9499fe3cc3d7bdec96ba291609810b509e4f88225f2383bfe9c"},
+   "overlay": {"file": "lean/art/ns-start-decides/hero/overlay.webp", "sha256": "55ce40e517e2d09532e67b3ee0d2a8c2abe54b30cc4878215a324cee140b9935"},
+   "mask": {"file": "lean/art/ns-start-decides/hero/mask.webp", "sha256": "22cd838eeddc24a0456b60207d3f9cfcbe29067049e110a262e765d7aee8735e"}
   }
  },
  "counts": {
@@ -25,7 +24,6 @@
  "curvesOnEach": 5,
  "smallestDistanceM": 0.0067,
  "largestDistanceM": 0.0134,
- "windMeters": 1,
  "partSeen": {
   "map1": 0.829,
   "line00": 1.0,
@@ -49,7 +47,7 @@
   {"what": "They are not equal", "layout": "yes, asserted at 61 places on each of the five curves", "painting": null},
   {"what": "No letters, no coast lines, no lightning, no butterfly", "layout": "yes", "painting": null}
  ],
- "checkThePainting": "Paint over layout-bare.webp, where the hands hold nothing, and lay overlay.webp over the painting: both maps with five brass and five violet curves. The maps must lie between the hands. The factor grows with time: the caption must not promise a forecast for ever.",
+ "checkThePainting": "Paint over layout-bare.webp, where the hands hold nothing, and lay overlay.webp over the painting: both maps with five brass and five violet curves. The two hands that hold the maps are in the layer and in the bare layout: the painted hands must stay in their places. Mācron has two arms and holds nothing. The factor grows with time: the caption must not promise a forecast for ever.",
  "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-start-decides/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
  "steps": [
   {
@@ -57,10 +55,10 @@
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
    "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-start-decides/hero/layout-bare.webp"],
    "models": "lean/art/models.json",
-   "seeds": [1861, 1862, 1863, 1864],
+   "seeds": [2221, 2222, 2223, 2224],
    "steps": 4,
-   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a small wooden weather hut on a hill at late afternoon, with low golden light under a far bank of grey-blue cloud, seen through one wide window and an open door; green hills outside; a desk with a small brass lamp on the left, a green plant in a terracotta pot. In the middle left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and a violet rain cape with its hood down; it stretches both hands forward in front of the chest, as if to hold something flat between them; the hands are empty. On the right on a low wooden step at the open door stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds up one small wind meter: a thin wooden stick with three small brass cups on top. No writing, no digits, no marks, no arrows, no crown. No maps, no paper, no glass pane in the hands, no writing on the walls. No rain, no lightning, no butterfly.",
-   "negative_prompt": "map, paper, sign, poster, lightning, rain, butterfly, second wind meter, compass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a small wooden weather hut on a hill at late afternoon, with low golden light under a far bank of grey-blue cloud, seen through one wide window and an open door; green hills outside; a desk with a small brass lamp on the left, a green plant in a terracotta pot. In the middle left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and a violet rain cape with its hood down; it stretches both hands forward in front of the chest, as if to hold something flat between them; the hands are empty. On the right on a low wooden step at the open door stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it has exactly two arms: one hangs down and the other waves; both hands are empty. No writing, no digits, no marks, no arrows, no crown. No maps, no paper, no glass pane in the hands, no writing on the walls. No rain, no lightning, no butterfly.",
+   "negative_prompt": "map, paper, sign, poster, lightning, rain, butterfly, wind meter, anemometer, weather vane, stick, third arm, hood up, compass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],

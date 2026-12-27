@@ -491,3 +491,16 @@ painted already.
   the bare layout, the prompt and the brief. Mācron waves with one hand, that is enough. The hood is down, and no piece of the cape goes into the layer.
 - **`ns-film-backwards`:** in three of four paintings the light left the lamp through the chimney. A beam of light that matters should be in the layer, or the prompt should say where it goes.
 - **For all layouts:** a hand that holds a thing of the layer belongs into the layer too. Otherwise the painter gives the robot a third arm.
+
+## 27 December 2026: `ns-start-decides` without the wind meter, and the eighth four smaller pictures (host `memo`)
+
+- **`ns-start-decides/hero`, new layout.** The wind meter is gone from the layout, the bare layout, the prompt, the record, the brief and the table in `07-themes.md`. Mācron waves with one hand and holds nothing.
+  The two hands of Tlatoāni that hold the maps are in the layer. No piece of the cape is in it.
+- **Hands that hold a thing of the layer:** `blockout_classics.holding(prefix, side)` makes such a hand an object of its own. It goes into the layer and it stays in the bare layout, so the painter sees where the hand is.
+  I used it here, in `ns-clay-definitions/scene-1` and in `ns-space-frictionless-short/scene-1` (rendered again; the picture is the same). The older layouts do not have it yet.
+- `ns-space-frictionless-short/scene-2`: one cloth over both globes, everywhere above them (asserted), and a letter with a whole seal. The cloth is painted, only the letter is in the layer. The caption: "a proof by others", "some flow".
+- `ns-clay-definitions/scene-1`: the tiles are the tests of the page: rest and two constant flows are stamped, one more constant flow is next, and the large one is v(x) = x. The caption must say that this flow fails
+  because its divergence is 3. The size is only a picture.
+- `ns-clay-definitions/scene-2`: four equal levels, and four that climb by the same step (asserted). The level is the pressure.
+- `ns-ladyzhenskaya/scene-1`: nine lines in each of two directions (asserted); they follow the surface over the mound. I corrected the purpose in the inventory: the page takes the inequality from Mathlib.
+- The other three briefs agree with their pages.

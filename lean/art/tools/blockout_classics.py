@@ -137,6 +137,23 @@ def seamless(prefix):
             bpy.ops.object.join()
 
 
+def holding(prefix, side):
+    """Makes the hand of a figure an object of its own, for the exact layer: a hand that holds a thing of the layer belongs into the layer too.
+
+    side: -1 or 1, as in the names of the joints. Call it before `shot`; returns the name of the object."""
+    new = f"hold-{prefix}{side}"
+    kinds = tuple(f"{prefix}-{k}{side}" for k in ("mitt", "palm", "finger", "thumb"))
+    parts = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith(kinds)]
+    assert parts, "the figure has this hand"
+    for i, o in enumerate(parts):
+        o.name = f"{new}-{i}"
+    seamless(new)
+    left = [o for o in bpy.data.objects if o.name.startswith(new + "-")]
+    assert len(left) == 1, "one hand, one colour"
+    left[0].name = new
+    return new
+
+
 def shot(name, loc, target, lens=35, shadows=True):
     S._cam = None if S._cam and S._cam.name not in bpy.data.objects else S._cam
     S.camera(loc, target, lens)
