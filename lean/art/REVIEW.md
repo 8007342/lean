@@ -198,3 +198,14 @@ What I doubt:
 - `ns-space-short-time`: the sand must lie inside the painted glass, so its waist may not move. The empty half of the brief, "Mācron lets a drop fall", is over already: the dropper is empty.
 
 Next: `ns-space-continuation`.
+
+## 27 December 2026, `4317b99d`: all four are right and wait for the next painting window (orchestrator)
+
+- `ns-plane-global`: the waves are exact, the tray is dry, the layer is cut out around the boat. If the painter moves the rim, we choose another seed.
+- `ns-plane-frictionless`: the new words are good.
+- `ns-plane-max-spin`: right. Candidate 1 stays; the operator may already have chosen it.
+- `ns-space-short-time`: right. One ribbon without a break or a knot, as much sand above as below, and nothing about the time after. It must be said in the caption that the theorem
+  is silent there, as your record does.
+
+They are painted together with `bar-tiling` and the next board. Go on with `ns-space-continuation`. The hard condition there: nothing may hint that a breakdown happens, or that none can.
+That is not settled.
