@@ -1,5 +1,7 @@
 # Prior art: formal proofs of our problems elsewhere
 
+A later search, which corrects this one for Erdős 835 and others: `research/lean/prior-art-2026-12-27.md`.
+
 Status: search of 23 December 2026, by an AI model (Claude). "Read" means that the statement was read in its source at the
 commit named in section 3. **Nothing was built or replayed here**, so "proved elsewhere" means: the theorem is in the source and we found
 no `sorry` in its file. Links and notes for each problem are in `lean/problems.json` (`elsewhere.links`).

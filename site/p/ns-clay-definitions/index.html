@@ -47,7 +47,7 @@
 <p>Check it at: <a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Clay’s problem text</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p>Other Lean proofs: The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. We found the other tests in no Lean project. A HOL Light project has its own tests, on its own definitions. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. theorem-b proves the same in three dimensions, with the same definitions. PDEAtlas proves that rest is a solution in all of space, with its own definitions. We found the last three tests in no Lean project. A HOL Light project has its own tests, on its own definitions. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>0447843210254cede089f3e8da76db1c8882b485f91052923d3005af40486741</code></dd></div>
@@ -446,9 +446,11 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p><strong>Elsewhere.</strong> The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. We found the other tests in no Lean project. A HOL Light project has its own tests, on its own definitions.</p>
-<p class="small">Searched on 23 December 2026.</p>
+<p><strong>Elsewhere.</strong> The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. theorem-b proves the same in three dimensions, with the same definitions. PDEAtlas proves that rest is a solution in all of space, with its own definitions. We found the last three tests in no Lean project. A HOL Light project has its own tests, on its own definitions.</p>
+<p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Millennium/NavierStokes.lean">Formal Conjectures, Navier–Stokes</a>. The source of the definitions and of the four statements. It links Lean proofs for the two with an outside force. Read on 23 December 2026.</li>
+<li><a href="https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5/TheoremB/CommunityData.lean#L557">theorem-b: const_pair_in_class</a>. A constant flow is a periodic solution, in three dimensions. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/lean-dojo/PDEAtlas/blob/214af299c1/PDE/Fluid/NavierStokes/MillenniumProblem.lean#L241">PDEAtlas: the fluid at rest</a>. In all of space, for viscosity above zero. We read the statement in the source and did not build it.</li>
 <li><a href="https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf">Clay’s problem text</a>. Charles Fefferman’s official description. Its errata add that the pressure must be periodic. We read that part.</li>
 <li><a href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/ns_statement_sanity.ml">HOL Light: statement tests</a>. Tests such as the fluid at rest and the Taylor–Green vortex. We read the beginning of the file.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>

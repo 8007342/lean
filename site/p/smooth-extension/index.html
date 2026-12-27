@@ -47,7 +47,7 @@
 <p>Check it at: <a href="https://en.wikipedia.org/wiki/Borel%27s_lemma">Borel’s lemma on Wikipedia</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p>Other Lean proofs: NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree. <span class="small">Searched on 23 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree. Tau Ceti has the extension of a function that is smooth on a closed interval, with both ends. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>ba8854999ef31ba9e121c2b4c7add6764c0d372ad8e9b5a02e9209868039a83e</code></dd></div>
@@ -346,10 +346,11 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Stated, split into lemmas and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p><strong>Elsewhere.</strong> NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree.</p>
-<p class="small">Searched on 23 December 2026.</p>
+<p><strong>Elsewhere.</strong> NavierStokesAndEuler proves the same kind of extension in Lean, with Borel’s lemma. It assumes that all derivatives stay bounded near the end, and it allows more variables. We assume that each derivative has a limit. For functions of time alone the two conditions agree. Tau Ceti has the extension of a function that is smooth on a closed interval, with both ends.</p>
+<p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/GenericEndpointExtension.lean#L830">NavierStokesAndEuler: extension past the end</a>. The extension theorem. We read the statement in the source and did not build it.</li>
 <li><a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5b38b6e212696e8a30e3e91517af887bbd/NavierStokes/BorelExtension.lean#L365">NavierStokesAndEuler: Borel’s lemma</a>. For values in a normed space. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/Calculus/ContDiff/IntervalExtension.lean#L254">Tau Ceti: extension from an interval</a>. It also uses Borel’s lemma. Dated 11 November 2026. We read the statement in the source and did not build it.</li>
 <li><a href="https://en.wikipedia.org/wiki/Borel%27s_lemma">Borel’s lemma on Wikipedia</a>. The statement and a proof. It cites Hörmander, The Analysis of Linear Partial Differential Operators I, page 16. We read the article only.</li>
 <li><strong>Besenyei, Peano’s Unnoticed Proof of Borel’s Theorem</strong>. American Mathematical Monthly, January 2014. The study about Peano. We know it from search results, and have not read it.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
