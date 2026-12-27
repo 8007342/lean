@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (62: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (64: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4531,6 +4531,168 @@
     "steps": 13,
     "have": 9,
     "missing": 4
+   }
+  },
+  "lights-out": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The long wall of the courtyard, with five rows of five small niches, and a lamp in each niche.",
+   "time": "deep-evening",
+   "light": "Dark evening. The only light comes from the lamps that are lit, warm and yellow on the plaster.",
+   "colours": [
+    "lamp yellow",
+    "night blue",
+    "warm plaster"
+   ],
+   "tlatoani": {
+    "wears": "A night blue poncho with one yellow button.",
+    "holds": "A small tally drum with one red and one white side, and turns it over with each lamp that she counts."
+   },
+   "macron": {
+    "arm": "A long soft finger of felt that presses one lamp.",
+    "does": "Presses a lamp. The lamp and its neighbours change."
+   },
+   "together": "Mācron presses one lamp in the wall. Tlatoāni counts the lit lamps in the marked niches and turns the drum: even, odd, even.",
+   "metaphor": "The wall is the board. The marked niches are one of the sets that decide. The side of the drum says if the number of lit lamps in the set is even or odd, and no press can change it.",
+   "may": [
+    "a wall with five rows of five niches",
+    "lamps that are lit or dark, and nothing between",
+    "a coloured rim around the niches of one set"
+   ],
+   "mayNot": [
+    "lamps on a path or in a frame (zeta-zeros-near-height)",
+    "a press that changes a diagonal lamp",
+    "a press in a corner that changes four or five lamps",
+    "candles or open fire",
+    "digits or letters on the wall"
+   ],
+   "neighbours": [
+    "zeta-zeros-near-height",
+    "peg-solitaire",
+    "kings"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "wall-of-niches",
+    "time": "deep-evening",
+    "object": "lamps-in-five-rows-of-niches",
+    "tlatoani": "tally-drum",
+    "macron": "felt-finger"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The dark wall with 25 niches, seen from the front. Mācron presses the lamp in the middle, and five lamps in the form of a plus have just gone on. Tlatoāni looks up, with the drum in her hand.",
+     "purpose": "A press changes a lamp and its neighbours.",
+     "mustBeTrue": "25 niches in 5 rows of 5. Exactly five lamps are lit: (2, 2), (1, 2), (3, 2), (2, 1) and (2, 3), row first, counted from 0. Render the niches and the lamps, do not paint them."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 9",
+     "scene": "The same wall with one single lamp lit, beside the corner. The niches of the first set have a coloured rim. Tlatoāni shows the odd side of the drum.",
+     "purpose": "One lamp alone can be impossible to switch off.",
+     "mustBeTrue": "Only the lamp (0, 1) is lit. The rims are on the 16 niches of the first set in patterns5 of Defs/LightsOut.lean, and (0, 1) is one of them."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 13",
+     "scene": "All 25 lamps are lit. Press by press they go out, as on the page now with the buttons Back and Next.",
+     "purpose": "All lamps lit: there is always a way.",
+     "mustBeTrue": "Computed as in tools/figures/lights-out-game.lua. 15 presses, and no lamp is lit in the end."
+    }
+   ],
+   "stepPictures": {
+    "steps": 15,
+    "have": 10,
+    "missing": 5
+   }
+  },
+  "bricks": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The shady arcade of the courtyard, with an open wooden chest on a low bench.",
+   "time": "siesta-hour",
+   "light": "Bright sun outside, and soft light from the side in the shade of the arcade. Clear shadows between the bricks.",
+   "colours": [
+    "brick red",
+    "pale wood",
+    "shade grey"
+   ],
+   "tlatoani": {
+    "wears": "A brick red work shirt with rolled sleeves.",
+    "holds": "A folding wooden ruler, and holds it along one side of the chest."
+   },
+   "macron": {
+    "arm": "A square wrist joint that turns a brick by exactly a quarter.",
+    "does": "Turns a brick by a quarter and lets it down into the chest."
+   },
+   "together": "Tlatoāni measures a side of the chest. Mācron turns some of the bricks, and the last one closes the layer.",
+   "metaphor": "The chest is the box, and the toy bricks all have one size. The ruler asks if a side of the brick divides a side of the chest. Turning some bricks helps only if the brick is not harmonic.",
+   "may": [
+    "one flat chest of 1 by 5 by 6",
+    "five wooden bricks of 1 by 2 by 3",
+    "thin lines on the bricks that show the unit cells"
+   ],
+   "mayNot": [
+    "slabs on the ground (l-tiles) or bars on a board (bar-tiling)",
+    "nested crates (erdos-269-infinite)",
+    "a tilted brick, a gap or an overlap in a filled chest",
+    "a cube of 6 by 6 by 6 that is filled with bricks of 1 by 2 by 4",
+    "digits or letters on the bricks"
+   ],
+   "neighbours": [
+    "bar-tiling",
+    "l-tiles",
+    "loomis-whitney"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "arcade-bench",
+    "time": "siesta-hour",
+    "object": "toy-bricks-in-a-flat-chest",
+    "tlatoani": "folding-ruler",
+    "macron": "quarter-turn-wrist"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The flat chest from above, at a slant. Two bricks lie side by side in one strip, and two turned ones lie in the other. Mācron lowers the fifth brick into the last gap. Tlatoāni holds the ruler along the side of five.",
+     "purpose": "Turning some of the bricks fills a box that is not a multiple.",
+     "mustBeTrue": "The chest has 5 by 6 cells and is one cell high. The bricks lie as in lean/figures/bricks-strips.html: 2 in the strip of 2 by 6 and 3 in the strip of 3 by 6. Render the chest and the bricks, do not paint them."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 6",
+     "scene": "An open cube beside a pile of long bricks. Some bricks lie in the cube, and gaps are left that no brick fits into. Tlatoāni holds the ruler along an edge and shakes her head.",
+     "purpose": "The volume fits, and still it is impossible.",
+     "mustBeTrue": "The cube has 6 cells along each edge, and the bricks have 1 by 2 by 4. The cube is not full."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two bricks slide side by side into the upper strip. Three others make a quarter turn and slide into the lower strip.",
+     "purpose": "How the box of 1 by 5 by 6 is filled.",
+     "mustBeTrue": "Computed as in tools/figures/bricks_lib.lua, function strips(2, 3). No two bricks overlap in any frame."
+    }
+   ],
+   "stepPictures": {
+    "steps": 12,
+    "have": 7,
+    "missing": 5
    }
   },
   "p-in-np": {

@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 62 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 64 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 36 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 38 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -51,6 +51,8 @@ statement says what its title says.
 | `LoomisWhitney` | measurable | tested here | the unit cube | both sides are 1, so no smaller constant would do |
 | `LTiles` | `2 ≤ m ≤ n` for all boards; none for the sides `2 ^ n` | tested before | `Tromino/Test.lean` has a covering of 4 by 4, tile by tile | `Tromino/Attack.lean`: 5 by 5 can be covered without a corner, and not without `(2, 1)`. Tiles that overlap are refused. With one row and four columns no tile fits, so `2 ≤ m` is needed |
 | `PegSolitaire` | `s` and `q` are holes of the board; on the French board also: exactly one of the two numbers of `s` is a multiple of 3 | tested before | `Solitaire/Games.lean` replays 21 games on the English board and 10 on the French one | `Solitaire/Test.lean`: diagonal jumps, jumps off the board and jumps over an empty hole are refused. 16 of the 37 first holes of the French board meet the condition |
+| `LightsOut` | finitely many lamps; neighbours are mutual | tested before | `LightsOut/Test.lean`: the only solution for 3 rows with all lamps lit | `LightsOut/Attack.lean`: a press changes 3, 4 or 5 lamps, a single lamp beside the corner cannot be switched off, and without a change of the lamp itself part 1 would be false |
+| `Bricks` | all sides are positive | tested before | `Bricks/Test.lean`: bricks of 1 by 2 by 3 fill the box 1 by 5 by 6, which is no multiple | bricks of 1 by 2 by 4 do not fill a cube of 6 by 6 by 6; with a side 0 the theorem would be false |
 | `MertensFirst` | `x ≥ 1` | no test needed | a plain range of numbers | the test file spells out that `- log x` stands outside of the sum |
 | `MertensSecond` | `x ≥ 2` | no test needed | a plain range of numbers | the same for `- log (log x) - M`; `log x > 0` there, so no division by 0 |
 | `MertensThird` | none | no test needed | a limit | the limit must be positive, so 0 is excluded |
@@ -97,6 +99,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 62 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 64 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
