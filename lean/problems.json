@@ -124,6 +124,63 @@
       }
     },
     {
+      "id": "anning-erdos",
+      "title": "Whole-number distances force a line",
+      "status": "statement",
+      "latex": "S \\subseteq \\mathbb{R}^2 \\text{ infinite},\\quad |p-q| \\in \\mathbb{Z} \\text{ for all } p,q \\in S \\;\\Longrightarrow\\; S \\text{ lies on a line}",
+      "source": "google-deepmind/formal-conjectures, Erdős–Ulam problem: the theorem of Anning and Erdős",
+      "sourceUrl": "https://github.com/google-deepmind/formal-conjectures/blob/e95b32268476da9890c46b093634bdd19b2454d2/FormalConjectures/Wikipedia/ErdosUlamProblem.lean",
+      "licence": "Apache-2.0",
+      "notes": "Known mathematics, from 1945. It was proved in Lean before us, by the same idea. Our proof also gives a bound: with three points that are not on one line, there are at most 2(2a + 1)(2b + 1) points. Here a and b are the distances from the first of the three to the other two.",
+      "decl": "ErdosUlamProblem.erdos_ulam_problem.variants.anning_erdos",
+      "module": "AnningErdos",
+      "plain": "Put infinitely many points in the plane, so that the distance between any two of them is a whole number. Then all the points are on one straight line. For finitely many points this is false: a triangle with the sides 3, 4 and 5 is an example. With fractions as distances it is false too: there are infinitely many such points on a circle.",
+      "known": "Norman Anning and Paul Erdős proved it in 1945. Rachel Greenfeld, Marina Iliopoulou and Sarah Peluse proved much more in 2024, about finite sets. Whether a set with fractions as distances can come close to every point of the plane is another question. This theorem does not answer it.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The same statement was proved in Lean before us, at least twice. The earliest that we know is in Meta’s project atlas-lean, dated 5 October 2026. We found it late, because we had not searched that project. Another is zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d.",
+        "made": "Antigravity, an AI of Google, made the plan. Claude, an AI of Anthropic, wrote the proof. Neither had read the earlier Lean proof. Antigravity then attacked the proof and found no error.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean",
+            "note": "erdos_anning, the same statement, dated 5 October 2026. We read it and did not build it."
+          },
+          {
+            "label": "zblore/fc-anning-erdos",
+            "url": "https://github.com/zblore/fc-anning-erdos/blob/5b3e4ae17a1a7d37faf639f0ef194f1ef42af3a4/AnningErdos/Basic.lean",
+            "note": "The earlier Lean proof of the same statement, 7 November 2026. Apache-2.0. We read it and did not build it."
+          },
+          {
+            "label": "Formal Conjectures, pull request 7861",
+            "url": "https://github.com/google-deepmind/formal-conjectures/pull/7861",
+            "note": "It cites that proof as PALOMAR-2026-11-09-000002. Merged on 23 November 2026. We could not open the entry in the registry."
+          },
+          {
+            "label": "open-math-agents: large finite sets",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-2606.26311.lean",
+            "note": "This file for the paper arXiv 2606.26311 proves: for every n there are at least n points with whole-number distances, not on one line. We read the statement and did not build it."
+          },
+          {
+            "label": "lean-genius: a bound for bounded distances",
+            "url": "https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/proofs/Proofs/Erdos100OQ01WIP01.lean",
+            "note": "Since 4 May 2026: points not on one line, with whole distances of at most d, are at most 2d² + 2. We read the statement and did not build it."
+          },
+          {
+            "label": "Greenfeld, Iliopoulou and Peluse, On integer distance sets",
+            "url": "https://arxiv.org/abs/2401.10821",
+            "note": "It gives the short proof of Erdős, with hyperbolas, and much stronger results. We read the paper on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open. The papers of 1945 are among these."
+          }
+        ]
+      }
+    },
+    {
       "id": "erdos-889-v0-gt-1",
       "title": "Erdős 889: two new primes (Erdős–Selfridge 1967)",
       "status": "statement",
@@ -186,7 +243,7 @@
     },
     {
       "id": "erdos-269-infinite",
-      "title": "Erdős 269: the infinite-P case is irrational",
+      "title": "Erdős 269: with infinitely many primes, the sum is irrational",
       "status": "statement",
       "latex": "P \\text{ an infinite set of primes} \\implies \\sum_{n\\ge 1} \\frac{1}{[a_1,\\dots,a_n]} \\notin \\mathbb{Q}",
       "source": "google-deepmind/formal-conjectures, Erdős Problem #269",
@@ -252,7 +309,7 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "The lemma for the standard simplex was proved in Lean 4 on 2 December 2026, outside Mathlib. We read that statement and found no gap in its library, but we have not rebuilt it. Ours is for a simplex with any corners. It follows from the other by a change of coordinates, so it is not a new theorem. In our search we found no formal proof of this form for arbitrary triangulations, which does not show that there is none. The counting step alone, without geometry, has been in the project lean-theorems-1 since 27 August 2026. In the system Mizar, Karol Pąk proved the lemma for any corners in 2010, long before all of these. He treats one special way of cutting, repeated barycentric subdivision. Other Lean projects, Tau Ceti among them, prove special kinds of triangulation. Mathlib itself has only an open request.",
+        "text": "The lemma for the standard simplex was proved in Lean 4 on 2 December 2026, outside Mathlib. We read that statement and found no gap in its library, but we have not rebuilt it. Ours is for a simplex with any corners. It follows from the other by a change of coordinates, so it is not a new theorem. We found no other formal proof that has both at once: any corners, and any triangulation. That does not show that there is none. Meta’s project atlas-lean has a form without geometry, dated 10 December 2026. It covers every finite complex whose cells meet as in a triangulation. That real triangulations do so is assumed there, not shown. The counting step alone, without geometry, has been in the project lean-theorems-1 since 27 August 2026. In the system Mizar, Karol Pąk proved the lemma for any corners in 2010, long before all of these. That proof treats one special way of cutting, repeated barycentric subdivision. Other Lean projects, Tau Ceti among them, prove special kinds of triangulation. Mathlib itself has only an open request.",
         "made": "Stated and proved here by AI agents. Codex broke the proof into steps, Big Pickle (in OpenCode) proved the counting step, and subagents of Claude did the geometry and joined the parts.",
         "links": [
           {
@@ -294,6 +351,16 @@
             "label": "Sperner’s lemma on Wikipedia",
             "url": "https://en.wikipedia.org/wiki/Sperner%27s_lemma",
             "note": "The statement and its history."
+          },
+          {
+            "label": "atlas-lean: Sperner’s lemma without geometry",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Combinatorics/SpernerParity.lean#L225",
+            "note": "An odd number of cells with all colours, from a count of the cells at each face. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -411,7 +478,7 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force. In the system HOL Light, John Harrison proved how the equations change in three dimensions. His theorem lets space and time be stretched separately. It does not speak of the energy.",
+        "text": "BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force. In the system HOL Light, John Harrison proved how the equations change in three dimensions. That theorem lets space and time be stretched separately. It does not speak of the energy.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -520,7 +587,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. theorem-b proves the same in three dimensions, with the same definitions. PDEAtlas proves that rest is a solution in all of space, with its own definitions. We found the last three tests in no Lean project. A HOL Light project has its own tests, on its own definitions.",
+        "text": "The source proves that a constant flow is a periodic solution, which covers the second test and a part of the first. theorem-b proves the same in three dimensions, with the same definitions. PDEAtlas proves that rest is a solution in all of space, with its own definitions. The project formal-papers by Google DeepMind has a fact close to our third test, with its own definitions: the flow v(x) = x solves no equations without outside force. This page said that we had found the last three tests in no Lean project. That was too much. It is so for the last two, on 27 December 2026. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. A HOL Light project has its own tests, on its own definitions.",
         "made": "The definitions are Google DeepMind’s, with small changes listed in the file. The tests were stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -547,6 +614,16 @@
             "label": "HOL Light: statement tests",
             "url": "https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/ns_statement_sanity.ml",
             "note": "Tests such as the fluid at rest and the Taylor–Green vortex. We read the beginning of the file."
+          },
+          {
+            "label": "formal-papers: the flow v(x) = x is no solution",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/PDE/IncompressibleVorticity/Basic.lean#L957",
+            "note": "Close to our third test. Public since 4 December 2026. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -715,11 +792,11 @@
       "decl": "ClayNavierStokes.ns3d_short_time",
       "module": "NS3DShortTime",
       "plain": "Picture a fluid in space, in a pattern that repeats in every direction, box after box. It starts smoothly, it has some friction, and nobody pushes it. Then it stays smooth for a short time: its speed does not become infinite, and it does not change with a jump. How short that time is, the theorem does not say. Whether every such flow stays smooth for ever is not settled, and we do not answer it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
-      "known": "Benjamin Frohman proved this theorem in Lean before us: his file is dated 31 October 2026. The mathematics has been known for a long time. Clay’s own text on the prize problem says that it is known for a small interval of time that depends on the start. In 1934 Jean Leray proved a theorem of this kind for flows in all of space.",
+      "known": "Benjamin Frohman proved this theorem in Lean before us: the file is dated 31 October 2026. The mathematics has been known for a long time. Clay’s own text on the prize problem says that it is known for a small interval of time that depends on the start. In 1934 Jean Leray proved a theorem of this kind for flows in all of space.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read his definitions and the statement, and did not build his code. The collection open-math-agents has a later Lean proof for periodic flows with viscosity 1. Other Lean projects, Tau Ceti among them, prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
+        "text": "Benjamin Frohman has proved the same theorem in Lean. The proof is dated October 2026: every smooth periodic start has a smooth periodic solution up to some time above 0. We read the definitions and the statement, and did not build the code. The collection open-math-agents has a later Lean proof for periodic flows with viscosity 1. Other Lean projects, Tau Ceti among them, prove a short time for flows in all of space, for solutions in another sense. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity planned the steps. It proved the way from the flow to waves, the passage to infinitely many waves, and the way back. Claude and its subagents proved the steps between: the system with finitely many waves, and the bounds for a short time.",
         "links": [
           {
@@ -770,7 +847,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. In the collection open-math-agents there is a Lean proof for periodic flows with viscosity 1 and another measure: a flow goes on if its speed stays bounded. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
+        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. The files name our condition as a known theorem that is not proved there. In the collection open-math-agents there is a Lean proof for periodic flows with viscosity 1 and another measure: a flow goes on if its speed stays bounded. The project Toromi, by Adam Hyland, has two such theorems for periodic flows with viscosity 1, dated 10 December 2026. One bounds the sizes of the waves, added up, squared and summed over time. The other bounds a stronger measure. Neither is our condition. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity stated the goal. Claude planned the proof, and Claude and its subagents proved its steps. It also uses steps of the short-time theorem, some of them proved by Antigravity.",
         "links": [
           {
@@ -782,6 +859,11 @@
             "label": "open-math-agents: while the speed stays bounded",
             "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H1.lean",
             "note": "Lean, Apache-2.0, credited to erubboli, built on a proof by longvvy of 19 December 2026. Periodic flows with viscosity 1. We read the statement and did not build it."
+          },
+          {
+            "label": "Toromi: while the waves stay bounded",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlTransport.lean#L119",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is global_of_wiener. The other one is global_of_h3_bound. We read both and did not build them."
           },
           {
             "label": "RegGlueAux.lean in BlowupZoo",
@@ -802,6 +884,11 @@
             "label": "Clay’s problem text",
             "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf",
             "note": "It says that near a breakdown the velocity becomes unbounded. We read that part."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -817,13 +904,18 @@
       "decl": "ClayNavierStokes.ns3d_slow_global",
       "module": "NS3DSlow",
       "plain": "Take a smooth flow in space that repeats in every direction. Measure at the start how steeply its velocity changes from place to place, square it, and add it up over one box. This is the total steepness. If it is small enough, the flow can go on smoothly for ever. “Small enough” means: at most the square of the viscosity, which says how strong the friction is. The speed itself has no limit: a wind that is the same everywhere has no steepness, and it may be as fast as you like. For a start above the bound the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
-      "known": "Known for a long time. In 1934 Jean Leray had a theorem of this kind for flows in all of space, and in 1964 Hiroshi Fujita and Tosio Kato had one too. We know both from later papers. For flows that repeat, a paper by Carlo Morosi and Livio Pizzocchero of 2009 even gives a number. And it was proved in Lean before us: Konstantinos Tsantakos published such a proof in November 2026.",
+      "known": "Known for a long time. In 1934 Jean Leray had a theorem of this kind for flows in all of space, and in 1964 Hiroshi Fujita and Tosio Kato had one too. We know both from later papers. For flows that repeat, a paper by Carlo Morosi and Livio Pizzocchero of 2009 even gives a number. And it was proved in Lean before us. Konstantinos Tsantakos published such a proof in November 2026. Adam Hyland’s project Toromi has one with a number, dated 10 December 2026.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "A Lean project called theorem-b, by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither statement contains the other. Tau Ceti has a theorem of the same kind for flows in all of space, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. We read these statements and did not build the code. We looked at public code and papers, and not at every file of the large libraries.",
+        "text": "Two Lean projects had theorems of this kind for flows that repeat before us. The closest is Toromi, by Adam Hyland, dated 10 December 2026. It names a number, and it allows steeper starts than ours. The two projects measure steepness differently. At each place, Toromi adds the squares of all nine slopes. Ours takes the square of the steepest change in any direction. This is at most the sum of the nine squares, and at least a third of it. In our measure, Toromi’s bound is at least about 120 times the square of the viscosity. Ours is 1 time that square. This conversion joins two of its theorems, and we made it on paper only. An earlier form of this page, on 27 December 2026, said “about 371 times”. That number is in Toromi’s measure, so we compared the two wrongly. Toromi takes the viscosity 1 and the mean velocity 0. New units and a moving frame give the other cases, again on paper. So ours adds no wider bound. It says the theorem for every viscosity and every mean velocity, in the definitions of Clay’s problem. Until 27 December 2026 this page did not name Toromi. Our notes said that it had no theorem on small starts in general, and that was wrong. The other project, theorem-b by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither of these two statements contains the other. Tau Ceti has a theorem of the same kind for flows in all of space, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. We read these statements and did not build the code. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude stated it, and a subagent of Claude proved it. The proof also uses many steps of the two theorems on short times and on going on. Antigravity proved some of those.",
         "links": [
+          {
+            "label": "Toromi: small starts",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is global_of_strict_entry. The step to the steepness is negative_h1_lattice in the file LifetimeEndpoint.lean. We read both and did not build them."
+          },
           {
             "label": "theorem-b",
             "url": "https://github.com/AKINTECH-Driven/theorem-b",
@@ -858,6 +950,108 @@
       }
     },
     {
+      "id": "ns-comes-to-rest",
+      "title": "Left alone, a flow with friction comes to rest",
+      "status": "statement",
+      "latex": "\\int_{[0,1)^n} |v(x,t) - m|^2\\,dx \\le e^{-8\\pi^2\\nu t} \\int_{[0,1)^n} |u_0(x) - m|^2\\,dx, \\qquad m = \\int_{[0,1)^n} u_0(y)\\,dy",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ComesToRest.lean",
+      "notes": "Every dimension, periodic flows, no outside force, every viscosity ν ≥ 0. The flow is assumed: it is smooth for the times from 0 to T, and the bound holds for these times. With ν = 0 the bound says only that the stirring does not grow. This is not the Clay problem, which asks whether a smooth flow exists for all times.",
+      "decl": "ClayNavierStokes.comes_to_rest",
+      "module": "ComesToRest",
+      "plain": "Stir a cup of tea and wait. The tea comes to rest. This theorem says so for the equations of a fluid, with a clock. Take a smooth flow that repeats in every direction, and that nobody pushes from outside. Take away its mean velocity, like a wind that blows the same everywhere. What is left is the stirring. Square it and add it up over one box. In equal times at least the same share of it goes away: first a half, then half of the rest, and so on. The more friction, the shorter these times. The wind itself never changes. The theorem holds for as long as the flow is smooth. Whether every flow in space stays smooth is not settled, and the theorem does not say it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
+      "known": "Known mathematics. The proof has two old parts: the balance of the energy, and an inequality named after Henri Poincaré and Wilhelm Wirtinger. We do not know who put them together first. In Lean, others had it before us for flows in space. The project A pulso, by Adam Hyland, has it for every start, dated 26 December 2026. The project theorem-b has it for small starts. The theorem does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "For flows in space that repeat, this was proved in Lean before us. The project is A pulso, by Adam Hyland. The proof is dated 26 December 2026, less than a day before ours. It covers every start, small or not, for as long as the flow lasts. Its box has side 2π, and ours has side 1. If we change its lengths to ours, its rate is our rate. It takes the viscosity 1 and the mean velocity 0. Its main step, the exact balance of the energy, is in the project Toromi, by the same author, dated 10 December 2026. Other viscosities above 0 and other mean velocities follow on paper. The project theorem-b, by Konstantinos Tsantakos, had the theorem for small starts by 2 September 2026. That theorem also says that the flow exists for all times. Ours assumes the flow. What ours adds is every dimension, and every viscosity and mean velocity at once, in the definitions of Clay’s problem. For other dimensions we found no formal proof on 27 December 2026. We first wrote here that we had found none for every smooth flow. That was wrong. Our search had looked at A pulso by words only. An AI agent (Claude) found the theorem when it read the files. We searched the text of public Lean projects, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. Another subagent of Claude wrote this page. Then Codex, an AI of another make (OpenAI), read the sources of the statement and the proof. It found nothing that stands against the statement. It did not make a second proof.",
+        "links": [
+          {
+            "label": "A pulso: the energy fades",
+            "url": "https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82",
+            "note": "Lean, by Adam Hyland, 26 December 2026. The theorem is energy_decay, for flows in space with viscosity 1 and mean velocity 0. We read it in the source and did not build it."
+          },
+          {
+            "label": "Toromi: the balance of the energy",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean#L79",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is balance. We read it in the source and did not build it."
+          },
+          {
+            "label": "theorem-b: the energy of a small flow fades",
+            "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean#L254",
+            "note": "Lean, by Konstantinos Tsantakos, Apache-2.0. The theorem is ns_full_global_flow_decay, for small starts in space without mean velocity. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row A, corrected on 27 December 2026. Where we looked, and what we could not open."
+          },
+          {
+            "label": "Poincaré’s inequality on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Poincar%C3%A9_inequality",
+            "note": "The inequality behind the rate. Read in part."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-space-trouble-early",
+      "title": "In a flow with friction, trouble can only come early",
+      "status": "statement",
+      "latex": "(v,p) \\text{ a smooth periodic solution in } \\mathbb{R}^3 \\text{ on } [0,T),\\ \\nu > 0,\\ T > \\frac{1}{2\\nu^3} \\int_{[0,1)^3} |u_0(x)|^2\\,dx \\implies v \\text{ goes on smoothly for all } t \\ge 0",
+      "source": "Known theorem (Jean Leray, 1934, for all of space); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/TroubleOnlyEarly.lean",
+      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. The flow is assumed to be smooth for all times before T, and T has to be later than the time in the statement. It is not said that a flow lasts that long. Only the velocity stays the same before T: the pressures may differ. It is not claimed that the time is the best one. So this is not the Clay problem, which asks whether every start has a smooth flow for ever.",
+      "decl": "ClayNavierStokes.trouble_only_early",
+      "module": "TroubleOnlyEarly",
+      "plain": "Friction uses up the energy of a flow. So a flow that nobody pushes must be slow at some moment, and from a slow moment on nothing can go wrong. This theorem turns that into a time that you can work out from the start. Take a smooth flow in space that repeats in every direction. Add up its squared speed over one box, and divide by twice the third power of the friction. If the flow is still smooth after that time, it stays smooth for ever. So a breakdown, if there is one, comes no later. The theorem does not say that there is one, and not that there is none. What can happen before that time is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+      "known": "Known mathematics. For flows in all of space, the idea goes back to Jean Leray’s paper of 1934. We know that from later texts. In Lean, others had it before us. Toromi, by Adam Hyland, has it for flows that repeat, dated 10 December 2026. Tau Ceti has it for all of space, dated 7 December 2026. The theorem does not settle Clay’s prize problem, because it says nothing about the time before.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "For flows that repeat, this was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It takes the viscosity 1 and the mean velocity 0. Its starts may be less smooth than ours. Its time is shorter than the one on this page: in our units about E/(742 ν³), and ours is E/(2 ν³). We worked that out by hand. New units of time and speed give every other viscosity above 0. A moving frame gives every mean velocity. We made these steps on paper only. So the theorem on this page adds little. It says the same for every viscosity and every mean velocity at once, in the definitions of Clay’s problem. A second theorem in our files has a time that grows only with the logarithm of the energy. We did not see that form in Toromi. For flows in all of space, Tau Ceti proved a theorem of this kind in Lean, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. Its time has a constant that is not named. We first wrote here that we had found no proof for flows that repeat. That was wrong. Toromi was in our list of projects, and we had not read its theorems. A later search by an AI agent (Claude) found it. We searched the text of public Lean projects, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. The proof uses three earlier theorems of this site: a flow comes to rest, a flow with little steepness lasts, and two flows with the same start agree. Another subagent of Claude wrote this page. Then Codex, an AI of another make (OpenAI), read the sources of the statement and the proof. It found nothing that stands against the statement. It did not make a second proof.",
+        "links": [
+          {
+            "label": "Toromi: an end comes early",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is finite_endpoint_lattice, for flows that repeat, with viscosity 1 and mean velocity 0. We read it in the source and did not build it."
+          },
+          {
+            "label": "Tau Ceti: smooth from some time on",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76",
+            "note": "Lean, all of space, 7 December 2026. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "A review of Leray’s work",
+            "url": "https://arxiv.org/abs/1708.09787",
+            "note": "By Wojciech Ożański and Benjamin Pooley. Tau Ceti names Theorem 4.12 there as its source. We took that from Tau Ceti’s file."
+          },
+          {
+            "label": "Jean Leray, 1934",
+            "url": "https://doi.org/10.1007/bf02547354",
+            "note": "Acta Mathematica 63. We did not read this paper. We name it after later texts that describe it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row B, corrected on 27 December 2026. Where we looked, and what we could not open."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-frictionless-short",
       "title": "In space, a smooth flow without friction stays smooth for a short time",
       "status": "statement",
@@ -872,7 +1066,7 @@
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "Two theorems in Benjamin Frohman’s Lean project give this theorem when they are put together. They are dated 31 October 2026, and both allow viscosity 0. One finds a common short time for flows with finitely many waves, the other passes to a smooth flow. He states the joined theorem only for viscosity above 0, and writes that he does not claim it for viscosity 0. We joined them on paper and did not build his code. Tau Ceti proves a short time for flows in all of space, in every dimension, for solutions of finite energy. We searched public code on GitHub by words, and not every file of the large libraries.",
+        "text": "Two theorems in Benjamin Frohman’s Lean project give this theorem when they are put together. They are dated 31 October 2026, and both allow viscosity 0. One finds a common short time for flows with finitely many waves, the other passes to a smooth flow. Frohman states the joined theorem only for viscosity above 0, and writes that it is not claimed for viscosity 0. We joined them on paper and did not build the code. Tau Ceti proves a short time for flows in all of space, in every dimension, for solutions of finite energy. We searched public code on GitHub by words, and not every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude and its subagents proved the bound that needs no friction. The way from the flow to waves, the passage to infinitely many waves and the way back are by Antigravity, from the theorem with friction. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -918,7 +1112,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "Two Lean projects proved close theorems before ours. Both treat the whole plane, with a flow whose spin dies out far away, instead of a flow that repeats. Matei Coiculescu’s is dated 22 October 2026: the spin is smooth, and 0 outside some circle. Jianuo Xu’s was published on 26 December 2026: the spin is smooth, and dies out fast. In both, the flow is smooth for all times. They do not contain our theorem, and ours does not contain them. For flows that repeat we found no other Lean proof. Other projects, Tau Ceti among them, have solutions in a weaker sense for rougher starts in the plane. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "text": "Two Lean projects proved close theorems before ours. Both treat the whole plane, with a flow whose spin dies out far away, instead of a flow that repeats. Matei Coiculescu’s is dated 22 October 2026: the spin is smooth, and 0 outside some circle. Jianuo Xu’s was published on 26 December 2026: the spin is smooth, and dies out fast. In both, the flow is smooth for all times. They do not contain our theorem, and ours does not contain them. For flows that repeat we found no other Lean proof. Other projects, Tau Ceti among them, have solutions in a weaker sense for rougher starts in the plane. We searched public code on GitHub by words, and read statements. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We built none of it.",
         "made": "Stated and proved here by AI agents. Claude and its subagents wrote the plan and proved its steps. The proof also uses steps that Antigravity had proved for flows with friction. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -950,6 +1144,11 @@
             "label": "A flow without friction that breaks down",
             "url": "https://arxiv.org/abs/2611.26772",
             "note": "Paper by Levent Alpöge, Tristan Buckmaster and Matei Coiculescu, 19 November 2026. We read its main theorem, and what it says about earlier work."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -969,7 +1168,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "With friction, Benjamin Frohman proved this in Lean before us. His theorem is dated 31 October 2026. It is about the same smooth periodic flows, and it has no open condition. It asks for viscosity above 0. Without friction, OpenAI proved it in Lean for flows in all of space, dated 10 September 2026. Those flows do not repeat. For flows that repeat and have no friction, we found no other Lean proof on 27 December 2026. We found no single statement for both cases either. Many steps in Frohman’s project allow viscosity 0, so the way from there looks short. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "text": "With friction, Benjamin Frohman proved this in Lean before us. The theorem is dated 31 October 2026. It is about the same smooth periodic flows, and it has no open condition. It asks for viscosity above 0. Without friction, OpenAI proved it in Lean for flows in all of space, dated 10 September 2026. Those flows do not repeat. For flows that repeat and have no friction, we found no other Lean proof on 27 December 2026. We found no single statement for both cases either. Many steps in Frohman’s project allow viscosity 0, so the way from there looks short. We searched public code on GitHub by words, and read statements. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We built none of it.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan and the draft. Claude and its subagents proved the four steps and joined them. The proof also uses steps of our earlier theorems on flows, some of them by Antigravity. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -996,6 +1195,11 @@
             "label": "The Lean proof of that breakdown",
             "url": "https://github.com/mcoiculescu/EulerBlowupPublic",
             "note": "Its text says that the periodic criterion is cited there and not formalized. We did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -1015,7 +1219,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "Tau Ceti proved this in Lean before us for flows of another kind, dated 8 December 2026. Its flows fill the whole plane or the whole space and have finite energy. Ours repeat, so neither theorem contains the other. The rate is the same: the distance is at most a constant times the viscosity. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "Tau Ceti proved this in Lean before us for flows of another kind, dated 8 December 2026. Its flows fill the whole plane or the whole space and have finite energy. Ours repeat, so neither theorem contains the other. The rate is the same: the distance is at most a constant times the viscosity. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity wrote the plan and proved both steps, the rate and the case of the plane. Claude wrote the statement and a test which shows that the rate cannot be better. The proof uses two earlier theorems of ours on plane flows. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -1032,6 +1236,11 @@
             "label": "A survey on the limit, with walls and without",
             "url": "https://arxiv.org/abs/1610.05372",
             "note": "By Yasunori Maekawa and Anna Mazzucato, 2016. Its summary keeps the two cases apart: without a wall, and with a wall, where thin layers matter. We read the summary."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -1051,7 +1260,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "Tau Ceti proved this in Lean before us for flows of another kind, dated 15 December 2026. Its flows fill the whole space and have finite energy. Ours repeat, so neither theorem contains the other. It too has one time for all viscosities, and it covers every dimension and starts that are less smooth. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "Tau Ceti proved this in Lean before us for flows of another kind, dated 15 December 2026. Its flows fill the whole space and have finite energy. Ours repeat, so neither theorem contains the other. It too has one time for all viscosities, and it covers every dimension and starts that are less smooth. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity wrote the plan and proved the step on the average distance. Claude and its subagents proved the other four steps and the test. The proof also uses steps of our earlier theorems on flows. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -1073,6 +1282,11 @@
             "label": "A survey on the limit, with walls and without",
             "url": "https://arxiv.org/abs/1610.05372",
             "note": "By Yasunori Maekawa and Anna Mazzucato, 2016. Its summary keeps the two cases apart: without a wall, and with a wall, where thin layers matter. We read the summary."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -1092,7 +1306,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "Tau Ceti proved this law in Lean before us for flows of another kind, dated 5 December 2026. Its flows fill the whole space, have finite energy, and may be less smooth. Ours repeat, so neither theorem contains the other. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. The data of the Palomar registry could not be opened. We built none of the code. Antigravity also looked in five other proof systems, by file names, and found none there.",
+        "text": "Tau Ceti proved this law in Lean before us for flows of another kind, dated 5 December 2026. Its flows fill the whole space, have finite energy, and may be less smooth. Ours repeat, so neither theorem contains the other. For flows that repeat we found no other formal proof. We searched the text of more than 20 public Lean projects, the file names of another, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code. Antigravity also looked in five other proof systems, by file names, and found none there.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude and its subagents wrote the plan, the proof and the tests. Antigravity checked the statement and asked for a test with a flow that changes, which was then added. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -1114,6 +1328,11 @@
             "label": "On the average linking of lines",
             "url": "https://doi.org/10.1090/s0002-9939-02-06792-8",
             "note": "On the asymptotic linking number, 2002. Its summary says that it proves a theorem that Vladimir Arnold had formulated. We read the summary."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -1133,7 +1352,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "With friction, this was proved in Lean before us. The proof is in the collection open-math-agents, credited to longvvy, and dated 19 December 2026. It is about the same smooth periodic flows without force. It takes the viscosity 1 only. New units of time and speed give every other viscosity above 0, and the flow still repeats with period 1. That step we made on paper. It does not cover viscosity 0. Its statement does not say that the flow stays the same at every height later, but a step of its proof does. Without friction we found no other formal proof on 27 December 2026. We searched the text of more than 20 public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "With friction, this was proved in Lean before us. The proof is in the collection open-math-agents, credited to longvvy, and dated 19 December 2026. It is about the same smooth periodic flows without force. It takes the viscosity 1 only. New units of time and speed give every other viscosity above 0, and the flow still repeats with period 1. That step we made on paper. It does not cover viscosity 0. Its statement does not say that the flow stays the same at every height later, but a step of its proof does. Without friction we found no other formal proof on 27 December 2026. We searched the text of more than 20 public Lean projects, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. A prover of Claude proposed the theorem. Antigravity wrote the plan and proved all five steps. Claude wrote the final statement, a test with two exact flows, and an attack on the proof that found no error. A subagent of Claude wrote this page.",
         "links": [
           {
@@ -1150,6 +1369,353 @@
             "label": "The book of Majda and Bertozzi",
             "url": "https://doi.org/10.1017/CBO9780511613203",
             "note": "Vorticity and Incompressible Flow, Cambridge University Press. We read its record, and what the paper above says about it. We could not open the book."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-plane-max-spin",
+      "title": "In the plane, the greatest spin of a flow never grows",
+      "status": "statement",
+      "latex": "\\nu\\ge 0,\\ \\ 0\\le s\\le t,\\ \\ m\\le\\omega(x,s)\\le M\\ \\text{ for all } x\\in\\mathbb{R}^2 \\implies m\\le\\omega(x,t)\\le M\\ \\text{ for all } x\\in\\mathbb{R}^2,\\qquad \\omega=\\partial_1v_2-\\partial_2v_1",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PlaneMaxSpin.lean",
+      "notes": "Dimension 2, periodic flows, viscosity 0 or more, no outside force. In the formula, v is a smooth periodic solution for all times from 0 on. That there is one is a condition here, not a result. The bounds must hold at every place at the time s. In space the claim is false. This is about the plane, so it is not the Clay problem.",
+      "decl": "ClayNavierStokes.plane_max_spin",
+      "module": "PlaneMaxSpin",
+      "plain": "Think of a flow in the plane, like a thin layer of water, with a pattern that repeats in both directions. At each place the water spins at some speed, in one sense or the other. Now think of this spin as a temperature. Friction spreads it out, as heat spreads in a plate. So the hottest spot only cools, and the coldest only gets warmer. Without friction the water only carries its spin around. The theorem says: if the spin is between two numbers at every place, it stays between them at all later times. At one single place it can still grow, when stronger spin arrives from elsewhere. Nothing pushes the flow from outside, and there may be friction or none. In space the claim is false. There a flow can stretch its own spin and make it stronger. The theorem is about a flow that is given. It does not say that there is one; two other theorems here do.",
+      "known": "Known mathematics: the maximum principle for the equation of the spin in the plane. Parts of it were proved in Lean before us. Tau Ceti has the case without friction, dated 1 December 2026. A proof in open-math-agents, dated 18 December 2026, has such a bound for viscosity 1 as a step. The theorem is about the plane, so it does not settle Clay’s prize problem, which is about space.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Others had parts of this in Lean before us. Tau Ceti treats flows in the plane without friction, in a file of 1 December 2026. There each particle keeps its spin, so the greatest size of the spin is kept too. The flow need not repeat. Flows that repeat are covered as well, on any finite stretch of time; we argue this on paper. The collection open-math-agents has a proof credited to longvvy, dated 18 December 2026. It is about flows in space that repeat and are the same at every height, with viscosity 1. A flow in the plane is a special case. Its theorem says that some number bounds the upright spin. Its proof takes the greatest size at the start as this number. New units give every other viscosity above 0, again on paper. So ours adds little: one statement for every viscosity from 0 on, for both ends of the range, and for any two times. We found no such statement on 27 December 2026. We searched the text of public Lean projects, and the web. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. The projects Toromi and A pulso, by Adam Hyland, bound the total squared spin, and not the greatest spin. We read the two files named here in the source. We built none of the code.",
+        "made": "Proved by Antigravity (Google), an AI. Claude, an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added three tests, because the first one did not test the carrying. Claude also wrote the statement, after the proof. The proof uses the equation of the spin, which subagents of Claude had proved for an earlier theorem. It also uses a rule on greatest values, by Antigravity, from another one. A subagent of Claude wrote this page. We did not use the code named here.",
+        "links": [
+          {
+            "label": "Tau Ceti: each particle keeps its spin",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L216",
+            "note": "Lean, Apache-2.0, 1 December 2026. Without friction. The greatest size is in the theorem eLpNorm_scalarVorticity_eq, in the same file. We read both and did not build them."
+          },
+          {
+            "label": "open-math-agents: a bound for the upright spin",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H2.R1.H1.R1.H1.lean#L332",
+            "note": "Lean, credited to longvvy, 18 December 2026, for viscosity 1. The step is the lemma called bound. We read it and did not build it."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/plane-spin-attack.md",
+            "note": "What was tried, and three added tests. Verdict: it stands."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
+            "note": "Row C of the table. It names what others had before we proved it."
+          },
+          {
+            "label": "Vorticity on Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Vorticity",
+            "note": "The definition, and the equation in the plane. Read in part."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-film-backwards",
+      "title": "Without friction, the film of a flow can run backwards",
+      "status": "statement",
+      "latex": "\\nu=0,\\ \\ (v,p)\\ \\text{a flow on } [0,T] \\implies \\bigl(-v(x,T-t),\\ p(x,T-t)\\bigr)\\ \\text{is a flow on } [0,T]",
+      "source": "Known remark; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FilmBackwards.lean",
+      "notes": "Every dimension, periodic flows, viscosity 0, no outside force. In the formula, “a flow” means a smooth periodic solution at all times from 0 to T, both ends included. That there is one is a condition here, not a result. Clay’s problem asks for viscosity above 0, so this is outside of it.",
+      "decl": "ClayNavierStokes.film_backwards",
+      "module": "FilmBackwards",
+      "plain": "Film some water that flows without friction, and run the film backwards. You see the last picture first, and everything moves the other way. The theorem says that what you see is again a flow. It obeys the same equations, with the same pressure in each picture. So the equations cannot tell in which direction the film runs. This holds in the plane, in space, and in every other dimension. It is about smooth flows that repeat and that nothing pushes from outside. The first flow is given; the theorem does not say that there is one. With friction this is different. There a flow comes to rest, and a film run backwards would show water that stirs itself up. That is another theorem on this board: with friction, only a steady wind that is the same everywhere can run both ways.",
+      "known": "An old and well-known remark on Euler’s equations of 1757: they stay the same if time and velocity change their signs together. We found it stated in papers on turbulence, for example by Fang, Bos, Shao and Bertoglio in 2011. It is about flows without friction. So it does not settle Clay’s prize problem, which asks for friction.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 22 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the file names, and the text of the files on fluids. We also searched the web. The nearest find is in OpenAI’s project. It takes the velocity of a flow, turned and backwards in time, to follow particles back. It does not say that this velocity obeys the equations. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short: it counts signs.",
+        "made": "Proved by Antigravity (Google), an AI. Claude, an AI of another make, attacked the proof on 27 December 2026 and found no gap. It found that the first test was too weak, and added stronger ones. Claude also wrote the statement, after the proof, and proved the opposite for flows with friction. Antigravity attacked that in turn and found no gap. A subagent of Claude made the wider search and wrote this page.",
+        "links": [
+          {
+            "label": "Our search, with the nearest finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/euler-reversal-prior-art.md",
+            "note": "Which projects, at which commit, and what we could not search."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/film-backwards-attack.md",
+            "note": "What was tried, and the added tests. Verdict: it stands."
+          },
+          {
+            "label": "Fang, Bos, Shao and Bertoglio, 2011",
+            "url": "https://arxiv.org/abs/1112.0659",
+            "note": "Time-reversibility of Navier–Stokes turbulence and its implication for subgrid scale models. It states the remark in words. We read that part."
+          },
+          {
+            "label": "OpenAI: a velocity backwards in time",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/TruncatedBackwardFlow.lean#L30",
+            "note": "Lean. The definition is reverseField, a tool to follow particles. We read this file and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-friction-arrow",
+      "title": "With friction, only a steady wind can run both ways in time",
+      "status": "statement",
+      "latex": "\\nu>0,\\ \\ v(x,t)\\ \\text{and}\\ -v(x,T-t)\\ \\text{both flows on } [0,T] \\implies v=c",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FrictionArrow.lean",
+      "notes": "Every dimension, periodic flows, viscosity above 0, no outside force. In the formula, “a flow” means the velocity of a smooth periodic solution at all times from 0 to T, both ends included. Each of the two may have its own pressure. That there are such flows is a condition here, not a result.",
+      "decl": "ClayNavierStokes.friction_arrow",
+      "module": "FrictionArrow",
+      "plain": "Stir some water and film it. With friction it comes to rest. Run the film backwards, and the water stirs itself up. The theorem says that the equations with friction do not allow this. If a film obeys them forwards and backwards, then nothing was stirred at all: the whole fluid moves with one steady velocity, everywhere and at all times. It does not help to choose another pressure for the film run backwards. This holds in the plane, in space, and in every other dimension. It is about smooth flows that repeat and that nothing pushes from outside. The flow is given; the theorem does not say that there is one. Without friction it is the other way round: there every such film can run backwards. That is another theorem on this board.",
+      "known": "Known mathematics. It follows from the fact that friction uses up what is stirred, and we have that fact as a theorem of its own. That the equations with friction change when time runs backwards is well known; we have not compared our words with a certain book. It says nothing about whether flows stay smooth. So it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 23 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the file names, and the text of the files on fluids. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short, once one knows that a flow with friction comes to rest.",
+        "made": "Proved by Claude (Anthropic), an AI. Antigravity (Google), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It read the theorem in our library, before this statement was written. The proof of this statement only points to that theorem. A subagent of Claude made the wider search and wrote this page.",
+        "links": [
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/arrow-attack.md",
+            "note": "What was tried, and a search in seven projects. Verdict: sound."
+          },
+          {
+            "label": "Our wider search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/euler-reversal-prior-art.md",
+            "note": "Which projects, at which commit, and what we could not search. It covers this theorem and its counterpart without friction."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-start-decides",
+      "title": "Nearby starts stay near, for a while",
+      "status": "statement",
+      "latex": "\\int_{[0,1]^n}|v-w|^2\\,dx\\,\\Big|_{t}\\ \\le\\ e^{2Gt}\\int_{[0,1]^n}|u_0-w_0|^2\\,dx,\\qquad |\\nabla w|\\le G",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NearbyStarts.lean",
+      "notes": "Every dimension, periodic flows, viscosity 0 or more, no outside force, for all times t from 0 to T. The two flows start as u₀ and w₀. G bounds the size of the first derivative of w at every place and time, as an operator norm. That the two flows exist up to the time T is a condition here, not a result.",
+      "decl": "ClayNavierStokes.nearby_starts",
+      "module": "NearbyStarts",
+      "plain": "Two flows start almost in the same way. How far apart can they get? Add up the squared difference of their velocities over the box, and call this their distance. The theorem gives an upper bound: at the time t the distance is at most a factor times the distance at the start. The factor is 1 at the start and grows with time, quickly if the flow is steep. So if you know the start well enough, you know the flow as well as you like, up to a chosen time. If both start in the same way, they stay the same: the start decides the flow. This holds in the plane, in space, and in every other dimension, with friction and without. It is about smooth flows that repeat and that nothing pushes from outside. The two flows are given; the theorem does not say that they exist.",
+      "known": "Known mathematics: a balance of energy, and an inequality of Thomas Grönwall. Others had bounds of this kind in Lean before us, mostly for flows in all of space. Whether flows in space with friction stay smooth is another matter. So this does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Others proved bounds of this kind in Lean before us. Tau Ceti has the same bound for flows in all of space, in every dimension from 2 on, with and without friction. It is dated 8 December 2026. It is a little stronger: the slope may change with time. OpenAI had it before, on 8 September 2026, for flows without friction in all of three-dimensional space. For flows that repeat, in three dimensions, Benjamin Frohman proved the main inequality on 11 November 2026, and used it for equal starts. BlowupZoo, published on 1 December 2026, allows two different forces, for flows that are 0 outside a bounded region. Our first search, in four projects, missed these four. A wider one in 26 projects found them on the same day. We found no such bound for flows that repeat, with different starts and in every dimension. The project formal-papers, public since 4 December 2026, proves that equal starts give equal flows in a channel in the plane, with friction and with walls that let the fluid slip. It has no bound for different starts. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub. So somebody may well have it.",
+        "made": "Proved by Antigravity (Google), an AI. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added five hostile tests, and it wrote the statement after the proof. A subagent of Claude made the wider search and wrote this page. The proof uses parts of our older proof that there is only one flow.",
+        "links": [
+          {
+            "label": "Tau Ceti: the bound in all of space",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374",
+            "note": "Lean. The theorem is IsNavierStokesHsSolution.eLpNorm_sub_le. We read the statement and did not build it."
+          },
+          {
+            "label": "OpenAI: the bound without friction",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106",
+            "note": "Lean. The theorem is l2_energy_bound. We read it and did not build it."
+          },
+          {
+            "label": "Our searches, with the nearest finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/stability-prior-art.md",
+            "note": "The first one and the wider one, and what the first one missed."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/stability-attack.md",
+            "note": "What was tried, and the added tests. Verdict: it stands."
+          },
+          {
+            "label": "formal-papers: one flow for each start, in a channel",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/PDE/NavierSlip/Uniqueness.lean#L400",
+            "note": "Equal starts only. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-spin-grows-smooth",
+      "title": "Spin can grow without end, and still nothing breaks",
+      "status": "statement",
+      "latex": "v=\\bigl(\\sin 2\\pi y,\\,0,\\,\\sin 2\\pi(x-t\\sin 2\\pi y)\\bigr):\\qquad 4\\pi^2t\\ \\le\\ \\max_{x}|\\operatorname{curl}v(x,t)|\\ \\le\\ 4\\pi^2(t+1)\\quad\\text{for all } t\\ge 0",
+      "source": "Known example; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpinGrowsSmooth.lean",
+      "notes": "Dimension 3, periodic flow, viscosity 0, no outside force, all times t from 0 on. The statement says that there is such a flow; the formula shows the one in the proof. The spin is the length of the curl, which is twice the speed of turning. It is one flow without friction, so it is not the Clay problem.",
+      "decl": "ClayNavierStokes.spin_grows_smooth",
+      "module": "SpinGrowsSmooth",
+      "plain": "Picture water in layers that slide over each other. Some of it also rises and some sinks, in a pattern of stripes. The layers pull these stripes thinner and thinner. So rising water comes closer and closer to sinking water, and the water spins harder and harder. The theorem says that the greatest spin passes every number as time goes on. And still the flow stays smooth for ever. Its spin grows about like a straight line: at every time it has a finite value. A breakdown would need something infinite at a finite time. So a growing spin alone does not mean that a flow breaks. This is one flow in space, without friction, that nothing pushes from outside. In the plane it cannot happen: there the greatest spin never grows.",
+      "known": "Known mathematics. Claude Bardos and Edriss Titi write that Ronald DiPerna and Andrew Majda introduced this kind of flow in 1987. They also write that V. I. Yudovich used it to show that the spin grows to infinity, in a paper of 2000. We could not open the paper of 1987. The theorem is about one flow without friction, so it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 26 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the files on fluids. The nearest find is by Benjamin Frohman, dated 10 November 2026. It has sliding layers as an exact flow, with the exact greatest spin. There nothing rises or sinks, so the spin never grows. Other projects have flows whose spin gets infinite at a finite time. That is a breakdown, and this is the opposite. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short: the flow has a formula.",
+        "made": "Proved by Claude (Anthropic), an AI. The flow was a test for another theorem of ours before. Antigravity (Google), an AI of another make, attacked the proof on 27 December 2026 and found no gap. We changed two sentences of the description after its report. A subagent of Claude made the search and wrote this page.",
+        "links": [
+          {
+            "label": "Our search, and the sources",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/spin-grows-prior-art.md",
+            "note": "Which projects, the nearest finds, and which papers we could open."
+          },
+          {
+            "label": "Bardos and Titi, 2010",
+            "url": "https://arxiv.org/abs/0906.2029",
+            "note": "Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations. It has this flow with its formula. We read these parts of the version on arXiv."
+          },
+          {
+            "label": "Yudovich, 2000",
+            "url": "https://doi.org/10.1063/1.1287066",
+            "note": "On the loss of smoothness of the solutions of the Euler equations. We read the summary only. It speaks of infinite growth of the vorticity."
+          },
+          {
+            "label": "DiPerna and Majda, 1987",
+            "url": "https://doi.org/10.1007/BF01214424",
+            "note": "Oscillations and concentrations in weak solutions of the incompressible fluid equations. We could not open it. Bardos and Titi say that it introduced this flow."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-mirror-walls",
+      "title": "A mirror symmetry stays, and the mirror is a wall",
+      "status": "statement",
+      "latex": "u_0(Mx)=M\\,u_0(x)\\ \\implies\\ v(Mx,t)=M\\,v(x,t),\\quad v_k(x,t)=0\\ \\text{ where } x_k\\in\\{0,\\tfrac12\\}\\qquad(0\\le t\\le T)",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/MirrorWalls.lean",
+      "notes": "Every dimension, every direction k, periodic flows, every viscosity from 0 on, no outside force, all times from 0 to T. M changes the sign of the coordinate k. That there is such a flow up to T is a condition here, not a result. The theorem is about the velocity on the walls, not about the paths of the drops.",
+      "decl": "ClayNavierStokes.mirror_walls",
+      "module": "MirrorWalls",
+      "plain": "Take a flow that looks the same in a mirror: on the other side of the mirror, everything moves as the mirror picture shows it. The theorem says that this stays so, as long as the flow is smooth and nothing pushes it from outside. And the mirror acts as a wall: at every place on it, the water moves only along it, never across. There is a second wall half a period away, because the flow repeats. These walls were not built. They let the water slide and do not brake it. A real wall is different: water with friction sticks to it. This holds in the plane, in space, and in every other dimension, with friction and without. The theorem is about the velocity. It does not follow the path of each drop.",
+      "known": "Known mathematics. Tarek Elgindi and In-Jee Jeong state it for turns and mirrors of flows without friction, and call it well known. Marc Brachet and five others wrote in 1983 that such symmetries confine a flow to a box with walls that do not brake. In Lean the first half was proved before us, for flows in space with friction. It says nothing about how long a flow stays smooth. So it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A Lean proof of the first half was there before ours. It is mirror_invariant, by an author who signs as chubbybrookloachh, public since 24 November 2026. It says that the mirror symmetry stays, for flows in space, with friction, and for the mirror x₃ = 0. The plan of the proof is the same as ours. Ours adds every other dimension and direction, flows without friction, and the two walls as a part of the theorem. We read that proof’s statement and last steps, and did not build it. PDEAtlas has a mirror symmetry that stays for other equations, those of Boussinesq, in a half plane. We found no proof of the whole theorem on 27 December 2026. The project formal-papers, public since 4 December 2026, has a mirror symmetry that stays in a channel in the plane, with friction and with walls that let the fluid slip. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it.",
+        "made": "Proved by Antigravity (Google), an AI. Its own search in six projects had found no earlier proof. A wider search by a subagent of Claude found one, before this statement was written. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It wrote the definition of the mirror and the statement. The subagent wrote this page.",
+        "links": [
+          {
+            "label": "The earlier Lean proof: mirror_invariant",
+            "url": "https://github.com/chubbybrookloachh/navier-stokes-lean/blob/5aa139a12267395a3502be94ccbdd07a2bf1faf4/NavierStokesBlowup.lean#L1139",
+            "note": "By chubbybrookloachh, 24 November 2026. Dimension 3, viscosity above 0, the mirror x₃ = 0."
+          },
+          {
+            "label": "Our search, and the sources",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-prior-art.md",
+            "note": "Which projects, the nearest finds, and which papers we could open."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-attack.md",
+            "note": "What was tried, and what fails without each condition. Verdict: the proof stands."
+          },
+          {
+            "label": "Elgindi and Jeong, 2020",
+            "url": "https://arxiv.org/abs/2001.07840",
+            "note": "The incompressible Euler equations under octahedral symmetry. It states that such a symmetry stays, for flows without friction. We read these parts on arXiv."
+          },
+          {
+            "label": "Brachet and others, 1983",
+            "url": "https://doi.org/10.1017/S0022112083001159",
+            "note": "Small-scale structure of the Taylor–Green vortex. We read the summary only. It speaks of an impermeable box."
+          },
+          {
+            "label": "formal-papers: a mirror symmetry stays, in a channel",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/PDE/NavierSlip/Uniqueness.lean#L914",
+            "note": "The mirror stands across the channel. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-space-certificate",
+      "title": "An approximate flow can show that the exact one lasts for ever",
+      "status": "statement",
+      "latex": "e^{(4G+2H+\\nu)T}\\Big(\\|u_0-w(0)\\|_{H^1}^2+\\frac{3R}{\\nu}T\\Big)<16\\nu^2,\\ \\ T>\\frac{1}{2\\nu^3}\\int_{[0,1)^3}|u_0(x)|^2\\,dx\\implies u_0 \\text{ has a smooth periodic flow for all } t\\ge 0",
+      "source": "Known idea (Chernyshenko, Constantin, Robinson and Titi, 2007); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpaceCertificate.lean",
+      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. In the formula, w is the approximate flow. G and H bound its first and second derivatives. R bounds what it misses in the equation. The theorem is about one start at a time. It has no converse: if the inequality fails, nothing follows. So this is not the Clay problem, which asks whether every start has a smooth flow for ever.",
+      "decl": "ClayNavierStokes.space_certificate",
+      "module": "SpaceCertificate",
+      "plain": "The exact flow of a fluid can almost never be written down. A computer finds something close to it. Can that prove anything about the exact flow? Sometimes it can. The fluid has friction, and no force pushes it from outside. Take a smooth start in space that repeats in every direction, and an approximate flow for a certain time. Work out four numbers: how far it starts from the true start, how steep it is, how fast its slopes change, and how much it misses in the equation. Put them into one inequality. If the inequality holds, the exact flow is smooth for ever. The time must be long enough, and the start says how long. This is about one start at a time. If the inequality fails, the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+      "known": "Known, not new. The idea is in a paper by Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, published in 2007. In Lean, Toromi by Adam Hyland had such a certificate before us, dated 10 December 2026. Toromi also has the converse, and ours has not. The theorem does not settle Clay’s prize problem, because it is about one start at a time.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "This was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It is about flows that repeat, with viscosity 1 and mean velocity 0. It gives each start a number from 0 to 1, and the number is above 0 exactly when the flow lasts for ever. An approximate flow gives a lower bound for this number. If the bound is above 0, that is a certificate. Toromi also proves the converse: a search over finite lists of fractions finds a certificate for every flow that lasts for ever. Ours has no converse. It measures distance in another way, so neither inequality contains the other. What ours adds is small. It is for every viscosity above 0 and every mean velocity, in the definitions of Clay’s problem. New units and a moving frame would carry Toromi’s theorem there too, on paper. Several papers have the idea without Lean, from 2006 on. We searched the text of public Lean projects, and the web, on 27 December 2026. In the other projects we found no such certificate for the equations with friction. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan, the statement, the proof and the examples. At the same time a subagent of Claude searched for what others had, and found Toromi. The proof uses earlier theorems of this site: a flow goes on while its steepness is bounded, and trouble can only come early. Another subagent of Claude wrote this page. Antigravity (Google), an AI of another make, attacked the statement and the proof on 27 December 2026. It worked out the constants again. It also looked at the ends of the time, at the signs, and at whether some flow meets the conditions. It found no error in the mathematics. It did not make a second Lean proof. Some older lemmas on short times, which this proof uses, were proved by Antigravity itself.",
+        "links": [
+          {
+            "label": "Toromi: a lower bound from an approximate flow",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is observable_enclosure. We read it in the source and did not build it."
+          },
+          {
+            "label": "Toromi: above 0 exactly when the flow lasts",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeGlobal.lean#L9",
+            "note": "The theorem is observable_pos_iff_global, in the same project."
+          },
+          {
+            "label": "The paper with the idea",
+            "url": "https://arxiv.org/abs/math/0607181",
+            "note": "By Chernyshenko, Constantin, Robinson and Titi, on arXiv since 2006, in the Journal of Mathematical Physics in 2007. We read its statements, and did not confirm the proofs."
+          },
+          {
+            "label": "Morosi and Pizzocchero: explicit numbers",
+            "url": "https://arxiv.org/abs/1104.3832",
+            "note": "A paper of 2011 with the same idea and with numbers, in another norm. We read its statements."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/certificate-prior-art.md",
+            "note": "Papers, Lean projects, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/certificate-attack.md",
+            "note": "The report, with the constants worked out again. Verdict: sound."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
           }
         ]
       }
@@ -1169,7 +1735,7 @@
       "elsewhere": {
         "formal": "stronger",
         "searched": "2026-12-27",
-        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. NavierStokesAndEuler has a version without compact support, and a HOL Light project has it with constant 4.",
+        "text": "Mathlib proves the inequality for all dimensions and exponents. The proof here only translates it. Our theorem is for flows that are zero outside a bounded region. The project NavierStokesAndEuler does not need that. There it is enough that the integral of the squared speed is finite. A project in HOL Light, another proof language, gives a number for the constant. Its inequality is the one with roots: the sixth root of ∫|u|⁶ is at most 4 times the square root of ∫|Du|². Ours says only that some constant exists.",
         "made": "Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.",
         "links": [
           {
@@ -1206,11 +1772,11 @@
       "decl": "ComplexityClasses.P_subset_NP",
       "module": "PInNP",
       "plain": "Some questions have an answer that a computer can find quickly. For others we only know that a yes can be checked quickly, if somebody gives us the right hint. A filled-in Sudoku is such a hint: hard to find, easy to check. This theorem says that every question of the first kind is also of the second. That is no surprise: if you can find the answer yourself, you need no hint. It is the easy direction. It does not say whether the two kinds are the same. That is the famous problem of P versus NP, and it is not settled.",
-      "known": "Known, and easy. Stephen Cook wrote the official description of the prize problem for Clay. He calls this fact trivial and proves it in one sentence. We prove it here to test our definitions of P and NP. With wrong definitions it could fail. It says nothing about the prize problem, which asks whether P and NP are equal.",
+      "known": "Known, and easy. Stephen Cook wrote the official description of the prize problem for Clay. Cook calls this fact trivial and proves it in one sentence. We prove it here to test our definitions of P and NP. With wrong definitions it could fail. It says nothing about the prize problem, which asks whether P and NP are equal.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "This was proved in Lean before, several times. Two of these proofs use the same machines as ours, from Mathlib. The one by AItoBit is dated 25 September 2026, and the collection of Google DeepMind links to it. The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines, the same way to write two strings as one, and the same bound for the hint. Other Lean projects have the theorem for tape machines. Complexitylib is one of them, and had it by March 2026. In Isabelle it is part of Frank Balbach’s work on the Cook–Levin theorem, an entry of 2023. In Rocq it is in the complexity library of Saarland University, for another model of computation. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "text": "This was proved in Lean before, several times. Two of these proofs use the same machines as ours, from Mathlib. The one by AItoBit is dated 25 September 2026, and the collection of Google DeepMind links to it. The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines as ours. The machine that checks a yes gets the question and the hint as one string, with a mark on each symbol. This too is the same in both. So is the limit for the length of the hint: a polynomial in the length of the question. Other Lean projects have the theorem for tape machines. Complexitylib is one of them, and had it by March 2026. In Isabelle it is part of Frank Balbach’s work on the Cook–Levin theorem, an entry of 2023. In Rocq it is in the complexity library of Saarland University, for another model of computation. We searched public code on GitHub by words, and read statements. We built none of it.",
         "made": "Proved here by GitHub Copilot, an AI agent. It wrote the definitions and built the machine that skips the hint. Claude wrote the plan in steps. Antigravity reviewed the definitions and found no wrong one. A subagent of Claude moved the proof to its place, added a test and wrote this page. Copilot’s notes do not name the two earlier proofs with the same machines. They do name the collection that links to one of them. We compared the code of our proof with both, line by line. Only everyday lines are the same, such as an import.",
         "links": [
           {
@@ -1276,7 +1842,7 @@
       "notes": "A and B are yes-or-no questions about finite strings of bits. A reduction turns every question of A, in polynomial time, into one question of B with the same answer. “Easy” means in P. That B is in P is a condition of the theorem, not a result. The machines are those of Mathlib. It does not say whether P and NP are equal.",
       "decl": "ComplexityClasses.p_of_reduces_to_p",
       "module": "ReductionToP",
-      "plain": "You must answer questions in a language that you do not speak. But you have a translator, and a friend who can answer in the other language. If the translator is quick and the friend is quick, then you can answer quickly too. One thing must be checked: a translated question can be longer than the original, and the friend needs more time for a longer one. A quick translator has no time to write an enormous text, so all is well. “Quick” and “easy” have an exact meaning here: the time is at most a polynomial in the length of the question. The theorem does not say that the friend is quick. It says what follows if the friend is.",
+      "plain": "You must answer questions in a language that you do not speak. But you have a translator, and a friend who can answer in the other language. If the translator is quick and the friend is quick, then you can answer quickly too. One thing must be checked: a translated question can be longer than the original, and the friend needs more time for a longer one. But in each step the translator can write only a few symbols, and it has few steps. So the translated question cannot be much longer than the original, and the friend stays quick. “Quick” and “easy” have an exact meaning here: the time is at most a polynomial in the length of the question. The theorem does not say that the friend is quick. It says what follows if the friend is.",
       "known": "Known, and proved in Lean by others before us. It is Proposition 1(a) in Stephen Cook’s official description of the prize problem for Clay. We prove it for our own definitions, because later statements about reductions rest on it. It says nothing about whether P and NP are equal.",
       "elsewhere": {
         "formal": "exists",
@@ -1315,6 +1881,11 @@
             "note": "Two machines, one after the other. Open since 11 December 2026. We read its description and the end of its proof before we wrote ours."
           },
           {
+            "label": "cslib-frontier, by Samuel Schlesinger",
+            "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Reduction.lean#L264",
+            "note": "Lean, with machines with several tapes. The theorem is PolyTimeReducible.mem_P. We read it later, on 27 December 2026, and did not build it."
+          },
+          {
             "label": "Our search, with all finds",
             "url": "https://github.com/8007342/lean/blob/main/research/lean/composition-prior-art.md",
             "note": "Where we looked, what we read, and what we could not open."
@@ -1323,6 +1894,235 @@
             "label": "Stephen Cook’s text for Clay",
             "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf",
             "note": "The official description of the problem P versus NP. This theorem is its Proposition 1(a)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "reduction-to-np",
+      "title": "If A reduces to B, and a yes of B is quick to check, then so is a yes of A",
+      "status": "statement",
+      "latex": "A \\le_p B,\\ B \\in \\mathrm{NP} \\implies A \\in \\mathrm{NP}",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ReductionToNP.lean",
+      "notes": "A and B are yes-or-no questions about finite strings of bits. A reduction turns every question of A, in polynomial time, into one question of B with the same answer. NP holds the questions where a yes can be checked in polynomial time, with a short certificate. That B is in NP is a condition of the theorem, not a result. The machines are those of Mathlib. It does not say whether P and NP are equal.",
+      "decl": "ComplexityClasses.np_of_reduces_to_np",
+      "module": "ReductionToNP",
+      "plain": "Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Now suppose that a quick translator turns each question of A into a question of B with the same answer. If a yes of B is quick to check, then a yes of A is too: translate the question, and check the hint for the translated one. One thing must be watched. The hint may be longer than the checker for B allows, and a hint that is too long might fool that checker. So the new checker first cuts it to the right length. The theorem does not say that A or B is quick to answer.",
+      "known": "Known, a textbook step, and proved in Lean by others before us. We prove it for our own definitions, because later statements about NP-complete problems rest on it. It says nothing about whether P and NP are equal.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "Others proved this in Lean before us. The project lean-np-hardness by solresol has it, dated 8 September 2026, with the same machines as ours. There a checker may never accept a false certificate, however long, so nothing has to be cut. The collection open-math-agents has it too, credited to Sy-Zhang, with nearly the same definitions as ours. It rejects a certificate that is too long, where our proof cuts it. Pierre Senellart has a version of it in logic, where no machine is run. We searched public code on GitHub, among it the full text of 17 collections of proofs for formal-conjectures. We could not search the Palomar registry. We read these statements and proofs, and built none of them.",
+        "made": "Proved here by Claude, with machines that Claude wrote for it. The proof puts machines in a row, and that step comes from the theorem before this one, which GitHub Copilot and Claude proved. Before it wrote the proof, Claude had read the statement in open-math-agents and the first two lines of the proof there. No code was copied. Antigravity (Google), an AI of another make, attacked the statement and the proof on 27 December 2026. It looked at the direction of the translation, at hints that are too long, and at the time of the machines. It found no error. It did not make a second Lean proof.",
+        "links": [
+          {
+            "label": "lean-np-hardness, by solresol",
+            "url": "https://github.com/solresol/lean-np-hardness/blob/8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6/LeanNPHardness/VerifierTransport.lean#L56",
+            "note": "Lean, with Mathlib’s machines. The theorem is InNP.of_reduction, 8 September 2026. We read it and did not build it."
+          },
+          {
+            "label": "open-math-agents: np_of_reduces",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/8afc9a70198f3af27315ea64c3e877808f5e045a/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L4771",
+            "note": "Lean, with Mathlib’s machines, credited to Sy-Zhang. We could not read the date of the file. We read it and did not build it."
+          },
+          {
+            "label": "descriptive-complexity, by Pierre Senellart",
+            "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/FixedPointReductionClosure.lean#L207",
+            "note": "Lean. NP and the reductions are written in logic. The theorem is mem_NP_of_lfpReduction. We read the statement and did not build it."
+          },
+          {
+            "label": "cslib-frontier, by Samuel Schlesinger",
+            "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Classes/NP/Witness.lean#L359",
+            "note": "Lean, with machines with several tapes. The theorem is PolyTimeReducible.mem_NP. We read it later, on 27 December 2026, and did not build it."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/composition-prior-art.md",
+            "note": "Where we looked, what we read, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/closure-np-attack.md",
+            "note": "The report on the statement, the machines and the proof. Verdict: sound."
+          }
+        ]
+      }
+    },
+    {
+      "id": "np-union",
+      "title": "“Or” and “and” of two questions in NP are in NP",
+      "status": "statement",
+      "latex": "A, B \\in \\mathrm{NP} \\implies A \\cup B \\in \\mathrm{NP} \\ \\text{ and } \\ A \\cap B \\in \\mathrm{NP}",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NPUnion.lean",
+      "notes": "It says nothing about whether P and NP are equal. A and B are yes-or-no questions about finite strings of bits. NP holds the questions where a yes can be checked in polynomial time, with a short certificate. In Lean, “or” is written || and “and” is written &&. “Or” is the ordinary one: it is also a yes if both say yes. The machines are those of Mathlib, with stacks.",
+      "decl": "ComplexityClasses.np_union_inter",
+      "module": "NPUnion",
+      "plain": "This is a fact from textbooks, and it says nothing about P versus NP. Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Take two of them, A and B, about the same string of bits. Then “is A or B a yes?” is in NP too, and so is “are A and B both a yes?”. For “or”, the new hint is a hint for one of the two, with one more bit that says for which. For “and”, the new hint holds both hints. The theorem does not say that any of these questions is quick to answer.",
+      "known": "Known, an exercise in textbooks, and proved in Lean by others before us. We prove it for our own definitions. It says nothing about whether P and NP are equal. For P the same two facts hold, and our proof uses the one for “and”. Whether NP is closed under “not” is not known.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "Both halves were in Lean before us. The project cslib-frontier has them, by Samuel Schlesinger, for machines with several tapes. The file was there on 9 November 2026. Its proof counts certificates, and ours builds machines. Pierre Senellart has both in Lean since 17 December 2026, in a form where NP is written in logic and no machine runs. The project hard-to-decide uses the same machines as ours. It has “or” and “and” for P, and “and” for one question in NP and one in P. Our first search missed cslib-frontier, because we had looked only at the older place of that project. We read these statements, and built none of them.",
+        "made": "Antigravity, an AI of Google, proved “or”. Claude, an AI of Anthropic, proved “and”, and both facts for P. Each half was attacked on 27 December 2026 by the AI that did not prove it, and no error was found. The proofs were written without knowing of the earlier ones.",
+        "links": [
+          {
+            "label": "cslib-frontier, by Samuel Schlesinger",
+            "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Classes/NP/Closure.lean#L53",
+            "note": "Lean, with machines with several tapes. The theorems are inter_mem_NP and union_mem_NP. We read it and did not build it."
+          },
+          {
+            "label": "descriptive-complexity, by Pierre Senellart",
+            "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/HierarchyBoolean.lean#L200",
+            "note": "Lean. NP is written in logic. The theorems are inf_mem_NP and sup_mem_NP. We read the statements and did not build them."
+          },
+          {
+            "label": "hard-to-decide",
+            "url": "https://github.com/metavert-io/hard-to-decide/blob/49f9201e392bd5f88acff536a0140738b61c6554/TM2Core/Combinators.lean#L636",
+            "note": "Lean, with Mathlib’s machines. “Or” and “and” for P, and InNP.inter_inP: one question in NP and one in P. We read the statements and did not build them."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/np-closure-prior-art.md",
+            "note": "Where we looked, and why the first search was wrong."
+          },
+          {
+            "label": "The attack on “or”, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/np-union-attack.md",
+            "note": "Verdict: it stands. One weak test was replaced."
+          },
+          {
+            "label": "The attack on “and”, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/np-inter-attack.md",
+            "note": "Verdict: sound."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bonse",
+      "title": "30 is the last number of its kind",
+      "status": "statement",
+      "latex": "n > 30 \\implies \\exists m,\\ 1 < m < n,\\ \\gcd(m,n) = 1,\\ m \\text{ not prime}; \\qquad p_1 p_2 \\cdots p_n > p_{n+1}^2 \\quad (n \\ge 4)",
+      "source": "S. Schatunowsky, 1893, and P. Wolfskehl, 1901, for the number 30; H. Bonse, 1907, for the inequality; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Bonse.lean",
+      "notes": "Three parts in one statement: 30 has the property, no larger number has it, and Bonse's inequality from n = 4 on. Lean counts the primes from 0, so Nat.nth Nat.Prime n is the prime after the first n. The numbers up to 30 with the property are listed in lean/LeanBoard/Bonse/Test.lean.",
+      "decl": "Bonse.bonse",
+      "module": "Bonse",
+      "plain": "Look at all numbers between 1 and 30 that have no common factor with 30. They are 7, 11, 13, 17, 19, 23 and 29, and all are primes. No number larger than 30 has this property. For 60, the number 49 spoils it. The reason is an inequality: from the first four primes on, their product is larger than the square of the next prime.",
+      "known": "S. Schatunowsky proved the fact about 30 in 1893, as a later paper reports, and P. Wolfskehl did so independently in 1901. The inequality is by H. Bonse, 1907. We could not open these three papers.",
+      "elsewhere": {
+        "formal": "stronger",
+        "searched": "2026-12-27",
+        "text": "Both halves were proved in Lean before us, in Meta’s project atlas-lean: Bonse’s inequality, dated 5 October 2026, and the full list of the numbers like 30, dated 22 November 2026. We missed them at first, because we had not searched that project. A stronger inequality, with the cube where Bonse has the square, is in the project thatnealpatel/proofs, public by 21 October 2026, and later in atlas-lean too. Ours adds a proof with pigeonholes.",
+        "made": "Antigravity, an AI of Google, proposed it and sketched the proof with pigeonholes. Claude, an AI of Anthropic, proved it in Lean, and found a shorter second proof with Bertrand’s postulate. Codex, an AI of OpenAI, attacked it and found no gap. It read the files and did not run Lean.",
+        "links": [
+          {
+            "label": "Bonse’s inequality, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/BonseInequality.lean",
+            "note": "bonse_inequality, the same as ours. We read it and did not build it."
+          },
+          {
+            "label": "The numbers like 30, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/Schatunowsky.lean",
+            "note": "nat_schatunowsky: the full list 2, 3, 4, 6, 8, 12, 18, 24, 30. We read it and did not build it."
+          },
+          {
+            "label": "A stronger inequality in Lean",
+            "url": "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74",
+            "note": "cube_le_primorial, and further down the theorem named conjecture. We read the file and did not build it. How both compare with ours, we worked out on paper."
+          },
+          {
+            "label": "King and Pambuccian, 2025",
+            "url": "https://arxiv.org/abs/2506.08256",
+            "note": "Names Schatunowsky, 1893. We read it."
+          },
+          {
+            "label": "OEIS A048597",
+            "url": "https://oeis.org/A048597",
+            "note": "The ten numbers, with Schatunowsky and Wolfskehl. We read it."
+          },
+          {
+            "label": "The attack, by Codex",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bonse-attack.md",
+            "note": "No gap found. It read the files and did not run Lean."
+          },
+          {
+            "label": "P. Wolfskehl, 1901",
+            "url": "https://doi.org/10.1007/BF01454264",
+            "note": "Two pages in Mathematische Annalen 54. We could not open them."
+          },
+          {
+            "label": "Wikipedia: Bonse’s inequality",
+            "url": "https://en.wikipedia.org/wiki/Bonse%27s_inequality",
+            "note": "Names Bonse’s paper of 1907, which we could not open."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          }
+        ]
+      }
+    },
+    {
+      "id": "prime-polynomial",
+      "title": "No polynomial gives only primes",
+      "status": "statement",
+      "latex": "f(n) = a_0 + a_1 n + \\dots + a_d n^d,\\ d \\ge 1,\\ a_d \\ne 0 \\implies \\forall N\\ \\exists n \\ge N:\\ f(n) = b\\,c,\\ |b|, |c| > 1",
+      "source": "C. Goldbach, 1752, as later books report; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PrimePolynomial.lean",
+      "notes": "The polynomial is written out as a sum with whole numbers a 0 to a d in front. The conclusion is stronger than “not a prime”: it leaves out the values 0, 1 and −1 and primes with a minus sign. The proof gives more, values with as many different prime factors as one likes: many_prime_factors in lean/LeanBoard/PrimePoly/Composite.lean.",
+      "decl": "PrimePolynomial.prime_polynomial",
+      "module": "PrimePolynomial",
+      "plain": "Put 0, 1, 2, 3 and so on into a polynomial with whole numbers in front. The values are not all primes, unless the polynomial is constant. From every place on, one of the values is a product of two whole numbers larger than 1 in size. Euler’s n² + n + 41 gives forty primes in a row. Then comes 41 · 41.",
+      "known": "Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The theorem was proved in Lean before us, in Meta’s project atlas-lean, dated 10 December 2026. It asks for a positive leading number; for a negative one, change all signs. We missed it at first, because we had not searched that project. A part is older, in the project SPCL, dated 9 August 2026. It treats functions built from n and positive constants, without a minus sign, and finds one value that is not a prime. In the system Mizar there is a proof about a polynomial in ten variables whose positive values are exactly the primes. That is another question.",
+        "made": "Antigravity, an AI of Google, proposed it. Claude, an AI of Anthropic, proved it in Lean, by steps of the square of a value. Antigravity attacked the proof and found no gap.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean",
+            "note": "goldbach_infinite_composite_values. We read it and did not build it. That it gives ours, with all signs changed if needed, we worked out on paper."
+          },
+          {
+            "label": "A part, in the project SPCL",
+            "url": "https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589",
+            "note": "The theorem prop_2_2_i. We read it and did not build it."
+          },
+          {
+            "label": "The paper to SPCL",
+            "url": "https://arxiv.org/abs/2608.08643",
+            "note": "Asks if functions such as 2^(2^n) + 1 can give only primes. Polynomials are its easy case. We read it."
+          },
+          {
+            "label": "MathWorld: prime-generating polynomials",
+            "url": "https://mathworld.wolfram.com/Prime-GeneratingPolynomial.html",
+            "note": "Names Goldbach, without a year. We read it."
+          },
+          {
+            "label": "Jones, Sato, Wada and Wiens, 1976",
+            "url": "https://doi.org/10.2307/2318339",
+            "note": "The polynomial in 26 variables. We could not open the paper."
+          },
+          {
+            "label": "Pąk and Kaliszyk, 2022",
+            "url": "https://arxiv.org/abs/2204.12311",
+            "note": "A polynomial in ten variables for the primes, proved in Mizar. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md",
+            "note": "Verdict: sound. It built the files and tried ten more checks in Lean."
           }
         ]
       }
@@ -1430,6 +2230,419 @@
             "label": "Loomis–Whitney inequality on Wikipedia",
             "url": "https://en.wikipedia.org/wiki/Loomis%E2%80%93Whitney_inequality",
             "note": "The statement in every dimension, with the paper: Bulletin of the AMS 55 (1949), pages 961–962. We read the article, not the paper."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidden-orchard-squares",
+      "title": "Hidden squares in the orchard",
+      "status": "statement",
+      "latex": "\\forall k\\ \\exists\\, x,y \\ge 1:\\quad \\gcd(x+i,\\,y+j) > 1 \\quad (0 \\le i,j < k)",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/HiddenOrchardSquares.lean",
+      "notes": "The trees are as thin as points. The Lean statement names a nearer tree for each hidden one, and not a common divisor. That the two say the same is proved in lean/LeanBoard/Orchard/Hidden.lean.",
+      "decl": "Orchard.hidden_orchard_squares",
+      "module": "HiddenOrchardSquares",
+      "plain": "A tree stands at every point with whole numbers from 1 on. You stand at (0, 0). A tree is hidden if a nearer tree stands on the same straight line from you. For every number k there is a square of trees, k along each side, and you can see none of them. The nearest one with two trees along each side starts at (14, 20). The statement does not say how far away the square is.",
+      "known": "It follows from the Chinese remainder theorem. A paper of 2017 cites it as theorem 5.29 in Tom Apostol’s textbook of 1976. Fritz Herzog and B. M. Stewart studied such patterns in 1971. We did not open these two older works. Who was first is not settled by our search.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no Lean proof of this elsewhere. Two projects are near. One proves the other direction: a large hidden square must be far away. The other starts from a hidden square and finds it again; it does not show that one exists. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. There we found the share of visible trees, but no hidden square. We did not search all of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed and proved it. Claude, an AI of Anthropic, attacked the proof and found no gap. Claude added three facts that are not part of the statement: a bound for the place, hidden cubes in every number of directions, and the nearest square of four.",
+        "links": [
+          {
+            "label": "compfiles: USA olympiad 2014, problem 6",
+            "url": "https://github.com/dwrensha/compfiles/blob/4c1009c1d328939f3bb9923ffb62a796356d31da/Compfiles/Usa2014P6.lean",
+            "note": "If a square of this kind is hidden, it is far away. We read the statement and did not build it."
+          },
+          {
+            "label": "open-math-agents",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-1805.03186.lean",
+            "note": "This file for the paper arXiv 1805.03186 finds a given hidden square again with the Chinese remainder theorem. We read it and did not build it."
+          },
+          {
+            "label": "Goins, Harris, Kubik and Mbirika",
+            "url": "https://arxiv.org/abs/1710.04554",
+            "note": "The paper that cites Apostol’s theorem 5.29, and Herzog and Stewart. It proves hidden rectangles, also for curved lines of sight. We read it on arXiv."
+          },
+          {
+            "label": "Goodrich, Mbirika and Nielsen",
+            "url": "https://arxiv.org/abs/1805.03186",
+            "note": "The method in detail, and the nearest hidden square of nine trees, at (1274, 1308). We read it on arXiv."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "lattice-polygons",
+      "title": "Only squares live on graph paper",
+      "status": "statement",
+      "latex": "v_0, \\dots, v_{n-1} \\in \\mathbb{Q}^2 \\ \\text{the corners of a regular polygon} \\implies n = 4",
+      "source": "É. Lucas, 1878, for 3 and 6 corners; W. Scherrer, 1946, for the rest; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LatticePolygons.lean",
+      "notes": "The definition of a regular polygon is ours, in lean/LeanBoard/Defs/RegularPolygon.lean. It uses distances only: at least three different corners on a circle, and all sides equally long. So regular stars are included. That the definition means the usual polygons is proved in lean/LeanBoard/Scherrer/Regular.lean.",
+      "decl": "LatticePolygons.lattice_polygons",
+      "module": "LatticePolygons",
+      "plain": "Draw a regular polygon so that all its corners are on crossings of the lines of graph paper. It is a square. A triangle with equal sides does not fit, nor a regular pentagon, nor a regular hexagon, nor any with more corners. Squares fit, and they may be tilted. The theorem even allows fractions as coordinates. In space it is false: there a triangle with equal sides can have whole-number corners.",
+      "known": "Édouard Lucas proved in 1878 that the triangle and the hexagon do not fit. We read his two pages. W. Scherrer proved the rest in 1946. We could not open that paper, and know it from a later one that retells the proof.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We did not search all of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.",
+        "links": [
+          {
+            "label": "Édouard Lucas, 1878",
+            "url": "https://www.numdam.org/article/BSMF_1878__6__9_1.pdf",
+            "note": "Two pages in French: no triangle with equal sides and no regular hexagon on the centres of the squares of a chessboard. We read it."
+          },
+          {
+            "label": "Dvornicich, Veneziano and Zannier",
+            "url": "https://arxiv.org/abs/2005.13598",
+            "note": "An appendix retells Scherrer’s proof, for every plane grid. We read it on arXiv."
+          },
+          {
+            "label": "W. Scherrer, 1946",
+            "url": "https://eudml.org/doc/140442",
+            "note": "The record of the paper. We could not open the paper itself."
+          },
+          {
+            "label": "Mathlib: Niven’s theorem",
+            "url": "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Niven.lean",
+            "note": "The tool for our second proof. It says nothing about polygons."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md",
+            "note": "Verdict: it stands. It also says how the wider form was chosen."
+          },
+          {
+            "label": "The attack on the wider form, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md",
+            "note": "Verdict: it stands. It says which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bar-tiling",
+      "title": "Bars on a board",
+      "status": "statement",
+      "latex": "\\text{bars of } k \\text{ squares tile an } a \\times b \\text{ board} \\iff k \\mid a \\ \\text{or}\\ k \\mid b",
+      "source": "N. G. de Bruijn, 1969; D. A. Klarner, 1969; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/BarTiling.lean",
+      "notes": "The definition of a tiling is ours, in lean/LeanBoard/Defs/BarTiling.lean: a collection of bars that stay on the board, with every square in exactly one bar. The theorem also holds for k = 0. The proof on the board uses roots of unity. A second proof of the hard half counts colours: lean/LeanBoard/Bars/Colours.lean.",
+      "decl": "BarTiling.bar_tiling",
+      "module": "BarTiling",
+      "plain": "Cover a board of squares with bars of k squares in a line, flat or upright, without gaps and overlaps. This works exactly if k divides one of the two sides. A board with 6 rows and 6 columns has 36 squares, and 36 is divisible by 4. But bars of 4 cannot cover it.",
+      "known": "N. G. de Bruijn and D. A. Klarner proved more general facts, both in 1969. We could not open their papers, and know them from a text by F. Ardila and R. Stanley.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The hard half was proved in Lean before us, for every board. It is in the project formal-papers by Google DeepMind, public since 4 December 2026. That theorem is wider than ours: it allows many kinds of rectangles as tiles, and not only bars. The easy half is not stated there on its own. It follows from lemmas in the same file, which put tiled boards side by side. We worked that out on paper. We first wrote here that we had found no proof for all boards. That was wrong: we had not searched that project. We read the statement and did not build it. An earlier find in open-math-agents counts the tilings of some boards.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it with roots of unity, as in the known papers. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definition and a second proof that only counts colours. Antigravity attacked these and found no gap.",
+        "links": [
+          {
+            "label": "The hard half in Lean, in formal-papers",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/BoardTiling/RectTiling.lean#L786",
+            "note": "For every board, and for many rectangles as tiles. Public since 4 December 2026. We read the statement and did not build it."
+          },
+          {
+            "label": "Ardila and Stanley: Tilings",
+            "url": "https://arxiv.org/abs/math/0501170",
+            "note": "States the theorem of de Bruijn and Klarner for all rectangles as tiles. We read it."
+          },
+          {
+            "label": "N. G. de Bruijn, 1969",
+            "url": "https://doi.org/10.2307/2316785",
+            "note": "“Filling boxes with bricks”. We could not open the paper."
+          },
+          {
+            "label": "D. A. Klarner, 1969",
+            "url": "https://doi.org/10.1016/S0021-9800(69)80044-X",
+            "note": "“Packing a rectangle with congruent N-ominoes”. We could not open the paper."
+          },
+          {
+            "label": "Counting some tilings, in open-math-agents",
+            "url": "https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean",
+            "note": "Only for boards with one side of k squares, or between k and 2k. Its proof is in the same project. We read the statement and built nothing."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack on the proof with roots of unity, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md",
+            "note": "Verdict: it stands."
+          },
+          {
+            "label": "The attack on the definition and the colours, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack-2.md",
+            "note": "Verdict: sound. It built the files and tried eight more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conway-soldiers",
+      "title": "Conway’s soldiers",
+      "status": "statement",
+      "latex": "\\text{pegs reach row } 4, \\text{ and never row } 5",
+      "source": "J. H. Conway, 1961; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ConwaySoldiers.lean",
+      "notes": "The definition of the game is ours, in lean/LeanBoard/Defs/Soldiers.lean. An army is a finite set of squares. Row 0 is the first row below the line. The games for the rows 1 to 4 are in lean/LeanBoard/Soldiers/Moves.lean, and the weights are in Weights.lean.",
+      "decl": "Soldiers.conway_soldiers",
+      "module": "ConwaySoldiers",
+      "plain": "Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No finite army of pegs, however large, ever reaches the fifth.",
+      "known": "J. H. Conway, 1961. The year is from a paper by Bell, Hirschberg and Guerrero-Garcia, who cite a personal message of John Beasley. We did not find a paper by Conway himself on it.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "Both halves were proved in Isabelle before us, by Vincent Bürgin in January 2022. That proof also covers armies without end. We found no proof in Lean on 27 December 2026. That search covers atlas-lean by Meta and formal-papers by Google DeepMind, by content. It is known that 2, 4, 8 and 20 are the smallest armies for the rows 1 to 4. We do not prove that part.",
+        "made": "Antigravity, an AI of Google, proposed it and sketched the known proof by weights. Claude, an AI of Anthropic, wrote the definition and proved it in Lean. Antigravity attacked both and found no gap.",
+        "links": [
+          {
+            "label": "The proof in Isabelle, by Vincent Bürgin",
+            "url": "https://github.com/Vuenc/Conways-Soldiers-Isabelle",
+            "note": "Rows 4 and 5. We read it at commit 6cd9073 and did not build it."
+          },
+          {
+            "label": "Bell, Hirschberg and Guerrero-Garcia, 2007",
+            "url": "https://arxiv.org/abs/math/0612612",
+            "note": "On the smallest armies. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md",
+            "note": "Verdict: sound. It built the files and tried seven more checks in Lean."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fibonacci-nim",
+      "title": "Fibonacci Nim",
+      "status": "statement",
+      "latex": "\\text{the first player wins from } n \\text{ coins} \\iff n \\text{ is no Fibonacci number}",
+      "source": "M. J. Whinihan, 1963; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FibonacciNim.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/FibonacciNim.lean. “Can force a win” is defined step by step. That this means a winning plan is proved in lean/LeanBoard/FibNim/Link.lean. The game itself, for every limit, is in lean/LeanBoard/FibNim/Game.lean.",
+      "decl": "FibonacciNim.fibonacci_nim",
+      "module": "FibonacciNim",
+      "plain": "Two players take coins from a pile in turn. One may take at most twice as many as the other just took, and the first move must leave a coin. Whoever takes the last coin wins. The first player can force a win exactly if the number of coins is no Fibonacci number.",
+      "known": "M. J. Whinihan, 1963. We could not open that paper, and know it from a paper by Larsson and Rubinstein-Salzedo. The game is said to be an invention of R. E. Gaskell.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "It was proved in Lean before us, in Meta’s project atlas-lean, merged on 18 December 2026. That proof covers every limit for the first move, and names the winning move. The sentence about Fibonacci numbers follows from it in one short step. Ours states that sentence, and proves that “can force a win” means a winning plan.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the proof about plans. Antigravity attacked these and found no gap.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/GameTheory/FibonacciNim.lean",
+            "note": "isP_iff_threshold and take_least_wins. We read it and did not build it."
+          },
+          {
+            "label": "Larsson and Rubinstein-Salzedo",
+            "url": "https://arxiv.org/abs/1410.0332",
+            "note": "“Grundy values of Fibonacci nim”. It proves the theorem and names Whinihan. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack.md",
+            "note": "Verdict: it stands."
+          },
+          {
+            "label": "The attack on the definitions, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack-2.md",
+            "note": "Verdict: sound. It built the files and tried eight more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
+      "id": "kings",
+      "title": "Kings of a league",
+      "status": "statement",
+      "latex": "\\text{no champion} \\implies \\text{at least } 3 \\text{ kings}",
+      "source": "H. G. Landau, 1953; D. L. Silverman and J. W. Moon, 1961 and 1962; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/Kings.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/Kings.lean: a league, a king, a champion, and the number of wins. The proof about most wins and three kings is in lean/LeanBoard/Kings/Tournament.lean. The part on champions is in Link.lean, with the proof that no league has exactly two kings.",
+      "decl": "Kings.kings",
+      "module": "Kings",
+      "plain": "In a league every two teams play once, and nobody draws. A team is a king if it can say to every other team: “I beat you, or I beat a team that beat you.” There is always a king, and a team with the most wins is one. If no team has beaten all others, there are at least three kings.",
+      "known": "H. G. Landau, 1953, for one king. D. L. Silverman asked about three kings in 1961, and J. W. Moon answered in 1962. The word “king” comes from S. B. Maurer, 1980. We could not open these papers, and know them from Moon’s book of 1968 and later papers.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The whole theorem was proved in Lean before us, in PaperLib, a collection by Google DeepMind. It has all four parts, and also proves that there are never exactly two kings. Ours adds no new theorem, but a statement that is easy to read, an explanation, and cards for review.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the part on champions. Antigravity attacked these and found no gap.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in PaperLib",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph/Tournament.lean",
+            "note": "isKing_of_forall_outDegree_le, exists_isKing, eq_of_isKing_of_inDegree_eq_zero, exists_three_isKing_of_forall_inDegree_pos and ncard_isKing_ne_two. We read it and did not build it."
+          },
+          {
+            "label": "J. W. Moon, “Topics on Tournaments”, 1968",
+            "url": "https://www.gutenberg.org/ebooks/42833",
+            "note": "One king and three kings, as exercises. We read it at Project Gutenberg."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section 3 is about kings."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md",
+            "note": "Verdict: it stands."
+          },
+          {
+            "label": "The attack on the definitions, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/kings-attack-2.md",
+            "note": "Verdict: sound. It built the files and checked small leagues in Lean."
+          }
+        ]
+      }
+    },
+    {
+      "id": "knight-tour",
+      "title": "Knight’s tours",
+      "status": "statement",
+      "latex": "\\begin{aligned} &1 \\le m \\le n:\\; \\text{closed tour} \\iff m n \\text{ even},\\; m \\notin \\{1, 2, 4\\},\\; (m, n) \\notin \\{(3, 4), (3, 6), (3, 8)\\} \\\\ &m, n \\ge 5:\\; \\text{there is a tour} \\\\ &m n \\text{ odd}:\\; r + c \\text{ is even for the first and the last square } (r, c) \\text{ of every tour} \\end{aligned}",
+      "source": "A. J. Schwenk, 1991, for closed tours; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/KnightTour.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/KnightTour.lean: a knight’s move, a tour, and a closed tour. The proof is in lean/LeanBoard/Knight/. Tour.lean has the colours, Glue.lean joins two tours, and Large.lean has the boards from 5 by 5 on. Cycle.lean has the boards without a closed tour, and All.lean the whole answer.",
+      "decl": "KnightTour.knight_tour",
+      "module": "KnightTour",
+      "plain": "A knight visits every square of a board exactly once. If it can then go back to its first square, the tour is closed. There is a closed tour on every board with at least one square, except in these cases: the number of squares is odd, the shorter side is 1, 2 or 4, or the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour, closed or not. If the number of squares is odd, every tour starts and ends on the colour of the corner.",
+      "known": "The answer for closed tours is Schwenk’s theorem: A. J. Schwenk, 1991. We could not open his paper. We compared our words with a newer paper that quotes it, arXiv 1202.5291.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "On 27 December 2026 we found no proof in Lean of the first two parts of the theorem. The way to join two closed tours was in Lean before us, in the project KnightMove. Another project has one closed tour of 8 by 8. In Isabelle, Lukas Koller proved in 2022 that there are tours if both sides are at least 5. He joins two boards at the same squares as we do. We could not search inside all files of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed the theorem for an odd number of squares. Claude, an AI of Anthropic, wrote the definitions and proved the whole theorem. Antigravity attacked the proof in two rounds and found no gap.",
+        "links": [
+          {
+            "label": "Lukas Koller, “Knight’s Tour Revisited Revisited”, in Isabelle",
+            "url": "https://www.isa-afp.org/entries/Knights_Tour.html",
+            "note": "January 2022. A tour if both sides are at least 5, and a closed one if the number of squares is even. We read it and did not build it."
+          },
+          {
+            "label": "KnightMove, in Lean",
+            "url": "https://github.com/matheus-fsc/KnightMove",
+            "note": "The exchange of two steps that joins two closed tours, 24 December 2026. It does not show that large boards have a tour. We read it and did not build it."
+          },
+          {
+            "label": "knights-tour-bounds, in Lean",
+            "url": "https://github.com/nmamano/knights-tour-bounds",
+            "note": "One closed tour of 8 by 8, and facts about its turns and crossings. We read it and did not build it."
+          },
+          {
+            "label": "The theorem, quoted in arXiv 1202.5291",
+            "url": "https://arxiv.org/abs/1202.5291",
+            "note": "Theorem 1.1 there is the answer for closed tours. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AE is about knight’s tours."
+          },
+          {
+            "label": "The attack on the proof, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/knight-attack.md",
+            "note": "Verdict: it stands. The first round is about sides from 5 on, and the second about the whole answer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "l-tiles",
+      "title": "L-shaped tiles and a missing square",
+      "status": "statement",
+      "latex": "\\begin{aligned} &2 \\le m \\le n:\\; \\text{always covered} \\iff m n \\equiv 1 \\;(\\mathrm{mod}\\; 3),\\; m \\ne 5,\\; (m = 2 \\Rightarrow n = 2) \\\\ &\\text{for every } n \\ge 0:\\; \\text{the board } 2^n \\times 2^n \\text{ is always covered} \\end{aligned}",
+      "source": "J. M. Ash and S. W. Golomb, 2004, for all boards; S. W. Golomb, 1954, for the sides 2, 4, 8, 16; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LTiles.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/LTiles.lean: an L-shaped tile, a board covered without one square, and a board that is always covered. The proofs are in lean/LeanBoard/Tromino/. Tiling.lean has the sides 2, 4, 8, 16 and so on, and Rectangles.lean has all boards. Link.lean shows that the readable definitions and those of the proofs say the same.",
+      "decl": "LTiles.l_tiles",
+      "module": "LTiles",
+      "plain": "Take one square away from a board. Can the rest be covered by L-shaped tiles of three squares? Let the shorter side have m squares, at least 2, and the longer one n. It works for every choice of the missing square exactly if m times n leaves the remainder 1 after division by 3, m is not 5, and m is 2 only if n is 2 too. If both sides are 1, 2, 4, 8, 16 and so on, it always works.",
+      "known": "The theorem on all boards is by J. M. Ash and S. W. Golomb, 2004. We could not open their paper. The statement comes from arXiv cs/0606059, which quotes it. The case of the sides 2, 4, 8, 16 goes back to S. W. Golomb, 1954.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "The second part was in provers before us: in Isabelle in 2008, and in Lean on 15 December 2026, in the project math3-lean. For all boards we found no proof in Lean on 27 December 2026. We found only the case of a missing corner, in the project TilingPolyomino. We could not search inside all files of GitHub.",
+        "made": "Antigravity, an AI of Google, proved both parts in Lean. Claude, an AI of Anthropic, attacked the proofs and found no gap. Claude also wrote the readable definitions, and proved that they say the same as those of Antigravity.",
+        "links": [
+          {
+            "label": "math3-lean, in Lean",
+            "url": "https://github.com/tamnd/math3-lean",
+            "note": "Theorem ind_tromino, 15 December 2026: the sides 2, 4, 8, 16 and so on. We read it and did not build it."
+          },
+          {
+            "label": "“Fun With Tilings”, in Isabelle",
+            "url": "https://www.isa-afp.org/entries/FunWithTilings.html",
+            "note": "T. Nipkow and L. Paulson, 2008. The same boards, also with side 1. We read it and did not build it."
+          },
+          {
+            "label": "TilingPolyomino, in Lean",
+            "url": "https://github.com/slef/TilingPolyomino",
+            "note": "All boards with sides of at least 2, if the missing square is a corner. We read it and did not build it."
+          },
+          {
+            "label": "The theorem, quoted in arXiv cs/0606059",
+            "url": "https://arxiv.org/abs/cs/0606059",
+            "note": "Theorem 2 there is the answer for all boards. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AC is about L-shaped tiles."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/tromino-attack.md",
+            "note": "Verdict: it stands."
           }
         ]
       }
@@ -1923,6 +3136,11 @@
             "note": "For integers with y and z not 0, so a little stronger than ours. Apache-2.0. We read the statement and did not build it."
           },
           {
+            "label": "atlas-lean: x⁴ − y⁴ = z² for fractions",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/FLT/FourDifference.lean#L267",
+            "note": "Then y = 0 or z = 0. Dated 10 December 2026. The same file proves that 1 is not a congruent number. We read the statement and did not build it."
+          },
+          {
             "label": "FormalCommons: Fermat’s right triangle theorem",
             "url": "https://github.com/FormalCommons/congruent-numbers/blob/3b1222ba55/CongruentNumbers/Fermat.lean#L178",
             "note": "The triangle form, by Conrad’s descent. We read the statement in the source and did not build it."
@@ -1990,9 +3208,19 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "Schur’s colouring theorem, the main step, is proved in Lean in schur-538, in Tau Ceti and in lean-theorems-1. Our definitions of the triangle Ramsey property follow schur-538 (CC BY 4.0, credited in the file). We found no Lean proof of this form, about Fermat’s equation modulo a prime, in Mathlib or in the repositories that a search found. GitHub’s code search was not available to us, so a proof may exist that we did not see.",
+        "text": "Schur’s colouring theorem, the main step, is proved in Lean in schur-538, in Tau Ceti, in lean-theorems-1 and in the two large collections below. Our definitions of the triangle Ramsey property follow schur-538 (CC BY 4.0, credited in the file). The project formal-papers by Google DeepMind, public since 4 December 2026, counts the solutions of xᵉ + yᵉ = a in a finite field. For large primes our theorem follows from that count in a few steps. We made them on paper; they are not stated there. We found no Lean proof that states this form, about Fermat’s equation modulo a prime. We looked in Mathlib, in the repositories that a search found on 23 December 2026, and in atlas-lean and formal-papers, by content, on 27 December. GitHub’s code search was not available to us, so a proof may exist that we did not see.",
         "made": "Stated by one cloud agent (Claude). The Ramsey step was proved by a slim agent (about 19,000 tokens, 46 s), the rest by the same cloud agent, with the warm Lean server of this project.",
         "links": [
+          {
+            "label": "formal-papers: how many pairs have xᵉ + yᵉ = a",
+            "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/FieldTheory/Finite/PowerWaring.lean#L536",
+            "note": "The number of pairs differs from the size of the field by at most (e − 1)(e − 2) times its square root, plus e − 1. We read the statement and did not build it."
+          },
+          {
+            "label": "Our search in two large collections",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md",
+            "note": "atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds."
+          },
           {
             "label": "schur-538: Schur’s colouring theorem",
             "url": "https://github.com/mysticflounder/schur-538/tree/14666b32e8",

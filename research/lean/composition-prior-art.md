@@ -44,6 +44,17 @@ Found in the second search:
 | `mem_PTIME_of_lfpReduction`: P is closed under reductions written in a logic with fixed points. No machine is run | [PierreSenellart/descriptive-complexity](https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/FixedPointReductionClosure.lean#L136) | 27 August 2026 |
 | `polyReducible_trans`: reductions compose, for a machine model of its own | [alonamaloh/complexity-lean](https://github.com/alonamaloh/complexity-lean/blob/e2030b2/Complexity/Class.lean#L111) | not looked up |
 
+The same for NP, read for the entry `reduction-to-np`:
+
+| Statement there | Where | How it treats a certificate that is too long | Date in git |
+|---|---|---|---|
+| `InNP.of_reduction`, with Mathlib's `FinTM2` | [solresol/lean-np-hardness](https://github.com/solresol/lean-np-hardness/blob/8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6/LeanNPHardness/VerifierTransport.lean#L56) | the definition forbids that a checker accepts a false one, however long, so nothing is to be done | commit `dd5df1a`, 8 September 2026 |
+| `np_of_reduces`, with `FinTM2` and nearly our definitions; credited to Sy-Zhang, with machine parts by davegoldblatt, Pedro Bessa and nijv | [open-math-agents](https://github.com/lefttosolve2/open-math-agents/blob/8afc9a70198f3af27315ea64c3e877808f5e045a/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L4771) | the new checker rejects it; ours cuts it | could not be read |
+| `mem_NP_of_lfpReduction`, in logic, without machines | [PierreSenellart/descriptive-complexity](https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/FixedPointReductionClosure.lean#L207) | there are no certificates with a length | not looked up |
+
+In starpos/lean-np-complete, by Takashi Hoshino, we found the step for P and for NP-hardness, and none for NP. The other copies of the second search have no such
+statement either (text search for NP together with "reduc", 27 December 2026).
+
 The file names contain "P_ne_NP" because that project files its partial results under the open question they belong to. These lemmas are textbook steps.
 
 ## Where we looked
@@ -56,6 +67,8 @@ The file names contain "P_ne_NP" because that project files its partial results 
   samuelburbulla/formal-conjectures-proofs (`96ec2e53`): no use of `FinTM2` or `TM2ComputableInPolyTime`.
   See "Second search" for the others.
 - Tau Ceti: only an issue that states the intention (TauCetiRoadmap 5450). cslib-frontier: a plan for a port (issue 7942).
+  **Added later on 27 December:** we had read only the issue. The project itself has `PolyTimeReducible.mem_P`, `PolyTimeReducible.mem_NP` and
+  `compl_mem_P`, for machines with several tapes (`24e9daa7`, `CslibFrontier/Computability/Complexity/`). So it has both closure theorems too.
 - Not opened in the first search: solresol, starpos, Senellart, Phylliida, alonamaloh, AEjonanonymous. All were opened in the second.
 - The dates of the files in open-math-agents could not be read (server errors), so we do not say who among all these was earliest.
 

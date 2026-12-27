@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pegs and directions: Conway’s soldiers · Human Needed</title><meta name="description" content="Question 1 of 9. May a peg jump in just these four directions, and not slantwise?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#1f5c8a;--ad:#9cc9f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/conway-soldiers/">1 The claim</a></li><li><a href="/human-needed/conway-soldiers/compare/">2 Compare</a></li><li><a href="/human-needed/conway-soldiers/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Conway’s soldiers. <strong>Question 1 of 9</strong>, a definition</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">Pegs and directions</h1>
+<div class="far" aria-hidden="true"><i style="width:11%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>The board is graph paper without end. <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;Armies <math><mi>A</mi></math> and <math><mi>B</mi></math> are finite sets of squares: those with a peg.<span class="vh"> (end of a) </span></mark> A move has <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;a square <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and a step <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mi>x</mi><mo separator="true">,</mo><mi>d</mi><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>:</span><span class="vh"> (end of b) </span></mark> <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>&#8288;right, left, up or down.<span class="vh"> (end of c) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>Jump</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Jump in Lean"><code><span class="h2">def</span><span class="h4"> Jump</span> <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(A B : Finset (ℤ × ℤ)) : </mark><span class="h2"><mark class="m-a">Prop<span class="vh"> (end of a) </span></mark></span> :=
+  <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>∃ x y dx dy : ℤ,<span class="vh"> (end of b) </span></mark> <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>((dx, dy) = (</mark><span class="h1"><mark class="m-c">1</mark></span><mark class="m-c">, </mark><span class="h1"><mark class="m-c">0</mark></span><mark class="m-c">) ∨ (dx, dy) = (-</mark><span class="h1"><mark class="m-c">1</mark></span><mark class="m-c">, </mark><span class="h1"><mark class="m-c">0</mark></span><mark class="m-c">) ∨ (dx, dy) = (</mark><span class="h1"><mark class="m-c">0</mark></span><mark class="m-c">, </mark><span class="h1"><mark class="m-c">1</mark></span><mark class="m-c">) ∨ (dx, dy) = (</mark><span class="h1"><mark class="m-c">0</mark></span><mark class="m-c">, -</mark><span class="h1"><mark class="m-c">1</mark></span><mark class="m-c">))<span class="vh"> (end of c) </span></mark> ∧
+    (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ∉ A ∧
+    B = insert (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ((A.erase (x, y)).erase (x + dx, y + dy))</code></pre></div>
+<p><strong>How to read the marked part.</strong> This definition is ours. It says when one move leads from <math><mi>A</mi></math> to <span class="keep"><math><mi>B</mi></math>.</span> In <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> the number <math><mi>x</mi></math> says how far right the square is, and <math><mi>y</mi></math> is its row. The sign <code>∨</code> reads “or”.</p>
+<figure class="pic"><svg viewBox="0 0 320 150" role="img" aria-label="A peg in the middle, with a neighbour to the right, to the left, above and below. Four arrows lead over these neighbours to the four squares behind them."><path class="off" d="M95 10h130M95 36h130M95 62h130M95 88h130M95 114h130M95 140h130M95 10v130M121 10v130M147 10v130M173 10v130M199 10v130M225 10v130"/><path class="pegs" d="M160 75h0M186 75h0M134 75h0M160 49h0M160 101h0"/><path class="line thick" d="M193.8 75.0 L212.0 75.0"/><path class="line thick" d="M205.9 71.6 L212.0 75.0 L205.9 78.4"/><path class="line thick" d="M126.2 75.0 L108.0 75.0"/><path class="line thick" d="M114.1 78.4 L108.0 75.0 L114.1 71.6"/><path class="line thick" d="M160.0 41.2 L160.0 23.0"/><path class="line thick" d="M156.6 29.1 L160.0 23.0 L163.4 29.1"/><path class="line thick" d="M160.0 108.8 L160.0 127.0"/><path class="line thick" d="M163.4 120.9 L160.0 127.0 L156.6 120.9"/></svg>
+<figcaption>The four directions for the peg in the middle: right, left, up and down. Each arrow ends where the peg would land.</figcaption></figure>
+
+<details class="signs"><summary>The whole claim in words</summary><p>Pegs stand on squares below a line, and jump as in peg solitaire. Armies of 2, 4, 8 and 20 pegs can bring a peg to the rows 1, 2, 3 and 4 above the line. No finite army can bring a peg to row 5 or higher.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>(0, -1)</code></p><p>Down and sideways are allowed too.</p><p>A move need not bring a peg higher.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>Finset</code></p><p>An army is finite, and no square has two pegs.</p><p>A set has each square at most once.</p></div>
+<section class="ask"><h2>May a peg jump in just these four directions, and not slantwise?</h2>
+<div id="card" data-js hidden data-key="10d415f09ba66419" data-n="1" data-next="/human-needed/conway-soldiers/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/conway-soldiers/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/conway-soldiers/compare/">Back: compare</a> <a href="/human-needed/conway-soldiers/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/conway-soldiers/">the proof, explained</a>.</p></footer>
+</body></html>

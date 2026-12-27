@@ -36,8 +36,9 @@ export function build({ problems, modules }) {
     }
     return files.get(path);
   };
-  // The names of the proof pages, where two private lemmas of one name are told apart.
-  for (const m of Object.keys(problemOf)) distinct(proofFiles(m).map((f) => ({ id: f.split('/').pop().replace('.lean', ''), decls: file(f).decls })));
+  // The names of the proof pages, where two declarations of one name are told apart. The definitions of the statement come first and keep their name.
+  const defFiles = (m) => [...read(`lean/LeanBoard/Statements/${m}.lean`).matchAll(/^import LeanBoard\.Defs\.(\w+)$/gm)].map((d) => `lean/LeanBoard/Defs/${d[1]}.lean`);
+  for (const m of Object.keys(problemOf)) distinct([...defFiles(m), ...proofFiles(m)].map((f) => ({ id: f.split('/').pop().replace('.lean', ''), decls: file(f).decls })));
   const steps = {}; // declaration -> the step of the explanation that shows it
   for (const p of problems) {
     const path = `lean/explain/${p.id}.md`;
@@ -339,7 +340,7 @@ export function localGraph(problem) {
   const link = (n) => (n.kind === 'context' ? `/graph/#${n.id}` : n.p === t.p ? `#decl-${n.name}` : n.kind === 'theorem' ? `/p/${n.p.id}/` : n.href);
   const own = [...t.map.values()].filter((n) => n.kind === 'lemma' && n.p === t.p).length, named = [...t.map.values()].filter((n) => n.kind === 'mathlib').length;
   return `<div class="glocal">${two((wide) => mapOf(t, { mathlib: false, link, wide }))}
-<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? '<span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
+<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (${plural(own, 'lemma')}).${leftOut(t)} ${t.context.length ? 'A line like this <span class="key context"></span> is context, not proof. ' : ''}<a href="/graph/#${esc(id)}">Walk through the whole graph</a>${named ? `, with ${plural(named, 'theorem')} from Mathlib` : ''}.</p></div>`;
 }
 
 // ---- the words ----------------------------------------------------------------------------------------------

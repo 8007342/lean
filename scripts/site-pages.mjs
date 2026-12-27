@@ -2,13 +2,12 @@
 // All wording is here or in lean/*.json; nothing is invented per build.
 import { scene } from './characters.mjs';
 import { centileanTop, centileanAround } from './site-measures.mjs';
-import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
+import { esc, shell, status, accentStyle, motif, picture, hero, drawing, menuGroups, groupCount, groupItem, origin, get, REPO, ELSEWHERE } from './site-lib.mjs';
 import { day, findings, legendOrigin, resultCard, reviewCall, reviewHref, unread, noneFound } from './site-findings.mjs';
 
 const paras = (list) => list.map((t) => `<p>${t}</p>`).join('\n');
 const ul = (list) => `<ul>${list.map((t) => `<li>${t}</li>`).join('')}</ul>`;
 const num = (n) => n.toLocaleString('en-US');
-const DATE = '20 December 2026';
 const short = (p) => p.title.replace(/ \(.*$/, '');
 
 function card(href, title, text, t, st) {
@@ -59,7 +58,7 @@ ${reviewCall(problems)}</section>
 <li><strong>Prove.</strong> One or more agents close the gaps. An agent is a language model that works by itself with tools. Lean checks every attempt.</li>
 <li><strong>Check.</strong> A script compares the statement with the locked one, and the kernel replays the whole proof. Only then does a page say “checked”.</li>
 <li><strong>Record.</strong> Plans, dead ends and costs are kept, so that anyone can follow the work or continue it.</li>
-</ol></div><div>${picture('home', '(min-width:60rem) 30rem, 100vw', true) ? `<figure class="scene">${picture('home', '(min-width:60rem) 30rem, 100vw', true)}<figcaption>Tlatoāni checks each block before it goes in. Mācron builds with it.</figcaption></figure>` : scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
+</ol></div><div>${picture('home', '(min-width:60rem) 30rem, 100vw', true) ? `<figure class="scene">${picture('home', '(min-width:60rem) 30rem, 100vw', true)}<figcaption>The two characters in our pictures. The pink axolotl is Tlatoāni, who tests each block before it goes in. The small robot is Mācron, who shows where the next one goes. A block stands for one step of a proof.</figcaption></figure>` : scene('hello')}<p>The agents run on Tillandsias, a platform that gives each project its own safe workspace. A weak agent can waste time there. What it writes still has to pass the kernel.</p></div></section>
 <section class="two"><div><h2>What works today</h2>
 ${ul([
     `${checked.length} theorems are checked by the Lean kernel here, the last time on ${day(checked[0].check.checkedAt)}.`,
@@ -73,11 +72,11 @@ ${ul([
     'We have not shown that the better search makes proving faster. <a href="/findings/#proving">When we offered it, no agent used it</a>.',
     'Local models have not yet contributed to a proof that is shown here. Large cloud models wrote nearly all of them.',
     'One trial says that several agents are quicker than one and cost more. One trial is not enough.',
-    'No page shows a chance of success. <a href="/centilean/">CentiLEAN</a>, our proposal for recording a search, explains why.'])}
+    'No page says how likely it is that a proof will be found. We have <a href="/centilean/#chance">too few finished searches</a> to work that out. That page is about CentiLEAN, our proposal for writing down how far a search for a proof has come.'])}
 </div></section>
 <section id="problems"><h2>All problems</h2>
 ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">${esc(g.blurb)}</p><div class="cards">${cards(g)}</div>`).join('\n')}
-<h3 class="grouphead">${esc(millennium?.title ?? 'Millennium problems')}</h3><p class="small">${esc(millennium?.blurb ?? 'We have proved none of them.')} Each page reports what others have claimed, as of ${DATE}.</p>
+<h3 class="grouphead">${esc(millennium?.title ?? 'Millennium problems')}</h3><p class="small">${esc(millennium?.blurb ?? 'We have proved none of them.')} Each page reports what others have claimed, as of ${day(prog.problems.map((m) => m.asOf ?? prog.asOf).sort()[0])}.</p>
 <div class="cards">${mill}</div></section>
 </main><footer class="wide"><p><a href="${REPO}">Source and history</a>. <a href="/board/">Live board</a> (an interactive view that needs JavaScript).</p></footer>`;
   return shell({ title: 'Lean progress board', description: `${checked.length} known theorems, proved in Lean by AI agents and checked by the Lean kernel: what is known, what is ours, and what nobody has reviewed yet.`, current: '/', assets: ['/findings.css'], body });
@@ -85,7 +84,7 @@ ${groups.map((g) => `<h3 class="grouphead">${esc(g.title)}</h3><p class="small">
 
 // ---------------------------------------------------------------------------------------------
 export function millennium(m, t, prog) {
-  // Known theorems of ours about the same subject, each with what it does not say. Only those that Lean's full check accepted.
+  // Known theorems of ours about the same subject, each with what its title leaves out (may be empty) and what it does not say. Only those that Lean's full check accepted.
   const ours = (m.ours ?? []).map(([id, says, not]) => [get().problems.find((p) => p.id === id), says, not]).filter(([p]) => p && status(p).id === 'checked');
   const body = `<main id="main">
 <div class="hero"><div class="motif">${motif(t)}</div><div>
@@ -94,10 +93,10 @@ export function millennium(m, t, prog) {
 <p class="note"><strong>We have proved none of the Millennium problems.</strong> This page reports what others have proved or claimed, as our research notes recorded it on ${day(m.asOf ?? prog.asOf)}. This field moves fast. The page has no check marks, because we checked none of these claims.</p>
 <h2 id="question">The question</h2><p class="lead">${esc(m.question)}</p>
 <h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
-<h2 id="accepted">What is accepted</h2><p>${esc(m.accepted)}</p>
+<h2 id="accepted">What is accepted</h2>${[m.accepted].flat().map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">${esc(prog.clayRules)}</p>
-${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.</p>
-<ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>. ${esc(says)} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
+${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.${m.oursAbout ? ` ${esc(m.oursAbout)}` : ''}</p>
+<ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>.${says ? ` ${esc(says)}` : ''} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
 ` : ''}<h2 id="lean">The statement in Lean</h2><p>${esc(m.lean)}</p>
 <h2 id="plan">What we plan to contribute</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}
 <p class="small">A plan is not a result. Outward steps, such as pull requests or announcements, wait for the project owner.</p>
@@ -105,7 +104,7 @@ ${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here<
 <p class="small">All read on ${day(m.asOf ?? prog.asOf)}, through our research notes. Some were seen only in search summaries, which our notes say are leads and not evidence.</p>
 <ul>${m.sources.map(([title, url]) => `<li><a href="${esc(url)}">${esc(title)}</a></li>`).join('')}</ul>
 </main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="${REPO}">Source and history</a>.</p></footer>`;
-  return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${DATE}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
+  return shell({ title: `${m.title} · Lean progress board`, description: `${m.card} We have proved none of the Millennium problems. This page reports what others have claimed as of ${day(m.asOf ?? prog.asOf)}.`, current: `/millennium/${m.id}/`, themed: true, style: accentStyle(t), body });
 }
 
 // A famous theorem that others have proved, and in Lean too, but not this project (lean/landmarks.json).
@@ -132,8 +131,8 @@ ${m.ours.length ? `<ul>${m.ours.map((id) => `<li><a href="/p/${esc(id)}/">${esc(
 export function fallback() {
   const groups = menuGroups();
   const body = `<main id="main"><h1>All problems</h1>
-<p class="lead">The list lives in the menu at the top left of every page, and as cards on the <a href="/">home page</a>. This page is a plain copy. It works without JavaScript.</p>
-${groups.map((g) => `<h2>${esc(g.title)}</h2><p class="small">${esc(g.blurb)} Here: ${groupCount(g)}.</p><ul>${g.items.map(([h, t, s, c]) => `<li><a href="${h}">${esc(t)}</a>. ${esc(c)} <span class="small">${esc(s.text)}.</span></li>`).join('')}</ul>`).join('\n')}
+<p class="lead">These are all theorems and problems on this site, group by group. The menu of every page leads here. The <a href="/">home page</a> shows them as cards. This page works without JavaScript.</p>
+${groups.map((g) => `<section class="names" id="${g.id}"><h2>${esc(g.title)}</h2><p class="small">${esc(g.blurb)} Here: ${groupCount(g)}.</p>\n<ul>${g.items.map((x) => groupItem(x)).join('')}</ul></section>`).join('\n')}
 </main>`;
   return shell({ title: 'All problems · Lean progress board', description: 'A plain list of every problem on the Lean progress board.', current: '/problems/', body });
 }
@@ -260,7 +259,7 @@ ${paras([
 <h3>What we got wrong</h3>
 ${ul([
     'We first blamed the memory limit for the failed check. The cause was our own script, which replayed everything at once.',
-    'Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts.',
+    'Our rule for giving up on a lemma also counted failures that were our own fault. One proof was right, but our compiled files were out of date, so the check refused it. After 20 failures, most of them of this kind, the rule held that lemma back. A failure of our tools should not count as a failed attempt.',
     'Our first test of the loaded Lean made it look slower than a new one. It reloads when the list of imports changes, and our test changed it for almost every file.'])}
 <p><strong>Tested since, and not shown:</strong> that a better search makes anyone prove faster. In blind runs on 23 December, four theorems took 234 seconds with it and 238 without, and none of those who had it used it. A loaded Lean does save time: writing is now the slow part. <a href="/findings/#proving">The runs, with our wrong predictions</a>.</p>
 <p><strong>Not tested yet:</strong> whether CentiLEAN’s own rules help. No run has compared the same lemmas with and without them.</p>

@@ -39,6 +39,6 @@ The start in the statement is a flow, not a list of waves. The last step writes 
 
 The theorem says nothing about it. [In the plane](ref:paper-ns-plane-frictionless) the flow goes on for ever. In space, Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published a proof in November 2026 that [some smooth flow breaks down](ref:paper-euler-breakdown). Their Lean proof is public. We read its statement and did not run it.
 
-[Benjamin Frohman](ref:paper-frohman-periodic) has two theorems in Lean, dated October 2026, that give our theorem when they are put together. He states the joined theorem only for viscosity above $0$.
+[Benjamin Frohman](ref:paper-frohman-periodic) has two theorems in Lean, dated October 2026, that give our theorem when they are put together. Frohman states the joined theorem only for viscosity above $0$.
 
 [Another theorem here](ref:paper-ns-space-friction-to-zero) says that flows with little friction stay close to this one for a short time. In a flow without friction [one number, the helicity, never changes](ref:paper-ns-space-helicity).

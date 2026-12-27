@@ -290,20 +290,382 @@
    ]
   },
   "reduction-to-p": {
-   "kind": "trivial",
-   "words": "Only a simple one is tested: take “is the first bit 1?” for both A and B, and leave each string as it is. But “always yes” does not reduce to “always no”.",
+   "kind": "tested",
+   "words": "Yes: A asks if there is a 1 in the string, and B asks if the first bit is 1. The rule leaves out every 0. Lean accepted a machine for the rule and one for B.",
    "tests": [
     {
-     "file": "LeanBoard/PNP/CompositionTest.lean",
-     "at": "example {A : DecisionProblem} (hA : A ∈ P)"
+     "file": "LeanBoard/PNP/ReductionExample.lean",
+     "at": "theorem hasOne_reduces_firstBit"
     },
     {
-     "file": "LeanBoard/PNP/Test.lean",
+     "file": "LeanBoard/PNP/ReductionExample.lean",
      "at": "theorem firstBit_mem_P"
     },
     {
      "file": "LeanBoard/PNP/CompositionTest.lean",
      "at": "example : ¬ PolyTimeManyOneReduces (fun _ => true) (fun _ => false)"
+    }
+   ]
+  },
+  "ns-comes-to-rest": {
+   "kind": "tested",
+   "words": "Yes, for every ν ≥ 0, in the plane and in space: layers that slide, with a wind of speed 1 across them. For them the two sides are equal at every time.",
+   "tests": [
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "example {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) :="
+    },
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "theorem rate_attained"
+    },
+    {
+     "file": "LeanBoard/Decay/RestTest.lean",
+     "at": "theorem layers_not_const"
+    }
+   ]
+  },
+  "ns-space-trouble-early": {
+   "kind": "tested",
+   "words": "Yes, for every ν > 0: layers that slide, with any wind. Their start is too steep for our theorem on slow flows. This flow has a formula, so we knew already that it goes on for ever.",
+   "tests": [
+    {
+     "file": "LeanBoard/Decay/EarlyTest.lean",
+     "at": "theorem loud_early"
+    },
+    {
+     "file": "LeanBoard/Decay/EarlyTest.lean",
+     "at": "theorem loud_not_slow"
+    }
+   ]
+  },
+  "reduction-to-np": {
+   "kind": "tested",
+   "words": "Yes: A asks if there is a 1 in the string, and B asks if the first bit is 1. The rule leaves out every 0. Both questions are easy, so this example does not need a certificate.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/ReductionExample.lean",
+     "at": "theorem hasOne_reduces_firstBit"
+    },
+    {
+     "file": "LeanBoard/PNP/Test.lean",
+     "at": "theorem firstBit_mem_NP"
+    }
+   ]
+  },
+  "ns-space-certificate": {
+   "kind": "tested",
+   "words": "Yes: three crossed waves of strength 3/10, with viscosity 1. In the approximate flow each wave fades by itself, so it is not exact. The left side of the inequality is below 1, and 16 is allowed.",
+   "tests": [
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem gentle_global"
+    },
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem gentle_room"
+    },
+    {
+     "file": "LeanBoard/Certificate/Example.lean",
+     "at": "theorem not_exact"
+    }
+   ]
+  },
+  "ns-film-backwards": {
+   "kind": "tested",
+   "words": "Yes: layers in the plane that a wind carries, without friction. This flow changes in time, and its film can run backwards. With the velocity not turned, it could not.",
+   "tests": [
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem drift_reverses"
+    },
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem velocity_must_turn"
+    },
+    {
+     "file": "LeanBoard/EulerReverse/Friction.lean",
+     "at": "theorem only_rest_reverses"
+    }
+   ]
+  },
+  "ns-friction-arrow": {
+   "kind": "tested",
+   "words": "Yes: a steady wind and its film run backwards both solve the equations, with friction too. By the theorem there are no other examples. For sliding layers the film run backwards fails, for every pressure.",
+   "tests": [
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem wind_reverses"
+    },
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem reversed_shear_not_ns_any"
+    }
+   ]
+  },
+  "ns-plane-max-spin": {
+   "kind": "tested",
+   "words": "Yes: layers in the plane that a wind carries, without friction. Their spin is between −2π and 2π at every place. Layers that fade are an example for every viscosity.",
+   "tests": [
+    {
+     "file": "LeanBoard/PlaneSpin/Attack.lean",
+     "at": "theorem drift_solution"
+    },
+    {
+     "file": "LeanBoard/PlaneSpin/Attack.lean",
+     "at": "theorem drift_moves"
+    },
+    {
+     "file": "LeanBoard/PlaneSpin/Test.lean",
+     "at": "theorem shear_solution"
+    }
+   ]
+  },
+  "ns-start-decides": {
+   "kind": "tested",
+   "words": "Yes: sliding layers with a side wind and without one, and no friction. Their distance grows, and it stays below the bound. With friction, layers beside water at rest are another example.",
+   "tests": [
+    {
+     "file": "LeanBoard/Stability/Test.lean",
+     "at": "theorem drift_shear_stability"
+    },
+    {
+     "file": "LeanBoard/Stability/Test.lean",
+     "at": "theorem drift_shear_grows"
+    },
+    {
+     "file": "LeanBoard/Stability/Attack.lean",
+     "at": "theorem friction_applies"
+    }
+   ]
+  },
+  "ns-spin-grows-smooth": {
+   "kind": "none",
+   "words": "This needs no test. The claim has no condition: it says that such a flow exists, and our proof names one."
+  },
+  "ns-mirror-walls": {
+   "kind": "tested",
+   "words": "Yes: whirls that a wind carries along the wall satisfy all conditions, with friction and without. So do whirls that stay in their cells. For layers that stream across, the start is not its own mirror picture, and the claim fails.",
+   "tests": [
+    {
+     "file": "LeanBoard/Mirror/Attack.lean",
+     "at": "theorem moving_cells"
+    },
+    {
+     "file": "LeanBoard/Mirror/Test.lean",
+     "at": "theorem taylorGreen_cells"
+    },
+    {
+     "file": "LeanBoard/Mirror/Test.lean",
+     "at": "theorem crossVel_breaks_symmetry"
+    }
+   ]
+  },
+  "anning-erdos": {
+   "kind": "tested",
+   "words": "Yes: the points (n, 0), one for each whole number n. A triangle with the sides 3, 4 and 5 is on no line, but it has only three points. With fractions for whole numbers the claim would be false.",
+   "tests": [
+    {
+     "file": "LeanBoard/Anning/Test.lean",
+     "at": "theorem whole_line"
+    },
+    {
+     "file": "LeanBoard/Anning/Test.lean",
+     "at": "theorem triangle"
+    },
+    {
+     "file": "LeanBoard/Anning/Test.lean",
+     "at": "theorem rational_circle"
+    }
+   ]
+  },
+  "hidden-orchard-squares": {
+   "kind": "tested",
+   "words": "Yes: for k = 2 the square at (14, 20) is hidden, by the four trees in the picture. The square at (1, 1) is not hidden. So “hidden” is not true of every square.",
+   "tests": [
+    {
+     "file": "LeanBoard/Orchard/Test.lean",
+     "at": "theorem hidden_square_two_at_14_20"
+    },
+    {
+     "file": "LeanBoard/Orchard/Test.lean",
+     "at": "theorem visible_square_fails_at_one"
+    }
+   ]
+  },
+  "np-union": {
+   "kind": "tested",
+   "words": "Yes: “is it exactly 1?” or “is it exactly 0?” is a new question about a string, and it is in NP. So is “is there a 1 in it, and a 0?”. All of these are in P as well, so the examples are easy ones.",
+   "tests": [
+    {
+     "file": "LeanBoard/PNP/UnionAttack.lean",
+     "at": "theorem union_of_singletons"
+    },
+    {
+     "file": "LeanBoard/PNP/UnionAttack.lean",
+     "at": "theorem inter_new"
+    }
+   ]
+  },
+  "lattice-polygons": {
+   "kind": "tested",
+   "words": "Yes: the tilted square with the corners (0, 0), (3, 1), (2, 4) and (−1, 3). If the coordinates need not be fractions, there is a regular polygon for every number of corners from 3 on. In space there is a triangle with whole-number corners.",
+   "tests": [
+    {
+     "file": "LeanBoard/Scherrer/Attack.lean",
+     "at": "theorem tilted_ok"
+    },
+    {
+     "file": "LeanBoard/Scherrer/Attack.lean",
+     "at": "theorem irrational_ok"
+    },
+    {
+     "file": "LeanBoard/Scherrer/Test.lean",
+     "at": "theorem space_equilateral_triangle"
+    }
+   ]
+  },
+  "prime-polynomial": {
+   "kind": "tested",
+   "words": "Yes: Euler’s n² + n + 41. It gives primes for n = 0 to 39, and 41 · 41 at n = 40. The constant 2 shows that “not constant” is needed.",
+   "tests": [
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem euler_composite"
+    },
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem euler_primes"
+    },
+    {
+     "file": "LeanBoard/PrimePoly/Test.lean",
+     "at": "theorem constant_fails"
+    }
+   ]
+  },
+  "bonse": {
+   "kind": "tested",
+   "words": "Yes: exactly ten numbers from 1 on have the property of 30. They are 1, 2, 3, 4, 6, 8, 12, 18, 24 and 30. For n = 4 the inequality says that 121 is smaller than 210.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem all_of_the_kind"
+    },
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem holds_four"
+    },
+    {
+     "file": "LeanBoard/Bonse/Test.lean",
+     "at": "theorem fails_three"
+    }
+   ]
+  },
+  "bar-tiling": {
+   "kind": "tested",
+   "words": "Yes: bars of 2 squares cover a board with 3 rows and 2 columns, one flat and two upright. Bars of 4 squares do not cover a board with 6 rows and 6 columns.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem mixed"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem area_is_not_enough"
+    },
+    {
+     "file": "LeanBoard/Bars/Attack.lean",
+     "at": "theorem overlap"
+    }
+   ]
+  },
+  "conway-soldiers": {
+   "kind": "tested",
+   "words": "Yes: Lean has played a game with 20 pegs and 19 moves, and the last peg is on row 4. If the jumped peg stayed on the board, two pegs would come to row 5. So that rule is needed.",
+   "tests": [
+    {
+     "file": "LeanBoard/Soldiers/Moves.lean",
+     "at": "theorem row_four"
+    },
+    {
+     "file": "LeanBoard/Soldiers/Test.lean",
+     "at": "theorem keep_reaches_five"
+    },
+    {
+     "file": "LeanBoard/Soldiers/Test.lean",
+     "at": "theorem down_and_sideways"
+    }
+   ]
+  },
+  "fibonacci-nim": {
+   "kind": "tested",
+   "words": "Yes: Lean has played all games from piles of 2 to 21 coins. The first player cannot force a win from 2, 3, 5, 8, 13 and 21 coins, and can from all the others. If the first player might take the whole pile, every pile would be a win.",
+   "tests": [
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem small_piles"
+    },
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem split_twelve"
+    },
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem must_leave_something"
+    }
+   ]
+  },
+  "kings": {
+   "kind": "tested",
+   "words": "Yes: in Lean there is a league of four teams with exactly three kings, and one with a champion as the only king. If draws were allowed, two teams that drew would have no king.",
+   "tests": [
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem three_exactly"
+    },
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem one_exactly"
+    },
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem draw_breaks"
+    }
+   ]
+  },
+  "knight-tour": {
+   "kind": "tested",
+   "words": "Yes: Lean has a closed tour of 6 by 6 and a tour of 5 by 5, square by square. Lists with a wrong move, with a square twice, or with a square left out are no tours. The board of 3 by 3 has no tour at all.",
+   "tests": [
+    {
+     "file": "LeanBoard/Knight/Tour.lean",
+     "at": "theorem closed_six"
+    },
+    {
+     "file": "LeanBoard/Knight/Test.lean",
+     "at": "theorem square_twice"
+    },
+    {
+     "file": "LeanBoard/Knight/Test.lean",
+     "at": "theorem no_tour_three"
+    }
+   ]
+  },
+  "l-tiles": {
+   "kind": "tested",
+   "words": "Yes: Lean has a covering of 4 by 4 without one square, tile by tile. On 5 by 5 one missing square works and another one does not. Three tiles that overlap are refused.",
+   "tests": [
+    {
+     "file": "LeanBoard/Tromino/Test.lean",
+     "at": "theorem board_4x4_explicit"
+    },
+    {
+     "file": "LeanBoard/Tromino/Attack.lean",
+     "at": "theorem five_corner"
+    },
+    {
+     "file": "LeanBoard/Tromino/Attack.lean",
+     "at": "theorem only_overlap"
     }
    ]
   },

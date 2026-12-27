@@ -1,0 +1,207 @@
+{
+ "id": "anning-erdos",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "Points in the plane",
+   "math": "Let $S$ be [[a|a set of points in the plane.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(S : Set (EuclideanSpace ℝ (Fin 2)))"
+    }
+   },
+   "explain": "`Fin 2` says that a point has two coordinates, and `ℝ` that they are real numbers. `EuclideanSpace` stands for the usual distance, the one that a ruler measures. `Set` is a set of any size.",
+   "picture": {
+    "type": "coordinates"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(S : Set (EuclideanSpace ℝ (Fin 2)))",
+     "text": "The claim is about the plane only.",
+     "here": "It says nothing about points in space."
+    }
+   ],
+   "ask": "Is S any set of points in the usual plane, with the usual distance?"
+  },
+  {
+   "kind": "piece",
+   "title": "Without end",
+   "math": "The set $S$ [[a|has infinitely many points.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hinf : S.Infinite)"
+    }
+   },
+   "explain": "`S.Infinite` says that $S$ has infinitely many points. `hinf` is only a name for this condition.",
+   "picture": {
+    "type": "wholepoints"
+   },
+   "miss": [
+    {
+     "words": "S.Infinite",
+     "text": "A large number of points is not enough.",
+     "here": "A set with a million points is finite, and the claim does not speak of it."
+    }
+   ],
+   "ask": "Is S assumed to have infinitely many points, and not only very many?"
+  },
+  {
+   "kind": "piece",
+   "title": "Any two points",
+   "math": "Take [[a|any two points $p$ and $q$ of $S$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hd : [[∀ p ∈ S, ∀ q ∈ S,]]"
+    }
+   },
+   "explain": "`∀` reads “for every”. So what comes next must hold for each choice of $p$ and $q$ in $S$. `hd` is only a name for the condition.",
+   "picture": {
+    "type": "everypair"
+   },
+   "miss": [
+    {
+     "words": "∀ q ∈ S,",
+     "text": "The two points may be the same one, $p = q$.",
+     "here": "Then the distance is 0. This is a whole number, so nothing more is asked."
+    }
+   ],
+   "ask": "Is the condition asked of every pair of points of S, and not only of neighbours?"
+  },
+  {
+   "kind": "piece",
+   "title": "A whole number",
+   "math": "The distance from $p$ to $q$ is [[a|a whole number.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ n : ℤ, dist p q = (n : ℝ)"
+    }
+   },
+   "explain": "`dist p q` is the distance. `∃ n : ℤ` reads “there is a whole number $n$”. `(n : ℝ)` is the same number $n$, only seen as a real number, so that the two sides can be compared.",
+   "picture": {
+    "type": "wholeornot"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "dist p q = (n : ℝ)",
+     "text": "Fractions would make the claim false.",
+     "here": "There are infinitely many points on a circle whose distances are all fractions. We have proved this in Lean."
+    },
+    {
+     "words": "ℤ",
+     "text": "The sign `ℤ` allows negative numbers and 0 too.",
+     "here": "A distance is never negative. So $n$ is 0, 1, 2, 3 and so on."
+    }
+   ],
+   "ask": "Must each distance be exactly a whole number, so that 1.5 is not allowed?"
+  },
+  {
+   "kind": "piece",
+   "title": "A straight line",
+   "math": "There are [[a|two different points $a$ and $b$.]] Look at [[b|the straight line through them.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ a b : EuclideanSpace ℝ (Fin 2), a ≠ b",
+     "b": "{x | ∃ t : ℝ, x = a + t • (b - a)}"
+    }
+   },
+   "explain": "The curly brackets read “all points $x$ for which there is a real number $t$ with $x = a + t(b-a)$”. The dot `•` multiplies the step from $a$ to $b$ by the number $t$.",
+   "picture": {
+    "type": "throughtwo"
+   },
+   "miss": [
+    {
+     "words": "a ≠ b",
+     "text": "Without this condition the “line” could be one single point.",
+     "here": "For $a = b$ the formula gives $x = a$ for every $t$."
+    },
+    {
+     "words": "a b :",
+     "text": "The points $a$ and $b$ need not be in $S$.",
+     "here": "They are only there to say which line it is."
+    }
+   ],
+   "ask": "Does the formula describe the whole straight line through a and b, without an end on either side?"
+  },
+  {
+   "kind": "piece",
+   "title": "All on this line",
+   "math": "[[a|Every point of $S$ lies on]] that line.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "S ⊆"
+    }
+   },
+   "explain": "`⊆` reads “is a part of”: whatever is in the set on the left is in the set on the right too.",
+   "picture": {
+    "type": "onlysome"
+   },
+   "miss": [
+    {
+     "words": "S ⊆",
+     "text": "The points need not fill the line.",
+     "here": "The sign goes one way only. It does not say that every point of the line is in $S$."
+    }
+   ],
+   "ask": "Is it claimed that all points of S lie on one line, but not that they fill it?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $S$ be a set of infinitely many points in the plane.]] [[b|Let the distance of any two of them be a whole number.]] [[c|Then all points of $S$ are on one straight line.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(S : Set (EuclideanSpace ℝ (Fin 2)))",
+      "(hinf : S.Infinite)"
+     ],
+     "b": "(hd : ∀ p ∈ S, ∀ q ∈ S, ∃ n : ℤ, dist p q = (n : ℝ))",
+     "c": "∃ a b : EuclideanSpace ℝ (Fin 2), a ≠ b ∧\n      S ⊆ {x | ∃ t : ℝ, x = a + t • (b - a)}"
+    }
+   },
+   "explain": "These are all the pieces together. The first picture shows points that are not on one line. There are only finitely many of them. The second picture shows why infinitely many are too many.",
+   "picture": [
+    {
+     "type": "eightpoints"
+    },
+    {
+     "type": "anchors"
+    }
+   ],
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(n : ℝ)",
+     "text": "This does not answer the question of Erdős and Ulam.",
+     "here": "They ask about distances that are fractions, and about points that come close to every place in the plane."
+    },
+    {
+     "words": "hinf",
+     "text": "For finitely many points the claim says nothing.",
+     "here": "There are such sets on no line, with as many points as you like. We have proved this in Lean."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: infinitely many points with whole-number distances lie on one straight line?"
+  },
+  {
+   "kind": "source",
+   "title": "The theorem of 1945",
+   "math": "Infinitely many points in the plane, with whole-number distances between any two, lie on one straight line.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "Norman Anning and Paul Erdős proved this in 1945, in the paper “Integral distances”. We have not compared our words with that paper. The Lean statement is copied from a public collection by Google DeepMind. That collection names an earlier Lean proof, PALOMAR-2026-11-09-000002. We could not open that entry, but the proof behind it is public: zblore/fc-anning-erdos, 7 November 2026. It uses the same idea. An earlier one is in Meta’s project atlas-lean, dated 5 October 2026. We read both only after ours was written. For our proof, Antigravity, an AI of another make, had the idea. Claude, an AI agent, wrote the proof. Antigravity attacked it and found no error.",
+   "miss": [],
+   "ask": "As far as you know, is this what Anning and Erdős proved in 1945?",
+   "unsure": "If you do not know their theorem, “Not sure” is the right answer."
+  }
+ ]
+}

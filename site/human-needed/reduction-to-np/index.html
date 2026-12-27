@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>If A reduces to B, and a yes of B is quick to check, then so is a yes of A · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#7b3f72;--ad:#e3b0da"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/reduction-to-np/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/reduction-to-np/compare/">2 Compare</a></li><li><a href="/human-needed/reduction-to-np/answer/">3 Answer</a></li></ol></nav>
+<h1>If A reduces to B, and a yes of B is quick to check, then so is a yes of A</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know what NP is (yes-or-no questions where a yes is quick to check), and what a reduction is (a quick way to turn one question into another). About 40 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p class="note"><strong>This one is long:</strong> 16 questions, 11 of them about definitions. You may stop after any question and send what you have.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Now suppose that a quick translator turns each question of A into a question of B with the same answer. If a yes of B is quick to check, then a yes of A is too: translate the question, and check the hint for the translated one. One thing must be watched. The hint may be longer than the checker for B allows, and a hint that is too long might fool that checker. So the new checker first cuts it to the right length. The theorem does not say that A or B is quick to answer.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A certificate that is too long for the checker of B. The new checker keeps the first symbols, up to the limit, and drops the others." focusable="false">
+<path class="sa" d="M12 38 H84 V62 H12 Z M36 38 V62 M60 38 V62"/>
+<path class="si" d="M84 38 H148 M84 62 H148 M108 38 V62 M132 38 V62" stroke-dasharray="3 4"/>
+<path class="si" d="M84 16 V84"/>
+<circle class="ft" cx="24" cy="50" r="3.5"/>
+<circle class="ft" cx="48" cy="50" r="3.5"/>
+<circle class="ft" cx="72" cy="50" r="3.5"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">Let <math><mi>A</mi></math> and <math><mi>B</mi></math> be yes-or-no questions about finite strings of bits. Suppose that there is a function <math><mi>f</mi></math> from strings to strings that one machine computes in polynomial time, and that for every string <math><mi>x</mi></math> the answer of <math><mi>A</mi></math> for <math><mi>x</mi></math> is yes exactly when the answer of <math><mi>B</mi></math> for <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is yes. Suppose also that <math><mi>B</mi></math> is in NP: a yes of <math><mi>B</mi></math> can be confirmed in polynomial time with a certificate of polynomial length. Then <math><mi>A</mi></math> is in NP.</p>
+<details><summary>What is claimed, for all questions <math><mi>A</mi></math> and <math><mi>B</mi></math></summary><div class="formula parts"><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>∀</mi><mi>x</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mtext> </mtext><mi>A</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mtext>yes</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟺</mo><mspace width="0.2778em"></mspace><mi>B</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mtext>yes</mtext><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>f</mi><mtext> in polynomial time</mtext><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>B</mi><mo>∈</mo><mpadded lspace="0"><mi>NP</mi></mpadded><mspace width="0.2778em"></mspace></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>A</mi><mo>∈</mo><mpadded lspace="0"><mi>NP</mi></mpadded></mrow></math></div></div></details>
+<h2>How the two fit together</h2>
+<p><span class="keep">“<math><mi>A</mi></math></span> reduces to <span class="keep"><math><mi>B</mi></math>”</span> means that such a function <math><mi>f</mi></math> exists. “A yes is quick to check” means in NP: there are a polynomial <math><mi>p</mi></math> and a checker that runs in polynomial time, and the answer for <math><mi>x</mi></math> is yes exactly when the checker accepts <math><mi>x</mi></math> with some certificate of length at most <span class="keep"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> That <math><mi>B</mi></math> has this is a condition.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It does not say that <math><mi>B</mi></math> is in NP. That is a condition.</li>
+<li>It does not say that <math><mi>A</mi></math> or <math><mi>B</mi></math> is quick to answer, or that one of them is not.</li>
+<li>It says nothing about whether P and NP are equal.</li>
+<li>It says nothing about NP-complete questions, and not that there is one.</li>
+<li>Only one question may be asked of <span class="keep"><math><mi>B</mi></math>,</span> and its answer is taken as it is. Reductions that ask many questions are not covered.</li>
+<li>The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.</li>
+<li>Others proved this in Lean before us.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses five names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>One machine computes the function <math><mi>f</mi></math> from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeStringFunction in Lean"><code><span class="h3">/-- One machine computes `f` in polynomial time. It gets a string of bits and leaves a string of bits on its output</span>
+<span class="h3">stack. The time is counted in the length of the input. So the output cannot be longer than some polynomial in that</span>
+<span class="h3">length either. -/</span>
+<span class="h2">def</span><span class="h4"> IsPolyTimeStringFunction</span> (f : List Bool → List Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingList Bool).encode
+    (Computability.encodingList Bool).encode
+    f)</code></pre>
+<p>There is a function <span class="keep"><math><mi>f</mi></math>,</span> computed by one machine in polynomial time, with this property: for every string <span class="keep"><math><mi>x</mi></math>,</span> the answer of <math><mi>A</mi></math> for <math><mi>x</mi></math> is yes exactly when the answer of <math><mi>B</mi></math> for <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is yes.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of PolyTimeManyOneReduces in Lean"><code><span class="h3">/-- `A` reduces to `B` in polynomial time: some function `f`, computed in polynomial time, turns every string `x` into</span>
+<span class="h3">a string `f x` such that the answer of `A` for `x` is yes exactly when the answer of `B` for `f x` is yes. The function</span>
+<span class="h3">`f` is the same for all `x`. It may send many strings to one string, and it need not reach every string. -/</span>
+<span class="h2">def</span><span class="h4"> PolyTimeManyOneReduces</span> (A B : DecisionProblem) : <span class="h2">Prop</span> :=
+  ∃ f : List Bool → List Bool,
+    IsPolyTimeStringFunction f ∧
+    ∀ x, A x = <span class="h1">true</span> ↔ B (f x) = <span class="h1">true</span></code></pre>
+<p>A decision problem: a rule that gives an answer, yes (<code>true</code>) or no (<code>false</code>), to every finite string of bits.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of DecisionProblem in Lean"><code><span class="h3">/-- A decision problem: a yes-or-no question about finite strings of bits. The value `true` means yes. -/</span>
+<span class="h2">abbrev</span><span class="h4"> DecisionProblem</span> := List Bool → Bool</code></pre>
+<p>The same for a question about two strings <math><mi>x</mi></math> and <span class="keep"><math><mi>w</mi></math>.</span> They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsPolyTimeVerifier in Lean"><code><span class="h3">/-- One machine computes `R` in polynomial time from two strings. The input is the first string and then the second. The bits</span>
+<span class="h3">of the first are marked as `Sum.inl` and those of the second as `Sum.inr`, so the machine can tell them apart. The time is</span>
+<span class="h3">counted in the sum of the two lengths. -/</span>
+<span class="h2">def</span><span class="h4"> IsPolyTimeVerifier</span> (R : (List Bool × List Bool) → Bool) : <span class="h2">Prop</span> :=
+  Nonempty (Turing.TM2ComputableInPolyTime
+    (Computability.encodingProd
+      (Computability.encodingList Bool) (Computability.encodingList Bool)).encode
+    Computability.encodingBoolBool.encode
+    R)</code></pre>
+<p>The decision problems <math><mi>L</mi></math> with a polynomial <math><mi>p</mi></math> and a checker <math><mi>R</mi></math> that runs in polynomial time. For every <math><mi>x</mi></math> the answer is yes exactly when <math><mi>R</mi></math> accepts <math><mi>x</mi></math> with some <math><mi>w</mi></math> of length at most <span class="keep"><math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>|</mi><mi>x</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NP in Lean"><code><span class="h3">/-- NP: the decision problems `L` with a polynomial `p` and a checker `R` that runs in polynomial time, such that the answer</span>
+<span class="h3">for `x` is yes exactly when `R` accepts `x` together with some certificate `w`. The length of `w` is at most `p` of the length</span>
+<span class="h3">of `x`. The same `p` and `R` serve for all `x`. -/</span>
+<span class="h2">def</span><span class="h4"> NP</span> : Set DecisionProblem :=
+  { L | ∃ p : Polynomial ℕ, ∃ R : (List Bool × List Bool) → Bool,
+      IsPolyTimeVerifier R ∧
+      ∀ x, L x = <span class="h1">true</span> ↔
+        ∃ w : List Bool, w.length ≤ p.eval x.length ∧ R (x, w) = <span class="h1">true</span> }</code></pre>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/reduction-to-np/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/reduction-to-np/">the proof, explained</a>.</p></footer>
+</body></html>

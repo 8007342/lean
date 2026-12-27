@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: 30 is the last number of its kind · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#7a4a00;--ad:#f0c46a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/bonse/">1 The claim</a></li><li><a href="/human-needed/bonse/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/bonse/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">30 is the last number of its kind</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> All numbers between 1 and 30 that have no common factor with 30 are primes. If any number <math><mi>n</mi></math> has this property, then <span class="keep"><math><mrow><mi>n</mi><mo>≤</mo><mn>30</mn></mrow></math>.</span> And for every <span class="keep"><math><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow></math>,</span> the product of the first <math><mi>n</mi></math> primes is larger than the square of the next prime.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<details class="signs" open><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>range k</code></dt><dd>The numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>p.Prime</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> is a prime”: at least 2, and divided only by 1 and itself.</dd></div>
+<div><dt><code>∏ p ∈ S, f p</code></dt><dd>The product of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all <math><mi>p</mi></math> in the finite set <span class="keep"><math><mi>S</mi></math>.</span> For an empty set it is 1.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Nat.nth A</code></dt><dd>The list of the natural numbers that meet the condition <span class="keep"><math><mi>A</mi></math>,</span> from the smallest up, counted from 0.</dd></div></dl>
+</details>
+<dl class="read"><div><dt><code>theorem bonse : (∀ m, 1 &lt; m → m &lt; 30 → Nat.Coprime m 30 → Nat.Prime m) ∧</code></dt><dd>First part: every <math><mi>m</mi></math> between 1 and 30 that has no common factor with 30 is a prime.</dd></div>
+<div><dt><code>(∀ n, (∀ m, 1 &lt; m → m &lt; n → Nat.Coprime m n → Nat.Prime m) → n ≤ 30) ∧</code></dt><dd>Second part: if a number <math><mi>n</mi></math> has the same property, then <math><mi>n</mi></math> is at most 30.</dd></div>
+<div><dt><code>∀ n, 4 ≤ n → Nat.nth Nat.Prime n ^ 2 &lt; ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i</code></dt><dd>Third part: for <math><mi>n</mi></math> from 4 on, the square of the next prime is smaller than the product of the first <math><mi>n</mi></math> primes.</dd></div></dl>
+<h2>Easy to miss</h2>
+<ul><li><code>Nat.nth Nat.Prime n</code> counts from 0: <code>Nat.nth Nat.Prime 0</code> is 2, and <code>Nat.nth Nat.Prime 4</code> is 11.</li>
+<li><code>Finset.range n</code> is the list from 0 to <span class="keep"><math><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span> So the product has the first <math><mi>n</mi></math> primes, and the prime with the number <math><mi>n</mi></math> is the next one.</li>
+<li>The property is easy to have for very small numbers. For 0, 1 and 2 no number lies between 1 and <span class="keep"><math><mi>n</mi></math>.</span></li>
+<li>The second part does not say that every number up to 30 has the property. The number 10 does not have it, because of 9.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **30 is the last number of its kind** (S. Schatunowsky, 1893). Take all whole numbers between 1 and 30 that have</span>
+<span class="h3">no common factor with 30. They are 7, 11, 13, 17, 19, 23 and 29, and all of them are primes. **No number larger than</span>
+<span class="h3">30 has this property.** For 60 it fails, because 49 has no common factor with 60 and is not a prime.</span>
+<span class="h3">(`Nat.Coprime m n` says that `m` and `n` have no common factor but 1.)</span>
+
+<span class="h3">The reason is **Bonse's inequality** (H. Bonse, 1907), the third part: for `n ≥ 4` the product of the first `n` primes</span>
+<span class="h3">is larger than the square of the next prime. For `n = 4` this is `2 · 3 · 5 · 7 = 210`, larger than `11² = 121`. For</span>
+<span class="h3">`n = 1, 2, 3` it is false: 2 and 9, 6 and 25, 30 and 49.</span>
+
+<span class="h3">Lean counts the primes from 0: `Nat.nth Nat.Prime 0` is 2, `Nat.nth Nat.Prime 1` is 3, and so on. So the first `n`</span>
+<span class="h3">primes have the numbers `0, …, n - 1`, and the next prime has the number `n`. `Finset.range n` is the list</span>
+<span class="h3">`0, …, n - 1`.</span>
+
+<span class="h3">How does 30 follow? Let `p` be the first prime that does not divide `n`. Then `p²` has no common factor with `n`, and</span>
+<span class="h3">it is not a prime. So `n` is at most `p²`. But all primes before `p` divide `n`, so `n` is at least as large as their</span>
+<span class="h3">product. From `p = 11` on, Bonse's inequality says that this cannot be. The primes 2, 3, 5, 7 are left, and they leave</span>
+<span class="h3">nothing above 30. Our tests prove the examples (`LeanBoard/Bonse/Test.lean`), and that the positive numbers with this</span>
+<span class="h3">property are 1, 2, 3, 4, 6, 8, 12, 18, 24, 30. The number 0 has it too, for an empty reason: no number lies between 1</span>
+<span class="h3">and 0. -/</span>
+<span class="h2">theorem</span><span class="h4"> bonse</span> : (∀ m, <span class="h1">1</span> &#x3C; m → m &#x3C; <span class="h1">30</span> → Nat.Coprime m <span class="h1">30</span> → Nat.Prime m) ∧
+    (∀ n, (∀ m, <span class="h1">1</span> &#x3C; m → m &#x3C; n → Nat.Coprime m n → Nat.Prime m) → n ≤ <span class="h1">30</span>) ∧
+    ∀ n, <span class="h1">4</span> ≤ n → Nat.nth Nat.Prime n ^ <span class="h1">2</span> &#x3C; ∏ i ∈ Finset.range n, Nat.nth Nat.Prime i := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/f51547468618595c745985def8035b5cb3de6604/lean/LeanBoard/Statements/Bonse.lean">Bonse.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/bonse/answer/">Next: 7 questions</a> <a href="/human-needed/bonse/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/bonse/">the proof, explained</a>.</p></footer>
+</body></html>

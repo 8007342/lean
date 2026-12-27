@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knight’s tours · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#54486e;--ad:#c6b8e6"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/knight-tour/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/knight-tour/compare/">2 Compare</a></li><li><a href="/human-needed/knight-tour/answer/">3 Answer</a></li></ol></nav>
+<h1>Knight’s tours</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know how a knight moves in chess, and what an even number is. About 25 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">A knight visits every square of a board exactly once. If it can then go back to its first square, the tour is closed. There is a closed tour on every board with at least one square, except in these cases: the number of squares is odd, the shorter side is 1, 2 or 4, or the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour, closed or not. If the number of squares is odd, every tour starts and ends on the colour of the corner.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A closed knight’s tour on a board of 6 by 6." focusable="false">
+<rect class="ft" x="35" y="5" width="90" height="90"/>
+<path class="sa" d="M42.5 12.5 L57.5 42.5 L42.5 72.5 L72.5 57.5 L102.5 72.5 L72.5 87.5 L87.5 57.5 L102.5 27.5 L72.5 12.5 L42.5 27.5 L57.5 57.5 L42.5 87.5 L72.5 72.5 L102.5 87.5 L117.5 57.5 L87.5 42.5 L117.5 27.5 L87.5 12.5 L57.5 27.5 L42.5 57.5 L57.5 87.5 L87.5 72.5 L117.5 87.5 L102.5 57.5 L72.5 42.5 L57.5 12.5 L42.5 42.5 L57.5 72.5 L87.5 87.5 L117.5 72.5 L102.5 42.5 L117.5 12.5 L87.5 27.5 L117.5 42.5 L102.5 12.5 L72.5 27.5 L42.5 12.5"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">A knight’s tour visits every square of a board exactly once. In a closed tour one more move leads back to the start. Take a board with at least one square. Let the shorter side have m squares and the longer one n. There is a closed tour, except if m times n is odd, if m is 1, 2 or 4, or if the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour. If the number of squares is odd, every tour starts and ends on the colour of the corner.</p>
+<details><summary>What is claimed, in three parts</summary><div class="formula parts"><div><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>closed tour</mtext><mo stretchy="false">⇔</mo></mrow></math></div><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>not in the list</mtext><mspace width="0.2778em"></mspace><mo>∧</mo><mspace width="0.2778em"></mspace><mi>m</mi><mo separator="true">,</mo><mi>n</mi><mo>≥</mo><mn>5</mn></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo stretchy="false">⇒</mo><mtext>tour</mtext><mspace width="0.2778em"></mspace><mo>∧</mo><mspace width="0.2778em"></mspace><mi>m</mi><mi>n</mi><mtext> odd</mtext></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo stretchy="false">⇒</mo><mtext>ends on the corner’s colour</mtext></mrow></math></div></div></details>
+<h2>How the two fit together</h2>
+<p>A square is a pair: its row and its column, both counted from 0. A tour is the list of the squares in the order of the visit.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It does not say which boards with a side below 5 have a tour that is not closed.</li>
+<li>It does not count the tours.</li>
+<li>The answer for closed tours is known since 1991.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>|a|</code></dt><dd>The absolute value of <span class="keep"><math><mi>a</mi></math>:</span> its distance from 0.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses three names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>From the square <math><mi>s</mi></math> to the square <math><mi>t</mi></math> the row changes by 1 and the column by 2, or the row changes by 2 and the column by 1.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of KnightMove in Lean"><code><span class="h3">/-- A knight can go from the square `s` to the square `t`: one step in one direction and two in the other. (The bars</span>
+<span class="h3">mean the size of the difference, without its sign.) -/</span>
+<span class="h2">def</span><span class="h4"> KnightMove</span> (s t : ℕ × ℕ) : <span class="h2">Prop</span> :=
+  (|(s.<span class="h1">1</span> : ℤ) - t.<span class="h1">1</span>| = <span class="h1">1</span> ∧ |(s.<span class="h1">2</span> : ℤ) - t.<span class="h1">2</span>| = <span class="h1">2</span>) ∨ (|(s.<span class="h1">1</span> : ℤ) - t.<span class="h1">1</span>| = <span class="h1">2</span> ∧ |(s.<span class="h1">2</span> : ℤ) - t.<span class="h1">2</span>| = <span class="h1">1</span>)</code></pre>
+<p>All squares of the list are on the board with <math><mi>m</mi></math> rows and <math><mi>n</mi></math> columns, each square of the board is in the list exactly once, and each step is a knight’s move.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsTour in Lean"><code><span class="h3">/-- The list `L` of squares is a knight's tour of the board with `m` rows and `n` columns:</span>
+<span class="h3">* all squares in the list are on the board;</span>
+<span class="h3">* every square of the board is in the list exactly once (`count` says how often);</span>
+<span class="h3">* from each square in the list to the next one there is a knight's move (`IsChain`).</span>
+
+<span class="h3">The tour may end anywhere. So this is what is often called an *open* tour. -/</span>
+<span class="h2">def</span><span class="h4"> IsTour</span> (m n : ℕ) (L : List (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  (∀ s ∈ L, s.<span class="h1">1</span> &#x3C; m ∧ s.<span class="h1">2</span> &#x3C; n) ∧ (∀ r &#x3C; m, ∀ c &#x3C; n, L.count (r, c) = <span class="h1">1</span>) ∧ L.IsChain KnightMove</code></pre>
+<p>The list is a tour, it has a first and a last square, and a knight’s move leads from the last one back to the first.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsClosedTour in Lean"><code><span class="h3">/-- The tour is *closed*: there is a first and a last square in the list, and one more knight's move leads from the last</span>
+<span class="h3">one back to the first. So on a board with one square there is a tour, but no closed one: a knight cannot move from a</span>
+<span class="h3">square to itself. An empty board has no closed tour either. -/</span>
+<span class="h2">def</span><span class="h4"> IsClosedTour</span> (m n : ℕ) (L : List (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  IsTour m n L ∧ ∃ first last, L.head? = some first ∧ L.getLast? = some last ∧ KnightMove last first</code></pre>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/knight-tour/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/knight-tour/">the proof, explained</a>.</p></footer>
+</body></html>

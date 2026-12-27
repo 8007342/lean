@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spin can grow without end, and still nothing breaks · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#9c2f7a;--ad:#f0a6d8"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-spin-grows-smooth/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/ns-spin-grows-smooth/compare/">2 Compare</a></li><li><a href="/human-needed/ns-spin-grows-smooth/answer/">3 Answer</a></li></ol></nav>
+<h1>Spin can grow without end, and still nothing breaks</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know partial derivatives, the curl, and Euler’s equations of a fluid without friction. About 45 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<p class="note"><strong>This one is long:</strong> 16 questions, 9 of them about definitions. You may stop after any question and send what you have.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">Picture water in layers that slide over each other. Some of it also rises and some sinks, in a pattern of stripes. The layers pull these stripes thinner and thinner. So rising water comes closer and closer to sinking water, and the water spins harder and harder. The theorem says that the greatest spin passes every number as time goes on. And still the flow stays smooth for ever. Its spin grows about like a straight line: at every time it has a finite value. A breakdown would need something infinite at a finite time. So a growing spin alone does not mean that a flow breaks. This is one flow in space, without friction, that nothing pushes from outside. In the plane it cannot happen: there the greatest spin never grows.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The lines between rising and sinking water, from above, at the times 0 and 1. The stripes get thinner." focusable="false">
+<path class="si" d="M12 82 L12 80.9 L12 79.9 L12 78.8 L12 77.7 L12 76.7 L12 75.6 L12 74.5 L12 73.5 L12 72.4 L12 71.3 L12 70.3 L12 69.2 L12 68.1 L12 67.1 L12 66 L12 64.9 L12 63.9 L12 62.8 L12 61.7 L12 60.7 L12 59.6 L12 58.5 L12 57.5 L12 56.4 L12 55.3 L12 54.3 L12 53.2 L12 52.1 L12 51.1 L12 50 L12 48.9 L12 47.9 L12 46.8 L12 45.7 L12 44.7 L12 43.6 L12 42.5 L12 41.5 L12 40.4 L12 39.3 L12 38.3 L12 37.2 L12 36.1 L12 35.1 L12 34 L12 32.9 L12 31.9 L12 30.8 L12 29.7 L12 28.7 L12 27.6 L12 26.5 L12 25.5 L12 24.4 L12 23.3 L12 22.3 L12 21.2 L12 20.1 L12 19.1 L12 18"/>
+<path class="si" d="M42 82 L42 80.9 L42 79.9 L42 78.8 L42 77.7 L42 76.7 L42 75.6 L42 74.5 L42 73.5 L42 72.4 L42 71.3 L42 70.3 L42 69.2 L42 68.1 L42 67.1 L42 66 L42 64.9 L42 63.9 L42 62.8 L42 61.7 L42 60.7 L42 59.6 L42 58.5 L42 57.5 L42 56.4 L42 55.3 L42 54.3 L42 53.2 L42 52.1 L42 51.1 L42 50 L42 48.9 L42 47.9 L42 46.8 L42 45.7 L42 44.7 L42 43.6 L42 42.5 L42 41.5 L42 40.4 L42 39.3 L42 38.3 L42 37.2 L42 36.1 L42 35.1 L42 34 L42 32.9 L42 31.9 L42 30.8 L42 29.7 L42 28.7 L42 27.6 L42 26.5 L42 25.5 L42 24.4 L42 23.3 L42 22.3 L42 21.2 L42 20.1 L42 19.1 L42 18"/>
+<path class="si" d="M72 82 L72 80.9 L72 79.9 L72 78.8 L72 77.7 L72 76.7 L72 75.6 L72 74.5 L72 73.5 L72 72.4 L72 71.3 L72 70.3 L72 69.2 L72 68.1 L72 67.1 L72 66 L72 64.9 L72 63.9 L72 62.8 L72 61.7 L72 60.7 L72 59.6 L72 58.5 L72 57.5 L72 56.4 L72 55.3 L72 54.3 L72 53.2 L72 52.1 L72 51.1 L72 50 L72 48.9 L72 47.9 L72 46.8 L72 45.7 L72 44.7 L72 43.6 L72 42.5 L72 41.5 L72 40.4 L72 39.3 L72 38.3 L72 37.2 L72 36.1 L72 35.1 L72 34 L72 32.9 L72 31.9 L72 30.8 L72 29.7 L72 28.7 L72 27.6 L72 26.5 L72 25.5 L72 24.4 L72 23.3 L72 22.3 L72 21.2 L72 20.1 L72 19.1 L72 18"/>
+<path class="sl" d="M12 18 H72 V82 H12 Z"/>
+<path class="sa" d="M88 66 L88 66 L88 66"/>
+<path class="sa" d="M88 76.7 L93.3 75.6 L98.1 74.5 L102.6 73.5 L106.5 72.4 L110 71.3 L112.8 70.3 L115.1 69.2 L116.7 68.1 L117.7 67.1 L118 66 L117.7 64.9 L116.7 63.9 L115.1 62.8 L112.8 61.7 L110 60.7 L106.5 59.6 L102.6 58.5 L98.1 57.5 L93.3 56.4 L88 55.3"/>
+<path class="sa" d="M88 82 L94.3 80.9 L100.5 79.9 L106.5 78.8 L112.4 77.7 L118 76.7 L123.3 75.6 L128.1 74.5 L132.6 73.5 L136.5 72.4 L140 71.3 L142.8 70.3 L145.1 69.2 L146.7 68.1 L147.7 67.1 L148 66 L147.7 64.9 L146.7 63.9 L145.1 62.8 L142.8 61.7 L140 60.7 L136.5 59.6 L132.6 58.5 L128.1 57.5 L123.3 56.4 L118 55.3 L112.4 54.3 L106.5 53.2 L100.5 52.1 L94.3 51.1 L88 50 L88 50"/>
+<path class="sa" d="M118 82 L124.3 80.9 L130.5 79.9 L136.5 78.8 L142.4 77.7 L148 76.7 L148 76.7"/>
+<path class="sa" d="M148 55.3 L148 55.3 L142.4 54.3 L136.5 53.2 L130.5 52.1 L124.3 51.1 L118 50 L111.7 48.9 L105.5 47.9 L99.5 46.8 L93.6 45.7 L88 44.7"/>
+<path class="sa" d="M88 23.3 L93.6 22.3 L99.5 21.2 L105.5 20.1 L111.7 19.1 L118 18"/>
+<path class="sa" d="M148 82 L148 82"/>
+<path class="sa" d="M148 50 L141.7 48.9 L135.5 47.9 L129.5 46.8 L123.6 45.7 L118 44.7 L112.7 43.6 L107.9 42.5 L103.4 41.5 L99.5 40.4 L96 39.3 L93.2 38.3 L90.9 37.2 L89.3 36.1 L88.3 35.1 L88 34 L88.3 32.9 L89.3 31.9 L90.9 30.8 L93.2 29.7 L96 28.7 L99.5 27.6 L103.4 26.5 L107.9 25.5 L112.7 24.4 L118 23.3 L123.6 22.3 L129.5 21.2 L135.5 20.1 L141.7 19.1 L148 18"/>
+<path class="sa" d="M148 44.7 L148 44.7 L142.7 43.6 L137.9 42.5 L133.4 41.5 L129.5 40.4 L126 39.3 L123.2 38.3 L120.9 37.2 L119.3 36.1 L118.3 35.1 L118 34 L118.3 32.9 L119.3 31.9 L120.9 30.8 L123.2 29.7 L126 28.7 L129.5 27.6 L133.4 26.5 L137.9 25.5 L142.7 24.4 L148 23.3 L148 23.3"/>
+<path class="sa" d="M148 34 L148 34 L148 34"/>
+<path class="sl" d="M88 18 H148 V82 H88 Z"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">There are fields <span class="keep"><math><msub><mi>u</mi><mn>0</mn></msub></math>,</span> <math><mi>v</mi></math> and <math><mi>p</mi></math> such that <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a smooth solution of the Navier–Stokes equations with viscosity <math><mn>0</mn></math> and without force on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mn>3</mn></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>,</span> with the start <math><msub><mi>u</mi><mn>0</mn></msub></math> and with period 1 in each coordinate, pressure included. For every <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> there is a point <math><mi>x</mi></math> with <span class="keep"><math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≥</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>t</mi></mrow></math>,</span> and at every point <span class="keep"><math><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>≤</mo><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+<details><summary>The greatest spin at each time, between its two bounds</summary><div class="formula parts"><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>t</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mo lspace="0em" rspace="0em">≤</mo></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>for some </mtext><mi>x</mi><mo separator="true">,</mo></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>|</mi><mspace width="0.1667em"></mspace><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mo lspace="0em" rspace="0em">≤</mo></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>for all </mtext><mi>x</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo>≥</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math></div></div></details>
+<h2>How the two fit together</h2>
+<p>The “spin” is the length of the vector <span class="keep"><math><mrow><mi>curl</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi></mrow></math>.</span> “Without end” is the lower bound <span class="keep"><math><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>t</mi></mrow></math>,</span> and “nothing breaks” is the smooth solution for all times.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It is one flow, not a statement about all flows.</li>
+<li>There is no friction. Clay’s problem asks for viscosity above 0.</li>
+<li>It does not name the flow. The formula is in the proof.</li>
+<li>The example is known, and the proof is short.</li>
+<li>Clay’s definitions are copied from Google DeepMind’s formal-conjectures.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>‖v‖</code></dt><dd>The size of <span class="keep"><math><mi>v</mi></math>:</span> the absolute value of a number, or the usual length of a vector. For a linear map it is the largest factor by which it stretches a vector.</dd></div>
+<div><dt><code>ContDiff ℝ m f</code></dt><dd><math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> that is every order. <code>ContDiffOn</code> asks it on one set only.</dd></div>
+<div><dt><code>Δ f x</code></dt><dd>The Laplacian of <math><mi>f</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the sum of the second derivatives in perpendicular directions.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>structure S … : Prop where</code></dt><dd>A list of conditions with a name. <code>Prop</code> says that <code>S</code> is a claim, and after <code>where</code> each line is one condition. All of them must hold.</dd></div>
+<div><dt><code>extends S</code></dt><dd>“And all the conditions of <code>S</code>.”</dd></div>
+<div><dt><code>Space n → ℝ → Space n</code></dt><dd>From a place and a number, here the time, to a vector. The inputs come one after the other.</dd></div>
+<div><dt><code>(v · t)</code></dt><dd>The dot marks the input that stays open: <code>(v · t)</code> is the function <span class="keep"><math><mrow><mi>x</mi><mo>↦</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></dd></div>
+<div><dt><code>↿f</code></dt><dd><math><mi>f</mi></math> as a function of the pair of its inputs, such as <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</span></dd></div>
+<div><dt><code>Set.Ici 0</code></dt><dd>All real numbers from 0 on, with 0.</dd></div>
+<div><dt><code>Set.univ</code></dt><dd>Everything of that kind: for a set of points, all points of the space.</dd></div>
+<div><dt><code>A ×ˢ B</code></dt><dd>All pairs with the first thing in <math><mi>A</mi></math> and the second in <span class="keep"><math><mi>B</mi></math>.</span></dd></div>
+<div><dt><code>∀ t ≥ 0, …</code></dt><dd>“For every <math><mi>t</mi></math> that is at least 0.” With <code>&gt; 0</code>, the number 0 itself is left out.</dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>EuclideanSpace.single i 1</code></dt><dd>The unit vector in direction <span class="keep"><math><mi>i</mi></math>:</span> 1 in place <span class="keep"><math><mi>i</mi></math>,</span> and 0 elsewhere.</dd></div>
+<div><dt><code>c • v</code></dt><dd>The number <math><mi>c</mi></math> times the vector <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>fderiv ℝ f x</code></dt><dd>The derivative of <math><mi>f</mi></math> at the point <span class="keep"><math><mi>x</mi></math>:</span> a linear map. <code>fderiv ℝ f x v</code> is the derivative in the direction <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>(L).trace ℝ V</code></dt><dd>The trace of a linear map: the sum of the diagonal of its matrix.</dd></div>
+<div><dt><code>deriv f t</code> and <code>derivWithin f S t</code></dt><dd>The derivative of <math><mi>f</mi></math> at <span class="keep"><math><mi>t</mi></math>,</span> for a function of one number. With <code>Within</code>, only points of the set <math><mi>S</mi></math> are looked at.</dd></div>
+<div><dt><code>gradient p x</code></dt><dd>The gradient of <math><mi>p</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the vector of its partial derivatives.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div>
+<div><dt><code>{α : Sort*}</code></dt><dd><code>α</code> may be any kind of thing, for example a number or a vector.</dd></div></dl>
+<h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses six names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p>The trace of the derivative, that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span> If <math><mi>v</mi></math> has no derivative, this is 0. Everywhere below, <math><mi>v</mi></math> is also asked to be smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h3">/--</span>
+<span class="h3">The divergence $\nabla \cdot v$ of a vector field $v : \mathbb{R}^n \to \mathbb{R}^n$</span>
+<span class="h3">at a point $x$, computed as the trace of the Jacobian matrix.</span>
+
+<span class="h3">In coordinates, $\nabla \cdot v = \sum_i \partial v_i / \partial x_i$.</span>
+
+<span class="h3">If `v` is not differentiable at `x`, then</span>
+<span class="h3">`fderiv` is the zero map, so this definition has the corresponding junk value $0$.</span>
+<span class="h3">-/</span>
+<span class="h2">noncomputable</span>
+<span class="h2">def</span><span class="h4"> divergence</span> (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
+<p><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>x</mi></math> and every coordinate direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsOnePeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A function $f : \mathbb{R}^n \to \alpha$ is 1-periodic if it is periodic in each</span>
+<span class="h3">coordinate with period $1$, i.e. $f(x + e_i) = f(x)$ for each unit vector $e_i$.</span>
+<span class="h3">This captures functions on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
+  ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre>
+<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a solution: for all <math><mi>x</mi></math> and <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo>+</mo><mi>f</mi></mrow></math> and <span class="keep"><math><mrow><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math>;</span> <span class="keep"><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>;</span> and <math><mi>v</mi></math> and <math><mi>p</mi></math> are smooth on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>.</span> <code>derivWithin … (Set.Ici 0)</code> is the time derivative, one-sided at <span class="keep"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothness in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution (v, p) to the Navier-Stokes equations in n-dimensional space</span>
+<span class="h3">with viscosity $\nu$, initial velocity $u_0$, and external force $f$.</span>
+
+<span class="h3">This structure captures the core requirements for a solution:</span>
+<span class="h3">1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1)</span>
+<span class="h3">2. The velocity remains divergence-free for all time (equation 2)</span>
+<span class="h3">3. The initial condition is satisfied (equation 3)</span>
+<span class="h3">4. The solution is smooth ($C^\infty$) for all time $t \ge 0$ (equations 6, 11)</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothness</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+<span class="h3">  /-- The Navier-Stokes equation (equation 1):</span>
+<span class="h3">  $\partial v/\partial t + (v \cdot \nabla)v = \nu\Delta v - \nabla p + f$. -/</span>
+  navier_stokes : ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    derivWithin (v x ·) (Set.Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t
+<span class="h3">  /-- Incompressibility constraint (equation 2): $\nabla \cdot v = 0$ for all</span>
+<span class="h3">  $x$ and $t \ge 0$. -/</span>
+  div_free : ∀ x, ∀ t ≥ <span class="h1">0</span>, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- Initial condition (equation 3): $v(x,0) = u_0(x)$ for all $x$. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)
+<span class="h3">  /-- The pressure field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre>
+<p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution to the Navier-Stokes equations on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The velocity must be 1-periodic in each spatial direction for all times (condition 10).</span>
+<span class="h3">The pressure is also required to be 1-periodic, following the errata appended to the</span>
+<span class="h3">Clay problem statement.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
+<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span>
+<span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
+  isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
+<span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
+  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre>
+<p>The curl, or vorticity, of a flow in space: <span class="keep">(<math><mrow><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>3</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>3</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow></math>,</span> <span class="keep"><math><mrow><msub><mi>∂</mi><mn>3</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>3</mn></msub></mrow></math>,</span> <span class="keep"><math><mrow><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math>).</span> Lean counts the coordinates 0, 1, 2. <code>!₂[a, b, c]</code> is the point with these coordinates. If <math><mi>v</mi></math> has no derivative, this is 0.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of curl in Lean"><code><span class="h3">/-- The vorticity (curl) of a flow in space: `(∂₁v₂ - ∂₂v₁, ∂₂v₀ - ∂₀v₂, ∂₀v₁ - ∂₁v₀)`. Its direction is the axis of the</span>
+<span class="h3">spin at a point; its length is twice the speed of rotation. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> curl</span> (v : Space <span class="h1">3</span> → Space <span class="h1">3</span>) (x : Space <span class="h1">3</span>) : Space <span class="h1">3</span> :=
+  !₂[fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">2</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">2</span><span class="h1"> 1</span>) <span class="h1">1</span>,
+    fderiv ℝ v x (EuclideanSpace.single <span class="h1">2</span><span class="h1"> 1</span>) <span class="h1">0</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">2</span>,
+    fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">1</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span>]</code></pre>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/ns-spin-grows-smooth/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-spin-grows-smooth/">the proof, explained</a>.</p></footer>
+</body></html>

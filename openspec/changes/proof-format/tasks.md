@@ -43,12 +43,12 @@ statement of a special field; and its texts fall under the wording rules for flo
 ## 3. Families at level 1 (words, graphs, examples; no GPU)
 One task for each family; each theorem is two files, so forges can work at once ∥. Order of the path:
 - [ ] 3.1 Fermat's whole numbers (2 theorems)
-- [ ] 3.2 Counting and colouring (6)
-- [ ] 3.3 The primes (4)
+- [ ] 3.2 Counting and colouring (15)
+- [ ] 3.3 The primes (6)
 - [ ] 3.4 The zeta function (3)
 - [ ] 3.5 Tools of analysis (5)
 - [ ] 3.6 Flows (the rest of the chapter, with the theorems that joined)
-- [ ] 3.7 Machines (1)
+- [ ] 3.7 Machines (4)
 - [ ] 3.8 For each family: a second forge attacks each file. Is an example wrong? Does a sentence say more than the Lean? Is a trap missing?
 - Check for each family: gates; every number of every example in `lean/proof/checks.json`; the cold read of 2.5.
 - Operator: after each family, a look at one page of it. A family is released when its pages are at level 1.
@@ -63,8 +63,8 @@ For each family, in this order. Steps a, b, e, g run outside the GPU window and 
 - [ ] 4.f A person: the sorting test of the family with its neighbours; record it (A05)
 - [ ] 4.g Finish, provenance, alt texts and captions, pages (A08, A09, A12)
 - Families and their missing rendered pictures (from the inventory; count again before starting): gate and first station; Fermat; counting; primes (with the remake of `mertens-second`); zeta; analysis (with the remake of `ns-ladyzhenskaya`); flows (the largest: three windows); machines; the path (8 chapter pictures and its hero); the Millennium pages (8); CentiLEAN (1)
-- First of all: the 18 theorem pages that have no rendered picture today get their hero. This may begin now, before the pilot: see "The painting forge" in `START.md`
-- Operator: D2 (older heroes), D4 (licence of pictures, before the first new picture is published), D6 (models), D10 (windows).
+- First of all: the 40 theorem pages that have no rendered picture today get their hero. This may begin now, before the pilot: see "The painting forge" in `START.md`
+- Operator: D2 (older heroes), D4 (licence of pictures: decided, CC BY-SA 4.0), D6 (models), D10 (windows).
 
 ## 5. Loops (level 3)
 - [ ] 5.1 Operator: D7 (workflows from macron.dev), D8 (encoder). Nothing starts before both

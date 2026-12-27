@@ -18,6 +18,7 @@ import { landing, centilean, millennium, landmark, fallback, notFound } from './
 import { progressData, progress } from './site-progress.mjs';
 import { fermatPages, fermatSection } from './site-fermat.mjs';
 import { measurePages, measureSection } from './site-measures.mjs';
+import { questionMenu, questionPages, questionSection } from './site-questions.mjs';
 import { humanPages, reviewCount } from './site-review.mjs';
 import { trustBox, evidence, graphSlot, loadHooks } from './site-evidence.mjs';
 import { graphPage } from './site-graph.mjs';
@@ -53,7 +54,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/questions', 'site/index.html', 'site/404.html'];
 // Shiki's Lean grammar colours the text of comments with a grammar for Markdown that Shiki does not have. A rule with nothing
 // but missing parts is dropped without a word, and "--" comments were such a rule: their words were coloured as code.
 const known = (_, v) => (Array.isArray(v) ? v.filter((x) => x?.include !== 'source.lean4.markdown') : v);
@@ -69,7 +70,9 @@ const colour = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', theme
     const c = STYLES[`${a};${b}`];
     if (c === undefined) throw new Error(`a new code colour, ${a} and ${b}: add it to STYLES and to site/site.css`);
     return c ? `<span class="${c}">${text}</span>` : text;
-  }).replace(/<span class="line">(.*?)<\/span>(?=\n|<\/code>)/g, '$1');
+  }).replace(/<span class="line">(.*?)<\/span>(?=\n|<\/code>)/g, '$1')
+  // A list of squares has hundreds of numbers, each in its own span. Four or more pairs in a row share one span; the text stays the same.
+  .replace(/(?:\(<span class="h1">\d+<\/span>,<span class="h1"> ?\d+<\/span>\)(?:, )?|\(<span class="h1">\d+<\/span>, <span class="h1">\d+<\/span>\)(?:, )?){4,}/g, (run) => `<span class="h1">${run.replace(/<[^>]+>/g, '')}</span>`);
 
 // How a result here relates to work elsewhere. Written by hand in lean/problems.json ("elsewhere").
 function elsewhere(p) {
@@ -284,7 +287,7 @@ async function main() {
   const prog = programme();
   const known = landmarks();
   const data = progressData(problems, modules);
-  set({ human: reviewCount(), pages: ['/human-needed/', '/findings/', '/graph/', ...fermatPages(), ...measurePages()], problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
+  set({ human: reviewCount(), pages: ['/human-needed/', '/findings/', '/graph/', ...fermatPages(), ...measurePages(), ...questionPages()], questions: questionMenu(), problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -305,6 +308,7 @@ async function main() {
   out.set('site/problems/index.html', fallback());
   for (const [path, html] of fermatSection()) out.set(path, html);
   for (const [path, html] of measureSection()) out.set(path, html);
+  for (const [path, html] of questionSection()) out.set(path, html);
   out.set('site/404.html', notFound());
   for (const [sha, text] of blobs) out.set(`site/blob/${sha}.txt`, text);
   // Every link to a place on the same page must lead somewhere.
@@ -313,7 +317,7 @@ async function main() {
     const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
     for (const [, a] of html.matchAll(/href="#([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: nothing at #${a}`);
     for (const [, a] of html.matchAll(/popovertarget="([^"]+)"/g)) if (!ids.has(a)) throw new Error(`${path}: no preview ${a}`);
-    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
+    for (const [, page, a] of html.matchAll(/href="(\/(?:p|graph|problems)\/[^"#]*)#([^"]+)"/g)) if (!out.get(`site${page}index.html`)?.includes(` id="${a}"`)) throw new Error(`${path}: nothing at ${page}#${a}`);
     // A link to another page of this site must lead to a page that exists. /board/ is built apart.
     for (const [, a] of html.matchAll(/href="(\/[^"#]*)/g)) {
       const known = a === '/board/' || out.has(`site${a}index.html`) || out.has(`site${a}`) || existsSync(join(ROOT, 'site', a));

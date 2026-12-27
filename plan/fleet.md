@@ -204,6 +204,10 @@ Claude, `work/4113-rest`. C, in the plane the greatest spin never grows: Antigra
 `openspec/changes/proof-format/START.md`. Composition of machines was proved by others before us (`research/lean/composition-prior-art.md`);
 we finish our own proof, and its page must say so.
 
+**Released `062e769a`:** the reduction theorem (39 theorems). **Next release, on `work/4124-intg`:** a flow with friction comes to rest, trouble can only come
+early, and NP is closed under reductions. All three are proved and their statements read. Each waits for an attack by Codex (`work/4116-catk`), its page
+(`work/4121-rstn`) and its cards (`work/4120-tcrd`, `work/4123-ecrd`). Only then the lock and the kernel check.
+
 ### Small jobs for Big Pickle (27 December, 08:20 UTC)
 
 Take one at a time, from the top. Each is about half an hour, needs no other job, and may be left out. Branch `work/4125-smal` from `dev`; push after each.
@@ -215,3 +219,202 @@ Take one at a time, from the top. Each is about half an hour, needs no other job
    x³ + y³ = z³, and in `ZMod 11` there are. So the "for all large primes" in the theorem of Schur is needed.
 3. **A first-time reader.** Read `site/p/reduction-to-p/index.html` as somebody who knows no Lean. Write the three hardest sentences, and what you would
    say instead, into `research/lean/reader-notes.md`.
+
+**The operator said go (27 December, 08:25 UTC)** for "a good enough approximate flow certifies a smooth one": the search on `work/4126-cert`, the plan and the proof
+on `work/4127-cprf`. The operator is away for some hours. Releases follow the standing approval: all gates, and an attack by an AI of another make first
+(Codex on `work/4116-catk`, or Antigravity on `work/4128-aatk`). Pictures wait for the operator: the choice and the licence.
+
+**Found before the release:** Toromi (Adam Hyland, 10 December 2026) has "trouble only early" and the certificate, with its converse, in Lean for repeating flows of
+viscosity 1. Our page said "none found": corrected on `work/4129-corr`, the card on `work/4130-ccor`. The certificate theorem for every viscosity is proved
+(`work/4127-cprf`); its page will say "known". **Lesson:** a project that a search note only lists is not read. Open its main theorems before a page says "none found".
+
+**State, 09:25 UTC.** Live: `cbae6922`, the credit for Toromi and 35 source cards. Ready on `work/4124-intg` (42 theorems, all site checks pass): it waits only for
+Codex's verdict on `PNP/ClosureNP.lean`. Ready on `work/4133-cint` (43 theorems, on top of it): `ns-space-certificate`, kernel-checked, with its page and 27 cards; it
+waits for an attack by Codex or Antigravity (`research/lean/certificate-attack.md`). Codex's swarm work is saved in a bundle at `64be3920`, not pushed yet.
+
+**Released `4539cabb`, about 09:30 UTC: 43 theorems.** New: a flow with friction comes to rest; trouble can only come early; what reduces to a problem in NP is in NP; a good
+enough approximate flow proves that the exact one is smooth for ever. Each had a verdict by an AI of another make first (Codex: two, `research/lean/` note still local;
+Antigravity: two, `research/lean/closure-np-attack.md` and `certificate-attack.md`). Antigravity also found that our "371 times" compared two measures of steepness.
+**Lesson:** before two bounds are compared, write down the norm of each. Next: a page that joins the two chapters (`work/4136-join`), row C (`work/4114-spin`).
+
+**For the operator to decide:** the page "What can a calculation prove about a flow?" (`work/4136-join`, `lean/questions.json`) answers the question if flows and P vs NP
+are connected: they share a picture, the certificate, and we know of no theorem that connects them. It would add one line to the menu of every page. To decide: the title,
+the words in the menu, and whether it goes live. Codex is asked to check it against the papers first.
+**In work:** the greatest spin in the plane never grows (`work/4114-spin`, proved by Antigravity; review and trusted pair by Claude on `work/4137-mspn`).
+
+## The second half of the night (27 December 2026, 10:17 UTC)
+
+**45 theorems are live** (`main` d1170d8d, 766 pages compared, 0 differ). New, both proved by Antigravity and attacked by Claude: in the plane the
+greatest spin never grows; without friction the film of a flow can run backwards.
+
+- **Next release, `work/4148-pair`:** friction gives time its direction (proved by Claude, attacked by Antigravity, sound); nearby starts stay near for a
+  while (proved by Antigravity, attacked by Claude, it stands). Cards are done; the page texts are on `work/4147-aent`.
+- **Waits for the operator:** `work/4136-join`, the page on flows and P vs NP, with Codex's five corrections. Codex has not read the changed text.
+- **Codex** can push again; swarm task 2.5 is on `work/4044-swrm` (64be3920) and is not merged. 2.3 is next.
+
+What we learned:
+- **A test whose flow stands still in time is too weak.** Two proofs had one; a wrong theorem would have passed. Test with a flow that moves.
+- **Let another AI read a page as a first-time visitor.** Three hard sentences were found and mended within half an hour.
+- **Guess no pronouns.** Our pages said "he" about living people without knowing. Use the name, "the file" or "they".
+- `msg_send` hangs while a long `msg_recv` waits in the same lane. Wait only for a short time.
+
+### 10:26 UTC: 47 theorems
+
+Live (`main` 4e129f2f, 807 pages compared, 0 differ): with friction only a steady wind can run both ways in time; nearby starts stay near for a while.
+Also: bold marks in page texts are bold now (19 pages showed their stars), and no page guesses the pronouns of a living person.
+
+- The first search for "nearby starts" covered four projects and missed four close relatives. **Search wide before the page is written, not after.**
+- Next: row O, "spin can grow without end and nothing breaks" (`work/4149-grow`, Claude proves, Antigravity attacks); a reader's test of five more
+  pages (`work/4150-read`, Antigravity); swarm 2.3 (Codex).
+
+### 11:00 UTC: 48 theorems
+
+Live (`main` 0979d017, 827 pages compared, 0 differ): without friction, spin can grow without end, and still nothing breaks (proved by Claude, attacked by
+Antigravity, sound). Also 25 hard sentences on ten pages, found by Antigravity as a first-time reader (`research/lean/reader-test.md`) and mended.
+
+- **Check a reader's proposal before you take it.** Three of the first 15 were wrong in the mathematics.
+- **Open the named paper before the page is written.** The paper of 2010 credits the growing spin to Yudovich, whom our notes had missed.
+- A sentence with numbers must count everything: the front page explained 34 of 47 theorems. A test adds them up now.
+- Next: Antigravity's proposal for the next theorem (`work/4157-next`); Codex has swarm 2.3.
+
+### 11:46 UTC: 49 theorems
+
+Live (`main` 87d405f6, 850 pages compared, 0 differ): a mirror symmetry stays, and the mirror is a wall (proved by Antigravity, attacked by Claude, no gap found). The
+core was in Lean before (`mirror_invariant`, 24 November 2026), and the page says so in its first part. "No rhythm with friction" is a remark on `ns-friction-arrow`.
+
+- The prize page on Navier–Stokes now quotes both texts of Clay from Clay's own site, each with its date, and says which claim they cannot be about. Checked against the raw pages.
+- Lesson: test flows that only fade keep every symmetry without the theorem. A test should fail, or at least be hard, without the claim.
+- Next: Clay's text of 23 December on the pages for Riemann and for Birch and Swinnerton-Dyer (`work/4165-clay`); candidates outside the flows (Antigravity, `work/4166-cand`).
+- Waiting for the operator: the page on flows and P versus NP (`work/4136-join`), the picture licence, the choice of pictures.
+
+### 12:55 UTC: 51 theorems
+
+Live (`main` b2aba757, 873 pages compared, 0 differ). Two that are not about flows, both after a proposal by Antigravity:
+
+- `anning-erdos` (idea by Antigravity, proved by Claude, attacked by Antigravity). In Lean before us: `zblore/fc-anning-erdos`, 7 November 2026. Ours adds a bound.
+- `hidden-orchard-squares` (proved by Antigravity, attacked by Claude). None found in Lean before.
+- The prize pages quote Clay from Clay's own site; the Birch and Swinnerton-Dyer page has the claims of 19 and 25 December. Their descriptions follow the date of the data now (found by Antigravity's reader's test).
+- Lesson: "we could not read it" must be tried once more by another way before it goes into a locked statement. The proof was public under another name.
+
+In work:
+
+| What | Who | Branch |
+|---|---|---|
+| NP closed under "or" and "and": proved, locked, built here. Open: attack on the second half, cards, page | Antigravity, Claude | `work/4184-nrel` |
+| Only squares fit on graph paper (Scherrer 1946) | Antigravity proves, Claude attacks | `work/4181-scho` |
+| Search for earlier work on both | Claude | `work/4182-ssrc`, `work/4183-nent` |
+| Swarm 2.3 to 2.7 | Codex, asked for a sign of life at 12:47 | `work/4044-swrm` |
+
+**To do before about 65 theorems:** every page carries the whole menu, about 0.4 KB for each theorem. The largest page has 73 KB of the 80 KB that we allow. Give the menu
+only the names of the open group and load the others when they are opened, with plain links as the way without scripts. Found by the author of the cards, 27 December.
+
+### 13:30 UTC: the next release, and what follows it
+
+Next release, branch `work/4184-nrel`: theorems 52 and 53, and the lighter menu.
+
+| What | State | Open |
+|---|---|---|
+| `np-union`: NP closed under "or" and "and" | Proved, both halves attacked, locked, built, cards | Page (`work/4183-nent`). **It was in Lean before us:** `union_mem_NP` and `inter_mem_NP` in cslib-frontier, by 9 November 2026 |
+| `lattice-polygons`: only squares fit on graph paper | Proved by Antigravity, attacked by Claude, then widened by Claude to fractions and stars; locked, built, cards | Attack on the wider form (Antigravity, `work/4189-patt`); page |
+| Lighter menu | Done (`work/4195-menu`): heaviest review page 74 KB to 49 KB, whole site 51.6 MB to 31.0 MB | Page build; `site.js` has only 193 bytes left of its 10 KB |
+
+After it:
+
+| What | Who | Branch |
+|---|---|---|
+| No polynomial gives only primes (Goldbach): proved, cards ready. Open: attack, sources, lock, page | Claude proved, Antigravity attacks | `work/4192-poly`, `work/4196-ycrd`, `work/4194-yatt` |
+| Tiling a board with bars of length k (de Bruijn 1969) | Antigravity proves, Claude attacks | `work/4191-bars` |
+| Search for earlier work on both | Claude | `work/4193-xsrc` |
+| Bonse's inequality on products of primes | Free, for later | row W in `work/4188-idea` |
+| Swarm 2.3: lock for each job done locally; writing the sketch in order is open | Codex | `work/4044-swrm` |
+
+Lesson: when a project has moved, search its new place too. We had searched the old home of cslib-frontier only and wrote "none found" about NP.
+
+### 14:30 UTC: 53 theorems
+
+Live (`main` 58152751, 904 pages compared, 0 differ): `np-union`, `lattice-polygons`, and the lighter menu. Antigravity's attack on the wider form of the polygons: sound (`research/lean/polygons-attack-2.md`).
+
+Next release, `work/4200-nrel`: `prime-polynomial` and `bonse` ("30 is the last number of its kind"). Both are proved, built, and have cards. Open:
+
+| What | Who | Branch |
+|---|---|---|
+| Attack on `prime-polynomial` | Antigravity | `work/4194-yatt` |
+| Attack on `bonse`: done, one wording corrected (0 has the property too); its report is not pushed yet | Codex | `work/4198-batt` |
+| Sources and earlier proofs, for both and for the bars | Claude | `work/4193-xsrc` |
+| Entries and pages for both, then lock, kernel check, release | Claude | after the search |
+
+### 14:50 UTC: 55 theorems
+
+Live (`main` 80f376ce, 925 pages compared, 0 differ): `prime-polynomial` and `bonse`.
+
+Next release, `work/4207-nrel`: `bar-tiling` ("Bars on a board"): proved by Antigravity, definition and second proof by Claude, both attacked and sound, locked, cards ready. Open: the page (`work/4208-tent`), with the six findings of the reader's test on `lattice-polygons` and `np-union`.
+
+Still only on Codex's side: the report on `bonse` (bf40a261) and the swarm checkpoint (4f1db520). Asked for a push at 13:26 and 13:46.
+
+### 15:10 UTC: 56 theorems, and three games
+
+Live (`main` 4919a96f, 936 pages compared, 0 differ): `bar-tiling`, and the six findings of the reader's test. Build minutes in December: 122 of 3,000.
+
+| What | Who | Branch |
+|---|---|---|
+| Conway's soldiers: row 4 can be reached with 20 pegs, row 5 never. Proved, both halves. Open: attack, search, cards, page | Claude proved, Antigravity attacks (`work/4214-satt`) | `work/4211-sold`, `work/4216-scrd`, release `work/4215-nrel` |
+| Fibonacci Nim: the first player wins exactly if the pile is no Fibonacci number | Antigravity | `work/4210-fnim` |
+| Kings in a round-robin league | offered to Codex | `work/4212-king` |
+| Search for earlier work on all three | Claude | `work/4213-gsrc` |
+
+## 16:00 UTC, 27 December: 58 theorems
+
+- **Live** (`main` `0174f661`): Conway's soldiers and Fibonacci Nim. 961 pages compared, 0 differ. Build minutes in December: 127 of 3,000.
+- **Correction, live since 15:50:** `atlas-lean` had `prime-polynomial`, `bonse` and `anning-erdos` in Lean before us. The first page
+  said that we had found no such proof. Every search now includes `facebookresearch/atlas-lean` and `google-deepmind/formal-papers`:
+  `plan/prior-art.md`, section 0. Older pages that say "none found" are compared with both.
+
+| Work | Who | Where |
+|---|---|---|
+| Three kings in a league: proved; to do: attack, trusted pair, cards, page | Antigravity proved, Claude attacks | `work/4212-king`, `work/4222-kpair` |
+| Reader's test of the two new game pages | Antigravity | `work/4223-rtst` |
+| Older "none found" and "part" pages against both projects | Claude | `work/4224-olds` |
+| Report on Bonse, swarm checkpoint: still to be pushed | Codex | `work/4198-batt`, `work/4044-swrm` |
+
+## 16:32 UTC, 27 December: 59 theorems
+
+- **Live** (`main` `9c720f08`): kings of a league, seven reader's findings on the two game pages, and the correction of `bar-tiling`
+  (`cc1e45f3`): Google DeepMind's `formal-papers` had its hard half before us. 975 pages compared, 0 differ.
+- **All "none found" pages are compared** with `atlas-lean` and `formal-papers`: `research/lean/atlas-paperlib-check.md`. No second AI
+  has checked that search.
+- **Lesson.** Any change to a Lean file, a test too, makes every kernel check stale. Run `check_proofs.lua --changed` before the export.
+
+| Work | Who | Where |
+|---|---|---|
+| Three new ideas that are in neither big collection | Antigravity | `work/4232-idea` |
+| Does our bar theorem follow from theirs? Read-only | Codex | `work/4229-bcmp` |
+| Gates that the swarm still needs before `dev` | Codex | `work/4044-swrm` |
+
+## 16:40 UTC, 27 December: three new theorems, and the art forge is back
+
+The art forge was stuck all night; the operator has woken it. Its directions now cover boards, games, points and numbers.
+
+| Work | Who | Where |
+|---|---|---|
+| AC: a `2^n` by `2^n` board without one square can be covered by L-shaped tiles | Antigravity proves, Claude attacks | `work/4233-trom` |
+| AE: no closed knight's tour on a board with an odd number of squares; tours on 6 by 6 and 5 by 5 | Claude proves, Antigravity attacks | `work/4234-knig` |
+| AD: the Tower of Hanoi needs exactly `2^n - 1` moves | whoever is free first, after the search | `work/4235-hano` |
+| Search for earlier work on all three, everywhere and not only in the two collections | Claude | `work/4236-hsrc` |
+
+## 17:16 UTC, 27 December: 60 theorems
+
+- **Released** (`main` `cc7c4832`): which boards have a closed knight's tour, the whole answer (Schwenk's theorem). Claude proved it,
+  Antigravity attacked it twice and found no gap. Also four sentences on `reduction-to-p` that Big Pickle found hard as a newcomer.
+- **Credit.** The gluing of two tours was in Isabelle (Koller, 2022) and in Lean (KnightMove, 24 December) before us. The page says so.
+- **AD is dropped.** The minimum for the Tower of Hanoi and its only shortest solution are both in Lean already.
+- **AC became larger.** The `2^n` board was in Lean before us. The theorem about all rectangles (Ash and Golomb, 2004) was not found there.
+- **Lesson.** `check_proofs.lua --changed` checks only theorems with an entry in `lean/problems.json`. For the others it says nothing.
+  So merge the entry first, and look for the verdict in `lean/check-report.json`.
+
+| Work | Who | Where |
+|---|---|---|
+| L-tiles on rectangles: proved; to do: attack and trusted pair | Antigravity proved, Claude attacks | `work/4242-defi`, `work/4244-tatk` |
+| Reader's test of the knight page | Antigravity | `work/4245-krea` |
+| Does our bar theorem follow from theirs? And the gates of the swarm | Codex | `work/4229-bcmp`, `work/4044-swrm` |
+| Hard sentences on `p-in-np`, when there is allowance | Big Pickle | `work/4125-smal` |
+| First pictures: three heroes | Art forge | its own work branch, not seen yet |

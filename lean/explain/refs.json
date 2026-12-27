@@ -295,7 +295,7 @@
   "paper-clay-plane": {
     "label": "Clay’s text on two dimensions",
     "kind": "paper",
-    "text": "Charles Fefferman wrote the official description of the prize problem. He says that in two dimensions the results have been known for a long time, and names Olga Ladyzhenskaya’s book The Mathematical Theory of Viscous Incompressible Flows (second edition, 1969). He adds that this gives no hint about three dimensions, because the main difficulties are absent in two. We read this part of his text, not the book.",
+    "text": "Charles Fefferman wrote the official description of the prize problem. The text says that in two dimensions the results have been known for a long time, and names Olga Ladyzhenskaya’s book The Mathematical Theory of Viscous Incompressible Flows (second edition, 1969). The text adds that this gives no hint about three dimensions, because the main difficulties are absent in two. We read this part of the text, not the book.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
   },
   "paper-ns-plane-test": {
@@ -329,7 +329,7 @@
   "paper-clay-short-time": {
     "label": "Clay’s text on short times",
     "kind": "paper",
-    "text": "Charles Fefferman wrote the official description of the prize problem. He says that in three dimensions the statements are known if all times are replaced by a small interval of time that depends on the start. He also says that if a flow breaks down at some time, its velocity becomes unbounded near that time. We read this part of his text.",
+    "text": "Charles Fefferman wrote the official description of the prize problem. The text says that in three dimensions the statements are known if all times are replaced by a small interval of time that depends on the start. It also says that if a flow breaks down at some time, its velocity becomes unbounded near that time. We read this part of the text.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
   },
   "paper-leray-review": {
@@ -416,7 +416,7 @@
   "paper-cook-pvsnp": {
     "label": "Cook’s text on P versus NP",
     "kind": "paper",
-    "text": "Stephen Cook wrote the official description of the prize problem. He defines P with Turing machines, and NP with a relation that is quick to check. On page 2 he says that it is trivial to show that P lies in NP: the checker for $L$ ignores its second input. We read this part of the text.",
+    "text": "Stephen Cook wrote the official description of the prize problem. Cook defines P with Turing machines, and NP with a relation that is quick to check. Page 2 says that it is trivial to show that P lies in NP: the checker for $L$ ignores its second input. We read this part of the text.",
     "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
   },
   "paper-pnp-test": {
@@ -639,6 +639,347 @@
     "text": "Our own file of tests. The order of the string 100 survives the way from one machine to the other, in exactly 10 steps. A question that always has the answer yes does not reduce to one that always has the answer no. The file is not part of the proof.",
     "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/CompositionTest.lean"
   },
+  "poincare-wirtinger": {
+    "label": "The Poincaré–Wirtinger inequality",
+    "kind": "term",
+    "text": "If a quantity repeats with period $1$ and its mean is $0$, then it cannot be large without being steep: $4\\pi^2 \\int |f|^2 \\le \\int |\\nabla f|^2$. The single wave $\\sin 2\\pi x$ gives equality. So $4\\pi^2$ is the best number."
+  },
+  "paper-ns-energy-cancellation": {
+    "label": "The cancellation of the energy",
+    "kind": "paper",
+    "text": "Another theorem of this site. For a periodic flow without divergence, the part where the flow carries itself along adds nothing to the energy of the whole box.",
+    "url": "https://lean.tlatoani.net/p/ns-energy-cancellation/"
+  },
+  "paper-theorem-b-decay": {
+    "label": "Fading of small flows in theorem-b",
+    "kind": "paper",
+    "text": "A Lean proof by Konstantinos Tsantakos, by 2 September 2026. For small starts in space without mean velocity, the energy of the flow falls at least like $e^{-2\\nu t}$, in units where the box has side $2\\pi$. In our units this is our rate. We read the statement and did not build it. Our proof does not use it.",
+    "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean#L254"
+  },
+  "paper-rest-test": {
+    "label": "The rate is exact: our test in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. The layers $c + e^{-4\\pi^2\\nu t}\\sin(2\\pi(x_j - c_j t))\\,e_i$ solve the equations. For them the theorem holds with equality at every time. So in dimension $2$ and above no rate larger than $8\\pi^2$ is true for all flows (`rate_sharp`). The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/RestTest.lean"
+  },
+  "paper-leray-structure": {
+    "label": "Leray’s paper of 1934",
+    "kind": "paper",
+    "text": "Jean Leray studied flows with friction in all of space. He allowed solutions that may not be smooth at all times. Later texts say that he showed them to be smooth from some time on. We did not read the paper itself.",
+    "url": "https://doi.org/10.1007/bf02547354"
+  },
+  "paper-toromi-endpoint": {
+    "label": "An end comes early, in Toromi",
+    "kind": "paper",
+    "text": "A Lean theorem by Adam Hyland, dated 10 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. If such a flow ends, it ends no later than $2519/1200$ times its energy at the start, in a box of side $2\\pi$. The energy is the mean of the squared speed there. In our units this is about $E/(742\\,\\nu^3)$, by hand. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31"
+  },
+  "paper-toromi-small": {
+    "label": "Small starts in Lean: Toromi",
+    "kind": "paper",
+    "text": "A Lean project by Adam Hyland, dated 10 December 2026. For viscosity $1$, period $2\\pi$ and mean velocity $0$, a flow lasts for ever if the sum of $|\\hat u(k)|/|k|$ over all waves is below $2$. Another theorem there bounds this sum by the total steepness. Toromi measures steepness by the squares of all nine slopes. We use the square of the steepest change in any direction, which is at least a third of that sum. Together, by hand, the two theorems allow at least about $120\\,\\nu^2$ in our measure. We read both and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86"
+  },
+  "paper-apulso-decay": {
+    "label": "The energy fades, in A pulso",
+    "kind": "paper",
+    "text": "A Lean theorem by Adam Hyland, dated 26 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. As long as the flow lasts, its energy falls at least like $e^{-2t}$, in a box of side $2\\pi$. In our units this is our rate. The balance of the energy behind it is in the project Toromi, by the same author, dated 10 December 2026. We read both and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82"
+  },
+  "paper-tauceti-eventual": {
+    "label": "Smooth from some time on, in Tau Ceti",
+    "kind": "paper",
+    "text": "A Lean theorem of 7 December 2026, for flows with friction in all of space. The solutions satisfy the equations in an averaged sense. After the time $C\\,\\|u_0\\|^4/\\nu^5$ they are smooth, for some constant $C$ that is not named. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76"
+  },
+  "paper-ns-comes-to-rest": {
+    "label": "A flow comes to rest",
+    "kind": "paper",
+    "text": "Another theorem of this site. Left alone, a smooth periodic flow with friction comes to rest, apart from its mean velocity. The proof has the exact balance: the energy falls at the rate $2\\nu$ times the total steepness.",
+    "url": "https://lean.tlatoani.net/p/ns-comes-to-rest/"
+  },
+  "paper-early-more": {
+    "label": "Two more theorems in the same file",
+    "kind": "paper",
+    "text": "`trouble_only_early_log` gives the shorter time $(1 + \\ln\\max(1, 4\\pi^2E'/\\nu^2))/(8\\pi^2\\nu)$, where $E'$ is the energy without the mean velocity. `global_iff_past_early` says: a start has a smooth flow for ever exactly when it has one up to some time beyond $E/(2\\nu^3)$. Both are proved in Lean.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/Early.lean"
+  },
+  "paper-early-test": {
+    "label": "A flow that meets the conditions, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. For every viscosity it has a flow of sliding layers that is too steep at the start for the theorem on little steepness, and to which this theorem applies. That flow has a formula, so that it lasts is no news. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/EarlyTest.lean"
+  },
+  "paper-solresol-np": {
+    "label": "NP and reductions in lean-np-hardness",
+    "kind": "paper",
+    "text": "A Lean proof by solresol, dated 8 September 2026, with Mathlib’s machines. The theorem is `InNP.of_reduction`. The definition of a checker there is a little stricter than ours: it never accepts when the answer is no, however long the certificate is. We read it and did not build it.",
+    "url": "https://github.com/solresol/lean-np-hardness/blob/8c84bfbe0b077f2aa9267b56e86aa78cc8803ca6/LeanNPHardness/VerifierTransport.lean#L56"
+  },
+  "paper-oma-np": {
+    "label": "NP and reductions in open-math-agents",
+    "kind": "paper",
+    "text": "A Lean proof credited to Sy-Zhang, with nearly the same definitions as ours. The theorem is `np_of_reduces`. Its checker rejects a certificate that is too long; ours cuts it. We could not read the date of the file. We read it and did not build it.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/8afc9a70198f3af27315ea64c3e877808f5e045a/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L4771"
+  },
+  "paper-reduction-to-p": {
+    "label": "If B is easy, then A is easy",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in P, then $A$ is in P. Its proof puts two machines in a row and counts the time.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-p/"
+  },
+  "paper-reduction-example": {
+    "label": "A reduction to follow by hand, in Lean",
+    "kind": "paper",
+    "text": "Question A: is there a 1 in the string? Question B: is the first bit a 1? The rule “leave out every 0” turns A into B. A machine does it in at most $2n + 2$ steps for a string of length $n$. The file has both machines, and gets by the theorem that A is in P. It is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/ReductionExample.lean"
+  },
+  "paper-closure-test": {
+    "label": "Our tests with certificates, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. One checker accepts only certificates with exactly two symbols, where at most one is allowed. So the right answer is always no, but without the cut the checker would say yes. With the cut it always says no. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/ClosureTest.lean"
+  },
+  "paper-ccrt": {
+    "label": "The paper with the idea",
+    "kind": "paper",
+    "text": "Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, on arXiv since 2006, published in 2007. If a computed flow is good enough, the true flow is smooth for the same time. If the true flow is smooth, a fine enough computation passes the test. The constants there have no numbers. We read the statements.",
+    "url": "https://arxiv.org/abs/math/0607181"
+  },
+  "paper-toromi-certificate": {
+    "label": "A certificate in Lean: Toromi",
+    "kind": "paper",
+    "text": "A Lean project by Adam Hyland, dated 10 December 2026, for flows in space that repeat, with viscosity $1$ and mean velocity $0$. Each start gets a number from $0$ to $1$. It is above $0$ exactly when the flow lasts for ever. An approximate flow gives a lower bound for it, and a search over finite lists of fractions finds the number as exactly as one likes. We read the theorems and did not build them. Our proof does not use them.",
+    "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean"
+  },
+  "paper-ns-space-trouble-early": {
+    "label": "Trouble can only come early",
+    "kind": "paper",
+    "text": "Another theorem of this site. A smooth periodic flow in space that is smooth until after the time $E/(2\\nu^3)$ goes on smoothly for ever. $E$ is the integral of the squared speed over one box at the start.",
+    "url": "https://lean.tlatoani.net/p/ns-space-trouble-early/"
+  },
+  "paper-certificate-more": {
+    "label": "The finer form, in the same file",
+    "kind": "paper",
+    "text": "`certificate` lets $G$, $H$ and $R$ change with time. It takes any curve $B$ that starts above the distance, grows fast enough and stays at or below $16\\nu^2$. `certificate_global_log` joins it with a shorter time, the one with the logarithm. Both are proved in Lean.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Theorem.lean"
+  },
+  "paper-certificate-example": {
+    "label": "Three crossed waves, in Lean",
+    "kind": "paper",
+    "text": "Our own file of examples, for viscosity $1$. `gentle_global` is the example with strength $3/10$, from the theorem of this page. `waves_global` has strength $1$, from the finer form. Both starts were in reach of an earlier theorem in Toromi, by a conversion by hand. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Example.lean"
+  },
+  "paper-certificate-ball": {
+    "label": "Starts near a good start, in Lean",
+    "kind": "paper",
+    "text": "`global_open` in our files. If the flow from one start is smooth for ever, so are the flows from all allowed starts close enough to it. Close is meant in the $H^1$ distance. The file gives no simple number for “close enough”.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Certificate/Ball.lean"
+  },
+  "paper-tauceti-carried": {
+    "label": "Spin is carried along, in Tau Ceti",
+    "kind": "paper",
+    "text": "Lean theorems of 1 December 2026, for flows without friction in the plane. Each particle keeps its spin. So the greatest size of the spin is kept, and so is the total squared spin over the whole plane. We read them and did not build them. Our proof does not use them.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L216"
+  },
+  "paper-oma-spin": {
+    "label": "A bound for the spin, in open-math-agents",
+    "kind": "paper",
+    "text": "A step of a larger Lean proof, credited to longvvy, 18 December 2026. The flows are in space, repeat, and are the same at every height, with viscosity $1$. The upright spin stays below its greatest size at the start. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H2.R1.H1.R1.H1.lean#L332"
+  },
+  "paper-ns-enstrophy-plane": {
+    "label": "In the plane, the total spin never grows",
+    "kind": "paper",
+    "text": "Another theorem of this site. For viscosity $0$ or more, the integral of $\\omega^2$ over one box never grows. Its page shows where the equation of the spin comes from.",
+    "url": "https://lean.tlatoani.net/p/ns-enstrophy-plane/"
+  },
+  "paper-plane-spin-attack": {
+    "label": "Three hostile tests, in Lean",
+    "kind": "paper",
+    "text": "Claude’s tests of Antigravity’s theorem. `drift_moves`: at one place the spin goes from the lowest value to the highest. `false_for_negative_viscosity`: the claim fails for $\\nu = -1$. `false_in_space`: it fails in space. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/Attack.lean"
+  },
+  "paper-plane-spin-total": {
+    "label": "The total squared spin is kept, in Lean",
+    "kind": "paper",
+    "text": "`plane_euler_enstrophy_conserved`, by Antigravity. For viscosity $0$ and no outside force, the integral of $\\omega^2$ over one box is the same at all times. Claude attacked it and found no gap. It added a test with a flow that really moves its spin: `drift_keeps_total`. The file is not part of the proof of this page.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/EnstrophyConserved.lean"
+  },
+  "paper-reversal-fang": {
+    "label": "The remark, in a paper of 2011",
+    "kind": "paper",
+    "text": "L. Fang, W. Bos, L. Shao and J.-P. Bertoglio on turbulence. It says: without viscosity the equations stay the same if velocity and time both change their signs. Turn the velocity at some instant, and the flow goes back to its start. We read that part.",
+    "url": "https://arxiv.org/abs/1112.0659"
+  },
+  "paper-reversal-jenkins": {
+    "label": "Why such a film is not seen",
+    "kind": "paper",
+    "text": "Alejandro Jenkins, *Irreversibility in an ideal fluid*, American Journal of Physics 82, 2014. Even without friction, an experimenter sees jets in one direction only. The reason: we control only a little of how the fluid starts. We read its introduction and summary.",
+    "url": "https://arxiv.org/abs/1301.3915"
+  },
+  "paper-film-reverse-test": {
+    "label": "Hostile tests, in Lean",
+    "kind": "paper",
+    "text": "Claude’s tests of Antigravity’s theorem. `drift_reverses`: a flow that changes in time, and its film run backwards. `velocity_must_turn`: the opposite order alone is not enough. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/EulerReverse/Attack.lean"
+  },
+  "paper-ns-friction-arrow": {
+    "label": "Friction gives time its direction",
+    "kind": "paper",
+    "text": "Another theorem of this site. Let $\\nu > 0$. If a flow and its film run backwards both obey the equations, each with any pressure, then the velocity is one constant. It holds in every dimension.",
+    "url": "https://lean.tlatoani.net/p/ns-friction-arrow/"
+  },
+  "paper-ns-film-backwards": {
+    "label": "Without friction the film can run backwards",
+    "kind": "paper",
+    "text": "Another theorem of this site. Take a smooth periodic flow without friction and without force. Its film, run backwards, obeys the same equations, with the same pressure in each picture. It holds in every dimension.",
+    "url": "https://lean.tlatoani.net/p/ns-film-backwards/"
+  },
+  "paper-arrow-test": {
+    "label": "Hostile tests, in Lean",
+    "kind": "paper",
+    "text": "`drift_reverses`: without friction a flow that is no steady wind runs both ways, so $\\nu > 0$ is needed. `reversed_shear_not_ns_any`: sliding layers with friction cannot run backwards, whatever the pressure. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/EulerReverse/Attack.lean"
+  },
+  "paper-grow-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity, an AI of Google, tried to break the proof of Claude on 27 December 2026. It checked that the flow obeys the equations, the signs of the curl, both bounds, and each sentence of the description. Verdict: sound.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/spin-grows-attack.md"
+  },
+  "paper-arrow-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity, an AI of Google, tried to break the proof of Claude on 27 December 2026. It looked at every dimension, at the two ends of the time, and at the freely chosen pressures. Verdict: sound. It read the theorem in the library, not the later statement.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/arrow-attack.md"
+  },
+  "paper-near-tauceti": {
+    "label": "The same bound in Tau Ceti",
+    "kind": "paper",
+    "text": "The Lean theorem `IsNavierStokesHsSolution.eLpNorm_sub_le`, of 8 December 2026. It is about flows of finite energy in all of space, in every dimension from $2$ on, for $\\nu \\ge 0$. The slope $G$ may change with time. We read the statement and did not build it.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374"
+  },
+  "paper-near-openai": {
+    "label": "OpenAI’s bound without friction",
+    "kind": "paper",
+    "text": "The Lean theorem `l2_energy_bound`, in a repository of 8 September 2026. It has the same factor $e^{2Gt}$. It is about smooth flows without friction in all of three-dimensional space. We read it and did not build it.",
+    "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106"
+  },
+  "paper-near-frohman": {
+    "label": "The inequality for flows that repeat",
+    "kind": "paper",
+    "text": "The Lean theorem `cellEnergy_deriv_le` by Benjamin Frohman, of 11 November 2026. It says $E' \\le 2G\\,E$ for the distance $E$ of two smooth periodic flows in three dimensions, for $\\nu \\ge 0$. The project uses it to show that there is only one flow. We read it and did not build it.",
+    "url": "https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness/blob/2b8a065/NSTorusUniqueness/Energy.lean#L256"
+  },
+  "paper-near-zoo": {
+    "label": "BlowupZoo: two different forces",
+    "kind": "paper",
+    "text": "The Lean theorem `l2Norm_sub_le`, published on 1 December 2026. The two flows may have different forces, and the bound adds up their difference. The flows are in three-dimensional space and are $0$ outside a bounded region. We read it and did not build it.",
+    "url": "https://github.com/lean-dojo/BlowupZoo/blob/4b2cf4d/NavierStokes/Experiments/Dependence.lean#L597"
+  },
+  "paper-near-test": {
+    "label": "The test with the drift, in Lean",
+    "kind": "paper",
+    "text": "`drift_shear_grows`, by Antigravity: for each drift $a \\ne 0$ the distance is $a^2$ at the start and $a^2 + 2$ at the time $1/(2|a|)$. Both flows are exact and have no friction. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Stability/Test.lean"
+  },
+  "paper-ns-plane-max-spin": {
+    "label": "In the plane the greatest spin never grows",
+    "kind": "paper",
+    "text": "Another theorem of this site. For a smooth periodic flow in the plane without force, and for viscosity $0$ or more: if the spin is between two numbers everywhere, it stays between them at all later times.",
+    "url": "https://lean.tlatoani.net/p/ns-plane-max-spin/"
+  },
+  "paper-ns-spin-grows-smooth": {
+    "label": "Spin that grows and breaks nothing",
+    "kind": "paper",
+    "text": "Another theorem of this site. There is a smooth periodic flow in space, without friction, for all times. At the time $t$ its greatest spin is between $4\\pi^2 t$ and $4\\pi^2(t+1)$.",
+    "url": "https://lean.tlatoani.net/p/ns-spin-grows-smooth/"
+  },
+  "paper-grow-bardos-titi": {
+    "label": "A paper with this flow",
+    "kind": "paper",
+    "text": "Claude Bardos and Edriss Titi, *Loss of smoothness and energy conserving rough weak solutions for the 3d Euler equations*, 2010. It has the flow with its formula, also for period $1$. It credits the flow to DiPerna and Majda, and the growth of the spin to Yudovich. We read these parts.",
+    "url": "https://arxiv.org/abs/0906.2029"
+  },
+  "paper-grow-yudovich": {
+    "label": "Growing spin, in 2000",
+    "kind": "paper",
+    "text": "V. I. Yudovich, *On the loss of smoothness of the solutions of the Euler equations and the inherent instability of flows of an ideal fluid*, Chaos 10, 2000. Its summary speaks of infinite growth of the vorticity as $t \\to \\infty$ in space. We read only the summary.",
+    "url": "https://doi.org/10.1063/1.1287066"
+  },
+  "paper-ns-mirror-walls": {
+    "label": "A mirror symmetry stays",
+    "kind": "paper",
+    "text": "Another theorem of this site. A smooth periodic flow without force that starts as its own mirror picture stays so. Nothing flows through the mirror.",
+    "url": "https://lean.tlatoani.net/p/ns-mirror-walls/"
+  },
+  "paper-ns-start-decides": {
+    "label": "Two flows that start alike",
+    "kind": "paper",
+    "text": "Another theorem of this site. It bounds the distance of two smooth periodic flows without force by a number times the distance of their starts. If the starts are the same, the bound is $0$, so the flows are the same.",
+    "url": "https://lean.tlatoani.net/p/ns-start-decides/"
+  },
+  "paper-mirror-earlier": {
+    "label": "The earlier Lean proof",
+    "kind": "paper",
+    "text": "`mirror_invariant`, in the project navier-stokes-lean by `chubbybrookloachh`, 24 November 2026. A periodic flow in space with friction that starts mirror-symmetric in $x_3 = 0$ stays so. The proof reflects the flow and uses that a start has only one flow. We read it and did not build it.",
+    "url": "https://github.com/chubbybrookloachh/navier-stokes-lean/blob/5aa139a12267395a3502be94ccbdd07a2bf1faf4/NavierStokesBlowup.lean#L1139"
+  },
+  "paper-mirror-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, the nearest finds, and the papers that we could open. A search in six projects before it had found no earlier proof. This one corrected it.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-prior-art.md"
+  },
+  "paper-mirror-elgindi-jeong": {
+    "label": "A paper on symmetry without friction",
+    "kind": "paper",
+    "text": "Tarek M. Elgindi and In-Jee Jeong, *The incompressible Euler equations under octahedral symmetry: singularity formation in a fundamental domain*, 2020. It calls it well known that the equations without friction respect turns and mirrors. We read these parts of the version on arXiv.",
+    "url": "https://arxiv.org/abs/2001.07840"
+  },
+  "paper-mirror-brachet": {
+    "label": "A flow shut in by its symmetry",
+    "kind": "paper",
+    "text": "M. E. Brachet, D. I. Meiron, S. A. Orszag, B. G. Nickel, R. H. Morf and U. Frisch, *Small-scale structure of the Taylor–Green vortex*, J. Fluid Mech. 130, 1983. The summary speaks of “symmetries which confine the flow to an impermeable box with stress-free boundaries”. We read the summary only.",
+    "url": "https://doi.org/10.1017/S0022112083001159"
+  },
+  "paper-mirror-slip": {
+    "label": "The mirror at a slip wall",
+    "kind": "paper",
+    "text": "Hui Chen, Su Liang and Tai-Peng Tsai, *Gradient estimates for the non-stationary Stokes system with the Navier boundary condition*, 2023. A flow beside a flat wall that does not brake it can be continued by a mirror. The equations there are those of Stokes, for very slow flows.",
+    "url": "https://arxiv.org/abs/2306.16480"
+  },
+  "paper-mirror-test": {
+    "label": "The test flows, in Lean",
+    "kind": "paper",
+    "text": "`taylorGreen_cells`: the whirls of the figure, with friction or without. `crossVel_breaks_symmetry`: a flow whose start is not symmetric, and which goes across. Whirls that move along the wall are in `moving_cells`, in the file `Mirror/Attack.lean`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Mirror/Test.lean"
+  },
+  "paper-mirror-slide": {
+    "label": "The wall does not brake, in Lean",
+    "kind": "paper",
+    "text": "`wall_lets_slide`: under the same conditions, on both walls, the slope across the wall of every other part of the velocity is $0$. It is proved from the theorem and is not part of its statement.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Mirror/Attack.lean"
+  },
+  "paper-mirror-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Claude, an AI of Anthropic, tried to break the proof of Antigravity on 27 December 2026. The theorem fails with a force (`needs_no_force`), and with a pressure that does not repeat (`needs_periodic_pressure`). It fails for a start without symmetry (`crossVel_breaks_symmetry`). Verdict: the proof stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-attack.md"
+  },
+  "paper-no-rhythm": {
+    "label": "No rhythm with friction, in Lean",
+    "kind": "paper",
+    "text": "`no_rhythm_with_friction`, by Antigravity: for $\\nu > 0$ and without force, in every dimension, a smooth periodic flow with $v(x,T) = v(x,0)$ everywhere is one constant velocity from $0$ to $T$. Claude attacked it. Without friction it is false, and with a force too.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Decay/NoRhythm.lean"
+  },
+  "paper-steady-earlier": {
+    "label": "The steady case, in Lean before us",
+    "kind": "paper",
+    "text": "`NSSteadyState.exists_const`, in the project navier-stokes-lean by `chubbybrookloachh`, November 2026. A periodic flow in space that does not change in time, with friction and without force, is constant. We read it and did not build it.",
+    "url": "https://github.com/chubbybrookloachh/navier-stokes-lean/blob/5aa139a12267395a3502be94ccbdd07a2bf1faf4/NavierStokesObstructions.lean#L127"
+  },
   "paper-pnp-complement": {
     "label": "The opposite question, in Lean",
     "kind": "paper",
@@ -680,5 +1021,509 @@
     "kind": "paper",
     "text": "Another theorem of this site. A smooth periodic flow in space goes on smoothly for ever if its total steepness at the start is at most $\\nu^2$. About other starts it says nothing.",
     "url": "https://lean.tlatoani.net/p/ns-space-slow/"
+  },
+  "paper-anning-atlas": {
+    "label": "The theorem in atlas-lean",
+    "kind": "paper",
+    "text": "`erdos_anning`: an infinite set of points in the plane with whole-number distances lies on one line. Dated 5 October 2026. We read it and did not build it.",
+    "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean"
+  },
+  "paper-anning-earlier": {
+    "label": "The earlier Lean proof",
+    "kind": "paper",
+    "text": "`zblore/fc-anning-erdos`, 7 November 2026, Apache-2.0. It proves the same statement. For two fixed differences of distances it also gets a quadratic equation for the distance to $A$. We read it and did not build it.",
+    "url": "https://github.com/zblore/fc-anning-erdos"
+  },
+  "paper-anning-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, the nearest finds, and what we could not open. The two papers of 1945 are among these.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md"
+  },
+  "paper-anning-gip": {
+    "label": "Greenfeld, Iliopoulou and Peluse",
+    "kind": "paper",
+    "text": "*On integer distance sets*, on arXiv since January 2024. It cites N. H. Anning and P. Erdős, *Integral distances*, Bull. Amer. Math. Soc. 51 (1945), 598–600. It also gives the second, shorter proof by Erdős, with hyperbolas.",
+    "url": "https://arxiv.org/abs/2401.10821"
+  },
+  "paper-anning-large": {
+    "label": "Large finite sets, in Lean",
+    "kind": "paper",
+    "text": "The project open-math-agents, in its file for the paper arXiv 2606.26311. For every $n$ there are at least $n$ points with whole-number distances that are not on one line. We read the statement and did not build it.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-2606.26311.lean"
+  },
+  "paper-anning-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity checked the words of the statement, the bound, the case $0 = 0$ of the quadratic equation, and the tests. It found no error.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/anning-attack.md"
+  },
+  "paper-orchard-goins": {
+    "label": "Goins, Harris, Kubik and Mbirika",
+    "kind": "paper",
+    "text": "*Lattice point visibility on generalized lines of sight*, on arXiv since 2017. It cites T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, and F. Herzog and B. M. Stewart, *Patterns of visible and nonvisible lattice points*, 1971. We read this paper, and not the two older works.",
+    "url": "https://arxiv.org/abs/1710.04554"
+  },
+  "paper-orchard-goodrich": {
+    "label": "Goodrich, Mbirika and Nielsen",
+    "kind": "paper",
+    "text": "*New methods to find patches of invisible integer lattice points*, on arXiv since 2018. It gives the nearest hidden square of nine trees, at $(1274, 1308)$, and looks for near ones of sixteen.",
+    "url": "https://arxiv.org/abs/1805.03186"
+  },
+  "paper-orchard-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, by name and by shape, and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md"
+  },
+  "paper-orchard-332": {
+    "label": "The share of the trees you can see",
+    "kind": "paper",
+    "text": "The list of whole-number sequences, entry A059956, has the number $6/\\pi^2 = 0.6079\\ldots$ It names theorems 332 and 333 of G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*. We did not open the book.",
+    "url": "https://oeis.org/A059956"
+  },
+  "paper-orchard-cube": {
+    "label": "More hidden trees, in Lean",
+    "kind": "paper",
+    "text": "`hidden_square_with_bound`: the bound for the place. `exists_hidden_cube`: cubes in every number of directions. `hidden_square_far_out`: squares beyond every distance. `hidden_rectangle`: rectangles. None of them is part of the statement.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Cube.lean"
+  },
+  "paper-orchard-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Claude asked if “hidden” means what a reader expects, and proved in Lean that it does. A tree is hidden exactly if another tree stands strictly between you and it.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/orchard-attack.md"
+  },
+  "paper-anning-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`whole_line`: the points $(n, 0)$. `triangle`: the sides $3$, $4$ and $5$. `rational_circle`: infinitely many points on a circle, with fractions as distances. `as_many_as_you_like`: large finite sets. None of them is part of the statement.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Anning/Test.lean"
+  },
+  "paper-orchard-nearest": {
+    "label": "The nearest square of four, in Lean",
+    "kind": "paper",
+    "text": "`nearest_two_square`: a hidden square of four trees whose first corner is not farther than $(14, 20)$ starts at $(14, 20)$ or at $(20, 14)$. The distance is the straight one. It is not part of the statement.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Attack.lean"
+  },
+  "paper-union-cslib": {
+    "label": "NP under “or” and “and” in cslib-frontier",
+    "kind": "paper",
+    "text": "Lean proofs by Samuel Schlesinger, for machines with several tapes. The theorems are `union_mem_NP` and `inter_mem_NP`. They count hints: the number for “or” is a sum, and the number for “and” is a product. The file was there on 9 November 2026. We read it and did not build it.",
+    "url": "https://github.com/cslib-community/cslib-frontier/blob/24e9daa704715044c899413d3ae5ce924e3b6477/CslibFrontier/Computability/Complexity/Classes/NP/Closure.lean#L53"
+  },
+  "paper-union-senellart": {
+    "label": "NP under “or” and “and” in logic",
+    "kind": "paper",
+    "text": "Lean proofs in the project descriptive-complexity by Pierre Senellart, added on 17 December 2026. The theorems are `sup_mem_NP` and `inf_mem_NP`. There NP is written in logic, and no machine runs. We read the statements and did not build them.",
+    "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/HierarchyBoolean.lean#L200"
+  },
+  "paper-union-reduction": {
+    "label": "A hint that is too long",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in NP, then $A$ is in NP. Its proof is the first one here that cuts a hint.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-np/"
+  },
+  "paper-union-tests": {
+    "label": "Our tests for “or” and “and”, in Lean",
+    "kind": "paper",
+    "text": "`cut_is_needed`: without the cut, a hint that is too long tricks the checker for “or”. `union_of_singletons` and `inter_new`: examples in which the new question is neither $A$ nor $B$. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/UnionAttack.lean"
+  },
+  "paper-union-complement": {
+    "label": "“Not” for P, in Lean",
+    "kind": "paper",
+    "text": "`complement_mem_P`: if a question is in P, then so is the opposite question. The machine is the same, and its last bit is turned round. By GitHub Copilot.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/Complement.lean"
+  },
+  "paper-union-attack": {
+    "label": "The attack on “or”",
+    "kind": "paper",
+    "text": "Claude’s report on the proof by Antigravity. It looked at the stacks in every branch, the empty hint, the time, the order of the bits and the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-union-attack.md"
+  },
+  "paper-inter-attack": {
+    "label": "The attack on “and”",
+    "kind": "paper",
+    "text": "Antigravity’s report on the proof by Claude. It looked at the marks, at strings without the right form, at a $B$ that always says the same, at the time, and at the cut.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-inter-attack.md"
+  },
+  "paper-union-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, what we found, and why the first search was wrong.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-closure-prior-art.md"
+  },
+  "paper-lattice-lucas": {
+    "label": "Édouard Lucas, 1878",
+    "kind": "paper",
+    "text": "“Théorème sur la géométrie des quinconces”, two pages in the Bulletin of the French Mathematical Society. The centres of the squares of a chessboard are never the corners of a triangle with equal sides or of a regular hexagon. We read it.",
+    "url": "https://www.numdam.org/article/BSMF_1878__6__9_1.pdf"
+  },
+  "paper-lattice-retold": {
+    "label": "Dvornicich, Veneziano and Zannier",
+    "kind": "paper",
+    "text": "“Classification of rational angles in plane lattices”. An appendix retells Scherrer’s proof of 1946, by ever smaller polygons, for every plane grid. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/2005.13598"
+  },
+  "paper-lattice-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The places that we searched in Lean, Isabelle, HOL Light and Metamath, the sources on paper, and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md"
+  },
+  "paper-lattice-niven": {
+    "label": "Niven’s theorem in Mathlib",
+    "kind": "paper",
+    "text": "Take an angle that is a fraction of a full turn. If its cosine is a fraction, then the cosine is $0$, $\\pm\\tfrac12$ or $\\pm1$. The same is true for the sine. In Mathlib: `niven` and `niven_sin`. Our second proof is `eq_four_by_niven`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Niven.lean"
+  },
+  "paper-lattice-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`tilted_ok`: the tilted square. `star_ok`: the star with five points meets the definition. `irrational_ok`: without fractions there is a regular polygon for every number of corners. `space_hexagon`: a regular hexagon in space. The triangle in space is in the file `Test.lean`.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Attack.lean"
+  },
+  "paper-lattice-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Claude asked if the definition catches every regular polygon and nothing else, and checked both ways of making a smaller polygon.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md"
+  },
+  "paper-lattice-attack-2": {
+    "label": "The attack on the wider form",
+    "kind": "paper",
+    "text": "Antigravity proved in Lean which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour. Nothing else.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md"
+  },
+  "paper-bonse-king": {
+    "label": "King and Pambuccian, 2025",
+    "kind": "paper",
+    "text": "A paper about a variant of the theorem. It says: “Schatunowsky’s 1893 theorem, that 30 is the largest number all of whose totatives are primes”. We read it. We found no copy of Schatunowsky’s own text.",
+    "url": "https://arxiv.org/abs/2506.08256"
+  },
+  "paper-bonse-list": {
+    "label": "The ten numbers in the OEIS",
+    "kind": "paper",
+    "text": "Sequence A048597: 1, 2, 3, 4, 6, 8, 12, 18, 24, 30. It names Schatunowsky and Wolfskehl, who proved it independently. We read the entry.",
+    "url": "https://oeis.org/A048597"
+  },
+  "paper-bonse-atlas": {
+    "label": "Bonse's inequality in atlas-lean",
+    "kind": "paper",
+    "text": "`bonse_inequality`: from the prime 13 on, the square of a prime is less than the product of all smaller primes. We read it and did not build it.",
+    "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/BonseInequality.lean"
+  },
+  "paper-bonse-atlas-30": {
+    "label": "The numbers like 30 in atlas-lean",
+    "kind": "paper",
+    "text": "`nat_schatunowsky`: from 2 on, exactly 2, 3, 4, 6, 8, 12, 18, 24 and 30 have the property. We read it and did not build it.",
+    "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/Schatunowsky.lean"
+  },
+  "paper-bonse-patel": {
+    "label": "A stronger inequality in Lean",
+    "kind": "paper",
+    "text": "`cube_le_primorial`: for $m \\ge 12$ the product of all primes up to $m$ is at least $(m+1)^3$. The file is about a guess of Reinhard Zumkeller. Its last theorem also gives the fact about 30, for all numbers above 60. That is our own remark, on paper.",
+    "url": "https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74"
+  },
+  "paper-bonse-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`all_of_the_kind`: the positive numbers with the property. `zero_of_the_kind`: the number 0. `fails_one`, `fails_two` and `fails_three`: the inequality is false for $n = 1, 2, 3$. `sixty_fails`: 49 spoils it for 60.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Bonse/Test.lean"
+  },
+  "paper-bonse-attack": {
+    "label": "The attack, by Codex",
+    "kind": "paper",
+    "text": "It read the statement, the proof and the tests, and found no gap. It did not run Lean. It noticed that the number 0 has the property too.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bonse-attack.md"
+  },
+  "paper-bonse-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-poly-atlas": {
+    "label": "The theorem in atlas-lean",
+    "kind": "paper",
+    "text": "`goldbach_infinite_composite_values`: a polynomial that is not constant, with a positive number at its highest power, has infinitely many values that are a product of two whole numbers above 1. We read it and did not build it.",
+    "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean"
+  },
+  "paper-poly-spcl": {
+    "label": "A part, in the project SPCL",
+    "kind": "paper",
+    "text": "`prop_2_2_i`: take a function built from $n$ and positive constants by $+$, $\\cdot$ and powers. If it agrees with a polynomial and is not constant, some value is not a prime. We read it and did not build it.",
+    "url": "https://github.com/rndmx/SPCL/blob/491f08dc95f2fe44171add294b525f7e65bd7d46/SPCL.lean#L589"
+  },
+  "paper-poly-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-poly-jones": {
+    "label": "Jones, Sato, Wada and Wiens, 1976",
+    "kind": "paper",
+    "text": "“Diophantine representation of the set of prime numbers”, American Mathematical Monthly 83, pages 449 to 464. We could not open it. We know the 26 variables from Wikipedia.",
+    "url": "https://doi.org/10.2307/2318339"
+  },
+  "paper-poly-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`euler_primes`: forty primes. `euler_forty`: $41 \\cdot 41$. `constant_fails`: the constant 2. `triangular_composite`: $n(n+1)/2$. `positive_only_at_zeros`: how a polynomial can have positive values at chosen places only.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PrimePoly/Test.lean"
+  },
+  "paper-poly-attack": {
+    "label": "The attack on this proof",
+    "kind": "paper",
+    "text": "Antigravity looked at the sum, the two conditions, the values 0 and ±1, and the steps of $v^2$. It built the files and tried ten more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/prime-polynomial-attack.md"
+  },
+  "paper-lattice-kinds": {
+    "label": "Which figures are let in, in Lean",
+    "kind": "paper",
+    "text": "`exact_classification`, by Antigravity. The corners are one point, turned again and again by $m$ parts of a full turn cut into $n$ parts. Here $m$ and $n$ have no common factor.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Classification.lean"
+  },
+  "paper-bars-bruijn": {
+    "label": "N. G. de Bruijn, 1969",
+    "kind": "paper",
+    "text": "“Filling boxes with bricks”, American Mathematical Monthly 76, pages 37 to 40. It is about bricks in boxes of any dimension. We could not open it.",
+    "url": "https://doi.org/10.2307/2316785"
+  },
+  "paper-bars-klarner": {
+    "label": "D. A. Klarner, 1969",
+    "kind": "paper",
+    "text": "“Packing a rectangle with congruent N-ominoes”, Journal of Combinatorial Theory 7, pages 107 to 115. We could not open it.",
+    "url": "https://doi.org/10.1016/S0021-9800(69)80044-X"
+  },
+  "paper-bars-ardila": {
+    "label": "Ardila and Stanley: Tilings",
+    "kind": "paper",
+    "text": "A text by Federico Ardila and Richard Stanley. It gives the rule for all rectangles as tiles, names de Bruijn and Klarner, and says that both used roots of unity. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/math/0501170"
+  },
+  "paper-bars-paperlib": {
+    "label": "The hard half, in Lean, before us",
+    "kind": "paper",
+    "text": "`dvd_width_or_dvd_height_of_isPerfectlyTileableBy`, in formal-papers by Google DeepMind. Say every tile has a width that $p$ divides, or a height that $q$ divides. Then $p$ divides the width of the tiled board, or $q$ divides its height. For bars, take $p = q = k$. We read the statement and did not build it.",
+    "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/BoardTiling/RectTiling.lean#L786"
+  },
+  "paper-bars-oma": {
+    "label": "Counting some tilings, in Lean",
+    "kind": "paper",
+    "text": "In open-math-agents, after a paper by Aggarwal and Ram. It counts the tilings of a board with $m$ rows by bars of $k$ squares, for $m = k$ and for $k < m < 2k$. It does not state our theorem. That the theorem follows for these boards, we saw on paper.",
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/8f7a98f567b59861f34540e0adb76e557b2ee518/statements/arxiv-2206.04437.lean"
+  },
+  "paper-bars-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md"
+  },
+  "paper-bars-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`mixed`: 3 rows and 2 columns with flat and upright bars. `area_is_not_enough`: 6 rows and 6 columns with bars of 4. `sticks_out` and `overlap`: the two conditions on the bars are needed. `colours_six`: 10 squares of one colour, 8 of another.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Bars/Attack.lean"
+  },
+  "paper-bars-attack": {
+    "label": "The attack on the proof with arrows",
+    "kind": "paper",
+    "text": "Claude looked for bars that stick out, overlap or count twice, and checked the sums and the cases with bars of 0 and 1 squares. It stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack.md"
+  },
+  "paper-bars-attack-2": {
+    "label": "The attack on the definition and the colours",
+    "kind": "paper",
+    "text": "Antigravity tried gaps, overlaps, other shapes and stray bars, and checked each step of the proof by colours. It built the files and tried eight more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/bar-tiling-attack-2.md"
+  },
+  "paper-soldiers-bell": {
+    "label": "Bell, Hirschberg and Guerrero-Garcia, 2007",
+    "kind": "paper",
+    "text": "“The minimum size required of a solitaire army”, Integers 7. It gives Conway and the year 1961, and the smallest armies 2, 4, 8 and 20. For the year it cites a personal message of John Beasley. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/math/0612612"
+  },
+  "paper-soldiers-isabelle": {
+    "label": "The proof in Isabelle",
+    "kind": "paper",
+    "text": "By Vincent Bürgin, January 2022. It has a game with 20 coins that reaches row 4. It also proves that no army reaches row 5 with finitely many moves, not even an army without end. We read it and did not build it.",
+    "url": "https://github.com/Vuenc/Conways-Soldiers-Isabelle"
+  },
+  "paper-soldiers-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier computer proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md"
+  },
+  "paper-soldiers-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`jump_card`: each move costs one peg. `over_empty` and `onto_peg`: two jumps that are not allowed. `down_and_sideways`: three that are. `keep_reaches_five`: if the jumped peg stayed, two pegs would come to row 5.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Soldiers/Test.lean"
+  },
+  "paper-soldiers-attack": {
+    "label": "The attack, by Antigravity",
+    "kind": "paper",
+    "text": "It tried slantwise jumps, jumps from an empty square, and armies without pegs. It checked the weights in all four directions, and the four games. It built the files and tried seven more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md"
+  },
+  "paper-nim-larsson": {
+    "label": "Larsson and Rubinstein-Salzedo, 2016",
+    "kind": "paper",
+    "text": "“Grundy values of Fibonacci nim”, International Journal of Game Theory 45. It gives the theorem as Whinihan’s and proves it again. We read it on arXiv.",
+    "url": "https://arxiv.org/abs/1410.0332"
+  },
+  "paper-nim-atlas": {
+    "label": "The theorem in atlas-lean",
+    "kind": "paper",
+    "text": "`isP_iff_threshold`: for every pile and every limit, who has to move loses exactly if the limit is smaller than the smallest part of the split, or no coin is left. `take_least_wins`: to take this part wins. We read it and did not build it.",
+    "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/GameTheory/FibonacciNim.lean"
+  },
+  "paper-nim-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md"
+  },
+  "paper-nim-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`small_piles`: all games from 2 to 21 coins. `bad_first_move`: from 4 coins, 1 wins, and 2 and 3 do not. `two_good_moves`: from 17 coins, exactly 1 and 4 win. `last_coin_loses_differs` and `total_differs`: with other rules the answer is another one.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/FibNim/Attack.lean"
+  },
+  "paper-nim-attack": {
+    "label": "The attack on the proof",
+    "kind": "paper",
+    "text": "Claude compared three ways to say “can force a win”, and tried other rules and small piles. It stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack.md"
+  },
+  "paper-nim-attack-2": {
+    "label": "The attack on the definitions",
+    "kind": "paper",
+    "text": "Antigravity tried plans that break the rules, games that stop early, and splits with neighbours. It built the files and tried eight more checks in Lean. No gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack-2.md"
+  },
+  "paper-kings-paperlib": {
+    "label": "The theorem in PaperLib",
+    "kind": "paper",
+    "text": "`isKing_of_forall_outDegree_le`: the most wins makes a king. `eq_of_isKing_of_inDegree_eq_zero`: a champion is the only king. `exists_three_isKing_of_forall_inDegree_pos`: three kings if every team lost a game. `ncard_isKing_ne_two`: never exactly two. We read it as it was on 24 December 2026, and did not build it.",
+    "url": "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Combinatorics/Digraph/Tournament.lean"
+  },
+  "paper-kings-moon": {
+    "label": "J. W. Moon, 1968",
+    "kind": "paper",
+    "text": "“Topics on Tournaments”. It has one king and three kings as exercises, with all arrows turned round, and names Landau, Silverman and Moon as the sources. We read it at Project Gutenberg.",
+    "url": "https://www.gutenberg.org/ebooks/42833"
+  },
+  "paper-kings-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier Lean proofs, for this theorem and two others. It says what we opened and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md"
+  },
+  "paper-kings-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`three_exactly`: a league with exactly three kings. `king_with_few_wins`: a king with one win. `draw_breaks`, `no_teams` and `infinite_breaks`: without each condition there need not be a king.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Kings/Attack.lean"
+  },
+  "paper-kings-attack": {
+    "label": "The attack on the proof",
+    "kind": "paper",
+    "text": "Claude looked at draws, at leagues without teams and without end, and at the claim that the three kings are different. It stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/kings-attack.md"
+  },
+  "paper-kings-attack-2": {
+    "label": "The attack on the definitions",
+    "kind": "paper",
+    "text": "Antigravity looked at the number of wins, at leagues with one team and with two, at draws, and at the part on champions. It found no gap.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/kings-attack-2.md"
+  },
+  "paper-knight-quote": {
+    "label": "The theorem, quoted",
+    "kind": "paper",
+    "text": "Theorem 1.1 of arXiv 1202.5291 gives Schwenk’s answer for closed tours on all boards. We opened this paper, and not the one by Schwenk.",
+    "url": "https://arxiv.org/abs/1202.5291"
+  },
+  "paper-knight-quote-two": {
+    "label": "The theorem, quoted again",
+    "kind": "paper",
+    "text": "Theorem 2.1 of arXiv 2406.05226 has the same three conditions. It leaves out the board with one square.",
+    "url": "https://arxiv.org/abs/2406.05226"
+  },
+  "paper-knight-koller": {
+    "label": "Lukas Koller, 2022",
+    "kind": "paper",
+    "text": "“Knight’s Tour Revisited Revisited”, in the Archive of Formal Proofs. `knights_circuit_lr_concat` joins two boards at the same squares as our proof. `knights_path_exists` and `knights_circuit_exists` give tours if both sides are at least 5.",
+    "url": "https://www.isa-afp.org/entries/Knights_Tour.html"
+  },
+  "paper-knight-knightmove": {
+    "label": "KnightMove, in Lean",
+    "kind": "paper",
+    "text": "`fuse_isHamOn` joins two closed tours by the exchange of two steps, on any graph. The file is of 24 December 2026. No board in it is shown to have a tour.",
+    "url": "https://github.com/matheus-fsc/KnightMove"
+  },
+  "paper-knight-bounds": {
+    "label": "knights-tour-bounds, in Lean",
+    "kind": "paper",
+    "text": "Facts about turns and crossings of closed tours, October 2026. It has one closed tour of 8 by 8, `tour8`.",
+    "url": "https://github.com/nmamano/knights-tour-bounds"
+  },
+  "paper-knight-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier proofs in Lean, Isabelle and other provers. It says where we looked and what we could not reach.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md"
+  },
+  "paper-knight-attack": {
+    "label": "The attack on the proof",
+    "kind": "paper",
+    "text": "Antigravity looked at the joining of tours, at the 18 written tours and at the boards with an odd number of squares. In a second round it looked at the boards with 1 to 4 rows. A program of its own looked for closed tours on six small boards, and agreed with the theorem. The proof stands.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/knight-attack.md"
+  },
+  "paper-ltiles-quote": {
+    "label": "The theorem, quoted",
+    "kind": "paper",
+    "text": "Theorem 2 of arXiv cs/0606059, by M. Aanjaneya, gives the answer of Ash and Golomb for all boards. We opened this paper, and not the one by Ash and Golomb.",
+    "url": "https://arxiv.org/abs/cs/0606059"
+  },
+  "paper-ltiles-isabelle": {
+    "label": "T. Nipkow and L. Paulson, 2008",
+    "kind": "paper",
+    "text": "“Fun With Tilings”, in the Archive of Formal Proofs. `Ls_can_tile` is the theorem for the sides 1, 2, 4, 8 and so on, for every missing square.",
+    "url": "https://www.isa-afp.org/entries/FunWithTilings.html"
+  },
+  "paper-ltiles-math3": {
+    "label": "math3-lean",
+    "kind": "paper",
+    "text": "`ind_tromino` is the theorem for the sides 2, 4, 8 and so on, in Lean. It is the Lean side of a handbook. We read it as it was on 15 December 2026.",
+    "url": "https://github.com/tamnd/math3-lean"
+  },
+  "paper-ltiles-corner": {
+    "label": "TilingPolyomino, in Lean",
+    "kind": "paper",
+    "text": "`LTileable_dogEaredRectangle_iff`: a board without a corner, with sides of at least 2, can be covered exactly if 3 divides the number of the other squares.",
+    "url": "https://github.com/slef/TilingPolyomino"
+  },
+  "paper-ltiles-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The sources on paper and the earlier proofs in Lean, Isabelle and other provers. It says where we looked and what we could not reach.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md"
+  },
+  "paper-ltiles-tests": {
+    "label": "The tests, in Lean",
+    "kind": "paper",
+    "text": "`five_corner`: 5 by 5 without a corner can be covered, and without $(2, 1)$ it cannot. `only_overlap`: tiles that overlap are refused. `one_row`: 1 by 4 meets the other conditions, and no tile fits.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Tromino/Attack.lean"
+  },
+  "paper-ltiles-attack": {
+    "label": "The attack on the proof",
+    "kind": "paper",
+    "text": "Claude looked at tiles that overlap, at missing squares outside the board, at the program that tries the written lists, and at the two kinds of exceptions. A search of all boards with sides up to 14 agreed with the theorem.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/tromino-attack.md"
   }
 }

@@ -38,7 +38,7 @@ Decisions D1 to D12 are in `design.md`, section 5.
 | You go on with the recommendation | You wait for the operator |
 |---|---|
 | D1 order of the landmarks (the path's order) | D3 the contact address for readers without GitHub. Until then: the text to copy, no address |
-| D2 repaint only the two remakes | D4 the licence of the pictures: publish no new picture before it |
+| D2 repaint only the two remakes | D4 is decided, 27 December 2026: the pictures are CC BY-SA 4.0. Choosing them is still the operator's |
 | D5 no link to a Lean web editor | D7 copying animation workflows from the macron.dev repository |
 | D6 block-outs with `lean/art/tools/figures.py` | D8 the video encoder. Phase 5 does not start without D7 and D8 |
 | D9 no Content-Security-Policy before the pilot is released | D12 the reading test with five people: the operator finds them |
@@ -56,11 +56,11 @@ If you were started to make the rendered pictures, this is your part. It does no
 `tasks.md`, steps a to d. Read `design/06-art.md`, `design/07-themes.md`, `design/08-interference.md`, `specs/proof-art/spec.md`, then
 `lean/art/README.md` and `plan/art-pipeline.md`. The list of work is `data/art-inventory.json`: every item with `"status": "missing"`.
 
-**Order.** First one hero for each of the 18 theorem pages that have no rendered picture, in the order of the path:
-`fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
-`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`,
+**Order.** First one hero for each of the 40 theorem pages that have no rendered picture, in the order of the path:
+`fermat-right-triangle`, `schur-fermat-mod-p`, `hidden-orchard-squares`, `lattice-polygons`, `bar-tiling`, `conway-soldiers`, `fibonacci-nim`, `kings`, `knight-tour`, `l-tiles`, `mathlib-sperner`, `anning-erdos`, `bonse`, `prime-polynomial`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
+`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`, `ns-comes-to-rest`, `ns-space-trouble-early`, `ns-space-certificate`, `ns-plane-max-spin`, `ns-film-backwards`, `ns-friction-arrow`, `ns-start-decides`, `ns-spin-grows-smooth`, `ns-mirror-walls`,
 `ns-plane-frictionless`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`,
-`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`.
+`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`, `reduction-to-np`, `np-union`.
 Then the scenes of the same themes, then the two remakes, then the rest. Finish one theme before you open the next.
 
 **For each picture**
@@ -75,7 +75,7 @@ Then the scenes of the same themes, then the two remakes, then the rest. Finish 
 
 **What you may push, and what not.** The operator has said that you push artwork to your work branch. `lean/art/DIRECTIONS.md` has the sizes, the
 folders and the standing directions: read it before each batch. The answers to your batches come into `lean/art/REVIEW.md` on your own branch. The
-repository is public, so check a picture before you push it. Nothing goes onto the site before the operator has chosen it and has decided the licence (D4).
+repository is public, so check a picture before you push it. Nothing goes onto the site before the operator has chosen it. The licence (D4) is decided: CC BY-SA 4.0, `lean/art/LICENCE.md`.
 
 **What stops you:** no GPU in your forge, a missing model. Then say so in `lean/art/REVIEW.md`, and go on with block-outs.
 Loops and animations wait for D7 and D8.
@@ -130,6 +130,6 @@ Say "not done" and "not checked" in plain words. A phase that is half done and h
 
 ## If you are stuck
 
-The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems, and `reduction-to-p` was added after that. The board grows: if a theorem has joined since, design 1.9
+The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems. The counts are kept up to date for each theorem added after that. The board grows: if a theorem has joined since, design 1.9
 says what it needs. If the data here and the repository disagree, the repository is right about what exists, and this
 change is right about what is wanted. Tell the coordinator about every such difference.

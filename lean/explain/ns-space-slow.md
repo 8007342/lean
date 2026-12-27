@@ -6,7 +6,7 @@ If $S \le \nu^2$, then a smooth periodic solution starts from $u_0$ and lasts fo
 
 The condition is about the steepness, not about the speed. A wind that is the same everywhere has $S = 0$, however fast it is.
 
-This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has a theorem of this kind for flows in all of space. It was also proved in Lean before us, [in a project called theorem-b](ref:paper-theorem-b), with another condition and without a number.
+This is known mathematics. [A review of Jean Leray’s paper of 1934](ref:paper-leray-review) has a theorem of this kind for flows in all of space. It was also proved in Lean before us. [Toromi, by Adam Hyland](ref:paper-toromi-small), names a number and allows steeper starts than ours, for viscosity $1$ and mean velocity $0$. [A project called theorem-b](ref:paper-theorem-b) has another condition and no number.
 
 About a start with $S > \nu^2$ the theorem says nothing. Whether every start has a smooth flow for ever is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here is true either way.
 
@@ -57,5 +57,9 @@ The pressures may still differ by a number that depends on the time. The proof s
 It is small. Take water in a box of one metre, with a velocity that is one sine wave across the box. By our own calculation the speed may go up and down by about $0.2$ thousandths of a millimetre per second. This number is not proved in Lean.
 
 [Carlo Morosi and Livio Pizzocchero](ref:paper-morosi-pizzocchero) give an explicit number too. By our conversion it is close to ours. We do not claim that ours is better.
+
+The number in [Toromi](ref:paper-toromi-small) is much better. The two projects measure steepness differently. At each place, Toromi adds the squares of all nine slopes. Ours takes the square of the steepest change in any direction. This is at most the sum of the nine squares, and at least a third of it. In our measure, Toromi allows at least about $120\,\nu^2$, by our conversion on paper. Ours allows $\nu^2$.
+
+An earlier form of this page, on 27 December 2026, said “about $371\,\nu^2$”. That number is in Toromi’s measure, so we compared the two wrongly.
 
 The condition can be met by flows that move: [a small test in Lean](ref:paper-ns-space-slow-test) gives one for every viscosity.

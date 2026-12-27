@@ -27,6 +27,28 @@
 - [x] 2b.9 Cards and pictures for the helicity and for friction that goes to 0: `corkscrew`, `links`, `layers`, `apart`, `rate`
 - [x] 2b.10 Cards and pictures for flows that are the same at every height: `lift`, `heights`
 - [x] 2b.11 Cards and pictures for reductions between decision problems: `rewrite`, `reduce`, `ways`
+- [x] 2b.12 Cards and pictures for a flow that comes to rest: `boxes`, `wind`, `fades`, `stripes`
+- [x] 2b.13 Cards and pictures for trouble that can only come early: `windy`, `cubed`, `early`
+- [x] 2b.14 Cards and a picture for reductions to a problem in NP: `carry`
+- [x] 2b.15 Cards and pictures for an approximate flow as a certificate: `beside`, `missed`, `sized`, `roofs`, `gaps`, `leftover`, `swells`, `room`, `until`
+- [x] 2b.16 Cards and pictures for the greatest spin in the plane: `spots`, `ranges`, `cools`, `carried`, `pulled`
+- [x] 2b.17 Cards and pictures for the film run backwards: `strips`, `turns`, `same`, `stirs`
+- [x] 2b.18 Cards and pictures for friction and the direction of time: `bars`, `fading`, `steady`, `squeeze`
+- [x] 2b.19 Cards and pictures for nearby starts: `pair`, `slopes`, `average`, `grows`, `later`
+- [x] 2b.20 Cards and pictures for a spin that grows without end: `thinner`, `between`, `growths`, `speeds`
+- [x] 2b.21 Cards and pictures for the mirror that stays and its two walls: `reflect`, `onedirection`, `ownpicture`, `staysso`, `twoplanes`, `slides`, `besides`
+- [x] 2b.22 Cards and pictures for the theorem of Anning and Erdős: `coordinates`, `wholepoints`, `everypair`, `wholeornot`, `throughtwo`, `onlysome`, `eightpoints`, `anchors`
+- [x] 2b.23 Cards and pictures for the hidden squares in the orchard: `sizes`, `orchard`, `places`, `nearer`, `crossways`, `foursights`, `nine`
+- [x] 2b.24 Cards and pictures for NP with “or” and “and”: `truth`, `testpair`, `fork`, `toolong`, `twokeys`
+- [x] 2b.25 Cards and pictures for the squares on graph paper: `tofro`, `oncircle`, `unequal`, `closing`, `fivestar`, `manysides`, `almost`, `tilted`, `spacetriangle`
+- [x] 2b.26 Cards and pictures for the polynomials that do not give only primes: `spelled`, `constanttwo`, `odds`, `echo`, `forty`
+- [x] 2b.27 Cards and pictures for the number 30 and Bonse's inequality: `thirty`, `sixty`, `tenkind`, `fromzero`, `race`
+- [x] 2b.28 Cards and pictures for bars on a board: `twobars`, `kept`, `mixture`, `tones`, `cutoff`
+- [x] 2b.29 Cards and pictures for Conway's soldiers: `fourways`, `nojump`, `onejump`, `army`, `game`, `weighing`
+- [x] 2b.30 Cards and pictures for Fibonacci Nim: `onemove`, `gametree`, `firsttakes`, `placelist`, `whowins`, `wholegame`
+- [x] 2b.31 Cards and pictures for the kings of a league: `games`, `twoways`, `champion`, `crowns`, `without`, `nextking`
+- [x] 2b.32 Cards and pictures for the knight's tours: `jumps`, `opentour`, `looptour`, `whichboards`, `pieces`, `gluing`, `tourends`
+- [x] 2b.33 Cards and pictures for the L-shaped tiles: `lblock`, `lturns`, `ltiling`, `lholes`, `ltable`, `lfive`, `lquarters`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

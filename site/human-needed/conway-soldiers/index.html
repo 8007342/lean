@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conway’s soldiers · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#1f5c8a;--ad:#9cc9f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/conway-soldiers/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/conway-soldiers/compare/">2 Compare</a></li><li><a href="/human-needed/conway-soldiers/answer/">3 Answer</a></li></ol></nav>
+<h1>Conway’s soldiers</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know graph paper, and the jumps of peg solitaire. About 20 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No finite army of pegs, however large, ever reaches the fifth.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An army of 20 pegs below the line. One peg can come to row 4. The empty ring on row 5 stays empty for ever." focusable="false">
+<path class="sl" d="M10 10h140"/>
+<path class="sl" d="M10 20h140"/>
+<path class="sl" d="M10 30h140"/>
+<path class="sl" d="M10 40h140"/>
+<path class="sl" d="M10 50h140"/>
+<path class="sl" d="M10 60h140"/>
+<path class="sl" d="M10 70h140"/>
+<path class="sl" d="M10 80h140"/>
+<path class="sl" d="M10 90h140"/>
+<path class="sl" d="M10 100h140"/>
+<path class="si" d="M10 50h140"/>
+<circle class="fi" cx="45" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="55" r="3.6"/>
+<circle class="fi" cx="65" cy="55" r="3.6"/>
+<circle class="fi" cx="75" cy="55" r="3.6"/>
+<circle class="fi" cx="85" cy="55" r="3.6"/>
+<circle class="fi" cx="95" cy="55" r="3.6"/>
+<circle class="fi" cx="105" cy="55" r="3.6"/>
+<circle class="fi" cx="55" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="65" r="3.6"/>
+<circle class="fi" cx="75" cy="65" r="3.6"/>
+<circle class="fi" cx="85" cy="65" r="3.6"/>
+<circle class="fi" cx="95" cy="65" r="3.6"/>
+<circle class="fi" cx="105" cy="65" r="3.6"/>
+<circle class="fi" cx="65" cy="75" r="3.6"/>
+<circle class="fi" cx="75" cy="75" r="3.6"/>
+<circle class="fi" cx="85" cy="75" r="3.6"/>
+<circle class="fi" cx="95" cy="75" r="3.6"/>
+<circle class="fi" cx="105" cy="75" r="3.6"/>
+<circle class="fi" cx="65" cy="85" r="3.6"/>
+<circle class="fi" cx="85" cy="85" r="3.6"/>
+<circle class="fa" cx="85" cy="15" r="4.2"/>
+<circle class="sa dash" cx="85" cy="5" r="4"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">Pegs stand on squares below a line, and jump as in peg solitaire. Armies of 2, 4, 8 and 20 pegs can bring a peg to the rows 1, 2, 3 and 4 above the line. No finite army can bring a peg to row 5 or higher.</p>
+<details><summary>What is claimed, for the rows 1 to 4 and for all higher rows</summary><div class="formula parts"><div><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>rows </mtext><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn></mrow></math></div><div><math display="block" class="tml-display" style="display:block math;"><mrow><mtext> with </mtext><mn>2</mn><mo separator="true">,</mo><mn>4</mn><mo separator="true">,</mo><mn>8</mn><mo separator="true">,</mo><mn>20</mn></mrow></math></div><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext> pegs</mtext><mo separator="true">;</mo></mrow></math></div>
+<div><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>rows </mtext><mn>5</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>7</mn><mo separator="true">,</mo><mi>…</mi></mrow></math></div><div class="end"><math display="block" class="tml-display" style="display:block math;"><mtext> never</mtext></math></div></div></details>
+<h2>How the two fit together</h2>
+<p>An army is a finite set of squares. A square is a pair of whole numbers: how far right, and which row. All pegs start on row 0 or below.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It does not say that fewer than 20 pegs are not enough for row 4. That is known, and not proved here.</li>
+<li>It is about finite armies only.</li>
+<li>The mathematics is from 1961.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>S.card</code></dt><dd>How many things are in the finite set <span class="keep"><math><mi>S</mi></math>.</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>One move leads from the army <math><mi>A</mi></math> to the army <span class="keep"><math><mi>B</mi></math>.</span> A peg on <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> jumps over a peg on a neighbour square, right, left, up or down. The square behind is empty, and the peg lands there. The jumped peg is taken away.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Jump in Lean"><code><span class="h3">/-- One move leads from the army `A` to the army `B`. A peg on the square `(x, y)` jumps over its neighbour. The step</span>
+<span class="h3">`(dx, dy)` to this neighbour goes right, left, up or down.</span>
+<span class="h3">* There is a peg on `(x, y)`, and there is one on the neighbour square `(x + dx, y + dy)`.</span>
+<span class="h3">* The next square in the same direction is empty.</span>
+<span class="h3">* The peg lands there, and the peg that it jumped over is taken away. `erase` takes a square out of the set, and</span>
+<span class="h3">  `insert` puts one in.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> Jump</span> (A B : Finset (ℤ × ℤ)) : <span class="h2">Prop</span> :=
+  ∃ x y dx dy : ℤ, ((dx, dy) = (<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (-<span class="h1">1</span>, <span class="h1">0</span>) ∨ (dx, dy) = (<span class="h1">0</span>, <span class="h1">1</span>) ∨ (dx, dy) = (<span class="h1">0</span>, -<span class="h1">1</span>)) ∧
+    (x, y) ∈ A ∧ (x + dx, y + dy) ∈ A ∧ (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ∉ A ∧
+    B = insert (x + <span class="h1">2</span> * dx, y + <span class="h1">2</span> * dy) ((A.erase (x, y)).erase (x + dx, y + dy))</code></pre>
+<p>There is an army <math><mi>A</mi></math> of <math><mi>m</mi></math> pegs, all on row 0 or below. Finitely many moves lead from <math><mi>A</mi></math> to an army <math><mi>B</mi></math> with a peg on row <span class="keep"><math><mi>n</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CanReach in Lean"><code><span class="h3">/-- Some army of `m` pegs, all of them on row 0 or below at the start, can bring a peg to row `n` by finitely many</span>
+<span class="h3">moves. (`Relation.ReflTransGen Jump A B` says that finitely many moves, or none, lead from `A` to `B`.) -/</span>
+<span class="h2">def</span><span class="h4"> CanReach</span> (m : ℕ) (n : ℤ) : <span class="h2">Prop</span> :=
+  ∃ A B : Finset (ℤ × ℤ), A.card = m ∧ (∀ p ∈ A, p.<span class="h1">2</span> ≤ <span class="h1">0</span>) ∧ Relation.ReflTransGen Jump A B ∧ ∃ p ∈ B, p.<span class="h1">2</span> = n</code></pre>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/conway-soldiers/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/conway-soldiers/">the proof, explained</a>.</p></footer>
+</body></html>

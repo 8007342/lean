@@ -69,13 +69,13 @@ Sections of the design files are numbered `<file>.<section>`: "6.4" is section 4
 `proof-shows` (story and record as two views) is replaced by this change where they differ: its story is the left side, its record the
 right side and the folds. `human-proof-cards` and `human-needed` stay as they are; this change reuses their cards, marks, pictures and words.
 
-## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and `reduction-to-p` added)
+## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and the theorems added later)
 
-- 39 theorems on the board, none marked "coming" (1.9). 178 steps; 41 have a small graph, so **137 are missing**; no step has a structured example.
-- Rendered art (39 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 27 missing**; scenes **56 missing**; chapter pictures **8 missing**. So **91 rendered pictures are missing**.
-- Animations: loops **12 missing**; stepped pictures **40 missing**.
-- **18 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
-  ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, reduction-to-p,
+- 61 theorems on the board, none marked "coming" (1.9). 345 steps; 104 have a small graph, so **241 are missing**; no step has a structured example.
+- Rendered art (61 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 49 missing**; scenes **78 missing**; chapter pictures **8 missing**. So **135 rendered pictures are missing**.
+- Animations: loops **12 missing**; stepped pictures **62 missing**.
+- **40 theorem pages of the board have no rendered art at all**: bar-tiling, conway-soldiers, fibonacci-nim, kings, knight-tour, l-tiles, bonse, prime-polynomial, zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
+  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, lattice-polygons, p-in-np, reduction-to-p, reduction-to-np, np-union,
   fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height. The seven problem pages and the index of `/millennium/` have none either.
 - Of the 21 heroes that theorem pages have, 2 are from the present pipeline and 19 from the older one.
 
@@ -88,19 +88,19 @@ Each has a recommendation. The implementer goes on with the recommendation where
 | D1 | Order of the four landmarks. You wrote: Navier–Stokes, Fermat, Riemann, P versus NP. The path reaches Fermat, Riemann, Navier–Stokes, P versus NP | Keep the path's order: the Fermat theorems need school mathematics only and must come second. `/learn/` can still list the four in your order. Default |
 | D2 | Paint the 17 older heroes again, besides the 2 remakes that the rule of distance asks for? | Only the 2 now. Decide about the 17 after the sorting test of each family. Default |
 | D3 | A way to report without GitHub: which address? | A mail address for the project, shown as text. Until you name one, the page offers text to copy. Wait (for the address only) |
-| D4 | Licence of the pictures. The repository is GPL-3; pictures are not code | Say on the site: pictures CC BY-SA 4.0, made with local models named in `lean/art/models.json`. Wait: nothing new is published before this |
+| D4 | Licence of the pictures. The repository is GPL-3; pictures are not code | Say on the site: pictures CC BY-SA 4.0, made with local models named in `lean/art/models.json`. **Decided by the operator, 27 December 2026: yes.** See `lean/art/LICENCE.md` |
 | D5 | A link "Open in the Lean web editor" beside statements | No, for now: it sends the reader to another host. "Copy with imports" is enough. Default |
 | D6 | The Blender models. macron.dev holds no `.blend` file, only Python that builds the figures. Are there sculpted models elsewhere? May `lean/art/tools/figures.py` be used as the working models? | Use `figures.py`. Default, until you point to other models |
 | D7 | Copy the animation workflows and tools from macron.dev into `lean/art/` (it has no licence file) | Yes, with a line of provenance, since both are yours. Wait |
 | D8 | Loops as WebM and MP4 need an encoder in the forge; `ffmpeg` could not be installed where this was designed | Add the encoder to the forge image, or allow it on the host through the queue. Wait (phase 5 only) |
 | D9 | A Content-Security-Policy for the site (there is none) | Yes, as its own task, tried on the preview, with a wider line for `/board/`. Default: not before the pilot is released |
-| D10 | GPU windows: about 40 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
+| D10 | GPU windows: about 56 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
 | D11 | Two columns for Human Needed cards | Last phase, optional. Default: not built until asked |
 | D12 | The reading test with five people after the pilot (8.5) | Do it: it is the only check of the format that is not our own opinion. Wait: you find the people |
 
 ## 6. What worries the designer
 
-1. **Volume.** 137 graphs, 178 examples, 91 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
+1. **Volume.** 241 graphs, 345 examples, 135 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
 2. **Art that lies.** A painting model does not count. Every count must be made by a person on the picture, and many candidates will fail.
 3. **Art that distracts.** The research named in 8.4 warns against exactly the decoration that is asked for. The design keeps art out of the argument; the reading test must show whether that is enough.
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.

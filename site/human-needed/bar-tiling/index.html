@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bars on a board · Human Needed</title><meta name="description" content="Step 1 of 3. Read the claim in words. A person is needed to check that its Lean version says the same.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#5a3d8a;--ad:#cbb2f2"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/bar-tiling/" aria-current="step">1 The claim</a></li><li><a href="/human-needed/bar-tiling/compare/">2 Compare</a></li><li><a href="/human-needed/bar-tiling/answer/">3 Answer</a></li></ol></nav>
+<h1>Bars on a board</h1>
+<p class="note"><strong>New here?</strong> A computer program called Lean has checked a proof of this theorem. For that, the theorem was translated into Lean’s own language. Nobody has checked yet that the translation says what we mean. You can, in three short steps. You need no Lean. <a href="/human-needed/">What is this about?</a></p>
+<p>You should know rows and columns, and what “divides” means. About 15 minutes of reading in all, estimated from the length. Not for you? <a href="/human-needed/">Choose another</a>.</p>
+<h2>In everyday words</h2>
+<div class="says"><div><p class="lead">Cover a board of squares with bars of k squares in a line, flat or upright, without gaps and overlaps. This works exactly if k divides one of the two sides. A board with 6 rows and 6 columns has 36 squares, and 36 is divisible by 4. But bars of 4 cannot cover it.</p>
+<p>This gives you the idea. What counts is the exact claim.</p></div><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="One of four colours, in stripes along the diagonals. Every bar of four squares, flat or upright, covers this colour exactly once." focusable="false">
+<rect class="sl" x="10" y="8" width="14" height="14"/>
+<rect class="ft" x="24" y="8" width="14" height="14"/>
+<rect class="sl" x="38" y="8" width="14" height="14"/>
+<rect class="sl" x="52" y="8" width="14" height="14"/>
+<rect class="sl" x="66" y="8" width="14" height="14"/>
+<rect class="ft" x="80" y="8" width="14" height="14"/>
+<rect class="sl" x="94" y="8" width="14" height="14"/>
+<rect class="sl" x="108" y="8" width="14" height="14"/>
+<rect class="sl" x="122" y="8" width="14" height="14"/>
+<rect class="ft" x="136" y="8" width="14" height="14"/>
+<rect class="ft" x="10" y="22" width="14" height="14"/>
+<rect class="sl" x="24" y="22" width="14" height="14"/>
+<rect class="sl" x="38" y="22" width="14" height="14"/>
+<rect class="sl" x="52" y="22" width="14" height="14"/>
+<rect class="ft" x="66" y="22" width="14" height="14"/>
+<rect class="sl" x="80" y="22" width="14" height="14"/>
+<rect class="sl" x="94" y="22" width="14" height="14"/>
+<rect class="sl" x="108" y="22" width="14" height="14"/>
+<rect class="ft" x="122" y="22" width="14" height="14"/>
+<rect class="sl" x="136" y="22" width="14" height="14"/>
+<rect class="sl" x="10" y="36" width="14" height="14"/>
+<rect class="sl" x="24" y="36" width="14" height="14"/>
+<rect class="sl" x="38" y="36" width="14" height="14"/>
+<rect class="ft" x="52" y="36" width="14" height="14"/>
+<rect class="sl" x="66" y="36" width="14" height="14"/>
+<rect class="sl" x="80" y="36" width="14" height="14"/>
+<rect class="sl" x="94" y="36" width="14" height="14"/>
+<rect class="ft" x="108" y="36" width="14" height="14"/>
+<rect class="sl" x="122" y="36" width="14" height="14"/>
+<rect class="sl" x="136" y="36" width="14" height="14"/>
+<rect class="sl" x="10" y="50" width="14" height="14"/>
+<rect class="sl" x="24" y="50" width="14" height="14"/>
+<rect class="ft" x="38" y="50" width="14" height="14"/>
+<rect class="sl" x="52" y="50" width="14" height="14"/>
+<rect class="sl" x="66" y="50" width="14" height="14"/>
+<rect class="sl" x="80" y="50" width="14" height="14"/>
+<rect class="ft" x="94" y="50" width="14" height="14"/>
+<rect class="sl" x="108" y="50" width="14" height="14"/>
+<rect class="sl" x="122" y="50" width="14" height="14"/>
+<rect class="sl" x="136" y="50" width="14" height="14"/>
+<rect class="sl" x="10" y="64" width="14" height="14"/>
+<rect class="ft" x="24" y="64" width="14" height="14"/>
+<rect class="sl" x="38" y="64" width="14" height="14"/>
+<rect class="sl" x="52" y="64" width="14" height="14"/>
+<rect class="sl" x="66" y="64" width="14" height="14"/>
+<rect class="ft" x="80" y="64" width="14" height="14"/>
+<rect class="sl" x="94" y="64" width="14" height="14"/>
+<rect class="sl" x="108" y="64" width="14" height="14"/>
+<rect class="sl" x="122" y="64" width="14" height="14"/>
+<rect class="ft" x="136" y="64" width="14" height="14"/>
+<rect class="ft" x="10" y="78" width="14" height="14"/>
+<rect class="sl" x="24" y="78" width="14" height="14"/>
+<rect class="sl" x="38" y="78" width="14" height="14"/>
+<rect class="sl" x="52" y="78" width="14" height="14"/>
+<rect class="ft" x="66" y="78" width="14" height="14"/>
+<rect class="sl" x="80" y="78" width="14" height="14"/>
+<rect class="sl" x="94" y="78" width="14" height="14"/>
+<rect class="sl" x="108" y="78" width="14" height="14"/>
+<rect class="ft" x="122" y="78" width="14" height="14"/>
+<rect class="sl" x="136" y="78" width="14" height="14"/>
+<rect class="sa" x="40" y="24" width="52" height="10" rx="4"/>
+<rect class="sa" x="124" y="24" width="10" height="52" rx="4"/>
+</svg></div></div>
+<h2>The exact claim</h2>
+<p class="lead">A board with <math><mi>a</mi></math> rows and <math><mi>b</mi></math> columns can be tiled with bars of <math><mi>k</mi></math> squares exactly if <math><mi>k</mi></math> divides <math><mi>a</mi></math> or <math><mi>k</mi></math> divides <span class="keep"><math><mi>b</mi></math>.</span> The bars lie flat or stand upright, and both kinds may be mixed.</p>
+<details><summary>What is claimed, for all boards and all lengths of the bars</summary><div class="formula parts"><div><math display="block" class="tml-display" style="display:block math;"><mrow><mtext>bars of </mtext><mi>k</mi></mrow></math></div><div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mtext> squares tile the board </mtext><mi>a</mi><mo>×</mo><mi>b</mi><mspace width="0.2778em"></mspace><mo stretchy="false">⟺</mo><mspace width="0.2778em"></mspace><mi>k</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>a</mi></mrow></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mtext> or </mtext></math></div>
+<div class="end"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>k</mi><mo lspace="0.22em" rspace="0.22em" stretchy="false">|</mo><mi>b</mi></mrow></math></div></div></details>
+<h2>How the two fit together</h2>
+<p>“Tiled” is defined with sets of squares. Every bar is a line of <math><mi>k</mi></math> squares, no bar sticks out, and every square of the board is in exactly one bar.</p>
+<h2>Weak points we know of</h2>
+<ul><li>It does not say how many tilings there are.</li>
+<li>It is about bars only, and not about other rectangles as tiles.</li>
+<li>It is about whole boards. A board with missing squares is another question.</li>
+<li>The mathematics is from 1969.</li></ul>
+<p>This theorem was known before. AI wrote the words on this page, so they can be wrong too.</p>
+<h2>A first look at the Lean</h2>
+<p>You do not need this yet. The next steps explain it where it is used.</p>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>p ∣ m</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> divides <span class="keep"><math><mi>m</mi></math>”,</span> without remainder.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses two names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>The set <math><mi>B</mi></math> is a bar of <math><mi>k</mi></math> squares. It lies in one row, in <math><mi>k</mi></math> columns that follow each other. Or it stands in one column, in <math><mi>k</mi></math> rows that follow each other.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsBar in Lean"><code><span class="h3">/-- `B` is a bar of `k` squares in a line. It lies flat, in one row `r` and in the columns `c, c + 1, …, c + k - 1`.</span>
+<span class="h3">Or it stands upright, in one column `c` and in the rows `r, r + 1, …, r + k - 1`. -/</span>
+<span class="h2">def</span><span class="h4"> IsBar</span> (k : ℕ) (B : Set (ℕ × ℕ)) : <span class="h2">Prop</span> :=
+  ∃ r c, B = {p | p.<span class="h1">1</span> = r ∧ c ≤ p.<span class="h1">2</span> ∧ p.<span class="h1">2</span> &#x3C; c + k} ∨ B = {p | p.<span class="h1">2</span> = c ∧ r ≤ p.<span class="h1">1</span> ∧ p.<span class="h1">1</span> &#x3C; r + k}</code></pre>
+<p>There is a collection <math><mi>T</mi></math> of bars, each with <math><mi>k</mi></math> squares. No bar has a square outside the board with <math><mi>a</mi></math> rows and <math><mi>b</mi></math> columns. Every square of the board is in exactly one bar of <span class="keep"><math><mi>T</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CanTile in Lean"><code><span class="h3">/-- The board with `a` rows and `b` columns can be tiled with bars of `k` squares. There is a collection `T` such that</span>
+<span class="h3">* everything in `T` is a bar of `k` squares;</span>
+<span class="h3">* no bar sticks out of the board;</span>
+<span class="h3">* every square of the board is in exactly one bar (`∃!` means "there is exactly one"). So there is no gap and no</span>
+<span class="h3">  overlap.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> CanTile</span> (a b k : ℕ) : <span class="h2">Prop</span> :=
+  ∃ T : Set (Set (ℕ × ℕ)), (∀ B ∈ T, IsBar k B) ∧ (∀ B ∈ T, ∀ p ∈ B, p.<span class="h1">1</span> &#x3C; a ∧ p.<span class="h1">2</span> &#x3C; b) ∧
+    ∀ r &#x3C; a, ∀ c &#x3C; b, ∃! B, B ∈ T ∧ (r, c) ∈ B</code></pre>
+</details>
+<p class="on"><a class="btn go" href="/human-needed/bar-tiling/compare/">Next: compare it with Lean</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/bar-tiling/">the proof, explained</a>.</p></footer>
+</body></html>

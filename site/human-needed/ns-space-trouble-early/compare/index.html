@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: In a flow with friction, trouble can only come early · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#3f5f9e;--ad:#aebff0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-space-trouble-early/">1 The claim</a></li><li><a href="/human-needed/ns-space-trouble-early/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/ns-space-trouble-early/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">In a flow with friction, trouble can only come early</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> Let <span class="keep"><math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</span> Let <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> be a smooth solution of the Navier–Stokes equations in space without force, for <span class="keep"><math><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow></math>,</span> periodic with period 1 in each coordinate, with the start <span class="keep"><math><msub><mi>u</mi><mn>0</mn></msub></math>.</span> Let <math><mi>E</mi></math> be the integral of <math><mrow><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><msup><mi>|</mi><mn>2</mn></msup></mrow></math> over the unit box, and suppose that <span class="keep"><math><mrow><mi>T</mi><mo>&gt;</mo><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Then there is a smooth periodic solution <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>v</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo separator="true">,</mo><msup><mi>p</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> without force for all <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> with the same start, and <math><mrow><msup><mi>v</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup><mo>=</mo><mi>v</mi></mrow></math> for <span class="keep"><math><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow></math>.</span></p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<dl class="read"><div><dt><code>theorem trouble_only_early {nu T : ℝ} (hnu : 0 &lt; nu)</code></dt><dd>Let <math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math> be the viscosity, or friction, and let <math><mi>T</mi></math> be a time.</dd></div>
+<div><dt><code>{u₀ : Space 3 → Space 3}
+{v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}</code></dt><dd>Let <math><msub><mi>u</mi><mn>0</mn></msub></math> be a flow in space, and let <math><mi>v</mi></math> and <math><mi>p</mi></math> be a velocity and a pressure that change with time.</dd></div>
+<div><dt><code>(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)</code></dt><dd>Assume that <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a smooth periodic solution without force for <span class="keep"><math><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>&lt;</mo><mi>T</mi></mrow></math>,</span> with the start <span class="keep"><math><msub><mi>u</mi><mn>0</mn></msub></math>.</span> <code>Ico 0 T</code> holds the times from 0 up to <span class="keep"><math><mi>T</mi></math>,</span> without <math><mi>T</mi></math> itself.</dd></div>
+<div><dt><code>(hT : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) &lt; T) :</code></dt><dd>Assume also that <math><mi>T</mi></math> is later than <span class="keep"><math><mrow><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> where <math><mi>E</mi></math> is the integral of <math><mrow><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup></mrow></math> over the box <span class="keep"><math><mrow><mo form="prefix" stretchy="false">[</mo><mn>0,1</mn><msup><mo form="postfix" stretchy="false">)</mo><mn>3</mn></msup></mrow></math>.</span></dd></div>
+<div><dt><code>∃ v' p', NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v' p' ∧</code></dt><dd>Then there are a velocity <math><msup><mi>v</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msup></math> and a pressure <math><msup><mi>p</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> that are a smooth periodic solution for all times <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> with the same viscosity and the same start. The <code>0</code> is the outside force: it is 0 everywhere and at all times.</dd></div>
+<div><dt><code>∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t</code></dt><dd>And before <math><mi>T</mi></math> the new velocity is the old one, at every place.</dd></div></dl>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>f : ℝ → ℝ</code></dt><dd><span class="keep">“<math><mi>f</mi></math></span> is a function from the real numbers to the real numbers.” Between two kinds of object, the arrow means this and not “if … then”.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>{x y : ℤ}</code></dt><dd>Inputs, as in round brackets. Lean finds out by itself which ones are meant when the theorem is used.</dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>{s : ℂ | …}</code></dt><dd>The set of all complex numbers <math><mi>s</mi></math> for which the test after the bar is true.</dd></div>
+<div><dt><code>∫ x, f x</code></dt><dd>The integral of <math><mi>f</mi></math> over all <span class="keep"><math><mi>x</mi></math>.</span> If it does not exist, Lean gives 0.</dd></div>
+<div><dt><code>‖v‖</code></dt><dd>The size of <span class="keep"><math><mi>v</mi></math>:</span> the absolute value of a number, or the usual length of a vector. For a linear map it is the largest factor by which it stretches a vector.</dd></div>
+<div><dt><code>ContDiff ℝ m f</code></dt><dd><math><mi>f</mi></math> has continuous derivatives up to order <span class="keep"><math><mi>m</mi></math>.</span> With <code>∞</code> that is every order. <code>ContDiffOn</code> asks it on one set only.</dd></div>
+<div><dt><code>Δ f x</code></dt><dd>The Laplacian of <math><mi>f</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the sum of the second derivatives in perpendicular directions.</dd></div>
+<div><dt><code>P : Set ℕ</code></dt><dd><math><mi>P</mi></math> is a set of natural numbers, finite or infinite.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>structure S … : Prop where</code></dt><dd>A list of conditions with a name. <code>Prop</code> says that <code>S</code> is a claim, and after <code>where</code> each line is one condition. All of them must hold.</dd></div>
+<div><dt><code>extends S</code></dt><dd>“And all the conditions of <code>S</code>.”</dd></div>
+<div><dt><code>Space n → ℝ → Space n</code></dt><dd>From a place and a number, here the time, to a vector. The inputs come one after the other.</dd></div>
+<div><dt><code>(v · t)</code></dt><dd>The dot marks the input that stays open: <code>(v · t)</code> is the function <span class="keep"><math><mrow><mi>x</mi><mo>↦</mo><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></dd></div>
+<div><dt><code>↿f</code></dt><dd><math><mi>f</mi></math> as a function of the pair of its inputs, such as <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</span></dd></div>
+<div><dt><code>Set.Ici 0</code></dt><dd>All real numbers from 0 on, with 0.</dd></div>
+<div><dt><code>Ico a b</code></dt><dd>From <math><mi>a</mi></math> up to <span class="keep"><math><mi>b</mi></math>:</span> <math><mi>a</mi></math> is in, <math><mi>b</mi></math> is out.</dd></div>
+<div><dt><code>Set.univ</code></dt><dd>Everything of that kind: for a set of points, all points of the space.</dd></div>
+<div><dt><code>A ×ˢ B</code></dt><dd>All pairs with the first thing in <math><mi>A</mi></math> and the second in <span class="keep"><math><mi>B</mi></math>.</span></dd></div>
+<div><dt><code>∀ t ≥ 0, …</code></dt><dd>“For every <math><mi>t</mi></math> that is at least 0.” With <code>&gt; 0</code>, the number 0 itself is left out.</dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>EuclideanSpace.single i 1</code></dt><dd>The unit vector in direction <span class="keep"><math><mi>i</mi></math>:</span> 1 in place <span class="keep"><math><mi>i</mi></math>,</span> and 0 elsewhere.</dd></div>
+<div><dt><code>c • v</code></dt><dd>The number <math><mi>c</mi></math> times the vector <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>fderiv ℝ f x</code></dt><dd>The derivative of <math><mi>f</mi></math> at the point <span class="keep"><math><mi>x</mi></math>:</span> a linear map. <code>fderiv ℝ f x v</code> is the derivative in the direction <span class="keep"><math><mi>v</mi></math>.</span></dd></div>
+<div><dt><code>(L).trace ℝ V</code></dt><dd>The trace of a linear map: the sum of the diagonal of its matrix.</dd></div>
+<div><dt><code>deriv f t</code> and <code>derivWithin f S t</code></dt><dd>The derivative of <math><mi>f</mi></math> at <span class="keep"><math><mi>t</mi></math>,</span> for a function of one number. With <code>Within</code>, only points of the set <math><mi>S</mi></math> are looked at.</dd></div>
+<div><dt><code>gradient p x</code></dt><dd>The gradient of <math><mi>p</mi></math> at <span class="keep"><math><mi>x</mi></math>:</span> the vector of its partial derivatives.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div>
+<div><dt><code>{α : Sort*}</code></dt><dd><code>α</code> may be any kind of thing, for example a number or a vector.</dd></div></dl>
+<h3>Lean never says “undefined”</h3><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
+<p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses six names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
+<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
+<p>The trace of the derivative, that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span> If <math><mi>v</mi></math> has no derivative, this is 0. Everywhere below, <math><mi>v</mi></math> is also asked to be smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h3">/--</span>
+<span class="h3">The divergence $\nabla \cdot v$ of a vector field $v : \mathbb{R}^n \to \mathbb{R}^n$</span>
+<span class="h3">at a point $x$, computed as the trace of the Jacobian matrix.</span>
+
+<span class="h3">In coordinates, $\nabla \cdot v = \sum_i \partial v_i / \partial x_i$.</span>
+
+<span class="h3">If `v` is not differentiable at `x`, then</span>
+<span class="h3">`fderiv` is the zero map, so this definition has the corresponding junk value $0$.</span>
+<span class="h3">-/</span>
+<span class="h2">noncomputable</span>
+<span class="h2">def</span><span class="h4"> divergence</span> (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
+<p><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>x</mi></math> and every coordinate direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsOnePeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A function $f : \mathbb{R}^n \to \alpha$ is 1-periodic if it is periodic in each</span>
+<span class="h3">coordinate with period $1$, i.e. $f(x + e_i) = f(x)$ for each unit vector $e_i$.</span>
+<span class="h3">This captures functions on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+<span class="h3">-/</span>
+<span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
+  ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre>
+<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a solution: for all <math><mi>x</mi></math> and <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo>+</mo><mi>f</mi></mrow></math> and <span class="keep"><math><mrow><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math>;</span> <span class="keep"><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>;</span> and <math><mi>v</mi></math> and <math><mi>p</mi></math> are smooth on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>.</span> <code>derivWithin … (Set.Ici 0)</code> is the time derivative, one-sided at <span class="keep"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothness in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution (v, p) to the Navier-Stokes equations in n-dimensional space</span>
+<span class="h3">with viscosity $\nu$, initial velocity $u_0$, and external force $f$.</span>
+
+<span class="h3">This structure captures the core requirements for a solution:</span>
+<span class="h3">1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1)</span>
+<span class="h3">2. The velocity remains divergence-free for all time (equation 2)</span>
+<span class="h3">3. The initial condition is satisfied (equation 3)</span>
+<span class="h3">4. The solution is smooth ($C^\infty$) for all time $t \ge 0$ (equations 6, 11)</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothness</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+<span class="h3">  /-- The Navier-Stokes equation (equation 1):</span>
+<span class="h3">  $\partial v/\partial t + (v \cdot \nabla)v = \nu\Delta v - \nabla p + f$. -/</span>
+  navier_stokes : ∀ x, ∀ t ≥ <span class="h1">0</span>,
+    derivWithin (v x ·) (Set.Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t
+<span class="h3">  /-- Incompressibility constraint (equation 2): $\nabla \cdot v = 0$ for all</span>
+<span class="h3">  $x$ and $t \ge 0$. -/</span>
+  div_free : ∀ x, ∀ t ≥ <span class="h1">0</span>, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- Initial condition (equation 3): $v(x,0) = u_0(x)$ for all $x$. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)
+<span class="h3">  /-- The pressure field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
+<span class="h3">  (conditions 6, 11). -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre>
+<p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h3">/--</span>
+<span class="h3">A solution to the Navier-Stokes equations on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
+
+<span class="h3">The velocity must be 1-periodic in each spatial direction for all times (condition 10).</span>
+<span class="h3">The pressure is also required to be 1-periodic, following the errata appended to the</span>
+<span class="h3">Clay problem statement.</span>
+<span class="h3">-/</span>
+<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
+    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
+<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span>
+<span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
+  isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
+<span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
+  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre>
+<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a smooth periodic solution without force for the times in the set <span class="keep"><math><mi>J</mi></math>.</span> At all <math><mi>x</mi></math> and all <math><mi>t</mi></math> in <span class="keep"><math><mi>J</mi></math>,</span> <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi></mrow></math> and <span class="keep"><math><mrow><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math>.</span> At time 0, <span class="keep"><math><mrow><mi>v</mi><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub></mrow></math>.</span> Both <math><mi>v</mi></math> and <math><mi>p</mi></math> are smooth on <math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>×</mo><mi>J</mi></mrow></math> and periodic in space at every time in <span class="keep"><math><mi>J</mi></math>.</span> <code>derivWithin … J</code> is the time derivative, one-sided at an end of <span class="keep"><math><mi>J</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of PeriodicSolutionOn in Lean"><code><span class="h3">/-- `(v, p)` is a smooth 1-periodic solution of the Navier–Stokes equations without force, with viscosity `ν` and the</span>
+<span class="h3">starting flow `u₀`, for the times in `J`. This is Clay's definition with `J` in the place of `[0, ∞)`. -/</span>
+<span class="h2">structure</span><span class="h4"> PeriodicSolutionOn</span> (J : Set ℝ) (nu : ℝ) (u₀ : Space n → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
+<span class="h3">  /-- The equation `∂v/∂t + (v · ∇)v = νΔv - ∇p`. -/</span>
+  navier_stokes : ∀ x, ∀ t ∈ J,
+    derivWithin (v x ·) J t + fderiv ℝ (v · t) x (v x t) = nu • Δ (v · t) x - gradient (p · t) x
+<span class="h3">  /-- The flow neither spreads out nor piles up anywhere. -/</span>
+  div_free : ∀ x, ∀ t ∈ J, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- At time 0 the flow is `u₀`. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity is smooth in space and time together, up to the ends of `J` that belong to `J`. -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)
+<span class="h3">  /-- So is the pressure. -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)
+<span class="h3">  /-- The velocity repeats with period 1 in every direction. -/</span>
+  isOnePeriodic_velocity : ∀ t ∈ J, IsOnePeriodic (v · t)
+<span class="h3">  /-- So does the pressure. -/</span>
+  isOnePeriodic_pressure : ∀ t ∈ J, IsOnePeriodic (p · t)</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li>That the flow is smooth up to <math><mi>T</mi></math> is a condition. The theorem does not say that any flow lasts that long.</li>
+<li>Nothing is assumed about the time <math><mi>T</mi></math> itself, not even that the flow stays bounded near it.</li>
+<li>In <math><mrow><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> a size of the box is hidden: it has side 1. For a box of side <span class="keep"><math><mi>L</mi></math>,</span> with <math><mi>E</mi></math> the integral over that box, the time is <span class="keep"><math><mrow><mi>L</mi><mi>E</mi><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><msup><mi>ν</mi><mn>3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> This is our own conversion, not proved in Lean.</li>
+<li><math><mi>E</mi></math> counts the mean velocity too. A strong even wind makes <math><mi>E</mi></math> large, although it does no harm. So the time is not the best one.</li>
+<li>Only the velocity stays the same before <span class="keep"><math><mi>T</mi></math>.</span> The pressures <math><mi>p</mi></math> and <math><msup><mi>p</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup></math> may differ by a number that depends on the time.</li>
+<li><code>PeriodicSolutionOn</code> is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times <math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math> the two say the same.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **Trouble can only come early.** Take a flow in space with viscosity (friction) `ν > 0` and without outside force,</span>
+<span class="h3">which repeats with period 1 in every direction. Let `E` be the integral of its squared speed over one box at the start.</span>
+<span class="h3">If the flow is smooth at all times `0 ≤ t &#x3C; T`, for some `T` later than `E / (2 ν³)`, then it goes on smoothly for ever:</span>
+<span class="h3">there is a smooth periodic solution for all times `t ≥ 0` with the same start and the same velocity before `T`.</span>
+
+<span class="h3">So if a flow ever breaks down, it does so no later than at the time `E / (2 ν³)`. That it lasts until then is assumed,</span>
+<span class="h3">not proved. Nothing is assumed about the time `T` itself. The mathematics is Leray's (1934). -/</span>
+<span class="h2">theorem</span><span class="h4"> trouble_only_early</span> {nu T : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu) {u₀ : Space <span class="h1">3</span> → Space <span class="h1">3</span>}
+    {v : Space <span class="h1">3</span> → ℝ → Space <span class="h1">3</span>} {p : Space <span class="h1">3</span> → ℝ → ℝ} (hsol : PeriodicSolutionOn (Ico <span class="h1">0</span> T) nu u₀ v p)
+    (hT : (∫ x <span class="h2">in</span> {x : Space <span class="h1">3</span> | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x‖ ^ <span class="h1">2</span>) / (<span class="h1">2</span> * nu ^ <span class="h1">3</span>) &#x3C; T) :
+    ∃ v' p', NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v' p' ∧
+      ∀ x, ∀ t ∈ Ico <span class="h1">0</span> T, v' x t = v x t := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/88c561f566eb1ca77c5f5aaa26b5e83a05271d95/lean/LeanBoard/Statements/TroubleOnlyEarly.lean">TroubleOnlyEarly.lean</a>, <a href="https://github.com/8007342/lean/blob/88c561f566eb1ca77c5f5aaa26b5e83a05271d95/lean/LeanBoard/Defs/ClayNavierStokes.lean">ClayNavierStokes.lean</a>, <a href="https://github.com/8007342/lean/blob/88c561f566eb1ca77c5f5aaa26b5e83a05271d95/lean/LeanBoard/Defs/PeriodicSolutionOn.lean">PeriodicSolutionOn.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/ns-space-trouble-early/answer/">Next: 23 questions</a> <a href="/human-needed/ns-space-trouble-early/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-space-trouble-early/">the proof, explained</a>.</p></footer>
+</body></html>

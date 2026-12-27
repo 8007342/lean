@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One move: Fibonacci Nim · Human Needed</title><meta name="description" content="Question 1 of 8. Is this a move of the game: at least one coin, at most twice what the other player just took?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#7a5200;--ad:#f0c674"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/fibonacci-nim/">1 The claim</a></li><li><a href="/human-needed/fibonacci-nim/compare/">2 Compare</a></li><li><a href="/human-needed/fibonacci-nim/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Fibonacci Nim. <strong>Question 1 of 8</strong>, a definition</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">One move</h1>
+<div class="far" aria-hidden="true"><i style="width:13%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p>Two players take coins from one pile in turn. <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;There are <math><mi>n</mi></math> coins left, and there is a limit.<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;A move takes <math><mi>k</mi></math> coins: at least 1, at most the limit, at most <span class="keep"><math><mi>n</mi></math>.</span><span class="vh"> (end of b) </span></mark> <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>&#8288;Then <math><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> coins are left, and the next limit is <span class="keep"><math><mrow><mn>2</mn><mi>k</mi></mrow></math>.</span><span class="vh"> (end of c) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>CanWin</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CanWin in Lean"><code><span class="h2">def</span><span class="h4"> CanWin</span> <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(n limit : ℕ) : </mark><span class="h2"><mark class="m-a">Prop<span class="vh"> (end of a) </span></mark></span> :=
+  <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>∃ k, ∃ _ : </mark><span class="h1"><mark class="m-b">1</mark></span><mark class="m-b"> ≤ k ∧ k ≤ limit ∧ k ≤ n<span class="vh"> (end of b) </span></mark>, ¬ CanWin <mark class="m-c"><span class="vh">mark </span><b>c</b><span class="vh">: </span>(n - k) (</mark><span class="h1"><mark class="m-c">2</mark></span><mark class="m-c"> * k)<span class="vh"> (end of c) </span></mark></code></pre></div>
+<p><strong>How to read the marked part.</strong> This definition is ours. <code>CanWin n limit</code> will mean: the player whose turn it is can force a win. This card asks only about the rules for one move. The next card asks about winning.</p>
+<figure class="pic"><svg viewBox="0 0 320 144" role="img" aria-label="First 7 coins, with the limit 6. 2 of them are taken. Then 5 coins, with the limit 4."><text x="10" y="16" text-anchor="start" class="num">you: 7 coins left, at most 6</text><rect class="pane" x="11" y="25" width="166" height="26" rx="6"/><circle class="hit" cx="24" cy="38" r="8"/><circle class="hit" cx="52" cy="38" r="8"/><circle class="hit" cx="80" cy="38" r="8"/><circle class="hit" cx="108" cy="38" r="8"/><circle class="hit" cx="136" cy="38" r="8"/><circle class="out" cx="164" cy="38" r="8"/><path class="line" d="M160 34l8 8M160 42l8 -8"/><circle class="out" cx="192" cy="38" r="8"/><path class="line" d="M188 34l8 8M188 42l8 -8"/><text x="216" y="43" text-anchor="start">you take 2</text><path class="line thick" d="M80.0 60.0 L80.0 82.0"/><path class="line thick" d="M83.4 75.9 L80.0 82.0 L76.6 75.9"/><text x="10" y="102" text-anchor="start" class="num">the other: 5 coins left, at most 2 × 2 = 4</text><rect class="pane" x="11" y="111" width="110" height="26" rx="6"/><circle class="hit" cx="24" cy="124" r="8"/><circle class="hit" cx="52" cy="124" r="8"/><circle class="hit" cx="80" cy="124" r="8"/><circle class="hit" cx="108" cy="124" r="8"/><circle class="hit" cx="136" cy="124" r="8"/></svg>
+<figcaption>An example. The other player has just taken 3 coins, so you may take at most 6. You take 2. Now the other may take at most 4. The blue ground is as wide as the limit.</figcaption></figure>
+
+<details class="signs"><summary>The whole claim in words</summary><p>Two players take coins from a pile of <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> coins. The first player can force a win exactly if <math><mi>n</mi></math> is no Fibonacci number. Then a winning first move is the smallest part of a split of <math><mi>n</mi></math> into Fibonacci numbers that are no neighbours.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div></dl>
+</details>
+
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>2 * k</code></p><p>The limit is twice what was taken just now.</p><p>It is not twice what a player has taken all in all. So the limit can also become smaller again.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>1 ≤ k</code></p><p>Nobody may pass.</p><p>Each move takes at least one coin, so the game comes to an end.</p></div>
+<section class="ask"><h2>Is this a move of the game: at least one coin, at most twice what the other player just took?</h2>
+<div id="card" data-js hidden data-key="163cb78eb6472dae" data-n="1" data-next="/human-needed/fibonacci-nim/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/fibonacci-nim/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/fibonacci-nim/compare/">Back: compare</a> <a href="/human-needed/fibonacci-nim/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/fibonacci-nim/">the proof, explained</a>.</p></footer>
+</body></html>

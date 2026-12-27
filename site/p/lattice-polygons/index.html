@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Only squares live on graph paper · Lean progress board</title><meta name="description" content="Draw a regular polygon so that all its corners are on crossings of the lines of graph paper. It is a square. A triangle with equal sides does not fit, nor a regular pentagon, nor a regular hexagon, nor any with more corners. Squares fit, and they may be tilted. The theorem even allows fractions as coordinates. In space it is false: there a triangle with equal sides can have whole-number corners. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#8a3324;--ad:#f2b09c"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><details class="grp" open><summary>Combinatorics and geometry <span class="gn">10 of 10 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/hidden-orchard-squares/"><span class="mn">Hidden squares in the orchard</span> <span class="mc">An orchard with a tree at every whole-number point. Somewhere stands a square of trees, as large as you like, and you can see none of them.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/lattice-polygons/" aria-current="page"><span class="mn">Only squares live on graph paper</span> <span class="mc">Which regular polygons have all corners on the crossings of graph paper? Only squares. From any other, one could make smaller and smaller ones without end.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/bar-tiling/"><span class="mn">Bars on a board</span> <span class="mc">Can bars of 4 squares cover a board of 6 by 6? The number of squares fits, and still it cannot be done. Four colours show why.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/conway-soldiers/"><span class="mn">Conway’s soldiers</span> <span class="mc">An army of pegs jumps over a line. With 20 pegs it comes to the fourth row. No finite army, however large, comes to the fifth.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/fibonacci-nim/"><span class="mn">Fibonacci Nim</span> <span class="mc">A game with one pile of coins. Split the pile into Fibonacci numbers and take the smallest part. Then you win, unless the pile is a Fibonacci number itself.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/kings/"><span class="mn">Kings of a league</span> <span class="mc">“I beat you, or I beat a team that beat you.” A team that can say this to everyone is a king. Every league has one, and no league has exactly two.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/knight-tour/"><span class="mn">Knight’s tours</span> <span class="mc">Can a knight visit every square of a board once and come back to the start? The theorem says on which boards. From 5 by 5 on, all that matters is whether the number of squares is even.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/l-tiles/"><span class="mn">L-shaped tiles and a missing square</span> <span class="mc">One square of a board is missing. Can L-shaped tiles cover the rest, whichever square it is? The theorem says on which boards. A board of 8 by 8 always works, and one of 5 by 5 does not.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="The sides of an octagon, moved to one point, give a smaller octagon. The same again gives the next one, and so on. On graph paper this would have to stop." focusable="false">
+<path class="si" d="M121.6 32.8 L97.2 8.4 L62.8 8.4 L38.4 32.8 L38.4 67.2 L62.8 91.6 L97.2 91.6 L121.6 67.2 Z"/>
+<path class="sa" d="M55.6 25.6 L45.6 50 L55.6 74.4 L80 84.4 L104.4 74.4 L114.4 50 L104.4 25.6 L80 15.6 Z"/>
+<path class="sa" d="M69.9 74.4 L90.1 74.4 L104.4 60.1 L104.4 39.9 L90.1 25.6 L69.9 25.6 L55.6 39.9 L55.6 60.1 Z"/>
+<path class="sa" d="M100.2 50 L94.3 35.7 L80 29.8 L65.7 35.7 L59.8 50 L65.7 64.3 L80 70.2 L94.3 64.3 Z"/>
+<path class="sa" d="M74.1 35.7 L65.7 44.1 L65.7 55.9 L74.1 64.3 L85.9 64.3 L94.3 55.9 L94.3 44.1 L85.9 35.7 Z"/>
+<path class="sa" d="M71.6 58.4 L80 61.8 L88.4 58.4 L91.8 50 L88.4 41.6 L80 38.2 L71.6 41.6 L68.2 50 Z"/>
+<path class="ft" d="M88.4 53.5 L88.4 46.5 L83.5 41.6 L76.5 41.6 L71.6 46.5 L71.6 53.5 L76.5 58.4 L83.5 58.4 Z"/>
+</svg></div><div>
+<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Only squares live on graph paper</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Draw a regular polygon so that all its corners are on crossings of the lines of graph paper. It is a square. A triangle with equal sides does not fit, nor a regular pentagon, nor a regular hexagon, nor any with more corners. Squares fit, and they may be tilted. The theorem even allows fractions as coordinates. In space it is false: there a triangle with equal sides can have whole-number corners.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Édouard Lucas proved in 1878 that the triangle and the hexagon do not fit. We read his two pages. W. Scherrer proved the rest in 1946. We could not open that paper, and know it from a later one that retells the proof.</p>
+<p>Check it at: <a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>; <a href="https://arxiv.org/abs/2005.13598">Dvornicich, Veneziano and Zannier</a>; <a href="https://eudml.org/doc/140442">W. Scherrer, 1946</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
+<p>Other Lean proofs: We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>1b5cf6dff2a5ebf68c08d65f54566463972c41a8fcdcdfc2c335eaa294e91319</code></dd></div>
+<div><dt>Fingerprint of the definitions in RegularPolygon.lean (SHA-256)</dt><dd><code>48e5e3c69c99ec3853bacea782f545d05a6583de343c2471ee46839a66fb5364</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 17:22 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: the tilted square with the corners (0, 0), (3, 1), (2, 4) and (−1, 3). If the coordinates need not be fractions, there is a regular polygon for every number of corners from 3 on. In space there is a triangle with whole-number corners.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/c7704759e10b79181f2c7704eb1f7070c2eec222/lean/LeanBoard/Scherrer/Attack.lean#L37">test 1</a>, <a href="https://github.com/8007342/lean/blob/c7704759e10b79181f2c7704eb1f7070c2eec222/lean/LeanBoard/Scherrer/Attack.lean#L96">test 2</a>, <a href="https://github.com/8007342/lean/blob/3ffc4b030c8c12f4df767e76186a6e0f87ef4c99/lean/LeanBoard/Scherrer/Test.lean#L72">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LatticePolygons.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/lattice-polygons/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>v</mi><mn>0</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>v</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>∈</mo><msup><mi>ℚ</mi><mn>2</mn></msup><mtext> </mtext><mtext>the corners of a regular polygon</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>n</mi><mo>=</mo><mn>4</mn></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>v_0, \dots, v_{n-1} \in \mathbb{Q}^2 \ \text{the corners of a regular polygon} \implies n = 4</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LatticePolygons.lean">É. Lucas, 1878, for 3 and 6 corners; W. Scherrer, 1946, for the rest; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>lattice_polygons</code></summary><div class="target" id="statement-LatticePolygons">
+<pre class="shiki stmt"><code><span class="h3">/-- **Only squares live on graph paper** (É. Lucas, 1878, for three and six corners; W. Scherrer, 1946, for the rest).</span>
+<span class="h3">Take a regular polygon in the plane: at least three different corners on a circle, and all sides equally long. Suppose</span>
+<span class="h3">that both coordinates of every corner are fractions. **Then it has four corners: it is a square.** Whole numbers are</span>
+<span class="h3">fractions too. So on the crossings of the lines on graph paper there is no regular polygon but the square: no triangle</span>
+<span class="h3">with equal sides, no regular pentagon, no regular hexagon.</span>
+
+<span class="h3">Squares do fit, tilted ones too: `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)`. Regular stars are included: the star with five</span>
+<span class="h3">points does not fit either. In space the theorem is false: the points `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)` are the</span>
+<span class="h3">corners of a triangle with equal sides. Our tests prove all this (`LeanBoard/Scherrer/Attack.lean` and `Test.lean`).</span>
+
+<span class="h3">Why is it true? For five corners, and for seven or more, one makes from a polygon on the crossings a smaller one of the</span>
+<span class="h3">same kind, also on crossings. That could go on for ever, but whole numbers cannot shrink for ever. For three and six</span>
+<span class="h3">corners the reason is that the square root of 3 is not a fraction. -/</span>
+<span class="h2">theorem</span><span class="h4"> lattice_polygons</span> {n : ℕ} [NeZero n] {v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)} (hv : IsRegularPolygon v)
+    (hq : ∀ k i, ∃ q : ℚ, v k i = q) : n = <span class="h1">4</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-RegularPolygon"><details class="decl" open><summary>Lean definition: <code>IsRegularPolygon</code></summary>
+<div class="target" id="decl-IsRegularPolygon"><pre class="shiki stmt"><code><span class="h3">/-- The points `v 0`, `v 1`, …, `v (n - 1)` of the plane are the corners of a regular polygon, one after the other:</span>
+<span class="h3">* there are at least three, and no two are the same;</span>
+<span class="h3">* all have the same distance from some point `c`, so they are on a circle;</span>
+<span class="h3">* all sides have the same length. In `Fin n` one counts in a circle: after the last corner `v (n - 1)` comes `v 0`.</span>
+
+<span class="h3">Regular stars, such as the star with five points, meet these conditions too, if one follows their long lines. Their</span>
+<span class="h3">corners are those of an ordinary regular polygon, in another order. -/</span>
+<span class="h2">def</span><span class="h4"> IsRegularPolygon</span> {n : ℕ} [NeZero n] (v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)) : <span class="h2">Prop</span> :=
+<span class="h1">  3</span> ≤ n ∧ (∀ j k, v j = v k → j = k) ∧ (∃ c, ∃ r : ℝ, ∀ k, dist (v k) c = r) ∧ ∃ s : ℝ, ∀ k, dist (v k) (v (k + <span class="h1">1</span>)) = s</code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 768 488" width="768" height="488" role="group" aria-label="Only squares live on graph paper: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="bar-tiling" data-b="lattice-polygons"><path d="M549.6 46C549.6 60 549.6 60 549.6 74"/></g>
+<g class="e logic" data-a="lattice-polygons" data-b="lattice-polygons.eq_four_of_rational"><path d="M549.6 118C549.6 132 549.7 132 549.7 146"/><path class="ah" d="M549.7 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.eq_four_of_rational" data-b="lattice-polygons.scherrer_regular_lattice_polygon"><path d="M549.7 174C549.7 188 428.6 188 428.6 202"/><path class="ah" d="M428.6 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.eq_four_of_rational" data-b="lattice-polygons.isRegularPolygon_iff"><path d="M549.7 174C549.7 188 671.1 188 671.1 202"/><path class="ah" d="M671.1 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.edges_of_polygon"><path d="M428.6 246C428.6 260 80 260 80 274"/><path class="ah" d="M80 274l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_five"><path d="M428.6 246C428.6 260 590 260 590 274"/><path class="ah" d="M590 274l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_ge_seven"><path d="M428.6 246C428.6 260 682 260 682 274V302C682 316 646 316 646 330"/><path class="ah" d="M646 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_six"><path d="M428.6 246C428.6 260 250 260 250 274"/><path class="ah" d="M250 274l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_three"><path d="M428.6 246C428.6 260 420 260 420 274"/><path class="ah" d="M420 274l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.edges_of_polygon" data-b="lattice-polygons.rot_ne_one"><path d="M80 302C80 316 80 316 80 330"/><path class="ah" d="M80 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.rot_ne_one" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M80 358C80 372 136 372 136 386"/><path class="ah" d="M136 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M590 302C590 316 526 316 526 330V358C526 372 306 372 306 386"/><path class="ah" d="M306 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSq_rot"><path d="M590 302C590 316 434 316 434 330"/><path class="ah" d="M434 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSq_toComplex"><path d="M590 302C590 316 540 316 540 330V358C540 372 476 372 476 386"/><path class="ah" d="M476 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.rot_pow_n"><path d="M590 302C590 316 554 316 554 330V358C554 372 646 372 646 386"/><path class="ah" d="M646 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.normSq_rot" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M434 358C434 372 136 372 136 386"/><path class="ah" d="M136 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M646 358C646 372 306 372 306 386"/><path class="ah" d="M306 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.normSq_toComplex"><path d="M646 358C646 372 476 372 476 386"/><path class="ah" d="M476 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M646 358C646 372 136 372 136 386"/><path class="ah" d="M136 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_six" data-b="lattice-polygons.not_rat_sqrt_three_div_two"><path d="M250 302C250 316 172 316 172 330V358C172 372 44 372 44 386V414C44 428 80 428 80 442"/><path class="ah" d="M80 442l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_six" data-b="lattice-polygons.sin_rat_of_edges"><path d="M250 302C250 316 264 316 264 330"/><path class="ah" d="M264 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M264 358C264 372 306 372 306 386"/><path class="ah" d="M306 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.normSq_toComplex"><path d="M264 358C264 372 476 372 476 386"/><path class="ah" d="M476 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M264 358C264 372 136 372 136 386"/><path class="ah" d="M136 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_three" data-b="lattice-polygons.not_rat_sqrt_three_div_two"><path d="M420 302C420 316 172 316 172 330V358C172 372 44 372 44 386V414C44 428 80 428 80 442"/><path class="ah" d="M80 442l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_three" data-b="lattice-polygons.sin_rat_of_edges"><path d="M420 302C420 316 264 316 264 330"/><path class="ah" d="M264 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.dist_eq_norm_toC"><path d="M671.1 230C671.1 252 697.5 252 697.5 274V302C697.5 316 738 316 738 330V358C738 372 738 372 738 386V414C738 428 348 428 348 442"/><path class="ah" d="M348 442l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.same_turn"><path d="M671.1 230C671.1 252 711.5 252 711.5 274V302C711.5 316 752 316 752 330V358C752 372 752 372 752 386V414C752 428 518 428 518 442"/><path class="ah" d="M518 442l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.toC_injective"><path d="M671.1 230C671.1 252 725.5 252 725.5 274V302C725.5 316 766 316 766 330V358C766 372 766 372 766 386V414C766 428 688 428 688 442"/><path class="ah" d="M688 442l-4 -7h8z"/></g>
+<a href="/p/bar-tiling/" class="n theorem away" data-n="bar-tiling"><rect x="470.6" y="2" width="158" height="44" rx="6"/><text x="549.6" y="21"><tspan x="549.6">Bars on a board</tspan><tspan class="sub" x="549.6" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-lattice_polygons" class="n theorem" data-n="lattice-polygons"><rect x="434.6" y="74" width="230" height="44" rx="6"/><text x="549.6" y="93"><tspan x="549.6">Only squares live on graph</tspan><tspan x="549.6" dy="16">paper</tspan></text></a>
+<a href="#decl-eq_four_of_rational" class="n lemma" data-n="lattice-polygons.eq_four_of_rational"><rect x="470.7" y="146" width="158" height="28" rx="6"/><text x="549.7" y="165" class="m"><tspan x="549.7">eq_four_of_rational</tspan></text></a>
+<a href="#decl-scherrer_regular_lattice_polygon" class="n lemma" data-n="lattice-polygons.scherrer_regular_lattice_polygon"><rect x="349.6" y="202" width="158" height="44" rx="6"/><text x="428.6" y="221" class="m"><tspan x="428.6">scherrer_regular_</tspan><tspan x="428.6" dy="16">lattice_polygon</tspan></text></a>
+<a href="#decl-edges_of_polygon" class="n lemma" data-n="lattice-polygons.edges_of_polygon"><rect x="1" y="274" width="158" height="28" rx="6"/><text x="80" y="293" class="m"><tspan x="80">edges_of_polygon</tspan></text></a>
+<a href="#decl-rot_ne_one" class="n lemma" data-n="lattice-polygons.rot_ne_one"><rect x="1" y="330" width="158" height="28" rx="6"/><text x="80" y="349" class="m"><tspan x="80">rot_ne_one</tspan></text></a>
+<a href="#decl-rot_eq_cos_sin" class="n lemma" data-n="lattice-polygons.rot_eq_cos_sin"><rect x="57" y="386" width="158" height="28" rx="6"/><text x="136" y="405" class="m"><tspan x="136">rot_eq_cos_sin</tspan></text></a>
+<a href="#decl-no_edges_five" class="n lemma" data-n="lattice-polygons.no_edges_five"><rect x="511" y="274" width="158" height="28" rx="6"/><text x="590" y="293" class="m"><tspan x="590">no_edges_five</tspan></text></a>
+<a href="#decl-normSqInt_pos_iff" class="n lemma" data-n="lattice-polygons.normSqInt_pos_iff"><rect x="227" y="386" width="158" height="28" rx="6"/><text x="306" y="405" class="m"><tspan x="306">normSqInt_pos_iff</tspan></text></a>
+<a href="#decl-normSq_rot" class="n lemma" data-n="lattice-polygons.normSq_rot"><rect x="355" y="330" width="158" height="28" rx="6"/><text x="434" y="349" class="m"><tspan x="434">normSq_rot</tspan></text></a>
+<a href="#decl-normSq_toComplex" class="n lemma" data-n="lattice-polygons.normSq_toComplex"><rect x="397" y="386" width="158" height="28" rx="6"/><text x="476" y="405" class="m"><tspan x="476">normSq_toComplex</tspan></text></a>
+<a href="#decl-rot_pow_n" class="n lemma" data-n="lattice-polygons.rot_pow_n"><rect x="567" y="386" width="158" height="28" rx="6"/><text x="646" y="405" class="m"><tspan x="646">rot_pow_n</tspan></text></a>
+<a href="#decl-no_edges_ge_seven" class="n lemma" data-n="lattice-polygons.no_edges_ge_seven"><rect x="567" y="330" width="158" height="28" rx="6"/><text x="646" y="349" class="m"><tspan x="646">no_edges_ge_seven</tspan></text></a>
+<a href="#decl-no_edges_six" class="n lemma" data-n="lattice-polygons.no_edges_six"><rect x="171" y="274" width="158" height="28" rx="6"/><text x="250" y="293" class="m"><tspan x="250">no_edges_six</tspan></text></a>
+<a href="#decl-not_rat_sqrt_three_div_two" class="n lemma" data-n="lattice-polygons.not_rat_sqrt_three_div_two"><rect x="1" y="442" width="158" height="44" rx="6"/><text x="80" y="461" class="m"><tspan x="80">not_rat_sqrt_three_</tspan><tspan x="80" dy="16">div_two</tspan></text></a>
+<a href="#decl-sin_rat_of_edges" class="n lemma" data-n="lattice-polygons.sin_rat_of_edges"><rect x="185" y="330" width="158" height="28" rx="6"/><text x="264" y="349" class="m"><tspan x="264">sin_rat_of_edges</tspan></text></a>
+<a href="#decl-no_edges_three" class="n lemma" data-n="lattice-polygons.no_edges_three"><rect x="341" y="274" width="158" height="28" rx="6"/><text x="420" y="293" class="m"><tspan x="420">no_edges_three</tspan></text></a>
+<a href="#decl-isRegularPolygon_iff" class="n lemma" data-n="lattice-polygons.isRegularPolygon_iff"><rect x="592.1" y="202" width="158" height="28" rx="6"/><text x="671.1" y="221" class="m"><tspan x="671.1">isRegularPolygon_iff</tspan></text></a>
+<a href="#decl-dist_eq_norm_toC" class="n lemma" data-n="lattice-polygons.dist_eq_norm_toC"><rect x="269" y="442" width="158" height="28" rx="6"/><text x="348" y="461" class="m"><tspan x="348">dist_eq_norm_toC</tspan></text></a>
+<a href="#decl-same_turn" class="n lemma" data-n="lattice-polygons.same_turn"><rect x="439" y="442" width="158" height="28" rx="6"/><text x="518" y="461" class="m"><tspan x="518">same_turn</tspan></text></a>
+<a href="#decl-toC_injective" class="n lemma" data-n="lattice-polygons.toC_injective"><rect x="609" y="442" width="158" height="28" rx="6"/><text x="688" y="461" class="m"><tspan x="688">toC_injective</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 280 1216" width="280" height="1216" role="group" aria-label="Only squares live on graph paper: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="bar-tiling" data-b="lattice-polygons"><path d="M164 46C164 60 164 60 164 74"/></g>
+<g class="e logic" data-a="lattice-polygons" data-b="lattice-polygons.eq_four_of_rational"><path d="M164 118C164 132 182.9 132 182.9 146"/><path class="ah" d="M182.9 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.eq_four_of_rational" data-b="lattice-polygons.scherrer_regular_lattice_polygon"><path d="M182.9 174C182.9 188 147.9 188 147.9 202"/><path class="ah" d="M147.9 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.eq_four_of_rational" data-b="lattice-polygons.isRegularPolygon_iff"><path d="M182.9 174C182.9 188 236.9 188 236.9 202V246C236.9 260 250.6 260 250.6 274V302C250.6 316 264.3 316 264.3 330V358C264.3 372 278 372 278 386V414C278 428 278 428 278 442V470C278 484 271 484 271 498V526C271 540 264 540 264 554V582C264 596 250 596 250 610V638C250 652 236 652 236 666V694C236 708 203 708 203 722"/><path class="ah" d="M203 722l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.edges_of_polygon"><path d="M147.9 246C147.9 260 77 260 77 274"/><path class="ah" d="M77 274l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_five"><path d="M147.9 246C147.9 260 166 260 166 274V302C166 316 91 316 91 330"/><path class="ah" d="M91 330l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_ge_seven"><path d="M147.9 246C147.9 260 180 260 180 274V302C180 316 180 316 180 330V358C180 372 72 372 72 386V414C72 428 58 428 58 442V470C58 484 208 484 208 498V526C208 540 208 540 208 554V582C208 596 119 596 119 610"/><path class="ah" d="M119 610l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_six"><path d="M147.9 246C147.9 260 194 260 194 274V302C194 316 194 316 194 330V358C194 372 175 372 175 386"/><path class="ah" d="M175 386l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.scherrer_regular_lattice_polygon" data-b="lattice-polygons.no_edges_three"><path d="M147.9 246C147.9 260 208 260 208 274V302C208 316 236 316 236 330V358C236 372 264 372 264 386V414C264 428 175 428 175 442"/><path class="ah" d="M175 442l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.edges_of_polygon" data-b="lattice-polygons.rot_ne_one"><path d="M77 302C77 316 2 316 2 330V358C2 372 44 372 44 386V414C44 428 30 428 30 442V470C30 484 105 484 105 498"/><path class="ah" d="M105 498l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.rot_ne_one" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M105 526C105 540 30 540 30 554V582C30 596 30 596 30 610V638C30 652 30 652 30 666V694C30 708 78.6 708 78.6 722V750C78.6 764 105 764 105 778"/><path class="ah" d="M105 778l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M91 358C91 372 86 372 86 386V414C86 428 86 428 86 442V470C86 484 236 484 236 498V526C236 540 236 540 236 554V582C236 596 222 596 222 610V638C222 652 208 652 208 666V694C208 708 100 708 100 722V750C100 764 194 764 194 778V806C194 820 140.2 820 140.2 834"/><path class="ah" d="M140.2 834l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSq_rot"><path d="M91 358C91 372 58 372 58 386V414C58 428 44 428 44 442V470C44 484 194 484 194 498V526C194 540 119 540 119 554"/><path class="ah" d="M119 554l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.normSq_toComplex"><path d="M91 358C91 372 30 372 30 386V414C30 428 16 428 16 442V470C16 484 16 484 16 498V526C16 540 16 540 16 554V582C16 596 16 596 16 610V638C16 652 16 652 16 666V694C16 708 33.2 708 33.2 722V750C33.2 764 16 764 16 778V806C16 820 51.2 820 51.2 834V862C51.2 876 91 876 91 890"/><path class="ah" d="M91 890l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_five" data-b="lattice-polygons.rot_pow_n"><path d="M91 358C91 372 16 372 16 386V414C16 428 2 428 2 442V470C2 484 2 484 2 498V526C2 540 2 540 2 554V582C2 596 2 596 2 610V638C2 652 2 652 2 666V694C2 708 2 708 2 722V750C2 764 2 764 2 778V806C2 820 2 820 2 834V862C2 876 2 876 2 890V918C2 932 77 932 77 946"/><path class="ah" d="M77 946l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.normSq_rot" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M119 582C119 596 30 596 30 610V638C30 652 30 652 30 666V694C30 708 78.6 708 78.6 722V750C78.6 764 105 764 105 778"/><path class="ah" d="M105 778l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M119 638C119 652 208 652 208 666V694C208 708 100 708 100 722V750C100 764 194 764 194 778V806C194 820 140.2 820 140.2 834"/><path class="ah" d="M140.2 834l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.normSq_toComplex"><path d="M119 638C119 652 16 652 16 666V694C16 708 33.2 708 33.2 722V750C33.2 764 16 764 16 778V806C16 820 51.2 820 51.2 834V862C51.2 876 91 876 91 890"/><path class="ah" d="M91 890l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_ge_seven" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M119 638C119 652 30 652 30 666V694C30 708 78.6 708 78.6 722V750C78.6 764 105 764 105 778"/><path class="ah" d="M105 778l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_six" data-b="lattice-polygons.not_rat_sqrt_three_div_two"><path d="M175 414C175 428 264 428 264 442V470C264 484 250 484 250 498V526C250 540 250 540 250 554V582C250 596 236 596 236 610V638C236 652 222 652 222 666V694C222 708 114 708 114 722V750C114 764 208 764 208 778V806C208 820 229.2 820 229.2 834V862C229.2 876 201.1 876 201.1 890V918C201.1 932 173.1 932 173.1 946V974C173.1 988 145.1 988 145.1 1002"/><path class="ah" d="M145.1 1002l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_six" data-b="lattice-polygons.sin_rat_of_edges"><path d="M175 414C175 428 72 428 72 442V470C72 484 222 484 222 498V526C222 540 222 540 222 554V582C222 596 208 596 208 610V638C208 652 119 652 119 666"/><path class="ah" d="M119 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.normSqInt_pos_iff"><path d="M119 694C119 708 100 708 100 722V750C100 764 194 764 194 778V806C194 820 140.2 820 140.2 834"/><path class="ah" d="M140.2 834l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.normSq_toComplex"><path d="M119 694C119 708 33.2 708 33.2 722V750C33.2 764 16 764 16 778V806C16 820 51.2 820 51.2 834V862C51.2 876 91 876 91 890"/><path class="ah" d="M91 890l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.sin_rat_of_edges" data-b="lattice-polygons.rot_eq_cos_sin"><path d="M119 694C119 708 78.6 708 78.6 722V750C78.6 764 105 764 105 778"/><path class="ah" d="M105 778l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_three" data-b="lattice-polygons.not_rat_sqrt_three_div_two"><path d="M175 470C175 484 250 484 250 498V526C250 540 250 540 250 554V582C250 596 236 596 236 610V638C236 652 222 652 222 666V694C222 708 114 708 114 722V750C114 764 208 764 208 778V806C208 820 229.2 820 229.2 834V862C229.2 876 201.1 876 201.1 890V918C201.1 932 173.1 932 173.1 946V974C173.1 988 145.1 988 145.1 1002"/><path class="ah" d="M145.1 1002l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.no_edges_three" data-b="lattice-polygons.sin_rat_of_edges"><path d="M175 470C175 484 222 484 222 498V526C222 540 222 540 222 554V582C222 596 208 596 208 610V638C208 652 119 652 119 666"/><path class="ah" d="M119 666l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.dist_eq_norm_toC"><path d="M203 750C203 764 222 764 222 778V806C222 820 243.2 820 243.2 834V862C243.2 876 240.1 876 240.1 890V918C240.1 932 237.1 932 237.1 946V974C237.1 988 234.1 988 234.1 1002V1046C234.1 1060 175 1060 175 1074"/><path class="ah" d="M175 1074l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.same_turn"><path d="M203 750C203 764 236 764 236 778V806C236 820 257.2 820 257.2 834V862C257.2 876 258.9 876 258.9 890V918C258.9 932 260.6 932 260.6 946V974C260.6 988 262.3 988 262.3 1002V1046C262.3 1060 264 1060 264 1074V1102C264 1116 189 1116 189 1130"/><path class="ah" d="M189 1130l-4 -7h8z"/></g>
+<g class="e logic" data-a="lattice-polygons.isRegularPolygon_iff" data-b="lattice-polygons.toC_injective"><path d="M203 750C203 764 250 764 250 778V806C250 820 271.2 820 271.2 834V862C271.2 876 272.9 876 272.9 890V918C272.9 932 274.6 932 274.6 946V974C274.6 988 276.3 988 276.3 1002V1046C276.3 1060 278 1060 278 1074V1102C278 1116 278 1116 278 1130V1158C278 1172 203 1172 203 1186"/><path class="ah" d="M203 1186l-4 -7h8z"/></g>
+<a href="/p/bar-tiling/" class="n theorem away" data-n="bar-tiling"><rect x="88" y="2" width="152" height="44" rx="6"/><text x="164" y="21"><tspan x="164">Bars on a board</tspan><tspan class="sub" x="164" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-lattice_polygons" class="n theorem" data-n="lattice-polygons"><rect x="49" y="74" width="230" height="44" rx="6"/><text x="164" y="93"><tspan x="164">Only squares live on graph</tspan><tspan x="164" dy="16">paper</tspan></text></a>
+<a href="#decl-eq_four_of_rational" class="n lemma" data-n="lattice-polygons.eq_four_of_rational"><rect x="106.9" y="146" width="152" height="28" rx="6"/><text x="182.9" y="165" class="m"><tspan x="182.9">eq_four_of_rational</tspan></text></a>
+<a href="#decl-scherrer_regular_lattice_polygon" class="n lemma" data-n="lattice-polygons.scherrer_regular_lattice_polygon"><rect x="71.9" y="202" width="152" height="44" rx="6"/><text x="147.9" y="221" class="m"><tspan x="147.9">scherrer_regular_</tspan><tspan x="147.9" dy="16">lattice_polygon</tspan></text></a>
+<a href="#decl-edges_of_polygon" class="n lemma" data-n="lattice-polygons.edges_of_polygon"><rect x="1" y="274" width="152" height="28" rx="6"/><text x="77" y="293" class="m"><tspan x="77">edges_of_polygon</tspan></text></a>
+<a href="#decl-rot_ne_one" class="n lemma" data-n="lattice-polygons.rot_ne_one"><rect x="29" y="498" width="152" height="28" rx="6"/><text x="105" y="517" class="m"><tspan x="105">rot_ne_one</tspan></text></a>
+<a href="#decl-rot_eq_cos_sin" class="n lemma" data-n="lattice-polygons.rot_eq_cos_sin"><rect x="29" y="778" width="152" height="28" rx="6"/><text x="105" y="797" class="m"><tspan x="105">rot_eq_cos_sin</tspan></text></a>
+<a href="#decl-no_edges_five" class="n lemma" data-n="lattice-polygons.no_edges_five"><rect x="15" y="330" width="152" height="28" rx="6"/><text x="91" y="349" class="m"><tspan x="91">no_edges_five</tspan></text></a>
+<a href="#decl-normSqInt_pos_iff" class="n lemma" data-n="lattice-polygons.normSqInt_pos_iff"><rect x="64.2" y="834" width="152" height="28" rx="6"/><text x="140.2" y="853" class="m"><tspan x="140.2">normSqInt_pos_iff</tspan></text></a>
+<a href="#decl-normSq_rot" class="n lemma" data-n="lattice-polygons.normSq_rot"><rect x="43" y="554" width="152" height="28" rx="6"/><text x="119" y="573" class="m"><tspan x="119">normSq_rot</tspan></text></a>
+<a href="#decl-normSq_toComplex" class="n lemma" data-n="lattice-polygons.normSq_toComplex"><rect x="15" y="890" width="152" height="28" rx="6"/><text x="91" y="909" class="m"><tspan x="91">normSq_toComplex</tspan></text></a>
+<a href="#decl-rot_pow_n" class="n lemma" data-n="lattice-polygons.rot_pow_n"><rect x="1" y="946" width="152" height="28" rx="6"/><text x="77" y="965" class="m"><tspan x="77">rot_pow_n</tspan></text></a>
+<a href="#decl-no_edges_ge_seven" class="n lemma" data-n="lattice-polygons.no_edges_ge_seven"><rect x="43" y="610" width="152" height="28" rx="6"/><text x="119" y="629" class="m"><tspan x="119">no_edges_ge_seven</tspan></text></a>
+<a href="#decl-no_edges_six" class="n lemma" data-n="lattice-polygons.no_edges_six"><rect x="99" y="386" width="152" height="28" rx="6"/><text x="175" y="405" class="m"><tspan x="175">no_edges_six</tspan></text></a>
+<a href="#decl-not_rat_sqrt_three_div_two" class="n lemma" data-n="lattice-polygons.not_rat_sqrt_three_div_two"><rect x="69.1" y="1002" width="152" height="44" rx="6"/><text x="145.1" y="1021" class="m"><tspan x="145.1">not_rat_sqrt_three_</tspan><tspan x="145.1" dy="16">div_two</tspan></text></a>
+<a href="#decl-sin_rat_of_edges" class="n lemma" data-n="lattice-polygons.sin_rat_of_edges"><rect x="43" y="666" width="152" height="28" rx="6"/><text x="119" y="685" class="m"><tspan x="119">sin_rat_of_edges</tspan></text></a>
+<a href="#decl-no_edges_three" class="n lemma" data-n="lattice-polygons.no_edges_three"><rect x="99" y="442" width="152" height="28" rx="6"/><text x="175" y="461" class="m"><tspan x="175">no_edges_three</tspan></text></a>
+<a href="#decl-isRegularPolygon_iff" class="n lemma" data-n="lattice-polygons.isRegularPolygon_iff"><rect x="127" y="722" width="152" height="28" rx="6"/><text x="203" y="741" class="m"><tspan x="203">isRegularPolygon_iff</tspan></text></a>
+<a href="#decl-dist_eq_norm_toC" class="n lemma" data-n="lattice-polygons.dist_eq_norm_toC"><rect x="99" y="1074" width="152" height="28" rx="6"/><text x="175" y="1093" class="m"><tspan x="175">dist_eq_norm_toC</tspan></text></a>
+<a href="#decl-same_turn" class="n lemma" data-n="lattice-polygons.same_turn"><rect x="113" y="1130" width="152" height="28" rx="6"/><text x="189" y="1149" class="m"><tspan x="189">same_turn</tspan></text></a>
+<a href="#decl-toC_injective" class="n lemma" data-n="lattice-polygons.toC_injective"><rect x="127" y="1186" width="152" height="28" rx="6"/><text x="203" y="1205" class="m"><tspan x="203">toC_injective</tspan></text></a></g></svg></div>
+<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (19 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#lattice-polygons">Walk through the whole graph</a>, with 3 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Take a sheet of graph paper. Choose crossings of the lines as corners. Which regular polygons can you draw? <strong>Only squares.</strong> No triangle with equal sides fits, no regular pentagon, no regular hexagon, and none with more corners.</p>
+<p>The theorem says a little more. The coordinates of the corners may be fractions, and not only whole numbers.</p>
+<p>This is known mathematics. Édouard Lucas proved it for <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-lucas" title="Paper or source: Édouard Lucas, 1878">the triangle and the hexagon</button> in 1878. W. Scherrer did the rest in 1946. We could not open Scherrer's paper. We know it from <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-retold" title="Paper or source: Dvornicich, Veneziano and Zannier">a later one</button> that retells the proof. In Lean we found no earlier proof on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>What is a regular polygon? <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Our definition uses distances only. There are at least three corners, all different. They are on one circle. And all sides have the same length, also the one from the last corner to the first.</p>
+<p>Lean proves that this is the same as turning one point round a centre. The turn is always the same, and after <math><mi>n</mi></math> turns the point is back, and not before.</p>
+<p>Squares do fit, and they may be tilted. An example has the corners <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>, <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>, <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2,4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mn>1,3</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>isRegularPolygon_iff</code></summary>
+<div class="target" id="decl-isRegularPolygon_iff"><pre class="shiki stmt"><code><span class="h3">/-- **What the definition means**: the corners are `c + ζ^k z`, where `ζ` is a turn that is back after `n` times and not</span>
+<span class="h3">before. -/</span>
+<span class="h2">theorem</span><span class="h4"> isRegularPolygon_iff</span> {n : ℕ} [NeZero n] (v : Fin n → E) : IsRegularPolygon v ↔
+<span class="h1">    3</span> ≤ n ∧ ∃ c z ζ : ℂ, z ≠ <span class="h1">0</span> ∧ IsPrimitiveRoot ζ n ∧ ∀ k, toC (v k) = c + ζ ^ (k : ℕ) * z := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><details class="pf"><summary>Lean proof, 62 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-isRegularPolygon_iff"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of isRegularPolygon_iff"><code>  constructor
+  · rintro ⟨hn, hinj, ⟨c, r, hc⟩, s, hs⟩
+    refine ⟨hn, ?_⟩
+    set y : Fin n → ℂ := <span class="h2">fun</span> k => toC (v k) - toC c <span class="h2">with</span> hy
+<span class="h2">    have</span> yn : ∀ k, ‖y k‖ = r := <span class="h2">fun</span> k => <span class="h2">by</span> rw [← hc k, dist_eq_norm_toC]
+<span class="h2">    have</span> yinj : ∀ j k, y j = y k → j = k := <span class="h2">fun</span> j k h => hinj j k (toC_injective (sub_left_injective h))
+<span class="h2">    have</span> cast0 : ∀ m : ℕ, ((m : ℕ) : Fin n) = <span class="h1">0</span> ↔ n ∣ m := <span class="h2">fun</span> m => Fin.natCast_eq_zero
+<span class="h2">    have</span> hr : r ≠ <span class="h1">0</span> := <span class="h2">fun</span> h0 => <span class="h2">by</span>
+<span class="h2">      have</span> h1 : ((<span class="h1">1</span> : ℕ) : Fin n) = <span class="h1">0</span> := yinj _ _ (<span class="h2">by</span>
+        rw [norm_eq_zero.<span class="h1">1</span> ((yn _).trans h0), norm_eq_zero.<span class="h1">1</span> ((yn <span class="h1">0</span>).trans h0)])
+<span class="h2">      have</span> := Nat.le_of_dvd one_pos ((cast0 <span class="h1">1</span>).<span class="h1">1</span> h1)
+      omega
+<span class="h2">    have</span> y0 : ∀ k, y k ≠ <span class="h1">0</span> := <span class="h2">fun</span> k h => hr (<span class="h2">by</span> rw [← yn k, h, norm_zero])
+<span class="h2">    have</span> step : ∀ k, y (k + <span class="h1">1</span> + <span class="h1">1</span>) * y k = y (k + <span class="h1">1</span>) * y (k + <span class="h1">1</span>) := <span class="h2">fun</span> k => <span class="h2">by</span>
+      refine same_turn hr (yn _) (yn _) (yn _) ?_ <span class="h2">fun</span> h => ?_
+      · simp only [hy, sub_sub_sub_cancel_right]
+        rw [← dist_eq_norm_toC, ← dist_eq_norm_toC, hs, hs]
+      · <span class="h2">have</span> h1 := yinj _ _ h
+<span class="h2">        have</span> h2 : ((<span class="h1">2</span> : ℕ) : Fin n) = <span class="h1">0</span> := <span class="h2">by</span>
+<span class="h2">          have</span> h3 : k + (<span class="h1">1</span> + <span class="h1">1</span>) = k + <span class="h1">0</span> := <span class="h2">by</span> rw [← add_assoc, h1, add_zero]
+<span class="h2">          have</span> h4 := add_left_cancel h3
+          push_cast
+          rw [← h4]
+          exact one_add_one_eq_two.symm
+<span class="h2">        have</span> := Nat.le_of_dvd two_pos ((cast0 <span class="h1">2</span>).<span class="h1">1</span> h2)
+        omega
+    set ζ := y <span class="h1">1</span> / y <span class="h1">0</span><span class="h2"> with</span> hζ
+<span class="h2">    have</span> pw : ∀ m : ℕ, y (m : Fin n) = ζ ^ m * y <span class="h1">0</span> ∧ y ((m + <span class="h1">1</span> : ℕ) : Fin n) = ζ ^ (m + <span class="h1">1</span>) * y <span class="h1">0</span> := <span class="h2">fun</span> m => <span class="h2">by</span>
+      induction m <span class="h2">with</span>
+      | zero =>
+          refine ⟨<span class="h2">by</span> simp, ?_⟩
+          rw [zero_add, pow_one, hζ, div_mul_cancel₀ _ (y0 <span class="h1">0</span>), Nat.cast_one]
+      | succ m ih =>
+          refine ⟨ih.<span class="h1">2</span>, ?_⟩
+<span class="h2">          have</span> h1 := step (m : Fin n)
+          rw [← Nat.cast_succ, ← Nat.cast_succ, Nat.succ_eq_add_one, Nat.succ_eq_add_one, ih.<span class="h1">1</span>, ih.<span class="h1">2</span>] at h1
+<span class="h2">          have</span> hz : ζ ≠ <span class="h1">0</span> := div_ne_zero (y0 <span class="h1">1</span>) (y0 <span class="h1">0</span>)
+          refine mul_right_cancel₀ (mul_ne_zero (pow_ne_zero m hz) (y0 <span class="h1">0</span>)) (h1.trans ?_)
+          ring
+    refine ⟨toC c, y <span class="h1">0</span>, ζ, y0 <span class="h1">0</span>, ⟨?_, <span class="h2">fun</span> m hm => ?_⟩, <span class="h2">fun</span> k => ?_⟩
+    · <span class="h2">have</span> h1 := (pw n).<span class="h1">1</span>
+      rw [(cast0 n).<span class="h1">2</span> dvd_rfl] at h1
+      exact mul_right_cancel₀ (y0 <span class="h1">0</span>) (<span class="h2">by</span> rw [← h1, one_mul])
+    · exact (cast0 m).<span class="h1">1</span> (yinj _ _ (<span class="h2">by</span> rw [(pw m).<span class="h1">1</span>, hm, one_mul]))
+    · <span class="h2">have</span> h1 := (pw k).<span class="h1">1</span>
+      rw [Fin.cast_val_eq_self] at h1
+      rw [← h1]
+      simp [hy]
+  · rintro ⟨hn, c, z, ζ, hz, hζ, hv⟩
+<span class="h2">    have</span> h1 : ‖ζ‖ = <span class="h1">1</span> := hζ.norm'_eq_one (<span class="h2">by</span> omega)
+    refine ⟨hn, <span class="h2">fun</span> j k h => ?_, ⟨!₂[c.re, c.im], ‖z‖, <span class="h2">fun</span> k => ?_⟩, ‖(<span class="h1">1</span> - ζ) * z‖, <span class="h2">fun</span> k => ?_⟩
+    · <span class="h2">have</span> h2 := congrArg toC h
+      rw [hv, hv] at h2
+      exact Fin.ext (hζ.pow_inj j.<span class="h1">2</span> k.<span class="h1">2</span> (mul_right_cancel₀ hz (add_left_cancel h2)))
+    · <span class="h2">have</span> hc : toC !₂[c.re, c.im] = c := <span class="h2">by</span> apply Complex.ext &#x3C;;> simp [toC]
+      rw [dist_eq_norm_toC, hc, hv, add_sub_cancel_left, norm_mul, norm_pow, h1, one_pow, one_mul]
+    · <span class="h2">have</span> h2 : ζ ^ ((k + <span class="h1">1</span> : Fin n) : ℕ) = ζ ^ ((k : ℕ) + <span class="h1">1</span>) := <span class="h2">by</span>
+<span class="h2">        have</span> e : k + <span class="h1">1</span> = (((k : ℕ) + <span class="h1">1</span> : ℕ) : Fin n) := <span class="h2">by</span>
+          rw [Nat.cast_add, Fin.cast_val_eq_self, Nat.cast_one]
+        rw [e, Fin.val_natCast, ← pow_eq_pow_mod _ hζ.pow_eq_one]
+      rw [dist_eq_norm_toC, hv, hv, h2, <span class="h2">show</span> c + ζ ^ (k : ℕ) * z - (c + ζ ^ ((k : ℕ) + <span class="h1">1</span>) * z) =
+        ζ ^ (k : ℕ) * ((<span class="h1">1</span> - ζ) * z) <span class="h2">by</span> ring, norm_mul, norm_pow, h1, one_pow, one_mul]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-dist_eq_norm_toC" title="Lean lemma, proved here: dist_eq_norm_toC"><code>dist_eq_norm_toC</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC_injective" title="Lean lemma, proved here: toC_injective"><code>toC_injective</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-same_turn" title="Lean lemma, proved here: same_turn"><code>same_turn</code></button></p><p class="small"><a href="#lean-Regular">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>The sides become corners <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Suppose a regular polygon had all corners on crossings. Go round it, and take each side as an arrow. An arrow says how far to go to the right and how far up. Both are whole numbers.</p>
+<p>Now let all arrows start at one point, a crossing. Then their tips are on crossings too. And the tips are the corners of a new regular polygon with the same number of sides.</p><figure><svg viewBox="0 0 310 180" role="img" aria-label="Left, a regular octagon whose eight sides are arrows. Right, the same eight arrows start at one point, and their tips, joined by dashed lines, are the corners of a smaller regular octagon.">
+<g class="arrow"><path d="M137 103.3 L137 52.7"/><path d="M141.2 59.7 L137 52.7 L132.8 59.7"/></g>
+<g class="arrow"><path d="M137 52.7 L101.3 17"/><path d="M109.2 19 L101.3 17 L103.2 24.9"/></g>
+<g class="arrow"><path d="M101.3 17 L50.7 17"/><path d="M57.7 12.8 L50.7 17 L57.7 21.2"/></g>
+<g class="arrow"><path d="M50.7 17 L15 52.7"/><path d="M17 44.8 L15 52.7 L22.9 50.8"/></g>
+<g class="arrow"><path d="M15 52.7 L15 103.3"/><path d="M10.8 96.3 L15 103.3 L19.2 96.3"/></g>
+<g class="arrow"><path d="M15 103.3 L50.7 139"/><path d="M42.8 137 L50.7 139 L48.8 131.1"/></g>
+<g class="arrow"><path d="M50.7 139 L101.3 139"/><path d="M94.3 143.2 L101.3 139 L94.3 134.8"/></g>
+<g class="arrow"><path d="M101.3 139 L137 103.3"/><path d="M135 111.2 L137 103.3 L129.1 105.2"/></g>
+<g class="arrow dashed"><path d="M232 27.5 L196.3 42.3 L181.5 78 L196.3 113.7 L232 128.5 L267.7 113.7 L282.5 78 L267.7 42.3 Z"/></g>
+<g class="arrow"><path d="M232 78 L232 27.5"/><path d="M236.2 34.5 L232 27.5 L227.8 34.5"/></g>
+<g class="arrow"><path d="M232 78 L196.3 42.3"/><path d="M204.2 44.3 L196.3 42.3 L198.3 50.2"/></g>
+<g class="arrow"><path d="M232 78 L181.5 78"/><path d="M188.5 73.8 L181.5 78 L188.5 82.2"/></g>
+<g class="arrow"><path d="M232 78 L196.3 113.7"/><path d="M198.3 105.8 L196.3 113.7 L204.2 111.7"/></g>
+<g class="arrow"><path d="M232 78 L232 128.5"/><path d="M227.8 121.5 L232 128.5 L236.2 121.5"/></g>
+<g class="arrow"><path d="M232 78 L267.7 113.7"/><path d="M259.8 111.7 L267.7 113.7 L265.7 105.8"/></g>
+<g class="arrow"><path d="M232 78 L282.5 78"/><path d="M275.5 82.2 L282.5 78 L275.5 73.8"/></g>
+<g class="arrow"><path d="M232 78 L267.7 42.3"/><path d="M265.7 50.2 L267.7 42.3 L259.8 44.3"/></g>
+<text x="76" y="170" text-anchor="middle">the sides as arrows</text>
+<text x="232" y="170" text-anchor="middle">from one point</text>
+</svg>
+<figcaption>An octagon as an example. If the corners on the left are crossings, then each arrow goes a whole number of squares. So the corners on the right are crossings too. The new side is about 0.77 of the old one.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>edges_of_polygon</code></summary>
+<div class="target" id="decl-edges_of_polygon"><pre class="shiki stmt"><code><span class="h3">/-- Convert a regular lattice polygon into its cyclic sequence of consecutive edge vectors. -/</span>
+<span class="h2">theorem</span><span class="h4"> edges_of_polygon</span> {n : ℕ} {v : Fin n → ℤ × ℤ} (h : IsRegularLatticePolygon n v) :
+    ∃ σ : ℝ, (σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) ∧ ∃ e : ZMod n → ℤ × ℤ, IsRegularLatticeEdges n σ e := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticePolygon" title="Lean definition: IsRegularLatticePolygon"><code>IsRegularLatticePolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 63 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-edges_of_polygon"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of edges_of_polygon"><code>  obtain ⟨hn, c, R, hR, θ₀, σ, hσ, hv⟩ := h
+<span class="h2">  have</span> hn0 : n ≠ <span class="h1">0</span> := <span class="h2">by</span> omega
+<span class="h2">  haveI</span> : NeZero n := ⟨hn0⟩
+<span class="h2">  have</span> hone : (<span class="h1">1</span> : ZMod n).val = <span class="h1">1</span> := ZMod.val_one'' (<span class="h2">by</span> omega)
+<span class="h2">  let</span> f : Fin n → ℤ × ℤ := <span class="h2">fun</span> k =>
+    ((v ⟨(k.val + <span class="h1">1</span>) % n, Nat.mod_lt _ (<span class="h2">by</span> omega)⟩).<span class="h1">1</span> - (v k).<span class="h1">1</span>,
+     (v ⟨(k.val + <span class="h1">1</span>) % n, Nat.mod_lt _ (<span class="h2">by</span> omega)⟩).<span class="h1">2</span> - (v k).<span class="h1">2</span>)
+<span class="h2">  let</span> e : ZMod n → ℤ × ℤ := <span class="h2">fun</span> k => f ⟨k.val, k.val_lt⟩
+<span class="h2">  let</span> w : ZMod n → ℂ := <span class="h2">fun</span> k =>
+    (R : ℂ) * Complex.exp (((θ₀ + σ * (<span class="h1">2</span> * Real.pi * (k.val : ℝ) / n) : ℝ) : ℂ) * Complex.I)
+<span class="h2">  have</span> hw_eq : ∀ k : ZMod n, toComplex (v ⟨k.val, k.val_lt⟩) = (⟨c.<span class="h1">1</span>, c.<span class="h1">2</span>⟩ : ℂ) + w k := <span class="h2">by</span>
+    intro k
+<span class="h2">    have</span> ⟨h1, h2⟩ := hv ⟨k.val, k.val_lt⟩
+    dsimp only [Fin.val_mk] at h1 h2
+    apply Complex.ext
+    · simp only [toComplex_re, Complex.add_re, w, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
+        Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, zero_mul, sub_zero]
+      exact h1
+    · simp only [toComplex_im, Complex.add_im, w, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
+        Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, zero_mul, add_zero]
+      exact h2
+<span class="h2">  have</span> hw_step : ∀ k : ZMod n, w (k + <span class="h1">1</span>) = rot n σ * w k := <span class="h2">by</span>
+    intro k
+<span class="h2">    have</span> hval : (k + <span class="h1">1</span>).val = (k.val + <span class="h1">1</span>) % n := <span class="h2">by</span>
+      rw [ZMod.val_add, hone]
+<span class="h2">    have</span> hexp : Complex.exp (((θ₀ + σ * (<span class="h1">2</span> * Real.pi * ((k + <span class="h1">1</span>).val : ℝ) / n) : ℝ) : ℂ) * Complex.I) =
+        rot n σ * Complex.exp (((θ₀ + σ * (<span class="h1">2</span> * Real.pi * (k.val : ℝ) / n) : ℝ) : ℂ) * Complex.I) := <span class="h2">by</span>
+      unfold rot
+      rw [← Complex.exp_add, hval]
+      by_cases hlt : k.val + <span class="h1">1</span> &#x3C; n
+      · rw [Nat.mod_eq_of_lt hlt]
+        congr <span class="h1">1</span>; push_cast; ring
+      · <span class="h2">have</span> heq : k.val + <span class="h1">1</span> = n := <span class="h2">by</span><span class="h2"> have</span> := k.val_lt; omega
+        rw [heq, Nat.mod_self]
+<span class="h2">        have</span> hnC : (n : ℂ) ≠ <span class="h1">0</span> := Nat.cast_ne_zero.mpr hn0
+<span class="h2">        have</span> hkC : (k.val : ℂ) = n - <span class="h1">1</span> := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> omega : (k.val : ℤ) = n - <span class="h1">1</span>)
+<span class="h2">        have</span> hdiff : ((θ₀ + σ * (<span class="h1">2</span> * Real.pi * ((<span class="h1">0</span> : ℕ) : ℝ) / n) : ℝ) : ℂ) * Complex.I =
+            ((σ * (<span class="h1">2</span> * Real.pi / n) : ℝ) : ℂ) * Complex.I +
+              ((θ₀ + σ * (<span class="h1">2</span> * Real.pi * (k.val : ℝ) / n) : ℝ) : ℂ) * Complex.I -
+              (σ : ℂ) * (<span class="h1">2</span> * Real.pi * Complex.I) := <span class="h2">by</span>
+          push_cast; rw [hkC]; field_simp; ring
+        rw [hdiff, Complex.exp_sub]
+        rcases hσ <span class="h2">with</span> rfl | rfl &#x3C;;> simp [Complex.exp_neg, Complex.exp_two_pi_mul_I]
+    dsimp only [w]
+    rw [hexp]; ring
+<span class="h2">  have</span> he_eq : ∀ k : ZMod n, toComplex (e k) = (rot n σ - <span class="h1">1</span>) * w k := <span class="h2">by</span>
+    intro k
+<span class="h2">    have</span> hidx : (⟨(k.val + <span class="h1">1</span>) % n, Nat.mod_lt _ (<span class="h2">by</span> omega)⟩ : Fin n) = ⟨(k + <span class="h1">1</span>).val, (k + <span class="h1">1</span>).val_lt⟩ := <span class="h2">by</span>
+      ext; simp [ZMod.val_add, hone]
+<span class="h2">    have</span> hsub : toComplex (e k) = toComplex (v ⟨(k + <span class="h1">1</span>).val, (k + <span class="h1">1</span>).val_lt⟩) - toComplex (v ⟨k.val, k.val_lt⟩) := <span class="h2">by</span>
+      apply Complex.ext &#x3C;;> simp [e, f, hidx]
+    rw [hsub, hw_eq (k + <span class="h1">1</span>), hw_eq k, hw_step k]
+    ring
+  refine ⟨σ, hσ, e, ?_, ?_⟩
+  · intro he0
+<span class="h2">    have</span> h0 : toComplex (e <span class="h1">0</span>) = <span class="h1">0</span> := <span class="h2">by</span> apply Complex.ext &#x3C;;> simp [he0]
+    rw [he_eq <span class="h1">0</span>] at h0
+<span class="h2">    have</span> hrot : rot n σ - <span class="h1">1</span> ≠ <span class="h1">0</span> := sub_ne_zero.mpr (rot_ne_one hn hσ)
+<span class="h2">    have</span> hw0 : w <span class="h1">0</span> ≠ <span class="h1">0</span> := mul_ne_zero (Complex.ofReal_ne_zero.mpr hR.ne') (Complex.exp_ne_zero _)
+    exact mul_ne_zero hrot hw0 h0
+  · intro k
+    rw [he_eq (k + <span class="h1">1</span>), he_eq k, hw_step k]
+    ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex_re" title="Lean lemma, proved here: toComplex_re"><code>toComplex_re</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toComplex_im" title="Lean lemma, proved here: toComplex_im"><code>toComplex_im</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot_ne_one" title="Lean lemma, proved here: rot_ne_one"><code>rot_ne_one</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>Seven sides and more: it shrinks for ever <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>With seven sides or more, the arrows point in nearly the same direction as their neighbours. So their tips are close together. The new polygon is smaller than the old one. Two neighbouring arrows and the line between their tips form a triangle with two equal sides. The angle between the arrows is <math><mrow><msup><mn>360</mn><mo>∘</mo></msup><mi>/</mi><mi>n</mi></mrow></math>. So the new side is <math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>sin</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mn>180</mn><mo>∘</mo></msup><mi>/</mi><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> times the old one. For six sides this is <math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msup><mn>30</mn><mo>∘</mo></msup><mo>=</mo><mn>1</mn></mrow></math>. From <math><mrow><mi>n</mi><mo>=</mo><mn>7</mn></mrow></math> on it is less than <math><mn>1</mn></math>.</p>
+<p>Do the same with the new polygon, and again, and again. Each one is on crossings, and each is smaller.</p>
+<p>But that cannot go on. By Pythagoras, the square of a side is a whole number, and it is at least <math><mn>1</mn></math>. Whole numbers cannot shrink for ever. So there was no such polygon at the start. This way of arguing is called infinite descent.</p>
+<p>For eight sides, start with <math><mn>100</mn></math> as the square of the side. After nine steps it would be less than <math><mn>1</mn></math>.</p><figure><svg viewBox="0 0 312 192" role="img" aria-label="Ten bars that fall quickly. The square of the side after 0 to 9 steps: 100, 58.6, 34.3, 20.1, 11.8, 6.9, 4, 2.4, 1.4, 0.8.">
+<rect x="34" y="25" width="19" height="125" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="43.5" y="20" text-anchor="middle">100</text>
+<text x="43.5" y="167" text-anchor="middle">0</text>
+<rect x="61" y="76.8" width="19" height="73.2" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="70.5" y="71.8" text-anchor="middle">59</text>
+<text x="70.5" y="167" text-anchor="middle">1</text>
+<rect x="88" y="107.1" width="19" height="42.9" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="97.5" y="102.1" text-anchor="middle">34</text>
+<text x="97.5" y="167" text-anchor="middle">2</text>
+<rect x="115" y="124.9" width="19" height="25.1" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="124.5" y="119.9" text-anchor="middle">20</text>
+<text x="124.5" y="167" text-anchor="middle">3</text>
+<rect x="142" y="135.3" width="19" height="14.7" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="151.5" y="130.3" text-anchor="middle">12</text>
+<text x="151.5" y="167" text-anchor="middle">4</text>
+<rect x="169" y="141.4" width="19" height="8.6" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="178.5" y="136.4" text-anchor="middle">6.9</text>
+<text x="178.5" y="167" text-anchor="middle">5</text>
+<rect x="196" y="144.9" width="19" height="5.1" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="205.5" y="139.9" text-anchor="middle">4</text>
+<text x="205.5" y="167" text-anchor="middle">6</text>
+<rect x="223" y="147" width="19" height="3" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="232.5" y="142" text-anchor="middle">2.4</text>
+<text x="232.5" y="167" text-anchor="middle">7</text>
+<rect x="250" y="148.3" width="19" height="1.7" style="fill:var(--ink);fill-opacity:.25;stroke:var(--ink)"/>
+<text x="259.5" y="143.3" text-anchor="middle">1.4</text>
+<text x="259.5" y="167" text-anchor="middle">8</text>
+<rect x="277" y="149" width="19" height="1" style="fill:none;stroke:var(--ink)"/>
+<text x="286.5" y="144" text-anchor="middle">0.8</text>
+<text x="286.5" y="167" text-anchor="middle">9</text>
+<g class="arrow"><path d="M28 150 H303"/></g>
+<text x="164.5" y="186" text-anchor="middle">number of steps</text>
+</svg>
+<figcaption>The square of the side of an octagon, computed. At the start it is 100. Each step makes the side smaller by the factor 0.765, and its square by 0.765 · 0.765, about 0.586. On graph paper it would have to be a whole number each time, and at least 1. After nine steps it is less than 1.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>no_edges_ge_seven</code></summary>
+<div class="target" id="decl-no_edges_ge_seven"><pre class="shiki stmt"><code><span class="h3">/-- No regular `n`-gon with `n ≥ 7` lies on `ℤ²`: `w k = e (k + 1) - e k` shrinks the edge length by</span>
+<span class="h3">`‖ζ - 1‖ = 2 sin (π / n) ∈ (0, 1)`. -/</span>
+<span class="h2">theorem</span><span class="h4"> no_edges_ge_seven</span> {n : ℕ} (hn : <span class="h1">7</span> ≤ n) {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) :
+    ∀ e : ZMod n → ℤ × ℤ, IsRegularLatticeEdges n σ e → False := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 52 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-no_edges_ge_seven"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of no_edges_ge_seven"><code><span class="h2">  have</span> hpi_pos : <span class="h1">0</span> &#x3C; Real.pi / n := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hpi_lt : Real.pi / n &#x3C; Real.pi / <span class="h1">6</span> := <span class="h2">by</span>
+<span class="h2">    have</span> hnR : (<span class="h1">6</span> : ℝ) &#x3C; n := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> omega : <span class="h1">6</span> &#x3C; n)
+    exact div_lt_div_of_pos_left Real.pi_pos (<span class="h2">by</span> positivity) hnR
+<span class="h2">  have</span> hs_pos : <span class="h1">0</span> &#x3C; Real.sin (Real.pi / n) := Real.sin_pos_of_pos_of_lt_pi hpi_pos (<span class="h2">by</span> linarith [Real.pi_pos])
+<span class="h2">  have</span> hs_lt : Real.sin (Real.pi / n) &#x3C; <span class="h1">1</span> / <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">    have</span> hlt := Real.sin_lt_sin_of_lt_of_le_pi_div_two (<span class="h2">by</span> linarith [Real.pi_pos] : -(Real.pi / <span class="h1">2</span>) ≤ Real.pi / n)
+      (<span class="h2">by</span> linarith [Real.pi_pos] : Real.pi / <span class="h1">6</span> ≤ Real.pi / <span class="h1">2</span>) hpi_lt
+    rwa [Real.sin_pi_div_six] at hlt
+<span class="h2">  have</span> hnsq : Complex.normSq (rot n σ - <span class="h1">1</span>) = <span class="h1">4</span> * Real.sin (Real.pi / n) ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [rot_eq_cos_sin]
+<span class="h2">    have</span> hdef : Complex.normSq (⟨Real.cos (σ * (<span class="h1">2</span> * Real.pi / n)), Real.sin (σ * (<span class="h1">2</span> * Real.pi / n))⟩ - <span class="h1">1</span>) =
+        (Real.cos (σ * (<span class="h1">2</span> * Real.pi / n)) - <span class="h1">1</span>) ^ <span class="h1">2</span> + Real.sin (σ * (<span class="h1">2</span> * Real.pi / n)) ^ <span class="h1">2</span> := <span class="h2">by</span>
+      simp [Complex.normSq_apply, sq]
+    rw [hdef]
+<span class="h2">    have</span> hcos_eq : Real.cos (σ * (<span class="h1">2</span> * Real.pi / n)) = Real.cos (<span class="h1">2</span> * Real.pi / n) := <span class="h2">by</span>
+      rcases hσ <span class="h2">with</span> rfl | rfl &#x3C;;> simp [Real.cos_neg]
+<span class="h2">    have</span> hsin_sq : Real.sin (σ * (<span class="h1">2</span> * Real.pi / n)) ^ <span class="h1">2</span> = Real.sin (<span class="h1">2</span> * Real.pi / n) ^ <span class="h1">2</span> := <span class="h2">by</span>
+      rcases hσ <span class="h2">with</span> rfl | rfl &#x3C;;> simp [Real.sin_neg]
+    rw [hcos_eq, hsin_sq]
+<span class="h2">    have</span> hdouble : Real.cos (<span class="h1">2</span> * Real.pi / n) = <span class="h1">1</span> - <span class="h1">2</span> * Real.sin (Real.pi / n) ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h2">      have</span> := Real.cos_two_mul (Real.pi / n)
+      rw [<span class="h2">show</span><span class="h1"> 2</span> * (Real.pi / n) = <span class="h1">2</span> * Real.pi / n <span class="h2">by</span> ring] at this
+      linarith [Real.cos_sq_add_sin_sq (Real.pi / n)]
+    linarith [Real.cos_sq_add_sin_sq (<span class="h1">2</span> * Real.pi / n)]
+<span class="h2">  have</span> hfac_pos : <span class="h1">0</span> &#x3C; Complex.normSq (rot n σ - <span class="h1">1</span>) := <span class="h2">by</span> rw [hnsq]; positivity
+<span class="h2">  have</span> hfac_lt : Complex.normSq (rot n σ - <span class="h1">1</span>) &#x3C; <span class="h1">1</span> := <span class="h2">by</span> rw [hnsq]; nlinarith
+<span class="h2">  suffices</span> h : ∀ m : ℕ, ∀ e : ZMod n → ℤ × ℤ, normSqInt (e <span class="h1">0</span>) = m → IsRegularLatticeEdges n σ e → False <span class="h2">from</span>
+<span class="h2">    fun</span> e he => h _ e rfl he
+  intro m
+  induction m <span class="h2">using</span> Nat.strong_induction_on <span class="h2">with</span>
+  | _ m ih =>
+    intro e hm he
+<span class="h2">    let</span> w : ZMod n → ℤ × ℤ := <span class="h2">fun</span> k => ((e (k + <span class="h1">1</span>)).<span class="h1">1</span> - (e k).<span class="h1">1</span>, (e (k + <span class="h1">1</span>)).<span class="h1">2</span> - (e k).<span class="h1">2</span>)
+<span class="h2">    have</span> hw_eq : ∀ k : ZMod n, toComplex (w k) = (rot n σ - <span class="h1">1</span>) * toComplex (e k) := <span class="h2">by</span>
+      intro k
+<span class="h2">      have</span> hsub : toComplex (w k) = toComplex (e (k + <span class="h1">1</span>)) - toComplex (e k) := <span class="h2">by</span>
+        apply Complex.ext &#x3C;;> simp [w]
+      rw [hsub, he.<span class="h1">2</span> k]; ring
+<span class="h2">    have</span> hnorm : (normSqInt (w <span class="h1">0</span>) : ℝ) = Complex.normSq (rot n σ - <span class="h1">1</span>) * (normSqInt (e <span class="h1">0</span>) : ℝ) := <span class="h2">by</span>
+      rw [← normSq_toComplex, hw_eq <span class="h1">0</span>, Complex.normSq_mul, normSq_toComplex]
+<span class="h2">    have</span> hm_pos : (<span class="h1">0</span> : ℝ) &#x3C; normSqInt (e <span class="h1">0</span>) :=
+      Nat.cast_pos.mpr ((normSqInt_pos_iff (e <span class="h1">0</span>)).mpr he.<span class="h1">1</span>)
+<span class="h2">    have</span> hw_pos : <span class="h1">0</span> &#x3C; normSqInt (w <span class="h1">0</span>) := <span class="h2">by</span>
+      exact_mod_cast (<span class="h2">by</span> nlinarith : (<span class="h1">0</span> : ℝ) &#x3C; normSqInt (w <span class="h1">0</span>))
+<span class="h2">    have</span> hw_lt : normSqInt (w <span class="h1">0</span>) &#x3C; m := <span class="h2">by</span>
+      rw [← hm]
+      exact_mod_cast (<span class="h2">by</span> nlinarith : (normSqInt (w <span class="h1">0</span>) : ℝ) &#x3C; normSqInt (e <span class="h1">0</span>))
+<span class="h2">    have</span> hw_edges : IsRegularLatticeEdges n σ w := <span class="h2">by</span>
+      refine ⟨(normSqInt_pos_iff (w <span class="h1">0</span>)).mp hw_pos, <span class="h2">fun</span> k => ?_⟩
+      rw [hw_eq (k + <span class="h1">1</span>), he.<span class="h1">2</span> k, hw_eq k]; ring
+    exact ih (normSqInt (w <span class="h1">0</span>)) hw_lt w rfl hw_edges</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-normSq_toComplex" title="Lean lemma, proved here: normSq_toComplex"><code>normSq_toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSqInt_pos_iff" title="Lean lemma, proved here: normSqInt_pos_iff"><code>normSqInt_pos_iff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot_eq_cos_sin" title="Lean lemma, proved here: rot_eq_cos_sin"><code>rot_eq_cos_sin</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>Five sides: add two arrows <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>For five sides the tips are too far apart. The factor is about <math><mn>1.18</mn></math>, and the polygon would grow. So take another arrow: add the arrow before a side and the arrow after it. The sum points along the side itself. It is shorter, by the factor <math><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>cos</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msup><mn>72</mn><mo>∘</mo></msup></mrow></math>, which is about <math><mn>0.62</mn></math>.</p>
+<p>The sums are whole again. So there is a smaller pentagon, and the descent works as before.</p><figure><svg viewBox="0 0 320 176" role="img" aria-label="Left, a regular pentagon with its sides as arrows; one side, the arrow before it and the arrow after it are drawn in full. Right, the arrow after and the arrow before are put one behind the other. The way from start to end points along the side and is shorter.">
+<g class="arrow"><path d="M64 137 L144 137"/><path d="M137 141.2 L144 137 L137 132.8"/></g>
+<g class="arrow"><path d="M144 137 L168.7 61"/><path d="M170.5 68.9 L168.7 61 L162.5 66.3"/></g>
+<g class="arrow dashed"><path d="M168.7 61 L104 14"/><path d="M112.1 14.7 L104 14 L107.2 21.5"/></g>
+<g class="arrow dashed"><path d="M104 14 L39.3 61"/><path d="M42.5 53.5 L39.3 61 L47.5 60.3"/></g>
+<g class="arrow"><path d="M39.3 61 L64 137"/><path d="M57.9 131.7 L64 137 L65.9 129.1"/></g>
+<text x="104" y="156" text-anchor="middle">side</text>
+<text x="160" y="114" text-anchor="start">after</text>
+<text x="50" y="114" text-anchor="end">before</text>
+<g class="arrow"><path d="M228 116 L252.7 40"/><path d="M254.5 47.9 L252.7 40 L246.5 45.3"/></g>
+<g class="arrow"><path d="M252.7 40 L277.4 116"/><path d="M271.2 110.6 L277.4 116 L279.2 108"/></g>
+<g class="arrow"><path d="M228 116 L277.4 116"/><path d="M270.4 120.2 L277.4 116 L270.4 111.8"/></g>
+<text x="252.7" y="136" text-anchor="middle">the sum</text>
+<g class="arrow"><path d="M228 146 L307.9 146"/><path d="M300.9 150.2 L307.9 146 L300.9 141.8"/></g>
+<text x="268" y="166" text-anchor="middle">the side</text>
+</svg>
+<figcaption>Go along the arrow after the side, and then along the arrow before it. In all you have gone along the side, but only 0.62 of its length. If the arrows are whole, so is the sum.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>no_edges_five</code></summary>
+<div class="target" id="decl-no_edges_five"><pre class="shiki stmt"><code><span class="h3">/-- No regular pentagon lies on `ℤ²`: `w k = e (k + 1) + e (k + 4)` shrinks the edge length by</span>
+<span class="h3">`2 cos (2π/5) ∈ (0, 1)`. -/</span>
+<span class="h2">theorem</span><span class="h4"> no_edges_five</span> {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) :
+    ∀ e : ZMod <span class="h1">5</span> → ℤ × ℤ, IsRegularLatticeEdges <span class="h1">5</span> σ e → False := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 65 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-no_edges_five"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of no_edges_five"><code><span class="h2">  have</span> hc_pos : <span class="h1">0</span> &#x3C; <span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>) := <span class="h2">by</span>
+<span class="h2">    have</span> := Real.cos_pos_of_mem_Ioo (x := <span class="h1">2</span> * Real.pi / <span class="h1">5</span>)
+      ⟨<span class="h2">by</span> linarith [Real.pi_pos], <span class="h2">by</span> linarith [Real.pi_pos]⟩
+    linarith
+<span class="h2">  have</span> hc_lt : <span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>) &#x3C; <span class="h1">1</span> := <span class="h2">by</span>
+<span class="h2">    have</span> hlt := Real.cos_lt_cos_of_nonneg_of_le_pi (<span class="h2">by</span> positivity : (<span class="h1">0</span> : ℝ) ≤ Real.pi / <span class="h1">3</span>)
+      (<span class="h2">by</span> linarith [Real.pi_pos] : <span class="h1">2</span> * Real.pi / <span class="h1">5</span> ≤ Real.pi) (<span class="h2">by</span> linarith [Real.pi_pos])
+    rw [Real.cos_pi_div_three] at hlt
+    linarith
+<span class="h2">  have</span> hsq_pos : <span class="h1">0</span> &#x3C; (<span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>)) ^ <span class="h1">2</span> := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hsq_lt : (<span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>)) ^ <span class="h1">2</span> &#x3C; <span class="h1">1</span> := <span class="h2">by</span> nlinarith
+<span class="h2">  suffices</span> h : ∀ m : ℕ, ∀ e : ZMod <span class="h1">5</span> → ℤ × ℤ, normSqInt (e <span class="h1">0</span>) = m → IsRegularLatticeEdges <span class="h1">5</span> σ e → False <span class="h2">from</span>
+<span class="h2">    fun</span> e he => h _ e rfl he
+  intro m
+  induction m <span class="h2">using</span> Nat.strong_induction_on <span class="h2">with</span>
+  | _ m ih =>
+    intro e hm he
+<span class="h2">    let</span> w : ZMod <span class="h1">5</span> → ℤ × ℤ := <span class="h2">fun</span> k => ((e (k + <span class="h1">1</span>)).<span class="h1">1</span> + (e (k + <span class="h1">4</span>)).<span class="h1">1</span>, (e (k + <span class="h1">1</span>)).<span class="h1">2</span> + (e (k + <span class="h1">4</span>)).<span class="h1">2</span>)
+<span class="h2">    have</span> hrot_conj : rot <span class="h1">5</span> σ ^ <span class="h1">4</span> = starRingEnd ℂ (rot <span class="h1">5</span> σ) := <span class="h2">by</span>
+<span class="h2">      have</span> h5 : rot <span class="h1">5</span> σ ^ <span class="h1">5</span> = <span class="h1">1</span> := rot_pow_n (<span class="h2">by</span> omega) hσ
+<span class="h2">      have</span> hunit : rot <span class="h1">5</span> σ * starRingEnd ℂ (rot <span class="h1">5</span> σ) = <span class="h1">1</span> := <span class="h2">by</span>
+        rw [Complex.mul_conj, normSq_rot, Complex.ofReal_one]
+<span class="h2">      have</span> hne : rot <span class="h1">5</span> σ ≠ <span class="h1">0</span> := <span class="h2">fun</span> hz => <span class="h2">by</span> simp [hz] at hunit
+      apply mul_left_cancel₀ hne
+<span class="h2">      calc</span>
+        rot <span class="h1">5</span> σ * rot <span class="h1">5</span> σ ^ <span class="h1">4</span> = rot <span class="h1">5</span> σ ^ <span class="h1">5</span> := <span class="h2">by</span> ring
+        _ = <span class="h1">1</span> := h5
+        _ = rot <span class="h1">5</span> σ * starRingEnd ℂ (rot <span class="h1">5</span> σ) := hunit.symm
+<span class="h2">    have</span> hstep4 : ∀ k : ZMod <span class="h1">5</span>, toComplex (e (k + <span class="h1">4</span>)) = starRingEnd ℂ (rot <span class="h1">5</span> σ) * toComplex (e k) := <span class="h2">by</span>
+      intro k
+<span class="h2">      have</span> h1 := he.<span class="h1">2</span> k
+<span class="h2">      have</span> h2 := he.<span class="h1">2</span> (k + <span class="h1">1</span>)
+<span class="h2">      have</span> h3 := he.<span class="h1">2</span> (k + <span class="h1">2</span>)
+<span class="h2">      have</span> h4 := he.<span class="h1">2</span> (k + <span class="h1">3</span>)
+<span class="h2">      have</span> e2 : k + <span class="h1">1</span> + <span class="h1">1</span> = k + <span class="h1">2</span> := <span class="h2">by</span> ring
+<span class="h2">      have</span> e3 : k + <span class="h1">2</span> + <span class="h1">1</span> = k + <span class="h1">3</span> := <span class="h2">by</span> ring
+<span class="h2">      have</span> e4 : k + <span class="h1">3</span> + <span class="h1">1</span> = k + <span class="h1">4</span> := <span class="h2">by</span> ring
+      rw [e2] at h2; rw [e3] at h3; rw [e4] at h4
+      rw [h4, h3, h2, h1, ← hrot_conj]; ring
+<span class="h2">    have</span> hw_eq : ∀ k : ZMod <span class="h1">5</span>, toComplex (w k) = ((<span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>) : ℝ) : ℂ) * toComplex (e k) := <span class="h2">by</span>
+      intro k
+<span class="h2">      have</span> hadd : toComplex (w k) = toComplex (e (k + <span class="h1">1</span>)) + toComplex (e (k + <span class="h1">4</span>)) := <span class="h2">by</span>
+        apply Complex.ext &#x3C;;> simp [w]
+      rw [hadd, he.<span class="h1">2</span> k, hstep4 k, ← add_mul]
+      congr <span class="h1">1</span>
+      apply Complex.ext
+      · simp only [Complex.add_re, rot_eq_cos_sin, Complex.conj_re, Complex.ofReal_re]
+        rcases hσ <span class="h2">with</span> rfl | rfl
+        · simp; ring
+        · simp [Real.cos_neg]; ring
+      · simp only [Complex.add_im, rot_eq_cos_sin, Complex.conj_im, Complex.ofReal_im]
+        ring
+<span class="h2">    have</span> hnorm : (normSqInt (w <span class="h1">0</span>) : ℝ) = (<span class="h1">2</span> * Real.cos (<span class="h1">2</span> * Real.pi / <span class="h1">5</span>)) ^ <span class="h1">2</span> * (normSqInt (e <span class="h1">0</span>) : ℝ) := <span class="h2">by</span>
+      rw [← normSq_toComplex, hw_eq <span class="h1">0</span>, Complex.normSq_mul, Complex.normSq_ofReal, normSq_toComplex]; ring
+<span class="h2">    have</span> hm_pos : (<span class="h1">0</span> : ℝ) &#x3C; normSqInt (e <span class="h1">0</span>) :=
+      Nat.cast_pos.mpr ((normSqInt_pos_iff (e <span class="h1">0</span>)).mpr he.<span class="h1">1</span>)
+<span class="h2">    have</span> hw_pos : <span class="h1">0</span> &#x3C; normSqInt (w <span class="h1">0</span>) := <span class="h2">by</span>
+      exact_mod_cast (<span class="h2">by</span> nlinarith : (<span class="h1">0</span> : ℝ) &#x3C; normSqInt (w <span class="h1">0</span>))
+<span class="h2">    have</span> hw_lt : normSqInt (w <span class="h1">0</span>) &#x3C; m := <span class="h2">by</span>
+      rw [← hm]
+      exact_mod_cast (<span class="h2">by</span> nlinarith : (normSqInt (w <span class="h1">0</span>) : ℝ) &#x3C; normSqInt (e <span class="h1">0</span>))
+<span class="h2">    have</span> hw_edges : IsRegularLatticeEdges <span class="h1">5</span> σ w := <span class="h2">by</span>
+      refine ⟨(normSqInt_pos_iff (w <span class="h1">0</span>)).mp hw_pos, <span class="h2">fun</span> k => ?_⟩
+      rw [hw_eq (k + <span class="h1">1</span>), he.<span class="h1">2</span> k, hw_eq k]; ring
+    exact ih (normSqInt (w <span class="h1">0</span>)) hw_lt w rfl hw_edges</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-normSq_toComplex" title="Lean lemma, proved here: normSq_toComplex"><code>normSq_toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSqInt_pos_iff" title="Lean lemma, proved here: normSqInt_pos_iff"><code>normSqInt_pos_iff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot_eq_cos_sin" title="Lean lemma, proved here: rot_eq_cos_sin"><code>rot_eq_cos_sin</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSq_rot" title="Lean lemma, proved here: normSq_rot"><code>normSq_rot</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot_pow_n" title="Lean lemma, proved here: rot_pow_n"><code>rot_pow_n</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Three and six sides: the root of 3 <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>For six sides the factor is exactly <math><mn>1</mn></math>, so nothing shrinks. For three sides the new polygon is larger. Here one looks at the turn between two sides.</p>
+<p>Take two arrows with whole coordinates, <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>, and with the same length. Let <math><mi>θ</mi></math> be the turn from the first to the second. The number <math><mrow><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi></mrow></math> is the length times the length times <math><mrow><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>θ</mi></mrow></math>. The square of the length is <math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></math>, by Pythagoras. So <math><mrow><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>θ</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mi>d</mi><mo>−</mo><mi>b</mi><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>, and this is a fraction. For three and for six sides this sine is <math><mrow><msqrt><mn>3</mn></msqrt><mi>/</mi><mn>2</mn></mrow></math>. That is not a fraction. So these two do not fit.</p>
+<p>Four sides are left.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>sin_rat_of_edges</code></summary>
+<div class="target" id="decl-sin_rat_of_edges"><pre class="shiki stmt"><code><span class="h3">/-- If a regular lattice `n`-gon exists, then `sin (2π / n)` is rational. -/</span>
+<span class="h2">theorem</span><span class="h4"> sin_rat_of_edges</span> {n : ℕ} {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) {e : ZMod n → ℤ × ℤ}
+    (he : IsRegularLatticeEdges n σ e) : ∃ q : ℚ, Real.sin (<span class="h1">2</span> * Real.pi / n) = q := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 25 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-sin_rat_of_edges"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of sin_rat_of_edges"><code><span class="h2">  have</span> hnorm_pos : (<span class="h1">0</span> : ℝ) &#x3C; normSqInt (e <span class="h1">0</span>) :=
+    Nat.cast_pos.mpr ((normSqInt_pos_iff (e <span class="h1">0</span>)).mpr he.<span class="h1">1</span>)
+<span class="h2">  have</span> hmul : toComplex (e <span class="h1">1</span>) * starRingEnd ℂ (toComplex (e <span class="h1">0</span>)) = rot n σ * (normSqInt (e <span class="h1">0</span>) : ℝ) := <span class="h2">by</span>
+<span class="h2">    have</span> h1 := he.<span class="h1">2</span><span class="h1"> 0</span>
+    simp only [zero_add] at h1
+    rw [h1, mul_assoc, Complex.mul_conj, normSq_toComplex]
+<span class="h2">  have</span> him : ((e <span class="h1">1</span>).<span class="h1">2</span> * (e <span class="h1">0</span>).<span class="h1">1</span> - (e <span class="h1">1</span>).<span class="h1">1</span> * (e <span class="h1">0</span>).<span class="h1">2</span> : ℝ) =
+      Real.sin (σ * (<span class="h1">2</span> * Real.pi / n)) * (normSqInt (e <span class="h1">0</span>) : ℝ) := <span class="h2">by</span>
+<span class="h2">    have</span> := congrArg Complex.im hmul
+    simp only [Complex.mul_im, toComplex_re, toComplex_im, Complex.conj_re, Complex.conj_im,
+      rot_eq_cos_sin, Complex.ofReal_re, Complex.ofReal_im, mul_zero, add_zero] at this
+    linarith
+<span class="h2">  let</span> q : ℚ := (((e <span class="h1">1</span>).<span class="h1">2</span> * (e <span class="h1">0</span>).<span class="h1">1</span> - (e <span class="h1">1</span>).<span class="h1">1</span> * (e <span class="h1">0</span>).<span class="h1">2</span> : ℤ) : ℚ) / (normSqInt (e <span class="h1">0</span>) : ℚ)
+<span class="h2">  have</span> hrat : Real.sin (σ * (<span class="h1">2</span> * Real.pi / n)) = (q : ℝ) := <span class="h2">by</span>
+<span class="h2">    have</span> hne : (normSqInt (e <span class="h1">0</span>) : ℝ) ≠ <span class="h1">0</span> := hnorm_pos.ne'
+    dsimp only [q]
+    push_cast
+    rw [eq_div_iff hne]
+    exact him.symm
+  rcases hσ <span class="h2">with</span> rfl | rfl
+  · exact ⟨q, <span class="h2">by</span> simpa <span class="h2">using</span> hrat⟩
+  · refine ⟨-q, ?_⟩
+    rw [<span class="h2">show</span> (-<span class="h1">1</span> : ℝ) * (<span class="h1">2</span> * Real.pi / n) = -(<span class="h1">2</span> * Real.pi / n) <span class="h2">by</span> ring, Real.sin_neg] at hrat
+    push_cast
+    linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex_re" title="Lean lemma, proved here: toComplex_re"><code>toComplex_re</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toComplex_im" title="Lean lemma, proved here: toComplex_im"><code>toComplex_im</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSq_toComplex" title="Lean lemma, proved here: normSq_toComplex"><code>normSq_toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSqInt_pos_iff" title="Lean lemma, proved here: normSqInt_pos_iff"><code>normSqInt_pos_iff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot_eq_cos_sin" title="Lean lemma, proved here: rot_eq_cos_sin"><code>rot_eq_cos_sin</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>no_edges_three</code></summary>
+<div class="target" id="decl-no_edges_three"><pre class="shiki stmt"><code><span class="h3">/-- No equilateral triangle lies on `ℤ²`. -/</span>
+<span class="h2">theorem</span><span class="h4"> no_edges_three</span> {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) {e : ZMod <span class="h1">3</span> → ℤ × ℤ}
+    (he : IsRegularLatticeEdges <span class="h1">3</span> σ e) : False := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-no_edges_three"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of no_edges_three"><code>  obtain ⟨q, hq⟩ := sin_rat_of_edges hσ he
+<span class="h2">  have</span> hsin : Real.sin (<span class="h1">2</span> * Real.pi / <span class="h1">3</span>) = Real.sqrt <span class="h1">3</span> / <span class="h1">2</span> := <span class="h2">by</span>
+    rw [<span class="h2">show</span> (<span class="h1">2</span> * Real.pi / <span class="h1">3</span> : ℝ) = Real.pi - Real.pi / <span class="h1">3</span><span class="h2"> by</span> ring, Real.sin_pi_sub, Real.sin_pi_div_three]
+  exact not_rat_sqrt_three_div_two ⟨q, hsin ▸ hq⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sin_rat_of_edges" title="Lean lemma, proved here: sin_rat_of_edges"><code>sin_rat_of_edges</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-not_rat_sqrt_three_div_two" title="Lean lemma, proved here: not_rat_sqrt_three_div_two"><code>not_rat_sqrt_three_div_two</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>no_edges_six</code></summary>
+<div class="target" id="decl-no_edges_six"><pre class="shiki stmt"><code><span class="h3">/-- No regular hexagon lies on `ℤ²`. -/</span>
+<span class="h2">theorem</span><span class="h4"> no_edges_six</span> {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) {e : ZMod <span class="h1">6</span> → ℤ × ℤ}
+    (he : IsRegularLatticeEdges <span class="h1">6</span> σ e) : False := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-no_edges_six"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of no_edges_six"><code>  obtain ⟨q, hq⟩ := sin_rat_of_edges hσ he
+<span class="h2">  have</span> hsin : Real.sin (<span class="h1">2</span> * Real.pi / <span class="h1">6</span>) = Real.sqrt <span class="h1">3</span> / <span class="h1">2</span> := <span class="h2">by</span>
+    rw [<span class="h2">show</span> (<span class="h1">2</span> * Real.pi / <span class="h1">6</span> : ℝ) = Real.pi / <span class="h1">3</span><span class="h2"> by</span> ring, Real.sin_pi_div_three]
+  exact not_rat_sqrt_three_div_two ⟨q, hsin ▸ hq⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-sin_rat_of_edges" title="Lean lemma, proved here: sin_rat_of_edges"><code>sin_rat_of_edges</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-not_rat_sqrt_three_div_two" title="Lean lemma, proved here: not_rat_sqrt_three_div_two"><code>not_rat_sqrt_three_div_two</code></button></p><p class="small"><a href="#lean-Polygon">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-6"><h3>Fractions and stars <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>If the corners are fractions, multiply all of them by a common denominator. The polygon grows, and its corners become whole numbers. It is still regular.</p>
+<p>The definition also allows stars, such as the one with five points. The corners of a star are those of an ordinary regular polygon, in another order. So a star does not fit either. A star made of two separate triangles is not meant: its line does not go through all corners in one tour.</p>
+<p>Nothing else gets in. Antigravity proved in Lean that the definition allows <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-kinds" title="Paper or source: Which figures are let in, in Lean">only these two kinds</button>: the ordinary regular polygons, and the stars that are drawn in one tour.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>eq_four_of_rational</code></summary>
+<div class="target" id="decl-eq_four_of_rational"><pre class="shiki stmt"><code><span class="h3">/-- **Only squares have corners with fractions as coordinates.** -/</span>
+<span class="h2">theorem</span><span class="h4"> eq_four_of_rational</span> {n : ℕ} [NeZero n] {v : Fin n → E} (h : IsRegularPolygon v)
+    (hq : ∀ k i, ∃ q : ℚ, v k i = q) : n = <span class="h1">4</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p><details class="pf"><summary>Lean proof, 40 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-eq_four_of_rational"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of eq_four_of_rational"><code>  obtain ⟨hn, c, z, ζ, hz, hζ, hv⟩ := (isRegularPolygon_iff v).<span class="h1">1</span> h
+<span class="h3">  -- a common denominator `D`</span>
+  choose q hq <span class="h2">using</span> hq
+<span class="h2">  let</span> D : ℕ := ∏ k, ∏ i, (q k i).den
+<span class="h2">  have</span> hD : <span class="h1">0</span> &#x3C; D := Finset.prod_pos <span class="h2">fun</span> k _ => Finset.prod_pos <span class="h2">fun</span> i _ => (q k i).den_pos
+<span class="h2">  have</span> hint : ∀ k i, ∃ m : ℤ, (m : ℝ) = D * v k i := <span class="h2">fun</span> k i => <span class="h2">by</span>
+    obtain ⟨d, hd⟩ : (q k i).den ∣ D := (Finset.dvd_prod_of_mem (<span class="h2">fun</span> i => (q k i).den) (Finset.mem_univ i)).trans
+      (Finset.dvd_prod_of_mem (<span class="h2">fun</span> k => ∏ i, (q k i).den) (Finset.mem_univ k))
+    refine ⟨d * (q k i).num, ?_⟩
+<span class="h2">    have</span> h1 : ((q k i).num : ℝ) = q k i * (q k i).den := <span class="h2">by</span> exact_mod_cast (Rat.mul_den_eq_num (q k i)).symm
+    rw [hq, hd]
+    push_cast
+    rw [h1]
+    ring
+  choose m hm <span class="h2">using</span> hint
+<span class="h3">  -- the corners in the usual order: the turn by `2π/n` is some power of `ζ`</span>
+  obtain ⟨i, -, hi⟩ := hζ.eq_pow_of_pow_eq_one (Complex.isPrimitiveRoot_exp n (<span class="h2">by</span> omega)).pow_eq_one
+<span class="h2">  have</span> hDR : (<span class="h1">0</span> : ℝ) &#x3C; D := Nat.cast_pos.<span class="h1">2</span> hD
+  refine scherrer_regular_lattice_polygon (v := <span class="h2">fun</span> k => (m ((i * k : ℕ) : Fin n) <span class="h1">0</span>, m ((i * k : ℕ) : Fin n) <span class="h1">1</span>))
+    ⟨hn, (D * c.re, D * c.im), D * ‖z‖, mul_pos hDR (norm_pos_iff.<span class="h1">2</span> hz), z.arg, <span class="h1">1</span>, Or.inl rfl, <span class="h2">fun</span> k => ?_⟩
+<span class="h2">  have</span> h1 : toC (v ((i * k : ℕ) : Fin n)) =
+      c + (‖z‖ : ℂ) * Complex.exp (((z.arg + <span class="h1">1</span> * (<span class="h1">2</span> * Real.pi * (k : ℕ) / n) : ℝ) : ℂ) * Complex.I) := <span class="h2">by</span>
+    rw [hv, Fin.val_natCast, ← pow_eq_pow_mod _ hζ.pow_eq_one, pow_mul, hi, ← Complex.exp_natCast_mul]
+    congr <span class="h1">1</span>
+    conv_lhs => rw [← Complex.norm_mul_exp_arg_mul_I z]
+    rw [mul_left_comm, ← Complex.exp_add]
+    congr <span class="h1">2</span>
+    push_cast
+    ring
+  constructor
+  · <span class="h2">have</span> h2 := congrArg Complex.re h1
+    rw [Complex.add_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re] at h2
+    change v _ <span class="h1">0</span> = _ at h2
+    simp only [hm, h2]
+    ring
+  · <span class="h2">have</span> h2 := congrArg Complex.im h1
+    rw [Complex.add_im, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im] at h2
+    change v _ <span class="h1">1</span> = _ at h2
+    simp only [hm, h2]
+    ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-scherrer_regular_lattice_polygon" title="Lean lemma, proved here: scherrer_regular_lattice_polygon"><code>scherrer_regular_lattice_polygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-isRegularPolygon_iff" title="Lean lemma, proved here: isRegularPolygon_iff"><code>isRegularPolygon_iff</code></button></p><p class="small"><a href="#lean-Regular">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>lattice_polygons</code></summary>
+<div class="target" id="decl-lattice_polygons"><pre class="shiki stmt"><code><span class="h3">/-- **Only squares live on graph paper** (É. Lucas, 1878, for three and six corners; W. Scherrer, 1946, for the rest).</span>
+<span class="h3">Take a regular polygon in the plane: at least three different corners on a circle, and all sides equally long. Suppose</span>
+<span class="h3">that both coordinates of every corner are fractions. **Then it has four corners: it is a square.** Whole numbers are</span>
+<span class="h3">fractions too. So on the crossings of the lines on graph paper there is no regular polygon but the square: no triangle</span>
+<span class="h3">with equal sides, no regular pentagon, no regular hexagon.</span>
+
+<span class="h3">Squares do fit, tilted ones too: `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)`. Regular stars are included: the star with five</span>
+<span class="h3">points does not fit either. In space the theorem is false: the points `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)` are the</span>
+<span class="h3">corners of a triangle with equal sides. Our tests prove all this (`LeanBoard/Scherrer/Attack.lean` and `Test.lean`).</span>
+
+<span class="h3">Why is it true? For five corners, and for seven or more, one makes from a polygon on the crossings a smaller one of the</span>
+<span class="h3">same kind, also on crossings. That could go on for ever, but whole numbers cannot shrink for ever. For three and six</span>
+<span class="h3">corners the reason is that the square root of 3 is not a fraction. -/</span>
+<span class="h2">theorem</span><span class="h4"> lattice_polygons</span> {n : ℕ} [NeZero n] {v : Fin n → EuclideanSpace ℝ (Fin <span class="h1">2</span>)} (hv : IsRegularPolygon v)
+    (hq : ∀ k i, ∃ q : ℚ, v k i = q) : n = <span class="h1">4</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-lattice_polygons"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of lattice_polygons"><code>  LeanBoard.Scherrer.eq_four_of_rational hv hq</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-7"><h3>A second proof, without shrinking <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>There is a shorter way. In the same manner as above, the cosine and the sine of the turn are both fractions. By <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-niven" title="Paper or source: Niven’s theorem in Mathlib">Niven's theorem</button>, which Mathlib has, both are then among <math><mn>0</mn></math>, <math><mrow><mo form="prefix" stretchy="false">±</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> and <math><mrow><mo form="prefix" stretchy="false">±</mo><mn>1</mn></mrow></math>. Their squares add up to <math><mn>1</mn></math>. So one of them is <math><mn>0</mn></math>, and the turn is a quarter turn.</p>
+<p>Claude wrote this proof in Lean as well. The board uses the first one.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-8"><h3>What it does not say <a class="self" href="#proof-8" aria-label="Link to step 8">#</a></h3>
+<ul><li><strong>In space it is false.</strong> The points <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1,0,0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>, <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,1,0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,0,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> are the corners of a triangle with equal sides. Lucas already noted that such figures are easy to find there.</li>
+<li><strong>Only regular polygons are meant.</strong> Many other triangles and hexagons have all corners on crossings.</li>
+<li><strong>It does not say which squares fit.</strong> On crossings, the area of a square is <math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></mrow></math> with whole numbers <math><mi>a</mi></math> and <math><mi>b</mi></math>. For the tilted square above it is <math><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>+</mo><msup><mn>1</mn><mn>2</mn></msup><mo>=</mo><mn>10</mn></mrow></math>. An area of <math><mn>3</mn></math> is not possible, because <math><mn>3</mn></math> is no such sum.</li></ul>
+<p><button type="button" class="ref" popovertarget="pv-ref-paper-lattice-tests" title="Paper or source: The tests, in Lean">Our tests</button> prove the example in space, the tilted square and the star.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-9"><h3>Who proved it <a class="self" href="#proof-9" aria-label="Link to step 9">#</a></h3>
+<p>Antigravity, an AI of Google, proved it for whole numbers. Claude, an AI of Anthropic, <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-attack" title="Paper or source: The attack on this proof">attacked that proof</button> and found no gap. Then Claude proved the wider form, with the definition by distances, the fractions and the stars, and wrote this page. <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-attack-2" title="Paper or source: The attack on the wider form">Antigravity attacked that part</button> on the same day and found no gap. No person has read the statement.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 13:06 UTC</td><td>No gaps of its own left in <code>Polygon</code></td><td><a href="https://github.com/8007342/lean/commit/3ffc4b030c8c12f4df767e76186a6e0f87ef4c99">3ffc4b0</a></td></tr>
+<tr><td>27 December 2026, 13:12 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/c7704759e10b79181f2c7704eb1f7070c2eec222">c770475</a></td></tr>
+<tr><td>27 December 2026, 13:12 UTC</td><td>No gaps of its own left in the main proof, <code>Regular</code></td><td><a href="https://github.com/8007342/lean/commit/c7704759e10b79181f2c7704eb1f7070c2eec222">c770475</a></td></tr>
+<tr><td>27 December 2026, 13:12 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/61600d33d887b855743c53464ed0accd5bb61a7f">61600d3</a></td></tr>
+<tr><td>27 December 2026, 13:33 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/b745194f04c55ce2b2dd977c45a6f386678b21e0">b745194</a></td></tr>
+</tbody></table></div>
+<p>The statement and the first version of the proof arrive in the same commit. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for earlier proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md">research/lean/scherrer-prior-art.md</a>.</span></li>
+<li>The attack on the proof, and how the trusted form was chosen. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md">research/lean/lattice-polygons-attack.md</a>.</span></li>
+<li>The hostile tests, with the star, the rhombus and the hexagon in space. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Attack.lean">lean/LeanBoard/Scherrer/Attack.lean</a>.</span></li>
+<li>A second proof, with Niven’s theorem. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Niven.lean">lean/LeanBoard/Scherrer/Niven.lean</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/lattice-polygons/README.md">lean/journal/lattice-polygons/README.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The trusted statement was written after the proof for whole numbers, not before.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-none">No other Lean proof found</span></p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and proved it for whole numbers, by ever smaller polygons. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then proved the wider form with fractions and stars, and wrote a second proof with Niven’s theorem. Antigravity attacked the wider form and found no gap.</p>
+<p><strong>Elsewhere.</strong> We found no formal proof of this elsewhere, in Lean, Isabelle, HOL Light or Metamath. The hard part of a short proof is in Mathlib: Niven’s theorem. The project lean-genius knows for which n the cosine and the sine of a full turn divided by n are fractions, and that is the other large part. It does not speak of polygons. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We did not search all of GitHub.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf">Édouard Lucas, 1878</a>. Two pages in French: no triangle with equal sides and no regular hexagon on the centres of the squares of a chessboard. We read it.</li>
+<li><a href="https://arxiv.org/abs/2005.13598">Dvornicich, Veneziano and Zannier</a>. An appendix retells Scherrer’s proof, for every plane grid. We read it on arXiv.</li>
+<li><a href="https://eudml.org/doc/140442">W. Scherrer, 1946</a>. The record of the paper. We could not open the paper itself.</li>
+<li><a href="https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Mathlib/NumberTheory/Niven.lean">Mathlib: Niven’s theorem</a>. The tool for our second proof. It says nothing about polygons.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md">The attack, by Claude</a>. Verdict: it stands. It also says how the wider form was chosen.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md">The attack on the wider form, by Antigravity</a>. Verdict: it stands. It says which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md">Our search in two large collections</a>. atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-LatticePolygons"><p class="small"><a href="/blob/ea1e929cb00c3a64d33ed8bb5ecac6083ded5d8b.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.RegularPolygon
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: only squares live on graph paper</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Stated for this project, with the definition in `LeanBoard/Defs/RegularPolygon.lean`.</span>
+
+<span class="h3">Known mathematics, not new. É. Lucas, 1878 (we read it): no triangle with equal sides and no regular hexagon on the</span>
+<span class="h3">grid. W. Scherrer, 1946: we know it only through arXiv 2005.13598, which retells the proof. We searched Lean,</span>
+<span class="h3">Isabelle, HOL Light and Metamath and found none there on 27 December 2026: `research/lean/scherrer-prior-art.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LatticePolygons</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LatticePolygons</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-RegularPolygon"><p class="small"><a href="/blob/ba5457268d24bbcfb68ec14337c5f1e0d4556745.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Definition: a regular polygon in the plane</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project. Tests in</span>
+<span class="h3">`LeanBoard/Scherrer/Regular.lean`: `isRegularPolygon_iff` says that these are exactly the lists of corners that one gets</span>
+<span class="h3">by turning one point again and again round a centre until it is back, and `circle_isRegular` finds the usual regular</span>
+<span class="h3">polygons with cosine and sine among them, of every size, at every place, turned in every way, in both directions.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LatticePolygons</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LatticePolygons</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-LatticePolygons"><p class="small"><a href="/blob/8c9813270c304f13736aba67a499cf87e8869e83.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.RegularPolygon
+<span class="h2">import</span> LeanBoard.Scherrer.Regular
+
+<span class="h3">/-!</span>
+<span class="h3"># Only squares live on graph paper</span>
+
+<span class="h3">The proof for whole numbers is by Antigravity (Google), in `LeanBoard/Scherrer/Polygon.lean`. Claude (Anthropic)</span>
+<span class="h3">attacked it, and added the step from the definition by distances to the one by cosine and sine, the stars, and the</span>
+<span class="h3">step from fractions to whole numbers: multiply everything by a common denominator (`LeanBoard/Scherrer/Regular.lean`).</span>
+<span class="h3">The hostile tests are in `LeanBoard/Scherrer/Attack.lean`. A second, shorter proof with Niven's theorem from Mathlib</span>
+<span class="h3">is in `LeanBoard/Scherrer/Niven.lean`. This file uses the first one, by ever smaller polygons.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LatticePolygons</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-lattice_polygons" title="Lean lemma, proved here: lattice_polygons"><code>lattice_polygons</code></button>, shown in full in step 6.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LatticePolygons</code></pre></div></details>
+<details class="file"><summary>Lemma toComplex_re <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Polygon"><p class="small"><a href="/blob/a5dacd80d21cf10f7697a5e9392bbaf09731eb3c.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib.Analysis.SpecialFunctions.Complex.Arg
+<span class="h2">import</span> Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+<span class="h2">import</span> Mathlib.NumberTheory.Real.Irrational
+<span class="h2">import</span> Mathlib.Data.ZMod.Basic
+<span class="h2">import</span> Mathlib.Tactic
+
+<span class="h3">/-!</span>
+<span class="h3"># Scherrer's theorem (1946): only squares live on graph paper</span>
+
+<span class="h3">If a regular `n`-gon (`n ≥ 3`, positive radius `R > 0`) has all its vertices on the integer lattice `ℤ²`, then `n = 4`.</span>
+
+<span class="h3">The proof avoids cyclotomic polynomials and Niven's theorem:</span>
+<span class="h3">1. `edges_of_polygon`: pass from the circle vertices to consecutive integer edge vectors `e : ZMod n → ℤ × ℤ`</span>
+<span class="h3">   satisfying `e (k + 1) = ζ * e k` where `ζ = exp(i σ · 2π/n)` (`σ = ±1`) and `e 0 ≠ (0, 0)`.</span>
+<span class="h3">2. `sin_rat_of_edges`: taking the imaginary part of `e 1 * conj (e 0) = ζ * ‖e 0‖²` shows `sin (2π/n) ∈ ℚ`.</span>
+<span class="h3">3. `no_edges_three`, `no_edges_six`: `sin (2π/3) = sin (2π/6) = √3 / 2`, contradicting irrationality of `√3`.</span>
+<span class="h3">4. `no_edges_five`: infinite descent on `‖e 0‖² ∈ ℕ_{>0}` via `w k = e (k + 1) + e (k + 4) = (2 cos (2π/5)) e k`,</span>
+<span class="h3">   using `π / 3 &#x3C; 2π / 5 &#x3C; π / 2` so `0 &#x3C; 2 cos (2π/5) &#x3C; 1`.</span>
+<span class="h3">5. `no_edges_ge_seven`: infinite descent on `‖e 0‖² ∈ ℕ_{>0}` via `w k = e (k + 1) - e k = (ζ - 1) e k`,</span>
+<span class="h3">   using `0 &#x3C; π / n &#x3C; π / 6` so `‖ζ - 1‖² = 4 sin²(π/n) ∈ (0, 1)`.</span>
+
+<span class="h3">Prior art note (27 December 2026): see `research/lean/flow-candidates.md` (`work/4180-idea` `e9287bcb`). No earlier Lean</span>
+<span class="h3">proof was found in Mathlib v4.37.1, `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures`</span>
+<span class="h3">(`43e3765`), `ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or the file-name list of</span>
+<span class="h3">`lefttosolve2/open-math-agents` (`2fbc949`). A wider search runs on `work/4182-ssrc`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LeanBoard.Scherrer</code></pre>
+<details class="decl" open><summary>Lean definition: <code>IsRegularLatticePolygon</code></summary>
+<div class="target" id="decl-IsRegularLatticePolygon"><pre class="shiki stmt"><code><span class="h3">/-- A regular `n`-gon (`n ≥ 3`, radius `R > 0`) whose vertices all lie on the integer lattice `ℤ²`, traversed</span>
+<span class="h3">counterclockwise (`σ = 1`) or clockwise (`σ = -1`). -/</span>
+<span class="h2">def</span><span class="h4"> IsRegularLatticePolygon</span> (n : ℕ) (v : Fin n → ℤ × ℤ) : <span class="h2">Prop</span> :=
+<span class="h1">  3</span> ≤ n ∧ ∃ c : ℝ × ℝ, ∃ R : ℝ, <span class="h1">0</span> &#x3C; R ∧ ∃ θ₀ : ℝ, ∃ σ : ℝ, (σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) ∧
+    ∀ k : Fin n,
+      ((v k).<span class="h1">1</span> : ℝ) = c.<span class="h1">1</span> + R * Real.cos (θ₀ + σ * (<span class="h1">2</span> * Real.pi * (k : ℝ) / n)) ∧
+      ((v k).<span class="h1">2</span> : ℝ) = c.<span class="h1">2</span> + R * Real.sin (θ₀ + σ * (<span class="h1">2</span> * Real.pi * (k : ℝ) / n))</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>toComplex</code></summary>
+<div class="target" id="decl-toComplex"><pre class="shiki stmt"><code><span class="h3">/-- Embed a lattice point `ℤ × ℤ` into `ℂ`. -/</span>
+<span class="h2">def</span><span class="h4"> toComplex</span> (p : ℤ × ℤ) : ℂ := ⟨p.<span class="h1">1</span>, p.<span class="h1">2</span>⟩</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>normSqInt</code></summary>
+<div class="target" id="decl-normSqInt"><pre class="shiki stmt"><code><span class="h3">/-- Integer squared Euclidean norm of a lattice vector. -/</span>
+<span class="h2">def</span><span class="h4"> normSqInt</span> (p : ℤ × ℤ) : ℕ := p.<span class="h1">1</span>.natAbs ^ <span class="h1">2</span> + p.<span class="h1">2</span>.natAbs ^ <span class="h1">2</span></code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>toComplex_re</code></summary>
+<div class="target" id="decl-toComplex_re"><div id="code-toComplex_re"><pre class="shiki stmt"><code><span class="h2">@[simp]</span><span class="h2"> theorem</span><span class="h4"> toComplex_re</span> (p : ℤ × ℤ) : (toComplex p).re = p.<span class="h1">1</span> := rfl</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>toComplex_im</code></summary>
+<div class="target" id="decl-toComplex_im"><div id="code-toComplex_im"><pre class="shiki stmt"><code><span class="h2">@[simp]</span><span class="h2"> theorem</span><span class="h4"> toComplex_im</span> (p : ℤ × ℤ) : (toComplex p).im = p.<span class="h1">2</span> := rfl</code></pre></div>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button></p><p class="small">The proof is on the same line. <span class="mark">✓ Checked by the Lean kernel</span></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>normSq_toComplex</code></summary>
+<div class="target" id="decl-normSq_toComplex"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> normSq_toComplex</span> (p : ℤ × ℤ) : Complex.normSq (toComplex p) = (normSqInt p : ℝ) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSqInt" title="Lean definition: normSqInt"><code>normSqInt</code></button></p><details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-normSq_toComplex"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of normSq_toComplex"><code>  simp only [Complex.normSq_apply, toComplex_re, toComplex_im, normSqInt, Nat.cast_add, Nat.cast_pow,
+    Nat.cast_natAbs]
+  push_cast
+  rw [sq_abs, sq_abs]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex_re" title="Lean lemma, proved here: toComplex_re"><code>toComplex_re</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toComplex_im" title="Lean lemma, proved here: toComplex_im"><code>toComplex_im</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>normSqInt_pos_iff</code></summary>
+<div class="target" id="decl-normSqInt_pos_iff"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> normSqInt_pos_iff</span> (p : ℤ × ℤ) : <span class="h1">0</span> &#x3C; normSqInt p ↔ p ≠ (<span class="h1">0</span>, <span class="h1">0</span>) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-normSqInt" title="Lean definition: normSqInt"><code>normSqInt</code></button></p><details class="pf"><summary>Lean proof, 12 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-normSqInt_pos_iff"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of normSqInt_pos_iff"><code>  rcases p <span class="h2">with</span> ⟨x, y⟩
+  simp only [normSqInt, ne_eq, Prod.mk.injEq, not_and_or]
+  constructor
+  · intro h
+    by_contra h0
+    push Not at h0
+    simp [h0.<span class="h1">1</span>, h0.<span class="h1">2</span>] at h
+  · rintro (hx | hy)
+    · <span class="h2">have</span> : <span class="h1">0</span> &#x3C; x.natAbs := Int.natAbs_pos.mpr hx
+      positivity
+    · <span class="h2">have</span> : <span class="h1">0</span> &#x3C; y.natAbs := Int.natAbs_pos.mpr hy
+      positivity</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean definition: <code>rot</code></summary>
+<div class="target" id="decl-rot"><pre class="shiki stmt"><code><span class="h3">/-- Rotation by `σ · 2π / n` in `ℂ`. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> rot</span> (n : ℕ) (σ : ℝ) : ℂ :=
+  Complex.exp (((σ * (<span class="h1">2</span> * Real.pi / n) : ℝ) : ℂ) * Complex.I)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>rot_eq_cos_sin</code></summary>
+<div class="target" id="decl-rot_eq_cos_sin"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> rot_eq_cos_sin</span> (n : ℕ) (σ : ℝ) :
+    rot n σ = ⟨Real.cos (σ * (<span class="h1">2</span> * Real.pi / n)), Real.sin (σ * (<span class="h1">2</span> * Real.pi / n))⟩ := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-rot_eq_cos_sin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of rot_eq_cos_sin"><code>  apply Complex.ext
+  · exact Complex.exp_ofReal_mul_I_re _
+  · exact Complex.exp_ofReal_mul_I_im _</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>normSq_rot</code></summary>
+<div class="target" id="decl-normSq_rot"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> normSq_rot</span> (n : ℕ) (σ : ℝ) : Complex.normSq (rot n σ) = <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-normSq_rot"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of normSq_rot"><code>  rw [rot_eq_cos_sin, Complex.normSq_apply]
+  simpa [sq] <span class="h2">using</span> Real.cos_sq_add_sin_sq (σ * (<span class="h1">2</span> * Real.pi / n))</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-rot_eq_cos_sin" title="Lean lemma, proved here: rot_eq_cos_sin"><code>rot_eq_cos_sin</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>rot_pow_n</code></summary>
+<div class="target" id="decl-rot_pow_n"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> rot_pow_n</span> {n : ℕ} (hn : n ≠ <span class="h1">0</span>) {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) : rot n σ ^ n = <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-rot_pow_n"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of rot_pow_n"><code>  unfold rot
+  rw [← Complex.exp_natCast_mul]
+<span class="h2">  have</span> hnC : (n : ℂ) ≠ <span class="h1">0</span> := Nat.cast_ne_zero.mpr hn
+  rcases hσ <span class="h2">with</span> rfl | rfl
+  · <span class="h2">have</span> : (n : ℂ) * (((<span class="h1">1</span> * (<span class="h1">2</span> * Real.pi / n) : ℝ) : ℂ) * Complex.I) = <span class="h1">2</span> * Real.pi * Complex.I := <span class="h2">by</span>
+      push_cast; field_simp
+    rw [this, Complex.exp_two_pi_mul_I]
+  · <span class="h2">have</span> : (n : ℂ) * ((((-<span class="h1">1</span>) * (<span class="h1">2</span> * Real.pi / n) : ℝ) : ℂ) * Complex.I) = -(<span class="h1">2</span> * Real.pi * Complex.I) := <span class="h2">by</span>
+      push_cast; field_simp
+    rw [this, Complex.exp_neg, Complex.exp_two_pi_mul_I, inv_one]</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>rot_ne_one</code></summary>
+<div class="target" id="decl-rot_ne_one"><pre class="shiki stmt"><code><span class="h2">theorem</span><span class="h4"> rot_ne_one</span> {n : ℕ} (hn : <span class="h1">3</span> ≤ n) {σ : ℝ} (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) : rot n σ ≠ <span class="h1">1</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><details class="pf"><summary>Lean proof, 14 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-rot_ne_one"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of rot_ne_one"><code>  intro h
+<span class="h2">  have</span> hre : Real.cos (σ * (<span class="h1">2</span> * Real.pi / n)) = <span class="h1">1</span> := <span class="h2">by</span>
+<span class="h2">    have</span> := congrArg Complex.re h
+    rwa [rot_eq_cos_sin] at this
+<span class="h2">  have</span> hcos : Real.cos (<span class="h1">2</span> * Real.pi / n) = <span class="h1">1</span> := <span class="h2">by</span>
+    rcases hσ <span class="h2">with</span> rfl | rfl &#x3C;;> simpa [Real.cos_neg] <span class="h2">using</span> hre
+<span class="h2">  have</span> hpos : <span class="h1">0</span> &#x3C; <span class="h1">2</span> * Real.pi / n := <span class="h2">by</span> positivity
+<span class="h2">  have</span> hlt : <span class="h1">2</span> * Real.pi / n &#x3C; Real.pi := <span class="h2">by</span>
+<span class="h2">    have</span> hnR : (<span class="h1">2</span> : ℝ) &#x3C; n := <span class="h2">by</span> exact_mod_cast (<span class="h2">by</span> omega : <span class="h1">2</span> &#x3C; n)
+    rw [div_lt_iff₀ (<span class="h2">by</span> positivity)]
+    nlinarith [Real.pi_pos]
+<span class="h2">  have</span> := Real.cos_lt_cos_of_nonneg_of_le_pi (le_refl <span class="h1">0</span>) hlt.le hpos
+  rw [Real.cos_zero] at this
+  linarith</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-rot_eq_cos_sin" title="Lean lemma, proved here: rot_eq_cos_sin"><code>rot_eq_cos_sin</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean definition: <code>IsRegularLatticeEdges</code></summary>
+<div class="target" id="decl-IsRegularLatticeEdges"><pre class="shiki stmt"><code><span class="h3">/-- Consecutive nonzero edge vectors of a regular lattice `n`-gon. -/</span>
+<span class="h2">def</span><span class="h4"> IsRegularLatticeEdges</span> (n : ℕ) (σ : ℝ) (e : ZMod n → ℤ × ℤ) : <span class="h2">Prop</span> :=
+  e <span class="h1">0</span> ≠ (<span class="h1">0</span>, <span class="h1">0</span>) ∧ ∀ k : ZMod n, toComplex (e (k + <span class="h1">1</span>)) = rot n σ * toComplex (e k)</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-edges_of_polygon" title="Lean lemma, proved here: edges_of_polygon"><code>edges_of_polygon</code></button>, shown in full in step 2.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-sin_rat_of_edges" title="Lean lemma, proved here: sin_rat_of_edges"><code>sin_rat_of_edges</code></button>, shown in full in step 5.</p>
+<details class="decl" open><summary>Lean statement: <code>not_rat_sqrt_three_div_two</code></summary>
+<div class="target" id="decl-not_rat_sqrt_three_div_two"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> not_rat_sqrt_three_div_two</span> : ¬ ∃ q : ℚ, Real.sqrt <span class="h1">3</span> / <span class="h1">2</span> = q := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-not_rat_sqrt_three_div_two"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of not_rat_sqrt_three_div_two"><code>  rintro ⟨q, hq⟩
+<span class="h2">  have</span> h : Real.sqrt <span class="h1">3</span> = ((<span class="h1">2</span> * q : ℚ) : ℝ) := <span class="h2">by</span> push_cast; linarith
+  exact (Nat.prime_three.irrational_sqrt) ⟨<span class="h1">2</span> * q, h.symm⟩</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-no_edges_three" title="Lean lemma, proved here: no_edges_three"><code>no_edges_three</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-no_edges_six" title="Lean lemma, proved here: no_edges_six"><code>no_edges_six</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-no_edges_five" title="Lean lemma, proved here: no_edges_five"><code>no_edges_five</code></button>, shown in full in step 4.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-no_edges_ge_seven" title="Lean lemma, proved here: no_edges_ge_seven"><code>no_edges_ge_seven</code></button>, shown in full in step 3.</p>
+<details class="decl" open><summary>Lean statement: <code>scherrer_regular_lattice_polygon</code></summary>
+<div class="target" id="decl-scherrer_regular_lattice_polygon"><pre class="shiki stmt"><code><span class="h3">/-- **Scherrer's theorem (1946).** The only regular `n`-gon (`n ≥ 3`, positive radius) whose vertices all lie on the</span>
+<span class="h3">integer lattice `ℤ²` is the square (`n = 4`). -/</span>
+<span class="h2">theorem</span><span class="h4"> scherrer_regular_lattice_polygon</span> {n : ℕ} {v : Fin n → ℤ × ℤ} (h : IsRegularLatticePolygon n v) :
+    n = <span class="h1">4</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticePolygon" title="Lean definition: IsRegularLatticePolygon"><code>IsRegularLatticePolygon</code></button></p><details class="pf"><summary>Lean proof, 10 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-scherrer_regular_lattice_polygon"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of scherrer_regular_lattice_polygon"><code><span class="h2">  have</span> hn3 : <span class="h1">3</span> ≤ n := h.<span class="h1">1</span>
+  obtain ⟨σ, hσ, e, he⟩ := edges_of_polygon h
+  by_contra hne4
+  by_cases h7 : <span class="h1">7</span> ≤ n
+  · exact no_edges_ge_seven h7 hσ e he
+  · interval_cases n
+    · exact no_edges_three hσ he
+    · exact hne4 rfl
+    · exact no_edges_five hσ e he
+    · exact no_edges_six hσ he</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-edges_of_polygon" title="Lean lemma, proved here: edges_of_polygon"><code>edges_of_polygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-no_edges_three" title="Lean lemma, proved here: no_edges_three"><code>no_edges_three</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-no_edges_six" title="Lean lemma, proved here: no_edges_six"><code>no_edges_six</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-no_edges_five" title="Lean lemma, proved here: no_edges_five"><code>no_edges_five</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-no_edges_ge_seven" title="Lean lemma, proved here: no_edges_ge_seven"><code>no_edges_ge_seven</code></button></p></div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Scherrer</code></pre></div></details>
+<details class="file"><summary>Lemma dist_eq_norm_toC <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Regular"><p class="small"><a href="/blob/aaf88866c5b33d3a574ba20265c1105fae1501b4.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.RegularPolygon
+<span class="h2">import</span> LeanBoard.Scherrer.Polygon
+
+<span class="h3">/-!</span>
+<span class="h3"># Regular polygons without cosine and sine, and corners that are fractions</span>
+
+<span class="h3">`Defs/RegularPolygon.lean` describes a regular polygon by distances only: different corners on a circle, with equal</span>
+<span class="h3">sides.</span>
+
+<span class="h3">* `isRegularPolygon_iff`: this is the same as: turn one point again and again by the same angle round a centre; after</span>
+<span class="h3">  `n` turns, and not before, it is back. So the ordinary regular polygons and the regular stars are meant, and nothing</span>
+<span class="h3">  else.</span>
+<span class="h3">* `circle_isRegular`: the corners given by cosine and sine meet the definition.</span>
+<span class="h3">* `eq_four_of_rational`: if all corners have fractions as coordinates, then `n = 4`. This is Scherrer's theorem, a</span>
+<span class="h3">  little stronger: for whole numbers it is in `Polygon.lean`, and stars are included here.</span>
+
+<span class="h3">Why the turn is always the same: let `u`, `w`, `t` be three corners in a row, seen from the centre. Equal distances give</span>
+<span class="h3">`(t - u) (w² - u t) = 0` in the complex numbers. The corners `t` and `u` are different, so `t / w = w / u`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> LatticePolygons
+<span class="h2">open</span><span class="h2"> scoped</span> Fin.NatCast Fin.CommRing
+
+<span class="h2">namespace</span> LeanBoard.Scherrer</code></pre>
+<details class="decl" open><summary>Lean definition: <code>E</code></summary>
+<div class="target" id="decl-E"><pre class="shiki stmt"><code><span class="h3">/-- The plane. -/</span>
+<span class="h2">abbrev</span><span class="h4"> E</span> := EuclideanSpace ℝ (Fin <span class="h1">2</span>)</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>toC</code></summary>
+<div class="target" id="decl-toC"><pre class="shiki stmt"><code><span class="h3">/-- A point of the plane as a complex number. -/</span>
+<span class="h2">def</span><span class="h4"> toC</span> (p : E) : ℂ := ⟨p <span class="h1">0</span>, p <span class="h1">1</span>⟩</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p></div></details>
+<details class="decl" open><summary>Lean statement: <code>dist_eq_norm_toC</code></summary>
+<div class="target" id="decl-dist_eq_norm_toC"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> dist_eq_norm_toC</span> (p q : E) : dist p q = ‖toC p - toC q‖ := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-dist_eq_norm_toC"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of dist_eq_norm_toC"><code>  refine (pow_left_inj₀ dist_nonneg (norm_nonneg _) two_ne_zero).<span class="h1">1</span> ?_
+  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (<span class="h2">by</span> positivity), Fin.sum_univ_two, Complex.sq_norm, Complex.normSq_apply,
+    Real.dist_eq, Real.dist_eq, sq_abs, sq_abs]
+  simp [toC]
+  ring</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>toC_injective</code></summary>
+<div class="target" id="decl-toC_injective"><pre class="shiki stmt"><code><span class="h2">lemma</span><span class="h4"> toC_injective</span> : Function.Injective toC := <span class="h2">fun</span> p q h => <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-toC_injective"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of toC_injective"><code>  ext i
+  fin_cases i
+  · exact congrArg Complex.re h
+  · exact congrArg Complex.im h</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>same_turn</code></summary>
+<div class="target" id="decl-same_turn"><pre class="shiki stmt"><code><span class="h3">/-- Three points in a row on a circle, with equal steps, where the third is not the first: the second step is the same</span>
+<span class="h3">turn as the first. -/</span>
+<span class="h2">lemma</span><span class="h4"> same_turn</span> {u w t : ℂ} {r : ℝ} (hr : r ≠ <span class="h1">0</span>) (hu : ‖u‖ = r) (hw : ‖w‖ = r) (ht : ‖t‖ = r) (h : ‖u - w‖ = ‖w - t‖)
+    (hne : t ≠ u) : t * u = w * w := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 20 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-same_turn"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of same_turn"><code><span class="h2">  have</span> conj : ∀ z : ℂ, ‖z‖ = r → z * starRingEnd ℂ z = (r : ℂ) ^ <span class="h1">2</span> := <span class="h2">fun</span> z hz => <span class="h2">by</span>
+    rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hz]
+    push_cast
+    rfl
+<span class="h2">  have</span> cu := conj u hu
+<span class="h2">  have</span> cw := conj w hw
+<span class="h2">  have</span> ct := conj t ht
+<span class="h2">  have</span> hs : (u - w) * starRingEnd ℂ (u - w) = (w - t) * starRingEnd ℂ (w - t) := <span class="h2">by</span>
+    rw [Complex.mul_conj, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.normSq_eq_norm_sq, h]
+  rw [map_sub, map_sub] at hs
+<span class="h2">  have</span> hr' : (r : ℂ) ^ <span class="h1">2</span> ≠ <span class="h1">0</span> := pow_ne_zero <span class="h1">2</span> (Complex.ofReal_ne_zero.<span class="h1">2</span> hr)
+<span class="h2">  have</span> key : (r : ℂ) ^ <span class="h1">2</span> * ((t - u) * (w * w - t * u)) = <span class="h1">0</span> := <span class="h2">by</span>
+    generalize starRingEnd ℂ u = u' at *
+    generalize starRingEnd ℂ w = w' at *
+    generalize starRingEnd ℂ t = t' at *
+<span class="h3">    -- `u w' + w u' = w t' + t w'`, and multiply by `u w t`</span>
+<span class="h2">    have</span> h1 : u * w' + w * u' = w * t' + t * w' := <span class="h2">by</span> linear_combination cu - ct - hs
+    linear_combination (u * w * t) * h1 - (u ^ <span class="h1">2</span> * t - t ^ <span class="h1">2</span> * u) * cw - (w ^ <span class="h1">2</span> * t) * cu + (w ^ <span class="h1">2</span> * u) * ct
+<span class="h2">  have</span> h2 := (mul_eq_zero.<span class="h1">1</span> ((mul_eq_zero.<span class="h1">1</span> key).resolve_left hr')).resolve_left (sub_ne_zero.<span class="h1">2</span> hne)
+  exact (sub_eq_zero.<span class="h1">1</span> h2).symm</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-isRegularPolygon_iff" title="Lean lemma, proved here: isRegularPolygon_iff"><code>isRegularPolygon_iff</code></button>, shown in full in step 1.</p>
+<details class="decl" open><summary>Lean statement: <code>circle_isRegular</code></summary>
+<div class="target" id="decl-circle_isRegular"><pre class="shiki stmt"><code><span class="h3">/-- **The usual regular polygons meet the definition**: any centre, any size, any turn `θ`, both directions, and every</span>
+<span class="h3">number `n ≥ 3` of corners. -/</span>
+<span class="h2">theorem</span><span class="h4"> circle_isRegular</span> {n : ℕ} [NeZero n] (hn : <span class="h1">3</span> ≤ n) (a b θ : ℝ) {R σ : ℝ} (hR : <span class="h1">0</span> &#x3C; R) (hσ : σ = <span class="h1">1</span> ∨ σ = -<span class="h1">1</span>) :
+    IsRegularPolygon <span class="h2">fun</span> k : Fin n => (!₂[a + R * Real.cos (θ + σ * (<span class="h1">2</span> * Real.pi * k / n)),
+      b + R * Real.sin (θ + σ * (<span class="h1">2</span> * Real.pi * k / n))] : E) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p><details class="pf"><summary>Lean proof, 29 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-circle_isRegular"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of circle_isRegular"><code><span class="h2">  have</span> hrot : IsPrimitiveRoot (rot n σ) n := <span class="h2">by</span>
+<span class="h2">    have</span> h := Complex.isPrimitiveRoot_exp n (<span class="h2">by</span> omega)
+    rcases hσ <span class="h2">with</span> rfl | rfl
+    · convert h <span class="h2">using</span><span class="h1"> 1</span>
+      unfold rot
+      congr <span class="h1">1</span>
+      push_cast
+      ring
+    · convert h.inv <span class="h2">using</span><span class="h1"> 1</span>
+      unfold rot
+      rw [← Complex.exp_neg]
+      congr <span class="h1">1</span>
+      push_cast
+      ring
+  refine (isRegularPolygon_iff _).<span class="h1">2</span> ⟨hn, ⟨a, b⟩, R * Complex.exp (θ * Complex.I), rot n σ,
+    mul_ne_zero (Complex.ofReal_ne_zero.<span class="h1">2</span> hR.ne') (Complex.exp_ne_zero _), hrot, <span class="h2">fun</span> k => ?_⟩
+<span class="h2">  have</span> e : rot n σ ^ (k : ℕ) * (R * Complex.exp (θ * Complex.I)) =
+      R * Complex.exp (((θ + σ * (<span class="h1">2</span> * Real.pi * k / n) : ℝ) : ℂ) * Complex.I) := <span class="h2">by</span>
+    unfold rot
+    rw [← Complex.exp_natCast_mul, mul_left_comm, ← Complex.exp_add]
+    congr <span class="h1">2</span>
+    push_cast
+    ring
+  rw [e]
+  apply Complex.ext
+  · rw [Complex.add_re, Complex.re_ofReal_mul, Complex.exp_ofReal_mul_I_re]
+    rfl
+  · rw [Complex.add_im, Complex.im_ofReal_mul, Complex.exp_ofReal_mul_I_im]
+    rfl</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-isRegularPolygon_iff" title="Lean lemma, proved here: isRegularPolygon_iff"><code>isRegularPolygon_iff</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-eq_four_of_rational" title="Lean lemma, proved here: eq_four_of_rational"><code>eq_four_of_rational</code></button>, shown in full in step 6.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Scherrer</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-IsRegularPolygon" role="dialog" aria-labelledby="pv-decl-IsRegularPolygon-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsRegularPolygon" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsRegularPolygon-h" tabindex="-1" autofocus><code>IsRegularPolygon</code></h3>
+<p>The points <code>v 0</code>, <code>v 1</code>, …, <code>v (n - 1)</code> of the plane are the corners of a regular polygon, one after the other: * there are at least three, and no two are the same; * all have the same distance from some point <code>c</code>, so they are on a circle; * all sides have the same length. In <code>Fin n</code> one counts in a circle: after the last corner <code>v (n - 1)</code> comes <code>v 0</code>. Regular stars, such as the star with five points, meet these conditions too, if one follows their long lines. Their corners are those of an ordinary regular polygon, in another order.</p><pre class="plain stmt"><code>def IsRegularPolygon {n : ℕ} [NeZero n] (v : Fin n → EuclideanSpace ℝ (Fin 2)) : Prop :=
+  3 ≤ n ∧ (∀ j k, v j = v k → j = k) ∧ (∃ c, ∃ r : ℝ, ∀ k, dist (v k) c = r) ∧ ∃ s : ℝ, ∀ k, dist (v k) (v (k + 1)) = s</code></pre>
+<p><a href="#decl-IsRegularPolygon">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-lucas" role="dialog" aria-labelledby="pv-ref-paper-lattice-lucas-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-lucas" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-lucas-h" tabindex="-1" autofocus>Édouard Lucas, 1878</h3>
+
+<p>“Théorème sur la géométrie des quinconces”, two pages in the Bulletin of the French Mathematical Society. The centres of the squares of a chessboard are never the corners of a triangle with equal sides or of a regular hexagon. We read it.</p><p><a href="https://www.numdam.org/article/BSMF_1878__6__9_1.pdf" target="_blank" rel="noopener">Open the source on www.numdam.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-retold" role="dialog" aria-labelledby="pv-ref-paper-lattice-retold-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-retold" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-retold-h" tabindex="-1" autofocus>Dvornicich, Veneziano and Zannier</h3>
+
+<p>“Classification of rational angles in plane lattices”. An appendix retells Scherrer’s proof of 1946, by ever smaller polygons, for every plane grid. We read it on arXiv.</p><p><a href="https://arxiv.org/abs/2005.13598" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-search" role="dialog" aria-labelledby="pv-ref-paper-lattice-search-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-search" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-search-h" tabindex="-1" autofocus>Our search</h3>
+
+<p>The places that we searched in Lean, Isabelle, HOL Light and Metamath, the sources on paper, and what we could not open.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/scherrer-prior-art.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-E" role="dialog" aria-labelledby="pv-decl-E-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-E" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-E-h" tabindex="-1" autofocus><code>E</code></h3>
+<p>The plane.</p><pre class="plain stmt"><code>abbrev E := EuclideanSpace ℝ (Fin 2)</code></pre>
+<p><a href="#decl-E">Full code, in Regular.lean</a></p></div>
+<div popover class="pv" id="pv-decl-toC" role="dialog" aria-labelledby="pv-decl-toC-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toC" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toC-h" tabindex="-1" autofocus><code>toC</code></h3>
+<p>A point of the plane as a complex number.</p><pre class="plain stmt"><code>def toC (p : E) : ℂ := ⟨p 0, p 1⟩</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p><p><a href="#decl-toC">Full code, in Regular.lean</a></p></div>
+<div popover class="pv" id="pv-decl-dist_eq_norm_toC" role="dialog" aria-labelledby="pv-decl-dist_eq_norm_toC-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-dist_eq_norm_toC" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-dist_eq_norm_toC-h" tabindex="-1" autofocus><code>dist_eq_norm_toC</code></h3>
+<pre class="plain stmt"><code>lemma dist_eq_norm_toC (p q : E) : dist p q = ‖toC p - toC q‖ := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><p><a href="#decl-dist_eq_norm_toC">Full code, in Regular.lean</a></p></div>
+<div popover class="pv" id="pv-decl-toC_injective" role="dialog" aria-labelledby="pv-decl-toC_injective-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toC_injective" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toC_injective-h" tabindex="-1" autofocus><code>toC_injective</code></h3>
+<pre class="plain stmt"><code>lemma toC_injective : Function.Injective toC := fun p q h =&gt; by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><p><a href="#decl-toC_injective">Full code, in Regular.lean</a></p></div>
+<div popover class="pv" id="pv-decl-same_turn" role="dialog" aria-labelledby="pv-decl-same_turn-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-same_turn" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-same_turn-h" tabindex="-1" autofocus><code>same_turn</code></h3>
+<p>Three points in a row on a circle, with equal steps, where the third is not the first: the second step is the same turn as the first.</p><pre class="plain stmt"><code>lemma same_turn {u w t : ℂ} {r : ℝ} (hr : r ≠ 0) (hu : ‖u‖ = r) (hw : ‖w‖ = r) (ht : ‖t‖ = r) (h : ‖u - w‖ = ‖w - t‖)
+    (hne : t ≠ u) : t * u = w * w := by</code></pre>
+<p><a href="#decl-same_turn">Full code, in Regular.lean</a></p></div>
+<div popover class="pv" id="pv-decl-IsRegularLatticePolygon" role="dialog" aria-labelledby="pv-decl-IsRegularLatticePolygon-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsRegularLatticePolygon" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsRegularLatticePolygon-h" tabindex="-1" autofocus><code>IsRegularLatticePolygon</code></h3>
+<p>A regular <code>n</code>-gon (<code>n ≥ 3</code>, radius <code>R &gt; 0</code>) whose vertices all lie on the integer lattice <code>ℤ²</code>, traversed counterclockwise (<code>σ = 1</code>) or clockwise (<code>σ = -1</code>).</p><pre class="plain stmt"><code>def IsRegularLatticePolygon (n : ℕ) (v : Fin n → ℤ × ℤ) : Prop :=
+  3 ≤ n ∧ ∃ c : ℝ × ℝ, ∃ R : ℝ, 0 &lt; R ∧ ∃ θ₀ : ℝ, ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧
+    ∀ k : Fin n,
+      ((v k).1 : ℝ) = c.1 + R * Real.cos (θ₀ + σ * (2 * Real.pi * (k : ℝ) / n)) ∧
+      ((v k).2 : ℝ) = c.2 + R * Real.sin (θ₀ + σ * (2 * Real.pi * (k : ℝ) / n))</code></pre>
+<p><a href="#decl-IsRegularLatticePolygon">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-IsRegularLatticeEdges" role="dialog" aria-labelledby="pv-decl-IsRegularLatticeEdges-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-IsRegularLatticeEdges" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-IsRegularLatticeEdges-h" tabindex="-1" autofocus><code>IsRegularLatticeEdges</code></h3>
+<p>Consecutive nonzero edge vectors of a regular lattice <code>n</code>-gon.</p><pre class="plain stmt"><code>def IsRegularLatticeEdges (n : ℕ) (σ : ℝ) (e : ZMod n → ℤ × ℤ) : Prop :=
+  e 0 ≠ (0, 0) ∧ ∀ k : ZMod n, toComplex (e (k + 1)) = rot n σ * toComplex (e k)</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><p><a href="#decl-IsRegularLatticeEdges">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-toComplex_re" role="dialog" aria-labelledby="pv-decl-toComplex_re-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toComplex_re" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toComplex_re-h" tabindex="-1" autofocus><code>toComplex_re</code></h3>
+<pre class="plain stmt"><code>@[simp] theorem toComplex_re (p : ℤ × ℤ) : (toComplex p).re = p.1 := rfl</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button></p><p><a href="#decl-toComplex_re">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-toComplex_im" role="dialog" aria-labelledby="pv-decl-toComplex_im-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toComplex_im" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toComplex_im-h" tabindex="-1" autofocus><code>toComplex_im</code></h3>
+<pre class="plain stmt"><code>@[simp] theorem toComplex_im (p : ℤ × ℤ) : (toComplex p).im = p.2 := rfl</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button></p><p><a href="#decl-toComplex_im">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-rot_ne_one" role="dialog" aria-labelledby="pv-decl-rot_ne_one-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-rot_ne_one" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-rot_ne_one-h" tabindex="-1" autofocus><code>rot_ne_one</code></h3>
+<pre class="plain stmt"><code>theorem rot_ne_one {n : ℕ} (hn : 3 ≤ n) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) : rot n σ ≠ 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><p><a href="#decl-rot_ne_one">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-normSq_toComplex" role="dialog" aria-labelledby="pv-decl-normSq_toComplex-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-normSq_toComplex" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-normSq_toComplex-h" tabindex="-1" autofocus><code>normSq_toComplex</code></h3>
+<pre class="plain stmt"><code>theorem normSq_toComplex (p : ℤ × ℤ) : Complex.normSq (toComplex p) = (normSqInt p : ℝ) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-toComplex" title="Lean definition: toComplex"><code>toComplex</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-normSqInt" title="Lean definition: normSqInt"><code>normSqInt</code></button></p><p><a href="#decl-normSq_toComplex">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-normSqInt_pos_iff" role="dialog" aria-labelledby="pv-decl-normSqInt_pos_iff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-normSqInt_pos_iff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-normSqInt_pos_iff-h" tabindex="-1" autofocus><code>normSqInt_pos_iff</code></h3>
+<pre class="plain stmt"><code>theorem normSqInt_pos_iff (p : ℤ × ℤ) : 0 &lt; normSqInt p ↔ p ≠ (0, 0) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-normSqInt" title="Lean definition: normSqInt"><code>normSqInt</code></button></p><p><a href="#decl-normSqInt_pos_iff">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-rot_eq_cos_sin" role="dialog" aria-labelledby="pv-decl-rot_eq_cos_sin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-rot_eq_cos_sin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-rot_eq_cos_sin-h" tabindex="-1" autofocus><code>rot_eq_cos_sin</code></h3>
+<pre class="plain stmt"><code>theorem rot_eq_cos_sin (n : ℕ) (σ : ℝ) :
+    rot n σ = ⟨Real.cos (σ * (2 * Real.pi / n)), Real.sin (σ * (2 * Real.pi / n))⟩ := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><p><a href="#decl-rot_eq_cos_sin">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-normSq_rot" role="dialog" aria-labelledby="pv-decl-normSq_rot-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-normSq_rot" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-normSq_rot-h" tabindex="-1" autofocus><code>normSq_rot</code></h3>
+<pre class="plain stmt"><code>theorem normSq_rot (n : ℕ) (σ : ℝ) : Complex.normSq (rot n σ) = 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><p><a href="#decl-normSq_rot">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-rot_pow_n" role="dialog" aria-labelledby="pv-decl-rot_pow_n-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-rot_pow_n" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-rot_pow_n-h" tabindex="-1" autofocus><code>rot_pow_n</code></h3>
+<pre class="plain stmt"><code>theorem rot_pow_n {n : ℕ} (hn : n ≠ 0) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) : rot n σ ^ n = 1 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-rot" title="Lean definition: rot"><code>rot</code></button></p><p><a href="#decl-rot_pow_n">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-sin_rat_of_edges" role="dialog" aria-labelledby="pv-decl-sin_rat_of_edges-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-sin_rat_of_edges" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-sin_rat_of_edges-h" tabindex="-1" autofocus><code>sin_rat_of_edges</code></h3>
+<p>If a regular lattice <code>n</code>-gon exists, then <code>sin (2π / n)</code> is rational.</p><pre class="plain stmt"><code>theorem sin_rat_of_edges {n : ℕ} {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {e : ZMod n → ℤ × ℤ}
+    (he : IsRegularLatticeEdges n σ e) : ∃ q : ℚ, Real.sin (2 * Real.pi / n) = q := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-sin_rat_of_edges">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-not_rat_sqrt_three_div_two" role="dialog" aria-labelledby="pv-decl-not_rat_sqrt_three_div_two-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-not_rat_sqrt_three_div_two" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-not_rat_sqrt_three_div_two-h" tabindex="-1" autofocus><code>not_rat_sqrt_three_div_two</code></h3>
+<pre class="plain stmt"><code>private theorem not_rat_sqrt_three_div_two : ¬ ∃ q : ℚ, Real.sqrt 3 / 2 = q := by</code></pre>
+<p><a href="#decl-not_rat_sqrt_three_div_two">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-scherrer_regular_lattice_polygon" role="dialog" aria-labelledby="pv-decl-scherrer_regular_lattice_polygon-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-scherrer_regular_lattice_polygon" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-scherrer_regular_lattice_polygon-h" tabindex="-1" autofocus><code>scherrer_regular_lattice_polygon</code></h3>
+<p><strong>Scherrer's theorem (1946).</strong> The only regular <code>n</code>-gon (<code>n ≥ 3</code>, positive radius) whose vertices all lie on the integer lattice <code>ℤ²</code> is the square (<code>n = 4</code>).</p><pre class="plain stmt"><code>theorem scherrer_regular_lattice_polygon {n : ℕ} {v : Fin n → ℤ × ℤ} (h : IsRegularLatticePolygon n v) :
+    n = 4 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticePolygon" title="Lean definition: IsRegularLatticePolygon"><code>IsRegularLatticePolygon</code></button></p><p><a href="#decl-scherrer_regular_lattice_polygon">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-isRegularPolygon_iff" role="dialog" aria-labelledby="pv-decl-isRegularPolygon_iff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-isRegularPolygon_iff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-isRegularPolygon_iff-h" tabindex="-1" autofocus><code>isRegularPolygon_iff</code></h3>
+<p><strong>What the definition means</strong>: the corners are <code>c + ζ^k z</code>, where <code>ζ</code> is a turn that is back after <code>n</code> times and not before.</p><pre class="plain stmt"><code>theorem isRegularPolygon_iff {n : ℕ} [NeZero n] (v : Fin n → E) : IsRegularPolygon v ↔
+    3 ≤ n ∧ ∃ c z ζ : ℂ, z ≠ 0 ∧ IsPrimitiveRoot ζ n ∧ ∀ k, toC (v k) = c + ζ ^ (k : ℕ) * z := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><p><a href="#decl-isRegularPolygon_iff">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-kinds" role="dialog" aria-labelledby="pv-ref-paper-lattice-kinds-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-kinds" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-kinds-h" tabindex="-1" autofocus>Which figures are let in, in Lean</h3>
+
+<p><code>exact_classification</code>, by Antigravity. The corners are one point, turned again and again by <math><mi>m</mi></math> parts of a full turn cut into <math><mi>n</mi></math> parts. Here <math><mi>m</mi></math> and <math><mi>n</mi></math> have no common factor.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Classification.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-niven" role="dialog" aria-labelledby="pv-ref-paper-lattice-niven-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-niven" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-niven-h" tabindex="-1" autofocus>Niven’s theorem in Mathlib</h3>
+
+<p>Take an angle that is a fraction of a full turn. If its cosine is a fraction, then the cosine is <math><mn>0</mn></math>, <math><mrow><mo form="prefix" stretchy="false">±</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> or <math><mrow><mo form="prefix" stretchy="false">±</mo><mn>1</mn></mrow></math>. The same is true for the sine. In Mathlib: <code>niven</code> and <code>niven_sin</code>. Our second proof is <code>eq_four_by_niven</code>.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Niven.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-tests" role="dialog" aria-labelledby="pv-ref-paper-lattice-tests-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-tests" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-tests-h" tabindex="-1" autofocus>The tests, in Lean</h3>
+
+<p><code>tilted_ok</code>: the tilted square. <code>star_ok</code>: the star with five points meets the definition. <code>irrational_ok</code>: without fractions there is a regular polygon for every number of corners. <code>space_hexagon</code>: a regular hexagon in space. The triangle in space is in the file <code>Test.lean</code>.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Attack.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-attack" role="dialog" aria-labelledby="pv-ref-paper-lattice-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-attack-h" tabindex="-1" autofocus>The attack on this proof</h3>
+
+<p>Claude asked if the definition catches every regular polygon and nothing else, and checked both ways of making a smaller polygon.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/lattice-polygons-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-attack-2" role="dialog" aria-labelledby="pv-ref-paper-lattice-attack-2-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-attack-2" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-attack-2-h" tabindex="-1" autofocus>The attack on the wider form</h3>
+
+<p>Antigravity proved in Lean which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour. Nothing else.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-lattice_polygons" role="dialog" aria-labelledby="pv-decl-lattice_polygons-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-lattice_polygons" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-lattice_polygons-h" tabindex="-1" autofocus><code>lattice_polygons</code></h3>
+<p><strong>Only squares live on graph paper</strong> (É. Lucas, 1878, for three and six corners; W. Scherrer, 1946, for the rest). Take a regular polygon in the plane: at least three different corners on a circle, and all sides equally long. Suppose that both coordinates of every corner are fractions. <strong>Then it has four corners: it is a square.</strong> Whole numbers are fractions too. So on the crossings of the lines on graph paper there is no regular polygon but the square: no triangle with equal sides, no regular pentagon, no regular hexagon. Squares do fit, tilted ones too: <code>(0, 0)</code>, <code>(3, 1)</code>, <code>(2, 4)</code>, <code>(-1, 3)</code>. Regular stars are included: the star with five points does not fit either. In space the theorem is false: the points <code>(1, 0, 0)</code>, <code>(0, 1, 0)</code>, <code>(0, 0, 1)</code> are the corners of a triangle with equal sides. Our tests prove all this (<code>LeanBoard/Scherrer/Attack.lean</code> and <code>Test.lean</code>). Why is it true? For five corners, and for seven or more, one makes from a polygon on the crossings a smaller one of the same kind, also on crossings. That could go on for ever, but whole numbers cannot shrink for ever. For three and six corners the reason is that the square root of 3 is not a fraction.</p><pre class="plain stmt"><code>theorem lattice_polygons {n : ℕ} [NeZero n] {v : Fin n → EuclideanSpace ℝ (Fin 2)} (hv : IsRegularPolygon v)
+    (hq : ∀ k i, ∃ q : ℚ, v k i = q) : n = 4 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button></p><p><a href="#decl-lattice_polygons">Full code, in step 6</a></p></div>
+<div popover class="pv" id="pv-decl-toComplex" role="dialog" aria-labelledby="pv-decl-toComplex-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-toComplex" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-toComplex-h" tabindex="-1" autofocus><code>toComplex</code></h3>
+<p>Embed a lattice point <code>ℤ × ℤ</code> into <code>ℂ</code>.</p><pre class="plain stmt"><code>def toComplex (p : ℤ × ℤ) : ℂ := ⟨p.1, p.2⟩</code></pre>
+<p><a href="#decl-toComplex">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-normSqInt" role="dialog" aria-labelledby="pv-decl-normSqInt-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-normSqInt" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-normSqInt-h" tabindex="-1" autofocus><code>normSqInt</code></h3>
+<p>Integer squared Euclidean norm of a lattice vector.</p><pre class="plain stmt"><code>def normSqInt (p : ℤ × ℤ) : ℕ := p.1.natAbs ^ 2 + p.2.natAbs ^ 2</code></pre>
+<p><a href="#decl-normSqInt">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-rot" role="dialog" aria-labelledby="pv-decl-rot-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-rot" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-rot-h" tabindex="-1" autofocus><code>rot</code></h3>
+<p>Rotation by <code>σ · 2π / n</code> in <code>ℂ</code>.</p><pre class="plain stmt"><code>noncomputable def rot (n : ℕ) (σ : ℝ) : ℂ :=
+  Complex.exp (((σ * (2 * Real.pi / n) : ℝ) : ℂ) * Complex.I)</code></pre>
+<p><a href="#decl-rot">Full code, in Polygon.lean</a></p></div>
+<div popover class="pv" id="pv-decl-edges_of_polygon" role="dialog" aria-labelledby="pv-decl-edges_of_polygon-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-edges_of_polygon" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-edges_of_polygon-h" tabindex="-1" autofocus><code>edges_of_polygon</code></h3>
+<p>Convert a regular lattice polygon into its cyclic sequence of consecutive edge vectors.</p><pre class="plain stmt"><code>theorem edges_of_polygon {n : ℕ} {v : Fin n → ℤ × ℤ} (h : IsRegularLatticePolygon n v) :
+    ∃ σ : ℝ, (σ = 1 ∨ σ = -1) ∧ ∃ e : ZMod n → ℤ × ℤ, IsRegularLatticeEdges n σ e := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticePolygon" title="Lean definition: IsRegularLatticePolygon"><code>IsRegularLatticePolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-edges_of_polygon">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-no_edges_three" role="dialog" aria-labelledby="pv-decl-no_edges_three-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-no_edges_three" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-no_edges_three-h" tabindex="-1" autofocus><code>no_edges_three</code></h3>
+<p>No equilateral triangle lies on <code>ℤ²</code>.</p><pre class="plain stmt"><code>theorem no_edges_three {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {e : ZMod 3 → ℤ × ℤ}
+    (he : IsRegularLatticeEdges 3 σ e) : False := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-no_edges_three">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-no_edges_six" role="dialog" aria-labelledby="pv-decl-no_edges_six-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-no_edges_six" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-no_edges_six-h" tabindex="-1" autofocus><code>no_edges_six</code></h3>
+<p>No regular hexagon lies on <code>ℤ²</code>.</p><pre class="plain stmt"><code>theorem no_edges_six {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) {e : ZMod 6 → ℤ × ℤ}
+    (he : IsRegularLatticeEdges 6 σ e) : False := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-no_edges_six">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-no_edges_five" role="dialog" aria-labelledby="pv-decl-no_edges_five-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-no_edges_five" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-no_edges_five-h" tabindex="-1" autofocus><code>no_edges_five</code></h3>
+<p>No regular pentagon lies on <code>ℤ²</code>: <code>w k = e (k + 1) + e (k + 4)</code> shrinks the edge length by <code>2 cos (2π/5) ∈ (0, 1)</code>.</p><pre class="plain stmt"><code>theorem no_edges_five {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
+    ∀ e : ZMod 5 → ℤ × ℤ, IsRegularLatticeEdges 5 σ e → False := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-no_edges_five">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-no_edges_ge_seven" role="dialog" aria-labelledby="pv-decl-no_edges_ge_seven-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-no_edges_ge_seven" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-no_edges_ge_seven-h" tabindex="-1" autofocus><code>no_edges_ge_seven</code></h3>
+<p>No regular <code>n</code>-gon with <code>n ≥ 7</code> lies on <code>ℤ²</code>: <code>w k = e (k + 1) - e k</code> shrinks the edge length by <code>‖ζ - 1‖ = 2 sin (π / n) ∈ (0, 1)</code>.</p><pre class="plain stmt"><code>theorem no_edges_ge_seven {n : ℕ} (hn : 7 ≤ n) {σ : ℝ} (hσ : σ = 1 ∨ σ = -1) :
+    ∀ e : ZMod n → ℤ × ℤ, IsRegularLatticeEdges n σ e → False := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularLatticeEdges" title="Lean definition: IsRegularLatticeEdges"><code>IsRegularLatticeEdges</code></button></p><p><a href="#decl-no_edges_ge_seven">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-eq_four_of_rational" role="dialog" aria-labelledby="pv-decl-eq_four_of_rational-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-eq_four_of_rational" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-eq_four_of_rational-h" tabindex="-1" autofocus><code>eq_four_of_rational</code></h3>
+<p><strong>Only squares have corners with fractions as coordinates.</strong></p><pre class="plain stmt"><code>theorem eq_four_of_rational {n : ℕ} [NeZero n] {v : Fin n → E} (h : IsRegularPolygon v)
+    (hq : ∀ k i, ∃ q : ℚ, v k i = q) : n = 4 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button></p><p><a href="#decl-eq_four_of_rational">Full code, in step 6</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

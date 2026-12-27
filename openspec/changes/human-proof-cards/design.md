@@ -161,6 +161,128 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `rewrite` | `input`: two to five bits | The stacks before and after, for the rule that leaves out every 0 |
 | `reduce` | `show`: `rule`, `right` or `wrong` | That rule on six short strings; the answers of A and B side by side; two rules that the definition refuses |
 | `ways` | | Which problem must be in P, and about which one the theorem speaks. The letters are read from the Lean |
+| `boxes` | | The box of side 1 for n = 1, 2 and 3, with the sides that belong to it |
+| `wind` | `show`: `start` or `later` | Sliding layers with a wind: the start, its mean and the difference; or the flow at a later time minus that mean, and the square of it, with the total |
+| `fades` | | The factor of the Lean over time for three viscosities, one of them 0, and a table with its root |
+| `stripes` | | Wide stripes, whose total is on the bound at every time, and finer stripes, which fade faster. It refuses a factor in the Lean that is too small, or that is not reached |
+| `windy` | | The same layers without wind and with it, and the integral of the squared speed for both |
+| `cubed` | | The time E / (2ν³), with the numbers read from the Lean, as a curve and a table for four viscosities |
+| `early` | | For two viscosities, a line of time: the part where trouble is not excluded, and the part where it cannot begin |
+| `carry` | | A certificate for f(x) serves for x: a string with a divisor as certificate, and one for which every certificate is refused |
+| `beside` | | Sliding layers: the exact flow, a rough copy and the difference, and the strength of both over time |
+| `missed` | | The four terms of the residual at one place: they cancel for the exact flow, and not for the rough copy |
+| `sized` | | Two differences of the same height with their `size`, split into values and slopes |
+| `roofs` | `show`: `steep` or `bent` | The first or the second derivative in the Lean example at three times, under G or under H |
+| `gaps` | | A wave whose slope is 0 at every point of a grid, and large between them |
+| `leftover` | | The total of the squared residual in the Lean example, under R |
+| `swells` | | The factor of the Lean over time, for waves of three strengths |
+| `room` | | The left side of the inequality for two strengths beside the allowed number: one passes, one gets no answer |
+| `until` | | The times that the approximate flow guards, and the times after E / (2ν³), which overlap |
+| `spots` | | A flow in one box, and the spin at three places as one number each |
+| `ranges` | | The smallest and the greatest spin at the times s and t, between the bounds m and M |
+| `cools` | | The spin along a diagonal at three times: friction lowers the top and lifts the bottom |
+| `carried` | | Without friction a wind carries the spin along: at one place it goes from the lowest value to the highest |
+| `pulled` | | The greatest spin over time, of a flow in the plane and of the flow in space from the Lean test |
+| `strips` | `show`: `given` or `both` | Strips of film: five pictures of a flow that changes in time, and the same film run backwards |
+| `turns` | `show`: `any` or `last` | One picture of a flow and the same with all arrows turned: high and low pressure stay |
+| `same` | | The terms of the equation without friction at one place, forwards and backwards |
+| `stirs` | | With friction: the strength of a flow, of its film run backwards, and of a real flow from the same start |
+| `bars` | | The stirring of sliding layers with friction at five times: it shrinks |
+| `fading` | | Strips of film with friction: the arrows get shorter, and backwards they get longer |
+| `steady` | | Strips of film of a steady wind, forwards and backwards |
+| `squeeze` | | The stirring at the start, at the end, and at the start again, by the factor of `comes_to_rest` twice |
+| `pair` | | Two flows of the Lean test that start near each other, at two times |
+| `slopes` | | The steepness of one of these flows, under G |
+| `average` | | Two differences with the same integral of the square: one low and wide, one high and narrow |
+| `grows` | | The real distance of the two flows over time, below the bound of the theorem |
+| `later` | | Three changes at the start: the smaller one becomes large later |
+| `thinner` | | The flow of the Lean proof from above at four times: the stripes that move up get thinner |
+| `between` | | The greatest spin of this flow between the two lines of the theorem |
+| `growths` | | This growth beside a made-up curve that becomes infinite at the time 1, marked as a sketch |
+| `speeds` | | The greatest speed of this flow, which stays the same, and its greatest spin, which grows |
+| `reflect` | | A point and three arrows with their mirror pictures, by the rule in the definition |
+| `onedirection` | | One flow with a mirror in each of its two directions: it runs along one and through the other |
+| `ownpicture` | | A start that is its own mirror picture, with one pair of places marked |
+| `staysso` | | Whirls that a wind carries along the mirror, at two times |
+| `twoplanes` | | Why there is a wall at 1/2: the places 1/2 and −1/2 are mirror pictures and one period apart |
+| `slides` | | Whirls between the two walls, with arrows that slide along them |
+| `besides` | | These whirls beside a flow whose start is not its own mirror picture, and which streams across |
+| `coordinates` | | Two points on squared paper and their distance, from the squares |
+| `wholepoints` | | The points (n, 0) on a line, which go on without end |
+| `everypair` | | A triangle, and the table of all nine distances of p and q |
+| `wholeornot` | | A triangle that passes, and a square with side 1 that fails |
+| `throughtwo` | | The line through a and b, with some values of t |
+| `onlysome` | | A set S inside one line, with empty places between its points |
+| `eightpoints` | | Eight points on a circle with whole-number distances, in exact numbers |
+| `anchors` | | Three fixed points, a further point, and the two differences of its distances |
+| `sizes` | | Blocks of trees with 1, 2, 3 and 4 trees along each side |
+| `orchard` | | An orchard from above: trees that can be seen, hidden trees, and some lines of sight |
+| `places` | | The nine trees of a square with k = 3, with their i and j |
+| `nearer` | | One tree, and the box of all trees that are nearer in both directions |
+| `crossways` | | The same tree with one tree on the line and one beside it, and the two products for each |
+| `foursights` | | The hidden square at (14, 20) and the four trees in front of it |
+| `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
+| `truth` | `show`: `or` or `and` | The four cases of yes and no, and the answer of A or B, or of A and B |
+| `testpair` | `show`: `apart` or `joined` | The two test problems of the Lean on four strings, alone or with “or” and “and” |
+| `fork` | | Two certificates for “A or B”: the first bit says to whose checker the rest goes |
+| `toolong` | | A certificate that is too long, without the cut and with it |
+| `twokeys` | | One certificate for “A and B” that holds two, with a mark before each bit |
+| `tofro` | | Six equal steps to and fro between two points: why the corners must be different |
+| `oncircle` | | A square on a circle, and a rhombus that is on none |
+| `unequal` | | A rectangle on a circle: why the sides must be equal |
+| `closing` | | Five corners, with the side from the last one back to the first |
+| `fivestar` | | The star with five points, which meets the definition |
+| `manysides` | | Regular polygons with 3, 4, 5 and 6 corners |
+| `almost` | | A triangle with equal sides on graph paper, whose top corner misses the crossings |
+| `tilted` | | A tilted square with all corners on crossings |
+| `spacetriangle` | | A triangle with equal sides and whole-number corners in space |
+| `spelled` | | The sum of a small polynomial, line by line, for one place |
+| `constanttwo` | | The constant 2, a prime at every place: why the polynomial must not be constant |
+| `odds` | | The values of 2 n + 1, a place N, and a value behind it that is no prime |
+| `echo` | | The values of n² + n + 41 in steps of 41², each a product with 41 |
+| `forty` | | Euler's forty primes in a row, and then 41 · 41 |
+| `thirty` | | The numbers 1 to 30 without those that share a factor with 30: only primes are left |
+| `sixty` | | The same for 60, where 49 is left and is no prime |
+| `tenkind` | | The ten numbers with the property of 30, found by computer up to 1000 |
+| `fromzero` | | The first four primes with Lean's numbers 0 to 3, their product, and the square of the next |
+| `race` | | The product of the first n primes and the square of the next, for n = 1 to 5 |
+| `twobars` | | A flat and an upright bar on a board, with rows and columns counted from 0 |
+| `kept` | `show`: `out` or `once` | What the conditions of a tiling keep out: a bar that sticks out, or a gap and an overlap |
+| `mixture` | | A board with 3 rows and 2 columns, covered by one flat and two upright bars |
+| `tones` | | The 6 by 6 board in 4 slanting colours, how often each occurs, and one bar |
+| `cutoff` | | A larger board after cutting off strips, with the colours in the corner that is left |
+| `fourways` | | A peg with four neighbours, and the four squares where it could land |
+| `nojump` | | A jump that is allowed, one over an empty square, and one onto a peg |
+| `onejump` | | Three squares before and after a jump |
+| `army` | | The 20 pegs of `Moves.lean`, with the numbers of the rows and the line |
+| `game` | `show`: `twenty` or `row_two` | A game read from `Moves.lean` and played move by move. A strip of boards that the reader moves sideways, without a script; on paper it wraps |
+| `weighing` | | The weights 1, g, g², … around a square on row 5, and a jump that costs nothing |
+| `onemove` | | A pile before and after one move, with the limit for this move and for the next one |
+| `gametree` | | All games from 4 coins as a tree. Each box says if the player to move can force a win |
+| `firsttakes` | | The first moves from 4 coins, and to take all 4, which is not allowed |
+| `placelist` | | The list of the Fibonacci numbers with their places, and the split of 12 |
+| `whowins` | | The piles with 2 to 13 coins, who can force a win, and the Fibonacci numbers |
+| `wholegame` | | A strip of boards: one game from 12 coins in which the first player always takes the smallest part |
+| `games` | `show`: `pairs` or `wins` | A league of four teams as arrows, with a table of all games, or with the number of wins |
+| `twoways` | | A king and each other team, one step or two steps away |
+| `champion` | `show`: `all` or `only` | A league with a champion: its wins, or why no other team is a king |
+| `crowns` | | A league with exactly three kings, with the number of wins of each team |
+| `without` | | A draw, and a league without end: two cases without a king |
+| `nextking` | | How the proof finds three kings, one after the other |
+| `jumps` | | The squares that a knight reaches from the middle of 5 by 5 |
+| `opentour` | | A tour of 5 by 5 from the Lean files, drawn as a line |
+| `looptour` | | A closed tour of 6 by 6 from the Lean files, with the move back to the start |
+| `whichboards` | | A table of small boards: those with a closed tour, and those without |
+| `pieces` | | The board of 3 by 4 without two squares, and the three pieces that are left |
+| `gluing` | | Two closed tours side by side, before and after the exchange of two steps |
+| `tourends` | | The tour of 5 by 5 on a board in two colours, with its two ends |
+| `lblock` | | The four squares of a block of 2 by 2, with their names |
+| `lturns` | | The four L-shaped tiles |
+| `ltiling` | | A covering of 4 by 4 without one square, from the Lean files |
+| `lholes` | | 4 by 4 with each of its 16 squares missing, always covered |
+| `ltable` | | A table of small boards: always covered, or not |
+| `lfive` | | 5 by 5 with two different missing squares |
+| `lquarters` | | 8 by 8 cut into quarters, with the tile in the middle |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

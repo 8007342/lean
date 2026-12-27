@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden squares in the orchard · Lean progress board</title><meta name="description" content="A tree stands at every point with whole numbers from 1 on. You stand at (0, 0). A tree is hidden if a nearer tree stands on the same straight line from you. For every number k there is a square of trees, k along each side, and you can see none of them. The nearest one with two trees along each side starts at (14, 20). The statement does not say how far away the square is. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#3f6b12;--ad:#b4d97a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><details class="grp" open><summary>Combinatorics and geometry <span class="gn">10 of 10 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/hidden-orchard-squares/" aria-current="page"><span class="mn">Hidden squares in the orchard</span> <span class="mc">An orchard with a tree at every whole-number point. Somewhere stands a square of trees, as large as you like, and you can see none of them.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/lattice-polygons/"><span class="mn">Only squares live on graph paper</span> <span class="mc">Which regular polygons have all corners on the crossings of graph paper? Only squares. From any other, one could make smaller and smaller ones without end.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/bar-tiling/"><span class="mn">Bars on a board</span> <span class="mc">Can bars of 4 squares cover a board of 6 by 6? The number of squares fits, and still it cannot be done. Four colours show why.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/conway-soldiers/"><span class="mn">Conway’s soldiers</span> <span class="mc">An army of pegs jumps over a line. With 20 pegs it comes to the fourth row. No finite army, however large, comes to the fifth.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/fibonacci-nim/"><span class="mn">Fibonacci Nim</span> <span class="mc">A game with one pile of coins. Split the pile into Fibonacci numbers and take the smallest part. Then you win, unless the pile is a Fibonacci number itself.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/kings/"><span class="mn">Kings of a league</span> <span class="mc">“I beat you, or I beat a team that beat you.” A team that can say this to everyone is a king. Every league has one, and no league has exactly two.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/knight-tour/"><span class="mn">Knight’s tours</span> <span class="mc">Can a knight visit every square of a board once and come back to the start? The theorem says on which boards. From 5 by 5 on, all that matters is whether the number of squares is even.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/l-tiles/"><span class="mn">L-shaped tiles and a missing square</span> <span class="mc">One square of a board is missing. Can L-shaped tiles cover the rest, whichever square it is? The theorem says on which boards. A board of 8 by 8 always works, and one of 5 by 5 does not.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="You stand at the lower left. A ring is a tree that a nearer one hides. Three lines of sight end at hidden trees." focusable="false">
+<path class="sl" d="M10 90 L90 10 M10 90 L130 10 M10 90 L130 30"/>
+<circle class="fa" cx="30" cy="70" r="4.5"/>
+<circle class="fa" cx="30" cy="50" r="4.5"/>
+<circle class="fa" cx="30" cy="30" r="4.5"/>
+<circle class="fa" cx="30" cy="10" r="4.5"/>
+<circle class="fa" cx="50" cy="70" r="4.5"/>
+<circle class="si" cx="50" cy="50" r="4"/>
+<circle class="fa" cx="50" cy="30" r="4.5"/>
+<circle class="si" cx="50" cy="10" r="4"/>
+<circle class="fa" cx="70" cy="70" r="4.5"/>
+<circle class="fa" cx="70" cy="50" r="4.5"/>
+<circle class="si" cx="70" cy="30" r="4"/>
+<circle class="fa" cx="70" cy="10" r="4.5"/>
+<circle class="fa" cx="90" cy="70" r="4.5"/>
+<circle class="si" cx="90" cy="50" r="4"/>
+<circle class="fa" cx="90" cy="30" r="4.5"/>
+<circle class="si" cx="90" cy="10" r="4"/>
+<circle class="fa" cx="110" cy="70" r="4.5"/>
+<circle class="fa" cx="110" cy="50" r="4.5"/>
+<circle class="fa" cx="110" cy="30" r="4.5"/>
+<circle class="fa" cx="110" cy="10" r="4.5"/>
+<circle class="fa" cx="130" cy="70" r="4.5"/>
+<circle class="si" cx="130" cy="50" r="4"/>
+<circle class="si" cx="130" cy="30" r="4"/>
+<circle class="si" cx="130" cy="10" r="4"/>
+<circle class="fa" cx="150" cy="70" r="4.5"/>
+<circle class="fa" cx="150" cy="50" r="4.5"/>
+<circle class="fa" cx="150" cy="30" r="4.5"/>
+<circle class="fa" cx="150" cy="10" r="4.5"/>
+<circle class="fi" cx="10" cy="90" r="5"/>
+</svg></div><div>
+<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Hidden squares in the orchard</h1></div></div>
+<section aria-label="The result in words"><p class="lead">A tree stands at every point with whole numbers from 1 on. You stand at (0, 0). A tree is hidden if a nearer tree stands on the same straight line from you. For every number k there is a square of trees, k along each side, and you can see none of them. The nearest one with two trees along each side starts at (14, 20). The statement does not say how far away the square is.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> It follows from the Chinese remainder theorem. A paper of 2017 cites it as theorem 5.29 in Tom Apostol’s textbook of 1976. Fritz Herzog and B. M. Stewart studied such patterns in 1971. We did not open these two older works. Who was first is not settled by our search.</p>
+<p>Check it at: <a href="https://arxiv.org/abs/1710.04554">Goins, Harris, Kubik and Mbirika</a>; <a href="https://arxiv.org/abs/1805.03186">Goodrich, Mbirika and Nielsen</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Antigravity, an AI of Google, proposed and proved it. Claude, an AI of Anthropic, attacked the proof and found no gap. Claude added three facts that are not part of the statement: a bound for the place, hidden cubes in every number of directions, and the nearest square of four.</p>
+<p>Other Lean proofs: We found no Lean proof of this elsewhere. Two projects are near. One proves the other direction: a large hidden square must be far away. The other starts from a hidden square and finds it again; it does not show that one exists. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. There we found the share of visible trees, but no hidden square. We did not search all of GitHub. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>dabe3a81cb790351b515eff2632ec83a0d1afbad5162a462fcd7810098670037</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 17:22 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: for k = 2 the square at (14, 20) is hidden, by the four trees in the picture. The square at (1, 1) is not hidden. So “hidden” is not true of every square. The letters are those of <a href="#statement">the statement</a>.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/c2af29ad7e0a59d7a1fe57d0f887edeb267076e5/lean/LeanBoard/Orchard/Test.lean#L18">test 1</a>, <a href="https://github.com/8007342/lean/blob/c2af29ad7e0a59d7a1fe57d0f887edeb267076e5/lean/LeanBoard/Orchard/Test.lean#L56">test 2</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/HiddenOrchardSquares.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/hidden-orchard-squares/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>∀</mi><mi>k</mi><mtext> </mtext><mi>∃</mi><mspace width="0.1667em"></mspace><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo>≥</mo><mn>1</mn><mo lspace="0.2222em" rspace="0.2222em">:</mo><mspace width="1em"></mspace><mrow><mi>gcd</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo>+</mo><mi>j</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mn>1</mn><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo>≤</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo>&lt;</mo><mi>k</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\forall k\ \exists\, x,y \ge 1:\quad \gcd(x+i,\,y+j) &gt; 1 \quad (0 \le i,j &lt; k)</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/HiddenOrchardSquares.lean">Known mathematics; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>hidden_orchard_squares</code></summary><div class="target" id="statement-HiddenOrchardSquares">
+<pre class="shiki stmt"><code><span class="h3">/-- **Hidden squares in the orchard.** A tree stands at every point `(x, y)` with whole numbers `x` and `y` from 1 on.</span>
+<span class="h3">The trees are as thin as points. You stand at `(0, 0)`. A tree is hidden if a nearer tree stands on the same straight</span>
+<span class="h3">line from you. **For every number `k` there is a square of trees, `k` along each side, and you can see none of them.**</span>
+
+<span class="h3">The last line says it so that you can check it with a pencil. The tree at `(x + i, y + j)` is hidden by the tree at</span>
+<span class="h3">`(a, b)`: this one is nearer, and it is on the same line, because `a / b` is the same as `(x + i) / (y + j)`. For</span>
+<span class="h3">`k = 2` the nearest such square has its first corner at `(14, 20)`: the trees `(14, 20)`, `(14, 21)`, `(15, 20)` and</span>
+<span class="h3">`(15, 21)` are behind `(7, 10)`, `(2, 3)`, `(3, 4)` and `(5, 7)` (`LeanBoard/Orchard/Attack.lean`).</span>
+
+<span class="h3">Most trees can be seen all the same. In a large square that begins where you stand, about 61 of 100 can be seen; the</span>
+<span class="h3">share comes near to `6 / π²` (Hardy and Wright, *An Introduction to the Theory of Numbers*, theorem 332). That is not</span>
+<span class="h3">proved here. The theorem does not say either how far out the hidden square is. -/</span>
+<span class="h2">theorem</span><span class="h4"> hidden_orchard_squares</span> (k : ℕ) :
+    ∃ x y : ℕ, <span class="h1">0</span> &#x3C; x ∧ <span class="h1">0</span> &#x3C; y ∧ ∀ i &#x3C; k, ∀ j &#x3C; k,
+      ∃ a b : ℕ, <span class="h1">0</span> &#x3C; a ∧ a &#x3C; x + i ∧ <span class="h1">0</span> &#x3C; b ∧ b &#x3C; y + j ∧ a * (y + j) = b * (x + i) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+</section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 500 304" width="500" height="304" role="group" aria-label="Hidden squares in the orchard: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="lattice-polygons" data-b="hidden-orchard-squares"><path d="M250 62C250 76 250 76 250 90"/></g>
+<g class="e logic" data-a="hidden-orchard-squares" data-b="hidden-orchard-squares.exists_hidden_square"><path d="M250 118C250 132 250 132 250 146"/><path class="ah" d="M250 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.blocked_of_prime_dvd"><path d="M250 174C250 188 80 188 80 202"/><path class="ah" d="M80 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.exists_pos_dvd_add"><path d="M250 174C250 188 250 188 250 202"/><path class="ah" d="M250 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.nth_prime_coprime"><path d="M250 174C250 188 420 188 420 202"/><path class="ah" d="M420 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.blocked_of_prime_dvd" data-b="hidden-orchard-squares.blocked_iff_one_lt_gcd"><path d="M80 230C80 244 80 244 80 258"/><path class="ah" d="M80 258l-4 -7h8z"/></g>
+<a href="/p/lattice-polygons/" class="n theorem away" data-n="lattice-polygons"><rect x="171" y="2" width="158" height="60" rx="6"/><text x="250" y="21"><tspan x="250">Only squares live on</tspan><tspan x="250" dy="16">graph paper</tspan><tspan class="sub" x="250" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-hidden_orchard_squares" class="n theorem" data-n="hidden-orchard-squares"><rect x="135" y="90" width="230" height="28" rx="6"/><text x="250" y="109"><tspan x="250">Hidden squares in the orchard</tspan></text></a>
+<a href="#decl-exists_hidden_square" class="n lemma" data-n="hidden-orchard-squares.exists_hidden_square"><rect x="171" y="146" width="158" height="28" rx="6"/><text x="250" y="165" class="m"><tspan x="250">exists_hidden_square</tspan></text></a>
+<a href="#decl-blocked_of_prime_dvd" class="n lemma" data-n="hidden-orchard-squares.blocked_of_prime_dvd"><rect x="1" y="202" width="158" height="28" rx="6"/><text x="80" y="221" class="m"><tspan x="80">blocked_of_prime_dvd</tspan></text></a>
+<a href="#decl-blocked_iff_one_lt_gcd" class="n lemma" data-n="hidden-orchard-squares.blocked_iff_one_lt_gcd"><rect x="1" y="258" width="158" height="44" rx="6"/><text x="80" y="277" class="m"><tspan x="80">blocked_iff_one_lt_</tspan><tspan x="80" dy="16">gcd</tspan></text></a>
+<a href="#decl-exists_pos_dvd_add" class="n lemma" data-n="hidden-orchard-squares.exists_pos_dvd_add"><rect x="171" y="202" width="158" height="28" rx="6"/><text x="250" y="221" class="m"><tspan x="250">exists_pos_dvd_add</tspan></text></a>
+<a href="#decl-nth_prime_coprime" class="n lemma" data-n="hidden-orchard-squares.nth_prime_coprime"><rect x="341" y="202" width="158" height="28" rx="6"/><text x="420" y="221" class="m"><tspan x="420">nth_prime_coprime</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 332 304" width="332" height="304" role="group" aria-label="Hidden squares in the orchard: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="lattice-polygons" data-b="hidden-orchard-squares"><path d="M216 62C216 76 216 76 216 90"/></g>
+<g class="e logic" data-a="hidden-orchard-squares" data-b="hidden-orchard-squares.exists_hidden_square"><path d="M216 118C216 132 216 132 216 146"/><path class="ah" d="M216 146l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.blocked_of_prime_dvd"><path d="M216 174C216 188 77 188 77 202"/><path class="ah" d="M77 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.exists_pos_dvd_add"><path d="M216 174C216 188 241 188 241 202"/><path class="ah" d="M241 202l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.exists_hidden_square" data-b="hidden-orchard-squares.nth_prime_coprime"><path d="M216 174C216 188 330 188 330 202V230C330 244 255 244 255 258"/><path class="ah" d="M255 258l-4 -7h8z"/></g>
+<g class="e logic" data-a="hidden-orchard-squares.blocked_of_prime_dvd" data-b="hidden-orchard-squares.blocked_iff_one_lt_gcd"><path d="M77 230C77 244 77 244 77 258"/><path class="ah" d="M77 258l-4 -7h8z"/></g>
+<a href="/p/lattice-polygons/" class="n theorem away" data-n="lattice-polygons"><rect x="140" y="2" width="152" height="60" rx="6"/><text x="216" y="21"><tspan x="216">Only squares live on</tspan><tspan x="216" dy="16">graph paper</tspan><tspan class="sub" x="216" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-hidden_orchard_squares" class="n theorem" data-n="hidden-orchard-squares"><rect x="101" y="90" width="230" height="28" rx="6"/><text x="216" y="109"><tspan x="216">Hidden squares in the orchard</tspan></text></a>
+<a href="#decl-exists_hidden_square" class="n lemma" data-n="hidden-orchard-squares.exists_hidden_square"><rect x="140" y="146" width="152" height="28" rx="6"/><text x="216" y="165" class="m"><tspan x="216">exists_hidden_square</tspan></text></a>
+<a href="#decl-blocked_of_prime_dvd" class="n lemma" data-n="hidden-orchard-squares.blocked_of_prime_dvd"><rect x="1" y="202" width="152" height="28" rx="6"/><text x="77" y="221" class="m"><tspan x="77">blocked_of_prime_dvd</tspan></text></a>
+<a href="#decl-blocked_iff_one_lt_gcd" class="n lemma" data-n="hidden-orchard-squares.blocked_iff_one_lt_gcd"><rect x="1" y="258" width="152" height="44" rx="6"/><text x="77" y="277" class="m"><tspan x="77">blocked_iff_one_lt_</tspan><tspan x="77" dy="16">gcd</tspan></text></a>
+<a href="#decl-exists_pos_dvd_add" class="n lemma" data-n="hidden-orchard-squares.exists_pos_dvd_add"><rect x="165" y="202" width="152" height="28" rx="6"/><text x="241" y="221" class="m"><tspan x="241">exists_pos_dvd_add</tspan></text></a>
+<a href="#decl-nth_prime_coprime" class="n lemma" data-n="hidden-orchard-squares.nth_prime_coprime"><rect x="179" y="258" width="152" height="28" rx="6"/><text x="255" y="277" class="m"><tspan x="255">nth_prime_coprime</tspan></text></a></g></svg></div>
+<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (5 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#hidden-orchard-squares">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>A tree stands at every point <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> with whole numbers <math><mi>x</mi></math> and <math><mi>y</mi></math> from <math><mn>1</mn></math> on. The trees are as thin as points. You stand at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> and look around. A tree is hidden if a nearer tree stands on the same straight line from you.</p>
+<p><strong>For every number <math><mi>k</mi></math> there is a square of trees, <math><mi>k</mi></math> along each side, and you can see none of them.</strong> So there are places <math><mi>x</mi></math> and <math><mi>y</mi></math> such that for all <math><mi>i</mi></math> and <math><mi>j</mi></math> from <math><mn>0</mn></math> to <math><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></math> the tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>i</mi><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo>+</mo><mi>j</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is hidden.</p>
+<p>This is known mathematics. It is theorem 5.29 in Tom Apostol's textbook of 1976, as <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-goins" title="Paper or source: Goins, Harris, Kubik and Mbirika">a later paper</button> says. We did not open the book. Fritz Herzog and B. M. Stewart studied such patterns in 1971. In Lean we found no earlier proof on 27 December 2026. <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-search" title="Paper or source: Our search">Our search</button> says where we looked.</p>
+<p><strong>What it does not say.</strong> Most trees can be seen all the same. And the statement does not say how far away the square is. A step below gives a bound.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>When is a tree hidden? <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Take the tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>6,4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>. Both numbers are even. Halve them, and you get <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3,2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>: a nearer tree on the same line. So <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>6,4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is hidden.</p>
+<p>This is the whole rule. <strong>A tree is hidden exactly if its two numbers have a common divisor above <math><mn>1</mn></math>.</strong> If there is no such divisor, then no tree stands before it, and you see it.</p>
+<p>About <math><mn>61</mn></math> of <math><mn>100</mn></math> trees can be seen, in a large square that begins where you stand. The share comes near to <math><mrow><mn>6</mn><mi>/</mi><msup><mi>π</mi><mn>2</mn></msup></mrow></math>. This is theorem 332 in the book of Hardy and Wright, as <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-332" title="Paper or source: The share of the trees you can see">several sources</button> say. It is not proved here.</p><figure><svg viewBox="0 0 300 308" role="img" aria-label="An orchard from above, with 40 trees along each side. Only the hidden trees are drawn. They lie in rows with gaps. 6 squares of four hidden trees have a frame. Two of them are nearest to you: (14, 20) and (20, 14).">
+<path style="fill:var(--ink)" d="M29.6 276.4 h4 v4 h-4 z M29.6 262.8 h4 v4 h-4 z M29.6 249.2 h4 v4 h-4 z M29.6 235.6 h4 v4 h-4 z M29.6 222 h4 v4 h-4 z M29.6 208.4 h4 v4 h-4 z M29.6 194.8 h4 v4 h-4 z M29.6 181.2 h4 v4 h-4 z M29.6 167.6 h4 v4 h-4 z M29.6 154 h4 v4 h-4 z M29.6 140.4 h4 v4 h-4 z M29.6 126.8 h4 v4 h-4 z M29.6 113.2 h4 v4 h-4 z M29.6 99.6 h4 v4 h-4 z M29.6 86 h4 v4 h-4 z M29.6 72.4 h4 v4 h-4 z M29.6 58.8 h4 v4 h-4 z M29.6 45.2 h4 v4 h-4 z M29.6 31.6 h4 v4 h-4 z M29.6 18 h4 v4 h-4 z M36.4 269.6 h4 v4 h-4 z M36.4 249.2 h4 v4 h-4 z M36.4 228.8 h4 v4 h-4 z M36.4 208.4 h4 v4 h-4 z M36.4 188 h4 v4 h-4 z M36.4 167.6 h4 v4 h-4 z M36.4 147.2 h4 v4 h-4 z M36.4 126.8 h4 v4 h-4 z M36.4 106.4 h4 v4 h-4 z M36.4 86 h4 v4 h-4 z M36.4 65.6 h4 v4 h-4 z M36.4 45.2 h4 v4 h-4 z M36.4 24.8 h4 v4 h-4 z M43.2 276.4 h4 v4 h-4 z M43.2 262.8 h4 v4 h-4 z M43.2 249.2 h4 v4 h-4 z M43.2 235.6 h4 v4 h-4 z M43.2 222 h4 v4 h-4 z M43.2 208.4 h4 v4 h-4 z M43.2 194.8 h4 v4 h-4 z M43.2 181.2 h4 v4 h-4 z M43.2 167.6 h4 v4 h-4 z M43.2 154 h4 v4 h-4 z M43.2 140.4 h4 v4 h-4 z M43.2 126.8 h4 v4 h-4 z M43.2 113.2 h4 v4 h-4 z M43.2 99.6 h4 v4 h-4 z M43.2 86 h4 v4 h-4 z M43.2 72.4 h4 v4 h-4 z M43.2 58.8 h4 v4 h-4 z M43.2 45.2 h4 v4 h-4 z M43.2 31.6 h4 v4 h-4 z M43.2 18 h4 v4 h-4 z M50 256 h4 v4 h-4 z M50 222 h4 v4 h-4 z M50 188 h4 v4 h-4 z M50 154 h4 v4 h-4 z M50 120 h4 v4 h-4 z M50 86 h4 v4 h-4 z M50 52 h4 v4 h-4 z M50 18 h4 v4 h-4 z M56.8 276.4 h4 v4 h-4 z M56.8 269.6 h4 v4 h-4 z M56.8 262.8 h4 v4 h-4 z M56.8 249.2 h4 v4 h-4 z M56.8 235.6 h4 v4 h-4 z M56.8 228.8 h4 v4 h-4 z M56.8 222 h4 v4 h-4 z M56.8 208.4 h4 v4 h-4 z M56.8 194.8 h4 v4 h-4 z M56.8 188 h4 v4 h-4 z M56.8 181.2 h4 v4 h-4 z M56.8 167.6 h4 v4 h-4 z M56.8 154 h4 v4 h-4 z M56.8 147.2 h4 v4 h-4 z M56.8 140.4 h4 v4 h-4 z M56.8 126.8 h4 v4 h-4 z M56.8 113.2 h4 v4 h-4 z M56.8 106.4 h4 v4 h-4 z M56.8 99.6 h4 v4 h-4 z M56.8 86 h4 v4 h-4 z M56.8 72.4 h4 v4 h-4 z M56.8 65.6 h4 v4 h-4 z M56.8 58.8 h4 v4 h-4 z M56.8 45.2 h4 v4 h-4 z M56.8 31.6 h4 v4 h-4 z M56.8 24.8 h4 v4 h-4 z M56.8 18 h4 v4 h-4 z M63.6 242.4 h4 v4 h-4 z M63.6 194.8 h4 v4 h-4 z M63.6 147.2 h4 v4 h-4 z M63.6 99.6 h4 v4 h-4 z M63.6 52 h4 v4 h-4 z M70.4 276.4 h4 v4 h-4 z M70.4 262.8 h4 v4 h-4 z M70.4 249.2 h4 v4 h-4 z M70.4 235.6 h4 v4 h-4 z M70.4 222 h4 v4 h-4 z M70.4 208.4 h4 v4 h-4 z M70.4 194.8 h4 v4 h-4 z M70.4 181.2 h4 v4 h-4 z M70.4 167.6 h4 v4 h-4 z M70.4 154 h4 v4 h-4 z M70.4 140.4 h4 v4 h-4 z M70.4 126.8 h4 v4 h-4 z M70.4 113.2 h4 v4 h-4 z M70.4 99.6 h4 v4 h-4 z M70.4 86 h4 v4 h-4 z M70.4 72.4 h4 v4 h-4 z M70.4 58.8 h4 v4 h-4 z M70.4 45.2 h4 v4 h-4 z M70.4 31.6 h4 v4 h-4 z M70.4 18 h4 v4 h-4 z M77.2 269.6 h4 v4 h-4 z M77.2 249.2 h4 v4 h-4 z M77.2 228.8 h4 v4 h-4 z M77.2 208.4 h4 v4 h-4 z M77.2 188 h4 v4 h-4 z M77.2 167.6 h4 v4 h-4 z M77.2 147.2 h4 v4 h-4 z M77.2 126.8 h4 v4 h-4 z M77.2 106.4 h4 v4 h-4 z M77.2 86 h4 v4 h-4 z M77.2 65.6 h4 v4 h-4 z M77.2 45.2 h4 v4 h-4 z M77.2 24.8 h4 v4 h-4 z M84 276.4 h4 v4 h-4 z M84 262.8 h4 v4 h-4 z M84 256 h4 v4 h-4 z M84 249.2 h4 v4 h-4 z M84 235.6 h4 v4 h-4 z M84 222 h4 v4 h-4 z M84 208.4 h4 v4 h-4 z M84 194.8 h4 v4 h-4 z M84 188 h4 v4 h-4 z M84 181.2 h4 v4 h-4 z M84 167.6 h4 v4 h-4 z M84 154 h4 v4 h-4 z M84 140.4 h4 v4 h-4 z M84 126.8 h4 v4 h-4 z M84 120 h4 v4 h-4 z M84 113.2 h4 v4 h-4 z M84 99.6 h4 v4 h-4 z M84 86 h4 v4 h-4 z M84 72.4 h4 v4 h-4 z M84 58.8 h4 v4 h-4 z M84 52 h4 v4 h-4 z M84 45.2 h4 v4 h-4 z M84 31.6 h4 v4 h-4 z M84 18 h4 v4 h-4 z M90.8 215.2 h4 v4 h-4 z M90.8 140.4 h4 v4 h-4 z M90.8 65.6 h4 v4 h-4 z M97.6 276.4 h4 v4 h-4 z M97.6 269.6 h4 v4 h-4 z M97.6 262.8 h4 v4 h-4 z M97.6 249.2 h4 v4 h-4 z M97.6 235.6 h4 v4 h-4 z M97.6 228.8 h4 v4 h-4 z M97.6 222 h4 v4 h-4 z M97.6 208.4 h4 v4 h-4 z M97.6 194.8 h4 v4 h-4 z M97.6 188 h4 v4 h-4 z M97.6 181.2 h4 v4 h-4 z M97.6 167.6 h4 v4 h-4 z M97.6 154 h4 v4 h-4 z M97.6 147.2 h4 v4 h-4 z M97.6 140.4 h4 v4 h-4 z M97.6 126.8 h4 v4 h-4 z M97.6 113.2 h4 v4 h-4 z M97.6 106.4 h4 v4 h-4 z M97.6 99.6 h4 v4 h-4 z M97.6 86 h4 v4 h-4 z M97.6 72.4 h4 v4 h-4 z M97.6 65.6 h4 v4 h-4 z M97.6 58.8 h4 v4 h-4 z M97.6 45.2 h4 v4 h-4 z M97.6 31.6 h4 v4 h-4 z M97.6 24.8 h4 v4 h-4 z M97.6 18 h4 v4 h-4 z M104.4 201.6 h4 v4 h-4 z M104.4 113.2 h4 v4 h-4 z M104.4 24.8 h4 v4 h-4 z M111.2 276.4 h4 v4 h-4 z M111.2 262.8 h4 v4 h-4 z M111.2 249.2 h4 v4 h-4 z M111.2 242.4 h4 v4 h-4 z M111.2 235.6 h4 v4 h-4 z M111.2 222 h4 v4 h-4 z M111.2 208.4 h4 v4 h-4 z M111.2 194.8 h4 v4 h-4 z M111.2 181.2 h4 v4 h-4 z M111.2 167.6 h4 v4 h-4 z M111.2 154 h4 v4 h-4 z M111.2 147.2 h4 v4 h-4 z M111.2 140.4 h4 v4 h-4 z M111.2 126.8 h4 v4 h-4 z M111.2 113.2 h4 v4 h-4 z M111.2 99.6 h4 v4 h-4 z M111.2 86 h4 v4 h-4 z M111.2 72.4 h4 v4 h-4 z M111.2 58.8 h4 v4 h-4 z M111.2 52 h4 v4 h-4 z M111.2 45.2 h4 v4 h-4 z M111.2 31.6 h4 v4 h-4 z M111.2 18 h4 v4 h-4 z M118 269.6 h4 v4 h-4 z M118 256 h4 v4 h-4 z M118 249.2 h4 v4 h-4 z M118 228.8 h4 v4 h-4 z M118 222 h4 v4 h-4 z M118 208.4 h4 v4 h-4 z M118 188 h4 v4 h-4 z M118 167.6 h4 v4 h-4 z M118 154 h4 v4 h-4 z M118 147.2 h4 v4 h-4 z M118 126.8 h4 v4 h-4 z M118 120 h4 v4 h-4 z M118 106.4 h4 v4 h-4 z M118 86 h4 v4 h-4 z M118 65.6 h4 v4 h-4 z M118 52 h4 v4 h-4 z M118 45.2 h4 v4 h-4 z M118 24.8 h4 v4 h-4 z M118 18 h4 v4 h-4 z M124.8 276.4 h4 v4 h-4 z M124.8 262.8 h4 v4 h-4 z M124.8 249.2 h4 v4 h-4 z M124.8 235.6 h4 v4 h-4 z M124.8 222 h4 v4 h-4 z M124.8 208.4 h4 v4 h-4 z M124.8 194.8 h4 v4 h-4 z M124.8 181.2 h4 v4 h-4 z M124.8 167.6 h4 v4 h-4 z M124.8 154 h4 v4 h-4 z M124.8 140.4 h4 v4 h-4 z M124.8 126.8 h4 v4 h-4 z M124.8 113.2 h4 v4 h-4 z M124.8 99.6 h4 v4 h-4 z M124.8 86 h4 v4 h-4 z M124.8 72.4 h4 v4 h-4 z M124.8 58.8 h4 v4 h-4 z M124.8 45.2 h4 v4 h-4 z M124.8 31.6 h4 v4 h-4 z M124.8 18 h4 v4 h-4 z M131.6 174.4 h4 v4 h-4 z M131.6 58.8 h4 v4 h-4 z M138.4 276.4 h4 v4 h-4 z M138.4 269.6 h4 v4 h-4 z M138.4 262.8 h4 v4 h-4 z M138.4 249.2 h4 v4 h-4 z M138.4 235.6 h4 v4 h-4 z M138.4 228.8 h4 v4 h-4 z M138.4 222 h4 v4 h-4 z M138.4 208.4 h4 v4 h-4 z M138.4 194.8 h4 v4 h-4 z M138.4 188 h4 v4 h-4 z M138.4 181.2 h4 v4 h-4 z M138.4 167.6 h4 v4 h-4 z M138.4 154 h4 v4 h-4 z M138.4 147.2 h4 v4 h-4 z M138.4 140.4 h4 v4 h-4 z M138.4 126.8 h4 v4 h-4 z M138.4 113.2 h4 v4 h-4 z M138.4 106.4 h4 v4 h-4 z M138.4 99.6 h4 v4 h-4 z M138.4 86 h4 v4 h-4 z M138.4 72.4 h4 v4 h-4 z M138.4 65.6 h4 v4 h-4 z M138.4 58.8 h4 v4 h-4 z M138.4 45.2 h4 v4 h-4 z M138.4 31.6 h4 v4 h-4 z M138.4 24.8 h4 v4 h-4 z M138.4 18 h4 v4 h-4 z M145.2 160.8 h4 v4 h-4 z M145.2 31.6 h4 v4 h-4 z M152 276.4 h4 v4 h-4 z M152 262.8 h4 v4 h-4 z M152 256 h4 v4 h-4 z M152 249.2 h4 v4 h-4 z M152 235.6 h4 v4 h-4 z M152 222 h4 v4 h-4 z M152 208.4 h4 v4 h-4 z M152 194.8 h4 v4 h-4 z M152 188 h4 v4 h-4 z M152 181.2 h4 v4 h-4 z M152 167.6 h4 v4 h-4 z M152 154 h4 v4 h-4 z M152 140.4 h4 v4 h-4 z M152 126.8 h4 v4 h-4 z M152 120 h4 v4 h-4 z M152 113.2 h4 v4 h-4 z M152 99.6 h4 v4 h-4 z M152 86 h4 v4 h-4 z M152 72.4 h4 v4 h-4 z M152 58.8 h4 v4 h-4 z M152 52 h4 v4 h-4 z M152 45.2 h4 v4 h-4 z M152 31.6 h4 v4 h-4 z M152 18 h4 v4 h-4 z M158.8 269.6 h4 v4 h-4 z M158.8 249.2 h4 v4 h-4 z M158.8 242.4 h4 v4 h-4 z M158.8 228.8 h4 v4 h-4 z M158.8 208.4 h4 v4 h-4 z M158.8 194.8 h4 v4 h-4 z M158.8 188 h4 v4 h-4 z M158.8 167.6 h4 v4 h-4 z M158.8 147.2 h4 v4 h-4 z M158.8 126.8 h4 v4 h-4 z M158.8 106.4 h4 v4 h-4 z M158.8 99.6 h4 v4 h-4 z M158.8 86 h4 v4 h-4 z M158.8 65.6 h4 v4 h-4 z M158.8 52 h4 v4 h-4 z M158.8 45.2 h4 v4 h-4 z M158.8 24.8 h4 v4 h-4 z M165.6 276.4 h4 v4 h-4 z M165.6 262.8 h4 v4 h-4 z M165.6 249.2 h4 v4 h-4 z M165.6 235.6 h4 v4 h-4 z M165.6 222 h4 v4 h-4 z M165.6 215.2 h4 v4 h-4 z M165.6 208.4 h4 v4 h-4 z M165.6 194.8 h4 v4 h-4 z M165.6 181.2 h4 v4 h-4 z M165.6 167.6 h4 v4 h-4 z M165.6 154 h4 v4 h-4 z M165.6 140.4 h4 v4 h-4 z M165.6 126.8 h4 v4 h-4 z M165.6 113.2 h4 v4 h-4 z M165.6 99.6 h4 v4 h-4 z M165.6 86 h4 v4 h-4 z M165.6 72.4 h4 v4 h-4 z M165.6 65.6 h4 v4 h-4 z M165.6 58.8 h4 v4 h-4 z M165.6 45.2 h4 v4 h-4 z M165.6 31.6 h4 v4 h-4 z M165.6 18 h4 v4 h-4 z M172.4 133.6 h4 v4 h-4 z M179.2 276.4 h4 v4 h-4 z M179.2 269.6 h4 v4 h-4 z M179.2 262.8 h4 v4 h-4 z M179.2 249.2 h4 v4 h-4 z M179.2 235.6 h4 v4 h-4 z M179.2 228.8 h4 v4 h-4 z M179.2 222 h4 v4 h-4 z M179.2 208.4 h4 v4 h-4 z M179.2 194.8 h4 v4 h-4 z M179.2 188 h4 v4 h-4 z M179.2 181.2 h4 v4 h-4 z M179.2 167.6 h4 v4 h-4 z M179.2 154 h4 v4 h-4 z M179.2 147.2 h4 v4 h-4 z M179.2 140.4 h4 v4 h-4 z M179.2 126.8 h4 v4 h-4 z M179.2 113.2 h4 v4 h-4 z M179.2 106.4 h4 v4 h-4 z M179.2 99.6 h4 v4 h-4 z M179.2 86 h4 v4 h-4 z M179.2 72.4 h4 v4 h-4 z M179.2 65.6 h4 v4 h-4 z M179.2 58.8 h4 v4 h-4 z M179.2 45.2 h4 v4 h-4 z M179.2 31.6 h4 v4 h-4 z M179.2 24.8 h4 v4 h-4 z M179.2 18 h4 v4 h-4 z M186 256 h4 v4 h-4 z M186 222 h4 v4 h-4 z M186 188 h4 v4 h-4 z M186 154 h4 v4 h-4 z M186 120 h4 v4 h-4 z M186 86 h4 v4 h-4 z M186 52 h4 v4 h-4 z M186 18 h4 v4 h-4 z M192.8 276.4 h4 v4 h-4 z M192.8 262.8 h4 v4 h-4 z M192.8 249.2 h4 v4 h-4 z M192.8 235.6 h4 v4 h-4 z M192.8 222 h4 v4 h-4 z M192.8 208.4 h4 v4 h-4 z M192.8 201.6 h4 v4 h-4 z M192.8 194.8 h4 v4 h-4 z M192.8 181.2 h4 v4 h-4 z M192.8 167.6 h4 v4 h-4 z M192.8 154 h4 v4 h-4 z M192.8 140.4 h4 v4 h-4 z M192.8 126.8 h4 v4 h-4 z M192.8 113.2 h4 v4 h-4 z M192.8 99.6 h4 v4 h-4 z M192.8 86 h4 v4 h-4 z M192.8 72.4 h4 v4 h-4 z M192.8 58.8 h4 v4 h-4 z M192.8 45.2 h4 v4 h-4 z M192.8 31.6 h4 v4 h-4 z M192.8 24.8 h4 v4 h-4 z M192.8 18 h4 v4 h-4 z M199.6 269.6 h4 v4 h-4 z M199.6 249.2 h4 v4 h-4 z M199.6 228.8 h4 v4 h-4 z M199.6 208.4 h4 v4 h-4 z M199.6 188 h4 v4 h-4 z M199.6 167.6 h4 v4 h-4 z M199.6 147.2 h4 v4 h-4 z M199.6 126.8 h4 v4 h-4 z M199.6 106.4 h4 v4 h-4 z M199.6 86 h4 v4 h-4 z M199.6 65.6 h4 v4 h-4 z M199.6 45.2 h4 v4 h-4 z M199.6 24.8 h4 v4 h-4 z M206.4 276.4 h4 v4 h-4 z M206.4 262.8 h4 v4 h-4 z M206.4 249.2 h4 v4 h-4 z M206.4 242.4 h4 v4 h-4 z M206.4 235.6 h4 v4 h-4 z M206.4 222 h4 v4 h-4 z M206.4 208.4 h4 v4 h-4 z M206.4 194.8 h4 v4 h-4 z M206.4 181.2 h4 v4 h-4 z M206.4 167.6 h4 v4 h-4 z M206.4 154 h4 v4 h-4 z M206.4 147.2 h4 v4 h-4 z M206.4 140.4 h4 v4 h-4 z M206.4 126.8 h4 v4 h-4 z M206.4 113.2 h4 v4 h-4 z M206.4 99.6 h4 v4 h-4 z M206.4 86 h4 v4 h-4 z M206.4 72.4 h4 v4 h-4 z M206.4 58.8 h4 v4 h-4 z M206.4 52 h4 v4 h-4 z M206.4 45.2 h4 v4 h-4 z M206.4 31.6 h4 v4 h-4 z M206.4 18 h4 v4 h-4 z M213.2 92.8 h4 v4 h-4 z M220 276.4 h4 v4 h-4 z M220 269.6 h4 v4 h-4 z M220 262.8 h4 v4 h-4 z M220 256 h4 v4 h-4 z M220 249.2 h4 v4 h-4 z M220 235.6 h4 v4 h-4 z M220 228.8 h4 v4 h-4 z M220 222 h4 v4 h-4 z M220 208.4 h4 v4 h-4 z M220 194.8 h4 v4 h-4 z M220 188 h4 v4 h-4 z M220 181.2 h4 v4 h-4 z M220 167.6 h4 v4 h-4 z M220 154 h4 v4 h-4 z M220 147.2 h4 v4 h-4 z M220 140.4 h4 v4 h-4 z M220 126.8 h4 v4 h-4 z M220 120 h4 v4 h-4 z M220 113.2 h4 v4 h-4 z M220 106.4 h4 v4 h-4 z M220 99.6 h4 v4 h-4 z M220 86 h4 v4 h-4 z M220 72.4 h4 v4 h-4 z M220 65.6 h4 v4 h-4 z M220 58.8 h4 v4 h-4 z M220 52 h4 v4 h-4 z M220 45.2 h4 v4 h-4 z M220 31.6 h4 v4 h-4 z M220 24.8 h4 v4 h-4 z M220 18 h4 v4 h-4 z M226.8 79.2 h4 v4 h-4 z M233.6 276.4 h4 v4 h-4 z M233.6 262.8 h4 v4 h-4 z M233.6 249.2 h4 v4 h-4 z M233.6 235.6 h4 v4 h-4 z M233.6 222 h4 v4 h-4 z M233.6 208.4 h4 v4 h-4 z M233.6 194.8 h4 v4 h-4 z M233.6 181.2 h4 v4 h-4 z M233.6 167.6 h4 v4 h-4 z M233.6 154 h4 v4 h-4 z M233.6 140.4 h4 v4 h-4 z M233.6 126.8 h4 v4 h-4 z M233.6 113.2 h4 v4 h-4 z M233.6 99.6 h4 v4 h-4 z M233.6 86 h4 v4 h-4 z M233.6 72.4 h4 v4 h-4 z M233.6 58.8 h4 v4 h-4 z M233.6 45.2 h4 v4 h-4 z M233.6 31.6 h4 v4 h-4 z M233.6 18 h4 v4 h-4 z M240.4 269.6 h4 v4 h-4 z M240.4 249.2 h4 v4 h-4 z M240.4 228.8 h4 v4 h-4 z M240.4 215.2 h4 v4 h-4 z M240.4 208.4 h4 v4 h-4 z M240.4 188 h4 v4 h-4 z M240.4 167.6 h4 v4 h-4 z M240.4 147.2 h4 v4 h-4 z M240.4 140.4 h4 v4 h-4 z M240.4 126.8 h4 v4 h-4 z M240.4 106.4 h4 v4 h-4 z M240.4 86 h4 v4 h-4 z M240.4 65.6 h4 v4 h-4 z M240.4 45.2 h4 v4 h-4 z M240.4 24.8 h4 v4 h-4 z M247.2 276.4 h4 v4 h-4 z M247.2 262.8 h4 v4 h-4 z M247.2 249.2 h4 v4 h-4 z M247.2 235.6 h4 v4 h-4 z M247.2 222 h4 v4 h-4 z M247.2 208.4 h4 v4 h-4 z M247.2 194.8 h4 v4 h-4 z M247.2 181.2 h4 v4 h-4 z M247.2 174.4 h4 v4 h-4 z M247.2 167.6 h4 v4 h-4 z M247.2 154 h4 v4 h-4 z M247.2 140.4 h4 v4 h-4 z M247.2 126.8 h4 v4 h-4 z M247.2 113.2 h4 v4 h-4 z M247.2 99.6 h4 v4 h-4 z M247.2 86 h4 v4 h-4 z M247.2 72.4 h4 v4 h-4 z M247.2 58.8 h4 v4 h-4 z M247.2 45.2 h4 v4 h-4 z M247.2 31.6 h4 v4 h-4 z M247.2 18 h4 v4 h-4 z M254 256 h4 v4 h-4 z M254 242.4 h4 v4 h-4 z M254 222 h4 v4 h-4 z M254 194.8 h4 v4 h-4 z M254 188 h4 v4 h-4 z M254 154 h4 v4 h-4 z M254 147.2 h4 v4 h-4 z M254 120 h4 v4 h-4 z M254 99.6 h4 v4 h-4 z M254 86 h4 v4 h-4 z M254 52 h4 v4 h-4 z M254 18 h4 v4 h-4 z M260.8 276.4 h4 v4 h-4 z M260.8 269.6 h4 v4 h-4 z M260.8 262.8 h4 v4 h-4 z M260.8 249.2 h4 v4 h-4 z M260.8 235.6 h4 v4 h-4 z M260.8 228.8 h4 v4 h-4 z M260.8 222 h4 v4 h-4 z M260.8 208.4 h4 v4 h-4 z M260.8 194.8 h4 v4 h-4 z M260.8 188 h4 v4 h-4 z M260.8 181.2 h4 v4 h-4 z M260.8 167.6 h4 v4 h-4 z M260.8 154 h4 v4 h-4 z M260.8 147.2 h4 v4 h-4 z M260.8 140.4 h4 v4 h-4 z M260.8 126.8 h4 v4 h-4 z M260.8 113.2 h4 v4 h-4 z M260.8 106.4 h4 v4 h-4 z M260.8 99.6 h4 v4 h-4 z M260.8 86 h4 v4 h-4 z M260.8 72.4 h4 v4 h-4 z M260.8 65.6 h4 v4 h-4 z M260.8 58.8 h4 v4 h-4 z M260.8 45.2 h4 v4 h-4 z M260.8 31.6 h4 v4 h-4 z M260.8 24.8 h4 v4 h-4 z M260.8 18 h4 v4 h-4 z M267.6 38.4 h4 v4 h-4 z M274.4 276.4 h4 v4 h-4 z M274.4 262.8 h4 v4 h-4 z M274.4 249.2 h4 v4 h-4 z M274.4 235.6 h4 v4 h-4 z M274.4 222 h4 v4 h-4 z M274.4 208.4 h4 v4 h-4 z M274.4 194.8 h4 v4 h-4 z M274.4 181.2 h4 v4 h-4 z M274.4 167.6 h4 v4 h-4 z M274.4 160.8 h4 v4 h-4 z M274.4 154 h4 v4 h-4 z M274.4 140.4 h4 v4 h-4 z M274.4 126.8 h4 v4 h-4 z M274.4 113.2 h4 v4 h-4 z M274.4 99.6 h4 v4 h-4 z M274.4 86 h4 v4 h-4 z M274.4 72.4 h4 v4 h-4 z M274.4 58.8 h4 v4 h-4 z M274.4 45.2 h4 v4 h-4 z M274.4 31.6 h4 v4 h-4 z M274.4 18 h4 v4 h-4 z M281.2 269.6 h4 v4 h-4 z M281.2 249.2 h4 v4 h-4 z M281.2 228.8 h4 v4 h-4 z M281.2 208.4 h4 v4 h-4 z M281.2 201.6 h4 v4 h-4 z M281.2 188 h4 v4 h-4 z M281.2 167.6 h4 v4 h-4 z M281.2 147.2 h4 v4 h-4 z M281.2 126.8 h4 v4 h-4 z M281.2 113.2 h4 v4 h-4 z M281.2 106.4 h4 v4 h-4 z M281.2 86 h4 v4 h-4 z M281.2 65.6 h4 v4 h-4 z M281.2 45.2 h4 v4 h-4 z M281.2 24.8 h4 v4 h-4 z M288 276.4 h4 v4 h-4 z M288 262.8 h4 v4 h-4 z M288 256 h4 v4 h-4 z M288 249.2 h4 v4 h-4 z M288 235.6 h4 v4 h-4 z M288 222 h4 v4 h-4 z M288 208.4 h4 v4 h-4 z M288 194.8 h4 v4 h-4 z M288 188 h4 v4 h-4 z M288 181.2 h4 v4 h-4 z M288 167.6 h4 v4 h-4 z M288 154 h4 v4 h-4 z M288 140.4 h4 v4 h-4 z M288 126.8 h4 v4 h-4 z M288 120 h4 v4 h-4 z M288 113.2 h4 v4 h-4 z M288 99.6 h4 v4 h-4 z M288 86 h4 v4 h-4 z M288 72.4 h4 v4 h-4 z M288 58.8 h4 v4 h-4 z M288 52 h4 v4 h-4 z M288 45.2 h4 v4 h-4 z M288 31.6 h4 v4 h-4 z M288 18 h4 v4 h-4 z"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="108.7" y="144.7" width="15.8" height="15.8"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="149.5" y="185.5" width="15.8" height="15.8"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="108.7" y="42.7" width="15.8" height="15.8"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="251.5" y="185.5" width="15.8" height="15.8"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="149.5" y="42.7" width="15.8" height="15.8"/>
+<rect style="fill:none;stroke:var(--ac);stroke-width:2" x="251.5" y="144.7" width="15.8" height="15.8"/>
+<circle cx="18" cy="292" r="3.5" style="fill:none;stroke:var(--ink)"/>
+<text x="26" y="304">you</text>
+</svg>
+<figcaption>Every small square is a hidden tree. The empty places are the trees you can see, 979 of 1600. Each frame holds four hidden trees that form a square. The nearest two start at (14, 20) and at (20, 14).</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>blocked_iff_one_lt_gcd</code></summary>
+<div class="target" id="decl-blocked_iff_one_lt_gcd"><pre class="shiki stmt"><code><span class="h3">/-- A tree `(x, y)` in the positive quadrant is blocked from the origin iff `gcd x y > 1`. -/</span>
+<span class="h2">theorem</span><span class="h4"> blocked_iff_one_lt_gcd</span> {x y : ℕ} (hx : <span class="h1">0</span> &#x3C; x) (hy : <span class="h1">0</span> &#x3C; y) :
+    BlockedFromOrigin x y ↔ <span class="h1">1</span> &#x3C; Nat.gcd x y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><details class="pf"><summary>Lean proof, 26 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-blocked_iff_one_lt_gcd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of blocked_iff_one_lt_gcd"><code>  constructor
+  · rintro ⟨a, b, ha, hax, -, -, heq⟩
+    by_contra hle
+<span class="h2">    have</span> hcop : Nat.Coprime x y := <span class="h2">by</span>
+<span class="h2">      have</span> hpos : <span class="h1">0</span> &#x3C; Nat.gcd x y := Nat.gcd_pos_of_pos_left y hx
+      exact Nat.coprime_iff_gcd_eq_one.mpr (<span class="h2">by</span> omega)
+<span class="h2">    have</span> hxdvd : x ∣ a := hcop.dvd_of_dvd_mul_right ⟨b, <span class="h2">by</span> linarith⟩
+    exact absurd (Nat.le_of_dvd ha hxdvd) (not_le_of_gt hax)
+  · intro hg
+    set g := Nat.gcd x y
+<span class="h2">    have</span> hgpos : <span class="h1">0</span> &#x3C; g := <span class="h2">by</span> omega
+    obtain ⟨a, ha⟩ := Nat.gcd_dvd_left x y
+    obtain ⟨b, hb⟩ := Nat.gcd_dvd_right x y
+<span class="h2">    have</span> hapos : <span class="h1">0</span> &#x3C; a := Nat.pos_of_mul_pos_left (ha ▸ hx)
+<span class="h2">    have</span> hbpos : <span class="h1">0</span> &#x3C; b := Nat.pos_of_mul_pos_left (hb ▸ hy)
+<span class="h2">    have</span> hax : a &#x3C; x := <span class="h2">by</span>
+<span class="h2">      have</span> : <span class="h1">1</span> * a &#x3C; g * a := Nat.mul_lt_mul_of_pos_right hg hapos
+      linarith [ha]
+<span class="h2">    have</span> hby : b &#x3C; y := <span class="h2">by</span>
+<span class="h2">      have</span> : <span class="h1">1</span> * b &#x3C; g * b := Nat.mul_lt_mul_of_pos_right hg hbpos
+      linarith [hb]
+    refine ⟨a, b, hapos, hax, hbpos, hby, ?_⟩
+<span class="h2">    calc</span>
+      a * y = a * (g * b) := <span class="h2">by</span> rw [hb]
+      _ = b * (g * a) := <span class="h2">by</span> ring
+      _ = b * x := <span class="h2">by</span> rw [← ha]</code></pre>
+<p class="small"><a href="#lean-Hidden">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>A prime for every tree <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>A square with <math><mi>k</mi></math> trees along each side has <math><msup><mi>k</mi><mn>2</mn></msup></math> trees. Give each its own prime number. We now look for a place <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> where the prime of each tree divides both of its numbers. Then every tree of the square is hidden.</p>
+<p>For <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math> we take the primes <math><mn>2</mn></math>, <math><mn>3</mn></math>, <math><mn>5</mn></math> and <math><mn>7</mn></math>:</p>
+<ul><li>The tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> gets <math><mn>2</mn></math>, and the tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> gets <math><mn>3</mn></math>. So <math><mn>2</mn></math> and <math><mn>3</mn></math> divide <math><mi>x</mi></math>.</li>
+<li>The tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> gets <math><mn>5</mn></math>, and the tree at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace width="0.1667em"></mspace><mi>y</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> gets <math><mn>7</mn></math>. So <math><mn>5</mn></math> and <math><mn>7</mn></math> divide <math><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math>.</li></ul>
+<p>In the other direction, <math><mn>2</mn></math> and <math><mn>5</mn></math> divide <math><mi>y</mi></math>, and <math><mn>3</mn></math> and <math><mn>7</mn></math> divide <math><mrow><mi>y</mi><mo>+</mo><mn>1</mn></mrow></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>blocked_of_prime_dvd</code></summary>
+<div class="target" id="decl-blocked_of_prime_dvd"><pre class="shiki stmt"><code><span class="h3">/-- Any common prime factor of two positive coordinates blocks the tree from the origin. -/</span>
+<span class="h2">theorem</span><span class="h4"> blocked_of_prime_dvd</span> {p x y : ℕ} (hp : p.Prime) (hx : <span class="h1">0</span> &#x3C; x) (hy : <span class="h1">0</span> &#x3C; y)
+    (hpx : p ∣ x) (hpy : p ∣ y) : BlockedFromOrigin x y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-blocked_of_prime_dvd"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of blocked_of_prime_dvd"><code>  rw [blocked_iff_one_lt_gcd hx hy]
+<span class="h2">  have</span> hpd : p ∣ Nat.gcd x y := Nat.dvd_gcd hpx hpy
+<span class="h2">  have</span> hle : p ≤ Nat.gcd x y := Nat.le_of_dvd (Nat.gcd_pos_of_pos_left y hx) hpd
+  exact lt_of_lt_of_le hp.one_lt hle</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-blocked_iff_one_lt_gcd" title="Lean lemma, proved here: blocked_iff_one_lt_gcd"><code>blocked_iff_one_lt_gcd</code></button></p><p class="small"><a href="#lean-Hidden">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>The Chinese remainder theorem finds the place <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>So <math><mi>x</mi></math> must be a multiple of <math><mn>6</mn></math>, and <math><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></math> a multiple of <math><mn>35</mn></math>. Is there such an <math><mi>x</mi></math>? The numbers <math><mn>6</mn></math> and <math><mn>35</mn></math> have no common divisor above <math><mn>1</mn></math>. For such numbers the Chinese remainder theorem always gives one. Here it is <math><mrow><mi>x</mi><mo>=</mo><mn>174</mn></mrow></math>, because <math><mrow><mn>174</mn><mo>=</mo><mn>6</mn><mo>⋅</mo><mn>29</mn></mrow></math> and <math><mrow><mn>175</mn><mo>=</mo><mn>35</mn><mo>⋅</mo><mn>5</mn></mrow></math>.</p>
+<p>In the same way <math><mrow><mi>y</mi><mo>=</mo><mn>20</mn></mrow></math>: it is a multiple of <math><mn>10</mn></math>, and <math><mn>21</mn></math> is a multiple of <math><mn>21</mn></math>. So the square at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>174</mn><mo separator="true">,</mo><mn>20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is hidden.</p>
+<p>It works for every <math><mi>k</mi></math>. Trees with different <math><mi>x</mi></math> have different primes. So the products of these primes have no common divisor above <math><mn>1</mn></math>. The same is true for different <math><mi>y</mi></math>. There are infinitely many primes, so there are always enough.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_hidden_square</code></summary>
+<div class="target" id="decl-exists_hidden_square"><pre class="shiki stmt"><code><span class="h3">/-- **Hidden squares in Euclid's orchard.** For every `k : ℕ`, there is a `k × k` square of</span>
+<span class="h3">positive lattice points `(x + i, y + j)` (`i, j &#x3C; k`) none of which can be seen from the origin. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_hidden_square</span> (k : ℕ) :
+    ∃ x y : ℕ, <span class="h1">0</span> &#x3C; x ∧ <span class="h1">0</span> &#x3C; y ∧ ∀ i &#x3C; k, ∀ j &#x3C; k, BlockedFromOrigin (x + i) (y + j) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><details class="pf"><summary>Lean proof, 50 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_hidden_square"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_hidden_square"><code><span class="h2">  let</span> p : ℕ → ℕ → ℕ := <span class="h2">fun</span> i j => Nat.nth Nat.Prime (i * k + j)
+<span class="h2">  have</span> hp_prime : ∀ i j, (p i j).Prime := <span class="h2">fun</span> i j =>
+    Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime (i * k + j)
+<span class="h2">  have</span> hp_cop : ∀ i₁ &#x3C; k, ∀ j₁ &#x3C; k, ∀ i₂ &#x3C; k, ∀ j₂ &#x3C; k,
+      (i₁ ≠ i₂ ∨ j₁ ≠ j₂) → Nat.Coprime (p i₁ j₁) (p i₂ j₂) := <span class="h2">by</span>
+    intro i₁ hi₁ j₁ hj₁ i₂ hi₂ j₂ hj₂ hne
+    apply nth_prime_coprime
+    intro heq
+<span class="h2">    have</span> : i₁ = i₂ ∧ j₁ = j₂ := <span class="h2">by</span>
+<span class="h2">      have</span> hq : i₁ * k + j₁ = i₂ * k + j₂ := heq
+      constructor
+      · by_contra h
+        rcases lt_or_gt_of_ne h <span class="h2">with</span> hlt | hgt
+        · <span class="h2">have</span> : (i₁ + <span class="h1">1</span>) * k ≤ i₂ * k := Nat.mul_le_mul_right k hlt
+          nlinarith
+        · <span class="h2">have</span> : (i₂ + <span class="h1">1</span>) * k ≤ i₁ * k := Nat.mul_le_mul_right k hgt
+          nlinarith
+      · <span class="h2">have</span> hi : i₁ = i₂ := <span class="h2">by</span>
+          by_contra h
+          rcases lt_or_gt_of_ne h <span class="h2">with</span> hlt | hgt
+          · <span class="h2">have</span> : (i₁ + <span class="h1">1</span>) * k ≤ i₂ * k := Nat.mul_le_mul_right k hlt
+            nlinarith
+          · <span class="h2">have</span> : (i₂ + <span class="h1">1</span>) * k ≤ i₁ * k := Nat.mul_le_mul_right k hgt
+            nlinarith
+        subst hi; omega
+    rcases hne <span class="h2">with</span> h | h &#x3C;;> [exact h this.<span class="h1">1</span>; exact h this.<span class="h1">2</span>]
+<span class="h2">  let</span> rowProd : ℕ → ℕ := <span class="h2">fun</span> i => ∏ j ∈ Finset.range k, p i j
+<span class="h2">  let</span> colProd : ℕ → ℕ := <span class="h2">fun</span> j => ∏ i ∈ Finset.range k, p i j
+<span class="h2">  have</span> hrow_pos : ∀ i &#x3C; k, <span class="h1">0</span> &#x3C; rowProd i := <span class="h2">fun</span> i _ =>
+    Finset.prod_pos <span class="h2">fun</span> j _ => (hp_prime i j).pos
+<span class="h2">  have</span> hcol_pos : ∀ j &#x3C; k, <span class="h1">0</span> &#x3C; colProd j := <span class="h2">fun</span> j _ =>
+    Finset.prod_pos <span class="h2">fun</span> i _ => (hp_prime i j).pos
+<span class="h2">  have</span> hrow_cop : ∀ i₁ &#x3C; k, ∀ i₂ &#x3C; k, i₁ ≠ i₂ → Nat.Coprime (rowProd i₁) (rowProd i₂) := <span class="h2">by</span>
+    intro i₁ hi₁ i₂ hi₂ hne
+    exact Nat.Coprime.prod_left <span class="h2">fun</span> j₁ hj₁ =>
+      Nat.Coprime.prod_right <span class="h2">fun</span> j₂ hj₂ =>
+        hp_cop i₁ hi₁ j₁ (Finset.mem_range.mp hj₁) i₂ hi₂ j₂ (Finset.mem_range.mp hj₂) (Or.inl hne)
+<span class="h2">  have</span> hcol_cop : ∀ j₁ &#x3C; k, ∀ j₂ &#x3C; k, j₁ ≠ j₂ → Nat.Coprime (colProd j₁) (colProd j₂) := <span class="h2">by</span>
+    intro j₁ hj₁ j₂ hj₂ hne
+    exact Nat.Coprime.prod_left <span class="h2">fun</span> i₁ hi₁ =>
+      Nat.Coprime.prod_right <span class="h2">fun</span> i₂ hi₂ =>
+        hp_cop i₁ (Finset.mem_range.mp hi₁) j₁ hj₁ i₂ (Finset.mem_range.mp hi₂) j₂ hj₂ (Or.inr hne)
+  obtain ⟨x, hxpos, hx⟩ := exists_pos_dvd_add rowProd hrow_pos hrow_cop
+  obtain ⟨y, hypos, hy⟩ := exists_pos_dvd_add colProd hcol_pos hcol_cop
+  refine ⟨x, y, hxpos, hypos, <span class="h2">fun</span> i hi j hj => ?_⟩
+<span class="h2">  have</span> hpx : p i j ∣ x + i :=
+    (Finset.dvd_prod_of_mem (<span class="h2">fun</span> j => p i j) (Finset.mem_range.mpr hj)).trans (hx i hi)
+<span class="h2">  have</span> hpy : p i j ∣ y + j :=
+    (Finset.dvd_prod_of_mem (<span class="h2">fun</span> i => p i j) (Finset.mem_range.mpr hi)).trans (hy j hj)
+  exact blocked_of_prime_dvd (hp_prime i j) (<span class="h2">by</span> omega) (<span class="h2">by</span> omega) hpx hpy</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-blocked_of_prime_dvd" title="Lean lemma, proved here: blocked_of_prime_dvd"><code>blocked_of_prime_dvd</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-exists_pos_dvd_add" title="Lean lemma, proved here: exists_pos_dvd_add"><code>exists_pos_dvd_add</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-nth_prime_coprime" title="Lean lemma, proved here: nth_prime_coprime"><code>nth_prime_coprime</code></button></p><p class="small"><a href="#lean-Hidden">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>How far out is the square? <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>The remainder theorem also says how far one has to look. <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-cube" title="Paper or source: More hidden trees, in Lean">A second theorem in Lean</button> states it. Both <math><mi>x</mi></math> and <math><mi>y</mi></math> are at most the product of the first <math><msup><mi>k</mi><mn>2</mn></msup></math> primes. For <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math> this is <math><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>210</mn></mrow></math>. For <math><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></math> it is already <math><mn>223,092,870</mn></math>.</p>
+<p>This bound is safe, and it is far from the best. The primes can go to the trees in another order, and then the square stands elsewhere. The figure shows all orders for <math><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></math>.</p><figure><svg viewBox="0 0 290 250" role="img" aria-label="A square field from 0 to 210 in both directions, with 24 dots spread over it. Two dots close together near the lower left corner have a ring: (14, 20) and (20, 14). The dot at (174, 20) has a dashed ring.">
+<g class="arrow dashed"><path d="M44 16 L254 16 L254 226"/></g>
+<g class="arrow"><path d="M44 16 L44 226 L254 226"/></g>
+<circle cx="218" cy="206" r="3.5" style="fill:var(--ink)"/>
+<circle cx="218" cy="212" r="3.5" style="fill:var(--ink)"/>
+<circle cx="64" cy="52" r="3.5" style="fill:var(--ink)"/>
+<circle cx="64" cy="212" r="3.5" style="fill:var(--ink)"/>
+<circle cx="58" cy="52" r="3.5" style="fill:var(--ink)"/>
+<circle cx="58" cy="206" r="3.5" style="fill:var(--ink)"/>
+<circle cx="218" cy="31" r="3.5" style="fill:var(--ink)"/>
+<circle cx="218" cy="37" r="3.5" style="fill:var(--ink)"/>
+<circle cx="239" cy="52" r="3.5" style="fill:var(--ink)"/>
+<circle cx="239" cy="37" r="3.5" style="fill:var(--ink)"/>
+<circle cx="233" cy="52" r="3.5" style="fill:var(--ink)"/>
+<circle cx="233" cy="31" r="3.5" style="fill:var(--ink)"/>
+<circle cx="64" cy="31" r="3.5" style="fill:var(--ink)"/>
+<circle cx="64" cy="191" r="3.5" style="fill:var(--ink)"/>
+<circle cx="239" cy="206" r="3.5" style="fill:var(--ink)"/>
+<circle cx="239" cy="191" r="3.5" style="fill:var(--ink)"/>
+<circle cx="79" cy="206" r="3.5" style="fill:var(--ink)"/>
+<circle cx="79" cy="31" r="3.5" style="fill:var(--ink)"/>
+<circle cx="58" cy="37" r="3.5" style="fill:var(--ink)"/>
+<circle cx="58" cy="191" r="3.5" style="fill:var(--ink)"/>
+<circle cx="233" cy="212" r="3.5" style="fill:var(--ink)"/>
+<circle cx="233" cy="191" r="3.5" style="fill:var(--ink)"/>
+<circle cx="79" cy="212" r="3.5" style="fill:var(--ink)"/>
+<circle cx="79" cy="37" r="3.5" style="fill:var(--ink)"/>
+<circle cx="61" cy="209" r="10" style="fill:none;stroke:var(--ink)"/>
+<circle cx="218" cy="206" r="8" style="fill:none;stroke:var(--ink);stroke-dasharray:3 2"/>
+<text x="38" y="231" text-anchor="end">0</text>
+<text x="38" y="21" text-anchor="end">210</text>
+<text x="44" y="244" text-anchor="middle">0</text>
+<text x="254" y="244" text-anchor="middle">210</text>
+</svg>
+<figcaption>Where can the square stand? The primes 2, 3, 5 and 7 go to its four trees in 24 ways, and each way gives one place, computed. You stand at the lower left corner. The full ring marks (14, 20) and (20, 14), the nearest hidden squares of all. The dashed ring marks (174, 20), the place of the step before.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-5"><h3>The nearest square of four <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>The nearest hidden square with two trees along each side starts at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>14,20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>. Its mirror picture at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>20,14</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is just as near. <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-nearest" title="Paper or source: The nearest square of four, in Lean">Lean checked</button> that no other is nearer or as near.</p>
+<ul><li><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>14,20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has the common divisor <math><mn>2</mn></math>. It is behind <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>7,10</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</li>
+<li><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>14,21</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has the common divisor <math><mn>7</mn></math>. It is behind <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2,3</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</li>
+<li><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>15,20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has the common divisor <math><mn>5</mn></math>. It is behind <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3,4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</li>
+<li><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>15,21</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has the common divisor <math><mn>3</mn></math>. It is behind <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>5,7</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>.</li></ul>
+<p>For three trees along each side, <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-goodrich" title="Paper or source: Goodrich, Mbirika and Nielsen">a paper of 2018</button> gives <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1274,1308</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> as the nearest. A short program of ours found the same place. We did not prove this in Lean.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-6"><h3>Cubes, and more <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>The same idea works in space, and in every number of directions. This too is <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-cube" title="Paper or source: More hidden trees, in Lean">proved in Lean</button>. There is a hidden cube with <math><mi>k</mi></math> trees along each side, for every <math><mi>k</mi></math>. Each tree of the cube gets its own prime, as before.</p>
+<p>There are also <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-cube" title="Paper or source: More hidden trees, in Lean">hidden squares beyond every distance</button>, and hidden rectangles.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-7"><h3>Who proved it <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>Antigravity, an AI of Google, proved the theorem. Claude, an AI of Anthropic, <button type="button" class="ref" popovertarget="pv-ref-paper-orchard-attack" title="Paper or source: The attack on this proof">attacked the proof</button> and found no gap. Claude also proved the bound, the cubes and the nearest square, and wrote the statement and this page. No person has read the statement yet.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 12:10 UTC</td><td>No gaps of its own left in <code>Hidden</code></td><td><a href="https://github.com/8007342/lean/commit/c2af29ad7e0a59d7a1fe57d0f887edeb267076e5">c2af29a</a></td></tr>
+<tr><td>27 December 2026, 12:13 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/ebd2734779ba9f5780346f7ee7c84435159b857e">ebd2734</a></td></tr>
+<tr><td>27 December 2026, 12:34 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/cff819d70fd562006bd115858db8d416584222fe">cff819d</a></td></tr>
+<tr><td>27 December 2026, 12:37 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/c69f455ee077eb2df32f83fc3edaeb1ab7ffa232">c69f455</a></td></tr>
+<tr><td>27 December 2026, 12:38 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/db8821d7f409b94f7ad64b34dcbf843d0659c6cf">db8821d</a></td></tr>
+</tbody></table></div>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The search for earlier proofs, and what we could not open. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md">research/lean/orchard-anning-prior-art.md</a>.</span></li>
+<li>The attack on the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-attack.md">research/lean/orchard-attack.md</a>.</span></li>
+<li>The hostile tests, with the nearest square of four. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Attack.lean">lean/LeanBoard/Orchard/Attack.lean</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/hidden-orchard-squares/README.md">lean/journal/hidden-orchard-squares/README.md</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-none">No other Lean proof found</span></p>
+<p><strong>Made here.</strong> Antigravity, an AI of Google, proposed and proved it. Claude, an AI of Anthropic, attacked the proof and found no gap. Claude added three facts that are not part of the statement: a bound for the place, hidden cubes in every number of directions, and the nearest square of four.</p>
+<p><strong>Elsewhere.</strong> We found no Lean proof of this elsewhere. Two projects are near. One proves the other direction: a large hidden square must be far away. The other starts from a hidden square and finds it again; it does not show that one exists. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. There we found the share of visible trees, but no hidden square. We did not search all of GitHub.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/dwrensha/compfiles/blob/4c1009c1d328939f3bb9923ffb62a796356d31da/Compfiles/Usa2014P6.lean">compfiles: USA olympiad 2014, problem 6</a>. If a square of this kind is hidden, it is far away. We read the statement and did not build it.</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-1805.03186.lean">open-math-agents</a>. This file for the paper arXiv 1805.03186 finds a given hidden square again with the Chinese remainder theorem. We read it and did not build it.</li>
+<li><a href="https://arxiv.org/abs/1710.04554">Goins, Harris, Kubik and Mbirika</a>. The paper that cites Apostol’s theorem 5.29, and Herzog and Stewart. It proves hidden rectangles, also for curved lines of sight. We read it on arXiv.</li>
+<li><a href="https://arxiv.org/abs/1805.03186">Goodrich, Mbirika and Nielsen</a>. The method in detail, and the nearest hidden square of nine trees, at (1274, 1308). We read it on arXiv.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md">Our search in two large collections</a>. atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-HiddenOrchardSquares"><p class="small"><a href="/blob/1a5a332f58dae79ba977447f548031582eac0ed0.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: hidden squares in the orchard</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics: it follows from the Chinese remainder theorem. Stated for this project.</span>
+<span class="h3">Prior art: a textbook theorem, T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, as cited by</span>
+<span class="h3">Goins, Harris, Kubik and Mbirika, arXiv 1710.04554. F. Herzog and B. M. Stewart studied such patterns in</span>
+<span class="h3">1971. We did not open these two older works. In Lean: none found on 27 December 2026</span>
+<span class="h3">(`research/lean/orchard-anning-prior-art.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Orchard</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> Orchard</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-HiddenOrchardSquares"><p class="small"><a href="/blob/a7f8d615b3d8a4dfa5ec292cb3971ec13a9b0e87.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Orchard.Hidden
+
+<span class="h3">/-!</span>
+<span class="h3"># Hidden squares in the orchard</span>
+
+<span class="h3">The proof is by Antigravity (Google), in `LeanBoard/Orchard/Hidden.lean`. Give each of the `k²` trees its own prime</span>
+<span class="h3">number. The Chinese remainder theorem finds a place `(x, y)` for the square such that the prime of a tree divides both</span>
+<span class="h3">of its coordinates. Divide them by this prime, and you have a nearer tree on the same line. Claude (Anthropic)</span>
+<span class="h3">attacked the proof; the hostile tests are in `LeanBoard/Orchard/Attack.lean`. `LeanBoard/Orchard/Cube.lean` has more:</span>
+<span class="h3">a bound for how far out the square is, and hidden cubes in every number of directions.</span>
+
+<span class="h3">The mathematics is a textbook theorem: T. M. Apostol, *Introduction to Analytic Number Theory*, 1976, theorem 5.29, as</span>
+<span class="h3">cited in arXiv 1710.04554. We found no earlier Lean proof on 27 December 2026</span>
+<span class="h3">(`research/lean/orchard-anning-prior-art.md`).</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> Orchard</code></pre>
+<details class="decl" open><summary>Lean statement: <code>hidden_orchard_squares</code></summary>
+<div class="target" id="decl-hidden_orchard_squares"><pre class="shiki stmt"><code><span class="h3">/-- **Hidden squares in the orchard.** A tree stands at every point `(x, y)` with whole numbers `x` and `y` from 1 on.</span>
+<span class="h3">The trees are as thin as points. You stand at `(0, 0)`. A tree is hidden if a nearer tree stands on the same straight</span>
+<span class="h3">line from you. **For every number `k` there is a square of trees, `k` along each side, and you can see none of them.**</span>
+
+<span class="h3">The last line says it so that you can check it with a pencil. The tree at `(x + i, y + j)` is hidden by the tree at</span>
+<span class="h3">`(a, b)`: this one is nearer, and it is on the same line, because `a / b` is the same as `(x + i) / (y + j)`. For</span>
+<span class="h3">`k = 2` the nearest such square has its first corner at `(14, 20)`: the trees `(14, 20)`, `(14, 21)`, `(15, 20)` and</span>
+<span class="h3">`(15, 21)` are behind `(7, 10)`, `(2, 3)`, `(3, 4)` and `(5, 7)` (`LeanBoard/Orchard/Attack.lean`).</span>
+
+<span class="h3">Most trees can be seen all the same. In a large square that begins where you stand, about 61 of 100 can be seen; the</span>
+<span class="h3">share comes near to `6 / π²` (Hardy and Wright, *An Introduction to the Theory of Numbers*, theorem 332). That is not</span>
+<span class="h3">proved here. The theorem does not say either how far out the hidden square is. -/</span>
+<span class="h2">theorem</span><span class="h4"> hidden_orchard_squares</span> (k : ℕ) :
+    ∃ x y : ℕ, <span class="h1">0</span> &#x3C; x ∧ <span class="h1">0</span> &#x3C; y ∧ ∀ i &#x3C; k, ∀ j &#x3C; k,
+      ∃ a b : ℕ, <span class="h1">0</span> &#x3C; a ∧ a &#x3C; x + i ∧ <span class="h1">0</span> &#x3C; b ∧ b &#x3C; y + j ∧ a * (y + j) = b * (x + i) :=</code></pre>
+<details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-hidden_orchard_squares"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of hidden_orchard_squares"><code>  LeanBoard.Orchard.exists_hidden_square k</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> Orchard</code></pre></div></details>
+<details class="file"><summary>Lemma blocked_iff_exists_ratio <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Hidden"><p class="small"><a href="/blob/0ddd796ce1c7d83a98e955b03beb76711f15900f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib.Data.Nat.ChineseRemainder
+<span class="h2">import</span> Mathlib.Data.Nat.Prime.Nth
+<span class="h2">import</span> Mathlib.Basic.Real.Basic
+<span class="h2">import</span> Mathlib.Tactic
+
+<span class="h3">/-!</span>
+<span class="h3"># Hidden squares of any size in Euclid's orchard</span>
+
+<span class="h3">Stand at the origin `(0, 0)` looking across the positive integer grid `(x, y)` with `x, y ≥ 1`.</span>
+<span class="h3">A tree at `(x, y)` is *blocked from the origin* if another integer tree `(a, b)` with</span>
+<span class="h3">`0 &#x3C; a &#x3C; x` and `0 &#x3C; b &#x3C; y` sits strictly closer on the same ray from `(0, 0)`, i.e.</span>
+<span class="h3">`a * y = b * x` (equivalently `∃ t ∈ (0, 1), (t * x, t * y) = (a, b)`).</span>
+
+<span class="h3">This file proves:</span>
+<span class="h3">1. `blocked_iff_exists_ratio`: the cross-product definition matches the real ray formulation.</span>
+<span class="h3">2. `blocked_iff_one_lt_gcd`: `(x, y)` is blocked from the origin if and only if `1 &#x3C; Nat.gcd x y`.</span>
+<span class="h3">3. `exists_hidden_square`: for every `k : ℕ`, there exists a `k × k` square in the positive</span>
+<span class="h3">   quadrant in which every single tree is blocked from the origin.</span>
+
+<span class="h3">The proof picks `k²` distinct primes, forms the product of each row's primes and each column's</span>
+<span class="h3">primes (both families pairwise coprime), and applies the Chinese Remainder Theorem twice so that</span>
+<span class="h3">the `(i, j)`-th tree `(x + i, y + j)` is divisible by the `(i, j)`-th prime in both coordinates.</span>
+
+<span class="h3">Prior art note (27 December 2026): this exact hidden-squares theorem was not found in Mathlib</span>
+<span class="h3">(`Mathlib/Analysis/Convex/Visible.lean` treats convex/affine visibility, not integer lattice</span>
+<span class="h3">`gcd`), `TauCetiProject/TauCeti` (`0866f4c`), `google-deepmind/formal-conjectures` (`43e3765`),</span>
+<span class="h3">`ChironTheCentaur/formal-conjectures-proofs` (`3ebbe22`), or the file-name list of</span>
+<span class="h3">`lefttosolve2/open-math-agents` (`0c8db0c`). It is distinct from Pólya's orchard problem (where</span>
+<span class="h3">trees have positive trunk radius). See `research/lean/flow-candidates.md`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> LeanBoard.Orchard</code></pre>
+<details class="decl" open><summary>Lean definition: <code>BlockedFromOrigin</code></summary>
+<div class="target" id="decl-BlockedFromOrigin"><pre class="shiki stmt"><code><span class="h3">/-- A tree at `(x, y)` is blocked from the origin `(0, 0)` if some integer tree `(a, b)` with</span>
+<span class="h3">`0 &#x3C; a &#x3C; x` and `0 &#x3C; b &#x3C; y` lies on the same ray from the origin (`a / x = b / y`). -/</span>
+<span class="h2">def</span><span class="h4"> BlockedFromOrigin</span> (x y : ℕ) : <span class="h2">Prop</span> :=
+  ∃ a b : ℕ, <span class="h1">0</span> &#x3C; a ∧ a &#x3C; x ∧ <span class="h1">0</span> &#x3C; b ∧ b &#x3C; y ∧ a * y = b * x</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>blocked_iff_exists_ratio</code></summary>
+<div class="target" id="decl-blocked_iff_exists_ratio"><pre class="shiki stmt"><code><span class="h3">/-- `BlockedFromOrigin x y` is equivalent to having a real `t` with `0 &#x3C; t &#x3C; 1` such that</span>
+<span class="h3">`(t * x, t * y)` is a positive integer lattice point `(a, b)`. -/</span>
+<span class="h2">theorem</span><span class="h4"> blocked_iff_exists_ratio</span> {x y : ℕ} (hx : <span class="h1">0</span> &#x3C; x) (hy : <span class="h1">0</span> &#x3C; y) :
+    BlockedFromOrigin x y ↔
+      ∃ t : ℝ, <span class="h1">0</span> &#x3C; t ∧ t &#x3C; <span class="h1">1</span> ∧ ∃ a b : ℕ, (a : ℝ) = t * x ∧ (b : ℝ) = t * y := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><details class="pf"><summary>Lean proof, 19 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-blocked_iff_exists_ratio"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of blocked_iff_exists_ratio"><code><span class="h2">  have</span> hxR : (<span class="h1">0</span> : ℝ) &#x3C; x := Nat.cast_pos.mpr hx
+<span class="h2">  have</span> hyR : (<span class="h1">0</span> : ℝ) &#x3C; y := Nat.cast_pos.mpr hy
+  constructor
+  · rintro ⟨a, b, ha, hax, hb, hby, heq⟩
+    refine ⟨(a : ℝ) / x, div_pos (Nat.cast_pos.mpr ha) hxR, (div_lt_one hxR).mpr (<span class="h2">by</span> exact_mod_cast hax),
+      a, b, ?_, ?_⟩
+    · field_simp
+    · <span class="h2">have</span> heqR : (a : ℝ) * y = (b : ℝ) * x := <span class="h2">by</span> exact_mod_cast heq
+      field_simp
+      linarith
+  · rintro ⟨t, ht0, ht1, a, b, hta, htb⟩
+<span class="h2">    have</span> haR : (<span class="h1">0</span> : ℝ) &#x3C; a := <span class="h2">by</span> rw [hta]; exact mul_pos ht0 hxR
+<span class="h2">    have</span> hbR : (<span class="h1">0</span> : ℝ) &#x3C; b := <span class="h2">by</span> rw [htb]; exact mul_pos ht0 hyR
+<span class="h2">    have</span> haxR : (a : ℝ) &#x3C; x := <span class="h2">by</span> rw [hta]; nlinarith
+<span class="h2">    have</span> hbyR : (b : ℝ) &#x3C; y := <span class="h2">by</span> rw [htb]; nlinarith
+    refine ⟨a, b, Nat.cast_pos.mp haR, <span class="h2">by</span> exact_mod_cast haxR, Nat.cast_pos.mp hbR,
+<span class="h2">      by</span> exact_mod_cast hbyR, ?_⟩
+<span class="h2">    have</span> : (a : ℝ) * y = (b : ℝ) * x := <span class="h2">by</span> rw [hta, htb]; ring
+    exact_mod_cast this</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-blocked_iff_one_lt_gcd" title="Lean lemma, proved here: blocked_iff_one_lt_gcd"><code>blocked_iff_one_lt_gcd</code></button>, shown in full in step 1.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-blocked_of_prime_dvd" title="Lean lemma, proved here: blocked_of_prime_dvd"><code>blocked_of_prime_dvd</code></button>, shown in full in step 2.</p>
+<details class="decl" open><summary>Lean statement: <code>exists_pos_dvd_add</code></summary>
+<div class="target" id="decl-exists_pos_dvd_add"><pre class="shiki stmt"><code><span class="h3">/-- Iterated Chinese Remainder Theorem: for pairwise coprime positive moduli `m 0, …, m (n-1)`,</span>
+<span class="h3">there exists a positive natural number `x` such that `m i ∣ x + i` for every `i &#x3C; n`. -/</span>
+<span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> exists_pos_dvd_add</span> {n : ℕ} (m : ℕ → ℕ)
+    (hm : ∀ i &#x3C; n, <span class="h1">0</span> &#x3C; m i)
+    (hcop : ∀ i &#x3C; n, ∀ j &#x3C; n, i ≠ j → Nat.Coprime (m i) (m j)) :
+    ∃ x : ℕ, <span class="h1">0</span> &#x3C; x ∧ ∀ i &#x3C; n, m i ∣ x + i := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 50 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-exists_pos_dvd_add"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of exists_pos_dvd_add"><code>  induction n <span class="h2">with</span>
+  | zero => exact ⟨<span class="h1">1</span>, <span class="h2">by</span> omega, <span class="h2">fun</span> i hi => <span class="h2">by</span> omega⟩
+  | succ n ih =>
+    obtain ⟨x₀, -, hx₀⟩ := ih (<span class="h2">fun</span> i hi => hm i (Nat.lt_succ_of_lt hi))
+      (<span class="h2">fun</span> i hi j hj hij => hcop i (Nat.lt_succ_of_lt hi) j (Nat.lt_succ_of_lt hj) hij)
+    set M := ∏ i ∈ Finset.range n, m i
+<span class="h2">    have</span> hMpos : <span class="h1">0</span> &#x3C; M := Finset.prod_pos <span class="h2">fun</span> i hi => hm i (Nat.lt_succ_of_lt (Finset.mem_range.mp hi))
+<span class="h2">    have</span> hmnpos : <span class="h1">0</span> &#x3C; m n := hm n (Nat.lt_succ_self n)
+<span class="h2">    have</span> hcop_Mn : Nat.Coprime M (m n) :=
+      Nat.Coprime.prod_left <span class="h2">fun</span> i hi =>
+        hcop i (Nat.lt_succ_of_lt (Finset.mem_range.mp hi)) n (Nat.lt_succ_self n)
+          (Nat.ne_of_lt (Finset.mem_range.mp hi))
+<span class="h2">    let</span> r := m n - n % m n
+<span class="h2">    let</span> cr := Nat.chineseRemainder hcop_Mn x₀ r
+    refine ⟨cr.val + M * m n, ?_, ?_⟩
+    · positivity
+    · intro i hi
+      by_cases hin : i = n
+      · subst i
+<span class="h2">        have</span> hmod : cr.val ≡ r [MOD m n] := cr.property.<span class="h1">2</span>
+<span class="h2">        have</span> hsum : (cr.val + M * m n) + n ≡ <span class="h1">0</span> [MOD m n] := <span class="h2">by</span>
+<span class="h2">          have</span> h1 : cr.val + M * m n ≡ cr.val [MOD m n] := <span class="h2">by</span>
+            rw [Nat.ModEq]
+            simp [Nat.add_mul_mod_self_right]
+<span class="h2">          have</span> h2 : (cr.val + M * m n) + n ≡ r + n [MOD m n] := (h1.trans hmod).add_right n
+<span class="h2">          have</span> h3 : r + n ≡ <span class="h1">0</span> [MOD m n] := <span class="h2">by</span>
+            rw [Nat.ModEq]
+<span class="h2">            have</span> hlt : n % m n &#x3C; m n := Nat.mod_lt n hmnpos
+<span class="h2">            have</span> : (m n - n % m n + n) % m n = <span class="h1">0</span> := <span class="h2">by</span>
+<span class="h2">              calc</span>
+                (m n - n % m n + n) % m n
+                    = ((m n - n % m n) % m n + n % m n) % m n := Nat.add_mod _ _ _
+                _ = ((m n - n % m n) % m n + (n % m n) % m n) % m n := <span class="h2">by</span> rw [Nat.mod_mod]
+                _ = (m n - n % m n + n % m n) % m n := (Nat.add_mod _ _ _).symm
+                _ = m n % m n := <span class="h2">by</span> rw [Nat.sub_add_cancel (Nat.le_of_lt hlt)]
+                _ = <span class="h1">0</span> := Nat.mod_self _
+            simpa [r] <span class="h2">using</span> this
+          exact h2.trans h3
+        exact Nat.dvd_of_mod_eq_zero (<span class="h2">by</span> simpa [Nat.ModEq] <span class="h2">using</span> hsum)
+      · <span class="h2">have</span> hlt : i &#x3C; n := <span class="h2">by</span> omega
+<span class="h2">        have</span> hdvdM : m i ∣ M := Finset.dvd_prod_of_mem m (Finset.mem_range.mpr hlt)
+<span class="h2">        have</span> hmod : cr.val ≡ x₀ [MOD m i] := cr.property.<span class="h1">1</span>.of_dvd hdvdM
+<span class="h2">        have</span> h1 : cr.val + M * m n ≡ cr.val [MOD m i] := <span class="h2">by</span>
+<span class="h2">          have</span> : m i ∣ M * m n := dvd_mul_of_dvd_left hdvdM (m n)
+          rw [Nat.ModEq, Nat.add_mod, Nat.mod_eq_zero_of_dvd this, add_zero, Nat.mod_mod]
+<span class="h2">        have</span> h2 : (cr.val + M * m n) + i ≡ x₀ + i [MOD m i] := (h1.trans hmod).add_right i
+<span class="h2">        have</span> h3 : x₀ + i ≡ <span class="h1">0</span> [MOD m i] := <span class="h2">by</span>
+          rw [Nat.ModEq]
+          simp [Nat.mod_eq_zero_of_dvd (hx₀ i hlt)]
+        exact Nat.dvd_of_mod_eq_zero (<span class="h2">by</span> simpa [Nat.ModEq] <span class="h2">using</span> h2.trans h3)</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>nth_prime_coprime</code></summary>
+<div class="target" id="decl-nth_prime_coprime"><pre class="shiki stmt"><code><span class="h3">/-- Helper: distinct prime indices give distinct primes. -/</span>
+<span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> nth_prime_coprime</span> {a b : ℕ} (hab : a ≠ b) :
+    Nat.Coprime (Nat.nth Nat.Prime a) (Nat.nth Nat.Prime b) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-nth_prime_coprime"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of nth_prime_coprime"><code><span class="h2">  have</span> hpa : (Nat.nth Nat.Prime a).Prime := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime a
+<span class="h2">  have</span> hpb : (Nat.nth Nat.Prime b).Prime := Nat.nth_mem_of_infinite Nat.infinite_setOfPred_prime b
+<span class="h2">  have</span> hne : Nat.nth Nat.Prime a ≠ Nat.nth Nat.Prime b := <span class="h2">fun</span> h =>
+    hab (Nat.nth_injective Nat.infinite_setOfPred_prime h)
+  exact (Nat.coprime_primes hpa hpb).mpr hne</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-exists_hidden_square" title="Lean lemma, proved here: exists_hidden_square"><code>exists_hidden_square</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Orchard</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-ref-paper-orchard-goins" role="dialog" aria-labelledby="pv-ref-paper-orchard-goins-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-goins" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-goins-h" tabindex="-1" autofocus>Goins, Harris, Kubik and Mbirika</h3>
+
+<p><em>Lattice point visibility on generalized lines of sight</em>, on arXiv since 2017. It cites T. M. Apostol, <em>Introduction to Analytic Number Theory</em>, 1976, theorem 5.29, and F. Herzog and B. M. Stewart, <em>Patterns of visible and nonvisible lattice points</em>, 1971. We read this paper, and not the two older works.</p><p><a href="https://arxiv.org/abs/1710.04554" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-search" role="dialog" aria-labelledby="pv-ref-paper-orchard-search-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-search" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-search-h" tabindex="-1" autofocus>Our search</h3>
+
+<p>The projects that we searched, by name and by shape, and what we could not open.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-BlockedFromOrigin" role="dialog" aria-labelledby="pv-decl-BlockedFromOrigin-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-BlockedFromOrigin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-BlockedFromOrigin-h" tabindex="-1" autofocus><code>BlockedFromOrigin</code></h3>
+<p>A tree at <code>(x, y)</code> is blocked from the origin <code>(0, 0)</code> if some integer tree <code>(a, b)</code> with <code>0 &lt; a &lt; x</code> and <code>0 &lt; b &lt; y</code> lies on the same ray from the origin (<code>a / x = b / y</code>).</p><pre class="plain stmt"><code>def BlockedFromOrigin (x y : ℕ) : Prop :=
+  ∃ a b : ℕ, 0 &lt; a ∧ a &lt; x ∧ 0 &lt; b ∧ b &lt; y ∧ a * y = b * x</code></pre>
+<p><a href="#decl-BlockedFromOrigin">Full code, in Hidden.lean</a></p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-332" role="dialog" aria-labelledby="pv-ref-paper-orchard-332-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-332" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-332-h" tabindex="-1" autofocus>The share of the trees you can see</h3>
+
+<p>The list of whole-number sequences, entry A059956, has the number <math><mrow><mn>6</mn><mi>/</mi><msup><mi>π</mi><mn>2</mn></msup><mo>=</mo><mn>0.6079</mn><mi>…</mi></mrow></math> It names theorems 332 and 333 of G. H. Hardy and E. M. Wright, <em>An Introduction to the Theory of Numbers</em>. We did not open the book.</p><p><a href="https://oeis.org/A059956" target="_blank" rel="noopener">Open the source on oeis.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-blocked_iff_one_lt_gcd" role="dialog" aria-labelledby="pv-decl-blocked_iff_one_lt_gcd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-blocked_iff_one_lt_gcd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-blocked_iff_one_lt_gcd-h" tabindex="-1" autofocus><code>blocked_iff_one_lt_gcd</code></h3>
+<p>A tree <code>(x, y)</code> in the positive quadrant is blocked from the origin iff <code>gcd x y &gt; 1</code>.</p><pre class="plain stmt"><code>theorem blocked_iff_one_lt_gcd {x y : ℕ} (hx : 0 &lt; x) (hy : 0 &lt; y) :
+    BlockedFromOrigin x y ↔ 1 &lt; Nat.gcd x y := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><p><a href="#decl-blocked_iff_one_lt_gcd">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-decl-blocked_of_prime_dvd" role="dialog" aria-labelledby="pv-decl-blocked_of_prime_dvd-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-blocked_of_prime_dvd" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-blocked_of_prime_dvd-h" tabindex="-1" autofocus><code>blocked_of_prime_dvd</code></h3>
+<p>Any common prime factor of two positive coordinates blocks the tree from the origin.</p><pre class="plain stmt"><code>theorem blocked_of_prime_dvd {p x y : ℕ} (hp : p.Prime) (hx : 0 &lt; x) (hy : 0 &lt; y)
+    (hpx : p ∣ x) (hpy : p ∣ y) : BlockedFromOrigin x y := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><p><a href="#decl-blocked_of_prime_dvd">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-exists_pos_dvd_add" role="dialog" aria-labelledby="pv-decl-exists_pos_dvd_add-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_pos_dvd_add" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_pos_dvd_add-h" tabindex="-1" autofocus><code>exists_pos_dvd_add</code></h3>
+<p>Iterated Chinese Remainder Theorem: for pairwise coprime positive moduli <code>m 0, …, m (n-1)</code>, there exists a positive natural number <code>x</code> such that <code>m i ∣ x + i</code> for every <code>i &lt; n</code>.</p><pre class="plain stmt"><code>private theorem exists_pos_dvd_add {n : ℕ} (m : ℕ → ℕ)
+    (hm : ∀ i &lt; n, 0 &lt; m i)
+    (hcop : ∀ i &lt; n, ∀ j &lt; n, i ≠ j → Nat.Coprime (m i) (m j)) :
+    ∃ x : ℕ, 0 &lt; x ∧ ∀ i &lt; n, m i ∣ x + i := by</code></pre>
+<p><a href="#decl-exists_pos_dvd_add">Full code, in Hidden.lean</a></p></div>
+<div popover class="pv" id="pv-decl-nth_prime_coprime" role="dialog" aria-labelledby="pv-decl-nth_prime_coprime-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-nth_prime_coprime" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-nth_prime_coprime-h" tabindex="-1" autofocus><code>nth_prime_coprime</code></h3>
+<p>Helper: distinct prime indices give distinct primes.</p><pre class="plain stmt"><code>private theorem nth_prime_coprime {a b : ℕ} (hab : a ≠ b) :
+    Nat.Coprime (Nat.nth Nat.Prime a) (Nat.nth Nat.Prime b) := by</code></pre>
+<p><a href="#decl-nth_prime_coprime">Full code, in Hidden.lean</a></p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-cube" role="dialog" aria-labelledby="pv-ref-paper-orchard-cube-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-cube" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-cube-h" tabindex="-1" autofocus>More hidden trees, in Lean</h3>
+
+<p><code>hidden_square_with_bound</code>: the bound for the place. <code>exists_hidden_cube</code>: cubes in every number of directions. <code>hidden_square_far_out</code>: squares beyond every distance. <code>hidden_rectangle</code>: rectangles. None of them is part of the statement.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Cube.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-nearest" role="dialog" aria-labelledby="pv-ref-paper-orchard-nearest-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-nearest" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-nearest-h" tabindex="-1" autofocus>The nearest square of four, in Lean</h3>
+
+<p><code>nearest_two_square</code>: a hidden square of four trees whose first corner is not farther than <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>14</mn><mo separator="true">,</mo><mn>20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> starts at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>14</mn><mo separator="true">,</mo><mn>20</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> or at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>20</mn><mo separator="true">,</mo><mn>14</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>. The distance is the straight one. It is not part of the statement.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Orchard/Attack.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-goodrich" role="dialog" aria-labelledby="pv-ref-paper-orchard-goodrich-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-goodrich" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-goodrich-h" tabindex="-1" autofocus>Goodrich, Mbirika and Nielsen</h3>
+
+<p><em>New methods to find patches of invisible integer lattice points</em>, on arXiv since 2018. It gives the nearest hidden square of nine trees, at <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1274</mn><mo separator="true">,</mo><mn>1308</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>, and looks for near ones of sixteen.</p><p><a href="https://arxiv.org/abs/1805.03186" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-orchard-attack" role="dialog" aria-labelledby="pv-ref-paper-orchard-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-orchard-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-orchard-attack-h" tabindex="-1" autofocus>The attack on this proof</h3>
+
+<p>Claude asked if “hidden” means what a reader expects, and proved in Lean that it does. A tree is hidden exactly if another tree stands strictly between you and it.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-exists_hidden_square" role="dialog" aria-labelledby="pv-decl-exists_hidden_square-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-exists_hidden_square" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-exists_hidden_square-h" tabindex="-1" autofocus><code>exists_hidden_square</code></h3>
+<p><strong>Hidden squares in Euclid's orchard.</strong> For every <code>k : ℕ</code>, there is a <code>k × k</code> square of positive lattice points <code>(x + i, y + j)</code> (<code>i, j &lt; k</code>) none of which can be seen from the origin.</p><pre class="plain stmt"><code>theorem exists_hidden_square (k : ℕ) :
+    ∃ x y : ℕ, 0 &lt; x ∧ 0 &lt; y ∧ ∀ i &lt; k, ∀ j &lt; k, BlockedFromOrigin (x + i) (y + j) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-BlockedFromOrigin" title="Lean definition: BlockedFromOrigin"><code>BlockedFromOrigin</code></button></p><p><a href="#decl-exists_hidden_square">Full code, in step 3</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

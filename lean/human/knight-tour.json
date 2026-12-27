@@ -1,0 +1,251 @@
+{
+ "id": "knight-tour",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A knight’s move",
+   "math": "A square is a pair: its row and its column, both counted from 0. [[a|A knight goes from the square $s$ to $t$.]] [[b|The row changes by 1 and the column by 2,]] or [[c|the row changes by 2 and the column by 1.]]",
+   "lean": {
+    "from": "KnightMove",
+    "mark": {
+     "a": "(s t : ℕ × ℕ) : Prop",
+     "b": "(|(s.1 : ℤ) - t.1| = 1 ∧ |(s.2 : ℤ) - t.2| = 2)",
+     "c": "(|(s.1 : ℤ) - t.1| = 2 ∧ |(s.2 : ℤ) - t.2| = 1)"
+    }
+   },
+   "explain": "This definition is ours. `s.1` is the row of the square $s$, and `s.2` is its column. The bars mean the size of the difference, without its sign.",
+   "picture": {
+    "type": "jumps"
+   },
+   "miss": [
+    {
+     "words": "|(s.1 : ℤ) - t.1| = 1",
+     "text": "A move may go in all directions.",
+     "here": "The bars forget the sign. So up and down, left and right are all allowed."
+    },
+    {
+     "words": "(s.1 : ℤ)",
+     "text": "The numbers are read as whole numbers with a sign.",
+     "here": "This is the note `ℤ`. Without it, Lean would count 2 − 3 as 0."
+    }
+   ],
+   "ask": "Is this the knight’s move of chess: one step in one direction and two in the other?"
+  },
+  {
+   "kind": "definition",
+   "title": "A tour",
+   "math": "The board has $m$ rows and $n$ columns. The list $L$ is a tour if this holds. [[a|All its squares are on the board.]] [[b|Every square of the board is in it exactly once.]] [[c|Each step is a knight’s move.]]",
+   "lean": {
+    "from": "IsTour",
+    "mark": {
+     "a": [
+      "(m n : ℕ) (L : List (ℕ × ℕ)) : Prop",
+      "(∀ s ∈ L, s.1 < m ∧ s.2 < n)"
+     ],
+     "b": "(∀ r < m, ∀ c < n, L.count (r, c) = 1)",
+     "c": "L.IsChain KnightMove"
+    }
+   },
+   "explain": "This definition is ours too. `L.count (r, c)` says how often the square is in the list. `IsChain` says that each square and the next one in the list are joined by a knight’s move.",
+   "picture": {
+    "type": "opentour"
+   },
+   "miss": [
+    {
+     "words": "s.1 < m",
+     "text": "The rows are counted from 0.",
+     "here": "So $m$ rows have the numbers 0 to $m - 1$. The columns are counted in the same way."
+    },
+    {
+     "words": "L.IsChain KnightMove",
+     "text": "The tour need not come back to its start.",
+     "here": "It may end on any square. The next card is about tours that come back."
+    }
+   ],
+   "ask": "Does this say that a knight visits every square of the board exactly once?"
+  },
+  {
+   "kind": "definition",
+   "title": "A closed tour",
+   "math": "A closed tour [[a|is a tour,]] and [[b|it has a first and a last square.]] [[c|One more knight’s move leads from the last one back to the first.]]",
+   "lean": {
+    "from": "IsClosedTour",
+    "mark": {
+     "a": [
+      "(m n : ℕ) (L : List (ℕ × ℕ)) : Prop",
+      "IsTour m n L"
+     ],
+     "b": "∃ first last, L.head? = some first ∧ L.getLast? = some last",
+     "c": "KnightMove last first"
+    }
+   },
+   "explain": "This definition is ours too. `L.head?` is the first square of the list and `L.getLast?` is the last one. The question marks are there because an empty list has neither.",
+   "picture": {
+    "type": "looptour"
+   },
+   "miss": [
+    {
+     "words": "KnightMove last first",
+     "text": "The board with one square has a tour, but no closed one.",
+     "here": "A knight cannot move from a square to itself."
+    },
+    {
+     "words": "∃ first last",
+     "text": "An empty list is not closed.",
+     "here": "It has no first square. So a board without squares has no closed tour."
+    }
+   ],
+   "ask": "Is a closed tour one from whose last square the knight can go back to the first?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which boards have a closed tour",
+   "math": "[[a|Let $m$ be the shorter side.]] [[b|There is a closed tour exactly if the board is not in the list.]] [[c|The list has: an odd number of squares; a shorter side 1, 2 or 4; 3 by 4; 3 by 6; 3 by 8.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ m n, 1 ≤ m → m ≤ n →",
+     "b": "((∃ L, IsClosedTour m n L) ↔\n      ¬",
+     "c": "(Odd (m * n) ∨ m = 1 ∨ m = 2 ∨ m = 4 ∨ (m = 3 ∧ (n = 4 ∨ n = 6 ∨ n = 8)))"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”, `¬` reads “not”, and `∨` reads “or”. `Odd (m * n)` says that the number of squares is odd.",
+   "picture": {
+    "type": "whichboards"
+   },
+   "miss": [
+    {
+     "words": "m ≤ n",
+     "text": "The number of rows is not the larger one here.",
+     "here": "This leaves nothing out: rows and columns may be exchanged. Lean has proved that too."
+    },
+    {
+     "words": "↔",
+     "text": "It has two directions.",
+     "here": "The boards in the list have no closed tour. And every other board has one."
+    }
+   ],
+   "ask": "Is it claimed that the boards in this list have no closed tour, and that all others have one?"
+  },
+  {
+   "kind": "piece",
+   "title": "Boards with 3 rows",
+   "math": "[[a|Among the boards without a closed tour]] are [[b|those with 3 rows]] and [[c|4, 6 or 8 columns.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "¬ (Odd (m * n) ∨",
+     "b": "m = 3 ∧",
+     "c": "(n = 4 ∨ n = 6 ∨ n = 8)"
+    }
+   },
+   "explain": "With 3 rows and an odd number of columns the number of squares is odd. So those boards are in the list already.",
+   "picture": {
+    "type": "pieces"
+   },
+   "miss": [
+    {
+     "words": "n = 8",
+     "text": "These three are single boards.",
+     "here": "With 3 rows and 10, 12, 14 or more columns, always an even number, there is a closed tour."
+    },
+    {
+     "words": "n = 4",
+     "text": "The picture shows only 3 by 4.",
+     "here": "For 3 by 6 the same idea works. For 3 by 8 it is not enough, and Lean has another argument."
+    }
+   ],
+   "ask": "Is it claimed that of the boards with 3 rows and 4, 6, 8, 10 and so on columns, only the first three have none?"
+  },
+  {
+   "kind": "piece",
+   "title": "Every board from 5 by 5 on",
+   "math": "[[a|If both sides are at least 5,]] [[b|there is a tour.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ m n, 5 ≤ m → 5 ≤ n →",
+     "b": "∃ L, IsTour m n L"
+    }
+   },
+   "explain": "The sign `∃` reads “there is”. This tour need not be closed. If the number of squares is odd, it cannot be closed, by the first part.",
+   "picture": {
+    "type": "gluing"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "5 ≤ m",
+     "text": "It says nothing about smaller boards.",
+     "here": "Some boards with a side below 5 have a tour that is not closed, and some have none. The claim does not say which."
+    }
+   ],
+   "ask": "Is it claimed that every board with both sides at least 5 has a tour, closed or not?"
+  },
+  {
+   "kind": "piece",
+   "title": "Where a tour ends",
+   "math": "[[a|If the number of squares is odd,]] then for every tour [[b|its first and its last square]] [[c|have the colour of the corner $(0, 0)$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ m n L, Odd (m * n) → IsTour m n L →",
+     "b": "∀ s, L.head? = some s ∨ L.getLast? = some s →",
+     "c": "Even (s.1 + s.2)"
+    }
+   },
+   "explain": "Think of the board in two colours, like a chessboard. A square has the colour of the corner if its row plus its column is an even number.",
+   "picture": {
+    "type": "tourends"
+   },
+   "miss": [
+    {
+     "words": "∨",
+     "text": "Both ends are meant.",
+     "here": "The sign `∨` reads “or”. The claim holds for every $s$ that is the first square or the last one."
+    },
+    {
+     "words": "Odd (m * n)",
+     "text": "It is only about an odd number of squares.",
+     "here": "With an even number of squares, a tour starts on one colour and ends on the other."
+    }
+   ],
+   "ask": "Is it claimed that on such a board every tour starts and ends on the colour of the corner?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a closed tour exactly on the boards that are not in the list.]] [[b|From 5 by 5 on there is always a tour.]] [[c|If the number of squares is odd, a tour starts and ends on the colour of the corner.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m n, 1 ≤ m → m ≤ n → ((∃ L, IsClosedTour m n L) ↔\n      ¬ (Odd (m * n) ∨ m = 1 ∨ m = 2 ∨ m = 4 ∨ (m = 3 ∧ (n = 4 ∨ n = 6 ∨ n = 8)))))",
+     "b": "(∀ m n, 5 ≤ m → 5 ≤ n → ∃ L, IsTour m n L)",
+     "c": "∀ m n L, Odd (m * n) → IsTour m n L → ∀ s, L.head? = some s ∨ L.getLast? = some s → Even (s.1 + s.2)"
+    }
+   },
+   "explain": "These are the three parts together. The sign `∧` between them reads “and”: all three are claimed.",
+   "noPicture": "The three parts have their own pictures on the four cards before this one.",
+   "miss": [
+    {
+     "words": "∃ L, IsTour m n L",
+     "text": "The first part speaks of closed tours only.",
+     "here": "The other two parts are about all tours, closed or not."
+    }
+   ],
+   "ask": "Do our words say what the three parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "Knight’s tours",
+   "math": "For every board we know if a knight can visit all its squares and come back to the start.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. The first part is Schwenk’s theorem, by A. J. Schwenk, 1991. We have not opened his paper. We compared our words with a newer paper that quotes the theorem. In Isabelle, another proof system, Lukas Koller proved in January 2022 that there are tours when both sides are at least 5. He joins two boards at the same squares as we do. In Lean, a project called KnightMove had the exchange of steps that joins two closed tours before us, on 24 December 2026. It does not show that large boards have a tour. We found no Lean proof of the first two parts on 27 December 2026. We could not search inside all files of GitHub, so we may have missed one. Antigravity, an AI agent by Google, proposed the theorem for an odd number of squares. Claude, an AI of another make, wrote the definitions and proved the whole theorem. Antigravity attacked the proof and found no gap.",
+   "miss": [],
+   "ask": "Do you know this fact about the knight’s tours?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}

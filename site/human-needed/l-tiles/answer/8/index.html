@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole claim: L-shaped tiles and a missing square · Human Needed</title><meta name="description" content="Question 8 of 9. Do our words say what the two parts of the Lean say?">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
+<body class="themed" style="--a:#8a4b2a;--ad:#edb596"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/l-tiles/">1 The claim</a></li><li><a href="/human-needed/l-tiles/compare/">2 Compare</a></li><li><a href="/human-needed/l-tiles/answer/" aria-current="step">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">L-shaped tiles and a missing square. <strong>Question 8 of 9</strong>, the whole claim</p>
+<h1 id="question" tabindex="-1" aria-describedby="where">The whole claim</h1>
+<div class="far" aria-hidden="true"><i style="width:89%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>&#8288;With the shorter side at least 2, a board is always covered exactly under the three conditions.<span class="vh"> (end of a) </span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>&#8288;And it is always covered if both sides are <span class="keep"><math><msup><mn>2</mn><mi>n</mi></msup></math>.</span><span class="vh"> (end of b) </span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the claim</p><pre class="shiki" tabindex="0" role="group" aria-label="The statement in Lean"><code><span class="h2">theorem</span><span class="h4"> l_tiles</span> :
+    <mark class="m-a"><span class="vh">mark </span><b>a</b><span class="vh">: </span>(∀ m n, </mark><span class="h1"><mark class="m-a">2</mark></span><mark class="m-a"> ≤ m → m ≤ n → (AlwaysCovered m n ↔ m * n % </mark><span class="h1"><mark class="m-a">3</mark></span><mark class="m-a"> = </mark><span class="h1"><mark class="m-a">1</mark></span><mark class="m-a"> ∧ m ≠ </mark><span class="h1"><mark class="m-a">5</mark></span><mark class="m-a"> ∧ (m = </mark><span class="h1"><mark class="m-a">2</mark></span><mark class="m-a"> → n = </mark><span class="h1"><mark class="m-a">2</mark></span><mark class="m-a">)))<span class="vh"> (end of a) </span></mark> ∧
+    <mark class="m-b"><span class="vh">mark </span><b>b</b><span class="vh">: </span>∀ n, AlwaysCovered (</mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> ^ n) (</mark><span class="h1"><mark class="m-b">2</mark></span><mark class="m-b"> ^ n)<span class="vh"> (end of b) </span></mark></code></pre></div>
+<p>These are both parts together. The sign <code>∧</code> between them reads “and”: both are claimed.</p>
+<div class="uses"><p class="cap">Defined for this theorem</p><p class="name"><code>AlwaysCovered</code></p><p>Whichever single square of the board is taken away, there are tiles that cover the rest.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of AlwaysCovered in Lean"><code><span class="h2">def</span><span class="h4"> AlwaysCovered</span> (m n : ℕ) : <span class="h2">Prop</span> := ∀ r &#x3C; m, ∀ c &#x3C; n, ∃ T, Covers m n (r, c) T</code></pre></div>
+
+<details class="signs"><summary>The definition of <code>Covers</code></summary><p>All members of <math><mi>T</mi></math> are L-shaped tiles. All their squares are on the board with <math><mi>m</mi></math> rows and <math><mi>n</mi></math> columns, and none is the missing square. Every other square of the board is in exactly one tile.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Covers in Lean"><code><span class="h2">def</span><span class="h4"> Covers</span> (m n : ℕ) (hole : ℕ × ℕ) (T : Finset (Finset (ℕ × ℕ))) : <span class="h2">Prop</span> :=
+  (∀ t ∈ T, IsL t) ∧
+  (∀ t ∈ T, ∀ s ∈ t, s.<span class="h1">1</span> &#x3C; m ∧ s.<span class="h1">2</span> &#x3C; n ∧ s ≠ hole) ∧
+  ∀ r &#x3C; m, ∀ c &#x3C; n, (r, c) ≠ hole → ∃! t, t ∈ T ∧ (r, c) ∈ t</code></pre></details>
+<details class="signs"><summary>The definition of <code>IsL</code></summary><p>The set <math><mi>t</mi></math> is a block of 2 by 2 without one of its four squares.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsL in Lean"><code><span class="h2">def</span><span class="h4"> IsL</span> (t : Finset (ℕ × ℕ)) : <span class="h2">Prop</span> := ∃ r c, ∃ s ∈ block r c, t = (block r c).erase s</code></pre></details>
+<details class="signs"><summary>The definition of <code>block</code></summary><p>The four squares of two rows and two columns: <span class="keep"><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math>,</span> the square to the right of it, and the two squares below them.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of block in Lean"><code><span class="h2">def</span><span class="h4"> block</span> (r c : ℕ) : Finset (ℕ × ℕ) := {(r, c), (r, c + <span class="h1">1</span>), (r + <span class="h1">1</span>, c), (r + <span class="h1">1</span>, c + <span class="h1">1</span>)}</code></pre></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>a ≠ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is not equal to <span class="keep"><math><mi>b</mi></math>.”</span></dd></div>
+<div><dt><code>x ^ 4</code></dt><dd><span class="keep"><math><msup><mi>x</mi><mn class="tml-sml-pad">4</mn></msup></math>.</span> A power is taken before <code>-</code>, <code>*</code> and <code>/</code>.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<section class="like"><h2>Is there anything like this?</h2>
+<p>Yes: Lean has a covering of 4 by 4 without one square, tile by tile. On 5 by 5 one missing square works and another one does not. Three tiles that overlap are refused.</p>
+<p class="small">An AI wrote this check, and Lean accepted it: <a href="https://github.com/8007342/lean/blob/e148c79926870d8dd600b3c7cff0daeed6714107/lean/LeanBoard/Tromino/Test.lean#L58">test 1</a>, <a href="https://github.com/8007342/lean/blob/03465327823a06430774816a2bcac7c6675017ef/lean/LeanBoard/Tromino/Attack.lean#L65">test 2</a>, <a href="https://github.com/8007342/lean/blob/03465327823a06430774816a2bcac7c6675017ef/lean/LeanBoard/Tromino/Attack.lean#L20">test 3</a>. It does not tell you if the Lean means what the mathematics says.</p></section>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>∀ n</code></p><p>This <math><mi>n</mi></math> is another one than in the first part.</p><p>There <math><mi>n</mi></math> is a side of the board. Here the side is <code>2 ^ n</code>.</p></div>
+<section class="ask"><h2>Do our words say what the two parts of the Lean say?</h2>
+<div id="card" data-js hidden data-key="9c3838dab45f64c1" data-n="8" data-next="/human-needed/l-tiles/answer/9/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/l-tiles/answer/9/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/l-tiles/answer/7/">Back</a> <a href="/human-needed/l-tiles/send/">Stop here and send what I have</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/l-tiles/">the proof, explained</a>.</p></footer>
+</body></html>

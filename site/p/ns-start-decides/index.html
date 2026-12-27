@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nearby starts stay near, for a while · Lean progress board</title><meta name="description" content="Two flows start almost in the same way. How far apart can they get? Add up the squared difference of their velocities over the box, and call this their distance. The theorem gives an upper bound: at the time t the distance is at most a factor times the distance at the start. The factor is 1 at the start and grows with time, quickly if the flow is steep. So if you know the start well enough, you know the flow as well as you like, up to a chosen time. If both start in the same way, they stay the same: the start decides the flow. This holds in the plane, in space, and in every other dimension, with friction and without. It is about smooth flows that repeat and that nothing pushes from outside. The two flows are given; the theorem does not say that they exist. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#6a2c91;--ad:#d6a8f0"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">61 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 61 known theorems</p><ol><li><span>Statement in Lean</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>61 of 61</b><span class="mb" aria-hidden="true"><i style="flex:61"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 61</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:61"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><details class="grp" open><summary>Navier–Stokes equations <span class="gn">25 of 25 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-global/"><span class="mn">In the plane, a smooth flow can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow in a repeating box can go on smoothly for ever. In space, without outside force, whether that is always so is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-short-time/"><span class="mn">In space, a smooth flow stays smooth for a short time</span> <span class="mc">In space, a smooth flow in a repeating box stays smooth for a short time. Whether it always stays smooth later is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-continuation/"><span class="mn">In space, a flow can only break down where its steepness has no bound</span> <span class="mc">In space, a smooth flow goes on as long as its total steepness stays bounded. Whether it always does is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-spin/"><span class="mn">In space, a flow can only break down if its spin grows without bound</span> <span class="mc">In space, a smooth flow can only break down if its spin grows without bound. It does not say that any flow does.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-slow/"><span class="mn">In space, a flow with little steepness at the start stays smooth for ever</span> <span class="mc">In space, a flow whose total steepness is small at the start can go on smoothly for ever. About steeper starts this says nothing.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-comes-to-rest/"><span class="mn">Left alone, a flow with friction comes to rest</span> <span class="mc">Stir the tea and wait. In equal times, friction takes away at least the same share of the stirring. The mean wind stays. That a smooth flow lasts is assumed.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-trouble-early/"><span class="mn">In a flow with friction, trouble can only come early</span> <span class="mc">Friction uses up the energy. If a flow in space is still smooth after a time that you can work out, it is smooth for ever. What happens before is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-certificate/"><span class="mn">An approximate flow can show that the exact one lasts for ever</span> <span class="mc">An approximate flow from a computer, and one inequality. If it holds, the exact flow is smooth for ever. This is about one start at a time. If it fails, nothing follows.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-max-spin/"><span class="mn">In the plane, the greatest spin of a flow never grows</span> <span class="mc">In the plane, spin behaves like heat: the hottest spot only cools. With friction or without, the greatest spin of a flow never grows. In space this is false.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-film-backwards/"><span class="mn">Without friction, the film of a flow can run backwards</span> <span class="mc">Film a flow without friction and run the film backwards: it still obeys the equations. With friction it does not, unless nothing is stirred.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-friction-arrow/"><span class="mn">With friction, only a steady wind can run both ways in time</span> <span class="mc">Film a stirred fluid with friction and run the film backwards: the equations do not allow it. Only a steady wind can run both ways.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-start-decides/" aria-current="page"><span class="mn">Nearby starts stay near, for a while</span> <span class="mc">Two flows that start almost alike stay near each other for a while. The distance grows at most by a factor that we know.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-mirror-walls/"><span class="mn">A mirror symmetry stays, and the mirror is a wall</span> <span class="mc">A flow that starts as its own mirror picture stays so. Nothing flows through the mirror, although no wall was built.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-same-height/"><span class="mn">In space, a flow that is the same at every height never breaks down</span> <span class="mc">In space, a smooth flow that is the same at every height never breaks down, with friction or without. It may rise and sink. Other flows are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-spin-grows-smooth/"><span class="mn">Spin can grow without end, and still nothing breaks</span> <span class="mc">A flow without friction whose greatest spin passes every number, and which stays smooth for ever. Growing is not breaking.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-frictionless/"><span class="mn">In the plane, a smooth flow without friction can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow can go on smoothly for ever, even without friction. Clay’s problem asks for friction, and is about space.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-frictionless-short/"><span class="mn">In space, a smooth flow without friction stays smooth for a short time</span> <span class="mc">In space, a smooth flow without friction stays smooth for a short time. A proof of 2026 says that some such flows break down later.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-friction-to-zero/"><span class="mn">In the plane, a flow with little friction stays close to the one without</span> <span class="mc">In the plane, start a flow with little friction and the same flow with none. For any fixed time, the limit on their distance shrinks with the friction. The distance is an average over the box.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-friction-to-zero/"><span class="mn">In space, a flow with little friction stays close to the one without, for a short time</span> <span class="mc">In space, for a short time, flows with less and less friction come as close as you like to the flow without friction. Later times are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-helicity/"><span class="mn">In space, a flow without friction keeps its helicity</span> <span class="mc">In a smooth flow without friction, the lines of spin stay linked as they are. One number records it, the helicity, and it never changes.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">10 of 10 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A sketch. Two curves leave from nearly the same point and drift apart later." focusable="false">
+<path class="sa" d="M12 49.4 L13.7 48.4 L15.4 47.5 L17.1 46.5 L18.8 45.6 L20.5 44.7 L22.2 43.7 L23.9 42.8 L25.6 42 L27.3 41.1 L29 40.2 L30.7 39.4 L32.4 38.6 L34.1 37.9 L35.8 37.1 L37.5 36.4 L39.2 35.7 L40.9 35.1 L42.6 34.5 L44.3 33.9 L46 33.4 L47.7 32.9 L49.4 32.4 L51.1 32 L52.8 31.7 L54.5 31.3 L56.2 31.1 L57.9 30.8 L59.6 30.7 L61.3 30.5 L63 30.4 L64.7 30.4 L66.4 30.4 L68.1 30.4 L69.8 30.5 L71.5 30.6 L73.2 30.8 L74.9 31 L76.6 31.3 L78.3 31.6 L80 31.9 L81.7 32.3 L83.4 32.7 L85.1 33.2 L86.8 33.7 L88.5 34.2 L90.2 34.7 L91.9 35.3 L93.6 35.9 L95.3 36.5 L97 37.1 L98.7 37.8 L100.4 38.5 L102.1 39.1 L103.8 39.8 L105.5 40.5 L107.2 41.2 L108.9 42 L110.6 42.7 L112.3 43.4 L114 44.1 L115.7 44.8 L117.4 45.4 L119.1 46.1 L120.8 46.8 L122.5 47.4 L124.2 48 L125.9 48.6 L127.6 49.1 L129.3 49.6 L131 50.1 L132.7 50.6 L134.4 51 L136.1 51.3 L137.8 51.6 L139.5 51.9 L141.2 52.1 L142.9 52.3 L144.6 52.4 L146.3 52.5 L148 52.5"/>
+<path class="si" d="M12 50.6 L13.7 49.7 L15.4 48.8 L17.1 48 L18.8 47.1 L20.5 46.2 L22.2 45.3 L23.9 44.5 L25.6 43.7 L27.3 42.9 L29 42.1 L30.7 41.4 L32.4 40.6 L34.1 39.9 L35.8 39.3 L37.5 38.7 L39.2 38.1 L40.9 37.5 L42.6 37 L44.3 36.5 L46 36.1 L47.7 35.7 L49.4 35.4 L51.1 35.1 L52.8 34.8 L54.5 34.6 L56.2 34.5 L57.9 34.4 L59.6 34.3 L61.3 34.3 L63 34.4 L64.7 34.5 L66.4 34.6 L68.1 34.8 L69.8 35.1 L71.5 35.4 L73.2 35.8 L74.9 36.2 L76.6 36.6 L78.3 37.1 L80 37.7 L81.7 38.3 L83.4 38.9 L85.1 39.6 L86.8 40.3 L88.5 41.1 L90.2 41.9 L91.9 42.7 L93.6 43.6 L95.3 44.5 L97 45.5 L98.7 46.5 L100.4 47.5 L102.1 48.5 L103.8 49.5 L105.5 50.6 L107.2 51.7 L108.9 52.8 L110.6 53.9 L112.3 55.1 L114 56.2 L115.7 57.4 L117.4 58.5 L119.1 59.7 L120.8 60.9 L122.5 62 L124.2 63.2 L125.9 64.4 L127.6 65.5 L129.3 66.7 L131 67.8 L132.7 68.9 L134.4 70 L136.1 71.1 L137.8 72.2 L139.5 73.2 L141.2 74.3 L142.9 75.3 L144.6 76.3 L146.3 77.2 L148 78.2"/>
+<circle class="ft" cx="12" cy="50" r="5"/>
+</svg></div><div>
+<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Nearby starts stay near, for a while</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Two flows start almost in the same way. How far apart can they get? Add up the squared difference of their velocities over the box, and call this their distance. The theorem gives an upper bound: at the time t the distance is at most a factor times the distance at the start. The factor is 1 at the start and grows with time, quickly if the flow is steep. So if you know the start well enough, you know the flow as well as you like, up to a chosen time. If both start in the same way, they stay the same: the start decides the flow. This holds in the plane, in space, and in every other dimension, with friction and without. It is about smooth flows that repeat and that nothing pushes from outside. The two flows are given; the theorem does not say that they exist.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Known mathematics: a balance of energy, and an inequality of Thomas Grönwall. Others had bounds of this kind in Lean before us, mostly for flows in all of space. Whether flows in space with friction stay smooth is another matter. So this does not settle Clay’s prize problem.</p>
+<p>We have not linked a paper or a page that states it yet. Related code: <a href="https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374">Tau Ceti: the bound in all of space</a>; <a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106">OpenAI: the bound without friction</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Proved by Antigravity (Google), an AI. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added five hostile tests, and it wrote the statement after the proof. A subagent of Claude made the wider search and wrote this page. The proof uses parts of our older proof that there is only one flow.</p>
+<p>Other Lean proofs: Others proved bounds of this kind in Lean before us. Tau Ceti has the same bound for flows in all of space, in every dimension from 2 on, with and without friction. It is dated 8 December 2026. It is a little stronger: the slope may change with time. OpenAI had it before, on 8 September 2026, for flows without friction in all of three-dimensional space. For flows that repeat, in three dimensions, Benjamin Frohman proved the main inequality on 11 November 2026, and used it for equal starts. BlowupZoo, published on 1 December 2026, allows two different forces, for flows that are 0 outside a bounded region. Our first search, in four projects, missed these four. A wider one in 26 projects found them on the same day. We found no such bound for flows that repeat, with different starts and in every dimension. The project formal-papers, public since 4 December 2026, proves that equal starts give equal flows in a channel in the plane, with friction and with walls that let the fluid slip. It has no bound for different starts. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub. So somebody may well have it. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>f282f4b32464b5439fea7883d73811daed28ed13bed71700a2dcf2fe7f88b362</code></dd></div>
+<div><dt>Fingerprint of the definitions in PeriodicSolutionOn.lean (SHA-256)</dt><dd><code>ebdfe6cebc0852dda6fc3b9a7f7ee6cfa33c6a9bd014e4db776e99095caac50a</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 17:22 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: sliding layers with a side wind and without one, and no friction. Their distance grows, and it stays below the bound. With friction, layers beside water at rest are another example.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/b05457a74908a0cad0374f6872f98ff7ba13efaa/lean/LeanBoard/Stability/Test.lean#L151">test 1</a>, <a href="https://github.com/8007342/lean/blob/b05457a74908a0cad0374f6872f98ff7ba13efaa/lean/LeanBoard/Stability/Test.lean#L231">test 2</a>, <a href="https://github.com/8007342/lean/blob/d8021064cc59a746e50e1b0e48cf84cff6ed91d2/lean/LeanBoard/Stability/Attack.lean#L52">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NearbyStarts.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/ns-start-decides/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo movablelimits="false">∫</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>n</mi></msup></msub><mi>|</mi><mi>v</mi><mo>−</mo><mi>w</mi><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mspace width="0.1667em"></mspace><msub><mrow><mo fence="false" stretchy="true" symmetric="true" minsize="1.8em" maxsize="1.8em">|</mo><mrow></mrow></mrow><mi>t</mi></msub><mtext> </mtext><mo>≤</mo><mtext> </mtext><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>G</mi><mi>t</mi></mrow></msup><msub><mo movablelimits="false">∫</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>n</mi></msup></msub><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><mo>−</mo><msub><mi>w</mi><mn>0</mn></msub><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mi>|</mi><mo form="prefix" stretchy="false">∇</mo><mi>w</mi><mi>|</mi><mo>≤</mo><mi>G</mi></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\int_{[0,1]^n}|v-w|^2\,dx\,\Big|_{t}\ \le\ e^{2Gt}\int_{[0,1]^n}|u_0-w_0|^2\,dx,\qquad |\nabla w|\le G</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NearbyStarts.lean">Known mathematics; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>nearby_starts</code></summary><div class="target" id="statement-NearbyStarts">
+<pre class="shiki stmt"><code><span class="h3">/-- **Nearby starts stay near, for a while.** Take two flows with the same viscosity (friction) `ν ≥ 0`, without outside</span>
+<span class="h3">force, which repeat with period 1 in every direction and are smooth from the time 0 to the time `T`. They start as `u₀`</span>
+<span class="h3">and `w₀`. Measure how far apart they are by the integral over one box of the squared difference of their velocities. Let</span>
+<span class="h3">`G` be a number that the slope of the flow `w` never exceeds: the size of its first derivative, at every place and time.</span>
+<span class="h3">**Then at the time `t` this distance is at most `e^(2Gt)` times what it was at the start.**</span>
+
+<span class="h3">So the start decides the flow, and a start that is known well enough gives the flow as well as we like, up to a chosen</span>
+<span class="h3">time. That is why a weather forecast is possible for a while. The factor grows with time, and quickly for a steep flow.</span>
+<span class="h3">That is why a forecast fades. It really happens: in our test `drift_shear_grows` (`LeanBoard/Stability/Test.lean`) a</span>
+<span class="h3">change as small as you like grows to an ordinary size, only later if it is smaller.</span>
+
+<span class="h3">If the two starts are equal, the distance stays 0 up to the time `T`: this is uniqueness. The bound `G` is needed for</span>
+<span class="h3">one of the two flows only. The theorem holds in every dimension, with and without friction, and for a large distance</span>
+<span class="h3">too. The two flows are given: it is not shown that they exist up to the time `T`. -/</span>
+<span class="h2">theorem</span><span class="h4"> nearby_starts</span> {n : ℕ} {nu T G : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hT : <span class="h1">0</span> &#x3C; T) {u₀ w₀ : Space n → Space n}
+    {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu u₀ v p) (hw : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu w₀ w q)
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc <span class="h1">0</span> T,
+      ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖v x t - w x t‖ ^ <span class="h1">2</span> ≤
+        Real.exp (<span class="h1">2</span> * G * t) * ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-PeriodicSolutionOn"><details class="decl" open><summary>Lean definition: <code>PeriodicSolutionOn</code></summary>
+<div class="target" id="decl-PeriodicSolutionOn"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- `(v, p)` is a smooth 1-periodic solution of the Navier–Stokes equations without force, with viscosity `ν` and the</span>
+<span class="h3">starting flow `u₀`, for the times in `J`. This is Clay's definition with `J` in the place of `[0, ∞)`. -/</span>
+<span class="h2">structure</span><span class="h4"> PeriodicSolutionOn</span> (J : Set ℝ) (nu : ℝ) (u₀ : Space n → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span></code></pre>
+<details class="pf"><summary>The rest of this definition, 15 lines</summary><div class="target"><pre class="shiki" tabindex="0" role="group" aria-label="The rest of PeriodicSolutionOn"><code><span class="h3">  /-- The equation `∂v/∂t + (v · ∇)v = νΔv - ∇p`. -/</span>
+  navier_stokes : ∀ x, ∀ t ∈ J,
+    derivWithin (v x ·) J t + fderiv ℝ (v · t) x (v x t) = nu • Δ (v · t) x - gradient (p · t) x
+<span class="h3">  /-- The flow neither spreads out nor piles up anywhere. -/</span>
+  div_free : ∀ x, ∀ t ∈ J, divergence (v · t) x = <span class="h1">0</span>
+<span class="h3">  /-- At time 0 the flow is `u₀`. -/</span>
+  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
+<span class="h3">  /-- The velocity is smooth in space and time together, up to the ends of `J` that belong to `J`. -/</span>
+  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)
+<span class="h3">  /-- So is the pressure. -/</span>
+  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)
+<span class="h3">  /-- The velocity repeats with period 1 in every direction. -/</span>
+  isOnePeriodic_velocity : ∀ t ∈ J, IsOnePeriodic (v · t)
+<span class="h3">  /-- So does the pressure. -/</span>
+  isOnePeriodic_pressure : ∀ t ∈ J, IsOnePeriodic (p · t)</code></pre></div></details>
+</div></details>
+<details class="decl" open><summary>Lean statement: <code>periodicSolutionOn_Ici</code></summary>
+<div class="target" id="decl-periodicSolutionOn_Ici"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- For all times from 0 on, this is Clay's periodic solution without force. -/</span>
+<span class="h2">theorem</span><span class="h4"> periodicSolutionOn_Ici</span> {nu : ℝ} {u₀ : Space n → Space n} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ} :
+    PeriodicSolutionOn (Ici <span class="h1">0</span>) nu u₀ v p ↔ NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-periodicSolutionOn_Ici"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of periodicSolutionOn_Ici"><code>  constructor
+  · intro h
+    exact ⟨⟨<span class="h2">fun</span> x t ht => <span class="h2">by</span> simpa <span class="h2">using</span> h.navier_stokes x t ht, h.div_free, h.initial_condition, h.velocity_smooth,
+      h.pressure_smooth⟩, h.isOnePeriodic_velocity, h.isOnePeriodic_pressure⟩
+  · intro h
+    exact ⟨<span class="h2">fun</span> x t ht => <span class="h2">by</span> simpa <span class="h2">using</span> h.navier_stokes x t ht, h.div_free, h.initial_condition, h.velocity_smooth,
+      h.pressure_smooth, h.isOnePeriodic_velocity, h.isOnePeriodic_pressure⟩</code></pre>
+</div></details></div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 726 456" width="726" height="456" role="group" aria-label="Nearby starts stay near, for a while: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-start-decides"><path d="M559.9 78C559.9 92 474.9 92 474.9 106"/></g>
+<g class="e context" data-a="ns-mirror-walls" data-b="ns-start-decides"><path d="M389.9 78C389.9 92 474.9 92 474.9 106"/></g>
+<g class="e logic" data-a="ns-start-decides" data-b="ns-start-decides.continuous_dep_periodicOn"><path d="M474.9 150C474.9 164 475.7 164 475.7 178"/><path class="ah" d="M475.7 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.energy_deriv_le_of_diff"><path d="M475.7 222C475.7 236 306 236 306 250"/><path class="ah" d="M306 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.gronwall_exp_le"><path d="M475.7 222C475.7 236 646 236 646 250"/><path class="ah" d="M646 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.hasDerivWithinAt_energy_Icc_n"><path d="M475.7 222C475.7 236 476 236 476 250"/><path class="ah" d="M476 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M306 294C306 308 604 308 604 322"/><path class="ah" d="M604 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.divergence_eq_sum"><path d="M306 294C306 308 80 308 80 322"/><path class="ah" d="M80 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_pressure"><path d="M306 294C306 308 250 308 250 322"/><path class="ah" d="M250 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M306 294C306 308 420 308 420 322"/><path class="ah" d="M420 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M306 294C306 308 512 308 512 322V382C512 396 136 396 136 410"/><path class="ah" d="M136 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.box_subset_cube"><path d="M476 294C476 308 696 308 696 322V382C696 396 306 396 306 410"/><path class="ah" d="M306 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M476 294C476 308 604 308 604 322"/><path class="ah" d="M604 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.isCompact_cube"><path d="M476 294C476 308 710 308 710 322V382C710 396 476 396 476 410"/><path class="ah" d="M476 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.measurableSet_box"><path d="M476 294C476 308 724 308 724 322V382C724 396 646 396 646 410"/><path class="ah" d="M646 410l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="480.9" y="2" width="158" height="76" rx="14"/><text x="559.9" y="21"><tspan x="559.9">Navier–Stokes</tspan><tspan x="559.9" dy="16">existence and</tspan><tspan x="559.9" dy="16">smoothness</tspan><tspan class="sub" x="559.9" dy="16">Millennium problem</tspan></text></a>
+<a href="/p/ns-mirror-walls/" class="n theorem away" data-n="ns-mirror-walls"><rect x="310.9" y="2" width="158" height="76" rx="6"/><text x="389.9" y="21"><tspan x="389.9">A mirror symmetry</tspan><tspan x="389.9" dy="16">stays, and the</tspan><tspan x="389.9" dy="16">mirror is a wall</tspan><tspan class="sub" x="389.9" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-nearby_starts" class="n theorem" data-n="ns-start-decides"><rect x="359.9" y="106" width="230" height="44" rx="6"/><text x="474.9" y="125"><tspan x="474.9">Nearby starts stay near, for a</tspan><tspan x="474.9" dy="16">while</tspan></text></a>
+<a href="#decl-continuous_dep_periodicOn" class="n lemma" data-n="ns-start-decides.continuous_dep_periodicOn"><rect x="396.7" y="178" width="158" height="44" rx="6"/><text x="475.7" y="197" class="m"><tspan x="475.7">continuous_dep_</tspan><tspan x="475.7" dy="16">periodicOn</tspan></text></a>
+<a href="#decl-energy_deriv_le_of_diff" class="n lemma" data-n="ns-start-decides.energy_deriv_le_of_diff"><rect x="227" y="250" width="158" height="44" rx="6"/><text x="306" y="269" class="m"><tspan x="306">energy_deriv_le_of_</tspan><tspan x="306" dy="16">diff</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integrableOn_box" class="n lemma away" data-n="ns-periodic-uniqueness.integrableOn_box"><rect x="525" y="322" width="158" height="44" rx="6"/><text x="604" y="341" class="m"><tspan x="604">integrableOn_box</tspan><tspan class="sub" x="604" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-divergence_eq_sum" class="n lemma away" data-n="ns-periodic-uniqueness.divergence_eq_sum"><rect x="1" y="322" width="158" height="44" rx="6"/><text x="80" y="341" class="m"><tspan x="80">divergence_eq_sum</tspan><tspan class="sub" x="80" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_pressure" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_pressure"><rect x="171" y="322" width="158" height="44" rx="6"/><text x="250" y="341" class="m"><tspan x="250">integral_box_pressure</tspan><tspan class="sub" x="250" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="341" y="322" width="158" height="60" rx="6"/><text x="420" y="341" class="m"><tspan x="420">integral_box_</tspan><tspan x="420" dy="16">transport</tspan><tspan class="sub" x="420" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="57" y="410" width="158" height="44" rx="6"/><text x="136" y="429" class="m"><tspan x="136">integral_box_viscous</tspan><tspan class="sub" x="136" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-gronwall_exp_le" class="n lemma" data-n="ns-start-decides.gronwall_exp_le"><rect x="567" y="250" width="158" height="28" rx="6"/><text x="646" y="269" class="m"><tspan x="646">gronwall_exp_le</tspan></text></a>
+<a href="#decl-hasDerivWithinAt_energy_Icc_n" class="n lemma" data-n="ns-start-decides.hasDerivWithinAt_energy_Icc_n"><rect x="397" y="250" width="158" height="44" rx="6"/><text x="476" y="269" class="m"><tspan x="476">hasDerivWithinAt_</tspan><tspan x="476" dy="16">energy_Icc_n</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-box_subset_cube" class="n lemma away" data-n="ns-periodic-uniqueness.box_subset_cube"><rect x="227" y="410" width="158" height="44" rx="6"/><text x="306" y="429" class="m"><tspan x="306">box_subset_cube</tspan><tspan class="sub" x="306" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-isCompact_cube" class="n lemma away" data-n="ns-periodic-uniqueness.isCompact_cube"><rect x="397" y="410" width="158" height="44" rx="6"/><text x="476" y="429" class="m"><tspan x="476">isCompact_cube</tspan><tspan class="sub" x="476" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-measurableSet_box" class="n lemma away" data-n="ns-periodic-uniqueness.measurableSet_box"><rect x="567" y="410" width="158" height="44" rx="6"/><text x="646" y="429" class="m"><tspan x="646">measurableSet_box</tspan><tspan class="sub" x="646" dy="16">from Smooth periodic…</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 266 1136" width="266" height="1136" role="group" aria-label="Nearby starts stay near, for a while: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-start-decides"><path d="M100.4 182C100.4 196 130.2 196 130.2 210"/></g>
+<g class="e context" data-a="ns-mirror-walls" data-b="ns-start-decides"><path d="M189 78C189 92 189.4 92 189.4 106V182C189.4 196 130.2 196 130.2 210"/></g>
+<g class="e logic" data-a="ns-start-decides" data-b="ns-start-decides.continuous_dep_periodicOn"><path d="M130.2 254C130.2 268 100.8 268 100.8 282"/><path class="ah" d="M100.8 282l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.energy_deriv_le_of_diff"><path d="M100.8 326C100.8 340 91 340 91 354"/><path class="ah" d="M91 354l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.gronwall_exp_le"><path d="M100.8 326C100.8 340 2 340 2 354V398C2 412 2 412 2 426V470C2 484 2 484 2 498V542C2 556 2 556 2 570V614C2 628 2 628 2 642V702C2 716 2 716 2 730V790C2 804 2 804 2 818V862C2 876 77 876 77 890"/><path class="ah" d="M77 890l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.continuous_dep_periodicOn" data-b="ns-start-decides.hasDerivWithinAt_energy_Icc_n"><path d="M100.8 326C100.8 340 180 340 180 354V398C180 412 189 412 189 426"/><path class="ah" d="M189 426l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M91 398C91 412 100 412 100 426V470C100 484 147 484 147 498"/><path class="ah" d="M147 498l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.divergence_eq_sum"><path d="M91 398C91 412 85 412 85 426V470C85 484 58 484 58 498V542C58 556 133 556 133 570"/><path class="ah" d="M133 570l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_pressure"><path d="M91 398C91 412 71 412 71 426V470C71 484 44 484 44 498V542C44 556 44 556 44 570V614C44 628 119 628 119 642"/><path class="ah" d="M119 642l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_transport"><path d="M91 398C91 412 57 412 57 426V470C57 484 30 484 30 498V542C30 556 30 556 30 570V614C30 628 30 628 30 642V702C30 716 105 716 105 730"/><path class="ah" d="M105 730l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.energy_deriv_le_of_diff" data-b="ns-periodic-uniqueness.integral_box_viscous"><path d="M91 398C91 412 43 412 43 426V470C43 484 16 484 16 498V542C16 556 16 556 16 570V614C16 628 16 628 16 642V702C16 716 16 716 16 730V790C16 804 91 804 91 818"/><path class="ah" d="M91 818l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.box_subset_cube"><path d="M189 470C189 484 236 484 236 498V542C236 556 222 556 222 570V614C222 628 208 628 208 642V702C208 716 194 716 194 730V790C194 804 180 804 180 818V862C180 876 166 876 166 890V918C166 932 140.5 932 140.5 946"/><path class="ah" d="M140.5 946l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.integrableOn_box"><path d="M189 470C189 484 147 484 147 498"/><path class="ah" d="M147 498l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.isCompact_cube"><path d="M189 470C189 484 250 484 250 498V542C250 556 246.6 556 246.6 570V614C246.6 628 243.1 628 243.1 642V702C243.1 716 239.7 716 239.7 730V790C239.7 804 236.3 804 236.3 818V862C236.3 876 232.9 876 232.9 890V918C232.9 932 229.5 932 229.5 946V990C229.5 1004 175 1004 175 1018"/><path class="ah" d="M175 1018l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-start-decides.hasDerivWithinAt_energy_Icc_n" data-b="ns-periodic-uniqueness.measurableSet_box"><path d="M189 470C189 484 264 484 264 498V542C264 556 263.9 556 263.9 570V614C263.9 628 263.9 628 263.9 642V702C263.9 716 263.8 716 263.8 730V790C263.8 804 263.8 804 263.8 818V862C263.8 876 263.8 876 263.8 890V918C263.8 932 263.9 932 263.9 946V990C263.9 1004 264 1004 264 1018V1062C264 1076 189 1076 189 1090"/><path class="ah" d="M189 1090l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="24.4" y="106" width="152" height="76" rx="14"/><text x="100.4" y="125"><tspan x="100.4">Navier–Stokes</tspan><tspan x="100.4" dy="16">existence and</tspan><tspan x="100.4" dy="16">smoothness</tspan><tspan class="sub" x="100.4" dy="16">Millennium problem</tspan></text></a>
+<a href="/p/ns-mirror-walls/" class="n theorem away" data-n="ns-mirror-walls"><rect x="113" y="2" width="152" height="76" rx="6"/><text x="189" y="21"><tspan x="189">A mirror symmetry</tspan><tspan x="189" dy="16">stays, and the</tspan><tspan x="189" dy="16">mirror is a wall</tspan><tspan class="sub" x="189" dy="16">Formalised here</tspan></text></a>
+<a href="#decl-nearby_starts" class="n theorem" data-n="ns-start-decides"><rect x="15.2" y="210" width="230" height="44" rx="6"/><text x="130.2" y="229"><tspan x="130.2">Nearby starts stay near, for a</tspan><tspan x="130.2" dy="16">while</tspan></text></a>
+<a href="#decl-continuous_dep_periodicOn" class="n lemma" data-n="ns-start-decides.continuous_dep_periodicOn"><rect x="24.8" y="282" width="152" height="44" rx="6"/><text x="100.8" y="301" class="m"><tspan x="100.8">continuous_dep_</tspan><tspan x="100.8" dy="16">periodicOn</tspan></text></a>
+<a href="#decl-energy_deriv_le_of_diff" class="n lemma" data-n="ns-start-decides.energy_deriv_le_of_diff"><rect x="15" y="354" width="152" height="44" rx="6"/><text x="91" y="373" class="m"><tspan x="91">energy_deriv_le_of_</tspan><tspan x="91" dy="16">diff</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integrableOn_box" class="n lemma away" data-n="ns-periodic-uniqueness.integrableOn_box"><rect x="71" y="498" width="152" height="44" rx="6"/><text x="147" y="517" class="m"><tspan x="147">integrableOn_box</tspan><tspan class="sub" x="147" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-divergence_eq_sum" class="n lemma away" data-n="ns-periodic-uniqueness.divergence_eq_sum"><rect x="57" y="570" width="152" height="44" rx="6"/><text x="133" y="589" class="m"><tspan x="133">divergence_eq_sum</tspan><tspan class="sub" x="133" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_pressure" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_pressure"><rect x="43" y="642" width="152" height="60" rx="6"/><text x="119" y="661" class="m"><tspan x="119">integral_box_</tspan><tspan x="119" dy="16">pressure</tspan><tspan class="sub" x="119" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_transport" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_transport"><rect x="29" y="730" width="152" height="60" rx="6"/><text x="105" y="749" class="m"><tspan x="105">integral_box_</tspan><tspan x="105" dy="16">transport</tspan><tspan class="sub" x="105" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-integral_box_viscous" class="n lemma away" data-n="ns-periodic-uniqueness.integral_box_viscous"><rect x="15" y="818" width="152" height="44" rx="6"/><text x="91" y="837" class="m"><tspan x="91">integral_box_viscous</tspan><tspan class="sub" x="91" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="#decl-gronwall_exp_le" class="n lemma" data-n="ns-start-decides.gronwall_exp_le"><rect x="1" y="890" width="152" height="28" rx="6"/><text x="77" y="909" class="m"><tspan x="77">gronwall_exp_le</tspan></text></a>
+<a href="#decl-hasDerivWithinAt_energy_Icc_n" class="n lemma" data-n="ns-start-decides.hasDerivWithinAt_energy_Icc_n"><rect x="113" y="426" width="152" height="44" rx="6"/><text x="189" y="445" class="m"><tspan x="189">hasDerivWithinAt_</tspan><tspan x="189" dy="16">energy_Icc_n</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-box_subset_cube" class="n lemma away" data-n="ns-periodic-uniqueness.box_subset_cube"><rect x="64.5" y="946" width="152" height="44" rx="6"/><text x="140.5" y="965" class="m"><tspan x="140.5">box_subset_cube</tspan><tspan class="sub" x="140.5" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-isCompact_cube" class="n lemma away" data-n="ns-periodic-uniqueness.isCompact_cube"><rect x="99" y="1018" width="152" height="44" rx="6"/><text x="175" y="1037" class="m"><tspan x="175">isCompact_cube</tspan><tspan class="sub" x="175" dy="16">from Smooth periodic…</tspan></text></a>
+<a href="/p/ns-periodic-uniqueness/#decl-measurableSet_box" class="n lemma away" data-n="ns-periodic-uniqueness.measurableSet_box"><rect x="113" y="1090" width="152" height="44" rx="6"/><text x="189" y="1109" class="m"><tspan x="189">measurableSet_box</tspan><tspan class="sub" x="189" dy="16">from Smooth periodic…</tspan></text></a></g></svg></div>
+<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (4 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#ns-start-decides">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>You know the weather of this morning, but not exactly. Is your forecast for tomorrow still any good? For the equations of fluids there is an answer.</p>
+<p><strong>A small error at the start stays small for a while.</strong> Take two smooth flows <math><mi>v</mi></math> and <math><mi>w</mi></math> with the same viscosity <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. Nothing pushes them from outside, and they repeat with period <math><mn>1</mn></math> in every direction. They start as <math><msub><mi>u</mi><mn>0</mn></msub></math> and <math><msub><mi>w</mi><mn>0</mn></msub></math>. Let <math><mi>G</mi></math> be a number that the slope of <math><mi>w</mi></math> never exceeds. Then at each time <math><mrow><mn>0</mn><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>T</mi></mrow></math></p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mo movablelimits="false">∫</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>n</mi></msup></msub><mi>|</mi><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>w</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mtext> </mtext><mo>≤</mo><mtext> </mtext><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>G</mi><mi>t</mi></mrow></msup><msub><mo movablelimits="false">∫</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>0,1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mi>n</mi></msup></msub><mi>|</mi><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><msub><mi>w</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><msup><mi>|</mi><mn>2</mn></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>x</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\int_{[0,1]^n} |v(x,t) - w(x,t)|^2\,dx \ \le\ e^{2Gt} \int_{[0,1]^n} |u_0(x) - w_0(x)|^2\,dx.</code></pre></details></div>
+<p class="cont">Call this integral the distance of the two flows. At the start the factor is <math><mn>1</mn></math>. Then it grows, and quickly if the flow is steep.</p>
+<p>This is known mathematics, and others proved it in Lean before us. Tau Ceti has <button type="button" class="ref" popovertarget="pv-ref-paper-near-tauceti" title="Paper or source: The same bound in Tau Ceti">the same bound in all of space</button>, dated 8 December 2026. The last part names all of them.</p>
+<p><strong>What it does not say.</strong> Both flows are given: the theorem does not say that they exist up to the time <math><mi>T</mi></math>. And it is not the prize problem.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Subtract the two equations <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>Let <math><mrow><mi>d</mi><mo>=</mo><mi>v</mi><mo>−</mo><mi>w</mi></mrow></math>, and let <math><mi>r</mi></math> be the difference of the pressures. Subtract the equation of <math><mi>w</mi></math> from the equation of <math><mi>v</mi></math>:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>d</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>d</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>r</mi><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>d</mi><mo>−</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>d</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>w</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\partial_t d = \nu\Delta d - \nabla r - (v\cdot\nabla)d - (d\cdot\nabla)w.</code></pre></details></div>
+<p class="cont">Multiply by <math><mrow><mn>2</mn><mi>d</mi></mrow></math> and add up over the box. This tells how the distance changes. Now look at the four terms on the right.</p>
+<ul><li><strong>Friction</strong> makes the distance smaller, or leaves it as it is.</li>
+<li><strong>The pressure</strong> does no work.</li>
+<li><strong>Being carried along</strong> by <math><mi>v</mi></math> does nothing either: it moves the difference to other places.</li>
+<li><strong>The slope of <math><mi>w</mi></math></strong> is what remains. This term is at most <math><mrow><mn>2</mn><mi>G</mi><mi>|</mi><mi>d</mi><msup><mi>|</mi><mn>2</mn></msup></mrow></math> at each place.</li></ul>
+<p>So the distance <math><mrow><mi>E</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> obeys <math><mrow><msup><mi>E</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mn>2</mn><mi>G</mi><mspace width="0.1667em"></mspace><mi>E</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. The first three facts are those behind <button type="button" class="ref" popovertarget="pv-ref-paper-ns-plane-unique" title="Paper or source: Smooth periodic flows are unique">our theorem that there is only one flow</button>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>energy_deriv_le_of_diff</code></summary>
+<div class="target" id="decl-energy_deriv_le_of_diff"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Core single-time estimate for the difference of two smooth periodic solutions with the same</span>
+<span class="h3">viscosity `ν ≥ 0` and same force `f`, without requiring the same initial data. -/</span>
+<span class="h2">theorem</span><span class="h4"> energy_deriv_le_of_diff</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {T : ℝ} (hT : <span class="h1">0</span> &#x3C; T)
+    {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv_smooth : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Icc <span class="h1">0</span> T))
+    (hw_smooth : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Icc <span class="h1">0</span> T))
+    (hp_smooth : ContDiffOn ℝ ∞ (↿p) (univ ×ˢ Icc <span class="h1">0</span> T))
+    (hq_smooth : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Icc <span class="h1">0</span> T))
+    {t G : ℝ} (ht : t ∈ Icc <span class="h1">0</span> T)
+    (pv : IsOnePeriodic (v · t)) (pw : IsOnePeriodic (w · t))
+    (pp : IsOnePeriodic (p · t)) (pq : IsOnePeriodic (q · t))
+    (dv : ∀ x, divergence (v · t) x = <span class="h1">0</span>) (dw : ∀ x, divergence (w · t) x = <span class="h1">0</span>)
+    (ev : ∀ x, derivWithin (v x ·) (Icc <span class="h1">0</span> T) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t)
+    (ew : ∀ x, derivWithin (w x ·) (Icc <span class="h1">0</span> T) t + fderiv ℝ (w · t) x (w x t) =
+      nu • Δ (w · t) x - gradient (q · t) x + f x t)
+    (hG : ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    (∫ x <span class="h2">in</span> box n, <span class="h1">2</span> * inner ℝ (derivWithin (<span class="h2">fun</span> s => v x s - w x s) (Icc <span class="h1">0</span> T) t) (v x t - w x t)) ≤
+<span class="h1">      2</span> * G * ∫ x <span class="h2">in</span> box n, ‖v x t - w x t‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 99 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-energy_deriv_le_of_diff"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of energy_deriv_le_of_diff"><code><span class="h2">  have</span> sv : ContDiff ℝ ∞ (v · t) :=
+    contDiffOn_univ.<span class="h1">1</span> (hv_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T)
+      (contDiff_id.prodMk contDiff_const).contDiffOn <span class="h2">fun</span> x _ => ⟨mem_univ _, ht⟩)
+<span class="h2">  have</span> sw : ContDiff ℝ ∞ (w · t) :=
+    contDiffOn_univ.<span class="h1">1</span> (hw_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T)
+      (contDiff_id.prodMk contDiff_const).contDiffOn <span class="h2">fun</span> x _ => ⟨mem_univ _, ht⟩)
+<span class="h2">  have</span> sp : ContDiff ℝ ∞ (p · t) :=
+    contDiffOn_univ.<span class="h1">1</span> (hp_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T)
+      (contDiff_id.prodMk contDiff_const).contDiffOn <span class="h2">fun</span> x _ => ⟨mem_univ _, ht⟩)
+<span class="h2">  have</span> sq : ContDiff ℝ ∞ (q · t) :=
+    contDiffOn_univ.<span class="h1">1</span> (hq_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T)
+      (contDiff_id.prodMk contDiff_const).contDiffOn <span class="h2">fun</span> x _ => ⟨mem_univ _, ht⟩)
+<span class="h2">  let</span> V : Space n → Space n := (v · t)
+<span class="h2">  let</span> W : Space n → Space n := (w · t)
+<span class="h2">  let</span> d : Space n → Space n := <span class="h2">fun</span> x => V x - W x
+<span class="h2">  let</span> r : Space n → ℝ := <span class="h2">fun</span> x => p x t - q x t
+<span class="h2">  have</span> sd : ContDiff ℝ ∞ d := sv.sub sw
+<span class="h2">  have</span> sr : ContDiff ℝ ∞ r := sp.sub sq
+<span class="h2">  have</span> dV : ∀ x, DifferentiableAt ℝ V x := <span class="h2">fun</span> x => sv.differentiable (<span class="h2">by</span> simp) x
+<span class="h2">  have</span> dW : ∀ x, DifferentiableAt ℝ W x := <span class="h2">fun</span> x => sw.differentiable (<span class="h2">by</span> simp) x
+<span class="h2">  have</span> pd : IsOnePeriodic d := <span class="h2">fun</span> x i => congrArg₂ (· - ·) (pv x i) (pw x i)
+<span class="h2">  have</span> pr : IsOnePeriodic r := <span class="h2">fun</span> x i => congrArg₂ (· - ·) (pp x i) (pq x i)
+<span class="h2">  have</span> fd : ∀ x, fderiv ℝ d x = fderiv ℝ V x - fderiv ℝ W x := <span class="h2">fun</span> x => fderiv_fun_sub (dV x) (dW x)
+<span class="h2">  have</span> divd : ∀ x, divergence d x = <span class="h1">0</span> := <span class="h2">by</span>
+    intro x
+<span class="h2">    have</span> h1 := dv x; <span class="h2">have</span> h2 := dw x
+    change divergence V x = <span class="h1">0</span> at h1
+    change divergence W x = <span class="h1">0</span> at h2
+    rw [divergence_eq_sum] at h1 h2 ⊢
+    simp [fd, Finset.sum_sub_distrib, h1, h2]
+<span class="h2">  have</span> lapd : ∀ x, Δ d x = Δ V x - Δ W x := <span class="h2">fun</span> x =>
+    ContDiffAt.laplacian_sub (sv.contDiffAt.of_le (<span class="h2">by</span> simp)) (sw.contDiffAt.of_le (<span class="h2">by</span> simp))
+<span class="h2">  have</span> gradr : ∀ x, gradient r x = gradient (p · t) x - gradient (q · t) x := <span class="h2">by</span>
+    intro x
+    simp only [gradient, r]
+    rw [fderiv_fun_sub (sp.differentiable (<span class="h2">by</span> simp) x) (sq.differentiable (<span class="h2">by</span> simp) x), map_sub]
+<span class="h2">  have</span> hpt : ∀ x, inner ℝ (derivWithin (<span class="h2">fun</span> s => v x s - w x s) (Icc <span class="h1">0</span> T) t) (d x) =
+      nu * inner ℝ (Δ d x) (d x) - inner ℝ (gradient r x) (d x) - inner ℝ (fderiv ℝ d x (V x)) (d x)
+        - inner ℝ (fderiv ℝ W x (d x)) (d x) := <span class="h2">by</span>
+    intro x
+<span class="h2">    have</span> hu := uniqueDiffOn_Icc hT t ht
+<span class="h2">    have</span> hv_t : ContDiffOn ℝ ∞ (v x ·) (Icc <span class="h1">0</span> T) :=
+      hv_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T) (contDiff_const.prodMk contDiff_id).contDiffOn
+<span class="h2">        fun</span> s hs => ⟨mem_univ _, hs⟩
+<span class="h2">    have</span> hw_t : ContDiffOn ℝ ∞ (w x ·) (Icc <span class="h1">0</span> T) :=
+      hw_smooth.comp (t := univ ×ˢ Icc <span class="h1">0</span> T) (contDiff_const.prodMk contDiff_id).contDiffOn
+<span class="h2">        fun</span> s hs => ⟨mem_univ _, hs⟩
+<span class="h2">    have</span> e1 : derivWithin (<span class="h2">fun</span> s => v x s - w x s) (Icc <span class="h1">0</span> T) t =
+        derivWithin (v x ·) (Icc <span class="h1">0</span> T) t - derivWithin (w x ·) (Icc <span class="h1">0</span> T) t :=
+      ((hv_t.differentiableOn (<span class="h2">by</span> simp) t ht).hasDerivWithinAt.sub
+        (hw_t.differentiableOn (<span class="h2">by</span> simp) t ht).hasDerivWithinAt).derivWithin hu
+<span class="h2">    have</span> e2 := eq_sub_of_add_eq (ev x)
+<span class="h2">    have</span> e3 := eq_sub_of_add_eq (ew x)
+<span class="h2">    have</span> e4 : derivWithin (<span class="h2">fun</span> s => v x s - w x s) (Icc <span class="h1">0</span> T) t =
+        nu • Δ d x - gradient r x - fderiv ℝ d x (V x) - fderiv ℝ W x (d x) := <span class="h2">by</span>
+      rw [e1, e2, e3, lapd, gradr, fd]
+<span class="h2">      have</span> hs : ∀ (A B : Space n →L[ℝ] Space n) y, (A - B) y = A y - B y := <span class="h2">fun</span> _ _ _ => rfl
+      simp only [d, V, W, map_sub, hs, smul_sub]
+      abel
+    rw [e4]
+    simp only [inner_sub_left, real_inner_smul_left]
+<span class="h2">  have</span> cd := sd.continuous
+<span class="h2">  have</span> cL : Continuous <span class="h2">fun</span> x => inner ℝ (Δ d x) (d x) := <span class="h2">by</span>
+<span class="h2">    have</span> : Continuous (Δ d) := <span class="h2">by</span>
+      rw [laplacian_eq_iteratedFDeriv_orthonormalBasis d (EuclideanSpace.basisFun (Fin n) ℝ)]
+      exact continuous_finsetSum _ <span class="h2">fun</span> i _ =>
+        (ContinuousMultilinearMap.apply ℝ (<span class="h2">fun</span> _ : Fin <span class="h1">2</span> => Space n) (Space n) _).continuous.comp
+          (sd.continuous_iteratedFDeriv (<span class="h2">by</span> simp))
+    exact this.inner cd
+<span class="h2">  have</span> cP : Continuous <span class="h2">fun</span> x => inner ℝ (gradient r x) (d x) :=
+    ((InnerProductSpace.toDual ℝ (Space n)).symm.continuous.comp
+      (sr.continuous_fderiv (<span class="h2">by</span> simp))).inner cd
+<span class="h2">  have</span> cT : Continuous <span class="h2">fun</span> x => inner ℝ (fderiv ℝ d x (V x)) (d x) :=
+    ((sd.continuous_fderiv (<span class="h2">by</span> simp)).clm_apply sv.continuous).inner cd
+<span class="h2">  have</span> cW : Continuous <span class="h2">fun</span> x => inner ℝ (fderiv ℝ W x (d x)) (d x) :=
+    ((sw.continuous_fderiv (<span class="h2">by</span> simp)).clm_apply cd).inner cd
+<span class="h2">  have</span> iL := integral_box_viscous (sd.of_le (<span class="h2">by</span> simp)) pd
+<span class="h2">  have</span> iP := integral_box_pressure (sr.of_le (<span class="h2">by</span> simp)) (sd.of_le (<span class="h2">by</span> simp)) pr pd divd
+<span class="h2">  have</span> iT := integral_box_transport (sv.of_le (<span class="h2">by</span> simp)) (sd.of_le (<span class="h2">by</span> simp)) pv pd dv
+<span class="h2">  have</span> iW : -(∫ x <span class="h2">in</span> box n, inner ℝ (fderiv ℝ W x (d x)) (d x)) ≤ G * ∫ x <span class="h2">in</span> box n, ‖d x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [← integral_neg, ← integral_const_mul]
+    refine integral_mono (integrableOn_box cW.neg) (integrableOn_box (<span class="h2">by</span> fun_prop)) <span class="h2">fun</span> x => ?_
+<span class="h2">    calc</span> -inner ℝ (fderiv ℝ W x (d x)) (d x) ≤ ‖fderiv ℝ W x (d x)‖ * ‖d x‖ :=
+          (neg_le_abs _).trans (abs_real_inner_le_norm _ _)
+      _ ≤ (G * ‖d x‖) * ‖d x‖ := <span class="h2">by</span>
+          gcongr
+          exact (fderiv ℝ W x).le_of_opNorm_le (hG x) _
+      _ = G * ‖d x‖ ^ <span class="h1">2</span> := <span class="h2">by</span> ring
+  change (∫ x <span class="h2">in</span> box n, <span class="h1">2</span> * inner ℝ (derivWithin (<span class="h2">fun</span> s => v x s - w x s) (Icc <span class="h1">0</span> T) t) (d x)) ≤
+<span class="h1">    2</span> * G * ∫ x <span class="h2">in</span> box n, ‖d x‖ ^ <span class="h1">2</span>
+  simp_rw [hpt]
+<span class="h2">  have</span> iN := integrableOn_box (cL.const_mul nu)
+<span class="h2">  have</span> i1 : IntegrableOn (<span class="h2">fun</span> x => nu * inner ℝ (Δ d x) (d x) - inner ℝ (gradient r x) (d x)) (box n) :=
+    iN.sub (integrableOn_box cP)
+<span class="h2">  have</span> i2 : IntegrableOn (<span class="h2">fun</span> x => nu * inner ℝ (Δ d x) (d x) - inner ℝ (gradient r x) (d x)
+      - inner ℝ (fderiv ℝ d x (V x)) (d x)) (box n) := i1.sub (integrableOn_box cT)
+  rw [integral_const_mul, integral_sub i2 (integrableOn_box cW), integral_sub i1 (integrableOn_box cT),
+    integral_sub iN (integrableOn_box cP), integral_const_mul, iP, iT]
+  nlinarith [mul_nonneg hnu (neg_nonneg.<span class="h1">2</span> iL)]</code></pre>
+<p class="small"><a href="#lean-ContinuousDep">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-2"><h3>From the rate to the bound <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>If a quantity grows at the rate <math><mrow><mn>2</mn><mi>G</mi></mrow></math> at most, then after the time <math><mi>t</mi></math> it is at most <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>G</mi><mi>t</mi></mrow></msup></math> times as large. This is an inequality of Thomas Grönwall. Lean needs some care at the times <math><mn>0</mn></math> and <math><mi>T</mi></math>, where one can look only to one side.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>gronwall_exp_le</code></summary>
+<div class="target" id="decl-gronwall_exp_le"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- If `E' ≤ K * E` on `[0, T]` and `E` has right derivative `E'` on `[0, T]`, then</span>
+<span class="h3">`E t ≤ exp (K * t) * E 0` for all `t ∈ [0, T]`. -/</span>
+<span class="h2">theorem</span><span class="h4"> gronwall_exp_le</span> {E E' : ℝ → ℝ} {K T : ℝ}
+    (hE : ∀ t ∈ Icc <span class="h1">0</span> T, HasDerivWithinAt E (E' t) (Icc <span class="h1">0</span> T) t)
+    (hle : ∀ t ∈ Icc <span class="h1">0</span> T, E' t ≤ K * E t) :
+    ∀ t ∈ Icc <span class="h1">0</span> T, E t ≤ Real.exp (K * t) * E <span class="h1">0</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 16 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-gronwall_exp_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of gronwall_exp_le"><code>  intro t ht
+<span class="h2">  have</span> h := le_gronwallBound_of_liminf_deriv_right_le (f := E) (f' := E') (δ := E <span class="h1">0</span>) (K := K) (ε := <span class="h1">0</span>)
+    (a := <span class="h1">0</span>) (b := T)
+    (<span class="h2">fun</span> s hs => (hE s hs).continuousWithinAt)
+    (<span class="h2">fun</span> s hs r hr => <span class="h2">by</span>
+<span class="h2">      have</span> h1 : HasDerivWithinAt E (E' s) (Icc s T) s :=
+        (hE s ⟨hs.<span class="h1">1</span>, hs.<span class="h1">2</span>.le⟩).mono (Icc_subset_Icc_left hs.<span class="h1">1</span>)
+<span class="h2">      have</span> h2 : HasDerivWithinAt E (E' s) (Ici s) s :=
+        h1.mono_of_mem_nhdsWithin (Icc_mem_nhdsGE hs.<span class="h1">2</span>)
+      exact h2.liminf_right_slope_le hr)
+    le_rfl
+    (<span class="h2">fun</span> s hs => <span class="h2">by</span> simpa <span class="h2">using</span> hle s ⟨hs.<span class="h1">1</span>, hs.<span class="h1">2</span>.le⟩)
+    t ht
+<span class="h2">  have</span> hgb : gronwallBound (E <span class="h1">0</span>) K <span class="h1">0</span> (t - <span class="h1">0</span>) = E <span class="h1">0</span> * Real.exp (K * t) := <span class="h2">by</span>
+    simp [gronwallBound_ε0]
+  linarith</code></pre>
+<p class="small"><a href="#lean-ContinuousDep">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>The statement for the board <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Together this is the theorem. Three things about it:</p>
+<ul><li>Only one of the two flows needs the bound <math><mi>G</mi></math>, and it does not matter which.</li>
+<li>If both start in the same way, the distance is <math><mn>0</mn></math> and stays <math><mn>0</mn></math>. So the start decides the flow.</li>
+<li>The distance at the start need not be small. The bound is true for a large one as well.</li></ul>
+<p>The distance is added up over the whole box. If it is small, the flows may still differ much in a tiny place.</p>
+<p>If the two starts are the same, the bound is <math><mn>0</mn></math>. Then the two flows are the same at all these times. For this reason <button type="button" class="ref" popovertarget="pv-ref-paper-ns-mirror-walls" title="Paper or source: A mirror symmetry stays">a mirror symmetry of the start stays</button>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>continuous_dep_periodicOn</code></summary>
+<div class="target" id="decl-continuous_dep_periodicOn"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **Row D (finite interval `[0, T]`, unforced, any dimension `n`, any `ν ≥ 0`):**</span>
+<span class="h3">the squared `L²` distance between any two smooth periodic solutions grows by at most `exp (2 * G * t)`,</span>
+<span class="h3">where `G` bounds `‖∇w‖` on `[0, T]`. No smallness restriction on the initial difference. -/</span>
+<span class="h2">theorem</span><span class="h4"> continuous_dep_periodicOn</span> {nu T G : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hT : <span class="h1">0</span> &#x3C; T)
+    {u₀ w₀ : Space n → Space n} {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu u₀ v p)
+    (hw : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu w₀ w q)
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc <span class="h1">0</span> T,
+      ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖v x t - w x t‖ ^ <span class="h1">2</span> ≤
+        Real.exp (<span class="h1">2</span> * G * t) *
+          ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><details class="pf"><summary>Lean proof, 21 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-continuous_dep_periodicOn"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of continuous_dep_periodicOn"><code><span class="h2">  let</span> d : Space n → ℝ → Space n := <span class="h2">fun</span> x s => v x s - w x s
+<span class="h2">  have</span> hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Icc <span class="h1">0</span> T) := hv.velocity_smooth.sub hw.velocity_smooth
+<span class="h2">  let</span> E : ℝ → ℝ := <span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, ‖d x s‖ ^ <span class="h1">2</span>
+<span class="h2">  let</span> E' : ℝ → ℝ := <span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, <span class="h1">2</span> * inner ℝ (derivWithin (d x ·) (Icc <span class="h1">0</span> T) s) (d x s)
+<span class="h2">  have</span> hdE : ∀ s ∈ Icc <span class="h1">0</span> T, HasDerivWithinAt E (E' s) (Icc <span class="h1">0</span> T) s :=
+<span class="h2">    fun</span> s hs => hasDerivWithinAt_energy_Icc_n hT hd hs
+<span class="h2">  have</span> hle : ∀ s ∈ Icc <span class="h1">0</span> T, E' s ≤ <span class="h1">2</span> * G * E s := <span class="h2">fun</span> s hs =>
+    energy_deriv_le_of_diff (f := <span class="h2">fun</span> _ _ => <span class="h1">0</span>) hnu hT hv.velocity_smooth hw.velocity_smooth
+      hv.pressure_smooth hw.pressure_smooth hs
+      (hv.isOnePeriodic_velocity s hs) (hw.isOnePeriodic_velocity s hs)
+      (hv.isOnePeriodic_pressure s hs) (hw.isOnePeriodic_pressure s hs)
+      (<span class="h2">fun</span> x => hv.div_free x s hs) (<span class="h2">fun</span> x => hw.div_free x s hs)
+      (<span class="h2">fun</span> x => <span class="h2">by</span> simpa <span class="h2">using</span> hv.navier_stokes x s hs)
+      (<span class="h2">fun</span> x => <span class="h2">by</span> simpa <span class="h2">using</span> hw.navier_stokes x s hs)
+      (hG s hs)
+<span class="h2">  have</span> h0 : E <span class="h1">0</span> = ∫ x <span class="h2">in</span> box n, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+    simp [E, d, hv.initial_condition, hw.initial_condition]
+  intro t ht
+<span class="h2">  have</span> h := gronwall_exp_le hdE hle t ht
+  rw [h0] at h
+  exact h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-gronwall_exp_le" title="Lean lemma, proved here: gronwall_exp_le"><code>gronwall_exp_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-hasDerivWithinAt_energy_Icc_n" title="Lean lemma, proved here: hasDerivWithinAt_energy_Icc_n"><code>hasDerivWithinAt_energy_Icc_n</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-energy_deriv_le_of_diff" title="Lean lemma, proved here: energy_deriv_le_of_diff"><code>energy_deriv_le_of_diff</code></button></p><p class="small"><a href="#lean-ContinuousDep">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>nearby_starts</code></summary>
+<div class="target" id="decl-nearby_starts"><pre class="shiki stmt"><code><span class="h3">/-- **Nearby starts stay near, for a while.** Take two flows with the same viscosity (friction) `ν ≥ 0`, without outside</span>
+<span class="h3">force, which repeat with period 1 in every direction and are smooth from the time 0 to the time `T`. They start as `u₀`</span>
+<span class="h3">and `w₀`. Measure how far apart they are by the integral over one box of the squared difference of their velocities. Let</span>
+<span class="h3">`G` be a number that the slope of the flow `w` never exceeds: the size of its first derivative, at every place and time.</span>
+<span class="h3">**Then at the time `t` this distance is at most `e^(2Gt)` times what it was at the start.**</span>
+
+<span class="h3">So the start decides the flow, and a start that is known well enough gives the flow as well as we like, up to a chosen</span>
+<span class="h3">time. That is why a weather forecast is possible for a while. The factor grows with time, and quickly for a steep flow.</span>
+<span class="h3">That is why a forecast fades. It really happens: in our test `drift_shear_grows` (`LeanBoard/Stability/Test.lean`) a</span>
+<span class="h3">change as small as you like grows to an ordinary size, only later if it is smaller.</span>
+
+<span class="h3">If the two starts are equal, the distance stays 0 up to the time `T`: this is uniqueness. The bound `G` is needed for</span>
+<span class="h3">one of the two flows only. The theorem holds in every dimension, with and without friction, and for a large distance</span>
+<span class="h3">too. The two flows are given: it is not shown that they exist up to the time `T`. -/</span>
+<span class="h2">theorem</span><span class="h4"> nearby_starts</span> {n : ℕ} {nu T G : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hT : <span class="h1">0</span> &#x3C; T) {u₀ w₀ : Space n → Space n}
+    {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu u₀ v p) (hw : PeriodicSolutionOn (Icc <span class="h1">0</span> T) nu w₀ w q)
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc <span class="h1">0</span> T,
+      ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖v x t - w x t‖ ^ <span class="h1">2</span> ≤
+        Real.exp (<span class="h1">2</span> * G * t) * ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-nearby_starts"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of nearby_starts"><code>  Stability.continuous_dep_periodicOn hnu hT hv hw hG</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>It really happens <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>Does the distance grow, or is only our bound so weak? <button type="button" class="ref" popovertarget="pv-ref-paper-near-test" title="Paper or source: The test with the drift, in Lean">A test in Lean</button> has an answer for one flow. Take layers that slide without friction, and let the second flow drift sideways with a small speed <math><mi>a</mi></math>. Both flows are exact:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>w</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>π</mi><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>v</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mtext> </mtext><mrow><mi>sin</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>2</mn><mi>π</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>a</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>w = (0,\ \sin 2\pi x), \qquad v = (a,\ \sin 2\pi(x - at)).</code></pre></details></div>
+<p class="cont">The distance is <math><msup><mi>a</mi><mn>2</mn></msup></math> at the start. At the time <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>|</mi><mi>a</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> it is <math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></math>, however small <math><mi>a</mi></math> was. A smaller error only takes longer.</p>
+<p>Here the distance grows much more slowly than the bound allows. We do not claim that the factor <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>G</mi><mi>t</mi></mrow></msup></math> is the best one.</p><figure><svg viewBox="0 0 330 176" role="img" aria-label="A graph with three rising curves over the time from 0 to 8. All begin near 0. The curve for a = 1/4 gets above 2 at the time 2, the one for 1/8 at the time 4, and the one for 1/16 at the time 8.">
+<g class="arrow"><path d="M34 18 V154 H322"/></g>
+<text x="34" y="170" text-anchor="middle">0</text>
+<text x="104.5" y="170" text-anchor="middle">2</text>
+<text x="175" y="170" text-anchor="middle">4</text>
+<text x="316" y="170" text-anchor="middle">8</text>
+<text x="245.5" y="170" text-anchor="middle">time</text>
+<text x="28" y="98.9" text-anchor="end">1</text>
+<text x="28" y="39.8" text-anchor="end">2</text>
+<g class="arrow"><path d="M34 150.3 L35.2 150.2 L36.4 150 L37.5 149.6 L38.7 149 L39.9 148.3 L41 147.4 L42.2 146.4 L43.4 145.2 L44.6 143.9 L45.8 142.4 L46.9 140.8 L48.1 139 L49.3 137.1 L50.5 135.1 L51.6 133 L52.8 130.8 L54 128.4 L55.1 125.9 L56.3 123.4 L57.5 120.8 L58.7 118 L59.8 115.3 L61 112.4 L62.2 109.5 L63.4 106.5 L64.5 103.5 L65.7 100.5 L66.9 97.4 L68.1 94.3 L69.2 91.2 L70.4 88.1 L71.6 85 L72.8 82 L73.9 78.9 L75.1 75.9 L76.3 73 L77.5 70 L78.7 67.2 L79.8 64.4 L81 61.7 L82.2 59 L83.3 56.5 L84.5 54 L85.7 51.7 L86.9 49.4 L88.1 47.3 L89.2 45.3 L90.4 43.4 L91.6 41.7 L92.8 40 L93.9 38.6 L95.1 37.2 L96.3 36 L97.5 35 L98.6 34.1 L99.8 33.4 L101 32.9 L102.2 32.4 L103.3 32.2 L104.5 32.1"/></g>
+<text x="104.5" y="27.1" text-anchor="middle">a = 1/4</text>
+<g class="arrow"><path d="M34 153.1 L36.4 153 L38.7 152.8 L41 152.3 L43.4 151.8 L45.8 151.1 L48.1 150.2 L50.5 149.2 L52.8 148 L55.1 146.6 L57.5 145.2 L59.8 143.5 L62.2 141.8 L64.5 139.9 L66.9 137.9 L69.2 135.8 L71.6 133.5 L73.9 131.2 L76.3 128.7 L78.7 126.2 L81 123.5 L83.3 120.8 L85.7 118 L88.1 115.2 L90.4 112.2 L92.8 109.3 L95.1 106.3 L97.5 103.2 L99.8 100.2 L102.2 97.1 L104.5 94 L106.9 90.9 L109.2 87.8 L111.6 84.7 L113.9 81.7 L116.2 78.7 L118.6 75.7 L121 72.8 L123.3 70 L125.7 67.2 L128 64.4 L130.4 61.8 L132.7 59.3 L135.1 56.8 L137.4 54.4 L139.8 52.2 L142.1 50.1 L144.4 48.1 L146.8 46.2 L149.1 44.4 L151.5 42.8 L153.8 41.3 L156.2 40 L158.6 38.8 L160.9 37.8 L163.2 36.9 L165.6 36.2 L167.9 35.6 L170.3 35.2 L172.7 35 L175 34.9"/></g>
+<text x="175" y="29.9" text-anchor="middle">a = 1/8</text>
+<g class="arrow"><path d="M34 153.8 L38.7 153.7 L43.4 153.4 L48.1 153 L52.8 152.5 L57.5 151.8 L62.2 150.9 L66.9 149.8 L71.6 148.7 L76.3 147.3 L81 145.9 L85.7 144.2 L90.4 142.5 L95.1 140.6 L99.8 138.6 L104.5 136.5 L109.2 134.2 L113.9 131.9 L118.6 129.4 L123.3 126.9 L128 124.2 L132.7 121.5 L137.4 118.7 L142.1 115.9 L146.8 112.9 L151.5 110 L156.2 107 L160.9 103.9 L165.6 100.9 L170.3 97.8 L175 94.7 L179.7 91.6 L184.4 88.5 L189.1 85.4 L193.8 82.4 L198.5 79.4 L203.2 76.4 L207.9 73.5 L212.6 70.6 L217.3 67.9 L222 65.1 L226.7 62.5 L231.4 59.9 L236.1 57.5 L240.8 55.1 L245.5 52.9 L250.2 50.8 L254.9 48.8 L259.6 46.9 L264.3 45.1 L269 43.5 L273.7 42 L278.4 40.7 L283.1 39.5 L287.8 38.5 L292.5 37.6 L297.2 36.9 L301.9 36.3 L306.6 35.9 L311.3 35.7 L316 35.6"/></g>
+<text x="316" y="30.6" text-anchor="end">a = 1/16</text>
+</svg>
+<figcaption>The distance of two exact flows without friction, computed from their formulas. At the start they differ only by a slow drift a, so the distance is a². It gets above 2 every time, but later if the drift is slower. Each curve is drawn up to that time.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-5"><h3>And the weather? <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>The weather is a picture here. Air is not our fluid, and nobody forecasts by this theorem. But the pattern is the same. An error in what you know today spoils the forecast only later, and that is why one is possible at all. For a given day, a better look at today helps.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-6"><h3>Others had this before us <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>We first looked in four projects and missed the nearest finds. A wider search on the same day found them. We read these files and did not build them.</p>
+<ul><li><strong>Tau Ceti</strong> has <button type="button" class="ref" popovertarget="pv-ref-paper-near-tauceti" title="Paper or source: The same bound in Tau Ceti">the same bound for flows in all of space</button>. It covers every dimension from <math><mn>2</mn></math> on, with and without friction. It is dated 8 December 2026.</li>
+<li><strong>OpenAI</strong> has <button type="button" class="ref" popovertarget="pv-ref-paper-near-openai" title="Paper or source: OpenAI’s bound without friction">the bound for flows without friction</button> in all of space, in three dimensions. It is dated 8 September 2026.</li>
+<li><strong>Benjamin Frohman</strong> has <button type="button" class="ref" popovertarget="pv-ref-paper-near-frohman" title="Paper or source: The inequality for flows that repeat">the main inequality for flows that repeat</button>, in three dimensions. It is dated 11 November 2026 and is used there for equal starts.</li>
+<li><strong>BlowupZoo</strong> has <button type="button" class="ref" popovertarget="pv-ref-paper-near-zoo" title="Paper or source: BlowupZoo: two different forces">the bound with two different forces</button>, for flows that are <math><mn>0</mn></math> outside a bounded region. It was published on 1 December 2026.</li></ul>
+<p>We found no such theorem for flows that repeat, with different starts and in every dimension. The step from the others to ours is not a big one.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 09:56 UTC</td><td>No gaps of its own left in <code>ContinuousDep</code></td><td><a href="https://github.com/8007342/lean/commit/b05457a74908a0cad0374f6872f98ff7ba13efaa">b05457a</a></td></tr>
+<tr><td>27 December 2026, 10:01 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/9e961dd4470ab3db968ac43989872144fbd69a7a">9e961dd</a></td></tr>
+<tr><td>27 December 2026, 10:21 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/56371b9e00422400367d1e7bf9cb94c2d912a874">56371b9</a></td></tr>
+<tr><td>27 December 2026, 10:23 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/53cb49bc55e93799969513da8344b38dcbbbd0af">53cb49b</a></td></tr>
+</tbody></table></div>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The proposal, written before the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md">research/lean/flow-candidates.md</a>.</span></li>
+<li>Two searches: one in four projects with the proof, and a wider one that found what the first had missed. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/stability-prior-art.md">research/lean/stability-prior-art.md</a>.</span></li>
+<li>An attack on the proof by Claude, an AI of another make than the prover. It found no gap. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/stability-attack.md">research/lean/stability-attack.md</a>.</span></li>
+<li>Who did what, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/ns-start-decides/README.md">lean/journal/ns-start-decides/README.md</a>.</span></li>
+<li>A test: a slow drift moves two flows apart. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Stability/Test.lean">lean/LeanBoard/Stability/Test.lean</a>.</span></li>
+<li>Hostile tests: a negative viscosity, two different forces, and a factor that does not grow. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Stability/Attack.lean">lean/LeanBoard/Stability/Attack.lean</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The trusted statement was written after the proof, not before.</li>
+<li>A test with two flows whose pressure is not 0.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Proved by Antigravity (Google), an AI. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added five hostile tests, and it wrote the statement after the proof. A subagent of Claude made the wider search and wrote this page. The proof uses parts of our older proof that there is only one flow.</p>
+<p><strong>Elsewhere.</strong> Others proved bounds of this kind in Lean before us. Tau Ceti has the same bound for flows in all of space, in every dimension from 2 on, with and without friction. It is dated 8 December 2026. It is a little stronger: the slope may change with time. OpenAI had it before, on 8 September 2026, for flows without friction in all of three-dimensional space. For flows that repeat, in three dimensions, Benjamin Frohman proved the main inequality on 11 November 2026, and used it for equal starts. BlowupZoo, published on 1 December 2026, allows two different forces, for flows that are 0 outside a bounded region. Our first search, in four projects, missed these four. A wider one in 26 projects found them on the same day. We found no such bound for flows that repeat, with different starts and in every dimension. The project formal-papers, public since 4 December 2026, proves that equal starts give equal flows in a channel in the plane, with friction and with walls that let the fluid slip. It has no bound for different starts. We also searched atlas-lean by Meta and formal-papers by Google DeepMind, by content, on 27 December 2026. We could not search inside all code on GitHub. So somebody may well have it.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374">Tau Ceti: the bound in all of space</a>. Lean. The theorem is IsNavierStokesHsSolution.eLpNorm_sub_le. We read the statement and did not build it.</li>
+<li><a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106">OpenAI: the bound without friction</a>. Lean. The theorem is l2_energy_bound. We read it and did not build it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/stability-prior-art.md">Our searches, with the nearest finds</a>. The first one and the wider one, and what the first one missed.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/stability-attack.md">The attack, by Claude</a>. What was tried, and the added tests. Verdict: it stands.</li>
+<li><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Analysis/PDE/NavierSlip/Uniqueness.lean#L400">formal-papers: one flow for each start, in a channel</a>. Equal starts only. We read the statement and did not build it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/atlas-paperlib-check.md">Our search in two large collections</a>. atlas-lean by Meta and formal-papers by Google DeepMind: what we searched for, and the nearest finds.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-NearbyStarts"><p class="small"><a href="/blob/bf79449d046c6da7d3be5a048ad2d7aacfdcb8f7.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.PeriodicSolutionOn
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: nearby starts stay near, for a while</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics: an energy estimate and Grönwall's inequality. In Lean, Tau Ceti</span>
+<span class="h3">(https://github.com/TauCetiProject/TauCeti) has the same bound in all of space, with and without friction. OpenAI's</span>
+<span class="h3">NavierStokesAndEuler has it there without friction. This one is for flows that repeat, in every dimension, with and</span>
+<span class="h3">without friction, with the definitions of the Clay statements and a set of times. It is not the prize problem: the two</span>
+<span class="h3">flows are assumed.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-PeriodicSolutionOn"><p class="small"><a href="/blob/a8b1bf0d2ef342b16885d7e1e399783a557312da.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># A smooth periodic solution on a set of times</span>
+
+<span class="h3">Clay's statements speak of all times `t ≥ 0`. Two theorems here speak of `0 ≤ t ≤ T` and of `0 ≤ t &#x3C; T`. So this file repeats</span>
+<span class="h3">Clay's definition of a periodic solution without force, with a set of times `J` in the place of `[0, ∞)`. The theorem</span>
+<span class="h3">`periodicSolutionOn_Ici` proves that `J = [0, ∞)` gives back Clay's own definition.</span>
+
+<span class="h3">Two limits. `derivWithin` is the usual derivative, or the one-sided derivative at an end, only where `J` is an interval with more than</span>
+<span class="h3">one point. And the condition on the start speaks of the time 0, so `J` should contain 0. Both theorems use such a `J`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> ClayNavierStokes
+
+<span class="h2">variable</span> {n : ℕ}</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-periodicSolutionOn_Ici" title="Lean lemma, proved here: periodicSolutionOn_Ici"><code>periodicSolutionOn_Ici</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-NearbyStarts"><p class="small"><a href="/blob/7d600cd1f5096633e082a278472f63373b66bce4.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.PeriodicSolutionOn
+<span class="h2">import</span> LeanBoard.Stability.ContinuousDep
+
+<span class="h3">/-!</span>
+<span class="h3"># Nearby starts stay near, for a while</span>
+
+<span class="h3">The proof is by Antigravity (Google), in `LeanBoard/Stability/ContinuousDep.lean`. Subtract the two equations. Pressure</span>
+<span class="h3">does no work on the difference, the flow `v` only carries it along, and friction makes it smaller. One term is left, in</span>
+<span class="h3">which the difference meets the slope of `w`, and it is at most `G` times the squared difference. Grönwall's inequality</span>
+<span class="h3">does the rest. Claude (Anthropic) attacked the proof; the hostile tests are in `LeanBoard/Stability/Attack.lean`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory LeanBoard
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-nearby_starts" title="Lean lemma, proved here: nearby_starts"><code>nearby_starts</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma gronwall_exp_le <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ContinuousDep"><p class="small"><a href="/blob/e03566a565ca3c25ab29d1232496d22815a9ca5f.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.PeriodicSolutionOn
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Basic
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Transport
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Pressure
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.Viscous
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.EnergyDeriv
+<span class="h2">import</span> LeanBoard.Proofs.PeriodicUniqueness.GradientBound
+
+<span class="h3">/-!</span>
+<span class="h3"># Row D: a small change at the start stays small up to time `T`</span>
+
+<span class="h3">For any dimension `n : ℕ`, any viscosity `ν ≥ 0`, any common force `f`, and any two</span>
+<span class="h3">smooth periodic solutions `(v, p)` and `(w, q)` on `[0, T]` with starting flows `u₀` and `w₀`:</span>
+<span class="h3">if `‖fderiv ℝ (w · t) x‖ ≤ G` everywhere on `[0, T]`, then the squared `L²` distance grows</span>
+<span class="h3">by at most `exp (2 * G * t)`:</span>
+
+<span class="h3">  `∫_{box n} ‖v x t - w x t‖² ≤ exp (2 * G * t) * ∫_{box n} ‖u₀ x - w₀ x‖²`</span>
+
+<span class="h3">for all `t ∈ [0, T]`. Unlike the certificate bound (`Certificate/Theorem.lean`), this requires</span>
+<span class="h3">no smallness threshold on the initial difference (no `16 ν²`), holds in every dimension,</span>
+<span class="h3">and covers both Navier–Stokes (`ν > 0`) and Euler (`ν = 0`).</span>
+
+<span class="h3">See `LeanBoard/Stability/Test.lean` for a non-vacuous `ν = 0` test showing both that the</span>
+<span class="h3">theorem applies and that an arbitrarily small initial drift `a` grows to an `O(1)` separation.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> ContDiff Set InnerProductSpace MeasureTheory ClayNavierStokes
+<span class="h2">open</span><span class="h2"> scoped</span> Laplacian
+
+<span class="h2">namespace</span> LeanBoard.Stability
+
+<span class="h2">variable</span> {n : ℕ}
+
+<span class="h3">/-! ### Grönwall bound with arbitrary initial value `E 0` -/</span></code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-gronwall_exp_le" title="Lean lemma, proved here: gronwall_exp_le"><code>gronwall_exp_le</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h3">/-! ### Difference energy derivative on any time set `J` -/</span></code></pre>
+<details class="decl" open><summary>Lean statement: <code>hasDerivWithinAt_energy_Icc_n</code></summary>
+<div class="target" id="decl-hasDerivWithinAt_energy_Icc_n"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- Leibniz rule for `s ↦ ∫_{box n} ‖d x s‖²` on `Icc 0 T` (`0 &#x3C; T`). -/</span>
+<span class="h2">private</span><span class="h2"> theorem</span><span class="h4"> hasDerivWithinAt_energy_Icc_n</span> {T : ℝ} (hT : <span class="h1">0</span> &#x3C; T) {d : Space n → ℝ → Space n}
+    (hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Icc <span class="h1">0</span> T)) {t : ℝ} (ht : t ∈ Icc <span class="h1">0</span> T) :
+    HasDerivWithinAt (<span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, ‖d x s‖ ^ <span class="h1">2</span>)
+      (∫ x <span class="h2">in</span> box n, <span class="h1">2</span> * inner ℝ (derivWithin (d x ·) (Icc <span class="h1">0</span> T) t) (d x t)) (Icc <span class="h1">0</span> T) t := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 45 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-hasDerivWithinAt_energy_Icc_n"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of hasDerivWithinAt_energy_Icc_n"><code><span class="h2">  have</span> hdom : UniqueDiffOn ℝ (univ ×ˢ Icc <span class="h1">0</span> T : Set (Space n × ℝ)) :=
+    uniqueDiffOn_univ.prod (uniqueDiffOn_Icc hT)
+<span class="h2">  let</span> D : Space n × ℝ → Space n := <span class="h2">fun</span> z => fderivWithin ℝ (↿d) (univ ×ˢ Icc <span class="h1">0</span> T) z (<span class="h1">0</span>, <span class="h1">1</span>)
+<span class="h2">  let</span> G : Space n × ℝ → ℝ := <span class="h2">fun</span> z => <span class="h1">2</span> * inner ℝ (D z) (d z.<span class="h1">1</span> z.<span class="h1">2</span>)
+<span class="h2">  have</span> hD : ContinuousOn D (univ ×ˢ Icc <span class="h1">0</span> T) :=
+    (hd.continuousOn_fderivWithin hdom (<span class="h2">by</span> simp)).clm_apply continuousOn_const
+<span class="h2">  have</span> hG : ContinuousOn G (univ ×ˢ Icc <span class="h1">0</span> T) := continuousOn_const.mul (hD.inner hd.continuousOn)
+<span class="h2">  have</span> hdt : ∀ x, ∀ s ∈ Icc <span class="h1">0</span> T, HasDerivWithinAt (d x ·) (D (x, s)) (Icc <span class="h1">0</span> T) s := <span class="h2">fun</span> x s hs =>
+    (hd.differentiableOn (<span class="h2">by</span> simp) (x, s) ⟨mem_univ _, hs⟩).hasFDerivWithinAt.comp_hasDerivWithinAt
+      s ((hasDerivWithinAt_const s (Icc <span class="h1">0</span> T) x).prodMk (hasDerivWithinAt_id s (Icc <span class="h1">0</span> T)))
+      (<span class="h2">fun</span> r hr => ⟨mem_univ _, hr⟩)
+<span class="h2">  have</span> hder : ∀ x, ∀ s ∈ Icc <span class="h1">0</span> T, HasDerivWithinAt (<span class="h2">fun</span> r => ‖d x r‖ ^ <span class="h1">2</span>) (G (x, s)) (Icc <span class="h1">0</span> T) s := <span class="h2">by</span>
+    intro x s hs
+<span class="h2">    have</span> h := (hdt x s hs).norm_sq
+    rwa [real_inner_comm] at h
+<span class="h2">  have</span> hdw : ∀ x, derivWithin (d x ·) (Icc <span class="h1">0</span> T) t = D (x, t) := <span class="h2">fun</span> x =>
+    (hdt x t ht).derivWithin (uniqueDiffOn_Icc hT t ht)
+<span class="h2">  have</span> hsq : ∀ s ∈ Icc <span class="h1">0</span> T, Continuous <span class="h2">fun</span> x => ‖d x s‖ ^ <span class="h1">2</span> := <span class="h2">fun</span> s hs =>
+    (contDiffOn_univ.<span class="h1">1</span> (hd.comp (t := univ ×ˢ Icc <span class="h1">0</span> T)
+      (contDiff_id.prodMk contDiff_const).contDiffOn <span class="h2">fun</span> x _ => ⟨mem_univ _, hs⟩)).continuous.norm.pow <span class="h1">2</span>
+  obtain ⟨C, hC⟩ := (isCompact_cube.prod isCompact_Icc).exists_bound_of_continuousOn
+    (hG.mono (prod_mono_left (subset_univ (cube n))))
+  simp_rw [hdw]
+  rw [hasDerivWithinAt_iff_tendsto_slope]
+<span class="h2">  have</span> hev : ∀ᶠ s <span class="h2">in</span> nhdsWithin t (Icc <span class="h1">0</span> T \ {t}), s ∈ Icc <span class="h1">0</span> T ∧ s ≠ t := self_mem_nhdsWithin
+<span class="h2">  have</span> main : Filter.Tendsto (<span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, slope (<span class="h2">fun</span> r => ‖d x r‖ ^ <span class="h1">2</span>) t s)
+      (nhdsWithin t (Icc <span class="h1">0</span> T \ {t})) (nhds (∫ x <span class="h2">in</span> box n, G (x, t))) := <span class="h2">by</span>
+    refine tendsto_integral_filter_of_dominated_convergence (<span class="h2">fun</span> _ => C) ?_ ?_
+      (integrableOn_box continuous_const) ?_
+    · filter_upwards [hev] <span class="h2">with</span> s hs
+      simp_rw [slope_def_field]
+      exact (((hsq s hs.<span class="h1">1</span>).sub (hsq t ht)).div_const _).aestronglyMeasurable
+    · filter_upwards [hev] <span class="h2">with</span> s hs
+      refine (ae_restrict_iff' measurableSet_box).<span class="h1">2</span> (.of_forall <span class="h2">fun</span> x hx => ?_)
+<span class="h2">      have</span> hm := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (s := Icc <span class="h1">0</span> T)
+        (f := <span class="h2">fun</span> r => ‖d x r‖ ^ <span class="h1">2</span>) (f' := <span class="h2">fun</span> r => G (x, r))
+        (<span class="h2">fun</span> r hr => hder x r hr)
+        (<span class="h2">fun</span> r hr => hC (x, r) ⟨box_subset_cube hx, hr⟩) (convex_Icc _ _) ht hs.<span class="h1">1</span>
+      rw [slope_def_field, norm_div, div_le_iff₀ (norm_pos_iff.<span class="h1">2</span> (sub_ne_zero.<span class="h1">2</span> hs.<span class="h1">2</span>))]
+      exact hm
+    · exact .of_forall <span class="h2">fun</span> x => hasDerivWithinAt_iff_tendsto_slope.<span class="h1">1</span> (hder x t ht)
+  refine main.congr' ?_
+  filter_upwards [hev] <span class="h2">with</span> s hs
+  simp_rw [slope_def_field]
+  rw [integral_div, integral_sub (integrableOn_box (hsq s hs.<span class="h1">1</span>)) (integrableOn_box (hsq t ht))]</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-energy_deriv_le_of_diff" title="Lean lemma, proved here: energy_deriv_le_of_diff"><code>energy_deriv_le_of_diff</code></button>, shown in full in step 1.</p>
+<pre class="shiki stmt"><code><span class="h3">/-! ### Main continuous-dependence theorems -/</span></code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-continuous_dep_periodicOn" title="Lean lemma, proved here: continuous_dep_periodicOn"><code>continuous_dep_periodicOn</code></button>, shown in full in step 3.</p>
+<details class="decl" open><summary>Lean statement: <code>continuous_dep_periodic</code></summary>
+<div class="target" id="decl-continuous_dep_periodic"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **Row D (global, with any common force `f`, any dimension `n`, any `ν ≥ 0`):**</span>
+<span class="h3">the squared `L²` distance between any two global smooth periodic solutions grows by at most</span>
+<span class="h3">`exp (2 * G * t)` on `[0, T]`. -/</span>
+<span class="h2">theorem</span><span class="h4"> continuous_dep_periodic</span> {nu T G : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hT : <span class="h1">0</span> &#x3C; T)
+    {u₀ w₀ : Space n → Space n} {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
+    (hw : NavierStokesExistenceAndSmoothnessPeriodic nu w₀ f w q)
+    (hG : ∀ t ∈ Icc <span class="h1">0</span> T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc <span class="h1">0</span> T,
+      ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖v x t - w x t‖ ^ <span class="h1">2</span> ≤
+        Real.exp (<span class="h1">2</span> * G * t) *
+          ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 33 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-continuous_dep_periodic"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of continuous_dep_periodic"><code><span class="h2">  have</span> hv' : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Icc <span class="h1">0</span> T) :=
+    hv.velocity_smooth.mono (prod_mono_right Icc_subset_Ici_self)
+<span class="h2">  have</span> hw' : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Icc <span class="h1">0</span> T) :=
+    hw.velocity_smooth.mono (prod_mono_right Icc_subset_Ici_self)
+<span class="h2">  have</span> hp' : ContDiffOn ℝ ∞ (↿p) (univ ×ˢ Icc <span class="h1">0</span> T) :=
+    hv.pressure_smooth.mono (prod_mono_right Icc_subset_Ici_self)
+<span class="h2">  have</span> hq' : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Icc <span class="h1">0</span> T) :=
+    hw.pressure_smooth.mono (prod_mono_right Icc_subset_Ici_self)
+<span class="h2">  let</span> d : Space n → ℝ → Space n := <span class="h2">fun</span> x s => v x s - w x s
+<span class="h2">  have</span> hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Icc <span class="h1">0</span> T) := hv'.sub hw'
+<span class="h2">  let</span> E : ℝ → ℝ := <span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, ‖d x s‖ ^ <span class="h1">2</span>
+<span class="h2">  let</span> E' : ℝ → ℝ := <span class="h2">fun</span> s => ∫ x <span class="h2">in</span> box n, <span class="h1">2</span> * inner ℝ (derivWithin (d x ·) (Icc <span class="h1">0</span> T) s) (d x s)
+<span class="h2">  have</span> hdE : ∀ s ∈ Icc <span class="h1">0</span> T, HasDerivWithinAt E (E' s) (Icc <span class="h1">0</span> T) s :=
+<span class="h2">    fun</span> s hs => hasDerivWithinAt_energy_Icc_n hT hd hs
+<span class="h2">  have</span> hdt_match : ∀ (u : Space n → ℝ → Space n), ContDiffOn ℝ ∞ (↿u) (univ ×ˢ Ici <span class="h1">0</span>) →
+      ∀ s ∈ Icc <span class="h1">0</span> T, ∀ x, derivWithin (u x ·) (Icc <span class="h1">0</span> T) s = derivWithin (u x ·) (Ici <span class="h1">0</span>) s := <span class="h2">by</span>
+    intro u hu s hs x
+<span class="h2">    have</span> h1 := (hasDerivWithinAt_time hu x hs.<span class="h1">1</span>).differentiableWithinAt.hasDerivWithinAt
+    exact (h1.mono Icc_subset_Ici_self).derivWithin (uniqueDiffOn_Icc hT s hs)
+<span class="h2">  have</span> hle : ∀ s ∈ Icc <span class="h1">0</span> T, E' s ≤ <span class="h1">2</span> * G * E s := <span class="h2">fun</span> s hs =>
+    energy_deriv_le_of_diff hnu hT hv' hw' hp' hq' hs
+      (hv.isOnePeriodic_velocity s hs.<span class="h1">1</span>) (hw.isOnePeriodic_velocity s hs.<span class="h1">1</span>)
+      (hv.isOnePeriodic_pressure s hs.<span class="h1">1</span>) (hw.isOnePeriodic_pressure s hs.<span class="h1">1</span>)
+      (<span class="h2">fun</span> x => hv.div_free x s hs.<span class="h1">1</span>) (<span class="h2">fun</span> x => hw.div_free x s hs.<span class="h1">1</span>)
+      (<span class="h2">fun</span> x => <span class="h2">by</span> rw [hdt_match v hv.velocity_smooth s hs x]; exact hv.navier_stokes x s hs.<span class="h1">1</span>)
+      (<span class="h2">fun</span> x => <span class="h2">by</span> rw [hdt_match w hw.velocity_smooth s hs x]; exact hw.navier_stokes x s hs.<span class="h1">1</span>)
+      (hG s hs)
+<span class="h2">  have</span> h0 : E <span class="h1">0</span> = ∫ x <span class="h2">in</span> box n, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span>
+    simp [E, d, hv.initial_condition, hw.initial_condition]
+  intro t ht
+<span class="h2">  have</span> h := gronwall_exp_le hdE hle t ht
+  rw [h0] at h
+  exact h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-gronwall_exp_le" title="Lean lemma, proved here: gronwall_exp_le"><code>gronwall_exp_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-hasDerivWithinAt_energy_Icc_n" title="Lean lemma, proved here: hasDerivWithinAt_energy_Icc_n"><code>hasDerivWithinAt_energy_Icc_n</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-energy_deriv_le_of_diff" title="Lean lemma, proved here: energy_deriv_le_of_diff"><code>energy_deriv_le_of_diff</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>continuous_dep_exists_bound</code></summary>
+<div class="target" id="decl-continuous_dep_exists_bound"><pre class="shiki stmt ctx"><code><span class="h2">variable</span> {n : ℕ}</code></pre><pre class="shiki stmt"><code><span class="h3">/-- **Row D (automatic factor `C = exp (2 * G * T)`):** for any global smooth periodic reference</span>
+<span class="h3">flow `w` and any horizon `T > 0`, there is a single constant `G ≥ 0` bounding `‖∇w‖` on `[0, T]`</span>
+<span class="h3">so that every other solution with the same `ν ≥ 0` and force `f` stays within `exp (2 * G * T)`</span>
+<span class="h3">times its initial squared `L²` distance. -/</span>
+<span class="h2">theorem</span><span class="h4"> continuous_dep_exists_bound</span> {nu T : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hT : <span class="h1">0</span> &#x3C; T)
+    {w₀ : Space n → Space n} {f w : Space n → ℝ → Space n} {q : Space n → ℝ → ℝ}
+    (hw : NavierStokesExistenceAndSmoothnessPeriodic nu w₀ f w q) :
+    ∃ G ≥ <span class="h1">0</span>, ∀ (u₀ : Space n → Space n) (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ),
+      NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p →
+      ∀ t ∈ Icc <span class="h1">0</span> T,
+        ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖v x t - w x t‖ ^ <span class="h1">2</span> ≤
+          Real.exp (<span class="h1">2</span> * G * T) *
+            ∫ x <span class="h2">in</span> {x : Space n | ∀ i, x i ∈ Set.Ico (<span class="h1">0</span> : ℝ) <span class="h1">1</span>}, ‖u₀ x - w₀ x‖ ^ <span class="h1">2</span> := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 6 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-continuous_dep_exists_bound"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of continuous_dep_exists_bound"><code>  obtain ⟨G, hG0, hG⟩ := exists_fderiv_bound hw.velocity_smooth hw.isOnePeriodic_velocity T
+  refine ⟨G, hG0, <span class="h2">fun</span> u₀ v p hv t ht => ?_⟩
+  refine (continuous_dep_periodic hnu hT hv hw hG t ht).trans ?_
+  exact mul_le_mul_of_nonneg_right
+    (Real.exp_le_exp.<span class="h1">2</span> (<span class="h2">by</span> nlinarith [ht.<span class="h1">2</span>]))
+    (integral_nonneg <span class="h2">fun</span> _ => sq_nonneg _)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-continuous_dep_periodic" title="Lean lemma, proved here: continuous_dep_periodic"><code>continuous_dep_periodic</code></button></p></div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.Stability</code></pre></div></details><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-PeriodicSolutionOn" role="dialog" aria-labelledby="pv-decl-PeriodicSolutionOn-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-PeriodicSolutionOn" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-PeriodicSolutionOn-h" tabindex="-1" autofocus><code>PeriodicSolutionOn</code></h3>
+<p><code>(v, p)</code> is a smooth 1-periodic solution of the Navier–Stokes equations without force, with viscosity <code>ν</code> and the starting flow <code>u₀</code>, for the times in <code>J</code>. This is Clay's definition with <code>J</code> in the place of <code>[0, ∞)</code>.</p><pre class="plain stmt"><code>structure PeriodicSolutionOn (J : Set ℝ) (nu : ℝ) (u₀ : Space n → Space n)
+    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : Prop where</code></pre>
+<p><a href="#decl-PeriodicSolutionOn">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-near-tauceti" role="dialog" aria-labelledby="pv-ref-paper-near-tauceti-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-near-tauceti" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-near-tauceti-h" tabindex="-1" autofocus>The same bound in Tau Ceti</h3>
+
+<p>The Lean theorem <code>IsNavierStokesHsSolution.eLpNorm_sub_le</code>, of 8 December 2026. It is about flows of finite energy in all of space, in every dimension from <math><mn>2</mn></math> on, for <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. The slope <math><mi>G</mi></math> may change with time. We read the statement and did not build it.</p><p><a href="https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-plane-unique" role="dialog" aria-labelledby="pv-ref-paper-ns-plane-unique-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-plane-unique" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-plane-unique-h" tabindex="-1" autofocus>Smooth periodic flows are unique</h3>
+
+<p>Another theorem of this site, in every dimension and for viscosity <math><mn>0</mn></math> or more. Two smooth periodic solutions with the same viscosity, start and force have the same velocity at all times. Their pressures must be periodic too. It does not say that a solution exists.</p><p><a href="https://lean.tlatoani.net/p/ns-periodic-uniqueness/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-gronwall_exp_le" role="dialog" aria-labelledby="pv-decl-gronwall_exp_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-gronwall_exp_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-gronwall_exp_le-h" tabindex="-1" autofocus><code>gronwall_exp_le</code></h3>
+<p>If <code>E' ≤ K * E</code> on <code>[0, T]</code> and <code>E</code> has right derivative <code>E'</code> on <code>[0, T]</code>, then <code>E t ≤ exp (K * t) * E 0</code> for all <code>t ∈ [0, T]</code>.</p><pre class="plain stmt"><code>theorem gronwall_exp_le {E E' : ℝ → ℝ} {K T : ℝ}
+    (hE : ∀ t ∈ Icc 0 T, HasDerivWithinAt E (E' t) (Icc 0 T) t)
+    (hle : ∀ t ∈ Icc 0 T, E' t ≤ K * E t) :
+    ∀ t ∈ Icc 0 T, E t ≤ Real.exp (K * t) * E 0 := by</code></pre>
+<p><a href="#decl-gronwall_exp_le">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-decl-hasDerivWithinAt_energy_Icc_n" role="dialog" aria-labelledby="pv-decl-hasDerivWithinAt_energy_Icc_n-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-hasDerivWithinAt_energy_Icc_n" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-hasDerivWithinAt_energy_Icc_n-h" tabindex="-1" autofocus><code>hasDerivWithinAt_energy_Icc_n</code></h3>
+<p>Leibniz rule for <code>s ↦ ∫_{box n} ‖d x s‖²</code> on <code>Icc 0 T</code> (<code>0 &lt; T</code>).</p><pre class="plain stmt"><code>private theorem hasDerivWithinAt_energy_Icc_n {T : ℝ} (hT : 0 &lt; T) {d : Space n → ℝ → Space n}
+    (hd : ContDiffOn ℝ ∞ (↿d) (univ ×ˢ Icc 0 T)) {t : ℝ} (ht : t ∈ Icc 0 T) :
+    HasDerivWithinAt (fun s =&gt; ∫ x in box n, ‖d x s‖ ^ 2)
+      (∫ x in box n, 2 * inner ℝ (derivWithin (d x ·) (Icc 0 T) t) (d x t)) (Icc 0 T) t := by</code></pre>
+<p><a href="#decl-hasDerivWithinAt_energy_Icc_n">Full code, in ContinuousDep.lean</a></p></div>
+<div popover class="pv" id="pv-decl-energy_deriv_le_of_diff" role="dialog" aria-labelledby="pv-decl-energy_deriv_le_of_diff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-energy_deriv_le_of_diff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-energy_deriv_le_of_diff-h" tabindex="-1" autofocus><code>energy_deriv_le_of_diff</code></h3>
+<p>Core single-time estimate for the difference of two smooth periodic solutions with the same viscosity <code>ν ≥ 0</code> and same force <code>f</code>, without requiring the same initial data.</p><pre class="plain stmt"><code>theorem energy_deriv_le_of_diff {nu : ℝ} (hnu : 0 ≤ nu) {T : ℝ} (hT : 0 &lt; T)
+    {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv_smooth : ContDiffOn ℝ ∞ (↿v) (univ ×ˢ Icc 0 T))
+    (hw_smooth : ContDiffOn ℝ ∞ (↿w) (univ ×ˢ Icc 0 T))
+    (hp_smooth : ContDiffOn ℝ ∞ (↿p) (univ ×ˢ Icc 0 T))
+    (hq_smooth : ContDiffOn ℝ ∞ (↿q) (univ ×ˢ Icc 0 T))
+    {t G : ℝ} (ht : t ∈ Icc 0 T)
+    (pv : IsOnePeriodic (v · t)) (pw : IsOnePeriodic (w · t))
+    (pp : IsOnePeriodic (p · t)) (pq : IsOnePeriodic (q · t))
+    (dv : ∀ x, divergence (v · t) x = 0) (dw : ∀ x, divergence (w · t) x = 0)
+    (ev : ∀ x, derivWithin (v x ·) (Icc 0 T) t + fderiv ℝ (v · t) x (v x t) =
+      nu • Δ (v · t) x - gradient (p · t) x + f x t)
+    (ew : ∀ x, derivWithin (w x ·) (Icc 0 T) t + fderiv ℝ (w · t) x (w x t) =
+      nu • Δ (w · t) x - gradient (q · t) x + f x t)
+    (hG : ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    (∫ x in box n, 2 * inner ℝ (derivWithin (fun s =&gt; v x s - w x s) (Icc 0 T) t) (v x t - w x t)) ≤
+      2 * G * ∫ x in box n, ‖v x t - w x t‖ ^ 2 := by</code></pre>
+<p><a href="#decl-energy_deriv_le_of_diff">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-ref-paper-ns-mirror-walls" role="dialog" aria-labelledby="pv-ref-paper-ns-mirror-walls-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-mirror-walls" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-mirror-walls-h" tabindex="-1" autofocus>A mirror symmetry stays</h3>
+
+<p>Another theorem of this site. A smooth periodic flow without force that starts as its own mirror picture stays so. Nothing flows through the mirror.</p><p><a href="https://lean.tlatoani.net/p/ns-mirror-walls/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-near-test" role="dialog" aria-labelledby="pv-ref-paper-near-test-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-near-test" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-near-test-h" tabindex="-1" autofocus>The test with the drift, in Lean</h3>
+
+<p><code>drift_shear_grows</code>, by Antigravity: for each drift <math><mrow><mi>a</mi><mo>≠</mo><mn>0</mn></mrow></math> the distance is <math><msup><mi>a</mi><mn>2</mn></msup></math> at the start and <math><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></math> at the time <math><mrow><mn>1</mn><mi>/</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>|</mi><mi>a</mi><mi>|</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. Both flows are exact and have no friction. The file is not part of the proof.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Stability/Test.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-near-openai" role="dialog" aria-labelledby="pv-ref-paper-near-openai-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-near-openai" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-near-openai-h" tabindex="-1" autofocus>OpenAI’s bound without friction</h3>
+
+<p>The Lean theorem <code>l2_energy_bound</code>, in a repository of 8 September 2026. It has the same factor <math><msup><mi>e</mi><mrow class="tml-sml-pad"><mn>2</mn><mi>G</mi><mi>t</mi></mrow></msup></math>. It is about smooth flows without friction in all of three-dimensional space. We read it and did not build it.</p><p><a href="https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-near-frohman" role="dialog" aria-labelledby="pv-ref-paper-near-frohman-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-near-frohman" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-near-frohman-h" tabindex="-1" autofocus>The inequality for flows that repeat</h3>
+
+<p>The Lean theorem <code>cellEnergy_deriv_le</code> by Benjamin Frohman, of 11 November 2026. It says <math><mrow><msup><mi>E</mi><mo lspace="0em" rspace="0em" class="tml-prime tml-med-pad">′</mo></msup><mo>≤</mo><mn>2</mn><mi>G</mi><mspace width="0.1667em"></mspace><mi>E</mi></mrow></math> for the distance <math><mi>E</mi></math> of two smooth periodic flows in three dimensions, for <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. The project uses it to show that there is only one flow. We read it and did not build it.</p><p><a href="https://github.com/BenFrohman/periodic-navier-stokes-smooth-uniqueness/blob/2b8a065/NSTorusUniqueness/Energy.lean#L256" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-near-zoo" role="dialog" aria-labelledby="pv-ref-paper-near-zoo-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-near-zoo" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-near-zoo-h" tabindex="-1" autofocus>BlowupZoo: two different forces</h3>
+
+<p>The Lean theorem <code>l2Norm_sub_le</code>, published on 1 December 2026. The two flows may have different forces, and the bound adds up their difference. The flows are in three-dimensional space and are <math><mn>0</mn></math> outside a bounded region. We read it and did not build it.</p><p><a href="https://github.com/lean-dojo/BlowupZoo/blob/4b2cf4d/NavierStokes/Experiments/Dependence.lean#L597" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-periodicSolutionOn_Ici" role="dialog" aria-labelledby="pv-decl-periodicSolutionOn_Ici-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-periodicSolutionOn_Ici" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-periodicSolutionOn_Ici-h" tabindex="-1" autofocus><code>periodicSolutionOn_Ici</code></h3>
+<p>For all times from 0 on, this is Clay's periodic solution without force.</p><pre class="plain stmt"><code>theorem periodicSolutionOn_Ici {nu : ℝ} {u₀ : Space n → Space n} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ} :
+    PeriodicSolutionOn (Ici 0) nu u₀ v p ↔ NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><p><a href="#decl-periodicSolutionOn_Ici">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-nearby_starts" role="dialog" aria-labelledby="pv-decl-nearby_starts-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-nearby_starts" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-nearby_starts-h" tabindex="-1" autofocus><code>nearby_starts</code></h3>
+<p><strong>Nearby starts stay near, for a while.</strong> Take two flows with the same viscosity (friction) <code>ν ≥ 0</code>, without outside force, which repeat with period 1 in every direction and are smooth from the time 0 to the time <code>T</code>. They start as <code>u₀</code> and <code>w₀</code>. Measure how far apart they are by the integral over one box of the squared difference of their velocities. Let <code>G</code> be a number that the slope of the flow <code>w</code> never exceeds: the size of its first derivative, at every place and time. <strong>Then at the time <code>t</code> this distance is at most <code>e^(2Gt)</code> times what it was at the start.</strong> So the start decides the flow, and a start that is known well enough gives the flow as well as we like, up to a chosen time. That is why a weather forecast is possible for a while. The factor grows with time, and quickly for a steep flow. That is why a forecast fades. It really happens: in our test <code>drift_shear_grows</code> (<code>LeanBoard/Stability/Test.lean</code>) a change as small as you like grows to an ordinary size, only later if it is smaller. If the two starts are equal, the distance stays 0 up to the time <code>T</code>: this is uniqueness. The bound <code>G</code> is needed for one of the two flows only. The theorem holds in every dimension, with and without friction, and for a large distance too. The two flows are given: it is not shown that they exist up to the time <code>T</code>.</p><pre class="plain stmt"><code>theorem nearby_starts {n : ℕ} {nu T G : ℝ} (hnu : 0 ≤ nu) (hT : 0 &lt; T) {u₀ w₀ : Space n → Space n}
+    {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) (hw : PeriodicSolutionOn (Icc 0 T) nu w₀ w q)
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc 0 T,
+      ∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖v x t - w x t‖ ^ 2 ≤
+        Real.exp (2 * G * t) * ∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x - w₀ x‖ ^ 2 :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><p><a href="#decl-nearby_starts">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-continuous_dep_periodicOn" role="dialog" aria-labelledby="pv-decl-continuous_dep_periodicOn-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-continuous_dep_periodicOn" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-continuous_dep_periodicOn-h" tabindex="-1" autofocus><code>continuous_dep_periodicOn</code></h3>
+<p><strong>Row D (finite interval <code>[0, T]</code>, unforced, any dimension <code>n</code>, any <code>ν ≥ 0</code>):</strong> the squared <code>L²</code> distance between any two smooth periodic solutions grows by at most <code>exp (2 * G * t)</code>, where <code>G</code> bounds <code>‖∇w‖</code> on <code>[0, T]</code>. No smallness restriction on the initial difference.</p><pre class="plain stmt"><code>theorem continuous_dep_periodicOn {nu T G : ℝ} (hnu : 0 ≤ nu) (hT : 0 &lt; T)
+    {u₀ w₀ : Space n → Space n} {v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)
+    (hw : PeriodicSolutionOn (Icc 0 T) nu w₀ w q)
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc 0 T,
+      ∫ x in {x : Space n | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, ‖v x t - w x t‖ ^ 2 ≤
+        Real.exp (2 * G * t) *
+          ∫ x in {x : Space n | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, ‖u₀ x - w₀ x‖ ^ 2 := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-PeriodicSolutionOn" title="Lean definition: PeriodicSolutionOn"><code>PeriodicSolutionOn</code></button></p><p><a href="#decl-continuous_dep_periodicOn">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-continuous_dep_periodic" role="dialog" aria-labelledby="pv-decl-continuous_dep_periodic-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-continuous_dep_periodic" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-continuous_dep_periodic-h" tabindex="-1" autofocus><code>continuous_dep_periodic</code></h3>
+<p><strong>Row D (global, with any common force <code>f</code>, any dimension <code>n</code>, any <code>ν ≥ 0</code>):</strong> the squared <code>L²</code> distance between any two global smooth periodic solutions grows by at most <code>exp (2 * G * t)</code> on <code>[0, T]</code>.</p><pre class="plain stmt"><code>theorem continuous_dep_periodic {nu T G : ℝ} (hnu : 0 ≤ nu) (hT : 0 &lt; T)
+    {u₀ w₀ : Space n → Space n} {f v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ f v p)
+    (hw : NavierStokesExistenceAndSmoothnessPeriodic nu w₀ f w q)
+    (hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :
+    ∀ t ∈ Icc 0 T,
+      ∫ x in {x : Space n | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, ‖v x t - w x t‖ ^ 2 ≤
+        Real.exp (2 * G * t) *
+          ∫ x in {x : Space n | ∀ i, x i ∈ Set.Ico (0 : ℝ) 1}, ‖u₀ x - w₀ x‖ ^ 2 := by</code></pre>
+<p><a href="#decl-continuous_dep_periodic">Full code, in ContinuousDep.lean</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>

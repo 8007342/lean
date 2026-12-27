@@ -1,0 +1,234 @@
+{
+ "id": "lattice-polygons",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "Different corners",
+   "math": "A regular polygon is given by [[a|its corners, $n$ points $v_0, v_1, \\dots, v_{n-1}$ of the plane.]] There are [[b|at least three,]] and [[c|no two of them are the same.]]",
+   "lean": {
+    "from": "IsRegularPolygon",
+    "mark": {
+     "a": "{n : ℕ} [NeZero n] (v : Fin n → EuclideanSpace ℝ (Fin 2)) : Prop",
+     "b": "3 ≤ n",
+     "c": "(∀ j k, v j = v k → j = k)"
+    }
+   },
+   "explain": "This definition is ours. `v k` is the corner with the number $k$, and one counts from 0. `EuclideanSpace ℝ (Fin 2)` is the plane with its usual distance. `[NeZero n]` only says that $n$ is not 0.",
+   "picture": {
+    "type": "tofro"
+   },
+   "miss": [
+    {
+     "words": "v j = v k → j = k",
+     "text": "The arrow `→` reads “then”.",
+     "here": "If two corners are the same point, they have the same number. So two corners with different numbers are different points."
+    }
+   ],
+   "ask": "Are there at least three corners, and are they all different points?"
+  },
+  {
+   "kind": "definition",
+   "title": "On one circle",
+   "math": "[[a|There are a point $c$ and a number $r$]] so that [[b|every corner has the distance $r$ from $c$.]]",
+   "lean": {
+    "from": "IsRegularPolygon",
+    "mark": {
+     "a": "(∃ c, ∃ r : ℝ,",
+     "b": "∀ k, dist (v k) c = r"
+    }
+   },
+   "explain": "`dist` is the distance. All points at the distance $r$ from $c$ make a circle. So all corners are on one circle around $c$.",
+   "picture": {
+    "type": "oncircle"
+   },
+   "miss": [
+    {
+     "words": "∃ c, ∃ r",
+     "text": "The centre and the radius need not be fractions.",
+     "here": "The theorem asks for fractions only at the corners."
+    }
+   ],
+   "ask": "Do these words say that all corners are on one circle?"
+  },
+  {
+   "kind": "definition",
+   "title": "Equal sides",
+   "math": "[[a|There is a number $s$]] so that [[b|every side has the length $s$.]]",
+   "lean": {
+    "from": "IsRegularPolygon",
+    "mark": {
+     "a": "∃ s : ℝ,",
+     "b": "∃ s : ℝ, [[∀ k, dist (v k) (v (k + 1)) = s]]"
+    }
+   },
+   "explain": "A side goes from the corner `v k` to the next one, `v (k + 1)`. One and the same $s$ serves for all sides.",
+   "picture": {
+    "type": "unequal"
+   },
+   "miss": [
+    {
+     "words": "dist (v k) (v (k + 1))",
+     "text": "Nothing is said here about the angles.",
+     "here": "On a circle, equal sides are enough. Then all the turns at the corners are equal too."
+    }
+   ],
+   "ask": "Must all sides have the same length?"
+  },
+  {
+   "kind": "definition",
+   "title": "From the last corner to the first",
+   "math": "The corner after $v_k$ is [[a|$v_{k+1}$.]] After the last corner, $v_{n-1}$, comes the first one, $v_0$.",
+   "lean": {
+    "from": "IsRegularPolygon",
+    "mark": {
+     "a": "(v (k + 1))"
+    }
+   },
+   "explain": "The numbers $0, 1, \\dots, n-1$ of `Fin n` are like the hours of a clock. After the last one the count begins again. So the definition also asks for the side that closes the polygon.",
+   "picture": [
+    {
+     "type": "closing"
+    },
+    {
+     "type": "fivestar"
+    }
+   ],
+   "miss": [
+    {
+     "words": "k + 1",
+     "text": "In `Fin n` the sum `k + 1` goes round.",
+     "here": "For $n = 5$ and $k = 4$ it is 0, and not 5."
+    },
+    {
+     "words": "v (k + 1)",
+     "text": "Regular stars pass too.",
+     "here": "The corner that comes next need not be the nearest one. So the theorem also speaks of stars."
+    }
+   ],
+   "ask": "Is the side from the last corner back to the first counted, like all others?"
+  },
+  {
+   "kind": "piece",
+   "title": "A regular polygon",
+   "math": "Let $v_0, \\dots, v_{n-1}$ be [[a|the corners of a regular polygon in the plane,]] with [[b|any number $n$ of corners.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{v : Fin n → EuclideanSpace ℝ (Fin 2)}",
+      "(hv : IsRegularPolygon v)"
+     ],
+     "b": "{n : ℕ} [NeZero n]"
+    }
+   },
+   "explain": "`IsRegularPolygon` is the definition of the last cards. `hv` is only a name for this condition. The polygon may have any size, and it may be turned in any way.",
+   "picture": {
+    "type": "manysides"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "{v : Fin n → EuclideanSpace ℝ (Fin 2)}",
+     "text": "The plane only.",
+     "here": "In space the claim is false. There a triangle with equal sides can have whole-number corners."
+    }
+   ],
+   "ask": "Is the claim about every regular polygon in the plane, with any number of corners from 3 on?"
+  },
+  {
+   "kind": "piece",
+   "title": "Fractions as coordinates",
+   "math": "Suppose that [[a|both coordinates of every corner]] are [[b|fractions.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hq : [[∀ k i,]]",
+     "b": "∃ q : ℚ, v k i = q"
+    }
+   },
+   "explain": "`v k i` is a coordinate of the corner $k$: $i$ is 0 for the first and 1 for the second. `ℚ` is the set of all fractions, such as $3/4$. `hq` is only a name for the condition.",
+   "picture": {
+    "type": "almost"
+   },
+   "miss": [
+    {
+     "words": "ℚ",
+     "text": "Fractions are allowed, not only whole numbers.",
+     "here": "Whole numbers are fractions too. So the crossings on graph paper are one case of this."
+    }
+   ],
+   "ask": "Must both coordinates of every corner be fractions, with whole numbers as a special case?"
+  },
+  {
+   "kind": "piece",
+   "title": "Four corners",
+   "math": "Then [[a|$n = 4$:]] the polygon has four corners.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": ": [[n = 4]]"
+    }
+   },
+   "explain": "What stands after the last colon is the claim. A regular polygon with four corners is a square.",
+   "picture": {
+    "type": "tilted"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "n = 4",
+     "text": "It is not said which squares fit.",
+     "here": "The claim is not that every square has a place on graph paper. It says nothing about their sizes."
+    },
+    {
+     "words": "= 4",
+     "text": "The Lean says “four corners”, and not “square”.",
+     "here": "It is a square only together with the definition: four corners on a circle, with equal sides. We have proved this in Lean."
+    }
+   ],
+   "ask": "Is it claimed only that such a polygon has four corners, and so is a square?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Take a regular polygon in the plane.]] [[b|Let both coordinates of every corner be fractions.]] [[c|Then it has four corners: it is a square.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hv : IsRegularPolygon v)",
+     "b": "(hq : ∀ k i, ∃ q : ℚ, v k i = q)",
+     "c": ": [[n = 4]]"
+    }
+   },
+   "explain": "These are all the pieces together. So with all corners on the crossings of graph paper there is no triangle with equal sides, no regular pentagon and no regular hexagon.",
+   "picture": {
+    "type": "spacetriangle"
+   },
+   "miss": [
+    {
+     "words": "hv",
+     "text": "Only regular polygons are meant.",
+     "here": "Triangles and hexagons with unequal sides do fit on graph paper."
+    },
+    {
+     "words": "hq",
+     "text": "One bad corner is enough.",
+     "here": "A regular pentagon may have some corners on crossings. The claim is that not all five are."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: a regular polygon in the plane with fractions as coordinates is a square?"
+  },
+  {
+   "kind": "source",
+   "title": "Lucas and Scherrer",
+   "math": "On the crossings of graph paper, the only regular polygons are squares.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. Édouard Lucas proved in 1878 that no triangle with equal sides and no regular hexagon fits. We have read his two pages. W. Scherrer did the rest in 1946. We know his paper only through a later one, arXiv 2005.13598, which retells his proof. We searched other Lean projects and found no proof of this fact, but we may have missed one. Antigravity, an AI agent by Google, proved the case of whole numbers, without stars. Claude, an AI of another make, attacked that proof on 27 December 2026 and found no gap. Claude then proved the wider form, with fractions and stars. Antigravity attacked the wider form on the same day and found no gap. The definition of a regular polygon is ours.",
+   "miss": [],
+   "ask": "Do you know this fact, that only squares have all corners on the crossings of graph paper?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
