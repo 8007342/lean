@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 40 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 42 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 15 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 17 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -55,12 +55,14 @@ statement says what its title says.
 | `ComesToRest` | a solution on `[0, T]`, in any dimension; `ν ≥ 0` | tested before | `Decay/RestTest.lean`: layers that slide, with any wind, in every dimension from 2 on | they move at every time, and for them the two sides are equal, proved. So the rate `8π²` cannot be made greater, also proved |
 | `PeriodicUniqueness` | two solutions with the same start and force | tested here | the fading shear flow with the pressures 0 and 1 | the two pairs differ, but by the theorem itself their velocities cannot |
 | `PolyaVinogradov` | primitive character, `q > 1` | tested here | the quadratic character modulo 3 | not examined |
-| `ReductionToP` | `A` reduces to `B`; `B` in P | tested before, **trivial example only** | `PNP/CompositionTest.lean`: every `A` reduces to itself; `PNP/Test.lean`: “is the first bit 1?” is in P | the reduction is a real condition: “always yes” does not reduce to “always no”, proved. No reduction between two different problems is tested in Lean |
+| `ReductionToNP` | `A` reduces to `B`; `B` in NP | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?”; `PNP/Test.lean`: the second is in NP | both are in P too, so this example needs no certificate. The trap of a certificate that is too long is tested in `PNP/ClosureTest.lean` |
+| `ReductionToP` | `A` reduces to `B`; `B` in P | tested before | `PNP/ReductionExample.lean`: “is there a 1?” reduces to “is the first bit 1?” by leaving out every 0, and the second is in P | the reduction is a real condition: “always yes” does not reduce to “always no”, proved. Two rules that do not keep the answer are refused, proved |
 | `SchurFermat` | `n ≥ 1`; primes above `N` | tested here | `n = 2` | `N = 0` does not do: modulo 3 there is no solution for `n = 2`. There are always primes above `N` |
 | `SmoothExtension` | smooth before `a`, all derivatives converge | tested here | `eˣ` before 0 and 0 from there on, which jumps at 0 | the function itself is not its own extension |
 | `SobolevSix` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
 | `Sperner` | a triangulated simplex, the colour rule | tested before | `Sperner/SimplexTest.lean`: an interval in two parts, a triangle in three | false without the colour rule, proved there |
 | `SquareBlowup` | a solution of `u' = u²` on `[0, T)`, `a > 0` | tested here | `a = 2`, `u = 2 / (1 - 2t)`, `T = 1/2` | `T = 1/a` is reached, so the bound on `T` is exact |
+| `TroubleOnlyEarly` | `ν > 0`; a solution on `[0, T)` with `T > E / (2ν³)` | tested before | `Decay/EarlyTest.lean`: layers that slide, with any wind, too steep for the theorem on slow flows | that this flow goes on for ever is known from its formula, so the test shows only that the conditions can be met |
 | `ZeroFreeRegion` | height at least 3, inside the region | tested here | as for `ClassicalZeroFree` | as for `ClassicalZeroFree` |
 | `ZetaZeros` | `T ≥ 2` | no test needed | a plain range of numbers | see note 5 |
 
@@ -75,6 +77,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 40 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 42 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

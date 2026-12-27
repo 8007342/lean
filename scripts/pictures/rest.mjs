@@ -1,4 +1,4 @@
-// Pictures for the cards about a flow that comes to rest (openspec/changes/human-proof-cards/design.md, section 4). The rules are those of
+// Pictures for the cards about a flow that comes to rest, and about trouble that can only come early (openspec/changes/human-proof-cards/design.md, section 4). The rules are those of
 // ../human-pictures.mjs: every number is computed, and a picture that is not about the Lean of its card stops the build. Each type gives
 // [width, height, text alternative, drawing, caption].
 import { and, curve, dec, dot, lineTo, refuse, ring, text, upTo } from './base.mjs';
@@ -83,7 +83,42 @@ function stripes(_, lean) {
     `Two examples with the wind 1 and the viscosity ν = ${NU}. The dashed curve is the bound for both. The dots are the wide stripes, and they lie on it. The thick curve is the finer stripes. At t = 1 the bound is about ${dec(bound(1)(1))}, and the finer stripes are at about ${dec(one)}.`];
 }
 
+// ---- trouble can only come early ----------------------------------------------------------------------
+/** The integral of |u₀|² over one box for the layers with this wind. The wind counts too. */
+export const energy = (wind) => mean((y) => (wind + Math.sin(2 * Math.PI * y)) ** 2);
+/** The time E / (a ν^k) of the Lean, with a and k read from its text. */
+export function lastTime(type, lean) {
+  const m = lean.replace(/\s+/g, ' ').match(/\(∫ x in \{x : Space 3 \| ∀ i, x i ∈ Ico \(0 : ℝ\) 1\}, ‖u₀ x‖ \^ 2\) \/ \((\d+) \* nu \^ (\d+)\) < T/);
+  if (!m) refuse(type)('“(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2) / (2 * nu ^ 3) < T” is not in this Lean');
+  return { a: Number(m[1]), k: Number(m[2]), at: (E, nu) => E / (Number(m[1]) * nu ** Number(m[2])) };
+}
+const said = (v) => String(Number(v.toFixed(2))).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), UP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function windy(_, lean) {
+  need('windy', lean, 'Ico (0 : ℝ) 1}, ‖u₀ x‖ ^ 2)');
+  const all = [0, 1].map((w, i) => ({ w, E: energy(w), x0: i ? 176 : 50 })), f = (w) => (y) => w + Math.sin(2 * Math.PI * y);
+  return [320, 170, `The speed of two starts, at 13 heights. Without wind the integral of the squares is ${said(all[0].E)}. With a wind of speed 1 it is ${said(all[1].E)}.`,
+    all.map(({ w, E, x0 }, i) => column(x0 + (i ? 0 : 32), i ? 'the same, with wind 1' : 'without wind', f(w), 40, { middle: i ? 228 : 82 }) + text(i ? 228 : 82, 162, `E = ${said(E)}`, 'num')).join(''),
+    `Two starts, with their arrows at 13 heights. The layers slide in the same way, but on the right a wind of speed 1 carries them. E is computed from the squares of the whole speed, so the wind makes it larger.`];
+}
+const SEEN = [1, 0.5, 0.1, 0.01];
+function cubed(_, lean) {
+  const { a, k, at } = lastTime('cubed', lean), E = energy(WIND), from = 0.45, to = 1.3, top = at(E, from), X = (nu) => 40 + (240 * (nu - 0.3)) / 1.1, y = (v) => 128 - (100 * v) / top, name = `E / (${a}ν${UP[k]})`;
+  const body = text(8, 14, name, 'num', 'start') + lineTo([[X(0.3), 22], [X(0.3), y(0)], [X(1.35), y(0)]], 'line') + `<path class="line strong" d="${curve((nu) => at(E, nu), from, to, X, y, 60)}"/>` + [0.5, 1].map((nu) => dot(X(nu), y(at(E, nu)), 4) + text(n1(X(nu) + 10), n1(y(at(E, nu)) - 6), said(at(E, nu)), '', 'start') + text(n1(X(nu)), 146, `ν = ${nu}`)).join('')
+    + text(80, 176, 'viscosity ν', 'num') + text(220, 176, 'this time', 'num') + SEEN.map((nu, i) => text(80, 196 + 18 * i, String(nu)) + text(220, 196 + 18 * i, said(at(E, nu)))).join('');
+  return [320, 260, `The time ${name} for E = ${said(E)}. ${SEEN.map((nu) => `For ν = ${nu} it is ${said(at(E, nu))}`).join('. ')}.`, body,
+    `An example with E = ${said(E)}. With half the viscosity the time is ${2 ** k} times as long. With a tenth of the viscosity it is ${said(10 ** k)} times as long. T must be later than this time.`];
+}
+function early(_, lean) {
+  const { at } = lastTime('early', lean); need('early', lean, 'PeriodicSolutionOn (Ico 0 T)');
+  const E = energy(WIND), end = 9, X = (t) => 14 + (280 * t) / end, rows = [1, 0.5].map((nu, i) => ({ nu, t: at(E, nu), y: 46 + i * 74 })); if (rows.some((r) => r.t >= end)) refuse('early')('the time does not fit on the line');
+  const body = rows.map(({ nu, t, y }) => text(8, y - 26, `E = ${said(E)}, ν = ${nu}`, 'num', 'start') + lineTo([[X(0), y], [X(t), y]], 'line strong') + lineTo([[X(t), y], [X(end), y]], 'line dash') + lineTo([[X(0), y - 5], [X(0), y + 5]], 'line') + dot(X(t), y) + text(X(0), y + 20, '0') + text(n1(X(t)), y + 20, said(t)) + text(310, y + 20, 't', 'num')).join('')
+    + lineTo([[14, 166], [50, 166]], 'line strong') + text(58, 171, 'trouble is not excluded', '', 'start') + lineTo([[14, 188], [50, 188]], 'line dash') + text(58, 193, 'trouble cannot begin here', '', 'start');
+  return [320, 202, `Two lines of time. ${rows.map(({ nu, t }) => `For E = ${said(E)} and ν = ${nu}, trouble is not excluded from 0 to ${said(t)}, and it cannot begin later`).join('. ')}.`, body,
+    'What the theorem says about any flow with these two numbers. The dot is the time from the Lean, and it still belongs to the thick part. In the thick part there may be trouble or not: the theorem does not say.'];
+}
+
 export const resting = {
   boxes: { needs: [], draw: boxes }, wind: { needs: ['show'], shows: ['start', 'later'], draw: wind },
   fades: { needs: [], draw: fades }, stripes: { needs: [], draw: stripes },
+  windy: { needs: [], draw: windy }, cubed: { needs: [], draw: cubed }, early: { needs: [], draw: early },
 };

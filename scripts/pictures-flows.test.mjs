@@ -44,6 +44,7 @@ test('time 0 is in or out as the Lean says', () => {
 });
 test('a set of times: the ends are read from the Lean, and an example of J is called one', () => {
   for (const [s, want] of [['PeriodicSolutionOn (Icc 0 T) nu', { to: 'T', last: true }], ['∀ t ∈ Ico 0 T, P', { to: 'T', last: false }], ["(Icc 0 T') nu", { to: "T'", last: true }], ['∀ x, ∀ t ∈ J, P', { J: true, last: true }], ['(univ ×ˢ J)', { J: true, last: true }], ['x i ∈ Ico (0 : ℝ) 1', null], ['∀ t ≥ 0, P', null]]) assert.deepEqual(timesIn(s), want, s);
+  assert.match(cardPicture({ type: 'timeaxis', rows: [['v', 'PeriodicSolutionOn (Ico 0 T)'], ['w', 'NavierStokesExistenceAndSmoothnessPeriodic nu']] }, 'PeriodicSolutionOn (Ico 0 T) nu → NavierStokesExistenceAndSmoothnessPeriodic nu'), /v: the times from 0 to T, but not T itself\. w: time 0 and every later time\./);
   const draw = (rows, text) => cardPicture({ type: 'timeaxis', rows }, text), count = (m, s) => m.split(s).length - 1;
   const claim = "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p) : ∃ T' > T, ∃ v' p', PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧ ∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t", two = [['v and p', 'PeriodicSolutionOn (Ico 0 T)'], ["v' and p'", "PeriodicSolutionOn (Icc 0 T')"]];
   const m = draw(two, claim); assert.match(m, /<figcaption>v and p: the times from 0 to T, but not T itself\. v(?:'|&#39;) and p(?:'|&#39;): the times from 0 to T(?:'|&#39;), with T/); assert.equal(count(m, '<circle class="out"'), 1);
