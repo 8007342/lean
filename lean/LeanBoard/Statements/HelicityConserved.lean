@@ -5,7 +5,7 @@ import LeanBoard.Defs.PeriodicSolutionOn
 /-!
 # Statement: the helicity of a periodic flow in space without friction does not change
 
-Proposed: not yet in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`. Known mathematics (Moreau 1961, Moffatt
+Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`. Known mathematics (Moreau 1961, Moffatt
 1969). Stated for this project, with the definitions of the Clay statements in dimension 3, a set of times and
 viscosity 0. This is not the prize problem, which is about viscosity above 0. It is a law for a smooth flow that is
 given; it does not say how long a smooth flow lasts.
