@@ -232,11 +232,16 @@
       "module": "Erdos835Known",
       "decl": "Erdos835.johnsonGraph_2k_k_chromaticNumber_known_cases",
       "elsewhere": {
-        "formal": "part",
-        "searched": "2026-12-23",
-        "text": "A Lean proof elsewhere covers every k > 2 where k + 1 is not prime: here k = 3, 5, 7 and 8. For k = 4 and k = 6 we found no other Lean proof in our search of 23 December 2026. Pull requests of March 2026 marked all six as proved, but they contain no proof.",
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "The same theorem was proved in Lean before us. The project veles has all six cases, with the same statement, and its files are dated 1 October 2026. It also settles k = 9, 10, 11, 13, 14 and 15. Our search of 23 December missed it, and this page said that we knew no other proof for k = 4 and k = 6. That was wrong. Another project covers every k > 2 where k + 1 is not prime. Pull requests of March 2026 marked all six cases as proved, but they contain no proof.",
         "made": "Written here from the bare statement. A cloud model (Claude) planned it, a search program found the case trees for k = 4 and 6, and Lean checks those trees. Cloud agents proved the remaining lemmas except one, which Lean’s own tactics closed. Local models proved none of the lemmas.",
         "links": [
+          {
+            "label": "veles: the known cases",
+            "url": "https://github.com/ibrahimmian36/veles/blob/e95e7b2603/Veles/Results.lean#L112",
+            "note": "All six cases, by large tables of cases that Lean checks. Apache-2.0. We read the statement, found no gap (“sorry”) in its proof files, and did not build it."
+          },
           {
             "label": "stokes/erdos835-palomar",
             "url": "https://github.com/stokes/erdos835-palomar/tree/3a8d4cb348203b172c050917eaf1fa03679f002f",
