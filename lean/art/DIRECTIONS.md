@@ -61,6 +61,8 @@ Every picture stands beside a proof that a machine has checked. A beautiful pict
 
 - `fermat-right-triangle`. The theorem: x⁴ − y⁴ is never a square, for whole numbers other than 0. Five right triangles, each smaller, **not scaled copies of one
   shape**: the descent gives a new triangle, not a smaller print of the old one. The row ends.
+  Use these sides, computed and checked in Lean by Big Pickle (`work/4125-smal`, `Vacuity/Triangles.lean`): 20-21-29, 7-24-25, 8-15-17, 5-12-13, 3-4-5, all at one scale.
+  Their areas are 210, 84, 60, 30 and 6, so each is smaller than the one before, and none is a square. They illustrate; they are not a real descent.
 - `schur-fermat-mod-p`. A dial with 11 marks, exactly even. Three pegs on marks, one red thread around them. The colour belongs to the thread. No numerals.
 - `mathlib-sperner`. Use `mathlib-sperner/layout.json`. It is computed and checked: 15 studs, 16 tiles, three tiles with all colours, the tile of Mācron and the
   way of its thread. Render the studs and the tiles; paint the light, the room and the two friends.

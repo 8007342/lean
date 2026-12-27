@@ -206,8 +206,11 @@ export const origin = (id) => `<span class="origin o-${id}" title="${esc(ORIGIN[
 
 // `assets`: more files for one page, such as ['/findings.css', '/graph.js'].
 // A page with a painting names its licence in the footer: lean/art/LICENCE.md. Computed drawings are not meant.
-const PAINTED = ' Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.';
-export const withLicence = (body) => (body.includes('<img src="/art/') ? body.replace('</p></footer>', `${PAINTED}</p></footer>`) : body);
+const PAINTED = 'Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.';
+export function withLicence(body) {
+  if (!body.includes('<img src="/art/')) return body;
+  return body.includes('</p></footer>') ? body.replace('</p></footer>', ` ${PAINTED}</p></footer>`) : `${body}\n<footer><p>${PAINTED}</p></footer>`;
+}
 
 export function shell({ title, description, body, current = '', style = '', themed = false, assets = [] }) {
   return `<!DOCTYPE html>
