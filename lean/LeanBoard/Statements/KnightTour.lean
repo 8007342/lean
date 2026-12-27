@@ -6,9 +6,12 @@ import LeanBoard.Defs.KnightTour
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics, not new. Stated for this project, with the definitions in `LeanBoard/Defs/KnightTour.lean`.
 
-Prior art: part 1 is known as Schwenk's theorem (A. J. Schwenk, 1991). We have not opened his paper. In the prover
-Isabelle, Lukas Koller proved the existence of tours when both sides are at least 5: an open tour always, and a closed
-one if the number of squares is even (Archive of Formal Proofs, January 2022).
+Prior art: part 1 is known as Schwenk's theorem (A. J. Schwenk, 1991). We have not opened his paper. We compared part 1
+with Theorem 1.1 of arXiv 1202.5291, which quotes it. In the prover Isabelle, Lukas Koller proved the existence of tours
+when both sides are at least 5: an open tour always, and a closed one if the number of squares is even (Archive of
+Formal Proofs, January 2022). In Lean, matheus-fsc/KnightMove glues closed tours together (December 2026), and does not
+show that there is one on large boards. We found no proof of parts 1 and 2 in Lean on 27 December 2026. The places
+searched are listed in `research/lean/boards-prior-art.md`.
 -/
 
 namespace KnightTour
