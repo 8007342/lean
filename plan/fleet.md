@@ -145,3 +145,20 @@ Released since 01:34: an example for every statement, credits for earlier Lean p
 | Claude | The criterion of Beale, Kato and Majda for flows that repeat in space: a plan, then the proof | `work/4086-bkmc`, `plan/bkm-3d.md` | see the plan |
 
 At 03:18 Codex and Antigravity were idle at their prompts: a message does not wake them, the operator has to type.
+
+## State, 2026-12-27, 05:10 UTC (34 theorems live, 34 of 34 kernel-checked, 0 read by a person)
+
+Live since 03:50: the spin criterion (`ns-space-spin`), clearer cards, and credits for earlier proofs in Lean, Isabelle, Rocq, HOL Light, Metamath and Mizar
+(`research/lean/prior-art-other-provers.md`). No entry says "none found" any more.
+
+| Goal | State | Who, next |
+|---|---|---|
+| **Friction fades to zero** (`plan/ns-after-bkm.md`) | V1 to V5 proved: Antigravity `2b2ff82`, Claude `383a01d` | Claude's prover joins them on `work/4100-flow`, with tests and proposed board statements; Codex attacks them |
+| **Helicity is conserved** without friction | Proved with tests, `work/4097-heli` `4df1fe3`; no earlier formal proof found (`research/lean/helicity-prior-art.md`) | Antigravity attacks it |
+| Flows that do not depend on height | An idea: candidate (d) | Antigravity plans it |
+| **Reductions**: A reduces to B, B in P, so A in P (`plan/p-reductions.md`) | The growth lemma is proved and merged (`lean/LeanBoard/PNP/Reductions.lean`) | Copilot: the handoff, then the theorem |
+| The swarm works only on open questions (`openspec/changes/swarm-live-work`) | 1.1 to 1.3 done and merged | Codex: 2.1 to 2.7, then a new swarm run |
+| **A standard Proof Format** for all theorem pages, with a theme for each proof | Being designed on `work/4093-prff` | Claude designs; an agent on another computer builds it (operator, 2026-12-27) |
+| The parity test, `work/4060-ptst` | Nothing pushed | Big Pickle, if there is allowance |
+
+A theorem goes on the board only after: a search for earlier proofs, an attack by an AI of another make, the full kernel check, and its cards.

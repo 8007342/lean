@@ -24,6 +24,7 @@
 - [x] 2b.5 Focus, marks by ear, contrast of the pictures
 - [x] 2b.6 Pictures for the box, the steepness, the place of a power and the start of a slow flow. No picture where it would mislead: a real number that is no fraction, smoothness, measurability, a constant function, any complete normed space
 - [x] 2b.8 "Is there anything like this?" on the card of the whole claim and on the theorem page, from `lean/human/examples.json`; notes 1 to 5 of `research/lean/vacuity.md` on the cards where they matter
+- [x] 2b.9 Cards and pictures for the helicity and for friction that goes to 0: `corkscrew`, `links`, `layers`, `apart`, `rate`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

@@ -52,9 +52,9 @@ function saddle({ at }) {
 }
 
 function oneforall({ letter, over, examples }, lean) {
-  const no = refuse('oneforall'), alone = (s) => `(?<![\\p{L}])${s}(?![\\p{L}])`;
+  const no = refuse('oneforall'), alone = (s) => `(?<![\\p{L}])${s === 'ν' ? '(?:ν|nu)' : s}(?![\\p{L}])`; // Lean’s name for the viscosity is nu
   if (![letter, over].every((s) => /^\p{L}$/u.test(s))) no('"letter" and "over" must each be one letter');
-  if (!new RegExp(`∃[^,∀]*${alone(letter)}[^,∀]*,\\s*∀[^,]*?${alone(over)}`, 'u').test(lean)) no(`“∃ ${letter} …, ∀ ${over}” is not in this Lean`);
+  if (!new RegExp(`∃[^,∀]*${alone(letter)}[^,∀]*,\\s*\\(?∀[^,]*?${alone(over)}`, 'u').test(lean)) no(`“∃ ${letter} …, ∀ ${over}” is not in this Lean`);
   if (!Array.isArray(examples) || examples.length !== 3 || examples.some((s) => typeof s !== 'string' || !s || s.length > 11)) no('"examples" must be three short texts, up to 11 letters');
   const cx = (i) => 58 + i * 102, w = 92, low = (y) => examples.map((s, i) => cell(cx(i) - w / 2, y, w, 32, s, 'in')).join('');
   return [320, 238, `Above, one ${letter} for all three examples. Below, each example has its own ${letter}.`, text(6, 16, `the claim: one ${letter} for every ${over}`, 'num', 'start') + cell(cx(1) - 24, 26, 48, 32, letter, 'hit') + upTo(3).map((i) => `<path class="line" d="M${cx(1)} 58 L${cx(i)} 78"/>`).join('') + low(78)
