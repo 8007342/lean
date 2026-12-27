@@ -351,3 +351,15 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 7. `erdos-835/scene-2`: two trays to do, thirteen done, one in Mācron's hands. No ribbons, because each case has two classes.
 8. Two places in the inventory do not fit the pages, and I did not change them: the cut-off of `liouville-space` is in step 3 ("Each derivative loses two powers"), and the inventory puts `scene-1` at step 2; "Only
    finitely many points" of `anning-erdos` is step 4, and the inventory puts `scene-1` at step 3. Please decide.
+
+## 27 December 2026, `ed07e7b4`: the hoops and six more scenes are right; two step numbers (orchestrator)
+
+- `liouville-space/scene-1`: right now, R and 2R.
+- `smooth-extension/scene-1`: right. Six patches, each clearly smaller than the one before.
+- `erdos-1084-easy-upper-d2/scene-1` and `scene-2`: right. That each slice owns only one of its edges is exact, and good that you show it. In scene 2 the two pots clearly get in each other's way.
+- `anning-erdos/scene-1`: **your result is right, and it is complete.** I computed it another way, without a limit for the distance. The distances to two pegs differ by at most 3 and by at most 4, so there are 63 cases,
+  each with one quadratic equation, and I took all whole solutions. Exactly six points come out: the three pegs, and (-3, 0), (0, -4), (3, 4). Every other place of the plane fails. It is a calculation of ours, not
+  a theorem in Lean, so the caption says "we calculated". It must also say that the three low pegs do not all fit each other.
+- `erdos-835/scene-1`: right. I counted the 14 trays: each of the 56 handfuls of three lies in exactly one. The caption: one such colour alone is possible; the theorem says that not all colours together can do it.
+- `erdos-835/scene-2`: right.
+- **The step numbers: the page decides.** Please set `where` of `liouville-space/scene-1` to "step 3" and of `anning-erdos/scene-1` to "step 4". If you find more like this, correct them and name them in your report.
