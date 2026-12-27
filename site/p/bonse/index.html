@@ -56,12 +56,12 @@
 <p>Check it at: <a href="https://arxiv.org/abs/2506.08256">King and Pambuccian, 2025</a>; <a href="https://doi.org/10.1007/BF01454264">P. Wolfskehl, 1901</a>; <a href="https://en.wikipedia.org/wiki/Bonse%27s_inequality">Wikipedia: Bonse’s inequality</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Antigravity, an AI of Google, proposed it and sketched the proof with pigeonholes. Claude, an AI of Anthropic, proved it in Lean, and found a shorter second proof with Bertrand’s postulate. Codex, an AI of OpenAI, attacked it and found no gap. It read the files and did not run Lean.</p>
-<p>Other Lean proofs: A stronger inequality was proved in Lean before us, in the project thatnealpatel/proofs, public by 21 October 2026. From the prime 13 on, it has the cube where Bonse has the square. Another theorem in that file gives the fact about 30 for all numbers above 60. That file does not name the number 30 or Schatunowsky. Ours adds Bonse’s own form, the number 30, and a proof with pigeonholes. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: Both halves were proved in Lean before us, in Meta’s project atlas-lean: Bonse’s inequality, dated 5 October 2026, and the full list of the numbers like 30, dated 22 November 2026. We missed them at first, because we had not searched that project. A stronger inequality, with the cube where Bonse has the square, is in the project thatnealpatel/proofs, public by 21 October 2026, and later in atlas-lean too. Ours adds a proof with pigeonholes. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
-<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>e6ca35fee79c9b3c10a7e8d0d1762e38dfceb966f721935782c5bdcfba7e5a6c</code></dd></div>
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>2ebd3993b7f4887511275344d7e460eb42f472a6dafdefc27021937a09c4043a</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 14:55 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:43 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -177,7 +177,7 @@
 <p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (15 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#bonse">Walk through the whole graph</a>, with 2 theorems from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take the number 30. Seven numbers between 1 and 30 have no common factor with it: 7, 11, 13, 17, 19, 23 and 29. All seven are primes. <strong>No number larger than 30 has this property.</strong></p>
 <p>This is known mathematics. S. Schatunowsky proved it in 1893, <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-king" title="Paper or source: King and Pambuccian, 2025">as a later paper reports</button>. P. Wolfskehl proved it in 1901, <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-list" title="Paper or source: The ten numbers in the OEIS">with the full list</button>. The reason behind it is an inequality, and the theorem states that too. The inequality is by H. Bonse, 1907. We could not open any of these three papers.</p>
-<p>In Lean it was not new either. <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-patel" title="Paper or source: A stronger inequality in Lean">Another project</button> has a stronger inequality for large primes, public by 21 October 2026. We read it and did not build it. It does not name the number 30.</p>
+<p>In Lean it was not new either. Meta's project atlas-lean has <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-atlas" title="Paper or source: Bonse's inequality in atlas-lean">the inequality</button>, dated 5 October 2026, and <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-atlas-30" title="Paper or source: The numbers like 30 in atlas-lean">the fact about 30</button>, dated 22 November 2026. We missed both at first, because we had not searched that project. <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-patel" title="Paper or source: A stronger inequality in Lean">Another project</button> has a stronger inequality for large primes, public by 21 October 2026. We read these files and did not build them.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
 <ol class="proof"><li class="pstep" id="proof-1"><h3>Thirty, and then sixty <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
 <p>The prime factors of 30 are 2, 3 and 5. So a number has no common factor with 30 if none of these three divides it. The smallest such number that is not a prime is <math><mrow><mn>7</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>49</mn></mrow></math>. And 49 is larger than 30.</p>
@@ -518,8 +518,8 @@
 <div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
 <tr><td>27 December 2026, 13:39 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/8a864962c4e4eff3251d9d8f4b108613f60e7a5b">8a86496</a></td></tr>
 <tr><td>27 December 2026, 13:45 UTC</td><td>No gaps of its own left in <code>Inequality</code></td><td><a href="https://github.com/8007342/lean/commit/2d06b9f0f407deb406ab349a31bd42a57da0d9db">2d06b9f</a></td></tr>
-<tr><td>27 December 2026, 14:26 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/1a5cf4be1bb7c478f42f3c4eb0901c65d153f265">1a5cf4b</a></td></tr>
 <tr><td>27 December 2026, 14:41 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/0a140ae79138b398a28177cdf9b097dd162e881a">0a140ae</a></td></tr>
+<tr><td>27 December 2026, 15:41 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/f51547468618595c745985def8035b5cb3de6604">f515474</a></td></tr>
 </tbody></table></div>
 <p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
 <h3 id="records">What else was kept</h3>
@@ -536,9 +536,11 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-stronger">A stronger result is proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Antigravity, an AI of Google, proposed it and sketched the proof with pigeonholes. Claude, an AI of Anthropic, proved it in Lean, and found a shorter second proof with Bertrand’s postulate. Codex, an AI of OpenAI, attacked it and found no gap. It read the files and did not run Lean.</p>
-<p><strong>Elsewhere.</strong> A stronger inequality was proved in Lean before us, in the project thatnealpatel/proofs, public by 21 October 2026. From the prime 13 on, it has the cube where Bonse has the square. Another theorem in that file gives the fact about 30 for all numbers above 60. That file does not name the number 30 or Schatunowsky. Ours adds Bonse’s own form, the number 30, and a proof with pigeonholes.</p>
+<p><strong>Elsewhere.</strong> Both halves were proved in Lean before us, in Meta’s project atlas-lean: Bonse’s inequality, dated 5 October 2026, and the full list of the numbers like 30, dated 22 November 2026. We missed them at first, because we had not searched that project. A stronger inequality, with the cube where Bonse has the square, is in the project thatnealpatel/proofs, public by 21 October 2026, and later in atlas-lean too. Ours adds a proof with pigeonholes.</p>
 <p class="small">Searched on 27 December 2026.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74">A stronger inequality in Lean</a>. cube_le_primorial, and further down the theorem named conjecture. We read the file and did not build it. How both compare with ours, we worked out on paper.</li>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/BonseInequality.lean">Bonse’s inequality, in atlas-lean</a>. bonse_inequality, the same as ours. We read it and did not build it.</li>
+<li><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/Schatunowsky.lean">The numbers like 30, in atlas-lean</a>. nat_schatunowsky: the full list 2, 3, 4, 6, 8, 12, 18, 24, 30. We read it and did not build it.</li>
+<li><a href="https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74">A stronger inequality in Lean</a>. cube_le_primorial, and further down the theorem named conjecture. We read the file and did not build it. How both compare with ours, we worked out on paper.</li>
 <li><a href="https://arxiv.org/abs/2506.08256">King and Pambuccian, 2025</a>. Names Schatunowsky, 1893. We read it.</li>
 <li><a href="https://oeis.org/A048597">OEIS A048597</a>. The ten numbers, with Schatunowsky and Wolfskehl. We read it.</li>
 <li><a href="https://doi.org/10.1007/BF01454264">P. Wolfskehl, 1901</a>. Two pages in Mathematische Annalen 54. We could not open them.</li>
@@ -546,7 +548,7 @@
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
-<div class="target" id="file-statement-Bonse"><p class="small"><a href="/blob/f327e1f420de8bc768377476af32a5fd70639a39.txt">The whole file as plain text</a></p>
+<div class="target" id="file-statement-Bonse"><p class="small"><a href="/blob/8312be5c1c75e0c60838851056b4d30518e4c0e4.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
 
 <span class="h3">/-!</span>
@@ -555,8 +557,9 @@
 <span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
 <span class="h3">Known mathematics, not new. Stated for this project. The fact about 30 is by S. Schatunowsky, 1893, as King and</span>
 <span class="h3">Pambuccian report (arXiv 2506.08256), and by P. Wolfskehl, 1901. The inequality is by H. Bonse, 1907. We could not open</span>
-<span class="h3">these three papers. In Lean before us, and stronger for large numbers: `cube_le_primorial` and `conjecture` in</span>
-<span class="h3">`Proofs/NumberComplexity/A139555GcdPrimePower.lean` of https://github.com/thatnealpatel/proofs (public by 21 October</span>
+<span class="h3">these three papers. Both parts are in Lean before us, in https://github.com/facebookresearch/atlas-lean, folder</span>
+<span class="h3">`library/MathlibExt/NumberTheory`: `BonseInequality.lean` (5 October 2026) and `Schatunowsky.lean` (22 November 2026).</span>
+<span class="h3">Stronger for large numbers: https://github.com/thatnealpatel/proofs, `A139555GcdPrimePower.lean` (public by 21 October</span>
 <span class="h3">2026). More in `research/lean/bars-polynomial-prior-art.md`.</span>
 <span class="h3">-/</span>
 
@@ -690,6 +693,16 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-bonse-list-h" tabindex="-1" autofocus>The ten numbers in the OEIS</h3>
 
 <p>Sequence A048597: 1, 2, 3, 4, 6, 8, 12, 18, 24, 30. It names Schatunowsky and Wolfskehl, who proved it independently. We read the entry.</p><p><a href="https://oeis.org/A048597" target="_blank" rel="noopener">Open the source on oeis.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-bonse-atlas" role="dialog" aria-labelledby="pv-ref-paper-bonse-atlas-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bonse-atlas" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-bonse-atlas-h" tabindex="-1" autofocus>Bonse's inequality in atlas-lean</h3>
+
+<p><code>bonse_inequality</code>: from the prime 13 on, the square of a prime is less than the product of all smaller primes. We read it and did not build it.</p><p><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/BonseInequality.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-bonse-atlas-30" role="dialog" aria-labelledby="pv-ref-paper-bonse-atlas-30-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bonse-atlas-30" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-bonse-atlas-30-h" tabindex="-1" autofocus>The numbers like 30 in atlas-lean</h3>
+
+<p><code>nat_schatunowsky</code>: from 2 on, exactly 2, 3, 4, 6, 8, 12, 18, 24 and 30 have the property. We read it and did not build it.</p><p><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/NumberTheory/Schatunowsky.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-bonse-patel" role="dialog" aria-labelledby="pv-ref-paper-bonse-patel-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bonse-patel" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-bonse-patel-h" tabindex="-1" autofocus>A stronger inequality in Lean</h3>
