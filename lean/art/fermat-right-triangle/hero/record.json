@@ -1,0 +1,255 @@
+{
+ "theme": "fermat-right-triangle",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says that x⁴ − y⁴ is never a square for whole numbers other than 0; it follows that no right triangle with whole sides has a square number for its area.",
+ "standsFor": {
+  "the five wooden triangles": "right triangles with whole sides; the falling row stands for the descent, but these five are examples and not a real descent",
+  "the slate tile": "a square with a whole side",
+  "the tile does not match": "its side is 14 units at the scale of the triangles: area 196, and the largest triangle has 210. A tile of 15 has 225. So no whole tile has the area 210, and 14 is the nearest one below",
+  "the smallest triangle with nothing after it": "the row ends: whole numbers do not go down for ever"
+ },
+ "source": "lean/LeanBoard/Vacuity/Triangles.lean",
+ "blockout": {
+  "script": "lean/art/tools/blockout_fermat_right_triangle.py",
+  "sha256": "c776950c14e71f8f7fbdcd78a372f4e494265d60d79fc4f245136970365bc6fa",
+  "run": "blender-python lean/art/tools/blockout_fermat_right_triangle.py OUT_DIR",
+  "file": "lean/art/fermat-right-triangle/hero/layout.webp",
+  "layoutSha256": "4ca8a6efab6040f68cecd22f2653e3d09ad966771dae4aca133e991283bab4c6"
+ },
+ "counts": {
+  "triangles": 5,
+  "areas": [
+   210,
+   84,
+   60,
+   30,
+   6
+  ],
+  "shapes": 5,
+  "squareTiles": 1,
+  "trySquares": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "shavingsOnTheBench": 6,
+  "digits": 0,
+  "scale": "one: 0.036 m for one unit, for the triangles and the tile"
+ },
+ "onTheLayout": {
+  "triangles": [
+   {
+    "sides": [
+     20,
+     21,
+     29
+    ],
+    "area": 210,
+    "corners_px": [
+     [
+      94.4,
+      870.8
+     ],
+     [
+      569.2,
+      870.8
+     ],
+     [
+      595.0,
+      516.7
+     ]
+    ],
+    "width_px": 475,
+    "height_px": 354,
+    "corners_seen": 3,
+    "part_seen": 0.954
+   },
+   {
+    "sides": [
+     7,
+     24,
+     25
+    ],
+    "area": 84,
+    "corners_px": [
+     [
+      616.7,
+      870.8
+     ],
+     [
+      782.9,
+      870.8
+     ],
+     [
+      785.0,
+      472.5
+     ]
+    ],
+    "width_px": 166,
+    "height_px": 398,
+    "corners_seen": 3,
+    "part_seen": 1.0
+   },
+   {
+    "sides": [
+     8,
+     15,
+     17
+    ],
+    "area": 60,
+    "corners_px": [
+     [
+      830.3,
+      870.8
+     ],
+     [
+      1020.3,
+      870.8
+     ],
+     [
+      1002.1,
+      609.5
+     ]
+    ],
+    "width_px": 190,
+    "height_px": 261,
+    "corners_seen": 3,
+    "part_seen": 1.0
+   },
+   {
+    "sides": [
+     5,
+     12,
+     13
+    ],
+    "area": 30,
+    "corners_px": [
+     [
+      1067.7,
+      870.8
+     ],
+     [
+      1186.4,
+      870.8
+     ],
+     [
+      1160.5,
+      658.2
+     ]
+    ],
+    "width_px": 119,
+    "height_px": 213,
+    "corners_seen": 3,
+    "part_seen": 1.0
+   },
+   {
+    "sides": [
+     3,
+     4,
+     5
+    ],
+    "area": 6,
+    "corners_px": [
+     [
+      1233.9,
+      870.8
+     ],
+     [
+      1305.1,
+      870.8
+     ],
+     [
+      1293.3,
+      796.6
+     ]
+    ],
+    "width_px": 71,
+    "height_px": 74,
+    "corners_seen": 3,
+    "part_seen": 1.0
+   }
+  ],
+  "tile": {
+   "side": 14,
+   "area": 196,
+   "corners_px": [
+    [
+     164.0,
+     657.1
+    ],
+    [
+     480.7,
+     657.1
+    ],
+    [
+     495.4,
+     376.2
+    ],
+    [
+     193.1,
+     376.2
+    ]
+   ]
+  },
+  "size_px": [
+   1600,
+   1000
+  ],
+  "note": "Pixels of the 1600 by 1000 layout, y downwards. Corners of a triangle: front left, front right (the right angle), far. part_seen: share of the top face that no other object covers, from rays sent by the camera."
+ },
+ "mustBeTrue": [
+  {
+   "what": "Five triangles",
+   "layout": "yes, counted by the script and by eye",
+   "painting": null
+  },
+  {
+   "what": "Each has a right angle",
+   "layout": "yes, measured on the meshes",
+   "painting": null
+  },
+  {
+   "what": "Each is strictly smaller than the one before",
+   "layout": "yes, by area: 210, 84, 60, 30, 6. The second is narrow but taller than the first (24 against 21)",
+   "painting": null
+  },
+  {
+   "what": "Not scaled copies of one shape",
+   "layout": "yes, five different ratios of the legs",
+   "painting": null
+  },
+  {
+   "what": "One square tile",
+   "layout": "yes, four equal sides, measured on the mesh",
+   "painting": null
+  },
+  {
+   "what": "The row ends, there is a smallest one",
+   "layout": "yes, Mācron and the try square stand after it",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the painting over the layout. Each corner of a triangle must be within 8 pixels of corners_px (at 1600 px wide). A sixth triangle, a second tile, a missing or a covered smallest triangle rejects the candidate. If the model bends the triangles, lay the rendered triangles and the tile over the painting (DIRECTIONS.md, rule 4).",
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/fermat-right-triangle/hero/layout.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, visible wood grain. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the carpenter's corner of an old wooden workshop in the morning, with dusty soft sunbeams from the small window, plank walls and a dark oak workbench. In one row on the workbench lie exactly five flat plain wooden right triangles of pale maple, with straight sharp edges and sharp corners. From left to right: a very large wide one, a tall narrow one, a middle one, a small one, and a tiny one at the end. They have five different shapes, exactly the outlines of picture 2. The bench between them is empty. On the left behind the bench stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail. It wears a loose cream tunic with teal stepped trim and over it a brown leather carpenter's apron. It holds exactly one flat square tile of blue-grey slate by its far edge with both hands, over the largest triangle, and looks down at it. The tile covers a part of the long slanting edge; all three corners of the triangle stay visible. On the right on the bench stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. With one hand it touches a small try square with a dark wooden handle and a thin steel blade, which lies against the right angle of the tiny last triangle. The tiny triangle stays plainly visible. Behind the row on the bench lie one wooden hand plane and a few curled wood shavings. On a low side bench by the wall stand two green plants in terracotta pots, a glass jar with chisels, a mallet and a coil of rope. No other triangles, no other tiles, no writing, no marks on the wood, no ruler, no stairs, no candle, no book, no crown.",
+   "negative_prompt": "sixth triangle, extra triangles, missing triangle, triangles of the same shape, rounded corners, holes in the triangles, set squares on the wall, second tile, round tile, triangular floor tiles, staircase, steps, ladder, candle, book, quill, paper, digits, numbers, letters, text, ruler marks, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  }
+ ],
+ "candidates": []
+}

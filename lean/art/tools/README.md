@@ -22,6 +22,8 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
   `findings` and `graph`, one function each, with the counts asserted. `blender-python lean/art/tools/blockout_classics.py
   <folder> <scene ...>` renders the colour pass, which `lean/art/workflows/qwen-edit-layout.json` paints. The layout of each
   chosen picture is `lean/art/<problem>/layout.webp`; the prompts and seeds are in `lean/art/candidates.json`.
+- `blockout_fermat_right_triangle.py`: the hero of `fermat-right-triangle`: five right triangles and one tile at one scale. It measures the meshes,
+  checks with rays that every corner is seen, and writes `counts.json`. Words, seeds and counts: `lean/art/fermat-right-triangle/hero/record.json`.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.
