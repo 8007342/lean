@@ -5,7 +5,7 @@ import LeanBoard.NS3D.TimeSet
 # DRAFT: smooth periodic flows without friction in the plane exist for all times
 
 **Status: DRAFT, not trusted.** The proposed statement is `plane_euler_global`. The milestones `E1` to `E8` have `sorry`
-here; the end proof from them has none. `E1` to `E3` are proved in `LeanBoard/Euler2D/Local.lean`.
+here; all of them, and the end proof, are proved without `sorry` in `LeanBoard/Euler2D/`.
 Plan: `plan/euler-2d.md`. Known mathematics (Wolibner 1933). It says nothing about space.
 
 Clay's definition is used with `nu = 0`. It asks `nu` for nothing: `0 • Δ v` is 0, and what is left is Euler's equation
