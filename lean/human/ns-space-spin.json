@@ -123,7 +123,7 @@
      "here": "This statement uses it only for all times from 0 up to some end, and 0 is always in."
     }
    ],
-   "ask": "Is it right to take Clay’s conditions for the times in J only, and to change nothing else?"
+   "ask": "Are these Clay’s conditions, with the times in J in the place of all times, and with nothing else changed?"
   },
   {
    "kind": "definition",
@@ -380,14 +380,14 @@
     {
      "words": "(Ico 0 T)",
      "text": "The time $T$ is left out.",
-     "here": "So the flow may go wrong as $t$ comes near $T$. The theorem says when it does not."
+     "here": "So the flow may go wrong as $t$ comes near $T$. The theorem gives a condition under which it does not."
     }
    ],
    "ask": "Is the solution given for all times from 0 up to T, and is nothing assumed about the time T itself?"
   },
   {
    "kind": "piece",
-   "title": "A limit with a finite total",
+   "title": "A bound with a finite total",
    "math": "Let [[a|$b$ be a function of time]] that is [[b|integrable]] on [[c|$0 \\le t < T$.]]",
    "lean": {
     "from": "statement",
@@ -412,18 +412,17 @@
   },
   {
    "kind": "piece",
-   "title": "The spin stays below it",
-   "math": "[[a|At every time $0 \\le t < T$]] and [[b|every place $x$,]] [[c|the length of $\\operatorname{curl} v$]] is [[d|at most $b(t)$.]]",
+   "title": "The spin is at most b(t)",
+   "math": "[[a|At every time $0 \\le t < T$]] and [[b|every place $x$,]] [[c|the length of $\\operatorname{curl} v$ is at most $b(t)$.]]",
    "lean": {
     "from": "statement",
     "mark": {
      "a": "(hω : [[∀ t ∈ Ico 0 T,]]",
      "b": "∀ t ∈ Ico 0 T, [[∀ x,]] ‖curl",
-     "c": "‖curl (v · t) x‖",
-     "d": "≤ b t)"
+     "c": "‖curl (v · t) x‖ ≤ b t"
     }
    },
-   "explain": "`curl (v · t) x` is the curl at the place $x$, with the time $t$ held fixed. The double bars give its length. At one time, the same number $b(t)$ serves for all places.",
+   "explain": "`curl (v · t) x` is the curl at the place $x$, with the time $t$ held fixed. The double bars give its length, which our words call the spin. At one time, the same number $b(t)$ serves for all places.",
    "picture": {
     "type": "roof"
    },
@@ -434,7 +433,7 @@
      "here": "For a flow with friction, whether there always is such a $b$ is not settled. The theorem does not claim it."
     }
    ],
-   "ask": "Must the spin stay below b(t) at every place at once, and at every time before T?"
+   "ask": "Must the spin be at most b(t) at every place, and at every time before T?"
   },
   {
    "kind": "piece",
@@ -502,7 +501,7 @@
      "here": "The equation has only the gradient of the pressure. So $p$ and $p'$ may differ by a number that depends on the time."
     }
    ],
-   "ask": "Is it enough that the velocity stays the same before T, and that nothing is said about the pressure?"
+   "ask": "Are only the velocities said to be the same before T, with nothing said about the pressures?"
   },
   {
    "kind": "whole",
@@ -537,7 +536,7 @@
     },
     {
      "words": "∃ T' > T",
-     "text": "It has one direction only.",
+     "text": "The claim goes in one direction only.",
      "here": "It does not say what the spin does if the flow goes on. That it then stays bounded up to $T$ is easy, and is not claimed here."
     }
    ],

@@ -32,7 +32,7 @@ function stacks({ input }, lean) {
   need('stacks', lean, '(Computability.encodingList Bool).encode', 'Computability.encodingBoolBool.encode'); const s = bits('stacks', input), n = s.length;
   if (n < 2 || n > 5) refuse('stacks')('"input" needs two to five bits');
   const base = 24 + 5 * 28, stack = (x, list, cls, name) => list.map((b, i) => cell(x, base - (list.length - i) * 28, 36, 26, b, cls)).join('') + `<path class="line strong" d="M${x - 5} ${base + 2} H${x + 41}"/>` + text(x + 18, base + 20, name), yes = firstBit(input) ? '1' : '0';
-  return [320, base + 46, `Before: the input ${input} is on the first stack, with its first bit on top. After: only the answer ${yes} is on the last stack.`,
+  return [320, base + 46, `Before: the input ${input} is on the input stack, with its first bit on top. After: only the answer ${yes} is on the output stack.`,
     text(66, 16, 'at the start', 'num') + text(254, 16, 'at the end', 'num') + stack(16, s, 'in', 'input') + stack(80, [], 'in', 'output') + stack(204, [], 'in', 'input') + stack(268, [yes], 'hit', 'output') + arrow(136, base - 40, 184) + text(160, base - 52, 'steps') + text(66, base + 40, `${n} bits`) + text(254, base + 40, `the answer ${yes === '1' ? 'yes' : 'no'}`),
     `A machine for the question “is the first bit 1?”, with the input ${input}. The first bit is on top. A machine may have more stacks. At the end all are empty but the one with the answer: 1 for yes, 0 for no.`];
 }

@@ -49,7 +49,7 @@
     { "words": "PeriodicSolutionOn", "text": "This is a condition on a given $v$ and $p$. It does not say that there is a solution.", "here": "Whether there is one is a matter for the theorem, not for the definition." },
     { "words": "(J : Set ℝ)", "text": "The definition allows any set of times, also a strange one.", "here": "This statement uses it only for all times from 0 up to some end, and 0 is always in." }
    ],
-   "ask": "Is it right to take Clay’s conditions for the times in J only, and to change nothing else?"
+   "ask": "Are these Clay’s conditions, with the times in J in the place of all times, and with nothing else changed?"
   },
   {
    "kind": "definition",
@@ -141,8 +141,8 @@
   {
    "kind": "piece",
    "title": "The assumption: a bound",
-   "math": "There is [[a|one number $E$ for all times $0 \\le t < T$:]] [[b|the integral]] of [[c|the squared size of the gradient of $v$]] is [[d|at most $E$.]]",
-   "lean": { "from": "statement", "mark": { "a": "(hbound : ∃ E : ℝ, ∀ t ∈ Ico 0 T,", "b": "(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1},", "c": "‖fderiv ℝ (v · t) x‖ ^ 2)", "d": "≤ E)" } },
+   "math": "There is [[a|one number $E$ for all times $0 \\le t < T$:]] [[b|the integral]] of [[c|the squared size of the gradient of $v$]] is [[a|at most $E$.]]",
+   "lean": { "from": "statement", "mark": { "a": ["(hbound : ∃ E : ℝ, ∀ t ∈ Ico 0 T,", "≤ E)"], "b": "(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1},", "c": "‖fderiv ℝ (v · t) x‖ ^ 2)" } },
    "explain": "`∫ x in S, …` is the integral over the places $x$ in $S$. The double bars give the size of a vector or of a linear map. `fderiv ℝ (v · t) x` is the derivative of $v$ in the place, at the time $t$.",
    "picture": {"type": "timeaxis", "rows": [["one bound E", "∀ t ∈ Ico 0 T, (∫ x in"]]},
    "miss": [
@@ -186,7 +186,7 @@
    "miss": [
     { "words": "v' x t = v x t", "text": "Only the velocity is compared, not the pressure.", "here": "The equation has only the gradient of the pressure. So $p$ and $p'$ may differ by a number that depends on the time." }
    ],
-   "ask": "Is it enough that the velocity stays the same before T, and that nothing is said about the pressure?"
+   "ask": "Are only the velocities said to be the same before T, with nothing said about the pressures?"
   },
   {
    "kind": "whole",

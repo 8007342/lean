@@ -7,8 +7,8 @@
   },
   "fermat-right-triangle": {
    "kind": "tested",
-   "words": "Yes: take x = 2, y = 1 and z = 3. Then x⁴ − y⁴ is 15 and z² is 9, so they differ.",
-   "tests": [{"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : (2 : ℤ) ^ 4 - 1 ^ 4 ≠ 3 ^ 2"}],
+   "words": "Yes: take x = 2, y = 1 and z = 3, none of them 0. Then x⁴ − y⁴ is 15 and z² is 9. With y = 0 the two can be equal: 2⁴ − 0⁴ = 4².",
+   "tests": [{"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : (2 : ℤ) ^ 4 - 1 ^ 4 ≠ 3 ^ 2"}, {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : (2 : ℤ) ^ 4 - 0 ^ 4 = 4 ^ 2"}],
    "picture": {"type": "grid", "to": 2}
   },
   "mertens-first": {
@@ -21,22 +21,22 @@
   },
   "mertens-third": {
    "kind": "none",
-   "words": "This needs no test. The claim has no condition: it says that one certain limit exists and is above 0."
+   "words": "This needs no test. The claim has no condition: it says that a limit exists and is above 0."
   },
   "erdos-889-v0-gt-1": {
    "kind": "tested",
-   "words": "Yes: take n = 5, which is none of the eight. The number after it is 6 = 2 · 3, and neither 2 nor 3 divides 5.",
+   "words": "Yes: take n = 5, which is not one of the eight exceptions. The number after it is 6 = 2 · 3, and neither 2 nor 3 divides 5.",
    "tests": [{"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : 1 < Erdos889.v₀ 5"}],
    "picture": {"type": "sup", "f": "newPrimes", "name": "v", "n": 5, "to": 10}
   },
   "erdos-269-infinite": {
    "kind": "tested",
-   "words": "Yes: take the primes that leave the remainder 1 after division by 4, so 5, 13, 17, 29 and so on. There are infinitely many of them, and 3 is not one of them.",
+   "words": "Yes: take the primes that leave the remainder 1 after division by 4, so 5, 13, 17, 29 and so on. There are infinitely many of them, and they are not all the primes: 3 is left out.",
    "tests": [{"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : Irrational (Erdos269.series {p : ℕ | p.Prime ∧ p ≡ 1 [MOD 4]})"}]
   },
   "erdos-835": {
    "kind": "tested",
-   "words": "Yes: take k = 3, so the subsets with 3 of 6 things. The number of colours they need is finite, and it is more than 4.",
+   "words": "Yes: take k = 3, so the 3-element subsets of 6 things. They need more than 4 colours. In Lean the number of colours could also be infinite, but here it is finite.",
    "tests": [{"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : 4 < (SimpleGraph.johnson (2 * 3) 3).chromaticNumber"}]
   },
   "erdos-1084-easy-upper-d2": {
@@ -47,7 +47,7 @@
   },
   "schur-fermat-mod-p": {
    "kind": "tested",
-   "words": "Yes: take n = 2. Modulo 3 there is no such solution, so N = 0 would be too small. There are always primes above N, because there are infinitely many primes.",
+   "words": "Yes: take n = 2. Modulo 3 there is no such solution, so N must be at least 3. There are always primes above N, because there are infinitely many primes.",
    "tests": [
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : ∃ p : ℕ, p.Prime ∧ ∃ x y z : ZMod p, x ≠ 0"},
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : ¬ ∃ x y z : ZMod 3, x ≠ 0"}
@@ -62,7 +62,7 @@
   },
   "zeta-classical-zero-free": {
    "kind": "tested",
-   "words": "Yes. However small c is, the region has points s with height 3 and ½ ≤ Re s < 1. The older fact, that ζ has no zero with Re s ≥ 1, does not reach them.",
+   "words": "Yes. However small c is, the region has points s with Im s = 3 and ½ ≤ Re s < 1. The older fact, that ζ has no zero with Re s ≥ 1, does not reach them.",
    "tests": [
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "theorem region_reaches_strip"},
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : ∃ s : ℂ, 1 / 2 ≤ s.re ∧ s.re < 1 ∧ riemannZeta s ≠ 0 := by obtain ⟨c, hc, h⟩ := ClassicalZeroFree.classical_zero_free_region"}
@@ -70,7 +70,7 @@
   },
   "zeta-zero-free-region": {
    "kind": "tested",
-   "words": "Yes. However small c is, the region has points s with height 3 and ½ ≤ Re s < 1. The older fact, that ζ has no zero with Re s ≥ 1, does not reach them.",
+   "words": "Yes. However small c is, the region has points s with Im s = 3 and ½ ≤ Re s < 1. The older fact, that ζ has no zero with Re s ≥ 1, does not reach them.",
    "tests": [
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "theorem region_reaches_strip"},
     {"file": "LeanBoard/Vacuity/NumberTheory.lean", "at": "example : ∃ s : ℂ, 1 / 2 ≤ s.re ∧ s.re < 1 ∧ riemannZeta s ≠ 0 := by obtain ⟨c, hc, h⟩ := ZeroFreeRegion.zero_free_region"}
@@ -90,7 +90,7 @@
   },
   "loomis-whitney": {
    "kind": "tested",
-   "words": "Yes: take a box with sides 1, 1 and 1, and let f, g and h be 1 on its shadows and 0 elsewhere. Then both sides are 1.",
+   "words": "Yes: take a box with sides 1, 1 and 1, and let f, g and h be 1 on its three shadows and 0 elsewhere. Then both sides are 1.",
    "tests": [{"file": "LeanBoard/Vacuity/Analysis.lean", "at": "example : (1 : ℝ≥0∞) ^ 2 ≤ 1 * 1 * 1"}]
   },
   "mathlib-sperner": {
@@ -110,7 +110,7 @@
   },
   "ns-energy-cancellation": {
    "kind": "tested",
-   "words": "Yes: take the wind u = (1 + x₂², 0) in the plane, and a smooth v that is 0 far away. The function under the integral is not 0 everywhere, so its positive and negative parts cancel.",
+   "words": "Yes: take u = (1 + x₂², 0) in the plane, and a smooth v that is 0 far away, but not everywhere. The function under the integral is not 0 everywhere, so its positive and negative parts cancel.",
    "tests": [{"file": "LeanBoard/Vacuity/Analysis.lean", "at": "example : ∫ x, inner ℝ (fderiv ℝ (blob 1) x (wind x)) (blob 1 x) = 0"}, {"file": "LeanBoard/Vacuity/Analysis.lean", "at": "theorem work_not_zero"}]
   },
   "ns-ladyzhenskaya": {
@@ -120,12 +120,12 @@
   },
   "ns-sobolev-six": {
    "kind": "tested",
-   "words": "Yes: take a smooth field that is (1, 0, 0) near the origin and 0 far away. The integral on the left is above 0 for it, so C must be above 0 too.",
+   "words": "Yes: take a smooth u that is (1, 0, 0) near the origin and 0 far away. The integral on the left is above 0 for it, so C must be above 0 too.",
    "tests": [{"file": "LeanBoard/Vacuity/Analysis.lean", "at": "example : ∃ C : ℝ, 0 < C ∧ ∫ x, ‖blob 2 x‖ ^ 6"}]
   },
   "ns-scaling": {
    "kind": "tested",
-   "words": "Yes: take ν = 1, ℓ = 2 and a vortex in the plane that spreads and slows down. Its energy is finite and not 0, so the last sentence is not 0 = 0 for it.",
+   "words": "Yes: take ν = 1, ℓ = 2 and a vortex in the plane that spreads and slows down. Its energy is finite and above 0. For an infinite energy the Lean would only say 0 = 0.",
    "tests": [
     {"file": "LeanBoard/Vacuity/Flows.lean", "at": "example : IsSolution 1 (fun t x => (2 : ℝ) • vortex"},
     {"file": "LeanBoard/Vacuity/Flows.lean", "at": "theorem vortex_solution"},
@@ -134,7 +134,7 @@
   },
   "ns-periodic-uniqueness": {
    "kind": "tested",
-   "words": "Yes: take a flow in the plane that starts as (sin 2πx₂, 0) and is slowed down by friction. With pressure 0 and with pressure 1 these are two solutions, and they have the same velocity.",
+   "words": "Yes: take ν = 1 and a flow in the plane that starts as (sin 2πx₂, 0) and is slowed down by friction. With pressure 0 and with pressure 1 these are two solutions, and they have the same velocity.",
    "tests": [{"file": "LeanBoard/Vacuity/Flows.lean", "at": "example : (fun (_ : Space 2) (_ : ℝ) => (0 : ℝ)) ≠ (fun _ _ => 1)"}, {"file": "LeanBoard/Vacuity/Flows.lean", "at": "theorem fading_periodic"}]
   },
   "ns-enstrophy-plane": {
@@ -154,22 +154,22 @@
   },
   "ns-space-continuation": {
    "kind": "tested",
-   "words": "Yes: take ν = 1 and a flow that starts as (sin 2πx₂, 0, 0). It has a smooth solution for a short time, and up to some T one number E bounds the total.",
+   "words": "Yes: take ν = 1 and a flow that starts as (sin 2πx₂, 0, 0). It has a smooth solution for a short time, and up to some T one number E bounds the integral of ‖∇v‖².",
    "tests": [{"file": "LeanBoard/NS3D/ContinuationTest.lean", "at": "theorem continuation_hypotheses_met"}]
   },
   "ns-space-slow": {
    "kind": "tested",
-   "words": "Yes, for every ν > 0: take the start (ε sin 2πx₂, 0, 0) with a small ε > 0. Any allowed start will do, once it is slowed down enough.",
+   "words": "Yes, for every ν > 0: take the start (ε sin 2πx₂, 0, 0) with a small ε > 0. Any allowed start will do, once it is scaled down enough.",
    "tests": [{"file": "LeanBoard/NS3D/SlowFlowTest.lean", "at": "theorem slow_not_const"}, {"file": "LeanBoard/NS3D/SlowFlowTest.lean", "at": "theorem slow_enough"}]
   },
   "ns-space-spin": {
    "kind": "tested",
-   "words": "Yes, for every ν ≥ 0: take the layers that start as (sin 2πx₂, 0, 0). They spin, and the size of their curl is never more than 2π. So b(t) = 2π will do.",
+   "words": "Yes, for every ν ≥ 0: take the flow in layers that starts as (sin 2πx₂, 0, 0). It spins, and the size of its curl is never more than 2π. So b(t) = 2π will do.",
    "tests": [{"file": "LeanBoard/BKM/CriterionTest.lean", "at": "theorem layers_solution"}, {"file": "LeanBoard/BKM/CriterionTest.lean", "at": "theorem curl_layers_le"}, {"file": "LeanBoard/BKM/CriterionTest.lean", "at": "theorem curl_layers_ne"}]
   },
   "p-in-np": {
    "kind": "tested",
-   "words": "Yes: take the question “is the first bit 1?”. It is in P, and its answer is yes for 10 and no for 01. So by the theorem it is in NP.",
+   "words": "Yes: take the question “is the first bit 1?”. It is in P. Its answer is yes for 10, and no for 01 and for the empty string.",
    "tests": [
     {
      "file": "LeanBoard/PNP/Test.lean",
