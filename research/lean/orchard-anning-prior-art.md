@@ -1,5 +1,8 @@
 # Hidden squares, whole-number distances and NP under union: who had it before us
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No hidden square there, and no bound like ours on whole-number distances.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 27 December 2026. **By:** a subagent of Claude, before any page was written. No second AI has checked this search yet.
 - **Searched for:** rows R, S and T of `research/lean/flow-candidates.md` (branch `work/4166-cand`).
 - **Row T, Anning and Erdős, in Lean: found.** `zblore/fc-anning-erdos` proves the same statement, by the same idea as our plan.

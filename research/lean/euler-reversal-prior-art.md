@@ -1,5 +1,8 @@
 # Prior Art Check: Time Reversal for Frictionless Flows (Row N)
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No flow backwards in time there, and no theorem on a flow that comes back.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 2026-12-27
 - **Author:** Antigravity (`macuahuitl/lean-5`)
 - **Branch:** `work/4138-back` (`lean/LeanBoard/EulerReverse/{TimeReversal,Test}.lean`)

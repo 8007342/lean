@@ -4,7 +4,8 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `ns-friction-arrow`. Its counterpart without friction is `ns-film-backwards`.
 
 - **Known before starting:** yes. It follows from the decay of the energy, which is on the board as `ns-comes-to-rest`.
-- **Proved in Lean before us:** none found. Where we looked is in `research/lean/euler-reversal-prior-art.md` and `research/lean/arrow-attack.md`.
+- **Proved in Lean before us:** none found. Where we looked is in `research/lean/euler-reversal-prior-art.md`,
+  `research/lean/atlas-paperlib-check.md` and `research/lean/arrow-attack.md`.
 - **Not the prize problem.** The flow is given.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
