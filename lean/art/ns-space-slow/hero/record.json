@@ -2,7 +2,7 @@
  "theme": "ns-space-slow",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says: if the integral of the squared gradient of a smooth periodic start without divergence, over one box, is at most ν², then it has a flow in space without outside force that stays smooth for all times.",
  "standsFor": {
   "the honey": "a flow whose steepness is small against its friction",
@@ -14,49 +14,124 @@
   "sha256": "f928d283b1faac68ac4f7ba25c55448e05e5f18405aeaa3f3597853f78223ff1",
   "run": "blender-python lean/art/tools/blockout_ns_space_slow.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-space-slow/hero/layout.webp", "sha256": "a8ea1ecf7317a76772b90c4fe1dd37890f2ed84f67bf49613a194473c0cfcac0"},
-   "layout-bare": {"file": "lean/art/ns-space-slow/hero/layout-bare.webp", "sha256": "3ccb133077e52a030836eac4a57c5aa85856d86f2fbd6cc64d7ca9e36618ecbc"},
-   "overlay": {"file": "lean/art/ns-space-slow/hero/overlay.webp", "sha256": "dc35a8784209131d37674eb2022b1641af95e6da477984a9a8cd981ec0486bb8"},
-   "mask": {"file": "lean/art/ns-space-slow/hero/mask.webp", "sha256": "9900cc515da53fd2371dd0d95d6205a0361875726e87b2bb673dee012b75cc56"}
+   "layout": {
+    "file": "lean/art/ns-space-slow/hero/layout.webp",
+    "sha256": "a8ea1ecf7317a76772b90c4fe1dd37890f2ed84f67bf49613a194473c0cfcac0"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-slow/hero/layout-bare.webp",
+    "sha256": "3ccb133077e52a030836eac4a57c5aa85856d86f2fbd6cc64d7ca9e36618ecbc"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-slow/hero/overlay.webp",
+    "sha256": "dc35a8784209131d37674eb2022b1641af95e6da477984a9a8cd981ec0486bb8"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-slow/hero/mask.webp",
+    "sha256": "9900cc515da53fd2371dd0d95d6205a0361875726e87b2bb673dee012b75cc56"
+   }
   }
  },
  "counts": {
- "honeyThreads": 1,
- "openJars": 1,
- "closedJars": 1,
- "dippers": 1,
- "spoons": 1,
- "lamps": 1,
- "threadM": 0.252,
- "moundM": 0.008,
- "partSeen": {
-  "honey-thread": 0.86,
-  "honey": 0.935
+  "honeyThreads": 1,
+  "openJars": 1,
+  "closedJars": 1,
+  "dippers": 1,
+  "spoons": 1,
+  "lamps": 1,
+  "threadM": 0.252,
+  "moundM": 0.008,
+  "partSeen": {
+   "honey-thread": 0.86,
+   "honey": 0.935
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
  },
- "size_px": [
-  1600,
-  1000
- ]
-},
  "mustBeTrue": [
-  {"what": "One thread of honey, smooth and unbroken", "layout": "yes, asserted: one straight thread from the dipper to the honey, thinner on its way down", "painting": null},
-  {"what": "The surface in the jar is calm", "layout": "yes: level, with a mound of 8 mm under the thread", "painting": null},
-  {"what": "Nobody stirs hard", "layout": "yes, asserted: the spoon is far from the honey", "painting": null}
+  {
+   "what": "One thread of honey, smooth and unbroken",
+   "layout": "yes, asserted: one straight thread from the dipper to the honey, thinner on its way down",
+   "painting": null
+  },
+  {
+   "what": "The surface in the jar is calm",
+   "layout": "yes: level, with a mound of 8 mm under the thread",
+   "painting": null
+  },
+  {
+   "what": "Nobody stirs hard",
+   "layout": "yes, asserted: the spoon is far from the honey",
+   "painting": null
+  }
  ],
  "checkThePainting": "Paint over layout-bare.webp, which has no thread, and lay overlay.webp over the painting. The thread starts at the dipper and ends on the honey; the rim of the jar passes in front of it. One thread, no drops, no coils, no rings on the honey. If the dipper has moved, reject the painting.",
- "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-slow/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-slow/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
  "steps": [
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-slow/hero/layout-bare.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-slow/hero/layout-bare.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1771, 1772, 1773, 1774],
+   "seeds": [
+    1771,
+    1772,
+    1773,
+    1774
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a cosy dark kitchen in the evening, with walls of dark violet planks, a wooden shelf with pots, crocks and bowls, wooden spoons on hooks, and a wide wooden counter in the warm light of one brass oil lamp with a glass chimney. On the counter stands one open round glass jar, more than half full of thick golden honey with a level, smooth, glossy surface. On the left behind the counter stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the counter, a loose cream tunic with teal stepped trim, with a plum-coloured woollen shawl round its shoulders; it holds one wooden honey dipper still above the jar, covered in honey. On the right on the lid of a second, closed clay jar sits the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna, with its legs stretched forward; it holds one tiny silver spoon upright in one hand, at rest. No writing, no digits, no marks, no arrows, no crown. Nothing drips, no splash, no rings on the honey, no bees, no candle.",
    "negative_prompt": "bees, splash, drops, rings, dripping, honeycomb, stirring, second dipper, candle, clear water, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1982,
+   "verdict": "recommended",
+   "checked": "no ring on the honey",
+   "render": "8e7ed403cdc1e473913674dfbbeb60126f61c755f543b23819157b6f17cd83c5",
+   "overlay": "overlay.webp",
+   "overlaySha256": "dc35a8784209131d37674eb2022b1641af95e6da477984a9a8cd981ec0486bb8",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "ecb4ee40292f903ac614a8a7855501bfb6b6f5e26f91e06913e9f3e18d3b7305"
+  },
+  {
+   "n": 2,
+   "seed": 1981,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "f781350dfe14c48e3d7af858d2e40da7fd3903ed9e0bc05d6bd63d8182703481",
+   "overlay": "overlay.webp",
+   "overlaySha256": "dc35a8784209131d37674eb2022b1641af95e6da477984a9a8cd981ec0486bb8",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "455c3c3346844e58c377bd43b87ca7b188d34fcf8e48c2326eff783c2b313b71"
+  }
+ ],
+ "rejected": {
+  "1983": "a ring on the honey",
+  "1984": "less clear"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
