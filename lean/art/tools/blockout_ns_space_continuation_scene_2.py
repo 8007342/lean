@@ -71,19 +71,20 @@ def build():
     for o in bpy.data.objects:
         if o.name.startswith(("band", "chalk", "stone", "fern")):
             o.display.show_shadows = False
-    return over
+    return over + ["chalk-holder", "chalk"]
 
 
 if __name__ == "__main__":
     S.W, S.H = 1200, 750
     os.makedirs(C.OUT, exist_ok=True)
     over = build()
+    hands = [C.holding("tla", 1)]      # a hand that holds a thing of the layer is in the layer, and in the bare layout
     C.SKY = H.SKY
     bpy.context.scene.display.light_direction = Vector((0.25, 0.1, 0.96)).normalized()
     C.shot(NAME, (0.02, -3.2, 1.3), (0.02, 0.4, 0.98), 37)
     sc = bpy.context.scene
     assert world_to_camera_view(sc, sc.camera, Vector((0, WALL_Y, WALL_TOP))).y > 1.2, "the wall has no top in the picture"
-    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over, bare=over).items()}
+    seen = {k: v["part_seen"] for k, v in exact.layers(C.OUT, NAME, over, over + hands, bare=over).items()}
     print(seen)
     with open(os.path.join(C.OUT, "counts.json"), "w") as f:
         json.dump({"bands": 3, "heightsM": BANDS, "waterM": WATER, "wallTop": "not in the picture", "partSeen": seen, "size_px": [S.W, S.H]}, f, indent=1)

@@ -526,3 +526,8 @@ painted already.
 - `ns-space-friction-to-zero/scene-1`: one sandglass in front of three jars. **I corrected the brief:** it said "take the shortest that any of them needs". The page says that the bound does not need the friction.
 - `ns-space-same-height/scene-1`: one ring on the bench, the same whirl in the flat basin and in every ring of the pillar (asserted).
 - In the inventory I changed the scene text of the first four, and for `ns-space-friction-to-zero` also the purpose and what must be true.
+
+## 27 December 2026: the hand is in the layer in five smaller pictures (host `memo`)
+
+`ns-space-spin/scene-1` (both hands: the ball of string and the widest ring), `ns-space-spin/scene-2`, `ns-space-slow/scene-2`, `ns-space-continuation/scene-2`, `ns-enstrophy-plane/scene-1`. The pictures are the same as before; the hand is now in
+the layer and it stays in the bare layout. In `ns-space-continuation/scene-2` the chalk stick was painted; it is now in the layer too, and the prompt does not name it any more, except in the list of things that must not appear.
