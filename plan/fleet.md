@@ -389,3 +389,14 @@ Live (`main` 4919a96f, 936 pages compared, 0 differ): `bar-tiling`, and the six 
 | Three new ideas that are in neither big collection | Antigravity | `work/4232-idea` |
 | Does our bar theorem follow from theirs? Read-only | Codex | `work/4229-bcmp` |
 | Gates that the swarm still needs before `dev` | Codex | `work/4044-swrm` |
+
+## 16:40 UTC, 27 December: three new theorems, and the art forge is back
+
+The art forge was stuck all night; the operator has woken it. Its directions now cover boards, games, points and numbers.
+
+| Work | Who | Where |
+|---|---|---|
+| AC: a `2^n` by `2^n` board without one square can be covered by L-shaped tiles | Antigravity proves, Claude attacks | `work/4233-trom` |
+| AE: no closed knight's tour on a board with an odd number of squares; tours on 6 by 6 and 5 by 5 | Claude proves, Antigravity attacks | `work/4234-knig` |
+| AD: the Tower of Hanoi needs exactly `2^n - 1` moves | whoever is free first, after the search | `work/4235-hano` |
+| Search for earlier work on all three, everywhere and not only in the two collections | Claude | `work/4236-hsrc` |
