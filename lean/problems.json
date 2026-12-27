@@ -2597,6 +2597,57 @@
       }
     },
     {
+      "id": "l-tiles",
+      "title": "L-shaped tiles and a missing square",
+      "status": "statement",
+      "latex": "2 \\le m \\le n:\\quad \\text{always covered} \\iff m n \\equiv 1 \\;(\\mathrm{mod}\\; 3),\\; m \\ne 5,\\; (m = 2 \\Rightarrow n = 2)",
+      "source": "J. M. Ash and S. W. Golomb, 2004, for all boards; S. W. Golomb, 1954, for the sides 2, 4, 8, 16; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/LTiles.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/LTiles.lean: an L-shaped tile, a board covered without one square, and a board that is always covered. The proofs are in lean/LeanBoard/Tromino/. Tiling.lean has the sides 2, 4, 8, 16 and so on, and Rectangles.lean has all boards. Link.lean shows that the readable definitions and those of the proofs say the same.",
+      "decl": "LTiles.l_tiles",
+      "module": "LTiles",
+      "plain": "Take one square away from a board. Can the rest be covered by L-shaped tiles of three squares? Let the shorter side have m squares, at least 2, and the longer one n. It works for every choice of the missing square exactly if m times n leaves the remainder 1 after division by 3, m is not 5, and m is 2 only if n is 2 too. If both sides are 1, 2, 4, 8, 16 and so on, it always works.",
+      "known": "The theorem on all boards is by J. M. Ash and S. W. Golomb, 2004. We could not open their paper. The statement comes from arXiv cs/0606059, which quotes it. The case of the sides 2, 4, 8, 16 goes back to S. W. Golomb, 1954.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "The second part was in provers before us: in Isabelle in 2008, and in Lean on 15 December 2026, in the project math3-lean. For all boards we found no proof in Lean on 27 December 2026. We found only the case of a missing corner, in the project TilingPolyomino. We could not search inside all files of GitHub.",
+        "made": "Antigravity, an AI of Google, proved both parts in Lean. Claude, an AI of Anthropic, attacked the proofs and found no gap. Claude also wrote the readable definitions, and proved that they say the same as those of Antigravity.",
+        "links": [
+          {
+            "label": "math3-lean, in Lean",
+            "url": "https://github.com/tamnd/math3-lean",
+            "note": "Theorem ind_tromino, 15 December 2026: the sides 2, 4, 8, 16 and so on. We read it and did not build it."
+          },
+          {
+            "label": "“Fun With Tilings”, in Isabelle",
+            "url": "https://www.isa-afp.org/entries/FunWithTilings.html",
+            "note": "T. Nipkow and L. Paulson, 2008. The same boards, also with side 1. We read it and did not build it."
+          },
+          {
+            "label": "TilingPolyomino, in Lean",
+            "url": "https://github.com/slef/TilingPolyomino",
+            "note": "All boards with sides of at least 2, if the missing square is a corner. We read it and did not build it."
+          },
+          {
+            "label": "The theorem, quoted in arXiv cs/0606059",
+            "url": "https://arxiv.org/abs/cs/0606059",
+            "note": "Theorem 2 there is the answer for all boards. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AC is about L-shaped tiles."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/tromino-attack.md",
+            "note": "Verdict: it stands."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
