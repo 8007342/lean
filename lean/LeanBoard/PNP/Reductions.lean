@@ -158,6 +158,99 @@ theorem embedTMRedirectHalt_step {K' : Type} [DecidableEq K'] [Fintype K']
           simpa [embedCfgRedirectHalt] using
             (embedStmtRedirectHalt_stepAux tm handoff (tm.m l) v s' S T)
 
+private theorem iterate_bind_some_lift {α β : Type}
+    (f : α → Option α) (g : β → Option β) (e : α → β)
+    (hstep : ∀ a b, f a = some b → g (e a) = some (e b)) :
+    ∀ n a b, (flip bind f)^[n] (some a) = some b →
+      (flip bind g)^[n] (some (e a)) = some (e b) := by
+  intro n
+  induction n with
+  | zero =>
+      intro a b h
+      have hab : a = b := by simpa using h
+      subst b
+      rfl
+  | succ n ih =>
+      intro a b h
+      rw [Function.iterate_succ_apply'] at h ⊢
+      let mid := (flip bind f)^[n] (some a)
+      change (flip bind f mid) = some b at h
+      cases hm : mid with
+      | none =>
+          simp [flip, hm] at h
+      | some c =>
+          have hprefix : (flip bind f)^[n] (some a) = some c := by
+            simpa [mid] using hm
+          have hlast : f c = some b := by
+            simpa [flip, hm] using h
+          rw [ih a c hprefix]
+          simpa [flip] using hstep c b hlast
+
+/-- Lift an exact run of `tm`, redirecting its halting configuration to `handoff`. -/
+def embedTMRedirectHalt_evalsToInTime {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2)
+    [Fintype (embedAlphabet tm Γ' (.inl tm.k₀))]
+    (outputStack : K') (handoff : Λ')
+    (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ'))
+    {a b : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ} {m : ℕ}
+    (h : StateTransition.EvalsToInTime (Turing.FinTM2.step tm) a (some b) m)
+    (s' : σ') (T : ∀ k, List (Γ' k)) :
+    StateTransition.EvalsToInTime
+      (Turing.FinTM2.step
+        (embedTMRedirectHalt tm outputStack handoff initialState' prog))
+      (embedCfgRedirectHalt (tm := tm) handoff a s' T)
+      (some (embedCfgRedirectHalt (tm := tm) handoff b s' T))
+      m := by
+  let e : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ →
+      Turing.TM2.Cfg (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ') :=
+    fun c => embedCfgRedirectHalt (tm := tm) handoff c s' T
+  have hstep (c c' : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+      (hc : Turing.FinTM2.step tm c = some c') :
+      Turing.FinTM2.step
+          (embedTMRedirectHalt tm outputStack handoff initialState' prog) (e c) =
+        some (e c') := by
+    have hlabel : c.l.isSome := by
+      cases c with
+      | mk l v S =>
+          cases l with
+          | none => simp [Turing.FinTM2.step, Turing.TM2.step] at hc
+          | some l => rfl
+    have hsim := embedTMRedirectHalt_step tm outputStack handoff
+      initialState' prog c hlabel s' T
+    have hc' : Turing.TM2.step tm.m c = some c' := by
+      simpa [Turing.FinTM2.step, Turing.FinTM2.Cfg] using hc
+    simpa [hc'] using hsim
+  refine ⟨⟨h.toEvalsTo.steps, ?_⟩, h.steps_le_m⟩
+  exact iterate_bind_some_lift
+    (Turing.FinTM2.step tm)
+    (Turing.FinTM2.step
+      (embedTMRedirectHalt tm outputStack handoff initialState' prog))
+    e hstep h.toEvalsTo.steps a b h.toEvalsTo.evals_in_steps
+
+/-- A computed output runs from `initList` to the handoff label in the same time. -/
+def embedTMRedirectHalt_outputsInTime {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2)
+    [Fintype (embedAlphabet tm Γ' (.inl tm.k₀))]
+    (outputStack : K') (handoff : Λ')
+    (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ'))
+    {input : List (tm.Γ tm.k₀)} {output : List (tm.Γ tm.k₁)} {m : ℕ}
+    (h : Turing.TM2OutputsInTime tm input (some output) m)
+    (s' : σ') (T : ∀ k, List (Γ' k)) :
+    StateTransition.EvalsToInTime
+      (Turing.FinTM2.step
+        (embedTMRedirectHalt tm outputStack handoff initialState' prog))
+      (embedCfgRedirectHalt (tm := tm) handoff (Turing.initList tm input) s' T)
+      (some (embedCfgRedirectHalt (tm := tm) handoff (Turing.haltList tm output) s' T))
+      m := by
+  exact embedTMRedirectHalt_evalsToInTime tm outputStack handoff initialState' prog
+    h s' T
+
 private def stmtPushBound {K : Type} {Γ : K → Type} {Λ σ : Type} :
     Turing.TM2.Stmt Γ Λ σ → ℕ
   | .push _ _ q => stmtPushBound q + 1

@@ -1305,7 +1305,7 @@
    "level": "field",
    "know": "the Navier–Stokes and Euler equations in the plane, and integrals",
    "words": "Let $u_0 : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be smooth, without divergence, and periodic with period 1 in each coordinate. Let $T > 0$. Then there is a number $C$ with this property. Take any $\\nu \\ge 0$, and two smooth periodic solutions for all times without force that start from $u_0$: $v$ with viscosity $\\nu$, and $v_0$ with viscosity 0. Then for all $0 \\le t \\le T$, the integral of $|v - v_0|^2$ over the box $[0,1)^2$ is at most $C\\nu^2$.",
-   "bridge": "“Friction” is the viscosity $\\nu$. “Close” means that the root mean square of the distance is at most $\\sqrt{C}\\,\\nu$. So it goes to 0 with $\\nu$, and at least in proportion to $\\nu$. The number $C$ may depend on the start $u_0$ and on the time $T$, but not on $\\nu$.",
+   "bridge": "“Friction” is the viscosity $\\nu$. “Close” means that the root mean square of the distance is at most $\\sqrt{C}\\,\\nu$. This bound goes to 0 in proportion to $\\nu$. It is a bound for a mean over the box, not for each point. The number $C$ may depend on the start $u_0$ and on the time $T$, but not on $\\nu$.",
    "shows": "What holds for all $\\nu \\ge 0$ and $0 \\le t \\le T$, with one number $C$",
    "tex": "\\int_{[0,1)^2} |v(x,t) - v_0(x,t)|^2\\,dx \\;\\le\\; C\\,\\nu^2",
    "lines": [
@@ -1406,7 +1406,7 @@
    ],
    "weak": [
     "It says nothing about the times after $T$. That a flow with friction lives for ever if $\\nu$ is small is not said.",
-    "We do not claim that $\\sqrt{\\nu}$ is the best rate. In our example the distance shrinks in proportion to $\\nu$, which is faster.",
+    "We do not claim that $\\sqrt{\\nu}$ is the best rate. In our example the distance is at most a constant times $\\nu$, which is smaller for small $\\nu$.",
     "It does not say how long $T$ is, or how large $C$ is.",
     "The flow repeats in a box, so there are no walls. Along a wall a fluid with friction sticks to it, and this makes thin layers. With walls, whether the two flows come together is a different and much harder question.",
     "It is not Clay’s problem, which is about all times.",
@@ -1459,6 +1459,53 @@
     "The helicity can be 0 in a flow that spins. Then the theorem says only that it stays 0.",
     "The flow repeats in a box, and there is no outside force.",
     "The definitions come from Google DeepMind’s formal-conjectures. The one with a set of times, and the use with viscosity 0, are our own."
+   ]
+  },
+  {
+   "id": "ns-space-same-height",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes and Euler equations in space",
+   "words": "Let $\\nu \\ge 0$. Let $u_0 : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be smooth, without divergence, and periodic with period 1 in each coordinate. Assume that $u_0(x + h e_3) = u_0(x)$ for all $x$ and all real $h$. Then there is a smooth periodic solution $(v,p)$ of the Navier–Stokes equations without force, for all times $t \\ge 0$, that starts from $u_0$. And $v(x + h e_3, t) = v(x,t)$ for all $x$, $h$ and $t \\ge 0$.",
+   "bridge": "“The same at every height” means that $u_0$ does not depend on the third coordinate. “Never breaks down” means that there is a smooth solution for all times $t \\ge 0$. The third component of $u_0$ may be different from 0, so the water may rise and sink.",
+   "shows": "What is claimed, for every viscosity $\\nu \\ge 0$",
+   "tex": "u_0(x + h e_3) = u_0(x) \\;\\Longrightarrow\\; \\text{a smooth solution } v \\text{ for all } t \\ge 0, \\quad v(x + h e_3, t) = v(x,t)",
+   "lines": [
+    [
+     "theorem ns3d_same_height_global {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space 3 → Space 3}",
+     "Let $\\nu \\ge 0$ be the viscosity, and let $u_0$ be a flow in space."
+    ],
+    [
+     "(hu₀ : InitialVelocityConditionPeriodic u₀)",
+     "Assume that $u_0$ is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "(hheight : ∀ (x : Space 3) (h : ℝ), u₀ (x + h • EuclideanSpace.single 2 1) = u₀ x) :",
+     "Assume that $u_0(x + h e_3) = u_0(x)$ for every point $x$ and every real number $h$. The `2` names the third direction, because Lean counts 0, 1, 2."
+    ],
+    [
+     "∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p ∧",
+     "Then there are a velocity $v$ and a pressure $p$ that are a smooth periodic solution for all times $t \\ge 0$ with this start. The `0` is the outside force. And the following holds too."
+    ],
+    [
+     "∀ t ≥ 0, ∀ (x : Space 3) (h : ℝ), v (x + h • EuclideanSpace.single 2 1) t = v x t",
+     "At every time $t \\ge 0$, the velocity is still the same at every height: $v(x + h e_3, t) = v(x,t)$."
+    ]
+   ],
+   "traps": [
+    "The number $h$ is any real number. If only $h = 1$ were asked for, every periodic flow would pass.",
+    "The conditions are about the start only. That the flow stays the same at every height is a part of the conclusion.",
+    "Despite its long name, `NavierStokesExistenceAndSmoothnessPeriodic` is only the condition of being a solution. It asks nothing of the viscosity. With $\\nu = 0$ the equations are Euler’s.",
+    "There are several zeros. In `0 ≤ nu` it is a number, after `u₀` it is the outside force, and in `t ≥ 0` it is a time.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It is about a special class of starts. Most starts change with the height, and about them it says nothing. So it does not settle Clay’s problem.",
+    "It does not say that the solution is the only one. For periodic flows that is a separate theorem here.",
+    "It gives no bound for large times. In a test in Lean, without friction, the largest spin of such a flow gets larger than every number as time goes on.",
+    "It does not say that the pressure is the same at every height.",
+    "The flow repeats in a box, there are no walls, and there is no outside force.",
+    "The definitions come from Google DeepMind’s formal-conjectures. The condition on the height is written out in the statement."
    ]
   },
   {

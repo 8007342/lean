@@ -659,26 +659,45 @@ function M.record(rec)
   f:write(table.concat({ rec.id, rec.kind, (rec.range:gsub("[\t\n]", " ")), rec.outcome, os.date("!%Y-%m-%dT%H:%M:%SZ") }, "\t") .. "\n")
   f:close()
 end
--- For choose(): `rank[id]` = (position in pick, key) for work a prover may take; `held[id]` = why a lemma must
--- not go to a prover now (closed, refuted, suspect, only in refuted or dropped plans, at its cap, budget spent).
--- A goal with a living outline is neither: its gaps come first, a direct attempt may still go after them.
-function M.ranks(v)
-  local rank, held = {}, {}
-  for k, it in ipairs(M.pick(v)) do rank[it.id] = { pos = k, key = it.key } end
-  local used = {}
-  for id, plans in pairs(v.plans) do
-    for _, p in ipairs(plans) do
-      if M.planVal(v.facts, p) ~= "refuted" then for _, i in ipairs(p) do if i ~= id then used[i] = true end end end
+-- Traverse viable plans from open roots. A goal already solved by any plan
+-- no longer needs its other plans, even if its proof has yet to be assembled.
+local function reachable(v)
+  local live, seen = {}, {}
+  local function visit(id)
+    if seen[id] then return end
+    seen[id] = true
+    local state = fact(v.facts, id)
+    if state == "closed" or state == "refuted" then return end
+    local goal = goal_of(v, id)
+    if M.goalStatus(v.facts, goal) == "proved" then return end
+    live[id] = true
+    for _, plan in ipairs(goal.plans) do
+      if M.planVal(v.facts, plan) == "unknown" then
+        for _, part in ipairs(plan) do visit(part) end
+      end
     end
   end
-  local goalset = {}
-  for _, g in ipairs(v.goals) do goalset[g] = true end
+  for _, root in ipairs(v.goals) do visit(root) end
+  return live
+end
+
+-- A live goal may still receive a direct attempt after its ranked gaps.
+function M.ranks(v)
+  local rank, held = {}, {}
+  local live = reachable(v)
   for _, id in ipairs(v.reg) do
     local x = fact(v.facts, id)
     if x ~= "todo" then held[id] = x
-    elseif not goalset[id] and not used[id] then held[id] = "no living plan uses it"
+    elseif not live[id] then held[id] = "not needed"
     elseif (v.attempts[id] or 0) >= v.cap then held[id] = "at its cap"
     elseif v.budget and v.budget <= v.spent then held[id] = "budget spent" end
+  end
+  local pos = 0
+  for _, it in ipairs(M.pick(v)) do
+    if not held[it.id] then
+      pos = pos + 1
+      rank[it.id] = { pos = pos, key = it.key }
+    end
   end
   return rank, held
 end
@@ -859,6 +878,28 @@ local function self_test()
     check("a gap at its cap: replan", M.advise(M.view(snap), "A/Two").what == "replan")
     check("attacks: the strongest outcome is kept",
       M.read_attacks("x\tnumeric\tr\tsurvived\nx\tnumeric\tr\thit\nx\tnumeric\tr\tsuspect\n").x.outcome == "hit")
+  end
+  do -- G = (A and B) or C; H = A and D
+    local snap = {
+      goals = { "G", "H" }, solved = {}, records = {},
+      sketches = {
+        { parent = "G", gaps = { "A", "B" } },
+        { parent = "G", gaps = { "C" } },
+        { parent = "H", gaps = { "A", "D" } },
+      },
+    }
+    local _, held = M.ranks(M.view(snap))
+    check("reachability: both roots and all their parts are live", next(held) == nil)
+    local rank
+    snap.solved.C = true
+    rank, held = M.ranks(M.view(snap))
+    check("reachability: closing C holds G and B, while H still needs A and D",
+      held.G == "not needed" and held.B == "not needed" and not rank.B
+      and rank.A and rank.D and not held.H)
+    snap.solved.H = true
+    rank, held = M.ranks(M.view(snap))
+    check("reachability: closing H holds every remaining part",
+      held.A == "not needed" and held.B == "not needed" and held.D == "not needed" and next(rank) == nil)
   end
   do -- the adversary, offline
     local p = assert(M.parse_statement("theorem foo_s1_1 (n m : ℕ) {k : ℤ} (P : Set ℕ) [inst : Fact (1 < 2)] (i : Fin 3) (h : 1 ≤ n)\n  (h2 : ∀ x : ℕ, x ≤ n) :\n  n * n ≤ 2 * n + m "))
