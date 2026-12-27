@@ -28,7 +28,7 @@ Directly under a `## ` or `### ` heading, before the first empty line, these lin
 | Line | Meaning | Needed at level 1 |
 |---|---|---|
 | `id: <slug>` | The key of this step in `lean/proof/<id>.json`. Lower-case letters, digits, `-`. Unique in the file | yes |
-| `kind: idea｜definition｜calculation｜borrowed｜cases｜conclusion` | The word in the head of the step | yes |
+| `kind: <word>`, one of `idea`, `definition`, `calculation`, `borrowed`, `cases`, `conclusion` | The word in the head of the step | yes |
 | `say: <text>` | The step in one sentence (2.2) | yes |
 | `example: <text>` | "With numbers" (2.2). Inline mathematics allowed | yes, or `noExample` in the JSON |
 | `lean: <names>` | As today | |

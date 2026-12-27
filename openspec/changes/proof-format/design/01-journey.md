@@ -47,7 +47,7 @@ Inside a chapter the order follows the menu order of `lean/themes.json` where th
 | 4 The primes | 4 | `∃ C, ∀ x`, finite sums, floor and coercion, one proof using another, limits with `Tendsto`, complex numbers | |
 | 5 The zeta function | 3 | Set-builder, `.Finite`, `.ncard`, comparing two statements | The Riemann hypothesis |
 | 6 Tools of analysis | 5 | Derivatives, intervals, one-sided limits, `ContDiff`, local notation, abbreviations | |
-| 7 Flows | 12 | Project definitions, `fun`, structures, uniqueness, integrals over sets, long statements in pieces, reading a theorem turned around, edge cases | Navier–Stokes |
+| 7 Flows | 12, and 4 that are coming (1.9) | Project definitions, `fun`, structures, uniqueness, integrals over sets, long statements in pieces, reading a theorem turned around, edge cases | Navier–Stokes |
 | 8 Machines | 1 | A four-word statement on top of long definitions | P versus NP |
 
 The operator named the landmarks in the order Navier–Stokes, Fermat, Riemann, P versus NP. This design reaches them in the order
