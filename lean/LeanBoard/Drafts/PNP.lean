@@ -143,6 +143,34 @@ private theorem embedStacks_update_left {K' : Type} [DecidableEq K']
         simp [embedStacks, embedAlphabet, Function.update, h, h']
   | inr b => simp [embedStacks, embedAlphabet, Function.update]
 
+private theorem embedStacks_update_right {K' : Type} [DecidableEq K']
+    {Γ' : K' → Type} {tm : Turing.FinTM2} [DecidableEq tm.K]
+    [DecidableEq (tm.K ⊕ K')]
+    (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k))
+    (k : K') (xs : List (Γ' k)) :
+    embedStacks S (Function.update T k xs) =
+      Function.update (embedStacks S T) (Sum.inr k) xs := by
+  funext i
+  cases i with
+  | inl j => simp [embedStacks, Function.update] <;> rfl
+  | inr j =>
+      by_cases h : j = k
+      · subst j
+        simp [embedStacks, embedAlphabet, Function.update]
+      · have h' : (Sum.inr j : tm.K ⊕ K') ≠ Sum.inr k := by
+          intro heq
+          exact h (Sum.inr.inj heq)
+        simp [embedStacks, embedAlphabet, Function.update, h, h']
+
+private theorem update_embedStacks_right {K' : Type} [DecidableEq K']
+    {Γ' : K' → Type} {tm : Turing.FinTM2} [DecidableEq tm.K]
+    [DecidableEq (tm.K ⊕ K')]
+    (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k))
+    (k : K') (xs : List (Γ' k)) :
+    Function.update (embedStacks S T) (Sum.inr k) xs =
+      embedStacks S (Function.update T k xs) := by
+  rw [embedStacks_update_right]
+
 theorem embedTM_stepAux {K' : Type} [DecidableEq K'] {Γ' : K' → Type}
     {Λ' σ' : Type} (tm : Turing.FinTM2) [DecidableEq tm.K]
     [DecidableEq (tm.K ⊕ K')]
@@ -264,6 +292,188 @@ def embedTM_evalsToInTime {K' : Type} [DecidableEq K'] [Fintype K']
     Option.map (fun c' => embedCfg (Λ' := Λ') (σ' := σ') c' s' T) b at hiter
   exact hiter
 
+inductive PairPhase
+  | moveLeft
+  | discardRight
+  | restore
+  deriving DecidableEq, Fintype
+
+def pairStackAlphabet : Bool → Type
+  | false => Bool ⊕ Bool
+  | true => Bool
+
+def pairSymbolIsLeft : Option (Bool ⊕ Bool) → Bool
+  | some (.inl _) => true
+  | _ => false
+
+def pairSymbolIsRight : Option (Bool ⊕ Bool) → Bool
+  | some (.inr _) => true
+  | _ => false
+
+def pairPhaseAfterLeft (w : List Bool) : PairPhase :=
+  if w.isEmpty then .restore else .discardRight
+
+def pairProgram (tm : Turing.FinTM2) (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) :
+    PairPhase → Turing.TM2.Stmt (embedAlphabet tm pairStackAlphabet)
+      (tm.Λ ⊕ PairPhase) (tm.σ × Option (Bool ⊕ Bool))
+  | .moveLeft =>
+      .peek (.inr false) (fun s o => (s.1, o)) <|
+        .branch (fun s => pairSymbolIsLeft s.2)
+          (.pop (.inr false) (fun s o => (s.1, o)) <|
+            .push (.inr true)
+              (fun s => match s.2 with
+                | some (.inl b) => b
+                | _ => false)
+              (.goto (fun _ => .inr .moveLeft)))
+          (.branch (fun s => pairSymbolIsRight s.2)
+            (.goto (fun _ => .inr .discardRight))
+            (.goto (fun _ => .inr .restore)))
+  | .discardRight =>
+      .pop (.inr false) (fun s o => (s.1, o)) <|
+        .branch (fun s => s.2.isSome)
+          (.goto (fun _ => .inr .discardRight))
+          (.goto (fun _ => .inr .restore))
+  | .restore =>
+      .pop (.inr true) (fun s o => (s.1, o.map Sum.inl)) <|
+        .branch (fun s => s.2.isSome)
+          (.push (.inl tm.k₀)
+            (fun s => match s.2 with
+              | some (.inl b) => inputAlphabet.invFun b
+              | _ => inputAlphabet.invFun false)
+            (.goto (fun _ => .inr .restore)))
+          (.load (fun s => (s.1, none))
+            (.goto (fun s => .inl tm.main)))
+
+def pairTM (tm : Turing.FinTM2) (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) :
+    Turing.FinTM2 := by
+  letI : Fintype (pairStackAlphabet false) := by
+    change Fintype (Bool ⊕ Bool)
+    infer_instance
+  exact embedTM tm false PairPhase.moveLeft none (pairProgram tm inputAlphabet)
+
+def pairExtraStacks (input : List (Bool ⊕ Bool)) (aux : List Bool) :
+    ∀ k : Bool, List (pairStackAlphabet k)
+  | false => input
+  | true => aux
+
+private theorem pairStacks_moveLeft {tm : Turing.FinTM2}
+    [DecidableEq tm.K] [DecidableEq (tm.K ⊕ Bool)]
+    (S : ∀ k, List (tm.Γ k)) (rest : List (Bool ⊕ Bool))
+    (aux : List Bool) (b : Bool) :
+    Function.update
+        (Function.update
+          (embedStacks (Γ' := pairStackAlphabet) S
+            (pairExtraStacks (Sum.inl b :: rest) aux))
+          (Sum.inr false) rest)
+        (Sum.inr true) (b :: aux) =
+      embedStacks (Γ' := pairStackAlphabet) S (pairExtraStacks rest (b :: aux)) := by
+  funext i
+  cases i with
+  | inl k =>
+      simp [embedStacks, pairExtraStacks, Function.update]
+      rfl
+  | inr k =>
+      cases k <;> simp [embedStacks, pairExtraStacks, pairStackAlphabet,
+        Function.update] <;> rfl
+
+def pairCfg {tm : Turing.FinTM2} (inputAlphabet : tm.Γ tm.k₀ ≃ Bool)
+    (phase : PairPhase) (s : tm.σ)
+    (remembered : Option (Bool ⊕ Bool)) (S : ∀ k, List (tm.Γ k))
+    (input : List (Bool ⊕ Bool)) (aux : List Bool) :
+    (pairTM tm inputAlphabet).Cfg where
+  l := some (.inr phase)
+  var := (s, remembered)
+  stk := embedStacks S (pairExtraStacks input aux)
+
+private theorem tm2Cfg_ext {K : Type} {Γ : K → Type} {Λ σ : Type}
+    {c₁ c₂ : Turing.TM2.Cfg Γ Λ σ}
+    (hl : c₁.l = c₂.l) (hv : c₁.var = c₂.var)
+    (hs : ∀ k, c₁.stk k = c₂.stk k) : c₁ = c₂ := by
+  cases c₁ with
+  | mk l₁ var₁ stk₁ =>
+      cases c₂ with
+      | mk l₂ var₂ stk₂ =>
+          cases hl
+          cases hv
+          have hstk : stk₁ = stk₂ := funext hs
+          cases hstk
+          rfl
+
+private def evalsToInTimeOneStep {α : Type} (f : α → Option α) (a b : α)
+    (h : f a = some b) : StateTransition.EvalsToInTime f a (some b) 1 := by
+  refine ⟨⟨1, ?_⟩, by simp⟩
+  change f a = some b
+  exact h
+
+def pairMoveLeftRun (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (x w : List Bool)
+    (s : tm.σ) (remembered : Option (Bool ⊕ Bool))
+    (S : ∀ k, List (tm.Γ k)) (aux : List Bool) :
+    StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (pairCfg inputAlphabet .moveLeft s remembered S (x.map Sum.inl ++ w.map Sum.inr) aux)
+      (some (pairCfg inputAlphabet (pairPhaseAfterLeft w) s (w.head?.map Sum.inr) S
+        (w.map Sum.inr) (x.reverse ++ aux)))
+      (x.length + 1) := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ Bool) := (pairTM tm inputAlphabet).kDecidableEq
+  induction x generalizing remembered aux with
+  | nil =>
+      cases w with
+      | nil =>
+          apply evalsToInTimeOneStep
+          simp [pairTM, pairProgram, pairCfg, pairExtraStacks, pairPhaseAfterLeft,
+            embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+            pairSymbolIsLeft, pairSymbolIsRight,
+            Turing.FinTM2.step, Turing.TM2.step, Turing.TM2.stepAux]
+          rfl
+      | cons b w =>
+          apply evalsToInTimeOneStep
+          simp [pairTM, pairProgram, pairCfg, pairExtraStacks, pairPhaseAfterLeft,
+            embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+            pairSymbolIsLeft, pairSymbolIsRight,
+            Turing.FinTM2.step, Turing.TM2.step, Turing.TM2.stepAux]
+          rfl
+  | cons b x ih =>
+      let next := pairCfg inputAlphabet .moveLeft s (some (.inl b)) S
+        (x.map Sum.inl ++ w.map Sum.inr) (b :: aux)
+      have hfirst :
+          StateTransition.EvalsToInTime
+            (Turing.FinTM2.step (pairTM tm inputAlphabet))
+            (pairCfg inputAlphabet .moveLeft s remembered S
+              ((b :: x).map Sum.inl ++ w.map Sum.inr) aux)
+            (some next) 1 := by
+        apply evalsToInTimeOneStep
+        simp [next, pairTM, pairProgram, pairCfg, pairExtraStacks,
+        embedTM, embedAlphabet, embedStacks, pairStackAlphabet,
+        pairSymbolIsLeft, pairSymbolIsRight, pairStacks_moveLeft,
+        Function.update, Turing.FinTM2.step, Turing.TM2.step,
+          Turing.TM2.stepAux]
+        apply congrArg some
+        apply tm2Cfg_ext
+        · rfl
+        · rfl
+        · intro k
+          cases k with
+          | inl k => simp [embedStacks, Function.update] <;> rfl
+          | inr k =>
+              cases k with
+              | false =>
+                  exact congrArg (fun t => t (Sum.inr false))
+                    (pairStacks_moveLeft S
+                      (List.map Sum.inl x ++ List.map Sum.inr w) aux b)
+              | true => simp [embedStacks, pairExtraStacks, Function.update] <;> rfl
+      have hrest := ih (some (.inl b)) (b :: aux)
+      have htrans := StateTransition.EvalsToInTime.trans
+        (Turing.FinTM2.step (pairTM tm inputAlphabet)) 1 (x.length + 1)
+        (pairCfg inputAlphabet .moveLeft s remembered S
+          ((b :: x).map Sum.inl ++ w.map Sum.inr) aux)
+        (pairCfg inputAlphabet .moveLeft s (some (.inl b)) S
+          (x.map Sum.inl ++ w.map Sum.inr) (b :: aux))
+        (some (pairCfg inputAlphabet (pairPhaseAfterLeft w) s (w.head?.map Sum.inr) S
+          (w.map Sum.inr) (x.reverse ++ (b :: aux))))
+        hfirst hrest
+      simpa [next, List.reverse_cons, List.append_assoc, Nat.add_assoc] using htrans
+
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
   K := Bool
@@ -286,20 +496,6 @@ def constTMCfg {α : Type} [Fintype α] (b : Bool) (xs : List α) (state : Bool)
   stk
     | false => xs
     | true => []
-
-private theorem tm2Cfg_ext {K : Type} {Γ : K → Type} {Λ σ : Type}
-    {c₁ c₂ : Turing.TM2.Cfg Γ Λ σ}
-    (hl : c₁.l = c₂.l) (hv : c₁.var = c₂.var)
-    (hs : ∀ k, c₁.stk k = c₂.stk k) : c₁ = c₂ := by
-  cases c₁ with
-  | mk l₁ var₁ stk₁ =>
-      cases c₂ with
-      | mk l₂ var₂ stk₂ =>
-          cases hl
-          cases hv
-          have hstk : stk₁ = stk₂ := funext hs
-          cases hstk
-          rfl
 
 theorem constTM_initCfg {α : Type} [Fintype α] (b : Bool) (xs : List α) :
     constTMCfg b xs false = Turing.initList (constTM α b) xs := by
