@@ -29,7 +29,7 @@ A step is one idea. Its parts come in a fixed order, so that a reader learns onc
 |---|---|---|---|
 | 1 | **Head**: "Step 3 of 7", title, kind, link to itself | yes | Kinds: `idea`, `definition`, `calculation`, `borrowed` (from Mathlib or another theorem), `cases`, `conclusion`. A word, not a colour |
 | 2 | **In one sentence** (`say`) | yes | At most 30 words in at most two sentences. A reader who reads only these lines gets the whole proof |
-| 3 | **Picture or small graph** | yes, or `noPicture` with a reason | From the catalogue (2.6). Stands before the long text: it is what the text will explain |
+| 3 | **Picture or small graph** | yes, or `noPicture` with a reason | From the catalogue (2.4). Stands before the long text: it is what the text will explain. In a pair it stands in the left cell, under the marked sentence, so that it is beside the Lean |
 | 4 | **With numbers** (`example`) | yes, or `noExample` with a reason | A worked case with real numbers. At most three sentences. The build checks every number that it can (10.4) |
 | 5 | **The explanation** | yes | Today's prose. Sentences of at most 25 words. At most 150 words; longer means the step must be split |
 | 6 | **The mathematics** | where the step has a formula | The display formula, open. Under it "LaTeX source", closed, highlighted, with a copy button |

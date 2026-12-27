@@ -60,32 +60,49 @@ picture of the marked pieces themselves.
 
 A step may have more than one pair (a long statement, shown in two pieces). A pair has at most three marks.
 
-## 3.3 Widths
+## 3.3 Widths, and a screen on its side
 
 The space that counts is the width of `main`, after the menu (`--side`) and the pinned definitions (`--dock`) have taken theirs. Use a
-container query on `main`, not a media query on the window.
+container query on `main`, not a media query on the window. 1rem is 16 px.
 
-| Width of `main` | Columns | The toggle |
+| Width of `main` | Columns without a stored choice | The toggle |
 |---|---|---|
-| under 48rem (a phone upright; a narrow window) | One. Left cell first, then the right cell | Not shown |
-| 48rem to 64rem (a phone or small tablet in landscape, half a desktop window) | One by default. Two if chosen | Shown |
-| 64rem and more | **Two by default** | Shown |
+| under 40rem (640 px): a phone upright | One. Left cell first, then the right cell | Not shown |
+| 40rem to 48rem (640 to 767 px): a small phone on its side | One | Shown |
+| 48rem to 64rem (768 to 1023 px), **screen wider than high**: a phone on its side | **Two** | Shown |
+| 48rem to 64rem, screen higher than wide: a tablet upright, half a desktop window | One | Shown |
+| 64rem and more (1024 px): a tablet on its side, a desktop | **Two** | Shown |
 
+**What each device gets by default**, in CSS pixels:
+
+| Device | Window | Default | Each column | Why |
+|---|---|---|---|---|
+| Phone upright | 320 to 430 wide | One | whole width | No room for two |
+| Small phone on its side | 667 to 740 × 375 | One, toggle shown | 19 to 21rem if chosen | About 35 letters of Lean in a line: too short to be the default, but it works |
+| Phone on its side | 780 to 932 × 360 to 430 | **Two** | 22 to 27rem | The operator asked for two columns in landscape. The screen is low: with two columns the words and their Lean are both in sight without scrolling |
+| Tablet upright | 768 to 834 × 1024 to 1194 | One, toggle shown | 22 to 24rem if chosen | The screen is high: one column shows a whole pair anyway, and Lean lines stay unbroken |
+| Tablet on its side | 1024 to 1180 × 768 to 820 | **Two** | 30 to 35rem | As a desktop |
+| Desktop | 1280 and more | **Two** | 36rem | |
+
+- "On its side" is the media feature `orientation: landscape`. It is asked for only between 48rem and 64rem.
 - In two columns `main` may grow to 76rem. Text outside pairs keeps 46rem.
-- Each column needs at least 22rem. If the pinned panel opens and leaves less, the page falls back to one column while it is open.
-  The stored choice is not changed by that.
-- Landscape is not asked for by name: a phone on its side simply has more than 48rem and gets the toggle.
+- A column is never narrower than 18rem. If the pinned panel opens and leaves less than 36rem for a pair, the page shows one column
+  while the panel is open. The stored choice is not changed by that.
+- On a screen lower than 30rem (480 px) the right cell is not sticky: the sticky bar and a sticky cell together would leave too little room.
 - Lean in a pair wraps (`white-space: pre-wrap`), with a hanging indent for wrapped lines, so that it never scrolls sideways.
+- Small graphs stand in the left cell under the words that they show (2.2), so the left cell is not empty beside long Lean.
+  A graph keeps a width of at least 264 px, where its text is 13 px.
+- Tested in the mock-up at 320 × 640, 844 × 390 and 1280 × 720, light and dark: no sideways scrolling; two columns at 844 and 1280.
 
 ## 3.4 The toggle
 
 - A group of two buttons, "One" and "Two", labelled "Columns", in the view bar at the top of the page, with `aria-pressed`.
   It is in the page, not in the sticky bar: it is used rarely.
-- **Default:** by width, as in 3.3. **Remembered:** the reader's choice, in this browser (`pf.cols`), for all theorem pages. "One" on a
+- **Default:** by width and orientation, as in 3.3. **Remembered:** the reader's choice, in this browser (`pf.cols`), for all theorem pages. "One" on a
   wide screen is respected. "Two" on a screen that is too narrow gives one column, and two again when there is room.
 - A shared link looks the same for everybody at the same width, except for this one choice. That is the price of the toggle, and it
   changes the arrangement only, never what is shown.
-- Without a script: one column below 64rem, two from 64rem (a container query does it), and no toggle.
+- Without a script: the defaults of 3.3, by CSS alone, and no toggle.
 
 ## 3.5 Human Needed in two columns
 

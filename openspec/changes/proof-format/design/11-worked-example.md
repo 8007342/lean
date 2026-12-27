@@ -60,7 +60,7 @@ Foot: "Report a problem with the claim" · "Want to check the whole statement, q
 
 **In one sentence:** Mathlib, Lean's library of mathematics, already has this theorem. Our proof hands it the number n.
 
-**Picture:** the number line from 20 to 31, primes filled: 23, 29, 31.
+**Picture** (new type `applies`, in the left cell): the number 20 goes into a box named `Nat.exists_infinite_primes`; out comes "a proof of: ∃ p, 20 ≤ p ∧ p.Prime", for example p = 23.
 **With numbers:** Take n = 20. Mathlib's theorem, given 20, says: there is a p with 20 ≤ p and p prime. That is our claim for 20, word for word. One such p is 23.
 
 | In words | In Lean, the proof |
@@ -79,7 +79,7 @@ Uses: `Nat.exists_infinite_primes` (Mathlib), shown in step 2. Used by: nothing 
 
 **In one sentence:** Euclid's idea, about 2,300 years old: build a number that none of 2, 3, …, n divides. Its smallest prime factor must be larger than all of them.
 
-**Picture** (new type `factorialPlusOne`, n = 5): five boxes 1 · 2 · 3 · 4 · 5 = 120, plus one more = 121, and under it 121 = 11 · 11 with 11 ringed.
+**Picture** (type `line` with a given answer): the numbers 0 to 12, primes filled, n = 5 marked, Euclid's p = 11 ringed. It is at least n, and not the nearest prime.
 **With numbers:** Take n = 5. Then 5! + 1 = 121, and its smallest prime factor is 11. And 5 ≤ 11.
 
 **Scene 2** (missing): Euclid's trick as a thing to hold. Mācron has tied a bundle of sticks with a cord and laid one extra stick on
@@ -95,6 +95,7 @@ Jeremy Avigad, Mario Carneiro; Apache 2.0. Sub-step links: **a** Build a number 
 |---|---|
 | Take **[a]** N = n! + 1, and **[b]** let p be its smallest factor above 1. | **[b]** `let p := minFac (`**[a]** `n ! + 1)` |
 
+**Stepped picture** (new type `factorialPlusOne`, frames n = 3, 4, 5, 6; n = 5 first): boxes 1 · 2 · … · n, their product, one more, and the smallest factor above 1. For n = 5: 120, then 121 = 11 · 11, p = 11.
 With numbers: n = 5: 1 · 2 · 3 · 4 · 5 + 1 = 121 = 11 · 11, so p = 11. And n = 4: 24 + 1 = 25 = 5 · 5, so p = 5.
 Table, computed by the build:
 
@@ -114,7 +115,7 @@ that cross. (This widens the rule of the cards, which forbids both; the spec say
 | **[a]** N is not 1, so **[b]** its smallest factor above 1 is a prime. | **[a]** `have f1 : n ! + 1 ≠ 1` `:= ne_of_gt <| succ_lt_succ <| factorial_pos _`<br>**[b]** `have pp : Prime p := minFac_prime f1` |
 
 With numbers: 121 is not 1, and its smallest factor above 1 is 11. If 11 had a smaller factor above 1, that would be a smaller factor of 121 too.
-No picture, with the reason: the fact is about every number at once; the example with 121 says more than a drawing of one number.
+Picture (`factorialPlusOne`, n = 5, `show: "factor"`): the numbers 2 to 11 as dots; 2 to 10 crossed out, they do not divide 121; 11 ringed, the first that does.
 Popups: `have`, `minFac_prime`, `<|`.
 
 ### 2c It is at least n (`#proof-2c`)
@@ -134,6 +135,7 @@ Explanation: a proof by contradiction. `fun h =>` says: suppose `h`, that n ≥ 
 |---|---|
 | So **[a]** p is a number with n ≤ p and p prime. | **[a]** `⟨p, np, pp⟩` |
 
+Picture: the number line 0 to 12 again, n = 5 and p = 11: the number that is handed over.
 With numbers: for n = 5 the three things are 11, a proof of 5 ≤ 11, and a proof that 11 is prime.
 Explanation: this is how every proof of a statement with `∃` ends: by showing the thing.
 
@@ -147,6 +149,6 @@ Next: Fermat's right triangles · Stop here, your place is kept · All stations.
 
 ## What this example asks of the implementer
 
-A new picture type `factorialPlusOne`; sign popups for `∃ ∧ ≤ : := ∣ ! ⟨ ⟩ let have fun`; the common trap `divides-bar`; nested marks;
+Two new picture types: `factorialPlusOne` (`show`: `value`, `factor`, `remainders`) and `applies` (a theorem used like a function: input, name, output; it will serve every step of the kind `borrowed`). The type `line` gets an optional `answer`, checked by the build to be a prime at least n. Every step and sub-step of this page has a graph, and two of them are stepped; sign popups for `∃ ∧ ≤ : := ∣ ! ⟨ ⟩ let have fun`; the common trap `divides-bar`; nested marks;
 the Mathlib snapshot and its test; two scenes and one loop to be made in the art phases; and the old address
 `#proof-2` now shows more than before, but the same step.

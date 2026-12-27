@@ -38,7 +38,7 @@
     { "lean": ":=", "says": "The proof follows." },
     { "lean": "Nat.exists_infinite_primes n", "says": "Mathlib’s theorem, given our n. A theorem is used like a function." }
    ],
-   "picture": { "type": "line", "set": "ℕ", "atLeast": 20, "to": 31, "only": "prime" },
+   "picture": { "type": "applies", "name": "Nat.exists_infinite_primes", "input": "20", "output": "∃ p, 20 ≤ p ∧ p.Prime", "example": "p = 23" },
    "miss": [
     { "words": ":=", "text": "The trusted statement ends in `:= by sorry`, and the proof ends in `:=` and a real proof.", "here": "Two files state the same theorem. A test compares them letter by letter, and the kernel checks only the second." }
    ],
@@ -47,7 +47,7 @@
   "euclid": {
    "lean": { "from": "mathlib:Nat.exists_infinite_primes" },
    "art": ["scene-2"],
-   "picture": { "type": "factorialPlusOne", "n": 5 },
+   "picture": { "type": "line", "set": "ℕ", "from": 0, "to": 12, "only": "prime", "atLeast": 5, "answer": 11 },
    "miss": [
     { "words": "minFac (n ! + 1)", "text": "Euclid’s prime is some prime at least $n$. It is not always the first one.", "here": "For $n = 5$ it is $11$, although $5$ and $7$ are primes too." }
    ],
@@ -55,13 +55,19 @@
     "build": {
      "lean": { "from": "mathlib:Nat.exists_infinite_primes", "mark": { "a": "n ! + 1", "b": "let p := minFac (n ! + 1)" } },
      "math": "Take [[a|$N = n! + 1$,]] and [[b|let $p$ be its smallest factor above $1$.]]",
-     "picture": { "type": "factorialPlusOne", "n": 5, "show": "factor" },
+     "motion": { "item": "motion-build", "type": "factorialPlusOne", "label": "Build it. Pick n", "start": 3,
+      "frames": [
+       { "name": "n = 3", "picture": { "type": "factorialPlusOne", "n": 3, "show": "value" }, "says": "The product is 6, one more is 7, and p = 7." },
+       { "name": "n = 4", "picture": { "type": "factorialPlusOne", "n": 4, "show": "value" }, "says": "The product is 24, one more is 25, and p = 5." },
+       { "name": "n = 5", "picture": { "type": "factorialPlusOne", "n": 5, "show": "value" }, "says": "The product is 120, one more is 121, and p = 11." },
+       { "name": "n = 6", "picture": { "type": "factorialPlusOne", "n": 6, "show": "value" }, "says": "The product is 720, one more is 721, and p = 7." }
+      ] },
      "table": { "head": ["n", "n! + 1", "p"], "rows": [[0, 2, 2], [1, 2, 2], [2, 3, 3], [3, 7, 7], [4, 25, 5], [5, 121, 11], [6, 721, 7], [7, 5041, 71]], "computed": true }
     },
     "prime": {
      "lean": { "from": "mathlib:Nat.exists_infinite_primes", "mark": { "a": "have f1 : n ! + 1 ≠ 1", "b": "have pp : Prime p := minFac_prime f1" } },
      "math": "[[a|$N$ is not $1$,]] so [[b|its smallest factor above $1$ is a prime.]]",
-     "noPicture": "The fact is about every number at once. The example with 121 says more than a drawing of one number."
+     "picture": { "type": "factorialPlusOne", "n": 5, "show": "factor" }
     },
     "large": {
      "lean": { "from": "mathlib:Nat.exists_infinite_primes", "mark": { "a": "h₁ : p ∣ n !", "b": "h₂ : p ∣ 1", "c": "pp.not_dvd_one h₂" } },
@@ -74,7 +80,7 @@
     "hand-over": {
      "lean": { "from": "mathlib:Nat.exists_infinite_primes", "mark": { "a": "⟨p, np, pp⟩" } },
      "math": "So [[a|$p$ is a number with $n \\le p$ and $p$ prime.]]",
-     "noPicture": "The picture of the claim, above, shows exactly this."
+     "picture": { "type": "line", "set": "ℕ", "from": 0, "to": 12, "only": "prime", "atLeast": 5, "answer": 11 }
     }
    }
   }

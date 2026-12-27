@@ -152,11 +152,11 @@ The metaphor, what may and may not appear, and how the two act together are in t
 |---|---|---|---|
 | hero | 30 | 2 | 26 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 38 |
+| motion | 0 | 0 | 39 |
 | scene | 0 | 0 | 55 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 89. Loops missing: 12. Stepped pictures missing: 38. Small step graphs missing on the 34 pages of the board: 107 of 148 steps.
+Rendered pictures missing: 89. Loops missing: 12. Stepped pictures missing: 39. Small step graphs missing on the 34 pages of the board: 107 of 148 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
@@ -173,6 +173,7 @@ Coming, all art missing: ns-space-helicity, ns-plane-friction-to-zero, ns-space-
 | example-exists-prime-ge | scene-2 | scene | M | step 2 | Why n! + 1 leaves the remainder 1 for every number from 2 to n. |
 | example-exists-prime-ge | loop | loop | M | the claim | ∀ then ∃ as a game of two players: first the challenge, then the answer. |
 | example-exists-prime-ge | motion | motion | M | the claim | Try another number, and see that 7 itself counts. |
+| example-exists-prime-ge | motion-build | motion | M | step 2a | See n! + 1 being built, and that its smallest factor changes from n to n without a rule you can guess. |
 | ns-square-blowup | hero | hero | E old | top | Growth that feeds on itself has no finite ceiling. |
 | ns-square-blowup | scene-1 | scene | M | step 1 | Turn it upside down: 1/u falls at a steady rate. |
 | ns-square-blowup | loop | loop | M | step 1 | Feel the speed-up that a still picture cannot show. |

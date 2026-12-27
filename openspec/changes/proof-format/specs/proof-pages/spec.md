@@ -111,15 +111,27 @@ A step MAY have up to 8 sub-steps, written as `###` headings and shown with the 
 Where a step or the claim has both a human side with marks and Lean with marks, the two SHALL be shown as a pair: the human side first in the document, labelled "In words" or "In mathematics", the Lean second, labelled "In Lean". In two columns the tops of the two cells SHALL be aligned.
 
 #### Scenario: One column
-- **WHEN** `main` is narrower than 48rem
+- **WHEN** `main` is narrower than 40rem
 - **THEN** the Lean cell follows the human cell at full width and the page does not scroll sideways
 
 ### Requirement: P13 Two columns and the toggle
-The view bar SHALL offer "One" and "Two" columns when `main` is at least 48rem wide. Without a stored choice the page SHALL use two columns from 64rem and one below. The choice SHALL be stored in this browser and applied to every theorem page.
+The view bar SHALL offer "One" and "Two" columns when `main` is at least 40rem wide. Without a stored choice the page SHALL use two columns when `main` is at least 64rem wide, or at least 48rem wide on a screen that is wider than high, and one column otherwise. The choice SHALL be stored in this browser and applied to every theorem page. A column SHALL never be narrower than 18rem.
 
 #### Scenario: Default at 1280
 - **WHEN** a reader without stored choices opens a theorem page in a window 1280 px wide
-- **THEN** pairs have two columns of equal width, each at least 22rem
+- **THEN** pairs have two columns of equal width
+
+#### Scenario: A phone on its side
+- **WHEN** a reader without stored choices opens a theorem page in a window 844 px wide and 390 px high
+- **THEN** pairs have two columns, the toggle is shown with "Two" pressed, and `document.documentElement.scrollWidth` is at most 844
+
+#### Scenario: A tablet upright
+- **WHEN** the window is 768 px wide and 1024 px high, without stored choices
+- **THEN** there is one column and the toggle is shown
+
+#### Scenario: A small phone on its side
+- **WHEN** the window is 667 px wide and 375 px high and the reader presses "Two"
+- **THEN** pairs have two columns and the page does not scroll sideways
 
 #### Scenario: Default at 320
 - **WHEN** the window is 320 px wide
@@ -127,14 +139,14 @@ The view bar SHALL offer "One" and "Two" columns when `main` is at least 48rem w
 
 #### Scenario: Without a script
 - **WHEN** scripts are off
-- **THEN** the page has two columns from 64rem and one below, by CSS alone
+- **THEN** the page has the same default columns, by CSS alone
 
 #### Scenario: The pinned panel takes the room
-- **WHEN** two columns are chosen and the pinned definitions leave less than 44rem for the pairs
+- **WHEN** two columns are chosen and the pinned definitions leave less than 36rem for the pairs
 - **THEN** the page shows one column while the panel is open, and the stored choice stays "two"
 
 ### Requirement: P14 What takes the full width
-Heads, the sentence, pictures, examples, rendered art, loops, uses and the foot SHALL take the full width of the step, with running text kept to at most 46rem. A small graph SHALL NOT be scaled below the size at which its text is 13 px.
+Heads, the sentence, pictures, examples, rendered art, loops, uses and the foot SHALL take the full width of the step, with running text kept to at most 46rem. A small graph that belongs to the marked pieces of a pair SHALL stand in the human cell of that pair. A small graph SHALL NOT be scaled below the size at which its text is 13 px.
 
 #### Scenario: A graph in a narrow place
 - **WHEN** a graph would have text below 13 px

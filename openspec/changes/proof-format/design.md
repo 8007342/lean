@@ -8,6 +8,7 @@ One format for every theorem page of lean.tlatoani.net, and a guided path throug
 | # | File | What it settles | Read it if you … |
 |---|---|---|---|
 | 1 | `proposal.md` | Why, for whom, what changes, what stays | always |
+| 0 | `START.md` | For the agent that builds this: the first hour, what waits for the operator, how to report | build it |
 | 2 | `mockup/index.html` | One theorem page in the format. Open it in a browser, narrow and wide, light and dark | always, before the text |
 | 3 | `design/01-journey.md` | The first-time visitor, minute by minute; the path; landmarks; other readers; **how a new theorem joins** | build `/learn/`, or add a theorem |
 | 4 | `design/02-anatomy.md` | The page and one step; interleaving; step links and nested steps; addresses; no script; print | build pages |
@@ -72,7 +73,7 @@ right side and the folds. `human-proof-cards` and `human-needed` stay as they ar
 
 - 34 theorems on the board; 4 more are written as "coming" (1.9). 148 steps; 41 have a small graph, so **107 are missing**; no step has a structured example.
 - Rendered art (38 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 26 missing**; scenes **55 missing**; chapter pictures **8 missing**. So **89 rendered pictures are missing**.
-- Animations: loops **12 missing**; stepped pictures **38 missing**.
+- Animations: loops **12 missing**; stepped pictures **39 missing**.
 - **13 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
   ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np,
   fermat-right-triangle, schur-fermat-mod-p. The seven problem pages and the index of `/millennium/` have none either.
