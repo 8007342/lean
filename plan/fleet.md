@@ -484,3 +484,21 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Exact layouts for the heroes `schur-fermat-mod-p` and `mathlib-sperner` | Claude (cards) | `work/4269-blck` |
 | Four candidates for the hero `fermat-right-triangle` on our own GPU, when the host gives a window | Claude (orchestrator) | later |
 | Three new ideas for theorems, searched first | Antigravity | `work/4265-idea` |
+
+## 21:10 UTC, 27 December: pictures by the dozen, and the next step for P and NP
+
+- **Live:** 65 theorems (`main` `a8226a82`). The next release waits for the operator's choice of pictures, so that one build carries everything.
+- **Pictures:** two art forges draw exact layouts, our GPU paints them, the orchestrator compares each painting with the theorem, and **the operator chooses**. Candidates for 24 heroes are in
+  `lean/art/<theme>/hero/candidate-<n>.webp`, what was seen in each is in `record.json`, the lessons are in `lean/art/REVIEW.md`. 34 more sets are being painted now.
+- **Films** are made in Blender, small enough for phones, and never start by themselves. The first one is shown before a second one is made.
+- **Next theorem:** if one NP-complete problem is in P, then P = NP. The parts are proved here already; it needs its own statement, page and pictures. It says "if". It does not say that such a problem exists,
+  and nothing about whether P and NP are equal.
+
+| Item | Who | Branch |
+|---|---|---|
+| Soft mist for `ns-space-trouble-early`, rack for `ns-space-friction-to-zero`, then the scenes of the `ns-` themes | `memo` (layouts) | `work/4268-rend` |
+| Three repairs, the film of the 19 jumps, then the scenes of the other themes | `lenovinha` (layouts, film) | `work/4271-lnvo` |
+| SAT is in NP: first step to Cook and Levin, with a reusable lemma on formulas | Codex | `work/4276-satn` |
+| Statement and proof `NPCompleteFast` | Claude (prover) | `work/4277-npcp` |
+| Who proved it before | Claude (search) | `work/4278-npsr` |
+| Attack on `NPCompleteFast`, when it is pushed | Antigravity, or Codex | `work/4279-npat` |
