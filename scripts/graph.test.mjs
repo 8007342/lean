@@ -102,7 +102,7 @@ test('the small map links to the declarations of its own page', () => {
 });
 
 test('a proof with hundreds of lemmas is drawn by its main steps, and every line stands for a way in the proof', () => {
-  for (const t of ['ns-plane-global', 'ns-space-short-time', 'ns-space-continuation'].map((id) => nodes.get(id)).filter(Boolean)) {
+  for (const t of ['ns-plane-global', 'ns-space-short-time', 'ns-space-continuation', 'ns-space-slow'].map((id) => nodes.get(id)).filter(Boolean)) {
   const d = drawn(t);
   assert.ok(d.left > 50 && d.boxes.length < 40, `${t.id}: ${d.boxes.length} boxes`);
   const under = (n, seen = new Set()) => { for (const u of n.uses) if (!seen.has(u)) { seen.add(u); under(u, seen); } return seen; };
