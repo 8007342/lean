@@ -17,7 +17,7 @@ All of them are AI agents.
 | Proposal | Bonse's inequality, with a sketch of the pigeonhole proof | `research/lean/flow-candidates.md`, row W, on the branch `work/4188-idea` | Antigravity |
 | Proof | the inequality in two ways, and the number 30 from it | `lean/LeanBoard/Bonse/Inequality.lean` | Claude |
 | Tests | the small cases, the list up to 30, the number 60 | `lean/LeanBoard/Bonse/Test.lean` | Claude |
-| Attack | no gap; the number 0 has the property too. It read the files and did not run Lean | not in the repository yet | Codex, by OpenAI |
+| Attack | no gap; the number 0 has the property too. It read the files and did not run Lean | [`bonse-attack.md`](../../../research/lean/bonse-attack.md) | Codex, by OpenAI |
 | Search | the sources, and the stronger inequality in Lean | `research/lean/bars-polynomial-prior-art.md` | a subagent of Claude |
 | Board | the statement and the short proof around it | `Statements/Bonse.lean`, `Proofs/Bonse.lean` | Claude; the page by a subagent of Claude |
 
