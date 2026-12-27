@@ -3,7 +3,7 @@ import LeanBoard.Defs.ClayNavierStokes
 /-!
 # DRAFT: slow periodic flows in space stay smooth for ever
 
-**Status: DRAFT, not trusted.** One statement, with `sorry`. The proof goes to `LeanBoard/NS3D/SlowFlow.lean`.
+**Status: DRAFT, not trusted.** One statement, with `sorry`. The proof is in `LeanBoard/NS3D/SlowFlow.lean`.
 Known mathematics (small data). It says nothing about fast flows, so nothing about the prize problem.
 
 Points to attack:
@@ -14,12 +14,12 @@ Points to attack:
 * The mean velocity is free: `u₀` and `u₀ + constant` meet the same condition.
 -/
 
-open Set MeasureTheory
+open Set MeasureTheory ClayNavierStokes
 
 namespace ClayNavierStokes
 
-/-- **Slow flows in space stay smooth for ever.** Take a smooth flow in space without divergence that repeats with period 1
-in every direction. If the integral of its squared gradient over one box is at most `nu ^ 2`, then it is the start of a
+/-- **Slow flows in space stay smooth for ever.** Take a smooth flow in space without divergence that repeats with
+period 1 in every direction. If the integral of its squared gradient over one box is at most `nu ^ 2`, then it is the start of a
 smooth periodic solution without outside force for all times `t ≥ 0`. It says nothing about flows above that bound. -/
 theorem ns3d_slow_global {nu : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀)
     (hslow : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u₀ x‖ ^ 2) ≤ nu ^ 2) :

@@ -6,8 +6,8 @@ import LeanBoard.NS3D.LocalH1
 
 With `G = ∑ |k|² |u(k)|²`, `L = ∑ |k|⁴ |u(k)|²` and `a = ν(2π)²`, every cut-off (Galerkin) solution satisfies
 `G' ≤ -2 a L + 4π √(52 G) L`. The wave `k = 0`, the mean velocity, only shifts the phases of the others and drops out.
-For the others `(∑_{k ≠ 0} |u(k)|)² ≤ 52 L`, because `∑_{k ≠ 0} |k|⁻⁴ ≤ 52`. So `G` never passes `π² ν² / 52` if it starts
-below. This holds for all times and all cut-offs. Used by `SlowFlow.lean`.
+For the others `(∑_{k ≠ 0} |u(k)|)² ≤ 52 L`, because `∑_{k ≠ 0} |k|⁻⁴ ≤ 52`. So `G` never passes `π² ν² / 52` if it
+starts below. This holds for all times and all cut-offs. Used by `SlowFlow.lean`.
 -/
 
 open MeasureTheory Set Filter Topology Complex
