@@ -350,3 +350,14 @@ Live (`main` 80f376ce, 925 pages compared, 0 differ): `prime-polynomial` and `bo
 Next release, `work/4207-nrel`: `bar-tiling` ("Bars on a board"): proved by Antigravity, definition and second proof by Claude, both attacked and sound, locked, cards ready. Open: the page (`work/4208-tent`), with the six findings of the reader's test on `lattice-polygons` and `np-union`.
 
 Still only on Codex's side: the report on `bonse` (bf40a261) and the swarm checkpoint (4f1db520). Asked for a push at 13:26 and 13:46.
+
+### 15:10 UTC: 56 theorems, and three games
+
+Live (`main` 4919a96f, 936 pages compared, 0 differ): `bar-tiling`, and the six findings of the reader's test. Build minutes in December: 122 of 3,000.
+
+| What | Who | Branch |
+|---|---|---|
+| Conway's soldiers: row 4 can be reached with 20 pegs, row 5 never. Proved, both halves. Open: attack, search, cards, page | Claude proved, Antigravity attacks (`work/4214-satt`) | `work/4211-sold`, `work/4216-scrd`, release `work/4215-nrel` |
+| Fibonacci Nim: the first player wins exactly if the pile is no Fibonacci number | Antigravity | `work/4210-fnim` |
+| Kings in a round-robin league | offered to Codex | `work/4212-king` |
+| Search for earlier work on all three | Claude | `work/4213-gsrc` |

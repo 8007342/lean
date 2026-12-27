@@ -8,9 +8,10 @@ Known mathematics, not new. Stated for this project. `Finset.range (d + 1)` is t
 
 Later books give the theorem to C. Goldbach, 1752; we did not open a letter of his that has it. We did not open the
 paper of Jones, Sato, Wada and Wiens either ("Diophantine representation of the set of prime numbers", Amer. Math.
-Monthly 83, 1976, 449-464). In Lean before us, a part: `prop_2_2_i` in https://github.com/rndmx/SPCL (9 August 2026)
-finds one value that is not a prime, for functions built without a minus sign. We found no Lean proof for all
-polynomials on 27 December 2026: `research/lean/bars-polynomial-prior-art.md`.
+Monthly 83, 1976, 449-464). In Lean before us: `goldbach_infinite_composite_values` in
+https://github.com/facebookresearch/atlas-lean, `library/MathlibExt/NumberTheory/PolynomialPrimeDivisors.lean`
+(10 December 2026), and a part, `prop_2_2_i` in https://github.com/rndmx/SPCL (9 August 2026). More in
+`research/lean/bars-polynomial-prior-art.md`.
 -/
 
 namespace PrimePolynomial

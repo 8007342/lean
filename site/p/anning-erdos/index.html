@@ -52,12 +52,12 @@
 <p>Check it at: <a href="https://arxiv.org/abs/2401.10821">Greenfeld, Iliopoulou and Peluse, On integer distance sets</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Antigravity, an AI of Google, made the plan. Claude, an AI of Anthropic, wrote the proof. Neither had read the earlier Lean proof. Antigravity then attacked the proof and found no error.</p>
-<p>Other Lean proofs: The same statement was proved in Lean before us, in zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: The same statement was proved in Lean before us, at least twice. The earliest that we know is in Meta’s project atlas-lean, dated 5 October 2026. We found it late, because we had not searched that project. Another is zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
-<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>0160abc9f9299ef3f83391d94f5078ea3c76283f91f3244b2bcfc4188d9032b9</code></dd></div>
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>569509c30e0b7bfa7738d26390f95fb4db3148eebd2ccf0f25cdd22ba676b171</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 14:55 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:43 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -147,7 +147,7 @@
 <div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>S</mi><mo>⊆</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mspace width="0.1667em"></mspace><mi>a</mi><mo>+</mo><mi>t</mi><mspace width="0.1667em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mspace width="0.2778em"></mspace><mo lspace="0.2222em" rspace="0.2222em">:</mo><mspace width="0.2778em"></mspace><mi>t</mi><mo>∈</mo><mi>ℝ</mi><mspace width="0.1667em"></mspace><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>S \subseteq \{\, a + t\,(b-a) \;:\; t \in \mathbb{R} \,\}.</code></pre></details></div>
 
 <p>Norman Anning and Paul Erdős proved this in 1945. We cite their paper from <button type="button" class="ref" popovertarget="pv-ref-paper-anning-gip" title="Paper or source: Greenfeld, Iliopoulou and Peluse">later work</button>, and did not read it ourselves.</p>
-<p><strong>It was proved in Lean before us.</strong> The proof is <button type="button" class="ref" popovertarget="pv-ref-paper-anning-earlier" title="Paper or source: The earlier Lean proof"><code>zblore/fc-anning-erdos</code></button>, public since 7 November 2026. It proves the same statement by the same idea. We read it only after ours was written. <button type="button" class="ref" popovertarget="pv-ref-paper-anning-search" title="Paper or source: Our search">Our search</button> says what else we found.</p>
+<p><strong>It was proved in Lean before us, at least twice.</strong> The earliest proof that we know is in <button type="button" class="ref" popovertarget="pv-ref-paper-anning-atlas" title="Paper or source: The theorem in atlas-lean">Meta's project atlas-lean</button>, dated 5 October 2026. Another is <button type="button" class="ref" popovertarget="pv-ref-paper-anning-earlier" title="Paper or source: The earlier Lean proof"><code>zblore/fc-anning-erdos</code></button>, public since 7 November 2026. It has the same idea as ours. We read both only after ours was written. <button type="button" class="ref" popovertarget="pv-ref-paper-anning-search" title="Paper or source: Our search">Our search</button> says what else we found.</p>
 <p>Ours adds a bound that you can compute. If three of the points are not on one line, there are at most <math><mrow><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>a</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>b</mi><mo>+</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> points in all. Here <math><mi>a</mi></math> and <math><mi>b</mi></math> are the distances from the first of the three to the other two.</p>
 <p><strong>What it does not say.</strong> It does not say which finite sets are possible. And it is about whole numbers only: with fractions as distances the claim is false.</p>
 <p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
@@ -510,8 +510,8 @@
 <h3 id="dates">Dates on record</h3>
 <div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
 <tr><td>27 December 2026, 12:04 UTC</td><td>The proof, without gaps</td><td><a href="https://github.com/8007342/lean/commit/0ce92bd44ce49ce7a1d6d184265c2dca84f67142">0ce92bd</a></td></tr>
-<tr><td>27 December 2026, 12:37 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/c69f455ee077eb2df32f83fc3edaeb1ab7ffa232">c69f455</a></td></tr>
 <tr><td>27 December 2026, 12:38 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/db8821d7f409b94f7ad64b34dcbf843d0659c6cf">db8821d</a></td></tr>
+<tr><td>27 December 2026, 15:41 UTC</td><td>The statement, as it is today, with its fingerprint</td><td><a href="https://github.com/8007342/lean/commit/f51547468618595c745985def8035b5cb3de6604">f515474</a></td></tr>
 </tbody></table></div>
 <p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
 <h3 id="records">What else was kept</h3>
@@ -528,9 +528,10 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Antigravity, an AI of Google, made the plan. Claude, an AI of Anthropic, wrote the proof. Neither had read the earlier Lean proof. Antigravity then attacked the proof and found no error.</p>
-<p><strong>Elsewhere.</strong> The same statement was proved in Lean before us, in zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d.</p>
+<p><strong>Elsewhere.</strong> The same statement was proved in Lean before us, at least twice. The earliest that we know is in Meta’s project atlas-lean, dated 5 October 2026. We found it late, because we had not searched that project. Another is zblore/fc-anning-erdos, public since 7 November 2026. Its idea is ours too: a quadratic equation instead of curves. Its author says that Claude Code drafted the Lean, and that they checked every line. Formal Conjectures cites this proof by its number in the Palomar registry. We read the files and did not build them. Another project had large finite sets with whole-number distances in Lean before us. For the bound 2(2a + 1)(2b + 1) we found no earlier Lean proof. A bound of another kind, 2d² + 2, is in lean-genius: there all distances are at most d.</p>
 <p class="small">Searched on 27 December 2026.</p>
-<h3>References</h3><ul class="refs"><li><a href="https://github.com/zblore/fc-anning-erdos/blob/5b3e4ae17a1a7d37faf639f0ef194f1ef42af3a4/AnningErdos/Basic.lean">zblore/fc-anning-erdos</a>. The earlier Lean proof of the same statement, 7 November 2026. Apache-2.0. We read it and did not build it.</li>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean">The theorem in Lean, in atlas-lean</a>. erdos_anning, the same statement, dated 5 October 2026. We read it and did not build it.</li>
+<li><a href="https://github.com/zblore/fc-anning-erdos/blob/5b3e4ae17a1a7d37faf639f0ef194f1ef42af3a4/AnningErdos/Basic.lean">zblore/fc-anning-erdos</a>. The earlier Lean proof of the same statement, 7 November 2026. Apache-2.0. We read it and did not build it.</li>
 <li><a href="https://github.com/google-deepmind/formal-conjectures/pull/7861">Formal Conjectures, pull request 7861</a>. It cites that proof as PALOMAR-2026-11-09-000002. Merged on 23 November 2026. We could not open the entry in the registry.</li>
 <li><a href="https://github.com/lefttosolve2/open-math-agents/blob/c0dcfb34060074b212e4aab8e7bdd03d4a2954dd/proofs/arxiv-2606.26311.lean">open-math-agents: large finite sets</a>. This file for the paper arXiv 2606.26311 proves: for every n there are at least n points with whole-number distances, not on one line. We read the statement and did not build it.</li>
 <li><a href="https://github.com/rjwalters/lean-genius/blob/cdf4f0f68af711f82131b4b1a4fa014777870eb8/proofs/Proofs/Erdos100OQ01WIP01.lean">lean-genius: a bound for bounded distances</a>. Since 4 May 2026: points not on one line, with whole distances of at most d, are at most 2d² + 2. We read the statement and did not build it.</li>
@@ -538,7 +539,7 @@
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/orchard-anning-prior-art.md">Our search</a>. Where we looked, and what we could not open. The papers of 1945 are among these.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>
-<div class="target" id="file-statement-AnningErdos"><p class="small"><a href="/blob/926959910fa00dbd358682992062504dad07e343.txt">The whole file as plain text</a></p>
+<div class="target" id="file-statement-AnningErdos"><p class="small"><a href="/blob/66b2ede16ac89618d0c25939bae9ee99c6feb3bf.txt">The whole file as plain text</a></p>
 <pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
 
 <span class="h3">/-!</span>
@@ -553,7 +554,9 @@
 
 <span class="h3">Known mathematics: N. H. Anning and P. Erdős, "Integral distances", Bull. Amer. Math. Soc. 51 (1945), 598–600. An</span>
 <span class="h3">earlier Lean proof is cited upstream, PALOMAR-2026-11-09-000002. We could not open that entry. The proof</span>
-<span class="h3">behind it is public: https://github.com/zblore/fc-anning-erdos, 7 November 2026.</span>
+<span class="h3">behind it is public: https://github.com/zblore/fc-anning-erdos, 7 November 2026. Earlier still is</span>
+<span class="h3">https://github.com/facebookresearch/atlas-lean, `library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean`, 5 October</span>
+<span class="h3">2026.</span>
 <span class="h3">-/</span>
 
 <span class="h2">namespace</span> ErdosUlamProblem</code></pre>
@@ -725,6 +728,11 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-anning-gip-h" tabindex="-1" autofocus>Greenfeld, Iliopoulou and Peluse</h3>
 
 <p><em>On integer distance sets</em>, on arXiv since January 2024. It cites N. H. Anning and P. Erdős, <em>Integral distances</em>, Bull. Amer. Math. Soc. 51 (1945), 598–600. It also gives the second, shorter proof by Erdős, with hyperbolas.</p><p><a href="https://arxiv.org/abs/2401.10821" target="_blank" rel="noopener">Open the source on arxiv.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-anning-atlas" role="dialog" aria-labelledby="pv-ref-paper-anning-atlas-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-anning-atlas" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-anning-atlas-h" tabindex="-1" autofocus>The theorem in atlas-lean</h3>
+
+<p><code>erdos_anning</code>: an infinite set of points in the plane with whole-number distances lies on one line. Dated 5 October 2026. We read it and did not build it.</p><p><a href="https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Geometry/Euclidean/ErdosAnning.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-anning-earlier" role="dialog" aria-labelledby="pv-ref-paper-anning-earlier-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-anning-earlier" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-anning-earlier-h" tabindex="-1" autofocus>The earlier Lean proof</h3>
