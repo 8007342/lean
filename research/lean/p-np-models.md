@@ -2,10 +2,9 @@
 
 Status: draft for review with Codex; no P-versus-NP claim is made here.
 
-Open witness goals: `emptyLanguage_mem_P` needs a TM2 decider for the constant-zero
-language; `universalLanguage_mem_NP` needs a TM2 witness for the always-accept
-verifier; and `P_subset_NP` needs a machine-level conversion from a decider to a
-verifier. These are proof obligations, not claims.
+Open witness goal: `P_subset_NP` needs a machine-level conversion from a decider to
+a verifier. The constant-language examples below have been proved in the Lean draft;
+these are proof obligations, not a P-versus-NP claim.
 
 ## What the libraries provide
 
@@ -55,15 +54,41 @@ with tagged bits rather than a binary delimiter encoding; a later theorem should
 these choices by polynomial overhead. The usual inclusion `P ⊆ NP` also needs a checked
 machine-level argument for turning a decider into a verifier that ignores its witness.
 
-The Lean draft includes the empty and universal languages and an always-accept verifier
-as examples of the data model, but does not yet prove their P/NP membership. In Mathlib's
-`TM2ComputableInPolyTime` interface, a constant-output machine must still consume the
-entire input stack before it reaches the required halt configuration; that machine-level
-proof is still open.
+## Machine plan for `P_subset_NP`
+
+Given a P witness for a language `L`, keep its decider machine `M` and define the
+verifier by `R (x, w) := L x`. Use the constant polynomial zero for the certificate
+bound: the only eligible witness is `[]`, which proves the required equivalence because
+the verifier ignores `w`.
+
+The verifier machine must accept the product encoding as input, rather than the direct
+list encoding used by `M`. Mathlib's `encodingProd` concatenates the first encoded list
+tagged with `Sum.inl` and the second tagged with `Sum.inr`. A wrapper TM2 can scan this
+stream, copy the first component onto an auxiliary stack, discard the second component,
+then restore the first component in its original order onto the input stack expected by
+`M`. It then transfers control to `M`, with its other stacks initialized empty, and
+returns `M`'s output bit. The wrapper and `M` can be combined using disjoint finite
+state and stack-index summands.
+
+The preprocessing and stack transfer take linear time in the encoded pair length
+`n = |x| + |w|`; the decider then takes at most its polynomial bound `p(|x|)`.
+Since `|x| ≤ n`, a polynomial such as `n + p(n)` bounds the combined runtime. The
+remaining formal work is to define the wrapper and stack reindexing, prove that decoding
+and restoration recover exactly `x`, and establish this runtime bound in
+`TM2ComputableInPolyTime`. Mathlib provides the encoding and time-bounded machine
+interface, but this draft has not yet proved that construction or a general TM2
+composition theorem.
+
+The Lean draft now has the generic constant-output machine and verified P witnesses for
+the empty and universal languages, plus a verified always-accept verifier and
+`universalLanguage_mem_NP`. In Mathlib's `TM2ComputableInPolyTime` interface, even a
+constant-output machine must consume the entire input stack before reaching the required
+halt configuration; that obligation is handled by the shared `constTM` proof.
 
 ## Sources and licences
 
 - Mathlib, Apache-2.0: <https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Computability/TuringMachine/Computable.lean>
+- Mathlib, Apache-2.0: <https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Computability/Encoding.lean>
 - Formal Conjectures, Apache-2.0: <https://github.com/google-deepmind/formal-conjectures/tree/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63>
 - LeanMillenniumPrizeProblems, Apache-2.0: <https://github.com/lean-dojo/LeanMillenniumPrizeProblems>
 - Cook, “The P versus NP Problem,” Clay Mathematics Institute: <https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf>
