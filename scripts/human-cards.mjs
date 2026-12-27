@@ -10,6 +10,7 @@ import { cardPicture } from './human-pictures.mjs';
 export const KINDS = { definition: 'a definition', piece: 'a piece of the claim', whole: 'the whole claim', source: 'the source' };
 /** How much a trap matters in this statement: a word that the reader sees, never only a colour. */
 export const LEVELS = { easy: 'Easy to miss', changes: 'This changes the meaning' };
+const COLOURS = ['a', 'b', 'c']; // .m-a, .m-b and .m-c in site/review.css
 const MOST = 25, WARNINGS = 2; // words in a sentence; warnings on a card
 const file = (id) => `lean/human/${id}.json`;
 export const common = () => JSON.parse(read('lean/human/common.json'));
@@ -65,6 +66,9 @@ export function checkCards(data, { id, code, pieces, readings, shared = common()
     for (const k of ['title', 'math', 'explain', 'ask']) if (!c[k]?.trim()) bad(`"${k}" is missing`);
     if (!KINDS[c.kind]) bad(`"kind" is ${c.kind}, not one of ${Object.keys(KINDS).join(', ')}`);
     if (!/\?$/.test(c.ask ?? '') || /[$*]|\[\[/.test(c.ask)) bad('"ask" must end in a question mark and have no $, because it is also sent as plain text');
+    // A question asks what the Lean says, and not if our words are easy to follow; and no card argues for "yes" (writing.md, rules 1 and 2).
+    if (/\b(?:clear|obvious|evident|easy to see|you see|you agree)\b/i.test(c.ask)) bad('"ask" asks if something is clear. Ask about one thing that a wrong Lean would fail');
+    if (/\bwhy (?:it|this) (?:holds|is true)\b/i.test(c.explain)) bad('"explain" says why the claim is true. A card says only what the Lean means');
     const from = c.lean?.from, text = texts.get(from);
     if (!text) { bad(`there is no definition “${from}” in this statement, only ${[...texts.keys()].join(', ')}`); return c; }
     const found = Object.entries(c.lean.mark ?? {}).flatMap(([letter, p]) => [p].flat().map((piece) => attempt(() => [...find(text, piece), letter]))).filter(Boolean).sort((a, b) => a[0] - b[0]);
@@ -72,6 +76,8 @@ export function checkCards(data, { id, code, pieces, readings, shared = common()
     const letters = (list) => [...new Set(list)].sort().join(', '), [m, l] = [letters([...(c.math ?? '').matchAll(MARK)].map((x) => x[1])), letters(Object.keys(c.lean.mark ?? {}))];
     if (m !== l) bad(`the mathematics has the marks ${m || 'none'}, the Lean has ${l || 'none'}: both sides need the same letters`);
     if (!l && (c.kind === 'definition' || c.kind === 'piece')) bad('nothing is marked');
+    const plain = l.split(', ').filter((x) => x && !COLOURS.includes(x));
+    if (plain.length) bad(`the mark ${plain.join(', ')} has no colour in site/review.css, so nobody sees it. There are ${COLOURS.join(', ')}; one letter may mark two places`);
     marked.get(from).push(...found);
     if (c.miss?.length > WARNINGS) bad(`${c.miss.length} warnings, and ${WARNINGS} is the most`);
     const miss = (c.miss ?? []).map((w) => {

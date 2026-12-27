@@ -13,9 +13,10 @@ import { geometry } from './pictures/geometry.mjs';
 import { flows } from './pictures/flows.mjs';
 import { machines } from './pictures/machines.mjs';
 import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
+import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

@@ -56,3 +56,5 @@ A consequence, also proved in Lean. Suppose that a smooth flow for $0 \le t < T$
 This does not say that a flow ever breaks down. If no flow does, the sentence is true and speaks about nothing. If the claim of Alpöge and Buckmaster holds, it speaks about their periodic flow. For the theorem itself, [a small test in Lean](ref:paper-ns-space-test) shows that a flow that moves meets all its conditions.
 
 [Benjamin Frohman proves in Lean](ref:paper-frohman-periodic) that a periodic flow goes on if other, stronger measures of it stay bounded.
+
+[Another theorem here](ref:paper-ns-space-spin) watches the highest spin instead, added up over time, and it needs no friction.

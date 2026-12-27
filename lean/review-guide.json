@@ -613,8 +613,8 @@
    "know": "what P and NP are",
    "words": "Take a yes-or-no question about finite strings of bits. Suppose that one machine answers it, in a number of steps that is bounded by a polynomial in the length of the input. Then there are a polynomial $p$ and a second machine, the checker, with the same kind of bound. For every input $x$, the answer is yes exactly when the checker accepts $x$ together with some string $w$ of length at most $p(|x|)$.",
    "bridge": "P is the class of questions that are quick to answer. NP is the class of questions for which a yes is quick to check with a hint, the certificate $w$. “Quick” means: at most a polynomial number of steps. The title says “inside”, and the sign ⊆ allows that the two are equal.",
-   "shows": "The claim, written out for a question $L$ in P",
-   "tex": "\\exists\\, p, R:\\quad L(x) = \\text{yes} \\iff \\exists\\, w,\\ |w| \\le p(|x|) \\text{ and } R(x,w) = \\text{yes}",
+   "shows": "The claim for a question $L$ in P: there are a polynomial $p$ and a checker $R$ that runs in polynomial time, such that …",
+   "tex": "\\text{for all } x:\\quad L(x) = \\text{yes} \\iff \\exists\\, w,\\ |w| \\le p(|x|) \\text{ and } R(x,w) = \\text{yes}",
    "lines": [
     [
      "theorem P_subset_NP :",
@@ -1112,6 +1112,64 @@
    ]
   },
   {
+   "id": "ns-space-spin",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes and Euler equations in space, the curl, and integrable functions",
+   "words": "Let $\\nu \\ge 0$ and $T > 0$. Let $(v,p)$ be a smooth periodic solution of the Navier–Stokes equations in space without force, for $0 \\le t < T$. For $\\nu = 0$ these are the Euler equations. Suppose that $|\\operatorname{curl} v(x,t)| \\le b(t)$ for all these $t$ and all $x$, with a function $b$ that is integrable on $[0,T)$. Then there are a time $T' > T$ and a smooth periodic solution $(v',p')$ for $0 \\le t \\le T'$ with $v' = v$ for $0 \\le t < T$.",
+   "bridge": "“Spin” is the curl of the velocity, also called the vorticity. “Breaks down” means that no smooth solution on a longer interval has the same velocity before $T$. The title is the theorem turned around: if the spin stayed below one number, that number would serve as $b$.",
+   "shows": "The assumption, for all $x$ and $0 \\le t < T$, and what follows from it",
+   "tex": "|\\operatorname{curl} v(x,t)| \\le b(t),\\quad \\int_0^T b(t)\\,dt < \\infty \\quad\\Longrightarrow\\quad v \\text{ goes on smoothly up to some } T' > T",
+   "lines": [
+    [
+     "theorem beale_kato_majda {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T)",
+     "Let $\\nu \\ge 0$ be the viscosity, or friction, and let $T > 0$ be a time. The value $\\nu = 0$ is allowed."
+    ],
+    [
+     "{u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}",
+     "Let $u_0$ be a flow in space, and let $v$ and $p$ be a velocity and a pressure that change with time."
+    ],
+    [
+     "(hsol : PeriodicSolutionOn (Ico 0 T) nu u₀ v p)",
+     "Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t < T$, with the start $u_0$. `Ico 0 T` holds the times from 0 up to $T$, without $T$ itself."
+    ],
+    [
+     "{b : ℝ → ℝ} (hb : IntegrableOn b (Ico 0 T))",
+     "Let $b$ be a function of time that is integrable on $[0,T)$: it is measurable, and the integral of $|b|$ is finite."
+    ],
+    [
+     "(hω : ∀ t ∈ Ico 0 T, ∀ x, ‖curl (v · t) x‖ ≤ b t) :",
+     "Assume also that at each of these times $t$, and at every place $x$, the length of the curl of $v$ is at most $b(t)$."
+    ],
+    [
+     "∃ T' > T, ∃ v' p',",
+     "Then there are a later time $T' > T$, a velocity $v'$ and a pressure $p'$."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T') nu u₀ v' p' ∧",
+     "$(v',p')$ is a smooth periodic solution without force for $0 \\le t \\le T'$, with the same viscosity and the same start."
+    ],
+    [
+     "∀ x, ∀ t ∈ Ico 0 T, v' x t = v x t",
+     "And before $T$ the new velocity is the old one, at every place."
+    ]
+   ],
+   "traps": [
+    "The function $b$ is given, and the bound is assumed. The theorem does not produce $b$.",
+    "$b$ may grow without bound near $T$. Only its integral has to be finite. For $T = 1$, the function $1/\\sqrt{1-t}$ is allowed and $1/(1-t)$ is not.",
+    "Textbooks take the largest spin at each time for $b$. This form is proved in Lean too, in another file, with an integral that may be infinite.",
+    "`curl` is a definition made for this project. Lean proves that a solid turn about an axis $a$ has the curl $2a$. Where a function has no derivative, Lean’s derivative is 0, but here $v$ is smooth.",
+    "Only the velocity stays the same before $T$. The pressures $p$ and $p'$ may differ by a number that depends on the time."
+   ],
+   "weak": [
+    "It assumes the bound $b$ and does not prove it. For a flow with friction, whether there always is one is not settled.",
+    "It does not say that some flow breaks down. Without friction, Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published such a flow in November 2026. With friction, Alpöge and Buckmaster claimed one in the same month. A part of that proof is not public yet, so it is not checked.",
+    "It gives some later time $T'$, not all times, and it does not say how far $T'$ lies beyond $T$.",
+    "It has one direction only. It does not say what the spin does if the flow goes on.",
+    "The flow repeats in a box, and there is no outside force. The case with friction was proved in Lean before, by Benjamin Frohman."
+   ]
+  },
+  {
    "id": "ns-space-slow",
    "subject": "Fluid dynamics",
    "level": "field",
@@ -1397,6 +1455,7 @@
   "Erdos1084:f": "The supremum (`⨆`) of the number of unit distances, over all finite sets `s` with $n$ points and distances at least 1.",
   "NavierStokes:IsSolution": "$u$ and $p$ are smooth on $[0,\\infty) \\times \\mathbb{R}^n$; $\\partial_t u + (u \\cdot \\nabla)u = \\nu \\Delta u - \\nabla p$ for $t > 0$; and $\\operatorname{div} u = 0$ for $t \\ge 0$. There is no condition at infinity and none on the energy.",
   "Vorticity:vorticity": "$\\partial_1 v_2 - \\partial_2 v_1$: the derivative of the second coordinate of $v$ in the first direction, minus that of the first coordinate in the second direction. If $v$ has no derivative, this is 0.",
+  "Curl:curl": "The curl, or vorticity, of a flow in space: ($\\partial_2 v_3 - \\partial_3 v_2$, $\\partial_3 v_1 - \\partial_1 v_3$, $\\partial_1 v_2 - \\partial_2 v_1$). Lean counts the coordinates 0, 1, 2. `!₂[a, b, c]` is the point with these coordinates. If $v$ has no derivative, this is 0.",
   "PNP:DecisionProblem": "A decision problem: a rule that gives an answer, yes (`true`) or no (`false`), to every finite string of bits.",
   "PNP:IsPolyTime": "There is one machine with finitely many stacks, and one polynomial. For every input the machine stops with the right answer. The number of its steps is at most the polynomial of the length of the input.",
   "PNP:IsPolyTimeVerifier": "The same for a question about two strings $x$ and $w$. They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.",

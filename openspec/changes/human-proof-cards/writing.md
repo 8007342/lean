@@ -3,9 +3,9 @@
 For everybody who writes `lean/human/<id>.json`. Learned from the first five files (`work/4065-hcrd`, 2026-12-26). The format is in `design.md` section 5.
 
 1. **Never argue for "yes".** We ask because we may be wrong. A card says what the Lean means and stops. The person decides if that is the
-   mathematics. Not: "so both sides match", "as intended", "correctly", "matches the usual definition". Instead: "`Real.log` is the logarithm with base e."
+   mathematics. Not: "so both sides match", "as intended", "correctly", "matches the usual definition", "Why it holds: …". Instead: "`Real.log` is the logarithm with base e."
 2. **Ask about one thing that could be wrong,** in words that a wrong Lean would fail. Weak: "Does this inequality bound the difference by C?"
-   Strong: "Is log x subtracted once, after the sum, and not from every term?"
+   Strong: "Is log x subtracted once, after the sum, and not from every term?" Never "Is it clear that …": that asks about our words, and the build refuses it.
 3. **Use the exact word.** "At least n" is not "above n". The question must not be looser than the Lean.
 4. **Write for the level of the statement** (`level` in `lean/review-guide.json`). School: no "quantified", "implicit", "coerces", "truncates", "hypothesis",
    "type". Say "for every", "Lean fills these in", "is read as", "is cut off at 0", "condition", "kind of number". Any level: explain each sign of the marked
