@@ -472,3 +472,14 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 4. `dominoes/scene-1`: the tray of the page. The two bowls have 10 dark and 10 light pebbles, so one sees that the numbers are equal. The bowls are not in the brief of this scene, but they are in that of the hero.
 5. The brief of `knight-tour/scene-1` is changed, as you allowed.
 6. All four are at the right steps of their pages (6, 9, 6 and 8).
+
+## 27 December 2026, the last four scenes of this list (lenovinha)
+
+1. `np-union/scene-1`: the row is the example of the page, 01 00 11. The sign is the mark, as on the doors of the hero. The tone of the paper is the bit: brown is 1, white is 0. So there are three pieces only.
+2. `fermat-right-triangle/scene-1`: sides 16, 12, 20 and 4, 3, 5 in one scale. If x and y share d, all sides of the triangle share d squared; here d is 2, so the factor is 4. The lines cut off three strips of equal width, and the small
+   triangle stays. It is a model for the shape: by the theorem no such triangle with the sides of the page exists. The caption must not say that this triangle is a solution.
+3. `schur-fermat-mod-p/scene-1`: six pegs, 7 red and 8 blue threads. The program tries all 32768 ways: there is always a triangle of one colour, and never fewer than two. In this picture the second one is blue (pegs 3, 4 and 5).
+   So the caption must not say "the only one".
+4. `centilean/scene-1`: the cards lie on e4, f3 and c4, and the program tries the three moves (pawn, knight, bishop). Only white pieces are on the board, on their first squares.
+   **A question:** the brief puts this scene "at the outline of a proof", but the page has no such part. "Choosing what to do next" fits best, I think. I did not change the brief. Where do you want it?
+5. The steps of the other three are right (4, 1 and 1).
