@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Answer: In the plane, a smooth flow can go on smoothly for ever · Human Needed</title><meta name="description" content="Step 3 of 3. Six questions: yes, no or not sure.">
+<title>The space: In the plane, a smooth flow can go on smoothly for ever · Human Needed</title><meta name="description" content="Question 1 of 15. Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?">
 <meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"><script defer src="/human.js"></script></head>
 <body class="themed" style="--a:#2f6420;--ad:#9bd68a"><a class="skip" href="#main">Skip to the content</a>
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
@@ -38,159 +38,35 @@
 <main id="main">
 <p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
 <nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/ns-plane-global/">1 The claim</a></li><li><a href="/human-needed/ns-plane-global/compare/">2 Compare</a></li><li><a href="/human-needed/ns-plane-global/answer/" aria-current="step">3 Answer</a></li></ol></nav>
-<p class="kicker">In the plane, a smooth flow can go on smoothly for ever</p>
-<h1>What do you think?</h1>
-<p>Answer yes, no or not sure. Every answer helps. A “no” may show us a mistake. You may leave questions out. <span data-js hidden>Choose your answers here. They stay in this tab when you go back a step.</span></p>
-<div id="answers">
-<fieldset><legend>1. Does the statement give one solution for all times, and not a new one for every end time?</legend><div class="choices" data-js hidden><label><input type="radio" name="q1" value="Yes"> Yes</label><label><input type="radio" name="q1" value="No"> No</label><label><input type="radio" name="q1" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>2. Does the condition on the start ask for everything that you would ask, and for nothing more?</legend><div class="choices" data-js hidden><label><input type="radio" name="q2" value="Yes"> Yes</label><label><input type="radio" name="q2" value="No"> No</label><label><input type="radio" name="q2" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>3. Is it right that the pressure must be periodic too?</legend><div class="choices" data-js hidden><label><input type="radio" name="q3" value="Yes"> Yes</label><label><input type="radio" name="q3" value="No"> No</label><label><input type="radio" name="q3" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>4. Is “smooth, up to and including time 0” the smoothness that you would expect here?</legend><div class="choices" data-js hidden><label><input type="radio" name="q4" value="Yes"> Yes</label><label><input type="radio" name="q4" value="No"> No</label><label><input type="radio" name="q4" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>5. Do our words make it clear that this is the plane and not Clay’s problem, and that uniqueness is not part of it?</legend><div class="choices" data-js hidden><label><input type="radio" name="q5" value="Yes"> Yes</label><label><input type="radio" name="q5" value="No"> No</label><label><input type="radio" name="q5" value="Not sure"> Not sure</label></div></fieldset>
-<fieldset><legend>6. Is this the theorem that you know for periodic flows in the plane, or is something missing?</legend><div class="choices" data-js hidden><label><input type="radio" name="q6" value="Yes"> Yes</label><label><input type="radio" name="q6" value="No"> No</label><label><input type="radio" name="q6" value="Not sure"> Not sure</label></div></fieldset>
-<div class="more" data-js hidden><label for="more">Anything to add? (optional)</label><textarea id="more" rows="4"></textarea></div>
-</div>
-<details><summary>See the claim and the Lean again</summary><p>Let <span class="keep"><math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</span> Let <math><mrow><msub><mi>u</mi><mn>0</mn></msub><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow></math> be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a velocity <math><mi>v</mi></math> and a pressure <math><mi>p</mi></math> on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mn>2</mn></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>,</span> both smooth and both periodic in space with period 1 in each coordinate. They satisfy the Navier–Stokes equations without force, and <math><mi>v</mi></math> is <math><msub><mi>u</mi><mn>0</mn></msub></math> at time 0.</p>
-<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- Take a smooth flow in the plane without divergence that repeats with period 1 in both directions. For every</span>
-<span class="h3">viscosity `nu > 0` and without outside force, it is the start of a solution of the Navier–Stokes equations for all times</span>
-<span class="h3">`t ≥ 0`: a velocity `v` and a pressure `p`, both smooth and periodic. -/</span>
-<span class="h2">theorem</span><span class="h4"> plane_global_regularity</span> {nu : ℝ} (hnu : <span class="h1">0</span> &#x3C; nu)
-    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hu₀ : InitialVelocityConditionPeriodic u₀) :
-    ∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p := <span class="h2">by</span>
-<span class="h6">  sorry</span></code></pre>
-<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
-<p>The statement uses seven names that Lean does not know by itself. The definitions are part of what you check.</p>
-<p><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual distance.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h3">/-- `n`-dimensional Euclidean space. -/</span>
-<span class="h2">abbrev</span><span class="h4"> Space</span> (n : ℕ) := EuclideanSpace ℝ (Fin n)</code></pre>
-<p>The trace of the derivative, that is, <span class="keep"><math><mrow><msub><mo movablelimits="false">∑</mo><mi>i</mi></msub><mi>∂</mi><msub><mi>v</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>x</mi><mi>i</mi></msub></mrow></math>.</span> If <math><mi>v</mi></math> has no derivative, this is 0. Everywhere below, <math><mi>v</mi></math> is also asked to be smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of divergence in Lean"><code><span class="h3">/--</span>
-<span class="h3">The divergence $\nabla \cdot v$ of a vector field $v : \mathbb{R}^n \to \mathbb{R}^n$</span>
-<span class="h3">at a point $x$, computed as the trace of the Jacobian matrix.</span>
+<p class="kicker">In the plane, a smooth flow can go on smoothly for ever. <strong>Question 1 of 15</strong>, a definition</p>
+<h1>The space</h1>
+<div class="far" aria-hidden="true"><i style="width:7%"></i></div>
+<p class="does">Does this …</p>
+<div class="side"><p class="cap">In mathematics</p><p><mark class="m-a"><b>a</b>&#8288;<math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length</mark> <span class="keep"><math><mrow><mi>|</mi><mi>x</mi><mi>|</mi><mo>=</mo><msqrt><mrow><msubsup><mi>x</mi><mn>1</mn><mn class="tml-sml-pad">2</mn></msubsup><mo>+</mo><mi>⋯</mi><mo>+</mo><msubsup><mi>x</mi><mi>n</mi><mn class="tml-sml-pad">2</mn></msubsup></mrow></msqrt></mrow></math>,</span> for <mark class="m-b"><b>b</b>&#8288;a natural number <span class="keep"><math><mi>n</mi></math>.</span></mark></p></div>
+<p class="does">… mean this?</p>
+<div class="side"><p class="cap">In Lean, the definition of <code>Space</code></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Space in Lean"><code><span class="h2">abbrev</span><span class="h4"> Space</span> <mark class="m-b"><b>b</b>(n : ℕ)</mark> := <mark class="m-a"><b>a</b>EuclideanSpace ℝ (Fin n)</mark></code></pre></div>
+<p><strong>How to read the marked part.</strong> <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> one for each coordinate, and <code>ℝ</code> says that the coordinates are real numbers. <code>EuclideanSpace</code> fixes the length: the root of the sum of the squares. In the plane, the point <math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo separator="true">,</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> has length 5.</p>
+<figure class="pic"><svg viewBox="0 0 320 62" role="img" aria-label="Full dots: 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9. The line goes on to the right without end."><path class="line" d="M23.0 24 H39.2"/><g class="dot"><circle cx="15.0" cy="24" r="8.0"/></g><text x="15.0" y="50" text-anchor="middle" class="num">0</text><path class="line" d="M55.2 24 H71.4"/><g class="dot"><circle cx="47.2" cy="24" r="8.0"/></g><text x="47.2" y="50" text-anchor="middle" class="num">1</text><path class="line" d="M87.4 24 H103.7"/><g class="dot"><circle cx="79.4" cy="24" r="8.0"/></g><text x="79.4" y="50" text-anchor="middle" class="num">2</text><path class="line" d="M119.7 24 H135.9"/><g class="dot"><circle cx="111.7" cy="24" r="8.0"/></g><text x="111.7" y="50" text-anchor="middle" class="num">3</text><path class="line" d="M151.9 24 H168.1"/><g class="dot"><circle cx="143.9" cy="24" r="8.0"/></g><text x="143.9" y="50" text-anchor="middle" class="num">4</text><path class="line" d="M184.1 24 H200.3"/><g class="dot"><circle cx="176.1" cy="24" r="8.0"/></g><text x="176.1" y="50" text-anchor="middle" class="num">5</text><path class="line" d="M216.3 24 H232.6"/><g class="dot"><circle cx="208.3" cy="24" r="8.0"/></g><text x="208.3" y="50" text-anchor="middle" class="num">6</text><path class="line" d="M248.6 24 H264.8"/><g class="dot"><circle cx="240.6" cy="24" r="8.0"/></g><text x="240.6" y="50" text-anchor="middle" class="num">7</text><path class="line" d="M280.8 24 H297.0"/><g class="dot"><circle cx="272.8" cy="24" r="8.0"/></g><text x="272.8" y="50" text-anchor="middle" class="num">8</text><path class="line" d="M313.0 24 H318"/><g class="dot"><circle cx="305.0" cy="24" r="8.0"/></g><text x="305.0" y="50" text-anchor="middle" class="num">9</text></svg>
+<figcaption>Full dots are the whole numbers. The first one is 0. The line goes on to the right without end.</figcaption></figure>
 
-<span class="h3">In coordinates, $\nabla \cdot v = \sum_i \partial v_i / \partial x_i$.</span>
-
-<span class="h3">If `v` is not differentiable at `x`, then</span>
-<span class="h3">`fderiv` is the zero map, so this definition has the corresponding junk value $0$.</span>
-<span class="h3">-/</span>
-<span class="h2">noncomputable</span>
-<span class="h2">def</span><span class="h4"> divergence</span> (v : Space n → Space n) (x : Space n) : ℝ := (fderiv ℝ v x).trace ℝ (Space n)</code></pre>
-<p><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for every <math><mi>x</mi></math> and every coordinate direction <span class="keep"><math><msub><mi>e</mi><mi>i</mi></msub></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsOnePeriodic in Lean"><code><span class="h3">/--</span>
-<span class="h3">A function $f : \mathbb{R}^n \to \alpha$ is 1-periodic if it is periodic in each</span>
-<span class="h3">coordinate with period $1$, i.e. $f(x + e_i) = f(x)$ for each unit vector $e_i$.</span>
-<span class="h3">This captures functions on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
-<span class="h3">-/</span>
-<span class="h2">def</span><span class="h4"> IsOnePeriodic</span> {α : <span class="h2">Sort</span>*} (f : Space n → α) : <span class="h2">Prop</span> :=
-  ∀ x i, f (x + EuclideanSpace.single i <span class="h1">1</span>) = f x</code></pre>
-<p>The start <math><msub><mi>u</mi><mn>0</mn></msub></math> has divergence 0 and is smooth.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityCondition in Lean"><code><span class="h3">/--</span>
-<span class="h3">Basic conditions on initial velocity field for the Navier-Stokes equations</span>
-<span class="h3">in $n$-dimensional space.</span>
-
-<span class="h3">The initial velocity must be:</span>
-<span class="h3">- Divergence-free (incompressibility condition: $\nabla \cdot u_0 = 0$)</span>
-<span class="h3">- Smooth ($C^\infty$)</span>
-
-<span class="h3">These conditions apply regardless of spatial dimension.</span>
-<span class="h3">-/</span>
-<span class="h2">structure</span><span class="h4"> InitialVelocityCondition</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> where</span>
-<span class="h3">  /-- The initial velocity field is divergence-free (equation 2).</span>
-<span class="h3">      This is the incompressibility constraint for the fluid. -/</span>
-  div_free : ∀ x, divergence u₀ x = <span class="h1">0</span>
-<span class="h3">  /-- The initial velocity field is smooth ($C^\infty$ in all variables). -/</span>
-  smooth : ContDiff ℝ ∞ u₀</code></pre>
-<p>Also, <math><msub><mi>u</mi><mn>0</mn></msub></math> is periodic.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of InitialVelocityConditionPeriodic in Lean"><code><span class="h3">/--</span>
-<span class="h3">Initial velocity conditions for the periodic Navier-Stokes problem on</span>
-<span class="h3">$\mathbb{R}^n/\mathbb{Z}^n$.</span>
-
-<span class="h3">The velocity must be smooth, divergence-free, and 1-periodic in each coordinate</span>
-<span class="h3">(condition 8, part 1 in Fefferman's paper).</span>
-<span class="h3">-/</span>
-<span class="h2">structure</span><span class="h4"> InitialVelocityConditionPeriodic</span> (u₀ : Space n → Space n) : <span class="h2">Prop</span><span class="h2"> extends</span>
-    InitialVelocityCondition u₀ <span class="h2">where</span>
-<span class="h3">  /-- The initial velocity is 1-periodic in each direction (condition 8, part 1). -/</span>
-  isOnePeriodic : IsOnePeriodic u₀</code></pre>
-<p><math><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo separator="true">,</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></math> is a solution: for all <math><mi>x</mi></math> and <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>,</span> <math><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>v</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>v</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>v</mi><mo>−</mo><mo form="prefix" stretchy="false">∇</mo><mi>p</mi><mo>+</mo><mi>f</mi></mrow></math> and <span class="keep"><math><mrow><mi>div</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mi>v</mi><mo>=</mo><mn>0</mn></mrow></math>;</span> <span class="keep"><math><mrow><mi>v</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>u</mi><mn>0</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>;</span> and <math><mi>v</mi></math> and <math><mi>p</mi></math> are smooth on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mi>n</mi></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>.</span> <code>derivWithin … (Set.Ici 0)</code> is the time derivative, one-sided at <span class="keep"><math><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothness in Lean"><code><span class="h3">/--</span>
-<span class="h3">A solution (v, p) to the Navier-Stokes equations in n-dimensional space</span>
-<span class="h3">with viscosity $\nu$, initial velocity $u_0$, and external force $f$.</span>
-
-<span class="h3">This structure captures the core requirements for a solution:</span>
-<span class="h3">1. The velocity and pressure satisfy the Navier-Stokes PDE (equation 1)</span>
-<span class="h3">2. The velocity remains divergence-free for all time (equation 2)</span>
-<span class="h3">3. The initial condition is satisfied (equation 3)</span>
-<span class="h3">4. The solution is smooth ($C^\infty$) for all time $t \ge 0$ (equations 6, 11)</span>
-<span class="h3">-/</span>
-<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothness</span>
-    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
-    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span><span class="h2"> where</span>
-<span class="h3">  /-- The Navier-Stokes equation (equation 1):</span>
-<span class="h3">  $\partial v/\partial t + (v \cdot \nabla)v = \nu\Delta v - \nabla p + f$. -/</span>
-  navier_stokes : ∀ x, ∀ t ≥ <span class="h1">0</span>,
-    derivWithin (v x ·) (Set.Ici <span class="h1">0</span>) t + fderiv ℝ (v · t) x (v x t) =
-      nu • Δ (v · t) x - gradient (p · t) x + f x t
-<span class="h3">  /-- Incompressibility constraint (equation 2): $\nabla \cdot v = 0$ for all</span>
-<span class="h3">  $x$ and $t \ge 0$. -/</span>
-  div_free : ∀ x, ∀ t ≥ <span class="h1">0</span>, divergence (v · t) x = <span class="h1">0</span>
-<span class="h3">  /-- Initial condition (equation 3): $v(x,0) = u_0(x)$ for all $x$. -/</span>
-  initial_condition : ∀ x, v x <span class="h1">0</span> = u₀ x
-<span class="h3">  /-- The velocity field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
-<span class="h3">  (conditions 6, 11). -/</span>
-  velocity_smooth : ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)
-<span class="h3">  /-- The pressure field is smooth ($C^\infty$) on $\mathbb{R}^n \times [0,\infty)$</span>
-<span class="h3">  (conditions 6, 11). -/</span>
-  pressure_smooth : ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici <span class="h1">0</span>)</code></pre>
-<p>Also, <math><mi>v</mi></math> and <math><mi>p</mi></math> are periodic in space at every time <span class="keep"><math><mrow><mi>t</mi><mo>≥</mo><mn>0</mn></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of NavierStokesExistenceAndSmoothnessPeriodic in Lean"><code><span class="h3">/--</span>
-<span class="h3">A solution to the Navier-Stokes equations on the $n$-torus $\mathbb{R}^n/\mathbb{Z}^n$.</span>
-
-<span class="h3">The velocity must be 1-periodic in each spatial direction for all times (condition 10).</span>
-<span class="h3">The pressure is also required to be 1-periodic, following the errata appended to the</span>
-<span class="h3">Clay problem statement.</span>
-<span class="h3">-/</span>
-<span class="h2">structure</span><span class="h4"> NavierStokesExistenceAndSmoothnessPeriodic</span>
-    (nu : ℝ) (u₀ : Space n → Space n) (f : Space n → ℝ → Space n)
-    (v : Space n → ℝ → Space n) (p : Space n → ℝ → ℝ) : <span class="h2">Prop</span>
-<span class="h2">  extends</span> NavierStokesExistenceAndSmoothness nu u₀ f v p <span class="h2">where</span>
-<span class="h3">  /-- The velocity is 1-periodic in space for all times $t \ge 0$ (condition 10). -/</span>
-  isOnePeriodic_velocity : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (v · t)
-<span class="h3">  /-- The pressure is 1-periodic in space for all times $t \ge 0$ (Clay errata). -/</span>
-  isOnePeriodic_pressure : ∀ t ≥ <span class="h1">0</span>, IsOnePeriodic (p · t)</code></pre>
-<p><a href="/human-needed/ns-plane-global/compare/">All the explanations</a></p></details>
-
-<h2>Send your answers</h2>
-<p><span data-js hidden>The button opens GitHub in a new tab with your answers filled in.</span><span data-nojs>The button opens GitHub in a new tab, with the questions filled in. Write your answers there.</span> <strong>What you send is public, with your GitHub name.</strong> Nothing is sent until you press GitHub’s own button.</p>
-<p id="cut" class="note" role="status" hidden></p>
-<div class="send"><a class="btn go" href="https://github.com/8007342/lean/issues/new?template=statement-review.yml&amp;title=Statement%20review%3A%20In%20the%20plane%2C%20a%20smooth%20flow%20can%20go%20on%20smoothly%20for%20ever&amp;theorem=In%20the%20plane%2C%20a%20smooth%20flow%20can%20go%20on%20smoothly%20for%20ever%20(ns-plane-global)&amp;commit=2e1d0562e62af81bad159f223dedbf75a4cb869e&amp;hash=LeanBoard%2FStatements%2FNS2D.lean%205ed08bc59d03ded3ae2e7398f96b4618890506bd9c058e482ba8bbb11012779b%0ALeanBoard%2FDefs%2FClayNavierStokes.lean%208906bb2ac3821f981300ce82147ea1daf771094a018640324d5d603bb4e7fc54&amp;answers=1.%20Does%20the%20statement%20give%20one%20solution%20for%20all%20times%2C%20and%20not%20a%20new%20one%20for%20every%20end%20time%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A2.%20Does%20the%20condition%20on%20the%20start%20ask%20for%20everything%20that%20you%20would%20ask%2C%20and%20for%20nothing%20more%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A3.%20Is%20it%20right%20that%20the%20pressure%20must%20be%20periodic%20too%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A4.%20Is%20%E2%80%9Csmooth%2C%20up%20to%20and%20including%20time%200%E2%80%9D%20the%20smoothness%20that%20you%20would%20expect%20here%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A5.%20Do%20our%20words%20make%20it%20clear%20that%20this%20is%20the%20plane%20and%20not%20Clay%E2%80%99s%20problem%2C%20and%20that%20uniqueness%20is%20not%20part%20of%20it%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20%0A%0A6.%20Is%20this%20the%20theorem%20that%20you%20know%20for%20periodic%20flows%20in%20the%20plane%2C%20or%20is%20something%20missing%3F%0AYes%20%2F%20no%20%2F%20not%20sure%3A%20" id="github" target="_blank" rel="noopener">Answer on GitHub (new tab)</a>
-<details><summary>No GitHub account?</summary>
-<p>Copy this text and send it to the person who gave you the link to this page. If nobody did, GitHub is the only way to reach us for now. We are sorry about that. <span data-js hidden>Your answers are already in it.</span><span data-nojs>Write your answers in before you send it.</span></p>
-<p data-js hidden><button type="button" class="btn" id="copy">Copy the text</button> <span id="copied" role="status"></span></p>
-<pre class="plain take" id="take" tabindex="0" role="group" aria-label="The questions as plain text">Review of a Lean statement: In the plane, a smooth flow can go on smoothly for ever
-https://lean.tlatoani.net/human-needed/ns-plane-global/
-Commit: 2e1d0562e62af81bad159f223dedbf75a4cb869e
-Hash:
-LeanBoard/Statements/NS2D.lean 5ed08bc59d03ded3ae2e7398f96b4618890506bd9c058e482ba8bbb11012779b
-LeanBoard/Defs/ClayNavierStokes.lean 8906bb2ac3821f981300ce82147ea1daf771094a018640324d5d603bb4e7fc54
-
-1. Does the statement give one solution for all times, and not a new one for every end time?
-Yes / no / not sure: 
-
-2. Does the condition on the start ask for everything that you would ask, and for nothing more?
-Yes / no / not sure: 
-
-3. Is it right that the pressure must be periodic too?
-Yes / no / not sure: 
-
-4. Is “smooth, up to and including time 0” the smoothness that you would expect here?
-Yes / no / not sure: 
-
-5. Do our words make it clear that this is the plane and not Clay’s problem, and that uniqueness is not part of it?
-Yes / no / not sure: 
-
-6. Is this the theorem that you know for periodic flows in the plane, or is something missing?
-Yes / no / not sure: 
-
-Anything else:
-
-May the public record name you, and how? (leave empty for no):
-</pre></details></div>
-<p><a class="sent" href="/human-needed/thanks/">I have sent it</a></p>
-<p class="small">Your answer counts for this exact text only: <a href="https://github.com/8007342/lean/blob/2e1d0562e62af81bad159f223dedbf75a4cb869e/lean/LeanBoard/Statements/NS2D.lean">NS2D.lean</a>, fingerprint <code title="5ed08bc59d03ded3ae2e7398f96b4618890506bd9c058e482ba8bbb11012779b">5ed08bc59d03…</code>; <a href="https://github.com/8007342/lean/blob/2e1d0562e62af81bad159f223dedbf75a4cb869e/lean/LeanBoard/Defs/ClayNavierStokes.lean">ClayNavierStokes.lean</a>, fingerprint <code title="8906bb2ac3821f981300ce82147ea1daf771094a018640324d5d603bb4e7fc54">8906bb2ac382…</code>. If the text changes, it needs a new reader.</p>
-<p><a href="/human-needed/ns-plane-global/compare/">Back: compare</a></p>
+<details class="signs"><summary>The whole claim in words</summary><p>Let <span class="keep"><math><mrow><mi>ν</mi><mo>&gt;</mo><mn>0</mn></mrow></math>.</span> Let <math><mrow><msub><mi>u</mi><mn>0</mn></msub><mo lspace="0.2222em" rspace="0.2222em">:</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo>→</mo><msup><mi>ℝ</mi><mn>2</mn></msup></mrow></math> be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a velocity <math><mi>v</mi></math> and a pressure <math><mi>p</mi></math> on <span class="keep"><math><mrow><msup><mi>ℝ</mi><mn>2</mn></msup><mo>×</mo><mo form="prefix" stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>∞</mi><mo form="postfix" stretchy="false">)</mo></mrow></math>,</span> both smooth and both periodic in space with period 1 in each coordinate. They satisfy the Navier–Stokes equations without force, and <math><mi>v</mi></math> is <math><msub><mi>u</mi><mn>0</mn></msub></math> at time 0.</p></details>
+<details class="signs"><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>EuclideanSpace ℝ (Fin n)</code></dt><dd><math><msup><mi>ℝ</mi><mi>n</mi></msup></math> with its usual length. <code>Fin n</code> holds the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>,</span> which name the coordinates.</dd></div>
+<div><dt><code>def name (n k : ℕ) : ℕ := …</code></dt><dd>A definition. The brackets hold what goes in, here two natural numbers. After the colon stands the kind of the result, and after <code>:=</code> the result.</dd></div></dl>
+</details>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>Fin n</code></p><p>Lean counts the coordinates from 0, not from 1.</p><p>So <math><msub><mi>x</mi><mn>1</mn></msub></math> is <code>x 0</code> in Lean, and <math><msub><mi>x</mi><mn>2</mn></msub></math> is <code>x 1</code>.</p></div>
+<div class="miss easy"><p><strong>Easy to miss:</strong> <code>(n : ℕ)</code></p><p>In Lean the natural numbers start at 0, not at 1.</p><p>So <math><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow></math> is allowed too. That space is a single point.</p></div>
+<section class="ask"><h2>Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?</h2>
+<div id="card" data-js hidden data-key="3914ce213915c11a" data-n="1" data-next="/human-needed/ns-plane-global/answer/2/">
+<p id="said" class="note" hidden></p>
+<div class="more"><label for="line">Is something wrong or unclear? (optional, one line)</label><input id="line" type="text" maxlength="300" autocomplete="off"></div>
+<div class="three"><button type="button" class="btn" value="Yes">Yes, the same</button><button type="button" class="btn" value="No">No</button><button type="button" class="btn" value="Not sure">Not sure</button></div>
+<p class="small">Each answer helps, and each one leads on. Nothing is sent yet.</p></div>
+<div data-nojs><p>Yes, no or not sure? Each answer helps. Please note yours: you write all of them down at the end.</p>
+<p><a class="btn go" href="/human-needed/ns-plane-global/answer/2/">Next question</a></p></div></section>
+<p class="on"><a href="/human-needed/ns-plane-global/compare/">Back: compare</a> <a href="/human-needed/ns-plane-global/send/">Stop here and send what I have</a></p>
 </main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/ns-plane-global/">the proof, explained</a>.</p></footer>
 </body></html>

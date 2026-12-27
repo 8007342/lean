@@ -65,6 +65,7 @@ project (`413c156727`); Metamath `set.mm` (`8780e96268`); MathComp Analysis (`ad
 - `erdosproblems.com` answers but refuses automated reading. We used its public database (`teorth/erdosproblems`) instead.
 - `palomar-registry.org`, `projecteuclid.org`, `eudml.org`, `dlmf.nist.gov`, `encyclopediaofmath.org`, `mathworld.wolfram.com`, `terrytao.wordpress.com` and
   `aeb.win.tue.nl` could not be opened. That is why several references are to Wikipedia. A person should replace them with the papers.
+  (On 26 December 2026 `aeb.win.tue.nl` opened, and we read its page on Johnson graphs.)
 
 ## 4. How to repeat it
 

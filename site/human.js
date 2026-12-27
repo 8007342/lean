@@ -38,20 +38,17 @@
     serve();
   }
 
-  // All questions on one page, or the end of the cards. There `key` is given; else it is the text without answers. Either way
-  // it stands for the statement, its fingerprints and the questions.
+  // The end of the cards. `key` stands for the statement, its fingerprints and the questions.
   const link = $('github'), take = $('take'), more = $('more'), cut = $('cut'), copy = $('copy'), copied = $('copied');
   if (!link) return;
   const LIMIT = 4000; // characters of the whole address; see design.md, section 10, of the change human-needed
-  const address = link.href, text = take.textContent, cards = $('answers').dataset.key, key = cards ?? text;
-  const save = () => keep(key, { ...(cards ? {} : { chosen: [...document.querySelectorAll('#answers :checked')].map((e) => [e.name, e.value]) }), note: more.value });
+  const address = link.href, text = take.textContent, { key } = $('answers').dataset;
   const given = (n) => kept()?.[key]?.[n] ?? [];
-  const picked = (n) => (cards ? given(n)[0] : document.querySelector(`input[name="q${n}"]:checked`)?.value);
-  const fill = (s) => { let n = 0; return s.replace(/Yes \/ no \/ not sure: ?/g, (blank) => { const a = picked(++n); return a ? `Answer: ${a}` : blank; }); };
+  const fill = (s) => { let n = 0; return s.replace(/Yes \/ no \/ not sure: ?/g, (blank) => { const [a] = given(++n); return a ? `Answer: ${a}` : blank; }); };
 
   const write = () => {
     const lines = [];
-    if (cards) each('#answers [data-n]', (e) => {
+    each('#answers [data-n]', (e) => {
       const { n } = e.dataset, [a, words] = given(n);
       if (words?.trim()) lines.push(`Question ${n}: ${words.trim()}`);
       e.textContent = (a || 'No answer yet') + (words?.trim() ? `. ${words.trim()}` : '');
@@ -79,14 +76,10 @@
   // Show what is kept, even if that is nothing.
   const restore = () => {
     const all = kept();
-    if (all) {
-      const { chosen = [], note = '' } = all[key] ?? {};
-      each('#answers input', (e) => { e.checked = chosen.some(([n, v]) => n === e.name && v === e.value); });
-      more.value = note;
-    }
+    if (all) more.value = all[key]?.note ?? '';
     write();
   };
-  $('answers').addEventListener('input', () => { write(); save(); });
+  $('answers').addEventListener('input', () => { write(); keep(key, { note: more.value }); });
   addEventListener('pageshow', restore); // a browser may bring old choices back
   restore();
   copy.addEventListener('click', async () => {

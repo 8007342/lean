@@ -1,0 +1,107 @@
+{
+ "id": "zeta-zeros-near-height",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "One constant for all heights",
+   "math": "There is [[a|one real number $C$]] that works for [[b|every real $T \\ge 2$.]]",
+   "lean": {"from": "statement", "mark": {"a": "∃ C : ℝ", "b": "∀ T : ℝ, 2 ≤ T →"}},
+   "explain": "`∃ C` reads “there is a $C$”, and `∀ T` reads “for every $T$”. `∃ C` comes first, so $C$ may not depend on $T$. The arrow `→` reads “then”. The number $T$ is real, not only whole, and $T = 2$ is included.",
+   "picture": [{"type": "oneforall", "letter": "C", "over": "T", "examples": ["T = 2", "T = 14", "T = 111.5"]}, {"type": "line", "set": "ℝ", "atLeast": 2}],
+   "miss": [
+    {"words": "∃ C : ℝ", "text": "“There is” gives no value.", "here": "The statement does not say how large $C$ is."}
+   ],
+   "ask": "Is C chosen before T, so that one C serves every real T from 2 on?"
+  },
+  {
+   "kind": "piece",
+   "title": "Zeros of zeta",
+   "math": "Look at the complex numbers $s$ with [[a|$\\zeta(s) = 0$.]]",
+   "lean": {"from": "statement", "mark": {"a": ["[[riemannZeta s = 0]] ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.Finite", "[[riemannZeta s = 0]] ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.ncard"]}},
+   "explain": "`{s : ℂ | …}` is the set of all complex $s$ that pass the test after the bar. `riemannZeta` is the zeta function on the whole complex plane, not only its series for $\\operatorname{Re} s > 1$. The set stands twice in the Lean, and the mark is on both.",
+   "picture": {"type": "zeros", "T": 111.5, "show": "zeta"},
+   "miss": [
+    {"words": "riemannZeta s", "text": "Lean gives `riemannZeta` some value also at $s = 1$, where $\\zeta$ has none.", "here": "The point $s = 1$ is never in the set. Its imaginary part is 0, and $T$ is at least 2."}
+   ],
+   "ask": "Is this the zeta function continued to the complex plane, and do both sets ask for its zeros?"
+  },
+  {
+   "kind": "piece",
+   "title": "On and right of the critical line",
+   "math": "Of these zeros, take those with [[a|$\\operatorname{Re} s \\ge \\frac12$.]]",
+   "lean": {"from": "statement", "mark": {"a": ["riemannZeta s = 0 ∧ [[1 / 2 ≤ s.re]] ∧ |s.im - T| ≤ 1 / 2}.Finite", "riemannZeta s = 0 ∧ [[1 / 2 ≤ s.re]] ∧ |s.im - T| ≤ 1 / 2}.ncard"]}},
+   "explain": "`s.re` is the real part of $s$. The sign is `≤`, so zeros exactly on the critical line $\\operatorname{Re} s = \\frac12$ are in the set. Zeros to the left of the line are not in it, and the statement does not mention them.",
+   "picture": {"type": "zeros", "T": 111.5, "show": "right"},
+   "miss": [
+    {"words": "1 / 2", "text": "For natural numbers Lean would round `1 / 2` down to 0.", "here": "Here it stands next to the real number `s.re`, so it is the real number one half."}
+   ],
+   "ask": "Are zeros on the line itself included on both sides, and zeros to the left of it left out?"
+  },
+  {
+   "kind": "piece",
+   "title": "Near the height T",
+   "math": "Also, [[a|$\\operatorname{Im} s$ is at most $\\frac12$ away from $T$.]]",
+   "lean": {"from": "statement", "mark": {"a": ["riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ [[|s.im - T| ≤ 1 / 2]]}.Finite", "riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ [[|s.im - T| ≤ 1 / 2]]}.ncard"]}},
+   "explain": "`s.im` is the imaginary part of $s$, and the bars are the absolute value. So $T - \\frac12 \\le \\operatorname{Im} s \\le T + \\frac12$: the window has height 1, and both ends are in it. For $T = 14$ it goes from 13.5 to 14.5, and holds the zero near $\\frac12 + 14.13i$.",
+   "picture": {"type": "zeros", "T": 14, "show": "window"},
+   "miss": [],
+   "ask": "Is the window of height 1, from T − 1/2 to T + 1/2, with both ends in it?"
+  },
+  {
+   "kind": "piece",
+   "title": "There are finitely many",
+   "math": "[[a|The set of these zeros is finite]] $\\dots$",
+   "lean": {"from": "statement", "mark": {"a": "{s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.Finite"}},
+   "explain": "`.Finite` says that the set before it is finite. The sign `∧` after it reads “and”. So Lean claims two things: the set is finite, and its number of elements has a bound.",
+   "picture": {"type": "zeros", "T": 111.5, "show": "finite"},
+   "miss": [
+    {"words": ".ncard", "text": "For an infinite set `ncard` gives 0, so a bound on `ncard` alone would say nothing about such a set.", "here": "Here `.Finite` is claimed for the same set, so this case is excluded."}
+   ],
+   "ask": "Does the Lean claim that the set is finite, as a part of the result and not as a condition?"
+  },
+  {
+   "kind": "piece",
+   "title": "Each zero counts once",
+   "math": "$\\dots$ and [[a|the number of its elements,]] where a multiple zero counts once, $\\dots$",
+   "lean": {"from": "statement", "mark": {"a": "({s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.ncard : ℝ)"}},
+   "explain": "`.ncard` is the number of elements of the set, and `: ℝ` reads it as a real number. A set holds each element once. Example: for $T = 111.5$ the zeros near $\\frac12 + 111.03i$ and $\\frac12 + 111.87i$ are two elements.",
+   "picture": {"type": "zeros", "T": 111.5, "show": "count"},
+   "miss": [
+    {"words": ".ncard", "text": "This number does not see the multiplicity of a zero.", "here": "Books often count with multiplicity. That number is at least as large, so a bound for it says more."}
+   ],
+   "ask": "Do both sides count different zeros, each once, even if a zero is a multiple one?"
+  },
+  {
+   "kind": "piece",
+   "title": "The bound",
+   "math": "$\\dots$ is [[a|at most $C \\log T$.]]",
+   "lean": {"from": "statement", "mark": {"a": "≤ C * Real.log T"}},
+   "explain": "`Real.log` is the logarithm with base $e$. The value for $T = 2$ is about 0.69, and for $T = 111.5$ about 4.71. The constant $C$ is multiplied with the logarithm, and nothing is added.",
+   "picture": {"type": "points", "f": "zetaZeros", "at": [2, 14, 21, 40, 60, 80, 100, 111.5], "C": 1},
+   "miss": [
+    {"words": "Real.log T", "text": "Lean gives `Real.log` a value also at 0 and at negative numbers.", "here": "$T$ is at least 2, so these never occur, and $\\log T$ is positive."}
+   ],
+   "ask": "Is the bound C times the logarithm of T, with the base e and no second constant?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a constant $C$ that works for every real $T \\ge 2$.]] Take all zeros $s$ of $\\zeta$ with $\\operatorname{Re} s \\ge \\frac12$ and $|\\operatorname{Im} s - T| \\le \\frac12$. [[b|Their set is finite]] and [[c|has at most $C \\log T$ elements.]] A multiple zero counts once.",
+   "lean": {"from": "statement", "mark": {"a": "∃ C : ℝ, ∀ T : ℝ, 2 ≤ T →", "b": "{s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.Finite", "c": "({s : ℂ | riemannZeta s = 0 ∧ 1 / 2 ≤ s.re ∧ |s.im - T| ≤ 1 / 2}.ncard : ℝ) ≤ C * Real.log T"}},
+   "explain": "These are all the pieces together. The same set stands twice: first Lean says that it is finite, then it counts it. There is no condition besides $T \\ge 2$. In particular the Riemann hypothesis is not assumed.",
+   "picture": {"type": "zeros", "T": 111.5, "show": "count"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, with the same set in both places?"
+  },
+  {
+   "kind": "source",
+   "title": "A step in the count of all zeros",
+   "math": "The number of zeros of $\\zeta$ with imaginary part near $T$ is at most a constant times $\\log T$.",
+   "lean": {"from": "statement"},
+   "explain": "The wording is ours. We name Titchmarsh, The Theory of the Riemann Zeta-Function, chapter 9, as the classical source, but have not opened the book. The usual form counts the zeros in the whole strip, and with multiplicity. The Lean counts only those with $\\operatorname{Re} s \\ge \\frac12$, each once.",
+   "miss": [],
+   "ask": "Is “at most C log T zeros near height T” a fair name for this, given what it leaves out?",
+   "unsure": "If you do not know the usual form, “Not sure” is the right answer."
+  }
+ ]
+}

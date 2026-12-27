@@ -1,0 +1,83 @@
+{
+ "id": "liouville-space",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "The function and its space",
+   "math": "[[a|Let $n$ be a natural number]] and let [[b|$f : \\mathbb{R}^n \\to \\mathbb{R}$ be a function on the whole space.]]",
+   "lean": {"from": "statement", "mark": {"a": "{n : ℕ}", "b": "{f : EuclideanSpace ℝ (Fin n) → ℝ}"}},
+   "explain": "`Fin n` is the set $\\{0, \\dots, n-1\\}$, so a point of `EuclideanSpace ℝ (Fin n)` has $n$ real coordinates. The word `EuclideanSpace` stands for the usual distance, the root of the sum of squares. The Laplacian belongs to this distance.",
+   "picture": {"type": "line", "set": "ℕ", "to": 8},
+   "miss": [
+    {"common": "naturals-from-zero", "words": "{n : ℕ}", "here": "For $n = 0$ the space is a single point, and there every function is constant."}
+   ],
+   "ask": "Is f defined on all of n-dimensional space, with real values, for every n?"
+  },
+  {
+   "kind": "piece",
+   "title": "It is smooth",
+   "math": "Let $f$ [[a|have continuous derivatives of every order.]]",
+   "lean": {"from": "statement", "mark": {"a": "(hf : ContDiff ℝ ∞ f)"}},
+   "explain": "`ContDiff ℝ m f` says that $f$ has continuous derivatives up to order $m$. With `∞` it says so for every finite order. It is a separate condition here, beside $\\Delta f = 0$.",
+   "noPicture": "No drawing shows derivatives of every order.",
+   "miss": [
+    {"words": "∞", "text": "For `ContDiff`, the sign `∞` means every finite order. It does not mean that a power series gives $f$.", "here": "So $f$ is assumed to be smooth, and not to be analytic."}
+   ],
+   "ask": "Do both sides assume that f is smooth, and not only that it has second derivatives?"
+  },
+  {
+   "kind": "piece",
+   "title": "It is harmonic",
+   "math": "Let [[a|$\\Delta f(x) = 0$ at every point $x$,]] where $\\Delta f$ is the sum of the second derivatives in the $n$ coordinate directions.",
+   "lean": {"from": "statement", "mark": {"a": "(hΔ : ∀ x, Δ f x = 0)"}},
+   "explain": "`Δ f x` is $(\\Delta f)(x)$. The Laplacian in Lean’s library is the sum of the second derivatives along $n$ perpendicular directions of length 1. `∀ x` reads “for every point $x$”. Example: $x_1^2 - x_2^2$ is harmonic, because $2 - 2 = 0$.",
+   "picture": {"type": "saddle", "at": [1, 1]},
+   "miss": [
+    {"words": "Δ f x", "text": "Where a function has no derivatives, Lean can still give its Laplacian the value 0.", "here": "That cannot happen here, because $f$ is assumed to be smooth."}
+   ],
+   "ask": "Is the Laplacian 0 at every point of the whole space, with no point left out?"
+  },
+  {
+   "kind": "piece",
+   "title": "It is bounded",
+   "math": "[[a|There is one number $M$]] with [[b|$|f(x)| \\le M$ for every point $x$.]]",
+   "lean": {"from": "statement", "mark": {"a": "∃ M,", "b": "∀ x, |f x| ≤ M"}},
+   "explain": "`∃ M` comes before `∀ x`, so $M$ is chosen first and may not depend on $x$. The bars are the absolute value, so $f$ is bounded above and below: $-M \\le f(x) \\le M$.",
+   "picture": {"type": "oneforall", "letter": "M", "over": "x", "examples": ["x₁", "x₂", "x₃"]},
+   "miss": [
+    {"words": "∃ M, ∀ x", "text": "In the other order, `∀ x, ∃ M`, every function would pass: take $M = |f(x)|$.", "here": "Then $x_1^2 - x_2^2$ would pass too, and it is harmonic but not constant."}
+   ],
+   "ask": "Is it one M for all points, and does it bound f on both sides?"
+  },
+  {
+   "kind": "piece",
+   "title": "It is constant",
+   "math": "Then $f$ is constant: [[a|$f(x) = f(y)$ for any two points $x$ and $y$.]]",
+   "lean": {"from": "statement", "mark": {"a": "∀ x y, f x = f y"}},
+   "explain": "`∀ x y` reads “for every $x$ and every $y$”. Both are points of the whole space, and they need not be close to each other. This claims nothing about which value $f$ has.",
+   "noPicture": "A flat graph would show nothing that the words do not say.",
+   "miss": [],
+   "ask": "Does “the same value at any two points” say that f is constant on the whole space?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "Let $f : \\mathbb{R}^n \\to \\mathbb{R}$ be smooth, with [[a|$\\Delta f = 0$ everywhere]] and [[b|$|f| \\le M$ for some $M$.]] [[c|Then $f$ is constant.]] This holds for every natural number $n$.",
+   "lean": {"from": "statement", "mark": {"a": "(hΔ : ∀ x, Δ f x = 0)", "b": "(hb : ∃ M, ∀ x, |f x| ≤ M)", "c": "∀ x y, f x = f y"}},
+   "explain": "These are all the pieces together. The three conditions stand before the last colon, and the claim after it. Both $\\Delta f = 0$ and the bound are used. The function $\\sin x_1$ is bounded but not harmonic, and $x_1$ is harmonic but not bounded.",
+   "picture": {"type": "implies", "if": "f is smooth, harmonic and bounded", "then": "f is constant", "not": "one of the three fails"},
+   "miss": [],
+   "ask": "Do our words say no more and no less than the Lean, with the same three conditions?"
+  },
+  {
+   "kind": "source",
+   "title": "Liouville’s theorem for harmonic functions",
+   "math": "A bounded harmonic function on all of $\\mathbb{R}^n$ is constant.",
+   "lean": {"from": "statement"},
+   "explain": "The Lean statement was written for this project and not copied from a book. The article on Wikipedia asks for a bound on one side only, and for no smoothness, because harmonic functions are always smooth. We assume a bound on both sides and smoothness. So the Lean asks for more than that article does.",
+   "miss": [],
+   "ask": "Is this for you Liouville’s theorem, although smoothness is assumed here and not proved?",
+   "unsure": "If you know Liouville’s theorem only for functions of a complex variable, “Not sure” is a good answer."
+  }
+ ]
+}
