@@ -1312,7 +1312,7 @@
       "notes": "Every dimension, periodic flows, viscosity 0, no outside force. In the formula, “a flow” means a smooth periodic solution at all times from 0 to T, both ends included. That there is one is a condition here, not a result. Clay’s problem asks for viscosity above 0, so this is outside of it.",
       "decl": "ClayNavierStokes.film_backwards",
       "module": "FilmBackwards",
-      "plain": "Film some water that flows without friction, and run the film backwards. You see the last picture first, and everything moves the other way. The theorem says that what you see is again a flow. It obeys the same equations, with the same pressure in each picture. So the equations cannot tell in which direction the film runs. This holds in the plane, in space, and in every other dimension. It is about smooth flows that repeat and that nothing pushes from outside. The first flow is given; the theorem does not say that there is one. With friction this is different. There a flow comes to rest, and a film run backwards would show water that stirs itself up. We proved that too, in a file of its own: with friction, only a steady wind that is the same everywhere can run both ways.",
+      "plain": "Film some water that flows without friction, and run the film backwards. You see the last picture first, and everything moves the other way. The theorem says that what you see is again a flow. It obeys the same equations, with the same pressure in each picture. So the equations cannot tell in which direction the film runs. This holds in the plane, in space, and in every other dimension. It is about smooth flows that repeat and that nothing pushes from outside. The first flow is given; the theorem does not say that there is one. With friction this is different. There a flow comes to rest, and a film run backwards would show water that stirs itself up. That is another theorem on this board: with friction, only a steady wind that is the same everywhere can run both ways.",
       "known": "An old and well-known remark on Euler’s equations of 1757: they stay the same if time and velocity change their signs together. We found it stated in papers on turbulence, for example by Fang, Bos, Shao and Bertoglio in 2011. It is about flows without friction. So it does not settle Clay’s prize problem, which asks for friction.",
       "elsewhere": {
         "formal": "none",
@@ -1339,6 +1339,78 @@
             "label": "OpenAI: a velocity backwards in time",
             "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/TruncatedBackwardFlow.lean#L30",
             "note": "Lean. The definition is reverseField, a tool to follow particles. We read this file and did not build it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-friction-arrow",
+      "title": "With friction, only a steady wind can run both ways in time",
+      "status": "statement",
+      "latex": "\\nu>0,\\ \\ v(x,t)\\ \\text{and}\\ -v(x,T-t)\\ \\text{both flows on } [0,T] \\implies v=c",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FrictionArrow.lean",
+      "notes": "Every dimension, periodic flows, viscosity above 0, no outside force. In the formula, “a flow” means the velocity of a smooth periodic solution at all times from 0 to T, both ends included. Each of the two may have its own pressure. That there are such flows is a condition here, not a result.",
+      "decl": "ClayNavierStokes.friction_arrow",
+      "module": "FrictionArrow",
+      "plain": "Stir some water and film it. With friction it comes to rest. Run the film backwards, and the water stirs itself up. The theorem says that the equations with friction do not allow this. If a film obeys them forwards and backwards, then nothing was stirred at all: the whole fluid moves with one steady velocity, everywhere and at all times. It does not help to choose another pressure for the film run backwards. This holds in the plane, in space, and in every other dimension. It is about smooth flows that repeat and that nothing pushes from outside. The flow is given; the theorem does not say that there is one. Without friction it is the other way round: there every such film can run backwards. That is another theorem on this board.",
+      "known": "Known mathematics. It follows from the fact that friction uses up what is stirred, and we have that fact as a theorem of its own. That the equations with friction change when time runs backwards is well known; we have not compared our words with a certain book. It says nothing about whether flows stay smooth. So it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "We found no formal proof of this theorem on 27 December 2026. We searched the text of 23 Lean projects. Among them are Mathlib, Tau Ceti, OpenAI’s NavierStokesAndEuler, BlowupZoo, PDEAtlas, theorem-b, Toromi and A pulso. In the collection open-math-agents we searched the file names, and the text of the files on fluids. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it. The proof is short, once one knows that a flow with friction comes to rest.",
+        "made": "Proved by Claude (Anthropic), an AI. Antigravity (Google), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It read the theorem in our library, before this statement was written. The proof of this statement only points to that theorem. A subagent of Claude made the wider search and wrote this page.",
+        "links": [
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/arrow-attack.md",
+            "note": "What was tried, and a search in seven projects. Verdict: sound."
+          },
+          {
+            "label": "Our wider search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/euler-reversal-prior-art.md",
+            "note": "Which projects, at which commit, and what we could not search. It covers this theorem and its counterpart without friction."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-start-decides",
+      "title": "Nearby starts stay near, for a while",
+      "status": "statement",
+      "latex": "\\int_{[0,1]^n}|v-w|^2\\,dx\\,\\Big|_{t}\\ \\le\\ e^{2Gt}\\int_{[0,1]^n}|u_0-w_0|^2\\,dx,\\qquad |\\nabla w|\\le G",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NearbyStarts.lean",
+      "notes": "Every dimension, periodic flows, viscosity 0 or more, no outside force, for all times t from 0 to T. The two flows start as u₀ and w₀. G bounds the size of the first derivative of w at every place and time, as an operator norm. That the two flows exist up to the time T is a condition here, not a result.",
+      "decl": "ClayNavierStokes.nearby_starts",
+      "module": "NearbyStarts",
+      "plain": "Two flows start almost in the same way. How far apart can they get? Add up the squared difference of their velocities over the box, and call this their distance. The theorem gives an upper bound: at the time t the distance is at most a factor times the distance at the start. The factor is 1 at the start and grows with time, quickly if the flow is steep. So if you know the start well enough, you know the flow as well as you like, up to a chosen time. If both start in the same way, they stay the same: the start decides the flow. This holds in the plane, in space, and in every other dimension, with friction and without. It is about smooth flows that repeat and that nothing pushes from outside. The two flows are given; the theorem does not say that they exist.",
+      "known": "Known mathematics: a balance of energy, and an inequality of Thomas Grönwall. Others had bounds of this kind in Lean before us, mostly for flows in all of space. Whether flows in space with friction stay smooth is another matter. So this does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Others proved bounds of this kind in Lean before us. Tau Ceti has the same bound for flows in all of space, in every dimension from 2 on, with and without friction. It is dated 8 December 2026. It is a little stronger: the slope may change with time. OpenAI had it before, on 8 September 2026, for flows without friction in all of three-dimensional space. For flows that repeat, in three dimensions, Benjamin Frohman proved the main inequality on 11 November 2026, and used it for equal starts. BlowupZoo, published on 1 December 2026, allows two different forces, for flows that are 0 outside a bounded region. Our first search, in four projects, missed these four. A wider one in 26 projects found them on the same day. We found no such bound for flows that repeat, with different starts and in every dimension. We could not search inside all code on GitHub. So somebody may well have it.",
+        "made": "Proved by Antigravity (Google), an AI. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added five hostile tests, and it wrote the statement after the proof. A subagent of Claude made the wider search and wrote this page. The proof uses parts of our older proof that there is only one flow.",
+        "links": [
+          {
+            "label": "Tau Ceti: the bound in all of space",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution.lean#L374",
+            "note": "Lean. The theorem is IsNavierStokesHsSolution.eLpNorm_sub_le. We read the statement and did not build it."
+          },
+          {
+            "label": "OpenAI: the bound without friction",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerL2Stability.lean#L106",
+            "note": "Lean. The theorem is l2_energy_bound. We read it and did not build it."
+          },
+          {
+            "label": "Our searches, with the nearest finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/stability-prior-art.md",
+            "note": "The first one and the wider one, and what the first one missed."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/stability-attack.md",
+            "note": "What was tried, and the added tests. Verdict: it stands."
           }
         ]
       }

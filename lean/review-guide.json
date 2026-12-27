@@ -1559,8 +1559,95 @@
    "weak": [
     "Only smooth flows that repeat, without force.",
     "It does not say that such a flow exists up to the time $T$.",
-    "It is false with friction, for every flow in which something is stirred. That is a theorem of its own.",
+    "It is false with friction, for every flow in which something is stirred. That is another theorem on this board.",
     "The remark is old, and the proof is short.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
+   "id": "ns-friction-arrow",
+   "subject": "Fluid dynamics",
+   "level": "degree",
+   "know": "partial derivatives, and the Navier–Stokes equations of a fluid with friction",
+   "words": "Let $n \\ge 0$, $\\nu > 0$ and $T > 0$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations with viscosity $\\nu$ and without force on $\\mathbb{R}^n \\times [0,T]$, periodic in space with period 1 in each coordinate, pressure included. Suppose that $-v(x,T-t)$, with some pressure $q$, is such a solution too. Then there is one vector $c$ with $v(x,t) = c$ for all $x$ and all $0 \\le t \\le T$.",
+   "bridge": "The film run backwards shows at the time $t$ the picture from the time $T-t$, and everything moves the other way. In formulas its velocity is $-v(x,T-t)$. The words “steady wind” stand for one constant velocity $c$.",
+   "shows": "The amount stirred in a flow, and the same amount in the film run backwards",
+   "tex": "v(x,t) \\ \\text{and} \\ -v(x,T-t) \\ \\text{both solve on } [0,T] \\quad\\Longrightarrow\\quad v = c \\qquad (\\nu > 0)",
+   "lines": [
+    [
+     "theorem friction_arrow {n : ℕ} {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Space n → Space n}",
+     "Let $n$ be the dimension, in any number. Let $\\nu > 0$ be the viscosity and $T > 0$ the length of the film. Let $u_0$ be a field: the start."
+    ],
+    [
+     "{v : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ} (hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)",
+     "Let $v$ be a velocity, and let $p$ and $q$ be two pressures. Assume that $v$ and $p$ are a smooth periodic solution at all times from $0$ to $T$, both included, with viscosity $\\nu$, without force, and with the start $u_0$."
+    ],
+    [
+     "(hback : PeriodicSolutionOn (Icc 0 T) nu (fun x => -v x T) (fun x t => -v x (T - t)) q) :",
+     "Assume that $-v(x,T-t)$ and $q$ are such a solution too, with the same $\\nu$ and with the start $-v(x,T)$."
+    ],
+    [
+     "∃ c, ∀ t ∈ Icc 0 T, ∀ x, v x t = c",
+     "Then there is one vector $c$ such that $v(x,t) = c$ at every time from $0$ to $T$ and at every place $x$."
+    ]
+   ],
+   "traps": [
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same.",
+    "The pressure $q$ is not tied to $p$. So the theorem also excludes every other pressure for the film run backwards.",
+    "`∃ c, ∀ t` says that one $c$ serves for all times. The other order would be a weaker claim.",
+    "At the times $0$ and $T$ the derivative in time is taken from one side.",
+    "The claim is about the times from $0$ to $T$ only. Lean’s function $v$ may have any values at other times."
+   ],
+   "weak": [
+    "Only smooth flows that repeat, without force.",
+    "It does not say that such a flow exists up to the time $T$.",
+    "It does not say how badly the film run backwards breaks the equations.",
+    "In dimension 0 or 1 it says little: there every such flow is a steady wind anyway.",
+    "The step from the older theorem that a flow comes to rest is short.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
+   "id": "ns-start-decides",
+   "subject": "Fluid dynamics",
+   "level": "degree",
+   "know": "partial derivatives, integrals over a box, and the Navier–Stokes equations",
+   "words": "Let $n \\ge 0$, $\\nu \\ge 0$ and $T > 0$. Let $(v,p)$ and $(w,q)$ be smooth solutions of the Navier–Stokes equations with viscosity $\\nu$ and without force on $\\mathbb{R}^n \\times [0,T]$, periodic in space with period 1 in each coordinate, pressures included, with the starts $u_0$ and $w_0$. Let the operator norm of the derivative of $w$ in space be at most $G$ everywhere. Then for $0 \\le t \\le T$ the integral of $|v - w|^2$ over the box $[0,1)^n$ is at most $e^{2Gt}$ times the integral of $|u_0 - w_0|^2$.",
+   "bridge": "The “distance” of the two flows is the integral of the squared difference over one box. No root is taken. The “slope” of $w$ is the size of its first derivative.",
+   "shows": "How far apart two flows are at the time t, against how far apart they were at the start",
+   "tex": "\\int_{[0,1)^n} |v(x,t)-w(x,t)|^2\\,dx \\ \\le\\ e^{2Gt} \\int_{[0,1)^n} |u_0(x)-w_0(x)|^2\\,dx",
+   "lines": [
+    [
+     "theorem nearby_starts {n : ℕ} {nu T G : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {u₀ w₀ : Space n → Space n}",
+     "Let $n$ be the dimension, in any number. Let $\\nu \\ge 0$ be the viscosity, $T > 0$ a time and $G$ a number. Let $u_0$ and $w_0$ be two fields: the starts."
+    ],
+    [
+     "{v w : Space n → ℝ → Space n} {p q : Space n → ℝ → ℝ} (hv : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) (hw : PeriodicSolutionOn (Icc 0 T) nu w₀ w q)",
+     "Let $v$ and $w$ be velocities, and $p$ and $q$ pressures. Assume that $(v,p)$ and $(w,q)$ are smooth periodic solutions at all times from $0$ to $T$, both included, with viscosity $\\nu$, without force, and with the starts $u_0$ and $w_0$."
+    ],
+    [
+     "(hG : ∀ t ∈ Icc 0 T, ∀ x, ‖fderiv ℝ (w · t) x‖ ≤ G) :",
+     "Assume that the derivative of $w$ in space has the size $G$ at most, at every time from $0$ to $T$ and at every place."
+    ],
+    [
+     "∀ t ∈ Icc 0 T, ∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖v x t - w x t‖ ^ 2 ≤ Real.exp (2 * G * t) * ∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖u₀ x - w₀ x‖ ^ 2",
+     "Then at every time $t$ from $0$ to $T$, the integral of $|v(x,t) - w(x,t)|^2$ over the box $[0,1)^n$ is at most $e^{2Gt}$ times the integral of $|u_0(x) - w_0(x)|^2$ over the same box."
+    ]
+   ],
+   "traps": [
+    "`PeriodicSolutionOn` is a definition made for this project: Clay’s definition with a set of times. Lean proves that for all times $t \\ge 0$ the two say the same.",
+    "The bound $G$ is asked of $w$ only. The two flows may change places, so a bound for either one will do.",
+    "`‖fderiv ℝ (w · t) x‖` is the operator norm: the most by which the derivative stretches a vector. It is not the root of the sum of the squares of all entries.",
+    "The distance is squared. For the distance with a root, the factor would be $e^{Gt}$.",
+    "The two pressures need not be equal, or near each other."
+   ],
+   "weak": [
+    "Only smooth flows that repeat, without force.",
+    "It does not say that the two flows exist up to the time $T$.",
+    "It is an upper bound. It does not say that the flows really move apart; a test shows that for one pair.",
+    "The distance is added up over the box. A small distance allows a large difference in a tiny place.",
+    "We do not claim that the factor is the best one.",
+    "The fact is known, and Lean proofs of near relatives are older than ours.",
     "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
    ]
   },

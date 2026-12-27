@@ -20,6 +20,7 @@ No earlier Lean 4 formalization of Euler time-reversal symmetry `(v, p) ↦ (fun
 
 - **Date:** 27 December 2026. **By:** a subagent of Claude.
 - **Searched for:** the theorem above (`film_backwards`), and "with friction only a constant velocity runs both ways" (`only_rest_reverses`, `Statements/FrictionArrow.lean`).
+- **Added later:** Antigravity searched seven projects for `only_rest_reverses` (`arrow-attack.md`). One of them, `BenFrohman/periodic-ns-classical-continuation`, is not in the list here. With it, that theorem was searched for in 23 projects.
 - **Result: none found, for either.**
 
 **Full text of all Lean files**, for time reversal, reversed or backward time, irreversible, and a negative viscosity. We read the hits that speak of a flow.
