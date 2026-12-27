@@ -418,3 +418,19 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Does our bar theorem follow from theirs? And the gates of the swarm | Codex | `work/4229-bcmp`, `work/4044-swrm` |
 | Hard sentences on `p-in-np`, when there is allowance | Big Pickle | `work/4125-smal` |
 | First pictures: three heroes | Art forge | its own work branch, not seen yet |
+
+## 17:46 UTC, 27 December: 61 theorems, and the art forge paints
+
+- **Live** (`main` `d4991bf9`): L-tiles on every rectangle without one square (Antigravity proved, Claude attacked), and the knight page after a
+  chess player's reading, ten findings. 1002 pages compared, 0 differ.
+- **Art forge** (`work/1001-webp`, host `memo`, a small local model): the first test picture has come. The answer is in `lean/art/REVIEW.md` on its branch: name the
+  GPU and the models, repaint `ns-scaling` with seed 503, then paint the first hero over the exact layout `lean/art/fermat-right-triangle/hero/layout.webp`.
+- **Lesson.** Another forge can choose the same branch number. The watcher now ignores exact names only, not numbers.
+
+| Work | Who | Where |
+|---|---|---|
+| AF: Lights Out, every graph can be switched off (Sutner) | Antigravity proves, Claude attacks | `work/4249-lamp` |
+| AG: bricks of 1 by 2 by 4 in a box (de Bruijn) | offered to Codex; else Claude | `work/4251-bric` |
+| AH: peg solitaire, English and French board | Claude proves, Antigravity attacks | `work/4250-pegs` |
+| Search for earlier proofs of all three | Claude | `work/4252-lsrc` |
+| AI, in reserve: two squares of opposite colour taken off a board, dominoes (Gomory) | open | |
