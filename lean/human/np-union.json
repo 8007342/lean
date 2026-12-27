@@ -1,0 +1,387 @@
+{
+ "id": "np-union",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A decision problem",
+   "math": "A decision problem gives [[b|an answer, yes or no,]] to [[a|every finite string of bits.]]",
+   "lean": {
+    "from": "DecisionProblem",
+    "mark": {
+     "a": "List Bool",
+     "b": "→ [[Bool]]"
+    }
+   },
+   "explain": "A bit is 0 or 1. Lean calls the two values of `Bool` `false` and `true`. A `List Bool` is a finite string of them, such as 1011. The arrow means: for every such string there is one answer. Here `true` is yes and `false` is no.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "1011",
+     "0",
+     "",
+     "110"
+    ]
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Every finite string is allowed, also the empty one.",
+     "here": "A question about numbers or pictures must first be written in bits. That is not part of this definition."
+    }
+   ],
+   "ask": "Does this give exactly one answer, yes or no, to every finite string of bits, also to the empty one?"
+  },
+  {
+   "kind": "definition",
+   "title": "A question about two strings",
+   "math": "The checker $R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "c": "Computability.encodingBoolBool.encode",
+     "a": "[[(Computability.encodingList Bool) (Computability.encodingList Bool)]]).encode",
+     "b": "Computability.encodingProd"
+    }
+   },
+   "explain": "`encodingProd` writes the two strings one after the other. Each bit gets a mark that says from which string it is. So the machine always knows where $x$ ends.",
+   "picture": {
+    "type": "pairing",
+    "x": "1011",
+    "w": "010"
+   },
+   "miss": [
+    {
+     "words": "encodingProd",
+     "text": "With the marks there are four symbols: 0 and 1 from $x$, 0 and 1 from $w$.",
+     "here": "Without marks, 1 and 01 would look the same as 10 and 1."
+    }
+   ],
+   "ask": "Can the machine always tell which bits are from x and which are from w?"
+  },
+  {
+   "kind": "definition",
+   "title": "The time for two strings",
+   "math": "[[a|There is one machine]] that answers [[b|$R$]] for every $x$ and $w$. Its steps are at most [[c|a polynomial]] in the length of $x$ plus the length of $w$.",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "a": "Nonempty",
+     "c": "Turing.TM2[[ComputableInPolyTime]]",
+     "b": "Computability.encodingBoolBool.encode [[R]]"
+    }
+   },
+   "explain": "This is the same condition as for one string. Only the input is longer now: it holds both strings. The machine must stop for every pair, also if $w$ is of no use. The answer is again one bit.",
+   "picture": {
+    "type": "pairing",
+    "x": "10110",
+    "w": "0111"
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "The time is counted in both lengths together, not in the length of $x$ alone.",
+     "here": "In the definition of NP the length of $w$ is limited. So there the time is also a polynomial in the length of $x$."
+    }
+   ],
+   "ask": "Is the time counted in the sum of both lengths, for every pair of strings?"
+  },
+  {
+   "kind": "definition",
+   "title": "A certificate",
+   "math": "[[a|There is a string $w$]] such that [[b|the checker $R$ accepts $x$ together with $w$.]] We call $w$ a certificate.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∃ [[w : List Bool]]",
+     "b": "R (x, w) = true"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”. `R (x, w) = true` says that the checker answers yes for $x$ and $w$. Nothing is said about how to find $w$. It only has to exist.",
+   "picture": {
+    "type": "sudoku",
+    "puzzle": "0400 1000 0030 0002",
+    "filled": "2413 1324 4231 3142"
+   },
+   "miss": [
+    {
+     "words": "∃ w : List Bool",
+     "text": "The certificate is not computed by anybody.",
+     "here": "NP is about how quick it is to check a certificate, not how quick it is to find one."
+    }
+   ],
+   "ask": "Does the certificate only have to exist, with nothing said about how to find it?"
+  },
+  {
+   "kind": "definition",
+   "title": "Certificates are short",
+   "math": "The length of $w$ is [[a|at most $p(n)$, where $n$ is the length of $x$]] and [[b|$p$ is a polynomial.]]",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "w.length ≤ p.eval x.length",
+     "b": "∃ [[p : Polynomial ℕ]]"
+    }
+   },
+   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The coefficients of $p$ are natural numbers, 0, 1, 2 and so on: that is the ℕ.",
+   "picture": {
+    "type": "limit",
+    "x": "1011",
+    "lengths": [
+     0,
+     5,
+     8,
+     10
+    ]
+   },
+   "miss": [
+    {
+     "words": "p.eval x.length",
+     "text": "The limit is taken at the length of $x$, not of $w$.",
+     "here": "Without a limit, a very long $w$ would give the checker as much time as it likes. Then NP would be far too large."
+    }
+   ],
+   "ask": "Is the length of w limited by a polynomial in the length of x, and not in its own length?"
+  },
+  {
+   "kind": "definition",
+   "title": "Yes exactly when",
+   "math": "[[a|For every $x$,]] [[b|the answer $L(x)$ is yes exactly when]] such a $w$ exists.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∀ x,",
+     "b": "L x = true ↔"
+    }
+   },
+   "explain": "The sign ↔ reads “exactly when”. So it says two things. If the answer is yes, the checker accepts some $w$. If the answer is no, the checker accepts no $w$ at all.",
+   "picture": {
+    "type": "divisors",
+    "yes": 15,
+    "no": 13
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "Yes and no are not treated in the same way.",
+     "here": "A yes needs one accepted $w$. For a no, every $w$ must be refused, and nothing short has to show it."
+    }
+   ],
+   "ask": "Must a yes have a certificate that is accepted, and must a no have none?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class NP",
+   "math": "NP is the set of all [[a|decision problems $L$]] with [[b|a checker $R$]] [[c|that runs in polynomial time,]] and one polynomial $p$. What they must do was on the last three cards.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "∃ [[R : (List Bool × List Bool) → Bool]]",
+     "c": "IsPolyTimeVerifier R"
+    }
+   },
+   "explain": "`(List Bool × List Bool) → Bool` is a yes-or-no question about two strings. In the Lean, $p$ and $R$ stand before `∀ x`. So the same polynomial and the same checker serve for all $x$.",
+   "picture": {
+    "type": "serve",
+    "strings": [
+     "1011",
+     "01",
+     "111"
+    ]
+   },
+   "miss": [
+    {
+     "words": "∃ p : Polynomial ℕ, ∃ R",
+     "text": "The order matters. First $p$ and $R$ are chosen, then comes “for every $x$”.",
+     "here": "If each $x$ could have its own $R$, every question would be in NP."
+    }
+   ],
+   "ask": "Do one polynomial and one checker have to work for all x?"
+  },
+  {
+   "kind": "piece",
+   "title": "Two problems in NP",
+   "math": "Let $A$ and $B$ be [[a|two decision problems.]] Suppose that [[b|both are in NP.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{A B : DecisionProblem}",
+     "b": "(hA : A ∈ NP) (hB : B ∈ NP)"
+    }
+   },
+   "explain": "The sign ∈ reads “is in”. NP is a set of decision problems. `hA` and `hB` are only names for the two conditions.",
+   "picture": {
+    "type": "testpair",
+    "show": "apart"
+   },
+   "miss": [
+    {
+     "words": "A ∈ NP",
+     "text": "“In NP” does not mean “hard”.",
+     "here": "Every problem in P is in NP too, and P holds the easy ones. The example is such a case."
+    },
+    {
+     "words": "{A B : DecisionProblem}",
+     "text": "$A$ and $B$ may be the same problem.",
+     "here": "Nothing says that they are different, or that they have to do with each other."
+    }
+   ],
+   "ask": "Are A and B any two problems in NP, with nothing else assumed about them?"
+  },
+  {
+   "kind": "piece",
+   "title": "The question “A or B”",
+   "math": "For a string $x$, the new question is: [[a|does $A$ or $B$ say yes?]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x => [[A x || B x]])"
+    }
+   },
+   "explain": "`fun x => …` is the rule that gives an answer for each string $x$. `||` reads “or”. It makes one answer out of two.",
+   "picture": {
+    "type": "truth",
+    "show": "or"
+   },
+   "miss": [
+    {
+     "words": "||",
+     "text": "This is the ordinary “or”.",
+     "here": "If both say yes, the answer is yes. It is not “one of the two, but not both”."
+    },
+    {
+     "words": "A x || B x",
+     "text": "The sign `||` joins two answers, true or false.",
+     "here": "It does not join two strings, and not two sets."
+    }
+   ],
+   "ask": "Is the answer yes when A says yes, when B says yes, and also when both do?"
+  },
+  {
+   "kind": "piece",
+   "title": "“Or” stays in NP",
+   "math": "Then this question [[a|is in NP too:]] each yes can be confirmed in polynomial time, with a short certificate.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x => A x || B x) [[∈ NP]] ∧"
+    }
+   },
+   "explain": "Why? The certificate begins with one more bit. It says whose certificate follows. Then the checker of $A$ or of $B$ does the work. A certificate that is too long is cut first.",
+   "picture": [
+    {
+     "type": "fork"
+    },
+    {
+     "type": "toolong"
+    }
+   ],
+   "miss": [
+    {
+     "level": "changes",
+     "words": "B x) ∈ NP ∧",
+     "text": "Nobody finds a certificate here.",
+     "here": "A machine only tests one that is given. The claim says nothing about how to find one, or how long that takes."
+    },
+    {
+     "words": "A x ||",
+     "text": "The two checkers may have different limits.",
+     "here": "Each has its own time and its own length of certificate. The new checker needs one limit that is enough for both."
+    }
+   ],
+   "ask": "Is it claimed that a yes of “A or B” can be confirmed quickly, and not that it can be found quickly?"
+  },
+  {
+   "kind": "piece",
+   "title": "The question “A and B”",
+   "math": "The second new question is: [[a|do $A$ and $B$ both say yes?]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x => [[A x && B x]])"
+    }
+   },
+   "explain": "`&&` reads “and”. It makes one answer out of two. Both questions are asked about the same string $x$.",
+   "picture": {
+    "type": "truth",
+    "show": "and"
+   },
+   "miss": [
+    {
+     "words": "&&",
+     "text": "There are two signs for “and” in this Lean.",
+     "here": "`&&` joins two answers. `∧` joins two claims: the one about “or” and the one about “and”."
+    }
+   ],
+   "ask": "Is the answer yes only when A and B both say yes for the same x?"
+  },
+  {
+   "kind": "piece",
+   "title": "“And” stays in NP",
+   "math": "This question [[a|is in NP too.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x => A x && B x) [[∈ NP]]"
+    }
+   },
+   "explain": "Why? One certificate can hold two, one for $A$ and one for $B$. Both checkers must accept their part. Each part is cut to its own length first.",
+   "picture": {
+    "type": "twokeys"
+   },
+   "miss": [
+    {
+     "words": "B x) ∈ NP",
+     "text": "One certificate must serve for both.",
+     "here": "The definition of NP allows only one string $w$. So the two are written into one string."
+    }
+   ],
+   "ask": "Is it claimed that a yes of “A and B” can be confirmed in polynomial time, with one short certificate?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $A$ and $B$ be in NP.]] [[b|Then “$A$ or $B$” is in NP,]] [[c|and “$A$ and $B$” is in NP.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hA : A ∈ NP) (hB : B ∈ NP)",
+     "b": "(fun x => A x || B x) ∈ NP",
+     "c": "(fun x => A x && B x) ∈ NP"
+    }
+   },
+   "explain": "These are all the pieces together. The `∧` in the Lean joins the two claims: both hold. The picture shows both new questions for our example.",
+   "picture": {
+    "type": "testpair",
+    "show": "joined"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∈ NP ∧",
+     "text": "This says nothing about whether P and NP are equal.",
+     "here": "That is the prize problem, and it is not settled. For P the same two facts hold."
+    },
+    {
+     "level": "changes",
+     "words": "&&",
+     "text": "“Not” is missing here, and for a good reason.",
+     "here": "Turn every answer of a problem in NP round. Whether the result is always in NP is not known."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: with A and B, also “A or B” and “A and B” are in NP?"
+  },
+  {
+   "kind": "source",
+   "title": "A fact from the textbooks",
+   "math": "If two problems are in NP, so are their “or” and their “and”.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. Textbooks have it as an exercise. We have not compared our words with a certain book. For “or”, we searched other Lean projects and found no proof, but we may have missed one. For “and”, we have not finished the search yet. Antigravity, an AI agent by Google, found the proof for “or”. Claude, an AI of another make, attacked it on 27 December 2026 and found no gap. Claude found the proof for “and”. Antigravity has not reported on an attack on that proof yet. The definitions of P and NP were written for this project.",
+   "miss": [],
+   "ask": "Is this the usual fact that NP is closed under “or” and “and”, with nothing left out?",
+   "unsure": "If you have not met NP before, “Not sure” is the right answer."
+  }
+ ]
+}
