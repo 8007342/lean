@@ -3,8 +3,10 @@ import LeanBoard.Defs.ClayNavierStokes
 /-!
 # Definition: the vorticity of a flow in space
 
-Written for this project. The usual curl, in the coordinates 0, 1, 2. Lean's derivative is 0 where a function has none,
-so this means what it should only for differentiable flows. Small tests: `LeanBoard/BKM/CurlTest.lean`.
+Trusted: this file's hash is in `lean/statements.lock`. Written for this project. It is the usual curl, in the coordinates
+0, 1, 2 of Lean, which are the usual first, second and third. Lean's derivative is 0 where a function has none, so this
+means what it should only for differentiable flows. Tests in `LeanBoard/BKM/CurlTest.lean`: the rigid rotation
+`x ↦ a × x` has the curl `2a`, for every axis `a`, and the flow along a gradient has the curl 0.
 -/
 
 namespace ClayNavierStokes
