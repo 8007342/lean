@@ -102,8 +102,8 @@ private lemma hasDerivWithinAt_inner {f g : Space 3 → ℝ → Space 3} (hT : 0
       real_inner_comm (f x t) (derivWithin (g x ·) (Icc 0 T) t)]
     ring
 
-/-- The law with friction, at every time from 0 to `T`, one-sided at the two ends: the helicity changes at the rate
-`-2ν ∫ curl v · curl curl v`. -/
+/-- The law with friction and without outside force, at every time from 0 to `T`, one-sided at the two ends: the helicity
+changes at the rate `-2ν ∫ curl v · curl curl v`. -/
 theorem helicity_law {nu T : ℝ} (hT : 0 < T) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
     {p : Space 3 → ℝ → ℝ} (h : PeriodicSolutionOn (Icc 0 T) nu u₀ v p) : ∀ t ∈ Icc 0 T,
     HasDerivWithinAt (fun s => ∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, inner ℝ (v x s) (curl (v · s) x))
