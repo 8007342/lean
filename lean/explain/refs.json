@@ -1118,6 +1118,53 @@
     "text": "Lean proofs in the project descriptive-complexity by Pierre Senellart, added on 17 December 2026. The theorems are `sup_mem_NP` and `inf_mem_NP`. There NP is written in logic, and no machine runs. We read the statements and did not build them.",
     "url": "https://github.com/PierreSenellart/descriptive-complexity/blob/675b4309f9e0f8c7ac6ac6c2c7a8b8c2f259449e/DescriptiveComplexity/HierarchyBoolean.lean#L200"
   },
+  "np-complete": {
+    "label": "NP-complete",
+    "kind": "term",
+    "text": "A yes-or-no question $B$ is NP-hard if every question in NP reduces to $B$. It is NP-complete if it is also in NP itself. Many well-known questions are NP-complete, for example if a map can be coloured with three colours. We have not proved this for any question."
+  },
+  "paper-npc-cook": {
+    "label": "Cook’s Proposition 1",
+    "kind": "paper",
+    "text": "In the official description of the prize problem, Stephen Cook states three facts. 1(b): if an NP-complete $L_1$ reduces to $L_2$, and $L_2$ is in NP, then $L_2$ is NP-complete. 1(c): if an NP-complete $L$ is in P, then P = NP. We read this part of the text.",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf"
+  },
+  "paper-npc-isabelle": {
+    "label": "The proof in Isabelle",
+    "kind": "paper",
+    "text": "Frank J. Balbach’s entry `Cook_Levin` in the Archive of Formal Proofs, January 2023. `NP_complete_imp` and `P_eq_NP` are the first part, and `NP_complete_reducible` is the third. The entry also proves the Cook–Levin theorem. We read the statements and did not build them.",
+    "url": "https://github.com/isabelle-prover/mirror-afp-devel/blob/1ee6551ab74c361620f6d33a66031b88ad4a6fbc/thys/Cook_Levin/NP.thy#L697"
+  },
+  "paper-npc-makefun": {
+    "label": "All three parts in Lean, by make.fun",
+    "kind": "paper",
+    "text": "The project pvsnp, 26 and 27 November 2026, with Mathlib’s machines, as here. The theorems are `npc_mem_P_iff`, `m2_npc_reduces_characterizes` and `m2_npc_transfer`. We read the statements and did not build them.",
+    "url": "https://github.com/makedotfun/pvsnp/blob/f8141379457febf6e8944e043a7ce4614d30b041/PvsNP/Units/m2_npc_reduces_characterizes.lean#L55"
+  },
+  "paper-npc-search": {
+    "label": "Our search",
+    "kind": "paper",
+    "text": "The projects that we searched, with dates and lines, and what we could not open.",
+    "url": "https://github.com/8007342/lean/blob/main/research/lean/np-complete-fast-prior-art.md"
+  },
+  "paper-npc-test": {
+    "label": "Why the condition is needed, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. `emptyLanguage` is the question that always says no. It is in P and in NP, and `emptyLanguage_not_npComplete` says that it is not NP-complete. For this question the second and the third part are false. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/FastTest.lean"
+  },
+  "paper-reduction-to-np": {
+    "label": "If a yes of B is quick to check, so is a yes of A",
+    "kind": "paper",
+    "text": "Another theorem of this site. If $A$ reduces to $B$, and $B$ is in NP, then $A$ is in NP. Its proof builds a new checker, and cuts a hint that is too long.",
+    "url": "https://lean.tlatoani.net/p/reduction-to-np/"
+  },
+  "paper-p-in-np": {
+    "label": "P lies inside NP",
+    "kind": "paper",
+    "text": "Another theorem of this site, and the easy direction. If you can find the answer yourself, you need no hint.",
+    "url": "https://lean.tlatoani.net/p/p-in-np/"
+  },
   "paper-union-reduction": {
     "label": "A hint that is too long",
     "kind": "paper",
