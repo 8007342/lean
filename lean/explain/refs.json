@@ -315,5 +315,51 @@
     "kind": "paper",
     "text": "Another theorem of this site, in every dimension and for viscosity $0$ or more. Two smooth periodic solutions with the same viscosity, start and force have the same velocity at all times. Their pressures must be periodic too. It does not say that a solution exists.",
     "url": "https://lean.tlatoani.net/p/ns-periodic-uniqueness/"
+  },
+  "fourier-modes-space": {
+    "label": "A sum of waves in space",
+    "kind": "term",
+    "text": "A function in space that repeats with period $1$ in every direction is a sum of the waves $e^{2\\pi i k\\cdot x}$, where $k$ is a triple of whole numbers. This is its Fourier series. The number in front of a wave is its coefficient. A derivative multiplies each coefficient by a number that depends on $k$, so an equation with derivatives becomes an equation between numbers."
+  },
+  "finite-time-growth": {
+    "label": "Growth that runs away",
+    "kind": "term",
+    "text": "If $y' = y^2$ and $y$ starts at $1$, then $y = 1/(1-t)$, which becomes infinite at $t = 1$. So the inequality $y' \\le y^2$ gives a bound for a short time only. If $y' \\le K y$ instead, then $y$ stays bounded on every bounded stretch of time."
+  },
+  "paper-clay-short-time": {
+    "label": "Clay’s text on short times",
+    "kind": "paper",
+    "text": "Charles Fefferman wrote the official description of the prize problem. He says that in three dimensions the statements are known if all times are replaced by a small interval of time that depends on the start. He also says that if a flow breaks down at some time, its velocity becomes unbounded near that time. We read this part of his text.",
+    "url": "https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf"
+  },
+  "paper-leray-review": {
+    "label": "A review of Leray’s paper of 1934",
+    "kind": "paper",
+    "text": "Wojciech Ożański and Benjamin Pooley go through Jean Leray’s paper with modern proofs, for flows in all of space. Theorem 3.9 there gives a solution for a short time. Corollary 3.12 says that near a breakdown at time $T_0$ the size of the gradient is at least $C/(T_0-t)^{1/4}$. We read these parts of the review, not Leray’s own paper.",
+    "url": "https://arxiv.org/abs/1708.09787"
+  },
+  "paper-frohman-periodic": {
+    "label": "Periodic flows in Lean, by Benjamin Frohman",
+    "kind": "paper",
+    "text": "A Lean development about smooth periodic flows in space, under the licence Apache-2.0. It proves that they exist for a short time, and that they go on while certain stronger measures stay bounded. It does not solve the prize problem, and says so. We read its statements and did not build it. Our proof does not use it.",
+    "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation"
+  },
+  "paper-ns-space-test": {
+    "label": "A flow that moves, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. The start has the speed $\\sin(2\\pi y)$ in the first direction and $0$ in the other two. The file proves that it is an allowed start and not the same everywhere. It uses the short-time theorem on it, and shows that the solution meets all conditions of the continuation theorem. The file is not part of the proofs.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/NS3D/ContinuationTest.lean"
+  },
+  "paper-ns-space-short-time": {
+    "label": "A short time in space",
+    "kind": "paper",
+    "text": "Another theorem of this site. A smooth periodic flow in space, with friction and without outside force, has a smooth solution up to some time above $0$. It does not say how long that time is.",
+    "url": "https://lean.tlatoani.net/p/ns-space-short-time/"
+  },
+  "paper-ns-space-continuation": {
+    "label": "When a flow in space goes on",
+    "kind": "paper",
+    "text": "Another theorem of this site. A smooth periodic flow in space goes on smoothly past a time $T$ if its total steepness stays bounded before $T$. The bound is assumed. Whether it always holds is not settled.",
+    "url": "https://lean.tlatoani.net/p/ns-space-continuation/"
   }
 }

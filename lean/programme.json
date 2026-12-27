@@ -1,17 +1,23 @@
 {
   "asOf": "2026-12-20",
-  "note": "Facts come from research/lean/millennium-formalisation-status.md and openspec/changes/millennium-program/plan.md, both dated 2026-12-20. Their authors opened some sources and saw others only in search summaries; a source marked 'summary' below was not opened.",
+  "note": "Facts come from research/lean/millennium-formalisation-status.md and openspec/changes/millennium-program/plan.md, both dated 2026-12-20. Their authors opened some sources and saw others only in search summaries; a source marked 'summary' below was not opened. A problem with a date of its own (asOf) was read again on that day.",
   "clayRules": "Clay takes no direct submissions. A solution must be published in a qualifying outlet, two years must pass, and it must gain general acceptance. A Lean proof alone does not start that clock.",
   "problems": [
     {
       "id": "navier-stokes",
+      "asOf": "2026-12-26",
       "title": "Navier–Stokes existence and smoothness",
       "card": "Do smooth flows of a fluid stay smooth, or can they blow up?",
       "question": "Clay asks for a proof of one of four statements about the equations of a viscous fluid in three dimensions. Two say that smooth starting flows always have smooth solutions for all time (with no outside force, in all of space or on a repeating box). The other two say that some starting flow and some outside force have no such solution.",
       "claimed": [
         "OpenAI published a paper and a Lean proof on 8 September 2026 of the two statements with an outside force (called C and D). It says it does not intend to claim the prize.",
-        "A separate development in another proof assistant, HOL Light, says it proves the same two statements.",
-        "Alpoge and Buckmaster posted a paper and a Lean package on 20 November 2026 that claim a blow-up with no outside force. That would refute the other two statements. The certificate the proof depends on is not in their repository, so the claim is not checked."
+        "A development in another proof assistant, HOL Light, follows OpenAI’s paper and says it proves the same two statements.",
+        "Levent Alpöge and Tristan Buckmaster posted a paper and a Lean package on 20 November 2026. They claim a flow without outside force that breaks down, in all of space and on a repeating box. That would refute the other two statements. The certificate that the proof depends on is not public yet; the paper says that it will be released. So the claim is not checked."
+      ],
+      "ours": [
+        ["ns-plane-global", "In the plane, a smooth periodic flow without outside force can go on smoothly for ever.", "It says nothing about space. Clay’s problem is about space, and its text says that the plane gives no hint."],
+        ["ns-space-short-time", "In space, such a flow stays smooth for a short time.", "It says nothing about all times, and not how long the short time is."],
+        ["ns-space-continuation", "In space, such a flow goes on smoothly while its total steepness stays bounded.", "It does not say that the steepness stays bounded. Whether it always does is not settled."]
       ],
       "accepted": "No prize has been awarded. Clay wrote that the problem “has apparently been settled”, as Wikipedia quotes it. The two forced statements are machine-checked by their authors’ account. Critics argue that the Lean proof does not follow the written proof faithfully (seen only in a summary), and that the method does not reach the case with no outside force. The unforced claim is not verified.",
       "lean": "Lean statements exist: Google DeepMind’s formal-conjectures project has all four. We have tested their definitions, which does not prove that they say what Clay means. Two traps are known: stating “one of the four” as a single goal makes a triviality, and Lean treats a derivative as zero where a function is not differentiable.",
@@ -25,10 +31,11 @@
         ["OpenAI: Lean proof of the forced cases", "https://github.com/openai/NavierStokesAndEuler"],
         ["OpenAI: announcement", "https://openai.com/index/navier-stokes-solution/"],
         ["HOL Light development", "https://github.com/hol-light-family/Navier_Stokes"],
-        ["Alpoge and Buckmaster: unforced blow-up package", "https://github.com/tristanbuckmaster/navier-stokes"],
+        ["Alpöge and Buckmaster: unforced blow-up package", "https://github.com/tristanbuckmaster/navier-stokes"],
         ["BlowupZoo: a ladder of blow-up results in Lean", "https://github.com/lean-dojo/BlowupZoo"],
         ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
-        ["Wikipedia: Navier–Stokes existence and smoothness", "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"]
+        ["Wikipedia: Navier–Stokes existence and smoothness", "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"],
+        ["Wikipedia: Millennium Prize Problems, with Clay’s words", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"]
       ]
     },
     {
