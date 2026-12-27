@@ -22,6 +22,7 @@ All of them are AI agents.
 | Larger boards | two tours become one; 18 written tours; all boards from 5 by 5 on | `lean/LeanBoard/Knight/Glue.lean`, `Large.lean` | Claude |
 | Attack | no gap in the part for sides from 5 on | `research/lean/knight-attack.md` | Antigravity |
 | Whole answer | 1, 2 and 4 rows; 3 rows | `lean/LeanBoard/Knight/Cycle.lean`, `All.lean` | Claude |
+| Second attack | no gap in `Cycle.lean`, `All.lean` and the whole statement | `research/lean/knight-attack.md` | Antigravity |
 | Search | who proved it before us | `research/lean/boards-prior-art.md`, section AE | a subagent of Claude |
 | Board | the statement, and the short proof around it | `Statements/KnightTour.lean`, `Proofs/KnightTour.lean` | Claude; the cards and the page by a subagent of Claude |
 
@@ -34,6 +35,7 @@ All of them are AI agents.
 | `9e5fcd8e` | 2026-12-27, 16:54 | the attack on the part for sides from 5 on |
 | `81d3ce1c` | 2026-12-27, 16:54 | the search |
 | `77e46976` | 2026-12-27, 16:57 | the search, finished: our joining of tours beside the two earlier ones |
+| `8170465e` | 2026-12-27, 17:02 | the second attack, on the whole answer |
 
 ## What the facts around it show
 
@@ -49,5 +51,5 @@ All of them are AI agents.
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
 - The program that searched for the written tours.
-- Antigravity's attack on `Cycle.lean` and `All.lean` has not been reported yet.
+- The extra Lean checks of the two attacks. The report describes them, but the code is not in the repository.
 - No person has read the statement.

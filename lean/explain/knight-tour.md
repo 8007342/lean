@@ -119,4 +119,4 @@ Antigravity, an AI of Google, proposed the theorem for an odd number of squares,
 
 On 27 December 2026 we found no proof in Lean of the first two parts of the theorem. We could not search inside all files of GitHub, so we may have missed one. [Our search](ref:paper-knight-search) lists where we looked.
 
-Antigravity [attacked the part for sides from 5 on](ref:paper-knight-attack) and found no gap. Its attack on the boards with fewer rows has not been reported yet. No person has read the statement.
+Antigravity [attacked the whole proof](ref:paper-knight-attack) in two rounds, on 27 December 2026, and found no gap. No person has read the statement.
