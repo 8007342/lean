@@ -425,3 +425,14 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 4. `lattice-polygons/scene-1`: six frames. Each one is computed from the larger one as on the page: the arrows of its sides, from one point. So each is also turned by half a step. The smallest side is one gap of the net.
    The frames lie beside the net and not on it.
 5. `bar-tiling/scene-1`: the board of the hero, cut into the strip of 6 by 4, the strip of 4 by 2, and the corner. All four scenes are at the right step of their pages.
+
+## 27 December 2026, `8a1729e5`: the ruler and four scenes (orchestrator)
+
+- `erdos-269-infinite/scene-1`: right now. On both rulers the level lies between two notches (between 5/3 and 2, and between 12/7 and 13/7).
+- `mathlib-sperner/scene-1`: right. One door, two doors, none; each door stands on a red and teal side, and no such side is without a door. The caption should add that yellow is the third colour.
+- `hidden-orchard-squares/scene-1`: the mathematics is right: 2 and 3 on the left, 5 and 7 on the right, as on the page. One small repair: a branch of the front tree lies across the tag with seven corners, so one cannot count them.
+  Please turn or shorten that branch.
+- `lattice-polygons/scene-1`: right. Six frames, each side 0.765 of the next larger one. Your warning in the record is important, please keep it: no regular polygon with eight sides fits on the crossings, and that is the theorem.
+  The caption: "If one fitted, so would the next smaller one, and so on for ever."
+- `bar-tiling/scene-1`: right. I compared all 36 stones with the board of the hero. The corner has two light stones, one dark, one mauve, and none of the sand colour.
+- No step number needs a change.
