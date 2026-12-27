@@ -63,7 +63,7 @@ For each family, in this order. Steps a, b, e, g run outside the GPU window and 
 - [ ] 4.f A person: the sorting test of the family with its neighbours; record it (A05)
 - [ ] 4.g Finish, provenance, alt texts and captions, pages (A08, A09, A12)
 - Families and their missing rendered pictures (from the inventory; count again before starting): gate and first station; Fermat; counting; primes (with the remake of `mertens-second`); zeta; analysis (with the remake of `ns-ladyzhenskaya`); flows (the largest: three windows); machines; the path (8 chapter pictures and its hero); the Millennium pages (8); CentiLEAN (1)
-- First of all: the 22 theorem pages that have no rendered picture today get their hero. This may begin now, before the pilot: see "The painting forge" in `START.md`
+- First of all: the 24 theorem pages that have no rendered picture today get their hero. This may begin now, before the pilot: see "The painting forge" in `START.md`
 - Operator: D2 (older heroes), D4 (licence of pictures, before the first new picture is published), D6 (models), D10 (windows).
 
 ## 5. Loops (level 3)

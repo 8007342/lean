@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (43: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (45: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -1917,6 +1917,171 @@
     "steps": 7,
     "have": 1,
     "missing": 6
+   }
+  },
+  "ns-plane-max-spin": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A shallow warm pool in the bath house, with a floor of small square tiles.",
+   "time": "snowy-noon",
+   "light": "White light from a round window in the roof, with snow on the glass, and thin steam.",
+   "colours": [
+    "ember red",
+    "steam white",
+    "tile blue"
+   ],
+   "tlatoani": {
+    "wears": "The tunic with rolled sleeves and a bath cloth over one shoulder.",
+    "holds": "A slate with one chalk line: the highest reading so far."
+   },
+   "macron": {
+    "arm": "A long thermometer.",
+    "does": "Dips the thermometer into the warmest patch and calls out the reading."
+   },
+   "together": "Mācron measures the warmest patch again and again. Tlatoāni compares it with the chalk line. The line never has to move up.",
+   "metaphor": "The warmth is the spin. The warm patch drifts, and its edges grow soft. Nobody pours in hot water: nothing pushes the flow from outside. So no reading is ever above the first one.",
+   "may": [
+    "one warm patch, shown as red light in the water",
+    "one long thermometer",
+    "one slate with one chalk line",
+    "steam"
+   ],
+   "mayNot": [
+    "a fire, a tap or a kettle: nothing adds warmth",
+    "deep water: this is the plane",
+    "a paddle wheel or yellow leaves (ns-enstrophy-plane)",
+    "pinwheels (ns-space-spin)",
+    "a chalk line with an arrow that points up"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-spin",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "bath-house-pool",
+    "time": "snowy-noon",
+    "object": "warm-patch-in-a-pool",
+    "tlatoani": "slate-with-chalk-line",
+    "macron": "long-thermometer"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The pool from a little above. One patch of the water glows red, strongest in its middle, with soft edges. Mācron holds the thermometer into the middle of it. Tlatoāni kneels at the edge with the slate. The reading is a little below the chalk line.",
+     "purpose": "The hottest spot only cools.",
+     "mustBeTrue": "One warm patch, strongest in the middle. The water is shallow, and the tiles show through. Nothing in the picture heats the water. The reading is not above the line.",
+     "captionMust": "This is about the plane. In space it is false."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Tlatoāni holds one finger into a cool corner of the pool. The warm patch drifts towards it.",
+     "purpose": "At one place it can get warmer, when warmth arrives from elsewhere.",
+     "mustBeTrue": "The patch comes nearer to the finger, and is not hotter than before."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The spin across the layers of an exact flow with viscosity 1/100, carried by a wind of speed 1, from the time 0 to 1/2. Two dashed lines at 2π and −2π. A dot stays at the left edge.",
+     "purpose": "All values stay in the band, and the dot goes from the lowest value to the highest.",
+     "mustBeTrue": "Computed by the build from the formula in tools/figures/ns-plane-max-spin-drift.lua. The greatest value falls from 6.28 to 5.16."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "ns-film-backwards": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A dark room beside the bath house, with a white wall and a lantern that throws pictures on it.",
+   "time": "film-night",
+   "light": "Only the lantern beam, with dust in it, and the pale picture on the wall.",
+   "colours": [
+    "slate grey",
+    "lantern cream",
+    "silver"
+   ],
+   "tlatoani": {
+    "wears": "A long grey coat with the collar turned up.",
+    "holds": "A strip of film against the light, with three pictures on it."
+   },
+   "macron": {
+    "arm": "A small crank.",
+    "does": "Turns the crank of the lantern, first one way and then the other."
+   },
+   "together": "Mācron runs the strip forwards, then backwards. Tlatoāni looks at the wall and cannot say which way was the right one.",
+   "metaphor": "The strip is the flow, and the crank is time. Without friction both directions show a flow that obeys the equations. The room says nothing about how to start such a flow by hand.",
+   "may": [
+    "one strip of film with three pictures of a wave",
+    "one lantern with one crank",
+    "a wave on the wall",
+    "an empty bench"
+   ],
+   "mayNot": [
+    "a cup of tea or a glass that breaks: these have friction or are no fluid",
+    "a clock with an arrow in one direction",
+    "a hand mirror (ns-space-helicity)",
+    "letters or numbers on the film"
+   ],
+   "neighbours": [
+    "ns-comes-to-rest",
+    "ns-plane-frictionless",
+    "ns-space-helicity"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "lantern-room",
+    "time": "film-night",
+    "object": "film-strip-and-lantern",
+    "tlatoani": "film-strip",
+    "macron": "lantern-crank"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The dark room from the side. The lantern throws a smooth wave on the wall. Mācron has the crank in his hand. Tlatoāni holds the end of the strip against the beam and compares it with the wall.",
+     "purpose": "The same film, in both directions.",
+     "mustBeTrue": "The three pictures on the strip show the same wave, moved along a little each time. Nothing on the wall shows which way the film runs.",
+     "captionMust": "This is about flows without friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two strips lie side by side on the bench. On the second one the pictures come in the opposite order, and each wave is turned upside down.",
+     "purpose": "The velocity has to turn as well.",
+     "mustBeTrue": "The second strip is the first in the opposite order, with each wave turned upside down."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact flow of the figure, forwards from the time 0 to 1/4, and then the film run backwards.",
+     "purpose": "Both directions obey the equations.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-film-backwards-strips.lua. Backwards, the wave is turned upside down and moves to the left."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
    }
   },
   "ns-plane-frictionless": {
