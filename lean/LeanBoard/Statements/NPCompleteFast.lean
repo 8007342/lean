@@ -7,6 +7,11 @@ Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/
 fact. Stated for this project, with the definitions in `LeanBoard/Defs/PNP.lean`, `LeanBoard/Defs/Reductions.lean` and
 `LeanBoard/Defs/NPComplete.lean`, which use the machines with stacks of Mathlib. It does not say whether P and NP are
 equal, and it does not say that an NP-complete problem exists.
+
+Prior art (search of 27 December 2026, `research/lean/np-complete-fast-prior-art.md`): known, and formalized before us
+in Isabelle (Frank J. Balbach, `NP_complete_imp`, January 2023) and in at least nine Lean projects. One of them,
+makedotfun/pvsnp, has all three parts, with the machines of Mathlib as here. Cook's Proposition 1(b) and 1(c) state two
+of the parts.
 -/
 
 namespace ComplexityClasses
