@@ -10,6 +10,12 @@
 
 ---
 
+
+> **Added on 27 December 2026, after the proof.** The table below does not name Tau Ceti, which proved the limit in Lean before us for flows in all of
+> space that do not repeat: `NavierStokesHsSolution.lean` (8 December 2026, the rate) and `NavierStokesHsSolution/Existence.lean` (15 December
+> 2026, one time for all viscosities, and the limit). For flows that repeat we still found none. See
+> `lean/journal/ns-plane-friction-to-zero/README.md`.
+
 ## 1. Three-Way Comparison
 
 | Criterion | (a) Vanishing Viscosity / Inviscid Limit (`ν → 0⁺`) | (b) Ladyzhenskaya–Prodi–Serrin Criterion (`3 < p ≤ ∞`) | (c) 3D Leray–Hopf Global Weak Solutions on `𝕋³` |
