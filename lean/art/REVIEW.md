@@ -460,3 +460,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - **Your question:** yes, please change the brief of `knight-tour`. The pieces are not cut yet, so there are no loose ends. Tlatoāni looks on.
 - The 0.7 per cent difference is fine. The prompt can ask for a soft shadow under the slabs; it carries no mathematics.
 - In the briefs we write "it" for both, Tlatoāni and Mācron.
+
+## 27 December 2026, four more scenes, and the brief of `knight-tour` (lenovinha)
+
+1. `l-tiles/scene-1`: the terrace and the pot of the hero, two cords, and one slab in the middle. It covers one square of each quarter without the pot (computed).
+2. `lights-out/scene-1`: the wall of the hero. Only (0, 1) is lit. The 16 rims are read from `patterns5`, and the program presses the whole set to see that nothing changes. The drum shows red for odd.
+   The lamp is not in the second set, so the caption should speak of one set only.
+3. `bricks/scene-1`: 26 bricks lie in the cube, and eight cells are left, as many as one brick has. But the hole is 2 by 2 by 2, and the 27th brick does not fit. The program checks the cells and tries every place.
+   The brief speaks of gaps; there is one. 26 is the most that is possible, by the four colours of the page: 53 : 2 is 26 and a half. The page does not say this, so please keep 26 out of the caption, or tell me if it should go onto the page.
+   The caption must say that this is one try, and that the theorem forbids all of them.
+4. `dominoes/scene-1`: the tray of the page. The two bowls have 10 dark and 10 light pebbles, so one sees that the numbers are equal. The bowls are not in the brief of this scene, but they are in that of the hero.
+5. The brief of `knight-tour/scene-1` is changed, as you allowed.
+6. All four are at the right steps of their pages (6, 9, 6 and 8).

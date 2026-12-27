@@ -1,0 +1,194 @@
+{
+ "theme": "bricks",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 6 of the page: the volume fits, 216 = 27 · 8, and still the bricks cannot fill the cube.",
+ "standsFor": {
+  "the cube of thin rods": "the box of 6 by 6 by 6",
+  "the loose brick": "the 27th brick",
+  "the dark hole": "the eight cells that are left: as many as the brick has, but in another shape",
+  "the ruler": "six cells. 4 does not divide 6"
+ },
+ "source": [
+  "lean/explain/bricks.md",
+  "lean/figures/bricks-cube.html",
+  "lean/figures/bricks-colours.html"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_bricks_scene_1.py",
+  "sha256": "76109b64fca48c2dc97a0ad8580efb7432a9c6017e94d09cbbb7f875bf247448",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_bricks_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/bricks/scene-1/layout.webp",
+    "sha256": "fdf1d34ad27db721dbe0152594451c3d8fe08d3fa660c28809763c083c9177d1"
+   },
+   "layout-bare": {
+    "file": "lean/art/bricks/scene-1/layout-bare.webp",
+    "sha256": "2dab5579d6f4c80a8610ad0cf200e99a21033e2dc65ee84df55ab7cb9e9c17eb"
+   },
+   "overlay": {
+    "file": "lean/art/bricks/scene-1/overlay.webp",
+    "sha256": "54af20e7ac01fc90c6bf919bd9e8e4acb3de06c223021d869ddf10123be41b5f"
+   },
+   "mask": {
+    "file": "lean/art/bricks/scene-1/mask.webp",
+    "sha256": "2a42c2329bd6235c2deb0899134e374e3e6ee43c8eb7a19d6513b49c781ca5a2"
+   }
+  }
+ },
+ "counts": {
+  "bricksInTheCube": 26,
+  "looseBricks": 1,
+  "holes": 1,
+  "partsOfTheRuler": 6,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "cube": [
+   6,
+   6,
+   6
+  ],
+  "bricksInTheCube": 26,
+  "looseBricks": 1,
+  "brick": [
+   1,
+   2,
+   4
+  ],
+  "cellsLeft": 8,
+  "hole": [
+   2,
+   2,
+   2
+  ],
+  "partsOfTheRuler": 6,
+  "seen": {
+   "brick20": 0.859,
+   "brick21": 0.914,
+   "brick22": 0.69,
+   "brick23": 0.82,
+   "loose": 0.949,
+   "ruler0": 0.909,
+   "ruler1": 0.91,
+   "ruler2": 0.916,
+   "ruler3": 0.946,
+   "ruler4": 0.948,
+   "ruler5": 1.0
+  },
+  "centre_px": {
+   "brick20": [
+    687.5,
+    353.8
+   ],
+   "brick21": [
+    515.7,
+    313.7
+   ],
+   "brick22": [
+    573.7,
+    185.1
+   ],
+   "brick23": [
+    734.2,
+    225.6
+   ],
+   "loose": [
+    933.3,
+    610.1
+   ],
+   "ruler0": [
+    451.1,
+    571.3
+   ],
+   "ruler1": [
+    446.8,
+    542.8
+   ],
+   "ruler2": [
+    442.4,
+    512.8
+   ],
+   "ruler3": [
+    437.6,
+    480.9
+   ],
+   "ruler4": [
+    432.4,
+    446.8
+   ],
+   "ruler5": [
+    426.9,
+    409.8
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The cube has 6 cells along each edge, and the bricks have 1 by 2 by 4",
+   "layout": "yes: the ruler has 6 parts along an edge, and the loose brick shows its 4 by 2 cells",
+   "painting": null
+  },
+  {
+   "what": "The cube is not full",
+   "layout": "yes: 26 bricks fill 208 of 216 cells. 8 are left",
+   "painting": null
+  },
+  {
+   "what": "No brick fits into the gap",
+   "layout": "yes: the gap is 2 by 2 by 2, and the program tries every place and every turn",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting: the whole cube, the loose brick and the ruler are in it. The painted floor must be empty.",
+ "overlay": {
+  "what": "the cube with 26 bricks and its hole, the loose brick, the ruler, and the arm of Tlatoāni that holds it",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/bricks/scene-1/overlay.webp -composite OUT",
+  "limits": "The picture shows one try, and not why every try fails: that is the theorem. 26 is the most that is possible, because each brick takes two cells of each of the four colours and one colour has only 53. The page does not say this about 26, so a caption should not claim it without a proof there. Two bricks stand upright inside and are not seen; the walls of the hole are drawn dark, so that one sees it.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/bricks/scene-1/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: the shady arcade of a courtyard with a plain empty grey stone floor, seen from above, and soft light from the side. At the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, no tail is seen, for it is hidden behind the body, and a brick red work shirt with rolled sleeves; of the two arms only the one at the left of the picture is painted, and it hangs down; the other arm is left out. At the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; both arms hang down. The floor between them is empty. No bricks, no box, no cube, no chest, no frame, no ruler, no blocks, no planks, no letters, no digits, no writing, no candle, no book, no crown.",
+   "negative_prompt": "bricks, box, cube, chest, frame, ruler, blocks, planks, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/bricks/scene-1/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}
