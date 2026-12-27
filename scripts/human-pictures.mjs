@@ -25,12 +25,13 @@ import { machines } from './pictures/machines.mjs';
 import { FUNCTIONS, numbers } from './pictures/numbers.mjs';
 import { reductions } from './pictures/reductions.mjs';
 import { orand } from './pictures/orand.mjs';
+import { polygons } from './pictures/paper.mjs';
 import { trees } from './pictures/orchard.mjs';
 import { resting } from './pictures/rest.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate, ...planeSpin, ...film, ...friction, ...nearby, ...growth, ...mirrors, ...distances, ...trees, ...orand, ...polygons };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 
