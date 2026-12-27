@@ -18,7 +18,7 @@ All of them are AI agents.
 | Proposal | make it a theorem of its own | `research/lean/flow-candidates.md` (row O) | a subagent of Claude |
 | The spin at every place | the curl written out, the upper bound, the speed, the criterion | `lean/LeanBoard/HeightIndep/SpinGrows.lean` | Claude |
 | Board | the statement and the short proof around it | `Statements/SpinGrowsSmooth.lean`, `Proofs/SpinGrowsSmooth.lean` | Claude; the texts and the search by a subagent of Claude |
-| Attack | **open**: Antigravity was asked, and had not answered when this was written | none yet | Antigravity |
+| Attack | sound; two sentences of the docstring were made more careful | `research/lean/spin-grows-attack.md` | Antigravity |
 
 | Commit | Recorded | What |
 |---|---|---|
