@@ -396,13 +396,11 @@ private lemma nonlin (hF : BddFam N F) (hG : BddFam N G) :
 
 end BddFam
 
-/-- **M7:** Uniform-in-`N` bounds on all `H^m` norms and all time derivatives `∂ₜ^j u_N` on `[0, T]`
-given the uniform `H² ∩ L²_t H³` bound from M6. -/
-theorem galerkin3_local_time_deriv_bound {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
-    {u₀ : Mode3} (hu₀ : RapidDecay3 u₀)
-    (hH2 : ∃ M₂ : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
-      (∀ t ∈ Icc 0 T, sobolevNormSq3 2 (u t) ≤ M₂) ∧
-      (∫ t in Icc 0 T, sobolevNormSq3 3 (u t)) ≤ M₂)
+/-- Bounds in every `H^m` that do not depend on `N` give such bounds for all time derivatives, with friction
+or without. -/
+theorem galerkin3_time_deriv_bound_of_Hm {nu T : ℝ} {u₀ : Mode3}
+    (hHm : ∀ m : ℕ, ∃ M : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
+      ∀ t ∈ Icc 0 T, sobolevNormSq3 (m : ℝ) (u t) ≤ M)
     (j m : ℕ) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
       ∀ t ∈ Icc 0 T,
@@ -415,12 +413,12 @@ theorem galerkin3_local_time_deriv_bound {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T
       cases j with
       | zero =>
         refine ⟨fun x => timeD_supp x.2.1 0 x.2.2.1, fun m => ?_⟩
-        obtain ⟨M, -, hM⟩ := galerkin3_local_Hm_bound hnu hT.le hu₀ hH2 m
+        obtain ⟨M, hM⟩ := hHm m
         refine ⟨M, fun x => ?_⟩
         have e : timeD x.1.2.1 0 x.1.2.2 = x.1.2.1 x.1.2.2 := by
           ext k i; simp [timeD]
         simp only [e]
-        exact (hM x.1.1 x.1.2.1 x.2.1).1 _ x.2.2
+        exact hM x.1.1 x.1.2.1 x.2.1 _ x.2.2
       | succ j =>
         have e : (fun x : ι => timeD x.1.2.1 (j + 1) x.1.2.2) = fun x : ι =>
             (nu : ℂ) • laplacianMode3 (timeD x.1.2.1 j x.1.2.2) + ∑ p ∈ Finset.range (j + 1),
@@ -433,5 +431,20 @@ theorem galerkin3_local_time_deriv_bound {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T
   obtain ⟨M, hM⟩ := (key j).2 m
   exact ⟨max M 0, le_max_right _ _, fun N u hu t ht =>
     (hM ⟨(N, u, t), hu, ht⟩).trans (le_max_left _ _)⟩
+
+/-- **M7:** Uniform-in-`N` bounds on all `H^m` norms and all time derivatives `∂ₜ^j u_N` on `[0, T]`
+given the uniform `H² ∩ L²_t H³` bound from M6. -/
+theorem galerkin3_local_time_deriv_bound {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
+    {u₀ : Mode3} (hu₀ : RapidDecay3 u₀)
+    (hH2 : ∃ M₂ : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
+      (∀ t ∈ Icc 0 T, sobolevNormSq3 2 (u t) ≤ M₂) ∧
+      (∫ t in Icc 0 T, sobolevNormSq3 3 (u t)) ≤ M₂)
+    (j m : ℕ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
+      ∀ t ∈ Icc 0 T,
+        sobolevNormSq3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => u τ k i) (Ici 0) t) ≤ M :=
+  galerkin3_time_deriv_bound_of_Hm (fun m => by
+    obtain ⟨M, -, hM⟩ := galerkin3_local_Hm_bound hnu hT.le hu₀ hH2 m
+    exact ⟨M, fun N u hu => (hM N u hu).1⟩) j m
 
 end LeanBoard.NS3D

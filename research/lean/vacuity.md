@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 30 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 32 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 5 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 7 tested already, 6 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -31,6 +31,8 @@ statement says what its title says.
 | `Erdos269Infinite` | an infinite set of primes | tested here | the primes that leave remainder 1 after division by 4; 3 is not among them | see note 1 |
 | `Erdos835Known` | `3 ≤ k ≤ 8` | tested here | `k = 3` | the number of colours is finite, so "more than 4" is not true by an infinite value |
 | `Erdos889V0Gt1` | `n` is not one of 8 exceptions | tested here | `n = 5` | the supremum is taken where infinity is allowed, so it has no false 0 |
+| `EulerPlane` | allowed periodic start | tested before | `Euler2D/Test.lean`: `(sin 2πy, sin 4πx)` | the solution must begin with the given start. A single shear flow would stay as it is for ever; from this start every solution must change, proved |
+| `EulerSpaceShortTime` | allowed periodic start | tested before | `Euler2D/SpaceTest.lean`: `(sin 2πy, sin 4πx, 0)` | as for `EulerPlane`; `T > 0` is demanded |
 | `ExistsPrimeGe` | none | no test needed | holds for every `n` | the prime must be at least `n`, so no fixed prime does |
 | `FermatRightTriangle` | `x`, `y`, `z` not 0 | tested here | `2, 1, 3` | false without the condition on `y` (`2, 0, 4`) or on `z` (`1, 1, 0`); see note 2 |
 | `Ladyzhenskaya` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
@@ -63,6 +65,6 @@ statement says what its title says.
 3. For flows of infinite energy, such as periodic ones, the energy part of `NavierStokesScaling` reads `0 = 0`. Its
    description says so.
 4. `ns3d_breakdown`, a corollary in `Proofs/NS3DContinuation.lean`, assumes a solution that cannot be continued. Whether one exists is not
-   settled, so nobody can give an example. It is not one of the 30 statements.
+   settled, so nobody can give an example. It is not one of the 32 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.

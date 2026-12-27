@@ -182,4 +182,84 @@ theorem initial_data_to_modes3_grad {u₀ : ClayNavierStokes.Space 3 → ClayNav
     _ = ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 := mul_inv_cancel_left₀ hpi.ne' _
     _ ≤ _ := sum_partialDeriv3_le hu₀
 
+/-- The Laplacian of a function on space with complex values. -/
+noncomputable def lap3 (g : Space 3 → ℂ) (x : Space 3) : ℂ := ∑ l, partialDeriv3 l (partialDeriv3 l g) x
+
+theorem lap3_contDiff {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) : ContDiff ℝ ∞ (lap3 g) :=
+  ContDiff.sum fun _ _ => partialDeriv3_contDiff (partialDeriv3_contDiff hg)
+
+theorem lap3_periodic {g : Space 3 → ℂ} (hg : IsOnePeriodic g) : IsOnePeriodic (lap3 g) := fun x i =>
+  Finset.sum_congr rfl fun _ _ => partialDeriv3_isOnePeriodic (partialDeriv3_isOnePeriodic hg) x i
+
+private lemma fourierCoeff3D_lap3 {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) (hper : IsOnePeriodic g) (k : Freq3) :
+    fourierCoeff3D (lap3 g) k = ((-((2 * Real.pi) ^ 2 * freqNormSq3 k) : ℝ) : ℂ) * fourierCoeff3D g k := by
+  have h : fourierCoeff3D (lap3 g) k = ∑ l, fourierCoeff3D (partialDeriv3 l (partialDeriv3 l g)) k := by
+    simp only [fourierCoeff3D, lap3, Finset.mul_sum]
+    refine integral_finsetSum _ fun l _ => integrable_cube_Ioc ?_
+    have h1 := (partialDeriv3_contDiff (j := l) (partialDeriv3_contDiff (j := l) hg)).continuous
+    have h2 := continuous_pt3
+    fun_prop
+  rw [h]
+  simp only [fourierCoeff3D_partialDeriv3 (partialDeriv3_contDiff hg) (partialDeriv3_isOnePeriodic hper),
+    fourierCoeff3D_partialDeriv3 hg hper, Fin.sum_univ_three, freqNormSq3]
+  push_cast
+  linear_combination ((2 * Real.pi) ^ 2 * ((k 0 : ℂ) ^ 2 + (k 1 : ℂ) ^ 2 + (k 2 : ℂ) ^ 2) * fourierCoeff3D g k) * I_sq
+
+/-- The `H³` norm of the modes comes from the energy and from the first derivatives of the Laplacian. -/
+theorem sobolevNormSq3_three_le {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) {m₀ : Mode3}
+    (hm : ∀ k i, m₀ k i = fourierCoeff3D (fun x => (u₀ x i : ℂ)) k) :
+    sobolevNormSq3 3 m₀ ≤ 4 * ((∫ x in box 3, ‖u₀ x‖ ^ 2) +
+      ∑ i, ∑ j, ∫ x in box 3, ‖partialDeriv3 j (lap3 fun x => (u₀ x i : ℂ)) x‖ ^ 2) := by
+  let g : Fin 3 → Space 3 → ℂ := fun i x => (u₀ x i : ℂ)
+  have hg : ∀ i, ContDiff ℝ ∞ (g i) := fun i =>
+    Complex.ofRealCLM.contDiff.comp ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hu₀.smooth)
+  have hp : ∀ i, IsOnePeriodic (g i) := fun i x j => by simp [g, hu₀.isOnePeriodic x j]
+  have hs := hasSum_sum (s := Finset.univ) fun i _ => ((hasSum_sq_fourierCoeff3D (hg i).continuous (hp i)).add
+    (hasSum_sum (s := Finset.univ) fun j _ => hasSum_sq_fourierCoeff3D
+      (partialDeriv3_contDiff (j := j) (lap3_contDiff (hg i))).continuous
+      (partialDeriv3_isOnePeriodic (lap3_periodic (hp i))))).mul_left 4
+  have a1 : ∑ i, ∫ x in box 3, ‖g i x‖ ^ 2 = ∫ x in box 3, ‖u₀ x‖ ^ 2 := by
+    have hgi : ∀ i, IntegrableOn (fun x => ‖g i x‖ ^ 2) (box 3) := fun i =>
+      integrableOn_box ((hg i).continuous.norm.pow 2)
+    rw [← integral_finsetSum _ fun i _ => hgi i]
+    refine integral_congr_ae (.of_forall fun x => ?_)
+    simp [g, EuclideanSpace.norm_sq_eq]
+  have key : ∀ k, sobolevWeight3 k ^ (3 : ℝ) * vecNormSq3 (m₀ k) ≤ ∑ i, 4 * (‖fourierCoeff3D (g i) k‖ ^ 2 +
+      ∑ j, ‖fourierCoeff3D (partialDeriv3 j (lap3 (g i))) k‖ ^ 2) := fun k => by
+    have hq : 0 ≤ freqNormSq3 k := by unfold freqNormSq3; positivity
+    have hpi : 1 ≤ (2 * Real.pi) ^ 6 := one_le_pow₀ (by linarith [Real.pi_gt_three])
+    have hn : ∀ i, ∑ j, ‖fourierCoeff3D (partialDeriv3 j (lap3 (g i))) k‖ ^ 2 =
+        (2 * Real.pi) ^ 6 * (freqNormSq3 k ^ 3 * ‖fourierCoeff3D (g i) k‖ ^ 2) := fun i => by
+      have h1 : ∀ j, ‖fourierCoeff3D (partialDeriv3 j (lap3 (g i))) k‖ ^ 2 =
+          (2 * Real.pi) ^ 6 * ((k j : ℝ) ^ 2 * (freqNormSq3 k ^ 2 * ‖fourierCoeff3D (g i) k‖ ^ 2)) := fun j => by
+        rw [fourierCoeff3D_partialDeriv3 (lap3_contDiff (hg i)) (lap3_periodic (hp i)),
+          fourierCoeff3D_lap3 (hg i) (hp i), norm_mul, norm_mul, norm_mul, norm_mul, norm_mul,
+          Complex.norm_I, Complex.norm_intCast, Complex.norm_real,
+          Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, mul_pow, mul_pow, mul_pow, mul_pow, mul_pow, sq_abs,
+          sq_abs, sq_abs]
+        simp
+        ring
+      simp only [h1, Fin.sum_univ_three]
+      unfold freqNormSq3
+      ring
+    have hw : sobolevWeight3 k ^ (3 : ℝ) ≤ 4 * (1 + freqNormSq3 k ^ 3) := by
+      rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, sobolevWeight3]
+      nlinarith [mul_nonneg (by linarith : 0 ≤ 1 + freqNormSq3 k) (sq_nonneg (freqNormSq3 k - 1))]
+    have hi : ∀ i, sobolevWeight3 k ^ (3 : ℝ) * ‖fourierCoeff3D (g i) k‖ ^ 2 ≤ 4 * (‖fourierCoeff3D (g i) k‖ ^ 2 +
+        ∑ j, ‖fourierCoeff3D (partialDeriv3 j (lap3 (g i))) k‖ ^ 2) := fun i => by
+      rw [hn]
+      have h1 := mul_le_mul_of_nonneg_right hw (sq_nonneg ‖fourierCoeff3D (g i) k‖)
+      have h2 : 0 ≤ freqNormSq3 k ^ 3 * ‖fourierCoeff3D (g i) k‖ ^ 2 := by positivity
+      nlinarith [mul_le_mul_of_nonneg_right hpi h2]
+    have h0 := hi 0
+    have h1 := hi 1
+    have h2 := hi 2
+    rw [Fin.sum_univ_three (f := fun i => 4 * _), vecNormSq3, hm, hm, hm]
+    change _ * (‖fourierCoeff3D (g 0) k‖ ^ 2 + ‖fourierCoeff3D (g 1) k‖ ^ 2 + ‖fourierCoeff3D (g 2) k‖ ^ 2) ≤ _
+    linarith
+  have h0 : ∀ k, 0 ≤ sobolevWeight3 k ^ (3 : ℝ) * vecNormSq3 (m₀ k) := fun k =>
+    mul_nonneg (Real.rpow_nonneg (sobolevWeight3_pos k).le _) (vecNormSq3_nonneg _)
+  refine ((Summable.of_nonneg_of_le h0 key hs.summable).tsum_le_tsum key hs.summable).trans_eq ?_
+  rw [hs.tsum_eq, ← Finset.mul_sum, Finset.sum_add_distrib, a1]
+
 end LeanBoard.NS3D

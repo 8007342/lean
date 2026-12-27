@@ -327,12 +327,12 @@ end Compactness3
 
 open Compactness3
 
-/-- M9 on a given interval `[0, T]` on which the Galerkin solutions have an `H²` bound that does not depend on `N`. -/
-theorem diagonal_limit_modes3_on {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Mode3}
+/-- M9 with friction or without, on an interval `[0, T]` on which the Galerkin solutions have bounds in every `H^m`
+that do not depend on `N`. -/
+theorem diagonal_limit_modes3_of_Hm {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {u₀ : Mode3}
     (hu₀ : RapidDecay3 u₀) (hu₀R : IsRealMode3 u₀) (hu₀D : IsDivFreeMode3 u₀)
-    (hH2 : ∃ M₂ : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
-      (∀ t ∈ Icc 0 T, sobolevNormSq3 2 (u t) ≤ M₂) ∧
-      (∫ t in Icc 0 T, sobolevNormSq3 3 (u t)) ≤ M₂) :
+    (hHm : ∀ m : ℕ, ∃ M : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
+      ∀ t ∈ Icc 0 T, sobolevNormSq3 (m : ℝ) (u t) ≤ M) :
     ∃ v : ℝ → Mode3,
       (∀ t ∈ Icc 0 T, RapidDecay3 (v t) ∧ IsRealMode3 (v t) ∧ IsDivFreeMode3 (v t)) ∧
       v 0 = u₀ ∧
@@ -347,12 +347,12 @@ theorem diagonal_limit_modes3_on {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ 
   -- Step 1: Global 3D Galerkin solutions `u N` (M5), with the given
   -- `H² ∩ L²_t H³` bound, and uniform `H^m` bounds for every time derivative `∂ₜ^j` on `[0, T]` (M7)
   have hex : ∀ N : ℕ, ∃ u : ℝ → Mode3, IsGalerkinSol3 N nu u₀ u :=
-    fun N => galerkin3_global_ode N hnu hu₀R hu₀D
+    fun N => galerkin3_global_ode_nonneg N hnu hu₀R hu₀D
   choose u hsol using hex
   have hbnd : ∀ j m : ℕ, ∃ M : ℝ, 0 ≤ M ∧ ∀ N : ℕ, ∀ t ∈ Icc (0 : ℝ) T,
       sobolevNormSq3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => u N τ k i) (Ici 0) t) ≤ M := by
     intro j m
-    obtain ⟨M, hM0, hM⟩ := galerkin3_local_time_deriv_bound hnu hT hu₀ hH2 j m
+    obtain ⟨M, hM0, hM⟩ := galerkin3_time_deriv_bound_of_Hm hHm j m
     exact ⟨M, hM0, fun N t ht => hM N (u N) (hsol N) t ht⟩
   let D : ℕ → ℕ → Freq3 → Fin 3 → ℝ → ℂ :=
     fun N j k i t => iteratedDerivWithin j (fun τ => u N τ k i) (Ici 0) t
@@ -719,6 +719,27 @@ theorem diagonal_limit_modes3_on {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ 
       rw [hd1, ((hsol (φ n)).2.2 t ht.1 k hk_in i).derivWithin (uniqueDiffOn_Ici 0 t ht.1)]
       simp [galerkinNonlin3, truncBox3, hk_in]
     exact tendsto_nhds_unique hlhs_tend (hrhs_tend.congr' (hev_ode.mono fun _ h => h.symm))
+
+/-- M9 on a given interval `[0, T]` on which the Galerkin solutions have an `H²` bound that does not depend on `N`. -/
+theorem diagonal_limit_modes3_on {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) {u₀ : Mode3}
+    (hu₀ : RapidDecay3 u₀) (hu₀R : IsRealMode3 u₀) (hu₀D : IsDivFreeMode3 u₀)
+    (hH2 : ∃ M₂ : ℝ, ∀ (N : ℕ) (u : ℝ → Mode3), IsGalerkinSol3 N nu u₀ u →
+      (∀ t ∈ Icc 0 T, sobolevNormSq3 2 (u t) ≤ M₂) ∧
+      (∫ t in Icc 0 T, sobolevNormSq3 3 (u t)) ≤ M₂) :
+    ∃ v : ℝ → Mode3,
+      (∀ t ∈ Icc 0 T, RapidDecay3 (v t) ∧ IsRealMode3 (v t) ∧ IsDivFreeMode3 (v t)) ∧
+      v 0 = u₀ ∧
+      (∀ k i, ContDiffOn ℝ ∞ (fun τ => v τ k i) (Icc 0 T)) ∧
+      (∀ j m : ℕ, ∃ M : ℝ, ∀ t ∈ Icc 0 T,
+        MemH3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => v τ k i) (Icc 0 T) t) ∧
+        sobolevNormSq3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => v τ k i) (Icc 0 T) t) ≤ M) ∧
+      ∀ t ∈ Icc 0 T, ∀ k : Freq3, ∀ i : Fin 3,
+        HasDerivWithinAt (fun τ => v τ k i)
+          ((nu : ℂ) * laplacianMode3 (v t) k i - lerayMode3 (advectMode3 (v t) (v t)) k i)
+          (Icc 0 T) t :=
+  diagonal_limit_modes3_of_Hm hnu.le hT hu₀ hu₀R hu₀D fun m => by
+    obtain ⟨M, -, hM⟩ := galerkin3_local_Hm_bound hnu hT.le hu₀ hH2 m
+    exact ⟨M, fun N u hu => (hM N u hu).1⟩
 
 /-- **M9:** Cantor diagonal + Lipschitz limit on `[0, T]` (strong form with `ContDiffOn` and `MemH3`). -/
 theorem diagonal_limit_modes3 {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3}
