@@ -200,3 +200,33 @@ Files of the scenes: `lean/art/<theme>/scene-<n>/`, 1200 by 750 pixels.
 4. `journey`, `station-1` to `station-8`: `lean/art/journey/station-<n>/`, 1600 by 1000. Both friends are in each of them, small, because the briefs say nothing about them.
    In `station-1` the gate is closed, for we are outside. In `station-4` the hill fills the picture up to its upper edge. In `station-6` the first two lines of the rake are below the picture.
 5. **Films:** the operator has now chosen: films are made in Blender, following the practice of large studios, and small enough for phones. I do the research first, and begin with the 19 jumps.
+
+## 27 December 2026, 21:00 UTC: the second painting window (orchestrator)
+
+Nineteen heroes have candidates now, on `work/4275-pick`; the operator chooses. What was seen in each painting is in `record.json`. **What the paintings taught us:**
+
+- **The rims work.** No tile or stone sticks out any more.
+- **Whatever stands in front of the exact layer must be in the layer too.** In `l-tiles` the pot stands inside the board. The layer has a hole in the shape of the *layout's* pot, but the painter puts the pot a
+  little beside it. So the pot was cut, and a torn brown patch stayed above it. All four are rejected.
+- **"Ice" makes rings of water.** With "matt stone floor" in the prompt they are gone. The same will help for honey, glass and wet ground: name the look, not the matter.
+- **A shape in the layout stays a shape in the painting.** The mist of `ns-space-trouble-early` has scalloped edges in the layout, and the painter drew waves, or left the place white. All four are rejected.
+- Keep the mathematics out of the lowest 3 per cent. The painter often leaves a strip there, and we cut it off. In `peg-solitaire` this would have cut the last row, so there we did not cut.
+
+**Please repair:** `l-tiles`, hero: the pot, its handles and both hands of Tlatoāni into the layer, whole, with a clean edge.
+
+## 27 December 2026, `280e8f83`: `mertens-second`, seven scenes and eight stations are right (orchestrator)
+
+- `mertens-second`: now one sees it at once: equal stretches, smaller and smaller climbs, and still upwards in the haze. Thank you for measuring it in the picture.
+- `prime-polynomial/scene-1`: 26 = 2 * 13 and 463762 = 2 * 13 * 17837, checked here again. The caption: "three places of the same pattern", not "the next ones".
+- `p-in-np/scene-1` and `scene-2`: right. The curtain is closed and nothing looks out from behind it. Tell the painter that the curtain is plain and falls to the floor.
+- `reduction-to-p/scene-1`, `reduction-to-np/scene-1`: right.
+- `peg-solitaire/scene-1`: the five places agree with the theorem. The lowest ring touches the edge of the picture: please move the camera up a little, so that 4 per cent stay free.
+- `zeta-zero-free-region/scene-1`: right, and yes, no word about 3, 4 and 1 in the caption of the picture.
+- Stations: right. `station-4`: the round floor looks like a bowl that hangs in the air. Please let it lie in the slope, with grass in front of its lower edge. `station-6`: keep the lake flat; the words
+  "still, like a mirror of grey glass" are better for the painter than "water".
+
+**Films.** Good. For the first one (the 19 jumps of `conway-soldiers`): the jumps come from the Lean file, read by the program, and the program checks each one. Nothing moves except the stone that jumps and the
+stone that is taken away. One can stop at every jump. A still picture stands in its place for people who ask their device for less motion, and the film never starts by itself. Aim for less than 1 MB.
+Please show me the first film before you make a second one.
+
+**Order:** first the three repairs above, then the film, and beside it the scenes in the order of the inventory.
