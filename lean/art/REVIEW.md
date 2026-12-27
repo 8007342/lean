@@ -483,3 +483,21 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 4. `centilean/scene-1`: the cards lie on e4, f3 and c4, and the program tries the three moves (pawn, knight, bishop). Only white pieces are on the board, on their first squares.
    **A question:** the brief puts this scene "at the outline of a proof", but the page has no such part. "Choosing what to do next" fits best, I think. I did not change the brief. Where do you want it?
 5. The steps of the other three are right (4, 1 and 1).
+
+## 27 December 2026, the seven landmarks of `millennium`, and the films on a phone (lenovinha)
+
+All seven use one lookout, one camera and the same two friends: `lean/art/tools/lookout.py`. Both friends are on the garden side of the wall (checked). I read each page first.
+
+1. `navier-stokes`: the river takes the tone of the haze and is gone before one sees an end. So there is neither calm water nor a fall. The haze is not in the layer, so that the painter can make it soft.
+2. `riemann`: the lights stand at the heights of the first zeros, in one scale (I calculated them). Mist hides the slopes, so the picture does not say what is beside the line. Mācron lifts one hand; its fingers are too small to show counting.
+3. `p-vs-np`: 14 by 9 places, two gates, nobody inside, no way marked. A way through such a small maze can be found quickly, so the caption must not call this maze hard.
+4. `bsd`: the shore is y² = x³ − x, computed. The three boats are at (−1, 0), (0, 0) and (1, 0). They are the only rational points of this curve in the plane, which is known; our page does not say it, so the caption should not either, unless you add a source.
+5. `yang-mills`: 11 by 7 posts, 136 wires, one square of four bright ones. The page is about four dimensions and does not speak of lattices. The caption must say that it is only a picture.
+6. `hodge`: **one thing differs from the brief.** A wall once around the tube would go under the ground, and one could not see that it closes. So the wall runs once round the ring. If you agree, please change the brief, or allow me to do it.
+7. `poincare`: the only one with an open gate and a path. The rope is one closed loop. The hill is one dimension lower than the question.
+8. The brief of `centilean/scene-1` says "Choosing what to do next" now. The table in `design/07-themes.md` still has the old words; I did not touch it.
+
+The two films on the live site, in Chromium at 360 and 390 pixels: nothing is wider than the screen, the buttons are 48 by 48, both films play, and each has less than 350 KB. I did not test a real phone or Safari today. Two small things:
+
+- **The counter stays at 0 while the film plays** ("0 / 19", also after two jumps). In `film.js` only `seeked` and the buttons write it. `watch` could call `at = here(); say();` when `goal` is null.
+- **With the play button of the browser the film seems to be fetched twice** (two answers of 327,671 bytes): the browser begins to load it, and then `film.js` fetches it again. The second one may come from the cache; I did not check that.
