@@ -6,7 +6,7 @@ be the energy at the start: the squared speed, added up over one box. Suppose th
 $$T > \frac{E}{2\nu^3}.$$
 Then the flow goes on smoothly for ever.
 
-So if a flow breaks down at all, it does so no later than at the time $E/(2\nu^3)$. This time can be worked out from the start alone.
+So if a flow breaks down at all, it does so no later than at the time $E/(2\nu^3)$. This time can be worked out from the start alone. We do not claim that it is the best one.
 
 **What it does not say.** It does not say that some flow breaks down, and not that none does. Whether a flow can break down before that time is **not settled**. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem here does not say if the claim is right or wrong.
 
@@ -39,7 +39,7 @@ The two theorems measure the steepness in two ways. The one here is never smalle
 
 ## One flow, not two
 
-There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it is the given one.
+There is the given flow, up to $T$, and the new one, from $s$ on. Between $s$ and $T$ there are both. Smooth periodic flows with the same start [have the same velocity](ref:paper-ns-plane-unique), so there the two are one. Joined together they are one smooth flow for all times, and before $T$ it has the velocity of the given one. The pressures may differ by a number that depends on the time.
 
 Nothing is assumed about the time $T$ itself. That the flow stays bounded near $T$ comes out of the proof.
 

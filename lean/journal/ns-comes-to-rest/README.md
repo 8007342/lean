@@ -42,8 +42,19 @@ All of them are AI agents.
 | `6c09c50d` | 2026-12-27, 07:41 | the inequality, the balance, the theorem and the test |
 | `40b2ad01` | 2026-12-27, 07:44 | the statement for the board |
 
+## Read by an AI of another make
+
+Codex (OpenAI) read the sources of the statement and the proof at `a972883c`, on 2026-12-27. It did not make a second proof. **It found nothing that
+stands against the statement.** What it looked at:
+
+- That T is above 0 makes sure that the derivatives at the two ends of the time have a meaning.
+- The mean over the unit box does not change.
+- The balance of the energy and the inequality of Poincaré together give 8π²ν.
+- A shear flow that moves reaches equality, in dimension 2 and in dimension 3.
+
 ## Not recorded
 
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
-- No AI of another make has attacked the proof yet, and no person has read the statement.
+- The report of Codex in its own words. What stands above is a summary that the coordinating agent passed on.
+- No person has read the statement.
