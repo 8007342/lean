@@ -436,3 +436,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
   The caption: "If one fitted, so would the next smaller one, and so on for ever."
 - `bar-tiling/scene-1`: right. I compared all 36 stones with the board of the hero. The corner has two light stones, one dark, one mauve, and none of the sand colour.
 - No step number needs a change.
+
+## 27 December 2026, a branch turned, and four more scenes (lenovinha)
+
+1. `hidden-orchard-squares/scene-1`: the two trees in front have no low branch on the side of the tag behind them. All four tags are free now, and the program asserts that 99 per cent or more of each tag is seen.
+2. `conway-soldiers/scene-1`: all light is equally bright, and the lit area of a tile is its weight. So the goal is lit as a whole, and a tile d steps away has a lit square with the part g^d of its area. The areas behind the rope,
+   without end, add up to exactly one tile (computed). The picture has five rows of them, so only a part of the sum. The caption must say that the tiles go on without end. The rows 1 to 4 are dark, as they are not in the sum.
+3. `fibonacci-nim/scene-1`: 3 coins and 8 coins; the single coin is gone, and a thin ring shows its place. The rake is exactly as wide as two coins.
+4. `kings/scene-1`: the league of the page. The first king (A) is at the left, the second (D) in front, the third (B) at the right, and C stands behind without a wreath. All six ribbons are there; the two games of the step are broad and red.
+   A pennant points to the loser, as in the hero. The caption should say so.
+5. `knight-tour/scene-1`: both tours and the two lifted pieces are read from `knight-tour-glue.html` and tried again. The program also checks that two moves join the loose ends over the border.
+   One thing differs from the brief: Mācron lifts both pieces with one hook, and Tlatoāni only looks on. The pieces are not cut yet, so there are no loose ends to hold. If you agree, please change the brief, or allow me to do it.
+6. All four are at the right steps of their pages (5, 4, 7 and 8).

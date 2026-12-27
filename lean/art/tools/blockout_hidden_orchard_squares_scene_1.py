@@ -39,12 +39,15 @@ def outline(p, r):
     return [(r * math.cos(math.pi / 2 + 2 * math.pi * i / p), r * math.sin(math.pi / 2 + 2 * math.pi * i / p)) for i in range(p)]
 
 
-def tree(name, x, y, seed):
+def tree(name, x, y, seed, clear=0):
+    """clear: 1 or -1, no low branch to the right or to the left, where the tag of the tree behind is seen."""
     rnd = random.Random(seed)
     S.pot(name + "-pot", x, y, 0, 0.17, 0.25)
     C.tube(name + "-trunk", [(x, y, 0.22), (x + 0.012, y, 0.7), (x, y, 1.18)], 0.019, (0.42, 0.30, 0.22), [1, 0.9, 0.5])
     for i in range(9):
         z, a, ln = 0.72 + 0.05 * i, 2.4 * i + rnd.uniform(-0.3, 0.3), 0.30 - 0.018 * i
+        if clear and i < 6 and clear * math.cos(a) > -0.25:
+            continue
         C.tube(f"{name}-twig{i}", [(x, y, z), (x + 0.6 * ln * math.cos(a), y + 0.6 * ln * math.sin(a), z + 0.09), (x + ln * math.cos(a), y + ln * math.sin(a), z + 0.24)], 0.009, (0.42, 0.30, 0.22), [1, 0.8, 0.4])
 
 
@@ -59,7 +62,7 @@ def build():
     tags = []
     for (i, j), p in PRIME.items():
         tx, ty = (i - 0.5) * STEP, -0.55 + j * STEP
-        tree(f"tree{p}", tx, ty, p)
+        tree(f"tree{p}", tx, ty, p, clear=(1 if tx < 0 else -1) if j == 0 else 0)
         z = 0.56
         Y.front(f"tag{p}", [(tx + a, z + b) for a, b in outline(p, 0.125)], ty - 0.050, ty - 0.032, GOLD)
         C.tube(f"string{p}", [(tx - 0.004, ty - 0.041, z + 0.12), (tx - 0.02, ty - 0.03, z + 0.19), (tx + 0.004, ty - 0.02, z + 0.24)], 0.005, (0.95, 0.93, 0.86))
@@ -69,7 +72,7 @@ def build():
     C.tla((-1.52, -0.45, 0), 1.10, facing=42, tail=-66)        # he looks along the front row
     C.torus("scarf", (-1.52, -0.45, 0.655), 0.13, 0.035, (0.42, 0.52, 0.28))     # a moss green scarf
     every = tags
-    return {"every": every, "over": every, "bare": every, "held": [(-1, "mac")], "least": {n: 0.3 for n in every if "string" in n},
+    return {"every": every, "over": every, "bare": every, "held": [(-1, "mac")], "least": {n: 0.3 if "string" in n else 0.99 for n in every},
             "out": {"trees": 4, "tags": 4, "cornersOfTheTags": {f"{i},{j}": p for (i, j), p in PRIME.items()}}}
 
 
