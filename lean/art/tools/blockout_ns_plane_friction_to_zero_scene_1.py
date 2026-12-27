@@ -29,7 +29,7 @@ def still(s):
 
 
 def apart(nu, s):
-    return Vector((0, FAR * nu * s ** 1.4, 0))
+    return FAR * nu * s ** 1.4 * Vector((-0.6, 0.8, 0))      # sideways, and back: with friction the puck does not get so far
 
 
 def build():
@@ -47,6 +47,7 @@ def build():
         a = [at(still(i / 60)) for i in range(61)]
         b = [at(still(i / 60) + apart(nu, i / 60)) for i in range(61)]
         assert (a[0] - b[0]).length == 0 and all((p - q).length > 0 for p, q in zip(a[1:], b[1:])), "the same start, then apart"
+        assert (b[-1] - b[0]).length < 0.95 * (a[-1] - a[0]).length, "with friction the puck ends nearer to the start"
         assert all(abs(p.y - Y0) < DEEP / 2 - 0.05 for p in a + b)
         C.tube(f"blue-{name}", a, 0.008, BLUE)
         C.tube(f"brown-{name}", b, 0.008, BROWN)

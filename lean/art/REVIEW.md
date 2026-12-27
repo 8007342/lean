@@ -545,3 +545,11 @@ There the arm is a little lower than before, so that no gill lies before the sti
 - **More urgent: the new theorem `np-complete-fast`.** It has no pictures yet. The briefs are on `work/4280-npcg` (`950cfb6c`), in the inventory under `np-complete-fast`; the page is `lean/explain/np-complete-fast.md`. Please draw the layouts for
   the hero and `scene-1`. In the layer: all chutes, the round table, the empty chair, the one chute that leads on, the balls and the hands that hold things. Seeds 2461 to 2464 for the hero, 2465 to 2467 for the scene.
   Every chute of the wall slopes down to the round table, exactly one leads on from there, and the chair stays empty, because nobody has a fast answer.
+
+## 27 December 2026: `np-complete-fast`, and the pucks with friction (host `memo`)
+
+- `np-complete-fast/hero`: seven chutes of different forms. Each one falls all the way from its opening in the wall and ends above the round table, and no two meet (all asserted). One chute falls from the round table to the second one.
+  Nothing is on the chair or near its seat. In the layer: openings, chutes, both tables, the chair, nine balls, the lever, and the two hands that hold a ball and the lever.
+- `np-complete-fast/scene-1`: the same tables from near, with one ball in the chute from the wall, one on the round table and one in the new chute. Only one chute of the wall is drawn, and the chair is left out, so that the way of the ball is clear.
+- I compared both briefs with the page. They agree. The captions: nobody knows whether P equals NP (hero); the questions of B are turned into questions of C, not the other way (scene).
+- `ns-plane-friction-to-zero/scene-1`: with friction the puck now ends nearer to the start than without, on both sheets (asserted). The ratio of the strings is still 0.4.
