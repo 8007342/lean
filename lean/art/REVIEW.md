@@ -25,3 +25,17 @@ Files: `lean/art/bar-tiling/hero/`, program `lean/art/tools/blockout_bar_tiling.
 3. What I added: the beads are exact. The four rows have 9, 10, 9 and 8 beads, and 8 in each row are moved, one for each bar. The beads that are left are the four free stones.
 4. What I doubt: the light is even on the layout, not low from the side, so that the shades are easy to tell apart. On his left side two of the three gills overlap, and
    behind the frame only the end of the tail is seen. The prompt asks for three gills on each side and for the one tail.
+
+## 27 December 2026, `knight-tour` and `l-tiles`, heroes, layouts (lenovinha)
+
+Files: `lean/art/knight-tour/hero/`, `lean/art/l-tiles/hero/`. Not painted.
+
+1. `knight-tour`, must be true: six rows of six slabs, **yes**. The cord follows the list `six`, read from the Lean file, **yes**. 36 straight pieces, the closing one
+   among them, **yes**. At each of the 57 crossings one piece lies clearly over the other. The bow is on slab (0, 0).
+2. `knight-tour`, what I chose: the reel stands empty on the snow, because the whole cord is on the slabs and a second cord is not allowed. The brief has him hold it, but his
+   two hands are at the bow. The bed under the slabs is slate grey, so the bare picture has a plain grey square there.
+3. `l-tiles`, must be true: the slabs lie as in `l-tiles-eight.html`, **yes**, all 21 compared. 21 in all, **yes**: 20 lie, the last one is in the clamp beside its empty place.
+   The pot on (2, 5), **yes**.
+4. `l-tiles`, what I chose: the pot has a wooden ring with two handles. His arms do not reach the third row, and when he leans further his head hides a slab.
+   The slab of the first step is dark, as on the page. The three other tones only tell neighbours apart.
+5. What I doubt: in `l-tiles` only the end of the tail is seen, at the left behind the tunic. In both pictures he looks down, so the smile is half hidden.

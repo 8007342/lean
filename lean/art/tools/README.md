@@ -29,6 +29,10 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
   paint from, `-overlay.png` to lay over the painting, and `-mask.png`. How to use them: `overlay` in `lean/art/<theme>/hero/record.json`.
 - `blockout_bar_tiling.py`: the hero of `bar-tiling`: 36 stones in four shades, eight bars that leave no place for a ninth, and a tally frame
   with a bead for each stone. It uses `exact.py` too. `--draft` renders the grey picture only, without the counting.
+- `courtyard.py`: the courtyard for boards on the ground: ground with a hole, wall, plants, well, snow, flat tiles with any outline, clothes for
+  Tlatoāni, and `reach`, which turns an arm until the hand is at a point.
+- `blockout_knight_tour.py`: the hero of `knight-tour`. The tour is read from lean/LeanBoard/Knight/Tour.lean.
+- `blockout_l_tiles.py`: the hero of `l-tiles`. The 21 slabs are compared with lean/figures/l-tiles-eight.html.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.

@@ -1,0 +1,145 @@
+"""The courtyard world for block-outs with a board on the ground: ground, wall, plants, a well, clothes and flat tiles.
+
+    import courtyard as Y
+    Y.ground(color, hole=(x0, x1, y0, y1)); Y.wall(2.75, color, foot); Y.plants([(x, y, r, leaves), ...])
+    Y.dress(color)              # another colour for the tunic and the sleeves of Tlatoāni, after C.tla
+    Y.apron(color)              # an apron over the tunic
+    Y.prism(name, pts, z0, z1, color)     # a flat tile with any outline
+"""
+import math
+
+import bpy
+from mathutils import Vector
+
+import blockout_classics as C
+import figures as F
+import scene as S
+
+SNOW = (0.95, 0.96, 0.99)
+
+
+def mesh(name, v, f, color, thick=0.0):
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(v, [], f)
+    o = bpy.data.objects.new(name, me)
+    bpy.context.scene.collection.objects.link(o)
+    S._finish(o, name, color, smooth=False)
+    if thick:
+        m = o.modifiers.new("t", "SOLIDIFY")
+        m.thickness, m.offset = thick, -1
+    return o
+
+
+def ground(color, hole=None):
+    if not hole:
+        return S.box("ground", (0, 1.5, -0.15), (14, 11, 0.3), color, bevel=0)
+    x0, x1, y0, y1 = hole
+    return mesh("ground", [(-7, -4, 0), (7, -4, 0), (7, 7, 0), (-7, 7, 0), (x0, y0, 0), (x1, y0, 0), (x1, y1, 0), (x0, y1, 0)],
+                [(0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], color, 0.3)
+
+
+def prism(name, pts, z0, z1, color, bevel=0.006):
+    """A flat tile; pts go round its outline against the clock, seen from above."""
+    n = len(pts)
+    v = [(x, y, z0) for x, y in pts] + [(x, y, z1) for x, y in pts]
+    o = mesh(name, v, [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], color)
+    if bevel:
+        m = o.modifiers.new("b", "BEVEL")
+        m.width, m.segments = bevel, 2
+    return o
+
+
+def wall(y, color, foot, h=1.1, snow=False):
+    S.box("wall", (0, y, h / 2), (9, 0.18, h), color, bevel=0.02)
+    S.box("wall-foot", (0, y - 0.02, 0.09), (9, 0.2, 0.18), foot, bevel=0.01)
+    if snow:
+        S.box("wall-snow", (0, y, h + 0.03), (9, 0.24, 0.08), SNOW, bevel=0.03)
+
+
+def plants(spots, snow=False):
+    for i, (x, y, r, n) in enumerate(spots):
+        S.pot(f"pot{i}", x, y, 0, r, r * 1.35)
+        z = r * 1.3
+        for j in range(n):
+            a = 2 * math.pi * j / n
+            u, v, w = math.cos(a), math.sin(a), 0.8 + 0.2 * (j % 3)
+            C.tube(f"lf{i}{j}", [(x, y, z), (x + 0.75 * r * u, y + 0.75 * r * v, z + 1.1 * r * w), (x + 1.75 * r * u, y + 1.75 * r * v, z + r * w)],
+                   0.2 * r, C.GREEN if j % 2 else C.GREEN_D, [0.6, 1, 0.2])
+            if snow and j % 2:
+                S.sphere(f"lfs{i}{j}", (x + 1.1 * r * u, y + 1.1 * r * v, z + 1.27 * r * w), (0.32 * r, 0.32 * r, 0.13 * r), SNOW)
+        if snow:
+            S.sphere(f"pots{i}", (x, y, z + 0.05 * r), (0.85 * r, 0.85 * r, 0.25 * r), SNOW)
+
+
+def well(x, y, r, stone, wood, snow=False):
+    S.cyl("well", (x, y, 0.2), r, 0.4, stone)
+    C.torus("well-rim", (x, y, 0.4), r * 0.93, 0.05, SNOW if snow else stone)
+    S.cyl("well-in", (x, y, 0.402), r * 0.8, 0.01, (0.15, 0.17, 0.24))
+    for s in (-1, 1):
+        S.box(f"well-post{s}", (x + s * r * 1.02, y, 0.5), (0.07, 0.07, 1.0), wood, bevel=0.01)
+    S.box("well-beam", (x, y, 1.0), (2.5 * r, 0.08, 0.08), wood, bevel=0.01)
+    if snow:
+        S.box("well-snow", (x, y, 1.06), (2.45 * r, 0.1, 0.05), SNOW, bevel=0.02)
+
+
+def dress(color):
+    """Recolours the cream parts of Tlatoāni: the tunic and the sleeves."""
+    m = F.mat(color)
+    for o in bpy.data.objects:
+        if o.name.startswith("tla-") and o.type == "MESH" and o.data.materials and all(abs(a - b) < 1e-3 for a, b in zip(o.data.materials[0].diffuse_color[:3], F.CREAM)):
+            o.data.materials[0] = m
+
+
+def apron(color, pocket, hem=None):
+    rows, v, f = 10, [], []
+    for j in range(rows + 1):
+        z = 0.262 + 0.4 * j / rows
+        w = 68 if z < 0.5 else 68 - 30 * (z - 0.5) / 0.16
+        r = 0.25 - 0.12 * (z - 0.22) / 0.5 + 0.016
+        for i in range(17):
+            a = math.radians(-90 + w * (i - 8) / 8)
+            v.append((r * math.cos(a), -0.01 + 0.85 * r * math.sin(a), z))
+    for j in range(rows):
+        for i in range(16):
+            p = 17 * j + i
+            f.append((p, p + 1, p + 18, p + 17))
+    body = bpy.data.objects["tla-body"]
+    o = mesh("apron", v, f, color)
+    m = o.modifiers.new("t", "SOLIDIFY")
+    m.thickness = 0.014
+    o.parent = body
+    if hem:
+        h = mesh("apron-hem", [(x * 1.02, y * 1.02, z) for x, y, z in v[:34]], f[:16], hem)
+        m = h.modifiers.new("t", "SOLIDIFY")
+        m.thickness = 0.022
+        h.parent = body
+    t = F.rbox("apron-pocket", body, (0, -0.215, 0.38), (0.075, 0.012, 0.045), 0.01, pocket)
+    t.rotation_euler = (math.radians(-12), 0, 0)
+    for s in (-1, 1):
+        F.rod(f"apron-strap{s}", body, (s * 0.075, -0.135, 0.65), (s * 0.095, -0.03, 0.73), 0.013, 0.013, color)
+
+
+def world(name):
+    bpy.context.view_layer.update()
+    return bpy.data.objects[name].matrix_world.translation.copy()
+
+
+def look_down(deg):
+    bpy.data.objects["tla-head"].rotation_euler.x += math.radians(deg)
+
+
+def reach(side, target, prefix="tla"):
+    """Turns an arm (side -1: his right, 1: his left) so that the hand comes as near to `target` as it can. Returns the distance that is left."""
+    arm = bpy.data.objects[f"{prefix}-arm_{'l' if side > 0 else 'r'}"]
+    hand = f"tla-hand{side}" if prefix == "tla" else f"{prefix}-hand_{'l' if side > 0 else 'r'}"
+    target = Vector(target)
+
+    def left(a, b):
+        arm.rotation_euler = (math.radians(-a), math.radians(-side * b), 0)
+        return (world(hand) - target).length
+    best, step = min((left(a, b), a, b) for a in range(0, 181, 20) for b in range(-60, 81, 20)), 10
+    while step > 0.5:
+        best = min((left(a, b), a, b) for a in (best[1] - step, best[1], best[1] + step) for b in (best[2] - step, best[2], best[2] + step))
+        step *= 0.6
+    left(best[1], best[2])
+    return round(best[0], 3)
