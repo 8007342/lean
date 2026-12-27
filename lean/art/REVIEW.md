@@ -209,3 +209,22 @@ Next: `ns-space-continuation`.
 
 They are painted together with `bar-tiling` and the next board. Go on with `ns-space-continuation`. The hard condition there: nothing may hint that a breakdown happens, or that none can.
 That is not settled.
+
+## 27 December 2026: `ns-space-continuation`, `ns-space-slow`, `ns-space-spin` (layouts, host `memo`)
+
+Rendered with bpy 5.3.0, all asserts passed, looked at. Nothing is painted. Each has `layout-bare` to paint over and `overlay` to lay on. I read the locked statement of each theorem first.
+
+| Theme | What carries the mathematics | Layer |
+|---|---|---|
+| `ns-space-continuation` | The water stands clearly below the band, before and behind the open gate (asserted, also in the picture). The channel goes out of sight under trees: no end, which would hint at a breakdown, and no endless channel, which would hint that none can happen | the band on the wall and on the staff |
+| `ns-space-slow` | One straight thread, thinner on its way down, onto level honey. The spoon is at rest | the thread |
+| `ns-space-spin` | Three wheels that turn by 34, 3 and 380 degrees in the same short time; the blur is computed from that. They do not stand in the order of their speeds, so that no row seems to run into a break | the three wheels |
+
+What I doubt:
+
+- `ns-space-continuation`: the theorem promises only some later time. The caption should say that, and that nobody knows whether the level always stays below a band.
+- `ns-space-spin`: the fast wheel is a pale disc. If it reads as a lid or a moon, I make it darker. The brief says "if a flow breaks down, the fastest spin must have grown without bound":
+  this follows from the theorem.
+- `ns-space-slow`: a painter may add rings on the honey under the thread; the prompt forbids them.
+
+Next: `ns-comes-to-rest`, then on in the order of `START.md`.

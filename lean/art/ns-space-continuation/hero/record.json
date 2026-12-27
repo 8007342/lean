@@ -1,0 +1,69 @@
+{
+ "theme": "ns-space-continuation",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: if a smooth periodic flow in space, with viscosity ν > 0 and no outside force, is known for 0 ≤ t < T, and its total steepness stays below one number E in that time, then it goes on smoothly up to some later time T' > T.",
+ "standsFor": {
+  "the channel": "time: the gate stands at T",
+  "the level of the water": "the total steepness of the flow",
+  "the painted band": "the number E. The theorem assumes that the level stays below it; whether there always is such a number is not settled, and the caption must say so",
+  "the open gate with water behind it": "the flow goes on past T",
+  "the trees where the channel goes out of sight": "nothing is claimed about later: the picture shows no end and no endless channel"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_continuation.py",
+  "sha256": "91b0e44afc1b35f4835d0d00a0f00b5cd563e67c370ba1c6536da50bed7110cc",
+  "run": "blender-python lean/art/tools/blockout_ns_space_continuation.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-continuation/hero/layout.webp", "sha256": "ef8d0fb85c9e00cfbe7d26e2e7e961398b1fc2126de1766eb853e06895861e7a"},
+   "layout-bare": {"file": "lean/art/ns-space-continuation/hero/layout-bare.webp", "sha256": "40d79e514d5f52106bc2e0137ef013f3f1ba0fb7e6c159ca0107535ec59ef226"},
+   "overlay": {"file": "lean/art/ns-space-continuation/hero/overlay.webp", "sha256": "fd864e28789099538b2355f994f0c0a7450e55fd962086b4c812225b3a59ff77"},
+   "mask": {"file": "lean/art/ns-space-continuation/hero/mask.webp", "sha256": "7c1b19e349281d1e2ea2eff33105b45204c6783a60ef9786d1accfde11e1749b"}
+  }
+ },
+ "counts": {
+ "channels": 1,
+ "gates": 1,
+ "staffs": 1,
+ "bandAboveWaterM": 0.29,
+ "gapPxBefore": 105.7,
+ "gapPxBehind": 72.8,
+ "px": {
+  "gate": [
+   831,
+   471
+  ]
+ },
+ "size_px": [
+  1600,
+  1000
+ ],
+ "partSeen": {
+  "band-1": 0.849,
+  "band1": 0.0,
+  "staff-band": 0.811
+ }
+},
+ "mustBeTrue": [
+  {"what": "The water level is below the band on both sides of the gate", "layout": "yes, asserted in the scene and in the picture: see gapPxBefore and gapPxBehind", "painting": null},
+  {"what": "The channel goes on behind the gate", "layout": "yes, asserted: water and band are seen behind the gate", "painting": null},
+  {"what": "Nothing overflows", "layout": "yes: the water stands 29 cm below the middle of the band, at the scale of a figure 1.15 m tall", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, which has no band, and lay overlay.webp over the painting: the red band on the wall and on the staff. Wet stone must be seen between the band and the water, before and behind the gate. The gate hangs open. No end of the channel, no flood, no fall.",
+ "overlay": {"command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-continuation/hero/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-continuation/hero/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [1761, 1762, 1763, 1764],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a mill garden on a sunny afternoon with dappled light, green grass, a sandy path, leafy trees and the corner of a cream-coloured house with a wooden door. A narrow straight channel with walls of grey stone blocks and pale coping slabs runs from the front away from the viewer, and far behind it goes out of sight under low green trees. The channel is half full of calm, flat, smooth blue water, far below the top of its walls. In the middle a wooden sluice gate hangs open on two iron rods from a wooden beam between two posts, high above the water, and the water goes on behind it. On the left bank stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and tall green rubber boots; it holds one plain wooden staff that stands in the channel close to the wall. On the right on a small stone block stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; one hand holds the crank on the gate post. No writing, no digits, no marks, no arrows, no crown. The walls are plain stone without paint. No rings, no ripples, no splashes, no drops, no waterfall, no mill wheel, no mist.",
+   "negative_prompt": "flood, waterfall, overflowing water, closed gate, broken gate, mill wheel, painted line, waves, rings, ripples, splashes, boat, fish, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}
