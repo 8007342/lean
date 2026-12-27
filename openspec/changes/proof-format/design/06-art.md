@@ -24,7 +24,7 @@ the one moment in a proof where a picture from life makes the idea land.
 |---|---|---|---|---|---|
 | `hero` | Top of a theorem page, a chapter, a landmark | 3200 × 2000 | WebP 1600 × 1000 and 800 × 500 | 250 KB and 90 KB | exactly 1 |
 | `scene` | Inside a step named in the inventory | 2400 × 1500 | WebP 1200 × 750 and 600 × 375 | 180 KB and 60 KB | 1 to 3 on a theorem page, at most 1 in a step |
-| `station` | The card of a chapter on `/learn/` | 1600 × 1600 | WebP 800 × 800 and 400 × 400 | 120 KB and 45 KB | 1 for each chapter |
+| `station` | The card of a chapter on `/learn/` and the top of the chapter | 3200 × 2000 | WebP 1600 × 1000 and 800 × 500 | 250 KB and 90 KB | 1 for each chapter |
 | `loop` | Inside a step named in the inventory | 640 × 400, 12 pictures a second | WebM (VP9 or AV1) and MP4 (H.264), a poster in WebP, 3 key frames in WebP | 900 KB for each video, 60 KB poster | at most 1 on a page |
 
 - **Light and dark.** One painting serves both. It keeps its own colours and sits on a frame in the page's `--card` colour with a thin
@@ -109,20 +109,20 @@ A picture of mathematics can lie. Every row in the inventory therefore has `must
 
 **Which ideas need a rendered loop.** The inventory names 12, one for a theme at most:
 
-| Theme | The movement |
+| Theme (item) | What the movement shows |
 |---|---|
-| journey (`kernel-loop`) | A proof goes through the kernel step by step; one wrong step is refused |
-| example-exists-prime-ge | However far Mācron runs, a glowing stone lies ahead |
-| fermat-right-triangle | The descent: from a triangle to a smaller one, which cannot go on for ever |
-| mathlib-sperner | Walking through doors from room to room until a room with three colours |
-| mertens-third | Sieving: fewer and fewer numbers are left, at a known rate |
-| polya-vinogradov | Pluses and minuses cancel as the sum walks along |
-| ns-square-blowup | The curve runs up to its wall in finite time |
-| ns-scaling | Zooming in: the same flow, smaller and faster |
-| ns-energy-cancellation | Pushing the flow around moves energy and adds none |
-| ns-plane-global | Whirls in the plane are carried around and never grow |
-| ns-space-spin | As long as the spin stays tame, the flow goes on |
-| p-in-np | Checking a filled grid is quick, row by row |
+| example-exists-prime-ge (`loop`) | ∀ then ∃ as a game of two players: first the challenge, then the answer. |
+| ns-square-blowup (`loop`) | Feel the speed-up that a still picture cannot show. |
+| mertens-third (`loop`) | The sieve as a process: each prime removes a share of what the earlier ones left. |
+| polya-vinogradov (`loop`) | See the walk stay inside while it grows. |
+| ns-scaling (`loop`) | Zoom in and speed up time together. |
+| ns-energy-cancellation (`loop`) | Shape changes, total does not. |
+| ns-plane-global (`loop`) | Friction takes the smallest waves first. |
+| ns-space-spin (`loop`) | At each moment take the highest spin: that is the function b(t) of the theorem. |
+| mathlib-sperner (`loop`) | The door walk: you cannot be trapped, so you arrive. |
+| p-in-np (`loop`) | The certificate is empty: nothing in it was used. |
+| fermat-right-triangle (`loop`) | The descent: each step gives a strictly smaller whole number, and that cannot go on. |
+| journey (`kernel-loop`) | What the Lean kernel does: a small, strict test that every step must pass. It does not judge whether the tower is the one you wanted. |
 
 **Rules for every animation** (the spec makes them testable):
 
@@ -153,5 +153,5 @@ be installed in the forge where this was designed. The implementer must say whic
   (block-outs, checks, finishing, pages) runs outside it and in parallel.
 - Estimate from the measured times (40 steps, about 7 minutes a candidate): 26 heroes × 4 + 55 scenes × 3 + 8 stations × 3 = 293
   candidates, about 34 hours of GPU; 2 remakes, about 1 hour; 12 loops with 2 tries each, about 4 hours. Together about 39 hours of GPU
-  windows, and 105 choices for the operator, in batches of one family.
+  windows, and 103 choices for the operator, in batches of one family.
 - The operator approved art "one window at a time" alternating with proofs. The plan in `tasks.md` keeps to that: one family for each window.
