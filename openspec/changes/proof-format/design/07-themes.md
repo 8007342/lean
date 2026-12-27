@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 49 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 50 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -86,7 +86,7 @@ again in the quality of the new one is decision D2.
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
 | `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
-| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p |
+| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
 | `study` | The greenhouse study. Fermat’s margin. | fermat-margin |
 | `lookout` | The lookout at the edge of the garden. The Millennium problems, which lie outside it. | millennium |
@@ -130,6 +130,7 @@ again in the quality of the new one is decision D2.
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
+| reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
 | fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
@@ -151,17 +152,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 29 |
+| hero | 30 | 2 | 30 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 42 |
-| scene | 0 | 0 | 58 |
+| motion | 0 | 0 | 43 |
+| scene | 0 | 0 | 59 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 95. Loops missing: 12. Stepped pictures missing: 42. Small step graphs missing on the 41 pages of the board: 147 of 190 steps.
+Rendered pictures missing: 97. Loops missing: 12. Stepped pictures missing: 43. Small step graphs missing on the 42 pages of the board: 151 of 195 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-20: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p.
+21: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -299,6 +300,9 @@ Rendered pictures missing: 95. Loops missing: 12. Stepped pictures missing: 42. 
 | reduction-to-p | hero | hero | M | top | Translate, then ask: two quick machines in a row are one quick machine. |
 | reduction-to-p | scene-1 | scene | M | step 3 | In each step a machine writes at most a fixed number of symbols. So a quick translator cannot write an enormous text. |
 | reduction-to-p | motion | motion | M | step 4 | The second machine counts its time in the length of the translated question. |
+| reduction-to-np | hero | hero | M | top | A hint that is too long is cut to the length that counts. |
+| reduction-to-np | scene-1 | scene | M | step 4 | A short hint is not changed. A long one is cut. |
+| reduction-to-np | motion | motion | M | step 3 | How a machine that cannot count cuts a word: with one mark for each symbol. |
 | fermat-right-triangle | hero | hero | M | top | No right triangle with whole sides has a square for its area. |
 | fermat-right-triangle | scene-1 | scene | M | step 1 | Make x and y coprime: divide out what the sides share, and the shape stays. |
 | fermat-right-triangle | loop | loop | M | step 4 | The descent: each step gives a strictly smaller whole number, and that cannot go on. |
