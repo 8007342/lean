@@ -1,0 +1,386 @@
+{
+ "id": "reduction-to-p",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A decision problem",
+   "math": "A decision problem gives [[b|an answer, yes or no,]] to [[a|every finite string of bits.]]",
+   "lean": {
+    "from": "DecisionProblem",
+    "mark": {
+     "a": "List Bool",
+     "b": "→ [[Bool]]"
+    }
+   },
+   "explain": "A bit is 0 or 1. Lean calls the two values of `Bool` `false` and `true`. A `List Bool` is a finite string of them, such as 1011. The arrow means: for every such string there is one answer. Here `true` is yes and `false` is no.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "1011",
+     "0",
+     "",
+     "110"
+    ]
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Every finite string is allowed, also the empty one.",
+     "here": "A question about numbers or pictures must first be written in bits. That is not part of this definition."
+    }
+   ],
+   "ask": "Does this give exactly one answer, yes or no, to every finite string of bits, also to the empty one?"
+  },
+  {
+   "kind": "definition",
+   "title": "The machine",
+   "math": "There is [[a|a machine with stacks]] that answers the question [[b|$f$]] for every input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Nonempty (Turing.[[TM2]]ComputableInPolyTime",
+     "b": "Computability.encodingBoolBool.encode [[f]]"
+    }
+   },
+   "explain": "A stack is a pile: only the top symbol can be seen or taken off. The machine has finitely many stacks, each as tall as needed, a finite program and a finite internal state. `TM2` is the name of this kind of machine in Mathlib, the public library of Lean. `Nonempty` says that such a machine exists.",
+   "picture": {
+    "type": "stacks",
+    "input": "1011"
+   },
+   "miss": [
+    {
+     "words": "Nonempty",
+     "text": "There is one machine for all inputs.",
+     "here": "It is not a new machine for each length or for each string."
+    },
+    {
+     "words": "TM2",
+     "text": "A Turing machine usually has a tape. This one has stacks.",
+     "here": "Two stacks can do the work of a tape. That is well known, but we have not proved it here."
+    }
+   ],
+   "ask": "Is it one machine that must answer every input, and not a different machine for each input?"
+  },
+  {
+   "kind": "definition",
+   "title": "Input and output",
+   "math": "The machine starts with [[a|the string itself]] on its input stack. It ends with [[b|one bit, the answer,]] on its output stack.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "(Computability.encodingList Bool).encode",
+     "b": "Computability.encodingBoolBool.encode"
+    }
+   },
+   "explain": "Lean must be told how the input and the answer are written on the stacks. `encodingList Bool` writes a string as it is, bit by bit. `encodingBoolBool` writes the answer as one bit. One stack may serve for both. All other stacks are empty at the start and at the end.",
+   "picture": {
+    "type": "stacks",
+    "input": "011"
+   },
+   "miss": [
+    {
+     "words": "(Computability.encodingList Bool).encode",
+     "text": "The way of writing the input fixes its length.",
+     "here": "Here each bit is one symbol. So the length of the input is the number of its bits."
+    }
+   ],
+   "ask": "Is the input written bit by bit, so that its length is the number of its bits?"
+  },
+  {
+   "kind": "definition",
+   "title": "How many steps",
+   "math": "The number of steps is [[a|at most $q(n)$ for one polynomial $q$,]] where $n$ is the length of the input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Turing.TM2[[ComputableInPolyTime]]"
+    }
+   },
+   "explain": "A polynomial is a sum of terms such as $5$, $3n$ or $2n^4$. `PolyTime` in the name stands for polynomial time. In Mathlib’s definition one polynomial must serve for all inputs. The machine must stop within that many steps, with the right answer.",
+   "picture": {
+    "type": "growth",
+    "sizes": [
+     10,
+     20,
+     40
+    ]
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "Any polynomial is allowed, also $n^{100}$.",
+     "here": "So “quick” is a rough word here. A machine with $n^{100}$ steps would be useless in practice."
+    }
+   ],
+   "ask": "Must one and the same polynomial bound the steps for every input, whatever its length?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class P",
+   "math": "P is the set of all [[a|decision problems $L$]] [[b|that one machine answers in polynomial time.]]",
+   "lean": {
+    "from": "P",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "IsPolyTime L"
+    }
+   },
+   "explain": "The curly brackets read “the set of all $L$ such that”. The letter $L$ stands for a decision problem. A member of P is a whole question, with its answers for all strings. It is not one string.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "10",
+     "01",
+     "111",
+     "0010"
+    ]
+   },
+   "miss": [],
+   "ask": "Is P the set of all yes-or-no questions that a machine can answer in polynomial time, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "A rule from strings to strings",
+   "math": "[[a|The rule $f$ makes one string of bits from every string of bits.]] [[b|A machine starts with $x$ on its input stack, and ends with $f(x)$ on its output stack.]]",
+   "lean": {
+    "from": "IsPolyTimeStringFunction",
+    "mark": {
+     "a": "(f : List Bool → List Bool) : Prop",
+     "b": "(Computability.encodingList Bool).encode\n    (Computability.encodingList Bool).encode\n    f"
+    }
+   },
+   "explain": "`List Bool → List Bool` reads “from a string of bits to a string of bits”. The first `encode` is for the input, the second for the output. Both write a string as it is, bit by bit.",
+   "picture": {
+    "type": "rewrite",
+    "input": "0110"
+   },
+   "miss": [
+    {
+     "words": "List Bool → List Bool",
+     "text": "The result is a whole string, not an answer yes or no.",
+     "here": "It may be shorter or longer than the input, and it may be empty."
+    }
+   ],
+   "ask": "Does the machine start with the string x itself, and leave the whole string f(x) at the end?"
+  },
+  {
+   "kind": "definition",
+   "title": "One machine, in polynomial time",
+   "math": "[[a|There is one machine]] that computes $f(x)$ for every string $x$. Its number of steps is [[b|at most a polynomial in the length of $x$.]]",
+   "lean": {
+    "from": "IsPolyTimeStringFunction",
+    "mark": {
+     "a": "Nonempty (Turing.[[TM2]]ComputableInPolyTime",
+     "b": "Turing.TM2[[ComputableInPolyTime]]"
+    }
+   },
+   "explain": "This is the same condition as for a question with the answer yes or no. Only the output is another one: a string in the place of one bit. `Nonempty` says that such a machine exists.",
+   "picture": {
+    "type": "growth",
+    "sizes": [
+     10,
+     20,
+     40
+    ]
+   },
+   "miss": [
+    {
+     "words": "ComputableInPolyTime",
+     "text": "The time is counted in the length of the input $x$, not of the output $f(x)$.",
+     "here": "The machine must also write $f(x)$ within this time."
+    }
+   ],
+   "ask": "Is it one machine and one polynomial for all strings, with the time counted in the length of the input?"
+  },
+  {
+   "kind": "definition",
+   "title": "One rule for all strings",
+   "math": "“$A$ reduces to $B$” begins like this: [[a|there is a rule $f$ from strings to strings]] [[b|that a machine computes in polynomial time.]]",
+   "lean": {
+    "from": "PolyTimeManyOneReduces",
+    "mark": {
+     "a": [
+      "(A B : DecisionProblem) : Prop",
+      "∃ f : List Bool → List Bool,"
+     ],
+     "b": "IsPolyTimeStringFunction f ∧"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”, and ∧ reads “and”. In the Lean, $f$ stands before `∀ x`. So the same $f$ serves for every string $x$. `Prop` says that this is a condition on $A$ and $B$.",
+   "picture": {
+    "type": "reduce",
+    "show": "rule"
+   },
+   "miss": [
+    {
+     "words": "∃ f",
+     "text": "$f$ need not be reversible, and it need not reach every string.",
+     "here": "It may turn many strings into the same one. Nothing on this card or the next one forbids it."
+    },
+    {
+     "words": "IsPolyTimeStringFunction f",
+     "text": "Without the limit on the time, this would say very little.",
+     "here": "Then $f$ could find the answer to $A$ itself, however long that takes, and write a string with this answer for $B$."
+    }
+   ],
+   "ask": "Is it one rule f for all strings, and must a machine compute it in polynomial time?"
+  },
+  {
+   "kind": "definition",
+   "title": "The same answer",
+   "math": "[[a|For every string $x$:]] [[b|the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes.]]",
+   "lean": {
+    "from": "PolyTimeManyOneReduces",
+    "mark": {
+     "a": "∀ x,",
+     "b": "A x = true ↔ B (f x) = true"
+    }
+   },
+   "explain": "`A x` is the answer of $A$ for the string $x$, and `true` is yes. `B (f x)` is the answer of $B$ for the new string. The sign ↔ reads “exactly when”.",
+   "picture": [
+    {
+     "type": "reduce",
+     "show": "right"
+    },
+    {
+     "type": "reduce",
+     "show": "wrong"
+    }
+   ],
+   "miss": [
+    {
+     "words": "↔",
+     "text": "The sign goes both ways.",
+     "here": "So a yes must become a yes, and a no must become a no. Every string has one of the two answers."
+    },
+    {
+     "words": "B (f x)",
+     "text": "$B$ is asked about $f(x)$, not about $x$.",
+     "here": "It is asked once, and its answer is taken as it is."
+    }
+   ],
+   "ask": "Must a yes become a yes and also a no become a no, for every string x?"
+  },
+  {
+   "kind": "piece",
+   "title": "A reduces to B",
+   "math": "Let $A$ and $B$ be [[a|two decision problems.]] Suppose that [[b|$A$ reduces to $B$ in polynomial time.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{A B : DecisionProblem}",
+     "b": "(hAB : PolyTimeManyOneReduces A B)"
+    }
+   },
+   "explain": "After the long name stand the two problems, first $A$ and then $B$. The questions of $A$ are turned into questions of $B$. `hAB` is only a name for this condition.",
+   "picture": {
+    "type": "ways"
+   },
+   "miss": [
+    {
+     "words": "PolyTimeManyOneReduces A B",
+     "text": "The order matters. $A$ reduces to $B$ is not the same as $B$ reduces to $A$.",
+     "here": "People say that $B$ is then at least as hard as $A$, up to a polynomial. The word “reduces” may sound the other way round."
+    }
+   ],
+   "ask": "Are questions of A turned into questions of B, and not the other way round?"
+  },
+  {
+   "kind": "piece",
+   "title": "B is in P",
+   "math": "Suppose also that [[a|$B$ is in P:]] one machine answers $B$ in polynomial time.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hB : B ∈ P)"
+    }
+   },
+   "explain": "The sign ∈ reads “is in”. P is a set of decision problems, and $B$ is one of them. `hB` is only a name for this condition.",
+   "picture": {
+    "type": "implies",
+    "if": "B is in P",
+    "then": "the claim is made",
+    "not": "only A is in P"
+   },
+   "miss": [
+    {
+     "words": "B ∈ P",
+     "text": "“In P” means polynomial time. It does not mean fast in practice.",
+     "here": "A machine that needs $n^{100}$ steps is allowed."
+    }
+   ],
+   "ask": "Is it B, the problem that A is reduced to, that is assumed to be in P?"
+  },
+  {
+   "kind": "piece",
+   "title": "Then A is in P",
+   "math": "Then [[a|$A$ is in P:]] one machine answers $A$ in polynomial time.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": ": [[A ∈ P]]"
+    }
+   },
+   "explain": "What stands after the last colon is the claim. It says that there is such a machine for $A$. The polynomial for $A$ may be another one than for $B$.",
+   "picture": {
+    "type": "implies",
+    "if": "A reduces to B, and B is in P",
+    "then": "A is in P",
+    "not": "one of the two conditions fails"
+   },
+   "miss": [
+    {
+     "words": "A ∈ P",
+     "text": "The theorem gives no number of steps.",
+     "here": "The machine for $A$ may need many more steps than the one for $B$."
+    }
+   ],
+   "ask": "Is the claim about A only, and is it that one machine answers A in polynomial time?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Suppose one machine turns every question of $A$ into a question of $B$ with the same answer, in polynomial time.]] [[b|Suppose a machine answers $B$ in polynomial time.]] [[c|Then a machine answers $A$ in polynomial time.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hAB : PolyTimeManyOneReduces A B)",
+     "b": "(hB : B ∈ P)",
+     "c": ": [[A ∈ P]]"
+    }
+   },
+   "explain": "These are all the pieces together. Here a question is a string of bits, and its answer is yes or no. The claim holds for any two decision problems $A$ and $B$.",
+   "picture": {
+    "type": "implies",
+    "if": "A reduces to B, and B is in P",
+    "then": "A is in P",
+    "not": "only A is in P"
+   },
+   "miss": [
+    {
+     "words": "hB",
+     "text": "The claim goes in one direction only.",
+     "here": "If $A$ is in P, nothing follows here for $B$. The problem $B$ may be harder."
+    },
+    {
+     "words": "∈ P",
+     "text": "Only the class P stands in this theorem, not NP.",
+     "here": "So it is not about the prize problem on P and NP."
+    }
+   ],
+   "ask": "Do our words say what the Lean says, with B assumed to be in P, and A as the result?"
+  },
+  {
+   "kind": "source",
+   "title": "Known, and not new in Lean",
+   "math": "If $A$ reduces to $B$ in polynomial time and $B$ is in P, then $A$ is in P.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is a step that textbooks on the subject have. We have not compared our words with a certain book. Others proved it in Lean before us. The project open-math-agents has the same theorem in other words, under the name `comp_mem_P`. We read its statement, not its proof. This kind of reduction is called many-one, or named after Richard Karp. The definitions here were written for this project, by an AI agent.",
+   "miss": [],
+   "ask": "Is this the usual reduction in polynomial time, and the usual fact that P is closed under it?",
+   "unsure": "If you have not met reductions before, “Not sure” is the right answer."
+  }
+ ]
+}
