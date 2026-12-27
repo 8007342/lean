@@ -99,6 +99,65 @@ theorem embedStmtRedirectHalt_stepAux {K' : Type} [DecidableEq K']
   | halt =>
       rfl
 
+/-- Embed `tm` as the first phase of a machine, redirecting its halt to `handoff`. -/
+def embedTMRedirectHalt {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2)
+    [Fintype (embedAlphabet tm Γ' (.inl tm.k₀))]
+    (outputStack : K') (handoff : Λ')
+    (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ')) : Turing.FinTM2 := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ K') := inferInstance
+  letI : Fintype tm.K := tm.kFin
+  letI : Fintype tm.Λ := tm.ΛFin
+  letI : Fintype tm.σ := tm.σFin
+  exact {
+    K := tm.K ⊕ K'
+    k₀ := .inl tm.k₀
+    k₁ := .inr outputStack
+    Γ := embedAlphabet tm Γ'
+    Λ := tm.Λ ⊕ Λ'
+    main := .inl tm.main
+    initialState := (tm.initialState, initialState')
+    σ := tm.σ × σ'
+    m
+      | .inl l => embedStmtRedirectHalt tm handoff (tm.m l)
+      | .inr l => prog l
+  }
+
+/-- Every step of the embedded first phase follows `tm`, redirecting its halt. -/
+theorem embedTMRedirectHalt_step {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2)
+    [Fintype (embedAlphabet tm Γ' (.inl tm.k₀))]
+    (outputStack : K') (handoff : Λ')
+    (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ'))
+    (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ) (hc : c.l.isSome) (s' : σ')
+    (T : ∀ k, List (Γ' k)) :
+    Turing.FinTM2.step
+        (embedTMRedirectHalt tm outputStack handoff initialState' prog)
+        (embedCfgRedirectHalt (tm := tm) handoff c s' T) =
+      (Turing.FinTM2.step tm c).map
+        (fun c' => embedCfgRedirectHalt (tm := tm) handoff c' s' T) := by
+  letI : DecidableEq tm.K := tm.kDecidableEq
+  letI : DecidableEq (tm.K ⊕ K') :=
+    (embedTMRedirectHalt tm outputStack handoff initialState' prog).kDecidableEq
+  cases c with
+  | mk l v S =>
+      cases l with
+      | none =>
+          simp at hc
+      | some l =>
+          simp only [Turing.FinTM2.step, Turing.TM2.step, embedCfgRedirectHalt,
+            Option.map, embedTMRedirectHalt]
+          apply congrArg some
+          simpa [embedCfgRedirectHalt] using
+            (embedStmtRedirectHalt_stepAux tm handoff (tm.m l) v s' S T)
+
 private def stmtPushBound {K : Type} {Γ : K → Type} {Λ σ : Type} :
     Turing.TM2.Stmt Γ Λ σ → ℕ
   | .push _ _ q => stmtPushBound q + 1
