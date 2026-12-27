@@ -1,0 +1,66 @@
+{
+ "theme": "peg-solitaire",
+ "item": "film",
+ "date": "2026-12-27",
+ "status": "second film, for review; not chosen; not canon",
+ "says": "A whole game of 31 jumps, from 32 marbles to the last one in the middle. It is the game of the page.",
+ "standsFor": {
+  "the light ring": "the marble that will jump next",
+  "the tray": "the marbles that were taken away"
+ },
+ "source": [
+  "lean/LeanBoard/Solitaire/Games.lean",
+  "lean/figures/peg-solitaire-game.html",
+  "lean/explain/peg-solitaire.md"
+ ],
+ "programs": {
+  "film_peg_solitaire.py": "26a259dcde02404d28b7dc0013a1268ccef160f8a306cd411a2e21f83b46e72e",
+  "film.py": "099de85dcddfb6fa3ec990e25969892e87e33f4e4093ba64a7b3e648090c4e96",
+  "film_encode.py": "d4caeec7e2468afac44553b90dfaa3b1ba1f7b110415b8d9e7c30244f5d83640",
+  "film.js": "eab6a87c072cd876b29974eafbc67637fd11f667ff1026f6aaa5b332107a4d02",
+  "blockout_peg_solitaire.py": "00ae1a5b16e3bde110959ce371b4680dcfd1b57f4fa37eb1343e516678524ade"
+ },
+ "run": [
+  "blender-python lean/art/tools/film_peg_solitaire.py FRAMES_DIR --frames 0 1129",
+  "python3 lean/art/tools/film_encode.py FRAMES_DIR lean/art/peg-solitaire/film"
+ ],
+ "files": {
+  "film-960.av1.mp4": {
+   "file": "lean/art/peg-solitaire/film/film-960.av1.mp4",
+   "sha256": "2001c12b029bffa7e0e26a9e200e312c3409a0f61823b1dc167ab532c24ec99b"
+  },
+  "film-960.h264.mp4": {
+   "file": "lean/art/peg-solitaire/film/film-960.h264.mp4",
+   "sha256": "3df197ff3a9f1dc4bf0852b4e1b0b0e1c43dc4cc0157f86a431525997c89fea6"
+  },
+  "poster.webp": {
+   "file": "lean/art/peg-solitaire/film/poster.webp",
+   "sha256": "5921af4c1cc7eab237bdefb1681f10d85a9f44c1d23979fd2129ad8ae5504695"
+  },
+  "last.webp": {
+   "file": "lean/art/peg-solitaire/film/last.webp",
+   "sha256": "baf1bddee84b3bc8950116382a8af3ba3668072cc94c6010eb3da2086d7f7431"
+  },
+  "figure.html": {
+   "file": "lean/art/peg-solitaire/film/figure.html",
+   "sha256": "d917ea9f6fe1cfed788968753c70c894bb50cc51b085caef799b0526dde93722"
+  },
+  "film.json": {
+   "file": "lean/art/peg-solitaire/film/film.json",
+   "sha256": "9faf9e2b4af324025e7054d1631daa51bc6854a39d9f373378c69702a2e8d86f"
+  }
+ },
+ "checked": [
+  "The 31 jumps follow the rules, and they are the same as on the page.",
+  "Each of the 1130 pictures: 32 marbles in all, at most one of them moves, and no figure moves while a marble moves.",
+  "Two wrong films, one with a marble that does not leave and one with a jump to the wrong hollow, were refused by the check.",
+  "At the 32 stops the finished film was compared with the rendered pictures (SSIM 0.9973 and 0.9967).",
+  "The buttons were tried in Chromium on a local server that sends whole files only: every stop, quick clicks, less motion, and a film that is missing."
+ ],
+ "limits": [
+  "Not tried on the preview, in WebKit or on a real telephone.",
+  "The marbles go to a tray, not to the pouch of the hero, so that one can count them.",
+  "That such a game exists does not mean that it is easy to find."
+ ],
+ "licence": "CC BY-SA 4.0"
+}

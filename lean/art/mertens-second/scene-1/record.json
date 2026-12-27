@@ -1,0 +1,230 @@
+{
+ "theme": "mertens-second",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 1 of the page: summation by parts trades the sum of 1/p for the sum we know from the first theorem of Mertens.",
+ "standsFor": {
+  "the ribbons": "1 / log p for the primes 2 to 13",
+  "the flagsticks": "the sum of (log q) / q over the primes q up to p"
+ },
+ "source": [
+  "lean/explain/mertens-second.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_mertens_second_scene_1.py",
+  "sha256": "b5d28873a653a10b064acff79f5ca902c55c5a4644dbd7106cece9654790165b",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_mertens_second_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/mertens-second/scene-1/layout.webp",
+    "sha256": "c0d943796a676326a5b630ec9edd2a2da1885c0458e8870b5d76075881ed622e"
+   },
+   "layout-bare": {
+    "file": "lean/art/mertens-second/scene-1/layout-bare.webp",
+    "sha256": "ce4115e36b80ae8d574a0c160c903e9bbd48a8ca3bc34a3ea23c98a9b0516929"
+   },
+   "overlay": {
+    "file": "lean/art/mertens-second/scene-1/overlay.webp",
+    "sha256": "14c13d907c6aaa95ac2b7cafe0560b639338b91a57d7cdcb5b35f9e91b18a98d"
+   },
+   "mask": {
+    "file": "lean/art/mertens-second/scene-1/mask.webp",
+    "sha256": "97ccc75e08144fce46121f15f80f0b504b2dd0158d31d315691792cde9bc30ea"
+   }
+  }
+ },
+ "counts": {
+  "ribbons": 6,
+  "flags": 6,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "primes": [
+   2,
+   3,
+   5,
+   7,
+   11,
+   13
+  ],
+  "ribbons": 6,
+  "flags": 6,
+  "ribbonLengths": [
+   1.4427,
+   0.9102,
+   0.6213,
+   0.5139,
+   0.417,
+   0.3899
+  ],
+  "flagstickLengths": [
+   0.3466,
+   0.7128,
+   1.0347,
+   1.3127,
+   1.5306,
+   1.7279
+  ],
+  "seen": {
+   "ribbon0": 1.0,
+   "ribbon1": 1.0,
+   "ribbon2": 1.0,
+   "ribbon3": 1.0,
+   "ribbon4": 1.0,
+   "ribbon5": 1.0,
+   "flagstick0": 0.858,
+   "flag0": 0.998,
+   "flagstick1": 0.948,
+   "flag1": 1.0,
+   "flagstick2": 0.985,
+   "flag2": 0.995,
+   "flagstick3": 0.992,
+   "flag3": 0.986,
+   "flagstick4": 0.997,
+   "flag4": 0.968,
+   "flagstick5": 1.0,
+   "flag5": 0.938
+  },
+  "centre_px": {
+   "ribbon0": [
+    288.2,
+    464.2
+   ],
+   "ribbon1": [
+    406.3,
+    440.4
+   ],
+   "ribbon2": [
+    517.7,
+    428.7
+   ],
+   "ribbon3": [
+    626.8,
+    424.2
+   ],
+   "ribbon4": [
+    734.6,
+    420.6
+   ],
+   "ribbon5": [
+    842.4,
+    419.6
+   ],
+   "flagstick0": [
+    333.8,
+    498.7
+   ],
+   "flag0": [
+    349.9,
+    494.0
+   ],
+   "flagstick1": [
+    454.1,
+    484.6
+   ],
+   "flag1": [
+    471.7,
+    463.4
+   ],
+   "flagstick2": [
+    570.8,
+    471.9
+   ],
+   "flag2": [
+    586.3,
+    438.0
+   ],
+   "flagstick3": [
+    684.5,
+    462.0
+   ],
+   "flag3": [
+    694.9,
+    417.1
+   ],
+   "flagstick4": [
+    796.4,
+    454.5
+   ],
+   "flag4": [
+    799.9,
+    401.3
+   ],
+   "flagstick5": [
+    907.0,
+    448.2
+   ],
+   "flag5": [
+    901.8,
+    387.5
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Two rows with the same number of pieces",
+   "layout": "yes: 6 ribbons and 6 flags",
+   "painting": null
+  },
+  {
+   "what": "One row falls in length, the other rises",
+   "layout": "yes: [1.4427, 0.9102, 0.6213, 0.5139, 0.417, 0.3899] and [0.3466, 0.7128, 1.0347, 1.3127, 1.5306, 1.7279]",
+   "painting": null
+  },
+  {
+   "what": "They fit together like a zip",
+   "layout": "yes: the program checks that each ribbon goes in between the flagsticks beside it",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. A seventh ribbon or flag rejects the candidate.",
+ "overlay": {
+  "what": "the six ribbons and the six flags",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/mertens-second/scene-1/overlay.webp -composite OUT",
+  "limits": "The lengths have one scale. The width of a piece has no meaning. The tail is hidden behind the bench.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/mertens-second/scene-1/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a sunny hillside in warm golden evening light, plain ochre-green grass. In the middle stands one plain brown wooden bench table, seen a little from above. Behind it at the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, its tail is hidden behind the bench, and a loose cream tunic with teal stepped trim; one hand lies on the edge of the table. On the table at the right stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna. The table is empty. No ribbons, no flags, no sticks, no path, no stairs, no hill top, no writing, no candle, no book, no crown.",
+   "negative_prompt": "ribbons, flags, sticks, path, stairs, hill top, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/mertens-second/scene-1/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

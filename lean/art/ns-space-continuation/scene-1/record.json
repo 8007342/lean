@@ -1,0 +1,62 @@
+{
+ "theme": "ns-space-continuation",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 3 of the page: every start at a time shortly before T gets the same length of time τ, so a new solution that starts at T - τ/2 lives past T.",
+ "standsFor": {
+  "the gate": "the time T",
+  "the paper boat that starts a few steps before it": "the new start at the time T - τ/2",
+  "Tlatoāni behind the gate": "the times after T, which the new solution reaches"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_continuation_scene_1.py",
+  "sha256": "1c23c27d24d5c150efe7c96c22ab9fceaba435b498ec066197e87df7b4f0145c",
+  "run": "blender-python lean/art/tools/blockout_ns_space_continuation_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-continuation/scene-1/layout.webp", "sha256": "d9be387a78db08ecb25b0fd9df6d1c5cc16acac95ea8e341e5dd1cd9f333adc2"},
+   "layout-bare": {"file": "lean/art/ns-space-continuation/scene-1/layout-bare.webp", "sha256": "93e2a7f0ef76440f1f7e85f984106f6674fdea71bd7aaf4159e509b8cf6cec2d"},
+   "overlay": {"file": "lean/art/ns-space-continuation/scene-1/overlay.webp", "sha256": "1477cad828f7b6f7f945fe6ede6f3c12797de44905a088bb3df7b892580e48b4"},
+   "mask": {"file": "lean/art/ns-space-continuation/scene-1/mask.webp", "sha256": "833c6af190894dca6fdb3a84270ecdbb7db4fbd0a016b1499ec47e81cd4683a2"}
+  }
+ },
+ "counts": {
+ "boats": 1,
+ "gates": 1,
+ "alongTheChannelM": {
+  "boat": 0.3499999940395355,
+  "gate": 1.7,
+  "tlatoani": 2.35
+ },
+ "partSeen": {
+  "boat-peak": 0.984,
+  "band-1": 0.879,
+  "band1": 0.836
+ },
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The boat starts before the gate", "layout": "yes, asserted by its place along the channel", "painting": null},
+  {"what": "Tlatoāni stands after the gate", "layout": "yes, asserted", "painting": null},
+  {"what": "The water is below the band", "layout": "yes, asserted: the bound on the steepness is kept", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the water is empty and the walls are plain, and lay overlay.webp over the painting: the paper boat and the two red bands. The edges of the channel must stay where the layout has them, or the bands float. No second boat, no rings round the boat.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-continuation/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-continuation/scene-1/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2041, 2042, 2043, 2044],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a mill garden on a sunny afternoon, seen from above, with green grass, a sandy path, leafy trees and the corner of a cream-coloured house with a wooden door. A narrow straight channel with walls of grey stone blocks and pale coping slabs runs from the front away from the viewer; it holds a flat, smooth, matt blue surface, plain and empty. In the middle a wooden sluice gate hangs open on two iron rods from a wooden beam between two posts, and the channel goes on behind it. Behind the gate on the left on the path stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and tall green rubber boots; it holds both hands forward. In front of the gate on the right on the stone edge stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one long thin wooden stick that points down over the channel. No writing, no digits, no marks, no arrows, no crown. The walls are plain stone without paint. No boat, no paper, no leaves, no rings, no ripples, no splashes, no waterfall, no mill wheel.",
+   "negative_prompt": "boat, paper, red line, red paint, rings, ripples, splashes, waterfall, mill wheel, fishing line, fish, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

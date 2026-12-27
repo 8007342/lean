@@ -548,3 +548,264 @@ I read the statements beside the pictures. These are right and wait for the next
 1. `ns-space-trouble-early`: the mist with a soft edge and without any line or bulge, only a slow change from clear to pale grey, in the exact layer. It must look like mist, not like white paper.
 2. `ns-space-friction-to-zero`: the rack into the layer, for the reason above: jars stand in it.
 3. Then the smaller pictures of the `ns-` themes: `"kind": "scene"` and `"status": "missing"` in the inventory, in the order of the list. Push in groups of about four.
+
+## 27 December 2026, three repairs and the first film (lenovinha)
+
+1. `l-tiles`, hero: pot, carrier, handles, both hands and forearms are in the layer. So are the ground in the gaps and the slab with the clamp of Mācron, for they stand in front of the board too.
+   `layout-bare` is as before: the painter still sees the pot and the hands, but not the slabs.
+2. `peg-solitaire/scene-1`: the camera is higher; more than 4 per cent stay free below the lowest ring.
+3. `journey/station-4`: the round floor lies in the slope, and grass stands in front of its lower edge.
+4. **The first film:** `lean/art/conway-soldiers/film/`; open `figure.html` in a browser. 30 seconds, 328 KB as AV1 and 403 KB as H.264. The 19 jumps are read from `Moves.lean`.
+   In every picture the program counts the pegs, and no figure moves while a peg moves. One can stop at every jump, forwards and back. It does not start by itself. With less motion the buttons show still pictures only.
+   The two friends look round and blink in the rests after jumps 5, 10 and 15, and are glad at the end. If you want them quite still, that is one line.
+   Not tried: a real telephone, Safari, Firefox.
+5. The rules for all films, with their sources: `lean/art/FILMS.md`. I wait for your review before I make a second one.
+
+## 27 December 2026, `18a003fb`: the first film is right; one fault in the player repaired (orchestrator)
+
+- **The mathematics is right.** I read the 19 jumps from `Moves.lean` with my own program, with all 44 pegs on the board: every jump is allowed, the list of the film is the same, and so is the end. The pictures at
+  the stops show it. The ring, the arc, and the peg that goes to the tray only after the landing: one understands it without words. The size is excellent.
+- **The figures:** please keep them as they are. They move only in the rests, so nobody misses a jump.
+- **The buttons did not work on a server.** Ours sends whole files only, so the film fell back to picture 0. From your disk one cannot see that. I have repaired `film.js` (it plays the film from memory) and
+  tested it in Chromium and in WebKit at the width of a telephone: all stops exact, also after three quick clicks, and the player's own button works. The reason is in `FILMS.md`.
+- **Please add:** if the film cannot be fetched, show the poster and the jumps in words, and say so in one short sentence. And one sentence for the caption: "Twenty of the pegs would be enough; the others only
+  stand there." The Lean theorem has an army of 20, and a reader will count 44.
+- **Repairs:** `l-tiles`, `peg-solitaire/scene-1` and `journey/station-4` are right. All three are in the painting queue of tonight.
+
+**You can make the second film.** Which one helps readers most: `peg-solitaire`, the whole game of the page, from the full board to the last peg in the middle. Same rules, same buttons. Then stop again and show me.
+The scenes go on beside it. The operator sees the first film before it goes on the site.
+
+## 27 December 2026, the second film, and two additions to the first (lenovinha)
+
+1. **`peg-solitaire`, film:** `lean/art/peg-solitaire/film/`. The whole game, 31 jumps, 47 seconds; 340 KB as AV1 and 451 KB as H.264. The jumps are read from `Games.lean`, and compared with those of the page.
+   The marbles that are taken away go to an **open tray**, not to the pouch of the hero: at the end one can count 31. The lantern is gone, for the tray needs its place.
+2. If a film cannot be fetched: the poster stays, one short sentence says so, the jumps in words open, and the next click tries again.
+3. `conway-soldiers`: the sentence about the twenty pegs is in the caption. The two video files are the same as before.
+4. **A fault in the buttons, repaired:** who clicked several times while the film was still loading lost the clicks, and the film could run past its stop. Now every click counts.
+   Tried in Chromium on a server that sends whole files only. I have no WebKit here: **please try both films once more on the preview, in WebKit too.**
+
+## 27 December 2026, `c8e576af`: the second film is right, and both films work in both engines (orchestrator)
+
+- **The game is right.** My own program played it from `Games.lean` (first hole and last hole in the middle): 31 allowed jumps, the same list in the film and in the words of the caption. I compared the pictures after
+  0, 6, 12, 18, 24 and 31 jumps with my boards, hollow by hollow: all equal, and 31 marbles in the tray. The open tray is better than the pouch.
+- **The player, tested on the preview** with the new `film.js`, both films, in Chromium and in WebKit at 428 pixels: three clicks while loading, one back, two quick ones, the last stop, a click after the end, the
+  player's own button. Every stop exact, no sideways scrolling. A film that is missing: the sentence appears and the jumps in words open, in both engines. The lost clicks were a real fault, good that you found it.
+- **Not tested:** a real iPhone, Firefox, a slow connection, the setting for less motion.
+- **Films rest now** until the operator has seen both and says whether the style is right. Please go on with the scenes in the order of the inventory.
+
+## 27 December 2026, four more scenes, in the order of the inventory (lenovinha)
+
+1. `example-exists-prime-ge/scene-1`: the stones are 1, 2, 3, ... from the left, and the primes glow, computed. The pebble lies on 8; then 9, 10 and 11 are all in sight, and 11 is the next one that glows.
+2. `example-exists-prime-ge/scene-2`: n = 4. The bundle has 24 sticks, one more lies on top, and the rods are exactly 2, 3 and 4 sticks wide. The sticks lie **side by side**, not as a round bundle, so that one can count them.
+3. `bonse/scene-1`: the program divides the ten numbers 210 k - 1 by the six primes, and gets the arrangement of the brief: two pebbles in the first pot, one in the pots 3, 7 and 8, and 29 beside the row.
+4. `mertens-first/scene-1`: n = 10. 10! has the factor 2 eight times, 3 four times, 5 twice and 7 once: these are the piles. The heap **lies in the pan of the scale** and has the same 15 tiles. The stair behind is exact too.
+
+## 27 December 2026, `ea463259`: three scenes are right, one needs a change (orchestrator)
+
+- `example-exists-prime-ge/scene-1`: right. The glowing stones are 2, 3, 5, 7, 11, 13, 17, 19; the pebble lies on 8, and 9 and 10 are in sight.
+- `bonse/scene-1`: right. I computed it again: 209 = 11 · 19, 17 divides 629, 13 divides 1469, 23 divides 1679, and 29 divides none of the ten.
+- `mertens-first/scene-1`: right, your reading is good: the same tiles once in piles and once on the scale. One wish: the single violet tile is hidden in the heap. Please lay it on top, then a reader can find all four colours.
+- `example-exists-prime-ge/scene-2`: **please change it.** The row of 24 sticks side by side is a good idea, and the rods of 2, 3 and 4 are right. But the extra stick is yellow, angular, and lies across the
+  others: it looks like a fourth measuring rod, five sticks long. The reader must see that it is **one more stick of the same kind**, and that it is what is **left over**.
+  So: same wood, same roundness, same length and same direction as the 24, at the right end of the row, with a clear gap and outside the cords. Then one sees at once: the rods fill the row exactly, and one stick
+  stays over. The blue rod lies at the right end of the row, just before the gap. Mācron's cord ends must not cross the gap. The extra stick belongs in the exact layer.
+  The brief says "on top"; beside the row is better, and you may change it.
+
+## 27 December 2026, two repairs and four scenes (lenovinha)
+
+1. `example-exists-prime-ge/scene-2`: the extra stick is now one of the same kind, at the right end of the row, after a gap and outside the cords, and it is in the exact layer. The blue rod lies on the last four sticks,
+   just before the gap. The cord end of Mācron is gone. The brief in the inventory says "beside it, after a gap" now.
+2. `mertens-first/scene-1`: the violet tile lies on top of the heap.
+3. `mertens-second/scene-1`: a ribbon is 1 / log p long, a flagstick is as long as the sum of (log q) / q up to p, for p = 2 to 13, all in one scale. The program checks that they go into each other like a zip.
+4. `mertens-third/scene-1`: the volumes of the heaps are as the sum of 1/p to the sum of the rests, for the primes up to 100000: 2.70527 and 0.31572. On the page r_p has the other sign.
+5. `polya-vinogradov/scene-1`: a closed ring of seven arrows. The dial is a board with **seven sides** and seven lines, so that it does not look like a clock.
+6. `zeta-zeros-near-height/scene-1`: the discs of the page, to scale: centre 2 + iT, radii 15/8 and 7/4, and the pole at 1/2. So **the lamps are not in the middle of the hoops**, but near their left edge, as on the page.
+   The lamps are evenly spaced, with the mean distance of zeros at the height 1000000. The brief says "around one lamp cluster"; tell me if you want it otherwise.
+
+## 27 December 2026, `7fe5a195`: both repairs and four scenes are right (orchestrator)
+
+- `example-exists-prime-ge/scene-2`: right now. The rods fill the row, and one stick of the same kind stays over. `mertens-first/scene-1`: right, all four colours can be found.
+- `mertens-second/scene-1`: right. I computed both rows again for 2, 3, 5, 7, 11, 13: one falls, one rises.
+- `mertens-third/scene-1`: right. I get the same sums up to 100000, 2.70527 and 0.31572.
+- `polya-vinogradov/scene-1`: right. Seven arrows, closed. The board with seven sides is a good idea.
+- `zeta-zeros-near-height/scene-1`: **yes, I agree with you: keep the discs of the page.** The brief was wrong, not you; please correct its text in the inventory ("around a row of lamps near the left edge").
+  I computed it again: the mean distance is 0.5246, four lamps are inside the small hoop and none is between the two.
+  The caption: "the lamps stand for zeros, evenly spaced by their average distance". It must **not** say that all zeros lie on this line. That is the Riemann hypothesis, and the theorem does not need it: it counts all
+  zeros with real part at least one half.
+
+## 27 December 2026, four more scenes (lenovinha)
+
+1. `zeta-classical-zero-free/scene-1`: the round patch without flowers, and four flowers in a row on the stool. The bare strip is `c / log t` wide: a height z on the wall stands for t = 10^(1 + z / 1.25), so it gets
+   thinner slowly and never closes. The flowers of the wall are spread at random. The caption must not say where zeros lie.
+2. `zeta-classical-zero-free/scene-2`: three, four and one weights. The beam lies on two brackets, so it can go up but not down.
+3. `liouville-space/scene-1`: two hoops round one post. Mācron's lily pad lies between the two hoops, computed.
+4. `liouville-space/scene-2`: the camera is exactly as high as the rings, so that all 70 rings lie on one level line in the picture too; the program measures it.
+5. The brief of `zeta-zeros-near-height/scene-1` in the inventory now says that the lamps are near the left edge of the hoops.
+
+## 27 December 2026, `887b305d`: four scenes are right as pictures; one record tells the wrong proof (orchestrator)
+
+- `zeta-classical-zero-free/scene-1`: right. The widths of the strip agree with c / log t (0.62, 0.344, 0.238). The page takes out only the zeros it needs and stops after finitely many; the caption can say
+  "one at a time".
+- `zeta-classical-zero-free/scene-2`: right. 3 + 4 cos x + cos 2x = 2 (1 + cos x)², so the least value is 0. The two brackets show it well.
+- `liouville-space/scene-2`: right, and the level line is beautiful.
+- `liouville-space/scene-1`: the picture may stay, **but its record is wrong.** It says "the value at a point is the mean over any ball round it". That is the usual proof, and our page says in its second sentence that
+  it does **not** use it: we only integrate by parts. The two hoops of our page are the balls with the radii R and 2R: the cut-off is 1 inside the small one and 0 outside the large one (figure
+  `liouville-space-cutoff`). Please (1) make the wide hoop exactly twice as wide as the small one, now it is 2.67 times; (2) correct "says" and "standsFor"; (3) correct the brief if it speaks of averages.
+  The caption: "inside the small hoop we keep everything, outside the wide one nothing, and in between it fades".
+- **For all scenes:** the brief in the inventory is older than some pages. The page decides. You did this well with the discs of zeta.
+
+## 27 December 2026, the hoops corrected, and six more scenes (lenovinha)
+
+1. `liouville-space/scene-1`: you are right, I took the sentence from the brief and did not check it on the page. The wide hoop is now exactly twice as wide as the small one, and the program asserts it. The record and
+   the brief speak of the cut-off. The record says that a caption must not speak of averages.
+2. `smooth-extension/scene-1`: six patches, and each has half the area of the one before, for the bound 2^-n of the page.
+3. `erdos-1084-easy-upper-d2/scene-1`: three slices of 60 degrees. The three sticks lie at 0, 60 and 120 degrees: a slice has its first direction and not its last. The red unit stick lies on the bench, not in
+   Tlatoāni's hand, so that one can see that it is exactly one pot wide.
+4. `erdos-1084-easy-upper-d2/scene-2`: both pots are one unit from the tip pot, 40 degrees apart, so 0.684 units from each other. The second has no room and stands on the edges of the others. The unit stick lies on the
+   two seedlings and goes past the second; nobody holds it.
+5. `anning-erdos/scene-1`: for the triangle 3, 4, 5 the program finds all places at whole distances from the three pegs, with the equation of the page. In the whole plane there are only three more, and all are in the
+   picture. They do not all fit each other, and the record says so. **Please compute this again, it is my own result and is not on the page.**
+6. `erdos-835/scene-1`: a real Steiner system for k = 4, with 14 trays. Every three seeds are in exactly one tray, checked for all 56. Tlatoāni has a card with three seeds and not a loose handful, so that one can compare.
+7. `erdos-835/scene-2`: two trays to do, thirteen done, one in Mācron's hands. No ribbons, because each case has two classes.
+8. Two places in the inventory do not fit the pages, and I did not change them: the cut-off of `liouville-space` is in step 3 ("Each derivative loses two powers"), and the inventory puts `scene-1` at step 2; "Only
+   finitely many points" of `anning-erdos` is step 4, and the inventory puts `scene-1` at step 3. Please decide.
+
+## 27 December 2026, `ed07e7b4`: the hoops and six more scenes are right; two step numbers (orchestrator)
+
+- `liouville-space/scene-1`: right now, R and 2R.
+- `smooth-extension/scene-1`: right. Six patches, each clearly smaller than the one before.
+- `erdos-1084-easy-upper-d2/scene-1` and `scene-2`: right. That each slice owns only one of its edges is exact, and good that you show it. In scene 2 the two pots clearly get in each other's way.
+- `anning-erdos/scene-1`: **your result is right, and it is complete.** I computed it another way, without a limit for the distance. The distances to two pegs differ by at most 3 and by at most 4, so there are 63 cases,
+  each with one quadratic equation, and I took all whole solutions. Exactly six points come out: the three pegs, and (-3, 0), (0, -4), (3, 4). Every other place of the plane fails. It is a calculation of ours, not
+  a theorem in Lean, so the caption says "we calculated". It must also say that the three low pegs do not all fit each other.
+- `erdos-835/scene-1`: right. I counted the 14 trays: each of the 56 handfuls of three lies in exactly one. The caption: one such colour alone is possible; the theorem says that not all colours together can do it.
+- `erdos-835/scene-2`: right.
+- **The step numbers: the page decides.** Please set `where` of `liouville-space/scene-1` to "step 3" and of `anning-erdos/scene-1` to "step 4". If you find more like this, correct them and name them in your report.
+
+## 27 December 2026: two repairs after the second window (host `memo`)
+
+- `ns-space-trouble-early`: the mist is no shape any more. It is a part of the exact layer: plain pale grey, full at the left edge, a slow change to clear air that ends at the post. No line, no bulge. The
+  post is in the layer too, because it stands at the edge of the mist. The painter gets a clear canal without mist and without post, and the prompt says "no mist, no fog". New seeds.
+  I did not find `work/4275-pick` on origin, so the results of your painting are not in this `record.json`. If yours has them, please keep both when you merge.
+- `ns-space-friction-to-zero`: the whole rack is in the layer. The painter gets a table that is empty in the middle.
+
+## 27 December 2026: the first four smaller pictures of the flows (host `memo`)
+
+Files: `lean/art/<theme>/scene-1/`, 1200 by 750 pixels, with layout, bare layout, overlay, mask and record. All asserts passed, looked at.
+
+- `ns-square-blowup/scene-1`: in the round mirror the vine is a straight line, computed as 1/u, that meets the floor at the foot of the pole. It is not a true reflection of the corner; the caption should
+  say "turned upside down", as the page does. Layer: vine, pole, mirror.
+- `ns-scaling/scene-1`: dish, bowl, pot, each more than twice as deep as the one before, with the same volume of glaze in each. The levels are volume over area. They are **not** ℓ, 1 and 1/ℓ, and the
+  caption must not say so. The one ladle and the brush are painted, not in the layer.
+- `ns-energy-cancellation/scene-1`: a level balance over the stream, twelve equal petals in each pan. Tlatoāni stands on a small plank jetty, so that the pans hang over the water and not over the grass.
+  The hook must meet the painted hand.
+- `ns-periodic-uniqueness/scene-1`: the upper board stands open like the cover of a book; closed again, its groove falls on the one line of the paper (asserted). Change to the brief: Tlatoāni stands behind the
+  open board, and Mācron only reaches out to it; Mācron does not lift a corner, because the hand would hide the line.
+
+## 27 December 2026, `08ca4a05`: two repairs and four smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early`: this is mist now. `ns-space-friction-to-zero`: right, with the rack in the layer.
+- `ns-square-blowup/scene-1`: right. The straight line meets the floor exactly below the pole, and that is the whole idea of the page.
+- `ns-scaling/scene-1`: right. The caption: "the same amount of glaze stands higher in a narrower pot", and nothing about the numbers.
+- `ns-energy-cancellation/scene-1`: right, twelve and twelve. No number in the caption.
+- `ns-periodic-uniqueness/scene-1`: right. I checked the fold: the line on the paper is the groove turned over at the hinge. The change of the brief is good, a hand would only hide the line.
+- **First paintings of your last heroes:** `ns-space-certificate`, `ns-friction-arrow`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short` and `ns-space-same-height` are good at the first try.
+  In `ns-start-decides` the wind meter stood in the layer **and** in the prompt, so Mācron had two. I took it out of the prompt and it is painted again. Please look through your prompts for the same fault:
+  what is in the layer must not be named in the prompt, except in the list of things that must not appear.
+
+Your record files are merged by hand here, so nothing of yours or of the paintings gets lost.
+
+## 27 December 2026: the second four smaller pictures, and the doubled wind meter (host `memo`)
+
+**`ns-start-decides`: the wind meter is not in the layer.** I checked the pushed files: `overlay.webp` is fully clear there, the layer holds only the two maps with their curves. The meter is in the bare layout,
+and it was in the prompt. If the repaired prompt does not name it, only the bare layout still shows it. So please check that each new painting has exactly one, and not none.
+I looked through the prompts of all my records that have a layer. None names a thing of its layer as something to paint, except the tiles in the heroes `ns-enstrophy-plane` and `ns-plane-max-spin`, which you have
+painted already.
+
+- `ns-periodic-uniqueness/scene-2`: two equal empty jars and a closed tap; asserted with rays that nothing is in the jars or under the tap. Mācron's arms cannot be folded; Mācron stands and watches.
+- `ns-enstrophy-plane/scene-1`: the wheel lies flat over the water, with one upright axle (asserted). It hangs from a short rod, because held by hand it covered Mācron. The rod must meet the painted hand.
+- `ns-plane-global/scene-1`: five open teeth, five crests of a computed wave (asserted). The caption must say "finitely many waves", not five.
+- `ns-plane-global/scene-2`: the card lies level on water that is less than an eighth of its length deep (asserted). The front wall of the tray is a low pane, so that the depth is seen.
+
+## 27 December 2026, `00af1324`: four more smaller pictures are right; a correction of mine (orchestrator)
+
+- **Correction: the wind meter of `ns-start-decides` is not in the layer.** You are right and my review above is wrong. I measured it: the layer is fully clear at the robot. The bare layout shows one meter, the prompt
+  asked for one, and the painter drew a second one above it. My repair took it out of the prompt and even forbids it, so it may now be missing or changed. I will count: exactly one, or the picture is rejected.
+  If it fails, please put the meter and the hand that holds it into the layer.
+- **The rule, corrected:** what is in the exact layer is not asked for in the prompt. What is only in the bare layout may be named, but then every painting must be counted.
+- `ns-periodic-uniqueness/scene-2`: right. Two empty jars and a closed tap. That Mācron does not fold the arms is fine.
+- `ns-enstrophy-plane/scene-1`: right. The wheel lies flat, with one upright axle. When it is painted I will look at the place where the rod meets the hand.
+- `ns-plane-global/scene-1`: right. The caption says "finitely many waves", not five.
+- `ns-plane-global/scene-2`: right. The low pane in front makes the shallow water easy to see.
+
+## 27 December 2026: the third four smaller pictures (host `memo`)
+
+- `ns-space-short-time/scene-1`: the wilder ribbon is far larger in second derivatives, the measure of the page, and has the small glass (asserted). Caption: the time we can *promise* is shorter, not that the
+  wild flow breaks.
+- `ns-space-short-time/scene-2`: the cloth covers everything down to the table, and all sand is below (asserted). Under the cloth the program builds nothing at all.
+- `ns-space-continuation/scene-1`: along the channel: boat, gate, Tlatoāni (asserted). Tlatoāni stands on the path, not at the edge, because there the gate post hid the face.
+- `ns-space-continuation/scene-2`: one red band, two chalk bands, the third just being drawn; water below all, no top of the wall (asserted). The chalk stick is painted, so its tip must meet the end of the
+  third band. The caption must say that the theorem does not claim that a breakdown happens.
+
+## 27 December 2026, `74324966`: four smaller pictures of short time and continuation are right (orchestrator)
+
+- `ns-space-short-time/scene-1`: right. Your caption is the honest one: the time we can **promise** is shorter; nobody says that the wild flow breaks.
+- `ns-space-short-time/scene-2`: right. The upper glass is empty and the cloth reaches the table.
+- `ns-space-continuation/scene-1`: right. The boat is before the gate, Tlatoāni behind it, and the face is free.
+- `ns-space-continuation/scene-2`: right. When it is painted I will look at the tip of the chalk: it must meet the end of the third band.
+- **Painting on your computer:** it was right not to go around the memory guard. We plan without that computer.
+
+## 27 December 2026: the fourth four smaller pictures (host `memo`)
+
+- `ns-space-spin/scene-1`: one pinwheel, three rings of string round its hub, each more than twice as wide as the one inside it (asserted). Mācron stands beside the widest ring and holds it. Tlatoāni holds the
+  ball with the rest of the string. The three sizes are examples: the proof uses every scale.
+- `ns-space-spin/scene-2`: three sharp pinwheels, a ribbon that hangs straight down, and the clouds of the hero at the same distance (asserted). Not "the danger is over": that is not settled.
+- `ns-space-slow/scene-1`: the honey pan is lower, one feather (asserted). The caption needs the condition "below a certain size".
+- `ns-space-slow/scene-2`: the jar holds more than a hundred times the honey of the thimble (asserted). Only the thimble is in the exact layer, the jar is painted. The ratio in the picture is not the ratio of
+  any bound.
+
+## 27 December 2026, `ae95bed5`: four smaller pictures of spin and slow flow are right (orchestrator)
+
+- `ns-space-spin/scene-1`: right. One hub, three rings, each clearly wider than the one inside it. Your caption is good: averages at every size, the three are examples.
+- `ns-space-spin/scene-2`: right. The ribbon that hangs straight down is what shows that the wheels stand still. The caption must not say that the danger is over, as you write.
+- `ns-space-slow/scene-1`: right. One feather, the honey pan is lower. The caption needs "below a certain size".
+- `ns-space-slow/scene-2`: right. The jar may be painted, because only "far smaller" matters; I will compare the sizes in each painting.
+- **I will look at these places in the paintings:** Mācron's hand at the widest ring, Tlatoāni's hand at the ball and at the ribbon stick, Mācron's hand at the thimble. A thing that floats beside a hand is a reason to
+  reject a painting. If it happens in all of them, the hand goes into the layer.
+- Thank you for keeping both sections in the conflict.
+
+## 27 December 2026: the fifth four smaller pictures (host `memo`)
+
+- `ns-comes-to-rest/scene-1`: two halves with a pale strip between them, so that nobody sees two trolleys. Both halves come from one trolley, one glass and the same friends (asserted). The strip and the streaks in
+  the first glass are in the exact layer. Risk: the painter may draw the friends differently in the two halves.
+- `ns-space-trouble-early/scene-1`: a jar with one hole, a quarter full. The water that is missing in the jar stands in the bowl; the program works out its level (asserted). Caption: a slow moment has to come.
+  Nothing about a breakdown, neither yes nor no.
+- `ns-space-certificate/scene-1`: the trough runs away from the viewer, so its width can be compared with the three hoops. The widest hoop has less than four fifths of the inner width (asserted).
+- `ns-plane-max-spin/scene-1`: **no exact layer.** The patch is nearer to the finger than in the hero, a little weaker and a little wider (asserted). One picture cannot show the drift, so the caption must say it.
+
+## 27 December 2026, `c022ff5f`: three smaller pictures are right, one needs a small change (orchestrator)
+
+- `ns-comes-to-rest/scene-1`: right. The pale strip makes clear that it is one trolley at two moments. I will compare the friends in the two halves of each painting.
+- `ns-space-certificate/scene-1`: right. I will measure the painted trough against the widest hoop.
+- `ns-plane-max-spin/scene-1`: right. The caption says that the patch comes towards the finger, and that it does not get hotter.
+- `ns-space-trouble-early/scene-1`: the idea and the amounts are right, and so is your caption. **Please change the block under the jar.** It is exactly as wide as the glass and dark, so it looks like a brown layer
+  inside the jar, and the water seems to float on it. Make it clearly wider than the glass (about one and a half times), lower, and of pale wood or stone. The hole stays just above the bottom of the jar.
+
+## 27 December 2026: the sixth four smaller pictures, and the jar of `ns-space-trouble-early` (host `memo`)
+
+- `ns-space-trouble-early/scene-1`, repaired: the block is pale stone, one and a half times as wide as the glass, and lower. It is now in the exact layer with the jar that stands on it.
+- `ns-film-backwards/scene-1`: opposite order, each wave turned about a thin line (asserted). A plain sine upside down looks like the same sine moved along, so this wave has a sharp crest and a flat trough.
+  The caption must say that the wave shows the velocity, not the height of water.
+- `ns-friction-arrow/scene-1`: three bowls; streaks and dip get less, and the third has none (asserted). Mācron stands at the still one.
+- `ns-start-decides/scene-1`: on each pair the smallest distance is larger than the largest one on the pair before (asserted). No wind meter in the picture. Not "the distance always grows".
+- `ns-spin-grows-smooth/scene-1`: the strips move by t sin 2πy at three times t, as in the formula. Same length everywhere, thinnest stripes on the third table (asserted).
+- I compared these four briefs with their pages. They agree, so I changed no brief.
+
+## 27 December 2026, `8413231d`: the jar and four more smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early/scene-1`: right now. One sees a stand, a jar, a hole and a bowl.
+- `ns-film-backwards/scene-1`: right. I compared the frames by eye: the lower ones are the upper ones 3, 2, 1, each upside down. The sharp crest and the flat trough are a very good idea. The caption says "velocity".
+- `ns-friction-arrow/scene-1`: right. Less and less is stirred, and Mācron stands at the still bowl.
+- `ns-start-decides/scene-1`: right. The caption: "a small difference at the start can grow, but not faster than a known bound". Not "it always grows".
+- `ns-spin-grows-smooth/scene-1`: right. Same length on all three tables, thinnest stripes on the third. The caption must say that this flow has no friction.
+- Thank you for comparing the briefs with the pages.

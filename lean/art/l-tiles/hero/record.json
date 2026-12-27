@@ -2,7 +2,7 @@
  "theme": "l-tiles",
  "item": "hero",
  "date": "2026-12-27",
- "status": "painted, all rejected; needs a new layer",
+ "status": "painted; candidates wait for the choice of the operator",
  "says": "The theorem says for which boards L-shaped tiles of three squares cover everything except one square, whichever square that is. Boards of 2, 4, 8, 16 and so on are the classical case. The picture shows 8 by 8 without square (2, 5).",
  "standsFor": {
   "the terrace of 8 by 8": "the board",
@@ -20,7 +20,7 @@
  ],
  "blockout": {
   "script": "lean/art/tools/blockout_l_tiles.py",
-  "sha256": "1af766721d129e8ff796969f5f25a6b188bd2a02299d451f85d77cd97b3c750f",
+  "sha256": "3c8a660ae7560eef8e351b8c2bd30a5e6997dae0990be219e2604a677f24d3ea",
   "exactLayers": {
    "script": "lean/art/tools/exact.py",
    "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
@@ -29,19 +29,19 @@
   "files": {
    "layout": {
     "file": "lean/art/l-tiles/hero/layout.webp",
-    "sha256": "de60e9509ee15e9a25b53843fb35188428a1c3b221f78c6d944ee218e1c845c6"
+    "sha256": "674164dd803e6bda38d2234bcf7edfbdfdcaede0222dd468741603f3d354deca"
    },
    "layout-bare": {
     "file": "lean/art/l-tiles/hero/layout-bare.webp",
-    "sha256": "0a4547b9838faa2256fc5c1699cb1f1cf4c21b8f8a5125f6c2a32004e5d8a0b1"
+    "sha256": "7eef5d475a607d21340d322ea02a031024710038b603f721cbc043baf9593963"
    },
    "overlay": {
     "file": "lean/art/l-tiles/hero/overlay.webp",
-    "sha256": "b7759c2e5e0c35d361ce5641a6f88c4ded78e1ad7ea4641a4069576973f3cc52"
+    "sha256": "87396bdfd7aa32d4185d7a93ec9a640be9a788a5e9a4c35fc488ea061444b871"
    },
    "mask": {
     "file": "lean/art/l-tiles/hero/mask.webp",
-    "sha256": "8903846e471355410d2a744457d41a1c4068e90cf7a884966c1bce1e490eabfc"
+    "sha256": "130d455d4a402aca81d073fdc8e9b215d1a120d39bd89f1c061c86eaf09ed6d8"
    }
   }
  },
@@ -67,6 +67,28 @@
   "slabs": 21,
   "laid": 20,
   "inTheClamp": 1,
+  "inTheLayerToo": [
+   "bed",
+   "clamp",
+   "clamp-low",
+   "the-pot",
+   "carrier",
+   "sprout0",
+   "sprout1",
+   "sprout2",
+   "sprout3",
+   "sprout4",
+   "sprout5",
+   "sprout6",
+   "sprout7",
+   "sprout8",
+   "the-pot-rim",
+   "the-pot-soil",
+   "handle-1",
+   "handle1",
+   "holding-1",
+   "holding1"
+  ],
   "potOn": [
    2,
    5
@@ -591,9 +613,34 @@
    "command": "magick PAINTING -resize '1600x1000!' lean/art/l-tiles/hero/overlay.webp -composite OUT"
   }
  ],
- "candidates": [],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1826,
+   "verdict": "recommended",
+   "checked": "all tiles, the pot, its handles and the hands from the exact layer; nothing extra",
+   "render": "b0196cc55a171ce2e8372370aa4fd839d7f2fe13de6c4f543cca79735d7bebda",
+   "overlay": "overlay.webp",
+   "overlaySha256": "87396bdfd7aa32d4185d7a93ec9a640be9a788a5e9a4c35fc488ea061444b871",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "6d6391adaf41c8638542ab66fdbbd90f9c793dffafc1d6a01f68357e9f3c9ee8"
+  },
+  {
+   "n": 2,
+   "seed": 1827,
+   "verdict": "right",
+   "checked": "as candidate 1; more pots at the wall",
+   "render": "68d19897ad1c0dad976cb1a397843c3a8980f64998047d74e356e3f73df36a88",
+   "overlay": "overlay.webp",
+   "overlaySha256": "87396bdfd7aa32d4185d7a93ec9a640be9a788a5e9a4c35fc488ea061444b871",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "408d599e8ff1d2132b8b7d628f9bf6ba239a2afb0ec807a1f834ba5375d581bb"
+  }
+ ],
  "rejected": {
-  "all": "the exact layer cuts through the pot and leaves a torn brown patch above it. The pot, its handles and both hands must go into the layer"
+  "1825": "two extra wooden bars beside the bed",
+  "1828": "right as well",
+  "1821 to 1824": "older layout: the layer cut through the pot"
  },
  "painted": {
   "date": "2026-12-27",
