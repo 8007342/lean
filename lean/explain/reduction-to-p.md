@@ -29,7 +29,7 @@ On a stack the last symbol in is on top. So moving a string once turns its order
 1. From the output stack of $F$ to the spare stack. Now the order is reversed.
 2. From the spare stack to the input stack of $G$. Now the order is right again.
 
-If $f(x)$ has $m$ symbols, this takes $2m + 2$ steps. The 2 extra steps are those that find a stack empty. For $m = 3$ that is $8$ steps.
+If $f(x)$ has $m$ symbols, this takes $2m + 2$ steps. Each way takes one step for each symbol. Then it takes one more step, which finds that there is nothing left to move. So each way takes $m + 1$ steps, and there are two ways. For $m = 3$ that is $8$ steps.
 
 ## How long can the translated question be?
 lean: output_length_le, stack_length_le_of_evalsToInTime, machinePushBound
@@ -38,7 +38,7 @@ This is the step that is easy to miss. The friend’s time is counted in the len
 
 But a quick translator cannot write much. In one step a machine can put only a fixed number $c$ of symbols on a stack. That number belongs to the machine and not to the input. Let $n$ be the length of $x$, and let $p(n)$ be the limit for the steps of $F$. Then $f(x)$ has at most $n + c \cdot p(n)$ symbols.
 
-That is again a polynomial in $n$. The $n$ is there because a machine may use its input stack for the output as well.
+That is again a polynomial in $n$. Why is the $n$ there? A machine may use one and the same stack for input and output. Then the $n$ symbols of the question lie there from the start, and they can be part of the answer. A machine that changes nothing writes no symbol at all, and its output still has length $n$.
 
 ## Add up the time
 lean: join_outputsInTime, compInPolyTime
@@ -70,6 +70,6 @@ At the end the output stack holds the answer of $B$ for $f(x)$. By the reduction
 - **Mind the direction.** The questions of $A$ are turned into questions of $B$. An easy $B$ makes $A$ easy. An easy $A$ says nothing about $B$.
 - **Read the other way round:** if $A$ is not in P, then $B$ is not in P. That is the same theorem, and [our tests](ref:paper-reduction-test) have it. The theorem names no question that is outside P.
 - **“Easy” is a word about growth.** A limit such as $n^{100}$ counts as polynomial, and no real computer could wait for it.
-- **The reduction must be quick.** If any function were allowed as $f$, it could find the answer of $A$ itself.
+- **The reduction must be quick.** Suppose that $f$ may be slow. Take for $B$ the easy question from above: is the first bit a 1? Now let $f$ do all the work. It finds the answer of $A$ by itself, and writes 1 for yes and 0 for no. $B$ is easy, but that says nothing about $A$: the hard work is hidden in $f$.
 
 GitHub Copilot proved the parts up to the point where $F$ hands over, with the limit for the length. Claude proved the rest.
