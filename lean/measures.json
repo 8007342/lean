@@ -41,9 +41,9 @@
     "uses": "Here, in this project, the obligations are the lemmas of a proof, and the checker is Lean's kernel: CentiLEAN is CentiCOLON where a closed obligation is a lemma Lean has accepted. That is the one place where the hypothesis that a pass means the property holds is true by construction."
   },
   "centilean": {
-    "lead": "CentiLEAN is CentiCOLON applied to the search for a proof: the obligations are lemmas, closing one means that Lean's kernel accepted it, and the record says what is proved, what is open, what turned out to be false, and what it cost. It decides which lemma to try next, when a plan is dead, and when to stop.",
+    "lead": "CentiLEAN keeps track of the search for a proof, lemma by lemma. A lemma is a small statement that the proof needs. The record says which lemmas are proved, which are open, which turned out to be false, and what each one cost. A lemma counts as proved only when Lean's kernel, the small program that checks every step, has accepted it. From the record, CentiLEAN decides which lemma to try next, when a plan is dead, and when to stop.",
     "origin": [
-      "It comes from the numeric methods of the Tillandsias methodology, through CentiCOLON. There the obligations are requirements of code and a check is a test, which can pass while the property fails. In a proof the check is the kernel, so a closed lemma is closed for good.",
+      "The idea comes from CentiCOLON, our count of what is still owed in a program. It is part of the Tillandsias methodology, the way of working behind this project. What is owed is called an obligation. In code an obligation is a requirement, and its check is a test, which can pass while the property fails. In a proof the obligations are the lemmas and the check is the kernel, so a closed lemma is closed for good.",
       "What CentiLEAN adds is the shape of a proof search. A goal can be reached by several plans, and one working plan is enough; a plan needs all of its lemmas, and one false lemma ends it. Goals are “or” nodes and plans are “and” nodes, as in a game tree."
     ],
     "uses": [
@@ -53,7 +53,12 @@
     ],
     "engine": [
       "A chess engine like Stockfish has two parts: an evaluation of a position, today a small neural network (NNUE), and a search that looks moves ahead and backs the values up the tree. Its centipawn was once a hundredth of a pawn; since the evaluation became a network, 100 centipawns has been re-anchored to an outcome: an even chance of winning, fitted on millions of games.",
-      "A proof search has the same two parts. The evaluation is the estimate of how hard a lemma is, from a model or from the closeness of search hits. The search decides which lemma to open next and backs results up the AND/OR tree. Iterative deepening becomes a growing budget per lemma; quiescence becomes attacking a lemma with cheap automation before estimating it; the transposition table becomes results kept by the hash of a statement.",
+      "A proof search has the same two parts. The evaluation is the estimate of how hard a lemma is, from a model or from the closeness of search hits. The search decides which lemma to open next and carries the results up the tree of goals and plans. Three tricks of chess engines have a counterpart here:",
+      [
+        "A chess engine searches a few moves deep, then searches again, deeper. This is called iterative deepening. Here each lemma gets a small budget first, and a larger one later.",
+        "A chess engine plays out the captures before it scores a position. This is called quiescence search. Here cheap automatic tools attack a lemma before anyone estimates how hard it is.",
+        "A chess engine remembers the positions it has seen, in a transposition table. Here each result is kept under a fingerprint of its statement, so the same lemma is not proved twice."
+      ],
       "Where the analogy breaks is just as useful. Nobody chooses our worst lemma against us: it was true or false before we looked, so the number measures our ignorance, not an opponent. There is no pass move. And a value learned from millions of games needs millions of outcomes, which a proof search does not have, so CentiLEAN shows counts and never a probability."
     ]
   },
