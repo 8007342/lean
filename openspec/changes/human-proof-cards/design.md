@@ -251,6 +251,18 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `mixture` | | A board with 3 rows and 2 columns, covered by one flat and two upright bars |
 | `tones` | | The 6 by 6 board in 4 slanting colours, how often each occurs, and one bar |
 | `cutoff` | | A larger board after cutting off strips, with the colours in the corner that is left |
+| `fourways` | | A peg with four neighbours, and the four squares where it could land |
+| `nojump` | | A jump that is allowed, one over an empty square, and one onto a peg |
+| `onejump` | | Three squares before and after a jump |
+| `army` | | The 20 pegs of `Moves.lean`, with the numbers of the rows and the line |
+| `game` | `show`: `twenty` or `row_two` | A game read from `Moves.lean` and played move by move. A strip of boards that the reader moves sideways, without a script; on paper it wraps |
+| `weighing` | | The weights 1, g, g², … around a square on row 5, and a jump that costs nothing |
+| `onemove` | | A pile before and after one move, with the limit for this move and for the next one |
+| `gametree` | | All games from 4 coins as a tree. Each box says if the player to move can force a win |
+| `firsttakes` | | The first moves from 4 coins, and to take all 4, which is not allowed |
+| `placelist` | | The list of the Fibonacci numbers with their places, and the split of 12 |
+| `whowins` | | The piles with 2 to 13 coins, who can force a win, and the Fibonacci numbers |
+| `wholegame` | | A strip of boards: one game from 12 coins in which the first player always takes the smallest part |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

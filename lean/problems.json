@@ -2278,6 +2278,93 @@
       }
     },
     {
+      "id": "conway-soldiers",
+      "title": "Conway’s soldiers",
+      "status": "statement",
+      "latex": "\\text{pegs reach row } 4, \\text{ and never row } 5",
+      "source": "J. H. Conway, 1961; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/ConwaySoldiers.lean",
+      "notes": "The definition of the game is ours, in lean/LeanBoard/Defs/Soldiers.lean. An army is a finite set of squares. Row 0 is the first row below the line. The games for the rows 1 to 4 are in lean/LeanBoard/Soldiers/Moves.lean, and the weights are in Weights.lean.",
+      "decl": "Soldiers.conway_soldiers",
+      "module": "ConwaySoldiers",
+      "plain": "Put pegs on graph paper, below a line. A peg jumps over a neighbour onto the empty square behind it, and the jumped peg is taken away. With 20 pegs one can reach the fourth row above the line. No army of pegs, however large, ever reaches the fifth.",
+      "known": "J. H. Conway, 1961. The year is from a paper by Bell, Hirschberg and Guerrero-Garcia, who cite a personal message of John Beasley. We did not find a paper by Conway himself on it.",
+      "elsewhere": {
+        "formal": "none",
+        "searched": "2026-12-27",
+        "text": "Both halves were proved in Isabelle before us, by Vincent Bürgin in January 2022. That proof also covers armies without end. We found no proof in Lean. It is known that 2, 4, 8 and 20 are the smallest armies for the rows 1 to 4. We do not prove that part.",
+        "made": "Antigravity, an AI of Google, proposed it and sketched the known proof by weights. Claude, an AI of Anthropic, wrote the definition and proved it in Lean. Antigravity attacked both and found no gap.",
+        "links": [
+          {
+            "label": "The proof in Isabelle, by Vincent Bürgin",
+            "url": "https://github.com/Vuenc/Conways-Soldiers-Isabelle",
+            "note": "Rows 4 and 5. We read it at commit 6cd9073 and did not build it."
+          },
+          {
+            "label": "Bell, Hirschberg and Guerrero-Garcia, 2007",
+            "url": "https://arxiv.org/abs/math/0612612",
+            "note": "On the smallest armies. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/soldiers-attack.md",
+            "note": "Verdict: sound. It built the files and tried seven more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fibonacci-nim",
+      "title": "Fibonacci Nim",
+      "status": "statement",
+      "latex": "\\text{the first player wins from } n \\text{ coins} \\iff n \\text{ is no Fibonacci number}",
+      "source": "M. J. Whinihan, 1963; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/FibonacciNim.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/FibonacciNim.lean. “Can force a win” is defined step by step. That this means a winning plan is proved in lean/LeanBoard/FibNim/Link.lean. The game itself, for every limit, is in lean/LeanBoard/FibNim/Game.lean.",
+      "decl": "FibonacciNim.fibonacci_nim",
+      "module": "FibonacciNim",
+      "plain": "Two players take coins from a pile in turn. One may take at most twice as many as the other just took, and the first move must leave a coin. Whoever takes the last coin wins. The first player can force a win exactly if the number of coins is no Fibonacci number.",
+      "known": "M. J. Whinihan, 1963. We could not open that paper, and know it from a paper by Larsson and Rubinstein-Salzedo. The game is said to be an invention of R. E. Gaskell.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "It was proved in Lean before us, in Meta’s project atlas-lean, merged on 18 December 2026. That proof covers every limit for the first move, and names the winning move. The sentence about Fibonacci numbers follows from it in one short step. Ours states that sentence, and proves that “can force a win” means a winning plan.",
+        "made": "Antigravity, an AI of Google, proposed it and proved it in Lean. Claude, an AI of Anthropic, attacked that proof and found no gap. Claude then wrote the definitions and the proof about plans. Antigravity attacked these and found no gap.",
+        "links": [
+          {
+            "label": "The theorem in Lean, in atlas-lean",
+            "url": "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/GameTheory/FibonacciNim.lean",
+            "note": "isP_iff_threshold and take_least_wins. We read it and did not build it."
+          },
+          {
+            "label": "Larsson and Rubinstein-Salzedo",
+            "url": "https://arxiv.org/abs/1410.0332",
+            "note": "“Grundy values of Fibonacci nim”. It proves the theorem and names Whinihan. We read it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/games-prior-art.md",
+            "note": "Where we looked, and what we could not open."
+          },
+          {
+            "label": "The attack on the proof, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack.md",
+            "note": "Verdict: it stands."
+          },
+          {
+            "label": "The attack on the definitions, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/fibonacci-nim-attack-2.md",
+            "note": "Verdict: sound. It built the files and tried eight more checks in Lean."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",
