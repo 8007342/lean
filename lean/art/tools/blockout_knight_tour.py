@@ -111,7 +111,7 @@ def build():
     bpy.data.objects['tla-body'].rotation_euler.x += 0.24
     print('hands left', [Y.reach(s, k + Vector((s * 0.165, 0.06, 0.07))) for s in (-1, 1)])
     Y.dress(COAT)
-    Y.look_down(4)
+    Y.look_down(-10)
     for s in (-1, 1):
         F.blob(f"mitt{s}", bpy.data.objects[f"tla-hand{s}"], (0, -0.012, -0.025), (0.062, 0.05, 0.072), MITT)
     C.mac((CX - half - 0.21, k.y - 0.10, 0.0), 0.44, facing=62, aim_r=(74, 0, 0), aim_l=(74, -14, 0), mood="happy")

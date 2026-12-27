@@ -165,7 +165,7 @@ def build():
     C.tla((hx, CY + half + 0.16, 0), 1.16, facing=0, tail=100)
     bpy.data.objects["tla-body"].rotation_euler.x += math.radians(22)
     Y.apron((0.86, 0.74, 0.50), (0.92, 0.82, 0.62), hem=(0.78, 0.42, 0.26))
-    Y.look_down(-3)
+    Y.look_down(-14)
     print("hands left", [Y.reach(s, (hx + s * 0.13, hy + 0.36, 0.33)) for s in (-1, 1)])
     for s in (-1, 1):
         S.capsule(f"handle{s}", (hx + s * (r - 0.01), hy + 0.03, 0.205), Y.world(f"tla-hand{s}") + Vector((0, 0.02, -0.03)), 0.014, (0.55, 0.36, 0.20))

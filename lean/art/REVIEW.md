@@ -95,3 +95,16 @@ Files: `lean/art/<theme>/hero/`. Not painted. In all four the head is turned up 
 5. What I doubt: in `kings` the ribbons to the near posts leave the camera at a steep angle, so their pennants look short. In `bricks` the last brick hides most of its gap.
    In `bricks` one sees only the lower part of the arcade.
 6. Your wish for the older two, `knight-tour` and `l-tiles`: I will turn the heads up there as well, after the last three themes.
+
+## 27 December 2026, `hidden-orchard-squares`, `lattice-polygons`, `anning-erdos`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. With these, all 13 heroes of the list have a layout. **`knight-tour` and `l-tiles` again**: the heads are turned up, and the smiles are seen.
+
+1. `hidden-orchard-squares`, must be true: straight rows and equal gaps, **yes**. The cord meets a nearer tree first, **yes**, four of them. Exactly four tags, **yes**.
+   **The picture is to scale.** It has the real orchard of 15 by 21 trees. The program looks for hidden squares of 2 by 2 and finds only the one at (14, 20). The four tagged trees have the common
+   divisors 2, 5, 7 and 3. So the caption "The picture is not to scale" in the inventory is no longer right. I left it for you to change.
+2. `lattice-polygons`, must be true: equal gaps, **yes**. All four corners on crossings, three gaps and one gap, **yes**: it is the square of the statement, moved. The octagon does not lie on the net, **yes**.
+   What I chose: Mācron holds the octagon on a long handle, for he is too small to lift it to the face of Tlatoāni. The octagon is computed, and it is in the overlay.
+3. `anning-erdos`, must be true: all pegs on one line, **yes**. The chain ends at two pegs, **yes**: six links, and the distance is 6. The triangle has the sides 3, 4 and 5 in the same unit, **yes**.
+4. What I doubt: in `hidden-orchard-squares` the tags are small, about 15 pixels wide, because the real square is far away. In `lattice-polygons` the octagon hides a part of the gills.
+   In `anning-erdos` the triangle is only three pegs; a thin string round them would show it better, if you want one.
