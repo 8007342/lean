@@ -49,13 +49,13 @@
 <p>Check it at: <a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness">Navier–Stokes existence and smoothness on Wikipedia</a>. <a href="#elsewhere">All references</a>.</p></li>
 <li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
 <p>Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p>Other Lean proofs: BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<p>Other Lean proofs: BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force. In the system HOL Light, John Harrison proved how the equations change in three dimensions. His theorem lets space and time be stretched separately. It does not speak of the energy. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
 <li class="yes"><h3>What Lean checked</h3>
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>38e353c3859e96399b4ade71cfef28979791eff884297a63759bbc30500b6965</code></dd></div>
 <div><dt>Fingerprint of the definitions in NavierStokes.lean (SHA-256)</dt><dd><code>812fffabb24feca79c5ddbeeded36d8bc685e1cbb241e706d4877a7e02d857f9</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 04:38 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 04:56 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -290,9 +290,10 @@
 <section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
 <p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
 <p><strong>Made here.</strong> Stated and proved here by one cloud agent (Claude), with the warm Lean server of this project.</p>
-<p><strong>Elsewhere.</strong> BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force.</p>
+<p><strong>Elsewhere.</strong> BlowupZoo proves the scaling law in Lean in three dimensions, also with an outside force: the equations (dilate_residual) and the energy (kineticEnergy_dilate). Ours covers every dimension, so also the plane, but no force. In the system HOL Light, John Harrison proved how the equations change in three dimensions. His theorem lets space and time be stretched separately. It does not speak of the energy.</p>
 <p class="small">Searched on 27 December 2026.</p>
 <h3>References</h3><ul class="refs"><li><a href="https://github.com/lean-dojo/BlowupZoo/blob/1345df2c00b722db6dff6637e4653dbc3e3f56f7/NavierStokes/Relax/Scaling.lean#L616">BlowupZoo: Scaling</a>. The three-dimensional law. We read the statement in the source and did not build it.</li>
+<li><a href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_scaling.ml#L252">HOL Light: NS_RESIDUAL_AFFINE</a>. The equations only, in three dimensions. Our law is one case. Public since 29 October 2026. Found by Antigravity, an AI agent. We read the statement and did not run it.</li>
 <li><a href="https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness">Navier–Stokes existence and smoothness on Wikipedia</a>. Background on the problem and on the claims of 2026. Read in part.</li></ul></section>
 <section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
 <details class="file"><summary>The statement, in its own locked file </summary>

@@ -5,7 +5,7 @@ Claude reviews and merges.
 
 ## 1. The record
 - [x] 1.1 Copy the plan edges of swarm-1 from `lean/.lake/tmp-swarm` to `lean/journal/swarm-1/plans.jsonl` (first: the cache can vanish)
-- [ ] 1.2 New runs write the same file; `view` reads it. Test: the same counts with and without the cache
+- [x] 1.2 New runs write the same file; `view` reads it. Test: the same counts with and without the cache
 - [x] 1.3 `view` counts orphans on their own line
 
 ## 2. Live work
