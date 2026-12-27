@@ -41,7 +41,7 @@ function boxes(_, lean) {
 // ---- the wind, and what is left without it ------------------------------------------------------------
 const YS = upTo(13).map((i) => i / 12), Y = (y) => 138 - 112 * y;
 // One column: a name, the line for the speed 0, and at each height an arrow or a bar as long as f says.
-function column(x0, name, f, unit, { cls = 'line thick', bar = false, middle = x0 } = {}) {
+export function column(x0, name, f, unit, { cls = 'line thick', bar = false, middle = x0 } = {}) {
   const X = (v) => x0 + unit * v;
   return text(middle, 14, name) + lineTo([[x0, Y(0)], [x0, Y(1)]], 'line dash') + `<path class="off" d="${upTo(65).map((k) => `${k ? 'L' : 'M'}${n1(X(f(k / 64)))} ${n1(Y(k / 64))}`).join(' ')}"/>`
     + YS.filter((y) => Math.abs(f(y)) * unit > 1).map((y) => (bar ? lineTo([[x0, Y(y)], [X(f(y)), Y(y)]], cls) : arrow([x0, Y(y)], [X(f(y)), Y(y)], cls))).join('');
