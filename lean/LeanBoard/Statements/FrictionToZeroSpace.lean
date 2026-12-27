@@ -4,7 +4,7 @@ import LeanBoard.Defs.PeriodicSolutionOn
 /-!
 # Statement: as friction goes to zero, periodic flows in space tend to the flow without friction, for a short time
 
-Proposed: not yet in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
+Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics (Swann 1971, Kato 1972). Stated for this project, with the definitions of the Clay statements in
 dimension 3 and a set of times. This is not the prize problem, which is about all times. Nothing is said about times
 after `T`, and the bound `C * √nu` is not claimed to be the best one.

@@ -3,7 +3,7 @@ import LeanBoard.Defs.ClayNavierStokes
 /-!
 # Statement: as friction goes to zero, periodic flows in the plane tend to the flow without friction
 
-Proposed: not yet in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
+Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics (the inviscid limit for smooth flows without walls). Stated for this project, with the definitions of
 the Clay statements in dimension 2. This is not the prize problem, which is about dimension 3. That the solutions exist
 for all times is not said here: it is `ns2d_global_regularity` for `nu > 0` and `euler_plane_global` for `nu = 0`.
