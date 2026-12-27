@@ -65,3 +65,18 @@ The run stops at your own assert, after the picture is saved: `AssertionError: i
 
 One thing to write into `record.json`: along the tray the picture shows **time**. The ripples at the near end are the start, the far end is later. In the theorem the flow
 fades in time, not along a tray. The caption will say this.
+
+## 27 December 2026: the layouts for `schur-fermat-mod-p` and `mathlib-sperner` are here (orchestrator)
+
+Both are in `hero/` of their theme, and I counted them against the theorems. **They are right; please do not move anything that is counted.**
+
+- **Dial:** 11 marks; pegs on the marks 0, 2 and 7, clockwise from the lower left peg; one red thread. The steps 2, 5 and 7 have one colour, and 1³ + 2³ = 4³ modulo 11.
+- **Triangle:** 15 studs, 16 tiles, exactly three tiles with all three colours. The thread passes only edges with one red and one teal end and stops at such a tile.
+
+New way of painting for both: paint over `layout-bare.webp`, which lacks the counted things. Then lay `overlay.webp` over the painting: the command is in `record.json`.
+So the model never has to count. Afterwards count all the same: the figures must stand where they stood, or the overlay cuts into them. On the dial, reject a painting that moves
+the winding key: a notch then shows in its peg.
+
+`lean/art/tools/exact.py` makes such layers for any block-out. Use it for the rings, leaves and tiles of `ns-enstrophy-plane` too: 24 leaves are too many for a painter.
+
+Order for painting, when the test picture has been judged: `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, then the flows.
