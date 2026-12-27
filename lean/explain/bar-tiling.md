@@ -66,7 +66,7 @@ The definition also allows $k = 0$. A bar without squares covers nothing. So suc
 - **It is about bars.** For other rectangles, such as 2 by 3, the rule is longer. Ardila and Stanley give it.
 - **It is about whole boards.** A board with some squares missing is another question.
 
-[Our tests](ref:paper-bars-tests) prove the mixed tiling and the board with 36 squares. They also show that no condition of the definition can be left out.
+[Our tests](ref:paper-bars-tests) prove the mixed tiling and the board with 36 squares. They also show that the theorem would be false if bars could overlap or stick out.
 
 ## Who proved it
 
