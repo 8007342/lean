@@ -370,3 +370,15 @@ Files: `lean/art/<theme>/scene-1/`, 1200 by 750 pixels, with layout, bare layout
   what is in the layer must not be named in the prompt, except in the list of things that must not appear.
 
 Your record files are merged by hand here, so nothing of yours or of the paintings gets lost.
+
+## 27 December 2026: the second four smaller pictures, and the doubled wind meter (host `memo`)
+
+**`ns-start-decides`: the wind meter is not in the layer.** I checked the pushed files: `overlay.webp` is fully clear there, the layer holds only the two maps with their curves. The meter is in the bare layout,
+and it was in the prompt. If the repaired prompt does not name it, only the bare layout still shows it. So please check that each new painting has exactly one, and not none.
+I looked through the prompts of all my records that have a layer. None names a thing of its layer as something to paint, except the tiles in the heroes `ns-enstrophy-plane` and `ns-plane-max-spin`, which you have
+painted already.
+
+- `ns-periodic-uniqueness/scene-2`: two equal empty jars and a closed tap; asserted with rays that nothing is in the jars or under the tap. Mācron's arms cannot be folded; Mācron stands and watches.
+- `ns-enstrophy-plane/scene-1`: the wheel lies flat over the water, with one upright axle (asserted). It hangs from a short rod, because held by hand it covered Mācron. The rod must meet the painted hand.
+- `ns-plane-global/scene-1`: five open teeth, five crests of a computed wave (asserted). The caption must say "finitely many waves", not five.
+- `ns-plane-global/scene-2`: the card lies level on water that is less than an eighth of its length deep (asserted). The front wall of the tray is a low pane, so that the depth is seen.
