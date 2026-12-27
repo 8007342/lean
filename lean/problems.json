@@ -2546,6 +2546,57 @@
       }
     },
     {
+      "id": "knight-tour",
+      "title": "Knight’s tours",
+      "status": "statement",
+      "latex": "1 \\le m \\le n:\\quad \\text{closed tour} \\iff m n \\text{ even},\\; m \\notin \\{1, 2, 4\\},\\; (m, n) \\notin \\{(3, 4), (3, 6), (3, 8)\\}",
+      "source": "A. J. Schwenk, 1991, for closed tours; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/KnightTour.lean",
+      "notes": "The definitions are ours, in lean/LeanBoard/Defs/KnightTour.lean: a knight’s move, a tour, and a closed tour. The proof is in lean/LeanBoard/Knight/. Tour.lean has the colours, Glue.lean joins two tours, and Large.lean has the boards from 5 by 5 on. Cycle.lean has the boards without a closed tour, and All.lean the whole answer.",
+      "decl": "KnightTour.knight_tour",
+      "module": "KnightTour",
+      "plain": "A knight visits every square of a board exactly once. If it can then go back to its first square, the tour is closed. There is a closed tour on every board, except in these cases: the number of squares is odd, the shorter side is 1, 2 or 4, or the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour, closed or not. If the number of squares is odd, every tour starts and ends on the colour of the corner.",
+      "known": "The answer for closed tours is Schwenk’s theorem: A. J. Schwenk, 1991. We could not open his paper. We compared our words with a newer paper that quotes it, arXiv 1202.5291.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "On 27 December 2026 we found no proof in Lean of the first two parts of the theorem. The way to join two closed tours was in Lean before us, in the project KnightMove. Another project has one closed tour of 8 by 8. In Isabelle, Lukas Koller proved in 2022 that there are tours if both sides are at least 5. He joins two boards at the same squares as we do. We could not search inside all files of GitHub.",
+        "made": "Antigravity, an AI of Google, proposed the theorem for an odd number of squares. Claude, an AI of Anthropic, wrote the definitions and proved the whole theorem. Antigravity attacked the part for sides from 5 on and found no gap. Its attack on the boards with fewer rows has not been reported yet.",
+        "links": [
+          {
+            "label": "Lukas Koller, “Knight’s Tour Revisited Revisited”, in Isabelle",
+            "url": "https://www.isa-afp.org/entries/Knights_Tour.html",
+            "note": "January 2022. A tour if both sides are at least 5, and a closed one if the number of squares is even. We read it and did not build it."
+          },
+          {
+            "label": "KnightMove, in Lean",
+            "url": "https://github.com/matheus-fsc/KnightMove",
+            "note": "The exchange of two steps that joins two closed tours, 24 December 2026. It does not show that large boards have a tour. We read it and did not build it."
+          },
+          {
+            "label": "knights-tour-bounds, in Lean",
+            "url": "https://github.com/nmamano/knights-tour-bounds",
+            "note": "One closed tour of 8 by 8, and facts about its turns and crossings. We read it and did not build it."
+          },
+          {
+            "label": "The theorem, quoted in arXiv 1202.5291",
+            "url": "https://arxiv.org/abs/1202.5291",
+            "note": "Theorem 1.1 there is the answer for closed tours. We opened it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/boards-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AE is about knight’s tours."
+          },
+          {
+            "label": "The attack on the proof, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/knight-attack.md",
+            "note": "Verdict: it stands. It covers the part for sides from 5 on."
+          }
+        ]
+      }
+    },
+    {
       "id": "polya-vinogradov",
       "title": "The Pólya–Vinogradov inequality",
       "status": "statement",

@@ -2458,6 +2458,49 @@
    ]
   },
   {
+   "id": "knight-tour",
+   "subject": "Games",
+   "level": "school",
+   "know": "how a knight moves in chess, and what an even number is",
+   "words": "A knight’s tour visits every square of a board exactly once. In a closed tour one more move leads back to the start. Let the shorter side have m squares and the longer one n. There is a closed tour, except if m times n is odd, if m is 1, 2 or 4, or if the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour. If the number of squares is odd, every tour starts and ends on the colour of the corner.",
+   "bridge": "A square is a pair: its row and its column, both counted from 0. A tour is the list of the squares in the order of the visit.",
+   "shows": "What is claimed, in three parts",
+   "tex": "\\text{closed tour} \\Leftrightarrow \\text{not in the list} \\;\\land\\; m, n \\ge 5 \\Rightarrow \\text{tour} \\;\\land\\; mn \\text{ odd} \\Rightarrow \\text{ends on the corner’s colour}",
+   "lines": [
+    [
+     "theorem knight_tour :",
+     "The claim has no conditions of its own. It has three parts:"
+    ],
+    [
+     "(∀ m n, 1 ≤ m → m ≤ n → ((∃ L, IsClosedTour m n L) ↔",
+     "for a board with $m$ rows and $n$ columns, $m$ at most $n$, there is a closed tour exactly if"
+    ],
+    [
+     "¬ (Odd (m * n) ∨ m = 1 ∨ m = 2 ∨ m = 4 ∨ (m = 3 ∧ (n = 4 ∨ n = 6 ∨ n = 8))))) ∧",
+     "none of these holds: the number of squares is odd, $m$ is 1, 2 or 4, or the board is 3 by 4, 3 by 6 or 3 by 8;"
+    ],
+    [
+     "(∀ m n, 5 ≤ m → 5 ≤ n → ∃ L, IsTour m n L) ∧",
+     "if both sides are at least 5, there is a tour, closed or not;"
+    ],
+    [
+     "∀ m n L, Odd (m * n) → IsTour m n L → ∀ s, L.head? = some s ∨ L.getLast? = some s → Even (s.1 + s.2)",
+     "and if the number of squares is odd, the first and the last square of every tour have the colour of the corner: row plus column is even."
+    ]
+   ],
+   "traps": [
+    "The first part asks for $m \\le n$. This leaves nothing out, because rows and columns may be exchanged.",
+    "The board with one square has a tour, but no closed one. A knight cannot move from a square to itself.",
+    "Rows and columns are counted from 0. So the corner is the square $(0, 0)$.",
+    "The second part is about tours that need not be closed."
+   ],
+   "weak": [
+    "It does not say which boards with a side below 5 have a tour that is not closed.",
+    "It does not count the tours.",
+    "The answer for closed tours is known since 1991."
+   ]
+  },
+  {
    "id": "anning-erdos",
    "subject": "Discrete geometry",
    "level": "school",
@@ -2607,6 +2650,9 @@
   "Kings:IsLeague": "No team has beaten itself. Of every two different teams, exactly one has beaten the other. So every two teams have one result, and nobody drew.",
   "Kings:IsKing": "For every other team $t$: team $k$ has beaten $t$, or $k$ has beaten some team $m$ that has beaten $t$.",
   "Kings:IsChampion": "Team $c$ has beaten every other team.",
-  "Kings:wins": "The number of teams that team $a$ has beaten. For an infinite number of beaten teams this is 0, but the claim is about finitely many teams."
+  "Kings:wins": "The number of teams that team $a$ has beaten. For an infinite number of beaten teams this is 0, but the claim is about finitely many teams.",
+  "KnightTour:KnightMove": "From the square $s$ to the square $t$ the row changes by 1 and the column by 2, or the row changes by 2 and the column by 1.",
+  "KnightTour:IsTour": "All squares of the list are on the board with $m$ rows and $n$ columns, each square of the board is in the list exactly once, and each step is a knight’s move.",
+  "KnightTour:IsClosedTour": "The list is a tour, it has a first and a last square, and a knight’s move leads from the last one back to the first."
  }
 }
