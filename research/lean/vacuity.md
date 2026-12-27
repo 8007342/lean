@@ -63,7 +63,8 @@ statement says what its title says.
 1. The sum in `Erdos269` starts at `n = 0` in Lean, with the term `1/1`, while its description starts at `n = 1`. So Lean's sum is
    1 more. That does not change whether it is irrational. The definition is copied from formal-conjectures and stays.
 2. The condition `x ≠ 0` in `FermatRightTriangle` is not needed: `x = 0` gives `-y⁴ = z²`, which forces `y = z = 0`. A condition too
-   many makes the statement a little weaker than it could be, not empty. This was seen by hand; there is no Lean proof of it here.
+   many makes the statement a little weaker than it could be, not empty. There is no Lean proof of it
+   here, but there is one elsewhere: `not_fermat_4_minus`, by joelcanary (19 November 2026), asks only that `y` and `z` are not 0.
 3. For flows of infinite energy, such as periodic ones, the energy part of `NavierStokesScaling` reads `0 = 0`. Its
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
