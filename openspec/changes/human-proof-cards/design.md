@@ -165,6 +165,9 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `wind` | `show`: `start` or `later` | Sliding layers with a wind: the start, its mean and the difference; or the flow at a later time minus that mean, and the square of it, with the total |
 | `fades` | | The factor of the Lean over time for three viscosities, one of them 0, and a table with its root |
 | `stripes` | | Wide stripes, whose total is on the bound at every time, and finer stripes, which fade faster. It refuses a factor in the Lean that is too small, or that is not reached |
+| `windy` | | The same layers without wind and with it, and the integral of the squared speed for both |
+| `cubed` | | The time E / (2ν³), with the numbers read from the Lean, as a curve and a table for four viscosities |
+| `early` | | For two viscosities, a line of time: the part where trouble is not excluded, and the part where it cannot begin |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

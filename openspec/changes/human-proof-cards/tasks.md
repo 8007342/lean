@@ -28,6 +28,7 @@
 - [x] 2b.10 Cards and pictures for flows that are the same at every height: `lift`, `heights`
 - [x] 2b.11 Cards and pictures for reductions between decision problems: `rewrite`, `reduce`, `ways`
 - [x] 2b.12 Cards and pictures for a flow that comes to rest: `boxes`, `wind`, `fades`, `stripes`
+- [x] 2b.13 Cards and pictures for trouble that can only come early: `windy`, `cubed`, `early`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

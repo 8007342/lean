@@ -1,11 +1,11 @@
-// node --test scripts/     The pictures about a flow that comes to rest: what they compute, what they refuse, that they fit.
+// node --test scripts/     The pictures about a flow that comes to rest and about early trouble: what they compute, what they refuse, that they fit.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { cardData } from './human-cards.mjs';
 import { cardPicture } from './human-pictures.mjs';
-import { factor, rateOf, resting, speed, stirring } from './pictures/rest.mjs';
+import { energy, factor, lastTime, rateOf, resting, speed, stirring } from './pictures/rest.mjs';
 import { ROOT } from './site-lib.mjs';
 import { guide, lean } from './site-review.mjs';
 
@@ -36,6 +36,15 @@ test('a Lean text with another factor, another mean or another box gets no pictu
 });
 test('the box has the sides where a coordinate is 0, in one, two and three directions', () => {
   assert.match(of('boxes').svg, /Of the 4 sides of the square, 2 belong to it\. Of the 12 edges of the cube, 3 do\./);
+});
+test('the time is E / (2ν³), read from the Lean, and the wind counts in E', () => {
+  near(energy(0), 0.5); near(energy(1), 1.5); near(energy(3), 9.5);
+  const { text } = of('early'), { a, k, at } = lastTime('early', text); assert.deepEqual([a, k], [2, 3]); near(at(1.5, 0.5), 6); near(at(1.5, 1), 0.75);
+  assert.match(of('cubed').svg, /For ν = 0\.1 it is 750\. For ν = 0\.01 it is 750 000\./); assert.match(of('cubed').svg, /half the viscosity the time is 8 times as long/); assert.match(of('early').svg, /from 0 to 0\.75, .* from 0 to 6, /);
+  // Another Lean gives another picture, or none.
+  assert.match(cardPicture({ type: 'cubed' }, text.replace('nu ^ 3', 'nu ^ 2')), /half the viscosity the time is 4 times/);
+  for (const type of ['cubed', 'early']) { assert.throws(() => cardPicture({ type }, text.replace('^ 3) < T', '^ 3) ≤ T')), /not in this Lean/); assert.throws(() => cardPicture({ type }, text.replace('‖u₀ x‖ ^ 2', '‖u₀ x‖')), /not in this Lean/); }
+  assert.throws(() => cardPicture({ type: 'early' }, text.replaceAll('(Ico 0 T)', '(Icc 0 T)')), /not in this Lean/); assert.throws(() => cardPicture({ type: 'windy' }, text.replace('‖u₀ x‖', '‖u₀ x - m‖')), /not in this Lean/);
 });
 test('each picture is only for its own Lean, every type is on a card, and nothing leaves the drawing', () => {
   assert.deepEqual([...new Set(drawn.map((x) => x.p.type))].sort(), Object.keys(resting).sort());
