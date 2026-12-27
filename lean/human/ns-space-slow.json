@@ -1,0 +1,513 @@
+{
+ "id": "ns-space-slow",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "The start: basic conditions",
+   "math": "[[c|Two conditions]] on the start $u_0$: [[a|its divergence is 0 at every point,]] and [[b|it is smooth: it has derivatives of every order.]]",
+   "lean": {
+    "from": "InitialVelocityCondition",
+    "mark": {
+     "a": "∀ x, divergence u₀ x = 0",
+     "b": "ContDiff ℝ ∞ u₀",
+     "c": ": Prop [[where]]"
+    }
+   },
+   "explain": "`u₀` gives a velocity at each point of space. `where` begins the list of conditions, and all of them must hold. `ContDiff ℝ ∞ u₀` says that $u_0$ has derivatives of every order $1, 2, 3, \\dots$, all continuous.",
+   "picture": {
+    "type": "flow",
+    "f": "squeeze"
+   },
+   "miss": [
+    {
+     "words": "∞",
+     "text": "`∞` means “of every order”. It does not ask that $u_0$ is the sum of its power series.",
+     "here": "Clay’s text writes $C^\\infty$ here."
+    }
+   ],
+   "ask": "Must u₀ have divergence 0 at every point and derivatives of every order, and nothing more?"
+  },
+  {
+   "kind": "definition",
+   "title": "The start of a periodic flow",
+   "math": "[[a|$u_0$ is smooth with divergence 0,]] and [[b|it repeats with period 1 in every direction.]]",
+   "lean": {
+    "from": "InitialVelocityConditionPeriodic",
+    "mark": {
+     "a": "InitialVelocityCondition u₀ where",
+     "b": "isOnePeriodic : [[IsOnePeriodic u₀]]"
+    }
+   },
+   "explain": "`extends` means “and all the conditions of”: divergence 0 and derivatives of every order. `IsOnePeriodic u₀` says that $u_0(x + e_i) = u_0(x)$ for every $x$ and every direction $i$.",
+   "picture": {
+    "type": "tiles",
+    "show": "start"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic u₀",
+     "text": "Nothing is asked here about small values far away.",
+     "here": "A flow that repeats does not become small far away, unless it is 0. Clay’s text also drops that condition for periodic flows."
+    }
+   ],
+   "ask": "Is a periodic start asked to be smooth, to have divergence 0 and to repeat, with no decay?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t \\ge 0$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p + f$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "derivWithin (v x ·) (Set.Ici 0) t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ≥ 0,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) (Set.Ici 0) t",
+     "text": "`derivWithin … (Set.Ici 0)` looks only at times from 0 on.",
+     "here": "At $t = 0$ it is the derivative from the right. For $t > 0$ it is the usual derivative."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "common": "derivative-when-none-is-zero",
+     "here": "The same definition also asks that $v$ is smooth for $t \\ge 0$. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$]] [[c|$+\\, f$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x",
+     "c": "+ f x t"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$, and `f x t` is the force.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, plus the force?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time $t \\ge 0$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ≥ 0, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ≥ 0, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times t ≥ 0, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[c|A solution must also satisfy this:]] [[a|the velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times [0, \\infty)$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)",
+     "c": ": Prop [[where]]"
+    }
+   },
+   "explain": "`where` begins the list of conditions, and all of them must hold. `ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `Set.univ ×ˢ Set.Ici 0` holds the pairs of any place and any time from 0 on, with 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (Set.univ ×ˢ Set.Ici 0)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (Set.univ ×ˢ Set.Ici 0)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "NavierStokesExistenceAndSmoothness",
+     "text": "The name speaks of existence, but this is only a condition on a given $v$ and $p$.",
+     "here": "It says when $(v,p)$ counts as a solution. It does not say that there is one."
+    },
+    {
+     "words": "ContDiffOn ℝ ∞ (↿p)",
+     "text": "This list has $v$ and $p$, and does not name the force.",
+     "here": "For $t \\ge 0$ the equation gives $f$ from $v$ and $p$. So a solution can only exist where $f$ is smooth too."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, up to and including the time 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "A periodic solution",
+   "math": "[[c|$(v,p)$ is a smooth solution,]] and at every time $t \\ge 0$ [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothnessPeriodic",
+    "mark": {
+     "a": "∀ t ≥ 0, IsOnePeriodic (v · t)",
+     "b": "∀ t ≥ 0, IsOnePeriodic (p · t)",
+     "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where"
+    }
+   },
+   "explain": "`extends` means “and all the conditions of”: the equation, divergence 0, the start $u_0$, and smoothness. `IsOnePeriodic (p · t)` says that the pressure at time $t$ repeats in every direction.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time t ≥ 0?"
+  },
+  {
+   "kind": "piece",
+   "title": "The viscosity",
+   "math": "Let $\\nu$ be [[a|a real number above 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{nu : ℝ} (hnu : 0 < nu)"
+    }
+   },
+   "explain": "`nu` is the viscosity $\\nu$: how strong the friction in the fluid is. `hnu` is only a name for the condition $0 < \\nu$.",
+   "picture": {
+    "type": "line",
+    "set": "ℝ",
+    "above": 0
+   },
+   "miss": [
+    {
+     "words": "0 < nu",
+     "text": "The sign is `<`, so $\\nu = 0$ is left out.",
+     "here": "Without viscosity these are the Euler equations. This theorem says nothing about them."
+    }
+   ],
+   "ask": "Is the claim for every viscosity above 0, however small, and not for 0 itself?"
+  },
+  {
+   "kind": "piece",
+   "title": "The start",
+   "math": "Let $u_0$ be [[a|a flow in space]] that is [[b|smooth, has divergence 0 and repeats with period 1 in every direction.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{u₀ : Space 3 → Space 3}",
+     "b": "(hu₀ : InitialVelocityConditionPeriodic u₀)"
+    }
+   },
+   "explain": "`Space 3 → Space 3` says: a vector in space at each point of space. `InitialVelocityConditionPeriodic` is the first condition on a start, and `hu₀` is only a name for it. A second condition follows on the next cards.",
+   "noPicture": "This card only names the kind of start, and the definition cards have its pictures.",
+   "miss": [
+    {
+     "words": "InitialVelocityConditionPeriodic",
+     "text": "The start repeats without end in every direction.",
+     "here": "This theorem says nothing about a flow in all of space that dies out far away."
+    }
+   ],
+   "ask": "Is the start a smooth flow in space that repeats, with divergence 0, and is it still free apart from that?"
+  },
+  {
+   "kind": "piece",
+   "title": "The box",
+   "math": "We integrate over [[a|the box $[0,1)^3$]] of side 1.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}"
+    }
+   },
+   "explain": "The curly brackets hold the points $x$ of space whose three coordinates are all in `Ico 0 1`. That is from 0 up to 1, with 0 and without 1.",
+   "noPicture": "The tiles we have are flat, and this box has three directions.",
+   "miss": [
+    {
+     "words": "∀ i, x i ∈ Ico (0 : ℝ) 1",
+     "text": "Each box has its left faces and not its right ones.",
+     "here": "So the boxes fill space without overlap. The flow is the same in each of them, and one box is enough."
+    },
+    {
+     "words": "∫ x in",
+     "text": "Lean gives the value 0 to an integral that does not exist.",
+     "here": "Here $u_0$ is smooth and the box is bounded. So the integral exists."
+    }
+   ],
+   "ask": "Is this a box of side 1 in all three directions, so that one period of the flow is counted once?"
+  },
+  {
+   "kind": "piece",
+   "title": "Steepness, not speed",
+   "math": "At each point $x$ we take [[a|the size of the gradient of $u_0$]] and [[b|square it.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "‖fderiv ℝ u₀ x‖",
+     "b": "fderiv ℝ u₀ x‖ [[^ 2]]"
+    }
+   },
+   "explain": "`fderiv ℝ u₀ x` is the derivative of $u_0$ at the point $x$: how the velocity changes from place to place. The double bars give the size of this linear map.",
+   "noPicture": "A drawing of a flow shows its speed, and this card is about differences of speed.",
+   "miss": [
+    {
+     "words": "fderiv ℝ u₀ x",
+     "text": "The speed itself is not measured.",
+     "here": "A wind that is the same everywhere has derivative 0, however fast it is. Adding such a wind to a flow changes nothing here."
+    },
+    {
+     "words": "‖fderiv ℝ u₀ x‖",
+     "text": "This size is the largest stretch of a unit vector, not the root of the sum of the squares of all nine partial derivatives.",
+     "here": "It is never larger than that root. So a start is covered too if the bound holds with the root. We argue this; Lean does not prove it here."
+    }
+   ],
+   "ask": "Does this measure how much the velocity changes from place to place, so that a fast uniform wind counts as 0?"
+  },
+  {
+   "kind": "piece",
+   "title": "The bound",
+   "math": "Assume that [[b|the integral of this square over the box]] is [[a|at most $\\nu^2$,]] the square of the viscosity.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "≤ nu ^ 2)",
+     "b": "(hslow : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u₀ x‖ ^ 2)"
+    }
+   },
+   "explain": "`∫ x in S, …` is the integral over the places $x$ in $S$. This total is what we call the steepness of the start. `hslow` is only a name for the condition. For $\\nu = 0.1$ the bound is $0.01$.",
+   "picture": {
+    "type": "implies",
+    "if": "the total for u₀ is at most ν²",
+    "then": "the theorem gives a solution",
+    "not": "the total for u₀ is above ν²"
+   },
+   "miss": [
+    {
+     "words": "‖fderiv ℝ u₀ x‖",
+     "text": "The condition is on the start $u_0$ only.",
+     "here": "Nothing is assumed about the flow at later times."
+    },
+    {
+     "words": "≤ nu ^ 2",
+     "text": "Above the bound the theorem says nothing.",
+     "here": "It does not say that such a flow breaks down. It does not say either that $\\nu^2$ is the best bound."
+    }
+   ],
+   "ask": "Is the bound asked of the start alone, and is a total of exactly ν² still allowed?"
+  },
+  {
+   "kind": "piece",
+   "title": "A solution for all times",
+   "math": "Then [[a|there are a velocity $v$ and a pressure $p$.]] They form [[c|a smooth periodic solution for all $t \\ge 0$, with the start $u_0$]] and [[b|with the force 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ v p,",
+     "b": "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ [[0]] v p",
+     "c": "[[NavierStokesExistenceAndSmoothnessPeriodic nu u₀]] 0 v p"
+    }
+   },
+   "explain": "`∃ v p` reads “there are $v$ and $p$”. It stands after $\\nu$ and $u_0$, so $v$ and $p$ may depend on them. After the long name come the viscosity, the start, the force, the velocity and the pressure.",
+   "picture": {
+    "type": "tiles",
+    "show": "flow"
+   },
+   "miss": [
+    {
+     "words": "NavierStokesExistenceAndSmoothnessPeriodic",
+     "text": "No end time stands in the statement.",
+     "here": "The definition asks for the equation at every $t \\ge 0$. So one $v$ and one $p$ serve for all times."
+    },
+    {
+     "words": "∃ v p",
+     "text": "This says that there is a solution. It does not say that there is only one.",
+     "here": "Adding a constant to $p$ gives another pressure that works, for example."
+    }
+   ],
+   "ask": "Is one velocity with one pressure claimed for all times t ≥ 0, without any outside force?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $\\nu > 0$, and let $u_0$ be a smooth flow in space with divergence 0 and period 1 in every direction.]] [[c|Let $\\int_{[0,1)^3} \\|\\nabla u_0(x)\\|^2\\,dx \\le \\nu^2$.]] [[b|Then there are smooth $v$ and $p$ on $\\mathbb{R}^3 \\times [0,\\infty)$, with period 1 in space.]] They satisfy $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p$ and $\\operatorname{div} v = 0$, and $v = u_0$ at time 0.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(hnu : 0 < nu)",
+      "(hu₀ : InitialVelocityConditionPeriodic u₀)"
+     ],
+     "c": "(hslow : (∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u₀ x‖ ^ 2) ≤ nu ^ 2)",
+     "b": "∃ v p, NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p"
+    }
+   },
+   "explain": "These are all the pieces together. If the total steepness of the start is at most $\\nu^2$, there is a smooth flow from it for all times. The Lean name of the theorem says “slow”, but the condition is not on the speed.",
+   "picture": {
+    "type": "implies",
+    "if": "the steepness of u₀ is at most ν²",
+    "then": "a smooth solution for all t ≥ 0",
+    "not": "the start is steeper than that"
+   },
+   "miss": [
+    {
+     "words": "hslow",
+     "text": "This is not the prize problem, which is about every start.",
+     "here": "For a steeper start this is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public, so others cannot check it yet."
+    }
+   ],
+   "ask": "Do our words say what the Lean says, for starts with little steepness only, and with no claim about others?"
+  },
+  {
+   "kind": "source",
+   "title": "Known for a long time",
+   "math": "Without force, a smooth periodic flow in space goes on for all times $t \\ge 0$ if its squared gradient at the start is small.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "Theorems of this kind are known as “small data”. A review of Jean Leray’s work of 1934 has one for flows in all of space. We read the review, and not his paper. A paper by Carlo Morosi and Livio Pizzocchero has one for periodic flows, with a number. A Lean project called theorem-b, by Konstantinos Tsantakos, has one too, with another condition. The words of this statement and the bound $\\nu^2$ are ours. The definitions come from a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Is this the theorem on small starts that you know for periodic flows, and can ν² be a true bound for it?",
+   "unsure": "If you do not know such a theorem, “Not sure” is the right answer."
+  }
+ ]
+}

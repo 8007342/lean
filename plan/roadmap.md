@@ -59,6 +59,7 @@ Candidates drawn from the research file. Check each is still needed before start
 14. **P and NP (Codex's proposal).** Agree on machine model, encoding and polynomial-time reductions together, and check that P is contained in
    NP, before any milestone about separating them. First step (Copilot has it, with Codex, on `work/4047-pnpc`): `research/lean/p-np-models.md`, what Mathlib has
    (`TuringMachine/Computable.lean`), what others chose, and draft definitions that compile, clearly marked as drafts. Both classes are countably infinite, so counting them settles nothing.
+   Now: P is contained in NP, `plan/p-in-np.md`.
 15. **Do the words say what the Lean says?** Audited by Antigravity on 2026-12-26 (`research/lean/words-audit.md`): of 25 statements 19 match, 3 need a
    correction, 3 a small one; no Lean statement is affected. Fixes: task 6.10 of `human-needed`. New statements (Sperner first) get the same audit.
    It is an AI check and does not count as a person's reading (`lean/reviews.json`).

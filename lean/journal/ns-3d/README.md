@@ -72,3 +72,61 @@ All of them are AI agents. The names of the steps are those of the plan.
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
 - No person has read the statements yet. Another AI agent, Codex, was trying to find faults in them when this was written. Its result was not known.
+
+# The third theorem: little steepness at the start, smooth for ever
+
+Written after the run, on 2026-12-27, from the git history. On the board it is `ns-space-slow`. The name says "slow". The condition is on the
+gradient of the start, not on its speed.
+
+- **Known before starting:** yes, as the theorem on small data. The review of Leray's work has it in all of space (arXiv 1708.09787, Corollary 3.13).
+- **Not the prize problem:** that one asks about every start. This theorem says nothing above its bound.
+
+## Formal proofs elsewhere of the third theorem
+
+Searched on 2026-12-27, after the proof was written. We read definitions and statements, and built none of this code.
+
+| Project | What it proves in Lean | What it does not |
+|---|---|---|
+| [theorem-b](https://github.com/AKINTECH-Driven/theorem-b) `36102a6`, Konstantinos Tsantakos, Apache-2.0; its text says that Claude models wrote the Lean | `theorem_B_community_periodic_data_ens`: **the same conclusion as ours, from the same definitions, with a free mean velocity**. Recorded on 13 September 2026 (`332790f`), public since 13 November 2026. The condition is `κ * energy * squared gradient < (2πν)^4`, on the waves, the energy without the mean | A number: `κ` is some constant. A bound on the gradient alone, as an integral |
+| [periodic-ns-classical-continuation](https://github.com/BenFrohman/periodic-ns-classical-continuation) `af36bd2`, Benjamin Frohman, Apache-2.0 | `periodicTstar_eq_top_of_smallH1_ladyzhenskaya`: small starts with mean 0 last for ever, if `PeriodicH1BlowupCriterion` holds | That condition, which it names as known and does not prove |
+| [navier](https://github.com/awkronos/navier) `f169087` | `smallDataGlobalMild` and the file `CriticalMildGlobalTrajectoryReality.lean`: periodic flows with mean 0, small in a sum over the waves, with an explicit bound. The equation holds at every point for `t > 0` | We did not see smoothness up to `t = 0`, and did not look for it in every file |
+| [toromi](https://github.com/Protonk/toromi) `21497d2` | `heat_basin_global`: with viscosity 1, starts near one certain flow last for ever | Small starts in general |
+| [NS_Millennium_Proof](https://github.com/BenFrohman/NS_Millennium_Proof) `a0e808e` | `fujita_kato_small_data`: the abstract fixed point | The two estimates for the equations, which are conditions there |
+| [paper_critical-besov-steering](https://github.com/david44hello/paper_critical-besov-steering-3d-navier-stokes) `3e43c9f` | | Small starts last for ever: it is an input from papers there (`small_h1half_global`) |
+| [leray-hopf](https://github.com/uda-lab/leray-hopf) `e704400`, Tomoki Uda | Weak solutions for all times, for every start | Smoothness, and it says so |
+
+Looked at by words only: BlowupZoo `4b2cf4d4`, PDEAtlas `214af29`, OpenAI's NavierStokesAndEuler `f9e8bc5`, ns-mns2-flowmap-bridge `de51848`,
+navier-formal `340cfdc`, PrimeTensor-NS `e5334ba`, pdelib `0d60e3e`, navier-stokes-lean `5aa139a`, NavierStokesDirichletControl `cd19485`,
+a-pulso `d9f212b`, Navier-Stokes-Option-B `48af5ae`, CaffarelliKohnNirenberg `c26903f`, EscauriazaSereginSverak `ae1a0e4`. GitHub lists many more
+projects with Navier–Stokes in the name, and we did not open them. `jcamlin/GlobalRegularity` could not be opened. Isabelle, Rocq and HOL Light
+were not searched for this theorem.
+
+Papers read, in part: the review of Leray's work (Corollary 3.13), and Morosi and Pizzocchero, arXiv 0909.3707 (the bound 0.407, its norm and
+its corollary). Of di Dio, arXiv 2010.05579, only the summary. **Not read:** Leray 1934, Fujita and Kato 1964, Kato 1984. We name the first two
+from later papers.
+
+## Who did what
+
+All of them are AI agents.
+
+| Step | File | Who |
+|---|---|---|
+| The statement, as a draft | `Drafts/NS3DSmall.lean` | Claude |
+| The squared gradient of the flows with finitely many waves never grows | `NS3D/SlowModes.lean` | a subagent of Claude |
+| One solution for all times, and the theorem | `NS3D/SlowFlow.lean` | a subagent of Claude |
+| Flows that are not constant meet the condition | `NS3D/SlowFlowTest.lean` | a subagent of Claude |
+| The statement for the board, the texts and the cards | `Statements/NS3DSlow.lean` | a subagent of Claude |
+| An attack on the statement | | Codex |
+
+The proof uses steps of the first two theorems, by Antigravity, Claude and its subagents (see the table above).
+
+**Codex** read the statement at `c4dd3db`. It found no fault in the Lean: the constant, the norm, the box, the force 0, the time 0 and the free mean
+velocity. It remarked that "slow" misleads, because a fast uniform wind is allowed. So the texts now speak of little steepness.
+
+| Commit | Recorded | What |
+|---|---|---|
+| `efb5388` | 2026-12-27, 00:57 | the draft of the statement |
+| `9e12032` | 2026-12-27, 01:00 | the bound on the waves |
+| `13a4c59` | 2026-12-27, 01:02 | the theorem and the test |
+
+Not recorded: the tokens and the working time of the agents, and the drafts that Lean refused. No person has read the statement yet.
