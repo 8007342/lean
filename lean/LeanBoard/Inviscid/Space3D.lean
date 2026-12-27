@@ -7,8 +7,8 @@ import LeanBoard.NS3D.ClayTimes
 # `V6`: as friction goes to zero, smooth periodic flows in space tend to the flow without friction, for a short time
 
 Known mathematics (Swann 1971, Kato 1972). The time `T` comes from `V3` and is the same for every viscosity. The square
-mean of the difference is of order `nu` by `V1`; with the bounds of `V3` in `H⁴` and the inequality `V5` the difference is
-at most of order `√nu` everywhere. All this is without outside force, and nothing is said about times after `T`.
+mean of the difference is of order `nu` by `V1`; with the bounds of `V3` in `H⁴` and the inequality `V5` the difference
+is at most of order `√nu` everywhere. All this is without outside force, and nothing is said about times after `T`.
 Plan: `plan/ns-after-bkm.md`. Statements: `LeanBoard/Drafts/InviscidLimit.lean`.
 -/
 
@@ -57,7 +57,8 @@ theorem inviscid_limit_3d_local {u₀ : Space 3 → Space 3} (hu₀ : InitialVel
         funext x; rw [hv₀_eq t ht x]
       rw [hEq]
       exact hrate hnu hlv.nsOn (fun x => (hlv.initial_condition x).trans (hloc₀.initial_condition x).symm) t ht
-    refine ⟨fun t ht => (hL2 t ht).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg nu)), fun t ht x => ?_⟩
+    refine ⟨fun t ht => (hL2 t ht).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg nu)),
+      fun t ht x => ?_⟩
     have hpt : ‖v x t - v₀ x t‖ ^ 4 ≤ C₀ * C_L2 * (2 * M 4) * nu ^ 2 := by
       rw [hv_eq t ht x, hv₀_eq t ht x, heval x t ht, heval₀ x t ht]
       have h4 := hsup (vHat t) (vHat₀ t) (hreg t ht).1 (hreg t ht).2 (hreg₀ t ht).1 (hreg₀ t ht).2 x

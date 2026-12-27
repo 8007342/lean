@@ -6,7 +6,8 @@ import LeanBoard.Helicity.Conserved
 
 The start is `(sin 2πz, cos 2πz, sin 2πx)`, a corkscrew and a shear flow. Its helicity is `2π`. No formula for the flow
 is known here, but it exists for a short time. It cannot stay as it is: then the pressure would grow at a constant rate
-along the line `x = z = 1/4`, and a periodic pressure cannot do that. So helicity is conserved here while the flow changes.
+along the line `x = z = 1/4`, and a periodic pressure cannot do that. So helicity is conserved here while the flow
+changes.
 -/
 
 open Set MeasureTheory ClayNavierStokes LeanBoard.BKM
@@ -92,7 +93,8 @@ theorem mixed_moves {T : ℝ} (hT : 0 < T) {v : Space 3 → ℝ → Space 3} {p 
   by_contra! hc
   have h0 : (0 : ℝ) ∈ Icc 0 T := ⟨le_rfl, hT.le⟩
   have sp : ContDiff ℝ ∞ (p · 0) := contDiffOn_univ.1 fun x _ => ContDiffWithinAt.comp (t := univ ×ˢ Icc 0 T)
-    (g := fun z : Space 3 × ℝ => p z.1 z.2) (f := fun y : Space 3 => (y, 0)) x (h.pressure_smooth (x, 0) ⟨mem_univ _, h0⟩)
+    (g := fun z : Space 3 × ℝ => p z.1 z.2) (f := fun y : Space 3 => (y, 0)) x
+    (h.pressure_smooth (x, 0) ⟨mem_univ _, h0⟩)
     (contDiff_id.prodMk contDiff_const).contDiffWithinAt fun _ _ => ⟨mem_univ _, h0⟩
   -- the derivative of the pressure in the second direction
   have hD : ∀ x, fderiv ℝ (p · 0) x (EuclideanSpace.single 1 1) =

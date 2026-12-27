@@ -40,7 +40,8 @@ private lemma shear_laplacian (x : Space 2) : Δ shear x = -(4 * Real.pi ^ 2) �
   have hf : ∀ y, fderiv ℝ shear y =
       ((Real.cos (2 * Real.pi * y 1) * (2 * Real.pi)) • (EuclideanSpace.proj 1 : Space 2 →L[ℝ] ℝ)).smulRight
         (EuclideanSpace.single 0 1 : Space 2) := fun y => (shear_hasFDerivAt y).fderiv
-  have h0 : iteratedFDeriv ℝ 2 shear x ![EuclideanSpace.basisFun (Fin 2) ℝ 0, EuclideanSpace.basisFun (Fin 2) ℝ 0] = 0 := by
+  have h0 : iteratedFDeriv ℝ 2 shear x
+      ![EuclideanSpace.basisFun (Fin 2) ℝ 0, EuclideanSpace.basisFun (Fin 2) ℝ 0] = 0 := by
     rw [iteratedFDeriv_two_apply]
     have hdif : DifferentiableAt ℝ (fderiv ℝ shear) x :=
       ((shear_ok.smooth.fderiv_right (m := 1) (by simp)).differentiable (by simp)) x

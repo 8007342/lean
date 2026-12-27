@@ -6,7 +6,8 @@ import LeanBoard.Inviscid.Space3D
 # A test of the two limits: sliding layers, where the distance is known exactly
 
 The layers `sin(2π xⱼ) eᵢ`, `i ≠ j`, slide over each other. With friction `nu` they slow down as `e^(-4π²νt)`, without
-friction they go on as they are. Both are exact solutions, in the plane and in space, and the proof is the same for both.
+friction they go on as they are. Both are exact solutions, in the plane and in space, and the proof is the same for
+both.
 
 * So the two flows of the theorems can really differ: the square mean of their distance is `(1 - e^(-4π²νt))² / 2`.
 * For small `nu` this lies between two positive multiples of `nu²`. So the rate in the theorems is right, and no power
