@@ -2,6 +2,7 @@
 
 - **Date:** 27 December 2026. **By:** a subagent of Claude. No second AI has checked this search yet.
 - **Corrected later on the same day.** Rows 2 and 3 were wrong or not complete. `facebookresearch/atlas-lean` has all of them in Lean: Bonse's inequality (`BonseInequality.lean`, 5 October 2026), the numbers like 30 (`Schatunowsky.lean`, 22 November), Bonse with the cube (`BonseCube.lean`, 10 December) and the prime polynomials (`PolynomialPrimeDivisors.lean`, 10 December). We had not searched that project. For bars we found nothing there.
+- **Corrected again on the same day: row 1 was wrong.** `google-deepmind/formal-papers` has the hard half of the theorem on bars, for all boards: `PaperLib/Combinatorics/BoardTiling/RectTiling.lean`, line 786, public since 4 December 2026. We had not searched that project. See `research/lean/atlas-paperlib-check.md`. The rows below are as they were written first.
 - **Searched for:** three known theorems, before their pages are finished.
   1. **Bars** (row X of `research/lean/flow-candidates.md`, branch `work/4188-idea`). An `a × b` board can be tiled by `1 × k` bars exactly if `k` divides `a` or `b`.
   2. **Prime polynomials** (`prime-polynomial`, branch `work/4192-poly`). No polynomial with whole coefficients that is not constant gives only primes.
@@ -10,7 +11,7 @@
 
 | Theorem | In Lean before us? | Elsewhere |
 |---|---|---|
-| Bars | **none found** of the full theorem. One Lean proof implies it for boards with one side between `k` and `2k` | none found |
+| Bars | **the hard half, for every board:** formal-papers (December 2026). The easy half follows on paper. ~~None found of the full theorem~~ | none found |
 | Prime polynomials | **a part:** SPCL (August 2026) has it for a class of functions with positive terms only. ~~None found for all polynomials~~ The whole theorem: atlas-lean (December 2026) | none found |
 | Bonse's inequality | **a stronger inequality is there:** `thatnealpatel/proofs` (public since 21 October 2026 at the latest) | none found |
 | 30 is the last | **a stronger statement for `n > 60` is there**, in the same file. The numbers 31 to 60 are a finite check | none found |
@@ -118,7 +119,7 @@ What our file has and that one has not: the inequality as Bonse wrote it, the nu
 
 ## Advice for the pages
 
-- **Bars:** "N. G. de Bruijn and D. A. Klarner, 1969". Say "none found in Lean on 27 December 2026", with a link to this file. Name the counting result for narrow boards.
+- **Bars:** "N. G. de Bruijn and D. A. Klarner, 1969". Name formal-papers as the earlier Lean proof of the hard half. ~~Say "none found in Lean"~~
 - **Prime polynomials:** name SPCL as an earlier Lean proof of a part. Keep Goldbach with "as later books report".
 - **Bonse:** name Schatunowsky and Wolfskehl for 30. Name `thatnealpatel/proofs` for the stronger inequality in Lean.
 - Say on each page which of the old papers we did not open.

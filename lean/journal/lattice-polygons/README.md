@@ -4,7 +4,8 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `lattice-polygons`.
 
 - **Known before starting:** yes. Édouard Lucas had the triangle and the hexagon in 1878. W. Scherrer had the rest in 1946.
-- **Proved in Lean before us:** none found on 27 December 2026. Mathlib has Niven's theorem, the hard part of a short proof.
+- **Proved in Lean before us:** none found on 27 December 2026. This includes atlas-lean and formal-papers, searched by content (`research/lean/atlas-paperlib-check.md`).
+  Mathlib has Niven's theorem, the hard part of a short proof.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
 ## Who did what

@@ -1,5 +1,8 @@
 # NP under "or" and "and": who had it before us
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. NP under "or" and "and" is not there. atlas-lean has NP under a change of the question in polynomial time.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 27 December 2026. **By:** a subagent of Claude. No second AI has checked this search yet.
 - **Searched for:** `np_union_inter`. If two problems are in NP, so are their "or" and their "and". Also the same for P, and automata in P.
 - **In Lean: found.** `cslib-frontier` has both, by 9 November 2026. `descriptive-complexity` has both in a form without machines.
