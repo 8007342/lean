@@ -1482,6 +1482,52 @@
    ]
   },
   {
+   "id": "ns-plane-max-spin",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes equations in the plane",
+   "words": "Let $\\nu \\ge 0$ and let $(v,p)$ be a smooth solution of the Navier–Stokes equations on $\\mathbb{R}^2 \\times [0,\\infty)$ without force, periodic in space with period 1 in each coordinate, pressure included. Let $\\omega = \\partial_1 v_2 - \\partial_2 v_1$, let $0 \\le s \\le t$, and let $m$ and $M$ be real numbers. If $m \\le \\omega(x,s) \\le M$ for every $x$, then $m \\le \\omega(x,t) \\le M$ for every $x$.",
+   "bridge": "The “spin” is the vorticity $\\omega$. Take $M$ as the greatest size of $\\omega$ at the time $s$, and $m = -M$. Then the greatest size at the time $t$ is at most $M$: “the greatest spin never grows”.",
+   "shows": "The bounds at one time, and what follows for every later time",
+   "tex": "m \\le \\omega(x,s) \\le M \\ \\text{ for all } x \\quad\\Longrightarrow\\quad m \\le \\omega(x,t) \\le M \\ \\text{ for all } x \\qquad (0 \\le s \\le t)",
+   "lines": [
+    [
+     "theorem plane_max_spin {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space 2 → Space 2}",
+     "Let $\\nu \\ge 0$ be the viscosity, or friction, and let $u_0$ be a field in the plane."
+    ],
+    [
+     "{v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}",
+     "Let $v$ be a velocity and $p$ a pressure in the plane. The place comes first, then time."
+    ],
+    [
+     "(hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) {m M : ℝ}",
+     "Assume that $(v,p)$ is a smooth periodic solution for all times from 0 on, with the start $u_0$ and the force $0$. Take two times $0 \\le s \\le t$ and two numbers $m$ and $M$."
+    ],
+    [
+     "(h : ∀ x, m ≤ vorticity (v · s) x ∧ vorticity (v · s) x ≤ M) :",
+     "Assume that at the time $s$ the spin $\\omega$ is between $m$ and $M$, at every place $x$."
+    ],
+    [
+     "∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M",
+     "Then at the time $t$ it is between $m$ and $M$ too, at every place $x$."
+    ]
+   ],
+   "traps": [
+    "`vorticity` is defined here, with Lean’s derivative, which is 0 where a function has none. The solution is smooth, so that case does not arise.",
+    "The condition is about every place at the time $s$. The same claim for one place alone is false.",
+    "$m \\le M$ is not written. It follows from the condition, at any one place.",
+    "$\\nu = 0$ is allowed. Then the equations are those of a fluid without friction."
+   ],
+   "weak": [
+    "Only smooth solutions that last for all times, with a periodic pressure, and no force.",
+    "It does not say that such a solution exists. Two other theorems here do, one for viscosity above 0 and one for viscosity 0.",
+    "It does not say that the greatest spin gets smaller when there is friction.",
+    "It is false in space, where a flow can stretch its own spin.",
+    "Others had parts of it in Lean before us: the case without friction, and a bound for viscosity 1.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
