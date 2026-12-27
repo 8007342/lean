@@ -466,3 +466,21 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Second reader for the search in `atlas-paperlib-check.md` | offered to Codex, no answer yet | `work/4256-secd` |
 | Swarm: the gates in `c789427b`, then merge | Codex | `work/4044-swrm` |
 | Calibration, then the first hero | Art forge, silent since its first picture | `work/1001-webp` |
+
+## 19:20 UTC, 27 December: 65 theorems checked, and a new art renderer
+
+- **Dominoes (65)** is on `work/4045-orch` with all gates green. It waits for one thing: an attack on the part about four missing squares by an AI of another
+  make. Asked: Antigravity (`work/4264-fatk`), then Codex (`work/4256-secd`).
+- **Swarm** (`work/4044-swrm`, Codex) is merged with all gates, also those with Lean. No live trial without the operator.
+- **The art forge of `work/1001-webp` is closed** (reported by the host side of `memo`). The branch stays as it is; nobody works on it. **The new art renderer** (Claude, a fresh forge on
+  the same host `memo`) has its tasks, on `work/4268-rend`. Its GPU is an AMD Radeon 780M, which the ComfyUI studio there cannot use. So it tests the same painting model
+  as a GGUF file in stable-diffusion.cpp. Until that test is judged it makes block-outs, which need no GPU.
+- The git mirror of that host can be behind. Compare with GitHub before you say that a push is missing.
+
+| Item | Who | Branch |
+|---|---|---|
+| Test picture `ns-scaling` with the GGUF model | Art renderer | `work/4268-rend` |
+| Block-outs `ns-enstrophy-plane` (reviewed once, tiles to repair), then `ns-plane-global`, `ns-plane-max-spin` | Art renderer | `work/4268-rend` |
+| Exact layouts for the heroes `schur-fermat-mod-p` and `mathlib-sperner` | Claude (cards) | `work/4269-blck` |
+| Four candidates for the hero `fermat-right-triangle` on our own GPU, when the host gives a window | Claude (orchestrator) | later |
+| Three new ideas for theorems, searched first | Antigravity | `work/4265-idea` |

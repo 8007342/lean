@@ -2,7 +2,7 @@
  "theme": "ns-plane-global",
  "item": "hero",
  "date": "2026-12-27",
- "status": "block-out ready, not painted; not chosen; not canon",
+ "status": "painted, all rejected; needs a new layer",
  "says": "The theorem says that in the plane, with viscosity ν > 0 and no outside force, every smooth periodic start without divergence has a flow that stays smooth for all times.",
  "standsFor": {
   "the long flat tray": "the plane; along the tray the picture shows time. The ripples at the near end are the start, the far end is later. In the theorem the flow fades in time, not along a tray; the caption says this",
@@ -14,47 +14,62 @@
   "sha256": "df14e51f343d642cf0d32826e354d93039d70234e9f933fa5eddf15a3a27999c",
   "run": "blender-python lean/art/tools/blockout_ns_plane_global.py OUT_DIR",
   "files": {
-   "layout": {"file": "lean/art/ns-plane-global/hero/layout.webp", "sha256": "227452401f0daed571698acf9724141f61b91c33e36a47dc445cf132a68ef6af"}
+   "layout": {
+    "file": "lean/art/ns-plane-global/hero/layout.webp",
+    "sha256": "227452401f0daed571698acf9724141f61b91c33e36a47dc445cf132a68ef6af"
+   }
   }
  },
  "counts": {
- "trays": 1,
- "boats": 1,
- "combs": 1,
- "waveLengths": [
-  0.9,
-  0.15
- ],
- "shortGoneAt": 1.56,
- "longLeftThere": 0.92,
- "boatAt": 2.7,
- "px": {
-  "nearEnd": [
-   282,
-   767
+  "trays": 1,
+  "boats": 1,
+  "combs": 1,
+  "waveLengths": [
+   0.9,
+   0.15
   ],
-  "ripplesGone": [
-   840,
-   591
-  ],
-  "boat": [
-   1140,
-   497
-  ],
-  "farEnd": [
-   2054,
-   210
+  "shortGoneAt": 1.56,
+  "longLeftThere": 0.92,
+  "boatAt": 2.7,
+  "px": {
+   "nearEnd": [
+    282,
+    767
+   ],
+   "ripplesGone": [
+    840,
+    591
+   ],
+   "boat": [
+    1140,
+    497
+   ],
+   "farEnd": [
+    2054,
+    210
+   ]
+  },
+  "size_px": [
+   1600,
+   1000
   ]
  },
- "size_px": [
-  1600,
-  1000
- ]
-},
  "mustBeTrue": [
-  {"what": "The small ripples are gone before the long ones", "layout": "yes, asserted: the short ones fall below 1/20 of their height where the long one still has more than 9/10", "painting": null},
-  {"what": "The tray does not end inside the picture", "layout": "yes, asserted: its far end lies outside the frame", "painting": null},
-  {"what": "The water is flat and shallow", "layout": "yes: the waves are lower than the depth of 5 cm, at the scale of a figure 1.2 m tall", "painting": null}
+  {
+   "what": "The small ripples are gone before the long ones",
+   "layout": "yes, asserted: the short ones fall below 1/20 of their height where the long one still has more than 9/10",
+   "painting": null
+  },
+  {
+   "what": "The tray does not end inside the picture",
+   "layout": "yes, asserted: its far end lies outside the frame",
+   "painting": null
+  },
+  {
+   "what": "The water is flat and shallow",
+   "layout": "yes: the waves are lower than the depth of 5 cm, at the scale of a figure 1.2 m tall",
+   "painting": null
+  }
  ],
  "checkThePainting": "The short ripples stop well before the boat and do not come back. One tray, one boat, one comb that does not touch the water. The tray leaves the picture at the right.",
  "overlay": null,
@@ -62,14 +77,41 @@
   {
    "workflow": "lean/art/workflows/qwen-edit-layout.json",
    "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
-   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-plane-global/hero/layout.webp"],
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-plane-global/hero/layout.webp"
+   ],
    "models": "lean/art/models.json",
-   "seeds": [1721, 1722, 1723, 1724],
+   "seeds": [
+    1721,
+    1722,
+    1723,
+    1724
+   ],
    "steps": 4,
    "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old wooden water workshop at golden hour, with low warm sunlight through the windows, plank walls and a plank floor, green plants in terracotta pots on a shelf. A very long, flat, shallow copper tray full of clear green water stands on wooden trestles; it runs from the near left to the far right and out of the picture. At the near end the water has many small sharp ripples on top of long waves; towards the middle the small ripples fade away, and from there to the far end the water has only long, smooth, calm waves. On the left behind the tray stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail hidden behind the tray, so that no tail is seen, a loose cream tunic with teal stepped trim, with a golden towel over one shoulder; it holds one dark wooden comb with wide and narrow teeth at rest in the air, away from the water. On the calm water floats a small cork boat with a pointed bow, and in it stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna. No writing, no digits, no marks, no arrows, no crown. No sail, no mast, no second boat, no sandglass.",
    "negative_prompt": "ripples at the far end, stormy water, splashes, striped cloth, fabric, end of the tray, lake, ice, deep tank, sail, mast, second boat, sandglass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
    "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
   }
  ],
- "candidates": []
+ "candidates": [],
+ "rejected": {
+  "1721": "rings of falling drops instead of waves; the workshop is flooded",
+  "1722": "rings of a falling drop instead of the computed waves; short glints at the far end",
+  "1723": "rings, flooded",
+  "1724": "rings, drops, flooded, a tail"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
 }
