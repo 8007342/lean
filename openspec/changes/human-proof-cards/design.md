@@ -276,6 +276,13 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `pieces` | | The board of 3 by 4 without two squares, and the three pieces that are left |
 | `gluing` | | Two closed tours side by side, before and after the exchange of two steps |
 | `tourends` | | The tour of 5 by 5 on a board in two colours, with its two ends |
+| `lblock` | | The four squares of a block of 2 by 2, with their names |
+| `lturns` | | The four L-shaped tiles |
+| `ltiling` | | A covering of 4 by 4 without one square, from the Lean files |
+| `lholes` | | 4 by 4 with each of its 16 squares missing, always covered |
+| `ltable` | | A table of small boards: always covered, or not |
+| `lfive` | | 5 by 5 with two different missing squares |
+| `lquarters` | | 8 by 8 cut into quarters, with the tile in the middle |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

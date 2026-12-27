@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 60 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 61 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 34 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 35 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -49,6 +49,7 @@ statement says what its title says.
 | `Ladyzhenskaya` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
 | `LiouvilleSpace` | smooth, harmonic, bounded | tested here, **trivial example only** | the constant 5; by the theorem itself there are only constants | without the bound `x ↦ x₀` is a counterexample, proved |
 | `LoomisWhitney` | measurable | tested here | the unit cube | both sides are 1, so no smaller constant would do |
+| `LTiles` | `2 ≤ m ≤ n` for all boards; none for the sides `2 ^ n` | tested before | `Tromino/Test.lean` has a covering of 4 by 4, tile by tile | `Tromino/Attack.lean`: 5 by 5 can be covered without a corner, and not without `(2, 1)`. Tiles that overlap are refused. With one row and four columns no tile fits, so `2 ≤ m` is needed |
 | `MertensFirst` | `x ≥ 1` | no test needed | a plain range of numbers | the test file spells out that `- log x` stands outside of the sum |
 | `MertensSecond` | `x ≥ 2` | no test needed | a plain range of numbers | the same for `- log (log x) - M`; `log x > 0` there, so no division by 0 |
 | `MertensThird` | none | no test needed | a limit | the limit must be positive, so 0 is excluded |
@@ -95,6 +96,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 60 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 61 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
