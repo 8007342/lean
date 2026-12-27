@@ -960,52 +960,6 @@
       }
     },
     {
-      "id": "ns-space-certificate",
-      "title": "An approximate flow can show that the exact one lasts for ever",
-      "status": "statement",
-      "latex": "e^{(4G+2H+\\nu)T}\\Big(\\|u_0-w(0)\\|_{H^1}^2+\\frac{3R}{\\nu}T\\Big)<16\\nu^2,\\ \\ T>\\frac{1}{2\\nu^3}\\int_{[0,1)^3}|u_0(x)|^2\\,dx\\implies u_0 \\text{ has a smooth periodic flow for all } t\\ge 0",
-      "source": "Known idea (Chernyshenko, Constantin, Robinson and Titi, 2007); statement written for this project",
-      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpaceCertificate.lean",
-      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. In the formula, w is the approximate flow, G and H bound its first and second derivatives, and R bounds what it misses in the equation. The theorem is about one start at a time. It has no converse: if the inequality fails, nothing follows. So this is not the Clay problem, which asks whether every start has a smooth flow for ever.",
-      "decl": "ClayNavierStokes.space_certificate",
-      "module": "SpaceCertificate",
-      "plain": "The exact flow of a fluid can almost never be written down. A computer finds something close to it. Can that prove anything about the exact flow? Sometimes it can. Take a smooth start in space that repeats in every direction, and an approximate flow for a certain time. Work out four numbers: how far it starts from the true start, how steep it is, how fast its slopes change, and how much it misses in the equation. Put them into one inequality. If the inequality holds, the exact flow is smooth for ever. The time must be long enough, and the start says how long. This is about one start at a time. If the inequality fails, the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
-      "known": "Known, not new. The idea is in a paper by Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, published in 2007. In Lean, Toromi by Adam Hyland had such a certificate before us, dated 10 December 2026. Toromi also has the converse, and ours has not. The theorem does not settle Clay’s prize problem, because it is about one start at a time.",
-      "elsewhere": {
-        "formal": "exists",
-        "searched": "2026-12-27",
-        "text": "This was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It is about flows that repeat, with viscosity 1 and mean velocity 0. It gives each start a number from 0 to 1, and the number is above 0 exactly when the flow lasts for ever. An approximate flow gives a lower bound for this number. If the bound is above 0, that is a certificate. Toromi also proves the converse: a search over finite lists of fractions finds a certificate for every flow that lasts for ever. Ours has no converse. It measures distance in another way, so neither inequality contains the other. What ours adds is small. It is for every viscosity above 0 and every mean velocity, in the definitions of Clay’s problem. New units and a moving frame would carry Toromi’s theorem there too, on paper. Several papers have the idea without Lean, from 2006 on. We searched the text of public Lean projects, and the web, on 27 December 2026. In the other projects we found no such certificate for the equations with friction. The data of the Palomar registry could not be opened. We built none of the code.",
-        "made": "Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan, the statement, the proof and the examples. At the same time a subagent of Claude searched for what others had, and found Toromi. The proof uses earlier theorems of this site: a flow goes on while its steepness is bounded, and trouble can only come early. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
-        "links": [
-          {
-            "label": "Toromi: a lower bound from an approximate flow",
-            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean",
-            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is observable_enclosure. We read it in the source and did not build it."
-          },
-          {
-            "label": "Toromi: above 0 exactly when the flow lasts",
-            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeGlobal.lean#L9",
-            "note": "The theorem is observable_pos_iff_global, in the same project."
-          },
-          {
-            "label": "The paper with the idea",
-            "url": "https://arxiv.org/abs/math/0607181",
-            "note": "By Chernyshenko, Constantin, Robinson and Titi, on arXiv since 2006, in the Journal of Mathematical Physics in 2007. We read its statements, and did not confirm the proofs."
-          },
-          {
-            "label": "Morosi and Pizzocchero: explicit numbers",
-            "url": "https://arxiv.org/abs/1104.3832",
-            "note": "A paper of 2011 with the same idea and with numbers, in another norm. We read its statements."
-          },
-          {
-            "label": "Our search, with all finds",
-            "url": "https://github.com/8007342/lean/blob/main/research/lean/certificate-prior-art.md",
-            "note": "Papers, Lean projects, and what we could not open."
-          }
-        ]
-      }
-    },
-    {
       "id": "ns-space-frictionless-short",
       "title": "In space, a smooth flow without friction stays smooth for a short time",
       "status": "statement",
@@ -1298,6 +1252,52 @@
             "label": "The book of Majda and Bertozzi",
             "url": "https://doi.org/10.1017/CBO9780511613203",
             "note": "Vorticity and Incompressible Flow, Cambridge University Press. We read its record, and what the paper above says about it. We could not open the book."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-space-certificate",
+      "title": "An approximate flow can show that the exact one lasts for ever",
+      "status": "statement",
+      "latex": "e^{(4G+2H+\\nu)T}\\Big(\\|u_0-w(0)\\|_{H^1}^2+\\frac{3R}{\\nu}T\\Big)<16\\nu^2,\\ \\ T>\\frac{1}{2\\nu^3}\\int_{[0,1)^3}|u_0(x)|^2\\,dx\\implies u_0 \\text{ has a smooth periodic flow for all } t\\ge 0",
+      "source": "Known idea (Chernyshenko, Constantin, Robinson and Titi, 2007); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/SpaceCertificate.lean",
+      "notes": "Dimension 3, periodic flows, viscosity above 0, no outside force. In the formula, w is the approximate flow. G and H bound its first and second derivatives. R bounds what it misses in the equation. The theorem is about one start at a time. It has no converse: if the inequality fails, nothing follows. So this is not the Clay problem, which asks whether every start has a smooth flow for ever.",
+      "decl": "ClayNavierStokes.space_certificate",
+      "module": "SpaceCertificate",
+      "plain": "The exact flow of a fluid can almost never be written down. A computer finds something close to it. Can that prove anything about the exact flow? Sometimes it can. Take a smooth start in space that repeats in every direction, and an approximate flow for a certain time. Work out four numbers: how far it starts from the true start, how steep it is, how fast its slopes change, and how much it misses in the equation. Put them into one inequality. If the inequality holds, the exact flow is smooth for ever. The time must be long enough, and the start says how long. This is about one start at a time. If the inequality fails, the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
+      "known": "Known, not new. The idea is in a paper by Sergei Chernyshenko, Peter Constantin, James Robinson and Edriss Titi, published in 2007. In Lean, Toromi by Adam Hyland had such a certificate before us, dated 10 December 2026. Toromi also has the converse, and ours has not. The theorem does not settle Clay’s prize problem, because it is about one start at a time.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "This was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It is about flows that repeat, with viscosity 1 and mean velocity 0. It gives each start a number from 0 to 1, and the number is above 0 exactly when the flow lasts for ever. An approximate flow gives a lower bound for this number. If the bound is above 0, that is a certificate. Toromi also proves the converse: a search over finite lists of fractions finds a certificate for every flow that lasts for ever. Ours has no converse. It measures distance in another way, so neither inequality contains the other. What ours adds is small. It is for every viscosity above 0 and every mean velocity, in the definitions of Clay’s problem. New units and a moving frame would carry Toromi’s theorem there too, on paper. Several papers have the idea without Lean, from 2006 on. We searched the text of public Lean projects, and the web, on 27 December 2026. In the other projects we found no such certificate for the equations with friction. The data of the Palomar registry could not be opened. We built none of the code.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan, the statement, the proof and the examples. At the same time a subagent of Claude searched for what others had, and found Toromi. The proof uses earlier theorems of this site: a flow goes on while its steepness is bounded, and trouble can only come early. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
+        "links": [
+          {
+            "label": "Toromi: a lower bound from an approximate flow",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is observable_enclosure. We read it in the source and did not build it."
+          },
+          {
+            "label": "Toromi: above 0 exactly when the flow lasts",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeGlobal.lean#L9",
+            "note": "The theorem is observable_pos_iff_global, in the same project."
+          },
+          {
+            "label": "The paper with the idea",
+            "url": "https://arxiv.org/abs/math/0607181",
+            "note": "By Chernyshenko, Constantin, Robinson and Titi, on arXiv since 2006, in the Journal of Mathematical Physics in 2007. We read its statements, and did not confirm the proofs."
+          },
+          {
+            "label": "Morosi and Pizzocchero: explicit numbers",
+            "url": "https://arxiv.org/abs/1104.3832",
+            "note": "A paper of 2011 with the same idea and with numbers, in another norm. We read its statements."
+          },
+          {
+            "label": "Our search, with all finds",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/certificate-prior-art.md",
+            "note": "Papers, Lean projects, and what we could not open."
           }
         ]
       }

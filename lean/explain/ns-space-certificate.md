@@ -81,4 +81,4 @@ So the flow from this start is smooth for ever. [All of this is proved in Lean](
 
 Very good, as soon as the flow is steep. The factor $e^{(4G+2H+\nu)T}$ says how much an error can grow, and $G$ and $H$ are in the exponent. For the waves of strength $1$ the inequality with constant numbers already fails with this simple $w$. A steeper flow needs a finer form of the theorem, a better $w$, or both.
 
-[Near every start whose flow is smooth for ever](ref:paper-certificate-ball), all starts have this property. That is a consequence, and it is proved in our files. How near is not worked out there.
+One more thing follows. If the flow from one start is smooth for ever, the same is true for [all starts close to it](ref:paper-certificate-ball). This is proved in our files too. How close is not worked out there.
