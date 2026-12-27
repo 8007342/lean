@@ -276,3 +276,13 @@ Antigravity, sound). Also 25 hard sentences on ten pages, found by Antigravity a
 - **Open the named paper before the page is written.** The paper of 2010 credits the growing spin to Yudovich, whom our notes had missed.
 - A sentence with numbers must count everything: the front page explained 34 of 47 theorems. A test adds them up now.
 - Next: Antigravity's proposal for the next theorem (`work/4157-next`); Codex has swarm 2.3.
+
+### 11:46 UTC: 49 theorems
+
+Live (`main` 87d405f6, 850 pages compared, 0 differ): a mirror symmetry stays, and the mirror is a wall (proved by Antigravity, attacked by Claude, no gap found). The
+core was in Lean before (`mirror_invariant`, 24 November 2026), and the page says so in its first part. "No rhythm with friction" is a remark on `ns-friction-arrow`.
+
+- The prize page on Navier–Stokes now quotes both texts of Clay from Clay's own site, each with its date, and says which claim they cannot be about. Checked against the raw pages.
+- Lesson: test flows that only fade keep every symmetry without the theorem. A test should fail, or at least be hard, without the claim.
+- Next: Clay's text of 23 December on the pages for Riemann and for Birch and Swinnerton-Dyer (`work/4165-clay`); candidates outside the flows (Antigravity, `work/4166-cand`).
+- Waiting for the operator: the page on flows and P versus NP (`work/4136-join`), the picture licence, the choice of pictures.
