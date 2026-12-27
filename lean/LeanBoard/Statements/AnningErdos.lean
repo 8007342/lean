@@ -11,7 +11,8 @@ theorem `erdos_ulam_problem.variants.anning_erdos`. The words of the statement a
 removed, and the explanation is ours.
 
 Known mathematics: N. H. Anning and P. Erdős, "Integral distances", Bull. Amer. Math. Soc. 51 (1945), 598–600. An
-earlier Lean proof is cited upstream, PALOMAR-2026-11-09-000002. We could not read it.
+earlier Lean proof is cited upstream, PALOMAR-2026-11-09-000002. We could not open that entry. The proof
+behind it is public: https://github.com/zblore/fc-anning-erdos, 7 November 2026.
 -/
 
 namespace ErdosUlamProblem
