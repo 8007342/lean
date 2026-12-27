@@ -770,7 +770,7 @@
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. In the collection open-math-agents there is a Lean proof for periodic flows with viscosity 1 and another measure: a flow goes on if its speed stays bounded. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
+        "text": "We found no other computer-checked proof of this theorem for smooth periodic flows. The parts exist. Benjamin Frohman proves in Lean that a periodic flow goes on if stronger measures of it stay bounded. His files name our condition as a known theorem that is not proved there. In the collection open-math-agents there is a Lean proof for periodic flows with viscosity 1 and another measure: a flow goes on if its speed stays bounded. The project Toromi, by Adam Hyland, has two such theorems for periodic flows with viscosity 1, dated 10 December 2026. One bounds the sizes of the waves, added up, squared and summed over time. The other bounds a stronger measure. Neither is our condition. For flows in all of space, a Lean file by Levent Alpöge and Tristan Buckmaster proves that a bound on the gradient is enough, for the flow written as waves. Tau Ceti proves in Lean how fast the steepness must grow near a time where it has no bound, for flows in all of space. We read these statements and did not build the code. We did not look at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Antigravity stated the goal. Claude planned the proof, and Claude and its subagents proved its steps. It also uses steps of the short-time theorem, some of them proved by Antigravity.",
         "links": [
           {
@@ -782,6 +782,11 @@
             "label": "open-math-agents: while the speed stays bounded",
             "url": "https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R2.H1.lean",
             "note": "Lean, Apache-2.0, credited to erubboli, built on a proof by longvvy of 19 December 2026. Periodic flows with viscosity 1. We read the statement and did not build it."
+          },
+          {
+            "label": "Toromi: while the waves stay bounded",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlTransport.lean#L119",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is global_of_wiener. The other one is global_of_h3_bound. We read both and did not build them."
           },
           {
             "label": "RegGlueAux.lean in BlowupZoo",
@@ -817,13 +822,18 @@
       "decl": "ClayNavierStokes.ns3d_slow_global",
       "module": "NS3DSlow",
       "plain": "Take a smooth flow in space that repeats in every direction. Measure at the start how steeply its velocity changes from place to place, square it, and add it up over one box. This is the total steepness. If it is small enough, the flow can go on smoothly for ever. “Small enough” means: at most the square of the viscosity, which says how strong the friction is. The speed itself has no limit: a wind that is the same everywhere has no steepness, and it may be as fast as you like. For a start above the bound the theorem says nothing. Whether every start has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
-      "known": "Known for a long time. In 1934 Jean Leray had a theorem of this kind for flows in all of space, and in 1964 Hiroshi Fujita and Tosio Kato had one too. We know both from later papers. For flows that repeat, a paper by Carlo Morosi and Livio Pizzocchero of 2009 even gives a number. And it was proved in Lean before us: Konstantinos Tsantakos published such a proof in November 2026.",
+      "known": "Known for a long time. In 1934 Jean Leray had a theorem of this kind for flows in all of space, and in 1964 Hiroshi Fujita and Tosio Kato had one too. We know both from later papers. For flows that repeat, a paper by Carlo Morosi and Livio Pizzocchero of 2009 even gives a number. And it was proved in Lean before us. Konstantinos Tsantakos published such a proof in November 2026. Adam Hyland’s project Toromi has one with a number, dated 10 December 2026.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-27",
-        "text": "A Lean project called theorem-b, by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither statement contains the other. Tau Ceti has a theorem of the same kind for flows in all of space, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. We read these statements and did not build the code. We looked at public code and papers, and not at every file of the large libraries.",
+        "text": "Two Lean projects had theorems of this kind for flows that repeat before us. The closest is Toromi, by Adam Hyland, dated 10 December 2026. It names a number, and it allows steeper starts than ours. By our own conversion its bound on the total steepness is about 371 times the square of the viscosity. Ours is 1 time that square. The conversion joins two of its theorems, and we made it on paper only. Toromi takes the viscosity 1 and the mean velocity 0. New units and a moving frame give the other cases, again on paper. So ours adds no wider bound. It says the theorem for every viscosity and every mean velocity, in the definitions of Clay’s problem. Until 27 December 2026 this page did not name Toromi. Our notes said that it had no theorem on small starts in general, and that was wrong. The other project, theorem-b by Konstantinos Tsantakos, has this theorem with another condition. Its proof of the periodic case is dated 13 September 2026, and it was published on 13 November. Its flows, its solutions and its times are the same as ours, and the mean velocity is free there too. The condition differs. It bounds the energy, without the mean velocity, times the total steepness. It says that some constant works, and gives no number for it. We bound the steepness alone, by the square of the viscosity. So neither of these two statements contains the other. Tau Ceti has a theorem of the same kind for flows in all of space, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. We read these statements and did not build the code. We looked at public code and papers, and not at every file of the large libraries.",
         "made": "Stated and proved here by AI agents, without use of the code named here. Claude stated it, and a subagent of Claude proved it. The proof also uses many steps of the two theorems on short times and on going on. Antigravity proved some of those.",
         "links": [
+          {
+            "label": "Toromi: small starts",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is global_of_strict_entry. The step to the steepness is negative_h1_lattice in the file LifetimeEndpoint.lean. We read both and did not build them."
+          },
           {
             "label": "theorem-b",
             "url": "https://github.com/AKINTECH-Driven/theorem-b",
@@ -868,13 +878,23 @@
       "decl": "ClayNavierStokes.comes_to_rest",
       "module": "ComesToRest",
       "plain": "Stir a cup of tea and wait. The tea comes to rest. This theorem says so for the equations of a fluid, with a clock. Take a smooth flow that repeats in every direction, and that nobody pushes from outside. Take away its mean velocity, like a wind that blows the same everywhere. What is left is the stirring. Square it and add it up over one box. In equal times at least the same share of it goes away: first a half, then half of the rest, and so on. The more friction, the shorter these times. The wind itself never changes. The theorem holds for as long as the flow is smooth. Whether every flow in space stays smooth is not settled, and the theorem does not say it. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
-      "known": "Known mathematics. The proof has two old parts: the balance of the energy, and an inequality named after Henri Poincaré and Wilhelm Wirtinger. We do not know who put them together first. In Lean, the project theorem-b had this before us for small starts in space. The theorem does not settle Clay’s prize problem.",
+      "known": "Known mathematics. The proof has two old parts: the balance of the energy, and an inequality named after Henri Poincaré and Wilhelm Wirtinger. We do not know who put them together first. In Lean, others had it before us for flows in space. The project A pulso, by Adam Hyland, has it for every start, dated 26 December 2026. The project theorem-b has it for small starts. The theorem does not settle Clay’s prize problem.",
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "A part of this was proved in Lean before us. The project theorem-b, by Konstantinos Tsantakos, had it by 2 September 2026. It is about flows in space that repeat. In other units, its rate is the same as ours. The start must be small there and have no mean velocity, and the viscosity must be above 0. In return, that theorem also says that the flow exists for all times. Ours assumes the flow, and it covers every start, every mean velocity and every dimension. For every smooth flow we found no formal proof on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "For flows in space that repeat, this was proved in Lean before us. The project is A pulso, by Adam Hyland. The proof is dated 26 December 2026, less than a day before ours. It covers every start, small or not, for as long as the flow lasts. In other units, its rate is the same as ours. It takes the viscosity 1 and the mean velocity 0. Its main step, the exact balance of the energy, is in his project Toromi, dated 10 December 2026. Other viscosities above 0 and other mean velocities follow on paper. The project theorem-b, by Konstantinos Tsantakos, had the theorem for small starts by 2 September 2026. That theorem also says that the flow exists for all times. Ours assumes the flow. What ours adds is every dimension, and every viscosity and mean velocity at once, in the definitions of Clay’s problem. For other dimensions we found no formal proof on 27 December 2026. We first wrote here that we had found none for every smooth flow. That was wrong. Our search had looked at A pulso by words only. An AI agent (Claude) found the theorem when it read the files. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
         "links": [
+          {
+            "label": "A pulso: the energy fades",
+            "url": "https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82",
+            "note": "Lean, by Adam Hyland, 26 December 2026. The theorem is energy_decay, for flows in space with viscosity 1 and mean velocity 0. We read it in the source and did not build it."
+          },
+          {
+            "label": "Toromi: the balance of the energy",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean#L79",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is balance. We read it in the source and did not build it."
+          },
           {
             "label": "theorem-b: the energy of a small flow fades",
             "url": "https://github.com/AKINTECH-Driven/theorem-b/blob/36102a6dd5cf6c595a53c04da624c491ff072d22/TheoremB/DecayFlow.lean#L254",
@@ -883,7 +903,7 @@
           {
             "label": "Our search, with all finds",
             "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
-            "note": "Row A. Where we looked, and what we could not open."
+            "note": "Row A, corrected on 27 December 2026. Where we looked, and what we could not open."
           },
           {
             "label": "Poincaré’s inequality on Wikipedia",
@@ -904,13 +924,18 @@
       "decl": "ClayNavierStokes.trouble_only_early",
       "module": "TroubleOnlyEarly",
       "plain": "Friction uses up the energy of a flow. So a flow that nobody pushes must be slow at some moment, and from a slow moment on nothing can go wrong. This theorem turns that into a time that you can work out from the start. Take a smooth flow in space that repeats in every direction. Add up its squared speed over one box, and divide by twice the third power of the friction. If the flow is still smooth after that time, it stays smooth for ever. So a breakdown, if there is one, comes no later. The theorem does not say that there is one, and not that there is none. What can happen before that time is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked. The theorem does not say if the claim is right or wrong.",
-      "known": "Known mathematics. For flows in all of space, the idea goes back to Jean Leray’s paper of 1934. We know that from later texts. In Lean, Tau Ceti had it for all of space before us, on 7 December 2026. The theorem does not settle Clay’s prize problem, because it says nothing about the time before.",
+      "known": "Known mathematics. For flows in all of space, the idea goes back to Jean Leray’s paper of 1934. We know that from later texts. In Lean, others had it before us. Toromi, by Adam Hyland, has it for flows that repeat, dated 10 December 2026. Tau Ceti has it for all of space, dated 7 December 2026. The theorem does not settle Clay’s prize problem, because it says nothing about the time before.",
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-27",
-        "text": "For flows in all of space, Tau Ceti proved this in Lean before us, on 7 December 2026. Its solutions satisfy the equations in an averaged sense, which is a wider class than ours. It gives the time as some constant, times the square of the energy, divided by the fifth power of the viscosity. It does not name the constant. Ours is about smooth flows that repeat, and its time has no unknown constant. For flows that repeat we found no formal proof on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
+        "text": "For flows that repeat, this was proved in Lean before us. The project is Toromi, by Adam Hyland, and the proof is dated 10 December 2026. It takes the viscosity 1 and the mean velocity 0. Its starts may be less smooth than ours. Its time is shorter than the one on this page: in our units about E/(742 ν³), and ours is E/(2 ν³). We worked that out by hand. New units of time and speed give every other viscosity above 0. A moving frame gives every mean velocity. We made these steps on paper only. So the theorem on this page adds little. It says the same for every viscosity and every mean velocity at once, in the definitions of Clay’s problem. A second theorem in our files has a time that grows only with the logarithm of the energy. We did not see that form in Toromi. For flows in all of space, Tau Ceti proved a theorem of this kind in Lean, dated 7 December 2026. Its solutions satisfy the equations in an averaged sense. Its time has a constant that is not named. We first wrote here that we had found no proof for flows that repeat. That was wrong. Toromi was in our list of projects, and we had not read its theorems. A later search by an AI agent (Claude) found it. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. We built none of the code.",
         "made": "Stated and proved here by AI agents, without use of the code named here. A subagent of Claude proposed the theorem, after a search for what others had. Claude wrote the statement, the proof and the tests. The proof uses three earlier theorems of this site: a flow comes to rest, a flow with little steepness lasts, and two flows with the same start agree. Another subagent of Claude wrote this page. No AI of another make has attacked the proof yet.",
         "links": [
+          {
+            "label": "Toromi: an end comes early",
+            "url": "https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31",
+            "note": "Lean, by Adam Hyland, MIT licence, 10 December 2026. The theorem is finite_endpoint_lattice, for flows that repeat, with viscosity 1 and mean velocity 0. We read it in the source and did not build it."
+          },
           {
             "label": "Tau Ceti: smooth from some time on",
             "url": "https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76",
@@ -929,7 +954,7 @@
           {
             "label": "Our search, with all finds",
             "url": "https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md",
-            "note": "Row B. Where we looked, and what we could not open."
+            "note": "Row B, corrected on 27 December 2026. Where we looked, and what we could not open."
           }
         ]
       }
