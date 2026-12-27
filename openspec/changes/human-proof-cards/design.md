@@ -148,6 +148,9 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `limit` | `x`: one to five bits, `lengths`: up to four | For p(n) = 2n, which lengths of w are allowed and which are too long |
 | `serve` | `strings`: three strings of bits | Three inputs with a line to the same p and R |
 | `inside` | | P in a box inside NP, with a question mark in the rest of NP |
+| `paddle` | `axes`: two of 1, 2, 3 | Two wheels that turn about these axes, each with its curl, computed from the flow by the formula of the Lean |
+| `roof` | | For an exact flow: the size of the curl at four places and five times, under a curve b(t) |
+| `totals` | | 1/√(1 − t) and 1/(1 − t): the total under the first stays finite, under the second not |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |

@@ -850,6 +850,52 @@
       }
     },
     {
+      "id": "ns-space-spin",
+      "title": "In space, a flow can only break down if its spin grows without bound",
+      "status": "statement",
+      "latex": "(v,p) \\text{ a smooth periodic solution in } \\mathbb{R}^3 \\text{ for } 0 \\le t < T,\\ \\nu \\ge 0,\\quad |\\operatorname{curl} v(x,t)| \\le b(t),\\quad \\int_0^T b(t)\\,dt < \\infty \\implies \\exists\\, T' > T:\\ v \\text{ goes on as a smooth periodic solution for } 0 \\le t \\le T'",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/BealeKatoMajda.lean",
+      "notes": "Dimension 3, periodic flows, viscosity 0 or above, no outside force. It is the criterion of Beale, Kato and Majda. The bound b on the spin is assumed, not proved. For a flow with friction, whether there always is one is not settled. This is not the Clay problem.",
+      "decl": "ClayNavierStokes.beale_kato_majda",
+      "module": "BealeKatoMajda",
+      "plain": "Think of the eye of a storm: the air turns about one place. Every moving fluid has such a spin at each point, and it can be measured. Take a smooth flow in space that repeats in every direction. At each moment take its highest spin, and add this up over time. If the total up to a time T is finite, the flow goes on smoothly past T. Turned around: if a smooth flow breaks down, its spin must grow without bound. So whoever looks for a breakdown can watch the spin. The theorem does not say that a flow breaks down. It does not say that the spin stays bounded either. It holds with friction and without.",
+      "known": "Known mathematics. It is called the criterion of Beale, Kato and Majda, after a paper of 1984 about Euler’s equations, the ones without friction. Benjamin Frohman proved the case with friction in Lean before us. Without friction, Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published such a flow in November 2026. If their proof is right, its spin grows without bound at one point. With friction, Levent Alpöge and Tristan Buckmaster claimed one in the same month. A part of that proof is not public yet, so it is not checked.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "With friction, Benjamin Frohman proved this in Lean before us. His theorem is dated 31 October 2026. It is about the same smooth periodic flows, and it has no open condition. It asks for viscosity above 0. Without friction, OpenAI proved it in Lean for flows in all of space, dated 10 September 2026. Those flows do not repeat. For flows that repeat and have no friction, we found no other Lean proof on 27 December 2026. We found no single statement for both cases either. Many steps in Frohman’s project allow viscosity 0, so the way from there looks short. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. Claude wrote the plan and the draft. Claude and its subagents proved the four steps and joined them. The proof also uses steps of our earlier theorems on flows, some of them by Antigravity. A subagent of Claude wrote this page.",
+        "links": [
+          {
+            "label": "Benjamin Frohman: the criterion with friction",
+            "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation/blob/af36bd2/PeriodicNSContinuation/BKMFinal.lean#L28",
+            "note": "Lean, Apache-2.0. The theorem is periodicBKMCriterion, for periodic flows with viscosity above 0. We read the statement and did not build it."
+          },
+          {
+            "label": "OpenAI: the criterion without friction, in all of space",
+            "url": "https://github.com/openai/NavierStokesAndEuler/blob/f9e8bc5/Euler/OrdinaryEulerBKM.lean#L20",
+            "note": "Lean. The theorem is vorticityIntegral_unbounded, for smooth flows of finite energy that do not repeat. We read the statement and did not build it."
+          },
+          {
+            "label": "The paper of Beale, Kato and Majda",
+            "url": "https://doi.org/10.1007/BF01212349",
+            "note": "Remarks on the breakdown of smooth solutions for the 3-D Euler equations. Communications in Mathematical Physics 94, 1984, pages 61 to 66. We read the record, not the paper."
+          },
+          {
+            "label": "A flow without friction that breaks down",
+            "url": "https://arxiv.org/abs/2611.26772",
+            "note": "By Levent Alpöge, Tristan Buckmaster and Matei Coiculescu, November 2026. Its summary says that the spin at one point tends to infinity, while the speed stays bounded. It cites the criterion for periodic flows."
+          },
+          {
+            "label": "The Lean proof of that breakdown",
+            "url": "https://github.com/mcoiculescu/EulerBlowupPublic",
+            "note": "Its text says that the periodic criterion is cited there and not formalized. We did not build it."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-sobolev-six",
       "title": "Sobolev’s inequality in space",
       "status": "statement",
