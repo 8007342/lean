@@ -6,12 +6,12 @@
 <header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
 <li><a href="/">Home</a></li>
-<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">53 waiting for a reader</span></a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">55 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
-<li class="way"><p>How far to trust 53 known theorems</p><ol><li><span>Statement in Lean</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>53 of 53</b><span class="mb" aria-hidden="true"><i style="flex:53"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 53</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:53"></span></span></li></ol></li>
+<li class="way"><p>How far to trust 55 known theorems</p><ol><li><span>Statement in Lean</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>55 of 55</b><span class="mb" aria-hidden="true"><i style="flex:55"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 55</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:55"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
-<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">7 of 7 checked</span></a></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
 <li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
 <li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
 <li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
@@ -56,7 +56,7 @@
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>1b5cf6dff2a5ebf68c08d65f54566463972c41a8fcdcdfc2c335eaa294e91319</code></dd></div>
 <div><dt>Fingerprint of the definitions in RegularPolygon.lean (SHA-256)</dt><dd><code>48e5e3c69c99ec3853bacea782f545d05a6583de343c2471ee46839a66fb5364</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 13:33 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 14:41 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -623,6 +623,7 @@
 <li class="pstep" id="proof-6"><h3>Fractions and stars <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
 <p>If the corners are fractions, multiply all of them by a common denominator. The polygon grows, and its corners become whole numbers. It is still regular.</p>
 <p>The definition also allows stars, such as the one with five points. The corners of a star are those of an ordinary regular polygon, in another order. So a star does not fit either. A star made of two separate triangles is not meant: its line does not go through all corners in one tour.</p>
+<p>Nothing else gets in. Antigravity proved in Lean that the definition allows <button type="button" class="ref" popovertarget="pv-ref-paper-lattice-kinds" title="Paper or source: Which figures are let in, in Lean">only these two kinds</button>: the ordinary regular polygons, and the stars that are drawn in one tour.</p>
 <div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
 <details class="decl" open><summary>Lean statement: <code>eq_four_of_rational</code></summary>
 <div class="target" id="decl-eq_four_of_rational"><pre class="shiki stmt"><code><span class="h3">/-- **Only squares have corners with fractions as coordinates.** -/</span>
@@ -1205,6 +1206,11 @@ lua scripts/check_proofs.lua</code></pre>
 <p><strong>What the definition means</strong>: the corners are <code>c + ζ^k z</code>, where <code>ζ</code> is a turn that is back after <code>n</code> times and not before.</p><pre class="plain stmt"><code>theorem isRegularPolygon_iff {n : ℕ} [NeZero n] (v : Fin n → E) : IsRegularPolygon v ↔
     3 ≤ n ∧ ∃ c z ζ : ℂ, z ≠ 0 ∧ IsPrimitiveRoot ζ n ∧ ∀ k, toC (v k) = c + ζ ^ (k : ℕ) * z := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-IsRegularPolygon" title="Lean definition: IsRegularPolygon"><code>IsRegularPolygon</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-E" title="Lean definition: E"><code>E</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-toC" title="Lean definition: toC"><code>toC</code></button></p><p><a href="#decl-isRegularPolygon_iff">Full code, in step 1</a></p></div>
+<div popover class="pv" id="pv-ref-paper-lattice-kinds" role="dialog" aria-labelledby="pv-ref-paper-lattice-kinds-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-kinds" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-lattice-kinds-h" tabindex="-1" autofocus>Which figures are let in, in Lean</h3>
+
+<p><code>exact_classification</code>, by Antigravity. The corners are one point, turned again and again by <math><mi>m</mi></math> parts of a full turn cut into <math><mi>n</mi></math> parts. Here <math><mi>m</mi></math> and <math><mi>n</mi></math> have no common factor.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Scherrer/Classification.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-lattice-niven" role="dialog" aria-labelledby="pv-ref-paper-lattice-niven-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-niven" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-lattice-niven-h" tabindex="-1" autofocus>Niven’s theorem in Mathlib</h3>
@@ -1224,7 +1230,7 @@ lua scripts/check_proofs.lua</code></pre>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-lattice-attack-2" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-lattice-attack-2-h" tabindex="-1" autofocus>The attack on the wider form</h3>
 
-<p>Antigravity asked which figures the definition lets in. Its answer: the regular polygons, and the stars that are drawn in one tour. Nothing else.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<p>Antigravity proved in Lean which figures the definition lets in: the regular polygons, and the stars that are drawn in one tour. Nothing else.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/polygons-attack-2.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-decl-lattice_polygons" role="dialog" aria-labelledby="pv-decl-lattice_polygons-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-lattice_polygons" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-decl-lattice_polygons-h" tabindex="-1" autofocus><code>lattice_polygons</code></h3>

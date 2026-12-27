@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (53: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (55: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -30,7 +30,7 @@
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
   "bench": "The benches and the pond of the greenhouse. The five Erdős pages.",
   "courtyard": "The paved courtyard. Combinatorics and geometry.",
-  "hillside": "The garden hill. Mertens’ three theorems and Pólya–Vinogradov.",
+  "hillside": "The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov.",
   "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
   "grounds": "The quiet grounds: sand and still water. Inequalities and analysis.",
   "water": "The water workshop, its stream, its roof and its winter. The Navier–Stokes pages.",
@@ -243,6 +243,169 @@
     "steps": 1,
     "have": 1,
     "missing": 0
+   }
+  },
+  "bonse": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "The open hilltop with a row of paired stone piles, seen from the side.",
+   "time": "clear-after-rain",
+   "light": "Low clear light after rain. The wet stones shine, and the sky behind is pale.",
+   "colours": [
+    "wet slate",
+    "pale limestone",
+    "honey gold"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a short oiled rain cape, folded back.",
+    "holds": "A string with seven golden beads."
+   },
+   "macron": {
+    "arm": "A small padded stone cradle.",
+    "does": "Carries a slab to the top of a dark pile."
+   },
+   "together": "Tlatoāni counts the seven golden beads. Mācron adds slabs to the dark piles from left to right. At the fourth pair the dark pile passes the pale one, and it stays ahead.",
+   "metaphor": "The dark pile is the product of the first primes. The pale pile is the square of the next prime. The seven beads are the seven primes below 30 that have no common factor with 30.",
+   "may": [
+    "six pairs of piles, one dark and one pale in each",
+    "a string with seven golden beads",
+    "puddles after the rain"
+   ],
+   "mayNot": [
+    "a staircase or a handrail (mertens-first)",
+    "a zigzag path (mertens-second)",
+    "sieves or jars (mertens-third)",
+    "a balance: nothing is weighed here",
+    "piles that fall over"
+   ],
+   "neighbours": [
+    "mertens-first",
+    "prime-polynomial",
+    "erdos-269-infinite"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "hilltop-row-of-piles",
+    "time": "clear-after-rain",
+    "object": "paired-stone-piles",
+    "tlatoani": "seven-gold-beads",
+    "macron": "stone-cradle"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The row of six pairs on the hilltop. On the left the pale pile of each pair is higher. From the fourth pair on, the dark one is higher, and the last dark pile leaves the picture at the top. Tlatoāni stands at the fourth pair with the beads, and Mācron lifts a slab.",
+     "purpose": "One quantity passes the other and stays ahead.",
+     "mustBeTrue": "Six pairs. In the first three the pale pile is higher, in the last three the dark one. Exactly seven golden beads.",
+     "captionMust": "The race is why no number above 30 is like 30."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Ten small pots stand in a row on a flat stone. Six golden pebbles lie in some of the pots. Mācron looks into a pot that is empty.",
+     "purpose": "More pots than pebbles, so some pots stay empty.",
+     "mustBeTrue": "Ten pots, six golden pebbles. The first pot holds two pebbles, three other pots hold one each, and one pebble lies beside the row. Six pots are empty."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The two bars for n = 1 to 6, one pair in each frame: the product of the first n primes and the square of the next prime.",
+     "purpose": "The moment when the product passes the square.",
+     "mustBeTrue": "Computed by the build as in tools/figures/bonse-bars.lua. The numbers are 2 and 9, 6 and 25, 30 and 49, 210 and 121, 2310 and 169, 30030 and 289."
+    }
+   ],
+   "stepPictures": {
+    "steps": 8,
+    "have": 3,
+    "missing": 5
+   }
+  },
+  "prime-polynomial": {
+   "page": "theorem",
+   "world": "hillside",
+   "place": "A straight lane with a line of milestones over the back of the hill, between low hedges.",
+   "time": "windy-forenoon",
+   "light": "Quick clouds, with patches of sun that wander over the lane.",
+   "colours": [
+    "chalk white",
+    "hedge green",
+    "striped teal"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a wind scarf.",
+    "holds": "A pacing rope with one knot for each step."
+   },
+   "macron": {
+    "arm": "A paint brush with a wide flat head.",
+    "does": "Paints a teal stripe on a milestone."
+   },
+   "together": "Tlatoāni lays the pacing rope from one striped stone to the next. It always fits. Mācron paints the stripe on the stone where the rope ends.",
+   "metaphor": "The milestones are the places 0, 1, 2 and so on. A golden glow marks a prime value. The rope is the jump of v times v, and the stripe is the factor v that comes back.",
+   "may": [
+    "one straight row of equal milestones",
+    "a golden glow in some stones",
+    "teal stripes at equal distances",
+    "stones without glow far out"
+   ],
+   "mayNot": [
+    "a staircase or a handrail (mertens-first)",
+    "ribbons or flags at turns (mertens-second)",
+    "stepping stones in a meadow (example-exists-prime-ge)",
+    "a row in which every stone glows up to the horizon: that is what cannot be"
+   ],
+   "neighbours": [
+    "bonse",
+    "example-exists-prime-ge",
+    "polya-vinogradov"
+   ],
+   "signature": {
+    "world": "hillside",
+    "place": "milestone-lane",
+    "time": "windy-forenoon",
+    "object": "milestones-with-a-returning-stripe",
+    "tlatoani": "pacing-rope",
+    "macron": "stripe-brush"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The lane with its milestones runs up and over the hill. The stones near the front glow golden. A teal stripe is on every fourth stone, and behind the first one no striped stone glows. Tlatoāni and Mācron stretch the rope between two striped stones.",
+     "purpose": "The primes do not go on for ever, because an old factor comes back in equal steps.",
+     "mustBeTrue": "All stones stand at equal distances. The striped stones are four gaps apart. Of the striped ones only the first glows. Not all stones without a stripe glow."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three milestones side by side, each larger than the one before. The first has one stripe, the second has two in different colours, the third has three. Mācron paints the newest stripe.",
+     "purpose": "The old prime factors stay, and a new one comes each time.",
+     "mustBeTrue": "One, two and three stripes. The colours of the earlier stripes come back on the later stones, in the same order. No digits."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The line of numbers for n² + 1. The jump of 4 is made three times, from 1 to 5, to 9 and to 13. At each landing the value is split into 2 and the other factor.",
+     "purpose": "The factor comes back at every landing.",
+     "mustBeTrue": "Computed by the build as in tools/figures/prime-polynomial-steps.lua. The values are 2, 26, 82 and 170."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 3,
+    "missing": 4
    }
   },
   "mertens-first": {

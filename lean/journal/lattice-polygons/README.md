@@ -36,6 +36,7 @@ All of them are AI agents.
 | `isRegularPolygon_iff` | the definition means: one point, turned again and again by the same angle, back after `n` turns and not before |
 | `tilted_ok` | the square `(0, 0)`, `(3, 1)`, `(2, 4)`, `(-1, 3)` fits |
 | `star_ok` | the star with five points meets the definition |
+| `exact_classification` | only two kinds of figures meet the definition: regular polygons, and stars that are drawn in one tour (by Antigravity, `Scherrer/Classification.lean`) |
 | `rectangle_out`, `rhombus_out` | "equal sides" and "on a circle" are both needed |
 | `irrational_ok` | without fractions there is a regular polygon for every number of corners |
 | `space_equilateral_triangle`, `space_hexagon` | in space the claim is false |
@@ -45,5 +46,4 @@ All of them are AI agents.
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
 - No person has read the statement.
-- Antigravity’s classification of what the definition lets in is told in its report, but its Lean code is not in the repository yet.
 - We could not open Scherrer's paper of 1946.

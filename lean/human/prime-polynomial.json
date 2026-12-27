@@ -1,0 +1,154 @@
+{
+ "id": "prime-polynomial",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "The values",
+   "math": "Take [[a|whole numbers $a_0, a_1, \\dots, a_d$.]] At the place $n$, the polynomial has [[b|the value $a_0 + a_1 n + a_2 n^2 + \\dots + a_d n^d$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{d : ℕ}",
+      "{a : ℕ → ℤ}"
+     ],
+     "b": "∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i"
+    }
+   },
+   "explain": "`a i` is the number in front of $n^i$. `∑` adds up all the products `a i * n ^ i`. `ℤ` is the set of all whole numbers, so `a i` may also be negative.",
+   "picture": {
+    "type": "spelled"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(n : ℤ) ^ i",
+     "text": "One variable only.",
+     "here": "Here only $n$ changes. In several variables there are polynomials whose positive values are exactly the primes. They have other values too."
+    },
+    {
+     "common": "range-stops-before",
+     "words": "Finset.range (d + 1)",
+     "here": "So $i$ runs from 0 to $d$, and the last product is $a_d n^d$."
+    }
+   ],
+   "ask": "Is this sum the value of a polynomial in one variable, with whole numbers in front?"
+  },
+  {
+   "kind": "piece",
+   "title": "Not constant",
+   "math": "Let [[a|$d$ be at least 1,]] and let [[b|the last number $a_d$ not be 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hd : 1 ≤ d)",
+     "b": "(ha : a d ≠ 0)"
+    }
+   },
+   "explain": "So at least one product with $n$ in it is really there, and the value changes with $n$. `hd` and `ha` are only names for the two conditions.",
+   "picture": {
+    "type": "constanttwo"
+   },
+   "miss": [
+    {
+     "words": "a d ≠ 0",
+     "text": "Only the last number must not be 0.",
+     "here": "The others may be 0, as in $n^3 + 2$."
+    }
+   ],
+   "ask": "Do these two conditions leave out just the constant polynomials?"
+  },
+  {
+   "kind": "piece",
+   "title": "From every place on",
+   "math": "[[a|For every place $N$]] there is [[b|a place $n$, at $N$ or later,]] with what the next card says.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(N : ℕ)",
+     "b": "∃ n ≥ N"
+    }
+   },
+   "explain": "`∃` reads “there is”. $N$ may be as large as one likes. So there are infinitely many such places.",
+   "picture": {
+    "type": "odds"
+   },
+   "miss": [
+    {
+     "words": "∃ n ≥ N",
+     "text": "Not every place from $N$ on is meant.",
+     "here": "There may be primes among the values behind $N$, even infinitely many."
+    }
+   ],
+   "ask": "Is one such place claimed behind every N, and not more?"
+  },
+  {
+   "kind": "piece",
+   "title": "Not a prime",
+   "math": "At this place [[a|the value is a product $b \\cdot c$]] of [[b|two whole numbers,]] and [[c|both are larger than 1 in size.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i = b * c",
+     "b": "∃ b c : ℤ",
+     "c": "1 < |b| ∧ 1 < |c|"
+    }
+   },
+   "explain": "`|b|` is the size of $b$, without its sign. A prime $p$ is no such product, and neither is $-p$. So the value is not a prime, and not minus a prime.",
+   "picture": {
+    "type": "echo"
+   },
+   "miss": [
+    {
+     "words": "|b|",
+     "text": "The sign does not count.",
+     "here": "The value may be negative. For example, $-15 = (-3) \\cdot 5$ is such a product."
+    },
+    {
+     "words": "1 < |c|",
+     "text": "The values 0, 1 and −1 do not count either.",
+     "here": "None of them is such a product. So the claim says more than “not a prime”."
+    }
+   ],
+   "ask": "Does this say that the value is a product of two numbers, both larger than 1 in size?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Take a polynomial in $n$ with whole numbers in front that is not constant.]] [[b|From every place on]] [[c|there is a value that is a product of two numbers larger than 1 in size.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{d : ℕ} (hd : 1 ≤ d) {a : ℕ → ℤ} (ha : a d ≠ 0)",
+     "b": "(N : ℕ) :\n    ∃ n ≥ N",
+     "c": "∃ b c : ℤ, 1 < |b| ∧ 1 < |c| ∧ ∑ i ∈ Finset.range (d + 1), a i * (n : ℤ) ^ i = b * c"
+    }
+   },
+   "explain": "These are all the pieces together. So no such polynomial gives only primes, however many primes it gives at the start.",
+   "picture": {
+    "type": "forty"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∃ n ≥ N",
+     "text": "It is not said where the first such value is.",
+     "here": "For Euler’s polynomial it comes at $n = 40$. The theorem gives no such number and no bound for it."
+    }
+   ],
+   "ask": "Do our words say what the Lean says about the values of such a polynomial?"
+  },
+  {
+   "kind": "source",
+   "title": "Goldbach, 1752",
+   "math": "No polynomial with whole numbers in front, except a constant, gives only primes.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it. The polynomials in several variables on the first card are known from a paper of 1976 by Jones, Sato, Wada and Wiens. We could not open that one. In Lean, the project SPCL has a part, dated 9 August 2026: one value that is not a prime, for functions without a minus sign. We found no Lean proof for all polynomials on 27 December 2026. Antigravity, an AI agent by Google, proposed the theorem. Claude, an AI of another make, proved it in Lean. Antigravity attacked the statement and the proof on the same day and found no gap.",
+   "miss": [],
+   "ask": "Do you know this fact, that no such polynomial gives only primes?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
