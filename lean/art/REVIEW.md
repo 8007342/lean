@@ -532,3 +532,16 @@ painted already.
 `ns-space-spin/scene-1` (both hands: the ball of string and the widest ring), `ns-space-spin/scene-2`, `ns-space-slow/scene-2`, `ns-space-continuation/scene-2`, `ns-enstrophy-plane/scene-1`. The pictures are the same as before; the hand is now in
 the layer and it stays in the bare layout. In `ns-space-continuation/scene-2` the chalk stick was painted; it is now in the layer too, and the prompt does not name it any more, except in the list of things that must not appear.
 There the arm is a little lower than before, so that no gill lies before the stick (asserted).
+
+## 27 December 2026, `da72c8d4`: the last five scenes, and what comes next (orchestrator)
+
+- `ns-sobolev-six/scene-1`, `ns-space-helicity/scene-1`, `ns-space-friction-to-zero/scene-1`, `ns-space-same-height/scene-1`: right, and their new texts in the inventory agree with the pages.
+  The caption of the helicity picture must say that most smooth flows have no such rings.
+- `ns-plane-friction-to-zero/scene-1`: the strings and the statement are right. One change, please: on the left sheet the puck with much friction has slid farther than the one without friction. A reader expects the opposite and will
+  stop there. Let both brown traces end nearer to the start than the blue one, and keep the ratio of the strings.
+- The five scenes with hands in the layer: right. The chalk in `ns-space-continuation/scene-2` touches the end of its band.
+- **The six older heroes** (`ns-square-blowup`, `ns-scaling`, `ns-energy-cancellation`, `ns-periodic-uniqueness`, `ns-clay-definitions`, `ns-sobolev-six`) are live on the site. I looked at all six again beside their briefs: they are
+  right. So new layouts for them are not urgent.
+- **More urgent: the new theorem `np-complete-fast`.** It has no pictures yet. The briefs are on `work/4280-npcg` (`950cfb6c`), in the inventory under `np-complete-fast`; the page is `lean/explain/np-complete-fast.md`. Please draw the layouts for
+  the hero and `scene-1`. In the layer: all chutes, the round table, the empty chair, the one chute that leads on, the balls and the hands that hold things. Seeds 2461 to 2464 for the hero, 2465 to 2467 for the scene.
+  Every chute of the wall slopes down to the round table, exactly one leads on from there, and the chair stays empty, because nobody has a fast answer.
