@@ -6,12 +6,16 @@ After `blockout_classics.shot`, call `layers(out, name, things, over)`:
   how many pixels of each thing are seen, and which part of the thing that is (against a render of the thing alone).
 - `over` names the objects of the overlay, a part of `things` or more. OUT/<name>-mask.png is white where they are seen, with soft edges, and
   OUT/<name>-overlay.png is the grey render with this mask as its alpha. What stands in front of them (a hand, a robot) is cut out already.
+- `frames` is a list of (names, (x0, x1, y0, y1)): the rim of a board, posts, a tray. They go into the overlay too, `GROW` metres wider on the
+  outside than in the render: a painter makes a rim a little shorter or moves it, and the exact one has to cover that. The box is the inside of
+  the rim: what lies outside it moves outwards. OUT/<name>.png and -bare.png are not changed by this.
 - `bare` names what a second grey render, OUT/<name>-bare.png, leaves out: a painter who gets this one cannot draw a wrong number of them.
 """
 import os
 
 import bpy
 import numpy as np
+from mathutils import Vector
 
 import scene as S
 
@@ -51,7 +55,36 @@ def _save(path, a):
     bpy.data.images.remove(im)
 
 
-def layers(out, name, things, over, bare=()):
+GROW = 0.016                                                # about four pixels in the pictures of the boards
+
+
+def round_own_middle(name):
+    """The box for a post or a bowl: all of it moves outwards from its middle."""
+    o = bpy.data.objects[name]
+    pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    x, y = (sum(p[i] for p in pts) / 8 for i in (0, 1))
+    return [name], (x, x, y, y)
+
+
+def _wider(frames):
+    """Gives each object of the frames a wider mesh; returns the old ones."""
+    old = {}
+    for names, (x0, x1, y0, y1) in frames:
+        for n in names:
+            o = bpy.data.objects[n]
+            old[n] = o.data
+            o.data = o.data.copy()
+            M, back = o.matrix_world.copy(), o.matrix_world.inverted()
+            for v in o.data.vertices:
+                w = M @ v.co
+                w.x += GROW * ((w.x > x1 + 1e-6) - (w.x < x0 - 1e-6))
+                w.y += GROW * ((w.y > y1 + 1e-6) - (w.y < y0 - 1e-6))
+                v.co = back @ w
+    bpy.context.view_layer.update()
+    return old
+
+
+def layers(out, name, things, over, bare=(), frames=()):
     sc = bpy.context.scene
     if bare:
         for t in bare:
@@ -61,6 +94,15 @@ def layers(out, name, things, over, bare=()):
         for t in bare:
             bpy.data.objects[t].hide_render = False
     clay = _pixels(os.path.join(out, f"{name}.png"))
+    rims = [n for names, _ in frames for n in names]
+    if frames:
+        old = _wider(frames)
+        sc.render.filepath = os.path.join(out, f"{name}-wide.png")
+        bpy.ops.render.render(write_still=True)
+        clay = _pixels(sc.render.filepath)
+        os.remove(sc.render.filepath)
+        for n, d in old.items():
+            bpy.data.objects[n].data = d
     code = {}
     for i, t in enumerate(things):                          # 5 steps of each colour: far enough apart to be read back without doubt
         j = i + 1
@@ -88,7 +130,8 @@ def layers(out, name, things, over, bare=()):
         got[t] = {"pixels": len(xs), "part_seen": round(len(xs) / max(alone, 1), 3), "centre_px": [round(float(xs.mean()), 1), round(float(ys.mean()), 1)] if len(xs) else None}
     for o in others:
         o.hide_render = False
-    white = {t: (1, 1, 1) for t in over}
+    white = {t: (1, 1, 1) for t in list(over) + rims}
+    _wider(frames)
     mask = _flat(tmp, white, "32")[..., :1]
     os.remove(tmp)
     _save(os.path.join(out, f"{name}-mask.png"), np.concatenate([mask, mask, mask, np.ones_like(mask)], 2))

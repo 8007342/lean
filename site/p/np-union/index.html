@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,17 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two circles for the questions A and B, drawn twice. Left: where at least one says yes. Right: where both say yes." focusable="false">
-<path class="ft" d="M40 31.6 A22 22 0 1 0 40 68.4 A22 22 0 1 0 40 31.6 Z"/>
-<path class="sa" d="M40 31.6 A22 22 0 1 0 40 68.4 A22 22 0 1 0 40 31.6 Z"/>
-<path class="sl" d="M40 31.6 A22 22 0 0 1 40 68.4 A22 22 0 0 1 40 31.6 Z"/>
-<circle class="sl" cx="108" cy="50" r="22"/>
-<circle class="sl" cx="132" cy="50" r="22"/>
-<path class="ft" d="M120 31.6 A22 22 0 0 1 120 68.4 A22 22 0 0 1 120 31.6 Z"/>
-<path class="sa" d="M120 31.6 A22 22 0 0 1 120 68.4 A22 22 0 0 1 120 31.6 Z"/>
-</svg></div><div>
-<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>“Or” and “and” of two questions in NP are in NP</h1></div></div>
+<figure class="scene"><img src="/art/np-union-800.webp" srcset="/art/np-union-800.webp 800w, /art/np-union.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="Two brass doors, one with a flat blue mark and one with a round red mark, hang on a wall at night. On the table below stands an open box with two notes that carry the same two marks. The small robot holds a seal, and the pink axolotl looks on."><figcaption>The theorem says nothing about P versus NP.</figcaption></figure><div class="under"><p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>“Or” and “and” of two questions in NP are in NP</h1></div>
 <section aria-label="The result in words"><p class="lead">This is a fact from textbooks, and it says nothing about P versus NP. Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Take two of them, A and B, about the same string of bits. Then “is A or B a yes?” is in NP too, and so is “are A and B both a yes?”. For “or”, the new hint is a hint for one of the two, with one more bit that says for which. For “and”, the new hint holds both hints. The theorem does not say that any of these questions is quick to answer.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -405,7 +397,19 @@
 <a href="#decl-embedGCfg_step" class="n lemma" data-n="np-union.embedGCfg_step"><rect x="543" y="442" width="152" height="28" rx="6"/><text x="619" y="461" class="m"><tspan x="619">embedGCfg_step</tspan></text></a>
 <a href="#decl-embedGStmt_stepAux" class="n lemma" data-n="np-union.embedGStmt_stepAux"><rect x="543" y="554" width="152" height="28" rx="6"/><text x="619" y="573" class="m"><tspan x="619">embedGStmt_stepAux</tspan></text></a>
 <a href="#decl-update_branchStacks_G" class="n lemma" data-n="np-union.update_branchStacks_G"><rect x="468" y="1666" width="152" height="44" rx="6"/><text x="544" y="1685" class="m"><tspan x="544">update_branchStacks_</tspan><tspan x="544" dy="16">G</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (24 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#np-union">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (24 lemmas).</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#np-union">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two circles for the questions A and B, drawn twice. Left: where at least one says yes. Right: where both say yes." focusable="false">
+<path class="ft" d="M40 31.6 A22 22 0 1 0 40 68.4 A22 22 0 1 0 40 31.6 Z"/>
+<path class="sa" d="M40 31.6 A22 22 0 1 0 40 68.4 A22 22 0 1 0 40 31.6 Z"/>
+<path class="sl" d="M40 31.6 A22 22 0 0 1 40 68.4 A22 22 0 0 1 40 31.6 Z"/>
+<circle class="sl" cx="108" cy="50" r="22"/>
+<circle class="sl" cx="132" cy="50" r="22"/>
+<path class="ft" d="M120 31.6 A22 22 0 0 1 120 68.4 A22 22 0 0 1 120 31.6 Z"/>
+<path class="sa" d="M120 31.6 A22 22 0 0 1 120 68.4 A22 22 0 0 1 120 31.6 Z"/>
+</svg></div><figcaption class="small">Two circles for the questions A and B, drawn twice. Left: where at least one says yes. Right: where both say yes.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take two yes-or-no questions about the same string of bits, <math><mi>A</mi></math> and <math><mi>B</mi></math>. From them make two new ones: “is <math><mi>A</mi></math> or <math><mi>B</mi></math> a yes?”, and “are <math><mi>A</mi></math> and <math><mi>B</mi></math> both a yes?”. <strong>Suppose that a yes of <math><mi>A</mi></math> and a yes of <math><mi>B</mi></math> are quick to check. Then so is a yes of each new question.</strong> The questions where a yes is quick to check make up the class NP. “Quick” means here that the number of steps is at most <button type="button" class="ref" popovertarget="pv-ref-polynomial-time" title="Term: Polynomial time">a polynomial</button> in the length of the string.</p>
 <p><strong>This says nothing about P versus NP.</strong> It does not say that a question in NP is quick to answer, or that one is not.</p>
 <p>It is a textbook exercise, and others had it in Lean before us. <button type="button" class="ref" popovertarget="pv-ref-paper-union-cslib" title="Paper or source: NP under “or” and “and” in cslib-frontier">The project cslib-frontier</button> has both halves since November 2026 at the latest, for machines with tapes. <button type="button" class="ref" popovertarget="pv-ref-paper-union-senellart" title="Paper or source: NP under “or” and “and” in logic">Pierre Senellart</button> has both in a form where no machine runs. Ours is a further proof, for our own definitions and for <button type="button" class="ref" popovertarget="pv-ref-stack-machine" title="Term: A machine with stacks">machines with stacks</button>.</p>
@@ -2101,5 +2105,5 @@ lua scripts/check_proofs.lua</code></pre>
   | .two =&gt; two
   | .out =&gt; out</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-CopyAlphabet" title="Lean definition: CopyAlphabet"><code>CopyAlphabet</code></button></p><p><a href="#decl-copyStacks">Full code, in Scan.lean</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

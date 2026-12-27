@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,17 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two machines in a row. The first turns a question into another one with the same answer. The second answers that one." focusable="false">
-<path class="si" d="M4 50 H22 M66 50 H86 M130 50 H156"/>
-<rect class="si" x="22" y="28" width="44" height="44" rx="8"/>
-<rect class="sa" x="86" y="28" width="44" height="44" rx="8"/>
-<path class="sa" d="M14 44 L22 50 L14 56 M78 44 L86 50 L78 56 M148 44 L156 50 L148 56"/>
-<circle class="ft" cx="38" cy="50" r="3.5"/>
-<circle class="ft" cx="50" cy="50" r="3.5"/>
-<circle class="ft" cx="108" cy="50" r="3.5"/>
-</svg></div><div>
-<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>If A reduces to B, and B is easy, then A is easy</h1></div></div>
+<figure class="scene"><img src="/art/reduction-to-p-800.webp" srcset="/art/reduction-to-p-800.webp 800w, /art/reduction-to-p.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="The pink axolotl holds a card with flowers at one desk. Beside it the small robot punches a paper strip. The strip runs down a slide to a box on a second desk, and the box shows a green dot."><figcaption>That the second machine is quick is a condition. The theorem does not say that it is.</figcaption></figure><div class="under"><p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>If A reduces to B, and B is easy, then A is easy</h1></div>
 <section aria-label="The result in words"><p class="lead">You must answer questions in a language that you do not speak. But you have a translator, and a friend who can answer in the other language. If the translator is quick and the friend is quick, then you can answer quickly too. One thing must be checked: a translated question can be longer than the original, and the friend needs more time for a longer one. But in each step the translator can write only a few symbols, and it has few steps. So the translated question cannot be much longer than the original, and the friend stays quick. “Quick” and “easy” have an exact meaning here: the time is at most a polynomial in the length of the question. The theorem does not say that the friend is quick. It says what follows if the friend is.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -251,7 +243,19 @@
 <a href="#decl-stepAux_stack_length_le" class="n lemma" data-n="reduction-to-p.stepAux_stack_length_le"><rect x="107.1" y="1954" width="152" height="44" rx="6"/><text x="183.1" y="1973" class="m"><tspan x="183.1">stepAux_stack_</tspan><tspan x="183.1" dy="16">length_le</tspan></text></a>
 <a href="#decl-stmtPushBound_le_machinePushBound" class="n lemma" data-n="reduction-to-p.stmtPushBound_le_machinePushBound"><rect x="155" y="2026" width="152" height="44" rx="6"/><text x="231" y="2045" class="m"><tspan x="231">stmtPushBound_le_</tspan><tspan x="231" dy="16">machinePushBound</tspan></text></a>
 <a href="#decl-polynomial_eval_mono" class="n lemma" data-n="reduction-to-p.polynomial_eval_mono"><rect x="169" y="2098" width="152" height="28" rx="6"/><text x="245" y="2117" class="m"><tspan x="245">polynomial_eval_mono</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (30 lemmas). A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#reduction-to-p">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (30 lemmas).</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#reduction-to-p">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Two machines in a row. The first turns a question into another one with the same answer. The second answers that one." focusable="false">
+<path class="si" d="M4 50 H22 M66 50 H86 M130 50 H156"/>
+<rect class="si" x="22" y="28" width="44" height="44" rx="8"/>
+<rect class="sa" x="86" y="28" width="44" height="44" rx="8"/>
+<path class="sa" d="M14 44 L22 50 L14 56 M78 44 L86 50 L78 56 M148 44 L156 50 L148 56"/>
+<circle class="ft" cx="38" cy="50" r="3.5"/>
+<circle class="ft" cx="50" cy="50" r="3.5"/>
+<circle class="ft" cx="108" cy="50" r="3.5"/>
+</svg></div><figcaption class="small">Two machines in a row. The first turns a question into another one with the same answer. The second answers that one.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Others proved this in Lean before us, and it is a textbook step. In the official text for Clay, <button type="button" class="ref" popovertarget="pv-ref-paper-cook-reduction" title="Paper or source: Cook’s Proposition 1(a)">Stephen Cook</button> has it as Proposition 1(a). <button type="button" class="ref" popovertarget="pv-ref-paper-solresol-reduction" title="Paper or source: The Lean proof in lean-np-hardness">A Lean proof in the project lean-np-hardness</button> is dated August 2026 and uses the same kind of machine. Ours is a further proof, for our own definitions.</p>
 <p>Think of a translator and a friend. You get questions in a language that you cannot answer in. The translator turns each question into one of another language, and the right answer stays the same. The friend answers questions in that other language. If both are quick, you can answer quickly too: translate, then ask.</p>
 <p>In the theorem, <math><mi>A</mi></math> and <math><mi>B</mi></math> are yes-or-no questions about strings of bits. The translator is a machine that computes a function <math><mi>f</mi></math>. For every string <math><mi>x</mi></math>, the answer of <math><mi>A</mi></math> for <math><mi>x</mi></math> is the answer of <math><mi>B</mi></math> for <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>. This is called <button type="button" class="ref" popovertarget="pv-ref-reduction" title="Term: A reduction">a reduction</button> from <math><mi>A</mi></math> to <math><mi>B</mi></math>. “Quick” and “easy” mean <button type="button" class="ref" popovertarget="pv-ref-polynomial-time" title="Term: Polynomial time">polynomial time</button>, and nothing else.</p>
@@ -1886,5 +1890,5 @@ lua scripts/check_proofs.lua</code></pre>
       optionStackLength tm k ((optionStep tm)^[n] cfg) ≤
         optionStackLength tm k cfg + machinePushBound tm * n := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-machinePushBound" title="Lean definition: machinePushBound"><code>machinePushBound</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-optionStep" title="Lean definition: optionStep"><code>optionStep</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-optionStackLength" title="Lean definition: optionStackLength"><code>optionStackLength</code></button></p><p><a href="#decl-optionIterStackLength_le">Full code, in Reductions.lean</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

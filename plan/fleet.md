@@ -484,3 +484,38 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | Exact layouts for the heroes `schur-fermat-mod-p` and `mathlib-sperner` | Claude (cards) | `work/4269-blck` |
 | Four candidates for the hero `fermat-right-triangle` on our own GPU, when the host gives a window | Claude (orchestrator) | later |
 | Three new ideas for theorems, searched first | Antigravity | `work/4265-idea` |
+
+## 21:10 UTC, 27 December: pictures by the dozen, and the next step for P and NP
+
+- **Live:** 65 theorems (`main` `a8226a82`). The next release waits for the operator's choice of pictures, so that one build carries everything.
+- **Pictures:** two art forges draw exact layouts, our GPU paints them, the orchestrator compares each painting with the theorem, and **the operator chooses**. Candidates for 24 heroes are in
+  `lean/art/<theme>/hero/candidate-<n>.webp`, what was seen in each is in `record.json`, the lessons are in `lean/art/REVIEW.md`. 34 more sets are being painted now.
+- **Films** are made in Blender, small enough for phones, and never start by themselves. The first one is shown before a second one is made.
+- **Next theorem:** if one NP-complete problem is in P, then P = NP. The parts are proved here already; it needs its own statement, page and pictures. It says "if". It does not say that such a problem exists,
+  and nothing about whether P and NP are equal.
+
+| Item | Who | Branch |
+|---|---|---|
+| Soft mist for `ns-space-trouble-early`, rack for `ns-space-friction-to-zero`, then the scenes of the `ns-` themes | `memo` (layouts) | `work/4268-rend` |
+| Three repairs, the film of the 19 jumps, then the scenes of the other themes | `lenovinha` (layouts, film) | `work/4271-lnvo` |
+| SAT is in NP: first step to Cook and Levin, with a reusable lemma on formulas | Codex | `work/4276-satn` |
+| Statement and proof `NPCompleteFast` | Claude (prover) | `work/4277-npcp` |
+| Who proved it before | Claude (search) | `work/4278-npsr` |
+| Attack on `NPCompleteFast`, when it is pushed | Antigravity, or Codex | `work/4279-npat` |
+
+## 22:35 UTC, 27 December: 59 numbered pictures wait for the operator
+
+- **Pictures:** sheets 1 to 59 are with the operator (`work/4281-pics`, merged here). Nothing goes on the site before the choice. The next painting window is small: `ns-start-decides`, `p-in-np`, `journey/station-1`,
+  then the reviewed scenes of both art branches. Ask the host before it starts.
+- **P and NP:** `np_complete_fast` builds with its credits (`work/4277-npcp`). Still open: the attack by an AI of another make, the page, the kernel check. The search found one more earlier proof, for 3-SAT, in open-math-agents.
+- **Swarm:** `work/4044-swrm` `b7ca086c` is pushed with all its checks (Codex). To merge next. No live trial without the operator.
+- **Disk:** the host needs 150 GB free for its release, 120 GB are free. Put downloads for a search in your scratch folder and delete them when the search is written down.
+- **A lesson from a picture brief:** "the shortest time that any of them needs" is wrong for infinitely many flows, because it can be 0. The page has the right reason. Briefs are checked against the page, not the other way round.
+
+| Item | Who | Branch |
+|---|---|---|
+| Attack on `np_complete_fast` | Codex | `work/4279-npat` |
+| Page, board entry and cards for `np_complete_fast` | Claude (cards) | `work/4280-npcg` |
+| SAT is in NP | Codex, after the attack | `work/4276-satn` |
+| Five scenes with hands in the layer, then the last five scenes | `memo` | `work/4268-rend` |
+| One notch, then scenes of Sperner, orchard squares, lattice polygons and bars | `lenovinha` | `work/4271-lnvo` |

@@ -1,0 +1,143 @@
+{
+ "theme": "ns-space-helicity",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: for a smooth periodic solution in space on the times from 0 to T, with viscosity 0 and without outside force, the helicity, the integral over one box of the inner product of velocity and spin, is the same at every time as at the time 0. It can be positive, negative or 0.",
+ "standsFor": {
+  "the ribbon that winds like a right-handed corkscrew": "a flow whose speed and spin point the same way: positive helicity",
+  "its mirror picture": "the mirrored flow: the helicity has the opposite sign",
+  "the standing mirror": "the reflection that changes the sign"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_helicity.py",
+  "sha256": "42e88e1b64b39309f9a3baecab12e8a31c2d2b70fe550f5dfdafbe7ee180fdf9",
+  "run": "blender-python lean/art/tools/blockout_ns_space_helicity.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-space-helicity/hero/layout.webp",
+    "sha256": "a5726a85c077441ea40235ee566a0978d833e700ca031a317feecf96fa6b4124"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-helicity/hero/layout-bare.webp",
+    "sha256": "c1033107818370973e891b8c260436af2b25c05f2259902b88d00228c64cda3b"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-helicity/hero/overlay.webp",
+    "sha256": "a1ba1a984931ee26304234dd4afb95f8f9601f3c2a66da4ba20c8d2666ffc7d5"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-helicity/hero/mask.webp",
+    "sha256": "48d6a852e81f49a30a918053d9cabae2887daa550bbac1b84bd36d5aaa347f5f"
+   }
+  }
+ },
+ "counts": {
+  "cylinders": 2,
+  "ribbons": 2,
+  "handedness": {
+   "left": "right-handed",
+   "right": "left-handed"
+  },
+  "mirrors": {
+   "standing": 1,
+   "inTheHand": 1
+  },
+  "partSeen": {
+   "ribbon-left-out": 0.531,
+   "ribbon-left-in": 0.499,
+   "ribbon-right-out": 0.53,
+   "ribbon-right-in": 0.501,
+   "water-left": 0.737,
+   "water-right": 0.713
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "The two windings have opposite sense",
+   "layout": "yes, asserted by the sign of the turning at 91 places of each curve: right-handed at the left, left-handed at the right",
+   "painting": null
+  },
+  {
+   "what": "Each is the mirror image of the other",
+   "layout": "yes, asserted point by point",
+   "painting": null
+  },
+  {
+   "what": "No turns are numbered or marked; no linked rings",
+   "layout": "yes",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where there are no cylinders and no mirror, and lay overlay.webp over the painting: both cylinders with their ribbons, and the standing mirror. The table between the heroes must be empty in the painting. The helicity is an average, any real number: the caption must not count turns.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-helicity/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-helicity/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1901,
+    1902,
+    1903,
+    1904
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a cool quiet alcove with pale blue-grey plank walls and one high window full of bright snow light. In front stands one long dark wooden table; its top is empty in the middle. On the left on the table on a plain wooden block stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one long thin wooden wand that points to the right. On the right behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, with a knitted scarf in cream and teal; it holds up one small round hand mirror with a wooden rim. No writing, no digits, no marks, no arrows, no crown. Nothing else stands on the table: no glass, no jar, no bottle, no ribbon, no standing mirror.",
+   "negative_prompt": "jar, bottle, glass cylinder, ribbon, spiral, spring, standing mirror, numbers, scale, rings, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2183,
+   "verdict": "recommended",
+   "checked": "the two ribbons are mirror pictures (exact layer); snow only outside",
+   "render": "66ae1dcf5d0c3f33f799ac1b0be11fb7518e8e07574d6fe83c9519bd3343c1e0",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a1ba1a984931ee26304234dd4afb95f8f9601f3c2a66da4ba20c8d2666ffc7d5",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "cb4270ea0da6da0fa8586ff9662b63499db732fea86da3c6908c8e427f6cf386"
+  },
+  {
+   "n": 2,
+   "seed": 2181,
+   "verdict": "right",
+   "checked": "as candidate 1; one snowflake inside",
+   "render": "6fe07a30c9f26e087ad38c84452d7d5065b18dd7f7751c6247428aba0e216a31",
+   "overlay": "overlay.webp",
+   "overlaySha256": "a1ba1a984931ee26304234dd4afb95f8f9601f3c2a66da4ba20c8d2666ffc7d5",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "0271cab6822fedab8b24cbcbdc05e517801fd3822511cdc8b6b09d24f90a3549"
+  }
+ ],
+ "rejected": {
+  "2182": "snow falls inside the hut",
+  "2184": "the table can be seen through the tunic"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

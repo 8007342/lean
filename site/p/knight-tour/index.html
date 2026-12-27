@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,12 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A closed knight’s tour on a board of 6 by 6." focusable="false">
-<rect class="ft" x="35" y="5" width="90" height="90"/>
-<path class="sa" d="M42.5 12.5 L57.5 42.5 L42.5 72.5 L72.5 57.5 L102.5 72.5 L72.5 87.5 L87.5 57.5 L102.5 27.5 L72.5 12.5 L42.5 27.5 L57.5 57.5 L42.5 87.5 L72.5 72.5 L102.5 87.5 L117.5 57.5 L87.5 42.5 L117.5 27.5 L87.5 12.5 L57.5 27.5 L42.5 57.5 L57.5 87.5 L87.5 72.5 L117.5 87.5 L102.5 57.5 L72.5 42.5 L57.5 12.5 L42.5 42.5 L57.5 72.5 L87.5 87.5 L117.5 72.5 L102.5 42.5 L117.5 12.5 L87.5 27.5 L117.5 42.5 L102.5 12.5 L72.5 27.5 L42.5 12.5"/>
-</svg></div><div>
-<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>Knight’s tours</h1></div></div>
+<figure class="scene"><img src="/art/knight-tour-800.webp" srcset="/art/knight-tour-800.webp 800w, /art/knight-tour.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="A violet cord lies in long straight pieces over a board of thirty-six stone slabs in the snow. The pink axolotl and the small robot stand at one corner, where the two ends of the cord meet."><figcaption>The cord touches each slab once and comes back to the start. Each piece is a move of a knight.</figcaption></figure><div class="under"><p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>Knight’s tours</h1></div>
 <section aria-label="The result in words"><p class="lead">A knight visits every square of a board exactly once. If it can then go back to its first square, the tour is closed. There is a closed tour on every board with at least one square, except in these cases: the number of squares is odd, the shorter side is 1, 2 or 4, or the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour, closed or not. If the number of squares is odd, every tour starts and ends on the colour of the corner.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -230,7 +227,13 @@
 <a href="#decl-open_of_odd" class="n lemma" data-n="knight-tour.open_of_odd"><rect x="43" y="522" width="152" height="28" rx="6"/><text x="119" y="541" class="m"><tspan x="119">open_of_odd</tspan></text></a>
 <a href="#decl-Open.glue" class="n lemma" data-n="knight-tour.Open.glue"><rect x="99" y="874" width="152" height="28" rx="6"/><text x="175" y="893" class="m"><tspan x="175">Open.glue</tspan></text></a>
 <a href="#decl-ends_even" class="n lemma" data-n="knight-tour.ends_even"><rect x="1" y="930" width="152" height="28" rx="6"/><text x="77" y="949" class="m"><tspan x="77">ends_even</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (79 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 59. <a href="/graph/#knight-tour">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (79 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 59.</li>
+</ul>
+<p class="small"><a href="/graph/#knight-tour">Walk through the whole graph</a>.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A closed knight’s tour on a board of 6 by 6." focusable="false">
+<rect class="ft" x="35" y="5" width="90" height="90"/>
+<path class="sa" d="M42.5 12.5 L57.5 42.5 L42.5 72.5 L72.5 57.5 L102.5 72.5 L72.5 87.5 L87.5 57.5 L102.5 27.5 L72.5 12.5 L42.5 27.5 L57.5 57.5 L42.5 87.5 L72.5 72.5 L102.5 87.5 L117.5 57.5 L87.5 42.5 L117.5 27.5 L87.5 12.5 L57.5 27.5 L42.5 57.5 L57.5 87.5 L87.5 72.5 L117.5 87.5 L102.5 57.5 L72.5 42.5 L57.5 12.5 L42.5 42.5 L57.5 72.5 L87.5 87.5 L117.5 72.5 L102.5 42.5 L117.5 12.5 L87.5 27.5 L117.5 42.5 L102.5 12.5 L72.5 27.5 L42.5 12.5"/>
+</svg></div><figcaption class="small">A closed knight’s tour on a board of 6 by 6.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>A knight wants to visit every square of a board exactly once. That is a <em>knight's tour</em>. If one more move leads from the last square back to the first, the tour is <em>closed</em>. On which boards can it be done?</p>
 <p><strong>Take any board with at least one square. Let <math><mi>m</mi></math> be its shorter side and <math><mi>n</mi></math> the longer one. There is a closed tour, except in these cases: the number of squares is odd; the shorter side is 1, 2 or 4; or the board is 3 by 4, 3 by 6 or 3 by 8.</strong></p>
 <p><strong>Every board with both sides at least 5 has a tour, closed or not.</strong> And if the number of squares is odd, every tour starts and ends on the colour of the corner.</p>
@@ -1567,5 +1570,5 @@ lua scripts/check_proofs.lua</code></pre>
 <p>The list has every square of the board exactly once, and nothing else.</p><pre class="plain stmt"><code>def Covers (m n : ℕ) (L : List (ℕ × ℕ)) : Prop :=
   (∀ s ∈ L, s.1 &lt; m ∧ s.2 &lt; n) ∧ ∀ r &lt; m, ∀ c &lt; n, L.count (r, c) = 1</code></pre>
 <p><a href="#decl-Covers">Full code, in Glue.lean</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

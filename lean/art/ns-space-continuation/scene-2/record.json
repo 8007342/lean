@@ -1,0 +1,63 @@
+{
+ "theme": "ns-space-continuation",
+ "item": "scene-2",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 7 of the page, turned around: if a flow cannot go on past T, then its total steepness S(t) gets larger than every number before T. This does not say that a flow ever breaks down.",
+ "standsFor": {
+  "the three bands, each higher": "larger and larger bounds E",
+  "the wall without a top": "there is always a higher bound",
+  "the water below all of them": "nothing has passed any bound here: the theorem does not say that it happens"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_continuation_scene_2.py",
+  "sha256": "5dd31c51def83cb37c618741b5483804d03b26b2d8b139a15906dc9c3b38e9ac",
+  "run": "blender-python lean/art/tools/blockout_ns_space_continuation_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-continuation/scene-2/layout.webp", "sha256": "7c0e997e43d9f4784d3f05da37ee2562ae425e1a0e06990a28860b5bc1ff808a"},
+   "layout-bare": {"file": "lean/art/ns-space-continuation/scene-2/layout-bare.webp", "sha256": "2749072710774d1a483f4b223fb84f3879cac82bae62b245c4082458416e446c"},
+   "overlay": {"file": "lean/art/ns-space-continuation/scene-2/overlay.webp", "sha256": "22f46d7c4ee5e7ec53cbbfb0d2de225802f55c838761d6d867ecb653ad8d7db2"},
+   "mask": {"file": "lean/art/ns-space-continuation/scene-2/mask.webp", "sha256": "ac9d5c12eea8b5c58973afb6353356b2e468d97196b1baf85d71b3d32eadf5e2"}
+  }
+ },
+ "counts": {
+ "bands": 3,
+ "heightsM": [
+  0.36,
+  0.92,
+  1.5
+ ],
+ "waterM": 0.06,
+ "wallTop": "not in the picture",
+ "partSeen": {
+  "band0": 0.681,
+  "band1": 0.729,
+  "band2": 0.899
+ },
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "Three bands, each higher", "layout": "yes, asserted: one red, two of white chalk", "painting": null},
+  {"what": "The water is below all of them", "layout": "yes, asserted", "painting": null},
+  {"what": "The wall has no top in the picture", "layout": "yes, asserted with the camera", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the wall is plain, and lay overlay.webp over the painting: the three bands. The third one must end at the tip of the painted chalk; the chalk stick must stay where the layout has it.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-continuation/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-continuation/scene-2/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2051, 2052, 2053, 2054],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a very high wall of large grey stone blocks that fills the whole background up to the top of the picture, with a few small green ferns in its joints, in soft daylight. In front of the wall lies a low wooden landing stage of planks on short posts over a flat, smooth, matt blue surface. On the left on the planks stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, a loose cream tunic with teal stepped trim and tall green rubber boots; it holds up one long thin wooden stick with a piece of white chalk at its tip, which touches the wall. On the right on the planks stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks up. No writing, no digits, no marks, no arrows, no crown. The wall is bare plain stone: no lines, no bands, no paint, no chalk drawing, no window, no sky. No rings, no ripples, no splashes, no boat.",
+   "negative_prompt": "lines on the wall, bands, paint, chalk drawing, window, sky, rings, ripples, splashes, boat, ladder, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

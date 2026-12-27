@@ -1,0 +1,238 @@
+{
+ "theme": "journey",
+ "item": "station-6",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "Chapter 6, Tools of analysis. This picture has no theorem.",
+ "standsFor": {
+  "the raked sand": "order in small steps",
+  "the still lake": "a smooth function"
+ },
+ "source": [
+  "openspec/changes/proof-format/data/art-inventory.json",
+  "lean/art/tools/stations.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_journey_station_6.py",
+  "sha256": "2b13712754822dfef8050b752b9fecf977048109b0771b770005e91e1217c48f",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_journey_station_6.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/journey/station-6/layout.webp",
+    "sha256": "61eeef299a0564eea2c2b0c57a6b5037ac4eaa2a5ade71dad53753a47b17d498"
+   },
+   "layout-bare": {
+    "file": "lean/art/journey/station-6/layout-bare.webp",
+    "sha256": "dd460d2bf0d8f50c071c82b84b292814e6aa05ad77e340f750dbe38470a135af"
+   },
+   "overlay": {
+    "file": "lean/art/journey/station-6/overlay.webp",
+    "sha256": "c432fb6d972f4281bc9f913c5c1ba2d9ea00fe86d50fdd630edaace00d4882fa"
+   },
+   "mask": {
+    "file": "lean/art/journey/station-6/mask.webp",
+    "sha256": "c89ee181b02713cec2497bd71f547ecf5201eef90fe3f36834e83301b3c74dee"
+   }
+  }
+ },
+ "counts": {
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "rakedLines": 19,
+  "wavesOnTheLake": 0,
+  "seen": {
+   "line0": 0,
+   "line1": 0,
+   "line2": 0.75,
+   "line3": 0.75,
+   "line4": 0.636,
+   "line5": 0.7,
+   "line6": 0.727,
+   "line7": 0.778,
+   "line8": 0.667,
+   "line9": 0.778,
+   "line10": 0.667,
+   "line11": 0.625,
+   "line12": 0.75,
+   "line13": 0.625,
+   "line14": 0.625,
+   "line15": 0.625,
+   "line16": 0.571,
+   "line17": 0.571,
+   "line18": 0.572
+  },
+  "centre_px": {
+   "line0": null,
+   "line1": null,
+   "line2": [
+    799.5,
+    983
+   ],
+   "line3": [
+    799.5,
+    947
+   ],
+   "line4": [
+    799.5,
+    914
+   ],
+   "line5": [
+    799.5,
+    883
+   ],
+   "line6": [
+    799.5,
+    854.5
+   ],
+   "line7": [
+    799.5,
+    828
+   ],
+   "line8": [
+    799.5,
+    802.5
+   ],
+   "line9": [
+    799.5,
+    779
+   ],
+   "line10": [
+    799.5,
+    756.5
+   ],
+   "line11": [
+    799.5,
+    736
+   ],
+   "line12": [
+    799.5,
+    716.5
+   ],
+   "line13": [
+    799.5,
+    698
+   ],
+   "line14": [
+    799.5,
+    680
+   ],
+   "line15": [
+    799.5,
+    663
+   ],
+   "line16": [
+    799.5,
+    647.5
+   ],
+   "line17": [
+    799.5,
+    632.5
+   ],
+   "line18": [
+    799.5,
+    618.5
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "The lake is flat",
+   "layout": "yes: one plain level surface without a wave",
+   "painting": null
+  },
+  {
+   "what": "The sand is raked",
+   "layout": "yes: straight lines at equal distances",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting, and compare the rest with the points under mustBeTrue. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the lines of the rake",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-6/overlay.webp -composite OUT",
+  "limits": "layout-bare does not show these things.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/journey/station-6/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet garden with soft light. In front lies one large flat field of smooth pale sand with a dark wooden edge. Behind it are a strip of grass and a wide, still, flat blue lake with a few reeds, and low hills far away. On the grass stand the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim, and to the right the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna, which holds a small wooden rake. The sand is smooth. No waves, no stones, no boats, no bridge, no writing, no candle, no book, no crown.",
+   "negative_prompt": "waves, stones, boats, bridge, footprints, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/journey/station-6/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2411,
+   "verdict": "recommended",
+   "checked": "raked sand in front, a flat lake behind",
+   "render": "2e6437faeaab81dcbe82532b3a23e2c1204dc4c554a087098bf0aa2a387e04a7",
+   "overlay": "overlay.webp",
+   "overlaySha256": "c432fb6d972f4281bc9f913c5c1ba2d9ea00fe86d50fdd630edaace00d4882fa",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "3a51b5fa1f6a4dd31c8b6f0b873caf246238d29663837df15beadda5fc689e39"
+  },
+  {
+   "n": 2,
+   "seed": 2413,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "17ee3d625286513da47d7c94e71133879cf71b1e1640260585c821c0f93e0828",
+   "overlay": "overlay.webp",
+   "overlaySha256": "c432fb6d972f4281bc9f913c5c1ba2d9ea00fe86d50fdd630edaace00d4882fa",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "0f2b2e4b56607a8c6230825a5915c441143be436c5ab0bbaede051d36621c113"
+  }
+ ],
+ "rejected": {
+  "2412": "a mark like a knot in wood in the sand"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

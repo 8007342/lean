@@ -1,0 +1,205 @@
+{
+ "theme": "zeta-zero-free-region",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: there is a c > 0 such that zeta has no zero s with |Im s| at least 3 and Re s at least 1 - c / (log |Im s|)^9.",
+ "standsFor": {
+  "the bed": "the critical strip, laid flat. The height goes into the picture, and the right edge is the line with real part 1",
+  "the bare strip": "the region without zeros",
+  "a white flower": "a zero. The places are invented",
+  "the cord": "the border of the region"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/ZeroFreeRegion.lean",
+  "lean/explain/zeta-zero-free-region.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_zeta_zero_free_region.py",
+  "sha256": "1261c097c2612df7c600bd63b18d1ad1fcffa2cb90f6ae0cddf9ed6faed81608",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_zeta_zero_free_region.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/zeta-zero-free-region/hero/layout.webp",
+    "sha256": "4d13ce764dfd22bc75ed787260cbbd5c45b6fb14ab5d06ee76144df6b5b7ce91"
+   },
+   "layout-bare": {
+    "file": "lean/art/zeta-zero-free-region/hero/layout-bare.webp",
+    "sha256": "73abdcb21965b55878073aa21dfd0cdcb85fd5e5bef20240f874b464f3087f33"
+   },
+   "overlay": {
+    "file": "lean/art/zeta-zero-free-region/hero/overlay.webp",
+    "sha256": "185000a64568f87b37f071bdf7cfa52ec301a5b067b2eb944eac0cacd5f8e829"
+   },
+   "mask": {
+    "file": "lean/art/zeta-zero-free-region/hero/mask.webp",
+    "sha256": "ba0cfae8f4c245eb7bffd2f38e3ea374668ea0cee2236b7b421dc4892ff30cb7"
+   }
+  }
+ },
+ "counts": {
+  "flowersInTheBareStrip": 0,
+  "cords": 1,
+  "pegs": 2,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "flowers": 163,
+  "flowersInTheBareStrip": 0,
+  "widths": [
+   [
+    -1.9,
+    0.8
+   ],
+   [
+    1.6,
+    0.6
+   ],
+   [
+    4,
+    0.5
+   ],
+   [
+    7,
+    0.42
+   ],
+   [
+    11,
+    0.36
+   ],
+   [
+    17,
+    0.31
+   ],
+   [
+    24,
+    0.28
+   ]
+  ],
+  "seen": {
+   "strip": 0.916,
+   "cord": 0.868,
+   "peg-near": 1,
+   "peg-far": 0.636
+  },
+  "centre_px": {
+   "strip": [
+    976.4,
+    656.2
+   ],
+   "cord": [
+    887.3,
+    663.3
+   ],
+   "peg-near": [
+    872.7,
+    867.4
+   ],
+   "peg-far": [
+    902.3,
+    480.6
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "No flower stands in the bare strip",
+   "layout": "yes: the program checks all 163 flowers",
+   "painting": null
+  },
+  {
+   "what": "The strip gets thinner with distance and does not close inside the picture",
+   "layout": "yes: its width goes from 0.8 to 0.28 of its units at the end of the bed, computed, and it is never 0",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. No painted flower, leaf or stone may stand in the bare strip or in its place at the left edge. The far end must still show the strip. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the strip, the cord and its two pegs. The flowers are not in the overlay: their places have no meaning, but they must stay out of the strip",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/zeta-zero-free-region/hero/overlay.webp -composite OUT",
+  "limits": "The picture is not to scale: the strip of the theorem gets thinner much faster. The flowers mirror each other in the middle line, as the zeros do, and so the left edge has a bare part too. The picture says nothing about the Riemann hypothesis: some flowers are on the middle line and some are not.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/zeta-zero-free-region/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a very long straight flower bed with dark earth between two low wooden boards that runs away from us to the horizon, on a wide grey-green lawn in early mist with pale pink light. Many small white flowers with golden hearts stand in the middle of the bed. Along the right board lies a strip of bare, raked, light brown earth without any flower; it is wide near us and thin far away. In front at the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim and rubber garden boots; one hand reaches to the right. In the bare strip stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna with a small trowel. No path, no stones, no wall, no lamp, no trees, no flowers in the bare strip, no writing, no candle, no book, no crown.",
+   "negative_prompt": "flowers in the bare strip, path, stones, wall, lamp, trees, weeds, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/zeta-zero-free-region/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2232,
+   "verdict": "recommended",
+   "checked": "the bed and the flowers from the exact layer; nothing extra",
+   "render": "a979e6bf92437ba8e74423318085c52c936e0dd8c06a1181f05fca6e09480ccb",
+   "overlay": "overlay.webp",
+   "overlaySha256": "185000a64568f87b37f071bdf7cfa52ec301a5b067b2eb944eac0cacd5f8e829",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "5f0a09a16e563b2a9031076aaea8a995987641421b5027bfc37bbca9a9f304c3"
+  },
+  {
+   "n": 2,
+   "seed": 2233,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "4f2d85cc693fdf49a8fb59519cd38de8480e6a40b98e174c82b5014fd8c84c09",
+   "overlay": "overlay.webp",
+   "overlaySha256": "185000a64568f87b37f071bdf7cfa52ec301a5b067b2eb944eac0cacd5f8e829",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "a72d28dfce09ddb8a52b7a8c007ed24d4e954498c160b0eae0888558abecf072"
+  }
+ ],
+ "rejected": {
+  "2231": "an extra trowel",
+  "2234": "the front board is missing"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

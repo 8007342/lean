@@ -1,0 +1,56 @@
+{
+ "theme": "ns-space-slow",
+ "item": "scene-2",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 6 of the page: the condition S ≤ ν² is a small bound, and not the best one. About larger starts the theorem says nothing.",
+ "standsFor": {
+  "the thimble of honey": "the starts that the theorem allows",
+  "the big jar of honey": "all the larger starts, about which it is silent"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_slow_scene_2.py",
+  "sha256": "34e70fb36ea4ea1f692a0f24ce7acb456e0da9367a0f367aa398ff69e4f7f1c4",
+  "run": "blender-python lean/art/tools/blockout_ns_space_slow_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-slow/scene-2/layout.webp", "sha256": "44b14056c48d9764e912a094bf0b282e87f7ee4370104b827198882fa5f2cab3"},
+   "layout-bare": {"file": "lean/art/ns-space-slow/scene-2/layout-bare.webp", "sha256": "fc7b4207f8c1919ac63bfc07f8a46449cca6acc530ebb5c05b2766100c274470"},
+   "overlay": {"file": "lean/art/ns-space-slow/scene-2/overlay.webp", "sha256": "14e1933a1f8c00d80c3a5d464fdcee358b92155935d72b4b1049812cdd4f5aa8"},
+   "mask": {"file": "lean/art/ns-space-slow/scene-2/mask.webp", "sha256": "0834ac72d06a22a4e1cc0094cb9f08d3d748da02d63b344e3092816a606d466d"}
+  }
+ },
+ "counts": {
+ "jars": 1,
+ "thimbles": 1,
+ "honeyInJarOverHoneyInThimble": 394,
+ "partSeen": {
+  "thimble-cup": 0.645,
+  "thimble-honey": 0.641,
+  "honey": 0.971
+ },
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The thimble is far smaller than the jar", "layout": "yes, asserted: the jar holds more than a hundred times as much honey", "painting": null},
+  {"what": "Both hold honey", "layout": "yes, both are filled in the layout", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp and lay overlay.webp over the painting: only the thimble with its honey is in it. The big jar is painted, so look that it holds honey, is still, and is not smaller than in the layout. The painted hand must meet the thimble. The size ratio in the picture is not the ratio of any bound.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-slow/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-slow/scene-2/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2091, 2092, 2093, 2094],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a cosy dark kitchen in the evening, lit by one warm oil lamp on the right: a wall of dark indigo planks, two shelves with small green plants in terracotta pots, clay crocks and dark bowls, three wooden spoons on hooks, and in front one long wooden counter with cupboard doors. On the left behind the counter stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the counter, a loose cream tunic with teal stepped trim, and a plum-coloured woollen shawl; it points with one hand to the right. In the middle on the counter stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it holds one small closed hand up beside its head, and the hand is empty. Right of the robot on the counter stands one big open glass jar with golden honey, three quarters full; the surface of the honey is flat and still. No writing, no digits, no marks, no arrows, no crown. No cup, no thimble, no spoon in the jar, no dipper, no second jar on the counter, no bees, no dripping honey.",
+   "negative_prompt": "cup, thimble, mug, spoon in the jar, dipper, bees, dripping honey, splash, candle, label on the jar, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

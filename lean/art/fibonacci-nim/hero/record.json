@@ -1,0 +1,231 @@
+{
+ "theme": "fibonacci-nim",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says who wins: the player who moves first loses exactly if the number of coins is a Fibonacci number. Otherwise a winning move is to take the smallest part of the split of the number into Fibonacci numbers that are not neighbours. 12 = 8 + 3 + 1, so the winning move takes 1.",
+ "standsFor": {
+  "the twelve coins": "the pile of the game",
+  "the groups of 8, 3 and 1": "the split of 12, computed by the program: no two of the parts are neighbours in the list 1, 2, 3, 5, 8",
+  "the hand at the single coin": "the winning first move",
+  "the rake at the largest group": "the other player waits: the next group, 3, is more than twice 1, so it cannot be taken whole"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/FibonacciNim.lean",
+  "lean/explain/fibonacci-nim.md"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_fibonacci_nim.py",
+  "sha256": "4656061ae4b896cec07d1e00707a4ba741e8929b473dcb25b1701e1f6e6fe462",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+  },
+  "run": "blender-python lean/art/tools/blockout_fibonacci_nim.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/fibonacci-nim/hero/layout.webp",
+    "sha256": "26044ec1adb8b1042d96ad8ba9aa84ba489d14d687c25c14fc2c081e2c9d2cad"
+   },
+   "layout-bare": {
+    "file": "lean/art/fibonacci-nim/hero/layout-bare.webp",
+    "sha256": "3183a05a5bd634ea0b52828b14cd5a8aa838850fcfa23bd7a9e9344bcc697c1f"
+   },
+   "overlay": {
+    "file": "lean/art/fibonacci-nim/hero/overlay.webp",
+    "sha256": "6f7540c36952a4deb6821ee5323a2e7cfef78d0e8103ba3a1e1a7505a58fd282"
+   },
+   "mask": {
+    "file": "lean/art/fibonacci-nim/hero/mask.webp",
+    "sha256": "d89f347ee9cf24baec509571b8bb182cb83c385d88e954d1117512b54d52c344"
+   }
+  }
+ },
+ "counts": {
+  "coins": 12,
+  "groups": [
+   8,
+   3,
+   1
+  ],
+  "purses": 1,
+  "rakes": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "groups": [
+   8,
+   3,
+   1
+  ],
+  "coins": 12,
+  "gapInAGroup": 0.225,
+  "gapBetweenGroups": 0.359,
+  "coin_px": {
+   "coin8-0": [
+    495.8,
+    599
+   ],
+   "coin8-1": [
+    585.7,
+    599
+   ],
+   "coin8-2": [
+    675.6,
+    599.1
+   ],
+   "coin8-3": [
+    765.5,
+    599
+   ],
+   "coin8-4": [
+    483,
+    657.4
+   ],
+   "coin8-5": [
+    576.7,
+    657.4
+   ],
+   "coin8-6": [
+    670.4,
+    657.4
+   ],
+   "coin8-7": [
+    764,
+    657.3
+   ],
+   "coin3-0": [
+    913.2,
+    672.3
+   ],
+   "coin3-1": [
+    1007.8,
+    672.4
+   ],
+   "coin3-2": [
+    954.7,
+    620.6
+   ],
+   "coin1-0": [
+    1038.5,
+    468.4
+   ]
+  },
+  "seen": {
+   "coin8-0": 1,
+   "coin8-1": 1,
+   "coin8-2": 1,
+   "coin8-3": 1,
+   "coin8-4": 1,
+   "coin8-5": 1,
+   "coin8-6": 1,
+   "coin8-7": 1,
+   "coin3-0": 1,
+   "coin3-1": 1,
+   "coin3-2": 1,
+   "coin1-0": 1
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Exactly twelve coins: eight, three and one",
+   "layout": "yes, 12, read back from a flat render; 1.0 or more of each is seen",
+   "painting": null
+  },
+  {
+   "what": "The groups are clearly apart",
+   "layout": "yes: inside a group the next coin is at 0.225, and the nearest coin of another group is at 0.359, or more",
+   "painting": null
+  },
+  {
+   "what": "The hand is at the single coin",
+   "layout": "yes, his right hand is just behind it",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. The painted table must be plain: painted coins or stones on it reject the candidate. One hand is just behind the single coin. One tail, three gills on each side.",
+ "overlay": {
+  "what": "the 12 coins",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/fibonacci-nim/hero/overlay.webp -composite OUT",
+  "limits": "The coins have no face and no sign. Their short shadows on the table are not in the overlay; paint them softly under the coins.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/fibonacci-nim/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet courtyard garden on a soft mild day, with even light through leaves and a few bright spots. The ground is moss green grass; at the back is a low cream wall, and at the left the brown trunk of a walnut tree. In the middle stands one large round table of pale stone. Its top is plain, smooth and empty. Behind the right edge of the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right, and a loose cream tunic with teal stepped trim. Over the tunic it wears a brown waistcoat with a small watch pocket. It leans over the table and reaches down with one hand; the other hand, behind it, holds one small brown leather purse. On the table at the left stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; it holds a small flat wooden rake. One green plant in a terracotta pot at the right. No coins, no money, no stones, no dots and no plates on the table, no cards, no dice, no writing, no candle, no book, no crown.",
+   "negative_prompt": "coins on the table, money, stones on the table, dots, plates, cards, dice, shells, spiral, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/fibonacci-nim/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 1902,
+   "verdict": "recommended",
+   "checked": "8, 3 and 1 coins (exact layer); nothing else on the table",
+   "render": "7d802216593eca1f06a655b773781e8ac42c0013bf6c435a5b523f3a8196a9c1",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6f7540c36952a4deb6821ee5323a2e7cfef78d0e8103ba3a1e1a7505a58fd282",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "36158ccd5c00cf47f512510fc82d2d587010d31e0a11e7a76b2ff884d989d561"
+  },
+  {
+   "n": 2,
+   "seed": 1901,
+   "verdict": "right",
+   "checked": "as candidate 1; a second knot in the tree",
+   "render": "ca5a66e89f9f5bfe1a2a1d2416cefc489627ca245b82d1559f104d65479e8314",
+   "overlay": "overlay.webp",
+   "overlaySha256": "6f7540c36952a4deb6821ee5323a2e7cfef78d0e8103ba3a1e1a7505a58fd282",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "070e0a8e27d40740872e53b93972004546f6c0612484276a8c744c7d9b064d44"
+  }
+ ],
+ "rejected": {
+  "1903": "a pouch under the single coin",
+  "1904": "the paddle became a brush"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}

@@ -9,6 +9,7 @@
 <li class="ask"><a href="/human-needed/">Human Needed <span class="gn">65 waiting for a reader</span></a></li>
 <li><a href="/findings/">Findings</a></li>
 <li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/pictures/">New pictures and films</a></li>
 <li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
 <li class="way"><p>How far to trust 65 known theorems</p><ol><li><span>Statement in Lean</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>65 of 65</b><span class="mb" aria-hidden="true"><i style="flex:65"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 65</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:65"></span></span></li></ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
@@ -31,18 +32,8 @@
 </ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
 
 <main id="main">
-<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An L-shaped tile, turned in all four ways." focusable="false">
-<path class="ft" d="M76 48 L34 48 L34 27 L55 27 L55 6 L76 6 Z"/>
-<path class="sa" d="M76 48 L34 48 L34 27 L55 27 L55 6 L76 6 Z"/>
-<path class="ft" d="M84 48 L126 48 L126 27 L105 27 L105 6 L84 6 Z"/>
-<path class="sa" d="M84 48 L126 48 L126 27 L105 27 L105 6 L84 6 Z"/>
-<path class="ft" d="M76 52 L34 52 L34 73 L55 73 L55 94 L76 94 Z"/>
-<path class="sa" d="M76 52 L34 52 L34 73 L55 73 L55 94 L76 94 Z"/>
-<path class="ft" d="M84 52 L126 52 L126 73 L105 73 L105 94 L84 94 Z"/>
-<path class="sa" d="M84 52 L126 52 L126 73 L105 73 L105 94 L84 94 Z"/>
-</svg></div><div>
-<p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
-<h1>L-shaped tiles and a missing square</h1></div></div>
+<figure class="scene"><img src="/art/l-tiles-800.webp" srcset="/art/l-tiles-800.webp 800w, /art/l-tiles.webp 1600w" sizes="(min-width:50rem) 48rem, 100vw" width="1600" height="1000" alt="L-shaped slabs in three colours cover most of a square terrace. The pink axolotl holds a flowerpot over one square. The small robot turns the last slab towards the gap."><figcaption>The pot stands on the missing square. Each slab covers three squares, and no two slabs overlap.</figcaption></figure><div class="under"><p class="kicker">Combinatorics and geometry · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>L-shaped tiles and a missing square</h1></div>
 <section aria-label="The result in words"><p class="lead">Take one square away from a board. Can the rest be covered by L-shaped tiles of three squares? Let the shorter side have m squares, at least 2, and the longer one n. It works for every choice of the missing square exactly if m times n leaves the remainder 1 after division by 3, m is not 5, and m is 2 only if n is 2 too. If both sides are 1, 2, 4, 8, 16 and so on, it always works.</p></section>
 <nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
 <section id="result"><h2>How far to trust it</h2>
@@ -214,7 +205,20 @@
 <a href="#decl-no_tiling_five_by_ge_two" class="n lemma" data-n="l-tiles.no_tiling_five_by_ge_two"><rect x="113" y="946" width="152" height="44" rx="6"/><text x="189" y="965" class="m"><tspan x="189">no_tiling_five_by_</tspan><tspan x="189" dy="16">ge_two</tspan></text></a>
 <a href="#decl-no_tiling_two_by_ge_three" class="n lemma" data-n="l-tiles.no_tiling_two_by_ge_three"><rect x="127" y="1018" width="152" height="44" rx="6"/><text x="203" y="1037" class="m"><tspan x="203">no_tiling_two_by_ge_</tspan><tspan x="203" dy="16">three</tspan></text></a>
 <a href="#decl-three_dvd_of_isTiling" class="n lemma" data-n="l-tiles.three_dvd_of_isTiling"><rect x="141" y="1090" width="152" height="44" rx="6"/><text x="217" y="1109" class="m"><tspan x="217">three_dvd_of_</tspan><tspan x="217" dy="16">isTiling</tspan></text></a></g></svg></div>
-<p class="small">A line like this <span class="key logic"></span> means: the proof above uses the one below, as Lean records it (64 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 47. A line like this <span class="key context"></span> is context, not proof. <a href="/graph/#l-tiles">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (64 lemmas). The map draws only the lemmas that an explanation names. A line can pass through some of the other 47.</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#l-tiles">Walk through the whole graph</a>, with 1 theorem from Mathlib.</p></div><figure class="drawing"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="An L-shaped tile, turned in all four ways." focusable="false">
+<path class="ft" d="M76 48 L34 48 L34 27 L55 27 L55 6 L76 6 Z"/>
+<path class="sa" d="M76 48 L34 48 L34 27 L55 27 L55 6 L76 6 Z"/>
+<path class="ft" d="M84 48 L126 48 L126 27 L105 27 L105 6 L84 6 Z"/>
+<path class="sa" d="M84 48 L126 48 L126 27 L105 27 L105 6 L84 6 Z"/>
+<path class="ft" d="M76 52 L34 52 L34 73 L55 73 L55 94 L76 94 Z"/>
+<path class="sa" d="M76 52 L34 52 L34 73 L55 73 L55 94 L76 94 Z"/>
+<path class="ft" d="M84 52 L126 52 L126 73 L105 73 L105 94 L84 94 Z"/>
+<path class="sa" d="M84 52 L126 52 L126 73 L105 73 L105 94 L84 94 Z"/>
+</svg></div><figcaption class="small">An L-shaped tile, turned in all four ways.</figcaption></figure><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
 <p>Take one square away from a board. Can the rest be covered by L-shaped tiles of three squares? The tiles may be turned. They may not overlap, and they may not stick out over the edge.</p>
 <p>We ask for more than one lucky square: <strong>the rest must be covered whichever square is missing.</strong> Let <math><mi>m</mi></math> be the shorter side of the board, and at least 2. Let <math><mi>n</mi></math> be the longer side.</p>
 <p><strong>It always works exactly if three things hold: <math><mrow><mi>m</mi><mo>⋅</mo><mi>n</mi></mrow></math> leaves the remainder 1 after division by 3; <math><mi>m</mi></math> is not 5; and <math><mi>m</mi></math> is 2 only if <math><mi>n</mi></math> is 2 as well. And it always works if both sides are 1, 2, 4, 8, 16 and so on.</strong></p>
@@ -1362,5 +1366,5 @@ lua scripts/check_proofs.lua</code></pre>
     (hh : hole ∈ rect a b) (hndvd : ¬ 3 ∣ (a * b - 1)) :
     ¬ ∃ T, IsTiling a b hole T := by</code></pre>
 <p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-Square" title="Lean definition: Square"><code>Square</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-rect" title="Lean definition: rect"><code>rect</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-IsTiling" title="Lean definition: IsTiling"><code>IsTiling</code></button></p><p><a href="#decl-not_tilable_of_not_three_dvd">Full code, in step 3</a></p></div></section>
-</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>. Painted pictures: made with AI on our own computers, <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></footer>
 </body></html>

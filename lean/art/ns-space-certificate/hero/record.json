@@ -1,0 +1,138 @@
+{
+ "theme": "ns-space-certificate",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "painted; candidates wait for the choice of the operator",
+ "says": "The theorem says: let u₀ be a smooth periodic start in space, with viscosity ν > 0 and no outside force, and let w be an approximate flow for the times from 0 to T, with bounds for its first and second derivatives and for what it misses in the equation. If one inequality between these numbers holds, and T is later than E/(2ν³), then the exact flow from u₀ is smooth for ever.",
+ "standsFor": {
+  "the lamp on its rail": "the approximate flow: its way is known, because it is made",
+  "the paper boat": "the exact flow, which nobody steers",
+  "the hoop under the lamp": "the bound on the distance between the two",
+  "the walls of the trough": "how far the exact flow may be from the approximate one: the hoop must stay narrower. One start needs one good approximation; whether every start has a smooth flow for ever is not settled, and the caption must say so"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_certificate.py",
+  "sha256": "f990c72b35487ed14c1ffab04f9903b963eb952fdb1fe8f2d3c246e950e19dac",
+  "run": "blender-python lean/art/tools/blockout_ns_space_certificate.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/ns-space-certificate/hero/layout.webp",
+    "sha256": "e61436e7be65aeaded20e56865317e910de82f41abac9dadb2aff2fc94c1caf0"
+   },
+   "layout-bare": {
+    "file": "lean/art/ns-space-certificate/hero/layout-bare.webp",
+    "sha256": "7fd3bcae2f7a9f80c40363891e61b9bb5c356c219c189f088beae077201e7df4"
+   },
+   "overlay": {
+    "file": "lean/art/ns-space-certificate/hero/overlay.webp",
+    "sha256": "cc464894a16f84895fa2a0c9b8535a3b096cb6393d6b4f98bfff689d711d1078"
+   },
+   "mask": {
+    "file": "lean/art/ns-space-certificate/hero/mask.webp",
+    "sha256": "eabbe6b749a745f45cab7b7dffeca04b4a6d94b67dec6b2b1b3baadba7f04c6b"
+   }
+  }
+ },
+ "counts": {
+  "lamps": 1,
+  "boats": 1,
+  "hoops": 1,
+  "boatBesideTheLampM": 0.13,
+  "boatFarthestPointM": 0.26,
+  "hoopRadiusM": 0.3,
+  "troughHalfWidthM": 0.42,
+  "partSeen": {
+   "boat-peak": 0.945,
+   "hoop": 0.991,
+   "hoop-handle": 0.86
+  },
+  "size_px": [
+   1600,
+   1000
+  ]
+ },
+ "mustBeTrue": [
+  {
+   "what": "One lamp, one boat, one hoop",
+   "layout": "yes: see counts",
+   "painting": null
+  },
+  {
+   "what": "The boat is inside the hoop and not exactly under the lamp",
+   "layout": "yes, asserted in the scene and in the picture: the middle of the hoop is under the lamp, the boat is beside it, and its farthest point is inside",
+   "painting": null
+  },
+  {
+   "what": "Nothing ties the boat to the lamp",
+   "layout": "yes by eye: the cord goes from the hand to the runner of the lamp on the rail, and nowhere else",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, which has no boat and no hoop, and lay overlay.webp over the painting: the paper boat, the hoop and its handle. The handle must end in the hand of the robot. The lamp must hang where the layout has it, above the middle of the hoop. One lamp, one boat; no string to the boat.",
+ "overlay": {
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/ns-space-certificate/hero/overlay.webp -composite OUT",
+  "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/ns-space-certificate/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1811,
+    1812,
+    1813,
+    1814
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a terrace at the blue hour, under a deep blue evening sky, with dark blue hills far off, a stone parapet with green plants in terracotta pots, and grey stone slabs. A long straight trough with stone rims and square blue tiles runs from the left out of the picture at the right, filled with calm, flat, deep blue water; the water is empty. Above the trough runs one straight brass rail from edge to edge. From the rail hangs exactly one small brass lantern with a warm yellow light. On the left behind the trough stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the trough, a loose cream tunic with teal stepped trim, with a mauve knitted shawl round its shoulders; it holds one thin white cord that goes up to the rail and along it to the lantern. On the right on the far rim of the trough stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it stretches one hand forward over the water. No writing, no digits, no marks, no arrows, no crown. The water is still like dark glass: no rings, no ripples, no splashes, no drops, no mirror picture of the lantern. No boat, no hoop, no ring, no second lantern, no moon, no paper seal.",
+   "negative_prompt": "boat, hoop, second lantern, moon, stars in the water, rings, ripples, splashes, string to the water, seal, diploma, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": [
+  {
+   "n": 1,
+   "seed": 2102,
+   "verdict": "recommended",
+   "checked": "nothing extra",
+   "render": "801f6ed331d4bb4bbeb282af24770e3743f2678f49e58e3930457701776517dc",
+   "overlay": "overlay.webp",
+   "overlaySha256": "cc464894a16f84895fa2a0c9b8535a3b096cb6393d6b4f98bfff689d711d1078",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "e3568a359da2d08d1532fb71d17ee7638cab9f9bd013bfa515d0d935b7e93721"
+  },
+  {
+   "n": 2,
+   "seed": 2104,
+   "verdict": "right",
+   "checked": "as candidate 1",
+   "render": "b3f57339225b8f84d52682a11f1a3ac5e4e8523b2b5bcf6903b2266b0064f7b2",
+   "overlay": "overlay.webp",
+   "overlaySha256": "cc464894a16f84895fa2a0c9b8535a3b096cb6393d6b4f98bfff689d711d1078",
+   "cut": "lower 3 per cent and the same share of the width, after the layer",
+   "sha256": "b78de48741a8493d6fc9c2e396ede21ca81d51de829dc32e80dbb059b7857921"
+  }
+ ],
+ "rejected": {
+  "2101": "an extra cord",
+  "2103": "a loose wire"
+ },
+ "painted": {
+  "date": "2026-12-27",
+  "by": "orchestrator, on macuahuitl",
+  "workflow": "lean/art/workflows/qwen-edit-layout.json",
+  "size_px": [
+   1408,
+   880
+  ],
+  "shipped_px": [
+   1600,
+   1000
+  ]
+ }
+}
