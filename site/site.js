@@ -1,4 +1,4 @@
-// Comfort only. The menu and every group work without this file (they are <details> elements).
+// Comfort only. Without this file the menu opens too (a <details> element), and each group of it leads to its list on /problems/.
 (() => {
   const menu = document.getElementById('menu');
   if (!menu) return;
@@ -14,16 +14,34 @@
   // The filter: every word must occur in the title, the line below it, its state or the name of its group.
   const box = nav.querySelector('.find'), input = box.querySelector('input'), said = box.querySelector('[role=status]');
   const plain = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-  const groups = [...nav.querySelectorAll('.grp')].map((d) => ({ d, name: d.querySelector('summary').firstChild.data, items: [...d.querySelectorAll('li')] }));
+  // A page has only the names of its own group. The others become groups that open here, and get their names from /problems/, once.
+  // Until then, and if that fails, such a group holds its link.
+  const far = [...nav.querySelectorAll('a.grp')].map((a) => {
+    const d = document.createElement('details'), s = document.createElement('summary'), ul = document.createElement('ul'), li = document.createElement('li'), id = a.hash.slice(1);
+    d.className = 'grp';
+    a.replaceWith(d);
+    s.append(...a.childNodes);
+    a.className = ''; a.append('Open the list'); li.append(a); ul.append(li); d.append(s, ul);
+    d.addEventListener('toggle', () => { if (d.open) load().catch(() => {}); });
+    return { id, ul };
+  });
+  let list;
+  const load = () => list ??= fetch('/problems/').then((r) => (r.ok ? r.text() : Promise.reject())).then((html) => {
+    const page = new DOMParser().parseFromString(html, 'text/html'), names = far.map((g) => page.getElementById(g.id).querySelectorAll('li'));
+    far.forEach((g, i) => g.ul.replaceChildren(...names[i]));
+  }).catch((e) => { list = null; throw e; });
+  nav.addEventListener('focusin', () => load().catch(() => {}), { once: true });
+  const groups = [...nav.querySelectorAll('.grp')].map((d) => ({ d, name: d.querySelector('summary').firstChild.data }));
   let before = null; // which groups were open when the reader began to type
   box.hidden = false;
-  input.addEventListener('input', () => {
+  input.addEventListener('input', async () => {
+    try { await load(); } catch { said.textContent = 'The list did not load. Try again, or open a group below.'; return; }
     const words = plain(input.value).split(' ').filter(Boolean);
     if (words.length && !before) before = groups.map((g) => g.d.open);
     let n = 0;
     groups.forEach((g, i) => {
       let k = 0;
-      for (const li of g.items) {
+      for (const li of g.d.querySelectorAll('li')) {
         const text = plain(`${g.name} ${li.textContent}`);
         li.hidden = !words.every((w) => text.includes(w));
         if (!li.hidden) k++;
