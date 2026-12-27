@@ -251,6 +251,12 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `mixture` | | A board with 3 rows and 2 columns, covered by one flat and two upright bars |
 | `tones` | | The 6 by 6 board in 4 slanting colours, how often each occurs, and one bar |
 | `cutoff` | | A larger board after cutting off strips, with the colours in the corner that is left |
+| `fourways` | | A peg with four neighbours, and the four squares where it could land |
+| `nojump` | | A jump that is allowed, one over an empty square, and one onto a peg |
+| `onejump` | | Three squares before and after a jump |
+| `army` | | The 20 pegs of `Moves.lean`, with the numbers of the rows and the line |
+| `game` | `show`: `twenty` or `row_two` | A game read from `Moves.lean` and played move by move. A strip of boards that the reader moves sideways, without a script; on paper it wraps |
+| `weighing` | | The weights 1, g, g², … around a square on row 5, and a jump that costs nothing |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
