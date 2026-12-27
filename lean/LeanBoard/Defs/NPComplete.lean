@@ -3,9 +3,9 @@ import LeanBoard.Defs.Reductions
 /-!
 # NP-hard and NP-complete problems
 
-A problem is NP-hard when every problem in NP reduces to it, so it is at least as hard as each of them. It is NP-complete
-when it is also in NP itself. The reductions are those of `LeanBoard/Defs/Reductions.lean`: one function, computed in
-polynomial time, turns each question into one question with the same answer.
+A problem is NP-hard when every problem in NP reduces to it, so it is at least as hard as each of them. It is
+NP-complete when it is also in NP itself. The reductions are those of `LeanBoard/Defs/Reductions.lean`: one function,
+computed in polynomial time, turns each question into one question with the same answer.
 
 These are definitions. They do not say that such a problem exists. That there is one is the theorem of Cook and Levin,
 which is not proved here. They also say nothing about whether P and NP are equal.
