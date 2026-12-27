@@ -1,0 +1,510 @@
+{
+ "id": "ns-film-backwards",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "A solution: the times",
+   "math": "[[a|$J$ is a set of times.]] [[b|All of these conditions must hold]] for a velocity $v$ and a pressure $p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "(J : Set ℝ)",
+     "b": ": Prop [[where]]"
+    }
+   },
+   "explain": "This definition is ours. It repeats Clay’s definition of a periodic solution without force. A set $J$ stands in the place of all times $t \\ge 0$. `where` begins the list of conditions. The next cards show them.",
+   "picture": {
+    "type": "timeaxis",
+    "sets": true
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn",
+     "text": "This is a condition on a given $v$ and $p$. It does not say that there is a solution.",
+     "here": "Whether there is one is a matter for the theorem, not for the definition."
+    },
+    {
+     "words": "(J : Set ℝ)",
+     "text": "The definition allows any set of times, also a strange one.",
+     "here": "This statement uses it only for all times from 0 up to some end, and 0 is always in."
+    }
+   ],
+   "ask": "Are these Clay’s conditions, with the times in J in the place of all times, and with nothing else changed?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t$ in $J$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "derivWithin (v x ·) J t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ∈ J,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) J t",
+     "text": "`derivWithin … J` looks only at times in $J$.",
+     "here": "In this statement $J$ starts at 0, and there the derivative is taken from the right. At an end that is in $J$ it is taken from the left. Between them it is the usual one."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "text": "Where a function has no derivative, Lean takes the derivative to be 0.",
+     "here": "The same definition also asks that $v$ is smooth. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "- gradient (p · t) x",
+     "text": "No force stands in this equation.",
+     "here": "Clay’s definition has a force $f$. The theorem here is about a fluid that nobody pushes."
+    },
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time in $J$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ∈ J, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ∈ J, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    },
+    {
+     "words": "v x 0 = u₀ x",
+     "text": "The line on the start does not ask that 0 is in $J$.",
+     "here": "Wherever this statement uses the definition, 0 is in $J$."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times in J, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[a|The velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times J$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)"
+    }
+   },
+   "explain": "`ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `univ ×ˢ J` holds the pairs of any place and any time in $J$.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (univ ×ˢ J)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (univ ×ˢ J)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "(univ ×ˢ J)",
+     "text": "What is asked at an end of $J$ depends on that end being in $J$.",
+     "here": "If an end is in $J$, both must be smooth up to that end, seen from inside. If an end is left out, nothing is asked at it."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, at every time in J?"
+  },
+  {
+   "kind": "definition",
+   "title": "The solution repeats",
+   "math": "At every time $t$ in $J$, [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "∀ t ∈ J, IsOnePeriodic (v · t)",
+     "b": "∀ t ∈ J, IsOnePeriodic (p · t)"
+    }
+   },
+   "explain": "`(p · t)` is the pressure at the time $t$ as a function of the place. `IsOnePeriodic (p · t)` says that it repeats in every direction. Nothing here asks that a flow repeats in time.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time in J?"
+  },
+  {
+   "kind": "piece",
+   "title": "How long the film is",
+   "math": "The space has [[a|any dimension $n$.]] The film ends at [[b|a time $T$ above 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{n : ℕ}",
+     "b": "{T : ℝ} (hT : 0 < T)"
+    }
+   },
+   "explain": "Think of filming a flow from the time 0 to the time $T$. `hT` is only a name for the condition $0 < T$. The plane has $n = 2$, and our space has $n = 3$.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "the film",
+      "PeriodicSolutionOn (Icc 0 T)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "0 < T",
+     "text": "The time $T$ must be above 0.",
+     "here": "With $T = 0$ there would be one single picture and no film."
+    }
+   ],
+   "ask": "May the film have any length above 0, in every dimension?"
+  },
+  {
+   "kind": "piece",
+   "title": "The flow in the film",
+   "math": "Let [[a|$v$ and $p$ be a velocity and a pressure]] that form [[b|a smooth periodic solution without force for $0 \\le t \\le T$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{u₀ : Space n → Space n}\n    {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}",
+     "b": "(hsol : PeriodicSolutionOn (Icc 0 T) 0 u₀ v p)"
+    }
+   },
+   "explain": "`Icc 0 T` holds the times from 0 to $T$, with both ends. `u₀` is the flow at the time 0, the first picture of the film. `hsol` is only a name for the condition.",
+   "picture": {
+    "type": "strips",
+    "show": "given"
+   },
+   "miss": [
+    {
+     "words": "hsol",
+     "text": "The flow is given.",
+     "here": "The theorem does not say that there is one, nor how long a smooth flow lasts."
+    }
+   ],
+   "ask": "Is a smooth flow assumed for all times from 0 to T, with both ends?"
+  },
+  {
+   "kind": "piece",
+   "title": "No friction",
+   "math": "The viscosity is [[a|0 in the given flow,]] and also [[b|0 in the film run backwards.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "PeriodicSolutionOn (Icc 0 T) [[0]] u₀ v p",
+     "b": "PeriodicSolutionOn (Icc 0 T) [[0]] (fun x => -v x T)"
+    }
+   },
+   "explain": "In this place the definition has the viscosity `nu`. Here the number 0 stands there. Then the friction term is 0, and Euler’s equations are left. The 0 in `Icc 0 T` is another one: it is the first moment.",
+   "picture": {
+    "type": "stirs"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(Icc 0 T) 0 u₀ v p",
+     "text": "The viscosity must be exactly 0. With friction the claim is false.",
+     "here": "Then only a steady wind can run both ways: the same constant velocity everywhere, at all times. We have a proof of this in Lean."
+    }
+   ],
+   "ask": "Is the viscosity exactly 0 in both places, so that nothing is claimed for a fluid with friction?"
+  },
+  {
+   "kind": "piece",
+   "title": "The picture at the time t",
+   "math": "At the time $t$, the new film shows [[a|the old velocity]] and [[b|the old pressure]] at the time $T - t$.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "-v x [[(T - t)]]",
+     "b": "p x [[(T - t)]]"
+    }
+   },
+   "explain": "`fun x t => …` is a function of the place $x$ and the time $t$. At $t = 0$ it takes the old time $T$, and at $t = T$ it takes the old time 0. So the film runs backwards.",
+   "picture": {
+    "type": "strips",
+    "show": "both"
+   },
+   "miss": [
+    {
+     "words": "(T - t)",
+     "text": "Only the time is turned round, not the place.",
+     "here": "At each place we see what was at the same place before. It is not a picture in a mirror."
+    }
+   ],
+   "ask": "Does the time t of the new film show the time T − t of the old one, for the velocity and for the pressure?"
+  },
+  {
+   "kind": "piece",
+   "title": "The arrows turn",
+   "math": "The new velocity is [[a|$-v(x, T-t)$,]] with a minus sign. The new pressure is [[b|$p(x, T-t)$,]] without one.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x t => [[-v x (T - t)]])",
+     "b": "(fun x t => [[p x (T - t)]])"
+    }
+   },
+   "explain": "In a film run backwards, a leaf that moved to the right moves to the left. So each velocity points the opposite way. A pressure has no direction.",
+   "picture": {
+    "type": "turns",
+    "show": "any"
+   },
+   "miss": [
+    {
+     "words": "-v x",
+     "text": "The velocity must change its sign.",
+     "here": "We have a proof in Lean for the flow in the strips of film. Without the minus sign its film run backwards is no solution, for any pressure."
+    }
+   ],
+   "ask": "Does the minus sign stand before the velocity, and not before the pressure?"
+  },
+  {
+   "kind": "piece",
+   "title": "The new start",
+   "math": "The new flow begins with [[a|the last picture of the old film, with all arrows turned: $-v(x, T)$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(fun x => -v x T)"
+    }
+   },
+   "explain": "In the definition of a solution, this is the place of the start $u_0$. It is the new velocity at the time $t = 0$, because $T - 0 = T$.",
+   "picture": {
+    "type": "turns",
+    "show": "last"
+   },
+   "miss": [
+    {
+     "words": "-v x T",
+     "text": "The old start $u_0$ plays no part here.",
+     "here": "It is the end of the new film: at $t = T$ the new velocity is $-u_0$."
+    }
+   ],
+   "ask": "Does the new flow start with minus the velocity at the time T, and not with u₀?"
+  },
+  {
+   "kind": "piece",
+   "title": "The same equations",
+   "math": "Then [[c|the new velocity and pressure]] form [[a|a smooth periodic solution]] of the same equations, again [[b|for $0 \\le t \\le T$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[PeriodicSolutionOn]] (Icc 0 T) 0 (fun x => -v x T)",
+     "b": "PeriodicSolutionOn [[(Icc 0 T)]] 0 (fun x => -v x T)",
+     "c": "(fun x t => -v x (T - t)) (fun x t => p x (T - t))"
+    }
+   },
+   "explain": "Two turns cancel in the change in time: the velocity is turned, and the time is too. In $(v \\cdot \\nabla)v$ the velocity stands twice, so again two turns cancel. The friction would turn only once, but here it is 0.",
+   "picture": {
+    "type": "same"
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn (Icc 0 T) 0 (fun",
+     "text": "All conditions of a solution are claimed, not only the equation.",
+     "here": "The new flow is smooth, it repeats, and its divergence is 0."
+    }
+   ],
+   "ask": "Is the new flow claimed to be a full solution, on the same stretch of time from 0 to T?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $(v,p)$ be a smooth periodic solution for $0 \\le t \\le T$, with viscosity 0 and without force.]] [[b|Then $-v(x, T-t)$ and $p(x, T-t)$ are one too.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(hT : 0 < T)",
+      "(hsol : PeriodicSolutionOn (Icc 0 T) 0 u₀ v p)"
+     ],
+     "b": "PeriodicSolutionOn (Icc 0 T) 0 (fun x => -v x T) (fun x t => -v x (T - t)) (fun x t => p x (T - t))"
+    }
+   },
+   "explain": "These are all the pieces together. Without friction, nobody can tell from the equations in which direction the film runs.",
+   "picture": {
+    "type": "implies",
+    "if": "a flow has no friction",
+    "then": "its film run backwards is a flow",
+    "not": "there is friction, or a force acts"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "(Icc 0 T) 0 u₀ v p",
+     "text": "This is not the prize problem.",
+     "here": "The prize problem is about flows in space with friction, and asks if they stay smooth. Here there is no friction, and the smooth flow is given."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: for a given flow without friction, the film run backwards obeys the same equations?"
+  },
+  {
+   "kind": "source",
+   "title": "An old remark",
+   "math": "Without friction and without force, the film of a smooth periodic flow, run backwards, is again such a flow.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is an old remark on the equations of Leonhard Euler, from 1757. We have not compared our words with a certain book. Antigravity, an AI agent, found our proof. Claude, another AI agent, looked for errors in it and wrote the statement. We looked for this fact in three Lean projects only: Toromi, A pulso, and the part of Tau Ceti about flows. We did not find it there. We did not look in other projects, so we do not say that ours is the first. The definitions of a flow follow a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Is this the remark that you know about Euler’s equations: turn the time and the velocity together?",
+   "unsure": "If you do not know this remark, “Not sure” is the right answer."
+  }
+ ]
+}
