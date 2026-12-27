@@ -231,3 +231,8 @@ viscosity 1. Our page said "none found": corrected on `work/4129-corr`, the card
 **State, 09:25 UTC.** Live: `cbae6922`, the credit for Toromi and 35 source cards. Ready on `work/4124-intg` (42 theorems, all site checks pass): it waits only for
 Codex's verdict on `PNP/ClosureNP.lean`. Ready on `work/4133-cint` (43 theorems, on top of it): `ns-space-certificate`, kernel-checked, with its page and 27 cards; it
 waits for an attack by Codex or Antigravity (`research/lean/certificate-attack.md`). Codex's swarm work is saved in a bundle at `64be3920`, not pushed yet.
+
+**Released `4539cabb`, 09:45 UTC: 43 theorems.** New: a flow with friction comes to rest; trouble can only come early; what reduces to a problem in NP is in NP; a good
+enough approximate flow proves that the exact one is smooth for ever. Each had a verdict by an AI of another make first (Codex: two, `research/lean/` note still local;
+Antigravity: two, `research/lean/closure-np-attack.md` and `certificate-attack.md`). Antigravity also found that our "371 times" compared two measures of steepness.
+**Lesson:** before two bounds are compared, write down the norm of each. Next: a page that joins the two chapters (`work/4136-join`), row C (`work/4114-spin`).
