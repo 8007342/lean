@@ -92,6 +92,30 @@ private lemma hasSum_H1 {g : Space 3 → ℂ} (hg : ContDiff ℝ ∞ g) (hper : 
   unfold sobolevWeight3 freqNormSq3
   ring
 
+/-- The partial derivatives of the three components are at most three times the full gradient. -/
+private lemma sum_partialDeriv3_le {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) :
+    ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (fun x => (u₀ x i : ℂ)) x‖ ^ 2 ≤
+      3 * ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 := by
+  let g : Fin 3 → Space 3 → ℂ := fun i x => (u₀ x i : ℂ)
+  have hg : ∀ i, ContDiff ℝ ∞ (g i) := fun i =>
+    Complex.ofRealCLM.contDiff.comp ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hu₀.smooth)
+  have hdi : ∀ i j, IntegrableOn (fun x => ‖partialDeriv3 j (g i) x‖ ^ 2) (box 3) := fun i j =>
+    integrableOn_box ((partialDeriv3_contDiff (j := j) (hg i)).continuous.norm.pow 2)
+  have hD : Continuous (fderiv ℝ u₀) := hu₀.smooth.continuous_fderiv (by simp)
+  have hpd : ∀ i j x, partialDeriv3 j (g i) x = (fderiv ℝ u₀ x (EuclideanSpace.single j 1) i : ℂ) := fun i j x => by
+    have h := (Complex.ofRealCLM.hasFDerivAt.comp x (((EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt).comp x
+      (hu₀.smooth.differentiable (by simp) x).hasFDerivAt)).fderiv
+    exact congrArg (fun A => A (EuclideanSpace.single j 1)) h
+  have a2 : ∀ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 ≤ ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 := fun j => by
+    rw [← integral_finsetSum _ fun i _ => hdi i j]
+    refine integral_mono (integrable_finsetSum _ fun i _ => hdi i j) (integrableOn_box (hD.norm.pow 2)) fun x => ?_
+    have h5 : ‖fderiv ℝ u₀ x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ u₀ x‖ := by
+      simpa using (fderiv ℝ u₀ x).le_opNorm (EuclideanSpace.single j 1)
+    calc _ = ‖fderiv ℝ u₀ x (EuclideanSpace.single j 1)‖ ^ 2 := by simp [hpd, EuclideanSpace.norm_sq_eq]
+      _ ≤ _ := by gcongr
+  refine (Finset.sum_le_sum fun j _ => a2 j).trans_eq ?_
+  simp
+
 /-- **X5:** M8 with a bound: the `H¹` norm of the modes comes from the energy and the gradient of the flow. -/
 theorem initial_data_to_modes3_H1 {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
     (hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀) :
@@ -115,34 +139,47 @@ theorem initial_data_to_modes3_H1 {u₀ : ClayNavierStokes.Space 3 → ClayNavie
     ring
   have hgi : ∀ i, IntegrableOn (fun x => ‖g i x‖ ^ 2) (box 3) := fun i =>
     integrableOn_box ((hg i).continuous.norm.pow 2)
-  have hdi : ∀ i j, IntegrableOn (fun x => ‖partialDeriv3 j (g i) x‖ ^ 2) (box 3) := fun i j =>
-    integrableOn_box ((partialDeriv3_contDiff (j := j) (hg i)).continuous.norm.pow 2)
-  have hD : Continuous (fderiv ℝ u₀) := hu₀.smooth.continuous_fderiv (by simp)
   have a1 : ∑ i, ∫ x in box 3, ‖g i x‖ ^ 2 = ∫ x in box 3, ‖u₀ x‖ ^ 2 := by
     rw [← integral_finsetSum _ fun i _ => hgi i]
     refine integral_congr_ae (.of_forall fun x => ?_)
     simp [g, EuclideanSpace.norm_sq_eq]
-  have hpd : ∀ i j x, partialDeriv3 j (g i) x = (fderiv ℝ u₀ x (EuclideanSpace.single j 1) i : ℂ) := fun i j x => by
-    have h := (Complex.ofRealCLM.hasFDerivAt.comp x (((EuclideanSpace.proj (𝕜 := ℝ) i).hasFDerivAt).comp x
-      (hu₀.smooth.differentiable (by simp) x).hasFDerivAt)).fderiv
-    exact congrArg (fun A => A (EuclideanSpace.single j 1)) h
-  have a2 : ∀ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 ≤ ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 := fun j => by
-    rw [← integral_finsetSum _ fun i _ => hdi i j]
-    refine integral_mono (integrable_finsetSum _ fun i _ => hdi i j) (integrableOn_box (hD.norm.pow 2)) fun x => ?_
-    have h5 : ‖fderiv ℝ u₀ x (EuclideanSpace.single j 1)‖ ≤ ‖fderiv ℝ u₀ x‖ := by
-      simpa using (fderiv ℝ u₀ x).le_opNorm (EuclideanSpace.single j 1)
-    calc _ = ‖fderiv ℝ u₀ x (EuclideanSpace.single j 1)‖ ^ 2 := by simp [hpd, EuclideanSpace.norm_sq_eq]
-      _ ≤ _ := by gcongr
   have b0 : 0 ≤ ∫ x in box 3, ‖u₀ x‖ ^ 2 := integral_nonneg fun x => by positivity
   have b1 : 0 ≤ ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 := integral_nonneg fun x => by positivity
   have hpi : ((2 * Real.pi) ^ 2)⁻¹ ≤ 1 :=
     inv_le_one_of_one_le₀ (one_le_pow₀ (by linarith [Real.pi_gt_three]))
   rw [e, Finset.sum_add_distrib, a1, ← Finset.mul_sum, Finset.sum_comm]
-  have a3 : ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 ≤ 3 * ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 := by
-    refine (Finset.sum_le_sum fun j _ => a2 j).trans_eq ?_
-    simp
+  have a3 : ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 ≤ 3 * ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2 :=
+    sum_partialDeriv3_le hu₀
   have a4 := mul_le_mul hpi a3 (Finset.sum_nonneg fun j _ => Finset.sum_nonneg fun i _ =>
     integral_nonneg fun x => by positivity) zero_le_one
   linarith
+
+/-- The squared gradient of the modes comes from the gradient of the flow alone: the mean velocity plays no part. -/
+theorem initial_data_to_modes3_grad {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
+    (hu₀ : ClayNavierStokes.InitialVelocityConditionPeriodic u₀) :
+    ∃ m₀ : Mode3, RapidDecay3 m₀ ∧ IsRealMode3 m₀ ∧ IsDivFreeMode3 m₀ ∧ (∀ x, evalMode3 m₀ x = u₀ x) ∧
+      ∀ s : Finset Freq3, (2 * Real.pi) ^ 2 * ∑ k ∈ s, freqNormSq3 k * vecNormSq3 (m₀ k) ≤
+        3 * ∫ x in {x : ClayNavierStokes.Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖fderiv ℝ u₀ x‖ ^ 2 := by
+  obtain ⟨m₀, hm, h1, h2, h3, h4⟩ := initial_data_to_modes3_coeff hu₀
+  refine ⟨m₀, h1, h2, h3, h4, fun s => ?_⟩
+  change _ ≤ 3 * ∫ x in box 3, ‖fderiv ℝ u₀ x‖ ^ 2
+  let g : Fin 3 → Space 3 → ℂ := fun i x => (u₀ x i : ℂ)
+  have hg : ∀ i, ContDiff ℝ ∞ (g i) := fun i =>
+    Complex.ofRealCLM.contDiff.comp ((EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hu₀.smooth)
+  have hp : ∀ i, IsOnePeriodic (g i) := fun i x j => by simp [g, hu₀.isOnePeriodic x j]
+  have hs := hasSum_sum (s := Finset.univ) fun i _ =>
+    (hasSum_H1 (hg i) (hp i)).sub (hasSum_sq_fourierCoeff3D (hg i).continuous (hp i))
+  have e : ∀ k, ∑ i, (sobolevWeight3 k * ‖fourierCoeff3D (g i) k‖ ^ 2 - ‖fourierCoeff3D (g i) k‖ ^ 2) =
+      freqNormSq3 k * vecNormSq3 (m₀ k) := fun k => by
+    rw [vecNormSq3, Fin.sum_univ_three, hm, hm, hm, sobolevWeight3]
+    ring
+  simp only [e, add_sub_cancel_left] at hs
+  have hle := sum_le_hasSum s (fun k _ => mul_nonneg (freqNormSq3_nonneg k) (vecNormSq3_nonneg _)) hs
+  rw [← Finset.mul_sum, Finset.sum_comm] at hle
+  have hpi : (0 : ℝ) < (2 * Real.pi) ^ 2 := by positivity
+  calc _ ≤ (2 * Real.pi) ^ 2 * (((2 * Real.pi) ^ 2)⁻¹ * ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2) :=
+        mul_le_mul_of_nonneg_left hle hpi.le
+    _ = ∑ j, ∑ i, ∫ x in box 3, ‖partialDeriv3 j (g i) x‖ ^ 2 := mul_inv_cancel_left₀ hpi.ne' _
+    _ ≤ _ := sum_partialDeriv3_le hu₀
 
 end LeanBoard.NS3D
