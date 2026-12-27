@@ -6,7 +6,8 @@ import LeanBoard.Defs.PeriodicSolutionOn
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
 Known mathematics. Stated for this project, with the definitions of the Clay statements in every dimension and a set
-of times. This is not the prize problem: the solution is assumed here, and whether it always exists in space is not settled.
+of times. This is not the prize problem: the solution is assumed here, and whether it always exists
+in space is not settled.
 -/
 
 open Set MeasureTheory
