@@ -191,3 +191,12 @@ Push them in groups of about four; I check them together.
    In these two and in `prime-polynomial` only Mācron is there, because they are close views.
 
 Files of the scenes: `lean/art/<theme>/scene-<n>/`, 1200 by 750 pixels.
+
+## 27 December 2026, three scenes and the eight stations (lenovinha)
+
+1. `p-in-np`, `scene-1`: the small bead frame is fully inside the large one, computed.
+2. `peg-solitaire`, `scene-1`: the camera and the board of the hero. The program finds the five places itself, from the two colourings of the page.
+3. `zeta-zero-free-region`, `scene-1`: three cans, one bowl with water. The sizes are **not** the weights 3, 4 and 1; the caption must not say so.
+4. `journey`, `station-1` to `station-8`: `lean/art/journey/station-<n>/`, 1600 by 1000. Both friends are in each of them, small, because the briefs say nothing about them.
+   In `station-1` the gate is closed, for we are outside. In `station-4` the hill fills the picture up to its upper edge. In `station-6` the first two lines of the rake are below the picture.
+5. **Films:** the operator has now chosen: films are made in Blender, following the practice of large studios, and small enough for phones. I do the research first, and begin with the 19 jumps.
