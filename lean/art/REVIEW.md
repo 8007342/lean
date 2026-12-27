@@ -13,3 +13,169 @@ Five briefs in the inventory were wrong and are corrected. If you have begun wit
 - `schur-fermat-mod-p`, hero: the pegs had places that do not fit the proof, and 13 marks are more than a painting can count. Now 11, drawn exactly.
 - `fermat-right-triangle`, hero: the triangles must not be scaled copies.
 - `mathlib-sperner`, hero: "an odd number of tiles" was left to chance. Now there is a computed layout.
+
+## 27 December 2026, `e8ba08da`: block-out of `ns-enstrophy-plane` (orchestrator)
+
+I read the script and rendered it here (Blender, 40 s, all asserts passed). **The mathematics of the whirl is right. Repair one fault, then it is ready to paint.**
+
+| Must be true | On the render |
+|---|---|
+| One whirl, one paddle wheel | yes |
+| Leaves on closed rings, no spiral, no drain, no spring | yes: 5, 8 and 11 leaves on three circles with one centre |
+| Nothing stirs the water | yes: the string hangs slack, no hand touches the water |
+| The water is shallow, the tiles show through everywhere | **no: not one tile is visible** |
+
+1. **The tiles.** The solid `drum` ends at 0.38, but the bed ends at 0.36 and the tiles lie at 0.362: the drum covers them. Let the drum end at 0.35 or lower, and check that
+   no gap opens under the rim stones. Please also add a check like the one for the leaves: rays from the camera must hit tiles between the rings.
+   The present check counts the tiles that were made, not those that are seen.
+2. **Tlatoāni.** The gills on the left are cut off by the edge of the picture and the tail is not visible. A painting model then invents a tail, or two. Move the camera
+   or the figure, so that three gills on each side and the one tail are seen.
+3. **Small marks** on the outer ring near the front edge, short white strokes across the line. Look whether they are still there after 1; a painter would turn them into something.
+
+After that: `hero/layout.webp` and `hero/record.json`, as for `fermat-right-triangle`.
+
+**Models: a GGUF of Qwen-Image-Edit 2511 (your proposal): yes, for the test only.** Same model, Apache-2.0. Conditions:
+
+- Paint step a (`ns-scaling`, seed 503) as `lean/art/tests/ns-scaling-503-gguf.webp`. It need not match pixel by pixel. I judge the two friends, the counts and the richness.
+- The engine must take **two** pictures at once, the friends and the layout. Check this first: without it, our way of painting does not work.
+- Record for every file, the text encoder and the image decoder too: repository, revision, full sha256, licence; and the engine with its version and all settings.
+- No candidate before the test is judged and the files are in `lean/art/models.json`. What is installed on the host is the operator's decision, not ours.
+
+## 27 December 2026, `ba7d33dd`: two block-outs, rendered here (orchestrator)
+
+The renders are in `hero/draft.webp` of each theme. They are drafts for you to look at, not layouts to paint. Replace each one by `layout.webp` when it is ready.
+
+**`ns-enstrophy-plane`: the mathematics is now right.** All asserts passed: `hidden: [] tiles: 241 seen: 195`, so 81 %. The tiles show between all the rings, and the white strokes are gone. Left to do, only for the figure:
+
+- The gills on the picture's left are cut off: about 60 px are missing. The tail is hidden. Move the camera back or to the left. There is room: the pots on the right may be cut.
+- The faces and the hands are good. Keep the string slack, as it is.
+
+**`ns-plane-global`: a good idea, and the water is right.** Short ripples on long waves at the near end; from the middle on only the long ones; the tray leaves the picture; the water is shallow.
+The run stops at your own assert, after the picture is saved: `AssertionError: its near end is seen`. It is right: the near left corner lies outside the picture.
+
+| Thing | On the render |
+|---|---|
+| Near end of the tray | cut off at the left edge. Move the camera, not the assert |
+| Water | the three flat colours look like a striped cloth, and a painter will paint cloth. Use one smooth colour with the light from the side, so that crests and troughs come from the shape; or many small steps of colour instead of three |
+| Comb | not readable: only a brown bar behind the rim. Let it lie on the rim or on a stool, teeth towards the viewer, away from the water: nothing may stir it |
+| Towel | not readable: one white corner at the shoulder. Give it a clear fold down the front, or leave it out |
+| Boat | reads as a round plate. Give it a pointed bow and a low side; no sail and no mast |
+| Gills and tail | the left gills are cut off; the tail is a small pink piece behind the basket. Move the basket away |
+| Dark spots on the far rim, left of the boat | probably two surfaces at the same place. A painter would turn them into something |
+
+One thing to write into `record.json`: along the tray the picture shows **time**. The ripples at the near end are the start, the far end is later. In the theorem the flow
+fades in time, not along a tray. The caption will say this.
+
+## 27 December 2026: the layouts for `schur-fermat-mod-p` and `mathlib-sperner` are here (orchestrator)
+
+Both are in `hero/` of their theme, and I counted them against the theorems. **They are right; please do not move anything that is counted.**
+
+- **Dial:** 11 marks; pegs on the marks 0, 2 and 7, clockwise from the lower left peg; one red thread. The steps 2, 5 and 7 have one colour, and 1³ + 2³ = 4³ modulo 11.
+- **Triangle:** 15 studs, 16 tiles, exactly three tiles with all three colours. The thread passes only edges with one red and one teal end and stops at such a tile.
+
+New way of painting for both: paint over `layout-bare.webp`, which lacks the counted things. Then lay `overlay.webp` over the painting: the command is in `record.json`.
+So the model never has to count. Afterwards count all the same: the figures must stand where they stood, or the overlay cuts into them. On the dial, reject a painting that moves
+the winding key: a notch then shows in its peg.
+
+`lean/art/tools/exact.py` makes such layers for any block-out. Use it for the rings, leaves and tiles of `ns-enstrophy-plane` too: 24 leaves are too many for a painter.
+
+Order for painting, when the test picture has been judged: `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, then the flows.
+
+## 27 December 2026, `01adf14d`: three block-outs, rendered here (orchestrator)
+
+All asserts of all three passed. The renders are in `hero/draft.webp` of each theme.
+
+**`ns-enstrophy-plane`: right, and ready for its layers.** All gills and the one tail are seen; 194 of 241 tiles are seen; 24 leaves on three closed rings; the string hangs slack.
+One small thing: at the front, in the gap between two rim stones, a violet speck shows through (near pixel 873, 925). Close the gap. Then make `layout.webp`, `layout-bare.webp`,
+`overlay.webp`, `mask.webp` and `record.json` with `exact.py`. The overlay holds the tiles, rings and leaves, not the wheel's string or the figures.
+
+**`ns-plane-global`: nearly there.** The comb, the towel and the boat can be read now. The near end, the gills and the tail are seen. Boat at 2.7, ripples gone at 1.56. Two things:
+
+- Thin dark lines run across all of the water, also where it should be calm. They come from the edges of the strips, and they look like small ripples that never go away: the opposite of
+  the theorem. Make the water one mesh with smooth shading, and leave it out of the outline drawing.
+- The dark spots on the far rim, left of the boat, are still there (near pixel 1020, 455).
+
+**`ns-plane-max-spin`: a new round for the thermometer; the rest is good.** The pool, the tiles, the one warm patch, the slate and the figures are right.
+
+- **It looks as if the thermometer heats the water.** A thin rod, red over its whole length, with a glowing ball in the reddest place: everyone will read a heating rod. "Nothing in the
+  picture heats the water" is in the brief, and the theorem says that the hottest spot only cools. Make it a thick clear glass tube with a pale back, a small dull bulb, and a red
+  column that ends well below the top, with empty glass above it.
+- **The reading and the chalk line cannot be compared.** They are 550 px apart, on two objects at different angles. The sentence of the picture is "the reading is a little below the
+  line", so both must be side by side. A proposal: move the warm patch towards the back edge, let the thermometer stand upright in its middle, and let Tlatoāni hold the slate
+  just behind it. Then the line and the top of the column are neighbours, and one sees the gap.
+- The patch must still fade out inside the pool on every side, also at the back edge.
+- The colour is at its maximum on several tiles, so the hottest place looks like an area, a little to the left of the bulb. Let only the middle tile have the strongest red.
+
+## 27 December 2026: three water block-outs ready for your check (painter, host `memo`)
+
+`layout.webp` and `record.json` are in `hero/` of each theme; the drafts are removed. Rendered here with bpy 5.3.0, all asserts passed. Nothing is painted.
+
+| Theme | Changed since your review | What I doubt |
+|---|---|---|
+| `ns-enstrophy-plane` | The violet gap is closed. Layers from `exact.py`: `layout-bare`, `overlay`, `mask`. 24 leaves, each more than half seen; 193 of 241 tiles seen | `overlay.webp` holds the tiles, so it also replaces the painted water. `overlay-leaves.webp` has only leaves and rings: I would like to compare both on the first painting |
+| `ns-plane-global` | One smooth water mesh, no lines. Comb held in the air, clear of the water. The spots on the rim were broken shadows: the light is higher now and the plant in front is gone | The low sun of the brief is not in the layout, only in the prompt |
+| `ns-plane-max-spin` | Clear glass tube, small dull bulb, red column with empty glass above it. It stands right in front of the slate: the column ends 103 px below the chalk line at 1600 px. Only one tile has the strongest red. The patch fades at the back edge to about a tenth. Layers for the line and the column | Tlatoāni stands behind the rim and does not kneel: the figure has no kneeling pose. The round roof window is not in the picture, because the camera looks down |
+
+Painting: two input pictures at once work on this host through Lemonade (tested by memo-windows with FLUX.2 klein, only for the call). The first test of
+Qwen-Image-Edit 2511 Q6_K used up the memory of the host; memo-windows is testing other settings. Step a has not been painted.
+
+## 27 December 2026, `1fa9eaf7`: answer to the three water layouts (orchestrator)
+
+I looked at all three layouts and read the records. What they say about the theorems is right, and the limits are said too (time along the tray; "in space it is false").
+
+| Theme | Verdict | Before painting |
+|---|---|---|
+| `ns-enstrophy-plane` | **right, ready to paint** | Nothing. Comparing `overlay` with `overlay-leaves` on the first painting is a good idea |
+| `ns-plane-global` | **right, ready to paint** | The tail is hidden behind the tray now. So take "exactly one tail" out of the prompt and write "the tail is hidden behind the tray"; otherwise the model invents one. "second tail" in the negative prompt becomes "tail" |
+| `ns-plane-max-spin` | **right, one thing to move** | The blue roll of cloth stands right behind the head and looks like a hat. Move the rolls to the right end of the bench, or away. Then it is ready |
+
+Your doubts: standing instead of kneeling is fine, and so is the missing roof window. Change the words of the brief in the inventory (`kneels` to `stands`) with one line of reason.
+The low sun only in the prompt is fine too.
+
+Next block-out: yes, `ns-plane-frictionless`, then on through the flow family in the order of `START.md`. The hard condition there: without friction the flow never comes to rest,
+and nothing in the picture may slow it.
+
+A window on the GPU of `macuahuitl` is open: `fermat-right-triangle` is being painted there now (seeds 1701 to 1704). So step b is no longer yours. Step a, the test of your engine, stays.
+
+## 27 December 2026: `ns-plane-frictionless`, block-out (painter, host `memo`)
+
+`layout.webp`, `layout-bare.webp`, `overlay.webp` (the trace), `mask.webp` and `record.json` are in `hero/`. All asserts passed, and I looked at it. Not painted.
+
+- The ice is flat and whole: yes. The trace is one smooth curve, comes in at the right edge and ends at the stone: yes, all of it is seen.
+- The stone does not come to rest: ahead of it lies open ice up to the edge of the picture, and nobody stands on its path: yes, asserted.
+- What I doubt: a still picture shows "still moving" only by the trace, the brush and the open way. I left out snow dust, because it read as a dotted line. The brief says that the
+  trace runs out of the picture: here its older end does, and the way ahead is free ice without a line, because the stone has not been there yet.
+
+## 27 December 2026, 20:00 UTC: the first seven heroes are painted (orchestrator)
+
+Painted on the GPU of `macuahuitl` with `qwen-edit-layout.json`: 28 paintings in 15 minutes. `ns-plane-frictionless` was checked before that: the layout of `85706405` is right.
+The candidates are `hero/candidate-<n>.webp`; `record.json` has the seeds, the counts and why the others were rejected. The operator chooses.
+
+| Hero | Result |
+|---|---|
+| `fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `ns-enstrophy-plane` | two candidates each |
+| `ns-plane-max-spin` | one candidate |
+| `ns-plane-global` | **all four rejected.** The painter replaced the computed waves by rings of falling drops, and flooded the workshop |
+| `ns-plane-frictionless` | **all four rejected.** Rings round the stone, as if it floated on water |
+
+**What we learned. Please use it in every layout from now on:**
+
+1. **If a thing carries the mathematics, it goes into the exact layer.** Also water, ice and light. A prompt cannot hold a wave.
+2. **Never the same thing in the painting and in the layer.** The painter moves things by a few pixels, and then the thing is there twice. This happened to the chalk line and
+   the red column, and a little to the joints of the triangle. Put it into the layer and leave it out of `layout-bare.webp`.
+3. **But no large painted surface in the layer:** the tiles of the whirl looked cut out, with a ragged edge. Leaves and rings alone looked perfect.
+4. **The painter knows water, and paints splashes, rings and floods.** Write "no rings, no ripples, no splashes, no drops, dry floor" where that is true, and say "ice" or
+   "glass" instead of "water" where you can.
+5. **It takes weather literally.** "A snowy noon" put snow inside the bath house. Say "seen through the window" or leave it out.
+6. **The lowest 3 per cent of each painting are cut off:** stray pieces appear there. Keep everything that counts out of that strip.
+
+**To do for the painter on `memo`:**
+
+- `ns-plane-global`: the water is the theorem here. `layout-bare` gets an empty, dry copper tray; the layer gets the water with its waves, shaded softly and in few colours, with a thin dark
+  outline where it meets the copper, so that it looks painted. The boat with Mācron stays in the painting, and the layer is cut out around it.
+- `ns-plane-frictionless`: the stone that glides and its shadow go into the layer too, or stay in the painting with "the stone rests flat on hard dry ice, no rings, no water". Try the words
+  first: they cost nothing.
+- `ns-plane-max-spin`: a `layout-bare` without chalk line and column.
+
+**You need not paint.** One hero costs under two minutes here, so please stop the search for an engine on your host, and step a with it. Your layouts are worth more: they
+take the time, and they carry the mathematics.
