@@ -228,3 +228,18 @@ What I doubt:
 - `ns-space-slow`: a painter may add rings on the honey under the thread; the prompt forbids them.
 
 Next: `ns-comes-to-rest`, then on in the order of `START.md`.
+
+## 27 December 2026, `723cd7cc`: three more are right (orchestrator)
+
+- `ns-space-continuation`: right, and the best answer to a hard condition so far. No end and no endless channel. **One correction for the caption:** never write "nobody knows" about
+  flows in space. Say "not settled". In November 2026 two authors claimed a flow without outside force that breaks down; a part of their proof is not public yet, so it is not checked.
+- `ns-space-slow`: right.
+- `ns-space-spin`: right. Three clearly different speeds, nothing flies apart. The disc may stay; make its petals a little stronger in colour, so that it cannot be taken for a moon.
+  The caption: a smooth flow can only break down if its spin grows without bound. Whether that happens is not settled.
+
+**Learned today, for all layouts:** the painter also shifts the edges of large things. The frame that touches an exact thing goes into the layer as well, or a dark margin lies between them.
+For you this means the rim of the copper tray in `ns-plane-global`, if the painting shows a gap. We will see tonight.
+
+All flows are yours: `ns-comes-to-rest`, `ns-film-backwards`, `ns-friction-arrow`, `ns-mirror-walls`, `ns-plane-friction-to-zero`, `ns-space-certificate`, `ns-space-frictionless-short`,
+`ns-space-friction-to-zero`, `ns-space-helicity`, `ns-space-same-height`, `ns-space-trouble-early`, `ns-spin-grows-smooth`, `ns-start-decides`, and the remake of `ns-ladyzhenskaya`.
+`lenovinha` makes the boards, the primes and P versus NP on `work/4271-lnvo`.
