@@ -1,0 +1,59 @@
+{
+ "theme": "ns-film-backwards",
+ "item": "scene-1",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 4 of the page: it is not enough to show the pictures in the opposite order. The velocity must turn as well: w(x,t) = -v(x,T-t).",
+ "standsFor": {
+  "the upper strip": "the flow at three moments: in each picture the height of the wave over the thin line is the velocity at each place",
+  "the lower strip": "the film run backwards: opposite order, and each velocity turned"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_film_backwards_scene_1.py",
+  "sha256": "8f7c8f9330994172316cf5d84bf788299e85ad9fe61ad791656df32295af4bd4",
+  "run": "blender-python lean/art/tools/blockout_ns_film_backwards_scene_1.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-film-backwards/scene-1/layout.webp", "sha256": "e5bd0796809683d2aa0628524e84e3a5fee4ecc3c3416c5cc1d8d1955cd49cc7"},
+   "layout-bare": {"file": "lean/art/ns-film-backwards/scene-1/layout-bare.webp", "sha256": "459857c0467068bbfdbd3e4969532d6adf015b97cb9ec8ecd6458e81da792c38"},
+   "overlay": {"file": "lean/art/ns-film-backwards/scene-1/overlay.webp", "sha256": "56eb17942aba6c98c619b4e3cc676b84b98521eb6e8b294c819d8c2e2ba57948"},
+   "mask": {"file": "lean/art/ns-film-backwards/scene-1/mask.webp", "sha256": "72a9ca2a70003a27c689b7c37bca7a85ec886b70417a4c978fe4c82222f5060f"}
+  }
+ },
+ "counts": {
+ "strips": 2,
+ "picturesOnEach": 3,
+ "stepDegrees": 50,
+ "second": "opposite order, each wave turned upside down",
+ "partSeen": {
+  "wave-a0": 0.963,
+  "wave-a1": 0.963,
+  "wave-a2": 0.962,
+  "wave-b0": 0.958,
+  "wave-b1": 0.957,
+  "wave-b2": 0.958
+ },
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The second strip is the first in the opposite order, with each wave turned upside down", "layout": "yes, asserted: each wave is turned about the thin line of the velocity 0. The wave has a sharp crest and a flat trough, so upside down it is not the same wave moved along", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the board is empty, and lay overlay.webp over the painting: both strips. The board must stay where the layout has it. The caption: the wave shows the velocity, not the height of water. The theorem is about flows without friction.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-film-backwards/scene-1/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-film-backwards/scene-1/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2141, 2142, 2143, 2144],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a dark quiet room with walls of dark blue-grey planks, an empty wooden bench, a shelf with closed round film cans high on the left, and one soft warm light from above. In front stands one long wooden table. On the table stands one plain smooth grey drawing board, tilted towards the viewer; the board is empty. On the left behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim, and a long grey coat; its arms hang down. On the right on the table beside the board stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks at the board. No writing, no digits, no marks, no arrows, no crown. The board is bare: no film strip, no paper, no pictures, no waves, no lines. No projector, no lantern, no screen, no clock.",
+   "negative_prompt": "film strip on the board, paper, pictures, waves, graph, projector, lantern, screen, clock, hand mirror, tea cup, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

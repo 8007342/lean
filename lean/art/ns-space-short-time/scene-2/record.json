@@ -1,0 +1,56 @@
+{
+ "theme": "ns-space-short-time",
+ "item": "scene-2",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 7 of the page: the theorem speaks of the times up to T. Whether every flow stays smooth after T is not settled.",
+ "standsFor": {
+  "the sand that has run out": "the time T is over",
+  "the cloth over the tank": "the theorem says nothing about later times: not that something goes wrong, and not that nothing does"
+ },
+ "blockout": {
+  "script": "lean/art/tools/blockout_ns_space_short_time_scene_2.py",
+  "sha256": "bd801e0bb673d435403bab6a62b5cbfbccf0da87e4d9d8777b87de5cdd3da9cd",
+  "run": "blender-python lean/art/tools/blockout_ns_space_short_time_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {"file": "lean/art/ns-space-short-time/scene-2/layout.webp", "sha256": "67725c01bb251c04b4fe01da0c3d6aed57bf26ee11b10410946727ba4314f19a"},
+   "layout-bare": {"file": "lean/art/ns-space-short-time/scene-2/layout-bare.webp", "sha256": "940a16ae5a27f0f3c08469c75161b89538512ac60b175cb86cdc62676227aa45"},
+   "overlay": {"file": "lean/art/ns-space-short-time/scene-2/overlay.webp", "sha256": "f44f426ad1ac9c6bb83d205a40e62f549d096e7cf97f2d77ca14051a9baec6e4"},
+   "mask": {"file": "lean/art/ns-space-short-time/scene-2/mask.webp", "sha256": "caaab988396b9d0acbb066f52b7fc70fd4ec2a0bcba90eefb8f91be28b61d122"}
+  }
+ },
+ "counts": {
+ "cloths": 1,
+ "sandglasses": 1,
+ "sandInTheUpperBulb": 0,
+ "tank": "fully covered",
+ "partSeen": {
+  "cloth": 0.979,
+  "sand-down": 0.994
+ },
+ "size_px": [
+  1200,
+  750
+ ]
+},
+ "mustBeTrue": [
+  {"what": "The tank is fully covered", "layout": "yes, asserted: the cloth reaches down to the table on all sides; no tank is even built under it", "painting": null},
+  {"what": "No sand is left in the upper half", "layout": "yes, asserted: all of it lies under the neck", "painting": null}
+ ],
+ "checkThePainting": "Paint over layout-bare.webp, where the table is empty, and lay overlay.webp over the painting: the cloth and the sandglass. Nobody touches the cloth. No shape shows through it.",
+ "overlay": {"command": "magick PAINTING -resize '1200x750!' lean/art/ns-space-short-time/scene-2/overlay.webp -composite OUT", "limits": "The overlay has no shadows. The string and the hands that stand in front of the exact things are cut out: they must stay where the layout has them."},
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": ["Quote-Anchors-Hold.png 72fe39ab0051", "lean/art/ns-space-short-time/scene-2/layout-bare.webp"],
+   "models": "lean/art/models.json",
+   "seeds": [2031, 2032, 2033, 2034],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading, materials one can feel. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: an old dry wooden workshop on a clear morning, with bright light through three windows, plank walls, a plank floor, a shelf with green plants in terracotta pots behind. In front stands one long dark wooden table; its top is empty. On the left behind the table stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, the tail almost hidden behind the table, a loose cream tunic with teal stepped trim; its arms hang down and it looks to the right. On the right on the table stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes, a small cyan smile and one antenna; it looks to the left. No writing, no digits, no marks, no arrows, no crown. Nothing stands on the table: no cloth, no curtain, no box, no tank, no jar, no sandglass.",
+   "negative_prompt": "cloth, tablecloth, curtain, ghost, box, tank, jar, sandglass, hourglass, digits, numbers, letters, text, signature, arrows, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "Planned, not run yet. At cfg 1 a negative prompt has no effect, so the things to leave out also stand in the prompt."
+  }
+ ],
+ "candidates": []
+}

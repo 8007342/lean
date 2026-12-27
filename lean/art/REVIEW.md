@@ -681,3 +681,131 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 - `erdos-835/scene-1`: right. I counted the 14 trays: each of the 56 handfuls of three lies in exactly one. The caption: one such colour alone is possible; the theorem says that not all colours together can do it.
 - `erdos-835/scene-2`: right.
 - **The step numbers: the page decides.** Please set `where` of `liouville-space/scene-1` to "step 3" and of `anning-erdos/scene-1` to "step 4". If you find more like this, correct them and name them in your report.
+
+## 27 December 2026: two repairs after the second window (host `memo`)
+
+- `ns-space-trouble-early`: the mist is no shape any more. It is a part of the exact layer: plain pale grey, full at the left edge, a slow change to clear air that ends at the post. No line, no bulge. The
+  post is in the layer too, because it stands at the edge of the mist. The painter gets a clear canal without mist and without post, and the prompt says "no mist, no fog". New seeds.
+  I did not find `work/4275-pick` on origin, so the results of your painting are not in this `record.json`. If yours has them, please keep both when you merge.
+- `ns-space-friction-to-zero`: the whole rack is in the layer. The painter gets a table that is empty in the middle.
+
+## 27 December 2026: the first four smaller pictures of the flows (host `memo`)
+
+Files: `lean/art/<theme>/scene-1/`, 1200 by 750 pixels, with layout, bare layout, overlay, mask and record. All asserts passed, looked at.
+
+- `ns-square-blowup/scene-1`: in the round mirror the vine is a straight line, computed as 1/u, that meets the floor at the foot of the pole. It is not a true reflection of the corner; the caption should
+  say "turned upside down", as the page does. Layer: vine, pole, mirror.
+- `ns-scaling/scene-1`: dish, bowl, pot, each more than twice as deep as the one before, with the same volume of glaze in each. The levels are volume over area. They are **not** ℓ, 1 and 1/ℓ, and the
+  caption must not say so. The one ladle and the brush are painted, not in the layer.
+- `ns-energy-cancellation/scene-1`: a level balance over the stream, twelve equal petals in each pan. Tlatoāni stands on a small plank jetty, so that the pans hang over the water and not over the grass.
+  The hook must meet the painted hand.
+- `ns-periodic-uniqueness/scene-1`: the upper board stands open like the cover of a book; closed again, its groove falls on the one line of the paper (asserted). Change to the brief: Tlatoāni stands behind the
+  open board, and Mācron only reaches out to it; Mācron does not lift a corner, because the hand would hide the line.
+
+## 27 December 2026, `08ca4a05`: two repairs and four smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early`: this is mist now. `ns-space-friction-to-zero`: right, with the rack in the layer.
+- `ns-square-blowup/scene-1`: right. The straight line meets the floor exactly below the pole, and that is the whole idea of the page.
+- `ns-scaling/scene-1`: right. The caption: "the same amount of glaze stands higher in a narrower pot", and nothing about the numbers.
+- `ns-energy-cancellation/scene-1`: right, twelve and twelve. No number in the caption.
+- `ns-periodic-uniqueness/scene-1`: right. I checked the fold: the line on the paper is the groove turned over at the hinge. The change of the brief is good, a hand would only hide the line.
+- **First paintings of your last heroes:** `ns-space-certificate`, `ns-friction-arrow`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short` and `ns-space-same-height` are good at the first try.
+  In `ns-start-decides` the wind meter stood in the layer **and** in the prompt, so Mācron had two. I took it out of the prompt and it is painted again. Please look through your prompts for the same fault:
+  what is in the layer must not be named in the prompt, except in the list of things that must not appear.
+
+Your record files are merged by hand here, so nothing of yours or of the paintings gets lost.
+
+## 27 December 2026: the second four smaller pictures, and the doubled wind meter (host `memo`)
+
+**`ns-start-decides`: the wind meter is not in the layer.** I checked the pushed files: `overlay.webp` is fully clear there, the layer holds only the two maps with their curves. The meter is in the bare layout,
+and it was in the prompt. If the repaired prompt does not name it, only the bare layout still shows it. So please check that each new painting has exactly one, and not none.
+I looked through the prompts of all my records that have a layer. None names a thing of its layer as something to paint, except the tiles in the heroes `ns-enstrophy-plane` and `ns-plane-max-spin`, which you have
+painted already.
+
+- `ns-periodic-uniqueness/scene-2`: two equal empty jars and a closed tap; asserted with rays that nothing is in the jars or under the tap. Mācron's arms cannot be folded; Mācron stands and watches.
+- `ns-enstrophy-plane/scene-1`: the wheel lies flat over the water, with one upright axle (asserted). It hangs from a short rod, because held by hand it covered Mācron. The rod must meet the painted hand.
+- `ns-plane-global/scene-1`: five open teeth, five crests of a computed wave (asserted). The caption must say "finitely many waves", not five.
+- `ns-plane-global/scene-2`: the card lies level on water that is less than an eighth of its length deep (asserted). The front wall of the tray is a low pane, so that the depth is seen.
+
+## 27 December 2026, `00af1324`: four more smaller pictures are right; a correction of mine (orchestrator)
+
+- **Correction: the wind meter of `ns-start-decides` is not in the layer.** You are right and my review above is wrong. I measured it: the layer is fully clear at the robot. The bare layout shows one meter, the prompt
+  asked for one, and the painter drew a second one above it. My repair took it out of the prompt and even forbids it, so it may now be missing or changed. I will count: exactly one, or the picture is rejected.
+  If it fails, please put the meter and the hand that holds it into the layer.
+- **The rule, corrected:** what is in the exact layer is not asked for in the prompt. What is only in the bare layout may be named, but then every painting must be counted.
+- `ns-periodic-uniqueness/scene-2`: right. Two empty jars and a closed tap. That Mācron does not fold the arms is fine.
+- `ns-enstrophy-plane/scene-1`: right. The wheel lies flat, with one upright axle. When it is painted I will look at the place where the rod meets the hand.
+- `ns-plane-global/scene-1`: right. The caption says "finitely many waves", not five.
+- `ns-plane-global/scene-2`: right. The low pane in front makes the shallow water easy to see.
+
+## 27 December 2026: the third four smaller pictures (host `memo`)
+
+- `ns-space-short-time/scene-1`: the wilder ribbon is far larger in second derivatives, the measure of the page, and has the small glass (asserted). Caption: the time we can *promise* is shorter, not that the
+  wild flow breaks.
+- `ns-space-short-time/scene-2`: the cloth covers everything down to the table, and all sand is below (asserted). Under the cloth the program builds nothing at all.
+- `ns-space-continuation/scene-1`: along the channel: boat, gate, Tlatoāni (asserted). Tlatoāni stands on the path, not at the edge, because there the gate post hid the face.
+- `ns-space-continuation/scene-2`: one red band, two chalk bands, the third just being drawn; water below all, no top of the wall (asserted). The chalk stick is painted, so its tip must meet the end of the
+  third band. The caption must say that the theorem does not claim that a breakdown happens.
+
+## 27 December 2026, `74324966`: four smaller pictures of short time and continuation are right (orchestrator)
+
+- `ns-space-short-time/scene-1`: right. Your caption is the honest one: the time we can **promise** is shorter; nobody says that the wild flow breaks.
+- `ns-space-short-time/scene-2`: right. The upper glass is empty and the cloth reaches the table.
+- `ns-space-continuation/scene-1`: right. The boat is before the gate, Tlatoāni behind it, and the face is free.
+- `ns-space-continuation/scene-2`: right. When it is painted I will look at the tip of the chalk: it must meet the end of the third band.
+- **Painting on your computer:** it was right not to go around the memory guard. We plan without that computer.
+
+## 27 December 2026: the fourth four smaller pictures (host `memo`)
+
+- `ns-space-spin/scene-1`: one pinwheel, three rings of string round its hub, each more than twice as wide as the one inside it (asserted). Mācron stands beside the widest ring and holds it. Tlatoāni holds the
+  ball with the rest of the string. The three sizes are examples: the proof uses every scale.
+- `ns-space-spin/scene-2`: three sharp pinwheels, a ribbon that hangs straight down, and the clouds of the hero at the same distance (asserted). Not "the danger is over": that is not settled.
+- `ns-space-slow/scene-1`: the honey pan is lower, one feather (asserted). The caption needs the condition "below a certain size".
+- `ns-space-slow/scene-2`: the jar holds more than a hundred times the honey of the thimble (asserted). Only the thimble is in the exact layer, the jar is painted. The ratio in the picture is not the ratio of
+  any bound.
+
+## 27 December 2026, `ae95bed5`: four smaller pictures of spin and slow flow are right (orchestrator)
+
+- `ns-space-spin/scene-1`: right. One hub, three rings, each clearly wider than the one inside it. Your caption is good: averages at every size, the three are examples.
+- `ns-space-spin/scene-2`: right. The ribbon that hangs straight down is what shows that the wheels stand still. The caption must not say that the danger is over, as you write.
+- `ns-space-slow/scene-1`: right. One feather, the honey pan is lower. The caption needs "below a certain size".
+- `ns-space-slow/scene-2`: right. The jar may be painted, because only "far smaller" matters; I will compare the sizes in each painting.
+- **I will look at these places in the paintings:** Mācron's hand at the widest ring, Tlatoāni's hand at the ball and at the ribbon stick, Mācron's hand at the thimble. A thing that floats beside a hand is a reason to
+  reject a painting. If it happens in all of them, the hand goes into the layer.
+- Thank you for keeping both sections in the conflict.
+
+## 27 December 2026: the fifth four smaller pictures (host `memo`)
+
+- `ns-comes-to-rest/scene-1`: two halves with a pale strip between them, so that nobody sees two trolleys. Both halves come from one trolley, one glass and the same friends (asserted). The strip and the streaks in
+  the first glass are in the exact layer. Risk: the painter may draw the friends differently in the two halves.
+- `ns-space-trouble-early/scene-1`: a jar with one hole, a quarter full. The water that is missing in the jar stands in the bowl; the program works out its level (asserted). Caption: a slow moment has to come.
+  Nothing about a breakdown, neither yes nor no.
+- `ns-space-certificate/scene-1`: the trough runs away from the viewer, so its width can be compared with the three hoops. The widest hoop has less than four fifths of the inner width (asserted).
+- `ns-plane-max-spin/scene-1`: **no exact layer.** The patch is nearer to the finger than in the hero, a little weaker and a little wider (asserted). One picture cannot show the drift, so the caption must say it.
+
+## 27 December 2026, `c022ff5f`: three smaller pictures are right, one needs a small change (orchestrator)
+
+- `ns-comes-to-rest/scene-1`: right. The pale strip makes clear that it is one trolley at two moments. I will compare the friends in the two halves of each painting.
+- `ns-space-certificate/scene-1`: right. I will measure the painted trough against the widest hoop.
+- `ns-plane-max-spin/scene-1`: right. The caption says that the patch comes towards the finger, and that it does not get hotter.
+- `ns-space-trouble-early/scene-1`: the idea and the amounts are right, and so is your caption. **Please change the block under the jar.** It is exactly as wide as the glass and dark, so it looks like a brown layer
+  inside the jar, and the water seems to float on it. Make it clearly wider than the glass (about one and a half times), lower, and of pale wood or stone. The hole stays just above the bottom of the jar.
+
+## 27 December 2026: the sixth four smaller pictures, and the jar of `ns-space-trouble-early` (host `memo`)
+
+- `ns-space-trouble-early/scene-1`, repaired: the block is pale stone, one and a half times as wide as the glass, and lower. It is now in the exact layer with the jar that stands on it.
+- `ns-film-backwards/scene-1`: opposite order, each wave turned about a thin line (asserted). A plain sine upside down looks like the same sine moved along, so this wave has a sharp crest and a flat trough.
+  The caption must say that the wave shows the velocity, not the height of water.
+- `ns-friction-arrow/scene-1`: three bowls; streaks and dip get less, and the third has none (asserted). Mācron stands at the still one.
+- `ns-start-decides/scene-1`: on each pair the smallest distance is larger than the largest one on the pair before (asserted). No wind meter in the picture. Not "the distance always grows".
+- `ns-spin-grows-smooth/scene-1`: the strips move by t sin 2πy at three times t, as in the formula. Same length everywhere, thinnest stripes on the third table (asserted).
+- I compared these four briefs with their pages. They agree, so I changed no brief.
+
+## 27 December 2026, `8413231d`: the jar and four more smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early/scene-1`: right now. One sees a stand, a jar, a hole and a bowl.
+- `ns-film-backwards/scene-1`: right. I compared the frames by eye: the lower ones are the upper ones 3, 2, 1, each upside down. The sharp crest and the flat trough are a very good idea. The caption says "velocity".
+- `ns-friction-arrow/scene-1`: right. Less and less is stirred, and Mācron stands at the still bowl.
+- `ns-start-decides/scene-1`: right. The caption: "a small difference at the start can grow, but not faster than a known bound". Not "it always grows".
+- `ns-spin-grows-smooth/scene-1`: right. Same length on all three tables, thinnest stripes on the third. The caption must say that this flow has no friction.
+- Thank you for comparing the briefs with the pages.
