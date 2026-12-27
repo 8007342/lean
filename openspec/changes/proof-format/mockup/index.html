@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Mock-up: a theorem page in the Proof Format</title>
+<!-- Mock-up for openspec/changes/proof-format. Hand-written, one file, no outside resources. It is not built by the site
+     and is not served. Colours, sizes and class names follow site/site.css and site/review.css where they exist.
+     Rendered art is NOT here: every grey box that says "Art placeholder" stands for a picture of data/art-inventory.json. -->
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--soft:#5c5c5c;--line:#dedede;--wash:#f5f6f8;--link:#1b62b5;--yes:#00701a;--no:#8a4b00;
+ --ma:#fff3bf;--mb:#e6f0ff;--mc:#dff5e3;--la:#8a5a00;--lb:#1b62b5;--lc:#00701a;--red:#b3261e;--pop:#fff;--shade:0 8px 28px rgb(0 0 0/.22);
+ --a:#00717a;--ad:#5fd0d8;--ac:var(--a)}
+@media (prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--soft:#adadad;--line:#3a3a3a;--wash:#232426;--link:#7db8f7;--yes:#5fd07a;--no:#f0b060;
+ --ma:#3b3110;--mb:#14304f;--mc:#143a22;--la:#f0b060;--lb:#7db8f7;--lc:#5fd07a;--red:#ff9c94;--pop:#232426;--ac:var(--ad)}}
+*{box-sizing:border-box}
+html{scroll-padding-top:4rem}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-wrap:break-word}
+main,footer{max-width:46rem;margin:0 auto;padding:0 1.1rem}
+h1{font-size:1.75rem;line-height:1.2;margin:.4rem 0 1rem;text-wrap:balance;color:var(--ac)}
+h2{font-size:1.35rem;line-height:1.25;margin:2.4rem 0 .8rem;padding-top:1.2rem;border-top:1px solid var(--line)}
+h3{font-size:1.12rem;line-height:1.35;margin:1.4rem 0 .4rem}
+h4{font-size:1rem;margin:1.2rem 0 .3rem}
+p{margin:.6rem 0}
+a{color:var(--link)}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.small,figcaption{color:var(--soft);font-size:.9rem}
+.lead{font-size:1.12rem}
+.kicker{margin:0;color:var(--soft);font-size:.92rem}
+.chip{display:inline-block;padding:0 .6rem;border:1px solid var(--yes);border-radius:99px;color:var(--yes);font-size:.85rem;font-weight:600}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;min-height:3.2rem;padding:0 1.1rem;background:var(--bg);border-bottom:1px solid var(--line);font-weight:600}
+.top .mock{margin-left:auto;font-weight:400;font-size:.8rem;color:var(--no);text-align:right;line-height:1.2}
+pre{font:13.5px/1.7 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;background:var(--wash);padding:.8rem;border-radius:6px;margin:.4rem 0 .6rem;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;font-size:.92em}
+pre code{font-size:inherit}
+.shiki{--c1:#005cc5;--c2:#cb2431;--c3:#646d76;--c4:#6f42c1}
+@media (prefers-color-scheme:dark){.shiki{--c1:#79b8ff;--c2:#f97583;--c3:#98a1ab;--c4:#b392f0}}
+.h1{color:var(--c1)}.h2{color:var(--c2)}.h3{color:var(--c3)}.h4{color:var(--c4)}
+details{margin:.5rem 0}
+summary{cursor:pointer;min-height:2.75rem;padding:.6rem 0}
+.btn{font:inherit;font-size:.9rem;min-height:2.75rem;padding:0 .9rem;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.btn[aria-pressed=true]{border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link);font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Art placeholders: only in this mock-up */
+.ph{max-width:48rem;display:flex;align-items:center;justify-content:center;text-align:center;aspect-ratio:16/10;margin:1rem 0;padding:1rem;border:2px dashed var(--soft);border-radius:10px;
+ background:repeating-linear-gradient(45deg,var(--wash),var(--wash) 12px,var(--bg) 12px,var(--bg) 24px);color:var(--soft);font-size:.9rem}
+.ph b{display:block;color:var(--ink)}
+.ph.scene{aspect-ratio:16/10;max-width:26rem}
+
+/* The path: where the reader is on /learn/ */
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .9rem;margin:1rem 0;padding:.5rem .8rem;border:1px solid var(--line);border-radius:8px;font-size:.92rem}
+.path .far{flex:1 1 8rem;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.path .far i{display:block;height:100%;width:3%;min-width:6px;background:var(--ac)}
+.new{margin:.8rem 0;padding:.5rem .9rem;border-left:4px solid var(--ac);background:var(--wash);border-radius:0 8px 8px 0}
+.new ul{margin:.2rem 0;padding-left:1.2rem}
+
+/* The view bar: columns, steps, depth */
+.view{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;margin:1.2rem 0;padding:.5rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.view fieldset{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;border:0;margin:0;padding:0}
+.view legend{float:left;margin-right:.5rem;padding:0;color:var(--soft);font-size:.88rem}
+.view .cols{display:none}
+@media (min-width:48rem){.view .cols{display:flex}}
+
+/* A pair: mathematics on one side, Lean on the other. One column by default. */
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem 1.4rem;margin:.6rem 0 1rem}
+.side{min-width:0;padding:.2rem .9rem .5rem;border:1px solid var(--line);border-left:4px solid var(--link);border-radius:8px}
+.side.lean{border-left-color:var(--c4,#6f42c1)}
+.cap{margin:.3rem 0;color:var(--soft);font-size:.9rem;font-weight:600}
+.span{grid-column:1/-1}
+@media (min-width:48rem){
+ html.two main,html.two footer{max-width:76rem}
+ html.two .pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ html.two .pair>.lean{position:sticky;top:3.8rem}
+ html.two .narrow{max-width:46rem}
+}
+/* Marks: the same letter and the same line on both sides. Never colour alone. */
+mark{color:inherit;padding:.12em 0;background:var(--m);border-bottom:3px solid var(--l);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b{margin:0 .3em 0 .15em;padding:0 .32em;border-radius:3px;font:700 .78em system-ui,sans-serif;color:var(--bg);background:var(--l)}
+.m-a{--m:var(--ma);--l:var(--la)}
+.m-b{--m:var(--mb);--l:var(--lb);border-bottom-style:dashed}
+.m-c{--m:var(--mc);--l:var(--lc);border-bottom-style:double;border-bottom-width:4px}
+.pair:has(.m-a:hover) .m-a,.pair:has(.m-b:hover) .m-b,.pair:has(.m-c:hover) .m-c{outline:2px solid var(--l);outline-offset:1px}
+
+/* Reading the Lean, piece by piece */
+.read{margin:.4rem 0 .8rem}
+.read>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.2rem 1rem;padding:.35rem 0;border-top:1px solid var(--line)}
+.read dt{font-size:.93rem}.read dd{margin:0}
+.say{font-size:1.08rem;margin:.4rem 0 .8rem}
+.eg{margin:.8rem 0;padding:.5rem .9rem;border:1px solid var(--line);border-radius:8px}
+.eg strong{color:var(--ac)}
+.miss{margin:.8rem 0;padding:.5rem .9rem .6rem 3rem;position:relative;border:1px solid var(--la);border-left-width:6px;border-radius:8px;background:color-mix(in srgb,var(--ma) 45%,var(--bg))}
+.miss p{margin:.25rem 0}
+.miss::before{content:"!";position:absolute;left:.75rem;top:.65rem;width:1.5rem;height:1.5rem;border-radius:50%;text-align:center;font-weight:800;line-height:1.5rem;color:var(--bg);background:var(--la)}
+.miss strong{color:var(--la)}
+
+/* Popup definitions */
+.ref{display:inline;font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--link) 2px;text-underline-offset:.2em}
+.ref:hover{background:var(--wash)}
+.pv{inset:auto 0 0 0;margin:0;width:100%;max-width:none;max-height:50dvh;overflow:auto;padding:.6rem 1.1rem 1rem;color:var(--ink);background:var(--pop);border:1px solid var(--line);border-radius:10px 10px 0 0;box-shadow:var(--shade)}
+@media (min-width:48rem){.pv{inset:auto 1rem 1rem auto;width:min(30rem,92vw);border-radius:10px}}
+.pvbar{display:flex;align-items:center;gap:.5rem}.pvbar .small{margin-right:auto}
+.pv h3{margin:.3rem 0}
+
+/* Pictures drawn by the build */
+.pic{margin:1rem 0;text-align:left}
+.pic svg{display:block;width:100%;max-width:26rem;height:auto}
+.pic text{font:13px system-ui,sans-serif;fill:var(--ink)}
+.pic .num{text-anchor:middle}.pic .p{font-weight:700}
+.pic .off{fill:var(--bg);stroke:var(--soft);stroke-width:1.2}
+.pic .hit{fill:var(--ac);stroke:var(--ac)}
+.pic .ax{stroke:var(--soft);stroke-width:1.2}
+.pic .n{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.pic .ans{fill:none;stroke:var(--la);stroke-width:3}
+.pic .lab{font-weight:700;text-anchor:middle}
+/* A stepped picture: the reader picks the frame. Works without a script. */
+.motion{border:1px solid var(--line);border-radius:8px;padding:.5rem .9rem}
+.motion .pick{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0}
+.motion input{position:absolute;opacity:0}
+.motion label{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:.95rem}
+.motion .fr{display:none}
+#f1:checked~.frames .f1,#f2:checked~.frames .f2,#f3:checked~.frames .f3,#f4:checked~.frames .f4{display:block}
+#f1:checked~.pick [for=f1],#f2:checked~.pick [for=f2],#f3:checked~.pick [for=f3],#f4:checked~.pick [for=f4]{border:2px solid var(--link);background:var(--wash);font-weight:600}
+#f1:focus-visible~.pick [for=f1],#f2:focus-visible~.pick [for=f2],#f3:focus-visible~.pick [for=f3],#f4:focus-visible~.pick [for=f4]{outline:2px solid var(--link);outline-offset:2px}
+
+/* Steps as tabs: links, so they work without a script and can be shared */
+.walk ol{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:.6rem 0 1rem;padding:0}
+.walk a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .8rem;border:1px solid var(--line);border-radius:99px;font-size:.95rem;text-decoration:none}
+.walk a[aria-current]{border:2px solid var(--link);background:var(--wash);color:var(--ink);font-weight:600}
+.walk.sub a{border-radius:8px;font-size:.9rem}
+.step{scroll-margin-top:4rem;padding:.2rem 0 1rem}
+.step>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem}
+.step>header h3{margin:.6rem 0 0}
+.kind{font-size:.8rem;padding:0 .5rem;border:1px solid var(--soft);border-radius:4px;color:var(--soft)}
+.sub{margin-left:0;padding-left:.9rem;border-left:3px solid color-mix(in srgb,var(--ac) 45%,var(--line))}
+.go{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;margin:1rem 0 0}
+.go a{display:inline-flex;align-items:center;min-height:2.75rem}
+html.steps .step.main:not(.cur),html.steps .step.sub:not(.cur){display:none}
+.uses{font-size:.92rem;color:var(--soft)}
+
+/* Report a problem: always there, never loud */
+.report{margin:.6rem 0 0;font-size:.88rem;color:var(--soft)}
+.report>summary{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;padding:0;list-style:none;color:var(--soft);text-decoration:underline dotted}
+.report>summary::-webkit-details-marker{display:none}
+.report>summary::before{content:"⚑";text-decoration:none}
+.report[open]{padding:.2rem .9rem .7rem;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.report ul{margin:.3rem 0;padding-left:1.1rem}
+.report li{margin:.25rem 0}
+.report li a{display:inline-block;padding:.35rem 0}
+.report .first a{font-weight:600}
+footer{margin-top:3rem;padding-bottom:3rem;color:var(--soft);font-size:.9rem}
+@media print{.top,.view,.walk,.go,.report,.motion .pick{display:none!important}html.steps .step{display:block!important}.motion .fr{display:block!important}.pv{display:block!important;position:static!important}}
+</style>
+</head>
+<body>
+<header class="top"><span>Lean progress board</span><span class="mock">Mock-up of the Proof Format.<br>Not the real page.</span></header>
+<main id="main">
+
+<div class="ph" role="img" aria-label="Art placeholder for the main picture."><span><b>Art placeholder: hero, 1600 × 1000 (exists today)</b>
+At dusk Mācron runs beside a path of stepping stones that reaches over the horizon. It has just passed a glowing stone, and another one glows further on.</span></div>
+
+<p class="kicker">Warm-ups and tests of the tools · <span class="chip">Checked by Lean here</span></p>
+<h1>Example: the primes never run out</h1>
+<p class="lead narrow">However large a number you pick, there is a prime at least that large.</p>
+
+<nav class="path" aria-label="The guided path">
+ <span><strong>Station 1 of 34</strong> · First steps</span>
+ <span class="far" aria-hidden="true"><i></i></span>
+ <a href="#mock">All stations</a> <a href="#mock">Next: Fermat’s right triangles →</a>
+</nav>
+<div class="new narrow"><strong>New at this station</strong>
+ <ul><li><code>theorem name (inputs) : claim</code></li><li><code>(n : ℕ)</code> reads “for every”</li><li><code>∃</code> and <code>∧</code></li></ul>
+ <p class="small">After it you can read a one-line Lean statement aloud, and say which part is the input and which is the claim.</p></div>
+
+<div class="view" role="group" aria-label="How to show this page">
+ <fieldset class="cols"><legend>Columns</legend>
+  <button class="btn" type="button" data-set="one" aria-pressed="false">One</button>
+  <button class="btn" type="button" data-set="two" aria-pressed="false">Two</button></fieldset>
+ <fieldset><legend>Steps</legend>
+  <button class="btn" type="button" data-set="all" aria-pressed="true">All</button>
+  <button class="btn" type="button" data-set="steps" aria-pressed="false">One at a time</button></fieldset>
+ <fieldset><legend>Lean and LaTeX</legend>
+  <button class="btn" type="button" data-set="fold">Fold all</button>
+  <button class="btn" type="button" data-set="open">Open all</button></fieldset>
+</div>
+
+<section id="statement">
+<h2>The claim</h2>
+<p class="narrow">The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only.</p>
+<div class="pair">
+ <div class="side"><p class="cap">In mathematics</p>
+  <p><mark class="m-a"><span class="vh">mark </span><b>a</b>For every whole number <i>n</i>,<span class="vh"> (end of a)</span></mark> <mark class="m-b"><span class="vh">mark </span><b>b</b>there is a prime <i>p</i> at least <i>n</i>.<span class="vh"> (end of b)</span></mark></p>
+  <p style="font-size:1.3rem;text-align:center">∀ <i>n</i> ∈ ℕ, ∃ <i>p</i> ≥ <i>n</i>, <i>p</i> prime</p>
+  <details class="tex"><summary>LaTeX source</summary><pre><code><span class="h2">\forall</span> n <span class="h2">\in</span> <span class="h2">\mathbb</span>{N},\ <span class="h2">\exists</span> p <span class="h2">\ge</span> n,\ p <span class="h2">\text</span>{ prime}</code></pre></details>
+ </div>
+ <div class="side lean"><p class="cap">In Lean, the locked statement</p>
+  <details class="decl" open><summary>Lean statement: <code>exists_prime_ge</code></summary>
+  <pre class="shiki"><code><span class="h3">/-- Euclid: above every natural number there is a prime. -/</span>
+<span class="h2">theorem</span><span class="h4"> exists_prime_ge</span> <mark class="m-a"><span class="vh">mark </span><b>a</b>(n : <button type="button" class="ref" popovertarget="pv-nat">ℕ</button>)<span class="vh"> (end of a)</span></mark> : <mark class="m-b"><span class="vh">mark </span><b>b</b><button type="button" class="ref" popovertarget="pv-ex">∃</button> p, n ≤ p ∧ p.Prime<span class="vh"> (end of b)</span></mark> := <span class="h2">by</span>
+  <span class="h2">sorry</span></code></pre>
+  <p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></details>
+  <details open><summary>Read it piece by piece</summary>
+  <dl class="read">
+   <div><dt><code>theorem exists_prime_ge</code></dt><dd>A theorem with this name.</dd></div>
+   <div><dt><code>(n : ℕ)</code></dt><dd>For every whole number n, from 0 on.</dd></div>
+   <div><dt><code>:</code></dt><dd>Now comes the claim.</dd></div>
+   <div><dt><code>∃ p,</code></dt><dd>There is a number p with …</dd></div>
+   <div><dt><code>n ≤ p ∧ p.Prime</code></dt><dd>… p at least n, and p prime.</dd></div>
+  </dl></details>
+  <div class="miss"><p><strong>Easy to miss:</strong> <code>n ≤ p</code></p><p><code>≤</code> allows p = n, not only p &gt; n. For n = 7, p = 7 is allowed.</p></div>
+ </div>
+ <div class="span">
+  <figure class="pic motion"><figcaption class="cap">Try it with numbers. Pick n:</figcaption>
+   <input type="radio" name="fr" id="f1"><input type="radio" name="fr" id="f2" checked><input type="radio" name="fr" id="f3"><input type="radio" name="fr" id="f4">
+   <div class="pick"><label for="f1">n = 0</label><label for="f2">n = 7</label><label for="f3">n = 10</label><label for="f4">n = 20</label></div>
+   <div class="frames">
+<svg class="fr f1" viewBox="0 0 320 86" role="img" aria-label="The numbers 0 to 12 on a line. The primes are filled dots. n is 0, and the first prime at or after it is 2."><line class="ax" x1="8" y1="44" x2="312" y2="44"/><circle class="off" cx="16" cy="44" r="6"/><text class="num" x="16" y="68">0</text><rect class="n" x="10" y="14" width="12" height="12" rx="2"/><text class="lab" x="16" y="10">n</text><circle class="off" cx="40" cy="44" r="6"/><text class="num" x="40" y="68">1</text><circle class="hit" cx="64" cy="44" r="6"/><text class="num p" x="64" y="68">2</text><circle class="ans" cx="64" cy="44" r="10"/><text class="lab" x="64" y="28">p</text><circle class="hit" cx="88" cy="44" r="6"/><text class="num p" x="88" y="68">3</text><circle class="off" cx="112" cy="44" r="6"/><text class="num" x="112" y="68">4</text><circle class="hit" cx="136" cy="44" r="6"/><text class="num p" x="136" y="68">5</text><circle class="off" cx="160" cy="44" r="6"/><text class="num" x="160" y="68">6</text><circle class="hit" cx="184" cy="44" r="6"/><text class="num p" x="184" y="68">7</text><circle class="off" cx="208" cy="44" r="6"/><text class="num" x="208" y="68">8</text><circle class="off" cx="232" cy="44" r="6"/><text class="num" x="232" y="68">9</text><circle class="off" cx="256" cy="44" r="6"/><text class="num" x="256" y="68">10</text><circle class="hit" cx="280" cy="44" r="6"/><text class="num p" x="280" y="68">11</text><circle class="off" cx="304" cy="44" r="6"/><text class="num" x="304" y="68">12</text></svg><p class="fr f1">n = 0: the first prime at or after it is <strong>2</strong>.</p>
+<svg class="fr f2" viewBox="0 0 320 86" role="img" aria-label="The numbers 6 to 18 on a line. The primes are filled dots. n is 7, and the first prime at or after it is 7."><line class="ax" x1="8" y1="44" x2="312" y2="44"/><circle class="off" cx="16" cy="44" r="6"/><text class="num" x="16" y="68">6</text><circle class="hit" cx="40" cy="44" r="6"/><text class="num p" x="40" y="68">7</text><rect class="n" x="34" y="14" width="12" height="12" rx="2"/><text class="lab" x="32" y="10">n</text><circle class="ans" cx="40" cy="44" r="10"/><text class="lab" x="48" y="10">p</text><circle class="off" cx="64" cy="44" r="6"/><text class="num" x="64" y="68">8</text><circle class="off" cx="88" cy="44" r="6"/><text class="num" x="88" y="68">9</text><circle class="off" cx="112" cy="44" r="6"/><text class="num" x="112" y="68">10</text><circle class="hit" cx="136" cy="44" r="6"/><text class="num p" x="136" y="68">11</text><circle class="off" cx="160" cy="44" r="6"/><text class="num" x="160" y="68">12</text><circle class="hit" cx="184" cy="44" r="6"/><text class="num p" x="184" y="68">13</text><circle class="off" cx="208" cy="44" r="6"/><text class="num" x="208" y="68">14</text><circle class="off" cx="232" cy="44" r="6"/><text class="num" x="232" y="68">15</text><circle class="off" cx="256" cy="44" r="6"/><text class="num" x="256" y="68">16</text><circle class="hit" cx="280" cy="44" r="6"/><text class="num p" x="280" y="68">17</text><circle class="off" cx="304" cy="44" r="6"/><text class="num" x="304" y="68">18</text></svg><p class="fr f2">n = 7: the first prime at or after it is <strong>7</strong>. 7 is prime itself, and “at least” allows that.</p>
+<svg class="fr f3" viewBox="0 0 320 86" role="img" aria-label="The numbers 6 to 18 on a line. The primes are filled dots. n is 10, and the first prime at or after it is 11."><line class="ax" x1="8" y1="44" x2="312" y2="44"/><circle class="off" cx="16" cy="44" r="6"/><text class="num" x="16" y="68">6</text><circle class="hit" cx="40" cy="44" r="6"/><text class="num p" x="40" y="68">7</text><circle class="off" cx="64" cy="44" r="6"/><text class="num" x="64" y="68">8</text><circle class="off" cx="88" cy="44" r="6"/><text class="num" x="88" y="68">9</text><circle class="off" cx="112" cy="44" r="6"/><text class="num" x="112" y="68">10</text><rect class="n" x="106" y="14" width="12" height="12" rx="2"/><text class="lab" x="112" y="10">n</text><circle class="hit" cx="136" cy="44" r="6"/><text class="num p" x="136" y="68">11</text><circle class="ans" cx="136" cy="44" r="10"/><text class="lab" x="136" y="28">p</text><circle class="off" cx="160" cy="44" r="6"/><text class="num" x="160" y="68">12</text><circle class="hit" cx="184" cy="44" r="6"/><text class="num p" x="184" y="68">13</text><circle class="off" cx="208" cy="44" r="6"/><text class="num" x="208" y="68">14</text><circle class="off" cx="232" cy="44" r="6"/><text class="num" x="232" y="68">15</text><circle class="off" cx="256" cy="44" r="6"/><text class="num" x="256" y="68">16</text><circle class="hit" cx="280" cy="44" r="6"/><text class="num p" x="280" y="68">17</text><circle class="off" cx="304" cy="44" r="6"/><text class="num" x="304" y="68">18</text></svg><p class="fr f3">n = 10: the first prime at or after it is <strong>11</strong>.</p>
+<svg class="fr f4" viewBox="0 0 320 86" role="img" aria-label="The numbers 14 to 26 on a line. The primes are filled dots. n is 20, and the first prime at or after it is 23."><line class="ax" x1="8" y1="44" x2="312" y2="44"/><circle class="off" cx="16" cy="44" r="6"/><text class="num" x="16" y="68">14</text><circle class="off" cx="40" cy="44" r="6"/><text class="num" x="40" y="68">15</text><circle class="off" cx="64" cy="44" r="6"/><text class="num" x="64" y="68">16</text><circle class="hit" cx="88" cy="44" r="6"/><text class="num p" x="88" y="68">17</text><circle class="off" cx="112" cy="44" r="6"/><text class="num" x="112" y="68">18</text><circle class="hit" cx="136" cy="44" r="6"/><text class="num p" x="136" y="68">19</text><circle class="off" cx="160" cy="44" r="6"/><text class="num" x="160" y="68">20</text><rect class="n" x="154" y="14" width="12" height="12" rx="2"/><text class="lab" x="160" y="10">n</text><circle class="off" cx="184" cy="44" r="6"/><text class="num" x="184" y="68">21</text><circle class="off" cx="208" cy="44" r="6"/><text class="num" x="208" y="68">22</text><circle class="hit" cx="232" cy="44" r="6"/><text class="num p" x="232" y="68">23</text><circle class="ans" cx="232" cy="44" r="10"/><text class="lab" x="232" y="28">p</text><circle class="off" cx="256" cy="44" r="6"/><text class="num" x="256" y="68">24</text><circle class="off" cx="280" cy="44" r="6"/><text class="num" x="280" y="68">25</text><circle class="off" cx="304" cy="44" r="6"/><text class="num" x="304" y="68">26</text></svg><p class="fr f4">n = 20: the first prime at or after it is <strong>23</strong>.</p>
+   </div>
+  </figure>
+  <div class="ph scene" role="img" aria-label="Art placeholder for a picture inside the proof."><span><b>Art placeholder: scene, 1200 × 750 (MISSING)</b>Tlatoāni sets one white pebble on a stone that does not glow. Mācron already looks along the path.</span></div>
+  <details class="report"><summary>Report a problem with the claim</summary>
+   <ul><li class="first"><a href="#mock">This statement does not match</a>: the Lean says something else than the words.</li>
+   <li><a href="#mock">The explanation or an example is wrong</a></li><li><a href="#mock">A picture is wrong</a></li><li><a href="#mock">A credit is missing</a></li><li><a href="#mock">The page is broken</a></li></ul>
+   <p class="small">Each link opens a form on GitHub with the theorem, the place, the commit and the hash of the statement filled in. The issue is public. A proposed fix is optional, and makes a report stronger. <a href="#mock">No GitHub account?</a></p></details>
+ </div>
+</div>
+</section>
+
+<section id="proof">
+<h2>The proof, step by step</h2>
+<nav class="walk" aria-label="Steps of the proof"><ol>
+ <li><a href="#proof-1">1 One line from Mathlib</a></li>
+ <li><a href="#proof-2">2 Why it is true</a></li></ol></nav>
+
+<section class="step main" id="proof-1" data-step>
+ <header><h3>Step 1 of 2: One line from Mathlib</h3><span class="kind">borrowed</span></header>
+ <p class="say narrow">Mathlib, Lean’s library of mathematics, already has this theorem. Our proof hands it the number <i>n</i>.</p>
+ <div class="pair">
+  <div class="side"><p class="cap">In words</p>
+   <p><mark class="m-a"><b>a</b>For every whole number <i>n</i> there is a prime <i>p</i> ≥ <i>n</i>.</mark> Proof: <mark class="m-b"><b>b</b>this is a theorem of Mathlib, used for our <i>n</i>.</mark></p>
+   <div class="eg"><strong>With numbers.</strong> Take n = 20. Mathlib’s theorem, given 20, says: there is a p with 20 ≤ p and p prime. That is our claim for 20, word for word. One such p is 23.</div>
+   <p>In Lean a theorem can be used like a function. Give it a number, and it gives back a proof of the claim for that number.</p>
+  </div>
+  <div class="side lean"><p class="cap">In Lean, the proof</p>
+   <pre class="shiki"><code><span class="h2">theorem</span><span class="h4"> exists_prime_ge</span> <mark class="m-a"><b>a</b>(n : ℕ) : ∃ p, n ≤ p ∧ p.Prime</mark> :=
+  <mark class="m-b"><b>b</b><button type="button" class="ref" popovertarget="pv-inf">Nat.exists_infinite_primes</button> n</mark></code></pre>
+   <p class="small"><span style="color:var(--yes)">✓ Checked by the Lean kernel.</span> The whole proof is this one line.</p>
+  </div>
+ </div>
+ <p class="uses">This step uses: <button type="button" class="ref" popovertarget="pv-inf">Nat.exists_infinite_primes</button> (Mathlib), shown in step 2. Used by: nothing else on this site.</p>
+ <details class="report"><summary>Report a problem with this step</summary><ul><li class="first"><a href="#mock">This statement does not match</a></li><li><a href="#mock">The explanation or an example is wrong</a></li><li><a href="#mock">A picture is wrong</a></li><li><a href="#mock">A credit is missing</a></li><li><a href="#mock">The page is broken</a></li></ul></details>
+ <p class="go"><span></span><a href="#proof-2">Next: Why it is true →</a></p>
+</section>
+
+<section class="step main" id="proof-2" data-step>
+ <header><h3>Step 2 of 2: Why it is true</h3><span class="kind">idea</span></header>
+ <p class="say narrow">Euclid’s idea, about 2,300 years old: build a number that none of 2, 3, …, <i>n</i> divides. Its smallest prime factor must be larger than all of them.</p>
+ <div class="eg narrow"><strong>With numbers.</strong> Take n = 5. Then 5! + 1 = 121, and its smallest prime factor is 11. And 5 ≤ 11.</div>
+ <p class="narrow">Below are the four moves of Mathlib’s own proof. Each is one line of Lean.</p>
+ <nav class="walk sub" aria-label="Inside step 2"><ol>
+  <li><a href="#proof-2a">a Build a number</a></li><li><a href="#proof-2b">b It is prime</a></li><li><a href="#proof-2c">c It is at least n</a></li><li><a href="#proof-2d">d Hand over</a></li></ol></nav>
+
+ <section class="step sub" id="proof-2a" data-sub>
+  <h4>2a Build a number</h4>
+  <div class="pair">
+   <div class="side"><p class="cap">In words</p>
+    <p>Take <mark class="m-a"><b>a</b><i>N</i> = <i>n</i>! + 1,</mark> and <mark class="m-b"><b>b</b>let <i>p</i> be its smallest factor above 1.</mark></p>
+    <div class="eg"><strong>With numbers.</strong> n = 5: 1 · 2 · 3 · 4 · 5 + 1 = 121 = 11 · 11, so p = 11. And n = 4: 24 + 1 = 25 = 5 · 5, so p = 5.</div>
+   </div>
+   <div class="side lean"><p class="cap">In Lean, from Mathlib</p>
+    <pre class="shiki"><code>  <mark class="m-b"><b>b</b><span class="h2">let</span> p := <button type="button" class="ref" popovertarget="pv-minfac">minFac</button> (</mark><mark class="m-a"><b>a</b>n ! + 1</mark><mark class="m-b">)</mark></code></pre>
+    <p class="small"><code>let</code> gives a thing a name for the rest of the proof.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="step sub" id="proof-2b" data-sub>
+  <h4>2b It is prime</h4>
+  <div class="pair">
+   <div class="side"><p class="cap">In words</p>
+    <p><mark class="m-a"><b>a</b><i>N</i> is not 1,</mark> so <mark class="m-b"><b>b</b>its smallest factor above 1 is a prime.</mark></p>
+    <div class="eg"><strong>With numbers.</strong> 121 is not 1, and its smallest factor above 1 is 11. If 11 had a smaller factor above 1, that would be a smaller factor of 121 too.</div>
+   </div>
+   <div class="side lean"><p class="cap">In Lean, from Mathlib</p>
+    <pre class="shiki"><code>  <mark class="m-a"><b>a</b><span class="h2">have</span> f1 : n ! + 1 ≠ 1</mark> := ne_of_gt &lt;| succ_lt_succ &lt;| factorial_pos _
+  <mark class="m-b"><b>b</b><span class="h2">have</span> pp : Prime p := minFac_prime f1</mark></code></pre>
+    <p class="small"><code>have</code> states a small fact and proves it at once.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="step sub" id="proof-2c" data-sub>
+  <h4>2c It is at least n</h4>
+  <div class="pair">
+   <div class="side"><p class="cap">In words</p>
+    <p>If <i>p</i> ≤ <i>n</i>, then <mark class="m-a"><b>a</b><i>p</i> divides <i>n</i>!.</mark> It also divides <i>n</i>! + 1, so <mark class="m-b"><b>b</b><i>p</i> divides 1.</mark> <mark class="m-c"><b>c</b>No prime divides 1.</mark></p>
+    <div class="eg"><strong>With numbers.</strong> n = 5: dividing 121 by 2, 3, 4, 5 leaves the remainder 1 each time: 121 = 2 · 60 + 1 = 3 · 40 + 1 = 4 · 30 + 1 = 5 · 24 + 1.</div>
+   </div>
+   <div class="side lean"><p class="cap">In Lean, from Mathlib</p>
+    <pre class="shiki"><code>  <span class="h2">have</span> np : n ≤ p :=
+    le_of_not_ge <span class="h2">fun</span> h =&gt;
+      <span class="h2">have</span> <mark class="m-a"><b>a</b>h₁ : p ∣ n !</mark> := dvd_factorial (minFac_pos _) h
+      <span class="h2">have</span> <mark class="m-b"><b>b</b>h₂ : p ∣ 1</mark> := (Nat.dvd_add_iff_right h₁).2 (minFac_dvd _)
+      <mark class="m-c"><b>c</b>pp.not_dvd_one h₂</mark></code></pre>
+    <div class="miss"><p><strong>Easy to miss:</strong> <code>p ∣ n !</code></p><p><code>∣</code> is “divides”. It is not the bar <code>|</code> of absolute values.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="step sub" id="proof-2d" data-sub>
+  <h4>2d Hand over the three things</h4>
+  <div class="pair">
+   <div class="side"><p class="cap">In words</p>
+    <p>So <mark class="m-a"><b>a</b><i>p</i> is a number with <i>n</i> ≤ <i>p</i> and <i>p</i> prime.</mark></p>
+    <div class="eg"><strong>With numbers.</strong> For n = 5 the three things are 11, a proof of 5 ≤ 11, and a proof that 11 is prime.</div>
+   </div>
+   <div class="side lean"><p class="cap">In Lean, from Mathlib</p>
+    <pre class="shiki"><code>  <mark class="m-a"><b>a</b>⟨p, np, pp⟩</mark></code></pre>
+    <p class="small">This is how every proof of a statement with <code>∃</code> ends: by showing the thing.</p>
+   </div>
+  </div>
+ </section>
+
+ <div class="miss narrow"><p><strong>Easy to miss:</strong> <code>minFac (n ! + 1)</code></p><p>Euclid’s prime is some prime at least n. It is not always the first one. For n = 5 it is 11, although 5 and 7 are primes too.</p></div>
+ <details><summary>The whole proof in Mathlib, 12 lines</summary>
+ <pre class="shiki"><code><span class="h2">theorem</span><span class="h4"> exists_infinite_primes</span> (n : ℕ) : ∃ p, n ≤ p ∧ Prime p :=
+  <span class="h2">let</span> p := minFac (n ! + 1)
+  <span class="h2">have</span> f1 : n ! + 1 ≠ 1 := ne_of_gt &lt;| succ_lt_succ &lt;| factorial_pos _
+  <span class="h2">have</span> pp : Prime p := minFac_prime f1
+  <span class="h2">have</span> np : n ≤ p :=
+    le_of_not_ge <span class="h2">fun</span> h =&gt;
+      <span class="h2">have</span> h₁ : p ∣ n ! := dvd_factorial (minFac_pos _) h
+      <span class="h2">have</span> h₂ : p ∣ 1 := (Nat.dvd_add_iff_right h₁).2 (minFac_dvd _)
+      pp.not_dvd_one h₂
+  ⟨p, np, pp⟩</code></pre>
+ <p class="small">Mathlib, <code>Mathlib/Data/Nat/Prime/Infinite.lean</code>, lines 36 to 47 at revision <code>58f6e1abec</code>. Apache 2.0. Authors of the file: Leonardo de Moura, Jeremy Avigad, Mario Carneiro.</p></details>
+ <p class="uses">This step uses: <button type="button" class="ref" popovertarget="pv-minfac">minFac</button>, the factorial. Used by: step 1.</p>
+ <details class="report"><summary>Report a problem with this step</summary><ul><li class="first"><a href="#mock">This statement does not match</a></li><li><a href="#mock">The explanation or an example is wrong</a></li><li><a href="#mock">A picture is wrong</a></li><li><a href="#mock">A credit is missing</a></li><li><a href="#mock">The page is broken</a></li></ul></details>
+ <p class="go"><a href="#proof-1">← Back: One line from Mathlib</a><a href="#mock">Next station →</a></p>
+</section>
+</section>
+
+<section id="refs" aria-label="Definitions">
+<div popover class="pv" id="pv-minfac" role="dialog" aria-labelledby="pv-minfac-h"><div class="pvbar"><span class="small">In Mathlib</span><button class="btn" type="button" popovertarget="pv-minfac" popovertargetaction="hide">Close</button></div>
+ <h3 id="pv-minfac-h"><code>Nat.minFac</code></h3><p>The smallest number above 1 that divides n. For n = 1 Lean gives 1. Example: <code>minFac 121 = 11</code>.</p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-inf" role="dialog" aria-labelledby="pv-inf-h"><div class="pvbar"><span class="small">In Mathlib</span><button class="btn" type="button" popovertarget="pv-inf" popovertargetaction="hide">Close</button></div>
+ <h3 id="pv-inf-h"><code>Nat.exists_infinite_primes</code></h3><p>Euclid’s theorem: for every n there is a prime p ≥ n.</p><pre><code>theorem exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Prime p</code></pre><p><a href="#proof-2">Its proof, in step 2</a></p></div>
+<div popover class="pv" id="pv-ex" role="dialog" aria-labelledby="pv-ex-h"><div class="pvbar"><span class="small">Lean sign · new at this station</span><button class="btn" type="button" popovertarget="pv-ex" popovertargetaction="hide">Close</button></div>
+ <h3 id="pv-ex-h"><code>∃</code></h3><p>Reads “there is”. <code>∃ p, A</code> says: for at least one p, A holds. It does not say which p, and it does not say that there is only one.</p></div>
+<div popover class="pv" id="pv-nat" role="dialog" aria-labelledby="pv-nat-h"><div class="pvbar"><span class="small">Lean sign</span><button class="btn" type="button" popovertarget="pv-nat" popovertargetaction="hide">Close</button></div>
+ <h3 id="pv-nat-h"><code>ℕ</code></h3><p>The whole numbers 0, 1, 2, 3, … In Lean they start at 0.</p></div>
+</section>
+<p id="mock" class="small">Links marked for the mock-up lead here. On the real page they lead to GitHub, to /learn/ or to the next station.</p>
+</main>
+<footer><p>Mock-up for <code>openspec/changes/proof-format</code>. Lean text from <code>lean/LeanBoard/</code> and from Mathlib at the pinned revision.</p></footer>
+<script>
+// About 0.6 KB of the real script's budget. Without it: one column below 48rem, all steps open, nothing lost.
+(() => {
+  const h = document.documentElement, q = (s) => [...document.querySelectorAll(s)];
+  const get = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const put = (k, v) => { try { localStorage.setItem(k, v); } catch { /* the page works without it */ } };
+  const show = () => {
+    const cols = get('pf-cols') || (matchMedia('(min-width:64rem)').matches ? 'two' : 'one');
+    h.classList.toggle('two', cols === 'two');
+    h.classList.toggle('steps', get('pf-steps') === 'steps');
+    q('[data-set]').forEach((b) => { const v = b.dataset.set; if (v === 'one' || v === 'two') b.setAttribute('aria-pressed', v === cols); if (v === 'all' || v === 'steps') b.setAttribute('aria-pressed', (v === 'steps') === h.classList.contains('steps')); });
+    const at = document.getElementById(location.hash.slice(1)), sub = at && at.closest('[data-sub]'), main = (at && at.closest('[data-step]')) || q('[data-step]')[0];
+    q('[data-step]').forEach((s) => s.classList.toggle('cur', s === main));
+    q('[data-sub]').forEach((s) => s.classList.toggle('cur', s === (sub || s.parentNode.querySelector('[data-sub]'))));
+    q('.walk a').forEach((a) => { const t = a.getAttribute('href'); (t === '#' + main.id || (sub ? t === '#' + sub.id : false)) ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+  };
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-set]'); if (!b) return; const v = b.dataset.set;
+    if (v === 'one' || v === 'two') put('pf-cols', v); else if (v === 'all' || v === 'steps') put('pf-steps', v);
+    else q('main details:not(.report)').forEach((d) => { d.open = v === 'open'; });
+    show(); });
+  addEventListener('hashchange', show); show();
+})();
+</script>
+</body>
+</html>
