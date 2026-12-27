@@ -45,7 +45,7 @@ For every number $M$ there is a time from which on the greatest spin is above $M
 
 **Something infinite at a finite time.** Our spin grows like a straight line. A straight line passes every number, but at each time it has a value.
 
-[The criterion of Beale, Kato and Majda](ref:paper-ns-space-spin) says it exactly. Add up the greatest spin over time, from $0$ to $T$. As long as this sum is finite, the flow goes on smoothly past $T$. Here the sum up to $T$ is at most
+[The criterion of Beale, Kato and Majda](ref:paper-ns-space-spin) gives a condition that is enough. Add up the greatest spin over time, from $0$ to $T$. As long as this sum is finite, the flow goes on smoothly past $T$. Here the sum up to $T$ is at most
 $$\int_0^T 4\pi^2(t+1)\,dt = 4\pi^2\bigl(\tfrac{T^2}{2} + T\bigr),$$
 and that is finite for every $T$. So a growing spin alone is no sign of a breakdown. What counts is how fast it grows.
 
@@ -57,4 +57,4 @@ So the two theorems belong together. One says that spin cannot grow in the plane
 
 ## Who looked at it
 
-Claude proved this. We asked Antigravity, an AI of another make, to attack the proof. When this page was written, on 27 December 2026, there was no answer yet.
+Claude proved this. Antigravity, an AI of another make, [attacked the proof](ref:paper-grow-attack) on 27 December 2026. It found no gap. It found two sentences in our words that could be read as more than we prove, and we changed them.

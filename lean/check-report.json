@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T10:23:11Z",
+  "checkedAt": "2026-12-27T10:43:45Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -91,6 +91,7 @@
     "LeanBoard/HeightIndep/Horizontal.lean": "cf86a05120d6bb6964be64db663cb27d104917201e31dba70468bfd8fbd20a09",
     "LeanBoard/HeightIndep/MaxPrinciple.lean": "b9342f49003112e0270158a18c20d272cb1c31a305aca3034e3eeb4ced4890ac",
     "LeanBoard/HeightIndep/SpinBound.lean": "c62724503c13b82f459e9c8bc58047f70d5a7b976b391bd833324f401ad87fef",
+    "LeanBoard/HeightIndep/SpinGrows.lean": "c4940c1c4bb822534daed1de91b759abe0458a6d9f08a14ae8408cd7bdf96acd",
     "LeanBoard/HeightIndep/Symmetry.lean": "8b92a93ce2e5313baac31f37b9749d391c760722b092e236f4f16f2a43b07fe5",
     "LeanBoard/HeightIndep/Test.lean": "e4a581f6bcf85313f99c385c75f983c0ad8a78eca4a285b506e70f20d3128fd8",
     "LeanBoard/Helicity/Calculus.lean": "cd01bb698a765d2dc1386117d918e0ce81bd56010716e2c3e5994f6fefe478d9",
@@ -281,6 +282,7 @@
     "LeanBoard/Proofs/SobolevSix.lean": "bc7251ed4ba0a2878209b0533de4532bdb97880ce3f59aac5c22bff502ab962e",
     "LeanBoard/Proofs/SpaceCertificate.lean": "2902d79beb0ea122e0ca2914820860b4bf8db86f54e1436e8588ea2f1333fe74",
     "LeanBoard/Proofs/Sperner.lean": "9454168d66e4d80a24a91383963449636668a06f642e1b13b984c743b1b63052",
+    "LeanBoard/Proofs/SpinGrowsSmooth.lean": "2d6182eff28dd7767b5b87049586f3408f41fdeea2e6afab0bb568c4b52e415b",
     "LeanBoard/Proofs/SquareBlowup.lean": "3ec6215e2925eb83b58639a87524e303c25f83e03d5a3a685a16bf1e063c70f4",
     "LeanBoard/Proofs/TroubleOnlyEarly.lean": "30ee5b486762189c24b5467bee16956821f1cac76266418e4bef171d0988a962",
     "LeanBoard/Proofs/ZeroFreeRegion.lean": "8b8bc83bdae86bac15b943ed5bdff619a704a1350a64b88e9b25a59e6cbfd5d1",
@@ -344,6 +346,7 @@
     "LeanBoard/Statements/SobolevSix.lean": "0ba4a796b92682508197a5f1b4965922f3f05ff9d900dde145a51ba761e16616",
     "LeanBoard/Statements/SpaceCertificate.lean": "5cfbf03625560af6380d75cfaad2ae5bb5baab4f5aa3f6fd49ff4c350fdf1fb0",
     "LeanBoard/Statements/Sperner.lean": "349b2c320e0715771dbb262010dac3a5390b527bdb6bd20568327ad6ce41243b",
+    "LeanBoard/Statements/SpinGrowsSmooth.lean": "ccf6f5363d570f3f7ade73d51aa658b029be24bd9ae02a96031548e5d339b401",
     "LeanBoard/Statements/SquareBlowup.lean": "5ba4be34b88a9aa1a3ab31dd9d15d74df8a0b08896222647864178b445b6f65b",
     "LeanBoard/Statements/TroubleOnlyEarly.lean": "7e3f786b9b64a51e90b4c9c216a3cd875d38addeb0fdf702eb1327d7f26c9bbd",
     "LeanBoard/Statements/ZeroFreeRegion.lean": "b71186bd014dc2ceb5e972f95cd898d89fbf5f369c4afb2407c1ad378d443473",
@@ -354,7 +357,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "3d6635c213df31c1a3ea9f836b75068ce3b0f58e7abf2e86e8113ca617e31326"
+    "statements.lock": "d8504ea5e919d8625d8dff6266526a611e3b29126eaa707e3e0112208c32ade3"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -563,6 +566,13 @@
     "ns-start-decides": {
       "decl": "ClayNavierStokes.nearby_starts",
       "module": "NearbyStarts",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "ns-spin-grows-smooth": {
+      "decl": "ClayNavierStokes.spin_grows_smooth",
+      "module": "SpinGrowsSmooth",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
