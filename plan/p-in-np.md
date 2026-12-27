@@ -1,7 +1,8 @@
 # P is contained in NP: the machine, step by step
 
-Owner: Copilot, `work/4047-pnpc`, file `lean/LeanBoard/Drafts/PNP.lean`. Claude reads and compiles each push.
-State: `extendTM_stepAux` is proved at `0dc03f1` (compiled again by Claude, standard axioms, no gaps).
+Owner: Copilot, `work/4047-pnpc`. Claude reads and compiles each push.
+State: **done** on 27 December 2026 (`ac1259b`). The proof is in `lean/LeanBoard/PNP/`, the statement in `lean/LeanBoard/Statements/PInNP.lean`,
+and it is on the board as `p-in-np`. What follows is the plan as it was at `0dc03f1`, when `extendTM_stepAux` was proved.
 
 ## Why the wrapper must be more general
 At `0dc03f1` the extra stacks have the alphabet `Unit`, the extra labels only halt, and the memory `σ` is that of the old machine.

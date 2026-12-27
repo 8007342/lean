@@ -1,5 +1,8 @@
 # Review of P and NP Draft Definitions (`work/4047-pnpc`)
 
+> Later, on 27 December 2026: gaps 1 and 3 below are closed. The witnesses, a question that depends on its input, and `P ⊆ NP` are proved in
+> `lean/LeanBoard/PNP/`. Gap 2 is not: no proof here or in Mathlib compares the time of `FinTM2` with that of a tape machine.
+
 - **Reviewed commit:** `b8fdd66` on `origin/work/4047-pnpc` (superseding `db80897`)
 - **Reviewed files:** `lean/LeanBoard/Drafts/PNP.lean`, `research/lean/p-np-models.md`
 - **Pinned Mathlib inspected:** Mathlib v4.37.1 (`Mathlib/Computability/Encoding.lean`, `Mathlib/Computability/StateTransition.lean`, `Mathlib/Computability/TuringMachine/StackTuringMachine.lean`, `Mathlib/Computability/TuringMachine/Computable.lean`)

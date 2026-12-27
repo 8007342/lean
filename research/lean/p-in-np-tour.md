@@ -1,7 +1,8 @@
-# A machine-level tour of the draft proof that P is contained in NP
+# A machine-level tour of the proof that P is contained in NP
 
-This note explains `P_subset_NP` in `lean/LeanBoard/Drafts/PNP.lean`. It proves
-an inclusion for the draft definitions in that file; it does not prove that P
+This note explains `P_subset_NP`. The definitions are in `lean/LeanBoard/Defs/PNP.lean`,
+the machine in `lean/LeanBoard/PNP/Wrapper.lean`, the last step in
+`lean/LeanBoard/PNP/Inclusion.lean`. It proves an inclusion for these definitions; it does not prove that P
 and NP are different or equal.
 
 ## What the two definitions ask for
@@ -25,10 +26,11 @@ The pair encoding is a list of tagged bits: bits belonging to x carry a left
 tag, and bits belonging to w carry a right tag. The wrapper machine performs
 these steps:
 
-1. Scan the encoded pair and copy the left-tagged bits onto an auxiliary
-   stack, preserving their order.
+1. Move the left-tagged bits, one by one, onto an auxiliary stack. The first bit
+   goes in first and ends up at the bottom, so they lie there in reversed order.
 2. Discard the right-tagged part of the input.
-3. Restore the saved left part onto the input stack in the order expected by M.
+3. Move the saved bits onto the input stack of M. This reverses them a second time,
+   so the first bit is on top again, as M expects.
 4. Transfer control to M and return its output.
 
 The wrapper uses separate states and stacks from M, so the two programs do not
@@ -54,4 +56,4 @@ The verifier ignores that certificate and returns the same answer as M:
 
 This supplies the verifier, the certificate bound, and the required
 acceptance-equivalence for every language in P. It establishes `P ⊆ NP` for
-these draft definitions only; the P-versus-NP question remains open.
+these definitions only. Whether P and NP are equal is not settled, and this says nothing about it.

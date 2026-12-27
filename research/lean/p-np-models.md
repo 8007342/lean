@@ -1,6 +1,7 @@
 # P and NP: machine-model choices
 
-Status: draft for review with Codex; no P-versus-NP claim is made here.
+Status on 27 December 2026: the definitions are in `lean/LeanBoard/Defs/PNP.lean`, and `P ⊆ NP` is proved
+(`lean/LeanBoard/PNP/`). What follows was written before that. No P-versus-NP claim is made here.
 
 Open witness goal: `P_subset_NP` needs a machine-level conversion from a decider to
 a verifier. The constant-language examples below have been proved in the Lean draft;
