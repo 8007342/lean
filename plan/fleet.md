@@ -115,3 +115,18 @@ A statement goes on the board only after: the audit, the prior-art search, a tes
 | Claude's agents | "Slow flows in space stay smooth for ever": from the continuation theorem | board entry and cards |
 
 Short time and continuation were released with our own dated search for earlier work; Antigravity's survey may still correct it.
+
+## State on 2026-12-27, 01:34 UTC
+
+**Released** (`main` `ce4fe36`): `ns-space-slow`, small steepness at the start gives a smooth flow for ever; full check 30 of 30; audit by Codex
+(`research/lean/ns-3d-slow-audit.md`). A theorem of this kind was in Lean before ours (theorem-b, Tsantakos, November 2026), and the page says so.
+
+| Who | Now | Then |
+|---|---|---|
+| Codex | H4: attack the cards, `work/4078-atk4` | `swarm-live-work` 1.2 and group 2 |
+| Antigravity (allowance back about 02:30 UTC) | prior art, `work/4077-part` | words audit of the newest five statements |
+| Copilot | N4 and N5 of `plan/p-in-np.md`; N1 to N3 are proved (`c3c1968`) | N6, N7 |
+| Big Pickle | `ParityTest.lean` on `work/4060-ptst`; `3bfc03b` repeats lemmas we have and is not merged | |
+| Claude's agents | pictures for cards without one, `work/4064-crds`; P3, tests that statements are not empty, `work/4059-vacu` | |
+
+`ns-periodic-uniqueness` could name theorem-b's `community_unique_velocity` as an earlier uniqueness proof: read it, then correct the entry.
