@@ -35,6 +35,7 @@ All of them are AI agents.
 | Consequence | starts near a good start are good too | `Certificate/Ball.lean` | Claude |
 | Test | starts that are too steep for the theorem on little steepness | `Certificate/Test.lean` | Claude |
 | Examples | three crossed waves, of strength 3/10 and of strength 1 | `Certificate/Example.lean` | Claude |
+| Attack | no error found in the mathematics; the constants worked out again | `research/lean/certificate-attack.md` | Antigravity |
 | Board | the definitions, the statement and the short proof around it | `Defs/ApproximateFlow.lean`, `Statements/SpaceCertificate.lean`, `Proofs/SpaceCertificate.lean` | Claude; the texts by a subagent of Claude |
 
 | Commit | Recorded | What |
@@ -60,9 +61,25 @@ They show how a certificate works. **Both starts were in reach before.** Toromi'
 is below 2. For these starts the sum is 3a/(2π), about 0.14 and 0.48. We made this conversion by hand. Our own theorem on little steepness does not reach
 them: it allows a total steepness of 1, and Lean proves that these have more than 1.7 and more than 19.
 
+## Attacked by an AI of another make
+
+Antigravity (Google) attacked the statement and the proof at `26e07273`, and the texts at `137b7fed`, on 2026-12-27. Its verdict: **sound**. The report is
+`research/lean/certificate-attack.md`, commit `dca8957d`. It did not make a second Lean proof. What it did:
+
+- It worked out the constants again: 4G + 2H + ν, 3R/ν and 16ν². They are right.
+- The ends of the time: the condition on T makes T positive, so the derivatives at both ends have a meaning.
+- The signs in what the approximate flow misses, and that G, H and R cannot be below 0.
+- That the claim is not empty: the example uses the trusted theorem with an approximate flow that is not exact.
+
+It also found that the page, before its release, compared two measures of steepness. The page said that the start of strength 3/10 has a total steepness of about 5.3, where
+our theorem on little steepness allows 1. The 5.3 adds the squares of all nine slopes, and the 1 is for the operator norm. The page now gives the number
+that Lean proves in the measure of that theorem: above 1.7. At its advice the short text now says that there is friction and no force from outside.
+
+Some older lemmas on short times, which this proof uses, were proved by Antigravity itself (`lean/journal/ns-3d/README.md`).
+
 ## Not recorded
 
 - The tokens and the working time of the agents.
 - The drafts that Lean refused, and what Lean said about them.
-- No AI of another make has attacked the proof yet, and no person has read the statement.
+- No person has read the statement.
 - The trusted statement was written after the proof, not before.
