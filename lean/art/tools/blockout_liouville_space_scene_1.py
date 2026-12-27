@@ -1,5 +1,7 @@
 """Block-out for scene-1 of `liouville-space`: two hoops with one centre lie flat on the still water, round the same post.
 
+They are the balls of the page with the radii R and 2R: the cut-off is 1 inside the small one and 0 outside the wide one.
+
     blender-python lean/art/tools/blockout_liouville_space_scene_1.py OUT_DIR [--draft]
 """
 import math
@@ -16,7 +18,7 @@ import figures as F  # noqa: E402
 import hero  # noqa: E402
 import scene as S  # noqa: E402
 
-NAME, SMALL, WIDE = "liouville-space-scene-1", 0.42, 1.12
+NAME, SMALL, WIDE = "liouville-space-scene-1", 0.55, 1.10
 WATER, SHORE, POST, WHITE, PIER = (0.70, 0.76, 0.80), (0.50, 0.58, 0.60), (0.42, 0.33, 0.27), (0.99, 0.99, 0.98), (0.56, 0.44, 0.34)
 
 
@@ -46,7 +48,8 @@ def build():
         every += post(k, x, y)
     hoops = [C.torus("hoop-small", (0, 0, 0.012), SMALL, 0.016, (0.86, 0.48, 0.30)).name, C.torus("hoop-wide", (0, 0, 0.012), WIDE, 0.020, (0.24, 0.52, 0.56)).name]
     a = math.radians(195)
-    mx, my = 0.74 * math.cos(a), 0.74 * math.sin(a)
+    mx, my = 0.825 * math.cos(a), 0.825 * math.sin(a)
+    assert WIDE == 2 * SMALL, "the radii R and 2R of the page"
     assert SMALL + 0.02 < math.hypot(mx, my) - 0.20 and math.hypot(mx, my) + 0.20 < WIDE - 0.02, "the pad lies between the hoops"
     pad("pad", mx, my, 0.20)
     C.mac((mx, my, 0.016), 0.48, facing=66, aim_l=(22, 14, 0), mood="curious")
@@ -68,7 +71,7 @@ def build():
     S.capsule("wide-handle", Y.world("tla-hand-1"), g, 0.013, (0.24, 0.52, 0.56))
     every += hoops
     return {"every": every, "over": every + ["small-handle", "wide-handle"], "bare": hoops + ["small-handle", "wide-handle"], "least": {n: 0.3 for n in every},
-            "out": {"hoops": 2, "radii": [SMALL, WIDE], "sameCentre": True, "water": "one level surface", "posts": 4}}
+            "out": {"hoops": 2, "radii": [SMALL, WIDE], "wideIsTwiceTheSmall": True, "sameCentre": True, "water": "one level surface", "posts": 4}}
 
 
 if __name__ == "__main__":

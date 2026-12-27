@@ -48,6 +48,7 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
 - `blockout_journey.py`, `blockout_millennium.py`: the heroes of these two pages.
 - `blockout_<theme>_scene_<n>.py`: the smaller pictures inside a proof, 1200 by 750 pixels. They are built like the heroes and go to `lean/art/<theme>/scene-<n>/`.
 - `film.py`, `film_<theme>.py`, `film_encode.py`, `film.js`: the films. The steps and the rules are in `lean/art/FILMS.md`.
+- `pot_bench.py`: the bench, the slices and the pots of `erdos-1084-easy-upper-d2`. `seed_trays.py`: the trays of `erdos-835`, with a real Steiner system of 14 trays.
 - `garden_wall.py`: the wall of `zeta-classical-zero-free` with its bare strip, for scenes.
 - `stations.py`: the eight stations of `journey`; `blockout_journey_station_<n>.py` calls it.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture

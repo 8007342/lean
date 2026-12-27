@@ -1,0 +1,194 @@
+{
+ "theme": "erdos-835",
+ "item": "scene-2",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "Step 6 of the page: each standard case is refuted by a finite search. It is long, and it ends.",
+ "standsFor": {
+  "a tray": "one step of the search",
+  "the low stack": "what is still to do"
+ },
+ "source": [
+  "lean/explain/erdos-835.md",
+  "lean/art/tools/seed_trays.py"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_erdos_835_scene_2.py",
+  "sha256": "01b9ed4c6859c9851ca327e271a518b8c6908c7d1e08a6bb200a5d7123466371",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "f4e49a84554f3123f99a4021e5ee48b29cdbff50c1619cf04ce31febf6c5f4f0"
+  },
+  "run": "blender-python lean/art/tools/blockout_erdos_835_scene_2.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/erdos-835/scene-2/layout.webp",
+    "sha256": "b3fa130f20a309f8a7cd087f3c33925ef0716b334a3202fd4f83059f3a70569d"
+   },
+   "layout-bare": {
+    "file": "lean/art/erdos-835/scene-2/layout-bare.webp",
+    "sha256": "39a8fce352a9a23b380ecb64cc9f962217a78385879097504b8d2d854b1ca824"
+   },
+   "overlay": {
+    "file": "lean/art/erdos-835/scene-2/overlay.webp",
+    "sha256": "9da4c08e374231df95ed72eed7de18180b34e8e078e19292fca7adc54056203d"
+   },
+   "mask": {
+    "file": "lean/art/erdos-835/scene-2/mask.webp",
+    "sha256": "cdca53b996aba8b577e5608ffd48503d01febaee33d95d593babb8e0bdcffeae"
+   }
+  }
+ },
+ "counts": {
+  "traysToDo": 2,
+  "traysDone": 13,
+  "traysInHisHands": 1,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1200,
+   750
+  ],
+  "traysToDo": 2,
+  "traysDone": 13,
+  "inHisHands": 1,
+  "seen": {
+   "todo0": 0.476,
+   "todo1": 0.566,
+   "done0": 0.508,
+   "done1": 0.521,
+   "done2": 0.557,
+   "done3": 0.573,
+   "done4": 0.562,
+   "done5": 0.605,
+   "done6": 0.597,
+   "done7": 0.614,
+   "done8": 0.631,
+   "done9": 0.651,
+   "done10": 0.7,
+   "done11": 0.703,
+   "done12": 0.757,
+   "now": 0.57
+  },
+  "centre_px": {
+   "todo0": [
+    519.0,
+    484.3
+   ],
+   "todo1": [
+    519.2,
+    462.3
+   ],
+   "done0": [
+    914.1,
+    483.1
+   ],
+   "done1": [
+    915.1,
+    464.1
+   ],
+   "done2": [
+    916.6,
+    444.8
+   ],
+   "done3": [
+    917.6,
+    425.8
+   ],
+   "done4": [
+    918.4,
+    406.3
+   ],
+   "done5": [
+    919.8,
+    386.9
+   ],
+   "done6": [
+    920.7,
+    367.3
+   ],
+   "done7": [
+    921.9,
+    347.4
+   ],
+   "done8": [
+    923.0,
+    327.5
+   ],
+   "done9": [
+    924.3,
+    307.5
+   ],
+   "done10": [
+    925.7,
+    287.2
+   ],
+   "done11": [
+    926.8,
+    267.1
+   ],
+   "done12": [
+    928.0,
+    246.1
+   ],
+   "now": [
+    725.5,
+    447.9
+   ]
+  }
+ },
+ "mustBeTrue": [
+  {
+   "what": "Two stacks",
+   "layout": "yes: 2 trays to do and 13 done, and one in Mācron's hands",
+   "painting": null
+  },
+  {
+   "what": "The stack still to do is small and clearly finite",
+   "layout": "yes",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting and count the trays of both stacks.",
+ "overlay": {
+  "what": "all sixteen trays",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1200 by 750 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1200x750!' lean/art/erdos-835/scene-2/overlay.webp -composite OUT",
+  "limits": "The numbers of the trays are invented; the real searches are much longer. The trays have no ribbon, because each case has two classes and not one.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/erdos-835/scene-2/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a calm greenhouse in warm afternoon light with a pale green glass wall and a plain sand-coloured floor. At the left stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, and a loose cream tunic with teal stepped trim; it holds a small dark tray with one white cup of tea. In the middle stands one low wooden table with an empty top, and on it, a little behind, the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna with both hands in front of its body. No stacks, no boxes, no seeds, no ribbons, no pots, no jars, no writing, no candle, no book, no crown.",
+   "negative_prompt": "stacks, boxes, seeds, ribbons, pots, jars, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1200x750!' lean/art/erdos-835/scene-2/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

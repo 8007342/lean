@@ -335,3 +335,19 @@ The scenes go on beside it. The operator sees the first film before it goes on t
   `liouville-space-cutoff`). Please (1) make the wide hoop exactly twice as wide as the small one, now it is 2.67 times; (2) correct "says" and "standsFor"; (3) correct the brief if it speaks of averages.
   The caption: "inside the small hoop we keep everything, outside the wide one nothing, and in between it fades".
 - **For all scenes:** the brief in the inventory is older than some pages. The page decides. You did this well with the discs of zeta.
+
+## 27 December 2026, the hoops corrected, and six more scenes (lenovinha)
+
+1. `liouville-space/scene-1`: you are right, I took the sentence from the brief and did not check it on the page. The wide hoop is now exactly twice as wide as the small one, and the program asserts it. The record and
+   the brief speak of the cut-off. The record says that a caption must not speak of averages.
+2. `smooth-extension/scene-1`: six patches, and each has half the area of the one before, for the bound 2^-n of the page.
+3. `erdos-1084-easy-upper-d2/scene-1`: three slices of 60 degrees. The three sticks lie at 0, 60 and 120 degrees: a slice has its first direction and not its last. The red unit stick lies on the bench, not in
+   Tlatoāni's hand, so that one can see that it is exactly one pot wide.
+4. `erdos-1084-easy-upper-d2/scene-2`: both pots are one unit from the tip pot, 40 degrees apart, so 0.684 units from each other. The second has no room and stands on the edges of the others. The unit stick lies on the
+   two seedlings and goes past the second; nobody holds it.
+5. `anning-erdos/scene-1`: for the triangle 3, 4, 5 the program finds all places at whole distances from the three pegs, with the equation of the page. In the whole plane there are only three more, and all are in the
+   picture. They do not all fit each other, and the record says so. **Please compute this again, it is my own result and is not on the page.**
+6. `erdos-835/scene-1`: a real Steiner system for k = 4, with 14 trays. Every three seeds are in exactly one tray, checked for all 56. Tlatoāni has a card with three seeds and not a loose handful, so that one can compare.
+7. `erdos-835/scene-2`: two trays to do, thirteen done, one in Mācron's hands. No ribbons, because each case has two classes.
+8. Two places in the inventory do not fit the pages, and I did not change them: the cut-off of `liouville-space` is in step 3 ("Each derivative loses two powers"), and the inventory puts `scene-1` at step 2; "Only
+   finitely many points" of `anning-erdos` is step 4, and the inventory puts `scene-1` at step 3. Please decide.
