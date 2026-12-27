@@ -69,8 +69,8 @@ theorem loud_not_slow {nu : ℝ} (hnu : 0 < nu) (c : Space 3) :
     nlinarith [Real.exp_pos (8 * Real.pi ^ 2 * nu ^ 2)]
   exact (by linarith : nu ^ 2 < steepness (loud nu c · 0)).trans_le h1
 
-/-- **The theorem applies where the slow theorem does not.** For every `ν > 0` and every wind `c`, this start is allowed,
-is too steep for `ns3d_slow_global`, and has a smooth solution on `[0, T)` for some `T` beyond the time
+/-- **The theorem applies where the slow theorem does not.** For every `ν > 0` and every wind `c`, this start is
+allowed, is too steep for `ns3d_slow_global`, and has a smooth solution on `[0, T)` for some `T` beyond the time
 of `trouble_only_early`. The theorem then gives a solution for ever that agrees with it before `T`. -/
 theorem loud_early {nu : ℝ} (hnu : 0 < nu) (c : Space 3) :
     InitialVelocityConditionPeriodic (loud nu c · 0) ∧
