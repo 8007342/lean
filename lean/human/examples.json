@@ -389,6 +389,20 @@
     }
    ]
   },
+  "ns-friction-arrow": {
+   "kind": "tested",
+   "words": "Yes: a steady wind and its film run backwards both solve the equations, with friction too. By the theorem there are no other examples. For sliding layers the film run backwards fails, for every pressure.",
+   "tests": [
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem wind_reverses"
+    },
+    {
+     "file": "LeanBoard/EulerReverse/Attack.lean",
+     "at": "theorem reversed_shear_not_ns_any"
+    }
+   ]
+  },
   "ns-plane-max-spin": {
    "kind": "tested",
    "words": "Yes: layers in the plane that a wind carries, without friction. Their spin is between −2π and 2π at every place. Layers that fade are an example for every viscosity.",
@@ -404,6 +418,24 @@
     {
      "file": "LeanBoard/PlaneSpin/Test.lean",
      "at": "theorem shear_solution"
+    }
+   ]
+  },
+  "ns-start-decides": {
+   "kind": "tested",
+   "words": "Yes: sliding layers with a side wind and without one, and no friction. Their distance grows, and it stays below the bound. With friction, layers beside water at rest are another example.",
+   "tests": [
+    {
+     "file": "LeanBoard/Stability/Test.lean",
+     "at": "theorem drift_shear_stability"
+    },
+    {
+     "file": "LeanBoard/Stability/Test.lean",
+     "at": "theorem drift_shear_grows"
+    },
+    {
+     "file": "LeanBoard/Stability/Attack.lean",
+     "at": "theorem friction_applies"
     }
    ]
   },

@@ -13,6 +13,7 @@ velocity is turned or not, so a wrong theorem would pass that test. Here:
   pressure.
 * `reversed_shear_not_ns_any`: with friction, the reversed shear flow is no solution for **any** pressure, not only for
   the pressure 0 as in `Test.lean`.
+* `wind_reverses`: a constant wind can be run backwards, with friction too. So `only_rest_reverses` is not empty.
 -/
 
 open Set ClayNavierStokes LeanBoard.NS3D LeanBoard.Decay.Test LeanBoard.PlaneSpin.Attack
@@ -77,6 +78,21 @@ theorem reversed_shear_not_ns_any {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T) (w₀
   have hsin : Real.sin (2 * Real.pi * 4⁻¹) = 1 := by
     rw [show 2 * Real.pi * (4⁻¹ : ℝ) = Real.pi / 2 by ring, Real.sin_pi_div_two]
   simp [Test.shearVel, hsin] at h1
+
+/-- **The conditions of `only_rest_reverses` can be met together:** a constant wind `c` and its film run backwards both
+solve the equations, with every viscosity, in every dimension. By the theorem these are the only such flows. -/
+theorem wind_reverses {n : ℕ} (nu : ℝ) {T : ℝ} (c : Space n) :
+    PeriodicSolutionOn (Icc 0 T) nu (fun _ => c) (fun _ _ => c) (fun _ _ => 0) ∧
+    PeriodicSolutionOn (Icc 0 T) nu (fun _ => -c) (fun _ _ => -c) fun _ _ => 0 := by
+  have key : ∀ c : Space n, PeriodicSolutionOn (Icc 0 T) nu (fun _ => c) (fun _ _ => c) fun _ _ => 0 := fun c => by
+    refine ⟨fun x t _ => ?_, fun x t _ => ?_, fun _ => rfl, contDiffOn_const, contDiffOn_const, fun _ _ _ _ => rfl,
+      fun _ _ _ _ => rfl⟩
+    · have h : Laplacian.laplacian (fun _ : Space n => c) x = 0 := by
+        rw [InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis _ (EuclideanSpace.basisFun (Fin n) ℝ)]
+        simp [iteratedFDeriv_two_apply]
+      simp [h, gradient]
+    · simp [divergence]
+  exact ⟨key c, key (-c)⟩
 
 /-- Dimension 0 is allowed and says nothing: space is one point there, and the only velocity is 0. -/
 example (v : Space 0 → ℝ → Space 0) (x : Space 0) (t : ℝ) : v x t = 0 := Subsingleton.elim _ _
