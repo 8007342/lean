@@ -70,7 +70,9 @@ const colour = (code) => shiki.codeToHtml(code.trimEnd(), { lang: 'lean4', theme
     const c = STYLES[`${a};${b}`];
     if (c === undefined) throw new Error(`a new code colour, ${a} and ${b}: add it to STYLES and to site/site.css`);
     return c ? `<span class="${c}">${text}</span>` : text;
-  }).replace(/<span class="line">(.*?)<\/span>(?=\n|<\/code>)/g, '$1');
+  }).replace(/<span class="line">(.*?)<\/span>(?=\n|<\/code>)/g, '$1')
+  // A list of squares has hundreds of numbers, each in its own span. Four or more pairs in a row share one span; the text stays the same.
+  .replace(/(?:\(<span class="h1">\d+<\/span>,<span class="h1"> ?\d+<\/span>\)(?:, )?|\(<span class="h1">\d+<\/span>, <span class="h1">\d+<\/span>\)(?:, )?){4,}/g, (run) => `<span class="h1">${run.replace(/<[^>]+>/g, '')}</span>`);
 
 // How a result here relates to work elsewhere. Written by hand in lean/problems.json ("elsewhere").
 function elsewhere(p) {
