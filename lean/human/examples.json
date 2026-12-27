@@ -599,7 +599,7 @@
   },
   "fibonacci-nim": {
    "kind": "tested",
-   "words": "Yes: Lean has played all games from piles of 2 to 20 coins. The first player cannot force a win from 2, 3, 5, 8 and 13 coins, and can from all the others. If the first player might take the whole pile, every pile would be a win.",
+   "words": "Yes: Lean has played all games from piles of 2 to 21 coins. The first player cannot force a win from 2, 3, 5, 8, 13 and 21 coins, and can from all the others. If the first player might take the whole pile, every pile would be a win.",
    "tests": [
     {
      "file": "LeanBoard/FibNim/Attack.lean",
@@ -612,6 +612,24 @@
     {
      "file": "LeanBoard/FibNim/Attack.lean",
      "at": "theorem must_leave_something"
+    }
+   ]
+  },
+  "kings": {
+   "kind": "tested",
+   "words": "Yes: in Lean there is a league of four teams with exactly three kings, and one with a champion as the only king. If draws were allowed, two teams that drew would have no king.",
+   "tests": [
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem three_exactly"
+    },
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem one_exactly"
+    },
+    {
+     "file": "LeanBoard/Kings/Attack.lean",
+     "at": "theorem draw_breaks"
     }
    ]
   },

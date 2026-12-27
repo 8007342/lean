@@ -2,7 +2,7 @@ by: Claude
 
 Draw a line on graph paper. Below it, put pegs on as many squares as you like, one on each square. Then play as in peg solitaire: a peg jumps over a neighbour onto the empty square behind it. The jumped peg is taken away. How far above the line can a peg come?
 
-**With 20 pegs one can reach row 4. No army of pegs, however large, ever reaches row 5.** The rows are counted from the line upwards. For the rows 1, 2 and 3 there are games with 2, 4 and 8 pegs.
+**With 20 pegs one can reach row 4. No finite army of pegs, however large, ever reaches row 5.** The rows are counted from the line upwards. For the rows 1, 2 and 3 there are games with 2, 4 and 8 pegs.
 
 This is known mathematics. The puzzle and the proof are by J. H. Conway, 1961. The year is from [a later paper](ref:paper-soldiers-bell), which we read. A computer had checked both halves before us: [Vincent Bürgin's proof in Isabelle](ref:paper-soldiers-isabelle), of January 2022. We found no proof in Lean on 27 December 2026. [Our search](ref:paper-soldiers-search) says where we looked.
 
@@ -24,7 +24,7 @@ This is a whole game that ends on row 4. The army has 20 pegs in four rows. Play
 
 A program of ours found the moves. For the proof this does not matter. Lean plays the game itself, checks that every jump is allowed, and sees where the last peg stands.
 
-One might hope that a larger army comes to row 5. The rest of the page shows why this fails, for every army and every game.
+One might hope that a larger army comes to row 5. The rest of the page shows why this fails, for every finite army and every game.
 
 ## A weight for every square
 lean: g_sq, weight_self
@@ -34,7 +34,7 @@ Choose a square on row 5, the goal. Give every square a weight. The goal weighs 
 
 Which number? Look at a peg that is two steps below the goal, and jumps up over a peg one step below it. Before the jump the two weigh $g^2 + g$. After it, one peg on the goal weighs 1. We want nothing to be lost and nothing to be won:
 $$g^2 + g = 1.$$
-This gives $g = 0.618\ldots$, which is 1 divided by the golden ratio.
+This equation has two solutions. One is negative, and a weight should be positive. So we take the other one, $g = 0.618\ldots$, which is 1 divided by the golden ratio. It is smaller than 1, so a square further away weighs less.
 
 An army weighs as much as its pegs together.
 
@@ -56,7 +56,9 @@ figure: conway-soldiers-halfplane
 
 Now put a peg on every square below the line, without end. How much would they weigh together?
 
-Row 0 has the square straight under the goal, five steps away, with the weight $g^5$. To both sides the weights get smaller and smaller, and the whole row weighs $g^2$. The next row is one step further away, so it weighs $g^3$, and so on. The sum of all rows is
+Row 0 has the square straight under the goal, five steps away, with the weight $g^5$. To both sides the weights get smaller and smaller, each time by the factor $g$. We know that $1 - g = g^2$. So the whole row weighs
+$$g^5\,(1 + 2g + 2g^2 + \cdots) = g^5 \cdot \frac{1 + g}{1 - g} = g^3\,(1 + g) = g^2\,(g + g^2) = g^2.$$
+The next row is one step further away, so it weighs $g^3$, and so on. The sum of all rows is
 $$g^2 + g^3 + g^4 + \cdots = \frac{g^2}{1 - g} = 1.$$
 The last step uses $1 - g = g^2$ once more. **All squares below the line together weigh as much as the goal alone.**
 
