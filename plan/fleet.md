@@ -342,3 +342,11 @@ Next release, `work/4200-nrel`: `prime-polynomial` and `bonse` ("30 is the last 
 | Attack on `bonse`: done, one wording corrected (0 has the property too); its report is not pushed yet | Codex | `work/4198-batt` |
 | Sources and earlier proofs, for both and for the bars | Claude | `work/4193-xsrc` |
 | Entries and pages for both, then lock, kernel check, release | Claude | after the search |
+
+### 14:50 UTC: 55 theorems
+
+Live (`main` 80f376ce, 925 pages compared, 0 differ): `prime-polynomial` and `bonse`.
+
+Next release, `work/4207-nrel`: `bar-tiling` ("Bars on a board"): proved by Antigravity, definition and second proof by Claude, both attacked and sound, locked, cards ready. Open: the page (`work/4208-tent`), with the six findings of the reader's test on `lattice-polygons` and `np-union`.
+
+Still only on Codex's side: the report on `bonse` (bf40a261) and the swarm checkpoint (4f1db520). Asked for a push at 13:26 and 13:46.
