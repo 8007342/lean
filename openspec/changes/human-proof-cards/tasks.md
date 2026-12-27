@@ -35,6 +35,7 @@
 - [x] 2b.17 Cards and pictures for the film run backwards: `strips`, `turns`, `same`, `stirs`
 - [x] 2b.18 Cards and pictures for friction and the direction of time: `bars`, `fading`, `steady`, `squeeze`
 - [x] 2b.19 Cards and pictures for nearby starts: `pair`, `slopes`, `average`, `grows`, `later`
+- [x] 2b.20 Cards and pictures for a spin that grows without end: `thinner`, `between`, `growths`, `speeds`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

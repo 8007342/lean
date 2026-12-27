@@ -1,0 +1,479 @@
+{
+ "id": "ns-spin-grows-smooth",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t \\ge 0$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p + f$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "derivWithin (v x ·) (Set.Ici 0) t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ≥ 0,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) (Set.Ici 0) t",
+     "text": "`derivWithin … (Set.Ici 0)` looks only at times from 0 on.",
+     "here": "At $t = 0$ it is the derivative from the right. For $t > 0$ it is the usual derivative."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "common": "derivative-when-none-is-zero",
+     "here": "The same definition also asks that $v$ is smooth for $t \\ge 0$. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$]] [[c|$+\\, f$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x",
+     "c": "+ f x t"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$, and `f x t` is the force.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, plus the force?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time $t \\ge 0$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ≥ 0, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ≥ 0, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times t ≥ 0, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[c|A solution must also satisfy this:]] [[a|the velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times [0, \\infty)$.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothness",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (Set.univ ×ˢ Set.Ici 0)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (Set.univ ×ˢ Set.Ici 0)",
+     "c": ": Prop [[where]]"
+    }
+   },
+   "explain": "`where` begins the list of conditions, and all of them must hold. `ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `Set.univ ×ˢ Set.Ici 0` holds the pairs of any place and any time from 0 on, with 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (Set.univ ×ˢ Set.Ici 0)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (Set.univ ×ˢ Set.Ici 0)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "NavierStokesExistenceAndSmoothness",
+     "text": "The name speaks of existence, but this is only a condition on a given $v$ and $p$.",
+     "here": "It says when $(v,p)$ counts as a solution. It does not say that there is one."
+    },
+    {
+     "words": "ContDiffOn ℝ ∞ (↿p)",
+     "text": "This list has $v$ and $p$, and does not name the force.",
+     "here": "For $t \\ge 0$ the equation gives $f$ from $v$ and $p$. So a solution can only exist where $f$ is smooth too."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, up to and including the time 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "A periodic solution",
+   "math": "[[c|$(v,p)$ is a smooth solution,]] and at every time $t \\ge 0$ [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "NavierStokesExistenceAndSmoothnessPeriodic",
+    "mark": {
+     "a": "∀ t ≥ 0, IsOnePeriodic (v · t)",
+     "b": "∀ t ≥ 0, IsOnePeriodic (p · t)",
+     "c": "NavierStokesExistenceAndSmoothness nu u₀ f v p where"
+    }
+   },
+   "explain": "`extends` means “and all the conditions of”: the equation, divergence 0, the start $u_0$, and smoothness. `IsOnePeriodic (p · t)` says that the pressure at time $t$ repeats in every direction.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time t ≥ 0?"
+  },
+  {
+   "kind": "definition",
+   "title": "The spin",
+   "math": "$\\operatorname{curl} v = ($[[a|$\\partial_2 v_3 - \\partial_3 v_2$]]$,\\ $[[b|$\\partial_3 v_1 - \\partial_1 v_3$]]$,\\ $[[c|$\\partial_1 v_2 - \\partial_2 v_1$]]$)$ at the point $x$.",
+   "lean": {
+    "from": "curl",
+    "mark": {
+     "a": "fderiv ℝ v x (EuclideanSpace.single 1 1) 2 - fderiv ℝ v x (EuclideanSpace.single 2 1) 1",
+     "b": "fderiv ℝ v x (EuclideanSpace.single 2 1) 0 - fderiv ℝ v x (EuclideanSpace.single 0 1) 2",
+     "c": "fderiv ℝ v x (EuclideanSpace.single 0 1) 1 - fderiv ℝ v x (EuclideanSpace.single 1 1) 0"
+    }
+   },
+   "explain": "`EuclideanSpace.single 1 1` is a step of length 1 along the second axis. `fderiv ℝ v x` of this step is $\\partial_2 v$, and the `2` after it takes the third coordinate: $\\partial_2 v_3$. `!₂[a, b, c]` is the point with these three coordinates. The curl points along the axis of the spin. It is twice as long as the speed of rotation.",
+   "picture": {
+    "type": "paddle",
+    "axes": [
+     3,
+     1
+    ]
+   },
+   "miss": [
+    {
+     "words": "EuclideanSpace.single 1 1",
+     "text": "Lean counts the coordinates from 0. The first number is the direction, and the second is the length of the step.",
+     "here": "So `single 1 1` is a step along the second axis, and the `2` behind it means $v_3$."
+    },
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the curl, the flow is smooth. So that case is excluded."
+    }
+   ],
+   "ask": "Are the three coordinates in the usual order, and does each have the usual sign?"
+  },
+  {
+   "kind": "piece",
+   "title": "There is such a flow",
+   "math": "[[a|There are a start $u_0$, a velocity $v$ and a pressure $p$]] in space, with all that follows.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ (u₀ : Space 3 → Space 3) (v : Space 3 → ℝ → Space 3) (p : Space 3 → ℝ → ℝ),"
+    }
+   },
+   "explain": "`∃` reads “there is” or “there are”. The next cards say what this flow does. The statement does not say which flow it is. The picture shows the one from our proof.",
+   "picture": {
+    "type": "thinner"
+   },
+   "miss": [
+    {
+     "words": "∃ (u₀",
+     "text": "The claim is about one flow, not about every flow.",
+     "here": "Most flows may behave in another way. The theorem says nothing about them."
+    }
+   ],
+   "ask": "Is it claimed only that there is at least one such flow in space?"
+  },
+  {
+   "kind": "piece",
+   "title": "No friction and no force",
+   "math": "The viscosity is [[a|0,]] and the outside force is [[b|0]] too.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "NavierStokesExistenceAndSmoothnessPeriodic [[0]] u₀ 0 v p",
+     "b": "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ [[0]] v p"
+    }
+   },
+   "explain": "After the long name come the viscosity, the start, the force, the velocity and the pressure. So the first 0 is the viscosity, and the second 0 is the force.",
+   "picture": {
+    "type": "implies",
+    "if": "the viscosity is 0, without force",
+    "then": "there is such a flow",
+    "not": "the viscosity is above 0"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "NavierStokesExistenceAndSmoothnessPeriodic 0",
+     "text": "The viscosity is exactly 0.",
+     "here": "For a fluid with friction this theorem claims nothing, not even for very little friction."
+    }
+   ],
+   "ask": "Is the first 0 the viscosity and the second 0 the force, so that the fluid moves without friction?"
+  },
+  {
+   "kind": "piece",
+   "title": "Smooth for all times",
+   "math": "The velocity $v$ and the pressure $p$ form [[a|a smooth periodic solution for all $t \\ge 0$]] with the start $u_0$.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[NavierStokesExistenceAndSmoothnessPeriodic]] 0 u₀ 0 v p"
+    }
+   },
+   "explain": "The long name is the condition to be such a solution. It asks that $v$ and $p$ are smooth at every place and every time from 0 on. It also asks that they repeat and obey the equations.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v and p are smooth",
+      "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v p"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "NavierStokesExistenceAndSmoothnessPeriodic",
+     "text": "No end time stands here.",
+     "here": "So nothing breaks at any time, however late."
+    }
+   ],
+   "ask": "Is one flow claimed to be smooth for all times t ≥ 0, without an end?"
+  },
+  {
+   "kind": "piece",
+   "title": "The spin gets at least this large",
+   "math": "[[a|At every time $t \\ge 0$]] [[b|there is a place $x$]] where [[c|the spin is at least $4\\pi^2 t$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ t ≥ 0,",
+     "b": "([[∃ x,]] 4 * Real.pi ^ 2 * t ≤",
+     "c": "4 * Real.pi ^ 2 * t ≤ ‖curl (v · t) x‖"
+    }
+   },
+   "explain": "The double bars give the length of the curl, and we call it the spin. The number $4\\pi^2$ is about 39.5. So at the time 10 the spin is at least 394 at some place. As time goes on, it passes every number.",
+   "picture": {
+    "type": "between"
+   },
+   "miss": [
+    {
+     "words": "∃ x,",
+     "text": "The place may be another one at each time.",
+     "here": "`∃ x` stands after `∀ t`. So the statement does not say that the spin grows at one fixed place."
+    },
+    {
+     "words": "‖curl (v · t) x‖",
+     "text": "The length of the curl is twice the speed with which the fluid turns.",
+     "here": "A block that turns once in the time 1 has the curl $4\\pi$, not $2\\pi$."
+    }
+   ],
+   "ask": "Does the greatest spin pass every number as time goes on, perhaps at another place each time?"
+  },
+  {
+   "kind": "piece",
+   "title": "The spin is at most this large",
+   "math": "[[a|At every place $x$]] the spin at the time $t$ is [[b|at most $4\\pi^2 (t + 1)$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∧ [[∀ x,]] ‖curl",
+     "b": "‖curl (v · t) x‖ [[≤ 4 * Real.pi ^ 2 * (t + 1)]]"
+    }
+   },
+   "explain": "`∧` means “and”. So the lower bound and this upper bound hold at the same time $t$. At the time 10 the spin is nowhere more than about 434.",
+   "picture": {
+    "type": "between"
+   },
+   "miss": [
+    {
+     "words": "≤ 4 * Real.pi ^ 2 * (t + 1)",
+     "text": "At each single time the bound is a finite number.",
+     "here": "It grows with the time, but it is never infinite."
+    }
+   ],
+   "ask": "Is the spin bounded at every place by one finite number, which depends only on the time?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|There is a smooth periodic flow in space for all $t \\ge 0$, with viscosity 0 and without force.]] [[b|At every time $t$ its spin is at least $4\\pi^2 t$ at some place,]] [[c|and at most $4\\pi^2 (t + 1)$ at every place.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "∃ (u₀ : Space 3 → Space 3) (v : Space 3 → ℝ → Space 3) (p : Space 3 → ℝ → ℝ),",
+      "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v p"
+     ],
+     "b": [
+      "∀ t ≥ 0,",
+      "(∃ x, 4 * Real.pi ^ 2 * t ≤ ‖curl (v · t) x‖)"
+     ],
+     "c": "∀ x, ‖curl (v · t) x‖ ≤ 4 * Real.pi ^ 2 * (t + 1)"
+    }
+   },
+   "explain": "These are all the pieces together. The spin passes every number as time goes on. Still the flow is smooth at every time.",
+   "picture": [
+    {
+     "type": "growths"
+    },
+    {
+     "type": "speeds"
+    }
+   ],
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∀ x, ‖curl (v · t) x‖ ≤",
+     "text": "Growth without end is not a breakdown.",
+     "here": "In a breakdown something becomes infinite at a finite time. Here the spin is finite at every time."
+    },
+    {
+     "level": "changes",
+     "words": "NavierStokesExistenceAndSmoothnessPeriodic 0",
+     "text": "This is not the prize problem.",
+     "here": "The prize problem is about fluids with friction, and about every smooth start. This is one flow without friction."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: one smooth flow without friction, whose greatest spin grows without end but is finite at every time?"
+  },
+  {
+   "kind": "source",
+   "title": "A known kind of flow",
+   "math": "There is a smooth flow in space without friction whose greatest spin grows without end, about like $4\\pi^2 t$.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. Flows of this kind, where sliding layers pull a pattern apart, are in papers. We are still looking for the paper that has this very flow, so we name none here. Claude, an AI agent, wrote the statement and found the proof. No AI of another make has reported on an attack on this proof yet. We looked for such a theorem in other Lean projects and found none, but we may have missed one. The curl is our own definition. The others come from a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Do you know this kind of flow, and can its greatest spin grow like the time?",
+   "unsure": "If you do not know such flows, “Not sure” is the right answer. If you know a paper with this flow, please name it."
+  }
+ ]
+}
