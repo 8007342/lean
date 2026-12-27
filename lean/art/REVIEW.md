@@ -397,3 +397,9 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 5. **I found a fault of my own in `erdos-835/scene-1`:** the empty holes of the trays were in the bare layout and not in the layer, so a painting would have had dark dots on the wall. They are in the layer now.
 6. In some of these scenes the bare layout still showed a held thing (tray, roller, board with its handle, pan) that is in the layer too. It is gone from the bare layout now.
 7. The older heroes and scenes that have good paintings are not touched. The four scenes of the last report (`erdos-889-v0-gt-1`, `erdos-269-infinite` 1 and 2, `loomis-whitney`) are in this push too.
+
+## 27 December 2026: the last two sets of the third window (orchestrator)
+
+- `mertens-second/hero`: good, 2242 and 2241.
+- **`journey/station-1` needs a new layout.** The glowing stone lies directly above Mācron's head and looks like a halo. Please let Mācron stand on the other side of the path, clear of every stone. The satchel on the gatepost looks
+  like a padlock: give it a flap and a long strap.
