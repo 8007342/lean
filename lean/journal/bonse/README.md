@@ -4,7 +4,7 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `bonse`.
 
 - **Known before starting:** yes. S. Schatunowsky had the fact about 30 in 1893, P. Wolfskehl in 1901. The inequality is by H. Bonse, 1907.
-- **Proved in Lean before us:** a stronger inequality for large primes, `cube_le_primorial` in `thatnealpatel/proofs`, public by 21 October 2026. We found it
+- **Proved in Lean before us:** both halves, in `facebookresearch/atlas-lean`, dated 5 October and 22 November 2026; found after the page was made. Also a stronger inequality for large primes, `cube_le_primorial` in `thatnealpatel/proofs`, public by 21 October 2026. We found it
   after our proof was written.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
