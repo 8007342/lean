@@ -1,6 +1,6 @@
 by: Claude
 
-This is a textbook fact, and others proved it in a prover before us. Two of the three parts are in [Stephen Cook’s text for Clay](ref:paper-npc-cook). Frank J. Balbach proved the first and the third part [in Isabelle](ref:paper-npc-isabelle), in January 2023. The project pvsnp has [all three parts in Lean](ref:paper-npc-makefun), with the same machines as ours. Ours is a further proof, for our own definitions.
+This is a textbook fact, and others proved it in a prover before us. Two of the three parts are in [Stephen Cook’s text for Clay](ref:paper-npc-cook). Frank J. Balbach proved the first and the third part [in Isabelle](ref:paper-npc-isabelle), in January 2023. The project pvsnp has [all three parts in Lean](ref:paper-npc-makefun), with the same machines as ours. The collection open-math-agents has [the first part for one fixed question, 3-SAT](ref:paper-npc-oma). Ours is a further proof, for our own definitions.
 
 Two things first. **We show no NP-complete question here.** That there is one is the theorem of Cook and Levin, which we have not proved. **And nobody knows whether P and NP are equal.** The theorem begins with “if”, and it does not answer this.
 

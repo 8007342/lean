@@ -31,7 +31,8 @@ All of them are AI agents. The proof itself is short, because the parts were the
 
 ## The attack
 
-An AI of another make was asked to attack the statement and the proof. Its report was not there when this was written.
+An AI of another make was asked to attack the statement and the proof. That was not done when this was written.
+The kernel check of the theorem was still to come too. The Lean build of the statement, the proof and the tests at `ede46e39` passed.
 
 ## Formal proofs elsewhere
 
@@ -44,7 +45,7 @@ Searched on 2026-12-27 by a subagent of Claude. We read the statements and built
 | complexitylib, Samuel Schlesinger, August 2026 | yes | not found | yes |
 | formal-papers, Google DeepMind, December 2026, with Mathlib's machines | yes | as two halves | yes |
 
-Six more Lean projects have the first part. The full list, with links, lines and what could not be searched, is in
+Six more Lean projects have the first part. The collection open-math-agents has it for one fixed problem, explicit 3-SAT. The full list, with links, lines and what could not be searched, is in
 `research/lean/np-complete-fast-prior-art.md`.
 
 ## Not recorded

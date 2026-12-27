@@ -20,7 +20,7 @@ L.write('np-complete-fast-relay', 320, 268,
   { box(20, 8, 150, 34), mid(95, 30, 'x: 10 bits'), L.text(182, 30, 'a question of A'),
     line(95, 44, 95, 82), L.text(108, 68, ('the rule: at most %d steps'):format(p)),
     box(20, 84, 150, 34), mid(95, 106, ('f(x): at most %d bits'):format(m)), L.text(182, 106, 'a question of B'),
-    line(95, 120, 95, 172), L.text(108, 142, ('carry it over: at most %d'):format(carry)), L.text(108, 162, ('machine for B: at most %s'):format(comma(q))),
-    box(20, 174, 150, 34, true), mid(95, 196, 'yes or no'), L.text(182, 196, 'the same for x'),
+    line(95, 120, 95, 172, true), L.text(108, 142, ('carry it over: at most %d'):format(carry)), L.text(108, 162, ('machine for B: at most %s'):format(comma(q))),
+    box(20, 174, 150, 34), mid(95, 196, 'yes or no'), L.text(182, 196, 'the same for x'),
     mid(160, 244, ('together at most %s steps'):format(comma(all))) },
-  'One question of A, answered with a machine for B. The limits are an example: n² steps for the rule, and m² steps for B. The last box is dashed, because nobody knows a fast machine for an NP-complete B.')
+  'One question of A, answered with a machine for B. The limits are an example: n² steps for the rule, and m² steps for B. The second arrow is dashed, because nobody knows a fast machine for an NP-complete B.')
