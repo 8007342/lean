@@ -69,6 +69,6 @@ lua scripts/journal.lua lint      # refuses private data
 
 ## Licence
 
-GPL-3.0, see `LICENSE`. Problem statements quoted from
+GPL-3.0, see `LICENSE`. The painted pictures are CC BY-SA 4.0, see `lean/art/LICENCE.md`. Problem statements quoted from
 google-deepmind/formal-conjectures and Mathlib are Apache-2.0 and keep their
 source and licence on each entry.
