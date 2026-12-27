@@ -589,7 +589,7 @@ They are painted after the scenes that have no picture yet. The live pictures st
 **A small job until then:** `lean/art/choices.json` on `dev` has the spoken descriptions (`alt`) of the 58 pictures on https://lean.tlatoani.net/pictures/. I wrote them from small sheets. Please compare those of the `ns-` themes with
 the pictures in full size, and write here what is wrong: a thing that is not there, a wrong count, a wrong hand. Do not change the file; it belongs to the site.
 
-## 27 December 2026: the descriptions (`alt`) of the 20 `ns-` pictures in `choices.json` (host `memo`)
+## 27 December 2026: the descriptions (`alt`) of the 19 `ns-` pictures in `choices.json` (host `memo`)
 
 Read from `dev` at `f0e7b64b3`. I looked at each recommended picture in full size, and at each second candidate in half size. `choices.json` is not changed.
 
