@@ -2652,23 +2652,53 @@
       "title": "Peg solitaire",
       "status": "statement",
       "latex": "\\begin{aligned} &\\text{English board, hole } (3,3) \\text{ empty: the last peg can stand in } (3,3), (0,3), (6,3), (3,0), (3,6) \\text{ only} \\\\ &\\text{French board, hole } (3,3) \\text{ empty: never a single peg} \\\\ &\\text{English, hole } (r,c) \\text{ empty: last peg in } (r',c') \\iff 3 \\mid r - r' \\text{ and } 3 \\mid c - c' \\\\ &\\text{French, hole } (r,c) \\text{ empty: some single last peg} \\iff \\text{exactly one of } r, c \\text{ is a multiple of } 3 \\\\ &\\text{and then: last peg in } (r',c') \\iff 3 \\mid r + r' \\text{ and } 3 \\mid c + c' \\end{aligned}",
-      "source": "Known mathematics; statement written for this project",
+      "source": "Known argument by classes of holes: G. Bell, who credits a book by J. Beasley; statement written for this project",
       "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PegSolitaire.lean",
       "notes": "The definitions are ours, in lean/LeanBoard/Defs/PegSolitaire.lean: the two boards, a jump, and what can be reached by jumps. The proofs are in lean/LeanBoard/Solitaire/. Invariant.lean shows why other last holes are impossible. Replay.lean has the program that checks a written game, and Games.lean has the 31 games.",
       "decl": "PegSolitaire.peg_solitaire",
       "module": "PegSolitaire",
       "plain": "Every hole of a board has a peg, except one. A peg jumps in a straight line over the peg next to it, into an empty hole, and the peg that was jumped over is taken away. Can one end with a single peg, and where can it stand? The theorem answers this for every first empty hole, on the English board with 33 holes and on the French board with 37. With the middle empty at the start, the last peg can stand in five holes of the English board. On the French board one can then never end with a single peg.",
-      "known": "The proof by three colours is old and well known. The search for its sources is not finished.",
+      "known": "The argument is in papers by George Bell, who credits a book by John Beasley for it. They give the rule for the English board as a condition that must hold, and they say that the French board with the middle empty is impossible. The list of the 16 first holes is in the French Wikipedia, without a proof. We found no text that states the full answers.",
       "elsewhere": {
         "formal": "none",
         "searched": "2026-12-27",
-        "text": "A short search on 27 December 2026 found no proof in Lean or in Isabelle. A longer search is still running, and this text will change with it. We could not search inside all files of GitHub.",
-        "made": "Antigravity, an AI of Google, proposed the theorem for the case that the middle is empty at the start. Claude, an AI of Anthropic, proved it in Lean and added the parts about all other first holes. A program of ours found the games, and Lean checked every jump.",
+        "text": "On 27 December 2026 we found no proof for these two boards, in Lean or in another prover. The nearest work is also in Lean: the project verified-math-results shows for a family of other boards that every first and every last hole works. We could not search inside all files of GitHub, nor in the Palomar registry of proofs.",
+        "made": "Antigravity, an AI of Google, proposed the theorem for the case that the middle is empty at the start. Claude, an AI of Anthropic, proved it in Lean and added the parts about all other first holes. A program of ours found the games, and Lean checked every jump. Antigravity then attacked the proof and found no gap.",
         "links": [
           {
-            "label": "Our short search",
-            "url": "https://github.com/8007342/lean/blob/main/research/lean/next-candidates.md",
-            "note": "Section AH, by Antigravity: where it looked, and its sketch of the proof."
+            "label": "G. Bell, arXiv 1608.01609",
+            "url": "https://arxiv.org/abs/1608.01609",
+            "note": "Section 2 has the argument by classes, and the French board with the middle empty. We opened it."
+          },
+          {
+            "label": "G. Bell, arXiv 0903.3696",
+            "url": "https://arxiv.org/abs/0903.3696",
+            "note": "The rule for the English board, as a condition that must hold, and the five holes. We opened it."
+          },
+          {
+            "label": "J. Beasley, arXiv 0811.0851",
+            "url": "https://arxiv.org/abs/0811.0851",
+            "note": "Table 1 has last holes on the French board for three first holes. We opened it."
+          },
+          {
+            "label": "The French Wikipedia, “Solitaire (casse-tête)”",
+            "url": "https://fr.wikipedia.org/wiki/Solitaire_(casse-t%C3%AAte)",
+            "note": "The 16 first holes of the French board, without a proof."
+          },
+          {
+            "label": "verified-math-results, in Lean",
+            "url": "https://github.com/shad0wtime/verified-math-results",
+            "note": "Theorem greatUniversal, about other boards. We read it and did not build it."
+          },
+          {
+            "label": "Our search",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/lamps-bricks-pegs-prior-art.md",
+            "note": "Where we looked, and what we could not open. Section AH is about peg solitaire."
+          },
+          {
+            "label": "The attack on the proof, by Antigravity",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/solitaire-attack.md",
+            "note": "Verdict: sound. Its own program replayed all 1,001 jumps."
           }
         ]
       }

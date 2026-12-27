@@ -651,6 +651,24 @@
     }
    ]
   },
+  "peg-solitaire": {
+   "kind": "tested",
+   "words": "Yes: Lean replays 31 whole games, jump by jump. A diagonal jump, a jump off the board and a jump over an empty hole are refused. So is a game without its last jump.",
+   "tests": [
+    {
+     "file": "LeanBoard/Solitaire/Games.lean",
+     "at": "theorem english_checked"
+    },
+    {
+     "file": "LeanBoard/Solitaire/Test.lean",
+     "at": "theorem refused"
+    },
+    {
+     "file": "LeanBoard/Solitaire/Test.lean",
+     "at": "theorem one_left_out"
+    }
+   ]
+  },
   "l-tiles": {
    "kind": "tested",
    "words": "Yes: Lean has a covering of 4 by 4 without one square, tile by tile. On 5 by 5 one missing square works and another one does not. Three tiles that overlap are refused.",
