@@ -158,23 +158,29 @@ export function groupCount(g) {
 // The marks are for the eye; the words beside them say the same.
 const marks = (s) => `<span class="ms m-${s.id}">${s.steps ? `<span class="mk" aria-hidden="true">${s.steps.map((x) => (x ? '<i class="on"></i>' : '<i></i>')).join('')}</span>` : ''}${esc(s.text)}</span>`;
 
+// One theorem in a list of names: in the menu, and on /problems/, from where site.js takes the lists of the other groups.
+const at = (href, current) => (href === current ? ' aria-current="page"' : '');
+export const groupItem = ([href, title, state, card], current) => `<li><a href="${href}"${at(href, current)}><span class="mn">${esc(title)}</span> <span class="mc">${esc(card)}</span> ${marks(state)}</a></li>`;
+
+// A page carries only the names of the group it is in. Every other group is a link to its list on /problems/, so a page does
+// not grow with the theorems of other groups (openspec/changes/human-needed, "A menu that does not grow"). A script opens them in place.
 export function menu(current) {
-  const at = (href) => (href === current ? ' aria-current="page"' : '');
-  const link = (href, label) => `<li><a href="${href}"${at(href)}>${esc(label)}</a></li>`;
-  const item = ([href, title, state, card]) => `<li><a href="${href}"${at(href)}><span class="mn">${esc(title)}</span> <span class="mc">${esc(card)}</span> ${marks(state)}</a></li>`;
-  const groups = menuGroups().map((g) => `<li><details class="grp"${g.items.some(([h]) => h === current) ? ' open' : ''}><summary>${esc(g.title)} <span class="gn">${groupCount(g)}</span></summary>
-<ul>${g.items.map(item).join('')}</ul></details></li>`).join('\n');
+  const link = (href, label) => `<li><a href="${href}"${at(href, current)}>${esc(label)}</a></li>`;
+  const name = (g) => `${esc(g.title)} <span class="gn">${groupCount(g)}</span>`;
+  const groups = menuGroups().map((g) => (g.items.some(([h]) => h === current)
+    ? `<li><details class="grp" open><summary>${name(g)}</summary>\n<ul>${g.items.map((x) => groupItem(x, current)).join('')}</ul></details></li>`
+    : `<li><a class="grp" href="/problems/#${g.id}">${name(g)}</a></li>`)).join('\n');
   // Workbenches: sections of their own pages, not of problems (lean/fermat-margin.json). Shown when this build makes them.
   const benches = WORKBENCHES.map((file) => JSON.parse(read(file))).filter((w) => site.pages?.includes(w.pages[0].href))
     .map((w) => `<li><details class="grp bench"${w.pages.some((p) => p.href === current) ? ' open' : ''}><summary>${esc(w.title)} <span class="gn">${esc(w.card)}</span></summary>
-<ul>${w.pages.map((p) => `<li><a href="${p.href}"${at(p.href)}>${esc(p.title)}</a></li>`).join('')}</ul></details></li>`).join('\n');
+<ul>${w.pages.map((p) => `<li><a href="${p.href}"${at(p.href, current)}>${esc(p.title)}</a></li>`).join('')}</ul></details></li>`).join('\n');
   const { steps = [0, 0, 0, 0], of = 0 } = site.counts?.total ?? {};
   // Every step after the first is counted among the statements that are in Lean here.
   const outOf = (i) => (i ? steps[0] : of);
   // `human` is reviewCount() of site-review.mjs: what waits is a statement with a checked proof that nobody has read.
   const human = () => {
     const { read: done, of: all } = site.human, below = current !== HUMAN && current.startsWith(HUMAN);
-    return `<li class="ask"><a href="${HUMAN}"${below ? ' aria-current="true"' : at(HUMAN)}>Human Needed <span class="gn">${done < all ? `${all - done} waiting for a reader` : `all ${all} read`}</span></a></li>`;
+    return `<li class="ask"><a href="${HUMAN}"${below ? ' aria-current="true"' : at(HUMAN, current)}>Human Needed <span class="gn">${done < all ? `${all - done} waiting for a reader` : `all ${all} read`}</span></a></li>`;
   };
   return `<details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
 <nav aria-label="Site"><ul>
