@@ -263,3 +263,12 @@ Next: `ns-space-certificate`, then `ns-film-backwards`.
   is narrower than the trough and does not touch the water. All asserted, also in the picture. Exact layer: boat, hoop and its handle. The cord goes from the hand to the runner of the
   lamp on the rail and nowhere else. What I doubt: the handle of the hoop must end in the painted hand; if the painter moves Mācron, take another seed.
 - Captions: "not settled", never "nobody knows". I corrected my own report on `ns-space-continuation`; the records did not have those words.
+
+## 27 December 2026: `ns-film-backwards` and `ns-friction-arrow` (layouts, host `memo`)
+
+All asserts passed, looked at. I read both statements first.
+
+- `ns-film-backwards`: the strip has three pictures of one sine, moved by 50 degrees each; the wall shows the middle one. A sine looks the same in a mirror (asserted), so nothing tells which way
+  the film runs. In the bare layout the wall picture and the three frames are empty; the four waves are the layer. What I doubt: the painter may fill the empty frames.
+- `ns-friction-arrow`: seven copies of one windsock, moved but not turned (asserted); the poles are bare in the layout to paint over. Mācron's vane is a stiff pennant that points with the
+  socks: a vane with a fin behind looked like an arrow against the wind. The brief's bowl of still water is left out.
