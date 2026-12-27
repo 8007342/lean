@@ -55,4 +55,4 @@ Friction lets one more number fall: [the total squared spin](ref:paper-ns-enstro
 
 In space the spin is an arrow, and the equation has one more term. The flow can stretch its own lines of spin, and stretching makes the spin stronger. [A test in Lean](ref:paper-plane-spin-attack) shows it with an exact flow without friction. Take any bound for its spin at the start: at some later time the spin is above it. At one point it is at least $4\pi^2 t$ at the time $t$.
 
-Growing is not yet breaking down. That flow is smooth for ever, and [it has a page of its own](ref:paper-ns-spin-grows-smooth). So is [every smooth flow that is the same at every height](ref:paper-ns-space-same-height). But this is why the proof for the plane does not carry over to space.
+Growing is not yet breaking down. That flow is smooth for ever, and [it has a page of its own](ref:paper-ns-spin-grows-smooth). So is every smooth flow that is [the same at every height](ref:paper-ns-space-same-height). But this is why the proof for the plane does not carry over to space.

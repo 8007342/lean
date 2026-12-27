@@ -7,11 +7,19 @@ local out = { '<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg">' }
 local function panel(X, t, cls)
   local at = L.frame(0, 1, 0, 1, X, X + 60, 18, 82)
   for k = -4, 5 do
-    local p = {}
+    local p, px, py = {}, nil, nil
     local function flush() if #p > 1 then out[#out + 1] = ('<path class="%s" d="%s"/>'):format(cls, L.path(p)) end; p = {} end
     for i = 0, 60 do
       local y = i / 60; local x = t * math.sin(2 * math.pi * y) + k / 2
-      if x >= 0 and x <= 1 then p[#p + 1] = { at(x, y) } else flush() end
+      -- where the line leaves the box, end it on the edge
+      local inside = x >= 0 and x <= 1
+      if px and inside ~= (px >= 0 and px <= 1) then
+        local edge = ((inside and px or x) < 0) and 0 or 1
+        local yy = py + (edge - px) / (x - px) * (y - py)
+        p[#p + 1] = { at(edge, yy) }
+      end
+      if inside then p[#p + 1] = { at(x, y) } else flush() end
+      px, py = x, y
     end
     flush()
   end
