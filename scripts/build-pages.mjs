@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { createHighlighter } from 'shiki';
 import lean4 from 'shiki/langs/lean4.mjs';
 import { ROOT, REPO, FORMAL, read, esc, day, shell, set, status, accentStyle, hero, drawing, themes, programme, landmarks, ELSEWHERE, STEPS, trustSteps, trustWords } from './site-lib.mjs';
+import { film, FILM_ASSETS, PICTURES, picturesPage } from './site-pictures.mjs';
 import { landing, centilean, millennium, landmark, fallback, notFound } from './site-pages.mjs';
 import { progressData, progress } from './site-progress.mjs';
 import { fermatPages, fermatSection } from './site-fermat.mjs';
@@ -54,7 +55,7 @@ export function trust(p) {
 }
 
 // Folders that this script owns inside site/. Everything else there is written by hand.
-export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/questions', 'site/index.html', 'site/404.html'];
+export const GENERATED = ['site/p', 'site/problems', 'site/blob', 'site/millennium', 'site/known', 'site/centilean', 'site/progress', 'site/human-needed', 'site/graph', 'site/findings', 'site/fermat-margin', 'site/centicolon', 'site/measures', 'site/questions', 'site/pictures', 'site/index.html', 'site/404.html'];
 // Shiki's Lean grammar colours the text of comments with a grammar for Markdown that Shiki does not have. A rule with nothing
 // but missing parts is dropped without a word, and "--" comments were such a rule: their words were coloured as code.
 const known = (_, v) => (Array.isArray(v) ? v.filter((x) => x?.include !== 'source.lean4.markdown') : v);
@@ -243,7 +244,7 @@ ${source}`);
   return shell({
     title: `${p.title} · Lean progress board`,
     description: `${p.plain} ${tr.map((x) => x.text).join(' ')}`,
-    current: `/p/${p.id}/`, themed: true, style: accentStyle(t), assets: ['/evidence.css', '/graph.css'],
+    current: `/p/${p.id}/`, themed: true, style: accentStyle(t), assets: ['/evidence.css', '/graph.css', ...(film(p.id) ? FILM_ASSETS : [])],
     body: `
 <main id="main">
 ${hero(p.id, t, `<p class="kicker">${esc(group.title)} · <span class="chip s-${st.id}">${esc(st.label)}</span></p>
@@ -254,7 +255,7 @@ ${hero(p.id, t, `<p class="kicker">${esc(group.title)} · <span class="chip s-${
 ${trustBox(p, module, tr)}</section>
 <section id="statement"><h2>The statement</h2>
 ${statement}</section>
-<section id="proof"><h2>The proof, explained</h2>${graphSlot(p)}${drawing(p.id, t)}${explained}</section>
+<section id="proof"><h2>The proof, explained</h2>${graphSlot(p)}${drawing(p.id, t)}${film(p.id)}${explained}</section>
 ${made}
 ${story ? `<section id="process"><h2>How it happened</h2>${story}</section>` : ''}
 ${elsewhere(p)}
@@ -287,7 +288,7 @@ async function main() {
   const prog = programme();
   const known = landmarks();
   const data = progressData(problems, modules);
-  set({ human: reviewCount(), pages: ['/human-needed/', '/findings/', '/graph/', ...fermatPages(), ...measurePages(), ...questionPages()], questions: questionMenu(), problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
+  set({ human: reviewCount(), pages: ['/human-needed/', '/findings/', '/graph/', PICTURES, ...fermatPages(), ...measurePages(), ...questionPages()], questions: questionMenu(), problems, themes: th, programme: prog, landmarks: known, counts: counts(problems, modules, prog, known) });
   const out = new Map();
   for (const p of problems) {
     if (!p.plain || !p.known || !FORMAL[p.elsewhere?.formal]) throw new Error(`${p.id}: needs "plain", "known" and "elsewhere"`);
@@ -305,6 +306,7 @@ async function main() {
   out.set('site/progress/index.html', progress(data, shell));
   for (const [path, html] of humanPages(colour)) out.set(path, html);
   out.set('site/graph/index.html', graphPage(shell));
+  out.set('site/pictures/index.html', picturesPage(listed, shell));
   out.set('site/problems/index.html', fallback());
   for (const [path, html] of fermatSection()) out.set(path, html);
   for (const [path, html] of measureSection()) out.set(path, html);
