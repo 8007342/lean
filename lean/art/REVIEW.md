@@ -222,7 +222,7 @@ Rendered with bpy 5.3.0, all asserts passed, looked at. Nothing is painted. Each
 
 What I doubt:
 
-- `ns-space-continuation`: the theorem promises only some later time. The caption should say that, and that nobody knows whether the level always stays below a band.
+- `ns-space-continuation`: the theorem promises only some later time. The caption should say that, and that it is not settled whether the level always stays below a band.
 - `ns-space-spin`: the fast wheel is a pale disc. If it reads as a lid or a moon, I make it darker. The brief says "if a flow breaks down, the fastest spin must have grown without bound":
   this follows from the theorem.
 - `ns-space-slow`: a painter may add rings on the honey under the thread; the prompt forbids them.
@@ -240,3 +240,11 @@ All asserts passed, looked at. Nothing is painted. I read the statement (`ns-com
   What I doubt: the painter may put a shape into the mist. Reject such a painting.
 
 Next: `ns-space-certificate`, then `ns-film-backwards`.
+
+## 27 December 2026: `ns-space-certificate` new, `ns-space-spin` in stronger colours (layouts, host `memo`)
+
+- `ns-space-spin`: deeper amber, as you asked. The blur is computed as before.
+- `ns-space-certificate`: the hoop hangs with its middle exactly under the lamp; the boat is 13 cm beside that place, and its farthest point is 26 cm away, inside the radius of 30 cm. The hoop
+  is narrower than the trough and does not touch the water. All asserted, also in the picture. Exact layer: boat, hoop and its handle. The cord goes from the hand to the runner of the
+  lamp on the rail and nowhere else. What I doubt: the handle of the hoop must end in the painted hand; if the painter moves Mācron, take another seed.
+- Captions: "not settled", never "nobody knows". I corrected my own report on `ns-space-continuation`; the records did not have those words.

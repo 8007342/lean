@@ -22,7 +22,7 @@ import scene as S  # noqa: E402
 NAME = "ns-space-spin"
 RAIL_Y, RAIL_Z, HUB_Z, R = 0.9, 0.78, 1.43, 0.27
 WHEELS = [("gentle", -0.2, 34), ("still", 0.45, 3), ("fast", 1.1, 380)]        # name, place on the rail, degrees turned during the exposure
-AMBER, AMBER_L, AMBER_D = (0.93, 0.58, 0.14), (0.99, 0.8, 0.42), (0.72, 0.4, 0.1)
+AMBER, AMBER_L, AMBER_D = (0.9, 0.45, 0.05), (0.98, 0.68, 0.2), (0.62, 0.32, 0.08)
 SKY, CLOUD, CLOUD_L, RAIL, RAIL_D, SLAB, SLAB_D = (0.87, 0.86, 0.76), (0.5, 0.54, 0.6), (0.63, 0.66, 0.7), (0.66, 0.67, 0.68), (0.52, 0.54, 0.56), (0.79, 0.74, 0.64), (0.72, 0.67, 0.58)
 OAK, HILL, HILL_D, SCARF, SCARF_L, ROOF = (0.58, 0.41, 0.26), (0.58, 0.64, 0.5), (0.5, 0.58, 0.47), (0.33, 0.45, 0.58), (0.92, 0.88, 0.76), (0.72, 0.45, 0.34)
 
