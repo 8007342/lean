@@ -38,13 +38,6 @@ details.wait{margin:0;border-bottom:1px solid var(--line)}
 .signs{border:1px solid var(--line);border-radius:8px;padding:.2rem .9rem}
 .signs>summary{min-height:2.75rem;padding:.6rem 0;font-weight:600}
 /* Answers */
-#answers fieldset{min-width:0;margin:1.1rem 0;padding:0;border:0}
-#answers legend{padding:0;font-weight:600}
-.choices{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
-.choices label{display:inline-flex;align-items:center;gap:.5rem;min-height:2.75rem;padding:0 1rem;border:1px solid var(--soft);border-radius:8px;cursor:pointer}
-.choices label:hover{background:var(--wash)}
-.choices label:has(:checked){border-color:var(--link);box-shadow:inset 0 0 0 1px var(--link);background:var(--wash)}
-.choices input{width:1.2rem;height:1.2rem;margin:0;accent-color:var(--link)}
 .more label{display:block;font-weight:600}
 .more textarea{display:block;width:100%;margin:.4rem 0;padding:.6rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--soft);border-radius:8px;resize:vertical}
 .send{display:flex;flex-wrap:wrap;align-items:flex-start;gap:.6rem;margin:1rem 0 .4rem}
@@ -69,6 +62,8 @@ mark b{margin:0 .3em 0 .15em;padding:0 .32em;border-radius:3px;font:700 .78em sy
 .m-a{--m:var(--ma);--l:var(--la)}.m-b{--m:var(--mb);--l:var(--lb)}.m-c{--m:var(--mc);--l:var(--lc)}
 .uses{margin:1rem 0;padding-left:1rem;border-left:3px solid var(--line)}
 .uses .name{margin:.4rem 0 -.4rem;font-weight:600}
+/* The last font has ∇ where the system has none. */
+main{font-family:system-ui,sans-serif,"STIX Web"}
 .pic{margin:1.4rem 0;text-align:left}
 figure.pic svg{display:block;max-width:26rem}
 .pic svg text{font-size:13px;fill:var(--ink)}
@@ -76,6 +71,7 @@ figure.pic svg{display:block;max-width:26rem}
 .pic .in{fill:color-mix(in srgb,var(--link) 14%,var(--bg));stroke:var(--link);stroke-width:1.5}
 .pic .hit{fill:var(--ma);stroke:var(--la);stroke-width:2}
 .pic .out{fill:none;stroke:var(--soft);stroke-width:1.5;stroke-dasharray:4 3}
+.pic .pt{fill:var(--bg);stroke:var(--ink);stroke-width:1.2}
 .pic .off{fill:none;stroke:var(--line)}
 .pic .line{fill:none;stroke:var(--ink);stroke-width:1.2}.pic .dash{stroke-dasharray:5 4}.pic .strong{stroke-width:3}
 .pic figcaption{color:var(--ink)}
@@ -97,4 +93,4 @@ figure.pic svg{display:block;max-width:26rem}
 .given span{display:block;overflow-wrap:anywhere}
 .ask+.on{justify-content:space-between}
 @media (max-width:40rem){.parts{font-size:1.15rem}main pre{white-space:pre-wrap;overflow-wrap:anywhere}.says,.read>div{grid-template-columns:1fr}.says .motif{max-width:11rem}.btn.go,.send details{width:100%}.three{grid-template-columns:1fr}.side{padding-inline:.6rem}}
-@media print{.walk,.send,.choices,.more,.three{display:none}}
+@media print{.walk,.send,.more,.three{display:none}}

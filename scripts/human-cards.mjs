@@ -13,7 +13,7 @@ export const LEVELS = { easy: 'Easy to miss', changes: 'This changes the meaning
 const MOST = 25, WARNINGS = 2; // words in a sentence; warnings on a card
 const file = (id) => `lean/human/${id}.json`;
 export const common = () => JSON.parse(read('lean/human/common.json'));
-/** The cards of a theorem as written, or null: then its step 3 has all questions on one page. */
+/** The cards of a theorem as written, or null when they are not written yet. */
 export const cardData = (id) => (existsSync(join(ROOT, file(id))) ? JSON.parse(read(file(id))) : null);
 
 const MARK = /\[\[([a-z])\|([\s\S]*?)\]\]/g;
@@ -87,6 +87,9 @@ export function checkCards(data, { id, code, pieces, readings, shared = common()
       if (w.length > MOST) bad(`a sentence of ${w.length} words, and ${MOST} is the most: “${w.slice(0, 6).join(' ')} …”`);
     }
     const pic = attempt(() => cardPicture(c.picture, text), '');
+    // A picture on each card but the last, or "noPicture" with the reason why none would be honest. The reader does not see the reason.
+    if (c.picture && c.noPicture !== undefined) bad('it has a "picture" and also "noPicture"');
+    if (!c.picture && c.kind !== 'source' && !(typeof c.noPicture === 'string' && c.noPicture.trim().split(/\s+/).length >= 5)) bad('it needs a "picture", or "noPicture" with the reason why none shows the marked part');
     // The definitions that the marked Lean uses are open on the card, and all others that it rests on are closed.
     const near = new Set((found.length ? found.map(([a, b]) => text.slice(a, b)) : [text]).flatMap((s) => code.uses(s, from))), all = new Set();
     const add = (list) => { for (const d of list) if (d.name !== from && !all.has(d)) { all.add(d); add(code.uses(d.body, d.name)); } };

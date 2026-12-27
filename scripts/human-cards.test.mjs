@@ -40,6 +40,9 @@ test('broken data stops the build, and the message says where and what', () => {
     ['a warning about words that are not there', (d) => { d.cards[0].miss[0].words = '1 / 0'; }, /“1 \/ 0” is not in the Lean/],
     ['an unknown level', (d) => { d.cards[0].miss[0].level = 'red'; }, /"level" is red, not one of easy, changes/],
     ['three warnings', (d) => { d.cards[0].miss = Array(3).fill(d.cards[0].miss[0]); }, /3 warnings, and 2 is the most/],
+    ['no picture and no reason', (d) => { delete d.cards[1].picture; }, /card 2 .*needs a "picture", or "noPicture"/],
+    ['a reason that says nothing', (d) => { delete d.cards[1].picture; d.cards[1].noPicture = 'later'; }, /card 2 .*"noPicture" with the reason/],
+    ['a picture and a reason for none', (d) => { d.cards[1].noPicture = 'Nothing here can be drawn honestly.'; }, /card 2 .*also "noPicture"/],
     ['a picture without its numbers', (d) => { delete d.cards[1].picture.k; }, /card 2 .*the picture “range” needs k/],
   ];
   for (const [name, change, message, more] of cases) assert.throws(broken(change, more), message, name);
@@ -76,7 +79,7 @@ test('a picture says in words what it shows, and refuses what it cannot show', (
   assert.equal(cardPicture(undefined, ''), '');
   for (const [p, m] of [[{ type: 'xy' }, /no picture “xy”/], [{ type: 'sup', f: 'xy', name: 'v', n: 1, to: 2 }, /no function “xy”/], [{ type: 'outside', to: 20 }, /needs a set/]]) assert.throws(() => cardPicture(p, ''), m);
   assert.throws(() => cardPicture({ type: 'bound', f: 'newPrimes', name: 'v₀', from: 16, to: 20 }, '1 < v₀ n'), /not more than 1/);
-  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.equal(c.kind, 'source');
+  for (const { c, m } of every) if (c.picture) assert.match(m, /<svg viewBox="[^"]+" role="img" aria-label="[^"]{20,}">[\s\S]*?<figcaption>[^<]{20,}</, `card ${c.n}`); else assert.ok(c.kind === 'source' || c.noPicture?.length > 20, `card ${c.n}: add a "picture", or say in "noPicture" why none would help`);
 });
 
 // Every kind of end: in, out, computed from x, both ends the same, and nothing at all.
@@ -112,7 +115,7 @@ test('a line shows which numbers are meant, and leaves out what the Lean leaves 
   assert.deepEqual(full(pic({ set: 'ℤ', to: 2 }, '{x : ℤ}')), ['−2', '−1', '0', '1', '2']); assert.deepEqual(full(pic({ set: 'ℤ', to: 2, without: 0 }, '{x : ℤ} (hx : x ≠ 0)')), ['−2', '−1', '1', '2']);
   assert.deepEqual(full(pic({ set: 'ℕ', to: 3 }, '(n : ℕ)')), ['0', '1', '2', '3']); assert.deepEqual(full(pic({ set: 'ℕ', to: 14, atLeast: 7, only: 'prime' }, `(n : ℕ) : ${NEXT}`)), ['7', '11', '13']);
   assert.match(pic({ set: 'ℝ', above: 0 }, '∃ c : ℝ, 0 < c ∧'), /c may be any real number on the thick line.*0 itself is left out/);
-  for (const [p, lean, why] of [[{ set: 'ℚ' }, '(x : ℚ)', /not ℕ, ℤ or ℝ/], [{ set: 'ℤ', to: 3 }, '(n : ℕ)', /nothing in this Lean is of the kind ℤ/], [{ set: 'ℕ', to: 3 }, '(n : ℕ∞)', /kind ℕ/], [{ set: 'ℕ' }, '(n : ℕ)', /needs "to"/], [{ set: 'ℤ', to: 3, without: 0 }, '(x : ℤ)', /“≠ 0” is not/], [{ set: 'ℤ', to: 8 }, '(x : ℤ)', /17 numbers/],
+  for (const [p, lean, why] of [[{ set: 'ℚ' }, '(x : ℚ)', /not ℕ, ℤ, ℝ or ℝ≥0∞/], [{ set: 'ℤ', to: 3 }, '(n : ℕ)', /nothing in this Lean is of the kind ℤ/], [{ set: 'ℕ', to: 3 }, '(n : ℕ∞)', /kind ℕ/], [{ set: 'ℕ' }, '(n : ℕ)', /needs "to"/], [{ set: 'ℤ', to: 3, without: 0 }, '(x : ℤ)', /“≠ 0” is not/], [{ set: 'ℤ', to: 8 }, '(x : ℤ)', /17 numbers/],
     [{ set: 'ℕ', to: 9, atLeast: 3 }, '(n : ℕ)', /"atLeast"/], [{ set: 'ℕ', to: 9, only: 'prime' }, '(n : ℕ)', /\.Prime/], [{ set: 'ℕ', to: 10, atLeast: 8, only: 'prime' }, `(n : ℕ) : ${NEXT}`, /no number is left/], [{ set: 'ℝ', above: 1 }, '∃ c : ℝ, 0 < c', /“a < …”/], [{ set: 'ℝ' }, '∃ c : ℝ, 0 < c', /“a < …”/]]) assert.throws(() => pic(p, lean), why, JSON.stringify(p));
 });
 test('sums, products and their limits: right in words, and only for the Lean that they are about', () => {
@@ -155,12 +158,19 @@ test('a card has everything that its question needs', () => {
   }
   const m = page(T, 6), i = m.indexOf('<details'); assert.ok(m.slice(0, i).includes('aria-label="The definition of v₀ in Lean"') && !m.slice(0, i).includes('aria-label="The definition of v in Lean"'), 'what the marked part uses is open, the rest is closed');
 });
+test('a sign is explained by its own reading, and not by that of another', () => {
+  const rows = (code) => signsIn(code, { ...g, glossary: shared.signs }).rows.map(([s]) => s);
+  assert.deepEqual(rows('Set.range v'), ['`Set.range v`']); assert.deepEqual(rows('range k'), ['`range k`']); assert.deepEqual(rows('Finset.range k'), ['`range k`']);
+  assert.deepEqual(rows('{s : ℂ | s = 0}'), ['`{s : ℂ | …}`']); assert.deepEqual(rows('{x y : ℤ}'), ['`{x y : ℤ}`']); assert.deepEqual(rows('{s ∈ K | s = 0}'), ['`i ∈ S` and `n ∉ S`', '`{x ∈ S | …}`']);
+  assert.deepEqual(rows('∫⁻ x, f x'), ['`∫⁻ x, f x`']); assert.deepEqual(rows('∫ x, f x'), ['`∫ x, f x`']); assert.deepEqual(rows('Tendsto u (𝓝[<] a) (𝓝 l)'), ['`Tendsto f A (𝓝 c)`', '`𝓝[<] a`']);
+  assert.deepEqual(rows('Tendsto u atTop (𝓝 l)'), ['`Tendsto f A (𝓝 c)`', '`atTop`']); assert.deepEqual(rows('S.ncard'), ['`S.ncard`']); assert.deepEqual(rows('S.card'), ['`S.card`']);
+});
 test('every sign on a card is explained on it', () => {
   const all = { ...g, glossary: [...g.glossary, ...shared.signs] };
   for (const { c, m } of every) {
     const code = [c.text, ...[...c.uses, ...c.deeper].map((d) => d.body)].join('\n'), fold = m.match(/What do the signs mean\?<\/summary>([\s\S]*?)<\/details>/)[1];
     assert.equal(fold.match(/<dt>/g).length, signsIn(code, all).rows.length);
-    for (const sign of code.match(/[∀∃∈∉∣¬⨆→∧∑∏∫⌊𝓝]/gu) ?? []) assert.ok([...fold.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].some((x) => x[1].includes(sign)), `card ${c.n}: ${sign} has no reading: add it to "signs" in lean/human/common.json`);
+    for (const sign of code.match(/[∀∃∈∉∣¬⨆→∧∑∏∫⌊𝓝≤≠‖Δᶜ]/gu) ?? []) assert.ok([...fold.matchAll(/<dt>([\s\S]*?)<\/dt>/g)].some((x) => x[1].includes(sign)), `card ${c.n}: ${sign} has no reading: add it to "signs" in lean/human/common.json`);
   }
 });
 test('three equal answers, none chosen, and each leads on; without a script there is a way on too', () => {
@@ -180,7 +190,7 @@ test('the end page has every question with a way back, and says that an answer i
     assert.ok(m.indexOf('<strong>What you send is public') < m.indexOf('id="github"'));
     assert.deepEqual([...q.keys()], ['template', 'title', ...FIELDS]); assert.ok(FIELDS.every((x) => ids.includes(x)));
     assert.match(q.get('commit'), /^[0-9a-f]{40}$/); assert.equal(q.get('hash').split('\n').length, lean(t.id).files.length);
-    for (const c of cards) assert.ok(q.get('answers').includes(c.ask) && text(m).includes(c.ask)); assert.ok(u.href.length < 3500, `${t.id}: ${u.href.length}`); // 4,000 is the limit, with the reader's own words
+    cards.forEach((c, i) => assert.ok(q.get('answers').includes(`\n${i + 1}. ${c.title}\n`) && text(m).includes(`\n${i + 1}. ${c.ask}\n`), `${t.id}, card ${i + 1}`)); assert.ok(q.get('answers').includes(`/human-needed/${t.id}/`)); assert.ok(u.href.length < 3500, `${t.id}: ${u.href.length}`); // 4,000 is the limit, with the reader's own words
   }
 });
 test('code on a mark, and the words of a warning, can be read: contrast 4.5, light and dark', () => {
@@ -211,18 +221,19 @@ ${INTERVALS.map(([p, all]) => `example : Finset.${p.set} (${p.from} : ℕ) ${p.x
 });
 
 // ---- site/human.js on a small stand-in for the page ----------------------------------------------------
-const memory = (o = {}) => ({ o, getItem: (k) => o[k] ?? null, setItem: (k, v) => { o[k] = v; } });
+const memory = (o = {}) => ({ o, getItem: (k) => o[k] ?? null, setItem: (k, v) => { o[k] = v; } }), FULL = { ...memory(), setItem() { throw new Error('QuotaExceededError'); } };
 const el = (o = {}) => ({ hidden: false, textContent: '', dataset: {}, on: {}, addEventListener(e, f) { this.on[e] = f; }, ...o });
-function open(t, n, tab) {
-  const m = n === 'send' ? main(`${t.id}/send/`) : page(t, n), key = m.match(/data-key="(\w+)"/)[1], js = el({ hidden: true }), nojs = el(), moved = [], on = {};
+function open(t, n, tab, { note = '', key: other } = {}) { // `note` is what the browser itself put into the field, `other` another text or fingerprint
+  if (n === 'thanks') return void vm.runInNewContext(read('site/human.js'), { location: { hash: '' }, addEventListener() {}, document: { getElementById: (x) => (x === 'thanks' ? el() : null) }, get sessionStorage() { if (tab === 'refused') throw new Error('SecurityError'); return tab; } });
+  const m = n === 'send' ? main(`${t.id}/send/`) : page(t, n), key = other ?? m.match(/data-key="(\w+)"/)[1], clip = [], js = el({ hidden: true }), nojs = el(), moved = [], on = {};
   const spans = cardData(t.id).cards.map((_, i) => el({ dataset: { n: String(i + 1) } }));
-  const parts = n === 'send' ? { answers: el({ dataset: { key } }), github: el({ href: urlOf(t).href }), take: el({ textContent: text(m.match(/<pre class="plain take"[^>]*>([\s\S]*?)<\/pre>/)[1]) }), more: el({ value: '' }), cut: el({ hidden: true }), copy: el(), copied: el() }
+  const parts = n === 'send' ? { answers: el({ dataset: { key } }), github: el({ href: urlOf(t).href }), take: el({ textContent: text(m.match(/<pre class="plain take"[^>]*>([\s\S]*?)<\/pre>/)[1]) }), more: el({ value: note }), cut: el({ hidden: true }), copy: el({ textContent: 'Copy the text' }), copied: el() }
     : { card: el({ hidden: true, dataset: { key, n: String(n), next: m.match(/data-next="([^"]+)"/)[1] } }), line: el({ value: '' }), said: el({ hidden: true }) };
-  const world = { URL, navigator: {}, addEventListener: (e, f) => { on[e] = f; }, location: { hash: '', assign: (x) => moved.push(x) },
+  const world = { URL, navigator: { clipboard: { writeText: async (x) => clip.push(x) } }, addEventListener: (e, f) => { on[e] = f; }, location: { hash: '', assign: (x) => moved.push(x) },
     document: { getElementById: (x) => parts[x] ?? null, querySelectorAll: (s) => (s === '#answers [data-n]' ? spans : s === 'main [data-js]' ? [js] : s === 'main [data-nojs]' ? [nojs] : []), querySelector: () => null } };
   Object.defineProperty(world, 'sessionStorage', { get: () => { if (tab === 'refused') throw new Error('SecurityError'); return tab; } });
   vm.runInNewContext(readFileSync(join(ROOT, 'site/human.js'), 'utf8'), world);
-  return { ...parts, js, nojs, moved, on, spans, press: (value, line) => { if (line !== undefined) { parts.line.value = line; parts.line.on.input(); } parts.card.on.click({ target: { value } }); } };
+  return { ...parts, js, nojs, moved, on, clip, spans, press: (value, line) => { if (line !== undefined) { parts.line.value = line; parts.line.on.input(); } parts.card.on.click({ target: { value } }); } };
 }
 test('yes, no and not sure all open the next card, and the end page has every answer', () => {
   const tab = memory(), sent = [['Yes', ''], ['No', ' why $& not? '], ['Not sure', '']];
@@ -247,7 +258,47 @@ test('the longest answers are cut in the address only, below 4,000 characters', 
   }
 });
 test('if the browser keeps nothing, a card stays a plain page; sent answers are gone', () => {
-  const full = { ...memory(), setItem() { throw new Error('QuotaExceededError'); } };
-  for (const tab of ['refused', full]) { const c = open(T, 1, tab); assert.deepEqual([c.js.hidden, c.nojs.hidden], [true, false]); open(T, 'send', tab); }
+  for (const tab of ['refused', FULL]) { const c = open(T, 1, tab); assert.deepEqual([c.js.hidden, c.nojs.hidden], [true, false]); open(T, 'send', tab); }
   const tab = memory(), c = open(T, 1, tab); c.press('No', 'x'); tab.o['human-needed'] = '{}'; c.on.pageshow({}); assert.deepEqual([c.said.hidden, c.line.value], [true, '']);
+});
+const remarks = (s) => new URL(s.github.href).searchParams.get('remarks'), write = (s, words) => { s.more.value = words; s.answers.on.input(); };
+test('words reach the link and the text as they are, and are gone from both when deleted', () => {
+  const s = open(T, 'send', memory()), before = s.github.href, note = 'Costs $& and $1 & more?\nYes / no / not sure: #2';
+  assert.equal(remarks(s), null); write(s, note); assert.equal(remarks(s), note); assert.ok(s.take.textContent.includes(`Anything else:\n${note}\n`)); assert.deepEqual([s.js.hidden, s.nojs.hidden, s.cut.hidden], [false, true, true]);
+  write(s, ''); assert.equal(remarks(s), null); assert.doesNotMatch(s.take.textContent, /Costs/); assert.equal(new URL(s.github.href).searchParams.get('answers'), new URL(before).searchParams.get('answers'));
+});
+test('a long text is cut in the link only, and the page says so', () => {
+  for (const unit of ['word ', 'é', '𝔽', '\n']) for (const t of with3) {
+    const note = `a${unit.repeat(5000)}z`, s = open(t, 'send', memory()); write(s, note);
+    assert.ok(s.github.href.length <= 4000 && s.github.href.length > 3950, `${t.id}: ${s.github.href.length}`);
+    assert.ok(note.startsWith(remarks(s).replace(/ \[…\]$/, ''))); assert.doesNotMatch(remarks(s), /\uFFFD/); assert.ok(s.take.textContent.includes(note));
+    assert.equal(s.cut.hidden, false); assert.match(s.cut.textContent, /too long for the link/); write(s, 'short'); assert.equal(s.cut.hidden, true);
+  }
+});
+test('the copy button copies the text and says so once', async () => {
+  const s = open(T, 'send', memory(), { note: 'n' }); await s.copy.on.click();
+  assert.deepEqual(s.clip, [s.take.textContent]); assert.deepEqual([s.copied.textContent, s.copy.textContent], ['Copied', 'Copy the text']); s.answers.on.input(); assert.equal(s.copied.textContent, '');
+  let changes = 0; Object.defineProperty(s.copied, 'textContent', { get: () => '', set: () => { changes++; } }); s.answers.on.input(); assert.equal(changes, 0, 'nothing is announced while the reader types');
+  assert.doesNotMatch(main(`${ID}/send/`), /<button[^>]*aria-live/);
+});
+test('answers are still there after a step back, for the same statement and text only, until the thanks page', () => {
+  const other = g.theorems.find((t) => t.id === 'mertens-third'), tab = memory(), first = open(T, 'send', tab); assert.ok(!/note/.test(JSON.stringify(tab.o)), 'no words are kept before the reader writes');
+  open(T, 2, tab).press('No'); write(first, 'a “note”\n2');
+  const again = open(T, 'send', tab); assert.equal(again.more.value, 'a “note”\n2'); assert.equal(remarks(again), 'a “note”\n2'); assert.match(again.take.textContent, /Answer: No/); assert.equal(again.spans[1].textContent, 'No');
+  const two = open(other, 'send', tab); assert.equal(two.more.value, ''); assert.equal(two.spans[1].textContent, 'No answer yet'); open(other, 1, tab).press('Yes'); assert.equal(open(T, 'send', tab).spans[0].textContent, 'No answer yet');
+  const changed = open(T, 'send', tab, { key: 'f'.repeat(16) }); assert.deepEqual([changed.more.value, changed.spans[1].textContent], ['', 'No answer yet'], 'another fingerprint');
+  open(T, 'thanks', tab); assert.deepEqual(tab.o, { 'human-needed': '{}' }, 'no answer is left'); assert.equal(open(T, 'send', tab).more.value, '');
+  assert.match(read('site/human-needed/thanks/index.html'), /<script[^>]*src="\/human\.js[^>]*>[\s\S]*<h1 id="thanks">/);
+});
+test('the browser’s own Back button from the thanks page does not bring sent answers back', () => {
+  const state = (s) => [s.more.value, remarks(s), s.spans[1].textContent], fill = (tab) => { open(T, 2, tab).press('No'); const s = open(T, 'send', tab); write(s, 'mine'); return s; }, full = ['mine', 'mine', 'No'], empty = ['', null, 'No answer yet'];
+  const tab = memory(), s = fill(tab); s.on.pageshow({ persisted: true }); assert.deepEqual(state(s), full, 'back from another page');
+  open(T, 'thanks', tab); s.on.pageshow({ persisted: true }); assert.deepEqual(state(s), empty, 'the page was kept in memory'); assert.doesNotMatch(s.take.textContent, /Answer:|mine/);
+  assert.deepEqual(state(open(T, 'send', tab, { note: 'mine' })), empty, 'the browser fills the field before the script');
+  const late = open(T, 'send', tab); late.more.value = 'mine'; late.on.pageshow({ persisted: false }); assert.deepEqual(state(late), empty, 'or after it');
+  const next = fill(tab); next.on.pageshow({ persisted: false }); assert.deepEqual(state(next), full, 'new answers are kept again');
+  for (const no of ['refused', FULL]) { const x = open(T, 'send', no); write(x, 'mine'); open(T, 'thanks', no); x.on.pageshow({ persisted: true }); assert.equal(remarks(x), 'mine', 'nothing was kept, so nothing is cleared'); assert.equal(remarks(open(T, 'send', no, { note: 'mine' })), 'mine'); }
+});
+test('a browser that refuses to keep anything, or gives back nonsense, changes nothing else', () => {
+  for (const tab of ['refused', FULL, memory({ 'human-needed': '{' })]) { const s = open(T, 'send', tab, { note: 'n' }); assert.equal(remarks(s), 'n'); write(s, 'more'); assert.equal(remarks(s), 'more'); assert.ok(s.take.textContent.includes('\nmore\n')); }
 });

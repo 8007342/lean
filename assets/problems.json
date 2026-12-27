@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T23:20:09.896986Z",
+  "generated": "2026-12-27T00:27:11.984134Z",
   "problems": [
     {
       "id": "example-exists-prime-ge",
@@ -325,7 +325,7 @@
           {
             "label": "Brouwer, Johnson graphs",
             "url": "https://aeb.win.tue.nl/graphs/Johnson.html",
-            "note": "The source cites this page for the six known cases. We could not open it from here."
+            "note": "The source cites this page for the six known cases. Its table gives 6, 6 and 8 for k = 3, 4 and 5, 8 or 9 for k = 6, and at least 10 for k = 7 and 8. Read on 26 December 2026."
           },
           {
             "label": "erdosproblems.com, problem 835",
@@ -632,7 +632,7 @@
       "notes": "A classical fact about smooth periodic flows in the plane without outside force, for viscosity 0 or more. It does not say that a solution exists. The definition of a solution is the one in the Clay statements of formal-conjectures; the vorticity is defined here.",
       "decl": "ClayNavierStokes.enstrophy_antitone",
       "plain": "The vorticity says how fast the fluid spins at each point. Add up its square over one repeating box: that is the enstrophy. In the plane it can only go down as time passes. Spin is carried along and spread out by friction, but nothing makes it stronger.",
-      "known": "Textbook material, and the reason why flows in the plane stay smooth. In the plane the flow only carries its vorticity along. In space it can also stretch it, and nobody knows whether stretching can make a smooth flow blow up. That is the Millennium problem.",
+      "known": "Textbook material, and the reason why flows in the plane stay smooth. In the plane the flow only carries its vorticity along. In space it can also stretch it. Whether stretching can make a smooth flow blow up without outside force is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
       "elsewhere": {
         "formal": "exists",
         "searched": "2026-12-23",
@@ -684,8 +684,8 @@
       "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NS2D.lean",
       "notes": "Dimension 2 only, periodic flows, viscosity above 0, no outside force. This is not the Clay problem, which is about dimension 3. It does not say that the solution is the only one; the entry on uniqueness does. The definition of a solution is the one in the Clay statements of formal-conjectures.",
       "decl": "ClayNavierStokes.plane_global_regularity",
-      "plain": "Picture a fluid that moves in a plane, in a pattern that repeats like the tiles of a floor. It starts smoothly, it has some friction, and nobody pushes it. Then it can go on smoothly for ever: at no time does its speed become infinite or change with a jump. This is about the plane only. Whether the same is always true in space is the famous Millennium problem, and this says nothing about it.",
-      "known": "Known for a long time. Clay’s own text on the prize problem says so, and names a book by Olga Ladyzhenskaya from 1969. Jean Leray studied flows in the whole plane in his thesis of 1933. Clay’s text adds that the result gives no hint about three dimensions, because the main difficulties are absent in two.",
+      "plain": "Picture a fluid that moves in a plane, in a pattern that repeats like the tiles of a floor. It starts smoothly, it has some friction, and nobody pushes it. Then it can go on smoothly for ever: at no time does its speed become infinite or change with a jump. This is about the plane only. Whether the same is always true in space, without outside force, is not settled, and this says nothing about it.",
+      "known": "Known for a long time. Clay’s own text on the prize problem says so, and names a book by Olga Ladyzhenskaya from 1969. Jean Leray studied flows in the whole plane in his thesis of 1933. Clay’s text adds that the result gives no hint about three dimensions, because the main difficulties are absent in two. In space, without outside force, the question is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet, so it is not checked.",
       "elsewhere": {
         "formal": "none",
         "searched": "2026-12-26",
@@ -1491,7 +1491,7 @@
       "notes": "For every exponent n of 1 or more, all large enough primes p have nonzero remainders x, y, z with xⁿ + yⁿ = zⁿ modulo p. The bound N is not computed in the statement; the proof gives a crude one.",
       "decl": "SchurFermat.exists_nonzero_fermat_mod_prime",
       "plain": "A tempting way to prove Fermat’s Last Theorem is to look only at remainders: show that the equation has no solution in the remainders modulo some prime. This theorem shuts that door. For every exponent, all large primes have such solutions in remainders. So whatever proves Fermat must look at the whole numbers themselves.",
-      "known": "Issai Schur proved it in 1916, as an application of his colouring theorem: colour the numbers 1 to N with a few colours, and some x, y and x + y get the same colour. It is the standard reason why Fermat’s Last Theorem cannot be proved by congruences alone. For some primes there is no such solution, for example modulo 7 for the exponent 3, so the bound matters.",
+      "known": "L. E. Dickson proved it in 1909 for every exponent that is an odd prime. In 1916 Issai Schur gave a very simple proof, with his colouring theorem: colour the numbers 1 to N with a few colours, and if N is large enough, some x, y and x + y get the same colour. We know both papers only from their reviews. It is the standard reason why Fermat’s Last Theorem cannot be proved by congruences alone. For some primes there is no such solution, for example modulo 7 for the exponent 3, so the bound matters.",
       "elsewhere": {
         "formal": "part",
         "searched": "2026-12-23",
@@ -1506,7 +1506,17 @@
           {
             "label": "Schur’s theorem on Wikipedia",
             "url": "https://en.wikipedia.org/wiki/Schur%27s_theorem",
-            "note": "Both forms, and the paper of 1916. Read in part."
+            "note": "The colouring theorem only. The article does not mention Fermat’s equation. Read on 26 December 2026."
+          },
+          {
+            "label": "zbMATH: review of Schur’s paper of 1916",
+            "url": "https://zbmath.org/?q=an:46.0193.02",
+            "note": "In German. It says that Schur proves a theorem of Dickson in an elementary and extremely simple way. Read on 26 December 2026."
+          },
+          {
+            "label": "zbMATH: review of Dickson’s paper of 1909",
+            "url": "https://zbmath.org/?q=an:40.0254.04",
+            "note": "In German. For an exponent e that is an odd prime, it gives a bound for p that depends on e only. Read on 26 December 2026."
           },
           {
             "label": "Our page on Fermat’s Last Theorem",

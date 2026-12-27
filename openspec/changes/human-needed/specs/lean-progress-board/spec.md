@@ -52,13 +52,13 @@ it has an entry. The link to people's public answers SHALL always be there.
 - **WHEN** the hash in the review is not the locked one
 - **THEN** the statement is under "What is waiting"
 
-### Requirement: One statement, three pages
+### Requirement: One statement, three steps
 Every statement with a checked proof SHALL have the pages `/human-needed/<id>/` (claim), `/human-needed/<id>/compare/`
-(Lean, piece by piece) and `/human-needed/<id>/answer/` (questions and sending). `/human-needed/thanks/` SHALL say what
+(Lean, piece by piece), `/human-needed/<id>/answer/` (the first question, one page for each) and `/human-needed/<id>/send/` (sending). `/human-needed/thanks/` SHALL say what
 happens with an answer.
 
 #### Scenario: finding the way
-- **WHEN** a reader opens any of the three pages directly
+- **WHEN** a reader opens any of these pages directly
 - **THEN** it shows a link to all statements, the three steps as links with the current one marked `aria-current="step"`,
   and the title of the theorem
 
@@ -96,14 +96,21 @@ computed by the rule in the guide's `reading` field (words per minute, seconds p
 - **WHEN** an entry has no level or an unknown one
 - **THEN** the build fails and names the entry
 
+### Requirement: Answers stay with the reader
+The pages SHALL have no `<form>` and no tracking, and SHALL NOT send what a reader chooses. Choices SHALL be kept only in
+the open tab, for the same statement and fingerprint, and SHALL be cleared on the thanks page.
+
+#### Scenario: after the thanks page
+- **WHEN** a reader opens the thanks page and then goes back to the end of step 3
+- **THEN** no answer and no text is filled in
+
 ### Requirement: Sending an answer
-Step 3 SHALL offer the prefilled GitHub issue and a plain text to copy, both with the questions, the commit and the
-hashes. It SHALL say before the button that an answer is public, and say on the page that an answer counts for the
-exact text only. The pages SHALL have no `<form>` and no tracking, and SHALL NOT send what a reader chooses.
-Choices SHALL be kept only in the open tab, for the same statement and fingerprint, and SHALL be cleared on the thanks page.
+The end of step 3 SHALL offer the prefilled GitHub issue and a plain text to copy, both with the commit and the hashes.
+The text SHALL hold every question, and the issue the number and title of each. The page SHALL say before the button that
+an answer is public, and that an answer counts for the exact text only.
 
 #### Scenario: answering in place
-- **WHEN** a reader with JavaScript chooses "No" under question 2 and writes something under "Anything to add?"
+- **WHEN** a reader with JavaScript answers "No" to question 2 and at the end writes something under "Anything to add?"
 - **THEN** the address of the button and the text to copy both hold that answer and that text, and nothing has been sent
 
 #### Scenario: a long text
@@ -111,12 +118,12 @@ Choices SHALL be kept only in the open tab, for the same statement and fingerpri
 - **THEN** the address gets only its beginning, the page says so, and the text to copy holds all of it
 
 #### Scenario: without JavaScript
-- **WHEN** a reader without JavaScript opens step 3
-- **THEN** no field is shown, and the page says to write the answers on GitHub
+- **WHEN** a reader without JavaScript opens a question or the end
+- **THEN** no field is shown, a link leads to the next question, and the end says to write the answers on GitHub
 
 #### Scenario: the link to GitHub
 - **WHEN** a reader presses "Answer on GitHub (new tab)"
-- **THEN** the issue form opens with theorem, commit, hash and questions filled in, and nothing has been sent
+- **THEN** the issue form opens with theorem, commit, hash and the titles of the questions filled in, and nothing has been sent
 
 #### Scenario: no account
 - **WHEN** a reader opens "No GitHub account?", which stands beside or directly below the button

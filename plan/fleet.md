@@ -89,7 +89,7 @@ Being the first with a result matters little; our way of working and the layer f
 
 **Released** (`main` `9900d12`): one question per page (six statements converted, the others follow), and the 2D theorem `ns-plane-global`.
 **Proved, not released** (`work/4074-ns3p` `cd0b5db`): short-time smooth 3D flows (`ns3d_local_regularity`) and continuation while the enstrophy stays bounded
-(`ns3d_bounded_enstrophy_extends`). Both are known mathematics. Neither says that the enstrophy stays bounded. Without outside force that is not settled: the breakdown that Alpöge and Buckmaster claimed in November 2026 is not checked.
+(`ns3d_bounded_enstrophy_extends`). Both are known mathematics. Neither says that the enstrophy stays bounded. Whether it always does, without outside force, is not settled: in November 2026 Alpöge and Buckmaster claimed a flow that breaks down, and a part of their proof is not public yet.
 
 | Who | Now | Then |
 |---|---|---|

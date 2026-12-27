@@ -1,0 +1,98 @@
+{
+ "id": "ns-energy-cancellation",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": { "from": "Space", "mark": { "a": "EuclideanSpace ℝ (Fin n)", "b": "(n : ℕ)" } },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. In the plane, the point $(3, 4)$ has length 5.",
+   "picture": { "type": "line", "set": "ℕ", "to": 9 },
+   "miss": [
+    { "words": "Fin n", "text": "Lean counts the coordinates from 0, not from 1.", "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`." },
+    { "common": "naturals-from-zero", "words": "(n : ℕ)", "here": "So $n = 0$ is allowed too. That space is a single point." }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (3, 4) has length 5, and not 4 or 7?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v$ at the point $x$ is [[a|the sum over $i$]] of [[b|$\\partial v_i / \\partial x_i$ at $x$.]]",
+   "lean": { "from": "divergence", "mark": { "a": "∑ i,", "b": "fderiv ℝ v x (EuclideanSpace.single i 1) i" } },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. `fderiv ℝ v x` followed by a vector is the derivative of $v$ at $x$ in that direction. The last `i` takes its $i$-th coordinate. For $v(x) = (x_1, 5x_2)$ the sum is $1 + 5 = 6$.",
+   "picture": { "type": "matrix", "a": [[1, 7], [4, 5]] },
+   "miss": [
+    { "words": "fderiv ℝ v x", "common": "derivative-when-none-is-zero", "here": "The divergence is taken only of $u$ here, and $u$ has a derivative everywhere. So that case is excluded." }
+   ],
+   "ask": "Is it the same i both times, so that coordinate i is differentiated in direction i?"
+  },
+  {
+   "kind": "piece",
+   "title": "The field that carries",
+   "math": "[[c|$u$ and $v$ are fields on $\\mathbb{R}^n$.]] [[a|$u$ is once continuously differentiable,]] and [[b|the divergence of $u$ is 0 at every point.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hu : ContDiff ℝ 1 u)", "b": "(hdiv : ∀ x, divergence u x = 0)", "c": "{n : ℕ} (u v : Space n → Space n)" } },
+   "explain": "`ContDiff ℝ 1 u` says that $u$ has a first derivative everywhere, and that it is continuous. `hu` and `hdiv` are only names for the conditions. Without divergence 0 the claim can fail. In one dimension with $u(x) = x$ the integral is $-\\tfrac12 \\int v^2$.",
+   "picture": { "type": "implies", "if": "div u = 0 everywhere", "then": "the claim is made", "not": "div u is not 0 somewhere" },
+   "miss": [
+    { "words": "(hdiv : ∀ x, divergence u x = 0)", "text": "Only $u$ must have divergence 0.", "here": "Nothing is asked about the divergence of $v$." }
+   ],
+   "ask": "Is it u, the field that carries, whose divergence must be 0, and at every point?"
+  },
+  {
+   "kind": "piece",
+   "title": "The field that is carried",
+   "math": "$v$ is a field on $\\mathbb{R}^n$. [[a|It is once continuously differentiable,]] and [[b|it is 0 outside a bounded region.]]",
+   "lean": { "from": "statement", "mark": { "a": "(hv : ContDiff ℝ 1 v)", "b": "(hc : HasCompactSupport v)" } },
+   "explain": "`HasCompactSupport v` says that there is a closed and bounded region outside which $v$ is 0. The names `hv` and `hc` only label the conditions.",
+   "picture": { "type": "profile", "show": "support" },
+   "miss": [
+    { "words": "(hc : HasCompactSupport v)", "text": "Only $v$ must be 0 far away. The field $u$ may be large there.", "here": "A flow $v$ that only becomes small far away is not covered, even if its energy is finite." }
+   ],
+   "ask": "Must v be exactly 0 outside a bounded region, while nothing of this kind is asked of u?"
+  },
+  {
+   "kind": "piece",
+   "title": "The transport term",
+   "math": "[[a|$(u \\cdot \\nabla) v$ at $x$]] is the derivative of $v$ in the direction $u(x)$. In coordinates it is $\\sum_j u_j\\, \\partial v / \\partial x_j$.",
+   "lean": { "from": "statement", "mark": { "a": "fderiv ℝ v x (u x)" } },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$, a linear map. It is then applied to the vector `u x`, which is $u(x)$. The result is a vector. For $v(x) = (x_1 x_2, 0)$ and $u = (1, 0)$ it is $(x_2, 0)$.",
+   "picture": { "type": "step" },
+   "miss": [
+    { "words": "fderiv ℝ v x (u x)", "text": "The field after `ℝ` is differentiated, and the field in the bracket gives the direction.", "here": "So this is $(u \\cdot \\nabla) v$ and not $(v \\cdot \\nabla) u$." }
+   ],
+   "ask": "Is v differentiated here, in the direction of u, and not the other way round?"
+  },
+  {
+   "kind": "piece",
+   "title": "The integral is 0",
+   "math": "[[a|The integral over $\\mathbb{R}^n$]] of [[b|the inner product of $(u \\cdot \\nabla) v$ with $v$]] [[c|is 0.]]",
+   "lean": { "from": "statement", "mark": { "a": "∫ x,", "b": "inner ℝ (fderiv ℝ v x (u x)) (v x)", "c": "(v x) [[= 0]]" } },
+   "explain": "`inner ℝ a b` is the inner product $\\langle a, b \\rangle = a_1 b_1 + \\dots + a_n b_n$, a real number. `∫ x` is the integral over all of $\\mathbb{R}^n$.",
+   "picture": { "type": "profile", "show": "carry" },
+   "miss": [
+    { "words": "∫ x, inner ℝ", "text": "If a function has no finite integral, Lean gives its integral the value 0.", "here": "That would make the claim true for a bad reason. Here the function is continuous and 0 outside a bounded region, so the integral exists." }
+   ],
+   "ask": "Is the transport term multiplied with v itself, and not with u, before it is added up over all of space?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $u$ and $v$ be $C^1$ fields on $\\mathbb{R}^n$, with $\\operatorname{div} u = 0$ and $v = 0$ outside a bounded region.]] [[b|Then $\\int \\langle (u \\cdot \\nabla) v, v \\rangle\\,dx = 0$.]]",
+   "lean": { "from": "statement", "mark": { "a": ["(hu : ContDiff ℝ 1 u)", "(hdiv : ∀ x, divergence u x = 0) (hv : ContDiff ℝ 1 v) (hc : HasCompactSupport v)"], "b": "∫ x, inner ℝ (fderiv ℝ v x (u x)) (v x) = 0" } },
+   "explain": "These are all the pieces together. $C^1$ is short for “once continuously differentiable”. The claim is for every dimension $n$. The two fields may be the same, $u = v$, and then $u$ must be 0 outside a bounded region too.",
+   "picture": { "type": "implies", "if": "div u = 0 and v is 0 far away", "then": "the integral is 0", "not": "one of the conditions fails" },
+   "miss": [],
+   "ask": "Do our words say what the Lean says, with all four conditions on u and v?"
+  },
+  {
+   "kind": "source",
+   "title": "A known identity, in our words",
+   "math": "If a flow $u$ has divergence 0, then carrying $v$ along with it does not change $\\int |v|^2$: $\\int \\langle (u \\cdot \\nabla) v, v \\rangle = 0$.",
+   "lean": { "from": "statement" },
+   "explain": "We wrote this statement for this project. We believe that the identity is classical, but we have not compared it with a certain book. It is often used for flows with finite energy. Our Lean has it only for a field v that is 0 outside a bounded region.",
+   "miss": [],
+   "ask": "Is this the identity that you know from energy estimates for fluids, for such fields v?",
+   "unsure": "If you have not met such estimates, “Not sure” is the right answer."
+  }
+ ]
+}
