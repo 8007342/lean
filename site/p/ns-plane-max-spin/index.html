@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In the plane, the greatest spin of a flow never grows · Lean progress board</title><meta name="description" content="Think of a flow in the plane, like a thin layer of water, with a pattern that repeats in both directions. At each place the water spins at some speed, in one sense or the other. Now think of this spin as a temperature. Friction spreads it out, as heat spreads in a plate. So the hottest spot only cools, and the coldest only gets warmer. Without friction the water only carries its spin around. The theorem says: if the spin is between two numbers at every place, it stays between them at all later times. At one single place it can still grow, when stronger spin arrives from elsewhere. Nothing pushes the flow from outside, and there may be friction or none. In space the claim is false. There a flow can stretch its own spin and make it stronger. The theorem is about a flow that is given. It does not say that there is one; two other theorems here do. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#b02a00;--ad:#ffb199"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">45 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 45 known theorems</p><ol><li><span>Statement in Lean</span> <b>45 of 45</b><span class="mb" aria-hidden="true"><i style="flex:45"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>45 of 45</b><span class="mb" aria-hidden="true"><i style="flex:45"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>45 of 45</b><span class="mb" aria-hidden="true"><i style="flex:45"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 45</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:45"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><details class="grp"><summary>Primes and the zeta function <span class="gn">7 of 7 checked</span></summary>
+<ul><li><a href="/p/mertens-first/"><span class="mn">Mertens’ first theorem</span> <span class="mc">Add up log p over p for the primes. The total follows the logarithm for ever.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-second/"><span class="mn">Mertens’ second theorem</span> <span class="mc">Add up 1/p for the primes. The total grows for ever, but more and more slowly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mertens-third/"><span class="mn">Mertens’ third theorem, without the value of its constant</span> <span class="mc">Cross out the multiples of every prime. How much is left?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zeros-near-height/"><span class="mn">How many zeros zeta has near a given height</span> <span class="mc">The zeros of zeta never crowd: near height T there are at most a constant times log T.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-zero-free-region/"><span class="mn">A region without zeros of zeta</span> <span class="mc">A thin border at the edge of the critical strip, without a single zero.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/zeta-classical-zero-free/"><span class="mn">De la Vallée-Poussin’s zero-free region</span> <span class="mc">The classical border without zeros, first proved in 1899.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/polya-vinogradov/"><span class="mn">The Pólya–Vinogradov inequality</span> <span class="mc">Steps in repeating directions: the walk never gets far from its start.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp" open><summary>Navier–Stokes equations <span class="gn">21 of 21 checked</span></summary>
+<ul><li><a href="/p/ns-scaling/"><span class="mn">Navier–Stokes: the scaling law</span> <span class="mc">Zoom into a flow and speed up time: the same equations hold.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-energy-cancellation/"><span class="mn">Navier–Stokes: the energy cancellation</span> <span class="mc">A flow that does not compress carries energy around, and changes no total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-periodic-uniqueness/"><span class="mn">Smooth periodic Navier–Stokes flows are unique</span> <span class="mc">Same start, same push: a smooth flow in a repeating box has only one future.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-enstrophy-plane/"><span class="mn">In the plane, the total spin of a flow never grows</span> <span class="mc">In the plane, a smooth flow in a repeating box never spins harder in total.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-global/"><span class="mn">In the plane, a smooth flow can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow in a repeating box can go on smoothly for ever. In space, without outside force, whether that is always so is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-short-time/"><span class="mn">In space, a smooth flow stays smooth for a short time</span> <span class="mc">In space, a smooth flow in a repeating box stays smooth for a short time. Whether it always stays smooth later is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-continuation/"><span class="mn">In space, a flow can only break down where its steepness has no bound</span> <span class="mc">In space, a smooth flow goes on as long as its total steepness stays bounded. Whether it always does is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-spin/"><span class="mn">In space, a flow can only break down if its spin grows without bound</span> <span class="mc">In space, a smooth flow can only break down if its spin grows without bound. It does not say that any flow does.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-slow/"><span class="mn">In space, a flow with little steepness at the start stays smooth for ever</span> <span class="mc">In space, a flow whose total steepness is small at the start can go on smoothly for ever. About steeper starts this says nothing.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-comes-to-rest/"><span class="mn">Left alone, a flow with friction comes to rest</span> <span class="mc">Stir the tea and wait. In equal times, friction takes away at least the same share of the stirring. The mean wind stays. That a smooth flow lasts is assumed.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-trouble-early/"><span class="mn">In a flow with friction, trouble can only come early</span> <span class="mc">Friction uses up the energy. If a flow in space is still smooth after a time that you can work out, it is smooth for ever. What happens before is not settled.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-certificate/"><span class="mn">An approximate flow can show that the exact one lasts for ever</span> <span class="mc">An approximate flow from a computer, and one inequality. If it holds, the exact flow is smooth for ever. This is about one start at a time. If it fails, nothing follows.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-max-spin/" aria-current="page"><span class="mn">In the plane, the greatest spin of a flow never grows</span> <span class="mc">In the plane, spin behaves like heat: the hottest spot only cools. With friction or without, the greatest spin of a flow never grows. In space this is false.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-film-backwards/"><span class="mn">Without friction, the film of a flow can run backwards</span> <span class="mc">Film a flow without friction and run the film backwards: it still obeys the equations. With friction it does not, unless nothing is stirred.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-same-height/"><span class="mn">In space, a flow that is the same at every height never breaks down</span> <span class="mc">In space, a smooth flow that is the same at every height never breaks down, with friction or without. It may rise and sink. Other flows are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-frictionless/"><span class="mn">In the plane, a smooth flow without friction can go on smoothly for ever</span> <span class="mc">In the plane, a smooth flow can go on smoothly for ever, even without friction. Clay’s problem asks for friction, and is about space.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-frictionless-short/"><span class="mn">In space, a smooth flow without friction stays smooth for a short time</span> <span class="mc">In space, a smooth flow without friction stays smooth for a short time. A proof of 2026 says that some such flows break down later.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-plane-friction-to-zero/"><span class="mn">In the plane, a flow with little friction stays close to the one without</span> <span class="mc">In the plane, start a flow with little friction and the same flow with none. For any fixed time, the limit on their distance shrinks with the friction. The distance is an average over the box.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-friction-to-zero/"><span class="mn">In space, a flow with little friction stays close to the one without, for a short time</span> <span class="mc">In space, for a short time, flows with less and less friction come as close as you like to the flow without friction. Later times are left out.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-space-helicity/"><span class="mn">In space, a flow without friction keeps its helicity</span> <span class="mc">In a smooth flow without friction, the lines of spin stay linked as they are. One number records it, the helicity, and it never changes.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-clay-definitions/"><span class="mn">Clay’s Navier–Stokes statements: tests of the definitions</span> <span class="mc">Five tests of Clay’s definitions. None of Clay’s four statements is proved here.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Inequalities and analysis <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/ns-ladyzhenskaya/"><span class="mn">Ladyzhenskaya’s inequality in the plane</span> <span class="mc">In the plane, a flow gathered in a small spot has to be paid for with steep sides.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-sobolev-six/"><span class="mn">Sobolev’s inequality in space</span> <span class="mc">In space, the steepness of a flow limits how large its fast parts can be, but not its highest peak.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/liouville-space/"><span class="mn">Liouville’s theorem in every dimension</span> <span class="mc">In perfect balance and bounded everywhere: then it is the same everywhere.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/smooth-extension/"><span class="mn">Smooth functions that settle down can be continued</span> <span class="mc">If a motion settles down in every way, it can go on smoothly.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Erdős problems <span class="gn">4 of 4 checked</span></summary>
+<ul><li><a href="/p/erdos-269-infinite/"><span class="mn">Erdős 269: the infinite-P case is irrational</span> <span class="mc">Add up 1 over the growing common multiples of infinitely many primes. The total is never a fraction.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-835/"><span class="mn">Erdős 835: Johnson graph colouring, 3 ≤ k ≤ 8</span> <span class="mc">Colouring subsets that differ in one element: how many colours are needed?</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-889-v0-gt-1/"><span class="mn">Erdős 889: two new primes (Erdős–Selfridge 1967)</span> <span class="mc">Walk along the numbers from n: soon one brings two new primes at once.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/erdos-1084-easy-upper-d2/"><span class="mn">Erdős 1084: easy upper bound in the plane</span> <span class="mc">Points at least 1 apart: fewer than 3n pairs can be exactly 1 apart.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Combinatorics and geometry <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/loomis-whitney/"><span class="mn">The Loomis–Whitney inequality in space</span> <span class="mc">A body cannot be large if its three shadows are small.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/mathlib-sperner/"><span class="mn">Sperner’s lemma</span> <span class="mc">Colour the corners of a cut-up triangle, and one small triangle gets all three colours.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Computation <span class="gn">3 of 3 checked</span></summary>
+<ul><li><a href="/p/p-in-np/"><span class="mn">What is quick to answer is quick to check: P lies inside NP</span> <span class="mc">What is quick to answer is quick to check. This is the easy direction, and does not settle P versus NP.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-p/"><span class="mn">If A reduces to B, and B is easy, then A is easy</span> <span class="mc">A quick translator and a quick answerer make a quick answer. If B is easy, so is every question that translates into B. It does not say that B is easy.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-np/"><span class="mn">If A reduces to B, and a yes of B is quick to check, then so is a yes of A</span> <span class="mc">If a yes of B is quick to check, so is a yes of every question that translates into B. A hint that is too long is cut first. Nothing here is quick to answer.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Fermat’s equations <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/known/fermat-last-theorem/"><span class="mn">Fermat’s Last Theorem</span> <span class="mc">No two cubes add up to a cube, and so on for every power above two. Proved in 1995, and in Lean in 2026, elsewhere.</span> <span class="ms m-elsewhere">Proved in Lean elsewhere, not here</span></a></li><li><a href="/p/fermat-right-triangle/"><span class="mn">Fermat’s right-triangle theorem</span> <span class="mc">No right triangle with whole sides has an area that is a square. Fermat’s own proof, by descent.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/schur-fermat-mod-p/"><span class="mn">Schur’s theorem: Fermat’s equation modulo a prime</span> <span class="mc">Fermat’s equation has solutions in remainders for every large prime. So remainders alone can never prove Fermat.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></summary>
+<ul><li><a href="/p/example-exists-prime-ge/"><span class="mn">Example: the primes never run out</span> <span class="mc">A prime at or above every n. Euclid’s old fact, used to test the tools.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/ns-square-blowup/"><span class="mn">Toy blow-up: u′ = u²</span> <span class="mc">Growth at the rate of your own square becomes infinite in finite time.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><details class="grp"><summary>Millennium problems <span class="gn">none proved here</span></summary>
+<ul><li><a href="/millennium/navier-stokes/"><span class="mn">Navier–Stokes existence and smoothness</span> <span class="mc">Do smooth flows of a fluid stay smooth, or can they blow up?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/riemann/"><span class="mn">The Riemann hypothesis</span> <span class="mc">Where do the zeros of the zeta function lie?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/bsd/"><span class="mn">Birch and Swinnerton-Dyer conjecture</span> <span class="mc">How does counting points on a curve relate to a function built from it?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/yang-mills/"><span class="mn">Yang–Mills existence and mass gap</span> <span class="mc">Can the field theory behind the strong force be built rigorously?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/hodge/"><span class="mn">The Hodge conjecture</span> <span class="mc">Which shapes inside an algebraic variety come from algebra?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/p-vs-np/"><span class="mn">P versus NP</span> <span class="mc">If an answer is quick to check, is it quick to find?</span> <span class="ms m-millennium">Not proved here</span></a></li><li><a href="/millennium/poincare/"><span class="mn">The Poincaré conjecture</span> <span class="mc">The one Millennium problem that Clay counts as solved.</span> <span class="ms m-millennium">Not proved here</span></a></li></ul></details></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="A sketch. Friction spreads a bump of spin while the flow carries it to the right. Its top never rises above the dashed line." focusable="false">
+<path class="sl" d="M10 86 H150"/>
+<path class="si" d="M10 14 H150" stroke-dasharray="3 4"/>
+<path class="sa" d="M10.8 79.3 L12.4 76.7 L13.9 73.4 L15.5 69.3 L17 64.5 L18.5 59 L20.1 52.8 L21.6 46.2 L23.2 39.4 L24.7 32.8 L26.2 26.7 L27.8 21.4 L29.3 17.4 L30.9 14.9 L32.4 14 L33.9 14.9 L35.5 17.4 L37 21.4 L38.6 26.7 L40.1 32.8 L41.6 39.4 L43.2 46.2 L44.7 52.8 L46.3 59 L47.8 64.5 L49.3 69.3 L50.9 73.4 L52.4 76.7 L54 79.3 L55.5 81.3 L57 82.7 L58.6 83.8 L60.1 84.6 L61.7 85.1 L63.2 85.4"/>
+<circle class="ft" cx="32.4" cy="14" r="3"/>
+<path class="si" d="M29.8 85.6 L31.8 85.4 L33.7 85.1 L35.7 84.6 L37.6 84 L39.6 83 L41.5 81.8 L43.5 80.2 L45.4 78.1 L47.4 75.6 L49.3 72.6 L51.3 69.1 L53.2 65.3 L55.2 61.1 L57.1 56.9 L59.1 52.7 L61 48.9 L63 45.6 L64.9 43.1 L66.9 41.5 L68.8 41 L70.7 41.5 L72.7 43.1 L74.6 45.6 L76.6 48.9 L78.5 52.7 L80.5 56.9 L82.4 61.1 L84.4 65.3 L86.3 69.1 L88.3 72.6 L90.2 75.6 L92.2 78.1 L94.1 80.2 L96.1 81.8 L98 83 L100 84 L101.9 84.6 L103.9 85.1 L105.8 85.4 L107.8 85.6"/>
+<circle class="ft" cx="68.8" cy="41" r="3"/>
+<path class="si" d="M62.5 85.8 L65 85.6 L67.5 85.5 L70 85.2 L72.5 84.7 L75 84.2 L77.4 83.4 L79.9 82.4 L82.4 81.2 L84.9 79.6 L87.4 77.7 L89.9 75.6 L92.3 73.2 L94.8 70.7 L97.3 68.1 L99.8 65.5 L102.3 63.2 L104.8 61.2 L107.2 59.6 L109.7 58.6 L112.2 58.3 L114.7 58.6 L117.2 59.6 L119.6 61.2 L122.1 63.2 L124.6 65.5 L127.1 68.1 L129.6 70.7 L132.1 73.2 L134.5 75.6 L137 77.7 L139.5 79.6 L142 81.2 L144.5 82.4 L147 83.4 L149.4 84.2"/>
+<circle class="ft" cx="112.2" cy="58.3" r="3"/>
+</svg></div><div>
+<p class="kicker">Navier–Stokes equations · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>In the plane, the greatest spin of a flow never grows</h1></div></div>
+<section aria-label="The result in words"><p class="lead">Think of a flow in the plane, like a thin layer of water, with a pattern that repeats in both directions. At each place the water spins at some speed, in one sense or the other. Now think of this spin as a temperature. Friction spreads it out, as heat spreads in a plate. So the hottest spot only cools, and the coldest only gets warmer. Without friction the water only carries its spin around. The theorem says: if the spin is between two numbers at every place, it stays between them at all later times. At one single place it can still grow, when stronger spin arrives from elsewhere. Nothing pushes the flow from outside, and there may be friction or none. In space the claim is false. There a flow can stretch its own spin and make it stronger. The theorem is about a flow that is given. It does not say that there is one; two other theorems here do.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Known mathematics: the maximum principle for the equation of the spin in the plane. Parts of it were proved in Lean before us. Tau Ceti has the case without friction, dated 1 December 2026. A proof in open-math-agents, dated 18 December 2026, has such a bound for viscosity 1 as a step. The theorem is about the plane, so it does not settle Clay’s prize problem, which is about space.</p>
+<p>Check it at: <a href="https://en.wikipedia.org/wiki/Vorticity">Vorticity on Wikipedia</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Proved by Antigravity (Google), an AI. Claude, an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added three tests, because the first one did not test the carrying. Claude also wrote the statement, after the proof. The proof uses the equation of the spin, which subagents of Claude had proved for an earlier theorem. It also uses a rule on greatest values, by Antigravity, from another one. A subagent of Claude wrote this page. We did not use the code named here.</p>
+<p>Other Lean proofs: Others had parts of this in Lean before us. Tau Ceti treats flows in the plane without friction, in a file of 1 December 2026. There each particle keeps its spin, so the greatest size of the spin is kept too. The flow need not repeat. Flows that repeat are covered as well, on any finite stretch of time; we argue this on paper. The collection open-math-agents has a proof credited to longvvy, dated 18 December 2026. It is about flows in space that repeat and are the same at every height, with viscosity 1. A flow in the plane is a special case. Its theorem says that some number bounds the upright spin. Its proof takes the greatest size at the start as this number. New units give every other viscosity above 0, again on paper. So ours adds little: one statement for every viscosity from 0 on, for both ends of the range, and for any two times. We found no such statement on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. The projects Toromi and A pulso, by Adam Hyland, bound the total squared spin, and not the greatest spin. We read the two files named here in the source. We built none of the code. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>0f2feb7b2cf8fa0b73c0f00acfc9438ff21f4654578289935def2a0966af3abe</code></dd></div>
+<div><dt>Fingerprint of the definitions in Vorticity.lean (SHA-256)</dt><dd><code>4f96771711bf41d92e8a682976336e2cb32082f523605f94bc6fe0e02ea2977e</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 10:08 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes: layers in the plane that a wind carries, without friction. Their spin is between −2π and 2π at every place. Layers that fade are an example for every viscosity. The letters are those of <a href="#statement">the statement</a>.</p>
+<p class="small">This is a check by AI and Lean, not by a person: <a href="https://github.com/8007342/lean/blob/d005a4432a7d5a1eae450febd3d35c7154a324e4/lean/LeanBoard/PlaneSpin/Attack.lean#L26">test 1</a>, <a href="https://github.com/8007342/lean/blob/d005a4432a7d5a1eae450febd3d35c7154a324e4/lean/LeanBoard/PlaneSpin/Attack.lean#L49">test 2</a>, <a href="https://github.com/8007342/lean/blob/a57ec03aaf87d2745633fa36c9960b88ba7e6d59/lean/LeanBoard/PlaneSpin/Test.lean#L145">test 3</a> in Lean. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PlaneMaxSpin.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/ns-plane-max-spin/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn><mo separator="true">,</mo><mtext> </mtext><mtext> </mtext><mn>0</mn><mo>≤</mo><mi>s</mi><mo>≤</mo><mi>t</mi><mo separator="true">,</mo><mtext> </mtext><mtext> </mtext><mi>m</mi><mo>≤</mo><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>M</mi><mtext> </mtext><mtext> for all </mtext><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mi>m</mi><mo>≤</mo><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>M</mi><mtext> </mtext><mtext> for all </mtext><mi>x</mi><mo>∈</mo><msup><mi>ℝ</mi><mn>2</mn></msup><mo separator="true">,</mo><mspace width="2em"></mspace><mi>ω</mi><mo>=</mo><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>\nu\ge 0,\ \ 0\le s\le t,\ \ m\le\omega(x,s)\le M\ \text{ for all } x\in\mathbb{R}^2 \implies m\le\omega(x,t)\le M\ \text{ for all } x\in\mathbb{R}^2,\qquad \omega=\partial_1v_2-\partial_2v_1</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/PlaneMaxSpin.lean">Known theorem; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>plane_max_spin</code></summary><div class="target" id="statement-PlaneMaxSpin">
+<pre class="shiki stmt"><code><span class="h3">/-- **In the plane, the greatest spin never grows.** Take a smooth flow in the plane, without outside force, which</span>
+<span class="h3">repeats with period 1 in both directions. Its viscosity (friction) `ν` may be any number from 0 on. The *vorticity* `ω`</span>
+<span class="h3">says how fast the fluid spins at a place; its sign says in which sense. Let `m` and `M` be two numbers such that at some</span>
+<span class="h3">time `s` the spin is between `m` and `M` at every place. Then it is between `m` and `M` at every place and at every</span>
+<span class="h3">later time `t`.</span>
+
+<span class="h3">Think of the spin as a temperature. Friction spreads it out, as heat spreads: the hottest spot only cools, and the</span>
+<span class="h3">coldest only warms. Without friction the spin is only carried around with the fluid. At one single place it can still</span>
+<span class="h3">grow, when stronger spin arrives from elsewhere; so the bounds must hold everywhere at the time `s`.</span>
+
+<span class="h3">**In space this is false.** There a flow can stretch its own spin and make it stronger. Our own test has an exact flow</span>
+<span class="h3">without friction whose spin grows beyond every bound: `stretch_spin` in `LeanBoard/HeightIndep/Test.lean`.</span>
+
+<span class="h3">The theorem speaks about a given flow for all times. It does not say that there is one. Two other theorems</span>
+<span class="h3">say that: `plane_global_regularity` for `ν > 0`, and `euler_plane_global` for `ν = 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_max_spin</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {s t : ℝ} (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t) {m M : ℝ}
+    (h : ∀ x, m ≤ vorticity (v · s) x ∧ vorticity (v · s) x ≤ M) :
+    ∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-Vorticity"><details class="decl" open><summary>Lean definition: <code>vorticity</code></summary>
+<div class="target" id="decl-vorticity"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity `∂₁v₂ - ∂₂v₁` of a flow in the plane: how fast the fluid spins at a point. -/</span>
+<span class="h2">noncomputable</span><span class="h2"> def</span><span class="h4"> vorticity</span> (v : Space <span class="h1">2</span> → Space <span class="h1">2</span>) (x : Space <span class="h1">2</span>) : ℝ :=
+  fderiv ℝ v x (EuclideanSpace.single <span class="h1">0</span><span class="h1"> 1</span>) <span class="h1">1</span> - fderiv ℝ v x (EuclideanSpace.single <span class="h1">1</span><span class="h1"> 1</span>) <span class="h1">0</span></code></pre>
+</div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 726 616" width="726" height="616" role="group" aria-label="In the plane, the greatest spin of a flow never grows: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-plane-max-spin"><path d="M502.1 78C502.1 92 502.1 92 502.1 106"/></g>
+<g class="e logic" data-a="ns-plane-max-spin" data-b="ns-plane-max-spin.nsPeriodic_shift"><path d="M502.1 150C502.1 164 587.9 164 587.9 178"/><path class="ah" d="M587.9 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin" data-b="ns-plane-max-spin.plane_spin_range_preserved"><path d="M502.1 150C502.1 164 417.9 164 417.9 178"/><path class="ah" d="M417.9 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.plane_spin_range_preserved" data-b="ns-plane-max-spin.vorticity_shifted_bound"><path d="M417.9 222C417.9 236 507.8 236 507.8 250"/><path class="ah" d="M507.8 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-space-same-height.parabolic_max_principle_torus2"><path d="M507.8 294C507.8 308 420 308 420 322"/><path class="ah" d="M420 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.deriv_sq_sub_const"><path d="M507.8 294C507.8 308 590 308 590 322"/><path class="ah" d="M590 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.fderiv_sq_sub_const"><path d="M507.8 294C507.8 308 682 308 682 322V382C682 396 604 396 604 410"/><path class="ah" d="M604 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.laplacian_sq_2d"><path d="M507.8 294C507.8 308 80 308 80 322"/><path class="ah" d="M80 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.laplacian_sub_const"><path d="M507.8 294C507.8 308 250 308 250 322"/><path class="ah" d="M250 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.vorticity_equation"><path d="M507.8 294C507.8 308 696 308 696 322V382C696 396 696 396 696 410V454C696 468 612.4 468 612.4 482"/><path class="ah" d="M612.4 482l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.IsOnePeriodic.vorticity"><path d="M507.8 294C507.8 308 710 308 710 322V382C710 396 710 396 710 410V454C710 468 704.4 468 704.4 482V526C704.4 540 476 540 476 554"/><path class="ah" d="M476 554l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.contDiffOn_vorticity"><path d="M507.8 294C507.8 308 724 308 724 322V382C724 396 724 396 724 410V454C724 468 718.4 468 718.4 482V526C718.4 540 646 540 646 554"/><path class="ah" d="M646 554l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-plane-max-spin.partialD_sq_eq"><path d="M80 350C80 380 80 380 80 410"/><path class="ah" d="M80 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M80 350C80 380 250 380 250 410"/><path class="ah" d="M250 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M80 350C80 380 342 380 342 410V454C342 468 272.4 468 272.4 482"/><path class="ah" d="M272.4 482l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.partialD_sq_eq" data-b="ns-enstrophy-plane.partialD_mul"><path d="M80 438C80 460 80 460 80 482"/><path class="ah" d="M80 482l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sub_const" data-b="ns-plane-max-spin.partialD_sub_const"><path d="M250 350C250 380 434 380 434 410"/><path class="ah" d="M434 410l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sub_const" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M250 350C250 380 342 380 342 410V454C342 468 272.4 468 272.4 482"/><path class="ah" d="M272.4 482l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.partialD_sub_const" data-b="ns-enstrophy-plane.partialD_sub"><path d="M434 438C434 460 442.4 460 442.4 482"/><path class="ah" d="M442.4 482l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="423.1" y="2" width="158" height="76" rx="14"/><text x="502.1" y="21"><tspan x="502.1">Navier–Stokes</tspan><tspan x="502.1" dy="16">existence and</tspan><tspan x="502.1" dy="16">smoothness</tspan><tspan class="sub" x="502.1" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-plane_max_spin" class="n theorem" data-n="ns-plane-max-spin"><rect x="387.1" y="106" width="230" height="44" rx="6"/><text x="502.1" y="125"><tspan x="502.1">In the plane, the greatest spin</tspan><tspan x="502.1" dy="16">of a flow never grows</tspan></text></a>
+<a href="#decl-nsPeriodic_shift" class="n lemma" data-n="ns-plane-max-spin.nsPeriodic_shift"><rect x="508.9" y="178" width="158" height="28" rx="6"/><text x="587.9" y="197" class="m"><tspan x="587.9">nsPeriodic_shift</tspan></text></a>
+<a href="#decl-plane_spin_range_preserved" class="n lemma" data-n="ns-plane-max-spin.plane_spin_range_preserved"><rect x="338.9" y="178" width="158" height="44" rx="6"/><text x="417.9" y="197" class="m"><tspan x="417.9">plane_spin_range_</tspan><tspan x="417.9" dy="16">preserved</tspan></text></a>
+<a href="#decl-vorticity_shifted_bound" class="n lemma" data-n="ns-plane-max-spin.vorticity_shifted_bound"><rect x="428.8" y="250" width="158" height="44" rx="6"/><text x="507.8" y="269" class="m"><tspan x="507.8">vorticity_shifted_</tspan><tspan x="507.8" dy="16">bound</tspan></text></a>
+<a href="/p/ns-space-same-height/#decl-parabolic_max_principle_torus2" class="n lemma away" data-n="ns-space-same-height.parabolic_max_principle_torus2"><rect x="341" y="322" width="158" height="60" rx="6"/><text x="420" y="341" class="m"><tspan x="420">parabolic_max_</tspan><tspan x="420" dy="16">principle_torus2</tspan><tspan class="sub" x="420" dy="16">from In space, a flow…</tspan></text></a>
+<a href="#decl-deriv_sq_sub_const" class="n lemma" data-n="ns-plane-max-spin.deriv_sq_sub_const"><rect x="511" y="322" width="158" height="28" rx="6"/><text x="590" y="341" class="m"><tspan x="590">deriv_sq_sub_const</tspan></text></a>
+<a href="#decl-fderiv_sq_sub_const" class="n lemma" data-n="ns-plane-max-spin.fderiv_sq_sub_const"><rect x="525" y="410" width="158" height="28" rx="6"/><text x="604" y="429" class="m"><tspan x="604">fderiv_sq_sub_const</tspan></text></a>
+<a href="#decl-laplacian_sq_2d" class="n lemma" data-n="ns-plane-max-spin.laplacian_sq_2d"><rect x="1" y="322" width="158" height="28" rx="6"/><text x="80" y="341" class="m"><tspan x="80">laplacian_sq_2d</tspan></text></a>
+<a href="#decl-partialD_sq_eq" class="n lemma" data-n="ns-plane-max-spin.partialD_sq_eq"><rect x="1" y="410" width="158" height="28" rx="6"/><text x="80" y="429" class="m"><tspan x="80">partialD_sq_eq</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-partialD_mul" class="n lemma away" data-n="ns-enstrophy-plane.partialD_mul"><rect x="1" y="482" width="158" height="44" rx="6"/><text x="80" y="501" class="m"><tspan x="80">partialD_mul</tspan><tspan class="sub" x="80" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-contDiff_partialD" class="n lemma away" data-n="ns-enstrophy-plane.contDiff_partialD"><rect x="171" y="410" width="158" height="44" rx="6"/><text x="250" y="429" class="m"><tspan x="250">contDiff_partialD</tspan><tspan class="sub" x="250" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-laplacian_eq_partialD" class="n lemma away" data-n="ns-enstrophy-plane.laplacian_eq_partialD"><rect x="193.4" y="482" width="158" height="44" rx="6"/><text x="272.4" y="501" class="m"><tspan x="272.4">laplacian_eq_partialD</tspan><tspan class="sub" x="272.4" dy="16">from In the plane, th…</tspan></text></a>
+<a href="#decl-laplacian_sub_const" class="n lemma" data-n="ns-plane-max-spin.laplacian_sub_const"><rect x="171" y="322" width="158" height="28" rx="6"/><text x="250" y="341" class="m"><tspan x="250">laplacian_sub_const</tspan></text></a>
+<a href="#decl-partialD_sub_const" class="n lemma" data-n="ns-plane-max-spin.partialD_sub_const"><rect x="355" y="410" width="158" height="28" rx="6"/><text x="434" y="429" class="m"><tspan x="434">partialD_sub_const</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-partialD_sub" class="n lemma away" data-n="ns-enstrophy-plane.partialD_sub"><rect x="363.4" y="482" width="158" height="44" rx="6"/><text x="442.4" y="501" class="m"><tspan x="442.4">partialD_sub</tspan><tspan class="sub" x="442.4" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-vorticity_equation" class="n lemma away" data-n="ns-enstrophy-plane.vorticity_equation"><rect x="533.4" y="482" width="158" height="44" rx="6"/><text x="612.4" y="501" class="m"><tspan x="612.4">vorticity_equation</tspan><tspan class="sub" x="612.4" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-IsOnePeriodic.vorticity" class="n lemma away" data-n="ns-enstrophy-plane.IsOnePeriodic.vorticity"><rect x="397" y="554" width="158" height="60" rx="6"/><text x="476" y="573" class="m"><tspan x="476">IsOnePeriodic</tspan><tspan x="476" dy="16">.vorticity</tspan><tspan class="sub" x="476" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-contDiffOn_vorticity" class="n lemma away" data-n="ns-enstrophy-plane.contDiffOn_vorticity"><rect x="567" y="554" width="158" height="44" rx="6"/><text x="646" y="573" class="m"><tspan x="646">contDiffOn_vorticity</tspan><tspan class="sub" x="646" dy="16">from In the plane, th…</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 294 1312" width="294" height="1312" role="group" aria-label="In the plane, the greatest spin of a flow never grows: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.navier-stokes" data-b="ns-plane-max-spin"><path d="M178 78C178 92 178 92 178 106"/></g>
+<g class="e logic" data-a="ns-plane-max-spin" data-b="ns-plane-max-spin.nsPeriodic_shift"><path d="M178 150C178 164 230.2 164 230.2 178V222C230.2 236 250.8 236 250.8 250V294C250.8 308 271.4 308 271.4 322V350C271.4 364 292 364 292 378V406C292 420 292 420 292 434V462C292 476 292 476 292 490V518C292 532 217 532 217 546"/><path class="ah" d="M217 546l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin" data-b="ns-plane-max-spin.plane_spin_range_preserved"><path d="M178 150C178 164 141.2 164 141.2 178"/><path class="ah" d="M141.2 178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.plane_spin_range_preserved" data-b="ns-plane-max-spin.vorticity_shifted_bound"><path d="M141.2 222C141.2 236 136 236 136 250"/><path class="ah" d="M136 250l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-space-same-height.parabolic_max_principle_torus2"><path d="M136 294C136 308 16 308 16 322V350C16 364 16 364 16 378V406C16 420 16 420 16 434V462C16 476 16 476 16 490V518C16 532 16 532 16 546V574C16 588 91 588 91 602"/><path class="ah" d="M91 602l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.deriv_sq_sub_const"><path d="M136 294C136 308 30 308 30 322V350C30 364 30 364 30 378V406C30 420 30 420 30 434V462C30 476 30 476 30 490V518C30 532 30 532 30 546V574C30 588 180 588 180 602V662C180 676 119 676 119 690"/><path class="ah" d="M119 690l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.fderiv_sq_sub_const"><path d="M136 294C136 308 2 308 2 322V350C2 364 2 364 2 378V406C2 420 2 420 2 434V462C2 476 2 476 2 490V518C2 532 2 532 2 546V574C2 588 2 588 2 602V662C2 676 30 676 30 690V718C30 732 77 732 77 746"/><path class="ah" d="M77 746l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.laplacian_sq_2d"><path d="M136 294C136 308 119 308 119 322"/><path class="ah" d="M119 322l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-plane-max-spin.laplacian_sub_const"><path d="M136 294C136 308 208 308 208 322V350C208 364 161 364 161 378"/><path class="ah" d="M161 378l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.vorticity_equation"><path d="M136 294C136 308 222 308 222 322V350C222 364 250 364 250 378V406C250 420 250 420 250 434V462C250 476 250 476 250 490V518C250 532 100 532 100 546V574C100 588 250 588 250 602V662C250 676 264 676 264 690V718C264 732 264 732 264 746V774C264 788 264 788 264 802V846C264 860 264 860 264 874V918C264 932 264 932 264 946V1006C264 1020 264 1020 264 1034V1078C264 1092 189 1092 189 1106"/><path class="ah" d="M189 1106l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.IsOnePeriodic.vorticity"><path d="M136 294C136 308 236 308 236 322V350C236 364 264 364 264 378V406C264 420 264 420 264 434V462C264 476 264 476 264 490V518C264 532 114 532 114 546V574C114 588 264 588 264 602V662C264 676 278 676 278 690V718C278 732 278 732 278 746V774C278 788 278 788 278 802V846C278 860 278 860 278 874V918C278 932 278 932 278 946V1006C278 1020 278 1020 278 1034V1078C278 1092 278 1092 278 1106V1150C278 1164 203 1164 203 1178"/><path class="ah" d="M203 1178l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.vorticity_shifted_bound" data-b="ns-enstrophy-plane.contDiffOn_vorticity"><path d="M136 294C136 308 250 308 250 322V350C250 364 278 364 278 378V406C278 420 278 420 278 434V462C278 476 278 476 278 490V518C278 532 128 532 128 546V574C128 588 278 588 278 602V662C278 676 292 676 292 690V718C292 732 292 732 292 746V774C292 788 292 788 292 802V846C292 860 292 860 292 874V918C292 932 292 932 292 946V1006C292 1020 292 1020 292 1034V1078C292 1092 292 1092 292 1106V1150C292 1164 292 1164 292 1178V1238C292 1252 217 1252 217 1266"/><path class="ah" d="M217 1266l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-plane-max-spin.partialD_sq_eq"><path d="M119 350C119 364 44 364 44 378V406C44 420 119 420 119 434"/><path class="ah" d="M119 434l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-enstrophy-plane.contDiff_partialD"><path d="M119 350C119 364 58 364 58 378V406C58 420 208 420 208 434V462C208 476 58 476 58 490V518C58 532 58 532 58 546V574C58 588 208 588 208 602V662C208 676 222 676 222 690V718C222 732 222 732 222 746V774C222 788 222 788 222 802V846C222 860 147 860 147 874"/><path class="ah" d="M147 874l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sq_2d" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M119 350C119 364 72 364 72 378V406C72 420 222 420 222 434V462C222 476 72 476 72 490V518C72 532 72 532 72 546V574C72 588 222 588 222 602V662C222 676 236 676 236 690V718C236 732 236 732 236 746V774C236 788 236 788 236 802V846C236 860 236 860 236 874V918C236 932 161 932 161 946"/><path class="ah" d="M161 946l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.partialD_sq_eq" data-b="ns-enstrophy-plane.partialD_mul"><path d="M119 462C119 476 44 476 44 490V518C44 532 44 532 44 546V574C44 588 194 588 194 602V662C194 676 208 676 208 690V718C208 732 170.5 732 170.5 746V774C170.5 788 133 788 133 802"/><path class="ah" d="M133 802l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sub_const" data-b="ns-plane-max-spin.partialD_sub_const"><path d="M161 406C161 420 236 420 236 434V462C236 476 161 476 161 490"/><path class="ah" d="M161 490l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.laplacian_sub_const" data-b="ns-enstrophy-plane.laplacian_eq_partialD"><path d="M161 406C161 420 222 420 222 434V462C222 476 72 476 72 490V518C72 532 72 532 72 546V574C72 588 222 588 222 602V662C222 676 236 676 236 690V718C236 732 236 732 236 746V774C236 788 236 788 236 802V846C236 860 236 860 236 874V918C236 932 161 932 161 946"/><path class="ah" d="M161 946l-4 -7h8z"/></g>
+<g class="e logic" data-a="ns-plane-max-spin.partialD_sub_const" data-b="ns-enstrophy-plane.partialD_sub"><path d="M161 518C161 532 86 532 86 546V574C86 588 236 588 236 602V662C236 676 250 676 250 690V718C250 732 250 732 250 746V774C250 788 250 788 250 802V846C250 860 250 860 250 874V918C250 932 250 932 250 946V1006C250 1020 175 1020 175 1034"/><path class="ah" d="M175 1034l-4 -7h8z"/></g>
+<a href="/graph/#context.navier-stokes" class="n context" data-n="context.navier-stokes"><rect x="102" y="2" width="152" height="76" rx="14"/><text x="178" y="21"><tspan x="178">Navier–Stokes</tspan><tspan x="178" dy="16">existence and</tspan><tspan x="178" dy="16">smoothness</tspan><tspan class="sub" x="178" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-plane_max_spin" class="n theorem" data-n="ns-plane-max-spin"><rect x="63" y="106" width="230" height="44" rx="6"/><text x="178" y="125"><tspan x="178">In the plane, the greatest spin</tspan><tspan x="178" dy="16">of a flow never grows</tspan></text></a>
+<a href="#decl-nsPeriodic_shift" class="n lemma" data-n="ns-plane-max-spin.nsPeriodic_shift"><rect x="141" y="546" width="152" height="28" rx="6"/><text x="217" y="565" class="m"><tspan x="217">nsPeriodic_shift</tspan></text></a>
+<a href="#decl-plane_spin_range_preserved" class="n lemma" data-n="ns-plane-max-spin.plane_spin_range_preserved"><rect x="65.2" y="178" width="152" height="44" rx="6"/><text x="141.2" y="197" class="m"><tspan x="141.2">plane_spin_range_</tspan><tspan x="141.2" dy="16">preserved</tspan></text></a>
+<a href="#decl-vorticity_shifted_bound" class="n lemma" data-n="ns-plane-max-spin.vorticity_shifted_bound"><rect x="60" y="250" width="152" height="44" rx="6"/><text x="136" y="269" class="m"><tspan x="136">vorticity_shifted_</tspan><tspan x="136" dy="16">bound</tspan></text></a>
+<a href="/p/ns-space-same-height/#decl-parabolic_max_principle_torus2" class="n lemma away" data-n="ns-space-same-height.parabolic_max_principle_torus2"><rect x="15" y="602" width="152" height="60" rx="6"/><text x="91" y="621" class="m"><tspan x="91">parabolic_max_</tspan><tspan x="91" dy="16">principle_torus2</tspan><tspan class="sub" x="91" dy="16">from In space, a flow…</tspan></text></a>
+<a href="#decl-deriv_sq_sub_const" class="n lemma" data-n="ns-plane-max-spin.deriv_sq_sub_const"><rect x="43" y="690" width="152" height="28" rx="6"/><text x="119" y="709" class="m"><tspan x="119">deriv_sq_sub_const</tspan></text></a>
+<a href="#decl-fderiv_sq_sub_const" class="n lemma" data-n="ns-plane-max-spin.fderiv_sq_sub_const"><rect x="1" y="746" width="152" height="28" rx="6"/><text x="77" y="765" class="m"><tspan x="77">fderiv_sq_sub_const</tspan></text></a>
+<a href="#decl-laplacian_sq_2d" class="n lemma" data-n="ns-plane-max-spin.laplacian_sq_2d"><rect x="43" y="322" width="152" height="28" rx="6"/><text x="119" y="341" class="m"><tspan x="119">laplacian_sq_2d</tspan></text></a>
+<a href="#decl-partialD_sq_eq" class="n lemma" data-n="ns-plane-max-spin.partialD_sq_eq"><rect x="43" y="434" width="152" height="28" rx="6"/><text x="119" y="453" class="m"><tspan x="119">partialD_sq_eq</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-partialD_mul" class="n lemma away" data-n="ns-enstrophy-plane.partialD_mul"><rect x="57" y="802" width="152" height="44" rx="6"/><text x="133" y="821" class="m"><tspan x="133">partialD_mul</tspan><tspan class="sub" x="133" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-contDiff_partialD" class="n lemma away" data-n="ns-enstrophy-plane.contDiff_partialD"><rect x="71" y="874" width="152" height="44" rx="6"/><text x="147" y="893" class="m"><tspan x="147">contDiff_partialD</tspan><tspan class="sub" x="147" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-laplacian_eq_partialD" class="n lemma away" data-n="ns-enstrophy-plane.laplacian_eq_partialD"><rect x="85" y="946" width="152" height="60" rx="6"/><text x="161" y="965" class="m"><tspan x="161">laplacian_eq_</tspan><tspan x="161" dy="16">partialD</tspan><tspan class="sub" x="161" dy="16">from In the plane, th…</tspan></text></a>
+<a href="#decl-laplacian_sub_const" class="n lemma" data-n="ns-plane-max-spin.laplacian_sub_const"><rect x="85" y="378" width="152" height="28" rx="6"/><text x="161" y="397" class="m"><tspan x="161">laplacian_sub_const</tspan></text></a>
+<a href="#decl-partialD_sub_const" class="n lemma" data-n="ns-plane-max-spin.partialD_sub_const"><rect x="85" y="490" width="152" height="28" rx="6"/><text x="161" y="509" class="m"><tspan x="161">partialD_sub_const</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-partialD_sub" class="n lemma away" data-n="ns-enstrophy-plane.partialD_sub"><rect x="99" y="1034" width="152" height="44" rx="6"/><text x="175" y="1053" class="m"><tspan x="175">partialD_sub</tspan><tspan class="sub" x="175" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-vorticity_equation" class="n lemma away" data-n="ns-enstrophy-plane.vorticity_equation"><rect x="113" y="1106" width="152" height="44" rx="6"/><text x="189" y="1125" class="m"><tspan x="189">vorticity_equation</tspan><tspan class="sub" x="189" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-IsOnePeriodic.vorticity" class="n lemma away" data-n="ns-enstrophy-plane.IsOnePeriodic.vorticity"><rect x="127" y="1178" width="152" height="60" rx="6"/><text x="203" y="1197" class="m"><tspan x="203">IsOnePeriodic</tspan><tspan x="203" dy="16">.vorticity</tspan><tspan class="sub" x="203" dy="16">from In the plane, th…</tspan></text></a>
+<a href="/p/ns-enstrophy-plane/#decl-contDiffOn_vorticity" class="n lemma away" data-n="ns-enstrophy-plane.contDiffOn_vorticity"><rect x="141" y="1266" width="152" height="44" rx="6"/><text x="217" y="1285" class="m"><tspan x="217">contDiffOn_vorticity</tspan><tspan class="sub" x="217" dy="16">from In the plane, th…</tspan></text></a></g></svg></div>
+<p class="small"><span class="key logic"></span> the proof above uses the one below, as Lean records it (9 lemmas). <span class="key context"></span> is context, not proof. <a href="/graph/#ns-plane-max-spin">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>Let <math><mi>v</mi></math> be a smooth flow in the plane that repeats with period <math><mn>1</mn></math> in both directions. Nothing pushes it from outside, and its viscosity, or friction, is any <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math>. Its vorticity</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>ω</mi><mo>=</mo><msub><mi>∂</mi><mn>1</mn></msub><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>∂</mi><mn>2</mn></msub><msub><mi>v</mi><mn>1</mn></msub></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\omega = \partial_1 v_2 - \partial_2 v_1</code></pre></details></div>
+<p class="cont">says how fast the fluid spins at each place. The sign says in which sense.</p>
+<p>Suppose that at some time <math><mrow><mi>s</mi><mo>≥</mo><mn>0</mn></mrow></math> the spin is between two numbers <math><mi>m</mi></math> and <math><mi>M</mi></math> at **every** place. The theorem says that it stays between them at every place, at all later times. **So the greatest spin never grows.**</p>
+<p>This is known mathematics. Parts of it were proved in Lean before us. <button type="button" class="ref" popovertarget="pv-ref-paper-tauceti-carried" title="Paper or source: Spin is carried along, in Tau Ceti">Tau Ceti</button> has the case without friction. <button type="button" class="ref" popovertarget="pv-ref-paper-oma-spin" title="Paper or source: A bound for the spin, in open-math-agents">A proof in open-math-agents</button> has a bound of this kind for viscosity <math><mn>1</mn></math>, as a step.</p>
+<p>**What it does not say.** It speaks about a flow that is given for all times. It does not say that there is one. Two other theorems say that, <button type="button" class="ref" popovertarget="pv-ref-paper-ns-plane-global" title="Paper or source: In the plane, a smooth flow can go on smoothly for ever">with friction</button> and <button type="button" class="ref" popovertarget="pv-ref-paper-ns-plane-frictionless" title="Paper or source: In the plane, also without friction">without</button>. It is about the plane. In space it is false.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>Carried along, and spread out <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p>In the plane the spin follows one equation:</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>ω</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>ω</mi><mo>=</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>ω</mi><mi>.</mi></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\partial_t\omega + (v\cdot\nabla)\omega = \nu\Delta\omega.</code></pre></details></div>
+<p class="cont"><button type="button" class="ref" popovertarget="pv-ref-paper-ns-enstrophy-plane" title="Paper or source: In the plane, the total spin never grows">Another page</button> shows where it comes from. The second term says that the fluid carries its spin along. The right side says that friction spreads the spin out, just as heat spreads in a metal plate. No term makes spin.</p>
+<p>So think of the spin as a temperature.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-2"><h3>The hottest spot only cools <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Look at the place where the spin is greatest, as in <button type="button" class="ref" popovertarget="pv-ref-maximum-principle" title="Term: The maximum principle">the maximum principle</button>. There its slope is <math><mn>0</mn></math>, so carrying does not change it. All neighbours are cooler or as warm, so friction can only take warmth away from there. In the same way, the coldest spot can only get warmer.</p>
+<p>Without friction nothing spreads. Then the fluid only carries the spin around, and the greatest value stays the greatest value.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-3"><h3>Both ends in one step <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>The proof does not treat the two ends apart. Let <math><mi>c</mi></math> be the middle between <math><mi>m</mi></math> and <math><mi>M</mi></math>, and take the square <math><mrow><mi>F</mi><mo>=</mo><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>ω</mi><mo>−</mo><mi>c</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math>. From the equation for <math><mi>ω</mi></math> one finds</p>
+<div class="eq"><math display="block" class="tml-display" style="display:block math;"><mrow><msub><mi>∂</mi><mi>t</mi></msub><mi>F</mi><mo>+</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>v</mi><mo>⋅</mo><mo form="prefix" stretchy="false">∇</mo><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>F</mi><mo>−</mo><mi>ν</mi><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mi>F</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mi>ν</mi><mspace width="0.1667em"></mspace><mi>|</mi><mo form="prefix" stretchy="false">∇</mo><mi>ω</mi><msup><mi>|</mi><mn>2</mn></msup><mo>≤</mo><mn>0.</mn></mrow></math><details class="tex"><summary>LaTeX source</summary><pre class="plain"><code>\partial_t F + (v\cdot\nabla)F - \nu\Delta F = -2\nu\,|\nabla\omega|^2 \le 0.</code></pre></details></div>
+<p class="cont">At the start <math><mi>F</mi></math> is at most the square of <math><mfrac><mrow><mi>M</mi><mo>−</mo><mi>m</mi></mrow><mn>2</mn></mfrac></math>. By the maximum principle it stays so. This means that <math><mi>ω</mi></math> stays between <math><mi>m</mi></math> and <math><mi>M</mi></math>.</p>
+<p>Here the condition <math><mrow><mi>ν</mi><mo>≥</mo><mn>0</mn></mrow></math> is needed. <button type="button" class="ref" popovertarget="pv-ref-paper-plane-spin-attack" title="Paper or source: Three hostile tests, in Lean">A test in Lean</button> has a flow with <math><mrow><mi>ν</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math> whose spin grows.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>vorticity_shifted_bound</code></summary>
+<div class="target" id="decl-vorticity_shifted_bound"><pre class="shiki stmt"><code><span class="h3">/-- For any `nu ≥ 0` and any center `c : ℝ`, if `|ω(x, 0) - c| ≤ M` everywhere, then</span>
+<span class="h3">`|ω(x, t) - c| ≤ M` for all `t ≥ 0` and all `x : Space 2`. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_shifted_bound</span> {nu c M : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hM : <span class="h1">0</span> ≤ M)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p)
+    (h0 : ∀ x, |vorticity u₀ x - c| ≤ M) :
+    ∀ t ≥ <span class="h1">0</span>, ∀ x, |vorticity (v · t) x - c| ≤ M := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 56 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_shifted_bound"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_shifted_bound"><code>  intro t ht x
+  set S : ℝ := t + <span class="h1">1</span>
+<span class="h2">  have</span> hS : <span class="h1">0</span> &#x3C; S := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hF_smooth : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : Space <span class="h1">2</span> × ℝ => (vorticity (v · z.<span class="h1">2</span>) z.<span class="h1">1</span> - c) ^ <span class="h1">2</span>)
+      (univ ×ˢ Icc <span class="h1">0</span> S) :=
+    (((contDiffOn_vorticity hv.velocity_smooth).mono (prod_mono_right Icc_subset_Ici_self)).sub
+      contDiffOn_const).pow <span class="h1">2</span>
+<span class="h2">  have</span> hF_per : ∀ s ∈ Icc <span class="h1">0</span> S, IsOnePeriodic (<span class="h2">fun</span> y => (vorticity (v · s) y - c) ^ <span class="h1">2</span>) :=
+<span class="h2">    fun</span> s hs y i => <span class="h2">by</span>
+      dsimp only
+      rw [(hv.isOnePeriodic_velocity s hs.<span class="h1">1</span>).vorticity y i]
+<span class="h2">  have</span> hF_nonneg : ∀ s ∈ Icc <span class="h1">0</span> S, ∀ y, <span class="h1">0</span> ≤ (vorticity (v · s) y - c) ^ <span class="h1">2</span> := <span class="h2">fun</span> _ _ _ => sq_nonneg _
+<span class="h2">  have</span> hF0 : ∀ y, (vorticity (v · <span class="h1">0</span>) y - c) ^ <span class="h1">2</span> ≤ M ^ <span class="h1">2</span> := <span class="h2">fun</span> y => <span class="h2">by</span>
+<span class="h2">    have</span> heq : (v · <span class="h1">0</span>) = u₀ := funext hv.initial_condition
+    rw [heq, ← sq_abs]
+    exact pow_le_pow_left₀ (abs_nonneg _) (h0 y) <span class="h1">2</span>
+<span class="h2">  have</span> hPDE : ∀ s ∈ Ioo <span class="h1">0</span> S, ∀ y,
+      deriv (<span class="h2">fun</span> r => (vorticity (v · r) y - c) ^ <span class="h1">2</span>) s +
+        fderiv ℝ (<span class="h2">fun</span> z => (vorticity (v · s) z - c) ^ <span class="h1">2</span>) y (v y s) -
+        nu * Δ (<span class="h2">fun</span> z => (vorticity (v · s) z - c) ^ <span class="h1">2</span>) y ≤
+<span class="h1">      0</span> * (vorticity (v · s) y - c) ^ <span class="h1">2</span> := <span class="h2">by</span>
+    intro s hs y
+<span class="h2">    have</span> hs_nonneg : <span class="h1">0</span> ≤ s := hs.<span class="h1">1</span>.le
+<span class="h2">    have</span> hvort_smooth : ContDiffOn ℝ ∞ (<span class="h2">fun</span> z : Space <span class="h1">2</span> × ℝ => vorticity (v · z.<span class="h1">2</span>) z.<span class="h1">1</span>)
+        (univ ×ˢ Icc <span class="h1">0</span> S) :=
+      (contDiffOn_vorticity hv.velocity_smooth).mono (prod_mono_right Icc_subset_Ici_self)
+<span class="h2">    have</span> hvort_slice : ContDiff ℝ ∞ (vorticity (v · s)) :=
+      contDiffOn_univ.<span class="h1">1</span> (hvort_smooth.comp (contDiff_id.prodMk contDiff_const).contDiffOn
+<span class="h2">        fun</span> _ _ => ⟨mem_univ _, Ioo_subset_Icc_self hs⟩)
+<span class="h2">    have</span> hvort_t_diff : DifferentiableAt ℝ (<span class="h2">fun</span> r => vorticity (v · r) y) s := <span class="h2">by</span>
+<span class="h2">      have</span> hcomp : ContDiffOn ℝ ∞ (<span class="h2">fun</span> r => vorticity (v · r) y) (Icc <span class="h1">0</span> S) :=
+        hvort_smooth.comp (contDiff_const.prodMk contDiff_id).contDiffOn <span class="h2">fun</span> r hr => ⟨mem_univ _, hr⟩
+      exact (hcomp.contDiffAt (Icc_mem_nhds hs.<span class="h1">1</span> hs.<span class="h1">2</span>)).differentiableAt (<span class="h2">by</span> simp)
+<span class="h2">    have</span> hdt_F : deriv (<span class="h2">fun</span> r => (vorticity (v · r) y - c) ^ <span class="h1">2</span>) s =
+<span class="h1">        2</span> * (vorticity (v · s) y - c) * derivWithin (<span class="h2">fun</span> r => vorticity (v · r) y) (Ici <span class="h1">0</span>) s := <span class="h2">by</span>
+      rw [deriv_sq_sub_const hvort_t_diff, derivWithin_of_mem_nhds (Ici_mem_nhds hs.<span class="h1">1</span>)]
+<span class="h2">    have</span> hdx_F : fderiv ℝ (<span class="h2">fun</span> z => (vorticity (v · s) z - c) ^ <span class="h1">2</span>) y (v y s) =
+<span class="h1">        2</span> * (vorticity (v · s) y - c) * fderiv ℝ (vorticity (v · s)) y (v y s) :=
+      fderiv_sq_sub_const hvort_slice c y (v y s)
+<span class="h2">    have</span> hlap_F : Δ (<span class="h2">fun</span> z => (vorticity (v · s) z - c) ^ <span class="h1">2</span>) y =
+<span class="h1">        2</span> * (vorticity (v · s) y - c) * Δ (vorticity (v · s)) y +
+<span class="h1">        2</span> * (partialD <span class="h1">0</span> (<span class="h2">fun</span> z => vorticity (v · s) z - c) y ^ <span class="h1">2</span> +
+             partialD <span class="h1">1</span> (<span class="h2">fun</span> z => vorticity (v · s) z - c) y ^ <span class="h1">2</span>) := <span class="h2">by</span>
+      rw [laplacian_sq_2d (hvort_slice.sub contDiff_const) y, laplacian_sub_const hvort_slice c y]
+<span class="h2">    have</span> hvort_eq := vorticity_equation hv hs_nonneg y
+    rw [hdt_F, hdx_F, hlap_F]
+<span class="h2">    have</span> hgrad_nonneg : <span class="h1">0</span> ≤ partialD <span class="h1">0</span> (<span class="h2">fun</span> z => vorticity (v · s) z - c) y ^ <span class="h1">2</span> +
+        partialD <span class="h1">1</span> (<span class="h2">fun</span> z => vorticity (v · s) z - c) y ^ <span class="h1">2</span> := <span class="h2">by</span> positivity
+<span class="h2">    have</span> hcancel := congrArg (<span class="h2">fun</span> z => <span class="h1">2</span> * (vorticity (v · s) y - c) * z) hvort_eq
+    linarith [mul_nonneg hnu hgrad_nonneg]
+<span class="h2">  have</span> hbound := parabolic_max_principle_torus2 hnu hS (sq_nonneg M)
+    hF_smooth hF_per hF_nonneg hF0 hPDE t ⟨ht, <span class="h2">by</span> linarith⟩ x
+<span class="h2">  have</span> hsq : |vorticity (v · t) x - c| ^ <span class="h1">2</span> ≤ M ^ <span class="h1">2</span> := <span class="h2">by</span>
+    rw [sq_abs]
+    simpa <span class="h2">using</span> hbound
+  exact (sq_le_sq₀ (abs_nonneg _) hM).<span class="h1">1</span> hsq</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-laplacian_sub_const" title="Lean lemma, proved here: laplacian_sub_const"><code>laplacian_sub_const</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-laplacian_sq_2d" title="Lean lemma, proved here: laplacian_sq_2d"><code>laplacian_sq_2d</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-fderiv_sq_sub_const" title="Lean lemma, proved here: fderiv_sq_sub_const"><code>fderiv_sq_sub_const</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-deriv_sq_sub_const" title="Lean lemma, proved here: deriv_sq_sub_const"><code>deriv_sq_sub_const</code></button></p><p class="small"><a href="#lean-MaxSpin">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>plane_spin_range_preserved</code></summary>
+<div class="target" id="decl-plane_spin_range_preserved"><pre class="shiki stmt"><code><span class="h3">/-- The full range `[m, M]` of the vorticity is preserved for all `t ≥ 0` and all `ν ≥ 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_spin_range_preserved</span> {nu m M : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hmM : m ≤ M)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p)
+    (h0 : ∀ x, m ≤ vorticity u₀ x ∧ vorticity u₀ x ≤ M) :
+    ∀ t ≥ <span class="h1">0</span>, ∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_spin_range_preserved"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_spin_range_preserved"><code><span class="h2">  have</span> hrad : <span class="h1">0</span> ≤ (M - m) / <span class="h1">2</span> := <span class="h2">by</span> linarith
+<span class="h2">  have</span> hshift : ∀ x, |vorticity u₀ x - (m + M) / <span class="h1">2</span>| ≤ (M - m) / <span class="h1">2</span> := <span class="h2">fun</span> x => <span class="h2">by</span>
+    rw [abs_le]
+    exact ⟨<span class="h2">by</span> linarith [(h0 x).<span class="h1">1</span>], <span class="h2">by</span> linarith [(h0 x).<span class="h1">2</span>]⟩
+  intro t ht x
+<span class="h2">  have</span> hres := abs_le.<span class="h1">1</span> (vorticity_shifted_bound hnu hrad hv hshift t ht x)
+  exact ⟨<span class="h2">by</span> linarith [hres.<span class="h1">1</span>], <span class="h2">by</span> linarith [hres.<span class="h1">2</span>]⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity_shifted_bound" title="Lean lemma, proved here: vorticity_shifted_bound"><code>vorticity_shifted_bound</code></button></p><p class="small"><a href="#lean-MaxSpin">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-4"><h3>From any time on <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>A flow does not know when we start the clock. Start it at the time <math><mi>s</mi></math> instead of <math><mn>0</mn></math>: the rest of the flow is again a smooth periodic flow without force. So the bounds may be read off at any time <math><mi>s</mi></math>, and they hold from then on.</p>
+<p>Take <math><mi>M</mi></math> as the greatest size of the spin at the time <math><mi>s</mi></math>, and <math><mrow><mi>m</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mi>M</mi></mrow></math>. Then the greatest size at any later time is at most <math><mi>M</mi></math>.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>nsPeriodic_shift</code></summary>
+<div class="target" id="decl-nsPeriodic_shift"><pre class="shiki stmt"><code><span class="h3">/-- Shifting a global unforced periodic solution forward in time by `s ≥ 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> nsPeriodic_shift</span> {nu s : ℝ} (hs : <span class="h1">0</span> ≤ s)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) :
+    NavierStokesExistenceAndSmoothnessPeriodic nu (v · s) <span class="h1">0</span>
+      (<span class="h2">fun</span> x r => v x (s + r)) (<span class="h2">fun</span> x r => p x (s + r)) <span class="h2">where</span>
+  navier_stokes x r hr := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 28 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-nsPeriodic_shift"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of nsPeriodic_shift"><code><span class="h2">    have</span> hshift_maps : MapsTo (<span class="h2">fun</span> u : ℝ => s + u) (Ici <span class="h1">0</span>) (Ici <span class="h1">0</span>) :=
+<span class="h2">      fun</span> u hu => add_nonneg hs hu
+<span class="h2">    have</span> hdt_eq : derivWithin (<span class="h2">fun</span> u => v x (s + u)) (Ici <span class="h1">0</span>) r =
+        derivWithin (v x ·) (Ici <span class="h1">0</span>) (s + r) := <span class="h2">by</span>
+<span class="h2">      have</span> hv_time : ContDiffOn ℝ ∞ (v x ·) (Ici <span class="h1">0</span>) :=
+        hv.velocity_smooth.comp (contDiff_const.prodMk contDiff_id).contDiffOn
+<span class="h2">          fun</span> u hu => ⟨mem_univ _, hu⟩
+<span class="h2">      have</span> hsr : s + r ∈ Ici <span class="h1">0</span> := add_nonneg hs hr
+<span class="h2">      have</span> hd : HasDerivWithinAt (v x ·) (derivWithin (v x ·) (Ici <span class="h1">0</span>) (s + r)) (Ici <span class="h1">0</span>) (s + r) :=
+        ((hv_time.differentiableOn (<span class="h2">by</span> simp) (s + r) hsr).hasDerivWithinAt)
+<span class="h2">      have</span> hadd : HasDerivWithinAt (<span class="h2">fun</span> u : ℝ => s + u) <span class="h1">1</span> (Ici <span class="h1">0</span>) r := <span class="h2">by</span>
+        simpa <span class="h2">using</span> (hasDerivWithinAt_id r (Ici <span class="h1">0</span>)).const_add s
+<span class="h2">      have</span> hcomp := hd.scomp r hadd hshift_maps
+      simpa [Function.comp_def] <span class="h2">using</span> hcomp.derivWithin (uniqueDiffOn_Ici <span class="h1">0</span> r hr)
+    rw [hdt_eq]
+    exact hv.navier_stokes x (s + r) (add_nonneg hs hr)
+  div_free x r hr := hv.div_free x (s + r) (add_nonneg hs hr)
+  initial_condition x := <span class="h2">by</span> simp
+  velocity_smooth :=
+    hv.velocity_smooth.comp
+      (contDiff_fst.prodMk (contDiff_const.add contDiff_snd)).contDiffOn
+<span class="h2">      fun</span> z hz => ⟨mem_univ _, add_nonneg hs hz.<span class="h1">2</span>⟩
+  pressure_smooth :=
+    hv.pressure_smooth.comp
+      (contDiff_fst.prodMk (contDiff_const.add contDiff_snd)).contDiffOn
+<span class="h2">      fun</span> z hz => ⟨mem_univ _, add_nonneg hs hz.<span class="h1">2</span>⟩
+  isOnePeriodic_velocity r hr := hv.isOnePeriodic_velocity (s + r) (add_nonneg hs hr)
+  isOnePeriodic_pressure r hr := hv.isOnePeriodic_pressure (s + r) (add_nonneg hs hr)</code></pre>
+<p class="small"><a href="#lean-MaxSpin">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>plane_iSup_spin_antitone</code></summary>
+<div class="target" id="decl-plane_iSup_spin_antitone"><pre class="shiki stmt"><code><span class="h3">/-- **In the plane, `sup_x |ω(x, t)|` is non-increasing in time**, for every `ν ≥ 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_iSup_spin_antitone</span> {nu s t : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) :
+    (⨆ x, |vorticity (v · t) x|) ≤ ⨆ x, |vorticity (v · s) x| := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_iSup_spin_antitone"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_iSup_spin_antitone"><code><span class="h2">  have</span> hslice_s : ContDiff ℝ ∞ (v · s) := contDiff_slice hv.velocity_smooth hs
+<span class="h2">  have</span> hbdd_s : BddAbove (range <span class="h2">fun</span> x => |vorticity (v · s) x|) :=
+    vorticity_bddAbove hslice_s (hv.isOnePeriodic_velocity s hs)
+<span class="h2">  have</span> hM0 : <span class="h1">0</span> ≤ ⨆ x, |vorticity (v · s) x| :=
+    (abs_nonneg _).trans (le_ciSup hbdd_s <span class="h1">0</span>)
+<span class="h2">  have</span> hpt : ∀ x, |vorticity (v · t) x| ≤ ⨆ y, |vorticity (v · s) y| :=
+    plane_max_spin_antitone hnu hs hst hM0 hv (<span class="h2">fun</span> x => le_ciSup hbdd_s x)
+  exact ciSup_le hpt</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-plane_max_spin_antitone" title="Lean lemma, proved here: plane_max_spin_antitone"><code>plane_max_spin_antitone</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-vorticity_bddAbove" title="Lean lemma, proved here: vorticity_bddAbove"><code>vorticity_bddAbove</code></button></p><p class="small"><a href="#lean-MaxSpin">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>plane_max_spin</code></summary>
+<div class="target" id="decl-plane_max_spin"><pre class="shiki stmt"><code><span class="h3">/-- **In the plane, the greatest spin never grows.** Take a smooth flow in the plane, without outside force, which</span>
+<span class="h3">repeats with period 1 in both directions. Its viscosity (friction) `ν` may be any number from 0 on. The *vorticity* `ω`</span>
+<span class="h3">says how fast the fluid spins at a place; its sign says in which sense. Let `m` and `M` be two numbers such that at some</span>
+<span class="h3">time `s` the spin is between `m` and `M` at every place. Then it is between `m` and `M` at every place and at every</span>
+<span class="h3">later time `t`.</span>
+
+<span class="h3">Think of the spin as a temperature. Friction spreads it out, as heat spreads: the hottest spot only cools, and the</span>
+<span class="h3">coldest only warms. Without friction the spin is only carried around with the fluid. At one single place it can still</span>
+<span class="h3">grow, when stronger spin arrives from elsewhere; so the bounds must hold everywhere at the time `s`.</span>
+
+<span class="h3">**In space this is false.** There a flow can stretch its own spin and make it stronger. Our own test has an exact flow</span>
+<span class="h3">without friction whose spin grows beyond every bound: `stretch_spin` in `LeanBoard/HeightIndep/Test.lean`.</span>
+
+<span class="h3">The theorem speaks about a given flow for all times. It does not say that there is one. Two other theorems</span>
+<span class="h3">say that: `plane_global_regularity` for `ν > 0`, and `euler_plane_global` for `ν = 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_max_spin</span> {nu : ℝ} (hnu : <span class="h1">0</span> ≤ nu) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>}
+    {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) {s t : ℝ} (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t) {m M : ℝ}
+    (h : ∀ x, m ≤ vorticity (v · s) x ∧ vorticity (v · s) x ≤ M) :
+    ∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_max_spin"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_max_spin"><code>  intro x
+<span class="h2">  have</span> h1 := PlaneSpin.plane_spin_range_preserved hnu ((h <span class="h1">0</span>).<span class="h1">1</span>.trans (h <span class="h1">0</span>).<span class="h1">2</span>) (PlaneSpin.nsPeriodic_shift hs hv) h
+    (t - s) (sub_nonneg.<span class="h1">2</span> hst) x
+  simpa only [add_sub_cancel] <span class="h2">using</span> h1</code></pre>
+</div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Everywhere, and not at one place <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>The bounds must hold at every place at the time <math><mi>s</mi></math>. A bound at one place is not kept, because stronger spin can arrive from elsewhere.</p>
+<p>The picture shows layers that a wind carries across. At the place of the dots the spin goes from the lowest value to the highest in half a unit of time. Still no value ever leaves the band. The same flow without friction is <button type="button" class="ref" popovertarget="pv-ref-paper-plane-spin-attack" title="Paper or source: Three hostile tests, in Lean">a test in Lean</button>: there the spin at one place goes from <math><mrow><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mi>π</mi></mrow></math> to <math><mrow><mn>2</mn><mi>π</mi></mrow></math>.</p><figure><svg viewBox="0 0 300 172" role="img" aria-label="The spin across the layers at two times. At the time 0 it is a wave between −2π and 2π, and lowest at the left edge. At the time ½ the wave has moved by half its length and is lower: it stays between -5.2 and 5.2. At the left edge the spin has gone from the lowest value to the highest.">
+<g class="arrow"><path d="M40 150 V12 M40 84 H234"/></g>
+<g class="arrow dashed"><path d="M40 24 H226 M40 144 H226"/></g>
+<g class="arrow"><path d="M40 144 L41.9 143.9 L43.7 143.5 L45.6 142.9 L47.4 142.1 L49.3 141.1 L51.2 139.8 L53 138.3 L54.9 136.6 L56.7 134.7 L58.6 132.5 L60.5 130.2 L62.3 127.7 L64.2 125.1 L66 122.2 L67.9 119.3 L69.8 116.1 L71.6 112.9 L73.5 109.5 L75.3 106.1 L77.2 102.5 L79.1 98.9 L80.9 95.2 L82.8 91.5 L84.6 87.8 L86.5 84 L88.4 80.2 L90.2 76.5 L92.1 72.8 L93.9 69.1 L95.8 65.5 L97.7 61.9 L99.5 58.5 L101.4 55.1 L103.2 51.9 L105.1 48.7 L107 45.8 L108.8 42.9 L110.7 40.3 L112.5 37.8 L114.4 35.5 L116.3 33.3 L118.1 31.4 L120 29.7 L121.8 28.2 L123.7 26.9 L125.6 25.9 L127.4 25.1 L129.3 24.5 L131.1 24.1 L133 24 L134.9 24.1 L136.7 24.5 L138.6 25.1 L140.4 25.9 L142.3 26.9 L144.2 28.2 L146 29.7 L147.9 31.4 L149.7 33.3 L151.6 35.5 L153.5 37.8 L155.3 40.3 L157.2 42.9 L159 45.8 L160.9 48.7 L162.8 51.9 L164.6 55.1 L166.5 58.5 L168.3 61.9 L170.2 65.5 L172.1 69.1 L173.9 72.8 L175.8 76.5 L177.6 80.2 L179.5 84 L181.4 87.8 L183.2 91.5 L185.1 95.2 L186.9 98.9 L188.8 102.5 L190.7 106.1 L192.5 109.5 L194.4 112.9 L196.2 116.1 L198.1 119.3 L200 122.2 L201.8 125.1 L203.7 127.7 L205.5 130.2 L207.4 132.5 L209.3 134.7 L211.1 136.6 L213 138.3 L214.8 139.8 L216.7 141.1 L218.6 142.1 L220.4 142.9 L222.3 143.5 L224.1 143.9 L226 144"/></g>
+<g class="arrow"><path d="M40 34.7 L41.9 34.8 L43.7 35.1 L45.6 35.6 L47.4 36.3 L49.3 37.2 L51.2 38.2 L53 39.4 L54.9 40.8 L56.7 42.4 L58.6 44.2 L60.5 46.1 L62.3 48.1 L64.2 50.3 L66 52.6 L67.9 55.1 L69.8 57.6 L71.6 60.3 L73.5 63 L75.3 65.9 L77.2 68.8 L79.1 71.8 L80.9 74.8 L82.8 77.8 L84.6 80.9 L86.5 84 L88.4 87.1 L90.2 90.2 L92.1 93.2 L93.9 96.2 L95.8 99.2 L97.7 102.1 L99.5 105 L101.4 107.7 L103.2 110.4 L105.1 112.9 L107 115.4 L108.8 117.7 L110.7 119.9 L112.5 121.9 L114.4 123.8 L116.3 125.6 L118.1 127.2 L120 128.6 L121.8 129.8 L123.7 130.8 L125.6 131.7 L127.4 132.4 L129.3 132.9 L131.1 133.2 L133 133.3 L134.9 133.2 L136.7 132.9 L138.6 132.4 L140.4 131.7 L142.3 130.8 L144.2 129.8 L146 128.6 L147.9 127.2 L149.7 125.6 L151.6 123.8 L153.5 121.9 L155.3 119.9 L157.2 117.7 L159 115.4 L160.9 112.9 L162.8 110.4 L164.6 107.7 L166.5 105 L168.3 102.1 L170.2 99.2 L172.1 96.2 L173.9 93.2 L175.8 90.2 L177.6 87.1 L179.5 84 L181.4 80.9 L183.2 77.8 L185.1 74.8 L186.9 71.8 L188.8 68.8 L190.7 65.9 L192.5 63 L194.4 60.3 L196.2 57.6 L198.1 55.1 L200 52.6 L201.8 50.3 L203.7 48.1 L205.5 46.1 L207.4 44.2 L209.3 42.4 L211.1 40.8 L213 39.4 L214.8 38.2 L216.7 37.2 L218.6 36.3 L220.4 35.6 L222.3 35.1 L224.1 34.8 L226 34.7"/></g>
+<g class="dot"><circle cx="40" cy="144" r="4"/></g>
+<g class="dot"><circle cx="40" cy="34.7" r="4"/></g>
+<text x="32" y="28" text-anchor="end">2π</text><text x="32" y="148" text-anchor="end">−2π</text><text x="32" y="88" text-anchor="end">0</text>
+<text x="236" y="148">t = 0</text><text x="236" y="38.7">t = ½</text><text x="133" y="164" text-anchor="middle">across the layers</text>
+</svg>
+<figcaption>An exact flow, computed from its formula: layers with viscosity 1/100, carried across by a wind of speed 1. All values stay between the dashed lines, and the greatest falls from 6.28 to 5.16. But at the place of the dots the spin goes from the lowest value to the highest.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-6"><h3>The total squared spin <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>Friction lets one more number fall: <button type="button" class="ref" popovertarget="pv-ref-paper-ns-enstrophy-plane" title="Paper or source: In the plane, the total spin never grows">the total squared spin</button> over one box never grows. Without friction it stays exactly the same. <button type="button" class="ref" popovertarget="pv-ref-paper-plane-spin-total" title="Paper or source: The total squared spin is kept, in Lean">Antigravity proved this in Lean</button> for flows that repeat, and Claude found no gap in it. Tau Ceti had it before for flows in the whole plane.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-7"><h3>In space it is false <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<p>In space the spin is an arrow, and the equation has one more term. The flow can stretch its own lines of spin, and stretching makes the spin stronger. <button type="button" class="ref" popovertarget="pv-ref-paper-plane-spin-attack" title="Paper or source: Three hostile tests, in Lean">A test in Lean</button> shows it with an exact flow without friction. Take any bound for its spin at the start: at some later time the spin is above it. At one point it is at least <math><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>t</mi></mrow></math> at the time <math><mi>t</mi></math>.</p>
+<p>Growing is not yet breaking down. That flow is smooth for ever, as <button type="button" class="ref" popovertarget="pv-ref-paper-ns-space-same-height" title="Paper or source: The same at every height">every flow that is the same at every height</button>. But this is why the proof for the plane does not carry over to space.</p>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 09:30 UTC</td><td>No gaps of its own left in <code>MaxSpin</code></td><td><a href="https://github.com/8007342/lean/commit/a57ec03aaf87d2745633fa36c9960b88ba7e6d59">a57ec03</a></td></tr>
+<tr><td>27 December 2026, 09:40 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/0fa0dc6c30627ca3207e72f720ad125de015b96e">0fa0dc6</a></td></tr>
+<tr><td>27 December 2026, 09:40 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/0fa0dc6c30627ca3207e72f720ad125de015b96e">0fa0dc6</a></td></tr>
+<tr><td>27 December 2026, 09:41 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/99afe45e69711bdfca65af3a90ebe32549353a58">99afe45</a></td></tr>
+<tr><td>27 December 2026, 10:04 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/b524011c7563f99b8550b2d75d0bd575b0687b73">b524011</a></td></tr>
+</tbody></table></div>
+<p>The statement and the first version of the proof arrive in the same commit. The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The proposal, with the parts that others had, written before the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md">research/lean/flow-candidates.md</a>.</span></li>
+<li>The search in two more projects, made with the proof. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/plane-spin-prior-art.md">research/lean/plane-spin-prior-art.md</a>.</span></li>
+<li>An attack on the proof by Claude, an AI of another make than the prover. It found no gap. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/plane-spin-attack.md">research/lean/plane-spin-attack.md</a>.</span></li>
+<li>Who did what, the earlier proofs, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/ns-plane-max-spin/README.md">lean/journal/ns-plane-max-spin/README.md</a>.</span></li>
+<li>A test: sliding layers, with friction and without. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/Test.lean">lean/LeanBoard/PlaneSpin/Test.lean</a>.</span></li>
+<li>Three hostile tests: carried spin, a negative viscosity, and space. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/Attack.lean">lean/LeanBoard/PlaneSpin/Attack.lean</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The trusted statement was written after the proof, not before.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-part">Partly proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Proved by Antigravity (Google), an AI. Claude, an AI of another make, attacked the proof on 27 December 2026 and found no gap. It added three tests, because the first one did not test the carrying. Claude also wrote the statement, after the proof. The proof uses the equation of the spin, which subagents of Claude had proved for an earlier theorem. It also uses a rule on greatest values, by Antigravity, from another one. A subagent of Claude wrote this page. We did not use the code named here.</p>
+<p><strong>Elsewhere.</strong> Others had parts of this in Lean before us. Tau Ceti treats flows in the plane without friction, in a file of 1 December 2026. There each particle keeps its spin, so the greatest size of the spin is kept too. The flow need not repeat. Flows that repeat are covered as well, on any finite stretch of time; we argue this on paper. The collection open-math-agents has a proof credited to longvvy, dated 18 December 2026. It is about flows in space that repeat and are the same at every height, with viscosity 1. A flow in the plane is a special case. Its theorem says that some number bounds the upright spin. Its proof takes the greatest size at the start as this number. New units give every other viscosity above 0, again on paper. So ours adds little: one statement for every viscosity from 0 on, for both ends of the range, and for any two times. We found no such statement on 27 December 2026. We searched the text of public Lean projects, and the web. The data of the Palomar registry could not be opened. The projects Toromi and A pulso, by Adam Hyland, bound the total squared spin, and not the greatest spin. We read the two files named here in the source. We built none of the code.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L216">Tau Ceti: each particle keeps its spin</a>. Lean, Apache-2.0, 1 December 2026. Without friction. The greatest size is in the theorem eLpNorm_scalarVorticity_eq, in the same file. We read both and did not build them.</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H2.R1.H1.R1.H1.lean#L332">open-math-agents: a bound for the upright spin</a>. Lean, credited to longvvy, 18 December 2026, for viscosity 1. The step is the lemma called bound. We read it and did not build it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/plane-spin-attack.md">The attack, by Claude</a>. What was tried, and three added tests. Verdict: it stands.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/flow-candidates.md">Our search</a>. Row C of the table. It names what others had before we proved it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Vorticity">Vorticity on Wikipedia</a>. The definition, and the equation in the plane. Read in part.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-PlaneMaxSpin"><p class="small"><a href="/blob/06b03883a1a4d525d19824997ebfda8982b1da49.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Vorticity
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: in the plane, the greatest spin never grows</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.</span>
+<span class="h3">Known mathematics: the maximum principle for the vorticity equation in the plane. Known in Lean too, in other forms: Tau</span>
+<span class="h3">Ceti (https://github.com/TauCetiProject/TauCeti) has the case without friction in the whole plane, and open-math-agents</span>
+<span class="h3">uses such a bound inside a proof for viscosity 1. Here it is stated for flows that repeat, for every viscosity `ν ≥ 0`.</span>
+<span class="h3">It is about the plane, so it is not the prize problem, which is about space.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-Vorticity"><p class="small"><a href="/blob/97b0ea9a411498450ebc12b38be2b47dc7bb1f90.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.ClayNavierStokes
+
+<span class="h3">/-!</span>
+<span class="h3"># Definition: the vorticity of a flow in the plane</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Written for this project.</span>
+<span class="h3">Lean's derivative is 0 where a function has none, so this means what it should only for differentiable flows.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-PlaneMaxSpin"><p class="small"><a href="/blob/eb29dbd73b3ff1631bb747ba4eacdf71f815cca5.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Vorticity
+<span class="h2">import</span> LeanBoard.PlaneSpin.MaxSpin
+
+<span class="h3">/-!</span>
+<span class="h3"># In the plane, the greatest spin never grows</span>
+
+<span class="h3">The proof is by Antigravity (Google), in `LeanBoard/PlaneSpin/MaxSpin.lean`. In the plane, the spin solves</span>
+<span class="h3">`∂ₜω + (v · ∇)ω = ν Δω`, with no term that could make it stronger. So the square of `ω - c`, where `c` is the middle</span>
+<span class="h3">between `m` and `M`, obeys a maximum principle. Here we only start the clock at the time `s` instead of 0.</span>
+<span class="h3">Claude (Anthropic) attacked the proof; the hostile tests are in `LeanBoard/PlaneSpin/Attack.lean`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> LeanBoard
+
+<span class="h2">namespace</span> ClayNavierStokes</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-plane_max_spin" title="Lean lemma, proved here: plane_max_spin"><code>plane_max_spin</code></button>, shown in full in step 4.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ClayNavierStokes</code></pre></div></details>
+<details class="file"><summary>Lemma laplacian_sq_2d <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-MaxSpin"><p class="small"><a href="/blob/ca72ec1566edb8b130a5eb4ea549aa75561d88ab.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> Mathlib
+<span class="h2">import</span> LeanBoard.Proofs.Enstrophy.Equation
+<span class="h2">import</span> LeanBoard.HeightIndep.MaxPrinciple
+<span class="h2">import</span> LeanBoard.BKM.Calculus
+
+<span class="h3">/-!</span>
+<span class="h3"># In the plane, the greatest spin never grows (`ν ≥ 0`)</span>
+
+<span class="h3">Row C of `research/lean/flow-candidates.md`: for every smooth periodic 2D flow solving the</span>
+<span class="h3">unforced Navier–Stokes (`nu > 0`) or Euler (`nu = 0`) equations, the vorticity satisfies</span>
+<span class="h3">`∂ₜω + (v · ∇)ω = ν Δω` (`ClayNavierStokes.vorticity_equation`). Applying the 2D parabolic</span>
+<span class="h3">maximum principle (`LeanBoard.HeightIndep.parabolic_max_principle_torus2`) to `(ω - c)²`</span>
+<span class="h3">shows that the range of the vorticity cannot widen, and in particular `sup_x |ω(x, t)|` is</span>
+<span class="h3">non-increasing in time for every `nu ≥ 0`.</span>
+<span class="h3">-/</span>
+
+<span class="h2">open</span> Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.HeightIndep
+<span class="h2">open</span><span class="h2"> scoped</span> ContDiff Laplacian
+
+<span class="h2">namespace</span> LeanBoard.PlaneSpin
+
+<span class="h3">/-! ### Calculus helpers -/</span></code></pre>
+<details class="decl" open><summary>Lean statement: <code>partialD_sub_const</code></summary>
+<div class="target" id="decl-partialD_sub_const"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> lemma</span><span class="h4"> partialD_sub_const</span> {g : Space <span class="h1">2</span> → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (j : Fin <span class="h1">2</span>) :
+    partialD j (<span class="h2">fun</span> y => g y - c) = partialD j g := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_sub_const"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_sub_const"><code><span class="h2">  have</span> := partialD_sub (hg.of_le (<span class="h2">by</span> simp)) (contDiff_const (c := c)) j
+  funext x
+<span class="h2">  have</span> hx := congrFun this x
+  simpa [partialD] <span class="h2">using</span> hx</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>laplacian_sub_const</code></summary>
+<div class="target" id="decl-laplacian_sub_const"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> lemma</span><span class="h4"> laplacian_sub_const</span> {g : Space <span class="h1">2</span> → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (x : Space <span class="h1">2</span>) :
+    Δ (<span class="h2">fun</span> y => g y - c) x = Δ g x := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 4 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-laplacian_sub_const"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of laplacian_sub_const"><code><span class="h2">  have</span> h1 : ContDiff ℝ <span class="h1">2</span> (<span class="h2">fun</span> y => g y - c) := (hg.sub contDiff_const).of_le (<span class="h2">by</span> simp)
+<span class="h2">  have</span> h2 : ContDiff ℝ <span class="h1">2</span> g := hg.of_le (<span class="h2">by</span> simp)
+  rw [laplacian_eq_partialD h1, laplacian_eq_partialD h2,
+    partialD_sub_const hg c <span class="h1">0</span>, partialD_sub_const hg c <span class="h1">1</span>]</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD_sub_const" title="Lean lemma, proved here: partialD_sub_const"><code>partialD_sub_const</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>partialD_sq_eq</code></summary>
+<div class="target" id="decl-partialD_sq_eq"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> lemma</span><span class="h4"> partialD_sq_eq</span> {g : Space <span class="h1">2</span> → ℝ} (hg : ContDiff ℝ ∞ g) (j : Fin <span class="h1">2</span>) :
+    partialD j (<span class="h2">fun</span> y => g y ^ <span class="h1">2</span>) = <span class="h2">fun</span> y => <span class="h1">2</span> * g y * partialD j g y := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-partialD_sq_eq"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of partialD_sq_eq"><code>  funext y
+<span class="h2">  have</span> h := partialD_mul (hg.of_le (<span class="h2">by</span> simp)) (hg.of_le (<span class="h2">by</span> simp)) j y
+<span class="h2">  have</span> hsq : (<span class="h2">fun</span> z => g z ^ <span class="h1">2</span>) = <span class="h2">fun</span> z => g z * g z := funext <span class="h2">fun</span> z => sq (g z)
+  rw [hsq, h]
+  ring</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>laplacian_sq_2d</code></summary>
+<div class="target" id="decl-laplacian_sq_2d"><pre class="shiki stmt"><code><span class="h3">/-- The Laplacian of the square of a smooth scalar field on `ℝ²`. -/</span>
+<span class="h2">lemma</span><span class="h4"> laplacian_sq_2d</span> {g : Space <span class="h1">2</span> → ℝ} (hg : ContDiff ℝ ∞ g) (x : Space <span class="h1">2</span>) :
+    Δ (<span class="h2">fun</span> y => g y ^ <span class="h1">2</span>) x =
+<span class="h1">      2</span> * g x * Δ g x + <span class="h1">2</span> * (partialD <span class="h1">0</span> g x ^ <span class="h1">2</span> + partialD <span class="h1">1</span> g x ^ <span class="h1">2</span>) := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 17 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-laplacian_sq_2d"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of laplacian_sq_2d"><code><span class="h2">  have</span> hg2 : ContDiff ℝ <span class="h1">2</span> g := hg.of_le (<span class="h2">by</span> simp)
+<span class="h2">  have</span> hsq2 : ContDiff ℝ <span class="h1">2</span> (<span class="h2">fun</span> y => g y ^ <span class="h1">2</span>) := (hg.pow <span class="h1">2</span>).of_le (<span class="h2">by</span> simp)
+<span class="h2">  have</span> hstep : ∀ j : Fin <span class="h1">2</span>, partialD j (partialD j (<span class="h2">fun</span> y => g y ^ <span class="h1">2</span>)) x =
+<span class="h1">      2</span> * g x * partialD j (partialD j g) x + <span class="h1">2</span> * partialD j g x ^ <span class="h1">2</span> := <span class="h2">fun</span> j => <span class="h2">by</span>
+    rw [partialD_sq_eq hg j]
+<span class="h2">    have</span> h2g : ContDiff ℝ <span class="h1">1</span> (<span class="h2">fun</span> y => <span class="h1">2</span> * g y) := (contDiff_const.mul hg).of_le (<span class="h2">by</span> simp)
+<span class="h2">    have</span> hdg : ContDiff ℝ <span class="h1">1</span> (partialD j g) := contDiff_partialD hg (<span class="h2">by</span> simp) j
+<span class="h2">    have</span> hm := partialD_mul h2g hdg j x
+<span class="h2">    have</span> hd2g : partialD j (<span class="h2">fun</span> y => <span class="h1">2</span> * g y) x = <span class="h1">2</span> * partialD j g x := <span class="h2">by</span>
+      rw [partialD_mul contDiff_const (hg.of_le (<span class="h2">by</span> simp)) j x]
+      simp [partialD]
+    rw [hm, hd2g]
+    ring
+  rw [laplacian_eq_partialD hsq2, laplacian_eq_partialD hg2]
+  dsimp only
+  rw [hstep <span class="h1">0</span>, hstep <span class="h1">1</span>]
+  ring</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-partialD_sq_eq" title="Lean lemma, proved here: partialD_sq_eq"><code>partialD_sq_eq</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>fderiv_sq_sub_const</code></summary>
+<div class="target" id="decl-fderiv_sq_sub_const"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> lemma</span><span class="h4"> fderiv_sq_sub_const</span> {g : Space <span class="h1">2</span> → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (y d : Space <span class="h1">2</span>) :
+    fderiv ℝ (<span class="h2">fun</span> z => (g z - c) ^ <span class="h1">2</span>) y d = <span class="h1">2</span> * (g y - c) * fderiv ℝ g y d := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 7 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-fderiv_sq_sub_const"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of fderiv_sq_sub_const"><code><span class="h2">  have</span> hd : HasFDerivAt (<span class="h2">fun</span> z => g z - c) (fderiv ℝ g y) y :=
+    (hg.differentiable (<span class="h2">by</span> simp) y).hasFDerivAt.sub_const c
+<span class="h2">  have</span> hmul := (hd.fun_mul hd).fderiv
+<span class="h2">  have</span> hsq : (<span class="h2">fun</span> z => (g z - c) ^ <span class="h1">2</span>) = <span class="h2">fun</span> z => (g z - c) * (g z - c) := funext <span class="h2">fun</span> z => sq _
+  rw [hsq, hmul]
+  change (g y - c) * fderiv ℝ g y d + (g y - c) * fderiv ℝ g y d = _
+  ring</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>deriv_sq_sub_const</code></summary>
+<div class="target" id="decl-deriv_sq_sub_const"><pre class="shiki stmt"><code><span class="h2">private</span><span class="h2"> lemma</span><span class="h4"> deriv_sq_sub_const</span> {g : ℝ → ℝ} {c s : ℝ} (hg : DifferentiableAt ℝ g s) :
+    deriv (<span class="h2">fun</span> r => (g r - c) ^ <span class="h1">2</span>) s = <span class="h1">2</span> * (g s - c) * deriv g s := <span class="h2">by</span></code></pre>
+<details class="pf"><summary>Lean proof, 5 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-deriv_sq_sub_const"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of deriv_sq_sub_const"><code><span class="h2">  have</span> hd : HasDerivAt (<span class="h2">fun</span> r => g r - c) (deriv g s) s := hg.hasDerivAt.sub_const c
+<span class="h2">  have</span> hmul := (hd.fun_mul hd).deriv
+<span class="h2">  have</span> hsq : (<span class="h2">fun</span> r => (g r - c) ^ <span class="h1">2</span>) = <span class="h2">fun</span> r => (g r - c) * (g r - c) := funext <span class="h2">fun</span> r => sq _
+  rw [hsq, hmul]
+  ring</code></pre>
+</div></details></div></details>
+<pre class="shiki stmt"><code><span class="h3">/-! ### Shifted vorticity bound via the 2D parabolic maximum principle -/</span></code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-vorticity_shifted_bound" title="Lean lemma, proved here: vorticity_shifted_bound"><code>vorticity_shifted_bound</code></button>, shown in full in step 3.</p>
+<pre class="shiki stmt"><code><span class="h3">/-! ### Main theorems -/</span></code></pre>
+<details class="decl" open><summary>Lean statement: <code>plane_max_spin_le</code></summary>
+<div class="target" id="decl-plane_max_spin_le"><pre class="shiki stmt"><code><span class="h3">/-- **Row C:** In the plane, the maximum spin never exceeds its initial bound, for every `ν ≥ 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_max_spin_le</span> {nu M : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hM : <span class="h1">0</span> ≤ M)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p)
+    (h0 : ∀ x, |vorticity u₀ x| ≤ M) :
+    ∀ t ≥ <span class="h1">0</span>, ∀ x, |vorticity (v · t) x| ≤ M := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_max_spin_le"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_max_spin_le"><code>  simpa <span class="h2">using</span> vorticity_shifted_bound hnu hM hv (c := <span class="h1">0</span>) (<span class="h2">by</span> simpa <span class="h2">using</span> h0)</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity_shifted_bound" title="Lean lemma, proved here: vorticity_shifted_bound"><code>vorticity_shifted_bound</code></button></p></div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-plane_spin_range_preserved" title="Lean lemma, proved here: plane_spin_range_preserved"><code>plane_spin_range_preserved</code></button>, shown in full in step 3.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-nsPeriodic_shift" title="Lean lemma, proved here: nsPeriodic_shift"><code>nsPeriodic_shift</code></button>, shown in full in step 4.</p>
+<details class="decl" open><summary>Lean statement: <code>plane_max_spin_antitone</code></summary>
+<div class="target" id="decl-plane_max_spin_antitone"><pre class="shiki stmt"><code><span class="h3">/-- Any uniform bound on `|ω|` at time `s ≥ 0` continues to hold at every later time `t ≥ s`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_max_spin_antitone</span> {nu s t M : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (hs : <span class="h1">0</span> ≤ s) (hst : s ≤ t)
+    (hM : <span class="h1">0</span> ≤ M) {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p)
+    (hω : ∀ x, |vorticity (v · s) x| ≤ M) :
+    ∀ x, |vorticity (v · t) x| ≤ M := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_max_spin_antitone"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_max_spin_antitone"><code><span class="h2">  have</span> h := plane_max_spin_le hnu hM (nsPeriodic_shift hs hv) hω (t - s) (<span class="h2">by</span> linarith)
+  intro x
+  simpa [add_sub_cancel] <span class="h2">using</span> h x</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-plane_max_spin_le" title="Lean lemma, proved here: plane_max_spin_le"><code>plane_max_spin_le</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-nsPeriodic_shift" title="Lean lemma, proved here: nsPeriodic_shift"><code>nsPeriodic_shift</code></button></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>vorticity_bddAbove</code></summary>
+<div class="target" id="decl-vorticity_bddAbove"><pre class="shiki stmt"><code><span class="h3">/-- The vorticity magnitude of a smooth periodic 2D vector field is bounded above. -/</span>
+<span class="h2">theorem</span><span class="h4"> vorticity_bddAbove</span> {u : Space <span class="h1">2</span> → Space <span class="h1">2</span>} (hu : ContDiff ℝ ∞ u) (hp : IsOnePeriodic u) :
+    BddAbove (range <span class="h2">fun</span> x => |vorticity u x|) := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 8 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-vorticity_bddAbove"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of vorticity_bddAbove"><code><span class="h2">  have</span> hcont : Continuous (vorticity u) := <span class="h2">by</span>
+    rw [vorticity_eq (hu.of_le (<span class="h2">by</span> simp))]
+<span class="h2">    have</span> hc : ∀ i : Fin <span class="h1">2</span>, ContDiff ℝ ∞ (<span class="h2">fun</span> y => u y i) := <span class="h2">fun</span> i =>
+      (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff.comp hu
+    exact ((contDiff_partialD (m := ∞) (hc <span class="h1">1</span>) (<span class="h2">by</span> simp) <span class="h1">0</span>).continuous).sub
+      ((contDiff_partialD (m := ∞) (hc <span class="h1">0</span>) (<span class="h2">by</span> simp) <span class="h1">1</span>).continuous)
+  obtain ⟨A, -, hA⟩ := LeanBoard.BKM.exists_bound hcont hp.vorticity
+  exact ⟨A, <span class="h2">by</span> rintro _ ⟨x, rfl⟩; simpa [Real.norm_eq_abs] <span class="h2">using</span> hA x⟩</code></pre>
+</div></details></div></details>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-plane_iSup_spin_antitone" title="Lean lemma, proved here: plane_iSup_spin_antitone"><code>plane_iSup_spin_antitone</code></button>, shown in full in step 4.</p>
+<details class="decl" open><summary>Lean statement: <code>plane_iSup_spin_le_initial</code></summary>
+<div class="target" id="decl-plane_iSup_spin_le_initial"><pre class="shiki stmt"><code><span class="h3">/-- In particular, `sup_x |ω(x, t)| ≤ sup_x |ω(x, 0)|` for every `t ≥ 0` and every `ν ≥ 0`. -/</span>
+<span class="h2">theorem</span><span class="h4"> plane_iSup_spin_le_initial</span> {nu t : ℝ} (hnu : <span class="h1">0</span> ≤ nu) (ht : <span class="h1">0</span> ≤ t)
+    {u₀ : Space <span class="h1">2</span> → Space <span class="h1">2</span>} {v : Space <span class="h1">2</span> → ℝ → Space <span class="h1">2</span>} {p : Space <span class="h1">2</span> → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ <span class="h1">0</span> v p) :
+    (⨆ x, |vorticity (v · t) x|) ≤ ⨆ x, |vorticity u₀ x| := <span class="h2">by</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><details class="pf"><summary>Lean proof, 3 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-plane_iSup_spin_le_initial"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of plane_iSup_spin_le_initial"><code><span class="h2">  have</span> h := plane_iSup_spin_antitone hnu le_rfl ht hv
+<span class="h2">  have</span> heq : (v · <span class="h1">0</span>) = u₀ := funext hv.initial_condition
+  simpa [heq] <span class="h2">using</span> h</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-plane_iSup_spin_antitone" title="Lean lemma, proved here: plane_iSup_spin_antitone"><code>plane_iSup_spin_antitone</code></button></p></div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> LeanBoard.PlaneSpin</code></pre></div></details>
+<p id="other-files">This proof also rests on lemmas that stand on other pages:</p>
+<ul><li>1 file of <a href="/p/ns-space-spin/#lean">In space, a flow can only break down if its spin grows without bound</a>: <code>BKM/Calculus.lean</code></li>
+<li>1 file of <a href="/p/ns-space-same-height/#lean">In space, a flow that is the same at every height never breaks down</a>: <code>HeightIndep/MaxPrinciple.lean</code></li>
+<li>1 file of <a href="/p/ns-space-short-time/#lean">In space, a smooth flow stays smooth for a short time</a>: <code>NS3D/Defs.lean</code></li>
+<li>1 file of <a href="/p/ns-space-continuation/#lean">In space, a flow can only break down where its steepness has no bound</a>: <code>NS3D/TimeSet.lean</code></li></ul><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-vorticity" role="dialog" aria-labelledby="pv-decl-vorticity-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity-h" tabindex="-1" autofocus><code>vorticity</code></h3>
+<p>The vorticity <code>∂₁v₂ - ∂₂v₁</code> of a flow in the plane: how fast the fluid spins at a point.</p><pre class="plain stmt"><code>noncomputable def vorticity (v : Space 2 → Space 2) (x : Space 2) : ℝ :=
+  fderiv ℝ v x (EuclideanSpace.single 0 1) 1 - fderiv ℝ v x (EuclideanSpace.single 1 1) 0</code></pre>
+<p><a href="#decl-vorticity">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-tauceti-carried" role="dialog" aria-labelledby="pv-ref-paper-tauceti-carried-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-tauceti-carried" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-tauceti-carried-h" tabindex="-1" autofocus>Spin is carried along, in Tau Ceti</h3>
+
+<p>Lean theorems of 1 December 2026, for flows without friction in the plane. Each particle keeps its spin. So the greatest size of the spin is kept, and so is the total squared spin over the whole plane. We read them and did not build them. Our proof does not use them.</p><p><a href="https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/CauchyFormula.lean#L216" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-oma-spin" role="dialog" aria-labelledby="pv-ref-paper-oma-spin-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-oma-spin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-oma-spin-h" tabindex="-1" autofocus>A bound for the spin, in open-math-agents</h3>
+
+<p>A step of a larger Lean proof, credited to longvvy, 18 December 2026. The flows are in space, repeat, and are the same at every height, with viscosity <math><mn>1</mn></math>. The upright spin stays below its greatest size at the start. We read it and did not build it. Our proof does not use it.</p><p><a href="https://github.com/lefttosolve2/open-math-agents/blob/c4d0ce9696a0faac7f7ee4dafd91369f7966020a/proofs/NavierStokes.navier_stokes_existence_and_smoothness_periodic.R1.H2.R1.H1.R1.H1.lean#L332" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-plane-global" role="dialog" aria-labelledby="pv-ref-paper-ns-plane-global-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-plane-global" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-plane-global-h" tabindex="-1" autofocus>In the plane, a smooth flow can go on smoothly for ever</h3>
+
+<p>Another theorem of this site. For viscosity above <math><mn>0</mn></math> and no outside force, a smooth periodic start in the plane has a smooth periodic solution for all times.</p><p><a href="https://lean.tlatoani.net/p/ns-plane-global/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-plane-frictionless" role="dialog" aria-labelledby="pv-ref-paper-ns-plane-frictionless-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-plane-frictionless" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-plane-frictionless-h" tabindex="-1" autofocus>In the plane, also without friction</h3>
+
+<p>Another theorem of this site. For viscosity <math><mn>0</mn></math> and no outside force, a smooth periodic start in the plane has a smooth periodic solution for all times.</p><p><a href="https://lean.tlatoani.net/p/ns-plane-frictionless/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-enstrophy-plane" role="dialog" aria-labelledby="pv-ref-paper-ns-enstrophy-plane-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-enstrophy-plane" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-enstrophy-plane-h" tabindex="-1" autofocus>In the plane, the total spin never grows</h3>
+
+<p>Another theorem of this site. For viscosity <math><mn>0</mn></math> or more, the integral of <math><msup><mi>ω</mi><mn>2</mn></msup></math> over one box never grows. Its page shows where the equation of the spin comes from.</p><p><a href="https://lean.tlatoani.net/p/ns-enstrophy-plane/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-maximum-principle" role="dialog" aria-labelledby="pv-ref-maximum-principle-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-maximum-principle" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-maximum-principle-h" tabindex="-1" autofocus>The maximum principle</h3>
+
+<p>Look at the point where a quantity is largest. There its gradient is <math><mn>0</mn></math>, so the flow does not change it by carrying. Friction can only lower it there. So the largest value grows only as fast as the other terms push it.</p></div>
+<div popover class="pv" id="pv-decl-laplacian_sub_const" role="dialog" aria-labelledby="pv-decl-laplacian_sub_const-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-laplacian_sub_const" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-laplacian_sub_const-h" tabindex="-1" autofocus><code>laplacian_sub_const</code></h3>
+<pre class="plain stmt"><code>private lemma laplacian_sub_const {g : Space 2 → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (x : Space 2) :
+    Δ (fun y =&gt; g y - c) x = Δ g x := by</code></pre>
+<p><a href="#decl-laplacian_sub_const">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-laplacian_sq_2d" role="dialog" aria-labelledby="pv-decl-laplacian_sq_2d-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-laplacian_sq_2d" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-laplacian_sq_2d-h" tabindex="-1" autofocus><code>laplacian_sq_2d</code></h3>
+<p>The Laplacian of the square of a smooth scalar field on <code>ℝ²</code>.</p><pre class="plain stmt"><code>lemma laplacian_sq_2d {g : Space 2 → ℝ} (hg : ContDiff ℝ ∞ g) (x : Space 2) :
+    Δ (fun y =&gt; g y ^ 2) x =
+      2 * g x * Δ g x + 2 * (partialD 0 g x ^ 2 + partialD 1 g x ^ 2) := by</code></pre>
+<p><a href="#decl-laplacian_sq_2d">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-fderiv_sq_sub_const" role="dialog" aria-labelledby="pv-decl-fderiv_sq_sub_const-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-fderiv_sq_sub_const" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-fderiv_sq_sub_const-h" tabindex="-1" autofocus><code>fderiv_sq_sub_const</code></h3>
+<pre class="plain stmt"><code>private lemma fderiv_sq_sub_const {g : Space 2 → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (y d : Space 2) :
+    fderiv ℝ (fun z =&gt; (g z - c) ^ 2) y d = 2 * (g y - c) * fderiv ℝ g y d := by</code></pre>
+<p><a href="#decl-fderiv_sq_sub_const">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-deriv_sq_sub_const" role="dialog" aria-labelledby="pv-decl-deriv_sq_sub_const-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-deriv_sq_sub_const" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-deriv_sq_sub_const-h" tabindex="-1" autofocus><code>deriv_sq_sub_const</code></h3>
+<pre class="plain stmt"><code>private lemma deriv_sq_sub_const {g : ℝ → ℝ} {c s : ℝ} (hg : DifferentiableAt ℝ g s) :
+    deriv (fun r =&gt; (g r - c) ^ 2) s = 2 * (g s - c) * deriv g s := by</code></pre>
+<p><a href="#decl-deriv_sq_sub_const">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_shifted_bound" role="dialog" aria-labelledby="pv-decl-vorticity_shifted_bound-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_shifted_bound" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_shifted_bound-h" tabindex="-1" autofocus><code>vorticity_shifted_bound</code></h3>
+<p>For any <code>nu ≥ 0</code> and any center <code>c : ℝ</code>, if <code>|ω(x, 0) - c| ≤ M</code> everywhere, then <code>|ω(x, t) - c| ≤ M</code> for all <code>t ≥ 0</code> and all <code>x : Space 2</code>.</p><pre class="plain stmt"><code>theorem vorticity_shifted_bound {nu c M : ℝ} (hnu : 0 ≤ nu) (hM : 0 ≤ M)
+    {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)
+    (h0 : ∀ x, |vorticity u₀ x - c| ≤ M) :
+    ∀ t ≥ 0, ∀ x, |vorticity (v · t) x - c| ≤ M := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_shifted_bound">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-ref-paper-plane-spin-attack" role="dialog" aria-labelledby="pv-ref-paper-plane-spin-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-plane-spin-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-plane-spin-attack-h" tabindex="-1" autofocus>Three hostile tests, in Lean</h3>
+
+<p>Claude’s tests of Antigravity’s theorem. <code>drift_moves</code>: at one place the spin goes from the lowest value to the highest. <code>false_for_negative_viscosity</code>: the claim fails for <math><mrow><mi>ν</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow></math>. <code>false_in_space</code>: it fails in space. The file is not part of the proof.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/Attack.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-plane_max_spin_antitone" role="dialog" aria-labelledby="pv-decl-plane_max_spin_antitone-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-plane_max_spin_antitone" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-plane_max_spin_antitone-h" tabindex="-1" autofocus><code>plane_max_spin_antitone</code></h3>
+<p>Any uniform bound on <code>|ω|</code> at time <code>s ≥ 0</code> continues to hold at every later time <code>t ≥ s</code>.</p><pre class="plain stmt"><code>theorem plane_max_spin_antitone {nu s t M : ℝ} (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hst : s ≤ t)
+    (hM : 0 ≤ M) {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)
+    (hω : ∀ x, |vorticity (v · s) x| ≤ M) :
+    ∀ x, |vorticity (v · t) x| ≤ M := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-plane_max_spin_antitone">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-vorticity_bddAbove" role="dialog" aria-labelledby="pv-decl-vorticity_bddAbove-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-vorticity_bddAbove" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-vorticity_bddAbove-h" tabindex="-1" autofocus><code>vorticity_bddAbove</code></h3>
+<p>The vorticity magnitude of a smooth periodic 2D vector field is bounded above.</p><pre class="plain stmt"><code>theorem vorticity_bddAbove {u : Space 2 → Space 2} (hu : ContDiff ℝ ∞ u) (hp : IsOnePeriodic u) :
+    BddAbove (range fun x =&gt; |vorticity u x|) := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-vorticity_bddAbove">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-ref-paper-plane-spin-total" role="dialog" aria-labelledby="pv-ref-paper-plane-spin-total-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-plane-spin-total" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-plane-spin-total-h" tabindex="-1" autofocus>The total squared spin is kept, in Lean</h3>
+
+<p><code>plane_euler_enstrophy_conserved</code>, by Antigravity. For viscosity <math><mn>0</mn></math> and no outside force, the integral of <math><msup><mi>ω</mi><mn>2</mn></msup></math> over one box is the same at all times. Claude attacked it and found no gap. It added a test with a flow that really moves its spin: <code>drift_keeps_total</code>. The file is not part of the proof of this page.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PlaneSpin/EnstrophyConserved.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-ns-space-same-height" role="dialog" aria-labelledby="pv-ref-paper-ns-space-same-height-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-ns-space-same-height" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-ns-space-same-height-h" tabindex="-1" autofocus>The same at every height</h3>
+
+<p>Another theorem of this site. In space, a smooth periodic flow that does not depend on the height lasts for all times, with friction and without.</p><p><a href="https://lean.tlatoani.net/p/ns-space-same-height/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-plane_max_spin" role="dialog" aria-labelledby="pv-decl-plane_max_spin-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-plane_max_spin" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-plane_max_spin-h" tabindex="-1" autofocus><code>plane_max_spin</code></h3>
+<p>**In the plane, the greatest spin never grows.** Take a smooth flow in the plane, without outside force, which repeats with period 1 in both directions. Its viscosity (friction) <code>ν</code> may be any number from 0 on. The *vorticity* <code>ω</code> says how fast the fluid spins at a place; its sign says in which sense. Let <code>m</code> and <code>M</code> be two numbers such that at some time <code>s</code> the spin is between <code>m</code> and <code>M</code> at every place. Then it is between <code>m</code> and <code>M</code> at every place and at every later time <code>t</code>. Think of the spin as a temperature. Friction spreads it out, as heat spreads: the hottest spot only cools, and the coldest only warms. Without friction the spin is only carried around with the fluid. At one single place it can still grow, when stronger spin arrives from elsewhere; so the bounds must hold everywhere at the time <code>s</code>. **In space this is false.** There a flow can stretch its own spin and make it stronger. Our own test has an exact flow without friction whose spin grows beyond every bound: <code>stretch_spin</code> in <code>LeanBoard/HeightIndep/Test.lean</code>. The theorem speaks about a given flow for all times. It does not say that there is one. Two other theorems say that: <code>plane_global_regularity</code> for <code>ν &gt; 0</code>, and <code>euler_plane_global</code> for <code>ν = 0</code>.</p><pre class="plain stmt"><code>theorem plane_max_spin {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Space 2 → Space 2}
+    {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) {m M : ℝ}
+    (h : ∀ x, m ≤ vorticity (v · s) x ∧ vorticity (v · s) x ≤ M) :
+    ∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-plane_max_spin">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_sub_const" role="dialog" aria-labelledby="pv-decl-partialD_sub_const-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_sub_const" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_sub_const-h" tabindex="-1" autofocus><code>partialD_sub_const</code></h3>
+<pre class="plain stmt"><code>private lemma partialD_sub_const {g : Space 2 → ℝ} (hg : ContDiff ℝ ∞ g) (c : ℝ) (j : Fin 2) :
+    partialD j (fun y =&gt; g y - c) = partialD j g := by</code></pre>
+<p><a href="#decl-partialD_sub_const">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-partialD_sq_eq" role="dialog" aria-labelledby="pv-decl-partialD_sq_eq-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-partialD_sq_eq" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-partialD_sq_eq-h" tabindex="-1" autofocus><code>partialD_sq_eq</code></h3>
+<pre class="plain stmt"><code>private lemma partialD_sq_eq {g : Space 2 → ℝ} (hg : ContDiff ℝ ∞ g) (j : Fin 2) :
+    partialD j (fun y =&gt; g y ^ 2) = fun y =&gt; 2 * g y * partialD j g y := by</code></pre>
+<p><a href="#decl-partialD_sq_eq">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-plane_spin_range_preserved" role="dialog" aria-labelledby="pv-decl-plane_spin_range_preserved-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-plane_spin_range_preserved" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-plane_spin_range_preserved-h" tabindex="-1" autofocus><code>plane_spin_range_preserved</code></h3>
+<p>The full range <code>[m, M]</code> of the vorticity is preserved for all <code>t ≥ 0</code> and all <code>ν ≥ 0</code>.</p><pre class="plain stmt"><code>theorem plane_spin_range_preserved {nu m M : ℝ} (hnu : 0 ≤ nu) (hmM : m ≤ M)
+    {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)
+    (h0 : ∀ x, m ≤ vorticity u₀ x ∧ vorticity u₀ x ≤ M) :
+    ∀ t ≥ 0, ∀ x, m ≤ vorticity (v · t) x ∧ vorticity (v · t) x ≤ M := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-plane_spin_range_preserved">Full code, in step 3</a></p></div>
+<div popover class="pv" id="pv-decl-nsPeriodic_shift" role="dialog" aria-labelledby="pv-decl-nsPeriodic_shift-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-nsPeriodic_shift" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-nsPeriodic_shift-h" tabindex="-1" autofocus><code>nsPeriodic_shift</code></h3>
+<p>Shifting a global unforced periodic solution forward in time by <code>s ≥ 0</code>.</p><pre class="plain stmt"><code>theorem nsPeriodic_shift {nu s : ℝ} (hs : 0 ≤ s)
+    {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) :
+    NavierStokesExistenceAndSmoothnessPeriodic nu (v · s) 0
+      (fun x r =&gt; v x (s + r)) (fun x r =&gt; p x (s + r)) where
+  navier_stokes x r hr := by</code></pre>
+<p><a href="#decl-nsPeriodic_shift">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-plane_max_spin_le" role="dialog" aria-labelledby="pv-decl-plane_max_spin_le-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-plane_max_spin_le" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-plane_max_spin_le-h" tabindex="-1" autofocus><code>plane_max_spin_le</code></h3>
+<p>**Row C:** In the plane, the maximum spin never exceeds its initial bound, for every <code>ν ≥ 0</code>.</p><pre class="plain stmt"><code>theorem plane_max_spin_le {nu M : ℝ} (hnu : 0 ≤ nu) (hM : 0 ≤ M)
+    {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p)
+    (h0 : ∀ x, |vorticity u₀ x| ≤ M) :
+    ∀ t ≥ 0, ∀ x, |vorticity (v · t) x| ≤ M := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-plane_max_spin_le">Full code, in MaxSpin.lean</a></p></div>
+<div popover class="pv" id="pv-decl-plane_iSup_spin_antitone" role="dialog" aria-labelledby="pv-decl-plane_iSup_spin_antitone-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-plane_iSup_spin_antitone" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-plane_iSup_spin_antitone-h" tabindex="-1" autofocus><code>plane_iSup_spin_antitone</code></h3>
+<p>**In the plane, <code>sup_x |ω(x, t)|</code> is non-increasing in time**, for every <code>ν ≥ 0</code>.</p><pre class="plain stmt"><code>theorem plane_iSup_spin_antitone {nu s t : ℝ} (hnu : 0 ≤ nu) (hs : 0 ≤ s) (hst : s ≤ t)
+    {u₀ : Space 2 → Space 2} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ}
+    (hv : NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p) :
+    (⨆ x, |vorticity (v · t) x|) ≤ ⨆ x, |vorticity (v · s) x| := by</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-vorticity" title="Lean definition: vorticity"><code>vorticity</code></button></p><p><a href="#decl-plane_iSup_spin_antitone">Full code, in step 4</a></p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
