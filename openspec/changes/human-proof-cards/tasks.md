@@ -34,6 +34,7 @@
 - [x] 2b.16 Cards and pictures for the greatest spin in the plane: `spots`, `ranges`, `cools`, `carried`, `pulled`
 - [x] 2b.17 Cards and pictures for the film run backwards: `strips`, `turns`, `same`, `stirs`
 - [x] 2b.18 Cards and pictures for friction and the direction of time: `bars`, `fading`, `steady`, `squeeze`
+- [x] 2b.19 Cards and pictures for nearby starts: `pair`, `slopes`, `average`, `grows`, `later`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)
