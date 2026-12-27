@@ -299,8 +299,8 @@ theorem evalMode3_periodic (u : Mode3) : ClayNavierStokes.IsOnePeriodic (evalMod
   ext j
   rw [evalMode3_apply, evalMode3_apply, evalScalar3_periodic (fun k => u k j) x i]
 
-/-- **M11:** Reconstruct smooth 1-periodic 3D velocity and pressure on `ℝ³ × [0, T]` from limit modes. -/
-theorem reconstruct_local_solution3 {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
+/-- **M11** without a condition on `nu`: rapidly decaying modes that solve the equations give a smooth solution. -/
+theorem reconstruct_solution3 {nu T : ℝ} (hT : 0 < T)
     {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
     {m₀ : Mode3} (hm₀ : ∀ x, evalMode3 m₀ x = u₀ x)
     {vHat : ℝ → Mode3}
@@ -315,7 +315,6 @@ theorem reconstruct_local_solution3 {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
         ((nu : ℂ) * laplacianMode3 (vHat t) k i - lerayMode3 (advectMode3 (vHat t) (vHat t)) k i)
         (Icc 0 T) t) :
     ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p := by
-  have _ := hnu
   have hV : ∀ i, SmoothModes3 T fun t k => vHat t k i := smoothModes3_of_sobolev hv_smooth hv_dt
   have hR : ∀ t ∈ Icc 0 T, ∀ i, RapidScalar3 fun k => vHat t k i := fun t ht i => (hV i).rapid ht
   have hP := smoothModes3_pressureMode3 hT hV
@@ -340,5 +339,24 @@ theorem reconstruct_local_solution3 {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
   · exact (contDiffOn_re_evalScalar3 hT hP).congr fun _ _ => rfl
   · exact evalMode3_periodic (vHat t) x i
   · exact congrArg Complex.re (evalScalar3_periodic (pressureMode3 (vHat t)) x i)
+
+/-- **M11:** Reconstruct smooth 1-periodic 3D velocity and pressure on `ℝ³ × [0, T]` from limit modes. -/
+theorem reconstruct_local_solution3 {nu T : ℝ} (hnu : 0 < nu) (hT : 0 < T)
+    {u₀ : ClayNavierStokes.Space 3 → ClayNavierStokes.Space 3}
+    {m₀ : Mode3} (hm₀ : ∀ x, evalMode3 m₀ x = u₀ x)
+    {vHat : ℝ → Mode3}
+    (hv_reg : ∀ t ∈ Icc 0 T, RapidDecay3 (vHat t) ∧ IsRealMode3 (vHat t) ∧ IsDivFreeMode3 (vHat t))
+    (hv_init : vHat 0 = m₀)
+    (hv_smooth : ∀ k i, ContDiffOn ℝ ∞ (fun τ => vHat τ k i) (Icc 0 T))
+    (hv_dt : ∀ j m : ℕ, ∃ M : ℝ, ∀ t ∈ Icc 0 T,
+      MemH3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => vHat τ k i) (Icc 0 T) t) ∧
+      sobolevNormSq3 (m : ℝ) (fun k i => iteratedDerivWithin j (fun τ => vHat τ k i) (Icc 0 T) t) ≤ M)
+    (hv_ode : ∀ t ∈ Icc 0 T, ∀ k : Freq3, ∀ i : Fin 3,
+      HasDerivWithinAt (fun τ => vHat τ k i)
+        ((nu : ℂ) * laplacianMode3 (vHat t) k i - lerayMode3 (advectMode3 (vHat t) (vHat t)) k i)
+        (Icc 0 T) t) :
+    ∃ v p, LocalNavierStokesPeriodic nu T u₀ v p :=
+  have _ := hnu
+  reconstruct_solution3 hT hm₀ hv_reg hv_init hv_smooth hv_dt hv_ode
 
 end LeanBoard.NS3D

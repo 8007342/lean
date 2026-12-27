@@ -753,6 +753,103 @@
       }
     },
     {
+      "id": "ns-space-frictionless-short",
+      "title": "In space, a smooth flow without friction stays smooth for a short time",
+      "status": "statement",
+      "latex": "u_0 \\in C^\\infty(\\mathbb{R}^3;\\mathbb{R}^3) \\text{ periodic},\\ \\operatorname{div} u_0 = 0 \\implies \\exists\\, T > 0,\\ v, p \\in C^\\infty(\\mathbb{R}^3 \\times [0,T]) \\text{ periodic}:\\ \\partial_t v + (v\\cdot\\nabla)v = - \\nabla p,\\ \\operatorname{div} v = 0,\\ v(\\cdot,0) = u_0",
+      "source": "Known theorem; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/EulerSpaceShortTime.lean",
+      "notes": "Dimension 3, periodic flows, viscosity 0, no outside force: the Euler equations. The time T depends on the start, and no size is given. This is outside the Clay problem, which asks for viscosity above 0 and for all times. The definition of a solution is the one in the Clay statements of formal-conjectures, with a set of times in the place of all times.",
+      "decl": "ClayNavierStokes.euler_space_short_time",
+      "module": "EulerSpaceShortTime",
+      "plain": "Picture a fluid in space, in a pattern that repeats in every direction, box after box. It starts smoothly, nobody pushes it, and it has no friction at all. Then it stays smooth for a short time: its speed does not become infinite, and it does not change with a jump. How short that time is, the theorem does not say. From some starts the flow does not stay smooth for ever, if a recent proof is right. In November 2026 Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published a smooth, repeating start without friction whose flow breaks down.",
+      "known": "Known since the 1920s. A paper of 2026 credits Leon Lichtenstein and Nikolai Günther, for starts that are regular enough. We read that paper’s account, not theirs. How long the flow stays smooth is another question. In November 2026 Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published a smooth, repeating start without friction whose flow breaks down. Their proof in Lean is public in full. We read its statement and did not run the proof. In September 2026 OpenAI published a breakdown in all of space, for flows that do not repeat. All this is about fluids without friction. Clay’s problem asks for friction.",
+      "elsewhere": {
+        "formal": "exists",
+        "searched": "2026-12-27",
+        "text": "Two theorems in Benjamin Frohman’s Lean project give this theorem when they are put together. They are dated 31 October 2026, and both allow viscosity 0. One finds a common short time for flows with finitely many waves, the other passes to a smooth flow. He states the joined theorem only for viscosity above 0, and writes that he does not claim it for viscosity 0. We joined them on paper and did not build his code. Tau Ceti proves a short time for flows in all of space, in every dimension, for solutions of finite energy. We searched public code on GitHub by words, and not every file of the large libraries.",
+        "made": "Stated and proved here by AI agents, without use of the code named here. Claude and its subagents proved the bound that needs no friction. The way from the flow to waves, the passage to infinitely many waves and the way back are by Antigravity, from the theorem with friction. A subagent of Claude wrote this page.",
+        "links": [
+          {
+            "label": "periodic-ns-classical-continuation",
+            "url": "https://github.com/BenFrohman/periodic-ns-classical-continuation",
+            "note": "Lean, by Benjamin Frohman, Apache-2.0. The two theorems are periodicGalerkinUniformTime_of_gt’ and periodicGalerkinLimit_of_nonneg. We did not build it."
+          },
+          {
+            "label": "Tau Ceti: a short time without friction",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution/Euler.lean#L134",
+            "note": "Flows in all of space, of finite energy, in every dimension. Dated 23 December 2026. We read the statement in the source and did not build it."
+          },
+          {
+            "label": "A flow without friction that breaks down",
+            "url": "https://arxiv.org/abs/2611.26772",
+            "note": "Paper by Levent Alpöge, Tristan Buckmaster and Matei Coiculescu, 19 November 2026. We read its main theorem, and what it says about earlier work."
+          },
+          {
+            "label": "The Lean proof of that breakdown",
+            "url": "https://github.com/mcoiculescu/EulerBlowupPublic",
+            "note": "Flows in space that repeat, with viscosity 0 and no force. We read the statement and did not build the proof."
+          },
+          {
+            "label": "OpenAI: a breakdown in all of space",
+            "url": "https://github.com/openai/NavierStokesAndEuler",
+            "note": "Lean, viscosity 0 and no force. The start is smooth and is 0 far away. We read the statement and did not build it."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ns-plane-frictionless",
+      "title": "In the plane, a smooth flow without friction can go on smoothly for ever",
+      "status": "statement",
+      "latex": "u_0 \\in C^\\infty(\\mathbb{R}^2;\\mathbb{R}^2) \\text{ periodic},\\ \\operatorname{div} u_0 = 0 \\implies \\exists\\, v, p \\in C^\\infty(\\mathbb{R}^2 \\times [0,\\infty)) \\text{ periodic}:\\ \\partial_t v + (v\\cdot\\nabla)v = - \\nabla p,\\ \\operatorname{div} v = 0,\\ v(\\cdot,0) = u_0",
+      "source": "Known theorem (W. Wolibner, 1933, for flows of this kind); statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/EulerPlane.lean",
+      "notes": "Dimension 2 only, periodic flows, viscosity 0, no outside force: the Euler equations. This is outside the Clay problem, which asks for viscosity above 0 and dimension 3. Only the definition of a solution is the one in the Clay statements of formal-conjectures. It does not say that the solution is the only one; the entry on uniqueness does.",
+      "decl": "ClayNavierStokes.euler_plane_global",
+      "module": "EulerPlane",
+      "plain": "Picture a fluid that moves in a plane, in a pattern that repeats like the tiles of a floor. It starts smoothly, nobody pushes it, and it has no friction at all. Nothing calms such a flow. Still it can go on smoothly for ever: at no time does its speed become infinite or change with a jump. This is about the plane only. In space the same is not true for every start, if a proof published in November 2026 is right.",
+      "known": "Known since 1933, when Witold Wolibner proved that plane flows of a fluid without friction last for all time. We read the title and the record of his paper, and what later papers say about it, not the paper itself. The equations without friction are Leonhard Euler’s. Clay’s prize problem is another one: it asks for friction, and it is about space. In space without friction, Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published in November 2026 a smooth, repeating start without friction whose flow breaks down. Their Lean proof is public, and we did not run it.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "Two Lean projects proved close theorems before ours. Both treat the whole plane, with a flow whose spin dies out far away, instead of a flow that repeats. Matei Coiculescu’s is dated 22 October 2026: the spin is smooth, and 0 outside some circle. Jianuo Xu’s was published on 26 December 2026: the spin is smooth, and dies out fast. In both, the flow is smooth for all times. They do not contain our theorem, and ours does not contain them. For flows that repeat we found no other Lean proof. Other projects, Tau Ceti among them, have solutions in a weaker sense for rougher starts in the plane. We searched public code on GitHub by words, and read statements. We built none of it.",
+        "made": "Stated and proved here by AI agents. Claude and its subagents wrote the plan and proved its steps. The proof also uses steps that Antigravity had proved for flows with friction. A subagent of Claude wrote this page.",
+        "links": [
+          {
+            "label": "NonUniqueEuler, by Matei Coiculescu",
+            "url": "https://github.com/mcoiculescu/NonUniqueEuler/blob/b0deb9f061/lean/NonUniqueEuler/P/SmoothB/Smooth.lean#L74",
+            "note": "The theorem is exists_isSmoothSolAll. It is a step in a proof about rougher flows. Apache-2.0. We read the statement and did not build it."
+          },
+          {
+            "label": "log-euler-dini, by Jianuo Xu",
+            "url": "https://github.com/x-jn/log-euler-dini/blob/cd5d257b7b/LogEuler/Euler/Global.lean#L68",
+            "note": "The theorem is global_euler, in the whole plane. Its text says that OpenAI’s Codex wrote the code. We read the statement and did not build it."
+          },
+          {
+            "label": "Tau Ceti: plane flows with bounded spin",
+            "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Yudovich/Existence.lean#L660",
+            "note": "Weak solutions in the whole plane for all times, without friction. Dated 8 December 2026. We did not build it."
+          },
+          {
+            "label": "Euler_Nonuniqueness",
+            "url": "https://github.com/choi-hj1/Euler_Nonuniqueness",
+            "note": "Weak solutions in the whole plane, and a start with unbounded spin from which it claims two different ones. We did not build it."
+          },
+          {
+            "label": "Wolibner’s paper of 1933",
+            "url": "https://eudml.org/doc/168482",
+            "note": "The record of the paper, in French. Its title speaks of a plane flow of a perfect fluid for an infinitely long time. We did not read the paper."
+          },
+          {
+            "label": "A flow without friction that breaks down",
+            "url": "https://arxiv.org/abs/2611.26772",
+            "note": "Paper by Levent Alpöge, Tristan Buckmaster and Matei Coiculescu, 19 November 2026. We read its main theorem, and what it says about earlier work."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-sobolev-six",
       "title": "Sobolev’s inequality in space",
       "status": "statement",

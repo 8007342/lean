@@ -1,6 +1,6 @@
 {
   "about": "The part of the graph that Lean cannot give, written by hand. nodes: known results and problems that give our theorems their context (a Millennium problem is named by its id in lean/programme.json and needs no node). edges: from one of our theorems to a context node or to another of our theorems; none of them says that a proof uses anything. how: a key of kinds. why: one or two sentences, shown on the page. mathlib: plain names for Mathlib theorems; a theorem named here is always kept by tools/graph/make.lua.",
-  "written": "Written by Claude on 23 December 2026, and for ns-plane-global and the two ns-space theorems on 26 December. No person has reviewed it. Each linked page was opened that day.",
+  "written": "Written by Claude on 23 December 2026, and for the theorems on flows in the plane and in space on 26 and 27 December. No person has reviewed it. Each linked page was opened that day.",
   "kinds": {
     "step": "A textbook step towards",
     "case": "A part of",
@@ -44,6 +44,10 @@
     { "from": "ns-space-short-time", "to": "navier-stokes", "how": "compare", "why": "The same question for a short time, where the answer has been known for a long time. The problem is about all times, and this says nothing about them." },
     { "from": "ns-space-continuation", "to": "navier-stokes", "how": "compare", "why": "It says that a flow without force goes on while its total steepness stays bounded. Whether it always stays bounded is not settled, and this does not answer it." },
     { "from": "ns-space-slow", "to": "navier-stokes", "how": "compare", "why": "The same question for starts with little steepness only, where the answer has been known for a long time. The problem is about every start, and this says nothing about steeper ones." },
+    { "from": "ns-plane-frictionless", "to": "navier-stokes", "how": "subject", "why": "The same equations with viscosity 0, in the plane. The problem asks for viscosity above 0 and is about space, so this is outside of it." },
+    { "from": "ns-plane-global", "to": "ns-plane-frictionless", "how": "compare", "why": "The same claim without friction. Neither follows from the other: there the bound for all times comes from the vorticity, which the flow carries along." },
+    { "from": "ns-space-frictionless-short", "to": "navier-stokes", "how": "subject", "why": "The same equations with viscosity 0, for a short time. The problem asks for viscosity above 0 and is about all times, so this is outside of it." },
+    { "from": "ns-space-short-time", "to": "ns-space-frictionless-short", "how": "compare", "why": "The same claim without friction. Here friction helps with the bound. There the bound does without it, and uses more derivatives of the start." },
     { "from": "ns-periodic-uniqueness", "to": "navier-stokes", "how": "subject", "why": "It says that a smooth flow in a repeating box is the only one with its start. The problem asks whether such a flow exists for all time." },
     { "from": "ns-square-blowup", "to": "navier-stokes", "how": "subject", "why": "The simplest equation whose solution becomes infinite in finite time. It is a toy, and it is not about fluids." },
     { "from": "liouville-space", "to": "navier-stokes", "how": "subject", "why": "The equations fix the pressure only up to a harmonic function. In all of space, Liouville’s theorem makes that function constant if it is bounded." },

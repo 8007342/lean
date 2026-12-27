@@ -162,6 +162,42 @@
    "words": "Yes, for every ν > 0: take the start (ε sin 2πx₂, 0, 0) with a small ε > 0. Any allowed start will do, once it is slowed down enough.",
    "tests": [{"file": "LeanBoard/NS3D/SlowFlowTest.lean", "at": "theorem slow_not_const"}, {"file": "LeanBoard/NS3D/SlowFlowTest.lean", "at": "theorem slow_enough"}]
   },
+  "ns-plane-frictionless": {
+   "kind": "tested",
+   "words": "Yes: take the start (sin 2πx₂, sin 4πx₁). It has divergence 0 and period 1. It does not stay as it is: every solution from it is different from it at some later time.",
+   "tests": [
+    {
+     "file": "LeanBoard/Euler2D/Test.lean",
+     "at": "theorem cross_ok"
+    },
+    {
+     "file": "LeanBoard/Euler2D/Test.lean",
+     "at": "theorem cross_moves"
+    },
+    {
+     "file": "LeanBoard/Euler2D/Test.lean",
+     "at": "theorem cross_global"
+    }
+   ]
+  },
+  "ns-space-frictionless-short": {
+   "kind": "tested",
+   "words": "Yes: take the start (sin 2πx₂, sin 4πx₁, 0). It has divergence 0 and period 1. It does not stay as it is: every solution from it is different from it at some time up to T.",
+   "tests": [
+    {
+     "file": "LeanBoard/Euler2D/SpaceTest.lean",
+     "at": "theorem cross3_ok"
+    },
+    {
+     "file": "LeanBoard/Euler2D/SpaceTest.lean",
+     "at": "theorem cross3_moves"
+    },
+    {
+     "file": "LeanBoard/Euler2D/SpaceTest.lean",
+     "at": "theorem cross3_short"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."

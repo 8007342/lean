@@ -1124,6 +1124,89 @@
    ]
   },
   {
+   "id": "ns-plane-frictionless",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Euler equations in the plane",
+   "words": "Let $u_0 : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a velocity $v$ and a pressure $p$ on $\\mathbb{R}^2 \\times [0,\\infty)$, both smooth and both periodic in space with period 1 in each coordinate. They satisfy the Euler equations without force, and $v$ is $u_0$ at time 0.",
+   "bridge": "“Without friction” means that the viscosity $\\nu$ is 0. The statement uses the definition for the Navier–Stokes equations and puts 0 in the place of $\\nu$. Then the term $\\nu\\Delta v$ is 0, and Euler’s equations are left. “For ever” means that one velocity and one pressure are smooth on all of $\\mathbb{R}^2 \\times [0,\\infty)$.",
+   "shows": "What $v$ and $p$ satisfy, for all $x \\in \\mathbb{R}^2$ and $t \\ge 0$",
+   "tex": "\\partial_t v + (v\\cdot\\nabla)v = - \\nabla p,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
+   "lines": [
+    [
+     "theorem euler_plane_global {u₀ : Space 2 → Space 2} (hu₀ : InitialVelocityConditionPeriodic u₀) :",
+     "Let $u_0$ be a flow in the plane that is an allowed start: smooth, without divergence, and periodic with period 1 in both coordinates."
+    ],
+    [
+     "∃ v p,",
+     "Then there are a velocity $v$ and a pressure $p$. They may depend on $u_0$."
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v p",
+     "$(v,p)$ is a smooth periodic solution for all times $t \\ge 0$, with this start. The first `0` is the viscosity: there is no friction. The second `0` is the outside force: it is 0 everywhere and at all times."
+    ]
+   ],
+   "traps": [
+    "The two zeros mean different things. The first is the viscosity, the second the force.",
+    "The definition has “Navier–Stokes” in its name, and it asks nothing of the viscosity. With viscosity 0 its equation is Euler’s. Clay’s problem uses it only for viscosity above 0.",
+    "Despite its long name, `NavierStokesExistenceAndSmoothnessPeriodic` is only the condition of being a solution. That one exists is said by `∃ v p`.",
+    "For $t < 0$ nothing is claimed. At $t = 0$ the derivative in time is taken from the right.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It is outside Clay’s problem, which asks for viscosity above 0 and is about three dimensions. It says nothing about that problem.",
+    "It says nothing about space. In November 2026 Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published a smooth, repeating start without friction whose flow breaks down.",
+    "It does not follow from the theorem with friction, and that one does not follow from it.",
+    "It does not say that the solution is the only one. Another theorem here says so, also for viscosity 0.",
+    "It does not say how large the derivatives of $v$ can get. The bound in the proof grows very fast with the time.",
+    "The flow repeats in a box. Nothing is said about a flow in the whole plane that dies out far away, or about a fluid between walls.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures. The use with viscosity 0 is our own."
+   ]
+  },
+  {
+   "id": "ns-space-frictionless-short",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Euler equations in space",
+   "words": "Let $u_0 : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be smooth, without divergence, and periodic with period 1 in each coordinate. Then there are a time $T > 0$, a velocity $v$ and a pressure $p$. Both are smooth on $\\mathbb{R}^3 \\times [0,T]$ and periodic in space with period 1 in each coordinate. They satisfy the Euler equations without force for $0 \\le t \\le T$, and $v$ is $u_0$ at time 0.",
+   "bridge": "“Without friction” means that the viscosity $\\nu$ is 0. The statement puts 0 in the place of $\\nu$. Then the term $\\nu\\Delta v$ is 0, and Euler’s equations are left. “For a short time” means that there is some $T > 0$. It may depend on the start, and the theorem names no size for it.",
+   "shows": "What $v$ and $p$ satisfy, for all $x \\in \\mathbb{R}^3$ and $0 \\le t \\le T$",
+   "tex": "\\partial_t v + (v\\cdot\\nabla)v = - \\nabla p,\\qquad \\operatorname{div} v = 0,\\qquad v(\\cdot,0) = u_0",
+   "lines": [
+    [
+     "theorem euler_space_short_time {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) :",
+     "Let $u_0$ be a flow in space that is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "∃ T : ℝ, 0 < T ∧",
+     "Then there is a time $T > 0$. It may depend on $u_0$."
+    ],
+    [
+     "∃ v p,",
+     "And there are a velocity $v$ and a pressure $p$."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T) 0 u₀ v p",
+     "$(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with this start. `Icc 0 T` holds the times from 0 to $T$, with both ends. The `0` after it is the viscosity: there is no friction."
+    ]
+   ],
+   "traps": [
+    "There are three zeros after “there is”. In `0 < T` and `Icc 0 T` the 0 is a time. The 0 before `u₀` is the viscosity.",
+    "`PeriodicSolutionOn` is a definition made for this project. It is Clay’s definition with a set of times in the place of all times $t \\ge 0$, and it asks nothing of the viscosity.",
+    "The time $T$ stands after $u_0$. So each start may have its own $T$, and $T$ may be very small.",
+    "At $t = 0$ and at $t = T$ the derivative in time is one-sided. Outside $[0,T]$ nothing is claimed.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It says nothing about the times after $T$. In November 2026 Levent Alpöge, Tristan Buckmaster and Matei Coiculescu published a smooth, repeating start without friction whose flow breaks down. If their proof is right, no theorem can promise all times for every start.",
+    "It is outside Clay’s problem, which asks for viscosity above 0 and is about all times.",
+    "It does not say how long $T$ is, or how $T$ depends on the start.",
+    "The flow repeats in a box. Nothing is said about a flow in all of space that dies out far away, or about a fluid between walls.",
+    "It does not say that the solution is the only one.",
+    "The definitions come from Google DeepMind’s formal-conjectures. The one with a set of times, and the use with viscosity 0, are our own."
+   ]
+  },
+  {
    "id": "ns-clay-definitions",
    "subject": "Fluid dynamics",
    "level": "field",

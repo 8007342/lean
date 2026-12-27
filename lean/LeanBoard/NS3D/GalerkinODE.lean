@@ -209,7 +209,7 @@ private lemma contDiff_rhs (N : ℕ) (nu : ℝ) :
       (contDiff_const.mul (contDiff_advect k 1))).add (contDiff_const.mul (contDiff_advect k 2))).mul
         contDiff_const).mul contDiff_const)
 
-private lemma rhs_dissipative {N : ℕ} {nu : ℝ} (hnu : 0 < nu) {x : BoxSpace N} (hx : x ∈ admissible N) :
+private lemma rhs_dissipative {N : ℕ} {nu : ℝ} (hnu : 0 ≤ nu) {x : BoxSpace N} (hx : x ∈ admissible N) :
     inner ℝ x (resMode N (rhsMode N nu (extMode x))) ≤ 0 := by
   obtain ⟨hR, hD⟩ := hx
   have hS := extMode_supp x
@@ -244,8 +244,8 @@ private lemma rhs_dissipative {N : ℕ} {nu : ℝ} (hnu : 0 < nu) {x : BoxSpace 
   have : 0 ≤ nu * (2 * Real.pi) ^ 2 * freqNormSq3 k * vecNormSq3 (extMode x k) := by positivity
   linarith
 
-/-- **M5:** Global existence of the finite-dimensional 3D Galerkin ODE on `[0, ∞)` (via M4b energy). -/
-theorem galerkin3_global_ode (N : ℕ) {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3}
+/-- **M5** with friction or without: global existence of the 3D Galerkin ODE on `[0, ∞)` (via M4b energy). -/
+theorem galerkin3_global_ode_nonneg (N : ℕ) {nu : ℝ} (hnu : 0 ≤ nu) {u₀ : Mode3}
     (hu₀R : IsRealMode3 u₀) (hu₀D : IsDivFreeMode3 u₀) :
     ∃ u : ℝ → Mode3, IsGalerkinSol3 N nu u₀ u := by
   have hx₀ : resMode N u₀ ∈ admissible N := by
@@ -272,5 +272,11 @@ theorem galerkin3_global_ode (N : ℕ) {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3}
     rw [hFv] at h
     simp only [extMode_of_mem _ hk]
     exact h
+
+/-- **M5:** Global existence of the finite-dimensional 3D Galerkin ODE on `[0, ∞)` (via M4b energy). -/
+theorem galerkin3_global_ode (N : ℕ) {nu : ℝ} (hnu : 0 < nu) {u₀ : Mode3}
+    (hu₀R : IsRealMode3 u₀) (hu₀D : IsDivFreeMode3 u₀) :
+    ∃ u : ℝ → Mode3, IsGalerkinSol3 N nu u₀ u :=
+  galerkin3_global_ode_nonneg N hnu.le hu₀R hu₀D
 
 end LeanBoard.NS3D
