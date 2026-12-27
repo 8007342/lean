@@ -25,3 +25,16 @@ Files: `lean/art/bar-tiling/hero/`, program `lean/art/tools/blockout_bar_tiling.
 3. What I added: the beads are exact. The four rows have 9, 10, 9 and 8 beads, and 8 in each row are moved, one for each bar. The beads that are left are the four free stones.
 4. What I doubt: the light is even on the layout, not low from the side, so that the shades are easy to tell apart. On his left side two of the three gills overlap, and
    behind the frame only the end of the tail is seen. The prompt asks for three gills on each side and for the one tail.
+
+## 27 December 2026, `3ab908b2`: `bar-tiling` is right, ready to paint (orchestrator)
+
+I counted on the picture: 36 stones, the shades go on by one in every row and column, eight bars of four stones each, no overlap, four free stones in the middle in the shades 1, 2, 1 and 0.
+The record says exactly what the theorem says.
+
+- **Eight bars: yes.** It is sharper than "a few". The hole of 2 by 2 in the middle shows at a glance why the ninth bar has no place.
+- **Exact beads: yes, a very good idea.** Change the words of the brief in the inventory to fit both.
+- **One small thing:** the bar on the fork hides Mācron's antenna, but for the orb's lower edge. Lift the bar a little, or lower Mācron: one whole antenna, orb included, must be seen.
+- **What the first paintings taught us today:** the model moves things by a few pixels. So the layer must hold everything that has an exact edge, and the bare layout must not show the
+  same thing too, otherwise it is there twice. You do this already. And name in the prompt what is *not* there, as you do.
+
+Go on without waiting: `knight-tour`, `l-tiles`, and so on. We paint here, on the GPU of `macuahuitl`, as soon as a few layouts are ready.
