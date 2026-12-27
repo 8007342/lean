@@ -92,7 +92,9 @@ export function distinct(files) {
 }
 // A very long proof would make a page that a telephone cannot load. Then the declarations that no step shows stand there
 // with their statements only, and so do those of the steps whose proofs are LONG. Each such proof is a link to its file. The length is in characters of Lean.
-export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 60000;
+// Many short declarations make a page long too: each has a box of its own, its links and its preview. So more than 100 of them count as very long.
+const DECLARATION = /^(?:@\[[^\]]*\] )?(?:private |noncomputable )*(?:theorem|lemma|def|instance|structure|inductive|abbrev)\b/gm;
+export const isLong = (sources) => sources.reduce((n, s) => n + s.length, 0) > 60000 || sources.reduce((n, s) => n + (s.match(DECLARATION) ?? []).length, 0) > 100;
 
 // Every Lean file of a problem, in the order of the page.
 function leanFiles(module) {

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: Bricks in boxes · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#a13a2a;--ad:#f5a594"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">64 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 64 known theorems</p><ol><li><span>Statement in Lean</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>64 of 64</b><span class="mb" aria-hidden="true"><i style="flex:64"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 64</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:64"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">13 of 13 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/bricks/">1 The claim</a></li><li><a href="/human-needed/bricks/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/bricks/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Bricks in boxes</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> Fill a box with bricks of one size, without gaps and overlaps. The bricks may be turned, but they stay parallel to the sides of the box. A box is a multiple of the brick if all bricks can lie the same way in straight rows. A brick is harmonic if, of any two of its sides, one divides the other. The claim says that harmonic bricks fill exactly the multiples, and that every other brick fills some box that is not a multiple. The number of dimensions can be any.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<details class="signs" open><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>p ∣ m</code></dt><dd><span class="keep">“<math><mi>p</mi></math></span> divides <span class="keep"><math><mi>m</mi></math>”,</span> without remainder.</dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>Fin n</code></dt><dd>A set of <math><mi>n</mi></math> things: the numbers <span class="keep"><math><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<dl class="read"><div><dt><code>theorem bricks (n : ℕ) (a : Fin n → ℕ) (ha : ∀ i, 0 &lt; a i) :</code></dt><dd>Take any number <math><mi>n</mi></math> of directions, and a brick whose <math><mi>n</mi></math> sides are whole numbers from 1 on. Then three things hold:</dd></div>
+<div><dt><code>(Harmonic a ↔ ∀ A : Fin n → ℕ, (∀ i, 0 &lt; A i) → Fills a A → IsMultiple a A) ∧</code></dt><dd>the brick is harmonic exactly if every box with positive sides that it fills is a multiple of it;</dd></div>
+<div><dt><code>(Harmonic a → ∀ A : Fin n → ℕ, (∀ i, 0 &lt; A i) → (Fills a A ↔ IsMultiple a A)) ∧</code></dt><dd>a harmonic brick fills a box with positive sides exactly if the box is a multiple of it;</dd></div>
+<div><dt><code>(¬ Harmonic a → ∃ A : Fin n → ℕ, (∀ i, 0 &lt; A i) ∧ Fills a A ∧ ¬ IsMultiple a A)</code></dt><dd>and a brick that is not harmonic fills some box with positive sides that is not a multiple of it.</dd></div></dl>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses four names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>The set of cells <math><mi>B</mi></math> is one brick with the sides <span class="keep"><math><mi>a</mi></math>.</span> It may be turned, and it begins at some cell <span class="keep"><math><mi>p</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsBrick in Lean"><code><span class="h3">/-- The set of cells `B` is one **brick** with the sides `a`. It may be turned: `σ` says which side of the brick</span>
+<span class="h3">points in which direction (`Equiv.Perm` is a way to reorder). The brick begins at the cell `p`. In the direction `i`</span>
+<span class="h3">it takes up `a (σ i)` cells, starting with `p i`. -/</span>
+<span class="h2">def</span><span class="h4"> IsBrick</span> (a : Fin n → ℕ) (B : Finset (Fin n → ℕ)) : <span class="h2">Prop</span> :=
+  ∃ (σ : Equiv.Perm (Fin n)) (p : Fin n → ℕ), ∀ x, x ∈ B ↔ ∀ i, p i ≤ x i ∧ x i &#x3C; p i + a (σ i)</code></pre>
+<p>Bricks with the sides <math><mi>a</mi></math> fill the box with the sides <span class="keep"><math><mi>A</mi></math>:</span> none sticks out, and every cell of the box is in exactly one brick.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Fills in Lean"><code><span class="h3">/-- Bricks with the sides `a` **fill** the box with the sides `A`. There is a set `T` such that</span>
+
+<span class="h3">* everything in `T` is a brick with the sides `a`;</span>
+<span class="h3">* no brick sticks out of the box;</span>
+<span class="h3">* every cell of the box is in exactly one brick. So there is no gap and no overlap. -/</span>
+<span class="h2">def</span><span class="h4"> Fills</span> (a A : Fin n → ℕ) : <span class="h2">Prop</span> :=
+  ∃ T : Finset (Finset (Fin n → ℕ)), (∀ B ∈ T, IsBrick a B) ∧ (∀ B ∈ T, ∀ x ∈ B, ∀ i, x i &#x3C; A i) ∧
+    ∀ x, (∀ i, x i &#x3C; A i) → ∃! B, B ∈ T ∧ x ∈ B</code></pre>
+<p>The brick can be turned so that each of its sides divides the side of the box in the same direction.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsMultiple in Lean"><code><span class="h3">/-- The box `A` is a **multiple** of the brick `a`: the brick can be turned so that each of its sides divides the side</span>
+<span class="h3">of the box in the same direction. Then the bricks can all lie the same way, in straight rows. -/</span>
+<span class="h2">def</span><span class="h4"> IsMultiple</span> (a A : Fin n → ℕ) : <span class="h2">Prop</span> := ∃ σ : Equiv.Perm (Fin n), ∀ i, a (σ i) ∣ A i</code></pre>
+<p>Of any two sides of the brick, one divides the other.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of Harmonic in Lean"><code><span class="h3">/-- The brick `a` is **harmonic**: of any two of its sides, one divides the other. So its sides, in order of size,</span>
+<span class="h3">divide each other in a chain, as in 1, 2, 4. The brick with the sides 1, 2, 3 is not harmonic. -/</span>
+<span class="h2">def</span><span class="h4"> Harmonic</span> (a : Fin n → ℕ) : <span class="h2">Prop</span> := ∀ i j, a i ∣ a j ∨ a j ∣ a i</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li>The bricks stand on whole cells, and they are never tilted.</li>
+<li>“Multiple” allows turning the whole brick once. Each side of the brick then needs a side of the box of its own.</li>
+<li>A volume that fits is not enough. Bricks of 1 by 2 by 4 do not fill a cube of 6 by 6 by 6.</li>
+<li>A brick that is not harmonic does not fill every box. The claim says only that some box is not a multiple.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **Bricks in boxes.** Fill a box with bricks of one size. All sides are whole numbers. The bricks may be turned,</span>
+<span class="h3">but they stay parallel to the sides of the box. The easy way is to lay all bricks the same way, in straight rows. This</span>
+<span class="h3">works if the box is a *multiple* of the brick: each side of the brick divides the side of the box in its direction.</span>
+<span class="h3">Can turning some of the bricks fill other boxes as well?</span>
+
+<span class="h3">It depends on the brick. Call it *harmonic* if of any two of its sides one divides the other, as in 1, 2, 4.</span>
+
+<span class="h3">**1. A brick is harmonic exactly if every box that it fills is a multiple of it.** So for harmonic bricks nothing is</span>
+<span class="h3">gained by turning.</span>
+
+<span class="h3">**2.** Together with the easy way: a harmonic brick fills a box exactly if the box is a multiple of the brick.</span>
+
+<span class="h3">**3.** A brick that is not harmonic fills some box that is not a multiple of it.</span>
+
+<span class="h3">All this holds in every number `n` of dimensions: in the plane, in space, and beyond.</span>
+
+<span class="h3">An example: 1, 2, 4 is harmonic, and 4 does not divide 6. So bricks of 1 by 2 by 4 cannot fill a cube of 6 by 6 by 6,</span>
+<span class="h3">although its volume 216 is 27 times the volume 8 of a brick. Another one: 1, 2, 3 is not harmonic. Bricks of 1 by 2 by 3</span>
+<span class="h3">fill the box of 1 by 5 by 6, and it is not a multiple, because neither 2 nor 3 divides 1 or 5. Our tests prove both</span>
+<span class="h3">examples (`LeanBoard/Bricks/Test.lean`).</span>
+
+<span class="h3">Why 3? Say that neither of the sides `u` and `v` divides the other. Lay `u` bricks in a row to a strip of `u` by</span>
+<span class="h3">`u * v`, and `v` turned bricks to a strip of `v` by `u * v`. Together they are a box of `u + v` by `u * v`, one brick</span>
+<span class="h3">thick in the other directions. This is the box of 1 by 5 by 6 above.</span>
+
+<span class="h3">Why is it impossible for harmonic bricks? Give each cell a number, a complex root of 1, so that the numbers in every</span>
+<span class="h3">brick add up to 0, however it is turned. If the box is not a multiple, this can be done so that the numbers in the</span>
+<span class="h3">whole box do not add up to 0. Then the bricks cannot fill it. -/</span>
+<span class="h2">theorem</span><span class="h4"> bricks</span> (n : ℕ) (a : Fin n → ℕ) (ha : ∀ i, <span class="h1">0</span> &#x3C; a i) :
+    (Harmonic a ↔ ∀ A : Fin n → ℕ, (∀ i, <span class="h1">0</span> &#x3C; A i) → Fills a A → IsMultiple a A) ∧
+    (Harmonic a → ∀ A : Fin n → ℕ, (∀ i, <span class="h1">0</span> &#x3C; A i) → (Fills a A ↔ IsMultiple a A)) ∧
+    (¬ Harmonic a → ∃ A : Fin n → ℕ, (∀ i, <span class="h1">0</span> &#x3C; A i) ∧ Fills a A ∧ ¬ IsMultiple a A) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/27f142b17e7d529878afcdf5c237e819238f5e0e/lean/LeanBoard/Statements/Bricks.lean">Bricks.lean</a>, <a href="https://github.com/8007342/lean/blob/27f142b17e7d529878afcdf5c237e819238f5e0e/lean/LeanBoard/Defs/Bricks.lean">Bricks.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/bricks/answer/">Next: 10 questions</a> <a href="/human-needed/bricks/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/bricks/">the proof, explained</a>.</p></footer>
+</body></html>
