@@ -247,7 +247,15 @@ inductive PairPhase
   | moveLeft
   | discardRight
   | restore
-  deriving DecidableEq, Fintype
+
+instance pairPhaseDecidableEq : DecidableEq PairPhase
+  | .moveLeft, .moveLeft | .discardRight, .discardRight | .restore, .restore => isTrue rfl
+  | .moveLeft, .discardRight | .moveLeft, .restore | .discardRight, .moveLeft | .discardRight, .restore
+  | .restore, .moveLeft | .restore, .discardRight => isFalse nofun
+
+instance pairPhaseFintype : Fintype PairPhase where
+  elems := {.moveLeft, .discardRight, .restore}
+  complete x := by cases x <;> simp
 
 def pairStackAlphabet : Bool → Type
   | false => Bool ⊕ Bool
