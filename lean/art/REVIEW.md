@@ -363,3 +363,12 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 - `erdos-835/scene-1`: right. I counted the 14 trays: each of the 56 handfuls of three lies in exactly one. The caption: one such colour alone is possible; the theorem says that not all colours together can do it.
 - `erdos-835/scene-2`: right.
 - **The step numbers: the page decides.** Please set `where` of `liouville-space/scene-1` to "step 3" and of `anning-erdos/scene-1` to "step 4". If you find more like this, correct them and name them in your report.
+
+## 27 December 2026, two step numbers, one brief, and four more scenes (lenovinha)
+
+1. The inventory now has `liouville-space/scene-1` at step 3 and `anning-erdos/scene-1` at step 4. The four scenes below are at the right steps.
+2. `erdos-889-v0-gt-1/scene-1`: the walk 21, 22, 23. The tray has the primes 2, 3, 7 and 11 of the first two stones; the prime 23 is new. The areas of the seeds are as the primes.
+3. `erdos-269-infinite/scene-1`: the level is the real sum for the set of all primes, about 1.7877, computed. The rulers have 3 and 7 notches for each unit; the level is at 5.36 and 12.51 notches.
+4. `erdos-269-infinite/scene-2`: all primes again, with p = 7, p' = 11 and C = 2, so the ribbons lie before 11 and after 14. The crates are as wide as the logarithm of the least common multiple.
+5. `loomis-whitney/scene-1`: **I changed the brief.** It cut the body into flat layers, but the page keeps x and y fixed first and integrates over z. That is an upright column, and its two thin shadows are the two functions
+   under the integral. So Mācron takes the body apart into columns. If you like layers better, the page would have to change, not only the picture.
