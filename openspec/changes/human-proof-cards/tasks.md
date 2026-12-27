@@ -39,6 +39,8 @@
 - [x] 2b.21 Cards and pictures for the mirror that stays and its two walls: `reflect`, `onedirection`, `ownpicture`, `staysso`, `twoplanes`, `slides`, `besides`
 - [x] 2b.22 Cards and pictures for the theorem of Anning and Erdős: `coordinates`, `wholepoints`, `everypair`, `wholeornot`, `throughtwo`, `onlysome`, `eightpoints`, `anchors`
 - [x] 2b.23 Cards and pictures for the hidden squares in the orchard: `sizes`, `orchard`, `places`, `nearer`, `crossways`, `foursights`, `nine`
+- [x] 2b.24 Cards and pictures for NP with “or” and “and”: `truth`, `testpair`, `fork`, `toolong`, `twokeys`
+- [x] 2b.25 Cards and pictures for the squares on graph paper: `tofro`, `oncircle`, `unequal`, `closing`, `fivestar`, `manysides`, `almost`, `tilted`, `spacetriangle`
 - [ ] 2b.7 A real screen reader, Safari, Firefox, 200% zoom
 
 ## 3. Later (design section 7)

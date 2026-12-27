@@ -48,24 +48,43 @@ const menuOf = (html) => html.match(/<details class="menu"[\s\S]*?<\/nav><\/deta
 const landmarksData = JSON.parse(read('lean/landmarks.json'));
 const allIds = [...problems.map((p) => `/p/${p.id}/`), ...programme.problems.map((m) => `/millennium/${m.id}/`), ...landmarksData.problems.map((m) => `/known/${m.id}/`)];
 
-test('the menu lists every problem exactly once, in a group, on every page', () => {
+const listed = (id) => read('site/problems/index.html').match(new RegExp(`<section class="names" id="${id}">[\\s\\S]*?<ul>(.*)</ul></section>`))[1];
+const names = () => themes.groups.map((g) => listed(g.id)).join('');
+const groupOf = (href) => themes.groups.find((g) => g.order.includes(href.split('/')[2]) && allIds.includes(href));
+test('on every page the menu names all theorems of the group of that page, and leads to the lists of all others', () => {
   for (const f of pages()) {
-    const menu = menuOf(read(f));
-    for (const href of allIds) assert.equal(menu.split(`href="${href}"`).length - 1, 1, `${f}: ${href}`);
-    for (const g of themes.groups) assert.ok(menu.includes(`<summary>${g.title} <span class="gn">`), `${f}: ${g.title}`);
+    const menu = menuOf(read(f)), own = groupOf(f.slice(4).replace('index.html', ''));
+    for (const href of allIds) assert.equal(menu.split(`href="${href}"`).length - 1, own && groupOf(href) === own ? 1 : 0, `${f}: ${href}`);
+    for (const g of themes.groups) assert.ok(menu.includes(g === own ? `<details class="grp" open><summary>${g.title} <span class="gn">` : `<a class="grp" href="/problems/#${g.id}">${g.title} <span class="gn">`), `${f}: ${g.title}`);
     assert.match(menu, /href="\/"/); assert.match(menu, /href="\/centilean\/"/); assert.match(menu, /href="\/board\/"/);
   }
+});
+test('the page of all problems names each of them once, in its group, as the menu does: the menu takes its lists from there', () => {
+  for (const g of themes.groups) assert.deepEqual([...listed(g.id).matchAll(/<li><a href="([^"]+)"/g)].map((m) => m[1].split('/')[2]), g.order, g.id);
+  const plain = (s) => s.replace(' aria-current="page"', '');
+  for (const href of allIds) { const ul = menuOf(read(`site${href}index.html`)).match(/<details class="grp" open>[\s\S]*?<ul>(.*?)<\/ul>/)[1]; assert.equal(plain(ul), listed(groupOf(href).id), href); }
+  const js = read('site/site.js'); assert.match(js, /fetch\('\/problems\/'\)/); assert.match(js, /a\.hash\.slice\(1\)/);
+});
+test('a page does not grow with the number of theorems in other groups', () => {
+  const at = (extra, group, current) => {
+    const more = Array.from({ length: extra }, (_, i) => ({ ...problems[0], id: `more-${i}`, title: `One more theorem ${i}` }));
+    const t = { ...themes, problems: { ...themes.problems, ...Object.fromEntries(more.map((p) => [p.id, { ...themes.problems[problems[0].id], group }])) } };
+    set({ problems: [...problems, ...more], themes: t, programme, landmarks: landmarksData, pages: ['/human-needed/'], human: { read: 0, of: 50 }, counts: counts([...problems, ...more], modules, programme, landmarksData) });
+    return menuMade(current).replace(/\d+/g, '0').length; // only the counts may change
+  };
+  for (const current of ['/', '/human-needed/ns-scaling/answer/', '/progress/']) for (const g of themes.groups.filter((x) => x.id !== 'millennium')) assert.equal(at(100, g.id, current), at(0, g.id, current), `${current}, ${g.id}`);
+  assert.equal(at(100, 'navier-stokes', '/p/mertens-first/'), at(0, 'navier-stokes', '/p/mertens-first/')); assert.ok(at(100, 'primes', '/p/mertens-first/') > at(0, 'primes', '/p/mertens-first/'));
+  for (const f of pages('site/human-needed')) assert.ok(Buffer.byteLength(menuOf(read(f))) < 7 * 1024, f);
 });
 test('every group lists its problems once, in an order chosen by hand', () => {
   assert.deepEqual(themes.groups.flatMap((g) => g.order).sort(), allIds.map((h) => h.split('/')[2]).sort());
   for (const g of themes.groups) for (const id of g.order) assert.equal(themes.problems[id].group, g.id, id);
-  const menu = menuOf(read('site/index.html'));
+  const menu = menuOf(read('site/p/mertens-first/index.html'));
   const at = ['mertens-first', 'mertens-second', 'mertens-third'].map((id) => menu.indexOf(`/p/${id}/`));
-  assert.deepEqual(at, [...at].sort((x, y) => x - y));
+  assert.ok(at.every((x) => x > 0)); assert.deepEqual(at, [...at].sort((x, y) => x - y));
 });
 test('the menu says in words how far to trust each theorem, and its marks say the same', () => {
-  const menu = menuOf(read('site/index.html'));
-  const items = [...menu.matchAll(/<a href="\/(p|millennium|known)\/([^"/]+)\/">.*?<\/a>/g)];
+  const items = [...names().matchAll(/<a href="\/(p|millennium|known)\/([^"/]+)\/">.*?<\/a>/g)];
   assert.equal(items.length, allIds.length);
   for (const [i, kind, id] of items) {
     const said = i.match(/([^<>]+)<\/span><\/a>$/)[1];
@@ -92,8 +111,8 @@ test('the steps to trust are counted from the checks, and no step is skipped ove
   assert.match(menu, /Millennium problems <span class="gn">none proved here</);
 });
 test('Human Needed, Findings and the map are in the menu only when the build makes them, right after Home', () => {
-  const make = (pages, human = { read: 0, of: 25 }) => { set({ problems, themes, programme, pages, human, counts: counts(problems, modules, programme) }); return [...menuMade('/').matchAll(/<a href="([^"]+)"/g)].map((m) => m[1]); };
-  assert.equal(make(undefined)[1].startsWith('/p/'), true);
+  const make = (pages, human = { read: 0, of: 25 }) => { set({ problems, themes, programme, pages, human, counts: counts(problems, modules, programme) }); return [...menuMade('/').matchAll(/<a (?:class="grp" )?href="([^"]+)"/g)].map((m) => m[1]); };
+  assert.equal(make(undefined)[1].startsWith('/problems/#'), true);
   assert.deepEqual(make(['/graph/', '/findings/', '/human-needed/']).slice(0, 4), ['/', '/human-needed/', '/findings/', '/graph/']);
   make(['/human-needed/']);
   assert.ok(menuMade('/').includes('<a href="/human-needed/">Human Needed <span class="gn">25 waiting for a reader</span>'));
@@ -103,10 +122,10 @@ test('Human Needed, Findings and the map are in the menu only when the build mak
   assert.ok(menuMade('/').includes('Human Needed <span class="gn">all 25 read</span>'));
   assert.deepEqual(make(['/findings/']).slice(-2), ['/progress/', '/board/']); // CentiLEAN lives in the group "How we measure progress"
 });
-test('the menu needs no script: it is made of details elements', () => {
+test('the menu needs no script: it is made of a details element and links', () => {
   const menu = menuOf(read('site/index.html'));
   assert.match(menu, /^<details class="menu"/);
-  assert.equal((menu.match(/<details class="grp"/g) ?? []).length, themes.groups.length);
+  assert.equal((menu.match(/<a class="grp" href="\/problems\/#/g) ?? []).length, themes.groups.length);
   assert.match(menu, /<li class="find" hidden>/); // the filter needs a script, which shows it
 });
 test('every problem has a group, a motif and colours with contrast of at least 4.5', () => {

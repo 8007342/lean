@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (51: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (53: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -3711,6 +3711,89 @@
     "missing": 5
    }
   },
+  "lattice-polygons": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The sunny corner of the courtyard where a square net of cords is stretched over the paving stones.",
+   "time": "high-summer-noon",
+   "light": "Strong light from above, so that the cords throw thin, straight shadows.",
+   "colours": [
+    "brick red",
+    "cord white",
+    "warm stone grey"
+   ],
+   "tlatoani": {
+    "wears": "A wide straw hat.",
+    "holds": "A handful of short brick red rods of equal length."
+   },
+   "macron": {
+    "arm": "A ring of small round weights.",
+    "does": "Sets a weight on a crossing of the cords."
+   },
+   "together": "Tlatoāni lays the red rods from crossing to crossing. Four of them make a tilted square that fits. Mācron holds an eight-sided frame above the net and finds no way to set all its corners on crossings.",
+   "metaphor": "The net is the graph paper, and its crossings are the points with whole numbers. The weights are the corners. Inside the eight-sided frame hang smaller and smaller ones: that is the way the proof shrinks the polygon.",
+   "may": [
+    "one square net of cords with equal gaps",
+    "one tilted square of four rods, with weights on its corners",
+    "one eight-sided frame, held above the net",
+    "smaller eight-sided frames inside it"
+   ],
+   "mayNot": [
+    "a triangle of tiles in three colours (mathlib-sperner)",
+    "three boards with shadows (loomis-whitney)",
+    "trees or tags (hidden-orchard-squares)",
+    "a triangle, a pentagon or a hexagon with all corners on crossings: that is what cannot be",
+    "a net with triangular gaps"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "loomis-whitney",
+    "hidden-orchard-squares"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "cord-net",
+    "time": "high-summer-noon",
+    "object": "square-of-rods-on-a-net",
+    "tlatoani": "red-rods",
+    "macron": "corner-weights"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The net of cords from a little above. In front a tilted square of four red rods, with a weight on each corner. Behind it Mācron holds the eight-sided frame, and Tlatoāni looks through it at the net.",
+     "purpose": "The square fits on the crossings. The other polygons do not.",
+     "mustBeTrue": "The net has equal square gaps. All four corners of the square are on crossings: from one to the next it is three gaps one way and one gap the other way. The eight-sided frame does not lie on the net.",
+     "captionMust": "Tilted squares fit too."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Eight-sided frames of red rods, one inside the other, each smaller than the one before. The smallest is as small as one gap of the net. Mācron looks for a still smaller one.",
+     "purpose": "The polygon would shrink for ever, and whole numbers do not allow that.",
+     "mustBeTrue": "All frames have eight equal sides. Each side is about three quarters of the side of the next larger frame."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The eight sides of an octagon as arrows. One after the other they move to one point. Their tips are joined and give a smaller octagon. Then it begins again with that one.",
+     "purpose": "How a polygon on the crossings gives a smaller one.",
+     "mustBeTrue": "Computed by the build as in tools/figures/lattice-polygons-smaller.lua. The factor is 2 sin(180°/8), about 0.77."
+    }
+   ],
+   "stepPictures": {
+    "steps": 9,
+    "have": 3,
+    "missing": 6
+   }
+  },
   "p-in-np": {
    "page": "theorem",
    "world": "post-room",
@@ -3973,6 +4056,89 @@
     "steps": 5,
     "have": 1,
     "missing": 4
+   }
+  },
+  "np-union": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The parcel window of the greenhouse post room, with two small brass doors side by side in the wall.",
+   "time": "starry-evening",
+   "light": "Lamp light from inside, and a dark blue sky with stars behind the window.",
+   "colours": [
+    "night blue",
+    "brass",
+    "parcel brown"
+   ],
+   "tlatoani": {
+    "wears": "A long night blue apron.",
+    "holds": "A small open box with two compartments."
+   },
+   "macron": {
+    "arm": "A wax seal with two sides, one flat and one round.",
+    "does": "Presses a mark on a note, flat for the left door and round for the right one."
+   },
+   "together": "Tlatoāni holds the box to the light. Two short notes lie in it, one in each compartment. Mācron puts a flat mark on the first note and a round mark on the second. Behind each brass door sits a checker who reads only the notes with the mark of that door.",
+   "metaphor": "The two doors are the questions A and B. A note is a hint. For “or” one note is enough, and its mark says for which door it is. For “and” both notes must be there. How the checkers find their answer is not shown.",
+   "may": [
+    "two brass doors, one with a flat sign and one with a round sign",
+    "one box with two compartments",
+    "two short notes",
+    "one seal"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "a long ribbon or scissors (reduction-to-np)",
+    "letters or digits on the doors",
+    "a third door that is locked or open: “not” and P versus NP are not answered here"
+   ],
+   "neighbours": [
+    "reduction-to-np",
+    "reduction-to-p",
+    "p-in-np"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "parcel-window",
+    "time": "starry-evening",
+    "object": "two-brass-doors-and-notes",
+    "tlatoani": "two-part-box",
+    "macron": "two-sided-seal"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The parcel window at night. The two brass doors are in the middle, each with its sign. In front, the open box with two notes, one with a flat mark and one with a round mark. Mācron lifts the seal.",
+     "purpose": "One note for each question, and a mark that says for which.",
+     "mustBeTrue": "Two doors and two notes. Each mark has the form of the sign on one door. The two marks are different.",
+     "captionMust": "The theorem says nothing about P versus NP."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The box from above. The notes of both compartments are cut into small pieces and lie in one row. Each piece has its mark. Mācron points at one piece with a round mark.",
+     "purpose": "Two hints in one: every bit has a mark that says whose it is.",
+     "mustBeTrue": "Each piece has exactly one mark. All pieces with a flat mark come first."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The machine for “and” on the strings 10, 11 and 00: it copies the string, asks A, keeps the copy or puts 1 in its place, and asks B.",
+     "purpose": "How two questions are asked one after the other, although the first one uses up its input.",
+     "mustBeTrue": "Computed by the build as in tools/figures/np-union-ask-twice.lua. The last answer is yes only for 10."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 2,
+    "missing": 5
    }
   },
   "fermat-right-triangle": {

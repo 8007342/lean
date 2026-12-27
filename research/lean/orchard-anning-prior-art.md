@@ -4,7 +4,7 @@
 - **Searched for:** rows R, S and T of `research/lean/flow-candidates.md` (branch `work/4166-cand`).
 - **Row T, Anning and Erdős, in Lean: found.** `zblore/fc-anning-erdos` proves the same statement, by the same idea as our plan.
 - **Row R, hidden squares, in Lean: none found.** The mathematics is a textbook theorem.
-- **Row S, NP closed under union, in Lean: none found,** also not in the bodies of the three projects that were asked about. The parts for a proof are public.
+- **Row S, NP closed under union, in Lean: found. Corrected later on the same day.** The first version of this file said "none found", and that was wrong. See `np-closure-prior-art.md`.
 - We read the text of the files. We built none of them.
 
 ## Row T in Lean: whole-number distances
@@ -96,6 +96,9 @@ MathWorld states more than row R: every finite pattern of points can be moved so
 
 ## Row S in Lean: NP closed under union
 
+**Correction, 27 December 2026.** `union_mem_NP` is in `cslib-community/cslib-frontier`, since 9 November 2026 at the latest. The project `complexitylib` below has moved there, and we had searched only the old place.
+`PierreSenellart/descriptive-complexity` has it too, in logic. The new search is in `np-closure-prior-art.md`. The table below is the old one: what it says of each project still holds.
+
 | Project | What we read | Union? |
 |---|---|---|
 | open-math-agents (`c0dcfb3`) | all 462 files on complexity classes, with their bodies; and the whole project by text | **no** |
@@ -129,7 +132,7 @@ The price is that the machine runs both checkers, so it must keep a copy of its 
 
 1. **Row R first.** None found in Lean, and the picture is strong. The page says that the theorem is in Apostol's textbook.
 2. **Row T as a second proof of a known statement.** The page credits `zblore/fc-anning-erdos` near its top. We add a bound that can be counted: `card_le`, at most `2(2a + 1)(2b + 1)` points. We found no such bound with these numbers in Lean.
-3. **Row S is free as far as we saw.** The page says that this is an exercise for students of the subject.
+3. ~~Row S is free as far as we saw.~~ **Row S has earlier Lean proofs.** The page names them near its top, and says that this is an exercise for students of the subject.
 
 ## Where we searched
 
