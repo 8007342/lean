@@ -1,5 +1,8 @@
 # A finite certificate for one flow: who has it already?
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No certificate for a flow there.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 27 December 2026, by an AI agent (Claude). This search and our own proof ran at the same time, apart from each other.
 
 **Since then** we have proved a form of it in Lean, in another norm than section 3: `lean/LeanBoard/Statements/SpaceCertificate.lean`, on the board as

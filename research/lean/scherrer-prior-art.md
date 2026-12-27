@@ -1,5 +1,8 @@
 # Only squares fit on the integer grid: who had it before us
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No theorem on polygons with corners on a grid there.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 27 December 2026. **By:** a subagent of Claude, before any page was written. No second AI has checked this search yet.
 - **Searched for:** row U of `research/lean/flow-candidates.md` (branch `work/4180-idea`). A regular polygon with all corners on the integer grid of the plane is a square.
 - **In Lean: none found.** Also none found in Isabelle, HOL Light or Metamath, and in what we could reach of Mizar and Rocq. The section "Where we searched" names the limits.

@@ -1,5 +1,8 @@
 # Prior Art Check: 2D Maximum Vorticity Principle (Row C)
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. No greatest spin of a flow there.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 2026-12-27
 - **Author:** Antigravity (`macuahuitl/lean-5`)
 - **Branch:** `work/4114-spin` (`lean/LeanBoard/PlaneSpin/{MaxSpin,Test}.lean`)

@@ -6,6 +6,7 @@ part was recorded, not how long it took. The theorem is on the board as `ns-star
 - **Known before starting:** yes: a balance of energy, and Grönwall's inequality. Row D of `research/lean/flow-candidates.md` proposed it.
 - **Proved in Lean before us:** the same bound for flows in all of space. Tau Ceti has it (8 December 2026), and OpenAI has it without friction (8 September 2026).
   For flows that repeat, in every dimension: none found. The list is in `research/lean/stability-prior-art.md`.
+  formal-papers has equal flows for equal starts, in a channel in the plane: `research/lean/atlas-paperlib-check.md`.
 - **Our first search was wrong on one point.** It said that Tau Ceti has no version without friction. The wider search found one.
 - **Not the prize problem.** Both flows are given.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.

@@ -1,5 +1,8 @@
 # A mirror symmetry stays, and friction forbids a rhythm: who had it before us
 
+> **Added on 27 December 2026.** We also searched atlas-lean and formal-papers, by content. formal-papers has a mirror symmetry that stays, for a channel in the plane with walls that let the fluid slip.
+> Commits, words and nearest finds: `research/lean/atlas-paperlib-check.md`.
+
 - **Date:** 27 December 2026. **By:** a subagent of Claude, before any page was written.
 - **Searched for:** rows P and Q of `research/lean/flow-candidates.md` (branch `work/4157-next`, `4a8c05ce`).
 - **Row P in Lean: found, for space with friction and one mirror.** The search by Antigravity in six projects found none. This find corrects it.

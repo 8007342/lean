@@ -5,6 +5,7 @@ part was recorded, not how long it took. The theorem is on the board as `conway-
 
 - **Known before starting:** yes. J. H. Conway, 1961. The year is from a paper of 2007 by Bell, Hirschberg and Guerrero-Garcia.
 - **Proved by computer before us:** both halves, in Isabelle, by Vincent Bürgin in January 2022. In Lean: none found on 27 December 2026.
+  This includes atlas-lean and formal-papers, searched by content (`research/lean/atlas-paperlib-check.md`).
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
 ## Who did what

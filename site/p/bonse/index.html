@@ -61,7 +61,7 @@
 <p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
 <div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>2ebd3993b7f4887511275344d7e460eb42f472a6dafdefc27021937a09c4043a</code></dd></div>
 <div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
-<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 15:51 UTC</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 16:11 UTC</dd></div>
 <div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
 <p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
 <li class="info"><h3>Is there anything like this?</h3>
@@ -511,7 +511,7 @@
 <li><strong>It says nothing about how many primes there are</strong> up to a given number.</li></ul>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
 <li class="pstep" id="proof-8"><h3>Who proved it <a class="self" href="#proof-8" aria-label="Link to step 8">#</a></h3>
-<p>Antigravity, an AI of Google, proposed the theorem and sketched the proof with the pigeonholes. Claude, an AI of Anthropic, proved it in Lean, found the shorter way, and wrote this page. Codex, an AI of OpenAI, attacked the statement and the proof on 27 December 2026 and found no gap. It read the files and did not run Lean. It noticed that 0 has the property too. The text had left that out, and a test for it was added. <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-search" title="Paper or source: Our search">Our search</button> says where we looked for earlier proofs. No person has read the statement.</p>
+<p>Antigravity, an AI of Google, proposed the theorem and sketched the proof with the pigeonholes. Claude, an AI of Anthropic, proved it in Lean, found the shorter way, and wrote this page. Codex, an AI of OpenAI, <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-attack" title="Paper or source: The attack, by Codex">attacked the statement and the proof</button> on 27 December 2026 and found no gap. It read the files and did not run Lean. It noticed that 0 has the property too. The text had left that out, and a test for it was added. <button type="button" class="ref" popovertarget="pv-ref-paper-bonse-search" title="Paper or source: Our search">Our search</button> says where we looked for earlier proofs. No person has read the statement.</p>
 <div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
 <section id="evidence"><h2>How we got here: the evidence</h2>
 <h3 id="dates">Dates on record</h3>
@@ -543,6 +543,7 @@
 <li><a href="https://github.com/thatnealpatel/proofs/blob/523bc69e76a9b500ea3fc45731b69bb0474a4dba/Proofs/NumberComplexity/A139555GcdPrimePower.lean#L74">A stronger inequality in Lean</a>. cube_le_primorial, and further down the theorem named conjecture. We read the file and did not build it. How both compare with ours, we worked out on paper.</li>
 <li><a href="https://arxiv.org/abs/2506.08256">King and Pambuccian, 2025</a>. Names Schatunowsky, 1893. We read it.</li>
 <li><a href="https://oeis.org/A048597">OEIS A048597</a>. The ten numbers, with Schatunowsky and Wolfskehl. We read it.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/bonse-attack.md">The attack, by Codex</a>. No gap found. It read the files and did not run Lean.</li>
 <li><a href="https://doi.org/10.1007/BF01454264">P. Wolfskehl, 1901</a>. Two pages in Mathematische Annalen 54. We could not open them.</li>
 <li><a href="https://en.wikipedia.org/wiki/Bonse%27s_inequality">Wikipedia: Bonse’s inequality</a>. Names Bonse’s paper of 1907, which we could not open.</li>
 <li><a href="https://github.com/8007342/lean/blob/main/research/lean/bars-polynomial-prior-art.md">Our search</a>. Where we looked, and what we could not open.</li></ul></section>
@@ -765,6 +766,11 @@ lua scripts/check_proofs.lua</code></pre>
 <h3 id="pv-ref-paper-bonse-tests-h" tabindex="-1" autofocus>The tests, in Lean</h3>
 
 <p><code>all_of_the_kind</code>: the positive numbers with the property. <code>zero_of_the_kind</code>: the number 0. <code>fails_one</code>, <code>fails_two</code> and <code>fails_three</code>: the inequality is false for <math><mrow><mi>n</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow></math>. <code>sixty_fails</code>: 49 spoils it for 60.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Bonse/Test.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-bonse-attack" role="dialog" aria-labelledby="pv-ref-paper-bonse-attack-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bonse-attack" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-bonse-attack-h" tabindex="-1" autofocus>The attack, by Codex</h3>
+
+<p>It read the statement, the proof and the tests, and found no gap. It did not run Lean. It noticed that the number 0 has the property too.</p><p><a href="https://github.com/8007342/lean/blob/main/research/lean/bonse-attack.md" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
 <div popover class="pv" id="pv-ref-paper-bonse-search" role="dialog" aria-labelledby="pv-ref-paper-bonse-search-h"><div class="pvbar"><span class="small">Paper or source</span>
 <button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-bonse-search" popovertargetaction="hide">Close</button></div>
 <h3 id="pv-ref-paper-bonse-search-h" tabindex="-1" autofocus>Our search</h3>

@@ -361,3 +361,17 @@ Live (`main` 4919a96f, 936 pages compared, 0 differ): `bar-tiling`, and the six 
 | Fibonacci Nim: the first player wins exactly if the pile is no Fibonacci number | Antigravity | `work/4210-fnim` |
 | Kings in a round-robin league | offered to Codex | `work/4212-king` |
 | Search for earlier work on all three | Claude | `work/4213-gsrc` |
+
+## 16:00 UTC, 27 December: 58 theorems
+
+- **Live** (`main` `0174f661`): Conway's soldiers and Fibonacci Nim. 961 pages compared, 0 differ. Build minutes in December: 127 of 3,000.
+- **Correction, live since 15:50:** `atlas-lean` had `prime-polynomial`, `bonse` and `anning-erdos` in Lean before us. The first page
+  said that we had found no such proof. Every search now includes `facebookresearch/atlas-lean` and `google-deepmind/formal-papers`:
+  `plan/prior-art.md`, section 0. Older pages that say "none found" are compared with both.
+
+| Work | Who | Where |
+|---|---|---|
+| Three kings in a league: proved; to do: attack, trusted pair, cards, page | Antigravity proved, Claude attacks | `work/4212-king`, `work/4222-kpair` |
+| Reader's test of the two new game pages | Antigravity | `work/4223-rtst` |
+| Older "none found" and "part" pages against both projects | Claude | `work/4224-olds` |
+| Report on Bonse, swarm checkpoint: still to be pushed | Codex | `work/4198-batt`, `work/4044-swrm` |
