@@ -4,9 +4,9 @@
 import { and, curve, dec, dot, lineTo, refuse, text, upTo } from './base.mjs';
 
 const squash = (s) => s.replace(/\s+/g, ' ');
-const need = (type, lean, ...parts) => { for (const s of parts) if (!squash(lean).includes(s)) refuse(type)(`“${s}” is not in this Lean`); };
+export const need = (type, lean, ...parts) => { for (const s of parts) if (!squash(lean).includes(s)) refuse(type)(`“${s}” is not in this Lean`); };
 const n1 = (v) => dec(v, 1), whole = (v) => String(Math.round(v * 1e6) / 1e6).replace(/^-0$/, '0').replace('-', '−');
-function arrow([x, y], [X, Y], cls) {
+export function arrow([x, y], [X, Y], cls) {
   const a = Math.atan2(Y - y, X - x), h = Math.min(7, Math.hypot(X - x, Y - y) * 0.45), end = (s) => [X - h * Math.cos(a + s), Y - h * Math.sin(a + s)];
   return lineTo([[x, y], [X, Y]], cls) + lineTo([end(0.5), [X, Y], end(-0.5)], cls);
 }
