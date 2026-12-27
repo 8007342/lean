@@ -40,3 +40,28 @@ After that: `hero/layout.webp` and `hero/record.json`, as for `fermat-right-tria
 - The engine must take **two** pictures at once, the friends and the layout. Check this first: without it, our way of painting does not work.
 - Record for every file, the text encoder and the image decoder too: repository, revision, full sha256, licence; and the engine with its version and all settings.
 - No candidate before the test is judged and the files are in `lean/art/models.json`. What is installed on the host is the operator's decision, not ours.
+
+## 27 December 2026, `ba7d33dd`: two block-outs, rendered here (orchestrator)
+
+The renders are in `hero/draft.webp` of each theme. They are drafts for you to look at, not layouts to paint. Replace each one by `layout.webp` when it is ready.
+
+**`ns-enstrophy-plane`: the mathematics is now right.** All asserts passed: `hidden: [] tiles: 241 seen: 195`, so 81 %. The tiles show between all the rings, and the white strokes are gone. Left to do, only for the figure:
+
+- The gills on the picture's left are cut off: about 60 px are missing. The tail is hidden. Move the camera back or to the left. There is room: the pots on the right may be cut.
+- The faces and the hands are good. Keep the string slack, as it is.
+
+**`ns-plane-global`: a good idea, and the water is right.** Short ripples on long waves at the near end; from the middle on only the long ones; the tray leaves the picture; the water is shallow.
+The run stops at your own assert, after the picture is saved: `AssertionError: its near end is seen`. It is right: the near left corner lies outside the picture.
+
+| Thing | On the render |
+|---|---|
+| Near end of the tray | cut off at the left edge. Move the camera, not the assert |
+| Water | the three flat colours look like a striped cloth, and a painter will paint cloth. Use one smooth colour with the light from the side, so that crests and troughs come from the shape; or many small steps of colour instead of three |
+| Comb | not readable: only a brown bar behind the rim. Let it lie on the rim or on a stool, teeth towards the viewer, away from the water: nothing may stir it |
+| Towel | not readable: one white corner at the shoulder. Give it a clear fold down the front, or leave it out |
+| Boat | reads as a round plate. Give it a pointed bow and a low side; no sail and no mast |
+| Gills and tail | the left gills are cut off; the tail is a small pink piece behind the basket. Move the basket away |
+| Dark spots on the far rim, left of the boat | probably two surfaces at the same place. A painter would turn them into something |
+
+One thing to write into `record.json`: along the tray the picture shows **time**. The ripples at the near end are the start, the far end is later. In the theorem the flow
+fades in time, not along a tray. The caption will say this.
