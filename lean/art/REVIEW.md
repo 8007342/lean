@@ -393,3 +393,12 @@ painted already.
 - `ns-enstrophy-plane/scene-1`: right. The wheel lies flat, with one upright axle. When it is painted I will look at the place where the rod meets the hand.
 - `ns-plane-global/scene-1`: right. The caption says "finitely many waves", not five.
 - `ns-plane-global/scene-2`: right. The low pane in front makes the shallow water easy to see.
+
+## 27 December 2026: the third four smaller pictures (host `memo`)
+
+- `ns-space-short-time/scene-1`: the wilder ribbon is far larger in second derivatives, the measure of the page, and has the small glass (asserted). Caption: the time we can *promise* is shorter, not that the
+  wild flow breaks.
+- `ns-space-short-time/scene-2`: the cloth covers everything down to the table, and all sand is below (asserted). Under the cloth the program builds nothing at all.
+- `ns-space-continuation/scene-1`: along the channel: boat, gate, Tlatoāni (asserted). Tlatoāni stands on the path, not at the edge, because there the gate post hid the face.
+- `ns-space-continuation/scene-2`: one red band, two chalk bands, the third just being drawn; water below all, no top of the wall (asserted). The chalk stick is painted, so its tip must meet the end of the
+  third band. The caption must say that the theorem does not claim that a breakdown happens.
