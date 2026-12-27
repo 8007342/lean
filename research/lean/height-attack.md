@@ -41,7 +41,7 @@ times. `spin_uniform_bound` chooses `W` after `T`, and before `S`, `v` and `p`. 
 **The plan had a gap here, the proof does not.** Section 6, step 4 of the plan says that `BKM.third_bounded` gives one bound
 `B(T)` for all `S ≤ T`. Its statement does not: `∃ B` comes after `v`, so `B` could differ from solution to solution, and the
 restarts could get shorter and shorter. `third_uniform_bound` in `SpinBound.lean` proves the uniform bound anew, with `B`
-before `S` and `v`. The text of the plan should name that theorem.
+before `S` and `v`. The plan is corrected.
 
 ## Does the final statement say what the sentence says?
 
@@ -57,5 +57,6 @@ before `S` and `v`. The text of the plan should name that theorem.
 ## Not checked
 
 - The insides of the proofs of `MaxPrinciple.lean` beyond the statements: there I rely on Lean's kernel.
-- The years and names of the sources (1968); I took them from the plan. Earlier formal proofs: I did not search.
+- Who proved this first on paper. The plan named two papers of 1968; the coordinator doubts that they treat these flows, so
+  the names are out until the source is checked. Earlier formal proofs: I did not search; see `height-prior-art.md`.
 - `check_proofs.lua`, the journal and the site. Nothing is locked.
