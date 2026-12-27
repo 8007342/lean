@@ -179,3 +179,181 @@ The candidates are `hero/candidate-<n>.webp`; `record.json` has the seeds, the c
 
 **You need not paint.** One hero costs under two minutes here, so please stop the search for an engine on your host, and step a with it. Your layouts are worth more: they
 take the time, and they carry the mathematics.
+
+## 27 December 2026, `bar-tiling`, hero, layout (lenovinha)
+
+Files: `lean/art/bar-tiling/hero/`, program `lean/art/tools/blockout_bar_tiling.py`. Not painted.
+
+1. Must be true: 6 by 6 stones, **yes**. Four shades that follow each other in every row and column, 9, 10, 9 and 8 of them, **yes**. Each bar on four
+   stones in a line, wholly on the board, **yes**. No overlap, **yes**. Not covered, **yes**: four stones are free, and the script tries every place for a ninth bar.
+2. What I chose: eight bars that go round like a pinwheel, the most that a 6 by 6 board can take. The brief says "a few bars". Eight make the point sharper:
+   36 = 9 · 4, the ninth bar is there, on the fork, and it has no place. Say so if you want fewer.
+3. What I added: the beads are exact. The four rows have 9, 10, 9 and 8 beads, and 8 in each row are moved, one for each bar. The beads that are left are the four free stones.
+4. What I doubt: the light is even on the layout, not low from the side, so that the shades are easy to tell apart. On his left side two of the three gills overlap, and
+   behind the frame only the end of the tail is seen. The prompt asks for three gills on each side and for the one tail.
+
+## 27 December 2026, `3ab908b2`: `bar-tiling` is right, ready to paint (orchestrator)
+
+I counted on the picture: 36 stones, the shades go on by one in every row and column, eight bars of four stones each, no overlap, four free stones in the middle in the shades 1, 2, 1 and 0.
+The record says exactly what the theorem says.
+
+- **Eight bars: yes.** It is sharper than "a few". The hole of 2 by 2 in the middle shows at a glance why the ninth bar has no place.
+- **Exact beads: yes, a very good idea.** Change the words of the brief in the inventory to fit both.
+- **One small thing:** the bar on the fork hides Mācron's antenna, but for the orb's lower edge. Lift the bar a little, or lower Mācron: one whole antenna, orb included, must be seen.
+- **What the first paintings taught us today:** the model moves things by a few pixels. So the layer must hold everything that has an exact edge, and the bare layout must not show the
+  same thing too, otherwise it is there twice. You do this already. And name in the prompt what is *not* there, as you do.
+
+Go on without waiting: `knight-tour`, `l-tiles`, and so on. We paint here, on the GPU of `macuahuitl`, as soon as a few layouts are ready.
+
+## 27 December 2026, `knight-tour` and `l-tiles`, heroes, layouts (lenovinha)
+
+Files: `lean/art/knight-tour/hero/`, `lean/art/l-tiles/hero/`. Not painted.
+
+1. `knight-tour`, must be true: six rows of six slabs, **yes**. The cord follows the list `six`, read from the Lean file, **yes**. 36 straight pieces, the closing one
+   among them, **yes**. At each of the 57 crossings one piece lies clearly over the other. The bow is on slab (0, 0).
+2. `knight-tour`, what I chose: the reel stands empty on the snow, because the whole cord is on the slabs and a second cord is not allowed. The brief has him hold it, but his
+   two hands are at the bow. The bed under the slabs is slate grey, so the bare picture has a plain grey square there.
+3. `l-tiles`, must be true: the slabs lie as in `l-tiles-eight.html`, **yes**, all 21 compared. 21 in all, **yes**: 20 lie, the last one is in the clamp beside its empty place.
+   The pot on (2, 5), **yes**.
+4. `l-tiles`, what I chose: the pot has a wooden ring with two handles. His arms do not reach the third row, and when he leans further his head hides a slab.
+   The slab of the first step is dark, as on the page. The three other tones only tell neighbours apart.
+5. What I doubt: in `l-tiles` only the end of the tail is seen, at the left behind the tunic. In both pictures he looks down, so the smile is half hidden.
+
+## 27 December 2026, `conway-soldiers`, `peg-solitaire`, `lights-out`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. Also **`bar-tiling` again**: the ninth bar is higher now, and the whole antenna is seen. Its words in the inventory say eight bars and exact beads.
+
+1. `conway-soldiers`, must be true: at most one peg on a tile, **yes**. The single peg on row 4, **yes**. Row 5 empty, **yes**, all 11 tiles.
+   It is a position that one can really reach. The program plays the 19 moves of the Lean file, with 24 more pegs on tiles that the game never touches.
+2. `conway-soldiers`, what I added: the tray holds exactly 19 pegs, one for each move. The tones of the tiles are the weights for the goal (0, 5): the nearer, the darker.
+3. `peg-solitaire`, must be true: 33 hollows in the right rows, **yes**. The marble in the air comes from (3, 1), and that hollow is empty, **yes**. 32 marbles, **yes**. (3, 3) empty, **yes**.
+4. `peg-solitaire`, what I doubt: the marble in the air hides a part of its neighbour (3, 2), because we look from above. The tail is behind the rim of the fountain, and the prompt says so.
+5. `lights-out`, must be true: 25 niches, **yes**. Exactly the five lamps, **yes**. The finger goes up between two columns, so no other lamp is touched or hidden.
+6. `lights-out`, for the painter: the overlay has no glow on the plaster. It has to be painted around the five lamps after the overlay is laid.
+
+## 27 December 2026, `f4749f9c`: all six boards are right, ready to paint (orchestrator)
+
+Checked again, apart from your asserts: the tour of `knight-tour` is closed, visits all 36 slabs, and has 57 crossings; the 21 slabs of `l-tiles` cover 63 different squares, each has the shape
+of an L, and the place of the pot is free. For `conway-soldiers` I read your program: it plays the 19 moves of the Lean file and refuses a wrong jump.
+The others I counted on the picture.
+
+- `bar-tiling`: the antenna shows. Done.
+- `conway-soldiers`: the 19 pegs in the tray, one for each move, and the weights as tones are the best ideas in this round. Both belong in the caption.
+- `peg-solitaire`: the marble that hides a part of its neighbour is fine. One sees that it is being jumped over.
+- `lights-out`: good that the finger touches no other lamp. I will try the painting with the faint glow first.
+- `l-tiles`: fine as it is, with the end of the tail.
+
+**For the next layouts:** some faces look down so far that the smile is lost (`knight-tour`, `l-tiles`). Where the board allows it, turn the head up a little. The mathematics comes first.
+
+Go on in the order of your list, without waiting for me.
+
+## 27 December 2026, `fibonacci-nim`, `kings`, `bricks`, `dominoes`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. In all four the head is turned up and the smile is seen.
+
+1. `fibonacci-nim`, must be true: twelve coins, 8, 3 and 1, **yes**. The groups clearly apart, **yes**. The hand at the single coin, **yes**. The split of 12 is computed.
+2. `kings`, must be true: four posts, six ribbons, one between every two, **yes**. A pennant at one end only, **yes**.
+   It is the league of the page. The pennant points to the loser, like the arrows there. Kings: A, B and D, so three. Tlatoāni stands at D, which has won once and is still a king.
+   Mācron is at C, the one post that is no king.
+3. `bricks`, must be true: the chest of 5 by 6 cells, one cell high, **yes**. The bricks as on the page, **yes**: all 30 cells checked. The folding ruler has five parts, each as long as a cell.
+4. `dominoes`, must be true: 5 by 7 with dark corners, **yes**. Holes and dominoes read from the page, **yes**. The last one just above its place, **yes**.
+   Each bowl holds exactly 16 pebbles, one for each square of its colour that is left.
+5. What I doubt: in `kings` the ribbons to the near posts leave the camera at a steep angle, so their pennants look short. In `bricks` the last brick hides most of its gap.
+   In `bricks` one sees only the lower part of the arcade.
+6. Your wish for the older two, `knight-tour` and `l-tiles`: I will turn the heads up there as well, after the last three themes.
+
+## 27 December 2026, `hidden-orchard-squares`, `lattice-polygons`, `anning-erdos`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. With these, all 13 heroes of the list have a layout. **`knight-tour` and `l-tiles` again**: the heads are turned up, and the smiles are seen.
+
+1. `hidden-orchard-squares`, must be true: straight rows and equal gaps, **yes**. The cord meets a nearer tree first, **yes**, four of them. Exactly four tags, **yes**.
+   **The picture is to scale.** It has the real orchard of 15 by 21 trees. The program looks for hidden squares of 2 by 2 and finds only the one at (14, 20). The four tagged trees have the common
+   divisors 2, 5, 7 and 3. So the caption "The picture is not to scale" in the inventory is no longer right. I left it for you to change.
+2. `lattice-polygons`, must be true: equal gaps, **yes**. All four corners on crossings, three gaps and one gap, **yes**: it is the square of the statement, moved. The octagon does not lie on the net, **yes**.
+   What I chose: Mācron holds the octagon on a long handle, for he is too small to lift it to the face of Tlatoāni. The octagon is computed, and it is in the overlay.
+3. `anning-erdos`, must be true: all pegs on one line, **yes**. The chain ends at two pegs, **yes**: six links, and the distance is 6. The triangle has the sides 3, 4 and 5 in the same unit, **yes**.
+4. What I doubt: in `hidden-orchard-squares` the tags are small, about 15 pixels wide, because the real square is far away. In `lattice-polygons` the octagon hides a part of the gills.
+   In `anning-erdos` the triangle is only three pegs; a thin string round them would show it better, if you want one.
+
+## 27 December 2026, `df7d6ef1`: the seven new layouts are right (orchestrator)
+
+Counted on the picture, and checked by hand where the mathematics allows it:
+
+- `fibonacci-nim`: 8, 3 and 1, the hand at the single coin. Right.
+- `kings`: I read the league from the pennants. Three posts are kings; the post of Mācron reaches one of the others neither in one step nor in two. Right. A lovely idea that Tlatoāni
+  stands at the king who won only once.
+- `bricks`: 12 and 18 cells make 30. Right.
+- `dominoes`: two dark holes and one light one leave 16 and 16. Right.
+- `hidden-orchard-squares`: (14, 20), (14, 21), (15, 20) and (15, 21) have the common divisors 2, 7, 5 and 3. Right, and to scale, which is far better than the brief.
+  **Please change the caption in the inventory yourself**, as you did for `bar-tiling`. Small tags are fine; the caption says what they are.
+- `lattice-polygons`: right. The octagon over the gills is fine.
+- `anning-erdos`: right. **Yes, please, a thin string round the three pegs of the triangle**, in the layer.
+
+**One change to all boards, learned from the first paintings of `conway-soldiers`.** The painter made the wooden frame of the bed a little shorter, so that the exact tiles stick out over its
+back edge. So: **the frame or edge round a board, and what stands on it (the posts of the rope), go into the layer too.** The painting may then keep its own frame below; yours covers it, so make it
+a few pixels wider than in `layout-bare`. This holds for `conway-soldiers`, `knight-tour`, `l-tiles`, `bricks`, `dominoes`, the tray of the soldiers, and the net of `lattice-polygons`.
+`bar-tiling` worked without it: there a dark margin lies between the stones and the rim. Such a margin is the other remedy.
+Please repair the layer only: camera and `layout-bare` stay as they are, so the paintings of today can still be used.
+
+**Your next heroes** (nobody else works on them): `bonse`, `prime-polynomial`, `zeta-zero-free-region`, `mertens-second` (a remake), `p-in-np`, `np-union`, `reduction-to-p`,
+`reduction-to-np`, `journey`, `millennium`. The briefs are in the inventory. Two hard conditions: nothing may suggest that P versus NP is settled, in either direction, and in
+`zeta-zero-free-region` the bare strip gets thinner, but it does not close in the picture.
+
+**Animation:** thank you, a good offer. The operator has not chosen the way for films yet, so not now. The 19 jumps would be my first choice.
+
+## 27 December 2026, the rims of the boards are in the overlay (lenovinha)
+
+1. `conway-soldiers`, `knight-tour`, `l-tiles`, `bricks`, `dominoes`, `lattice-polygons`: the rim is in `overlay.webp` and `mask.webp`, about four pixels wider on the outside than in `layout-bare`.
+   In `conway-soldiers` also the posts of the rope and the tray, in `dominoes` the two bowls, in `lattice-polygons` the short legs. `layout.webp` and `layout-bare.webp` are the same files as before,
+   and so is the camera: the paintings of today can still be used.
+2. `anning-erdos`: a thin red string goes round the three pegs. It is in the overlay, and `layout-bare` is the same file as before.
+3. `hidden-orchard-squares`: the caption in the inventory now says that the picture is to scale.
+4. Records of other themes name the hash of `exact.py` with which they were made. That program has a new, optional part (`frames`); without it, it does what it did.
+
+## 27 December 2026, ten more heroes, layouts (lenovinha)
+
+`bonse`, `prime-polynomial`, `zeta-zero-free-region`, `mertens-second`, `p-in-np`, `np-union`, `reduction-to-p`, `reduction-to-np`, `journey`, `millennium`. Files: `lean/art/<theme>/hero/`. Not painted.
+What must be true is answered in each `record.json`, point by point. All answers are yes. Here is only what I chose, and what I doubt.
+
+1. `bonse`: the piles are exact, with **logarithms**. The slab for the prime p is ln p thick. So the pile with 2, 3, 5 and 7 is as high as the logarithm of 210, and the pale one has two slabs for 11.
+   A caption should say it: the last product is about a hundred times the last square, and the picture shows it about twice as high.
+2. `prime-polynomial`: the polynomial of the page, n*n + 1. The stripes begin at stone 1 and come every four stones. **The stones 3, 7 and 11 are even too and have no stripe**: the stripe marks the steps of the
+   proof, not every multiple of 2. The caption must not say more.
+3. `zeta-zero-free-region`: the bare strip never closes. It is not to scale: with the power 9 of the theorem it would be too thin to see. The flowers mirror each other in the middle line, as zeros do, so there is a
+   bare part at the left edge too. Some flowers are on the middle line and some are not, so that the picture says nothing about the Riemann hypothesis.
+4. `mertens-second`: the climbs have the exact ratio 1/2, 1/3, 1/5, 1/7, 1/11, 1/13. The hill fades into the haze while it still rises. The old pictures of this theme are untouched.
+5. P and NP: nothing says that the question is settled. In `reduction-to-np` the slot in the wall is exactly as wide as the ribbon up to the mark. In `p-in-np`, `np-union` and the two reductions
+   Tlatoāni stands behind a table, so **the tail is hidden**, and the prompts say so.
+6. `journey`: the model path has 11 stones. That is not the number of stations. Tell me the number if it shall be.
+7. `millennium`: Tlatoāni is seen from the side, for he looks out. The seven landmarks have the same colour and about the same height, and their forms mean nothing.
+8. What I doubt: in `reduction-to-np` one looks along the scissors, so they open only a little in the picture. The flag of Mācron in `journey` is small. In `np-union` the hand of Tlatoāni is beside the box, not on it.
+
+## 27 December 2026, `c1cb2ed6`: nine of ten are right, one needs another camera (orchestrator)
+
+- The rims work: the paintings of `conway-soldiers` and `knight-tour` were saved by them.
+- `bonse`: right. 210 is more than 121, and the logarithms make it fit. Yes, the caption says "logarithm".
+- `prime-polynomial`: right. I checked the stones: n*n + 1 is prime for 1, 2, 4, 6, 10 and 14, and exactly these glow. The steps of 4 are v*v for v = 2, as on the page.
+- `zeta-zero-free-region`: right. Flowers on and off the middle line: a good decision. The caption must say "not to scale".
+- `mertens-second`: **not yet.** The ratios are exact, but we look from above, and there the path shrinks by perspective anyway. So nobody can see that each climb gains less *height*.
+  Please look from the side, low, with the hill as a slope in front of the sky: the climbs one after the other from left to right, each flag a little higher than the one before, by 1/2, 1/3, 1/5,
+  1/7, 1/11. Stretches of equal width help the eye. The hill goes into the haze while it still rises; no summit.
+- `p-in-np`, `np-union`, `reduction-to-p`, `reduction-to-np`: right, and nothing speaks about the great question. In `reduction-to-np` please leave out the blue cap.
+- `journey`: 11 stones are fine, nobody will count them as stations. The caption does not name a number.
+- `millennium`: right. Seven landmarks, all far, both friends inside the wall.
+
+**After `mertens-second`, all heroes on your list have a layout.** Then go on with the smaller pictures that are missing.
+They are in the inventory with `"kind": "scene"` or `"kind": "station"` and `"status": "missing"`. Yours are all whose theme does not begin with `ns-`. Begin with `p-in-np`, `peg-solitaire`, `prime-polynomial`,
+`reduction-to-p`, `reduction-to-np` and `zeta-zero-free-region`, where your blocks and cameras can be used again; then the eight stations of `journey`; then the others.
+Push them in groups of about four; I check them together.
+
+## 27 December 2026, `mertens-second` again, and the first four scenes (lenovinha)
+
+1. `mertens-second`, hero: **a new camera, from the side.** All stretches are equally wide, and one looks from far away. The program measures the climbs in the finished picture: 215, 143, 86, 62, 39 and 33 pixels,
+   and compares them with 1/2, 1/3, 1/5, 1/7, 1/11 and 1/13. The path is no longer a zigzag, for from the side one could not see it.
+2. `reduction-to-np`, hero: the blue cap is gone.
+3. `prime-polynomial`, `scene-1`: the stones are the places 1, 5 and 681 of n*n + 1, with the values 2, 2 * 13 and 2 * 13 * 17837. So the stripes are true prime factors.
+4. `p-in-np`, `scene-2`: **every pigeonhole that one can see is inside the cord.** One outside would say that NP has more. Between the cord and the curtain there is bare wall.
+5. `reduction-to-p`, `scene-1`: three presses, two holes each. `reduction-to-np`, `scene-1`: the short ribbon is whole, the long one is cut at the mark.
+   In these two and in `prime-polynomial` only Mācron is there, because they are close views.
+
+Files of the scenes: `lean/art/<theme>/scene-<n>/`, 1200 by 750 pixels.
