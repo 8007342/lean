@@ -403,3 +403,15 @@ The paintings are on `work/4281-pics`; the first number is my recommendation. **
 - `mertens-second/hero`: good, 2242 and 2241.
 - **`journey/station-1` needs a new layout.** The glowing stone lies directly above Mācron's head and looks like a halo. Please let Mācron stand on the other side of the path, clear of every stone. The satchel on the gatepost looks
   like a padlock: give it a flap and a long strap.
+
+## 27 December 2026, `6c8c932c`: two new heroes and four scenes (orchestrator)
+
+- `p-in-np/hero`: right. The token is beside the head and the hand holds it. `journey/station-1`: right; the satchel is a satchel now. Both are on the list for the next painting window.
+- `erdos-889-v0-gt-1/scene-1`: right. 21 = 3 · 7 and 22 = 2 · 11 give the four seeds of the tray, and 23 is new.
+- `erdos-269-infinite/scene-1`: one small repair. I calculated the sum again: 1.7878. The rulers have 3 and 7 notches for each unit, and the levels are right. But on the coarse ruler the notch above the level (at 2) is missing, so the
+  level does not lie between two notches. Please draw it and make both rulers a little longer.
+  The caption needs care, because every irrational number is missed by every ruler. Better: "Some rulers miss this number by only a tiny part of a notch, as tiny as you like, and never by nothing. A fraction cannot do that."
+- `erdos-269-infinite/scene-2`: right. Four crates (7 to 10), then the ribbon at 11; four more (11 to 14), then the ribbon at 14.
+- `loomis-whitney/scene-1`: right, and so is your change of the brief. 1 + 2 + 3 + 1 + 1 = 8 blocks, as in the body beside it. The lit column has 3 blocks, and so has each shadow. The caption should say that it is the same body, once
+  whole and once taken apart.
+- The ten scenes with the new arm rule and the repair of `erdos-835/scene-1`: noted. None of them was painted before, so nothing is lost. I will paint from the new files.
