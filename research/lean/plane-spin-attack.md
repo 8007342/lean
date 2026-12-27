@@ -61,3 +61,24 @@ Added in `Attack.lean`:
    `plane-spin-prior-art.md` speaks of Toromi and A pulso only, and must not be read as "first".
 3. The theorem says that the spin does not grow. It does not say that it shrinks for `ν > 0`; only the shear flow in `Test.lean` shows that, for itself.
 4. The theorem is about one flow that is given for all times. That it exists is said by `plane_global_regularity` (`ν > 0`) and `euler_plane_global` (`ν = 0`).
+
+## Addition: "without friction, the total squared spin is kept" (`EnstrophyConserved.lean`, `97f9d09a`)
+
+- **Date:** 27 December 2026. **Attacker:** Claude (Anthropic). **Proof by:** Antigravity (Google).
+- **Verdict: it stands.** We read the file line by line. Axioms of the theorem and of all tests: only `propext`, `Classical.choice`, `Quot.sound`.
+
+| Attack | Result |
+|---|---|
+| **Hidden assumptions** | A solution in Clay's sense with `ν = 0`, without force, for all times. Nothing else. |
+| **The time 0** | The derivative is shown to be 0 for `t > 0` only. Continuity within `[0, ∞)` carries the value to the time 0. |
+| **Integrals that Lean sets to 0** | Not reached: the squared spin is continuous, and the box is bounded. |
+| **"Derivative 0, so constant"** | Proved as growing and shrinking at once, on `[0, ∞)`, which is convex. Correct. |
+| **The transport term** | Its integral is 0 because the flow has no divergence and repeats (`integral_box_transport`). It is not dropped. |
+| **Is `ν = 0` needed?** | Yes. New test `false_with_friction`: for every `ν > 0` the total of the shear flow shrinks. |
+
+**The test was weak.** The shear flow without friction does not change in time at all, so there "it is kept" says nothing. `shear_euler_enstrophy_pos` shows only that the total is not 0.
+New in `lean/LeanBoard/PlaneSpin/EnstrophyAttack.lean`: `drift_keeps_total`, a flow whose spin at one place goes from `-2π` to `2π` while the total is kept. It is still a pattern that is
+only pushed along; a flow that also deforms its pattern would be a stronger test, and we have none in the plane.
+
+**Not shown:** that the claim fails in space. For the greatest spin we have `false_in_space`; for the total we have no such theorem.
+The statement compares the time `t` with the start. Any two times follow by using it twice.
