@@ -1300,6 +1300,168 @@
    ]
   },
   {
+   "id": "ns-plane-friction-to-zero",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes and Euler equations in the plane, and integrals",
+   "words": "Let $u_0 : \\mathbb{R}^2 \\to \\mathbb{R}^2$ be smooth, without divergence, and periodic with period 1 in each coordinate. Let $T > 0$. Then there is a number $C$ with this property. Take any $\\nu \\ge 0$, and two smooth periodic solutions for all times without force that start from $u_0$: $v$ with viscosity $\\nu$, and $v_0$ with viscosity 0. Then for all $0 \\le t \\le T$, the integral of $|v - v_0|^2$ over the box $[0,1)^2$ is at most $C\\nu^2$.",
+   "bridge": "“Friction” is the viscosity $\\nu$. “Close” means that the root mean square of the distance is at most $\\sqrt{C}\\,\\nu$. So it goes to 0 with $\\nu$, and at least in proportion to $\\nu$. The number $C$ may depend on the start $u_0$ and on the time $T$, but not on $\\nu$.",
+   "shows": "What holds for all $\\nu \\ge 0$ and $0 \\le t \\le T$, with one number $C$",
+   "tex": "\\int_{[0,1)^2} |v(x,t) - v_0(x,t)|^2\\,dx \\;\\le\\; C\\,\\nu^2",
+   "lines": [
+    [
+     "theorem friction_to_zero_plane {u₀ : Space 2 → Space 2} (hu₀ : InitialVelocityConditionPeriodic u₀) {T : ℝ}",
+     "Let $u_0$ be a flow in the plane that is an allowed start: smooth, without divergence, and periodic with period 1 in both coordinates. Let $T$ be a time."
+    ],
+    [
+     "(hT : 0 < T) :",
+     "Assume that $T > 0$."
+    ],
+    [
+     "∃ C : ℝ,",
+     "Then there is a number $C$. It may depend on $u_0$ and on $T$."
+    ],
+    [
+     "∀ nu ≥ 0, ∀ v p v₀ p₀,",
+     "The same $C$ serves for every viscosity $\\nu \\ge 0$, and for all velocities $v$, $v_0$ and pressures $p$, $p_0$, if the next two lines hold."
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessPeriodic nu u₀ 0 v p →",
+     "If $(v,p)$ is a smooth periodic solution for all times $t \\ge 0$ with viscosity $\\nu$ and this start. The `0` is the outside force."
+    ],
+    [
+     "NavierStokesExistenceAndSmoothnessPeriodic 0 u₀ 0 v₀ p₀ →",
+     "And if $(v_0,p_0)$ is one with viscosity 0 and the same start. The first `0` is the viscosity, the second the outside force."
+    ],
+    [
+     "∀ t ∈ Icc 0 T,",
+     "Then for every time $t$ from 0 to $T$, both ends included:"
+    ],
+    [
+     "(∫ x in {x : Space 2 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, ‖v x t - v₀ x t‖ ^ 2) ≤ C * nu ^ 2",
+     "The integral over the box $[0,1)^2$ of the squared distance between $v$ and $v_0$ at the time $t$ is at most $C\\nu^2$."
+    ]
+   ],
+   "traps": [
+    "$C$ comes after $u_0$ and $T$, and before $\\nu$. So one number serves for all viscosities. If it could depend on $\\nu$, the theorem would say almost nothing.",
+    "The two solutions are assumed. That they exist for every $\\nu \\ge 0$ is proved in another place of the same file, from two other theorems here.",
+    "Despite its long name, `NavierStokesExistenceAndSmoothnessPeriodic` is only the condition of being a solution. It asks nothing of the viscosity.",
+    "Lean’s integral of a function that is not integrable is 0. Here both velocities are smooth, so the integral over the box is the true one.",
+    "The bound is for the integral of the square, not for the distance itself. The root mean square of the distance is at most $\\sqrt{C}\\,\\nu$."
+   ],
+   "weak": [
+    "$C$ may grow with $T$, and the theorem does not say how fast. The one in the proof grows very fast. So for a fixed $\\nu$ it says little about very late times.",
+    "It measures the distance by an integral. At a single point the two flows may differ by more.",
+    "The flow repeats in a box, so there are no walls. Along a wall a fluid with friction sticks to it, and this makes thin layers. With walls, whether the two flows come together is a different and much harder question.",
+    "It is about the plane. In space we have such a theorem for a short time only.",
+    "It is outside Clay’s problem, which is about three dimensions.",
+    "The definitions are copied from Google DeepMind’s formal-conjectures. The use with viscosity 0 is our own."
+   ]
+  },
+  {
+   "id": "ns-space-friction-to-zero",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Navier–Stokes and Euler equations in space",
+   "words": "Let $u_0 : \\mathbb{R}^3 \\to \\mathbb{R}^3$ be smooth, without divergence, and periodic with period 1 in each coordinate. Then there is a time $T > 0$ with two properties. First, for every $\\nu \\ge 0$ there is a smooth periodic solution without force for $0 \\le t \\le T$ with viscosity $\\nu$ and start $u_0$. Second, there is a number $C$ such that $|v(x,t) - v_0(x,t)| \\le C\\sqrt{\\nu}$ for all $x$ and all $0 \\le t \\le T$. Here $\\nu \\ge 0$ is any viscosity, $v$ is any such solution with viscosity $\\nu$, and $v_0$ is any with viscosity 0.",
+   "bridge": "“Friction” is the viscosity $\\nu$. “For a short time” means up to one time $T > 0$ that serves for all $\\nu \\ge 0$. “Close” means that the distance is at most $C\\sqrt{\\nu}$ at every point. This goes to 0 with $\\nu$. The numbers $T$ and $C$ may depend on the start.",
+   "shows": "What holds for all $\\nu \\ge 0$, all $x \\in \\mathbb{R}^3$ and $0 \\le t \\le T$, with one $T$ and one $C$",
+   "tex": "|v(x,t) - v_0(x,t)| \\;\\le\\; C\\sqrt{\\nu}",
+   "lines": [
+    [
+     "theorem friction_to_zero_space {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) :",
+     "Let $u_0$ be a flow in space that is an allowed start: smooth, without divergence, and periodic with period 1 in each coordinate."
+    ],
+    [
+     "∃ T > 0,",
+     "Then there is a time $T > 0$. It may depend on $u_0$, but it is the same for all viscosities."
+    ],
+    [
+     "(∀ nu ≥ 0, ∃ v p, PeriodicSolutionOn (Icc 0 T) nu u₀ v p) ∧",
+     "For every viscosity $\\nu \\ge 0$ there is a smooth periodic solution without force for $0 \\le t \\le T$, with this start. And also:"
+    ],
+    [
+     "∃ C : ℝ, ∀ nu ≥ 0, ∀ v p v₀ p₀,",
+     "There is one number $C$ for every viscosity $\\nu \\ge 0$ and for all velocities $v$, $v_0$ and pressures $p$, $p_0$, if the next two conditions hold."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T) nu u₀ v p →",
+     "If $(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with viscosity $\\nu$ and the start $u_0$."
+    ],
+    [
+     "PeriodicSolutionOn (Icc 0 T) 0 u₀ v₀ p₀ →",
+     "And if $(v_0,p_0)$ is one with viscosity 0 and the same start. The `0` before `u₀` is the viscosity."
+    ],
+    [
+     "∀ t ∈ Icc 0 T, ∀ x, ‖v x t - v₀ x t‖ ≤ C * √nu",
+     "Then at every time $t$ from 0 to $T$ and at every place $x$, the two velocities differ by at most $C\\sqrt{\\nu}$."
+    ]
+   ],
+   "traps": [
+    "$T$ and $C$ come before $\\nu$. So one time and one number serve for all viscosities. If they could depend on $\\nu$, the theorem would say almost nothing.",
+    "$T$ may be very small. A larger start may have a shorter time.",
+    "Lean’s square root of a negative number is 0. Here $\\nu \\ge 0$, so that case does not arise.",
+    "At $t = 0$ and at $t = T$ the derivative in time is one-sided. Outside $[0,T]$ nothing is claimed.",
+    "Lean’s derivative is 0 where a function has none. Here the start, the velocity and the pressure are all asked to be smooth, so that case does not arise."
+   ],
+   "weak": [
+    "It says nothing about the times after $T$. That a flow with friction lives for ever if $\\nu$ is small is not said.",
+    "We do not claim that $\\sqrt{\\nu}$ is the best rate. In our example the distance shrinks in proportion to $\\nu$, which is faster.",
+    "It does not say how long $T$ is, or how large $C$ is.",
+    "The flow repeats in a box, so there are no walls. Along a wall a fluid with friction sticks to it, and this makes thin layers. With walls, whether the two flows come together is a different and much harder question.",
+    "It is not Clay’s problem, which is about all times.",
+    "The definitions come from Google DeepMind’s formal-conjectures. The one with a set of times, and the use with viscosity 0, are our own."
+   ]
+  },
+  {
+   "id": "ns-space-helicity",
+   "subject": "Fluid dynamics",
+   "level": "field",
+   "know": "the Euler equations in space, the curl, and integrals",
+   "words": "Let $T > 0$, and let $(v,p)$ be a smooth periodic solution of the Euler equations in space without force, for $0 \\le t \\le T$. Let $H(t)$ be the integral of $v \\cdot \\operatorname{curl} v$ at the time $t$ over the box $[0,1)^3$. Then $H(t) = H(0)$ for all $0 \\le t \\le T$.",
+   "bridge": "“Spin” is the curl of the velocity, also called the vorticity. The “helicity” is the number $H(t)$. “Without friction” means that the viscosity $\\nu$ is 0. The picture of linked rings explains what the number is about. It is not part of the statement.",
+   "shows": "What holds for all $0 \\le t \\le T$",
+   "tex": "\\int_{[0,1)^3} v(x,t)\\cdot \\operatorname{curl} v(x,t)\\,dx \\;=\\; \\int_{[0,1)^3} v(x,0)\\cdot \\operatorname{curl} v(x,0)\\,dx",
+   "lines": [
+    [
+     "theorem helicity_conserved {T : ℝ} (hT : 0 < T) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}",
+     "Let $T > 0$ be a time, $u_0$ a flow in space, and $v$ a velocity that changes with time."
+    ],
+    [
+     "{p : Space 3 → ℝ → ℝ} (hsol : PeriodicSolutionOn (Icc 0 T) 0 u₀ v p) :",
+     "Let $p$ be a pressure. Assume that $(v,p)$ is a smooth periodic solution without force for $0 \\le t \\le T$, with the start $u_0$. The `0` after `Icc 0 T` is the viscosity: there is no friction."
+    ],
+    [
+     "∀ t ∈ Icc 0 T,",
+     "Then for every time $t$ from 0 to $T$, both ends included, the following holds."
+    ],
+    [
+     "∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, inner ℝ (v x t) (curl (v · t) x) =",
+     "At each point $x$ of the box $[0,1)^3$, take the inner product of the velocity and its curl at the time $t$. Integrate this over the box."
+    ],
+    [
+     "∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1}, inner ℝ (v x 0) (curl (v · 0) x)",
+     "The result is the same number as at the time 0."
+    ]
+   ],
+   "traps": [
+    "There are several zeros. In `0 < T`, `Icc 0 T`, `v x 0` and `v · 0` the 0 is a time. The 0 before `u₀` is the viscosity. The one in `Ico (0 : ℝ) 1` is an end of the box.",
+    "Lean’s integral of a function that is not integrable is 0. Lean proves in another file that this function is integrable at every time in question.",
+    "The box contains its lower sides and not its upper ones. For the integral this makes no difference.",
+    "`curl` is a definition made for this project. Its sign matters here: a flow and its mirror image have opposite helicities.",
+    "The smooth solution is assumed. The theorem does not say that there is one, or for how long."
+   ],
+   "weak": [
+    "It is about viscosity 0 only. With friction the law is false: a test in Lean has a flow whose helicity fades.",
+    "It is outside Clay’s problem, which asks for viscosity above 0.",
+    "It says nothing about how long a flow stays smooth, and nothing about what happens at a breakdown.",
+    "It does not say what the number means. That it has to do with how lines of spin wind around each other is known mathematics, for flows of other kinds. It is not proved here.",
+    "The helicity can be 0 in a flow that spins. Then the theorem says only that it stays 0.",
+    "The flow repeats in a box, and there is no outside force.",
+    "The definitions come from Google DeepMind’s formal-conjectures. The one with a set of times, and the use with viscosity 0, are our own."
+   ]
+  },
+  {
    "id": "ns-clay-definitions",
    "subject": "Fluid dynamics",
    "level": "field",

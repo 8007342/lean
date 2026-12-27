@@ -472,6 +472,110 @@
     "text": "Another theorem of this site, the criterion of Beale, Kato and Majda. A smooth periodic flow in space goes on as long as its largest spin, added up over time, is finite. It holds with friction and without.",
     "url": "https://lean.tlatoani.net/p/ns-space-spin/"
   },
+  "helicity": {
+    "label": "Helicity",
+    "kind": "term",
+    "text": "The integral of $v\\cdot\\operatorname{curl} v$ over one box. At each point it takes the part of the velocity that lies along the axis of the spin. A corkscrew has much of it. A flow and its mirror image have opposite helicities."
+  },
+  "lines-of-spin": {
+    "label": "Lines of spin",
+    "kind": "term",
+    "text": "Lines that follow the arrows of the vorticity $\\operatorname{curl} v$, also called vortex lines. The middle of a smoke ring is nearly one. Without friction the flow carries them along."
+  },
+  "integral-by-parts-box": {
+    "label": "No contribution from the sides",
+    "kind": "term",
+    "text": "The flow repeats. So what an integral over the box collects at one side, it loses at the opposite side. A derivative can move from one factor to the other, with a change of sign."
+  },
+  "root-mean-square": {
+    "label": "Root mean square",
+    "kind": "term",
+    "text": "Square the distance at every point, take the mean over the box, and take the square root. The box has volume $1$, so the mean is the integral."
+  },
+  "paper-moffatt": {
+    "label": "Moffatt’s paper of 1969",
+    "kind": "paper",
+    "text": "H. K. Moffatt, The degree of knottedness of tangled vortex lines. Journal of Fluid Mechanics 35, pages 117 to 129. Its summary treats two thin rings of spin, and says that the integral depends on how they are linked. We read the summary.",
+    "url": "https://doi.org/10.1017/S0022112069000991"
+  },
+  "paper-moreau": {
+    "label": "Moreau, 1961",
+    "kind": "paper",
+    "text": "Jean-Jacques Moreau, Constantes d’un îlot tourbillonnaire en fluide parfait barotrope, Comptes rendus de l’Académie des sciences 252, 1961. We know it from Wikipedia, which says that Moffatt found the law without knowing this paper.",
+    "url": "https://en.wikipedia.org/wiki/Hydrodynamical_helicity"
+  },
+  "paper-average-linking": {
+    "label": "The average linking of lines",
+    "kind": "paper",
+    "text": "On the asymptotic linking number, Proceedings of the American Mathematical Society, 2002. Its summary says that it proves a theorem that Vladimir Arnold had formulated, on the average linking of the lines of a field without divergence. We read the summary.",
+    "url": "https://doi.org/10.1090/s0002-9939-02-06792-8"
+  },
+  "paper-tauceti-helicity": {
+    "label": "The same law in Tau Ceti",
+    "kind": "paper",
+    "text": "A Lean theorem of 5 December 2026, for flows without friction in all of $\\mathbb{R}^3$ with finite energy. Such flows do not repeat. We read it and did not build it. Our proof does not use it.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/Helicity.lean#L292"
+  },
+  "paper-helicity-test": {
+    "label": "Corkscrew flows with friction, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. For the start $(\\sin 2\\pi z, \\cos 2\\pi z, 0)$ and viscosity $\\nu$, the helicity is $2\\pi e^{-8\\pi^2\\nu t}$. The mirror image starts with $-2\\pi$. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Helicity/Test.lean"
+  },
+  "paper-helicity-changing": {
+    "label": "A flow that changes, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. The start is $(\\sin 2\\pi z, \\cos 2\\pi z, \\sin 2\\pi x)$, without friction. Lean proves that the flow must change, and that its helicity stays $2\\pi$.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Helicity/ChangingTest.lean"
+  },
+  "paper-friction-test": {
+    "label": "Sliding layers, in Lean",
+    "kind": "paper",
+    "text": "Our own file of tests. Layers with the speed $\\sin 2\\pi y$ slow down by the factor $e^{-4\\pi^2\\nu t}$. Without friction they go on. So the integral of the squared distance is $\\tfrac12(1-e^{-4\\pi^2\\nu t})^2$. The file is not part of the proof.",
+    "url": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Inviscid/Test.lean"
+  },
+  "paper-tauceti-limit": {
+    "label": "The limit in Tau Ceti",
+    "kind": "paper",
+    "text": "Lean theorems of 8 and 15 December 2026, for flows of finite energy in all of space, in every dimension. They have the same rate, and one short time for all viscosities. Such flows do not repeat. We read them and did not build them. Our proof does not use them.",
+    "url": "https://github.com/TauCetiProject/TauCeti/blob/017645e1e7/TauCeti/Analysis/PDE/Incompressible/NavierStokesHsSolution/Existence.lean#L572"
+  },
+  "paper-swann": {
+    "label": "Swann’s paper of 1971",
+    "kind": "paper",
+    "text": "Howard Swann, The convergence with vanishing viscosity of nonstationary Navier–Stokes flow to ideal flow in R3. Its summary has one short time for all viscosities, and the flows come close everywhere at the same pace. We read the summary.",
+    "url": "https://doi.org/10.1090/S0002-9947-1971-0277929-7"
+  },
+  "paper-kato-1972": {
+    "label": "Kato’s paper of 1972",
+    "kind": "paper",
+    "text": "Tosio Kato, Nonstationary flows of viscous and ideal fluids in R3. Journal of Functional Analysis 9, pages 296 to 305. We read the record, not the paper.",
+    "url": "https://doi.org/10.1016/0022-1236(72)90003-1"
+  },
+  "paper-walls": {
+    "label": "With walls and without",
+    "kind": "paper",
+    "text": "Yasunori Maekawa and Anna Mazzucato, The inviscid limit and boundary layers for Navier–Stokes flows, 2016. A survey. Its summary keeps the case without walls apart from the case with walls, where thin layers matter. We read the summary.",
+    "url": "https://arxiv.org/abs/1610.05372"
+  },
+  "paper-ns-plane-friction-to-zero": {
+    "label": "Little friction in the plane",
+    "kind": "paper",
+    "text": "Another theorem of this site. In the plane, up to any fixed time, a flow with small viscosity stays close to the flow without friction. The distance is an average over the box.",
+    "url": "https://lean.tlatoani.net/p/ns-plane-friction-to-zero/"
+  },
+  "paper-ns-space-friction-to-zero": {
+    "label": "Little friction in space",
+    "kind": "paper",
+    "text": "Another theorem of this site. In space, for a short time, a flow with small viscosity stays close to the flow without friction at every point.",
+    "url": "https://lean.tlatoani.net/p/ns-space-friction-to-zero/"
+  },
+  "paper-ns-space-helicity": {
+    "label": "Helicity stays the same",
+    "kind": "paper",
+    "text": "Another theorem of this site. In a smooth periodic flow in space without friction, the integral of the velocity times its curl does not change.",
+    "url": "https://lean.tlatoani.net/p/ns-space-helicity/"
+  },
   "paper-pnp-complement": {
     "label": "The opposite question, in Lean",
     "kind": "paper",

@@ -151,6 +151,11 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `paddle` | `axes`: two of 1, 2, 3 | Two wheels that turn about these axes, each with its curl, computed from the flow by the formula of the Lean |
 | `roof` | | For an exact flow: the size of the curl at four places and five times, under a curve b(t) |
 | `totals` | | 1/√(1 − t) and 1/(1 − t): the total under the first stays finite, under the second not |
+| `corkscrew` | | A flow that turns with the height, and its mirror image. The total of velocity times curl over the box is computed from the flow: 2π and −2π |
+| `links` | | Two rings that are linked and two that are not, with the linking number from the integral of Gauss. The caption says that this is a picture of the idea, not of a flow in the theorem |
+| `layers` | `show`: `square` or `largest` | Sliding layers without friction, with friction, and their difference, with the total of its squares or the largest one |
+| `apart` | `show`: `square` or `largest` | How far the two flows are apart over time, for three viscosities, and one C for all of them in a table |
+| `rate` | `show`: `square` or `largest` | The same distance for nine viscosities, under C · ν² or C · √ν: with a C that is large enough, and with one that is too small |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
