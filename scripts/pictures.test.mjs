@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { cardData, longest } from './human-cards.mjs';
 import { TYPES, cardPicture } from './human-pictures.mjs';
 import { bend, saddleAt, wave } from './pictures/analysis.mjs';
-import { grid, largest } from './pictures/geometry.mjs';
+import { grid, largest, parts, steepness } from './pictures/geometry.mjs';
 import { ZEROS_TO, zeros, zerosNear, zeta } from './pictures/zeta.mjs';
 import { guide, lean } from './site-review.mjs';
 import { read } from './site-lib.mjs';
@@ -51,6 +51,29 @@ test('the box, its shadows, a length and the largest stretch', () => {
     near(norm, most, 1e-5); near(size(v), norm, 1e-9); near(Math.hypot(...v), 1, 1e-12);
   }
   assert.throws(() => cardPicture({ type: 'stretch', matrix: [[0, 0], [0, 0]] }, S[1]), /not all 0/);
+});
+test('the box in space: what belongs to it is what the interval of the Lean says', () => {
+  const inside = { Ico: (v) => v >= 0 && v < 1, Icc: (v) => v >= 0 && v <= 1, Ioc: (v) => v > 0 && v <= 1, Ioo: (v) => v > 0 && v < 1 }, count = (k, size) => parts(k).filter((p) => p.size === size && p.is).length;
+  for (const [k, f] of Object.entries(inside)) {
+    const all = parts(k); assert.deepEqual([0, 1, 2].map((n) => all.filter((p) => p.size === n).length), [8, 12, 6]); assert.equal(new Set(all.map((p) => String(p.mid))).size, 26);
+    for (const p of all) { assert.equal(p.corners.length, 2 ** p.size); for (const t of [0.2, 0.7]) assert.equal(p.is, p.mid.map((v) => (v === 0.5 ? t : v)).every(f), `${k} ${p.mid}`); assert.deepEqual(p.mid, [0, 1, 2].map((i) => p.corners.reduce((a, c) => a + c[i], 0) / p.corners.length)); }
+  }
+  assert.deepEqual([0, 1, 2].map((n) => count('Ico', n)), [1, 3, 3]);
+  // Boxes [0,1)³ side by side: each point of the grid of halves is in exactly one of the 27 boxes around the middle one.
+  for (const p of parts('Ico')) { let n = 0; for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const c of [-1, 0, 1]) if ([a, b, c].every((d, i) => inside.Ico(p.mid[i] - d))) n++; assert.equal(n, 1); }
+  for (const id of ['ns-space-continuation', 'ns-space-slow']) {
+    const L = claim(id), m = cardPicture({ type: 'cube' }, L), of = (x) => m.split(x).length - 1; assert.deepEqual([of('class="pane"'), of('class="line strong"'), of('class="line dash"'), of('class="dot"'), of('class="pt"')], [3, 3, 9, 1, 7], id); assert.match(m, /the lower, the front and the left\. So do the 3 thick edges/);
+    const closed = cardPicture({ type: 'cube' }, L.replace('Ico (0 : ℝ) 1', 'Icc (0 : ℝ) 1')); assert.doesNotMatch(closed, /class="line dash"|class="pt"/); assert.throws(() => cardPicture({ type: 'cube' }, L.replace('Ico (0 : ℝ) 1', 'Ico (0 : ℝ) 2')), /is not in this Lean/);
+    assert.throws(() => cardPicture({ type: 'cube' }, L.replace('x : Space 3 |', 'x : Space 2 |')), /is not in this Lean/);
+  }
+});
+test('three places for the third power: the integrals, by a formula, and three different values', () => {
+  // ∫₀¹ r^(k+2) (1 − r²)^k dr is B((k+3)/2, k+1) / 2; for even k by k steps of integration by parts.
+  const exact = (k) => { let v = 1 / (k + 3); for (let j = 1; j <= k; j++) v *= (2 * j) / (k + 3 + 2 * j); return 4 ** k * 4 * Math.PI * v; };
+  for (const k of [2, 6]) near(steepness(k) / exact(k), 1, 1e-6);
+  const L = claim('ns-sobolev-six'), m = cardPicture({ type: 'brackets', C: 2 }, L), I = exact(2), shown = [...m.matchAll(/text-anchor="start" class="num">(\d+)</g)].map((x) => Number(x[1]));
+  assert.deepEqual(shown, [(2 * I) ** 3, 2 * exact(6), 2 * I ** 3].map(Math.round)); assert.equal(m.split('class="in"').length, 4, 'all three look alike'); assert.doesNotMatch(m, /class="hit"/);
+  assert.throws(() => cardPicture({ type: 'brackets', C: 1 }, L), /from 2 to 5/); assert.throws(() => cardPicture({ type: 'brackets', C: 2 }, L.replace('^ 2) ^ 3', '^ 2 ^ 3)')), /not in this Lean/);
 });
 test('the functions in the pictures do what the captions say', () => {
   assert.equal(bend(0), 0); assert.equal(bend(-1), 0); for (const h of [0.02, 0.01]) for (const k of [1, 2, 5]) near(bend(h) / h ** k, 0, 1e-9); // flat at a: every difference quotient goes to 0

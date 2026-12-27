@@ -147,10 +147,10 @@ test('a condition that only the whole claim marks is named, and one with a card 
 test('text and lines of the pictures can be seen: contrast 4.5 and 3, light and dark', () => {
   const own = read('site/review.css'), css = read('site/site.css'), of = (name, n) => [...css.matchAll(new RegExp(`--${name}:(#\\w+)`, 'g'))].map((m) => m[1].replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3'))[n], mark = (name, n) => [...own.matchAll(new RegExp(`--${name}:(#\\w{6})`, 'g'))][n][1];
   const mix = (a, b, p) => `#${[1, 3, 5].map((j) => Math.round(parseInt(a.slice(j, j + 2), 16) * p + parseInt(b.slice(j, j + 2), 16) * (1 - p)).toString(16).padStart(2, '0')).join('')}`;
-  const share = (rule) => Number(own.match(rule)[1]) / 100, pale = share(/\.pic \.off\{fill:none;stroke:color-mix\(in srgb,var\(--soft\) (\d+)%,var\(--bg\)\)\}/), tint = share(/\.pic \.in\{fill:color-mix\(in srgb,var\(--link\) (\d+)%,var\(--bg\)\)/);
+  const share = (rule) => Number(own.match(rule)[1]) / 100, pale = share(/\.pic \.off\{fill:none;stroke:color-mix\(in srgb,var\(--soft\) (\d+)%,var\(--bg\)\)\}/), glass = Number(own.match(/\.pic \.pane\{fill:var\(--link\);fill-opacity:(\.\d+)\}/)[1]), tint = share(/\.pic \.in\{fill:color-mix\(in srgb,var\(--link\) (\d+)%,var\(--bg\)\)/);
   for (const n of [0, 1]) {
     const [bg, ink, soft, link] = ['bg', 'ink', 'soft', 'link'].map((x) => of(x, n));
-    for (const [what, ground] of [['the page', bg], ['.in', mix(link, bg, tint)], ['.hit', mark('ma', n)]]) assert.ok(contrast(ink, ground) >= 4.5, `text on ${what}`);
+    for (const [what, ground] of [['the page', bg], ['two .pane', mix(link, mix(link, bg, glass), glass)], ['three .pane', mix(link, mix(link, mix(link, bg, glass), glass), glass)], ['.in', mix(link, bg, tint)], ['.hit', mark('ma', n)]]) assert.ok(contrast(ink, ground) >= 4.5, `text on ${what}`);
     for (const [what, line] of [['.line', ink], ['.in', link], ['.hit', mark('la', n)], ['.out', soft], ['.off', mix(soft, bg, pale)]]) assert.ok(contrast(line, bg) >= 3, `${what}: ${contrast(line, bg).toFixed(2)}`);
   }
 });
