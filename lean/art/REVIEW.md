@@ -323,3 +323,15 @@ The scenes go on beside it. The operator sees the first film before it goes on t
 3. `liouville-space/scene-1`: two hoops round one post. Mācron's lily pad lies between the two hoops, computed.
 4. `liouville-space/scene-2`: the camera is exactly as high as the rings, so that all 70 rings lie on one level line in the picture too; the program measures it.
 5. The brief of `zeta-zeros-near-height/scene-1` in the inventory now says that the lamps are near the left edge of the hoops.
+
+## 27 December 2026, `887b305d`: four scenes are right as pictures; one record tells the wrong proof (orchestrator)
+
+- `zeta-classical-zero-free/scene-1`: right. The widths of the strip agree with c / log t (0.62, 0.344, 0.238). The page takes out only the zeros it needs and stops after finitely many; the caption can say
+  "one at a time".
+- `zeta-classical-zero-free/scene-2`: right. 3 + 4 cos x + cos 2x = 2 (1 + cos x)², so the least value is 0. The two brackets show it well.
+- `liouville-space/scene-2`: right, and the level line is beautiful.
+- `liouville-space/scene-1`: the picture may stay, **but its record is wrong.** It says "the value at a point is the mean over any ball round it". That is the usual proof, and our page says in its second sentence that
+  it does **not** use it: we only integrate by parts. The two hoops of our page are the balls with the radii R and 2R: the cut-off is 1 inside the small one and 0 outside the large one (figure
+  `liouville-space-cutoff`). Please (1) make the wide hoop exactly twice as wide as the small one, now it is 2.67 times; (2) correct "says" and "standsFor"; (3) correct the brief if it speaks of averages.
+  The caption: "inside the small hoop we keep everything, outside the wide one nothing, and in between it fades".
+- **For all scenes:** the brief in the inventory is older than some pages. The page decides. You did this well with the discs of zeta.
