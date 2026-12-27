@@ -44,7 +44,7 @@
    "math": "[[a|$J$ is a set of times.]] [[b|All of these conditions must hold]] for a velocity $v$ and a pressure $p$.",
    "lean": { "from": "PeriodicSolutionOn", "mark": { "a": "(J : Set ℝ)", "b": ": Prop [[where]]" } },
    "explain": "This definition is ours. It repeats Clay’s definition of a periodic solution without force. A set $J$ stands in the place of all times $t \\ge 0$. `where` begins the list of conditions. The next cards show them.",
-   "noPicture": "The set J may be any set of times here, so a picture would show one choice only.",
+   "picture": {"type": "timeaxis", "sets": true},
    "miss": [
     { "words": "PeriodicSolutionOn", "text": "This is a condition on a given $v$ and $p$. It does not say that there is a solution.", "here": "The theorem uses it twice: for the solution that is given, and for the longer one that it claims." },
     { "words": "(J : Set ℝ)", "text": "The definition allows any set of times, also a strange one.", "here": "Here it is used twice: for $0 \\le t < T$, and for $0 \\le t \\le T'$ with both ends." }
@@ -57,7 +57,7 @@
    "math": "[[c|At every place $x$ and every time $t$ in $J$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p$.",
    "lean": { "from": "PeriodicSolutionOn", "mark": { "a": "derivWithin (v x ·) J t", "b": "fderiv ℝ (v · t) x (v x t)", "c": "navier_stokes : [[∀ x, ∀ t ∈ J,]]" } },
    "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
-   "noPicture": "The picture of the four terms does not read a set of times, and would show Clay’s equation with its force.",
+   "picture": {"type": "terms", "show": "left"},
    "miss": [
     { "words": "derivWithin (v x ·) J t", "text": "`derivWithin … J` looks only at times in $J$.", "here": "Both sets here start at 0. There the derivative is taken from the right. At other times before the end it is the usual one." },
     { "words": "fderiv ℝ (v · t) x", "text": "Where a function has no derivative, Lean takes the derivative to be 0.", "here": "The same definition also asks that $v$ is smooth. So the derivatives on this card exist." }
@@ -83,7 +83,7 @@
    "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time in $J$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
    "lean": { "from": "PeriodicSolutionOn", "mark": { "a": "div_free : [[∀ x, ∀ t ∈ J, divergence (v · t) x = 0]]", "b": "∀ x, v x 0 = u₀ x" } },
    "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
-   "noPicture": "The time axis we have shows all times from 0 on, and here only the times in J are meant.",
+   "picture": {"type": "timeaxis", "rows": [["div v = 0", "∀ x, ∀ t ∈ J, divergence (v · t) x = 0"], ["v = u₀", "∀ x, v x 0 = u₀ x"]]},
    "miss": [
     { "words": "v x 0", "text": "The place stands first and the time second.", "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round." },
     { "words": "v x 0 = u₀ x", "text": "The line on the start does not ask that 0 is in $J$.", "here": "Here both sets of times start at 0, and 0 is in them." }
@@ -96,7 +96,7 @@
    "math": "[[a|The velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times J$.",
    "lean": { "from": "PeriodicSolutionOn", "mark": { "a": "ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)", "b": "ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)" } },
    "explain": "`ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `univ ×ˢ J` holds the pairs of any place and any time in $J$.",
-   "noPicture": "No drawing shows derivatives of every order up to the end of a set of times.",
+   "picture": {"type": "timeaxis", "rows": [["v is smooth", "(↿v) (univ ×ˢ J)"], ["p is smooth", "(↿p) (univ ×ˢ J)"]]},
    "miss": [
     { "words": "(univ ×ˢ J)", "text": "What is asked at an end of $J$ depends on that end being in $J$.", "here": "For the given solution, $T$ is not in $J$. So nothing is asked at $T$. For the new one, the end $T'$ is in." }
    ],
@@ -132,7 +132,7 @@
    "math": "Let $v$ and $p$ be [[a|a velocity and a pressure in space]] that form [[b|a smooth periodic solution without force]] for [[c|$0 \\le t < T$.]]",
    "lean": { "from": "statement", "mark": { "a": "{u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3} {p : Space 3 → ℝ → ℝ}", "b": ["[[PeriodicSolutionOn]] (Ico 0 T)", "(Ico 0 T) [[nu u₀ v p]]"], "c": "PeriodicSolutionOn [[(Ico 0 T)]]" } },
    "explain": "`Ico 0 T` holds the times from 0 up to $T$, without $T$ itself. `u₀` is the flow at time 0. No other condition on it stands here: the solution is smooth, periodic and without divergence at time 0 too.",
-   "noPicture": "The tiles we have read Clay’s own definition, for all times. Here the time T is left out.",
+   "picture": {"type": "timeaxis", "rows": [["v and p", "PeriodicSolutionOn (Ico 0 T)"]]},
    "miss": [
     { "words": "(Ico 0 T)", "text": "The time $T$ is left out.", "here": "So the flow may go wrong as $t$ comes near $T$. The theorem says when it does not." }
    ],
@@ -144,7 +144,7 @@
    "math": "There is [[a|one number $E$ for all times $0 \\le t < T$:]] [[b|the integral]] of [[c|the squared size of the gradient of $v$]] is [[d|at most $E$.]]",
    "lean": { "from": "statement", "mark": { "a": "(hbound : ∃ E : ℝ, ∀ t ∈ Ico 0 T,", "b": "(∫ x in {x : Space 3 | ∀ i, x i ∈ Ico (0 : ℝ) 1},", "c": "‖fderiv ℝ (v · t) x‖ ^ 2)", "d": "≤ E)" } },
    "explain": "`∫ x in S, …` is the integral over the places $x$ in $S$. The double bars give the size of a vector or of a linear map. `fderiv ℝ (v · t) x` is the derivative of $v$ in the place, at the time $t$.",
-   "noPicture": "The bars we have are for the energy at all times. Here it is the gradient, and only before T.",
+   "picture": {"type": "timeaxis", "rows": [["one bound E", "∀ t ∈ Ico 0 T, (∫ x in"]]},
    "miss": [
     { "words": "∃ E : ℝ, ∀ t", "text": "$E$ stands before $t$. So one $E$ serves for all times before $T$.", "here": "Whether there always is such an $E$ is not settled, and the theorem does not claim it." },
     { "words": "‖fderiv ℝ (v · t) x‖", "text": "This size is the largest stretch of a unit vector, not the root of the sum of all squares.", "here": "The two squares differ by a factor of at most 3. So “bounded” means the same. We argue this; Lean does not prove it here." }
@@ -170,7 +170,7 @@
    "math": "Then there are [[a|a later time $T' > T$, a velocity $v'$ and a pressure $p'$.]] They form [[b|a smooth periodic solution]] [[c|for $0 \\le t \\le T'$,]] with the same start $u_0$.",
    "lean": { "from": "statement", "mark": { "a": "∃ T' > T, ∃ v' p',", "b": ["[[PeriodicSolutionOn]] (Icc 0 T')", "(Icc 0 T') [[nu u₀ v' p']]"], "c": "PeriodicSolutionOn [[(Icc 0 T')]]" } },
    "explain": "`v'` and `p'` are new names, not derivatives. `Icc 0 T'` holds the times from 0 to $T'$, with both ends. The old time $T$ lies inside it.",
-   "noPicture": "A curve that goes on past T would look like a result about one flow with known values.",
+   "picture": {"type": "timeaxis", "rows": [["v and p", "PeriodicSolutionOn (Ico 0 T)"], ["v' and p'", "PeriodicSolutionOn (Icc 0 T')"]]},
    "miss": [
     { "words": "∃ T' > T", "text": "The theorem does not say how much later $T'$ is.", "here": "It says that $T$ is not the end. It does not say that the flow goes on for all times." }
    ],
@@ -182,7 +182,7 @@
    "math": "[[b|At every place, and at every time $0 \\le t < T$,]] [[a|the new velocity is the old one.]]",
    "lean": { "from": "statement", "mark": { "a": "v' x t = v x t", "b": "∧ [[∀ x, ∀ t ∈ Ico 0 T,]]" } },
    "explain": "`∧` means “and”. So the longer solution is not another flow with the same start: before $T$ it is the flow that was given.",
-   "noPicture": "Two equal pictures side by side would show nothing that the words do not say.",
+   "picture": {"type": "timeaxis", "rows": [["v' = v", "∀ t ∈ Ico 0 T, v' x t = v x t"]]},
    "miss": [
     { "words": "v' x t = v x t", "text": "Only the velocity is compared, not the pressure.", "here": "The equation has only the gradient of the pressure. So $p$ and $p'$ may differ by a number that depends on the time." }
    ],
