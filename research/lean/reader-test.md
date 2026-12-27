@@ -86,3 +86,83 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 3. > "No page shows a chance of success. CentiLEAN, our proposal for recording a search, explains why."
    - **Why it is hard:** `"A chance of success"` is vague (of a single proof attempt succeeding? of an open claim being true?), and `"CentiLEAN"` is dropped in as an undefined label.
    - **Fix:** Spell out *"no page estimates how likely a proof search is to succeed"* and describe CentiLEAN as *"our draft format for logging proof attempts"*.
+
+---
+
+## 6. `site/p/p-in-np/index.html`
+
+1. > "The one in the project pvsnp of make.fun is dated 26 November 2026. It has the same machines, the same way to write two strings as one, and the same bound for the hint."
+   - **Why it is hard:** `"the same way to write two strings as one"` and `"the same bound for the hint"` refer to internal encoding details (`pairAlphabet` / tagging, certificate length polynomial) that have not been shown yet, so a reader cannot tell what matches between the two projects.
+   - **Fix:** Say *"the same encoding of `(x, w)` into one marked string, and the same polynomial bound on `w`'s length."*
+
+2. > "The coefficients of p are not negative, so p never falls, and p(|x|) ≤ p(n)."
+   - **Why it is hard:** A reader trained on school algebra expects polynomials to allow negative coefficients (where `p` can decrease); the page never stated that polynomials here are restricted to non-negative coefficients.
+   - **Fix:** Add one clause: *"in this definition, polynomials may only have non-negative coefficients, so `p` never decreases as its input grows."*
+
+3. > "At the end all stacks but the one with the answer must be empty. M clears its own, and the two new ones have been empty since the third part."
+   - **Why it is hard:** This acceptance rule arrives late in the proof without saying whether it is part of the machine definition (`OutputsInTime`) or why `M` is guaranteed to leave its own stacks empty.
+   - **Fix:** Mention the empty-stack rule when introducing the machine model (`"What has to be built"`), so the reader knows upfront what the wrapper must clean up.
+
+---
+
+## 7. `site/p/ns-space-helicity/index.html`
+
+1. > "The first one splits. The transport (v · ∇)v is curl v × v plus the gradient of 1/2 |v|²."
+   - **Why it is hard:** A non-specialist has not been given this vector-calculus identity, and `×` (cross product) is used before it is named; `"at right angles"` in the next sentence also assumes the reader knows `a · (b × a) = 0`.
+   - **Fix:** Name it (*"the cross product `curl v × v`"*), note that it is a standard identity, and remind the reader that a vector dotted with a cross product involving itself is `0`.
+
+2. > "The Lean proof keeps the viscosity ν in the equation. For every ν ≥ 0 it shows H′(t) = −2ν ∫ curl v · curl(curl v) dx."
+   - **Why it is hard:** After framing the theorem for frictionless flows, `ν` and `curl(curl v)` appear abruptly with no hint of what `curl(curl v)` means physically (diffusion of vorticity, equal to `−Δv` when `div v = 0`).
+   - **Fix:** Briefly gloss `curl(curl v)` (for an incompressible flow it equals `−Δv`, the friction term on the spin).
+
+3. > "Moffatt showed that its helicity is a whole number times the strengths of the two rings."
+   - **Why it is hard:** `"strengths of the two rings"` (circulation / flux of vorticity through each tube) is undefined, and `"a whole number"` can sound like a non-negative count rather than a signed integer (linking number).
+   - **Fix:** Write *"a signed integer (their linking number) times the circulation of each ring."*
+
+---
+
+## 8. `site/p/mertens-first/index.html`
+
+1. > "Every n satisfies log n = ∑ d|n Λ(d). Add this up for n = 1, …, N. The number d divides ⌊N/d⌋ of them, so log N! = ∑ d≤N Λ(d) ⌊N/d⌋."
+   - **Why it is hard:** Neither `d|n` (`d` divides `n`) nor `⌊N/d⌋` (rounding down to a whole number) is defined, and `"Every n satisfies"` skips the one-line reason (multiplying the prime powers dividing `n` gives `n`, so adding their logs gives `log n`).
+   - **Fix:** Gloss `d|n` and `⌊N/d⌋`, and note that the identity is just taking `log` of `n`'s prime factorization.
+
+2. > "The powers with exponent k + 2 add at most (1/2^k) ∑ n (log n)/n²."
+   - **Why it is hard:** It skips both the starting value (`k = 0, 1, 2, …`) and why `2^k` appears (every prime satisfies `p ≥ 2`, so `p^(k+2) = p^k · p² ≥ 2^k · p²`).
+   - **Fix:** Add `k ≥ 0` and `"since every prime is at least 2, `p^(k+2) ≥ 2^k p²`"`.
+
+3. > "Leaving out the rounding changes each term by at most Λ(d). Together that is at most ∑ d≤N Λ(d), and Chebyshev's bound says that this is at most (log 4 + 4) N."
+   - **Why it is hard:** `"Chebyshev's bound"` is dropped with no explanation of what it is bounding, and `"leaving out the rounding"` doesn't explicitly say that `0 ≤ N/d − ⌊N/d⌋ < 1`.
+   - **Fix:** Say `"since dropping the rounding changes `⌊N/d⌋` by less than 1"` and gloss Chebyshev's bound as a known upper bound on `∑_{d≤N} Λ(d)` from Mathlib.
+
+---
+
+## 9. `site/human-needed/index.html`
+
+1. > "Erdős 269: the infinite-P case is irrational"
+   - **Why it is hard:** On a triage page meant to help newcomers pick a statement to read, `P` is never defined (it means the set of allowed primes).
+   - **Fix:** Use the plain title from the front page (*"Erdős 269: the infinite case"*) or write *"infinitely many primes"*.
+
+2. > "Answer four to 27 questions: yes, no or not sure. You do not check the proof, and you do not need to know Lean."
+   - **Why it is hard:** Volunteers aren't told *what* those questions actually ask (matching each clause of the Lean statement against the informal meaning) or why one theorem has 4 and another has 27.
+   - **Fix:** Add one sentence: *"each question checks one definition or clause of the Lean statement against the plain-English meaning; longer statements have more questions."*
+
+3. > "A special field 26 waiting"
+   - **Why it is hard:** `"A special field"` sounds awkward (like a single chosen area) when it actually means *"needs specialist background"* (zeta function, PDEs, fluid mechanics), and the prerequisites immediately below name unexplained jargon (`supremum`, `chromatic number`, `critical strip`, `Dirichlet characters`).
+   - **Fix:** Rename the heading to *"Specialist background"* and briefly gloss rare terms like `supremum` where needed.
+
+---
+
+## 10. `site/findings/index.html`
+
+1. > "Findings, as of 23 December 2026"
+   - **Why it is hard:** The line right below says `"Lean proofs of 47 known theorems"` and the table explicitly cites `27 December 2026` checks, so the header date contradicts the page's own contents.
+   - **Fix:** Update the header date to `27 December 2026` (or distinguish when the search/speed measurements were taken from when the theorem count was updated).
+
+2. > "546 → 643 questions of 891 for which our search shows the right lemma in its first ten, since we added a second model. Without the rule that lets the search refuse, it is 624 → 667."
+   - **Why it is hard:** `"the rule that lets the search refuse"` is opaque — a reader doesn't know what refusing means (returning no answer when confidence is low) or why removing that rule raises the count from `643` to `667`.
+   - **Fix:** Write *"without the abstention rule (letting the search decline to answer when unsure), it is `624 → 667`."*
+
+3. > "For 32 of them the same result, or a stronger one, is proved in Lean elsewhere. For two we found no other Lean proof."
+   - **Why it is hard:** Same gap as `site/index.html`: `32 + 2 = 34` out of `47`, even though the breakdown list right underneath sums properly (`2 + 13 + 12 + 20 = 47`).
+   - **Fix:** Add *"and for 13 we found partial proofs in Lean elsewhere"* so the sentence adds up to 47.
