@@ -16,7 +16,7 @@ namespace ClayNavierStokes
 smooth periodic solution with viscosity 0 and without outside force, on some interval `[0, T]` with `T > 0`. It does not
 say how long `T` is, or that the solution goes on for all times. -/
 theorem euler_space_short_time {u₀ : Space 3 → Space 3} (hu₀ : InitialVelocityConditionPeriodic u₀) :
-    ∃ T > 0, ∃ v p, PeriodicSolutionOn (Icc 0 T) 0 u₀ v p :=
+    ∃ T : ℝ, 0 < T ∧ ∃ v p, PeriodicSolutionOn (Icc 0 T) 0 u₀ v p :=
   LeanBoard.Euler2D.space_euler_short_time hu₀
 
 end ClayNavierStokes
