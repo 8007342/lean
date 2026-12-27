@@ -130,8 +130,11 @@ of **one** of four statements, all with viscosity nu > 0 and dimension 3:
 - A separate HOL Light development says it proves (C) and (D) with no hypotheses **[O]**
   (<https://github.com/hol-light-family/Navier_Stokes>). Inference: a second proof assistant is good
   evidence against a Lean kernel bug.
+- Read on Clay's site on 2026-12-27: the text is of 2026-09-11 and names nobody (the later text dates it 2026-09-10). It is older than the unforced claim.
+  A second text, of 2026-12-23, calls it a statement about "the excitement surrounding the claims" **[O]**
+  (<https://www.claymath.org/news/millennium-prize-problems-update-2/>).
 - Clay wrote that the problem "has apparently been settled", as quoted by Wikipedia **[O]**
-  (<https://en.wikipedia.org/wiki/Millennium_Prize_Problems>; original blocked:
+  (<https://en.wikipedia.org/wiki/Millennium_Prize_Problems>; original blocked on 2026-12-20, open on 2026-12-27:
   <https://www.claymath.org/news/navier-stokes-announcement/>). No prize was awarded.
 
 **Objections, and what they do and do not say.**

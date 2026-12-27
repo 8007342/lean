@@ -1457,6 +1457,52 @@
       }
     },
     {
+      "id": "ns-mirror-walls",
+      "title": "A mirror symmetry stays, and the mirror is a wall",
+      "status": "statement",
+      "latex": "u_0(Mx)=M\\,u_0(x)\\ \\implies\\ v(Mx,t)=M\\,v(x,t),\\quad v_k(x,t)=0\\ \\text{ where } x_k\\in\\{0,\\tfrac12\\}\\qquad(0\\le t\\le T)",
+      "source": "Known mathematics; statement written for this project",
+      "sourceUrl": "https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/MirrorWalls.lean",
+      "notes": "Every dimension, every direction k, periodic flows, every viscosity from 0 on, no outside force, all times from 0 to T. M changes the sign of the coordinate k. That there is such a flow up to T is a condition here, not a result. The theorem is about the velocity on the walls, not about the paths of the drops.",
+      "decl": "ClayNavierStokes.mirror_walls",
+      "module": "MirrorWalls",
+      "plain": "Take a flow that looks the same in a mirror: on the other side of the mirror, everything moves as the mirror picture shows it. The theorem says that this stays so, as long as the flow is smooth and nothing pushes it from outside. And the mirror acts as a wall: at every place on it, the water moves only along it, never across. There is a second wall half a period away, because the flow repeats. These walls were not built. They let the water slide and do not brake it. A real wall is different: water with friction sticks to it. This holds in the plane, in space, and in every other dimension, with friction and without. The theorem is about the velocity. It does not follow the path of each drop.",
+      "known": "Known mathematics. Tarek Elgindi and In-Jee Jeong state it for turns and mirrors of flows without friction, and call it well known. Marc Brachet and five others wrote in 1983 that such symmetries confine a flow to a box with walls that do not brake. In Lean the first half was proved before us, for flows in space with friction. It says nothing about how long a flow stays smooth. So it does not settle Clay’s prize problem.",
+      "elsewhere": {
+        "formal": "part",
+        "searched": "2026-12-27",
+        "text": "A Lean proof of the first half was there before ours. It is mirror_invariant, by an author who signs as chubbybrookloachh, public since 24 November 2026. It says that the mirror symmetry stays, for flows in space, with friction, and for the mirror x₃ = 0. The plan of the proof is the same as ours. Ours adds every other dimension and direction, flows without friction, and the two walls as a part of the theorem. We read that proof’s statement and last steps, and did not build it. PDEAtlas has a mirror symmetry that stays for other equations, those of Boussinesq, in a half plane. We found no proof of the whole theorem on 27 December 2026. We could not search inside all code on GitHub, and the data of the Palomar registry could not be opened. So somebody may well have it.",
+        "made": "Proved by Antigravity (Google), an AI. Its own search in six projects had found no earlier proof. A wider search by a subagent of Claude found one, before this statement was written. Claude (Anthropic), an AI of another make, attacked the proof on 27 December 2026 and found no gap. It wrote the definition of the mirror and the statement. The subagent wrote this page.",
+        "links": [
+          {
+            "label": "The earlier Lean proof: mirror_invariant",
+            "url": "https://github.com/chubbybrookloachh/navier-stokes-lean/blob/5aa139a12267395a3502be94ccbdd07a2bf1faf4/NavierStokesBlowup.lean#L1139",
+            "note": "By chubbybrookloachh, 24 November 2026. Dimension 3, viscosity above 0, the mirror x₃ = 0."
+          },
+          {
+            "label": "Our search, and the sources",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-prior-art.md",
+            "note": "Which projects, the nearest finds, and which papers we could open."
+          },
+          {
+            "label": "The attack, by Claude",
+            "url": "https://github.com/8007342/lean/blob/main/research/lean/mirror-attack.md",
+            "note": "What was tried, and what fails without each condition. Verdict: the proof stands."
+          },
+          {
+            "label": "Elgindi and Jeong, 2020",
+            "url": "https://arxiv.org/abs/2001.07840",
+            "note": "The incompressible Euler equations under octahedral symmetry. It states that such a symmetry stays, for flows without friction. We read these parts on arXiv."
+          },
+          {
+            "label": "Brachet and others, 1983",
+            "url": "https://doi.org/10.1017/S0022112083001159",
+            "note": "Small-scale structure of the Taylor–Green vortex. We read the summary only. It speaks of an impermeable box."
+          }
+        ]
+      }
+    },
+    {
       "id": "ns-space-certificate",
       "title": "An approximate flow can show that the exact one lasts for ever",
       "status": "statement",

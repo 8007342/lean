@@ -1689,6 +1689,54 @@
    ]
   },
   {
+   "id": "ns-mirror-walls",
+   "subject": "Fluid dynamics",
+   "level": "degree",
+   "know": "partial derivatives, and the Navier–Stokes equations of a fluid",
+   "words": "Let $n$ be a dimension, $k$ one of its $n$ directions, $\\nu \\ge 0$ and $T > 0$. Let $M$ be the map that changes the sign of the coordinate $x_k$. Let $(v,p)$ be a smooth solution of the Navier–Stokes equations with viscosity $\\nu$ and without force on $\\mathbb{R}^n \\times [0,T]$, periodic in space with period 1 in each coordinate, pressure included, with the start $u_0$. Suppose that $u_0(Mx) = M u_0(x)$ for all $x$. Then for every $t$ from $0$ to $T$: $v(Mx,t) = M v(x,t)$ for all $x$, and $v_k(x,t) = 0$ for all $x$ with $x_k = 0$ or $x_k = \\tfrac12$.",
+   "bridge": "“A mirror symmetry” is $v(Mx,t) = M v(x,t)$. “The mirror is a wall” is $v_k = 0$ on the plane $x_k = 0$, and on the plane $x_k = \\tfrac12$ half a period away.",
+   "shows": "A flow, its mirror picture, and the two walls",
+   "tex": "u_0(Mx) = M u_0(x) \\quad\\Longrightarrow\\quad v(Mx,t) = M v(x,t), \\quad v_k(x,t) = 0 \\ \\text{ if } x_k \\in \\{0, \\tfrac12\\} \\qquad (0 \\le t \\le T)",
+   "lines": [
+    [
+     "theorem mirror_walls {n : ℕ} (k : Fin n) {nu T : ℝ} (hnu : 0 ≤ nu) (hT : 0 < T) {u₀ : Space n → Space n}",
+     "Let $n$ be the dimension, and $k$ one of the $n$ directions. Let $\\nu \\ge 0$ be the viscosity and $T > 0$ a time. Let $u_0$ be a field: the start."
+    ],
+    [
+     "{v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ} (hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)",
+     "Let $v$ be a velocity and $p$ a pressure. Assume that they are a smooth periodic solution at all times from $0$ to $T$, both included, with viscosity $\\nu$, without force, and with the start $u_0$."
+    ],
+    [
+     "(hstart : ∀ x, u₀ (mirror k x) = mirror k (u₀ x)) :",
+     "Assume that the start is its own mirror picture: $u_0(Mx) = M u_0(x)$ at every place $x$."
+    ],
+    [
+     "∀ t ∈ Icc 0 T,",
+     "Then the following holds at every time $t$ from $0$ to $T$."
+    ],
+    [
+     "(∀ x, v (mirror k x) t = mirror k (v x t)) ∧ ∀ x : Space n, x k = 0 ∨ x k = 1 / 2 → v x t k = 0",
+     "At every place $x$ the flow is its own mirror picture: $v(Mx,t) = M v(x,t)$. And at every place $x$ with $x_k = 0$ or $x_k = \\tfrac12$ the part $v_k(x,t)$ of the velocity is $0$."
+    ]
+   ],
+   "traps": [
+    "`mirror` is a definition made for this project. It changes the sign of one coordinate and keeps the others.",
+    "The same `mirror` is used twice: once for the place $x$, and once for the velocity.",
+    "Lean counts the directions from 0. So `k = 0` is the first one.",
+    "The condition speaks of the start only. The result speaks of all times from $0$ to $T$.",
+    "A person may expect that a wall holds the fluid. Here only the part of the velocity across the wall is $0$."
+   ],
+   "weak": [
+    "Only smooth flows that repeat, without force.",
+    "It does not say that such a flow exists up to the time $T$.",
+    "It is about the velocity on the walls. That no drop crosses them is not said.",
+    "That the wall does not brake is another theorem, `wall_lets_slide`. It is not part of this statement.",
+    "For dimension 0 there is no direction $k$, so it says nothing. In dimension 1 such a flow is at rest.",
+    "The first half was in Lean before, for space, with friction, and for one mirror.",
+    "Clay’s definitions are copied from Google DeepMind’s formal-conjectures."
+   ]
+  },
+  {
    "id": "ns-plane-frictionless",
    "subject": "Fluid dynamics",
    "level": "field",
@@ -2122,6 +2170,7 @@
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessRn": "Also, at each time $t \\ge 0$, $v$ is square-integrable (`MemLp … 2`), and one number $E$ bounds the integral of $|v|^2$ at all these times.",
   "ClayNavierStokes:NavierStokesExistenceAndSmoothnessPeriodic": "Also, $v$ and $p$ are periodic in space at every time $t \\ge 0$.",
   "PeriodicSolutionOn:PeriodicSolutionOn": "$(v,p)$ is a smooth periodic solution without force for the times in the set $J$. At all $x$ and all $t$ in $J$, $\\partial_t v + (v\\cdot\\nabla)v = \\nu\\Delta v - \\nabla p$ and $\\operatorname{div} v = 0$. At time 0, $v = u_0$. Both $v$ and $p$ are smooth on $\\mathbb{R}^n \\times J$ and periodic in space at every time in $J$. `derivWithin … J` is the time derivative, one-sided at an end of $J$.",
+  "Mirror:mirror": "The mirror picture $Mx$ of a point or of a velocity: the coordinate $k$ changes its sign, and the others stay. Lean writes it as a rule for each coordinate $i$: `-x i` if `i = k`, and `x i` if not. `Fin n` is the set of the $n$ directions.",
   "ApproximateFlow:IsApprox": "$w$ stands in the place of the velocity and $q$ in the place of the pressure, for $0 \\le t \\le T$. Both are smooth in space and time together, up to both ends, and periodic in space with period 1. $w$ has divergence 0. The equation of motion is not asked for.",
   "ApproximateFlow:residual": "What $w$ and $q$ miss in the equation of motion: $\\partial_t w + (w\\cdot\\nabla)w - \\nu\\Delta w + \\nabla q$. For an exact flow without force this is 0. `derivWithin … (Icc 0 T)` is the time derivative, one-sided at $t = 0$ and at $t = T$.",
   "ApproximateFlow:size": "The integral of $|u|^2$ over the box $[0,1)^3$, plus the integrals of $|\\partial_i u|^2$ for the three directions. It is the square of the $H^1$ norm on the box; no root is taken. `EuclideanSpace.single i 1` is the unit vector in the direction $i$.",

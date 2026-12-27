@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (48: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (49: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -2160,9 +2160,9 @@
     }
    ],
    "stepPictures": {
-    "steps": 6,
+    "steps": 7,
     "have": 1,
-    "missing": 5
+    "missing": 6
    }
   },
   "ns-start-decides": {
@@ -2325,6 +2325,88 @@
     "steps": 6,
     "have": 2,
     "missing": 4
+   }
+  },
+  "ns-mirror-walls": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The inner court of the bath house, with one square basin sunk into the floor, seen from a gallery above.",
+   "time": "windless-evening",
+   "light": "Low amber light through arches, with long soft shadows.",
+   "colours": [
+    "leaf green",
+    "sandstone",
+    "amber"
+   ],
+   "tlatoani": {
+    "wears": "A plain green cloak with one straight seam down the middle.",
+    "holds": "A sheet of paper folded once, with half a leaf cut out at the fold."
+   },
+   "macron": {
+    "arm": "A small sieve full of flower petals.",
+    "does": "Lets petals fall on both sides of the middle of the basin."
+   },
+   "together": "Mācron drops the petals, and they go round in two whirls beside each other. Tlatoāni unfolds the paper and compares its two halves with the two whirls.",
+   "metaphor": "The petals show the flow. The paper is the mirror symmetry of the start. The clear line between the whirls is the wall, and nothing stands there. The picture shows the motion, and not the path of each drop: that part is not proved.",
+   "may": [
+    "one square basin with two whirls of petals beside each other",
+    "one folded paper with a leaf cut out",
+    "one small sieve"
+   ],
+   "mayNot": [
+    "a glass pane, a plank or a net between the whirls: the wall is not built",
+    "a mirror of glass (ns-space-helicity)",
+    "petals at rest along the line: the wall lets the water slide",
+    "a round basin (ns-enstrophy-plane)",
+    "letters or numbers on the floor"
+   ],
+   "neighbours": [
+    "ns-space-helicity",
+    "ns-start-decides",
+    "ns-energy-cancellation"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "inner-court",
+    "time": "windless-evening",
+    "object": "two-petal-whirls",
+    "tlatoani": "folded-paper-leaf",
+    "macron": "petal-sieve"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The basin from above and from the side. Two whirls of petals turn beside each other, one the mirror picture of the other. Between them lies a straight strip of clear water. Tlatoāni holds the unfolded paper over the edge. Mācron holds the sieve.",
+     "purpose": "Two halves that stay each other’s mirror picture, and no wall between them.",
+     "mustBeTrue": "The two whirls turn in opposite ways. Right beside the clear strip both move along it, in the same direction. Nothing stands in the strip.",
+     "captionMust": "The wall is not built: it comes from the symmetry of the start."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Two narrow channels side by side with rows of petals. In the left one the petals beside the edge keep up with the others. In the right one they stick to a rough stone edge.",
+     "purpose": "This wall lets the water slide. A real one holds it.",
+     "mustBeTrue": "On the left the petals at the edge are level with their neighbours. On the right the petals at the edge stay behind."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The whirls of the figure with small arrows along the lines of flow, and one arrow with its mirror picture beside it, in five places.",
+     "purpose": "The closer to the wall, the less the arrow points across.",
+     "mustBeTrue": "Computed by the build from the formula in tools/figures/ns-mirror-walls-cells.lua. On the walls the arrow points along the wall."
+    }
+   ],
+   "stepPictures": {
+    "steps": 8,
+    "have": 2,
+    "missing": 6
    }
   },
   "ns-plane-frictionless": {

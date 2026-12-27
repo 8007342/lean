@@ -1,10 +1,10 @@
 # Can the conditions of our statements be met?
 
 A theorem "if A, then B" says nothing when nothing satisfies A. Lean's kernel does not notice that, and a reader cannot see it
-easily. This page goes through all 48 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
+easily. This page goes through all 49 files in `lean/LeanBoard/Statements/` (P3 in `plan/fleet.md`; task 2.3 of
 `openspec/changes/lean-local-experts-runtime`).
 
-**Summary: 19 tested here, 22 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
+**Summary: 19 tested here, 23 tested already, 7 need no test, 0 remain.** No statement was found to be empty or contradictory.
 
 The tests are in `lean/LeanBoard/Vacuity/` (`NumberTheory`, `Analysis`, `Flows`). Wherever it makes sense the proved theorem itself
 is applied to the example, so Lean compares the example with the conditions in the statement's own words. They use the three
@@ -62,6 +62,7 @@ statement says what its title says.
 | `SobolevSix` | `C¹`, compact support | tested here | a smooth bump that is not 0 | the constant must be positive, proved |
 | `FilmBackwards` | a smooth periodic solution on `[0, T]` without friction, `T > 0` | tested before | `EulerReverse/Attack.lean`: layers in the plane that a wind carries, for every `T > 0` | the flow changes in time, proved. With the velocity not turned the film is no solution, for any pressure. With friction only a constant velocity can run both ways, proved |
 | `FrictionArrow` | `ν > 0`, `T > 0`; a smooth periodic flow on `[0, T]`, and its film run backwards solves the equations too | tested before | `EulerReverse/Attack.lean`: a constant wind, in every dimension, for every `ν` | by the theorem these are the only examples. Sliding layers fail the second condition for every pressure, proved |
+| `MirrorWalls` | `ν ≥ 0`, `T > 0`; a smooth periodic flow on `[0, T]`; the start is its own mirror picture | tested before | `Mirror/Attack.lean`: whirls that a wind carries along the wall, for every `ν ≥ 0`. `Mirror/Test.lean`: whirls in their cells, and layers along the wall | the flows move, and between the walls there is flow across. Without the symmetry at the start, or with a force, the claim is false, proved |
 | `NearbyStarts` | `ν ≥ 0`, `T > 0`; two smooth periodic flows on `[0, T]`; the slope of one is at most `G` | tested before | `Stability/Attack.lean`: layers with friction beside the fluid at rest. `Stability/Test.lean`: layers with and without a side wind, `ν = 0`, `G = 2π` | the distance shrinks in the first example and grows in the second. No factor serves for all times, and for `ν = -1` the claim is false, proved |
 | `PlaneMaxSpin` | a periodic solution in the plane, `ν ≥ 0`; the spin between `m` and `M` everywhere at the time `s` | tested before | `PlaneSpin/Attack.lean`: layers that a wind carries, `ν = 0`, spin between `-2π` and `2π`. `PlaneSpin/Test.lean`: layers that fade, for every `ν` | at one place the spin goes from `-2π` to `2π`, so a bound at one place would not do. For `ν = -1`, and in space, the claim is false, proved |
 | `SpaceCertificate` | allowed start; an approximate flow with bounds `G`, `H`, `R`; one inequality; `T > E / (2ν³)` | tested before | `Certificate/Example.lean`: three crossed waves of strength 3/10 at `ν = 1`, with `G = 19/10`, `H = 12`, `R = 1/3`, `T = 7/100` | the approximate flow is not exact, proved. The start is too steep for the theorem on slow flows, proved. An earlier theorem, in Toromi, covers it by a conversion on paper |
@@ -83,6 +84,6 @@ statement says what its title says.
    description says so.
 4. `ns3d_breakdown` in `Proofs/NS3DContinuation.lean`, and the two corollaries on breakdown in `Proofs/BealeKatoMajda.lean`, assume a solution that
    cannot be continued. We have no such solution in Lean. With friction, whether one exists is not settled. Without friction, one was published in
-   November 2026 (arXiv 2611.26772). These corollaries are not among the 48 statements.
+   November 2026 (arXiv 2611.26772). These corollaries are not among the 49 statements.
 5. `ZetaZeros` bounds a number of zeros from above. It does not say that there are any, and no test here shows one. The first zero, near
    height 14.13, is well known, but we have no Lean proof of it.
