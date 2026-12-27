@@ -203,3 +203,8 @@ a retry loop. Antigravity: throttled for some hours. Codex and Big Pickle: onlin
 Claude, `work/4113-rest`. C, in the plane the greatest spin never grows: Antigravity, `work/4114-spin`. The painting forge has its own part in
 `openspec/changes/proof-format/START.md`. Composition of machines was proved by others before us (`research/lean/composition-prior-art.md`);
 we finish our own proof, and its page must say so.
+
+**Released `062e769a`:** the reduction theorem (39 theorems). **Next release, on `work/4124-intg`:** a flow with friction comes to rest, trouble can only come
+early, and NP is closed under reductions. All three are proved and their statements read. Each waits for an attack by Codex (`work/4116-catk`), its page
+(`work/4121-rstn`) and its cards (`work/4120-tcrd`, `work/4123-ecrd`). Only then the lock and the kernel check.
+**Question to the operator:** a theorem "a good enough approximate flow certifies a smooth one for ever", which would link the two Millennium chapters.
