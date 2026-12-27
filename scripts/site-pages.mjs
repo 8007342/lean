@@ -96,7 +96,7 @@ export function millennium(m, t, prog) {
 <h2 id="claimed">What others have proved or claimed</h2>${ul(m.claimed.map(esc))}
 <h2 id="accepted">What is accepted</h2><p>${esc(m.accepted)}</p>
 <p class="small">${esc(prog.clayRules)}</p>
-${ours.length ? `<h2 id="ours">Known theorems about the same equations, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.</p>
+${ours.length ? `<h2 id="ours">Known theorems on the same subject, checked here</h2><p>Each was known long before. None of them answers the question above, and none is a part of an answer.</p>
 <ul>${ours.map(([p, says, not]) => `<li><a href="/p/${p.id}/">${esc(p.title)}</a>. ${esc(says)} <strong>What it does not say:</strong> ${esc(not)}</li>`).join('\n')}</ul>
 ` : ''}<h2 id="lean">The statement in Lean</h2><p>${esc(m.lean)}</p>
 <h2 id="plan">What we plan to contribute</h2>${m.plan.map((x) => `<p>${esc(x)}</p>`).join('\n')}

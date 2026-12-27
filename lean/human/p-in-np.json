@@ -1,0 +1,370 @@
+{
+ "id": "p-in-np",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A decision problem",
+   "math": "A decision problem gives [[b|an answer, yes or no,]] to [[a|every finite string of bits.]]",
+   "lean": {
+    "from": "DecisionProblem",
+    "mark": {
+     "a": "List Bool",
+     "b": "→ [[Bool]]"
+    }
+   },
+   "explain": "A bit is 0 or 1. Lean calls the two values of `Bool` `false` and `true`. A `List Bool` is a finite string of them, such as 1011. The arrow means: for every such string there is one answer. Here `true` is yes and `false` is no.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "1011",
+     "0",
+     "",
+     "110"
+    ]
+   },
+   "miss": [
+    {
+     "words": "List Bool",
+     "text": "Every finite string is allowed, also the empty one.",
+     "here": "A question about numbers or pictures must first be written in bits. That is not part of this definition."
+    }
+   ],
+   "ask": "Does this give exactly one answer, yes or no, to every finite string of bits, also to the empty one?"
+  },
+  {
+   "kind": "definition",
+   "title": "The machine",
+   "math": "There is [[a|a machine with stacks]] that answers the question [[b|$f$]] for every input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Nonempty (Turing.[[TM2]]ComputableInPolyTime",
+     "b": "Computability.encodingBoolBool.encode [[f]]"
+    }
+   },
+   "explain": "A stack is a pile: only the top symbol can be seen or taken off. The machine has finitely many stacks, a finite program and a finite memory. `TM2` is the name of this kind of machine in Mathlib, the public library of Lean. `Nonempty` says that such a machine exists.",
+   "picture": {
+    "type": "stacks",
+    "input": "1011"
+   },
+   "miss": [
+    {
+     "words": "Nonempty",
+     "text": "There is one machine for all inputs.",
+     "here": "It is not a new machine for each length or for each string."
+    },
+    {
+     "words": "TM2",
+     "text": "A Turing machine usually has a tape. This one has stacks.",
+     "here": "Two stacks can do the work of a tape. That is well known, but we have not proved it here."
+    }
+   ],
+   "ask": "Is it one machine that must answer every input, and not a different machine for each input?"
+  },
+  {
+   "kind": "definition",
+   "title": "Input and output",
+   "math": "The machine starts with [[a|the string itself]] on its first stack. It ends with [[b|one bit, the answer,]] on its last stack.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "(Computability.encodingList Bool).encode",
+     "b": "Computability.encodingBoolBool.encode"
+    }
+   },
+   "explain": "Lean must be told how the input and the answer are written on the stacks. `encodingList Bool` writes a string as it is, bit by bit. `encodingBoolBool` writes the answer as one bit. All other stacks are empty at the start and at the end.",
+   "picture": {
+    "type": "stacks",
+    "input": "011"
+   },
+   "miss": [
+    {
+     "words": "(Computability.encodingList Bool).encode",
+     "text": "The way of writing the input fixes its length.",
+     "here": "Here each bit is one symbol. So the length of the input is the number of its bits."
+    }
+   ],
+   "ask": "Is the input written bit by bit, so that its length is the number of its bits?"
+  },
+  {
+   "kind": "definition",
+   "title": "How many steps",
+   "math": "The number of steps is [[a|at most $q(n)$ for one polynomial $q$,]] where $n$ is the length of the input.",
+   "lean": {
+    "from": "IsPolyTime",
+    "mark": {
+     "a": "Turing.TM2[[ComputableInPolyTime]]"
+    }
+   },
+   "explain": "A polynomial is a sum of terms such as $5$, $3n$ or $2n^4$. `PolyTime` in the name stands for polynomial time. In Mathlib’s definition one polynomial must serve for all inputs. The machine must stop within that many steps, with the right answer.",
+   "picture": {
+    "type": "growth",
+    "sizes": [
+     10,
+     20,
+     40
+    ]
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "Any polynomial is allowed, also $n^{100}$.",
+     "here": "So “quick” is a rough word here. A machine with $n^{100}$ steps would be useless in practice."
+    }
+   ],
+   "ask": "Is it clear that one polynomial must bound the steps for all inputs, whatever their length is?"
+  },
+  {
+   "kind": "definition",
+   "title": "A question about two strings",
+   "math": "$R$ is a yes-or-no question about [[a|two strings $x$ and $w$.]] They are given to the machine [[b|as one input, first $x$ and then $w$.]] It gives back [[c|one bit, the answer.]]",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "c": "Computability.encodingBoolBool.encode",
+     "a": "[[(Computability.encodingList Bool) (Computability.encodingList Bool)]]).encode",
+     "b": "Computability.encodingProd"
+    }
+   },
+   "explain": "`encodingProd` writes the two strings one after the other. Each bit gets a mark that says from which string it is. So the machine always knows where $x$ ends.",
+   "picture": {
+    "type": "pairing",
+    "x": "1011",
+    "w": "010"
+   },
+   "miss": [
+    {
+     "words": "encodingProd",
+     "text": "With the marks there are four symbols: 0 and 1 from $x$, 0 and 1 from $w$.",
+     "here": "Without marks, 1 and 01 would look the same as 10 and 1."
+    }
+   ],
+   "ask": "Can the machine always tell which bits are from x and which are from w?"
+  },
+  {
+   "kind": "definition",
+   "title": "The time for two strings",
+   "math": "[[a|There is one machine]] that answers [[b|$R$]] for every $x$ and $w$. Its steps are at most [[c|a polynomial]] in the length of $x$ plus the length of $w$.",
+   "lean": {
+    "from": "IsPolyTimeVerifier",
+    "mark": {
+     "a": "Nonempty",
+     "c": "Turing.TM2[[ComputableInPolyTime]]",
+     "b": "Computability.encodingBoolBool.encode [[R]]"
+    }
+   },
+   "explain": "This is the same condition as for one string. Only the input is longer now: it holds both strings. The machine must stop for every pair, also if $w$ is of no use. The answer is again one bit.",
+   "picture": {
+    "type": "pairing",
+    "x": "10110",
+    "w": "0111"
+   },
+   "miss": [
+    {
+     "words": "PolyTime",
+     "text": "The time is counted in both lengths together, not in the length of $x$ alone.",
+     "here": "In the definition of NP the length of $w$ is limited. So there the time is also a polynomial in the length of $x$."
+    }
+   ],
+   "ask": "Is the time counted in the length of both strings together, for every pair?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class P",
+   "math": "P is the set of all [[a|decision problems $L$]] [[b|that one machine answers in polynomial time.]]",
+   "lean": {
+    "from": "P",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "IsPolyTime L"
+    }
+   },
+   "explain": "The curly brackets read “the set of all $L$ such that”. The letter $L$ stands for a decision problem. A member of P is a whole question, with its answers for all strings. It is not one string.",
+   "picture": {
+    "type": "questions",
+    "strings": [
+     "10",
+     "01",
+     "111",
+     "0010"
+    ]
+   },
+   "miss": [],
+   "ask": "Is P the set of all yes-or-no questions that a machine can answer in polynomial time, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "A certificate",
+   "math": "[[a|There is a string $w$]] such that [[b|the checker $R$ accepts $x$ together with $w$.]] We call $w$ a certificate.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∃ [[w : List Bool]]",
+     "b": "R (x, w) = true"
+    }
+   },
+   "explain": "The sign ∃ reads “there is”. `R (x, w) = true` says that the checker answers yes for $x$ and $w$. Nothing is said about how to find $w$. It only has to exist.",
+   "picture": {
+    "type": "sudoku",
+    "puzzle": "0400 1000 0030 0002",
+    "filled": "2413 1324 4231 3142"
+   },
+   "miss": [
+    {
+     "words": "∃ w : List Bool",
+     "text": "The certificate is not computed by anybody.",
+     "here": "NP is about how quick it is to check a certificate, not how quick it is to find one."
+    }
+   ],
+   "ask": "Does the certificate only have to exist, with nothing said about how to find it?"
+  },
+  {
+   "kind": "definition",
+   "title": "Certificates are short",
+   "math": "The length of $w$ is [[a|at most $p(n)$, where $n$ is the length of $x$]] and [[b|$p$ is a polynomial.]]",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "w.length ≤ p.eval x.length",
+     "b": "∃ [[p : Polynomial ℕ]]"
+    }
+   },
+   "explain": "`w.length` is the number of bits of $w$. `p.eval x.length` is the value of the polynomial $p$ at the length of $x$. The numbers in $p$ are 0, 1, 2 and so on: that is the ℕ.",
+   "picture": {
+    "type": "limit",
+    "x": "1011",
+    "lengths": [
+     0,
+     5,
+     8,
+     10
+    ]
+   },
+   "miss": [
+    {
+     "words": "p.eval x.length",
+     "text": "The limit is taken at the length of $x$, not of $w$.",
+     "here": "Without a limit, a very long $w$ would give the checker as much time as it likes. Then NP would be far too large."
+    }
+   ],
+   "ask": "Is the length of w limited by a polynomial in the length of x, and not in its own length?"
+  },
+  {
+   "kind": "definition",
+   "title": "Yes exactly when",
+   "math": "[[a|For every $x$,]] [[b|the answer $L(x)$ is yes exactly when]] such a $w$ exists.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "∀ x,",
+     "b": "L x = true ↔"
+    }
+   },
+   "explain": "The sign ↔ reads “exactly when”. So it says two things. If the answer is yes, the checker accepts some $w$. If the answer is no, the checker accepts no $w$ at all.",
+   "picture": {
+    "type": "divisors",
+    "yes": 15,
+    "no": 13
+   },
+   "miss": [
+    {
+     "words": "↔",
+     "text": "Yes and no are not treated in the same way.",
+     "here": "A yes needs one accepted $w$. For a no, every $w$ must be refused, and nothing short has to show it."
+    }
+   ],
+   "ask": "Must a yes have a certificate that is accepted, and must a no have none?"
+  },
+  {
+   "kind": "definition",
+   "title": "The class NP",
+   "math": "NP is the set of all [[a|decision problems $L$]] with [[b|a checker $R$]] [[c|that runs in polynomial time,]] and one polynomial $p$. What they must do was on the last three cards.",
+   "lean": {
+    "from": "NP",
+    "mark": {
+     "a": "{ [[L]] |",
+     "b": "∃ [[R : (List Bool × List Bool) → Bool]]",
+     "c": "IsPolyTimeVerifier R"
+    }
+   },
+   "explain": "`(List Bool × List Bool) → Bool` is a yes-or-no question about two strings. In the Lean, $p$ and $R$ stand before `∀ x`. So the same polynomial and the same checker serve for all $x$.",
+   "picture": {
+    "type": "serve",
+    "strings": [
+     "1011",
+     "01",
+     "111"
+    ]
+   },
+   "miss": [
+    {
+     "words": "∃ p : Polynomial ℕ, ∃ R",
+     "text": "The order matters. First $p$ and $R$ are chosen, then comes “for every $x$”.",
+     "here": "If each $x$ could have its own $R$, every question would be in NP."
+    }
+   ],
+   "ask": "Do one polynomial and one checker have to work for all x?"
+  },
+  {
+   "kind": "piece",
+   "title": "P inside NP",
+   "math": "[[a|Every decision problem in P is also in NP.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "P ⊆ NP"
+    }
+   },
+   "explain": "The sign ⊆ reads “is contained in”. Why it holds: if a machine finds the answer alone, a checker can use that machine and ignore the certificate.",
+   "picture": {
+    "type": "inside"
+   },
+   "miss": [
+    {
+     "words": "⊆",
+     "text": "The sign ⊆ allows that both sets are the same.",
+     "here": "So the theorem does not say that P and NP are different. Whether they are is the prize problem, and it is not settled."
+    }
+   ],
+   "ask": "Does this say only that P lies inside NP, and not that the two are equal or different?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Suppose one machine answers a yes-or-no question about strings of bits in polynomial time. Then a yes can be confirmed in polynomial time, with a short certificate.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "P ⊆ NP"
+    }
+   },
+   "explain": "These are all the pieces together. “Confirmed” means what the definition of NP says. There are a polynomial $p$ and a checker $R$. Some $w$ of at most $p(n)$ bits is accepted exactly when the answer is yes.",
+   "picture": {
+    "type": "implies",
+    "if": "a question is in P",
+    "then": "it is in NP",
+    "not": "a question is not in P"
+   },
+   "miss": [
+    {
+     "words": "P ⊆ NP",
+     "text": "This is the easy direction.",
+     "here": "The other direction, NP ⊆ P, would mean that P and NP are equal. The theorem says nothing about it."
+    }
+   ],
+   "ask": "Do our words say what the Lean says, in this one direction only?"
+  },
+  {
+   "kind": "source",
+   "title": "Known, and easy",
+   "math": "$\\mathrm{P} \\subseteq \\mathrm{NP}$.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "Stephen Cook’s text on P versus NP for the Clay Mathematics Institute says this on its second page, and calls it trivial. He uses Turing machines with a tape, and any finite set of symbols. Our statement uses machines with stacks, and bits. The definitions here were written for this project, by an AI agent.",
+   "miss": [],
+   "ask": "Are these the classes P and NP that you know, and is this the easy inclusion between them?",
+   "unsure": "If you have not met P and NP before, “Not sure” is the right answer."
+  }
+ ]
+}
