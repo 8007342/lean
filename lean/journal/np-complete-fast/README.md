@@ -31,8 +31,11 @@ All of them are AI agents. The proof itself is short, because the parts were the
 
 ## The attack
 
-An AI of another make was asked to attack the statement and the proof. That was not done when this was written.
-The kernel check of the theorem was still to come too. The Lean build of the statement, the proof and the tests at `ede46e39` passed.
+Antigravity (Google), an AI of another make, attacked the statement and the proof on 27 December 2026 and found no gap: `research/lean/np-complete-fast-attack.md`.
+It built the files at `ede46e39` again, looked at the axioms, and tried the definitions from both sides: a question that is always answered no cannot be NP-complete, and nothing in the definition contradicts itself.
+It had two small ideas for the wording of comments in Lean. We left them out, because they are optional and a change there needs new checks.
+It did not open the nine Lean projects of the search again, and it did not read the pages of the site.
+The full kernel check of the theorem passed on the same day.
 
 ## Formal proofs elsewhere
 
