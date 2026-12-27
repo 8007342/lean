@@ -8,6 +8,8 @@ All three theorems are known mathematics. All three have been proved by computer
 | Theorem | Source | Earlier computer proof |
 |---|---|---|
 | Conway's soldiers | J. H. Conway, 1961 | Isabelle, 2022: both halves (rows 4 and 5). In Lean: none found |
+| Fibonacci Nim | M. J. Whinihan, 1963 | Lean, December 2026 (atlas-lean): the theorem for every limit |
+| Kings of a tournament | H. G. Landau, 1953; three kings: D. L. Silverman and J. W. Moon, 1961 and 1962 | Lean (PaperLib): the whole theorem, with three kings |
 
 ## 1. Conway's soldiers
 
@@ -60,6 +62,82 @@ In Lean we found no proof. We found none in Rocq, HOL Light, Metamath or Mizar e
 - The sentence "Armies with infinitely many pegs are not covered" is right for our theorem. Add, if there is room: "For
   finitely many jumps the answer is the same, and the Isabelle proof covers it."
 - "We do not say here that fewer pegs are not enough" is right too. Add: "It is known that 2, 4, 8 and 20 are the least."
+
+## 2. Fibonacci Nim
+
+### Sources
+
+| Who | What | Did we open it? |
+|---|---|---|
+| M. J. Whinihan, Fibonacci Nim, *The Fibonacci Quarterly* 1 (1963), number 4, pages 9 to 13 | The game, who wins, and a winning strategy | No, the host cut the connection |
+| R. E. Gaskell, Oregon State University | Invented the game, as Whinihan writes | Known to us from Wikipedia and from a search result of ProofWiki |
+| U. Larsson, S. Rubinstein-Salzedo, Grundy values of Fibonacci nim, *International Journal of Game Theory* 45 (2016), arXiv:1410.0332 | States the theorem as Whinihan's, and proves it again | Yes, the arXiv source |
+| The same, Global Fibonacci nim, *International Journal of Game Theory* 47 (2018), arXiv:1509.08527 | States: "The first player has a winning strategy if and only if n is not a Fibonacci number", with Whinihan's name | Yes, the arXiv source |
+
+There is another game with the same name: there, a player may take any Fibonacci number of coins. Our game is the one of
+Whinihan, where a player may take at most twice as many coins as the other player just took.
+
+### Who should be named
+
+"M. J. Whinihan, 1963". For the game itself: "invented by R. E. Gaskell, as Whinihan writes".
+
+### Lean and elsewhere
+
+| Where | What | How it compares |
+|---|---|---|
+| Lean: `facebookresearch/atlas-lean`, `library/MathlibExt/GameTheory/FibonacciNim.lean`, at `59c1512`. Pull request 32320 by CharlesArnal, merged 18 December 2026. No `sorry` | For every pile `n` and limit `r`: who has to move loses exactly if `n = 0` or `r` is less than the smallest part of the Zeckendorf split (`isP_iff_threshold`). If `r` is large enough, taking that smallest part wins (`take_least_wins`) | **It holds for every limit, so it covers both halves of our theorem**: take `r = n - 1`. The sentence with "is a Fibonacci number" is not written there; it follows in one short step |
+| Lean: `QuantQJ/zeckendorf-game-lean`, `ec969bd` | The Zeckendorf game | Another game |
+| Lean: `lefttosolve2/open-math-agents`, `oeis-a001581` | A power series for a sequence of a game with this name | Another theorem |
+| Lean: Mathlib, `Mathlib/Data/Nat/Fib/Zeckendorf.lean` | Every number has a Zeckendorf split | A tool for the proof, not the game |
+
+We found no proof in Isabelle, Rocq, HOL Light, Metamath or Mizar; for Rocq and Mizar we could only search the web.
+
+### Advice for the page
+
+- Say near the top that atlas-lean proved the theorem in Lean before us, in December 2026, for every limit.
+- What we add: the sentence about Fibonacci numbers itself, a trusted statement of its own, and a proof that "can force a
+  win" is the same as "has a winning strategy".
+
+## 3. Kings of a tournament
+
+### Sources
+
+| Who | What | Did we open it? |
+|---|---|---|
+| H. G. Landau, On dominance relations and the structure of animal societies, III, *Bulletin of Mathematical Biophysics* 15 (1953), 143 to 148 | Every tournament has a king; a team with the most wins is one | No. Moon's book names Landau 1953 for "there is a king"; newer papers also name him for "most wins" |
+| D. L. Silverman, Problem 463, *Mathematics Magazine* 34 (1961), 425; solution by J. W. Moon, 35 (1962), 189 | If no team won all its games, there are at least **three** kings | No. Named so in the list of sources of Moon's book |
+| J. W. Moon, *Topics on Tournaments*, 1968 | Exercises 3 and 4 after the theorem on scores: one king; three kings, with all arrows turned round | Yes, Project Gutenberg, book 42833 |
+| S. B. Maurer, The King Chicken Theorems, *Mathematics Magazine* 53 (1980), 67 to 80 | The word "king", and which numbers of kings are possible | No. We know it from later papers |
+
+**Three, not two.** The known theorem says three. A statement with "at least two kings" would be weaker than the known one.
+It would also miss the nice point: no tournament has exactly two kings.
+
+**Why three.** Take any team that lost a game, and look only at the teams that beat it. A king among those is a king of
+the whole league. Start with a king, take a king among the teams that beat it, and do so once more. The third king is not
+the first: the first lost to the second, and the third beat the second.
+
+### Who should be named
+
+"H. G. Landau, 1953" for the first half. "D. L. Silverman (problem, 1961) and J. W. Moon (solution, 1962)" for three kings.
+The word "king" comes from S. B. Maurer, 1980.
+
+### Lean and elsewhere
+
+| Where | What | How it compares |
+|---|---|---|
+| Lean: `google-deepmind/formal-papers` (PaperLib), `PaperLib/Combinatorics/Digraph/Tournament.lean`, at `a83cc06`, 24 December 2026. The parts on kings have no `sorry` | Most wins makes a king (`isKing_of_forall_outDegree_le`); three kings if every team lost a game (`exists_three_isKing_of_forall_inDegree_pos`); never exactly two (`ncard_isKing_ne_two`) | **The whole theorem, in the strong form with three** |
+| Lean: `tamnd/math3-lean`, `531be4f` | A player with the largest score is a king, twice (`ogr_king`, `landau_king`) | The first half |
+| Lean: `lefttosolve2/open-math-agents`, a reduction for `opg-monochromatic-reachability-vs-rainbow-triangles` | The first half, inside a proof about coloured arrows | The first half, for its own use |
+| Lean: `TauCetiProject/TauCetiRoadmap`, pull request 4765, open since 8 December 2026 | A plan for all of this, three kings included | A plan with `sorry`; it names PaperLib |
+| Lean: `facebookresearch/atlas-lean`, pull request 46987, open since 12 December 2026 | Its text says: most wins makes a king; one king only if a team beats all; two kings imply a third | Not merged; we read only its text |
+| Lean: `cslib-community/cslib-frontier`, `LandauScore.lean` | Which lists of scores are possible (Landau 1953) | Another theorem of the same paper |
+
+We found no proof in Isabelle, Rocq, HOL Light, Metamath or Mizar; for Rocq and Mizar we could only search the web.
+
+### Advice
+
+- State the theorem with three kings, or leave it out.
+- If it becomes a page, PaperLib belongs near the top: it has the whole theorem.
 
 ## Where we searched
 
