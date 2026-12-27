@@ -1,5 +1,7 @@
 # Plan: the criterion of Beale, Kato and Majda for smooth periodic flows in space
 
+**Done on 27 December 2026.** On the board as `ns-space-spin`; how it went: `lean/journal/ns-space-spin/README.md`.
+
 - **Date:** 27 December 2026. **Branch:** `work/4086-bkmc`.
 - **Draft:** `lean/LeanBoard/Drafts/BKM.lean`. It holds the statements; there `K1` to `K4` have `sorry`, the end proof from them has none.
 
