@@ -13,19 +13,19 @@ They owe us nothing and will leave at the first page that makes them feel stupid
 | Minute | Where | What they see and do |
 |---|---|---|
 | 0:00 | `/` | Today's home page, with one new block directly under the first picture: **"New to Lean? Start here."** One sentence: "Read one short theorem slowly. It takes about ten minutes." One button, `Start` → `/learn/`. Nothing else on the home page moves. |
-| 0:20 | `/learn/` | The gate picture (theme `journey`, item `hero`). Three short paragraphs: what Lean is (a program that checks every step of a proof), what this site is (55 theorems, each checked, each explained), what the path is (55 stations in 8 chapters; stop anywhere; your place is kept in this browser only). Then the map of the chapters as a list, and one button: **"Station 1: a prime at least n"**. Below it the five side doors of 1.6. |
+| 0:20 | `/learn/` | The gate picture (theme `journey`, item `hero`). Three short paragraphs: what Lean is (a program that checks every step of a proof), what this site is (56 theorems, each checked, each explained), what the path is (56 stations in 8 chapters; stop anywhere; your place is kept in this browser only). Then the map of the chapters as a list, and one button: **"Station 1: a prime at least n"**. Below it the five side doors of 1.6. |
 | 1:00 | `/learn/how-lean-checks/` (optional, 3 minutes; linked from `/learn/` and from station 1) | The kernel loop (item `kernel-loop`), not started until pressed. Three cards: *a statement* says what is claimed; *a proof* is a list of steps; *the kernel* is a small strict program that accepts or refuses each step. Then the sentence that this whole site is built on: **"Lean checks the proof. It does not check that the statement says what we meant. Only a person can."** |
-| 2:00 | `/p/example-exists-prime-ge/` | The station bar says "Station 1 of 55 · First steps" (the build counts; no number of theorems is written by hand anywhere). The block "New at this station" lists three Lean ideas. The claim: mathematics on one side, Lean on the other, marks **a** and **b**. They press `n = 7`, `n = 10`, `n = 20` on the stepped picture. |
+| 2:00 | `/p/example-exists-prime-ge/` | The station bar says "Station 1 of 56 · First steps" (the build counts; no number of theorems is written by hand anywhere). The block "New at this station" lists three Lean ideas. The claim: mathematics on one side, Lean on the other, marks **a** and **b**. They press `n = 7`, `n = 10`, `n = 20` on the stepped picture. |
 | 5:00 | same, `#proof-1` | Step 1: the proof is one line, a name from Mathlib. They tap `Nat.exists_infinite_primes` and a popup shows what it says. |
 | 7:00 | same, `#proof-2` | Step 2: Euclid's idea, in four small moves, each one line of real Lean beside its sentence and its numbers (n = 5 gives 121 gives 11). |
 | 11:00 | end of the page | "What you can do now": the sentence `can` of the station. Two buttons: **"Next: Fermat's right triangles"** and "Stop here. Your place is kept." A third, quiet line: "Did the Lean say what the words said? You can check it as a reader." → Human Needed. |
-| later | any page | The menu shows "Guided path: station 2 of 55" under Home, with a link "Continue". |
+| later | any page | The menu shows "Guided path: station 2 of 56" under Home, with a link "Continue". |
 
 The first station must work for a person who reads only the pictures and the sentences marked "With numbers". Everything else is depth.
 
 ## 1.3 What every station does
 
-1. **Says where you are**: "Station 14 of 55 · The primes", with the way back to `/learn/` and to the stations before and after.
+1. **Says where you are**: "Station 14 of 56 · The primes", with the way back to `/learn/` and to the stations before and after.
 2. **Names what is new**: at most three Lean ideas (`meets` in `journey.json`). Each is a popup that is marked "new at this station" here, and
    "met at station 3" on every later page, with a link back.
 3. **Never assumes an earlier station.** A reader who arrives from a search engine at station 20 gets the same popups. The path is an order,
@@ -43,7 +43,7 @@ Inside a chapter the order follows the menu order of `lean/themes.json` where th
 |---|---|---|---|
 | 1 First steps | 1 | What a statement is: name, inputs, claim. `∀` as an input, `∃`, `∧`, `sorry`, a proof term, `let`, `have`, `⟨ ⟩` | |
 | 2 Fermat's whole numbers | 2 | `{ }` and `( )`, named conditions, `→`, the order of `∃` and `∀`, a type that depends on a number | Fermat's Last Theorem |
-| 3 Counting and colouring | 9 | Definitions, `Finset`, function application, notation, type classes `[ ]`, sets, infinite sums, Lean's "junk values", a proof by computation, an integral | |
+| 3 Counting and colouring | 10 | Definitions, `Finset`, function application, notation, type classes `[ ]`, sets, infinite sums, Lean's "junk values", a proof by computation, an integral | |
 | 4 The primes | 6 | `∃ C, ∀ x`, finite sums, floor and coercion, one proof using another, limits with `Tendsto`, complex numbers | |
 | 5 The zeta function | 3 | Set-builder, `.Finite`, `.ncard`, comparing two statements | The Riemann hypothesis |
 | 6 Tools of analysis | 5 | Derivatives, intervals, one-sided limits, `ContDiff`, local notation, abbreviations | |

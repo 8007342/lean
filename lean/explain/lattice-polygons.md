@@ -27,7 +27,7 @@ Now let all arrows start at one point, a crossing. Then their tips are on crossi
 lean: no_edges_ge_seven
 figure: lattice-polygons-descent
 
-With seven sides or more, the arrows point in nearly the same direction as their neighbours. So their tips are close together. The new polygon is smaller than the old one. Its side is $2\sin(180^\circ/n)$ times the old side, and this factor is less than $1$ from $n = 7$ on.
+With seven sides or more, the arrows point in nearly the same direction as their neighbours. So their tips are close together. The new polygon is smaller than the old one. Two neighbouring arrows and the line between their tips form a triangle with two equal sides. The angle between the arrows is $360^\circ/n$. So the new side is $2\sin(180^\circ/n)$ times the old one. For six sides this is $2\sin 30^\circ = 1$. From $n = 7$ on it is less than $1$.
 
 Do the same with the new polygon, and again, and again. Each one is on crossings, and each is smaller.
 
@@ -48,7 +48,7 @@ lean: sin_rat_of_edges, no_edges_three, no_edges_six
 
 For six sides the factor is exactly $1$, so nothing shrinks. For three sides the new polygon is larger. Here one looks at the turn between two sides.
 
-If two arrows have whole coordinates and the same length, then the sine of the turn from one to the other is a fraction. For three and for six sides this sine is $\sqrt{3}/2$. That is not a fraction. So these two do not fit.
+Take two arrows with whole coordinates, $(a,b)$ and $(c,d)$, and with the same length. Let $\theta$ be the turn from the first to the second. The number $ad - bc$ is the length times the length times $\sin\theta$. The square of the length is $a^2 + b^2$, by Pythagoras. So $\sin\theta = (ad - bc)/(a^2 + b^2)$, and this is a fraction. For three and for six sides this sine is $\sqrt{3}/2$. That is not a fraction. So these two do not fit.
 
 Four sides are left.
 
@@ -71,7 +71,7 @@ Claude wrote this proof in Lean as well. The board uses the first one.
 
 - **In space it is false.** The points $(1,0,0)$, $(0,1,0)$ and $(0,0,1)$ are the corners of a triangle with equal sides. Lucas already noted that such figures are easy to find there.
 - **Only regular polygons are meant.** Many other triangles and hexagons have all corners on crossings.
-- **It does not say which squares fit.** A square with an area of $3$, for example, does not.
+- **It does not say which squares fit.** On crossings, the area of a square is $a^2 + b^2$ with whole numbers $a$ and $b$. For the tilted square above it is $3^2 + 1^2 = 10$. An area of $3$ is not possible, because $3$ is no such sum.
 
 [Our tests](ref:paper-lattice-tests) prove the example in space, the tilted square and the star.
 

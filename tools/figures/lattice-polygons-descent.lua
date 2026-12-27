@@ -20,4 +20,4 @@ body[#body + 1] = L.text(X0 + 27 * 4.5 + 9, Y0 + 36, 'number of steps', 'middle'
 L.write('lattice-polygons-descent', 312, 192,
   'Ten bars that fall quickly. The square of the side after 0 to 9 steps: ' .. table.concat(said, ', ') .. '.',
   body,
-  'The square of the side of an octagon, computed. At the start it is 100. Each step makes it smaller by the factor 0.586. On graph paper it would have to be a whole number each time, and at least 1. After nine steps it is less than 1.')
+  'The square of the side of an octagon, computed. At the start it is 100. Each step makes the side smaller by the factor 0.765, and its square by 0.765 · 0.765, about 0.586. On graph paper it would have to be a whole number each time, and at least 1. After nine steps it is less than 1.')

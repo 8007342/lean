@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-27T14:41:36Z",
+  "checkedAt": "2026-12-27T14:55:59Z",
   "method": "statement+axioms+leanchecker",
   "toolchain": "leanprover/lean4:v4.37.1",
   "mathlibRev": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
@@ -19,6 +19,10 @@
     "LeanBoard/BKM/Local.lean": "dd95befb2e3088f4532cf81d5bc86142374834bd39545dbbaf5eced3c2712fd5",
     "LeanBoard/BKM/LogBound.lean": "12bfd2cae17dc9929d93d76026427351cbed164cbd9b733da5c6f3312823991f",
     "LeanBoard/BKM/Third.lean": "f855b99b3f1e64d74a5b17f1e4ea77b4a6a2eb66127c809a218d70c311963970",
+    "LeanBoard/Bars/Attack.lean": "1c618535a13f96cb0fc4964de4ab7e02b6e2dd71867cbebbfca210500814b58c",
+    "LeanBoard/Bars/Colours.lean": "a57e07203fa053fe971ea27f5194784dcca2f9e9800cd3b8abeceffddb527ac8",
+    "LeanBoard/Bars/Test.lean": "e43ebeb8efb5a81b00c035f95fc42e27117647dbe69576fd94ed9946a958f608",
+    "LeanBoard/Bars/Tiling.lean": "87f129b35997c14c47eca062c9c14fae1b7b677b261a55955dec8f4a754b8f57",
     "LeanBoard/Bonse/Inequality.lean": "9ba0b30d72f3ed841dafb7d86671dfa8bec2f9bc745b754d1655e781a57f8f25",
     "LeanBoard/Bonse/Test.lean": "55f54a0f07b442033d992646eb0fdbfc5f7ad334c182128d92e5ff0aaa4e7eed",
     "LeanBoard/Certificate/Ball.lean": "f5931bdf7a415ca4951dd7fd769e0935662f05f8e5bcd7dceda92adf3606e34a",
@@ -35,6 +39,7 @@
     "LeanBoard/Decay/Rest.lean": "f316a358ffea280c7f895c65a189f0f65d36eb1bef97e2773b7864a90cafe88e",
     "LeanBoard/Decay/RestTest.lean": "949e07da2a08ca43cc571fe1486471325870fa24aa5231c77a65906506d95a60",
     "LeanBoard/Defs/ApproximateFlow.lean": "a59e31e734607f2e6d2b4462eac26273597e35e03324d11f575f30f1b58ddc56",
+    "LeanBoard/Defs/BarTiling.lean": "c9c65d15fd4d35d331e1d7c887ff3f3c6da3853cb45fd06b2d6c2b697e3637aa",
     "LeanBoard/Defs/ClayNavierStokes.lean": "8906bb2ac3821f981300ce82147ea1daf771094a018640324d5d603bb4e7fc54",
     "LeanBoard/Defs/Curl.lean": "2285f40a33e81e6416c8a0e58877030d01f4d9dffa7e919a7a88ee53fb49823d",
     "LeanBoard/Defs/Erdos1084.lean": "e629aad6cf244509db784b50ac0148a0f78bd73f4f288b1ebba5c9c010ba16de",
@@ -191,6 +196,7 @@
     "LeanBoard/PrimePoly/Composite.lean": "05d8684be7eb14037da142310caf9aed693e5e98051913bc88eb1ca7c86934eb",
     "LeanBoard/PrimePoly/Test.lean": "e2b2393b764dbb78ff813096d4d7867f270632b2b242745b5ad565e686414529",
     "LeanBoard/Proofs/AnningErdos.lean": "9f5bc14b3b48f7a4efa76eecdb7d2bb2ab0f124d762327bc8b8a6b20754d9a67",
+    "LeanBoard/Proofs/BarTiling.lean": "868c3847750d01443d19cbee182dce27de0f402a22dd82b083b7cd4f81b1456a",
     "LeanBoard/Proofs/BealeKatoMajda.lean": "a534b191cac5a24f3881e331809ed080a6cb3f16468b70d230a5801486cdfd25",
     "LeanBoard/Proofs/Bonse.lean": "882f05e247b339484f7a3105e510510b92276ad63112215aae6550117da2151b",
     "LeanBoard/Proofs/ClassicalZeroFree.lean": "84a641394c1bcb0788860883523f0c7c47900d880dba4bdd61c8e18c325898a1",
@@ -338,6 +344,7 @@
     "LeanBoard/Stability/ContinuousDep.lean": "183ff0c14bc54a9b16df549f70383804371a678cf0f5947c71b0f7da0454dea5",
     "LeanBoard/Stability/Test.lean": "cf87c93315276f92c20a10a95a7f7acafaa05501c408d1cd73bfe2ae6b3e87e5",
     "LeanBoard/Statements/AnningErdos.lean": "0160abc9f9299ef3f83391d94f5078ea3c76283f91f3244b2bcfc4188d9032b9",
+    "LeanBoard/Statements/BarTiling.lean": "55ac1f8e07febd0e8fee631abd987dfbd9ad3e053510c8732c4744a5e833b0c9",
     "LeanBoard/Statements/BealeKatoMajda.lean": "27cbc65023a9f9ff1e928808de50fe4d1559b532b7b53e0d6650fd0d5baca371",
     "LeanBoard/Statements/Bonse.lean": "e6ca35fee79c9b3c10a7e8d0d1762e38dfceb966f721935782c5bdcfba7e5a6c",
     "LeanBoard/Statements/ClassicalZeroFree.lean": "f413c4452ad28386d4e6ac241f6e51434610411998838aebc2fdc78ccc2d17a4",
@@ -398,7 +405,7 @@
     "lake-manifest.json": "386d3ba253ea47c7e4ed26fa64bf3da001265acc42ce1cebd7b204c31b363a66",
     "lakefile.toml": "96dea69ea7c159fc5847dd4d846c9c497b63eb5f0f9071752b609b94019b17cf",
     "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
-    "statements.lock": "161b0992ab26a4484aba33d7397ecdf6c730d0a3d01cd4e5c73278ef0c9fb53b"
+    "statements.lock": "705491653186d2fd73582af6c86669ce07aa08872bb5416140d887dae6329fea"
   },
   "results": {
     "example-exists-prime-ge": {
@@ -712,6 +719,13 @@
     "lattice-polygons": {
       "decl": "LatticePolygons.lattice_polygons",
       "module": "LatticePolygons",
+      "level": "kernel-checked",
+      "axioms": ["Classical.choice", "Quot.sound", "propext"],
+      "reason": ""
+    },
+    "bar-tiling": {
+      "decl": "BarTiling.bar_tiling",
+      "module": "BarTiling",
       "level": "kernel-checked",
       "axioms": ["Classical.choice", "Quot.sound", "propext"],
       "reason": ""
