@@ -357,3 +357,16 @@ Files: `lean/art/<theme>/scene-1/`, 1200 by 750 pixels, with layout, bare layout
   The hook must meet the painted hand.
 - `ns-periodic-uniqueness/scene-1`: the upper board stands open like the cover of a book; closed again, its groove falls on the one line of the paper (asserted). Change to the brief: Tlatoāni stands behind the
   open board, and Mācron only reaches out to it; Mācron does not lift a corner, because the hand would hide the line.
+
+## 27 December 2026, `08ca4a05`: two repairs and four smaller pictures are right (orchestrator)
+
+- `ns-space-trouble-early`: this is mist now. `ns-space-friction-to-zero`: right, with the rack in the layer.
+- `ns-square-blowup/scene-1`: right. The straight line meets the floor exactly below the pole, and that is the whole idea of the page.
+- `ns-scaling/scene-1`: right. The caption: "the same amount of glaze stands higher in a narrower pot", and nothing about the numbers.
+- `ns-energy-cancellation/scene-1`: right, twelve and twelve. No number in the caption.
+- `ns-periodic-uniqueness/scene-1`: right. I checked the fold: the line on the paper is the groove turned over at the hinge. The change of the brief is good, a hand would only hide the line.
+- **First paintings of your last heroes:** `ns-space-certificate`, `ns-friction-arrow`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short` and `ns-space-same-height` are good at the first try.
+  In `ns-start-decides` the wind meter stood in the layer **and** in the prompt, so Mācron had two. I took it out of the prompt and it is painted again. Please look through your prompts for the same fault:
+  what is in the layer must not be named in the prompt, except in the list of things that must not appear.
+
+Your record files are merged by hand here, so nothing of yours or of the paintings gets lost.
