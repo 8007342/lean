@@ -27,6 +27,8 @@ The pictures for the proofs are made in two steps, the way macron.dev makes its 
 - `blockout_schur_fermat.py` and `blockout_sperner.py`: the heroes of `schur-fermat-mod-p` (11 marks, three pegs, one thread) and `mathlib-sperner`
   (the mosaic of `mathlib-sperner/layout.json`). They use `exact.py`, which counts each thing on the render and writes the exact layers: `-bare.png` to
   paint from, `-overlay.png` to lay over the painting, and `-mask.png`. How to use them: `overlay` in `lean/art/<theme>/hero/record.json`.
+- `blockout_bar_tiling.py`: the hero of `bar-tiling`: 36 stones in four shades, eight bars that leave no place for a ninth, and a tally frame
+  with a bead for each stone. It uses `exact.py` too. `--draft` renders the grey picture only, without the counting.
 - `blockout_fermat.py`: the six scenes of the workbench Fermat's margin, with richer set dressing. Since 2026-12-24 every picture
   is painted by `lean/art/workflows/qwen-edit-layout-hq.json` (full model, 24 or 40 steps, RealESRGAN ×4) in a GPU window, through
   `lua scripts/art_batch.lua` and a manifest in `lean/art/batch/`: see `plan/art-pipeline.md`.

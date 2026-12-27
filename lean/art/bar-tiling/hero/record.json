@@ -1,0 +1,782 @@
+{
+ "theme": "bar-tiling",
+ "item": "hero",
+ "date": "2026-12-27",
+ "status": "block-out ready, not painted; not chosen; not canon",
+ "says": "The theorem says: bars of k squares cover a board with a rows and b columns, without gap and without overlap, exactly if k divides a or k divides b. So nine bars of 4 cannot cover a board of 6 by 6, although 36 = 9 · 4.",
+ "standsFor": {
+  "the sunken board of 6 by 6 stones": "the board, a = b = 6",
+  "the four shades in diagonal stripes": "the colours of the proof by colours: the stone in row r and column c has shade (r + c) mod 4",
+  "the eight wooden bars on the board": "bars of k = 4 squares, four flat and four upright",
+  "the bar on the fork of Mācron": "the ninth bar. 36 stones would be enough for it, but it has no place",
+  "the 2 by 2 stones that stay free": "the squares that are not covered: two of one shade, and none of the fourth shade",
+  "the beads": "one for each stone, in four rows for the four shades: 9, 10, 9 and 8. Eight in each row are moved to the left, one for each bar. The others, 1, 2, 1 and 0, are the free stones"
+ },
+ "source": [
+  "lean/LeanBoard/Statements/BarTiling.lean",
+  "lean/LeanBoard/Defs/BarTiling.lean",
+  "lean/explain/bar-tiling.md",
+  "tools/figures/bar-tiling-colours.lua"
+ ],
+ "blockout": {
+  "script": "lean/art/tools/blockout_bar_tiling.py",
+  "sha256": "c94bca2dccfcca169866a08ced57025113836298fa2452a8f8d6a54a9333296a",
+  "exactLayers": {
+   "script": "lean/art/tools/exact.py",
+   "sha256": "0fbdc4edd78382433db2a260401525a8c77e27f4df7141d8b59a56649714f382"
+  },
+  "run": "blender-python lean/art/tools/blockout_bar_tiling.py OUT_DIR",
+  "files": {
+   "layout": {
+    "file": "lean/art/bar-tiling/hero/layout.webp",
+    "sha256": "d742c97f27767fa7a9267b7b8d933db1cd9350b16262475d5df51f219675387a"
+   },
+   "layout-bare": {
+    "file": "lean/art/bar-tiling/hero/layout-bare.webp",
+    "sha256": "0425f2957ec63f066ddb8837c36f11e3d87ee5f7bb4cf006f8ff2bab431e4e86"
+   },
+   "overlay": {
+    "file": "lean/art/bar-tiling/hero/overlay.webp",
+    "sha256": "e15006a4bd4d1c1a66f4c851ca34c0222503db5bd963fbf9c5bff773b5d67273"
+   },
+   "mask": {
+    "file": "lean/art/bar-tiling/hero/mask.webp",
+    "sha256": "6c5525979908387e80dce99135d7d67b5cb8054e294eb9c02c570182b3e5a58f"
+   }
+  }
+ },
+ "counts": {
+  "stones": 36,
+  "stonesOfEachShade": [
+   9,
+   10,
+   9,
+   8
+  ],
+  "barsOnTheBoard": 8,
+  "flat": 4,
+  "upright": 4,
+  "barsOnTheFork": 1,
+  "freeStones": 4,
+  "beads": 36,
+  "beadsMovedInEachRow": 8,
+  "rods": 4,
+  "tlatoani": 1,
+  "macron": 1,
+  "digits": 0
+ },
+ "onTheLayout": {
+  "size_px": [
+   1600,
+   1000
+  ],
+  "stonesOfEachShade": [
+   9,
+   10,
+   9,
+   8
+  ],
+  "bars": 8,
+  "freeStones": [
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "freeOfEachShade": [
+   1,
+   2,
+   1,
+   0
+  ],
+  "beadsOfEachRow": [
+   9,
+   10,
+   9,
+   8
+  ],
+  "beadsMoved": 8,
+  "board_px": [
+   [
+    349.5,
+    391.4
+   ],
+   [
+    943.3,
+    391.4
+   ],
+   [
+    982.1,
+    898.9
+   ],
+   [
+    227.3,
+    898.9
+   ]
+  ],
+  "stones": [
+   {
+    "row": 0,
+    "column": 0,
+    "shade": 0,
+    "free": false,
+    "px": [
+     391.7,
+     425.3
+    ],
+    "part_seen": 0.372
+   },
+   {
+    "row": 0,
+    "column": 1,
+    "shade": 1,
+    "free": false,
+    "px": [
+     492.5,
+     425.3
+    ],
+    "part_seen": 0.367
+   },
+   {
+    "row": 0,
+    "column": 2,
+    "shade": 2,
+    "free": false,
+    "px": [
+     593.2,
+     425.3
+    ],
+    "part_seen": 0.367
+   },
+   {
+    "row": 0,
+    "column": 3,
+    "shade": 3,
+    "free": false,
+    "px": [
+     694.0,
+     425.3
+    ],
+    "part_seen": 0.401
+   },
+   {
+    "row": 0,
+    "column": 4,
+    "shade": 0,
+    "free": false,
+    "px": [
+     794.7,
+     425.3
+    ],
+    "part_seen": 0.472
+   },
+   {
+    "row": 0,
+    "column": 5,
+    "shade": 1,
+    "free": false,
+    "px": [
+     895.5,
+     425.3
+    ],
+    "part_seen": 0.468
+   },
+   {
+    "row": 1,
+    "column": 0,
+    "shade": 1,
+    "free": false,
+    "px": [
+     376.4,
+     496.8
+    ],
+    "part_seen": 0.357
+   },
+   {
+    "row": 1,
+    "column": 1,
+    "shade": 2,
+    "free": false,
+    "px": [
+     480.9,
+     496.8
+    ],
+    "part_seen": 0.353
+   },
+   {
+    "row": 1,
+    "column": 2,
+    "shade": 3,
+    "free": false,
+    "px": [
+     585.5,
+     496.8
+    ],
+    "part_seen": 0.393
+   },
+   {
+    "row": 1,
+    "column": 3,
+    "shade": 0,
+    "free": false,
+    "px": [
+     690.0,
+     496.8
+    ],
+    "part_seen": 0.425
+   },
+   {
+    "row": 1,
+    "column": 4,
+    "shade": 1,
+    "free": false,
+    "px": [
+     794.5,
+     496.8
+    ],
+    "part_seen": 0.476
+   },
+   {
+    "row": 1,
+    "column": 5,
+    "shade": 2,
+    "free": false,
+    "px": [
+     899.1,
+     496.8
+    ],
+    "part_seen": 0.472
+   },
+   {
+    "row": 2,
+    "column": 0,
+    "shade": 2,
+    "free": false,
+    "px": [
+     359.9,
+     574.0
+    ],
+    "part_seen": 0.471
+   },
+   {
+    "row": 2,
+    "column": 1,
+    "shade": 3,
+    "free": false,
+    "px": [
+     468.5,
+     574.0
+    ],
+    "part_seen": 0.475
+   },
+   {
+    "row": 2,
+    "column": 2,
+    "shade": 0,
+    "free": true,
+    "px": [
+     577.1,
+     574.0
+    ],
+    "part_seen": 0.921
+   },
+   {
+    "row": 2,
+    "column": 3,
+    "shade": 1,
+    "free": true,
+    "px": [
+     685.7,
+     574.0
+    ],
+    "part_seen": 0.92
+   },
+   {
+    "row": 2,
+    "column": 4,
+    "shade": 2,
+    "free": false,
+    "px": [
+     794.3,
+     574.0
+    ],
+    "part_seen": 0.484
+   },
+   {
+    "row": 2,
+    "column": 5,
+    "shade": 3,
+    "free": false,
+    "px": [
+     902.9,
+     574.0
+    ],
+    "part_seen": 0.481
+   },
+   {
+    "row": 3,
+    "column": 0,
+    "shade": 3,
+    "free": false,
+    "px": [
+     342.0,
+     657.4
+    ],
+    "part_seen": 0.474
+   },
+   {
+    "row": 3,
+    "column": 1,
+    "shade": 0,
+    "free": false,
+    "px": [
+     455.0,
+     657.4
+    ],
+    "part_seen": 0.478
+   },
+   {
+    "row": 3,
+    "column": 2,
+    "shade": 1,
+    "free": true,
+    "px": [
+     568.0,
+     657.4
+    ],
+    "part_seen": 0.927
+   },
+   {
+    "row": 3,
+    "column": 3,
+    "shade": 2,
+    "free": true,
+    "px": [
+     681.1,
+     657.4
+    ],
+    "part_seen": 0.926
+   },
+   {
+    "row": 3,
+    "column": 4,
+    "shade": 3,
+    "free": false,
+    "px": [
+     794.1,
+     657.4
+    ],
+    "part_seen": 0.549
+   },
+   {
+    "row": 3,
+    "column": 5,
+    "shade": 0,
+    "free": false,
+    "px": [
+     907.1,
+     657.4
+    ],
+    "part_seen": 0.547
+   },
+   {
+    "row": 4,
+    "column": 0,
+    "shade": 0,
+    "free": false,
+    "px": [
+     322.6,
+     747.8
+    ],
+    "part_seen": 0.476
+   },
+   {
+    "row": 4,
+    "column": 1,
+    "shade": 1,
+    "free": false,
+    "px": [
+     440.4,
+     747.8
+    ],
+    "part_seen": 0.48
+   },
+   {
+    "row": 4,
+    "column": 2,
+    "shade": 2,
+    "free": false,
+    "px": [
+     558.2,
+     747.8
+    ],
+    "part_seen": 0.433
+   },
+   {
+    "row": 4,
+    "column": 3,
+    "shade": 3,
+    "free": false,
+    "px": [
+     676.0,
+     747.8
+    ],
+    "part_seen": 0.418
+   },
+   {
+    "row": 4,
+    "column": 4,
+    "shade": 0,
+    "free": false,
+    "px": [
+     793.8,
+     747.8
+    ],
+    "part_seen": 0.418
+   },
+   {
+    "row": 4,
+    "column": 5,
+    "shade": 1,
+    "free": false,
+    "px": [
+     911.7,
+     747.8
+    ],
+    "part_seen": 0.44
+   },
+   {
+    "row": 5,
+    "column": 0,
+    "shade": 1,
+    "free": false,
+    "px": [
+     301.5,
+     846.3
+    ],
+    "part_seen": 0.589
+   },
+   {
+    "row": 5,
+    "column": 1,
+    "shade": 2,
+    "free": false,
+    "px": [
+     424.5,
+     846.3
+    ],
+    "part_seen": 0.592
+   },
+   {
+    "row": 5,
+    "column": 2,
+    "shade": 3,
+    "free": false,
+    "px": [
+     547.5,
+     846.3
+    ],
+    "part_seen": 0.501
+   },
+   {
+    "row": 5,
+    "column": 3,
+    "shade": 0,
+    "free": false,
+    "px": [
+     670.5,
+     846.3
+    ],
+    "part_seen": 0.488
+   },
+   {
+    "row": 5,
+    "column": 4,
+    "shade": 1,
+    "free": false,
+    "px": [
+     793.6,
+     846.3
+    ],
+    "part_seen": 0.488
+   },
+   {
+    "row": 5,
+    "column": 5,
+    "shade": 2,
+    "free": false,
+    "px": [
+     916.6,
+     846.3
+    ],
+    "part_seen": 0.509
+   }
+  ],
+  "barsOnTheBoard": [
+   {
+    "squares": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ]
+    ],
+    "flat": true,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ]
+    ],
+    "flat": true,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      4
+     ]
+    ],
+    "flat": false,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      0,
+      5
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "flat": false,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      4,
+      5
+     ]
+    ],
+    "flat": true,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      5,
+      5
+     ]
+    ],
+    "flat": true,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "flat": false,
+    "part_seen": 1.0
+   },
+   {
+    "squares": [
+     [
+      2,
+      1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ]
+    ],
+    "flat": false,
+    "part_seen": 1.0
+   }
+  ],
+  "ninth": {
+   "pixels": 19076,
+   "part_seen": 1.0,
+   "centre_px": [
+    590.3,
+    145.1
+   ]
+  },
+  "leastBeadSeen": 0.99,
+  "smallestBead_px": 360
+ },
+ "mustBeTrue": [
+  {
+   "what": "The board has 6 by 6 stones",
+   "layout": "yes, 36, read back from a flat render; every stone is seen (0.353 or more of it, beside its bar), the four free ones 0.92 or more",
+   "painting": null
+  },
+  {
+   "what": "The four shades follow each other in every row and in every column",
+   "layout": "yes, the script checks all rows and columns; the shades are there 9, 10, 9 and 8 times, as on the page",
+   "painting": null
+  },
+  {
+   "what": "Each bar covers four stones in a line and lies wholly on the board",
+   "layout": "yes, checked for all 8, and each covers one stone of each shade. The bars are narrower than a stone, so one sees the shades on both sides",
+   "painting": null
+  },
+  {
+   "what": "No two bars overlap",
+   "layout": "yes: 8 bars cover 32 different stones",
+   "painting": null
+  },
+  {
+   "what": "The board is not covered",
+   "layout": "yes: 4 stones are free. The script tries every place, flat and upright: no ninth bar fits",
+   "painting": null
+  }
+ ],
+ "checkThePainting": "Lay the overlay over the painting. The painted pit must be a plain dark floor: painted stones, tiles or bars that show beside the exact ones reject the candidate. The bar of Mācron is painted: it must be one straight bar, as long as four stones, and rest on the fork. The rods of the tally frame must lie under the beads. One tail, three gills on each side.",
+ "overlay": {
+  "what": "36 stones, the 8 bars on the board, and the 36 beads",
+  "how": [
+   "Paint from layout-bare.webp: it has none of the counted things of the overlay.",
+   "Scale the painting to 1600 by 1000 pixels, without cropping, and run the command. What stands in front of the exact things is cut out already.",
+   "mask.webp is the same area in white on black.",
+   "To make the exact things look painted, change light and texture inside the mask only. Do not move, add or recolour anything."
+  ],
+  "command": "magick PAINTING -resize '1600x1000!' lean/art/bar-tiling/hero/overlay.webp -composite OUT",
+  "limits": "The bar on the fork, the frame and its rods are painted. If the painting moves the frame or the rim of the pit, reject it. The overlay carries only the short shadows of the bars. For low evening light, darken inside the mask along the bars, on the side away from the light.",
+  "checked": "The overlay on layout-bare.webp gives layout.webp back (mean difference 0.4 per cent)."
+ },
+ "steps": [
+  {
+   "workflow": "lean/art/workflows/qwen-edit-layout.json",
+   "workflowSha256": "db2632e00728221c2d64a87a543691e2ce2df3bb1a7657c20e468049739da297",
+   "inputs": [
+    "Quote-Anchors-Hold.png 72fe39ab0051",
+    "lean/art/bar-tiling/hero/layout-bare.webp"
+   ],
+   "models": "lean/art/models.json",
+   "seeds": [
+    1701,
+    1702,
+    1703,
+    1704
+   ],
+   "steps": 4,
+   "prompt": "Redraw picture 2 as a finished, richly detailed warm 2D storybook illustration in exactly the style of picture 1: clean dark ink outlines, soft painterly shading. Keep the composition, the camera and every object of picture 2 exactly where it is, with the same outline and the same size. Setting: a quiet walled courtyard in the last warm sun of a late-summer evening, with low golden light from the left. The ground is plain pale sand; at the back is a low cream wall with a terracotta foot, and green plants in terracotta pots. In the ground is one large square pit, a hand deep, with a plain flat rim of sandstone. The floor of the pit is one plain, smooth, empty, dark brown surface. Behind the pit stands the small cream robot exactly as drawn in picture 1, with a dark screen face, two cyan eyes and one antenna; it looks puzzled. Its one raised arm holds a flat lifting fork of dark iron with two tines, and on the fork lies exactly one long straight bar of honey-coloured wood. At the right stands the pink axolotl exactly as drawn in picture 1: smooth round head, three long soft feathery coral gills with frilled edges on each side, small friendly eyebrows, rosy cheeks, a gentle smile, exactly one tail, which shows at the right behind it, and a loose cream tunic with teal stepped trim and rolled-up sleeves. Over the tunic it wears a brown mason's apron with one pocket. It looks down at a wooden frame with four thin straight iron rods, and its hands rest on the top of the frame. The rods are empty. No stones, no tiles, no squares and no bars in the pit, no beads on the rods, no paving, no second pit, no hedge, no ribbons, no writing, no candle, no book, no crown.",
+   "negative_prompt": "tiles in the pit, stones in the pit, bars in the pit, chessboard, checkerboard, paving, beads on the rods, second pit, water, second bar, ribbons, seed trays, candle, book, digits, numbers, letters, text, signs, signature, crown, headdress, jewellery, mustache, second tail, extra robots, robot with tail, human, 3d render, grey clay, blurry",
+   "note": "This workflow runs at cfg 1, where a negative prompt has no effect. So the things to leave out also stand at the end of the prompt."
+  },
+  {
+   "step": "lay the overlay over the painting",
+   "command": "magick PAINTING -resize '1600x1000!' lean/art/bar-tiling/hero/overlay.webp -composite OUT"
+  }
+ ],
+ "candidates": []
+}

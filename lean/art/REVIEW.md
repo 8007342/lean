@@ -13,3 +13,15 @@ Five briefs in the inventory were wrong and are corrected. If you have begun wit
 - `schur-fermat-mod-p`, hero: the pegs had places that do not fit the proof, and 13 marks are more than a painting can count. Now 11, drawn exactly.
 - `fermat-right-triangle`, hero: the triangles must not be scaled copies.
 - `mathlib-sperner`, hero: "an odd number of tiles" was left to chance. Now there is a computed layout.
+
+## 27 December 2026, `bar-tiling`, hero, layout (lenovinha)
+
+Files: `lean/art/bar-tiling/hero/`, program `lean/art/tools/blockout_bar_tiling.py`. Not painted.
+
+1. Must be true: 6 by 6 stones, **yes**. Four shades that follow each other in every row and column, 9, 10, 9 and 8 of them, **yes**. Each bar on four
+   stones in a line, wholly on the board, **yes**. No overlap, **yes**. Not covered, **yes**: four stones are free, and the script tries every place for a ninth bar.
+2. What I chose: eight bars that go round like a pinwheel, the most that a 6 by 6 board can take. The brief says "a few bars". Eight make the point sharper:
+   36 = 9 · 4, the ninth bar is there, on the fork, and it has no place. Say so if you want fewer.
+3. What I added: the beads are exact. The four rows have 9, 10, 9 and 8 beads, and 8 in each row are moved, one for each bar. The beads that are left are the four free stones.
+4. What I doubt: the light is even on the layout, not low from the side, so that the shades are easy to tell apart. On his left side two of the three gills overlap, and
+   behind the frame only the end of the tail is seen. The prompt asks for three gills on each side and for the one tail.
