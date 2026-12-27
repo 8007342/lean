@@ -71,11 +71,11 @@ right side and the folds. `human-proof-cards` and `human-needed` stay as they ar
 
 ## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and the theorems added later)
 
-- 42 theorems on the board, none marked "coming" (1.9). 195 steps; 44 have a small graph, so **151 are missing**; no step has a structured example.
-- Rendered art (42 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 30 missing**; scenes **59 missing**; chapter pictures **8 missing**. So **97 rendered pictures are missing**.
-- Animations: loops **12 missing**; stepped pictures **43 missing**.
-- **21 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
-  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, reduction-to-p, reduction-to-np,
+- 43 theorems on the board, none marked "coming" (1.9). 202 steps; 45 have a small graph, so **157 are missing**; no step has a structured example.
+- Rendered art (43 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 31 missing**; scenes **60 missing**; chapter pictures **8 missing**. So **99 rendered pictures are missing**.
+- Animations: loops **12 missing**; stepped pictures **44 missing**.
+- **22 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
+  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, reduction-to-p, reduction-to-np,
   fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height. The seven problem pages and the index of `/millennium/` have none either.
 - Of the 21 heroes that theorem pages have, 2 are from the present pipeline and 19 from the older one.
 
@@ -94,13 +94,13 @@ Each has a recommendation. The implementer goes on with the recommendation where
 | D7 | Copy the animation workflows and tools from macron.dev into `lean/art/` (it has no licence file) | Yes, with a line of provenance, since both are yours. Wait |
 | D8 | Loops as WebM and MP4 need an encoder in the forge; `ffmpeg` could not be installed where this was designed | Add the encoder to the forge image, or allow it on the host through the queue. Wait (phase 5 only) |
 | D9 | A Content-Security-Policy for the site (there is none) | Yes, as its own task, tried on the preview, with a wider line for `/board/`. Default: not before the pilot is released |
-| D10 | GPU windows: about 42 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
+| D10 | GPU windows: about 43 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
 | D11 | Two columns for Human Needed cards | Last phase, optional. Default: not built until asked |
 | D12 | The reading test with five people after the pilot (8.5) | Do it: it is the only check of the format that is not our own opinion. Wait: you find the people |
 
 ## 6. What worries the designer
 
-1. **Volume.** 151 graphs, 195 examples, 97 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
+1. **Volume.** 157 graphs, 202 examples, 99 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
 2. **Art that lies.** A painting model does not count. Every count must be made by a person on the picture, and many candidates will fail.
 3. **Art that distracts.** The research named in 8.4 warns against exactly the decoration that is asked for. The design keeps art out of the argument; the reading test must show whether that is enough.
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.
