@@ -10,6 +10,8 @@ This is the easy direction. It says nothing about whether P and NP are equal, an
 
 $M$ is [a machine with stacks](ref:stack-machine). It expects $x$ alone on its input stack. The checker gets $x$ and $w$ together, one after the other. Each symbol has a mark that says if it is from $x$ or from $w$.
 
+There is also a rule for the end. It is part of what “the machine gives this answer” means in our definitions. When the machine stops, the answer is on its output stack, and all other stacks are empty. $M$ keeps this rule, because we assume that it answers $L$. The checker must keep it too.
+
 So $M$ cannot run on this input. The checker must first clear $w$ away.
 
 ## A machine inside a machine
@@ -33,11 +35,11 @@ Then the first line of $M$ takes over. Let $n$ be the length of $x$ and $w$ toge
 ## The time is still polynomial
 lean: pairTM_outputsInTime, pairTM_firstProjectionInPolyTime
 
-Let $p$ be the polynomial for $M$. Then $M$ needs at most $p(|x|)$ steps. The coefficients of $p$ are not negative, so $p$ never falls, and $p(|x|) \le p(n)$. The checker needs at most
+Let $p$ be the polynomial for $M$. Then $M$ needs at most $p(|x|)$ steps. In our definitions the coefficients of such a polynomial are $0, 1, 2, \dots$ and never negative. So $p$ never falls when its input grows. As $|x| \le n$, this gives $p(|x|) \le p(n)$. The checker needs at most
 $$2n + 3 + p(n)$$
 steps. That is a polynomial in $n$, so the checker runs in [polynomial time](ref:polynomial-time).
 
-At the end all stacks but the one with the answer must be empty. $M$ clears its own, and the two new ones have been empty since the third part.
+The rule for the end holds as well. $M$ leaves its own stacks empty, except the one with the answer. The two new stacks have been empty since the third part.
 
 ## The certificate is empty
 lean: p_in_np, P_subset_NP
