@@ -642,6 +642,49 @@
    ]
   },
   {
+   "id": "reduction-to-p",
+   "subject": "Computer science, running time",
+   "level": "degree",
+   "know": "what P is, and what a reduction between problems is",
+   "words": "Let $A$ and $B$ be yes-or-no questions about finite strings of bits. Suppose that there is a function $f$ from strings to strings that one machine computes in polynomial time, and that for every string $x$ the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes. Suppose also that one machine answers $B$ in polynomial time. Then one machine answers $A$ in polynomial time.",
+   "bridge": "“$A$ reduces to $B$” means that such a function $f$ exists. “Easy” means in P: at most a polynomial number of steps, counted in the length of the input. That $B$ is easy is a condition.",
+   "shows": "What is claimed, for all questions $A$ and $B$",
+   "tex": "\\bigl(\\forall x:\\ A(x) = \\text{yes} \\iff B(f(x)) = \\text{yes}\\bigr),\\ f \\text{ in polynomial time},\\ B \\in \\mathrm{P} \\;\\Longrightarrow\\; A \\in \\mathrm{P}",
+   "lines": [
+    [
+     "theorem p_of_reduces_to_p {A B : DecisionProblem}",
+     "Let $A$ and $B$ be decision problems: yes-or-no questions about finite strings of bits."
+    ],
+    [
+     "(hAB : PolyTimeManyOneReduces A B)",
+     "Assume that $A$ reduces to $B$ in polynomial time. The questions of $A$ are turned into questions of $B$."
+    ],
+    [
+     "(hB : B ∈ P) :",
+     "Assume that $B$ is in P."
+    ],
+    [
+     "A ∈ P",
+     "Then $A$ is in P."
+    ]
+   ],
+   "traps": [
+    "The direction matters. In `PolyTimeManyOneReduces A B` the questions of $A$ become questions of $B$. With the two exchanged, the statement would be another one.",
+    "The time of the machine for $B$ is counted in the length of $f(x)$, which can be longer than $x$. The proof has to bound that length. The statement does not mention it.",
+    "The function $f$ is the same for every $x$. It is computed by one machine with one polynomial.",
+    "The answers must agree in both directions: a yes becomes a yes, and a no becomes a no.",
+    "The machines are Mathlib’s, with stacks in the place of a tape. That they are as quick as machines with a tape, up to a polynomial, is well known. It is not proved here."
+   ],
+   "weak": [
+    "It does not say that $B$ is in P. That is a condition. It names no question that is in P, and none that is not.",
+    "It says nothing about whether P and NP are equal.",
+    "It says nothing about how slow the new machine is, only that its time has some polynomial limit. The statement does not give that polynomial.",
+    "Only one question may be asked of $B$, and its answer is taken as it is. Reductions that ask many questions are not covered.",
+    "The definitions were written for this project, on top of Mathlib’s machines. We did not prove that they agree with those of another project.",
+    "Others proved this in Lean before us."
+   ]
+  },
+  {
    "id": "ns-sobolev-six",
    "subject": "Analysis, Sobolev inequalities",
    "level": "field",
@@ -1669,6 +1712,8 @@
   "PNP:IsPolyTime": "There is one machine with finitely many stacks, and one polynomial. For every input the machine stops with the right answer. The number of its steps is at most the polynomial of the length of the input.",
   "PNP:IsPolyTimeVerifier": "The same for a question about two strings $x$ and $w$. They are written one after the other as one input, with marks that tell them apart. The time is counted in the sum of their lengths.",
   "PNP:P": "The decision problems that one machine answers in polynomial time.",
-  "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$."
+  "PNP:NP": "The decision problems $L$ with a polynomial $p$ and a checker $R$ that runs in polynomial time. For every $x$ the answer is yes exactly when $R$ accepts $x$ with some $w$ of length at most $p(|x|)$.",
+  "Reductions:IsPolyTimeStringFunction": "One machine computes the function $f$ from strings of bits to strings of bits, in polynomial time. The time is counted in the length of the input.",
+  "Reductions:PolyTimeManyOneReduces": "There is a function $f$, computed by one machine in polynomial time, with this property: for every string $x$, the answer of $A$ for $x$ is yes exactly when the answer of $B$ for $f(x)$ is yes."
  }
 }
