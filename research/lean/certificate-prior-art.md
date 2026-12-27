@@ -7,7 +7,7 @@ the error of w and the size of w, the true flow is smooth up to T. If T is late 
 
 **Answer.** The idea is known, and **it is already proved in Lean**: [Toromi][to], by Adam Hyland, 10 December 2026, for repeating flows without force.
 It also proves the converse: a flow that lasts for ever has such a certificate. On paper the parts are from 2006 and 2007. What we could add is a
-simpler statement for every viscosity, in the words of the Clay problem. **Our page `ns-space-trouble-early` needs a correction** (section 3).
+simpler statement for every viscosity, in the words of the Clay problem. **Our page `ns-space-trouble-early` needed a correction** (section 3). It is made.
 
 **Marks.** [S] = we read the statement in the source (TeX or Lean). [A] = abstract only. We built nothing and checked no paper's proof.
 
@@ -61,11 +61,22 @@ The accompanying text says that telling G = 0 from the search is a separate ques
 
 **What we missed.** Our note of an earlier search (`ns-2d-prior-art.md`) lists Toromi in one line. Nobody had read its theorems.
 
+**Read later the same day, for our other pages:**
+
+| Our page | In Toromi (10 December) or A pulso | What we did |
+|---|---|---|
+| `ns-comes-to-rest` | [A pulso, `energy_decay`][p1], 26 December 2026: E(t)·e^(2t) never grows, for every start, as long as the flow lasts. The balance is [Toromi, `balance`][p2]. | Corrected. |
+| `ns-space-slow` | [`global_of_strict_entry`][p3]: W₋₁ < 2 is enough. With `negative_h1_lattice`: total steepness below about 371ν² in our units, where ours is ν². | Corrected; the page did not name Toromi. |
+| `ns-space-continuation` | [`global_of_wiener`][p4]: a bound on ∫W₀² is enough. `global_of_h3_bound`: a bound in H³. No theorem that a bound on the total steepness is enough. | Named on the page. Its "found no other" stays. |
+| `ns-plane-global`, `ns-space-same-height`, `ns-enstrophy-plane` | [A pulso, `Planar.global` and `Planar.enstrophy_rate`][p5], 26 December, 19:45 −0800: plane flows only, ν = 1, mean 0. | Nothing. OMA is earlier on the first two, and our own proof of the third too. |
+| `ns-periodic-uniqueness`, `ns-space-short-time` | `StrongRestart.unique` and `MildStrongTime.uniform_local`, 9 December. | Nothing. Both pages already say that others were before us. |
+| `ns-space-spin`, both friction-to-zero pages, `ns-space-helicity` | None found. The viscosity is 1 in all theorems on true flows. The words helicity, curl and inviscid do not occur; "vorticity" is in two files, on examples. | Nothing. |
+
 ## 3. What this changes for us
 
-1. **Correct `ns-space-trouble-early`.** The page says that for flows that repeat we found no formal proof. Toromi has one, dated 10 December 2026. In our
+1. **Correct `ns-space-trouble-early`** (done). The page said that for flows that repeat we found no formal proof. Toromi has one, dated 10 December 2026. In our
    units its time is E/(742·ν³), where ours is E/(2ν³). (Our conversion, by hand.) Ours covers every viscosity, a mean velocity and the definitions of the Clay problem, and
-   has the second time with the logarithm. The row B of `flow-candidates.md` is wrong in the same way.
+   has the second time with the logarithm. The row B of `flow-candidates.md` was wrong in the same way.
 2. **A certificate page can still be worth it**, as "known, and here in plain words", with Toromi named at the top.
 3. **A statement that may suit us.** Derived by hand from Toromi's estimate, *not checked in Lean and not found in this form*. Let the wave numbers k include 2π. If
 
@@ -100,6 +111,11 @@ can be confirmed by a finite calculation, if it is true* (sections 1 and 2). The
 The page should make no link to the question P = NP.
 
 [to]: https://github.com/Protonk/toromi/tree/21497d2c5f175259ac7baea1776362e619e45592
+[p1]: https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/SlowMode.lean#L82
+[p2]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/FlowEnergy.lean#L79
+[p3]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeThreshold.lean#L86
+[p4]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/GlobalControlTransport.lean#L119
+[p5]: https://github.com/Protonk/a-pulso/blob/2b29e5af7126a22dc2150f13db99ed2c0e0dbb26/APulso/PlanarCoast.lean#L44
 [t1]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeGlobal.lean#L9
 [t2]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonLaw.lean#L65
 [t3]: https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeComparisonEnclosure.lean

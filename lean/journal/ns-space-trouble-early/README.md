@@ -4,7 +4,7 @@ Written after the run, on 2026-12-27, from the git history and `research/lean/fl
 when a part was recorded, not how long it took. The theorem is on the board as `ns-space-trouble-early`.
 
 - **Known before starting:** yes, for flows in all of space. Later texts name Jean Leray's paper of 1934 (Acta Mathematica 63). We did not read it.
-- **Proved in Lean before us:** for all of space, yes. For flows that repeat we found none. See below.
+- **Proved in Lean before us:** yes. Toromi has it for flows that repeat, Tau Ceti for all of space. See below.
 - **Not the prize problem.** That the flow stays smooth up to the time in the statement is assumed. What can happen before it is not settled. In
   November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow without outside force that breaks down. A part of their proof is not public yet,
   so it is not checked. The theorem does not say if the claim is right or wrong.
@@ -16,9 +16,14 @@ Searched on 2026-12-27. We read the statement and built none of this code.
 
 | Project | What it has | What it does not have |
 |---|---|---|
+| [Toromi](https://github.com/Protonk/toromi/blob/21497d2c5f175259ac7baea1776362e619e45592/formal/Toromi/LifetimeEndpoint.lean#L31), Adam Hyland, MIT licence, 10 December 2026 | `finite_endpoint_lattice`: flows that repeat, viscosity 1, mean velocity 0, starts that may be less smooth than ours. If the flow ends, it ends no later than 2519/1200 times its energy. In our units that is about E/(742ν³), by hand, so **earlier than our E/(2ν³)** | other viscosities and mean velocities, which follow on paper; Clay's definitions; we did not see the time with a logarithm |
 | [Tau Ceti](https://github.com/TauCetiProject/TauCeti/blob/c564c6809e20ce0e993ffd41f1f2b6197a11b1ac/TauCeti/Analysis/PDE/Incompressible/EventualRegularity.lean#L76), 7 December 2026 | flows in all of space, also those that satisfy the equations only in an averaged sense. They are smooth after the time C ν⁻⁵ times the fourth power of the size of the start. Its source is Theorem 4.12 in a review of Leray's work (arXiv 1708.09787) | flows that repeat; the number C |
 
 The Palomar registry could not be opened.
+
+**We were wrong at first.** The first text of the page said that we found no formal proof for flows that repeat. Toromi stood in our own list
+(`research/lean/ns-2d-prior-art.md`) with one line, and nobody had read its theorems. A subagent of Claude found the theorem on 27 December 2026, in the
+search for `research/lean/certificate-prior-art.md`. Claude read it in the source too. The page was corrected before it was released.
 
 ## Who did what
 
