@@ -10,16 +10,16 @@ This is the easy direction. It says nothing about whether P and NP are equal, an
 
 $M$ is [a machine with stacks](ref:stack-machine). It expects $x$ alone on its input stack. The checker gets $x$ and $w$ together, one after the other. Each symbol has a mark that says if it is from $x$ or from $w$.
 
-There is also a rule for the end. It is part of what “the machine gives this answer” means in our definitions. When the machine stops, the answer is on its output stack, and all other stacks are empty. $M$ keeps this rule, because we assume that it answers $L$. The checker must keep it too.
-
 So $M$ cannot run on this input. The checker must first clear $w$ away.
+
+There is also a rule for the end. When a machine stops, the answer is on its output stack, and all other stacks are empty. In our definitions this is part of what “the machine gives this answer” means. $M$ keeps this rule, because we assume that it answers $L$. The checker must keep it too. So it may not just put $w$ aside on another stack and leave it there.
 
 ## A machine inside a machine
 lean: embedTM, embedTM_step, embedTM_evalsToInTime
 
 Build a larger machine that contains $M$. It has all stacks of $M$ and two more, and all program lines of $M$ and three more. While it runs the lines of $M$, it does not touch the new stacks.
 
-Lean proves that one step of $M$ is one step of the larger machine. So a run of $M$ with $m$ steps is a run of the larger machine with $m$ steps, and the answer is the same.
+Lean proves that one step of $M$ is one step of the larger machine, and that the new stacks stay as they are. This holds for the first step, for the second, and so on to the end. So a run of $M$ with $m$ steps is a run of the larger machine with $m$ steps, and the answer is the same.
 
 ## Clear the second string away
 lean: pairProgram, pairWrapperRun
@@ -35,7 +35,9 @@ Then the first line of $M$ takes over. Let $n$ be the length of $x$ and $w$ toge
 ## The time is still polynomial
 lean: pairTM_outputsInTime, pairTM_firstProjectionInPolyTime
 
-Let $p$ be the polynomial for $M$. Then $M$ needs at most $p(|x|)$ steps. In our definitions the coefficients of such a polynomial are $0, 1, 2, \dots$ and never negative. So $p$ never falls when its input grows. As $|x| \le n$, this gives $p(|x|) \le p(n)$. The checker needs at most
+Let $p$ be the polynomial for $M$. $M$ gets only $x$, so it needs at most $p(|x|)$ steps. But the time of the checker is counted in $n$, the length of $x$ and $w$ together. As $x$ is a part of this, $|x| \le n$.
+
+In our definitions the coefficients of such a polynomial are $0, 1, 2, \dots$ and never negative. So $p$ never falls when its input grows, and $p(|x|) \le p(n)$. With the $2n + 3$ steps from above, the checker needs at most
 $$2n + 3 + p(n)$$
 steps. That is a polynomial in $n$, so the checker runs in [polynomial time](ref:polynomial-time).
 

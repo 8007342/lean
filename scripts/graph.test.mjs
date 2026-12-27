@@ -92,6 +92,14 @@ test('Mathlib links are pinned to the version that the proofs use', () => {
   for (const n of nodes.values()) if (n.kind === 'mathlib') assert.match(n.href, new RegExp(`^https://github\\.com/leanprover-community/mathlib4/blob/${graph.mathlib.replaceAll('.', '\\.')}/Mathlib/[\\w/]+\\.lean#L\\d+-L\\d+$`));
 });
 
+test('the lines of a map have names that work without colour and in a screen reader', () => {
+  for (const s of [localGraph('p-in-np'), localGraph('reduction-to-p'), graphPage((x) => x.body)]) {
+    assert.match(s, /<strong>Solid line: logic\.<\/strong>/);
+    assert.match(s, /<strong>Dotted line: context\.<\/strong>/);
+    assert.doesNotMatch(s, /A line like this/);
+  }
+});
+
 test('the small map links to the declarations of its own page', () => {
   const s = localGraph('mertens-third');
   assert.match(s, /href="#decl-abs_logCorr_le"/);
