@@ -241,3 +241,16 @@ Found by Codex, recounted by Claude from `lean/journal/swarm-1/attempts.jsonl` w
   `lean/.lake/tmp-swarm`, and 141 without them. No page of the site shows either number.
 - **Next** (Codex, `work/4044-swrm`): write the plan's edges to the journal; stop work that no open question needs any more; keep the evidence of
   each run apart. A new run of the swarm to measure the gain waits for the operator.
+
+## Replay of the swarm reachability rule
+
+Replayed the start of each archived attempt using its finish time less its
+recorded duration. Followed the recorded plan edges in
+`lean/journal/swarm-1/plans.jsonl` to find the roots that needed each gap.
+The replay counts an attempt only if it started strictly after every
+consuming root was proved. It holds 80 attempts, all under TailLcmOne,
+with 1,064,025 of 2,546,707 recorded completion tokens (41.8%). Every
+recorded successful attempt remains. The archive lacks timestamps for
+plan drops and mid-call cancellation, so this measures work exposed
+after root closure. It does not estimate the tokens a newly available
+worker would spend elsewhere.
