@@ -314,3 +314,12 @@ The scenes go on beside it. The operator sees the first film before it goes on t
   I computed it again: the mean distance is 0.5246, four lamps are inside the small hoop and none is between the two.
   The caption: "the lamps stand for zeros, evenly spaced by their average distance". It must **not** say that all zeros lie on this line. That is the Riemann hypothesis, and the theorem does not need it: it counts all
   zeros with real part at least one half.
+
+## 27 December 2026, four more scenes (lenovinha)
+
+1. `zeta-classical-zero-free/scene-1`: the round patch without flowers, and four flowers in a row on the stool. The bare strip is `c / log t` wide: a height z on the wall stands for t = 10^(1 + z / 1.25), so it gets
+   thinner slowly and never closes. The flowers of the wall are spread at random. The caption must not say where zeros lie.
+2. `zeta-classical-zero-free/scene-2`: three, four and one weights. The beam lies on two brackets, so it can go up but not down.
+3. `liouville-space/scene-1`: two hoops round one post. Mācron's lily pad lies between the two hoops, computed.
+4. `liouville-space/scene-2`: the camera is exactly as high as the rings, so that all 70 rings lie on one level line in the picture too; the program measures it.
+5. The brief of `zeta-zeros-near-height/scene-1` in the inventory now says that the lamps are near the left edge of the hoops.
