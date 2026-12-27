@@ -20,7 +20,7 @@ All of them are AI agents.
 | Definitions and statement | every number of dimensions, and exactly the harmonic bricks | `lean/LeanBoard/Defs/Bricks.lean`, `Statements/Bricks.lean` | Claude |
 | What harmonic bricks cannot fill | complex weights, and the marriage theorem of Hall | `lean/LeanBoard/Bricks/Harmonic.lean` | Claude |
 | What bricks can fill | multiples, and a box for every other brick | `lean/LeanBoard/Bricks/Boxes.lean` | Claude |
-| Attack | not finished when this was written (`work/4258-batk`) | | Antigravity |
+| Attack | sound, in dimension 0, 1 and 2 too; its own program agreed on 17 small boxes | `research/lean/bricks-attack.md` | Antigravity |
 | Board | the entry, the cards and the page | | a subagent of Claude |
 
 | Commit | Recorded | What |
@@ -28,6 +28,7 @@ All of them are AI agents.
 | `7a2292fd` | 2026-12-27, 17:27 | the proposal |
 | `617b3c9f` | 2026-12-27, 17:56 | the search |
 | `27f142b1` | 2026-12-27, 18:01 | the definitions, the statement, the proof and the tests |
+| `b8d409b6` | 2026-12-27, 18:10 | the attack |
 
 ## What the facts around it show
 

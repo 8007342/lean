@@ -73,7 +73,7 @@ function brickboth(_, lean) {
 }
 function brickcube(_, lean) {
   need('brickcube', lean, TWO); const a = [1, 2, 4], C = [6, 6, 6]; if (!harmonic(a) || match(a, C) || product(C) % product(a)) refuse('brickcube')('the volume must fit, and the cube must not be a multiple');
-  return [320, 186, `A cube of ${by(C)} cells and a brick of ${by(a)}. The volumes are ${product(C)} and ${product(a)}.`, solid(corner(104, 92, 14), { p: [0, 0, 0], s: C }, ['t0', 't2', 't2']) + solid(corner(254, 112, 14), { p: [0, 0, 0], s: [1, 4, 2] }) + text(104, 182, `volume ${product(C)}`, 'num') + text(262, 182, `volume ${product(a)}`, 'num'),
+  return [320, 200, `A cube of ${by(C)} cells and a brick of ${by(a)}. The volumes are ${product(C)} and ${product(a)}.`, solid(corner(104, 92, 14), { p: [0, 0, 0], s: C }, ['t0', 't2', 't2']) + solid(corner(254, 112, 14), { p: [0, 0, 0], s: [1, 4, 2] }) + text(104, 194, `volume ${product(C)}`, 'num') + text(262, 194, `volume ${product(a)}`, 'num'),
     `The brick ${by(a)} is harmonic. The volume of the cube is ${product(C) / product(a)} times that of the brick. But 4 divides no side of the cube, so it is no multiple. The claim says: these bricks cannot fill it.`];
 }
 function bricksome(_, lean) {

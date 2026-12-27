@@ -60,9 +60,9 @@ lean: solvable_4x4_iff
 
 Now let all four counts be even on the board with 4 rows. Then this always works:
 
-1. Look at the first row. Under each lit lamp press the lamp in the second row. Now the first row is dark.
-2. Do the same for the second row, with presses in the third one. Then for the third row, with presses in the last one.
-3. Now lamps can be lit in the last row only.
+- **(1)** Look at the first row. Under each lit lamp press the lamp in the second row. Now the first row is dark.
+- **(2)** Do the same for the second row, with presses in the third one. Then for the third row, with presses in the last one.
+- **(3)** Now lamps can be lit in the last row only.
 
 The four counts are still even. But look at the picture of the four sets again: **each set has exactly one lamp in the last row, and each time it is another one.** If this lamp were lit, the count would be 1, which is odd. So the last row is dark too.
 
@@ -113,9 +113,9 @@ The rule about quiet sets holds for any choice of neighbours: a position can be 
 
 If all lamps are lit, the count of a set is simply the number of its lamps. So we must show: **every quiet set $Q$ has an even number of lamps.**
 
-1. If one presses all of $Q$, each lamp in $Q$ changes an even number of times. One of these changes comes from itself. So each lamp in $Q$ has an odd number of neighbours in $Q$.
-2. Add up these odd numbers, for all lamps in $Q$. Each pair of neighbours is counted twice, once from each side. So the sum is even.
-3. A sum of odd numbers is even only if there is an even number of them. So $Q$ has an even number of lamps.
+- **(1)** If one presses all of $Q$, each lamp in $Q$ changes an even number of times. One of these changes comes from itself. So each lamp in $Q$ has an odd number of neighbours in $Q$.
+- **(2)** Add up these odd numbers, for all lamps in $Q$. Each pair of neighbours is counted twice, once from each side. So the sum is even.
+- **(3)** A sum of odd numbers is even only if there is an even number of them. So $Q$ has an even number of lamps.
 
 Here it matters that a press changes the lamp itself too. If only the neighbours changed, a single lamp alone could never be switched off.
 

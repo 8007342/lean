@@ -60,7 +60,7 @@ write('bricks-strips', 316, 184, 'A box seen from above, 5 rows of 6 cells and o
   'The box of 1 by 5 by 6, seen from above. It is one cell high. Two bricks of 1 by 2 by 3 fill the upper strip, and three turned ones fill the lower strip. Neither 2 nor 3 divides 1 or 5.')
 
 local C = { 6, 6, 6 }; assert(not multiple(a, C) and harmonic(a) and product(C) % product(a) == 0)
-write('bricks-cube', 316, 186, ('A cube of 6 by 6 by 6 cells, and beside it one brick of 1 by 2 by 4. The volumes are %d and %d.'):format(product(C), product(a)), { solid(view(112, 92, 14), { p = { 0, 0, 0 }, s = C }, 2, true), solid(view(272, 116, 14), { p = { 0, 0, 0 }, s = { 1, 4, 2 } }, 1, true), L.text(268, 178, 'volume ' .. product(a), 'middle'), L.text(20, 178, 'volume ' .. product(C), 'start') },
+write('bricks-cube', 316, 186, ('A cube of 6 by 6 by 6 cells, and beside it one brick of 1 by 2 by 4. The volumes are %d and %d.'):format(product(C), product(a)), { solid(view(112, 92, 14), { p = { 0, 0, 0 }, s = C }, 2, true), solid(view(240, 112, 14), { p = { 0, 0, 0 }, s = { 1, 4, 2 } }, 1, true), L.text(256, 178, 'volume ' .. product(a), 'middle'), L.text(20, 178, 'volume ' .. product(C), 'start') },
   ('A cube of 6 by 6 by 6 and a brick of 1 by 2 by 4. The volume is %d times that of the brick. Still these bricks cannot fill the cube, because 4 divides none of its sides.'):format(product(C) // product(a)))
 
 -- Four colours: the remainder of x + y + z after division by 4

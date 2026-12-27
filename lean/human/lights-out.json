@@ -78,15 +78,16 @@
   {
    "kind": "definition",
    "title": "The square board",
-   "math": "The board has $n$ rows of $n$ lamps, counted from 0. Two lamps are neighbours if they stand next to each other [[a|in the same row]] or [[b|in the same column.]]",
+   "math": "The board has $n$ rows of $n$ lamps, counted from 0. Two lamps are neighbours if they stand next to each other [[a|in the same row]] or [[b|in the same column.]] [[c|Neighbours are mutual, and no lamp is its own neighbour.]]",
    "lean": {
     "from": "board",
     "mark": {
-     "a": "(p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val))",
-     "b": "(p.2 = q.2 ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val))"
+     "a": "where Adj p q := (p.1 = q.1 ∧ (p.2.val + 1 = q.2.val ∨ q.2.val + 1 = p.2.val))",
+     "b": "(p.2 = q.2 ∧ (p.1.val + 1 = q.1.val ∨ q.1.val + 1 = p.1.val))",
+     "c": "symm := ⟨fun p q h => by rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩ · exact Or.inl ⟨h1.symm, h2.symm⟩ · exact Or.inr ⟨h1.symm, h2.symm⟩⟩ loopless := ⟨fun p h => by omega⟩"
     }
    },
-   "explain": "This definition is ours too. `p.1` is the row of the lamp $p$, and `p.2` is its column. The lines with `symm` and `loopless` prove that neighbours are mutual, and that no lamp is its own neighbour.",
+   "explain": "This definition is ours too. `p.1` is the row of the lamp $p$, and `p.2` is its column. The last lines, with `symm` and `loopless`, are two short proofs.",
    "picture": {
     "type": "lampboard"
    },
@@ -126,12 +127,17 @@
   {
    "kind": "definition",
    "title": "Four sets for 4 rows",
-   "math": "For the board with 4 rows there are [[a|four sets,]] and [[b|this is one of them.]]",
+   "math": "For the board with 4 rows there are [[a|four sets of lamps:]] [[b|the first one]] and [[c|three more.]]",
    "lean": {
     "from": "patterns4",
     "mark": {
      "a": "List (Finset (Fin 4 × Fin 4))",
-     "b": "[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [1, 0, 0, 0]"
+     "b": "[0, 1, 1, 1], [1, 0, 1, 0], [1, 1, 0, 0], [1, 0, 0, 0]",
+     "c": [
+      "[1, 1, 0, 1], [0, 0, 0, 1], [1, 1, 1, 0], [0, 1, 0, 0]",
+      "[1, 0, 1, 1], [1, 0, 0, 0], [0, 1, 1, 1], [0, 0, 1, 0]",
+      "[1, 1, 1, 0], [0, 1, 0, 1], [0, 0, 1, 1], [0, 0, 0, 1]"
+     ]
     }
    },
    "explain": "These sets are written out by hand. That they are the right ones is part of the claim on a later card.",
@@ -151,11 +157,15 @@
   {
    "kind": "definition",
    "title": "Two sets for 5 rows",
-   "math": "For the board with 5 rows there are [[a|only two sets.]]",
+   "math": "For the board with 5 rows there are [[a|only two sets of lamps:]] [[b|the first one]] and [[c|the second one.]]",
    "lean": {
     "from": "patterns5",
     "mark": {
-     "a": "List (Finset (Fin 5 × Fin 5))"
+     "a": "List (Finset (Fin 5 × Fin 5))",
+     "b": "[0, 1, 1, 1, 0], [1, 0, 1, 0, 1], [1, 1, 0, 1, 1], [1, 0, 1, 0, 1], [0, 1, 1, 1, 0]",
+     "c": [
+      "[1, 0, 1, 0, 1], [1, 0, 1, 0, 1], [0, 0, 0, 0, 0], [1, 0, 1, 0, 1], [1, 0, 1, 0, 1]"
+     ]
     }
    },
    "explain": "These sets are written out by hand too. The toy has a board of this size.",

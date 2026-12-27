@@ -34,13 +34,14 @@ local function solve(m, b) local best
 for _, p in ipairs(lamps(5)) do local b = { [key(p)] = true }; assert((solve(5, b) ~= nil) == even(b, FIVE)) end
 for _, p in ipairs(lamps(4)) do local b = { [key(p)] = true }; assert((solve(4, b) ~= nil) == even(b, FOUR)) end
 
--- A lamp at (x, y) with the room w. A lit one has rays, a dark one is an empty ring.
-local function lamp(x, y, w, on) if not on then return ('<circle cx="%s" cy="%s" r="%s" style="fill:none;stroke:var(--soft);stroke-width:1"/>'):format(n(x), n(y), n(w * .25)) end
-  local d = {}; for i = 0, 7 do local a = i * math.pi / 4; d[#d + 1] = ('M%s %sL%s %s'):format(n(x + math.cos(a) * w * .33), n(y + math.sin(a) * w * .33), n(x + math.cos(a) * w * .43), n(y + math.sin(a) * w * .43)) end
-  return ('<path d="%s" style="stroke:var(--ink);stroke-width:%s"/><circle cx="%s" cy="%s" r="%s" style="fill:var(--k2);stroke:var(--ink);stroke-width:1.2"/>'):format(table.concat(d), n(w * .05 + .3), n(x), n(y), n(w * .25)) end
+-- Many lamps with the room w, each { x, y, lit }, in a few paths so that the page stays small. A lit one has rays, a dark one is an empty ring.
+local function shine(list, w) local on, off, rays = {}, {}, {}
+  for _, l in ipairs(list) do local t = l[3] and on or off; t[#t + 1] = ('M%s %sh0'):format(n(l[1]), n(l[2])); if l[3] then for i = 0, 3 do local a = i * math.pi / 4; local x, y = math.cos(a) * w * .43, math.sin(a) * w * .43; rays[#rays + 1] = ('M%s %sl%s %s'):format(n(l[1] - x), n(l[2] - y), n(2 * x), n(2 * y)) end end end
+  local function dots(t, d, colour) return #t == 0 and '' or ('<path d="%s" style="fill:none;stroke:%s;stroke-width:%s;stroke-linecap:round"/>'):format(table.concat(t), colour, n(d)) end
+  return dots(off, w * .5 + 1, 'var(--soft)') .. dots(off, w * .5 - 1, 'var(--bg)') .. (#rays > 0 and ('<path d="%s" style="stroke:var(--ink);stroke-width:%s"/>'):format(table.concat(rays), n(w * .05 + .3)) or '') .. dots(on, w * .5 + 4, 'var(--bg)') .. dots(on, w * .5 + 1.4, 'var(--ink)') .. dots(on, w * .5 - 1, 'var(--k2)') end
 local function board(m, x, y, w) local b = {}
   function b.at(p) return x + w * (p[2] + .5), y + w * (p[1] + .5) end
-  function b.lamps(s) local t = {}; for _, p in ipairs(lamps(m)) do local X, Y = b.at(p); t[#t + 1] = lamp(X, Y, w, s[key(p)]) end; return table.concat(t) end
+  function b.lamps(s) local t = {}; for _, p in ipairs(lamps(m)) do local X, Y = b.at(p); t[#t + 1] = { X, Y, s[key(p)] } end; return shine(t, w) end
   function b.frame(list, dash) local t = {}; for _, p in ipairs(list) do t[#t + 1] = ('<rect x="%s" y="%s" width="%s" height="%s" rx="3" style="fill:none;stroke:var(--ink);stroke-width:%s"/>'):format(n(x + w * p[2] + 1), n(y + w * p[1] + 1), n(w - 2), n(w - 2), dash and '1.2;stroke-dasharray:3 3' or '2') end; return table.concat(t) end
   function b.area(q) local t = {}; for _, p in ipairs(q.cells) do t[#t + 1] = ('<rect class="s1" x="%s" y="%s" width="%s" height="%s"/>'):format(n(x + w * p[2]), n(y + w * p[1]), n(w), n(w)) end; return table.concat(t) end
   function b.grid() local t = {}; for i = 0, m do t[#t + 1] = ('M%s %sh%sM%s %sv%s'):format(n(x), n(y + w * i), n(m * w), n(x + w * i), n(y), n(m * w)) end; return '<path d="' .. table.concat(t) .. '" style="fill:none;stroke:var(--soft);stroke-width:.6"/>' end
@@ -82,7 +83,7 @@ write('lights-out-decide', 316, 296, 'Two positions on the board with 5 rows, ea
   'Two positions, each with both sets. Count the lit lamps in the shaded part. Above, both numbers are even, so it works. Below, one lamp is different: (0, 1). One number is odd, so it does not work.')
 
 -- Where a press touches a set
-local q = FIVE[1]; local tries = { { 1, 1 }, { 2, 2 }, { 0, 2 } }; body = {}; local hits = {}
+local q = FIVE[1]; local tries = { { 0, 0 }, { 2, 2 }, { 0, 2 } }; body = {}; local hits = {}
 for i, p in ipairs(tries) do local x = 4 + 106 * (i - 1); local b = board(5, x, 22, 19); local list = {}; for _, w in ipairs(lamps(5)) do if near(p, w) then list[#list + 1] = w end end; local k = 0; for _, w in ipairs(list) do if q[key(w)] then k = k + 1 end end; hits[i] = k; assert(k % 2 == 0)
   local rings = {}; for _, w in ipairs(list) do local X, Y = b.at(w); rings[#rings + 1] = ('<circle cx="%s" cy="%s" r="5" style="fill:%s;stroke:var(--ink);stroke-width:1.3"/>'):format(n(X), n(Y), q[key(w)] and 'var(--ink)' or 'var(--bg)') end
   body[#body + 1] = L.text(x + 47.5, 14, k .. ' in the set', 'middle') .. b.area(q) .. b.grid() .. table.concat(rings) .. b.frame({ p }) end

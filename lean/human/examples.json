@@ -651,6 +651,42 @@
     }
    ]
   },
+  "lights-out": {
+   "kind": "tested",
+   "words": "Yes: on 3 rows with all lamps lit, Lean has the only solution. On 4 and 5 rows it shows a single lamp that cannot be switched off. A press changes 3, 4 or 5 lamps, and never a diagonal one.",
+   "tests": [
+    {
+     "file": "LeanBoard/LightsOut/Test.lean",
+     "at": "theorem test_3x3_unique"
+    },
+    {
+     "file": "LeanBoard/LightsOut/Attack.lean",
+     "at": "theorem one_lamp"
+    },
+    {
+     "file": "LeanBoard/LightsOut/Attack.lean",
+     "at": "theorem press_sizes"
+    }
+   ]
+  },
+  "bricks": {
+   "kind": "tested",
+   "words": "Yes: bricks of 1 by 2 by 3 fill the box 1 by 5 by 6, which is no multiple. Bricks of 1 by 2 by 4 do not fill a cube of 6 by 6 by 6. Lean also shows that a side of length 0 must be left out.",
+   "tests": [
+    {
+     "file": "LeanBoard/Bricks/Test.lean",
+     "at": "theorem one_two_three"
+    },
+    {
+     "file": "LeanBoard/Bricks/Test.lean",
+     "at": "theorem six_cube"
+    },
+    {
+     "file": "LeanBoard/Bricks/Test.lean",
+     "at": "theorem zero_side"
+    }
+   ]
+  },
   "peg-solitaire": {
    "kind": "tested",
    "words": "Yes: Lean replays 31 whole games, jump by jump. A diagonal jump, a jump off the board and a jump over an empty hole are refused. So is a game without its last jump.",

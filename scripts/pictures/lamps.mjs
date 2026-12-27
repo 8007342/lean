@@ -69,7 +69,7 @@ function lampsets(p, lean) {
   const n = +p.show, Q = patterns(n, lean); if (Q.length !== { 4: 4, 5: 2 }[n]) refuse('lampsets')(`“def patterns${n}” with its drawings is not in this Lean`);
   if (!Q.every((q) => !play(n, [], q).length)) refuse('lampsets')('a set must change nothing'); const w = n === 4 ? 18 : 26, step = n === 4 ? 80 : 158;
   return [320, n * w + 32, `${Q.length} boards with ${n} rows. On each one a set is shaded: ${Q.map((q) => `${q.length} lamps`).join(', ')}.`, Q.map((q, i) => { const g = board(n, (n === 4 ? 4 : 16) + step * i, 22, w); return text((n === 4 ? 4 : 16) + step * i + (n * w) / 2, 14, `${q.length} lamps`, 'num') + g.area(q) + g.grid; }).join(''),
-    `The ${Q.length} sets, drawn from the digits in the Lean. If one presses all lamps of one set, then nothing has changed in the end. We checked this for each of them.`];
+    `The ${Q.length} sets, drawn from the digits in the Lean. If one presses all lamps of one set, then nothing has changed in the end.`];
 }
 function lampeven(_, lean) {
   need('lampeven', lean, EVEN); const q = patterns(4)[0], b = [[0, 1], [1, 2], [2, 3], [3, 0], [2, 0]], c = b.slice(0, 4), k = [b, c].map((x) => litIn(x, q));

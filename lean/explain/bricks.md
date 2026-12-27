@@ -33,7 +33,7 @@ figure: bricks-harmonic
 
 Write the sides of a brick in order of size. The brick is harmonic if each number divides the next one, as in 1, 2, 4. Then each side also divides all the larger ones.
 
-The brick 1, 2, 3 is not harmonic, because 2 does not divide 3. The bricks in many building sets are close to this: a brick of 2 by 4 studs is harmonic, and one of 2 by 3 is not.
+The brick 1, 2, 3 is not harmonic, because 2 does not divide 3.
 
 ## A box that is not a multiple
 lean: special_fills
@@ -53,12 +53,11 @@ If a brick is not harmonic, it has two sides $u$ and $v$ of which neither divide
 In space a third side $w$ of the brick could stand at $u + v$. But then another side must stand where $w$ was. Follow these exchanges one by one. Each side divides the next one, and in the end $u$ or $v$ would again divide $u + v$.
 
 ## A cube whose volume fits
-lean: six_cube
 figure: bricks-cube
 
 Now to the harmonic bricks. Try to fill a cube of 6 by 6 by 6 with bricks of 1 by 2 by 4. The volume is no problem: $216 = 27 \cdot 8$.
 
-But the cube is not a multiple, because 4 divides none of its sides. **The theorem says that it is impossible.** Trying all ways is hopeless, so one needs a reason.
+But the cube is not a multiple, because 4 divides none of its sides. **The theorem says that it is impossible.** [Our tests](ref:paper-bricks-tests) apply it to this cube. There are too many ways to try them all, so one needs a reason.
 
 ## Four colours
 figure: bricks-colours
@@ -83,11 +82,11 @@ lean: multiple_of_fills
 
 Let a harmonic brick fill a box. Take its sides one by one, and begin with the largest.
 
-1. Some side of the box is a multiple of the largest side of the brick. Give it to this side.
-2. The second largest side divides the largest one. So at least two sides of the brick are multiples of it, and at least two sides of the box. One of these is taken, and another one is left.
-3. Go on like this. There is always a side left.
+- **(1)** Some side of the box is a multiple of the largest side of the brick. Give it to this side.
+- **(2)** The second largest side divides the largest one. So at least two sides of the brick are multiples of it, and at least two sides of the box. One of these is taken, and another one is left.
+- **(3)** Go on like this. There is always a side left.
 
-In the end each side of the brick has its own side of the box. **So the box is a multiple.** In step 2 we used that the brick is harmonic. For the brick 1, 2, 3 this step fails: in the box 1 by 5 by 6 the sides 2 and 3 want the same side.
+In the end each side of the brick has its own side of the box. **So the box is a multiple.** In (2) we used that the brick is harmonic. For the brick 1, 2, 3 this fails: in the box 1 by 5 by 6 the sides 2 and 3 want the same side.
 
 The Lean proof uses the marriage theorem of Philip Hall for this step. It says when everybody can get a partner of their own.
 
@@ -107,7 +106,7 @@ But it does not fill every box. For example, the number of cells must be a multi
 
 ## Who proved it
 
-Antigravity, an AI of Google, proposed the theorem. Claude, an AI of Anthropic, wrote the definitions and the proof in Lean, for every number of dimensions, and wrote this page. The attack by another AI is not finished.
+Antigravity, an AI of Google, proposed the theorem. Claude, an AI of Anthropic, wrote the definitions and the proof in Lean, for every number of dimensions, and wrote this page. Antigravity then [attacked the proof](ref:paper-bricks-attack) and found no gap. Its own program tried 17 small boxes, and agreed each time.
 
 **What was there before us.** The theorem is by [N. G. de Bruijn](ref:paper-bricks-survey), 1969. We could not open his paper. We know it from an article by Federico Ardila and Richard Stanley, and from Wikipedia. In Lean two projects of December 2026 show in every dimension that harmonic bricks fill only multiples: [de-bruijn-brick-theorem](ref:paper-bricks-turi) and [xerj-math-formalizations](ref:paper-bricks-xerj). The second one also has “exactly if” in the plane. We did not use their proofs.
 
