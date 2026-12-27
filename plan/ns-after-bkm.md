@@ -74,7 +74,7 @@ The constant `C := M_lap * T * exp (K * T)` depends **only on `(v₀, T)`** — 
 
 ## 4. Lemma Table (`V1`–`V7`, Target Directory `lean/LeanBoard/Inviscid/`)
 
-Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (added in the next commit on `work/4096-next`).
+Draft skeleton: `lean/LeanBoard/Drafts/InviscidLimit.lean` (compiles cleanly with `lake build LeanBoard.Drafts.InviscidLimit`; `V2`, `V6a`, `V6b` assembled without `sorry` from `V1`, `V3`, `V4`, `V5`).
 
 | ID | Lean declarations | Target file | Deps | Est. size | Parallel wave |
 |---|---|---|---|---|---|
