@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (59: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (60: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4287,6 +4287,88 @@
      "missing": 4
     }
    },
+  "knight-tour": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "Thirty-six square stone slabs by the well, six by six, under a thin layer of snow.",
+   "time": "first-snow-morning",
+   "light": "Soft white light from everywhere, and long quiet shadows. A few flakes still fall.",
+   "colours": [
+    "snow white",
+    "slate grey",
+    "plum violet"
+   ],
+   "tlatoani": {
+    "wears": "A plum violet coat and grey mittens.",
+    "holds": "A reel of violet cord."
+   },
+   "macron": {
+    "arm": "A small hook that carries the cord over a slab.",
+    "does": "Lays the cord from slab to slab, always one along and two across."
+   },
+   "together": "Tlatoāni gives out the cord from the reel, and Mācron lays it from slab to slab with long steps. At the end the cord comes back to the first slab, and they tie the two ends together.",
+   "metaphor": "The slabs are the squares of the board, and the cord is the way of the knight. It touches each slab once. The knot is the last move, back to the start.",
+   "may": [
+    "thirty-six slabs, six by six",
+    "one violet cord, laid from middle to middle",
+    "small round marks in the snow, one on each slab"
+   ],
+   "mayNot": [
+    "a chess piece or a chess table (centilean)",
+    "a slab with no cord, or with the cord on it twice",
+    "footprints on slabs that the cord has not reached",
+    "more than one cord",
+    "letters or digits on the slabs"
+   ],
+   "neighbours": [
+    "kings",
+    "bar-tiling",
+    "conway-soldiers"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "slabs-by-the-well",
+    "time": "first-snow-morning",
+    "object": "cord-over-thirty-six-slabs",
+    "tlatoani": "cord-reel",
+    "macron": "cord-hook"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The thirty-six slabs from above. The violet cord lies over them in long straight pieces. Tlatoāni and Mācron stand at one slab and tie its two ends.",
+     "purpose": "A closed tour: every square once, and back to the start.",
+     "mustBeTrue": "Six rows of six slabs. The cord follows the list `six` in lean/LeanBoard/Knight/Tour.lean, with 36 straight pieces.",
+     "captionMust": "The cord touches each slab once and comes back to the start. Each piece is a move of a knight."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 8",
+     "scene": "Two fields of slabs side by side, each with its own closed cord. Mācron lifts one piece of each cord at the border, and Tlatoāni holds the loose ends.",
+     "purpose": "Two tours become one by the exchange of two steps.",
+     "mustBeTrue": "Two fields of 6 by 5. Exactly one piece of each cord is lifted, as in lean/figures/knight-tour-glue.html."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The board of 6 by 6. The line grows by one move after the other, until it closes.",
+     "purpose": "How a tour visits every square once.",
+     "mustBeTrue": "Computed by the build as in tools/figures/knight_lib.lua, from Knight/Tour.lean. After 35 moves all squares are visited, and move 36 closes the line."
+    }
+   ],
+   "stepPictures": {
+    "steps": 12,
+    "have": 7,
+    "missing": 5
+   }
+  },
   "p-in-np": {
    "page": "theorem",
    "world": "post-room",
