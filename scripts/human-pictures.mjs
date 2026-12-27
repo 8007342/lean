@@ -7,6 +7,7 @@
 //   about   (p) => texts that must stand in the Lean of the card, so that the picture is about it
 //   draw    (p, lean) => [width, height, text alternative, svg, caption]; it refuses what it cannot show
 import { analysis } from './pictures/analysis.mjs';
+import { certificate } from './pictures/certificate.mjs';
 import { draw } from './pictures/base.mjs';
 import { finite } from './pictures/finite.mjs';
 import { geometry } from './pictures/geometry.mjs';
@@ -20,7 +21,7 @@ import { resting } from './pictures/rest.mjs';
 import { spin } from './pictures/spin.mjs';
 
 export { FUNCTIONS, LAWS, factors, interval, lawAt, primesTo } from './pictures/numbers.mjs';
-export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting };
+export const TYPES = { ...numbers, ...geometry, ...analysis, ...finite, ...flows, ...machines, ...spin, ...limits, ...layered, ...reductions, ...resting, ...certificate };
 const MOST = 2; // pictures on a card
 const flat = (s) => s.replace(/\s+/g, ' ');
 

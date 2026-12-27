@@ -169,6 +169,15 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `cubed` | | The time E / (2ν³), with the numbers read from the Lean, as a curve and a table for four viscosities |
 | `early` | | For two viscosities, a line of time: the part where trouble is not excluded, and the part where it cannot begin |
 | `carry` | | A certificate for f(x) serves for x: a string with a divisor as certificate, and one for which every certificate is refused |
+| `beside` | | Sliding layers: the exact flow, a rough copy and the difference, and the strength of both over time |
+| `missed` | | The four terms of the residual at one place: they cancel for the exact flow, and not for the rough copy |
+| `sized` | | Two differences of the same height with their `size`, split into values and slopes |
+| `roofs` | `show`: `steep` or `bent` | The first or the second derivative in the Lean example at three times, under G or under H |
+| `gaps` | | A wave whose slope is 0 at every point of a grid, and large between them |
+| `leftover` | | The total of the squared residual in the Lean example, under R |
+| `swells` | | The factor of the Lean over time, for waves of three strengths |
+| `room` | | The left side of the inequality for two strengths beside the allowed number: one passes, one gets no answer |
+| `until` | | The times that the approximate flow guards, and the times after E / (2ν³), which overlap |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
