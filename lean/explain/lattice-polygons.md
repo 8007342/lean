@@ -7,7 +7,7 @@ The theorem says a little more. The coordinates of the corners may be fractions,
 This is known mathematics. Édouard Lucas proved it for [the triangle and the hexagon](ref:paper-lattice-lucas) in 1878. W. Scherrer did the rest in 1946. We could not open Scherrer's paper. We know it from [a later one](ref:paper-lattice-retold) that retells the proof. In Lean we found no earlier proof on 27 December 2026. [Our search](ref:paper-lattice-search) says where we looked.
 
 ## What is a regular polygon?
-lean: LatticePolygons.IsRegularPolygon, isRegularPolygon_iff
+lean: isRegularPolygon_iff
 
 Our definition uses distances only. There are at least three corners, all different. They are on one circle. And all sides have the same length, also the one from the last corner to the first.
 

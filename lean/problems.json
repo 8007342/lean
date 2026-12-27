@@ -1836,7 +1836,7 @@
     },
     {
       "id": "np-union",
-      "title": "If a yes of A and a yes of B are quick to check, so are “A or B” and “A and B”",
+      "title": "“Or” and “and” of two questions in NP are in NP",
       "status": "statement",
       "latex": "A, B \\in \\mathrm{NP} \\implies A \\cup B \\in \\mathrm{NP} \\ \\text{ and } \\ A \\cap B \\in \\mathrm{NP}",
       "source": "Known theorem; statement written for this project",
@@ -1844,7 +1844,7 @@
       "notes": "It says nothing about whether P and NP are equal. A and B are yes-or-no questions about finite strings of bits. NP holds the questions where a yes can be checked in polynomial time, with a short certificate. In Lean, “or” is written || and “and” is written &&. “Or” is the ordinary one: it is also a yes if both say yes. The machines are those of Mathlib, with stacks.",
       "decl": "ComplexityClasses.np_union_inter",
       "module": "NPUnion",
-      "plain": "Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Take two of them, A and B, about the same string of bits. Then “is A or B a yes?” is in NP too, and so is “are A and B both a yes?”. For “or”, the new hint is a hint for one of the two, with one more bit that says for which. For “and”, the new hint holds both hints. The theorem says nothing about P versus NP. It does not say that any of these questions is quick to answer.",
+      "plain": "This is a fact from textbooks, and it says nothing about P versus NP. Some questions are hard to answer, and still a yes is quick to check. For a Sudoku, somebody shows you the filled-in grid. Such a hint is called a certificate, and NP is the class of these questions. Take two of them, A and B, about the same string of bits. Then “is A or B a yes?” is in NP too, and so is “are A and B both a yes?”. For “or”, the new hint is a hint for one of the two, with one more bit that says for which. For “and”, the new hint holds both hints. The theorem does not say that any of these questions is quick to answer.",
       "known": "Known, an exercise in textbooks, and proved in Lean by others before us. We prove it for our own definitions. It says nothing about whether P and NP are equal. For P the same two facts hold, and our proof uses the one for “and”. Whether NP is closed under “not” is not known.",
       "elsewhere": {
         "formal": "exists",
