@@ -1,0 +1,576 @@
+{
+ "id": "ns-mirror-walls",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "A solution: the times",
+   "math": "[[a|$J$ is a set of times.]] [[b|All of these conditions must hold]] for a velocity $v$ and a pressure $p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "(J : Set ℝ)",
+     "b": ": Prop [[where]]"
+    }
+   },
+   "explain": "This definition is ours. It repeats Clay’s definition of a periodic solution without force. A set $J$ stands in the place of all times $t \\ge 0$. `where` begins the list of conditions. The next cards show them.",
+   "picture": {
+    "type": "timeaxis",
+    "sets": true
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn",
+     "text": "This is a condition on a given $v$ and $p$. It does not say that there is a solution.",
+     "here": "Whether there is one is a matter for the theorem, not for the definition."
+    },
+    {
+     "words": "(J : Set ℝ)",
+     "text": "The definition allows any set of times, also a strange one.",
+     "here": "This statement uses it only for all times from 0 up to some end, and 0 is always in."
+    }
+   ],
+   "ask": "Are these Clay’s conditions, with the times in J in the place of all times, and with nothing else changed?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t$ in $J$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "derivWithin (v x ·) J t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ∈ J,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) J t",
+     "text": "`derivWithin … J` looks only at times in $J$.",
+     "here": "In this statement $J$ starts at 0, and there the derivative is taken from the right. At an end that is in $J$ it is taken from the left. Between them it is the usual one."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "text": "Where a function has no derivative, Lean takes the derivative to be 0.",
+     "here": "The same definition also asks that $v$ is smooth. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "- gradient (p · t) x",
+     "text": "No force stands in this equation.",
+     "here": "Clay’s definition has a force $f$. The theorem here is about a fluid that nobody pushes."
+    },
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time in $J$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ∈ J, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ∈ J, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    },
+    {
+     "words": "v x 0 = u₀ x",
+     "text": "The line on the start does not ask that 0 is in $J$.",
+     "here": "Wherever this statement uses the definition, 0 is in $J$."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times in J, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[a|The velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times J$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)"
+    }
+   },
+   "explain": "`ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `univ ×ˢ J` holds the pairs of any place and any time in $J$.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (univ ×ˢ J)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (univ ×ˢ J)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "(univ ×ˢ J)",
+     "text": "What is asked at an end of $J$ depends on that end being in $J$.",
+     "here": "If an end is in $J$, both must be smooth up to that end, seen from inside. If an end is left out, nothing is asked at it."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, at every time in J?"
+  },
+  {
+   "kind": "definition",
+   "title": "The solution repeats",
+   "math": "At every time $t$ in $J$, [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "∀ t ∈ J, IsOnePeriodic (v · t)",
+     "b": "∀ t ∈ J, IsOnePeriodic (p · t)"
+    }
+   },
+   "explain": "`(p · t)` is the pressure at the time $t$ as a function of the place. `IsOnePeriodic (p · t)` says that it repeats in every direction. Nothing here asks that a flow repeats in time.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time in J?"
+  },
+  {
+   "kind": "definition",
+   "title": "The mirror",
+   "math": "The mirror picture of $x$ has [[b|the coordinate $-x_k$ in the direction $k$,]] and [[c|every other coordinate as before.]] [[a|Here $x$ is a point or a velocity.]]",
+   "lean": {
+    "from": "mirror",
+    "mark": {
+     "a": "{n : ℕ} (k : Fin n) (x : Space n) : Space n",
+     "b": "WithLp.toLp 2 fun i => [[if i = k then -x i]]",
+     "c": "else x i"
+    }
+   },
+   "explain": "This definition is ours. With $k$ as the first direction in space, $(a, b, c)$ becomes $(-a, b, c)$. The mirror itself is the plane $x_k = 0$. `WithLp.toLp 2` only says that the list of numbers is a point of the space.",
+   "picture": {
+    "type": "reflect"
+   },
+   "miss": [
+    {
+     "words": "(x : Space n)",
+     "text": "The same rule serves for places and for velocities.",
+     "here": "A place and its picture lie on opposite sides. An arrow along the mirror stays as it is."
+    }
+   ],
+   "ask": "Does the mirror change the sign of the coordinate k, and leave all others as they are?"
+  },
+  {
+   "kind": "piece",
+   "title": "One direction",
+   "math": "The space has [[a|any dimension $n$.]] We choose [[b|one of its directions, $k$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "{n : ℕ}",
+     "b": "(k : Fin n)"
+    }
+   },
+   "explain": "`Fin n` is the list of the $n$ directions. The mirror stands across the direction $k$. In the pictures $k$ goes to the right, and the mirror stands upright.",
+   "picture": {
+    "type": "onedirection"
+   },
+   "miss": [
+    {
+     "words": "(k : Fin n)",
+     "text": "Only this one direction has a mirror.",
+     "here": "Nothing is asked of the other directions, and nothing is claimed for them."
+    }
+   ],
+   "ask": "Is there one mirror, across a direction k that we may choose freely?"
+  },
+  {
+   "kind": "piece",
+   "title": "With friction or without",
+   "math": "The viscosity $\\nu$ is [[a|at least 0,]] and the end $T$ of the time is [[b|above 0.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{[[nu]] T : ℝ}",
+      "(hnu : 0 ≤ nu)"
+     ],
+     "b": [
+      "{nu [[T]] : ℝ}",
+      "(hT : 0 < T)"
+     ]
+    }
+   },
+   "explain": "The viscosity says how strong the friction in the fluid is. `hnu` and `hT` are only names for the conditions.",
+   "picture": {
+    "type": "implies",
+    "if": "ν ≥ 0 and T > 0",
+    "then": "the claim is made",
+    "not": "ν < 0, or T is not above 0"
+   },
+   "miss": [
+    {
+     "words": "0 ≤ nu",
+     "text": "The sign is `≤`, so $\\nu = 0$ is included.",
+     "here": "Then the fluid has no friction at all."
+    }
+   ],
+   "ask": "Is the claim for every viscosity from 0 on, with 0 included, and for every end T above 0?"
+  },
+  {
+   "kind": "piece",
+   "title": "The flow is given",
+   "math": "Let [[a|$v$ and $p$ be a velocity and a pressure]] that form [[b|a smooth periodic solution without force for $0 \\le t \\le T$,]] with [[c|the start $u_0$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{v : Space n → ℝ → Space n}",
+      "{p : Space n → ℝ → ℝ}"
+     ],
+     "b": "(hsol : [[PeriodicSolutionOn (Icc 0 T) nu]] u₀ v p)",
+     "c": "{u₀ : Space n → Space n}"
+    }
+   },
+   "explain": "`hsol` is only a name for this condition. The velocity and the pressure repeat with period 1 in every direction.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v and p",
+      "PeriodicSolutionOn (Icc 0 T) nu u₀ v p"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "hsol",
+     "text": "The smooth flow is given.",
+     "here": "The theorem does not say that there is one, nor how long a smooth flow lasts."
+    },
+    {
+     "words": "PeriodicSolutionOn",
+     "text": "No outside force acts, and the pressure repeats too.",
+     "here": "A force across the mirror would push the fluid through it."
+    }
+   ],
+   "ask": "Is a smooth flow without outside force assumed for all times from 0 to T?"
+  },
+  {
+   "kind": "piece",
+   "title": "The start",
+   "math": "The start is its own mirror picture. [[a|For every place $x$,]] the velocity [[b|at the mirror picture of $x$]] is [[c|the mirror picture of $u_0(x)$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(hstart : [[∀ x,]] u₀",
+     "b": "u₀ (mirror k x)",
+     "c": "mirror k (u₀ x)"
+    }
+   },
+   "explain": "The mirror stands on both sides of the equation. On the left it moves the place. On the right it turns the velocity. `hstart` is only a name for the condition.",
+   "picture": {
+    "type": "ownpicture"
+   },
+   "miss": [
+    {
+     "words": "u₀ (mirror k x)",
+     "text": "This is asked of the start only.",
+     "here": "Nothing is asked here of the flow at later times."
+    },
+    {
+     "words": "mirror k (u₀ x)",
+     "text": "The arrow is mirrored too, not only its place.",
+     "here": "The same arrow at both places would be another condition."
+    }
+   ],
+   "ask": "Is only the start asked to be its own mirror picture, with both the places and the arrows mirrored?"
+  },
+  {
+   "kind": "piece",
+   "title": "The mirror picture later",
+   "math": "[[a|At every time $0 \\le t \\le T$]] the flow is its own mirror picture. [[b|The velocity at the mirror picture of $x$ is the mirror picture of the velocity at $x$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ t ∈ Icc 0 T,",
+     "b": "(∀ x, v (mirror k x) t = mirror k (v x t))"
+    }
+   },
+   "explain": "Why? The mirror picture of the flow obeys the same equations and has the same start. But one start has only one flow, by another theorem on this site. So both are the same flow.",
+   "picture": {
+    "type": "staysso"
+   },
+   "miss": [
+    {
+     "words": "v (mirror k x) t",
+     "text": "The flow itself may change with time.",
+     "here": "Only the likeness of the two sides stays."
+    },
+    {
+     "words": "= mirror k (v x t)",
+     "text": "The start must be its own mirror picture exactly.",
+     "here": "What becomes of a start that is only nearly so is another question."
+    }
+   ],
+   "ask": "Is the flow claimed to be its own mirror picture at every time from 0 to T?"
+  },
+  {
+   "kind": "piece",
+   "title": "Two planes",
+   "math": "Now take a place $x$ on [[a|one of the two planes $x_k = 0$ and $x_k = 1/2$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ x : Space n, x k = 0 ∨ x k = 1 / 2 →"
+    }
+   },
+   "explain": "`∨` means “or”. The first plane is the mirror itself. The second one comes from the period: the places with $x_k = 1/2$ and $x_k = -1/2$ have the same velocity.",
+   "picture": {
+    "type": "twoplanes"
+   },
+   "miss": [
+    {
+     "words": "x k = 1 / 2",
+     "text": "We asked for one mirror and get two planes.",
+     "here": "Without the period there would be only the plane $x_k = 0$."
+    },
+    {
+     "words": "x k = 0",
+     "text": "The other coordinates of $x$ are free.",
+     "here": "So $x$ may lie anywhere on the plane."
+    }
+   ],
+   "ask": "Is x any place on one of the two planes, with all its other coordinates free?"
+  },
+  {
+   "kind": "piece",
+   "title": "Nothing flows through",
+   "math": "On these planes, [[a|the velocity has no part in the direction $k$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "→ [[v x t k = 0]]"
+    }
+   },
+   "explain": "`v x t k` is the coordinate $k$ of the velocity, the part across the plane. So each plane acts as a wall that lets the fluid slide along it.",
+   "picture": {
+    "type": "slides"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "v x t k = 0",
+     "text": "This is about the velocity on the wall.",
+     "here": "That no drop ever crosses is not claimed. It needs a further step, about the paths of the drops."
+    },
+    {
+     "words": "t k = 0",
+     "text": "The wall does not brake the fluid.",
+     "here": "At a real wall a fluid with friction sticks. That is another condition."
+    }
+   ],
+   "ask": "Is the part of the velocity across the plane claimed to be 0, while the parts along it are free?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $(v,p)$ be a smooth periodic flow for $0 \\le t \\le T$, with $\\nu \\ge 0$ and without force.]] [[b|Let its start be its own mirror picture in one direction $k$.]] [[c|Then it stays so at every time up to $T$, and nothing flows through the planes $x_k = 0$ and $x_k = 1/2$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(hnu : 0 ≤ nu)",
+      "(hT : 0 < T)",
+      "(hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)"
+     ],
+     "b": [
+      "(k : Fin n)",
+      "(hstart : ∀ x, u₀ (mirror k x) = mirror k (u₀ x))"
+     ],
+     "c": "∀ t ∈ Icc 0 T,\n      (∀ x, v (mirror k x) t = mirror k (v x t)) ∧ ∀ x : Space n, x k = 0 ∨ x k = 1 / 2 → v x t k = 0"
+    }
+   },
+   "explain": "These are all the pieces together. `∧` means “and”: both results hold at each time. The picture shows a start that satisfies the condition, and one that does not.",
+   "picture": {
+    "type": "besides"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "hsol",
+     "text": "This is not the prize problem.",
+     "here": "The prize problem asks if flows in space with friction stay smooth. Here the smooth flow is assumed."
+    },
+    {
+     "words": "(k : Fin n)",
+     "text": "On a line, where $n = 1$, the claim says little.",
+     "here": "There such a fluid is at rest. The plane is the first case with real content."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: a mirror picture at the start stays one, and nothing flows through the two planes?"
+  },
+  {
+   "kind": "source",
+   "title": "A known fact",
+   "math": "A flow whose start is its own mirror picture stays so, and the mirror acts as a wall.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. Tarek Elgindi and In-Jee Jeong call it well known for fluids without friction, in a paper of 2020. A part of it was proved in Lean before us. The theorem `mirror_invariant` by chubbybrookloachh is public since 24 November 2026. It says that the mirror picture stays, in space, with friction and for one mirror. Ours adds every dimension and direction, fluids without friction, and the two walls. Our search has gaps, so somebody may have those too. Claude, an AI agent, wrote the statement. Antigravity, an AI of another make, found the proof. Claude attacked that proof on 27 December 2026 and found no error. The mirror is our own definition. The definitions of a flow follow a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Do you know this fact, that a mirror picture stays one and that nothing flows through the mirror?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
