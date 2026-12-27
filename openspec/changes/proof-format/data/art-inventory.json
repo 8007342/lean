@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (56: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (58: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -29,7 +29,7 @@
  "worlds": {
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
   "bench": "The benches and the pond of the greenhouse. The five Erdős pages.",
-  "courtyard": "The paved courtyard. Combinatorics and geometry.",
+  "courtyard": "The paved courtyard. Combinatorics, geometry and games.",
   "hillside": "The garden hill. Bonse and the number 30, prime values of polynomials, Mertens’ three theorems, and Pólya–Vinogradov.",
   "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
   "grounds": "The quiet grounds: sand and still water. Inequalities and analysis.",
@@ -4038,6 +4038,171 @@
     "steps": 7,
     "have": 4,
     "missing": 3
+   }
+  },
+  "conway-soldiers": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A long flower bed of square tiles at the courtyard wall, with a low rope across it.",
+   "time": "fresh-forenoon",
+   "light": "Cool side light. Each peg throws a short shadow on its tile.",
+   "colours": [
+    "harbour blue",
+    "oak",
+    "pale tile"
+   ],
+   "tlatoani": {
+    "wears": "A short blue jacket with wooden buttons.",
+    "holds": "A rolled plan of the tiles."
+   },
+   "macron": {
+    "arm": "A soft two-finger gripper.",
+    "does": "Lifts a wooden peg over its neighbour."
+   },
+   "together": "Tlatoāni points at the tile where a peg can land. Mācron carries the peg over its neighbour and puts the neighbour into a basket. The army behind the rope gets smaller with every jump.",
+   "metaphor": "The pegs are the army, and the rope is the line. The tiles near the goal are painted darker: these are the weights. The basket holds what the game has cost.",
+   "may": [
+    "wooden pegs on square tiles, one on each",
+    "a low rope across the bed",
+    "a basket with pegs that were taken away",
+    "tiles that get paler with the distance from one tile"
+   ],
+   "mayNot": [
+    "a peg on the fifth row behind the rope: that is what cannot be",
+    "soldiers, weapons or uniforms",
+    "a chessboard with two colours",
+    "bars on the tiles (bar-tiling)",
+    "digits on the tiles"
+   ],
+   "neighbours": [
+    "bar-tiling",
+    "fibonacci-nim",
+    "lattice-polygons"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "tiled-bed-with-rope",
+    "time": "fresh-forenoon",
+    "object": "peg-army-behind-a-rope",
+    "tlatoani": "rolled-tile-plan",
+    "macron": "two-finger-gripper"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The tiled bed from a little above. An army of pegs stands behind the rope. One peg stands alone on the fourth row on the other side. The tile behind it is empty, and Tlatoāni looks at it.",
+     "purpose": "The army comes far, and still one row too short.",
+     "mustBeTrue": "At most one peg stands on a tile. The single peg is on the fourth row after the rope. The fifth row is empty.",
+     "captionMust": "The fifth row stays empty, however large the army is."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The bed at dusk, seen along its length. One tile far away glows as brightly as all tiles behind the rope together. The glow behind the rope gets weaker from row to row.",
+     "purpose": "All squares below the line weigh as much as the goal alone.",
+     "mustBeTrue": "One bright tile on the fifth row. Behind the rope the light falls off evenly to both sides and to the back. No digits."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The game of 19 moves, one jump in each frame, from 20 pegs to one peg on row 4.",
+     "purpose": "How an army comes to row 4.",
+     "mustBeTrue": "Computed by the build as in tools/figures/conway-soldiers-game.lua, from Soldiers/Moves.lean. Each frame has one peg less than the one before."
+    }
+   ],
+   "stepPictures": {
+    "steps": 8,
+    "have": 5,
+    "missing": 3
+   }
+  },
+  "fibonacci-nim": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A round stone table under the walnut tree of the courtyard.",
+   "time": "soft-day",
+   "light": "Even light through the leaves, with a few bright spots on the stone.",
+   "colours": [
+    "walnut brown",
+    "old gold",
+    "moss"
+   ],
+   "tlatoani": {
+    "wears": "A brown waistcoat with a watch pocket.",
+    "holds": "A small leather coin purse."
+   },
+   "macron": {
+    "arm": "A flat wooden coin rake.",
+    "does": "Pushes a group of coins together."
+   },
+   "together": "Tlatoāni and Mācron play against each other. Tlatoāni splits the coins into groups and takes the smallest one. Mācron looks at the next group with the rake, and it is too large to take.",
+   "metaphor": "The groups are the Fibonacci parts of the pile. The smallest group is the winning move. The next group is more than twice as large, so the other player cannot take it.",
+   "may": [
+    "twelve coins in groups of eight, three and one",
+    "a leather purse",
+    "leaves on the stone table"
+   ],
+   "mayNot": [
+    "money with a real face or name on it",
+    "cards or dice",
+    "a spiral or a shell: this page is not about them",
+    "piles of stones in pairs (bonse)",
+    "a pile that is taken as a whole by the first move"
+   ],
+   "neighbours": [
+    "conway-soldiers",
+    "bar-tiling",
+    "bonse"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "round-table-under-the-walnut",
+    "time": "soft-day",
+    "object": "coins-in-three-groups",
+    "tlatoani": "coin-purse",
+    "macron": "coin-rake"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The stone table from the side of a player. Twelve coins lie in three groups: eight, three and one. Tlatoāni takes the single coin. Mācron waits with the rake.",
+     "purpose": "The winning move is the smallest group.",
+     "mustBeTrue": "Exactly twelve coins: eight, three and one. The groups are clearly apart. The hand is at the single coin.",
+     "captionMust": "Twelve coins are 8, 3 and 1. The winning move takes the 1."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Close to the table. The rake lies beside a group of three coins, and it is only as wide as two of them. The place of the single coin is empty.",
+     "purpose": "The next part is more than twice as large as the last move, so the other player cannot take it.",
+     "mustBeTrue": "Three coins in the group, and eight in the group behind it. The rake covers two coins. No other coins."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "One game from 12 coins. Before each move of the first player the pile is split again.",
+     "purpose": "How to win from 12 coins.",
+     "mustBeTrue": "Computed by the build as in tools/figures/fibonacci-nim-game.lua. The first player takes 1, 1, 1 and 3 coins, and the other takes 2 each time."
+    }
+   ],
+   "stepPictures": {
+    "steps": 9,
+    "have": 4,
+    "missing": 5
    }
   },
   "p-in-np": {
