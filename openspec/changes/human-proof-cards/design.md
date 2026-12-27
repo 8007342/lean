@@ -215,6 +215,13 @@ number is computed by the build or read from the Lean on the card. The build wri
 | `onlysome` | | A set S inside one line, with empty places between its points |
 | `eightpoints` | | Eight points on a circle with whole-number distances, in exact numbers |
 | `anchors` | | Three fixed points, a further point, and the two differences of its distances |
+| `sizes` | | Blocks of trees with 1, 2, 3 and 4 trees along each side |
+| `orchard` | | An orchard from above: trees that can be seen, hidden trees, and some lines of sight |
+| `places` | | The nine trees of a square with k = 3, with their i and j |
+| `nearer` | | One tree, and the box of all trees that are nearer in both directions |
+| `crossways` | | The same tree with one tree on the line and one beside it, and the two products for each |
+| `foursights` | | The hidden square at (14, 20) and the four trees in front of it |
+| `nine` | | The nearest hidden square for k = 3 with a common divisor for each tree, found by computer |
 | `energy` | `show`: `bound` or `zoom` | Bars below one line E, or the factor ℓ^(2 − n) in dimension 1, 2 and 3 |
 | `blowup` | `show`: `slope`, `points`, `grow` or `T` | 2/(1 − 2t) with its slopes or values, or which T are possible |
 | `profile` | `show`: `support`, `powers`, `slope`, `ratio`, `decay`, `pressure` or `carry` | Curves of one variable, with their integrals |
