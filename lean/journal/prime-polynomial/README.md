@@ -4,7 +4,7 @@ Written after the run, on 2026-12-27, from the git history and the notes in `res
 part was recorded, not how long it took. The theorem is on the board as `prime-polynomial`.
 
 - **Known before starting:** yes. Later books give it to Christian Goldbach, 1752. We did not open a letter of his that has it.
-- **Proved in Lean before us:** a part, `prop_2_2_i` in `rndmx/SPCL`, dated 9 August 2026. For all polynomials: none found on 27 December 2026.
+- **Proved in Lean before us:** the theorem, in `facebookresearch/atlas-lean`, dated 10 December 2026; found after the page was made. A part, `prop_2_2_i` in `rndmx/SPCL`, is dated 9 August 2026.
 - **The models may have seen proofs** in training. This was no test of finding new mathematics.
 
 ## Who did what
