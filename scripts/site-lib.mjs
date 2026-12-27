@@ -180,6 +180,7 @@ export function menu(current) {
 <nav aria-label="Site"><ul>
 ${link('/', 'Home')}
 ${EXTRA.filter(([h]) => site.pages?.includes(h)).map(([h, l]) => (h === HUMAN ? human() : link(h, l))).join('\n')}
+${(site.questions ?? []).map(([h, l]) => link(h, l)).join('\n')}
 <li class="way"><p>How far to trust ${of} known theorems</p><ol>${STEPS.map((s, i) => `<li${steps[i] ? '' : ' class="none"'}><span>${s}</span> <b>${steps[i]} of ${outOf(i)}</b><span class="mb" aria-hidden="true"><i style="flex:${steps[i]}"></i><span style="flex:${outOf(i) - steps[i]}"></span></span></li>`).join('')}</ol></li>
 <li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
 ${groups}

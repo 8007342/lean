@@ -1,0 +1,98 @@
+{
+  "about": "Pages that answer one question of a reader (scripts/site-questions.mjs, plan/flows-and-p-np.md). [words](address) makes a link. One paragraph on each line, so that scripts/claims.test.mjs reads them one by one.",
+  "pages": [
+    {
+      "id": "flows-and-calculation",
+      "title": "What can a calculation prove about a flow?",
+      "menu": "Flows, calculation, and P vs NP",
+      "asOf": "2026-12-27",
+      "lead": "Sometimes a finite calculation can prove that a flow stays smooth for ever. This looks like the idea behind another well-known question, P versus NP. The two share a picture. We know of no theorem that connects them.",
+      "sections": [
+        {
+          "id": "flow",
+          "title": "A flow, and a calculation that comes close",
+          "text": [
+            "Water and honey follow the same equations, named after Navier and Stokes. You choose how the fluid moves at the start, and the equations say how it goes on. Here the fluid has friction, nothing pushes it from outside, and its motion repeats like a pattern on wallpaper, in all three directions.",
+            "The exact motion can almost never be written down. A computer finds something close to it. That is good enough for many uses, but it is not a proof. The exact flow might do something wild that the computer missed.",
+            "Still, a calculation can prove something. Take the approximate flow and work out four numbers. How far does it start from the true start? How steeply does its speed change from place to place? How fast do these slopes change? And how much does it miss in the equations?",
+            "Put the four numbers into one inequality. **If it holds for long enough, the exact flow stays smooth for ever.** The start tells how long is enough. This is [a theorem on this site](/p/ns-space-certificate/), and Lean, a program that tests proofs, accepted its proof.",
+            "The idea is not ours. It was published in 2007. Adam Hyland’s project Toromi had such a theorem in Lean before us."
+          ]
+        },
+        {
+          "id": "example",
+          "title": "One example",
+          "text": [
+            "Start with three gentle waves that cross each other. As the approximate flow, let each wave fade by itself. This is wrong, since the waves also push each other. But it is only a little wrong.",
+            "The left side of the inequality is about 0.69, and it must stay below 16. Trouble could only come before the time 0.0675, and the calculation goes up to 0.07. So this flow is smooth for ever. Lean accepted the proof; there the left side is below 1. An earlier theorem of Toromi covers this start too, so the example shows how the method works and no more."
+          ]
+        },
+        {
+          "id": "np",
+          "title": "Hard to find, easier to test",
+          "text": [
+            "Think of a large Sudoku. Filling it in can take long. If somebody hands you the filled-in grid, you see quickly that it is right. Such a helpful hint is called a certificate.",
+            "NP is the name for the yes-or-no questions where every yes has a short certificate that is quick to test. P is the name for those that are quick to answer without any hint. Every question in P is also in NP, and [that is proved here too](/p/p-in-np/). Whether the two are the same is the [prize question P versus NP](/millennium/p-vs-np/). It is not settled.",
+            "An approximate flow plays the same part as the filled-in grid. Finding a good one may be hard. Testing it is a finite calculation, once the four numbers are bounded. **This likeness is real, and it is all that we have.**"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Where the likeness ends",
+          "text": ["Nothing here shows that a question about flows is in NP. These things are missing:"],
+          "list": [
+            "**Short.** Nobody here has shown that the certificate is short. Our inequality can ask for very much. Take waves about 33 times as strong as in the example. The squared distance may have to be below a number with about 33 900 zeros after the point. We worked this out by hand. A finer form of the theorem asks for far less, and has no proved limit on the length either.",
+            "**Quick.** We have not shown that the test is fast. We did two examples, one by one. We have no program that takes any approximate flow and tests it.",
+            "**Every yes.** In NP every yes has a certificate. Our theorem does not say that every flow that lasts has one of our kind. Toromi proves this for its own kind, and gives a search that finds it. We saw no limit there on how long the search takes.",
+            "**A question about strings.** NP is about questions that can be typed in with finitely many signs. A start of a flow is a smooth motion of a whole space. One must first agree on how to write it down."
+          ],
+          "after": [
+            "There is one more reason for care. Suppose that some day a proof shows that every such flow lasts for ever. Then the question “does this flow last?” always has the answer yes, and nobody needs a certificate. So even if good approximate flows are hard to find, that alone says nothing about P and NP."
+          ]
+        },
+        {
+          "id": "compute",
+          "title": "Can a flow be a computer?",
+          "text": [
+            "In a way, yes. Drop a tiny particle into a specially made flow, and follow it. Where it goes can be the result of a computation. Mathematicians have proved this for several flows. It matters in which space the flow lives, and if there is friction:"
+          ],
+          "table": {
+            "head": ["Space", "Friction", "What it can compute", "Source"],
+            "rows": [
+              ["A curved space, the 3-sphere, with distances made for the purpose", "no", "anything a computer can", "[Paper of 2021](https://arxiv.org/abs/2012.12828)"],
+              ["A closed space with a very large number of dimensions", "no", "anything a computer can. Here the whole flow computes, and not one particle", "[Paper of 2021](https://arxiv.org/abs/2104.04356)"],
+              ["Ordinary space, with a flow of infinite energy", "no", "anything a computer can", "[Paper of 2023](https://arxiv.org/abs/2111.03559)"],
+              ["Our repeating box", "no", "what a computer with a fixed amount of memory can", "[The same paper](https://arxiv.org/abs/2111.03559)"],
+              ["Our repeating box", "yes", "what a computer with a fixed amount of memory can. More memory needs a stronger start", "[A remark in the same paper](https://arxiv.org/abs/2111.03559)"],
+              ["Certain curved spaces, with distances changed for the purpose", "yes", "anything a computer can", "[Paper of 2026](https://arxiv.org/abs/2507.07696)"]
+            ]
+          },
+          "after": [
+            "For our box with friction, we found no flow that can compute everything. We found only flows with limited memory.",
+            "These last flows teach something. They keep their shape and fade away, so it is plain that they stay smooth for ever. Yet it can take very long to work out where a particle goes. **A flow can carry a hard computation, and the question if it lasts can still be easy.** So “flows can compute” does not connect the two prize questions."
+          ]
+        },
+        {
+          "id": "answer",
+          "title": "So, are the two questions connected?",
+          "text": [
+            "We know of no theorem that says so. We searched the web and arXiv on 27 December 2026 and found none. We did not search every library. An answer to one question would not, as far as we know, answer the other.",
+            "The [prize question about flows](/millennium/navier-stokes/) asks about every start, and our theorem is about one start at a time. Whether every start without outside force has a smooth flow for ever is not settled. In November 2026 Levent Alpöge and Tristan Buckmaster claimed a flow that breaks down. A part of their proof is not public yet, so it is not checked. Nothing on this page says if the claim is right or wrong.",
+            "What the two questions share is a way of thinking. Finding something and testing it are two different tasks. This whole site rests on that. Finding a proof can take long, and Lean can test it step by step."
+          ]
+        }
+      ],
+      "sources": [
+        ["Our theorem, with every step", "/p/ns-space-certificate/", "Its page has the inequality, the example with its numbers, and the earlier proofs."],
+        ["Every question in P is in NP", "/p/p-in-np/", "The easy direction, with the exact meaning of the two names."],
+        ["Chernyshenko, Constantin, Robinson and Titi", "https://arxiv.org/abs/math/0607181", "The paper with the idea, published in 2007. We read its statements."],
+        ["Toromi, by Adam Hyland", "https://github.com/Protonk/toromi", "The earlier theorem in Lean, dated 10 December 2026. We read the theorems and did not build them."],
+        ["Cardona, Miranda, Peralta-Salas and Presas", "https://arxiv.org/abs/2012.12828", "A flow on a curved space that computes. We read the theorem, not the whole proof."],
+        ["Cardona, Miranda and Peralta-Salas, many dimensions", "https://arxiv.org/abs/2104.04356", "We read the theorem, not the whole proof."],
+        ["Cardona, Miranda and Peralta-Salas, ordinary space and the box", "https://arxiv.org/abs/2111.03559", "We read the theorems and the remark on friction, not the whole proof."],
+        ["Dyhr, González-Prieto, Miranda and Peralta-Salas", "https://arxiv.org/abs/2507.07696", "Flows with friction that compute. We read the theorem, not the whole proof."],
+        ["Our plan for this page", "https://github.com/8007342/lean/blob/main/plan/flows-and-p-np.md", "What we searched, and what we did not."]
+      ]
+    }
+  ]
+}
