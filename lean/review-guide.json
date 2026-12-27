@@ -2462,7 +2462,7 @@
    "subject": "Games",
    "level": "school",
    "know": "how a knight moves in chess, and what an even number is",
-   "words": "A knight’s tour visits every square of a board exactly once. In a closed tour one more move leads back to the start. Let the shorter side have m squares and the longer one n. There is a closed tour, except if m times n is odd, if m is 1, 2 or 4, or if the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour. If the number of squares is odd, every tour starts and ends on the colour of the corner.",
+   "words": "A knight’s tour visits every square of a board exactly once. In a closed tour one more move leads back to the start. Take a board with at least one square. Let the shorter side have m squares and the longer one n. There is a closed tour, except if m times n is odd, if m is 1, 2 or 4, or if the board is 3 by 4, 3 by 6 or 3 by 8. If both sides are at least 5, there is always a tour. If the number of squares is odd, every tour starts and ends on the colour of the corner.",
    "bridge": "A square is a pair: its row and its column, both counted from 0. A tour is the list of the squares in the order of the visit.",
    "shows": "What is claimed, in three parts",
    "tex": "\\text{closed tour} \\Leftrightarrow \\text{not in the list} \\;\\land\\; m, n \\ge 5 \\Rightarrow \\text{tour} \\;\\land\\; mn \\text{ odd} \\Rightarrow \\text{ends on the corner’s colour}",
@@ -2498,6 +2498,41 @@
     "It does not say which boards with a side below 5 have a tour that is not closed.",
     "It does not count the tours.",
     "The answer for closed tours is known since 1991."
+   ]
+  },
+  {
+   "id": "l-tiles",
+   "subject": "Games",
+   "level": "school",
+   "know": "rows and columns of a board, and division with a remainder",
+   "words": "One square of a board is missing. The rest shall be covered by L-shaped tiles of three squares, which may be turned but may not overlap. We ask that this works for every choice of the missing square. Let the shorter side have m squares, at least 2, and the longer one n. It works exactly if m times n leaves the remainder 1 after division by 3, m is not 5, and m is 2 only if n is 2 too. It also works if both sides are 1, 2, 4, 8, 16 and so on.",
+   "bridge": "A square is a pair: its row and its column, both counted from 0. A tile is a set of three squares.",
+   "shows": "What is claimed, in two parts",
+   "tex": "\\text{always covered} \\Leftrightarrow mn \\equiv 1 \\;(\\mathrm{mod}\\; 3),\\; m \\ne 5,\\; (m = 2 \\Rightarrow n = 2) \\;\\land\\; 2^n \\times 2^n \\text{ always covered}",
+   "lines": [
+    [
+     "theorem l_tiles :",
+     "The claim has no conditions of its own. It has two parts:"
+    ],
+    [
+     "(∀ m n, 2 ≤ m → m ≤ n → (AlwaysCovered m n ↔ m * n % 3 = 1 ∧ m ≠ 5 ∧ (m = 2 → n = 2))) ∧",
+     "for a board with $m$ rows and $n$ columns, $m$ at least 2 and at most $n$, every missing square works exactly if $m \\cdot n$ leaves the remainder 1 after division by 3, $m$ is not 5, and $n$ is 2 if $m$ is 2;"
+    ],
+    [
+     "∀ n, AlwaysCovered (2 ^ n) (2 ^ n)",
+     "and if both sides are $2^n$, every missing square works."
+    ]
+   ],
+   "traps": [
+    "“Always covered” is about every choice of the missing square. On 5 by 5 some choices work and others do not.",
+    "The first part asks for $m \\ge 2$. On 1 by 4 the other conditions hold, and no tile fits.",
+    "The first part asks for $m \\le n$. This leaves nothing out, because the board may be turned.",
+    "The second part begins with $n = 0$: a board with one square, and nothing left to cover."
+   ],
+   "weak": [
+    "For the other boards it does not say which missing squares work.",
+    "It does not count the coverings.",
+    "Both parts are known mathematics, and the second one was in Lean before us."
    ]
   },
   {
@@ -2653,6 +2688,10 @@
   "Kings:wins": "The number of teams that team $a$ has beaten. For an infinite number of beaten teams this is 0, but the claim is about finitely many teams.",
   "KnightTour:KnightMove": "From the square $s$ to the square $t$ the row changes by 1 and the column by 2, or the row changes by 2 and the column by 1.",
   "KnightTour:IsTour": "All squares of the list are on the board with $m$ rows and $n$ columns, each square of the board is in the list exactly once, and each step is a knight’s move.",
-  "KnightTour:IsClosedTour": "The list is a tour, it has a first and a last square, and a knight’s move leads from the last one back to the first."
+  "KnightTour:IsClosedTour": "The list is a tour, it has a first and a last square, and a knight’s move leads from the last one back to the first.",
+  "LTiles:block": "The four squares of two rows and two columns: $(r, c)$, the square to the right of it, and the two squares below them.",
+  "LTiles:IsL": "The set $t$ is a block of 2 by 2 without one of its four squares.",
+  "LTiles:Covers": "All members of $T$ are L-shaped tiles. All their squares are on the board with $m$ rows and $n$ columns, and none is the missing square. Every other square of the board is in exactly one tile.",
+  "LTiles:AlwaysCovered": "Whichever single square of the board is taken away, there are tiles that cover the rest."
  }
 }

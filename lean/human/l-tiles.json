@@ -1,0 +1,239 @@
+{
+ "id": "l-tiles",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "A block of four squares",
+   "math": "A square is a pair: its row and its column. [[a|The block at $(r, c)$]] [[b|has two squares in row $r$]] and [[c|two squares in the row below.]]",
+   "lean": {
+    "from": "block",
+    "mark": {
+     "a": "(r c : ℕ) : Finset (ℕ × ℕ)",
+     "b": "{(r, c), (r, c + 1),",
+     "c": "(r + 1, c), (r + 1, c + 1)}"
+    }
+   },
+   "explain": "This definition is ours. `Finset` is a finite set. The brackets `{ }` list its members.",
+   "picture": {
+    "type": "lblock"
+   },
+   "miss": [
+    {
+     "words": "(r, c)",
+     "text": "Rows and columns are counted from 0.",
+     "here": "So $(0, 0)$ is the square in the upper left corner of the board."
+    }
+   ],
+   "ask": "Are these the four squares of a block with two rows and two columns?"
+  },
+  {
+   "kind": "definition",
+   "title": "An L-shaped tile",
+   "math": "A set of squares $t$ is [[a|an L-shaped tile]] if [[b|there is a block, and one of its squares $s$,]] such that [[c|$t$ is the block without $s$.]]",
+   "lean": {
+    "from": "IsL",
+    "mark": {
+     "a": "(t : Finset (ℕ × ℕ)) : Prop",
+     "b": "∃ r c, ∃ s ∈ block r c,",
+     "c": "t = (block r c).erase s"
+    }
+   },
+   "explain": "This definition is ours too. The sign `∃` reads “there is”. `erase s` takes the square $s$ away.",
+   "picture": {
+    "type": "lturns"
+   },
+   "miss": [
+    {
+     "words": "∃ s ∈ block r c",
+     "text": "It may be any of the four squares.",
+     "here": "So the tile may be turned in all four ways."
+    }
+   ],
+   "ask": "Is this an L-shaped tile of three squares, turned in any way?"
+  },
+  {
+   "kind": "definition",
+   "title": "Covered without one square",
+   "math": "The tiles in the set $T$ cover the board without the square “hole” if this holds. [[a|All are L-shaped.]] [[b|They lie on the board, and not on the hole.]] [[c|Every other square is in exactly one tile.]]",
+   "lean": {
+    "from": "Covers",
+    "mark": {
+     "a": [
+      "(m n : ℕ) (hole : ℕ × ℕ) (T : Finset (Finset (ℕ × ℕ))) : Prop",
+      "(∀ t ∈ T, IsL t)"
+     ],
+     "b": "(∀ t ∈ T, ∀ s ∈ t, s.1 < m ∧ s.2 < n ∧ s ≠ hole)",
+     "c": "∀ r < m, ∀ c < n, (r, c) ≠ hole → ∃! t, t ∈ T ∧ (r, c) ∈ t"
+    }
+   },
+   "explain": "The board has $m$ rows and $n$ columns. `s.1` is the row of a square and `s.2` is its column. The sign `∃!` reads “there is exactly one”.",
+   "picture": {
+    "type": "ltiling"
+   },
+   "miss": [
+    {
+     "words": "∃!",
+     "text": "Two tiles may not overlap.",
+     "here": "A square under two tiles would be in more than one tile."
+    },
+    {
+     "words": "s.1 < m",
+     "text": "No tile may stick out over the edge.",
+     "here": "The rows have the numbers 0 to $m - 1$. The columns are counted in the same way."
+    }
+   ],
+   "ask": "Does this say that the tiles cover all squares but the missing one, without overlap and without sticking out?"
+  },
+  {
+   "kind": "definition",
+   "title": "Always covered",
+   "math": "A board with $m$ rows and $n$ columns is always covered if this holds. [[a|Take away any square $(r, c)$ of it.]] [[b|Then there are tiles that cover the rest.]]",
+   "lean": {
+    "from": "AlwaysCovered",
+    "mark": {
+     "a": [
+      "(m n : ℕ) : Prop",
+      "∀ r < m, ∀ c < n,"
+     ],
+     "b": "∃ T, Covers m n (r, c) T"
+    }
+   },
+   "explain": "The sign `∀` reads “for every”. Only one square is taken away at a time.",
+   "picture": {
+    "type": "lholes"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∀ r < m, ∀ c < n",
+     "text": "It must work for every choice of the missing square.",
+     "here": "If it works for one choice and not for another, the board is not “always covered”."
+    },
+    {
+     "words": "∃ T",
+     "text": "The tiles may be different for each choice.",
+     "here": "No single set of tiles is asked for."
+    }
+   ],
+   "ask": "Does this say that the rest can be covered, whichever single square is missing?"
+  },
+  {
+   "kind": "piece",
+   "title": "Which boards always work",
+   "math": "[[a|Let $m$ be the shorter side, and at least 2.]] [[b|The board is always covered exactly if]] [[c|$m \\cdot n$ leaves the remainder 1 after division by 3, and $m$ is not 5, and if $m = 2$ then $n = 2$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ m n, 2 ≤ m → m ≤ n →",
+     "b": "(AlwaysCovered m n ↔",
+     "c": "m * n % 3 = 1 ∧ m ≠ 5 ∧ (m = 2 → n = 2)"
+    }
+   },
+   "explain": "The sign `↔` reads “exactly if”. `m * n % 3` is the remainder of $m \\cdot n$ after division by 3.",
+   "picture": {
+    "type": "ltable"
+   },
+   "miss": [
+    {
+     "words": "2 ≤ m",
+     "text": "Boards with one row are left out.",
+     "here": "For 1 by 4 the other conditions hold, and still no tile fits on it."
+    },
+    {
+     "words": "m ≤ n",
+     "text": "The number of rows is not the larger one here.",
+     "here": "This leaves nothing out. Turn the board, and rows become columns."
+    }
+   ],
+   "ask": "Is it claimed that every missing square works on exactly these boards?"
+  },
+  {
+   "kind": "piece",
+   "title": "The two exceptions",
+   "math": "[[a|The board is always covered]] only if [[b|the shorter side $m$ is not 5,]] and [[c|if it is 2, the other side is 2 as well.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "AlwaysCovered m n ↔",
+     "b": "m ≠ 5",
+     "c": "(m = 2 → n = 2)"
+    }
+   },
+   "explain": "Boards such as 5 by 5 and 2 by 5 have the right number of squares. Both are left out here.",
+   "picture": {
+    "type": "lfive"
+   },
+   "miss": [
+    {
+     "words": "m ≠ 5",
+     "text": "“Not always” does not mean “never”.",
+     "here": "On 5 by 5 some missing squares work, and others do not."
+    },
+    {
+     "words": "(m = 2 → n = 2)",
+     "text": "The board of 2 by 2 is not left out.",
+     "here": "Without one square it is a single tile."
+    }
+   ],
+   "ask": "Is it claimed that boards with 5 rows, and boards with 2 rows and more columns, do not work for every missing square?"
+  },
+  {
+   "kind": "piece",
+   "title": "Sides 1, 2, 4, 8, 16, …",
+   "math": "[[a|For every $n$]] the board whose two sides are $2^n$ [[b|is always covered.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "[[∀ n,]] AlwaysCovered (2 ^ n)",
+     "b": "AlwaysCovered (2 ^ n) (2 ^ n)"
+    }
+   },
+   "explain": "`2 ^ n` is 2 multiplied by itself $n$ times. So the sides are 1, 2, 4, 8, 16 and so on.",
+   "picture": {
+    "type": "lquarters"
+   },
+   "miss": [
+    {
+     "words": "∀ n",
+     "text": "It begins with $n = 0$.",
+     "here": "Then the board has only one square. When it is taken away, nothing is left, and no tile is needed."
+    }
+   ],
+   "ask": "Is it claimed that a square board with the side 1, 2, 4, 8, 16 and so on always works?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|With the shorter side at least 2, a board is always covered exactly under the three conditions.]] [[b|And it is always covered if both sides are $2^n$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(∀ m n, 2 ≤ m → m ≤ n → (AlwaysCovered m n ↔ m * n % 3 = 1 ∧ m ≠ 5 ∧ (m = 2 → n = 2)))",
+     "b": "∀ n, AlwaysCovered (2 ^ n) (2 ^ n)"
+    }
+   },
+   "explain": "These are both parts together. The sign `∧` between them reads “and”: both are claimed.",
+   "noPicture": "Both parts have their own pictures on the three cards before this one.",
+   "miss": [
+    {
+     "words": "∀ n",
+     "text": "This $n$ is another one than in the first part.",
+     "here": "There $n$ is a side of the board. Here the side is `2 ^ n`."
+    }
+   ],
+   "ask": "Do our words say what the two parts of the Lean say?"
+  },
+  {
+   "kind": "source",
+   "title": "L-shaped tiles and a missing square",
+   "math": "For every board with sides of at least 2, we know if L-shaped tiles always cover it without one square.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. The first part is a theorem by J. M. Ash and S. W. Golomb, 2004. We could not open their paper. We compared our words with another paper that quotes the theorem. The second part goes back to S. W. Golomb, 1954. It was proved in Isabelle, another proof system, in 2008. In Lean it was proved before us as well, on 15 December 2026, in a project called math3-lean. For the first part we found no Lean proof on 27 December 2026, only one for a missing corner. We could not search inside all files of GitHub, so we may have missed one. Antigravity, an AI agent by Google, proved both parts here. Claude, an AI of another make, attacked the proof and found no gap. Claude also wrote the definitions on these cards, and proved that they say the same as those of Antigravity.",
+   "miss": [],
+   "ask": "Do you know this fact about L-shaped tiles?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer."
+  }
+ ]
+}
