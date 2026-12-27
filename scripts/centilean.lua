@@ -117,8 +117,8 @@ function M.adviseCore(est, s)
   local st = M.goalStatus(s.facts, s.goal)
   if st == "proved" then return { what = "handToChecker" } end
   if st == "statementRefuted" then return { what = "statementSuspect" } end
-  if st == "needsPlan" then return { what = "writePlan" } end
   if s.budget and s.budget <= s.spent then return { what = "budgetSpent" } end
+  if st == "needsPlan" then return { what = "writePlan" } end
   local sus = M.suspectsOf(s)
   if sus[1] then return { what = "settle", id = sus[1] } end
   local i = M.pickCore(est, s.attempts, M.candidates(s))
@@ -814,6 +814,8 @@ local function self_test()
       a(one, ra()).what == "work" and a(one, ra()).id == 1 and a(one, capped).what == "replan"
       and a(one, spent).what == "budgetSpent" and a(one, sus).what == "settle" and a(one, sus).id == 1
       and a(one, ref).what == "writePlan" and a(one, clo).what == "handToChecker" and a(one, st).what == "statementSuspect")
+    ref.spent = ref.budget
+    check("exhausted budget stops a run with all plans refuted", a(one, ref).what == "budgetSpent")
     local nob = ra(); nob.budget = nil; nob.spent = 10 ^ 9
     check("no registered budget never says budget spent", a(one, nob).what == "work")
   end

@@ -14,7 +14,7 @@ Claude reviews and merges.
 - [x] 2.3 Reserve a job before it starts and wrap `try_sketch` shared files in `flock`; test with two workers
 - [ ] 2.4 Replay swarm-1 through the new rule and record the held share in `plan/bottlenecks.md`
 - [x] 2.5 Hold sibling lemmas in `ranks()` when any lemma in a viable plan (or nested sub-plan) is `suspect`; test `[A, B]` with `A` suspect
-- [ ] 2.6 Check `budget <= spent` before `needsPlan` in `adviseCore` (and align `Core.lean`); test exhausted budget with all plans refuted
+- [x] 2.6 Check `budget <= spent` before `needsPlan` in `adviseCore`, matching `CentiLean/Core.lean`; test exhausted budget with all plans refuted
 
 ## 3. Evidence and counting
 - [ ] 3.1 `attacks.tsv` per run; test that an old hit does not hide a later result
