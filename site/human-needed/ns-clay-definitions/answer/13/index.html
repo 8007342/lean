@@ -108,6 +108,7 @@
 <div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
 <p><strong>Lean never says “undefined”.</strong></p><p>Every Lean function has a value everywhere, so Lean gives a harmless-looking value where a mathematician would say “undefined”. Division by 0 gives 0. The logarithm of 0 is 0, and Lean’s <math><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>x</mi></mrow></math> for negative <math><mi>x</mi></math> is <span class="keep"><math><mrow><mrow><mi>log</mi><mo>⁡</mo></mrow><mi>|</mi><mi>x</mi><mi>|</mi></mrow></math>.</span> The derivative of a function that has none is 0. The integral of a function that is not integrable is 0.</p>
 <p>This is where a Lean statement can go wrong without anybody noticing. Where such a case matters, you find it under “Easy to miss”.</p></details>
+
 <div class="miss easy"><p><strong>Easy to miss:</strong> <code>∫ x : Space n, ‖v x t‖ ^ 2</code></p><p>If a function has no finite integral, Lean gives its integral the value 0.</p><p>Then an infinite energy would pass as 0. The condition <code>MemLp</code> excludes that case.</p></div>
 <section class="ask"><h2>Is the energy finite at every time t ≥ 0, and below one and the same number E for all of them?</h2>
 <div id="card" data-js hidden data-key="d240d4528a2df9f1" data-n="13" data-next="/human-needed/ns-clay-definitions/answer/14/">
