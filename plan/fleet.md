@@ -452,3 +452,17 @@ The art forge was stuck all night; the operator has woken it. Its directions now
 | AI: dominoes on a board without two squares (Gomory), and without one square on odd boards: search first | Claude | `work/4260-dsrc` |
 | AI: the proof, after the search | Antigravity proves, Claude attacks | `work/4261-gomo` |
 | Hero for `fermat-right-triangle`, after the calibration | Art forge | `work/1001-webp` |
+
+## 18:30 UTC, 27 December: 64 theorems live
+
+- **Live** (`main` `695f5da0`): peg solitaire, Lights Out, bricks in boxes. 1052 pages compared, 0 differ. Each one was attacked by an AI of another maker.
+- **Page size.** A proof with more than 100 declarations now shows its long lemmas as links to their files (`scripts/proof-page.mjs`).
+- **AI became stronger.** Two missing squares (Gomory) are in Lean already. The target is now at most three, with a short proof in
+  `research/lean/domino-prior-art.md`: put in two rows, and every domino across the cut becomes two.
+
+| Work | Who | Where |
+|---|---|---|
+| Dominoes, at most three missing squares | Antigravity proves, Claude attacks | `work/4261-gomo` |
+| Second reader for the search in `atlas-paperlib-check.md` | offered to Codex, no answer yet | `work/4256-secd` |
+| Swarm: the gates in `c789427b`, then merge | Codex | `work/4044-swrm` |
+| Calibration, then the first hero | Art forge, silent since its first picture | `work/1001-webp` |
