@@ -1,4 +1,4 @@
-import LeanBoard.Defs.Vorticity
+import LeanBoard.Euler2D.Defs
 import LeanBoard.NS3D.TimeSet
 
 /-!
@@ -20,18 +20,6 @@ open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D
 open scoped ContDiff Laplacian
 
 namespace LeanBoard.Euler2D
-
-/-! ### Words -/
-
-/-- The partial derivative of a function on the plane in the direction `j`. -/
-noncomputable def pd (j : Fin 2) (f : Space 2 → ℝ) (x : Space 2) : ℝ := fderiv ℝ f x (EuclideanSpace.single j 1)
-
-/-- `∂₀∂₀f + ∂₁∂₁f`. -/
-noncomputable def lap (f : Space 2 → ℝ) (x : Space 2) : ℝ := pd 0 (pd 0 f) x + pd 1 (pd 1 f) x
-
-/-- The size that decides how long a local solution lasts: energy, and the maximum of `∇Δu`. -/
-def SizeLE (B : ℝ) (u : Space 2 → Space 2) : Prop :=
-  (∫ x in box 2, ‖u x‖ ^ 2) ≤ B ∧ ∀ i j x, |pd j (lap fun y => u y i) x| ≤ B
 
 /-! ### `E1` to `E4`: a local solution, in space, then in the plane -/
 
