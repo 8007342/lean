@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One fast answer to an NP-complete problem is enough for all of NP · Lean progress board</title><meta name="description" content="NP is the class of questions where a yes is quick to check, once somebody gives you a hint. For many of them nobody knows a fast way to find the answer. Some questions in NP have a special place, and are called NP-complete. Every question in NP can be turned into one of them, quickly and with the same answer. So one is enough: if a single NP-complete question had a fast answer, every question in NP would have one. The theorem says “if”. It does not say that there is such an answer, and nobody knows. We also show no NP-complete question here. That there are some is a theorem of Stephen Cook and Leonid Levin, and we have not proved it. “Fast” has an exact meaning: the time is at most a polynomial in the length of the question. In practice that can still be far too long. Known result. It was not first proved here. The Lean kernel accepted a proof here on 27 December 2026. No human has proof-read this yet.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/evidence.css"><link rel="stylesheet" href="/graph.css"></head>
+<body class="themed" style="--a:#8c4310;--ad:#f0b48a"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/">Human Needed <span class="gn">66 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li><a href="/questions/flows-and-calculation/">Flows, calculation, and P vs NP</a></li>
+<li class="way"><p>How far to trust 66 known theorems</p><ol><li><span>Statement in Lean</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>66 of 66</b><span class="mb" aria-hidden="true"><i style="flex:66"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 66</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:66"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">14 of 14 checked</span></a></li>
+<li><details class="grp" open><summary>Computation <span class="gn">5 of 5 checked</span></summary>
+<ul><li><a href="/p/p-in-np/"><span class="mn">What is quick to answer is quick to check: P lies inside NP</span> <span class="mc">What is quick to answer is quick to check. This is the easy direction, and does not settle P versus NP.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-p/"><span class="mn">If A reduces to B, and B is easy, then A is easy</span> <span class="mc">A quick translator and a quick answerer make a quick answer. If B is easy, so is every question that translates into B. It does not say that B is easy.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/reduction-to-np/"><span class="mn">If A reduces to B, and a yes of B is quick to check, then so is a yes of A</span> <span class="mc">If a yes of B is quick to check, so is a yes of every question that translates into B. A hint that is too long is cut first. Nothing here is quick to answer.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/np-union/"><span class="mn">“Or” and “and” of two questions in NP are in NP</span> <span class="mc">If a yes of A and a yes of B are quick to check, so are “A or B” and “A and B”. It says nothing about P versus NP.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li><li><a href="/p/np-complete-fast/" aria-current="page"><span class="mn">One fast answer to an NP-complete problem is enough for all of NP</span> <span class="mc">If one NP-complete problem had a fast answer, every problem in NP would have one. It says “if”: nobody knows whether P equals NP.</span> <span class="ms m-checked"><span class="mk" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Checked by Lean, not by a person</span></a></li></ul></details></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<div class="hero"><div class="motif"><svg viewBox="0 0 160 100" role="img" aria-label="Many small circles, the questions of NP, each with a line to one box, the question B. The box is dashed: nobody knows if it has a fast answer." focusable="false">
+<path class="si" d="M28 14 L84 50 M28 38 L84 50 M28 62 L84 50 M28 86 L84 50"/>
+<path class="sa" d="M84 50 L97 50 M89 42 L97 50 L89 58"/>
+<circle class="ft" cx="22" cy="14" r="4"/>
+<circle class="ft" cx="22" cy="38" r="4"/>
+<circle class="ft" cx="22" cy="62" r="4"/>
+<circle class="ft" cx="22" cy="86" r="4"/>
+<rect class="sa" x="102" y="28" width="46" height="44" rx="8" stroke-dasharray="4 4"/>
+</svg></div><div>
+<p class="kicker">Computation · <span class="chip s-checked">Checked by Lean here</span></p>
+<h1>One fast answer to an NP-complete problem is enough for all of NP</h1></div></div>
+<section aria-label="The result in words"><p class="lead">NP is the class of questions where a yes is quick to check, once somebody gives you a hint. For many of them nobody knows a fast way to find the answer. Some questions in NP have a special place, and are called NP-complete. Every question in NP can be turned into one of them, quickly and with the same answer. So one is enough: if a single NP-complete question had a fast answer, every question in NP would have one. The theorem says “if”. It does not say that there is such an answer, and nobody knows. We also show no NP-complete question here. That there are some is a theorem of Stephen Cook and Leonid Levin, and we have not proved it. “Fast” has an exact meaning: the time is at most a polynomial in the length of the question. In practice that can still be far too long.</p></section>
+<nav class="onpage" aria-label="On this page"><a href="#result">How far to trust it</a><a href="#statement">Statement</a><a href="#proof">Proof</a><a href="#evidence">Evidence</a><a href="#elsewhere">Here and elsewhere</a><a href="#lean">Lean files</a></nav>
+<section id="result"><h2>How far to trust it</h2>
+<ul class="trust box">
+<li class="info"><h3><span class="origin o-known" title="Published elsewhere, by others. Follow the link to check it.">Known</span> What is known</h3>
+<p><strong>Known result. It was not first proved here.</strong> Known, a textbook fact, and proved in other provers and in Lean by others before us. Two of its three parts are in Stephen Cook’s official description of the prize problem for Clay, as Proposition 1(b) and 1(c). We prove it for our own definitions. It says nothing about whether P and NP are equal.</p>
+<p>Check it at: <a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Stephen Cook: The P versus NP Problem, Proposition 1</a>. <a href="#elsewhere">All references</a>.</p></li>
+<li class="info"><h3><span class="origin o-here" title="A known theorem. The Lean proof was written in this project.">Formalised here</span> What was made here</h3>
+<p>Proved here by Claude. The proof itself is short, because the work was done before. That P lies inside NP was proved by GitHub Copilot. That an easy question makes all questions easy that reduce to it was proved by GitHub Copilot and Claude. That NP is kept by reductions was proved by Claude. The search for earlier proofs came after our proof. We have asked an AI of another make to attack the statement and the proof. That is not done yet.</p>
+<p>Other Lean proofs: Others proved all three parts before us. The oldest formal proof that we found is not in Lean but in Isabelle, by Frank J. Balbach, of January 2023. It has the first and the third part. In Lean we found the first part in at least nine projects with machines. One of them, pvsnp of make.fun, has all three parts, with the same machines as ours, from Mathlib. Its files are dated 26 and 27 November 2026. Complexitylib by Samuel Schlesinger has the first and the third part, by 14 August 2026, for machines with several tapes. The collection formal-papers of Google DeepMind has them since 4 December 2026, with Mathlib’s machines. The collection open-math-agents has the first part for one fixed question, explicit 3-SAT, dated 23 December 2026 or earlier: it is outside P exactly when P and NP differ. We searched by names and by the shape of a statement, in copies of public projects. We could not use GitHub’s search of all code, which needs an account. We did not search the Palomar registry. We read statements, and built none of the projects. <span class="small">Searched on 27 December 2026.</span> <a href="#evidence">How it was made</a>.</p></li>
+<li class="yes"><h3>What Lean checked</h3>
+<p><strong>The Lean kernel accepted a proof here on 27 December 2026.</strong> It proves the Lean statement below, using only Lean’s three standard axioms.</p><dl class="facts">
+<div><dt>Fingerprint of the statement (SHA-256)</dt><dd><code>b17938e9b79e38525209a181b3fb7ba2f787dd25f5f1ba0ad5dcb08fe82e917b</code></dd></div>
+<div><dt>Fingerprint of the definitions in NPComplete.lean (SHA-256)</dt><dd><code>34da560c0f9fc0c80e1e11b02518b605338230b854837e1da4f4bc7eaf09917a</code></dd></div>
+<div><dt>Axioms used</dt><dd>Classical.choice, Quot.sound and propext</dd></div>
+<div><dt>Replayed in the kernel by leanchecker</dt><dd>27 December 2026, 22:29 UTC</dd></div>
+<div><dt>Versions</dt><dd>Lean 4.37.1, Mathlib <code>58f6e1abec</code></dd></div></dl>
+<p class="small">The kernel is the small core of Lean that accepts or refuses every step. The fingerprint changes if one letter of the file changes. <a href="#check-it">Check it yourself</a>.</p></li>
+<li class="info"><h3>Is there anything like this?</h3>
+<p>Yes, but Lean does not check it here. Cook and Levin showed that there is an NP-complete question, and we have not proved their theorem. Without it, nothing here shows that the condition can be met.</p>
+<p class="small">An AI wrote this from the literature, not a person. No Lean test stands behind it. It does not show that the statement means what its title says.</p></li>
+<li class="no"><h3>What nobody has checked</h3>
+<p><strong>No human has proof-read this yet.</strong> Lean checks the proof, not whether the Lean statement says what the problem means. Only a person can confirm that.</p>
+<p>Read <a href="#statement">the statement</a>, or <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NPCompleteFast.lean">its file on GitHub</a>. <span class="review"><a class="chip s-pending" href="/human-needed/np-complete-fast/">Human Needed: not read yet</a></span></p></li></ul></section>
+<section id="statement"><h2>The statement</h2>
+<p>The same claim twice: as a mathematician writes it, and as Lean reads it. The proof is about the Lean text only. If the two do not say the same, the proof proves something else.</p>
+<div class="beside"><div><h3>In mathematics</h3>
+<div class="formula"><math display="block" class="tml-display" style="display:block math;"><mrow><mi>B</mi><mtext> </mtext><mtext>NP-complete</mtext><mspace width="0.2778em"></mspace><mo stretchy="false">⟹</mo><mspace width="0.2778em"></mspace><mrow><mo fence="true" form="prefix" symmetric="true" minsize="1.2em" maxsize="1.2em">(</mo><mi>B</mi><mo>∈</mo><mrow><mi mathvariant="normal">P</mi><mspace></mspace></mrow><mspace width="0.2778em"></mspace><mo stretchy="false">⟺</mo><mspace width="0.2778em"></mspace><mrow><mi mathvariant="normal">P</mi><mspace></mspace></mrow><mo>=</mo><mpadded lspace="0"><mi>NP</mi></mpadded><mo fence="true" form="postfix" symmetric="true" minsize="1.2em" maxsize="1.2em">)</mo></mrow></mrow></math></div>
+<details><summary>LaTeX source</summary><pre class="plain"><code>B\ \text{NP-complete} \implies \bigl(B \in \mathrm{P} \iff \mathrm{P} = \mathrm{NP}\bigr)</code></pre></details>
+<p class="small">Source: <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Statements/NPCompleteFast.lean">Known theorem; statement written for this project</a></p></div>
+<div class="inlean claim"><h3 id="claim">In Lean</h3>
+<details class="decl" open><summary>Lean statement, locked: <code>np_complete_fast</code></summary><div class="target" id="statement-NPCompleteFast">
+<pre class="shiki stmt"><code><span class="h3">/-- **If one NP-complete problem has a fast answer, then every problem in NP has one.** `B` is a yes-or-no question</span>
+<span class="h3">about strings of bits. "Fast" means: one machine answers it in polynomial time, so `B` is in P. In NP are the questions</span>
+<span class="h3">for which each yes can be confirmed in polynomial time with a short extra string. `B` is NP-complete (`hB`): it is in</span>
+<span class="h3">NP, and every question in NP can be turned, in polynomial time, into a question of `B` with the same answer. Then:</span>
+
+<span class="h3">1. `B` has a fast answer exactly when P and NP are equal, that is, when every problem in NP has a fast answer.</span>
+<span class="h3">2. The problems in NP are exactly those that reduce to `B`.</span>
+<span class="h3">3. If `B` reduces to a problem `C` in NP, then `C` is NP-complete too. So all of this holds for `C` as well.</span>
+
+<span class="h3">This is a fact from the textbooks, and it says "if". It does not say whether `B` has a fast answer, and it does not say</span>
+<span class="h3">whether P and NP are equal: nobody knows. That an NP-complete problem exists is the theorem of Cook and Levin, which is</span>
+<span class="h3">not proved here. The three parts speak about any such problem, without giving one. -/</span>
+<span class="h2">theorem</span><span class="h4"> np_complete_fast</span> {B : DecisionProblem} (hB : NPComplete B) :
+    (B ∈ P ↔ P = NP) ∧
+    (∀ A : DecisionProblem, A ∈ NP ↔ PolyTimeManyOneReduces A B) ∧
+    (∀ C ∈ NP, PolyTimeManyOneReduces B C → NPComplete C) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><p class="small">It ends in <code>sorry</code> on purpose: this file only fixes what has to be proved.</p></div></details></div></div>
+<div class="inlean"><h3>The definitions in this statement</h3>
+<p>Words such as these are where a Lean statement can go wrong without anyone noticing.</p>
+<div class="target" id="defs-NPComplete"><details class="decl" open><summary>Lean definition: <code>NPHard</code></summary>
+<div class="target" id="decl-NPHard"><pre class="shiki stmt"><code><span class="h3">/-- `B` is NP-hard: every problem `A` in NP reduces to `B` in polynomial time. Each `A` may have its own reduction.</span>
+<span class="h3">`B` itself need not be in NP. -/</span>
+<span class="h2">def</span><span class="h4"> NPHard</span> (B : DecisionProblem) : <span class="h2">Prop</span> := ∀ A ∈ NP, PolyTimeManyOneReduces A B</code></pre>
+</div></details>
+<details class="decl" open><summary>Lean definition: <code>NPComplete</code></summary>
+<div class="target" id="decl-NPComplete"><pre class="shiki stmt"><code><span class="h3">/-- `B` is NP-complete: `B` is in NP, and every problem in NP reduces to `B` in polynomial time. -/</span>
+<span class="h2">def</span><span class="h4"> NPComplete</span> (B : DecisionProblem) : <span class="h2">Prop</span> := B ∈ NP ∧ NPHard B</code></pre>
+<p class="small">Definitions it uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button></p></div></details></div></div></section>
+<section id="proof"><h2>The proof, explained</h2><div class="glocal"><div class="gscroll wide"><svg class="gsvg" viewBox="0 0 514 368" width="514" height="368" role="group" aria-label="One fast answer to an NP-complete problem is enough for all of NP: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.p-vs-np" data-b="np-complete-fast"><path d="M315.5 46C315.5 60 315.5 60 315.5 74"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="np-complete-fast.NPComplete.mem_NP_iff"><path d="M315.5 134C315.5 148 250 148 250 162"/><path class="ah" d="M250 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="reduction-to-p.P_of_reduces_to_P"><path d="M315.5 134C315.5 148 420 148 420 162"/><path class="ah" d="M420 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="np-complete-fast.NPComplete.of_reduces"><path d="M315.5 134C315.5 148 80 148 80 162"/><path class="ah" d="M80 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="p-in-np.p_in_np"><path d="M315.5 134C315.5 148 512 148 512 162V206C512 220 434 220 434 234"/><path class="ah" d="M434 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPComplete.mem_NP_iff" data-b="reduction-to-np.NP_of_reduces_to_NP"><path d="M250 190C250 212 250 212 250 234"/><path class="ah" d="M250 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPComplete.of_reduces" data-b="np-complete-fast.NPHard.of_reduces"><path d="M80 190C80 212 80 212 80 234"/><path class="ah" d="M80 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPHard.of_reduces" data-b="reduction-to-p.PolyTimeManyOneReduces.trans"><path d="M80 262C80 284 80 284 80 306"/><path class="ah" d="M80 306l-4 -7h8z"/></g>
+<a href="/graph/#context.p-vs-np" class="n context" data-n="context.p-vs-np"><rect x="236.5" y="2" width="158" height="44" rx="14"/><text x="315.5" y="21"><tspan x="315.5">P versus NP</tspan><tspan class="sub" x="315.5" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-np_complete_fast" class="n theorem" data-n="np-complete-fast"><rect x="200.5" y="74" width="230" height="60" rx="6"/><text x="315.5" y="93"><tspan x="315.5">One fast answer to an</tspan><tspan x="315.5" dy="16">NP-complete problem is enough</tspan><tspan x="315.5" dy="16">for all of NP</tspan></text></a>
+<a href="#decl-NPComplete.mem_NP_iff" class="n lemma" data-n="np-complete-fast.NPComplete.mem_NP_iff"><rect x="171" y="162" width="158" height="28" rx="6"/><text x="250" y="181" class="m"><tspan x="250">NPComplete.mem_NP_iff</tspan></text></a>
+<a href="/p/reduction-to-np/#decl-NP_of_reduces_to_NP" class="n lemma away" data-n="reduction-to-np.NP_of_reduces_to_NP"><rect x="171" y="234" width="158" height="44" rx="6"/><text x="250" y="253" class="m"><tspan x="250">NP_of_reduces_to_NP</tspan><tspan class="sub" x="250" dy="16">from If A reduces to…</tspan></text></a>
+<a href="/p/reduction-to-p/#decl-P_of_reduces_to_P" class="n lemma away" data-n="reduction-to-p.P_of_reduces_to_P"><rect x="341" y="162" width="158" height="44" rx="6"/><text x="420" y="181" class="m"><tspan x="420">P_of_reduces_to_P</tspan><tspan class="sub" x="420" dy="16">from If A reduces to…</tspan></text></a>
+<a href="#decl-NPComplete.of_reduces" class="n lemma" data-n="np-complete-fast.NPComplete.of_reduces"><rect x="1" y="162" width="158" height="28" rx="6"/><text x="80" y="181" class="m"><tspan x="80">NPComplete.of_reduces</tspan></text></a>
+<a href="#decl-NPHard.of_reduces" class="n lemma" data-n="np-complete-fast.NPHard.of_reduces"><rect x="1" y="234" width="158" height="28" rx="6"/><text x="80" y="253" class="m"><tspan x="80">NPHard.of_reduces</tspan></text></a>
+<a href="/p/reduction-to-p/#decl-PolyTimeManyOneReduces.trans" class="n lemma away" data-n="reduction-to-p.PolyTimeManyOneReduces.trans"><rect x="1" y="306" width="158" height="60" rx="6"/><text x="80" y="325" class="m"><tspan x="80">PolyTimeManyOneReduce</tspan><tspan x="80" dy="16">s.trans</tspan><tspan class="sub" x="80" dy="16">from If A reduces to…</tspan></text></a>
+<a href="/p/p-in-np/#decl-p_in_np" class="n lemma away" data-n="p-in-np.p_in_np"><rect x="355" y="234" width="158" height="44" rx="6"/><text x="434" y="253" class="m"><tspan x="434">p_in_np</tspan><tspan class="sub" x="434" dy="16">from What is quick to…</tspan></text></a></g></svg></div><div class="gscroll narrow"><svg class="gsvg" viewBox="0 0 346 440" width="346" height="440" role="group" aria-label="One fast answer to an NP-complete problem is enough for all of NP: what it belongs to, above, and what its proof rests on, below">
+<g><g class="e context" data-a="context.p-vs-np" data-b="np-complete-fast"><path d="M230 46C230 60 230 60 230 74"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="np-complete-fast.NPComplete.mem_NP_iff"><path d="M230 134C230 148 241 148 241 162"/><path class="ah" d="M241 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="reduction-to-p.P_of_reduces_to_P"><path d="M230 134C230 148 330 148 330 162V206C330 220 330 220 330 234V278C330 292 255 292 255 306"/><path class="ah" d="M255 306l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="np-complete-fast.NPComplete.of_reduces"><path d="M230 134C230 148 77 148 77 162"/><path class="ah" d="M77 162l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast" data-b="p-in-np.p_in_np"><path d="M230 134C230 148 344 148 344 162V206C344 220 344 220 344 234V278C344 292 344 292 344 306V366C344 380 269 380 269 394"/><path class="ah" d="M269 394l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPComplete.mem_NP_iff" data-b="reduction-to-np.NP_of_reduces_to_NP"><path d="M241 206C241 220 241 220 241 234"/><path class="ah" d="M241 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPComplete.of_reduces" data-b="np-complete-fast.NPHard.of_reduces"><path d="M77 206C77 220 77 220 77 234"/><path class="ah" d="M77 234l-4 -7h8z"/></g>
+<g class="e logic" data-a="np-complete-fast.NPHard.of_reduces" data-b="reduction-to-p.PolyTimeManyOneReduces.trans"><path d="M77 262C77 284 77 284 77 306"/><path class="ah" d="M77 306l-4 -7h8z"/></g>
+<a href="/graph/#context.p-vs-np" class="n context" data-n="context.p-vs-np"><rect x="154" y="2" width="152" height="44" rx="14"/><text x="230" y="21"><tspan x="230">P versus NP</tspan><tspan class="sub" x="230" dy="16">Millennium problem</tspan></text></a>
+<a href="#decl-np_complete_fast" class="n theorem" data-n="np-complete-fast"><rect x="115" y="74" width="230" height="60" rx="6"/><text x="230" y="93"><tspan x="230">One fast answer to an</tspan><tspan x="230" dy="16">NP-complete problem is enough</tspan><tspan x="230" dy="16">for all of NP</tspan></text></a>
+<a href="#decl-NPComplete.mem_NP_iff" class="n lemma" data-n="np-complete-fast.NPComplete.mem_NP_iff"><rect x="165" y="162" width="152" height="44" rx="6"/><text x="241" y="181" class="m"><tspan x="241">NPComplete.mem_NP_</tspan><tspan x="241" dy="16">iff</tspan></text></a>
+<a href="/p/reduction-to-np/#decl-NP_of_reduces_to_NP" class="n lemma away" data-n="reduction-to-np.NP_of_reduces_to_NP"><rect x="165" y="234" width="152" height="44" rx="6"/><text x="241" y="253" class="m"><tspan x="241">NP_of_reduces_to_NP</tspan><tspan class="sub" x="241" dy="16">from If A reduces to…</tspan></text></a>
+<a href="/p/reduction-to-p/#decl-P_of_reduces_to_P" class="n lemma away" data-n="reduction-to-p.P_of_reduces_to_P"><rect x="179" y="306" width="152" height="44" rx="6"/><text x="255" y="325" class="m"><tspan x="255">P_of_reduces_to_P</tspan><tspan class="sub" x="255" dy="16">from If A reduces to…</tspan></text></a>
+<a href="#decl-NPComplete.of_reduces" class="n lemma" data-n="np-complete-fast.NPComplete.of_reduces"><rect x="1" y="162" width="152" height="44" rx="6"/><text x="77" y="181" class="m"><tspan x="77">NPComplete.of_</tspan><tspan x="77" dy="16">reduces</tspan></text></a>
+<a href="#decl-NPHard.of_reduces" class="n lemma" data-n="np-complete-fast.NPHard.of_reduces"><rect x="1" y="234" width="152" height="28" rx="6"/><text x="77" y="253" class="m"><tspan x="77">NPHard.of_reduces</tspan></text></a>
+<a href="/p/reduction-to-p/#decl-PolyTimeManyOneReduces.trans" class="n lemma away" data-n="reduction-to-p.PolyTimeManyOneReduces.trans"><rect x="1" y="306" width="152" height="60" rx="6"/><text x="77" y="325" class="m"><tspan x="77">PolyTimeManyOneReduc</tspan><tspan x="77" dy="16">es.trans</tspan><tspan class="sub" x="77" dy="16">from If A reduces to…</tspan></text></a>
+<a href="/p/p-in-np/#decl-p_in_np" class="n lemma away" data-n="p-in-np.p_in_np"><rect x="193" y="394" width="152" height="44" rx="6"/><text x="269" y="413" class="m"><tspan x="269">p_in_np</tspan><tspan class="sub" x="269" dy="16">from What is quick to…</tspan></text></a></g></svg></div>
+<ul class="small gkey">
+<li><span class="key logic" aria-hidden="true"></span><strong>Solid line: logic.</strong> The proof above uses the lemma or theorem below, as Lean records it (3 lemmas).</li>
+<li><span class="key context" aria-hidden="true"></span><strong>Dotted line: context.</strong> The two belong together. This is no proof of anything.</li>
+</ul>
+<p class="small"><a href="/graph/#np-complete-fast">Walk through the whole graph</a>.</p></div><p class="note">Explanation written by Claude. No human has proof-read it yet. Lean checks proofs. It does not check this text, or that a Lean statement says what the text says. Please compare the two. <span class="hint">Phrases with a dotted line open a note in place.</span></p>
+<p>This is a textbook fact, and others proved it in a prover before us. Two of the three parts are in <button type="button" class="ref" popovertarget="pv-ref-paper-npc-cook" title="Paper or source: Cook’s Proposition 1">Stephen Cook’s text for Clay</button>. Frank J. Balbach proved the first and the third part <button type="button" class="ref" popovertarget="pv-ref-paper-npc-isabelle" title="Paper or source: The proof in Isabelle">in Isabelle</button>, in January 2023. The project pvsnp has <button type="button" class="ref" popovertarget="pv-ref-paper-npc-makefun" title="Paper or source: All three parts in Lean, by make.fun">all three parts in Lean</button>, with the same machines as ours. The collection open-math-agents has <button type="button" class="ref" popovertarget="pv-ref-paper-npc-oma" title="Paper or source: The first part for 3-SAT, in Lean">the first part for one fixed question, 3-SAT</button>. Ours is a further proof, for our own definitions.</p>
+<p>Two things first. <strong>We show no NP-complete question here.</strong> That there is one is the theorem of Cook and Levin, which we have not proved. <strong>And nobody knows whether P and NP are equal.</strong> The theorem begins with “if”, and it does not answer this.</p>
+<p><math><mi>A</mi></math>, <math><mi>B</mi></math> and <math><mi>C</mi></math> are yes-or-no questions about strings of bits. P is the class of questions that one machine answers in <button type="button" class="ref" popovertarget="pv-ref-polynomial-time" title="Term: Polynomial time">polynomial time</button>. We call them fast. NP is the class of questions where a yes can be checked in polynomial time, with the help of <button type="button" class="ref" popovertarget="pv-ref-certificate" title="Term: Certificate">a certificate</button>.</p>
+<p>Let <math><mi>B</mi></math> be <button type="button" class="ref" popovertarget="pv-ref-np-complete" title="Term: NP-complete">NP-complete</button>. The theorem has three parts:</p>
+<p>1. <math><mi>B</mi></math> is fast exactly when P and NP are equal.
+2. A question is in NP exactly when it reduces to <math><mi>B</mi></math>.
+3. If <math><mi>B</mi></math> reduces to <math><mi>C</mi></math>, and <math><mi>C</mi></math> is in NP, then <math><mi>C</mi></math> is NP-complete too.</p>
+<p><button type="button" class="btn" id="hide-lean" hidden>Hide the Lean statements</button></p>
+<ol class="proof"><li class="pstep" id="proof-1"><h3>One word with two halves <a class="self" href="#proof-1" aria-label="Link to step 1">#</a></h3>
+<p><math><mi>A</mi></math> reduces to <math><mi>B</mi></math> if a quick rule turns each question of <math><mi>A</mi></math> into a question of <math><mi>B</mi></math> with the same answer. This is called <button type="button" class="ref" popovertarget="pv-ref-reduction" title="Term: A reduction">a reduction</button>. The word can mislead. <math><mi>A</mi></math> does not become harder or larger. Whoever can answer <math><mi>B</mi></math> can also answer <math><mi>A</mi></math>, so <math><mi>B</mi></math> is the harder one of the two, or they are equally hard.</p>
+<p>“<math><mi>B</mi></math> is NP-complete” says two things:</p>
+<ul><li><strong><math><mi>B</mi></math> is NP-hard:</strong> every question in NP reduces to <math><mi>B</mi></math>. Each one may have its own rule.</li>
+<li><strong><math><mi>B</mi></math> is in NP:</strong> a yes of <math><mi>B</mi></math> can itself be checked quickly.</li></ul>
+<p>The proof uses the two halves in different places. It is worth watching which one.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button>, shown in full with the statement.</p></div></li>
+<li class="pstep" id="proof-2"><h3>From one fast answer to all <a class="self" href="#proof-2" aria-label="Link to step 2">#</a></h3>
+<p>Suppose that <math><mi>B</mi></math> is fast. Take any question <math><mi>A</mi></math> in NP. As <math><mi>B</mi></math> is NP-hard, <math><mi>A</mi></math> reduces to <math><mi>B</mi></math>. By <button type="button" class="ref" popovertarget="pv-ref-paper-reduction-to-p" title="Paper or source: If B is easy, then A is easy">an earlier theorem</button>, what reduces to a fast question is fast. So <math><mi>A</mi></math> is fast.</p>
+<p>This works for every <math><mi>A</mi></math> in NP. So all of NP lies inside P. That P lies inside NP is <button type="button" class="ref" popovertarget="pv-ref-paper-p-in-np" title="Paper or source: P lies inside NP">the easy direction</button>, and it always holds. So the two classes are equal.</p>
+<p>Only the hard half was used here. <math><mi>B</mi></math> need not be in NP for this direction.</p>
+<p>The picture has an example with small limits. Suppose that the rule needs at most <math><msup><mi>n</mi><mn>2</mn></msup></math> steps and writes at most one symbol in a step. Suppose that the machine for <math><mi>B</mi></math> needs at most <math><msup><mi>m</mi><mn>2</mn></msup></math> steps. A question <math><mi>x</mi></math> of 10 bits becomes a question of at most 110 bits. All steps together are at most <math><mn>12422</mn></math>.</p><figure><svg viewBox="0 0 320 268" role="img" aria-label="From top to bottom. A question x of A with 10 bits. The rule turns it into a question of B in at most 100 steps, and it has at most 110 bits. To carry it over takes at most 222 steps. The machine for B answers in at most 12100 steps. The answer is also the answer for x. Together at most 12422 steps.">
+<g class="arrow"><path d="M20 8 h150 v34 h-150 Z"/></g>
+<text x="95" y="30" text-anchor="middle">x: 10 bits</text>
+<text x="182" y="30">a question of A</text>
+<g class="arrow"><path d="M95 44 L95 82"/></g><g class="arrow"><path d="M91.4 76 L95 82 L98.6 76"/></g>
+<text x="108" y="68">the rule: at most 100 steps</text>
+<g class="arrow"><path d="M20 84 h150 v34 h-150 Z"/></g>
+<text x="95" y="106" text-anchor="middle">f(x): at most 110 bits</text>
+<text x="182" y="106">a question of B</text>
+<g class="arrow dashed"><path d="M95 120 L95 172"/></g><g class="arrow"><path d="M91.4 166 L95 172 L98.6 166"/></g>
+<text x="108" y="142">carry it over: at most 222</text>
+<text x="108" y="162">machine for B: at most 12 100</text>
+<g class="arrow"><path d="M20 174 h150 v34 h-150 Z"/></g>
+<text x="95" y="196" text-anchor="middle">yes or no</text>
+<text x="182" y="196">the same for x</text>
+<text x="160" y="244" text-anchor="middle">together at most 12 422 steps</text>
+</svg>
+<figcaption>One question of A, answered with a machine for B. The limits are an example: n² steps for the rule, and m² steps for B. The second arrow is dashed, because nobody knows a fast machine for an NP-complete B.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>np_complete_fast</code></summary>
+<div class="target" id="decl-np_complete_fast"><pre class="shiki stmt"><code><span class="h3">/-- **If one NP-complete problem has a fast answer, then every problem in NP has one.** `B` is a yes-or-no question</span>
+<span class="h3">about strings of bits. "Fast" means: one machine answers it in polynomial time, so `B` is in P. In NP are the questions</span>
+<span class="h3">for which each yes can be confirmed in polynomial time with a short extra string. `B` is NP-complete (`hB`): it is in</span>
+<span class="h3">NP, and every question in NP can be turned, in polynomial time, into a question of `B` with the same answer. Then:</span>
+
+<span class="h3">1. `B` has a fast answer exactly when P and NP are equal, that is, when every problem in NP has a fast answer.</span>
+<span class="h3">2. The problems in NP are exactly those that reduce to `B`.</span>
+<span class="h3">3. If `B` reduces to a problem `C` in NP, then `C` is NP-complete too. So all of this holds for `C` as well.</span>
+
+<span class="h3">This is a fact from the textbooks, and it says "if". It does not say whether `B` has a fast answer, and it does not say</span>
+<span class="h3">whether P and NP are equal: nobody knows. That an NP-complete problem exists is the theorem of Cook and Levin, which is</span>
+<span class="h3">not proved here. The three parts speak about any such problem, without giving one. -/</span>
+<span class="h2">theorem</span><span class="h4"> np_complete_fast</span> {B : DecisionProblem} (hB : NPComplete B) :
+    (B ∈ P ↔ P = NP) ∧
+    (∀ A : DecisionProblem, A ∈ NP ↔ PolyTimeManyOneReduces A B) ∧
+    (∀ C ∈ NP, PolyTimeManyOneReduces B C → NPComplete C) :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 2 lines <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-np_complete_fast"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of np_complete_fast"><code>  ⟨⟨<span class="h2">fun</span> hP => p_in_np.antisymm <span class="h2">fun</span> A hA => P_of_reduces_to_P (hB.<span class="h1">2</span> A hA) hP, <span class="h2">fun</span> h => h ▸ hB.<span class="h1">1</span>⟩,
+<span class="h2">    fun</span> _ => hB.mem_NP_iff, <span class="h2">fun</span> _ hC hBC => hB.of_reduces hBC hC⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete.mem_NP_iff" title="Lean lemma, proved here: NPComplete.mem_NP_iff"><code>NPComplete.mem_NP_iff</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NPHard.of_reduces" title="Lean lemma, proved here: NPHard.of_reduces"><code>NPHard.of_reduces</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NPComplete.of_reduces" title="Lean lemma, proved here: NPComplete.of_reduces"><code>NPComplete.of_reduces</code></button></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-3"><h3>And back <a class="self" href="#proof-3" aria-label="Link to step 3">#</a></h3>
+<p>Now suppose that P and NP are equal. <math><mi>B</mi></math> is in NP, because this is the other half of “NP-complete”. So <math><mi>B</mi></math> is in P. That is all.</p>
+<p>So there are only two cases, and the picture shows both. If P and NP are equal, every NP-complete question is fast. If they differ, none of them is. It cannot be that one is fast and another is not.</p><figure><svg viewBox="0 0 320 214" role="img" aria-label="Two drawings side by side. Left, if P equals NP: one box for both, and B is in it. Right, if P is not NP: a small box P inside a larger box NP, and B lies in NP but outside P. Under both stands: nobody knows which one is right.">
+<text x="76" y="18" text-anchor="middle">if P = NP</text>
+<g class="arrow"><path d="M8 30 h136 v140 h-136 Z"/></g>
+<text x="76" y="52" text-anchor="middle">P = NP</text>
+<g class="dot"><circle cx="76" cy="112" r="5"/></g>
+<text x="86" y="117">B</text>
+<text x="244" y="18" text-anchor="middle">if P ≠ NP</text>
+<g class="arrow"><path d="M176 30 h136 v140 h-136 Z"/></g>
+<text x="186" y="52">NP</text>
+<g class="arrow"><path d="M186 90 h68 v70 h-68 Z"/></g>
+<text x="220" y="130" text-anchor="middle">P</text>
+<g class="dot"><circle cx="280" cy="86" r="5"/></g>
+<text x="290" y="91">B</text>
+<text x="160" y="200" text-anchor="middle">Nobody knows which one is right.</text>
+</svg>
+<figcaption>The dot is an NP-complete question B. On the left it is in P, so it is fast. On the right it is not in P. The theorem says that there is no third case, such as P ≠ NP with a fast B.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-np_complete_fast" title="Lean lemma, proved here: np_complete_fast"><code>np_complete_fast</code></button>, shown in full in step 2.</p></div></li>
+<li class="pstep" id="proof-4"><h3>Exactly the questions that reduce to B <a class="self" href="#proof-4" aria-label="Link to step 4">#</a></h3>
+<p>The second part has two directions again.</p>
+<ul><li><strong>If <math><mi>A</mi></math> is in NP, then <math><mi>A</mi></math> reduces to <math><mi>B</mi></math>.</strong> This is what NP-hard means.</li>
+<li><strong>If <math><mi>A</mi></math> reduces to <math><mi>B</mi></math>, then <math><mi>A</mi></math> is in NP.</strong> Here we need that <math><mi>B</mi></math> is in NP. A certificate for the question of <math><mi>B</mi></math> is also good for the question of <math><mi>A</mi></math>. The checker for it is built in <button type="button" class="ref" popovertarget="pv-ref-paper-reduction-to-np" title="Paper or source: If a yes of B is quick to check, so is a yes of A">the theorem on reductions and NP</button>.</li></ul>
+<p>So one question <math><mi>B</mi></math> is enough to say what NP is: all questions that reduce to <math><mi>B</mi></math>, and no others.</p>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>NPComplete.mem_NP_iff</code></summary>
+<div class="target" id="decl-NPComplete.mem_NP_iff"><pre class="shiki stmt"><code><span class="h3">/-- When `B` is NP-complete, the problems in NP are exactly those that reduce to `B`. -/</span>
+<span class="h2">theorem</span><span class="h4"> NPComplete.mem_NP_iff</span> {A B : DecisionProblem} (hB : NPComplete B) : A ∈ NP ↔ PolyTimeManyOneReduces A B :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-NPComplete.mem_NP_iff"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of NPComplete.mem_NP_iff"><code>  ⟨hB.<span class="h1">2</span> A, <span class="h2">fun</span> h => NP_of_reduces_to_NP h hB.<span class="h1">1</span>⟩</code></pre>
+<p class="small"><a href="#lean-ClosureHardness">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-5"><h3>Handing it on <a class="self" href="#proof-5" aria-label="Link to step 5">#</a></h3>
+<p>Let <math><mi>B</mi></math> reduce to a question <math><mi>C</mi></math>. Take any <math><mi>A</mi></math> in NP. One rule turns <math><mi>A</mi></math> into <math><mi>B</mi></math>, and another turns <math><mi>B</mi></math> into <math><mi>C</mi></math>. Do one after the other. Two quick rules in a row are a quick rule. So <math><mi>A</mi></math> reduces to <math><mi>C</mi></math>, and <math><mi>C</mi></math> is NP-hard. If <math><mi>C</mi></math> is also in NP, it is NP-complete.</p>
+<p>Mind the direction. The questions of <math><mi>B</mi></math> are turned into questions of <math><mi>C</mi></math>. The other way round would show nothing new: if <math><mi>C</mi></math> is in NP, it reduces to <math><mi>B</mi></math> anyway.</p>
+<p>This is how a new question is usually shown to be NP-complete. Nobody goes through all of NP again. One known NP-complete question is enough to start from. The Cook–Levin theorem gives the one to begin with.</p><figure><svg viewBox="0 0 320 164" role="img" aria-label="Three boxes in a row, A, B and C. An arrow f goes from A to B, and an arrow g from B to C. A long arrow below goes from A to C: first f, then g.">
+<g class="arrow"><path d="M8 30 h60 v40 h-60 Z"/></g>
+<text x="38" y="55" text-anchor="middle">A</text>
+<g class="arrow"><path d="M130 30 h60 v40 h-60 Z"/></g>
+<text x="160" y="55" text-anchor="middle">B</text>
+<g class="arrow"><path d="M252 30 h60 v40 h-60 Z"/></g>
+<text x="282" y="55" text-anchor="middle">C</text>
+<g class="arrow"><path d="M72 50 L126 50"/></g><g class="arrow"><path d="M120 53.6 L126 50 L120 46.4"/></g>
+<text x="99" y="40" text-anchor="middle">f</text>
+<g class="arrow"><path d="M194 50 L248 50"/></g><g class="arrow"><path d="M242 53.6 L248 50 L242 46.4"/></g>
+<text x="221" y="40" text-anchor="middle">g</text>
+<text x="38" y="20" text-anchor="middle">any in NP</text>
+<text x="160" y="20" text-anchor="middle">NP-complete</text>
+<text x="282" y="20" text-anchor="middle">in NP</text>
+<g class="arrow"><path d="M38 76 V112 H282 V78"/><path d="M285.6 84 L282 78 L278.4 84"/></g>
+<text x="160" y="132" text-anchor="middle">first f, then g</text>
+<text x="160" y="154" text-anchor="middle">x becomes f(x), and then g(f(x))</text>
+</svg>
+<figcaption>The arrows show which questions are turned into which. A stands for every question in NP. All of them reach C by way of B. So C is NP-hard, and as it is in NP, it is NP-complete.</figcaption></figure>
+<div class="inlean"><p class="small">In Lean. Compare it with the text above.</p>
+<details class="decl" open><summary>Lean statement: <code>NPHard.of_reduces</code></summary>
+<div class="target" id="decl-NPHard.of_reduces"><pre class="shiki stmt"><code><span class="h3">/-- If an NP-hard problem reduces to `C`, then `C` is NP-hard. This is how most problems are shown to be hard. -/</span>
+<span class="h2">theorem</span><span class="h4"> NPHard.of_reduces</span> {B C : DecisionProblem} (hB : NPHard B) (hBC : PolyTimeManyOneReduces B C) : NPHard C :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-NPHard.of_reduces"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of NPHard.of_reduces"><code><span class="h2">  fun</span> A hA => (hB A hA).trans hBC</code></pre>
+<p class="small"><a href="#lean-Hardness">Notes in the file</a></p></div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>NPComplete.of_reduces</code></summary>
+<div class="target" id="decl-NPComplete.of_reduces"><pre class="shiki stmt"><code><span class="h3">/-- If an NP-complete problem reduces to a problem `C` in NP, then `C` is NP-complete. -/</span>
+<span class="h2">theorem</span><span class="h4"> NPComplete.of_reduces</span> {B C : DecisionProblem} (hB : NPComplete B) (hBC : PolyTimeManyOneReduces B C)
+    (hC : C ∈ NP) : NPComplete C :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-NPComplete.of_reduces"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of NPComplete.of_reduces"><code>  ⟨hC, hB.<span class="h1">2</span>.of_reduces hBC⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard.of_reduces" title="Lean lemma, proved here: NPHard.of_reduces"><code>NPHard.of_reduces</code></button></p><p class="small"><a href="#lean-Hardness">Notes in the file</a></p></div></details></div></details></div></li>
+<li class="pstep" id="proof-6"><h3>Why the condition is needed <a class="self" href="#proof-6" aria-label="Link to step 6">#</a></h3>
+<p>Take the question that always says no. It has a fast answer, and it is in NP. Does this answer help with other questions? No. Whatever a rule makes out of a string, the answer is no. So no question that has a yes reduces to it.</p>
+<p>This question is not NP-complete, and <button type="button" class="ref" popovertarget="pv-ref-paper-npc-test" title="Paper or source: Why the condition is needed, in Lean">we checked that in Lean</button>. For it the second and the third part are false. And if the first part were claimed for this question too, it would say that P and NP are equal. The condition keeps that out.</p><figure><svg viewBox="0 0 320 184" role="img" aria-label="Three rules f, tried on the string 011. One leaves it as it is, one leaves out the zeros, one puts a 1 in front. Each time the first question says yes, and the second says no.">
+<text x="38" y="18" text-anchor="middle">x</text>
+<text x="196" y="18" text-anchor="middle">f(x)</text>
+<text x="282" y="18" text-anchor="middle">answers</text>
+<g class="arrow"><path d="M8 28 h60 v28 h-60 Z"/></g><text x="38" y="47" text-anchor="middle">011</text><g class="arrow"><path d="M72 42 L162 42"/></g><g class="arrow"><path d="M156 45.6 L162 42 L156 38.4"/></g><g class="arrow"><path d="M166 28 h60 v28 h-60 Z"/></g><text x="196" y="47" text-anchor="middle">011</text><text x="282" y="47" text-anchor="middle">yes ≠ no</text><text x="8" y="71">f leaves x as it is</text>
+<g class="arrow"><path d="M8 78 h60 v28 h-60 Z"/></g><text x="38" y="97" text-anchor="middle">011</text><g class="arrow"><path d="M72 92 L162 92"/></g><g class="arrow"><path d="M156 95.6 L162 92 L156 88.4"/></g><g class="arrow"><path d="M166 78 h60 v28 h-60 Z"/></g><text x="196" y="97" text-anchor="middle">11</text><text x="282" y="97" text-anchor="middle">yes ≠ no</text><text x="8" y="121">f leaves out every 0</text>
+<g class="arrow"><path d="M8 128 h60 v28 h-60 Z"/></g><text x="38" y="147" text-anchor="middle">011</text><g class="arrow"><path d="M72 142 L162 142"/></g><g class="arrow"><path d="M156 145.6 L162 142 L156 138.4"/></g><g class="arrow"><path d="M166 128 h60 v28 h-60 Z"/></g><text x="196" y="147" text-anchor="middle">1011</text><text x="282" y="147" text-anchor="middle">yes ≠ no</text><text x="8" y="171">f puts a 1 in front</text>
+</svg>
+<figcaption>The first question always says yes, and the second always says no. No rule f can help: whatever f(x) is, the second question says no to it. So the first question does not reduce to the second.</figcaption></figure>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li>
+<li class="pstep" id="proof-7"><h3>What it says, and what it does not <a class="self" href="#proof-7" aria-label="Link to step 7">#</a></h3>
+<ul><li><strong>It says “if”.</strong> It does not say that an NP-complete question has a fast answer. It does not say that none has.</li>
+<li><strong>It gives no NP-complete question.</strong> All three parts speak about any such <math><mi>B</mi></math>. Without the Cook–Levin theorem, nothing on this page shows that there is one.</li>
+<li><strong>“Fast” is not “quick in practice”.</strong> It means at most a polynomial number of steps. Take the limits from the picture again, and a computer that does a billion steps in a second. For <math><mrow><mi>n</mi><mo>=</mo><mn>1000</mn></mrow></math> the limit is about 17 minutes. For <math><mrow><mi>n</mi><mo>=</mo><mn>10000</mn></mrow></math> it is about 116 days.</li>
+<li><strong>It gives no machine.</strong> If somebody found a fast answer to an NP-complete question, one would still need the rule for each other question. The theorem says that there is a rule, and does not write it down.</li></ul>
+<div class="inlean"><p class="small">No Lean declaration belongs to this step.</p></div></li></ol></section>
+<section id="evidence"><h2>How we got here: the evidence</h2>
+<h3 id="dates">Dates on record</h3>
+<div class="scroll"><table class="dates"><thead><tr><th>When</th><th>What the record shows</th><th>Commit</th></tr></thead><tbody>
+<tr><td>27 December 2026, 07:41 UTC</td><td>No gaps of its own left in <code>Hardness</code></td><td><a href="https://github.com/8007342/lean/commit/d62593c5028bb1a574929d933d52891db2b61c77">d62593c</a></td></tr>
+<tr><td>27 December 2026, 08:03 UTC</td><td>No gaps of its own left in <code>ClosureHardness</code></td><td><a href="https://github.com/8007342/lean/commit/e8b3c748db8826c541e7f6270ccd001a8294687a">e8b3c74</a></td></tr>
+<tr><td>27 December 2026, 21:08 UTC</td><td>No gaps of its own left in the main proof</td><td><a href="https://github.com/8007342/lean/commit/4004b3fa5a197700a795a1a207f3e48b5fce9e8d">4004b3f</a></td></tr>
+<tr><td>27 December 2026, 21:45 UTC</td><td>The statement, as it is today</td><td><a href="https://github.com/8007342/lean/commit/ede46e39f4a9b839863815dcee83e9abe0c509be">ede46e3</a></td></tr>
+<tr><td>27 December 2026, 22:28 UTC</td><td>The fingerprint of the statement was recorded</td><td><a href="https://github.com/8007342/lean/commit/0a006d940b2b1bcb140c18fa48e7d6840ce4ce55">0a006d9</a></td></tr>
+<tr><td>27 December 2026, 22:29 UTC</td><td><strong>The full check passed, with the kernel replay</strong></td><td><a href="https://github.com/8007342/lean/commit/973a9194337a6c3e67519e68b958f9b019eec339">973a919</a></td></tr>
+</tbody></table></div>
+<p> The times of the commits come from our own computers. The date of the check is in the report of the checking program.</p>
+<h3 id="records">What else was kept</h3>
+<ul><li>The statement and the short proof, from one commit. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/Proofs/NPCompleteFast.lean">lean/LeanBoard/Proofs/NPCompleteFast.lean</a>.</span></li>
+<li>The search for earlier proofs, made after our proof, and what could not be searched. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/research/lean/np-complete-fast-prior-art.md">research/lean/np-complete-fast-prior-art.md</a>.</span></li>
+<li>Who did what, the earlier proofs, and what is not recorded. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/journal/np-complete-fast/README.md">lean/journal/np-complete-fast/README.md</a>.</span></li>
+<li>Tests: a question with a fast answer that is not NP-complete, and what goes wrong for it in each of the three parts. <span class="small">From <a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/FastTest.lean">lean/LeanBoard/PNP/FastTest.lean</a>.</span></li></ul>
+
+<p><strong>No record was kept of:</strong></p><ul><li>The tokens and the working time of the agents.</li>
+<li>The drafts that Lean refused, and what Lean said about them.</li>
+<li>The attack by an AI of another make. It was asked for, and was not done when this was written.</li>
+<li>A journal of the attempts: what was tried, what Lean refused, and what was changed.</li></ul><p class="small">We do not reconstruct what was not recorded.</p>
+</section>
+
+<section id="elsewhere"><h2>Made here, and what exists elsewhere</h2>
+<p><span class="chip f-exists">Already proved in Lean elsewhere</span></p>
+<p><strong>Made here.</strong> Proved here by Claude. The proof itself is short, because the work was done before. That P lies inside NP was proved by GitHub Copilot. That an easy question makes all questions easy that reduce to it was proved by GitHub Copilot and Claude. That NP is kept by reductions was proved by Claude. The search for earlier proofs came after our proof. We have asked an AI of another make to attack the statement and the proof. That is not done yet.</p>
+<p><strong>Elsewhere.</strong> Others proved all three parts before us. The oldest formal proof that we found is not in Lean but in Isabelle, by Frank J. Balbach, of January 2023. It has the first and the third part. In Lean we found the first part in at least nine projects with machines. One of them, pvsnp of make.fun, has all three parts, with the same machines as ours, from Mathlib. Its files are dated 26 and 27 November 2026. Complexitylib by Samuel Schlesinger has the first and the third part, by 14 August 2026, for machines with several tapes. The collection formal-papers of Google DeepMind has them since 4 December 2026, with Mathlib’s machines. The collection open-math-agents has the first part for one fixed question, explicit 3-SAT, dated 23 December 2026 or earlier: it is outside P exactly when P and NP differ. We searched by names and by the shape of a statement, in copies of public projects. We could not use GitHub’s search of all code, which needs an account. We did not search the Palomar registry. We read statements, and built none of the projects.</p>
+<p class="small">Searched on 27 December 2026.</p>
+<h3>References</h3><ul class="refs"><li><a href="https://github.com/isabelle-prover/mirror-afp-devel/blob/1ee6551ab74c361620f6d33a66031b88ad4a6fbc/thys/Cook_Levin/NP.thy#L697">Isabelle: Cook_Levin, by Frank J. Balbach</a>. The theorems are NP_complete_imp and P_eq_NP for the first part, and NP_complete_reducible for the third. Machines with several tapes. We read them in the version of 10 January 2023, and did not build them.</li>
+<li><a href="https://github.com/makedotfun/pvsnp/blob/f8141379457febf6e8944e043a7ce4614d30b041/PvsNP/Units/m2_karp_compl_iff.lean#L4166">pvsnp, by make.fun: the first part</a>. Lean, with Mathlib’s machines. The theorem is npc_mem_P_iff. We read the statement and did not build it.</li>
+<li><a href="https://github.com/makedotfun/pvsnp/blob/f8141379457febf6e8944e043a7ce4614d30b041/PvsNP/Units/m2_npc_reduces_characterizes.lean#L55">pvsnp, by make.fun: the second part</a>. The theorem is m2_npc_reduces_characterizes, 27 November 2026. It is the only place where we found this part as one statement for every NP-complete problem.</li>
+<li><a href="https://github.com/makedotfun/pvsnp/blob/f8141379457febf6e8944e043a7ce4614d30b041/PvsNP/Units/m2_npc_transfer.lean#L6">pvsnp, by make.fun: the third part</a>. The theorem is m2_npc_transfer. We read the statement and did not build it.</li>
+<li><a href="https://github.com/SamuelSchlesinger/complexitylib/blob/1d31cd7627ebca5290ae808c15ed74a49d227baa/Complexitylib/Classes/NP/Reduction.lean#L121">Complexitylib, by Samuel Schlesinger</a>. Lean, with machines with several tapes. The theorems are NPComplete.mem_P_iff_P_eq_NP and NPComplete.transfer. We did not build it.</li>
+<li><a href="https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/Computability/Complexity/KarpReduction/Basic.lean#L744">formal-papers, by Google DeepMind</a>. Lean, with Mathlib’s machines, 4 December 2026. The theorems are IsNPComplete.inP_iff_eq and IsNPComplete.of_manyOneReducible. We did not build it.</li>
+<li><a href="https://github.com/lefttosolve2/open-math-agents/blob/68bf044d7ab35bae89426f2b54bbc0418b7edcdd/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L5176">open-math-agents: the first part for 3-SAT</a>. Lean, with Mathlib’s machines, by Sy-Zhang and others. The theorem is not_polyTime_iff_P_ne_NP. It has two assumptions, which have their own proof files in the same project. We did not build them.</li>
+<li><a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf">Stephen Cook: The P versus NP Problem, Proposition 1</a>. 1(b) is our third part. 1(c) is one direction of the first part. The rest of our statement is not in Proposition 1.</li>
+<li><a href="https://github.com/8007342/lean/blob/main/research/lean/np-complete-fast-prior-art.md">Our search, with all finds</a>. The other projects, the dates, and what we could not open.</li></ul></section>
+<section id="lean"><h2>The Lean files</h2><p>Everything the steps do not show is here, file by file, in the order Lean reads it.</p>
+<details class="file"><summary>The statement, in its own locked file </summary>
+<div class="target" id="file-statement-NPCompleteFast"><p class="small"><a href="/blob/b8131dfe5c300794abc591dbf0ca422f00621111.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NPComplete
+
+<span class="h3">/-!</span>
+<span class="h3"># Statement: one fast answer to an NP-complete problem is enough for all of NP</span>
+
+<span class="h3">Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`. Known mathematics, a textbook</span>
+<span class="h3">fact. Stated for this project, with the definitions in `LeanBoard/Defs/PNP.lean`, `LeanBoard/Defs/Reductions.lean` and</span>
+<span class="h3">`LeanBoard/Defs/NPComplete.lean`, which use the machines with stacks of Mathlib. It does not say whether P and NP are</span>
+<span class="h3">equal, and it does not say that an NP-complete problem exists.</span>
+
+<span class="h3">Prior art (search of 27 December 2026, `research/lean/np-complete-fast-prior-art.md`): known, and formalized before us</span>
+<span class="h3">in Isabelle (Frank J. Balbach, `NP_complete_imp`, January 2023) and in at least nine Lean projects. One of them,</span>
+<span class="h3">makedotfun/pvsnp, has all three parts, with the machines of Mathlib as here. Cook's Proposition 1(b) and 1(c) state two</span>
+<span class="h3">of the parts.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ComplexityClasses</code></pre>
+<p class="small">The locked statement, shown in full with the formula above.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ComplexityClasses</code></pre></div></details>
+<details class="file"><summary>The definitions it uses </summary>
+<div class="target" id="file-defs-NPComplete"><p class="small"><a href="/blob/280a32f191c5865d18587479d07325ef0f5ff9a7.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.Reductions
+
+<span class="h3">/-!</span>
+<span class="h3"># NP-hard and NP-complete problems</span>
+
+<span class="h3">A problem is NP-hard when every problem in NP reduces to it, so it is at least as hard as each of them. It is</span>
+<span class="h3">NP-complete when it is also in NP itself. The reductions are those of `LeanBoard/Defs/Reductions.lean`: one function,</span>
+<span class="h3">computed in polynomial time, turns each question into one question with the same answer.</span>
+
+<span class="h3">These are definitions. They do not say that such a problem exists. That there is one is the theorem of Cook and Levin,</span>
+<span class="h3">which is not proved here. They also say nothing about whether P and NP are equal.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ComplexityClasses</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button>, shown in full with the statement.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button>, shown in full with the statement.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ComplexityClasses</code></pre></div></details>
+<details class="file"><summary>The main proof, which joins the lemmas <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-NPCompleteFast"><p class="small"><a href="/blob/2ae3fafd877728eec985afb6250606bda2bff83e.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NPComplete
+<span class="h2">import</span> LeanBoard.PNP.ClosureHardness
+<span class="h2">import</span> LeanBoard.PNP.Inclusion
+
+<span class="h3">/-!</span>
+<span class="h3"># One fast answer to an NP-complete problem is enough for all of NP</span>
+
+<span class="h3">The proof only puts parts from `LeanBoard/PNP/` together. For the first part: a problem in NP reduces to `B`, and what</span>
+<span class="h3">reduces to a problem in P is in P (`Composition.lean`); P lies in NP (`Inclusion.lean`). The second part needs that NP</span>
+<span class="h3">is closed under reductions (`ClosureNP.lean`), and the third that two reductions in a row are a reduction.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ComplexityClasses</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-np_complete_fast" title="Lean lemma, proved here: np_complete_fast"><code>np_complete_fast</code></button>, shown in full in step 2.</p>
+<pre class="shiki stmt"><code><span class="h2">end</span> ComplexityClasses</code></pre></div></details>
+<details class="file"><summary>Lemma NPComplete.mem_NP_iff <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-ClosureHardness"><p class="small"><a href="/blob/92c76d44208fcf2add20ba336719ac5ea5c01546.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.PNP.ClosureNP
+<span class="h2">import</span> LeanBoard.PNP.Hardness
+
+<span class="h3">/-!</span>
+<span class="h3"># NP-complete problems and the closure of NP</span>
+
+<span class="h3">Facts that need both the closure of NP under reductions and the definition of NP-complete. They stand apart from</span>
+<span class="h3">`ClosureNP.lean`, so that the proof there rests on nothing about NP-complete problems.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ComplexityClasses</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPComplete.mem_NP_iff" title="Lean lemma, proved here: NPComplete.mem_NP_iff"><code>NPComplete.mem_NP_iff</code></button>, shown in full in step 4.</p>
+<details class="decl" open><summary>Lean statement: <code>npComplete_congr</code></summary>
+<div class="target" id="decl-npComplete_congr"><pre class="shiki stmt"><code><span class="h3">/-- Two problems that reduce to each other are NP-complete together. -/</span>
+<span class="h2">theorem</span><span class="h4"> npComplete_congr</span> {B C : DecisionProblem} (hBC : PolyTimeManyOneReduces B C)
+    (hCB : PolyTimeManyOneReduces C B) : NPComplete B ↔ NPComplete C :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-npComplete_congr"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of npComplete_congr"><code>  ⟨<span class="h2">fun</span> h => h.of_reduces hBC (NP_of_reduces_to_NP hCB h.<span class="h1">1</span>), <span class="h2">fun</span> h => h.of_reduces hCB (NP_of_reduces_to_NP hBC h.<span class="h1">1</span>)⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard.of_reduces" title="Lean lemma, proved here: NPHard.of_reduces"><code>NPHard.of_reduces</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NPComplete.of_reduces" title="Lean lemma, proved here: NPComplete.of_reduces"><code>NPComplete.of_reduces</code></button></p></div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> ComplexityClasses</code></pre></div></details>
+<details class="file"><summary>Lemma NPHard.of_reduces <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="lean-Hardness"><p class="small"><a href="/blob/65be72bd8551ecd21fe6a9d9f955d9a5e468a2f6.txt">The whole file as plain text</a></p>
+<pre class="shiki stmt"><code><span class="h2">import</span> LeanBoard.Defs.NPComplete
+<span class="h2">import</span> LeanBoard.PNP.Composition
+
+<span class="h3">/-!</span>
+<span class="h3"># Easy facts about NP-hard and NP-complete problems</span>
+
+<span class="h3">They follow from the definitions, because two reductions in a row are a reduction.</span>
+<span class="h3">-/</span>
+
+<span class="h2">namespace</span> ComplexityClasses</code></pre>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPHard.of_reduces" title="Lean lemma, proved here: NPHard.of_reduces"><code>NPHard.of_reduces</code></button>, shown in full in step 5.</p>
+<p class="small"><button type="button" class="ref code" popovertarget="pv-decl-NPComplete.of_reduces" title="Lean lemma, proved here: NPComplete.of_reduces"><code>NPComplete.of_reduces</code></button>, shown in full in step 5.</p>
+<details class="decl" open><summary>Lean statement: <code>NPComplete.reduces</code></summary>
+<div class="target" id="decl-NPComplete.reduces"><pre class="shiki stmt"><code><span class="h3">/-- Two NP-complete problems reduce to each other. -/</span>
+<span class="h2">theorem</span><span class="h4"> NPComplete.reduces</span> {B C : DecisionProblem} (hB : NPComplete B) (hC : NPComplete C) :
+    PolyTimeManyOneReduces B C ∧ PolyTimeManyOneReduces C B :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-NPComplete.reduces"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of NPComplete.reduces"><code>  ⟨hC.<span class="h1">2</span> B hB.<span class="h1">1</span>, hB.<span class="h1">2</span> C hC.<span class="h1">1</span>⟩</code></pre>
+</div></details></div></details>
+<details class="decl" open><summary>Lean statement: <code>npComplete_iff_exists_reduces</code></summary>
+<div class="target" id="decl-npComplete_iff_exists_reduces"><pre class="shiki stmt"><code><span class="h3">/-- For a problem in NP, to be NP-hard is the same as this: some NP-complete problem reduces to it. -/</span>
+<span class="h2">theorem</span><span class="h4"> npComplete_iff_exists_reduces</span> {C : DecisionProblem} (hC : C ∈ NP) :
+    NPComplete C ↔ ∃ B, NPComplete B ∧ PolyTimeManyOneReduces B C :=</code></pre>
+<p class="small">Definitions in this statement: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><details class="pf"><summary>Lean proof, 1 line <span class="mark">✓ Checked by the Lean kernel</span></summary>
+<div class="target" id="code-npComplete_iff_exists_reduces"><pre class="shiki" tabindex="0" role="group" aria-label="Lean proof of npComplete_iff_exists_reduces"><code>  ⟨<span class="h2">fun</span> h => ⟨C, h, .refl C⟩, <span class="h2">fun</span> ⟨_, hB, hBC⟩ => hB.of_reduces hBC hC⟩</code></pre>
+<p class="small">The proof uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard.of_reduces" title="Lean lemma, proved here: NPHard.of_reduces"><code>NPHard.of_reduces</code></button>, <button type="button" class="ref code" popovertarget="pv-decl-NPComplete.of_reduces" title="Lean lemma, proved here: NPComplete.of_reduces"><code>NPComplete.of_reduces</code></button></p></div></details></div></details>
+<pre class="shiki stmt"><code><span class="h2">end</span> ComplexityClasses</code></pre></div></details>
+<p id="other-files">This proof also rests on lemmas that stand on other pages:</p>
+<ul><li>5 files of <a href="/p/reduction-to-np/#lean">If A reduces to B, and a yes of B is quick to check, then so is a yes of A</a>: <code>PNP/ClosureNP.lean</code>, <code>PNP/Counting.lean</code>, <code>PNP/FirstWord.lean</code>, <code>PNP/TableMachine.lean</code>, <code>PNP/Trim.lean</code></li>
+<li>2 files of <a href="/p/reduction-to-p/#lean">If A reduces to B, and B is easy, then A is easy</a>: <code>PNP/Composition.lean</code>, <code>PNP/Reductions.lean</code></li>
+<li>2 files of <a href="/p/p-in-np/#lean">What is quick to answer is quick to check: P lies inside NP</a>: <code>PNP/Inclusion.lean</code>, <code>PNP/Wrapper.lean</code></li></ul><h3 id="check-it">Check it yourself</h3>
+<p>You need Lean’s <code>elan</code>, Lua and <code>jq</code>.</p>
+<pre class="plain"><code>git clone https://github.com/8007342/lean
+cd lean/lean &amp;&amp; lake exe cache get &amp;&amp; cd ..
+lua scripts/check_proofs.lua</code></pre>
+<p class="small">Checked with Lean 4.37.1 and Mathlib <code>58f6e1abec</code>. Axioms: Classical.choice, Quot.sound, propext.</p></section>
+<section id="refs"><h2>References and definitions</h2>
+<div popover class="pv" id="pv-decl-NPComplete" role="dialog" aria-labelledby="pv-decl-NPComplete-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NPComplete" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NPComplete-h" tabindex="-1" autofocus><code>NPComplete</code></h3>
+<p><code>B</code> is NP-complete: <code>B</code> is in NP, and every problem in NP reduces to <code>B</code> in polynomial time.</p><pre class="plain stmt"><code>def NPComplete (B : DecisionProblem) : Prop := B ∈ NP ∧ NPHard B</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button></p><p><a href="#decl-NPComplete">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-decl-NPHard" role="dialog" aria-labelledby="pv-decl-NPHard-h"><div class="pvbar"><span class="small">Lean definition</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NPHard" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NPHard-h" tabindex="-1" autofocus><code>NPHard</code></h3>
+<p><code>B</code> is NP-hard: every problem <code>A</code> in NP reduces to <code>B</code> in polynomial time. Each <code>A</code> may have its own reduction. <code>B</code> itself need not be in NP.</p><pre class="plain stmt"><code>def NPHard (B : DecisionProblem) : Prop := ∀ A ∈ NP, PolyTimeManyOneReduces A B</code></pre>
+<p><a href="#decl-NPHard">Full code, with the statement</a></p></div>
+<div popover class="pv" id="pv-ref-paper-npc-cook" role="dialog" aria-labelledby="pv-ref-paper-npc-cook-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-npc-cook" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-npc-cook-h" tabindex="-1" autofocus>Cook’s Proposition 1</h3>
+
+<p>In the official description of the prize problem, Stephen Cook states three facts. 1(b): if an NP-complete <math><msub><mi>L</mi><mn>1</mn></msub></math> reduces to <math><msub><mi>L</mi><mn>2</mn></msub></math>, and <math><msub><mi>L</mi><mn>2</mn></msub></math> is in NP, then <math><msub><mi>L</mi><mn>2</mn></msub></math> is NP-complete. 1(c): if an NP-complete <math><mi>L</mi></math> is in P, then P = NP. We read this part of the text.</p><p><a href="https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf" target="_blank" rel="noopener">Open the source on www.claymath.org (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-npc-isabelle" role="dialog" aria-labelledby="pv-ref-paper-npc-isabelle-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-npc-isabelle" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-npc-isabelle-h" tabindex="-1" autofocus>The proof in Isabelle</h3>
+
+<p>Frank J. Balbach’s entry <code>Cook_Levin</code> in the Archive of Formal Proofs, January 2023. <code>NP_complete_imp</code> and <code>P_eq_NP</code> are the first part, and <code>NP_complete_reducible</code> is the third. The entry also proves the Cook–Levin theorem. We read the statements and did not build them.</p><p><a href="https://github.com/isabelle-prover/mirror-afp-devel/blob/1ee6551ab74c361620f6d33a66031b88ad4a6fbc/thys/Cook_Levin/NP.thy#L697" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-npc-makefun" role="dialog" aria-labelledby="pv-ref-paper-npc-makefun-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-npc-makefun" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-npc-makefun-h" tabindex="-1" autofocus>All three parts in Lean, by make.fun</h3>
+
+<p>The project pvsnp, 26 and 27 November 2026, with Mathlib’s machines, as here. The theorems are <code>npc_mem_P_iff</code>, <code>m2_npc_reduces_characterizes</code> and <code>m2_npc_transfer</code>. We read the statements and did not build them.</p><p><a href="https://github.com/makedotfun/pvsnp/blob/f8141379457febf6e8944e043a7ce4614d30b041/PvsNP/Units/m2_npc_reduces_characterizes.lean#L55" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-npc-oma" role="dialog" aria-labelledby="pv-ref-paper-npc-oma-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-npc-oma" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-npc-oma-h" tabindex="-1" autofocus>The first part for 3-SAT, in Lean</h3>
+
+<p>In open-math-agents, by Sy-Zhang and others, a copy of 23 December 2026. <code>not_polyTime_iff_P_ne_NP</code>: explicit 3-SAT is outside P exactly when P and NP differ. The theorem has two assumptions with their own proof files in the project. We read the statement and did not build it.</p><p><a href="https://github.com/lefttosolve2/open-math-agents/blob/68bf044d7ab35bae89426f2b54bbc0418b7edcdd/proofs/ComplexityTheory.NP_ne_coNP.R4.H3.lean#L5176" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-polynomial-time" role="dialog" aria-labelledby="pv-ref-polynomial-time-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-polynomial-time" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-polynomial-time-h" tabindex="-1" autofocus>Polynomial time</h3>
+
+<p>A machine runs in polynomial time if there is a polynomial <math><mi>p</mi></math> such that it stops after at most <math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> steps on every input of length <math><mi>n</mi></math>. For example <math><mrow><mi>p</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn></mrow></math>. The number <math><msup><mn>2</mn><mi>n</mi></msup></math> grows faster than every polynomial.</p></div>
+<div popover class="pv" id="pv-ref-certificate" role="dialog" aria-labelledby="pv-ref-certificate-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-certificate" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-certificate-h" tabindex="-1" autofocus>Certificate</h3>
+
+<p>A certificate is a string that helps to check a yes. For the question “can this Sudoku be filled in?” it is the filled-in Sudoku. For a no there must be none that the checker accepts.</p></div>
+<div popover class="pv" id="pv-ref-np-complete" role="dialog" aria-labelledby="pv-ref-np-complete-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-np-complete" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-np-complete-h" tabindex="-1" autofocus>NP-complete</h3>
+
+<p>A yes-or-no question <math><mi>B</mi></math> is NP-hard if every question in NP reduces to <math><mi>B</mi></math>. It is NP-complete if it is also in NP itself. Many well-known questions are NP-complete, for example if a map can be coloured with three colours. We have not proved this for any question.</p></div>
+<div popover class="pv" id="pv-ref-reduction" role="dialog" aria-labelledby="pv-ref-reduction-h"><div class="pvbar"><span class="small">Term</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-reduction" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-reduction-h" tabindex="-1" autofocus>A reduction</h3>
+
+<p>A reduction from <math><mi>A</mi></math> to <math><mi>B</mi></math> turns every question of <math><mi>A</mi></math> into one question of <math><mi>B</mi></math> that has the same answer. Here one machine must do this in polynomial time. This kind is called a many-one reduction, or a Karp reduction. For example, “does this string start with 1?” reduces to “does this string end with 1?”: turn the string round.</p></div>
+<div popover class="pv" id="pv-decl-NPComplete.mem_NP_iff" role="dialog" aria-labelledby="pv-decl-NPComplete.mem_NP_iff-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NPComplete.mem_NP_iff" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NPComplete.mem_NP_iff-h" tabindex="-1" autofocus><code>NPComplete.mem_NP_iff</code></h3>
+<p>When <code>B</code> is NP-complete, the problems in NP are exactly those that reduce to <code>B</code>.</p><pre class="plain stmt"><code>theorem NPComplete.mem_NP_iff {A B : DecisionProblem} (hB : NPComplete B) : A ∈ NP ↔ PolyTimeManyOneReduces A B :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><p><a href="#decl-NPComplete.mem_NP_iff">Full code, in step 4</a></p></div>
+<div popover class="pv" id="pv-decl-NPHard.of_reduces" role="dialog" aria-labelledby="pv-decl-NPHard.of_reduces-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NPHard.of_reduces" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NPHard.of_reduces-h" tabindex="-1" autofocus><code>NPHard.of_reduces</code></h3>
+<p>If an NP-hard problem reduces to <code>C</code>, then <code>C</code> is NP-hard. This is how most problems are shown to be hard.</p><pre class="plain stmt"><code>theorem NPHard.of_reduces {B C : DecisionProblem} (hB : NPHard B) (hBC : PolyTimeManyOneReduces B C) : NPHard C :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-NPHard" title="Lean definition: NPHard"><code>NPHard</code></button></p><p><a href="#decl-NPHard.of_reduces">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-decl-NPComplete.of_reduces" role="dialog" aria-labelledby="pv-decl-NPComplete.of_reduces-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-NPComplete.of_reduces" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-NPComplete.of_reduces-h" tabindex="-1" autofocus><code>NPComplete.of_reduces</code></h3>
+<p>If an NP-complete problem reduces to a problem <code>C</code> in NP, then <code>C</code> is NP-complete.</p><pre class="plain stmt"><code>theorem NPComplete.of_reduces {B C : DecisionProblem} (hB : NPComplete B) (hBC : PolyTimeManyOneReduces B C)
+    (hC : C ∈ NP) : NPComplete C :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><p><a href="#decl-NPComplete.of_reduces">Full code, in step 5</a></p></div>
+<div popover class="pv" id="pv-ref-paper-reduction-to-p" role="dialog" aria-labelledby="pv-ref-paper-reduction-to-p-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-reduction-to-p" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-reduction-to-p-h" tabindex="-1" autofocus>If B is easy, then A is easy</h3>
+
+<p>Another theorem of this site. If <math><mi>A</mi></math> reduces to <math><mi>B</mi></math>, and <math><mi>B</mi></math> is in P, then <math><mi>A</mi></math> is in P. Its proof puts two machines in a row and counts the time.</p><p><a href="https://lean.tlatoani.net/p/reduction-to-p/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-p-in-np" role="dialog" aria-labelledby="pv-ref-paper-p-in-np-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-p-in-np" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-p-in-np-h" tabindex="-1" autofocus>P lies inside NP</h3>
+
+<p>Another theorem of this site, and the easy direction. If you can find the answer yourself, you need no hint.</p><p><a href="https://lean.tlatoani.net/p/p-in-np/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-decl-np_complete_fast" role="dialog" aria-labelledby="pv-decl-np_complete_fast-h"><div class="pvbar"><span class="small">Lean lemma, proved here</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-decl-np_complete_fast" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-decl-np_complete_fast-h" tabindex="-1" autofocus><code>np_complete_fast</code></h3>
+<p><strong>If one NP-complete problem has a fast answer, then every problem in NP has one.</strong> <code>B</code> is a yes-or-no question about strings of bits. &quot;Fast&quot; means: one machine answers it in polynomial time, so <code>B</code> is in P. In NP are the questions for which each yes can be confirmed in polynomial time with a short extra string. <code>B</code> is NP-complete (<code>hB</code>): it is in NP, and every question in NP can be turned, in polynomial time, into a question of <code>B</code> with the same answer. Then: 1. <code>B</code> has a fast answer exactly when P and NP are equal, that is, when every problem in NP has a fast answer. 2. The problems in NP are exactly those that reduce to <code>B</code>. 3. If <code>B</code> reduces to a problem <code>C</code> in NP, then <code>C</code> is NP-complete too. So all of this holds for <code>C</code> as well. This is a fact from the textbooks, and it says &quot;if&quot;. It does not say whether <code>B</code> has a fast answer, and it does not say whether P and NP are equal: nobody knows. That an NP-complete problem exists is the theorem of Cook and Levin, which is not proved here. The three parts speak about any such problem, without giving one.</p><pre class="plain stmt"><code>theorem np_complete_fast {B : DecisionProblem} (hB : NPComplete B) :
+    (B ∈ P ↔ P = NP) ∧
+    (∀ A : DecisionProblem, A ∈ NP ↔ PolyTimeManyOneReduces A B) ∧
+    (∀ C ∈ NP, PolyTimeManyOneReduces B C → NPComplete C) :=</code></pre>
+<p class="small">It uses: <button type="button" class="ref code" popovertarget="pv-decl-NPComplete" title="Lean definition: NPComplete"><code>NPComplete</code></button></p><p><a href="#decl-np_complete_fast">Full code, in step 2</a></p></div>
+<div popover class="pv" id="pv-ref-paper-reduction-to-np" role="dialog" aria-labelledby="pv-ref-paper-reduction-to-np-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-reduction-to-np" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-reduction-to-np-h" tabindex="-1" autofocus>If a yes of B is quick to check, so is a yes of A</h3>
+
+<p>Another theorem of this site. If <math><mi>A</mi></math> reduces to <math><mi>B</mi></math>, and <math><mi>B</mi></math> is in NP, then <math><mi>A</mi></math> is in NP. Its proof builds a new checker, and cuts a hint that is too long.</p><p><a href="https://lean.tlatoani.net/p/reduction-to-np/" target="_blank" rel="noopener">Open the source on lean.tlatoani.net (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div>
+<div popover class="pv" id="pv-ref-paper-npc-test" role="dialog" aria-labelledby="pv-ref-paper-npc-test-h"><div class="pvbar"><span class="small">Paper or source</span>
+<button type="button" class="btn pin" hidden>Pin</button><button type="button" class="btn" popovertarget="pv-ref-paper-npc-test" popovertargetaction="hide">Close</button></div>
+<h3 id="pv-ref-paper-npc-test-h" tabindex="-1" autofocus>Why the condition is needed, in Lean</h3>
+
+<p>Our own file of tests. <code>emptyLanguage</code> is the question that always says no. It is in P and in NP, and <code>emptyLanguage_not_npComplete</code> says that it is not NP-complete. For this question the second and the third part are false. The file is not part of the proof.</p><p><a href="https://github.com/8007342/lean/blob/main/lean/LeanBoard/PNP/FastTest.lean" target="_blank" rel="noopener">Open the source on github.com (new tab)</a></p><p class="small">Summary written for this page, not a quotation.</p></div></section>
+</main><footer><p>Part of the <a href="/">Lean progress board</a>. <a href="https://github.com/8007342/lean">Source and history</a>.</p></footer>
+</body></html>
