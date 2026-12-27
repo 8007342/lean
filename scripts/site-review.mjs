@@ -238,7 +238,7 @@ function landing(items, f, g) {
 <ol><li>Read one theorem in words.</li>
 <li>Read its translation. We explain every part.</li>
 <li>Answer ${few === many ? word(few) : `${word(few)} ${many - few === 1 ? 'or' : 'to'} ${word(many)}`} questions: yes, no or not sure.</li></ol>
-<p><strong>What do the questions ask?</strong> Each one shows a part of the Lean text beside the same part in words, and asks if they agree. There is one question for each step of the statement, and one for each name that we had to define. The last two are about the whole claim and its source.${few === many ? '' : ` So a short statement has ${word(few)} questions. The longest has ${word(many)}, and ${word(longest.filter((c) => c.kind === 'definition').length)} of them are about names.`}</p>
+<p><strong>What do the questions ask?</strong> Each one shows a part of the Lean text beside the same part in words, and asks if they agree. A part is one step of the statement, or one step of a definition that it uses. The last two questions are about the whole claim and its source.${few === many ? '' : ` So a short statement has ${word(few)} questions. The longest has ${word(many)}, and ${word(longest.filter((c) => c.kind === 'definition').length)} of them are about definitions.`}</p>
 <p>You do not check the proof, and you do not need to know Lean. ${reading}</p>
 
 <h2>What is waiting</h2>
