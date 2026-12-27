@@ -199,6 +199,71 @@ theorem embedTM_step {K' : Type} [DecidableEq K'] [Fintype K']
           simpa [embedCfg, Option.map] using
             (embedTM_stepAux (Λ' := Λ') (σ' := σ') tm (tm.m l) v s' S T)
 
+private theorem iterate_bind_map {α β : Type} (f : α → Option α)
+    (g : β → Option β) (e : α → β)
+    (hstep : ∀ a, g (e a) = Option.map e (f a)) :
+    ∀ n x, (flip bind g)^[n] (Option.map e x) =
+      Option.map e ((flip bind f)^[n] x) := by
+  have hmap (x : Option α) :
+      (flip bind g) (Option.map e x) =
+        Option.map e ((flip bind f) x) := by
+    cases x with
+    | none => rfl
+    | some a =>
+        change g (e a) = Option.map e (f a)
+        exact hstep a
+  intro n
+  induction n with
+  | zero =>
+      intro x
+      rfl
+  | succ n ih =>
+      intro x
+      calc
+        (flip bind g)^[n.succ] (Option.map e x) =
+            (flip bind g) ((flip bind g)^[n] (Option.map e x)) := by
+              rw [Function.iterate_succ_apply']
+        _ = (flip bind g) (Option.map e ((flip bind f)^[n] x)) := by
+              rw [ih]
+        _ = Option.map e ((flip bind f) ((flip bind f)^[n] x)) :=
+              hmap _
+        _ = Option.map e ((flip bind f)^[n.succ] x) := by
+              exact congrArg (Option.map e)
+                (Function.iterate_succ_apply' (flip bind f) n x).symm
+
+def embedTM_evalsToInTime {K' : Type} [DecidableEq K'] [Fintype K']
+    {Γ' : K' → Type} {Λ' σ' : Type} [Fintype Λ'] [Fintype σ']
+    (tm : Turing.FinTM2) (k₀' : K') [Fintype (Γ' k₀')] (main' : Λ')
+    (initialState' : σ')
+    (prog : Λ' → Turing.TM2.Stmt (embedAlphabet tm Γ')
+      (tm.Λ ⊕ Λ') (tm.σ × σ'))
+    (s' : σ') (T : ∀ k, List (Γ' k))
+    {a : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ}
+    {b : Option (Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)} {m : ℕ}
+    (h : StateTransition.EvalsToInTime (Turing.FinTM2.step tm) a b m) :
+    StateTransition.EvalsToInTime
+      (Turing.FinTM2.step (embedTM tm k₀' main' initialState' prog))
+      (embedCfg (Λ' := Λ') (σ' := σ') a s' T)
+      (Option.map (fun c' => embedCfg (Λ' := Λ') (σ' := σ') c' s' T) b)
+      m := by
+  let e : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ →
+      Turing.TM2.Cfg (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ') :=
+    fun c => embedCfg (Λ' := Λ') (σ' := σ') c s' T
+  have hstep (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ) :
+      Turing.FinTM2.step (embedTM tm k₀' main' initialState' prog) (e c) =
+        Option.map e (Turing.FinTM2.step tm c) := by
+    exact embedTM_step tm k₀' main' initialState' prog c s' T
+  refine ⟨⟨h.toEvalsTo.steps, ?_⟩, h.steps_le_m⟩
+  have hiter := iterate_bind_map (Turing.FinTM2.step tm)
+    (Turing.FinTM2.step (embedTM tm k₀' main' initialState' prog))
+    e hstep h.toEvalsTo.steps (some a)
+  rw [h.toEvalsTo.evals_in_steps] at hiter
+  change (flip bind (Turing.FinTM2.step
+      (embedTM tm k₀' main' initialState' prog)))^[h.toEvalsTo.steps]
+      (some (embedCfg (Λ' := Λ') (σ' := σ') a s' T)) =
+    Option.map (fun c' => embedCfg (Λ' := Λ') (σ' := σ') c' s' T) b at hiter
+  exact hiter
+
 /-- Drains any finite input alphabet and halts with the chosen output bit. -/
 def constTM (α : Type) [Fintype α] (b : Bool) : Turing.FinTM2 where
   K := Bool
