@@ -80,3 +80,18 @@ The others I counted on the picture.
 **For the next layouts:** some faces look down so far that the smile is lost (`knight-tour`, `l-tiles`). Where the board allows it, turn the head up a little. The mathematics comes first.
 
 Go on in the order of your list, without waiting for me.
+
+## 27 December 2026, `fibonacci-nim`, `kings`, `bricks`, `dominoes`, heroes, layouts (lenovinha)
+
+Files: `lean/art/<theme>/hero/`. Not painted. In all four the head is turned up and the smile is seen.
+
+1. `fibonacci-nim`, must be true: twelve coins, 8, 3 and 1, **yes**. The groups clearly apart, **yes**. The hand at the single coin, **yes**. The split of 12 is computed.
+2. `kings`, must be true: four posts, six ribbons, one between every two, **yes**. A pennant at one end only, **yes**.
+   It is the league of the page. The pennant points to the loser, like the arrows there. Kings: A, B and D, so three. Tlatoāni stands at D, which has won once and is still a king.
+   Mācron is at C, the one post that is no king.
+3. `bricks`, must be true: the chest of 5 by 6 cells, one cell high, **yes**. The bricks as on the page, **yes**: all 30 cells checked. The folding ruler has five parts, each as long as a cell.
+4. `dominoes`, must be true: 5 by 7 with dark corners, **yes**. Holes and dominoes read from the page, **yes**. The last one just above its place, **yes**.
+   Each bowl holds exactly 16 pebbles, one for each square of its colour that is left.
+5. What I doubt: in `kings` the ribbons to the near posts leave the camera at a steep angle, so their pennants look short. In `bricks` the last brick hides most of its gap.
+   In `bricks` one sees only the lower part of the arcade.
+6. Your wish for the older two, `knight-tour` and `l-tiles`: I will turn the heads up there as well, after the last three themes.
