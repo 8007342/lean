@@ -166,3 +166,53 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 3. > "For 32 of them the same result, or a stronger one, is proved in Lean elsewhere. For two we found no other Lean proof."
    - **Why it is hard:** Same gap as `site/index.html`: `32 + 2 = 34` out of `47`, even though the breakdown list right underneath sums properly (`2 + 13 + 12 + 20 = 47`).
    - **Fix:** Add *"and for 13 we found partial proofs in Lean elsewhere"* so the sentence adds up to 47.
+
+---
+
+## 11. `site/millennium/navier-stokes/index.html`
+
+*(Note: `site/millennium/index.html` does not exist on `origin/main` `0979d017`; `site/millennium/` contains seven per-problem pages, so this reviews the Navier–Stokes page.)*
+
+1. > "Critics argue that the Lean proof does not follow the written proof faithfully (seen only in a summary), and that the method does not reach the case with no outside force."
+   - **Why it is hard:** `"(seen only in a summary)"` is ambiguous — does it mean this site only read a summary of the criticism, or the critics only read a summary of the proof?
+   - **Fix:** Clarify the subject: e.g., `"(as reported in a summary we read)"` or `"(critics saw only a summary)"`, whichever matches the source note.
+
+2. > "In the plane, a smooth flow can go on smoothly for ever . In the plane, a smooth periodic flow without outside force can go on smoothly for ever."
+   - **Why it is hard:** The link text and its description repeat almost the same sentence (as do several neighbouring rows in the list), giving a scanning reader little new information past the title.
+   - **Fix:** Trim the repeated clause and surface only what differs from the title (periodicity, no outside force, viscosity range).
+
+3. > "Clay wrote that the problem “has apparently been settled”, as Wikipedia quotes it."
+   - **Why it is hard:** Coming right after a paragraph about *two* different claims (OpenAI's forced C/D proof and Alpöge–Buckmaster's unverified unforced claim), the reader cannot tell which claim Clay's sentence refers to or when it was written.
+   - **Fix:** Add the date and state clearly which claim(s) the quote refers to.
+
+---
+
+## 12. `site/centilean/index.html`
+
+1. > "Iterative deepening becomes a growing budget per lemma; quiescence becomes attacking a lemma with cheap automation before estimating it; the transposition table becomes results kept by the hash of a statement."
+   - **Why it is hard:** Three specialized chess-engine terms are mapped inside one dense semicolon sentence with no definition for readers who have never built a game engine.
+   - **Fix:** Split into three short bullets that briefly gloss each chess term first (re-searching deeper, checking easy tactics before scoring, caching seen positions).
+
+2. > "CentiLEAN is CentiCOLON applied to the search for a proof: the obligations are lemmas, closing one means that Lean's kernel accepted it, and the record says what is proved, what is open, what turned out to be false, and what it cost."
+   - **Why it is hard:** Defines an unfamiliar name (`CentiLEAN`) via another unfamiliar name (`CentiCOLON`) plus `"obligations"` before giving the concrete idea.
+   - **Fix:** Lead with plain words (*"CentiLEAN tracks a proof search lemma by lemma"*) and mention CentiCOLON as the parent idea in a second clause.
+
+3. > "Our rule for giving up on a lemma counted refusals that were our own fault, and held back a proof that was right. Such refusals should not count as failed attempts."
+   - **Why it is hard:** `"refusals that were our own fault"` is vague — a reader cannot tell what failed (a harness bug? a wrong path? a timeout?) versus a genuinely invalid proof attempt.
+   - **Fix:** Give one concrete example in parentheses (e.g., a broken script or infrastructure error rather than an error in the proof itself).
+
+---
+
+## 13. `site/p/erdos-889-v0-gt-1/index.html`
+
+1. > "Suppose 2ᵐ + 1 = 3ᶜ. Since 32 divides 2ᵐ, 3ᶜ ≡ 1 (mod 32), which forces 8 to divide c. Then 5 divides 3ᶜ − 1 = 2ᵐ, which is impossible."
+   - **Why it is hard:** Two modular-arithmetic steps are skipped without a hint: why `3ᶜ ≡ 1 (mod 32)` forces `8 ∣ c`, and why `8 ∣ c` makes `5` divide `3ᶜ − 1`.
+   - **Fix:** Add brief reasons: *"the smallest positive power of 3 that is 1 mod 32 is 3⁸, so 8 divides c; and since 3⁴ = 81 ≡ 1 (mod 5), 5 divides 3⁸ − 1 and therefore 3ᶜ − 1."*
+
+2. > "For t ≥ 2, 2²ᵗ − 1 = (2ᵗ − 1)(2ᵗ + 1). Both factors are odd, greater than 1, and differ by 2, so they share no prime. Each gives a prime of its own."
+   - **Why it is hard:** Omits why two odd numbers differing by `2` share no prime factor (a common prime would divide `2`, impossible for odd numbers) and does not remind the reader that this is used at `k = 0`, where *every* prime factor of `n` is new.
+   - **Fix:** Add both one-line notes (*"a common prime would divide their difference 2"*, and *"used at `n = 2²ᵗ − 1`, where `k = 0` so both primes are new"*).
+
+3. > "One of n and n + 1 is even. If that even number is not a power of two, it has an odd prime factor besides 2. That gives two different primes, with k = 0 or k = 1."
+   - **Why it is hard:** For `k = 1`, it skips why both `2` and the odd prime are **new** (neither already divides `n`).
+   - **Fix:** Add *"for `k = 1`, consecutive numbers `n` and `n + 1` share no prime factor, so both primes are new."*
