@@ -46,7 +46,7 @@ export function colouring(n, k) {
 const H = Math.sqrt(3) / 2;
 /** Points in the plane, by the name in the data. */
 export const SHAPES = {
-  triangle: [[0, 0], [1, 0], [0.5, H]], square: [[0, 0], [1, 0], [1, 1], [0, 1]], row: [[0, 0], [1, 0], [2, 0], [3, 0]], rhombus: [[0, 0], [1, 0], [0.5, H], [1.5, H]],
+  pair: [[0, 0], [1, 0]], triangle: [[0, 0], [1, 0], [0.5, H]], square: [[0, 0], [1, 0], [1, 1], [0, 1]], row: [[0, 0], [1, 0], [2, 0], [3, 0]], rhombus: [[0, 0], [1, 0], [0.5, H], [1.5, H]],
   flat: [[0, 0], [12 / 13, 5 / 13], [24 / 13, 0], [12 / 13, -5 / 13]], hexagon: [[0, 0], ...upTo(6).map((i) => [Math.cos((i * Math.PI) / 3), Math.sin((i * Math.PI) / 3)])],
 };
 /** All pairs of different points with their distance; a distance is 1 if only rounding keeps it from 1. */
@@ -175,7 +175,7 @@ const TYPES = {
     if (show === 'below') {
       if (all.length !== 1) no('for below it needs one set');
       const [p] = all, c = ones(p); if (least(p) < 1 || !(c < 3 * p.length)) no('these points are too close, or against the theorem');
-      return [320, h, `${p.length} points with ${c} pairs at distance 1.`, drawn, `n = ${p.length} points in the plane. ${c} pairs, those with a full line, are at distance 1. Three times n is ${3 * p.length}, and ${c} is less. This is one example, not the proof.`];
+      return [320, h, `${p.length} points with ${c} ${c === 1 ? 'pair' : 'pairs'} at distance 1.`, drawn, `n = ${p.length} points in the plane. ${c === 1 ? '1 pair, the one with a full line, is' : `${c} pairs, those with a full line, are`} at distance 1. Three times n is ${3 * p.length}, and ${c} is less. This is one example, not the proof.`];
     }
     if (show === 'most') {
       const m = all[0].length; if (all.some((p) => p.length !== m || least(p) < 1)) no('all sets must have the same number of points, and no distance below 1');

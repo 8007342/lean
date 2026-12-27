@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import { LEVELS, around, bare, cardData, checkCards, common, find, longest, markLean, markMath, unasked } from './human-cards.mjs';
 import { FUNCTIONS, cardPicture, factors, interval, LAWS, lawAt, primesTo } from './human-pictures.mjs';
 import { guide, lean, signsIn, warning, TEMPLATE, FIELDS } from './site-review.mjs';
+import { ASKED, checkAll, checkExample, exampleNote, exampleRow, examples, testLine } from './human-examples.mjs';
 import { ROOT, contrast, esc, read } from './site-lib.mjs';
 
 const g = guide(), shared = common(), with3 = g.theorems.filter((t) => cardData(t.id));
@@ -358,4 +359,46 @@ test('the browser’s own Back button from the thanks page does not bring sent a
 });
 test('a browser that refuses to keep anything, or gives back nonsense, changes nothing else', () => {
   for (const tab of ['refused', FULL, memory({ 'human-needed': '{' })]) { const s = open(T, 'send', tab, { note: 'n' }); assert.equal(remarks(s), 'n'); write(s, 'more'); assert.equal(remarks(s), 'more'); assert.ok(s.take.textContent.includes('\nmore\n')); }
+});
+
+// ---- is there anything like this? ------------------------------------------------------------------------
+const TESTED = { kind: 'tested', words: 'Yes: take n = 5.', tests: [{ file: 'LeanBoard/Vacuity/NumberTheory.lean', at: 'theorem chi3_primitive' }] };
+test('every statement has an example or a reason, and each test is in its Lean file', () => {
+  const all = examples(), ids = g.theorems.map((t) => t.id), problems = JSON.parse(read('lean/problems.json')).problems;
+  assert.equal(ids.length, 30); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
+  assert.throws(() => checkAll([...ids, 'new-one']), /examples\.json: new-one has no entry/);
+  assert.throws(() => checkAll(ids.slice(1)), new RegExp(`${ids[0]}: there is no such statement`));
+  // The kinds are those of the table that was written with the tests.
+  const rows = new Map([...read('research/lean/vacuity.md').matchAll(/^\| `(\w+)` \|[^|]*\| ([^|]+?) \|/gm)].map((m) => [m[1], m[2]]));
+  assert.equal(rows.size, 30);
+  for (const p of problems.filter((x) => x.module)) { const said = rows.get(p.module); assert.equal(all[p.id].kind, /trivial/.test(said) ? 'trivial' : /^no test/.test(said) ? 'none' : 'tested', `${p.id}: ${said}`); }
+});
+
+test('an example that is wrong stops the build, and the message says why', () => {
+  const src = 'theorem ab : 1 = 1 := rfl\n\nexample : 2 = 2 := rfl\n\nexample :\n    3 = 3 := by simp [ab]\n';
+  assert.equal(testLine(src, 'theorem ab'), 1); assert.equal(testLine(src, 'example : 3 = 3'), 5);
+  for (const [at, why] of [['theorem a', /not the beginning|not in the Lean/], ['theorem b', /is not in the Lean/], ['example', /occurs 2 times/], ['2 = 2', /must begin with/], ['theorem', /must begin with/]]) assert.throws(() => testLine(src, at), why, at);
+  assert.throws(() => testLine('-- theorem ab', 'theorem ab'), /not the beginning/);
+  assert.equal(checkExample('x', TESTED).tests[0].line > 1, true);
+  for (const [change, why] of [[{ kind: 'maybe' }, /"kind" is maybe/], [{ words: '' }, /"words" is missing/], [{ words: 'Yes: $x$.' }, /plain text/], [{ words: 'Take 5.' }, /begin with “Yes”/], [{ kind: 'trivial' }, /begin with “Only”/],
+    [{ kind: 'none', words: 'This needs no test.' }, /names one/], [{ tests: [] }, /needs "tests"/], [{ words: `Yes: ${'a '.repeat(25)}.` }, /26 words/], [{ words: 'Yes. A. B. C.' }, /4 sentences/],
+    [{ tests: [{ file: 'LeanBoard/Vacuity/No.lean', at: 'theorem a' }] }, /there is no file/], [{ tests: [{ ...TESTED.tests[0], at: 'theorem chi4' }] }, /“theorem chi4” is not in the Lean/]]) assert.throws(() => checkExample('x', { ...TESTED, ...change }), why);
+});
+
+test('the example stands on the card of the whole claim and on the theorem page, and claims no more than it is', () => {
+  const all = examples(), flat = (s) => text(s).replace(/\s+/g, ' ');
+  for (const { t, c, m } of every) {
+    assert.equal(m.split('class="like"').length - 1, c.kind === 'whole' ? 1 : 0, `${t.id}, card ${c.n}`);
+    if (c.kind !== 'whole') continue;
+    const note = m.match(/<section class="like">[\s\S]*?<\/section>/)[0], x = checkExample(t.id, all[t.id]), row = read(`site/p/${t.id}/index.html`).match(new RegExp(`<h3>[^\\n]*${ASKED.replace('?', '\\?')}</h3>\\n([\\s\\S]*?)</li>`))?.[1];
+    assert.ok(row, `${t.id}: not on the theorem page`);
+    for (const s of [note, row]) {
+      assert.ok(flat(s).includes(flat(esc(x.words))), t.id); assert.equal((s.match(/#L\d+"/g) ?? []).length, x.tests.length);
+      for (const u of x.tests) assert.ok(new RegExp(`/blob/[0-9a-f]{40}/lean/${u.file.replaceAll('.', '\\.')}#L${u.line}"`).test(s), `${t.id}: ${u.at}`);
+    }
+    assert.match(note, /does not tell you if the Lean means/); assert.match(row, /not (?:by )?a person/); assert.match(row, /does not show that the statement means what its title says/);
+    assert.equal(note.includes('<figure'), !!x.picture, t.id); assert.ok(m.indexOf('class="like"') < m.indexOf('<section class="ask">'));
+  }
+  assert.equal(exampleRow('new-one'), ''); assert.throws(() => exampleNote('new-one', ''), /has no entry/);
+  assert.match(all['liouville-space'].words, /^Only constant functions/);
 });
