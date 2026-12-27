@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (55: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (56: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -3955,6 +3955,89 @@
     "steps": 9,
     "have": 3,
     "missing": 6
+   }
+  },
+  "bar-tiling": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "A square board of paving stones, sunk a hand deep into the courtyard floor.",
+   "time": "late-summer-evening-sun",
+   "light": "Low warm light from the side, so that the edges of the stones show.",
+   "colours": [
+    "plum",
+    "lilac grey",
+    "sandstone"
+   ],
+   "tlatoani": {
+    "wears": "Rolled-up sleeves and a mason’s apron.",
+    "holds": "A tally frame with four rows of beads."
+   },
+   "macron": {
+    "arm": "A flat lifting fork.",
+    "does": "Carries a long wooden bar over the board."
+   },
+   "together": "Mācron lays a bar on the board, first flat and then upright. Tlatoāni moves one bead in each of the four rows every time. At the end the four rows of beads do not fit the board.",
+   "metaphor": "The stones have four shades in diagonal stripes. A bar always covers one of each shade, and the tally frame says so. The board itself has more stones of one shade than of another.",
+   "may": [
+    "one board of 6 by 6 stones in four shades",
+    "loose wooden bars of four stones’ length",
+    "diagonal stripes",
+    "a tally frame with four rows of beads"
+   ],
+   "mayNot": [
+    "a finished tiling of the 6 by 6 board: that is what cannot be",
+    "a triangle of tiles in three colours (mathlib-sperner)",
+    "a net of cords (lattice-polygons)",
+    "ribbons or seed trays (erdos-835)",
+    "digits on the stones"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "lattice-polygons",
+    "erdos-835"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "sunken-stone-board",
+    "time": "late-summer-evening-sun",
+    "object": "bars-on-a-striped-board",
+    "tlatoani": "four-row-tally-frame",
+    "macron": "lifting-fork"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The striped board from a little above. A few bars lie on it, flat and upright. Some stones stay free, and no bar fits there. Mācron holds one more bar above the board, and Tlatoāni looks at the tally frame.",
+     "purpose": "The number of stones fits, and still the bars cannot cover the board.",
+     "mustBeTrue": "The board has 6 by 6 stones. The four shades follow each other in every row and in every column. Each bar covers four stones in a line and lies wholly on the board. No two bars overlap, and the board is not covered.",
+     "captionMust": "Every bar covers one stone of each shade."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Strips of stones, four stones wide, are pulled away from the board to the right and to the front. A small corner of 2 by 2 stones stays behind, and Tlatoāni kneels beside it.",
+     "purpose": "Only the corner that is left over matters.",
+     "mustBeTrue": "The corner has 2 by 2 stones, with two stones of one shade on its diagonal. The fourth shade is missing. One strip has 6 by 4 stones, the other 4 by 2."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The board of 6 by 6 squares. One colour after the other lights up, and its squares are counted: 9, 10, 9 and 8.",
+     "purpose": "The four colours are not equally frequent.",
+     "mustBeTrue": "Computed by the build as in tools/figures/bar-tiling-colours.lua. The counts are 9, 10, 9 and 8."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 4,
+    "missing": 3
    }
   },
   "p-in-np": {

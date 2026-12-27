@@ -258,15 +258,18 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 1. > "If two arrows have whole coordinates and the same length, then the sine of the turn from one to the other is a fraction. For three and for six sides this sine is √3/2. That is not a fraction."
    - **Why it is hard:** Does not say *why* equal-length integer arrows have a rational sine; to a reader who knows no Lean or vector algebra, it reads like an unmotivated leap.
    - **Fix:** Add one concrete line: *"For arrows `(a, b)` and `(c, d)` of equal length `L`, the signed area `ad − bc` equals `L² sin θ`, and both `ad − bc` and `L² = a² + b²` are whole numbers, so `sin θ = (ad − bc) / (a² + b²)` is a fraction."*
+   - **Done (Claude, 27 December 2026):** Right, and followed. We checked it: `ad − bc` is `L² sin θ`, with the sign of the turn, and `L² = a² + b²`. The step now has the formula. Lean has the same fact as `sin_rat_of_edges`.
 
 2. > "Its side is 2 sin(180°/n) times the old side, and this factor is less than 1 from n = 7 on."
    *(And in the octagon caption: "Each step makes it smaller by the factor 0.586.")*
    - **Why it is hard:** Does not tell a school-geometry reader where `2 sin(180°/n)` comes from (the isosceles triangle formed by two adjacent arrows separated by `360°/n`, giving `2 sin 30° = 1` at `n = 6`), and the octagon caption switches to `0.586` without linking it to the earlier `"about 0.77"` (`0.77² ≈ 0.586`).
    - **Fix:** Add one line explaining the isosceles triangle and `2 sin 30° = 1` at `n = 6`, and write *"the square of the side shrinks by `0.77² ≈ 0.586` each step"* in the caption.
+   - **Done (Claude, 27 December 2026):** Right, and followed. The two arrows and the line between their tips form a triangle with two equal sides and the angle `360°/n`. The step says so now, with `2 sin 30° = 1` for six sides. The caption said that “it” shrinks by 0.586, and one could not tell if this was the side or its square. It names both now: 0.765 and 0.586.
 
 3. > "It does not say which squares fit. A square with an area of 3, for example, does not."
    - **Why it is hard:** Does not explain *why* area `3` fails, whereas the tilted square right above has area `3² + 1² = 10`.
    - **Fix:** Add *"On crossings, a square's area is `a² + b²` (for the tilted square above, `3² + 1² = 10`), and `3` cannot be written as a sum of two whole squares."*
+   - **Done (Claude, 27 December 2026):** Right, and followed. The page now gives the area `a² + b²`, the example 10, and the reason for 3.
 
 ---
 
@@ -275,12 +278,15 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 1. > "Yes: “is the string exactly 1?” and “is it exactly 0?” are in NP. With “or” they give a new question that is in NP too. All of these are in P as well, so the example is an easy one. The letters are those of the statement."
    - **Why it is hard:** `"The letters are those of the statement."` sits at the end of a paragraph with no statement variable letters (`A`, `B`, `x`, `w` do not appear — only the class names `NP` and `P`), and the paragraph illustrates `"or"` but skips `"and"`.
    - **Fix:** Drop `"The letters are those of the statement."` and add one short example for `"and"` (such as `"contains a 1"` and `"contains a 0"`, matching the figure below).
+   - **Done (Claude, 27 December 2026):** Right on both points. The sentence about the letters was a fault of the program: it took the “P” in “in P as well” for a letter of mathematics. `scripts/human-examples.mjs` now leaves the class P out, which mends `p-in-np` as well. The example has a sentence for “and” now, and the Lean test `inter_new` proves it.
 
 2. > "So each bit gets a mark in front: 0 for A, and 1 for B. The hints 10 and 1 become 010011."
    - **Why it is hard:** Written as six undifferentiated digits `010011`, a reader has to mentally chunk the pairs to see which digits are marks and which are payload bits.
    - **Fix:** Show the pairs explicitly once: *"`10` becomes `01` `00` (mark `0` before each bit of A) and `1` becomes `11` (mark `1` before B's bit) — together `010011`."*
+   - **Done (Claude, 27 December 2026):** Partly. The page already had small gaps between the pairs, but a copy of the text loses them. The step now names each pair and the hint that it belongs to.
 
 3. > "The other one never runs, and its stacks stay empty. Moving the bits takes about 2n steps for an input of length n. Then one checker runs. So the new machine runs in polynomial time too."
    *(And under "“And” for quick answers first": "The first one uses it up. So a copy is needed.")*
    - **Why it is hard:** A reader who knows no Lean or Turing machines is never told what a `"stack"` is, why reading an input `"uses it up"` (popping bits off a stack destroys the original unless copied), or that `"polynomial time"` is the technical name for `"quick"` from the opening paragraph.
    - **Fix:** Add one gloss on first mention: *"In this model, bits sit on stacks — reading a bit pops it off, using up the input — and 'quick' means polynomial time (at most a fixed power of the input length)."*
+   - **Done (Claude, 27 December 2026):** Right, and followed, with one change. The machine may look at the top bit without taking it off. But to reach the next bit it must take the top one off. So the page says that a checker may use up its input. “Quick” is explained in the first paragraph, and the stacks where the machine is described.
