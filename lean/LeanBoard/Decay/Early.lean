@@ -12,11 +12,11 @@ without force that is smooth for all times before some `T > E / (2 ν³)` goes o
 **This does not settle the prize problem.** Nothing here says that a smooth solution lasts until `E / (2 ν³)`. The
 theorem says that a breakdown, if there is one, comes no later than that. The mathematics is Leray's (1934).
 
-"Smooth for all times before `T`" is `HalfOpenNavierStokesPeriodic ν T u₀ v p`: a smooth solution on `[0, T)`. Nothing is
-assumed at the time `T` itself, not even a bound near it.
+"Smooth for all times before `T`" is `HalfOpenNavierStokesPeriodic ν T u₀ v p`: a smooth solution on `[0, T)`. Nothing
+is assumed at the time `T` itself, not even a bound near it.
 
-Proof: friction takes `2 ν ∑ᵢ ∫ ‖∂ᵢ v‖²` per unit of time from the energy (`energy_balance`). If the steepness stayed above
-`ν²` until after `E / (2 ν³)`, more than the whole energy would be gone. So there is a slow moment. From there
+Proof: friction takes `2 ν ∑ᵢ ∫ ‖∂ᵢ v‖²` per unit of time from the energy (`energy_balance`). If the steepness stayed
+above `ν²` until after `E / (2 ν³)`, more than the whole energy would be gone. So there is a slow moment. From there
 `ns3d_slow_global` gives a solution for ever, and `glue_restart` joins the two.
 
 With `comes_to_rest` the time becomes much shorter for a fast start (`trouble_only_early_log`):
@@ -55,8 +55,8 @@ theorem integral_fderiv_sq_le_steepness {v : Space n → Space n} (hv : ContDiff
 
 /-! ### A slow moment -/
 
-/-- Friction cannot take more than there is: between `a` and `b` the steepness is at most `K` at some time, if the energy
-at the time `a`, for an observer with constant velocity `c`, is less than `2 ν K (b - a)`. -/
+/-- Friction cannot take more than there is: between `a` and `b` the steepness is at most `K` at some time, if the
+energy at the time `a`, for an observer with constant velocity `c`, is less than `2 ν K (b - a)`. -/
 theorem exists_slow_moment {nu T a b K : ℝ} {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ} (hnu : 0 < nu)
     (h : NSOn nu (Icc 0 T) v p) (ha : 0 ≤ a) (hab : a < b) (hbT : b ≤ T) (c : Space n)
     (hE : ∫ x in box n, ‖v x a - c‖ ^ 2 < 2 * nu * K * (b - a)) : ∃ s ∈ Icc a b, steepness (v · s) ≤ K := by
@@ -135,9 +135,9 @@ theorem trouble_only_early_of_wait {nu T a : ℝ} (hnu : 0 < nu) (ha : 0 ≤ a) 
 
 /-! ### The theorems -/
 
-/-- **Trouble can only come early.** Let `ν > 0`, and let `(v, p)` be a smooth periodic solution in space without force on
-`[0, T)`, with start `u₀`, where `T > (∫ ‖u₀‖²) / (2 ν³)`. Then there is a smooth periodic solution for all times
-`t ≥ 0`, in Clay's own sense, with the same start and the same velocity before `T`.
+/-- **Trouble can only come early.** Let `ν > 0`, and let `(v, p)` be a smooth periodic solution in space without force
+on `[0, T)`, with start `u₀`, where `T > (∫ ‖u₀‖²) / (2 ν³)`. Then there is a smooth periodic solution for all
+times `t ≥ 0`, in Clay's own sense, with the same start and the same velocity before `T`.
 
 This does not settle the prize problem: that a smooth solution lasts until `(∫ ‖u₀‖²) / (2 ν³)` is assumed, not proved. -/
 theorem trouble_only_early {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
@@ -157,8 +157,8 @@ theorem trouble_only_early {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space
   exact global_of_slow_moment hnu h ⟨hs.1, hs.2.trans_lt hb2⟩ hslow
 
 /-- **The same with a much earlier time for a fast start.** With `E' = ∫ ‖u₀ - mean‖²`, the time
-`(1 + log (max 1 (4 π² E' / ν²))) / (8 π² ν)` serves too. The mean velocity does not count, and the energy counts only by
-its logarithm. This does not settle the prize problem either. -/
+`(1 + log (max 1 (4 π² E' / ν²))) / (8 π² ν)` serves too. The mean velocity does not count, and the energy counts only
+by its logarithm. This does not settle the prize problem either. -/
 theorem trouble_only_early_log {nu T : ℝ} (hnu : 0 < nu) {u₀ : Space 3 → Space 3} {v : Space 3 → ℝ → Space 3}
     {p : Space 3 → ℝ → ℝ} (h : HalfOpenNavierStokesPeriodic nu T u₀ v p)
     (hT : (1 + Real.log (max 1 (4 * Real.pi ^ 2 * (∫ x in box 3, ‖u₀ x - ∫ y in box 3, u₀ y‖ ^ 2) / nu ^ 2))) /

@@ -5,8 +5,8 @@ import LeanBoard.Defs.PeriodicSolutionOn
 # Statement: a flow with friction comes to rest
 
 Trusted: this file's hash is in `lean/statements.lock`. Proofs go in `LeanBoard/Proofs/`.
-Known mathematics. Stated for this project, with the definitions of the Clay statements in every dimension and a set of
-times. This is not the prize problem: the solution is assumed here, and whether it always exists in space is not settled.
+Known mathematics. Stated for this project, with the definitions of the Clay statements in every dimension and a set
+of times. This is not the prize problem: the solution is assumed here, and whether it always exists in space is not settled.
 -/
 
 open Set MeasureTheory
