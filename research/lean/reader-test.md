@@ -250,3 +250,37 @@ For each page: the three hardest sentences for a first-time, non-specialist read
 3. > "OpenAI’s Lean statement of the rank part is called weakBSD. It says that the L-function has a continuation to the whole plane, and that its order at 1 is the rank. So the proof must supply the continuation too."
    - **Why it is hard:** Without knowing that the initial product for `L(s)` only converges for `Re(s) > 3/2`, a first-time reader cannot tell why `"a continuation to the whole plane"` is required just to evaluate `L(s)` at `s = 1`.
    - **Fix:** Add one clause: *"the starting formula for the L-function only converges to the right of `3/2`, so the statement first requires extending it smoothly (analytic continuation) to the whole complex plane — reaching `1` — and then equates its order of vanishing at `1` with the rank."*
+
+---
+
+## 16. `site/p/lattice-polygons/index.html` (at `0102f540`)
+
+1. > "If two arrows have whole coordinates and the same length, then the sine of the turn from one to the other is a fraction. For three and for six sides this sine is √3/2. That is not a fraction."
+   - **Why it is hard:** Does not say *why* equal-length integer arrows have a rational sine; to a reader who knows no Lean or vector algebra, it reads like an unmotivated leap.
+   - **Fix:** Add one concrete line: *"For arrows `(a, b)` and `(c, d)` of equal length `L`, the signed area `ad − bc` equals `L² sin θ`, and both `ad − bc` and `L² = a² + b²` are whole numbers, so `sin θ = (ad − bc) / (a² + b²)` is a fraction."*
+
+2. > "Its side is 2 sin(180°/n) times the old side, and this factor is less than 1 from n = 7 on."
+   *(And in the octagon caption: "Each step makes it smaller by the factor 0.586.")*
+   - **Why it is hard:** Does not tell a school-geometry reader where `2 sin(180°/n)` comes from (the isosceles triangle formed by two adjacent arrows separated by `360°/n`, giving `2 sin 30° = 1` at `n = 6`), and the octagon caption switches to `0.586` without linking it to the earlier `"about 0.77"` (`0.77² ≈ 0.586`).
+   - **Fix:** Add one line explaining the isosceles triangle and `2 sin 30° = 1` at `n = 6`, and write *"the square of the side shrinks by `0.77² ≈ 0.586` each step"* in the caption.
+
+3. > "It does not say which squares fit. A square with an area of 3, for example, does not."
+   - **Why it is hard:** Does not explain *why* area `3` fails, whereas the tilted square right above has area `3² + 1² = 10`.
+   - **Fix:** Add *"On crossings, a square's area is `a² + b²` (for the tilted square above, `3² + 1² = 10`), and `3` cannot be written as a sum of two whole squares."*
+
+---
+
+## 17. `site/p/np-union/index.html` (at `0102f540`)
+
+1. > "Yes: “is the string exactly 1?” and “is it exactly 0?” are in NP. With “or” they give a new question that is in NP too. All of these are in P as well, so the example is an easy one. The letters are those of the statement."
+   - **Why it is hard:** `"The letters are those of the statement."` sits at the end of a paragraph with no statement variable letters (`A`, `B`, `x`, `w` do not appear — only the class names `NP` and `P`), and the paragraph illustrates `"or"` but skips `"and"`.
+   - **Fix:** Drop `"The letters are those of the statement."` and add one short example for `"and"` (such as `"contains a 1"` and `"contains a 0"`, matching the figure below).
+
+2. > "So each bit gets a mark in front: 0 for A, and 1 for B. The hints 10 and 1 become 010011."
+   - **Why it is hard:** Written as six undifferentiated digits `010011`, a reader has to mentally chunk the pairs to see which digits are marks and which are payload bits.
+   - **Fix:** Show the pairs explicitly once: *"`10` becomes `01` `00` (mark `0` before each bit of A) and `1` becomes `11` (mark `1` before B's bit) — together `010011`."*
+
+3. > "The other one never runs, and its stacks stay empty. Moving the bits takes about 2n steps for an input of length n. Then one checker runs. So the new machine runs in polynomial time too."
+   *(And under "“And” for quick answers first": "The first one uses it up. So a copy is needed.")*
+   - **Why it is hard:** A reader who knows no Lean or Turing machines is never told what a `"stack"` is, why reading an input `"uses it up"` (popping bits off a stack destroys the original unless copied), or that `"polynomial time"` is the technical name for `"quick"` from the opening paragraph.
+   - **Fix:** Add one gloss on first mention: *"In this model, bits sit on stacks — reading a bit pops it off, using up the input — and 'quick' means polynomial time (at most a fixed power of the input length)."*
