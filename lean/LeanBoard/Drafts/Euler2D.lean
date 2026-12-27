@@ -16,7 +16,7 @@ that size on every `[0, T]` (`E5` to `E8`). The bound uses maxima only, so the c
 maximum of the vorticity.
 -/
 
-open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D
+open Set MeasureTheory Filter Topology ClayNavierStokes LeanBoard.NS3D LeanBoard.Euler2D
 open scoped ContDiff Laplacian
 
 namespace LeanBoard.Euler2D
@@ -109,8 +109,8 @@ theorem extend {S τ t₀ : ℝ} (ht₀ : t₀ ∈ Ico 0 S) (hS : S < t₀ + τ)
 
 /-- A slice of a solution is an allowed start. -/
 theorem slice {J : Set ℝ} {v : Space 2 → ℝ → Space 2} {p : Space 2 → ℝ → ℝ} (hv : NSOn 0 J v p) {t : ℝ} (ht : t ∈ J) :
-    InitialVelocityConditionPeriodic (v · t) :=
-  ⟨⟨(hv t ht).div_free, contDiffOn_univ.1 fun x _ => ContDiffWithinAt.comp (t := univ ×ˢ J)
+    InitialVelocityConditionPeriodic (v · t) := by
+  exact ⟨⟨(hv t ht).div_free, contDiffOn_univ.1 fun x _ => ContDiffWithinAt.comp (t := univ ×ˢ J)
     (g := fun z : Space 2 × ℝ => v z.1 z.2) (f := fun y : Space 2 => (y, t)) x ((hv t ht).vel x)
     (contDiff_id.prodMk contDiff_const).contDiffWithinAt fun _ _ => ⟨mem_univ _, ht⟩⟩, (hv t ht).per_v⟩
 
