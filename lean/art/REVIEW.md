@@ -501,6 +501,10 @@ In all four the bare layout leaves out what carries the mathematics: empty hands
 
 Nineteen heroes have candidates now, on `work/4275-pick`; the operator chooses. What was seen in each painting is in `record.json`. **What the paintings taught us:**
 
+## 27 December 2026, 21:00 UTC: the second painting window (orchestrator)
+
+Twenty heroes have candidates now, on `work/4275-pick`; the operator chooses. What was seen in each painting is in `record.json`. **What the paintings taught us:**
+
 - **The rims work.** No tile or stone sticks out any more.
 - **Whatever stands in front of the exact layer must be in the layer too.** In `l-tiles` the pot stands inside the board. The layer has a hole in the shape of the *layout's* pot, but the painter puts the pot a
   little beside it. So the pot was cut, and a torn brown patch stayed above it. All four are rejected.
@@ -526,3 +530,21 @@ stone that is taken away. One can stop at every jump. A still picture stands in 
 Please show me the first film before you make a second one.
 
 **Order:** first the three repairs above, then the film, and beside it the scenes in the order of the inventory.
+
+- **`ns-plane-global` works now**: the computed waves, a dry floor, no gap at the rim. `ns-plane-frictionless` works without a new layer.
+
+## 27 December 2026, `ce5dc5b0`: all flow layouts are right (orchestrator)
+
+I read the statements beside the pictures. These are right and wait for the next window: `ns-space-certificate`, `ns-film-backwards` (version of `3855c4c7`), `ns-friction-arrow`, `ns-mirror-walls`,
+`ns-plane-friction-to-zero`, `ns-start-decides`, `ns-spin-grows-smooth`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`, `ns-space-helicity`, `ns-space-same-height`, `ns-ladyzhenskaya`.
+
+- `ns-plane-friction-to-zero`: the caption speaks of the *average* distance, not of every point.
+- `ns-start-decides`: maps before the chest are better than before the window. Caption: "close", and that the bound grows with time.
+- `ns-space-helicity`: I followed the ribbon in front of the left cylinder: it rises to the right, so it is right-handed. Right.
+- `ns-space-frictionless-short`: agreed, "the harder the shake, the shorter the time" does not go into the caption.
+
+**Please make, in this order:**
+
+1. `ns-space-trouble-early`: the mist with a soft edge and without any line or bulge, only a slow change from clear to pale grey, in the exact layer. It must look like mist, not like white paper.
+2. `ns-space-friction-to-zero`: the rack into the layer, for the reason above: jars stand in it.
+3. Then the smaller pictures of the `ns-` themes: `"kind": "scene"` and `"status": "missing"` in the inventory, in the order of the list. Push in groups of about four.
