@@ -1,5 +1,5 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (64: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (65: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
  "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
@@ -4693,6 +4693,87 @@
     "steps": 12,
     "have": 7,
     "missing": 5
+   }
+  },
+  "dominoes": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The broad doorstep of the courtyard, with a square wooden tray on it that is painted in dark and light squares.",
+   "time": "first-sun",
+   "light": "The first low sun of the day comes in flat over the wall. Long soft shadows, and warm light on the edges of the dominoes.",
+   "colours": [
+    "pine green",
+    "cream",
+    "walnut brown"
+   ],
+   "tlatoani": {
+    "wears": "A pine green cardigan over her poncho.",
+    "holds": "Two small bowls, one with dark and one with light pebbles. Both hold the same number."
+   },
+   "macron": {
+    "arm": "A broad wooden spatula, as wide as the tray.",
+    "does": "Pushes the lower half of the tray two rows away, so that two new rows fit in."
+   },
+   "together": "Mācron opens a gap in the covered tray. Tlatoāni looks into her two bowls: as many dark as light pebbles. Then the new dominoes close the gap.",
+   "metaphor": "The tray is the board, and the holes in it are the missing squares. The bowls count dark and light squares. The gap is the main idea of the proof: two new rows keep a covered board covered.",
+   "may": [
+    "a tray in dark and light squares with one, two or three holes",
+    "plain wooden dominoes without dots",
+    "a gap of exactly two rows between two halves of the tray"
+   ],
+   "mayNot": [
+    "dominoes with dots or numbers",
+    "L-shaped slabs (l-tiles) or long bars (bar-tiling)",
+    "a domino over a hole, over the edge or at a slant",
+    "a full covering of a tray without two opposite corners",
+    "digits or letters on the tray"
+   ],
+   "neighbours": [
+    "bar-tiling",
+    "l-tiles",
+    "bricks"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "doorstep-with-a-tray",
+    "time": "first-sun",
+    "object": "dominoes-on-a-tray-with-holes",
+    "tlatoani": "two-pebble-bowls",
+    "macron": "broad-spatula"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The tray from above, at a slant, with three holes. Dominoes cover almost all of it. Mācron puts the last one down. Tlatoāni holds the two bowls side by side.",
+     "purpose": "With at most three missing squares, equal numbers are enough.",
+     "mustBeTrue": "The tray has 5 by 7 squares, and the corners are dark. The holes and the dominoes lie as on the right in lean/figures/dominoes-covered.html: 16 dominoes, and the last one is just above its place. Render the tray and the dominoes, do not paint them."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 8",
+     "scene": "A corner of the tray stands alone, with holes on both sides of it. Mācron holds a domino over it and does not know where to put it.",
+     "purpose": "A corner without neighbours cannot be covered.",
+     "mustBeTrue": "The tray has 4 by 6 squares. The holes are (0, 1), (1, 0), (1, 1) and (0, 2), row first, counted from 0. The corner (0, 0) is dark and free."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The covered tray opens along a line. Three dominoes break into halves. Each half slides together with a new square, and three new dominoes close the other columns.",
+     "purpose": "Two new rows keep a covered board covered.",
+     "mustBeTrue": "Computed as in tools/figures/dominoes_lib.lua, function insert. The board grows from 4 by 6 to 6 by 6, and its two holes move with their rows."
+    }
+   ],
+   "stepPictures": {
+    "steps": 11,
+    "have": 9,
+    "missing": 2
    }
   },
   "p-in-np": {
