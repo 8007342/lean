@@ -63,7 +63,7 @@ belongs to after having seen each page once.
 4. Every `mayNot` entry that names another theme's object names it with that theme's id.
 5. A new theme passes 1 to 4 before any picture of it is made.
 
-On 2026-12-27 the 47 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
+On 2026-12-27 the 59 themes pass rules 1, 2 and 3 (the nearest pair differs in exactly four slots), checked with `jq` on the JSON.
 
 **By a person**, once for each family when its pictures are chosen, and written down in `lean/art/distance-checks.json`
 (date, who, pictures, result): the chooser page shows the chosen pictures of the family and of all `neighbours` as thumbnails of
@@ -79,14 +79,14 @@ again in the quality of the new one is decision D2.
 | World | What it is | Themes |
 |---|---|---|
 | `gate` | The garden gate and what lies just outside it. The guided path and its first station. | example-exists-prime-ge, journey |
-| `bench` | The benches and the pond of the greenhouse. The four Erdős problems. | erdos-1084-easy-upper-d2, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
-| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner |
+| `bench` | The benches and the pond of the greenhouse. The five Erdős pages. | erdos-1084-easy-upper-d2, anning-erdos, erdos-835, erdos-889-v0-gt-1, erdos-269-infinite |
+| `courtyard` | The paved courtyard. Combinatorics and geometry. | loomis-whitney, mathlib-sperner, hidden-orchard-squares |
 | `hillside` | The garden hill. Mertens’ three theorems and Pólya–Vinogradov. | mertens-first, mertens-second, mertens-third, polya-vinogradov |
 | `wall` | The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function. | zeta-zeros-near-height, zeta-zero-free-region, zeta-classical-zero-free |
 | `grounds` | The quiet grounds: sand and still water. Inequalities and analysis. | ns-square-blowup, ns-ladyzhenskaya, ns-sobolev-six, liouville-space, smooth-extension |
-| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
+| `water` | The water workshop, its stream, its roof and its winter. The Navier–Stokes pages. | ns-scaling, ns-energy-cancellation, ns-periodic-uniqueness, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, ns-clay-definitions, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height |
 | `workshop` | The old workshop of wood and brass. Fermat’s equations. | fermat-right-triangle, schur-fermat-mod-p |
-| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p |
+| `post-room` | The post room of the greenhouse. Computation. | p-in-np, reduction-to-p, reduction-to-np |
 | `greenhouse` | The main greenhouse. Pages about the site itself. | home, human-needed, findings, graph, centilean |
 | `study` | The greenhouse study. Fermat’s margin. | fermat-margin |
 | `lookout` | The lookout at the edge of the garden. The Millennium problems, which lie outside it. | millennium |
@@ -113,6 +113,15 @@ again in the quality of the new one is decision D2.
 | ns-space-continuation | The mill channel: a narrow stone channel with a wooden sluice gate and a level mark on the wall. (afternoon) | A level staff with one painted band. | A crank handle. | sluice-and-level-band | ns-energy-cancellation, ns-space-short-time, smooth-extension |
 | ns-space-spin | The roof terrace above the water workshop, with three pinwheels on a rail and wide sky. (before-rain) | A ribbon on a stick, which shows the wind. | A small pinwheel of its own. | three-pinwheels | ns-enstrophy-plane, ns-scaling, polya-vinogradov |
 | ns-space-slow | The kitchen shelf of the workshop: a jar of honey, a wooden dipper, a small oil lamp. (lamp-evening) | A wooden honey dipper. | A tiny spoon. | honey-jar | fermat-margin, ns-space-short-time, p-in-np |
+| ns-comes-to-rest | The long glass corridor of the water workshop, with rails in the floor for a small tea trolley. (late-afternoon) | A long wooden stirring stick, just lifted out of the tea. | A little brass metronome. | tea-glass-on-a-trolley | ns-enstrophy-plane, ns-space-slow, ns-plane-global |
+| ns-space-trouble-early | A long straight canal behind the water workshop, with mist over its first stretch. (clearing-morning) | A long boat pole, laid across the knees and not in use. | A small bell. | striped-post-at-the-edge-of-mist | ns-space-continuation, ns-comes-to-rest, liouville-space |
+| ns-space-certificate | A long tiled trough on the terrace of the water workshop, with a brass rail above the water. (blue-hour) | The cord that draws the lamp along the rail. | A wire hoop on a handle. | lamp-on-a-rail-and-paper-boat | ns-space-trouble-early, ns-plane-friction-to-zero, ns-space-slow |
+| ns-plane-max-spin | A shallow warm pool in the bath house, with a floor of small square tiles. (snowy-noon) | A slate with one chalk line: the highest reading so far. | A long thermometer. | warm-patch-in-a-pool | ns-enstrophy-plane, ns-space-spin, ns-plane-global |
+| ns-film-backwards | A dark room beside the bath house, with a white wall and a lantern that throws pictures on it. (film-night) | A strip of film against the light, with three pictures on it. | A small crank. | film-strip-and-lantern | ns-comes-to-rest, ns-plane-frictionless, ns-space-helicity |
+| ns-friction-arrow | A bare hill top with a row of windsocks, above the bath house. (steady-wind-day) | A closed film can under one arm. | A small wind vane. | row-of-windsocks | ns-film-backwards, ns-comes-to-rest, ns-plane-max-spin |
+| ns-start-decides | A small weather hut on a slope, with a wide window. (front-coming-in) | A weather map drawn on glass, against the window. | A small wind meter with three cups. | two-glass-weather-maps | ns-periodic-uniqueness, ns-plane-frictionless, ns-friction-arrow |
+| ns-spin-grows-smooth | The felt maker’s corner beside the bath house, with a long low table. (quiet-forenoon) | A striped scarf, pulled long between both hands. | A flat wooden pusher. | sliding-felt-strips | ns-plane-max-spin, ns-space-same-height, ns-space-spin |
+| ns-mirror-walls | The inner court of the bath house, with one square basin sunk into the floor, seen from a gallery above. (windless-evening) | A sheet of paper folded once, with half a leaf cut out at the fold. | A small sieve full of flower petals. | two-petal-whirls | ns-space-helicity, ns-start-decides, ns-energy-cancellation |
 | ns-plane-frictionless | The garden pond, frozen flat, with a smooth curling stone and curved traces on the ice. (winter-morning) | A second curling stone, by its handle. | A small ice brush. | curling-stone-on-ice | ns-space-frictionless-short, ns-plane-global, liouville-space |
 | ns-space-frictionless-short | The window sill of the workshop in winter, with a snow globe on it and frost on the pane. (winter-dusk) | The snow globe, in both hands, just set down. | A padded mitten. | two-snow-globes | ns-space-short-time, ns-plane-frictionless, ns-space-slow |
 | ns-clay-definitions | The tile bench of the water workshop: a wooden box with four equal compartments, and five test tiles on a tray. (noon) | A tray with five plain test tiles. | A rubber stamp without letters. | four-compartment-box | ns-periodic-uniqueness, polya-vinogradov, mathlib-sperner |
@@ -121,13 +130,16 @@ again in the quality of the new one is decision D2.
 | liouville-space | The still lake at the far end of the grounds, with a row of posts in the water and a short pier. (dawn) | A spirit level, laid on the pier rail. | A fishing float on a line. | ringed-posts | ns-plane-global, ns-plane-frictionless, zeta-zeros-near-height |
 | smooth-extension | A bend of the gravel walk in the grounds, crossed by one chalk line. (afternoon) | A chalk line reel. | A small gravel roller. | walk-across-a-chalk-line | example-exists-prime-ge, ns-space-continuation, zeta-zero-free-region |
 | erdos-1084-easy-upper-d2 | The pot bench in the greenhouse: a wide workbench with round terracotta pots. (sunny-morning) | A short stick exactly one pot wide: the unit. | A lifting clamp. | ring-of-pots | erdos-835, ns-scaling, ns-ladyzhenskaya |
+| anning-erdos | A long gravel strip beside the greenhouse wall, where young vines are tied to pegs. (fresh-forenoon) | A measuring chain with links of equal length. | A small wooden mallet. | pegs-in-one-row | erdos-1084-easy-upper-d2, erdos-269-infinite, hidden-orchard-squares |
 | erdos-835 | The ribbon table in the greenhouse: seed trays in a row and a rack of ribbon spools. (afternoon) | The rack of spools, with one peg empty. | A ribbon threader. | ribboned-seed-trays | mertens-third, mathlib-sperner, erdos-1084-easy-upper-d2 |
 | erdos-889-v0-gt-1 | The greenhouse pond, crossed by a row of flat stepping stones. (noon) | A sorting tray with small compartments, one kind of seed in each. | A basket. | seeds-on-stones | example-exists-prime-ge, ns-energy-cancellation, mertens-third |
 | erdos-269-infinite | The long packing table at the bright end of the greenhouse, with a row of open crates. (late-morning) | A glass jar, in which the drops of light gather. | A crate hook. | nested-crates-and-drops | mertens-third, ns-space-slow, loomis-whitney |
 | loomis-whitney | A corner of the courtyard where three white boards meet: two walls and the floor. (lantern-evening) | A lantern on a pole. | A stick of charcoal. | body-and-three-shadows | erdos-269-infinite, mathlib-sperner, ns-sobolev-six |
 | mathlib-sperner | The mosaic floor in the middle of the courtyard: one big triangle of small triangular tiles. (noon) | A bag with corner studs in three colours. | A spool of white thread. | three-colour-triangle | erdos-835, ns-clay-definitions, fermat-right-triangle |
+| hidden-orchard-squares | The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps. (bare-branch-morning) | A long sighting cord, stretched from the eye to a tree. | A clip with small tags. | four-tagged-trees | mathlib-sperner, loomis-whitney, anning-erdos |
 | p-in-np | The sorting desk of the greenhouse post room, under a wall of pigeonholes. (lamp-evening) | A sealed envelope: the certificate. | A bead frame. | sealed-envelope-and-beads | reduction-to-p, ns-periodic-uniqueness, ns-space-slow |
 | reduction-to-p | The counter for foreign letters in the greenhouse post room: two small desks side by side, joined by a slide of polished wood. (rainy-morning) | A white card with three pressed flowers on it: the question. | A brass punch. | flower-card-and-punched-strip | p-in-np, fermat-margin, erdos-835 |
+| reduction-to-np | The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood. (windy-afternoon) | One end of a long paper ribbon with pressed dots on it: the certificate. | A pair of paper scissors. | ribbon-and-brass-mark | reduction-to-p, p-in-np, loomis-whitney |
 | fermat-right-triangle | The carpenter’s corner of the old workshop: a bench with wooden set squares hung in order of size. (morning) | One square slate tile. | A try square. | shrinking-set-squares | fermat-margin, mathlib-sperner, schur-fermat-mod-p |
 | schur-fermat-mod-p | The clock corner of the old workshop: a bench with clock faces that have marks and no digits. (lamp-evening) | Three threads, red, blue and green. | A winding key. | threaded-clock-face | polya-vinogradov, fermat-right-triangle, mathlib-sperner |
 | journey | The garden gate itself, with a map table beside it: a low table on which the whole garden is laid out as a model. (early-morning) | The gate, held open. | A small signal flag. | map-table | home, example-exists-prime-ge, millennium |
@@ -149,17 +161,17 @@ The metaphor, what may and may not appear, and how the two act together are in t
 
 | Kind | Exists | To remake | Missing |
 |---|---|---|---|
-| hero | 30 | 2 | 27 |
+| hero | 30 | 2 | 39 |
 | loop | 0 | 0 | 12 |
-| motion | 0 | 0 | 40 |
-| scene | 0 | 0 | 56 |
+| motion | 0 | 0 | 52 |
+| scene | 0 | 0 | 68 |
 | station | 0 | 0 | 8 |
 
-Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. Small step graphs missing on the 39 pages of the board: 137 of 178 steps.
+Rendered pictures missing: 115. Loops missing: 12. Stepped pictures missing: 52. Small step graphs missing on the 51 pages of the board: 200 of 257 steps.
 
 **Theorem pages without any rendered art today** (their hero is missing):
 
-18: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p.
+30: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time, ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, p-in-np, fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height, reduction-to-p, reduction-to-np.
 
 **Every item**, by theme. `E` exists (hq: the present pipeline; old: before it), `R` remake, `M` missing.
 
@@ -236,6 +248,33 @@ Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. 
 | ns-space-slow | scene-1 | scene | M | step 2 | Friction wins: below a certain size, what friction takes away is more than what the flow can add. |
 | ns-space-slow | scene-2 | scene | M | step 6 | How small is the bound: the start must be this small, and the theorem is silent about anything larger. |
 | ns-space-slow | motion | motion | M | step 2 | Below the dot the steepness can only fall. |
+| ns-comes-to-rest | hero | hero | M | top | Left alone, the stirring fades, and the mean motion goes on. |
+| ns-comes-to-rest | scene-1 | scene | M | step 1 | Friction stops the differences and not the common motion. |
+| ns-comes-to-rest | motion | motion | M | step 4 | The same share goes away in the same time. |
+| ns-space-trouble-early | hero | hero | M | top | Past a certain time nothing can go wrong. Before it, the theorem is silent. |
+| ns-space-trouble-early | scene-1 | scene | M | step 2 | The energy is a budget. It runs out, so a slow moment has to come. |
+| ns-space-trouble-early | motion | motion | M | step 2 | A slow moment comes before the budget is used up. |
+| ns-space-certificate | hero | hero | M | top | We know the way of the lamp. The boat stays near it, so we know enough about the boat. |
+| ns-space-certificate | scene-1 | scene | M | step 3 | The bound grows with time, and it must stay below a limit. |
+| ns-space-certificate | motion | motion | M | step 3 | The curve stays below the limit until it is late enough. |
+| ns-plane-max-spin | hero | hero | M | top | The hottest spot only cools. |
+| ns-plane-max-spin | scene-1 | scene | M | step 5 | At one place it can get warmer, when warmth arrives from elsewhere. |
+| ns-plane-max-spin | motion | motion | M | step 5 | All values stay in the band, and the dot goes from the lowest value to the highest. |
+| ns-film-backwards | hero | hero | M | top | The same film, in both directions. |
+| ns-film-backwards | scene-1 | scene | M | step 4 | The velocity has to turn as well. |
+| ns-film-backwards | motion | motion | M | step 4 | Both directions obey the equations. |
+| ns-friction-arrow | hero | hero | M | top | The only flow that can run both ways. |
+| ns-friction-arrow | scene-1 | scene | M | step 3 | Friction uses up what is stirred. |
+| ns-friction-arrow | motion | motion | M | step 3 | Backwards the rule is broken at once. |
+| ns-start-decides | hero | hero | M | top | Two starts that are almost the same. |
+| ns-start-decides | scene-1 | scene | M | step 4 | The distance grows with time. |
+| ns-start-decides | motion | motion | M | step 4 | A smaller error takes longer. |
+| ns-spin-grows-smooth | hero | hero | M | top | Thinner and thinner, and nothing tears. |
+| ns-spin-grows-smooth | scene-1 | scene | M | step 2 | Sliding makes the stripes thin. |
+| ns-spin-grows-smooth | motion | motion | M | step 4 | The spin grows and has a value at every time. |
+| ns-mirror-walls | hero | hero | M | top | Two halves that stay each other’s mirror picture, and no wall between them. |
+| ns-mirror-walls | scene-1 | scene | M | step 5 | This wall lets the water slide. A real one holds it. |
+| ns-mirror-walls | motion | motion | M | step 4 | The closer to the wall, the less the arrow points across. |
 | ns-plane-frictionless | hero | hero | M | top | In the plane a smooth flow can go on for ever, even without friction. |
 | ns-plane-frictionless | scene-1 | scene | M | step 2 | The flow carries its spin along: the value does not change on the way. |
 | ns-plane-frictionless | scene-2 | scene | M | step 4 | Fast growth, but no infinity: a double exponential is steep and has a value at every time. |
@@ -265,6 +304,9 @@ Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. 
 | erdos-1084-easy-upper-d2 | scene-1 | scene | M | step 2 | Cut “upwards” into three slices of 60 degrees. |
 | erdos-1084-easy-upper-d2 | scene-2 | scene | M | step 3 | Two arrows in one slice end too close together. |
 | erdos-1084-easy-upper-d2 | motion | motion | M | step 6 | Count the pairs and compare with 3n. |
+| anning-erdos | hero | hero | M | top | Infinitely many points with whole distances stand in one row. A few points need not. |
+| anning-erdos | scene-1 | scene | M | step 3 | Three pegs that are not in one row leave room for only a few more. |
+| anning-erdos | motion | motion | M | step 3 | Each pair of differences has at most two points. |
 | erdos-835 | hero | hero | E old | top | One colour too few. |
 | erdos-835 | scene-1 | scene | M | step 1 | One colour class is a Steiner system: every smaller set lies in exactly one tray of that colour. |
 | erdos-835 | scene-2 | scene | M | step 6 | Each standard case is refuted by a finite search: long, and it ends. |
@@ -283,6 +325,9 @@ Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. 
 | mathlib-sperner | scene-1 | scene | M | step 2 | Count doors: a tile with all colours has exactly one, any other has none or two. |
 | mathlib-sperner | loop | loop | M | step 4 | The door walk: you cannot be trapped, so you arrive. |
 | mathlib-sperner | motion | motion | M | step 4 | Change the colours, keep the rule: the count stays odd. |
+| hidden-orchard-squares | hero | hero | M | top | Four trees that cannot be seen from the corner, although the orchard is open. |
+| hidden-orchard-squares | scene-1 | scene | M | step 2 | Every tree gets its own prime. |
+| hidden-orchard-squares | motion | motion | M | step 5 | For each tree of the square you can check the tree in front of it. |
 | p-in-np | hero | hero | M | top | What is quick to answer is quick to check. |
 | p-in-np | scene-1 | scene | M | step 2 | A machine inside a machine: the checker runs the answering machine as a part of itself. |
 | p-in-np | scene-2 | scene | M | step 6 | Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it. |
@@ -291,6 +336,9 @@ Rendered pictures missing: 91. Loops missing: 12. Stepped pictures missing: 40. 
 | reduction-to-p | hero | hero | M | top | Translate, then ask: two quick machines in a row are one quick machine. |
 | reduction-to-p | scene-1 | scene | M | step 3 | In each step a machine writes at most a fixed number of symbols. So a quick translator cannot write an enormous text. |
 | reduction-to-p | motion | motion | M | step 4 | The second machine counts its time in the length of the translated question. |
+| reduction-to-np | hero | hero | M | top | A hint that is too long is cut to the length that counts. |
+| reduction-to-np | scene-1 | scene | M | step 4 | A short hint is not changed. A long one is cut. |
+| reduction-to-np | motion | motion | M | step 3 | How a machine that cannot count cuts a word: with one mark for each symbol. |
 | fermat-right-triangle | hero | hero | M | top | No right triangle with whole sides has a square for its area. |
 | fermat-right-triangle | scene-1 | scene | M | step 1 | Make x and y coprime: divide out what the sides share, and the shape stays. |
 | fermat-right-triangle | loop | loop | M | step 4 | The descent: each step gives a strictly smaller whole number, and that cannot go on. |

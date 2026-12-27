@@ -364,16 +364,37 @@ test('a browser that refuses to keep anything, or gives back nonsense, changes n
   for (const tab of ['refused', FULL, memory({ 'human-needed': '{' })]) { const s = open(T, 'send', tab, { note: 'n' }); assert.equal(remarks(s), 'n'); write(s, 'more'); assert.equal(remarks(s), 'more'); assert.ok(s.take.textContent.includes('\nmore\n')); }
 });
 
+test('the source card on early trouble names the earlier Lean proof for flows that repeat, before the one for all of space', () => {
+  const { explain } = JSON.parse(read('lean/human/ns-space-trouble-early.json')).cards.at(-1);
+  assert.match(explain, /For flows that repeat, a Lean proof was there before ours: Toromi, by Adam Hyland, .* viscosity 1 and mean velocity 0\..* Tau Ceti/);
+});
+
+test('the source card on coming to rest names the earlier Lean proof for flows in space, and what it rests on', () => {
+  const { explain } = JSON.parse(read('lean/human/ns-comes-to-rest.json')).cards.at(-1);
+  assert.match(explain, /For flows in space, a Lean proof was there before ours: A pulso, by Adam Hyland, of 26 December 2026\. .* viscosity 1 and mean velocity 0\..* balance of the energy in the project Toromi, by the same author, of 10 December 2026\..* theorem-b/);
+});
+
+/** Must the source card name a Lean proof by others? Yes if our own page says that one exists, or that one was there before ours. */
+const earlier = (e) => ['exists', 'stronger'].includes(e?.formal) || /\bbefore (?:us|ours)\b/.test(e?.text ?? '');
+/** Does a sentence of the text speak of a Lean proof by others? “The Lean asks for more” and “our Lean” do not. */
+const namesOne = (explain) => explain.split(/(?<=[.?!])\s+/).some((s) => /\bLean\b/.test(s) && /\b(?:pro(?:of|ofs|ve|ves|ved)|project)\b/.test(s) && /\bbefore (?:us|ours)\b|\bprojects?\b|\bcollection\b|\bMathlib\b/.test(s));
+test('if our page names an earlier Lean proof, the source card does so too', () => {
+  for (const no of ['The Lean definitions come from a public collection by Google DeepMind.', 'We have not read the paper. Our Lean says “at least 3”.', 'We rely on that project.']) assert.equal(namesOne(no), false, no);
+  assert.equal(earlier({ formal: 'none' }), false); assert.equal(earlier({ formal: 'part', text: 'Tau Ceti proved this in Lean before us.' }), true);
+  const all = JSON.parse(read('lean/problems.json')).problems.filter((p) => p.module && earlier(p.elsewhere)); assert.ok(all.length > 30);
+  assert.deepEqual(all.filter((p) => !namesOne(cardData(p.id).cards.at(-1).explain)).map((p) => p.id), []);
+});
+
 // ---- is there anything like this? ------------------------------------------------------------------------
 const TESTED = { kind: 'tested', words: 'Yes: take n = 5.', tests: [{ file: 'LeanBoard/Vacuity/NumberTheory.lean', at: 'theorem chi3_primitive' }] };
 test('every statement has an example or a reason, and each test is in its Lean file', () => {
   const all = examples(), ids = g.theorems.map((t) => t.id), problems = JSON.parse(read('lean/problems.json')).problems;
-  assert.equal(ids.length, 39); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
+  assert.equal(ids.length, 51); assert.deepEqual(Object.keys(all).sort(), problems.filter((p) => p.module).map((p) => p.id).sort()); checkAll(ids);
   assert.throws(() => checkAll([...ids, 'new-one']), /examples\.json: new-one has no entry/);
   assert.throws(() => checkAll(ids.slice(1)), new RegExp(`${ids[0]}: there is no such statement`));
   // The kinds are those of the table that was written with the tests.
   const rows = new Map([...read('research/lean/vacuity.md').matchAll(/^\| `(\w+)` \|[^|]*\| ([^|]+?) \|/gm)].map((m) => [m[1], m[2]]));
-  assert.equal(rows.size, 39);
+  assert.equal(rows.size, 51);
   for (const p of problems.filter((x) => x.module)) { const said = rows.get(p.module); assert.equal(all[p.id].kind, /trivial/.test(said) ? 'trivial' : /^no test/.test(said) ? 'none' : 'tested', `${p.id}: ${said}`); }
 });
 

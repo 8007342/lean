@@ -172,6 +172,8 @@ void main() {
     await t.pumpWidget(LeanBoardApp(board: loadAsset()));
     expect(find.text('Lean progress board'), findsOneWidget);
     await t.scrollUntilVisible(find.textContaining('Erdős 835'), 200);
+    await t.ensureVisible(find.textContaining('Erdős 835')); // built is not yet in view: the list grows
+    await t.pumpAndSettle();
     await t.tap(find.textContaining('Erdős 835'));
     await t.pumpAndSettle();
     expect(find.byType(Math), findsOneWidget);

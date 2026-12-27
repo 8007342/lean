@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { cardData } from './human-cards.mjs';
 import { cardPicture } from './human-pictures.mjs';
-import { RULES, firstBit, hasOne, reductions } from './pictures/reductions.mjs';
+import { RULES, accepted, firstBit, hasOne, reductions } from './pictures/reductions.mjs';
 import { guide, lean } from './site-review.mjs';
 
 const drawn = guide().theorems.flatMap((t) => { const d = cardData(t.id), code = d && lean(t.id); return (d?.cards ?? []).flatMap((c, i) => [c.picture].flat().filter((p) => p && Object.hasOwn(reductions, p.type)).map((p) => ({ id: t.id, n: i + 1, p, text: c.lean.from === 'statement' ? code.claim : code.defs.find((x) => x.name === c.lean.from).body }))); })
@@ -24,8 +24,15 @@ test('a condition in one direction only is refused', () => {
   const x = of('reduce', 'right'); assert.throws(() => cardPicture(x.p, x.text.replace('↔', '→')), /not in this Lean/); assert.throws(() => cardPicture({ type: 'reduce', show: 'rule' }, x.text.replace('∃ f : List Bool → List Bool', '')), /not in this Lean/);
   const r = of('rewrite'); assert.throws(() => cardPicture({ type: 'rewrite', input: '111' }, r.text), /must change/); assert.throws(() => cardPicture({ type: 'rewrite', input: '2' }, r.text), /two to five bits/);
 });
-test('the direction is read from the Lean', () => {
-  const { text, p, svg } = of('ways'); assert.match(svg, /A reduces to B\. If B is in P, the theorem says that A is in P\./);
+test('the certificates in the picture are the divisors, and one string has none', () => {
+  assert.deepEqual([accepted('1100'), accepted('1101'), accepted('1'), accepted('')], [[2, 3, 4, 6], [], [], []]);
+  const { p, text, svg } = of('carry'); assert.match(svg, /= 3, and 12 = 3 · 4: accepted/); assert.match(svg, /no number from 2 to 12 divides 13/);
+  for (const [a, b] of [['Reduces A B', 'Reduces B A'], ['A ∈ NP', 'A ∈ P']]) assert.throws(() => cardPicture(p, text.replace(a, b)), /not in this Lean/);
+});
+test('the direction and the class are read from the Lean', () => {
+  const np = drawn.find((x) => x.p.type === 'ways' && x.id === 'reduction-to-np'); assert.match(np.svg, /If B is in NP, the theorem says that A is in NP\. If only A is in NP, it says nothing about B\./); assert.doesNotMatch(np.svg, /in P\b/);
+  assert.throws(() => cardPicture(np.p, np.text.replace(': A ∈ NP', ': A ∈ P')), /not in this Lean/);
+  const { text, p, svg } = drawn.find((x) => x.p.type === 'ways' && x.id === 'reduction-to-p'); assert.match(svg, /A reduces to B\. If B is in P, the theorem says that A is in P\./);
   assert.match(cardPicture(p, text.replace('Reduces A B', 'Reduces B A')), /B reduces to A\. If B is in P, the theorem says that A is in P\./, 'a wrong Lean gives another picture');
   assert.throws(() => cardPicture(p, text.replace(': A ∈ P', ': B ∈ P')), /must differ/);
 });

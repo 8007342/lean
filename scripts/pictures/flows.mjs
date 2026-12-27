@@ -188,8 +188,8 @@ function matrix({ a }, lean) {
 }
 
 // ---- time from 0 on -----------------------------------------------------------------------------------
-/** Is time 0 in? Read from the Lean itself: “t ≥ 0” and “Ici 0” hold it, “t > 0” does not, and “v x 0 =” is about time 0 alone. */
-export const zeroIn = (s) => (/≥ 0|Ici 0/.test(s) ? 'in' : /> 0/.test(s) ? 'out' : /\bx 0 =/.test(s) ? 'only' : null);
+/** Is time 0 in? Read from the Lean itself: “t ≥ 0” and “Ici 0” hold it, “t > 0” does not, and “v x 0 =” is about time 0 alone. Clay’s solutions are for all t ≥ 0. */
+export const zeroIn = (s) => (/≥ 0|Ici 0|NavierStokesExistenceAndSmoothness/.test(s) ? 'in' : /> 0/.test(s) ? 'out' : /\bx 0 =/.test(s) ? 'only' : null);
 /** A set of times in the Lean: `Icc 0 T` with its end, `Ico 0 T` without it, or a set `J` that can be any. Else null. */
 export function timesIn(s) {
   const m = s.match(/\b(Icc|Ico) 0 (T'?)(?![\w'])/);

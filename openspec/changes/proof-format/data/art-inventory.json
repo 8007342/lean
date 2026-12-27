@@ -1,6 +1,6 @@
 {
- "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (39: the 38 of the measured commit, and reduction-to-p) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
- "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and reduction-to-p",
+ "about": "Themes and the inventory of pictures and animations for the Proof Format (openspec/changes/proof-format). One theme for each theorem page (51: the 38 of the measured commit, and those added later) and for 8 other pages. Read design/06-art.md and design/07-themes.md first. Schema: art-inventory.schema.json in this folder. When the change is built this file moves to lean/art/inventory.json.",
+ "measured": "2026-12-27, at commit 1a7d4b75 (38 theorems), and the theorems added later",
  "kinds": {
   "hero": "Rendered art, 1600 × 1000. The main picture of a page.",
   "scene": "Rendered art, 1200 × 750. A picture inside a proof, at one step.",
@@ -28,7 +28,7 @@
  },
  "worlds": {
   "gate": "The garden gate and what lies just outside it. The guided path and its first station.",
-  "bench": "The benches and the pond of the greenhouse. The four Erdős problems.",
+  "bench": "The benches and the pond of the greenhouse. The five Erdős pages.",
   "courtyard": "The paved courtyard. Combinatorics and geometry.",
   "hillside": "The garden hill. Mertens’ three theorems and Pólya–Vinogradov.",
   "wall": "The far end of the garden: the tall wall, the lamp pole, the long flower bed. The zeta function.",
@@ -1172,9 +1172,9 @@
      "kind": "hero",
      "status": "missing",
      "where": "top",
-     "scene": "Seen from a little above: a whirl in the shallow basin, marked by yellow leaves in a spiral that winds inward. The paddle wheel floats near the middle. Mācron holds its string, Tlatoāni drops a leaf.",
+     "scene": "Seen from a little above: a whirl in the shallow basin, marked by yellow leaves that go round on closed rings, one ring inside the other. The paddle wheel floats near the middle. Mācron holds its string, Tlatoāni has just laid a leaf on the outer ring.",
      "purpose": "In the plane the total spin never grows.",
-     "mustBeTrue": "One whirl. The water is shallow: the tiles show through everywhere. Nothing in the picture stirs the water."
+     "mustBeTrue": "One whirl. The leaves lie on closed rings, not on a spiral: no water drains away in the middle, and none wells up. The water is shallow: the tiles show through everywhere. Nothing in the picture stirs the water."
     },
     {
      "id": "scene-1",
@@ -1668,6 +1668,744 @@
    "stepPictures": {
     "steps": 6,
     "have": 0,
+    "missing": 6
+   }
+  },
+  "ns-comes-to-rest": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The long glass corridor of the water workshop, with rails in the floor for a small tea trolley.",
+   "time": "late-afternoon",
+   "light": "Low sun through a row of tall panes, even stripes of light on the floor.",
+   "colours": [
+    "tea amber",
+    "rail brass",
+    "pane green"
+   ],
+   "tlatoani": {
+    "wears": "The tunic with the sleeves rolled up.",
+    "holds": "A long wooden stirring stick, just lifted out of the tea."
+   },
+   "macron": {
+    "arm": "A little brass metronome.",
+    "does": "Sits on the trolley and beats equal times."
+   },
+   "together": "Tlatoāni has stirred the tea once and walks beside the trolley. Mācron beats the time. At each beat the swirl is weaker by the same share, and the trolley rolls on at the same speed.",
+   "metaphor": "The swirl in the glass is the stirring, the flow without its mean. The trolley is the mean wind: friction inside the tea never slows it. The equal beats are the clock of the theorem.",
+   "may": [
+    "one tall tea glass with one swirl",
+    "a trolley on straight rails",
+    "the metronome",
+    "one stirring stick, out of the tea"
+   ],
+   "mayNot": [
+    "a round basin or floating leaves (ns-enstrophy-plane)",
+    "a honey jar or a spoon (ns-space-slow)",
+    "tea that spills or foams",
+    "a second stir while the glass comes to rest: nobody pushes from outside",
+    "a trolley that brakes or speeds up"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-slow",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "glass-corridor",
+    "time": "late-afternoon",
+    "object": "tea-glass-on-a-trolley",
+    "tlatoani": "stirring-stick",
+    "macron": "metronome"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The trolley rolls along the corridor with one tall tea glass on it. Fine streaks in the tea show a wide, weak swirl. Tlatoāni walks beside it and holds the stick up, dripping. Mācron sits next to the glass with its metronome.",
+     "purpose": "Left alone, the stirring fades, and the mean motion goes on.",
+     "mustBeTrue": "One glass, one swirl, a calm surface. The stick is out of the tea. The trolley stands on straight rails.",
+     "captionMust": "That the flow stays smooth is assumed."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 1",
+     "scene": "The same trolley, seen from the side at two places of the corridor. In the first the tea swirls, in the second it is flat. The trolley is the same.",
+     "purpose": "Friction stops the differences and not the common motion.",
+     "mustBeTrue": "Two moments of one trolley, one glass in each. The second surface is flat. No stick in the glass."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact layers: the wave sin(2πy) at the times 0, T, 2T and 3T, with T = ln 2/(8π²ν). Beside it a bar with what is left: 1, 1/2, 1/4, 1/8.",
+     "purpose": "The same share goes away in the same time.",
+     "mustBeTrue": "Computed by the build from the formula in RestTest.lean. The height of the wave is multiplied by 1/√2 from one frame to the next."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
+   }
+  },
+  "ns-space-trouble-early": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A long straight canal behind the water workshop, with mist over its first stretch.",
+   "time": "clearing-morning",
+   "light": "White mist on the left, and clear low sun on the right.",
+   "colours": [
+    "mist white",
+    "canal slate",
+    "post red"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a light rain cape, open.",
+    "holds": "A long boat pole, laid across the knees and not in use."
+   },
+   "macron": {
+    "arm": "A small bell.",
+    "does": "Sits at the bow and rings once, as the boat passes the post."
+   },
+   "together": "The two drift in a flat boat that nobody pushes. They have come out of the mist and pass a red-and-white post. Behind the post the canal is clear as far as one can see.",
+   "metaphor": "The mist is the time about which the theorem says nothing. The post stands at the time that the energy and the friction decide. A boat that passes the post has clear water for ever. The boat has only the push of the start, and friction uses it up.",
+   "may": [
+    "one flat boat",
+    "one red-and-white post",
+    "mist before the post only",
+    "one small bell"
+   ],
+   "mayNot": [
+    "rocks, a waterfall or a wreck in the mist: the theorem does not say that anything is there",
+    "a clear view through the mist: the theorem does not say that nothing is there",
+    "a sluice or a crank (ns-space-continuation)",
+    "an engine, a sail or a pushing pole"
+   ],
+   "neighbours": [
+    "ns-space-continuation",
+    "ns-comes-to-rest",
+    "liouville-space"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "mist-canal",
+    "time": "clearing-morning",
+    "object": "striped-post-at-the-edge-of-mist",
+    "tlatoani": "resting-boat-pole",
+    "macron": "boat-bell"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Seen from the bank: the canal runs from white mist on the left to clear air on the right. The striped post stands where the mist ends. The flat boat has just passed it. Mācron rings the bell, and Tlatoāni looks ahead.",
+     "purpose": "Past a certain time nothing can go wrong. Before it, the theorem is silent.",
+     "mustBeTrue": "The mist ends at the post. Nothing can be seen in the mist. The water after the post is smooth. The pole is not in the water.",
+     "captionMust": "What happens before that time is not settled."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "On the boat: a glass jar with a small hole stands on the planks, and water drips from it into a bowl. It is nearly empty. Mācron looks at the level.",
+     "purpose": "The energy is a budget. It runs out, so a slow moment has to come.",
+     "mustBeTrue": "One jar and one hole. Nobody fills the jar. The level is low and not zero."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "The energy of the sliding layers for ν = 1 and E = 0.1, and the line that falls from E to 0 at E/(2ν³). A dot moves along the curve and stops where the total steepness is ν².",
+     "purpose": "A slow moment comes before the budget is used up.",
+     "mustBeTrue": "Computed by the build from the formula in RestTest.lean. The dot stops at t = ln(4π²E)/(8π²), about 0.0174, before 0.05."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
+   }
+  },
+  "ns-space-certificate": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A long tiled trough on the terrace of the water workshop, with a brass rail above the water.",
+   "time": "blue-hour",
+   "light": "Deep blue sky, and one small warm lamp that hangs from the rail.",
+   "colours": [
+    "evening blue",
+    "brass",
+    "paper white"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a knitted shawl.",
+    "holds": "The cord that draws the lamp along the rail."
+   },
+   "macron": {
+    "arm": "A wire hoop on a handle.",
+    "does": "Walks beside the trough and holds the hoop flat above the water, around the paper boat."
+   },
+   "together": "Tlatoāni draws the lamp slowly along the rail. In the water below, a paper boat drifts by itself. Mācron keeps the hoop under the lamp, and the boat stays inside the hoop.",
+   "metaphor": "The lamp on the rail is the approximate flow: we know its way, because we made it. The paper boat is the exact flow, which nobody steers. The hoop is the bound on the distance. It has to be wider further along, and it may not be wider than the trough.",
+   "may": [
+    "one lamp on one brass rail",
+    "one paper boat without a sail",
+    "one round hoop above the water",
+    "a trough with straight tiled walls"
+   ],
+   "mayNot": [
+    "the boat outside the hoop or touching the wall",
+    "a string between the lamp and the boat: nothing pulls the exact flow",
+    "a seal, a stamp or a diploma: the certificate is an inequality",
+    "many boats: the theorem is about one start at a time",
+    "the cork boat of another page, or a boat with people (ns-space-trouble-early)"
+   ],
+   "neighbours": [
+    "ns-space-trouble-early",
+    "ns-plane-friction-to-zero",
+    "ns-space-slow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "railed-trough",
+    "time": "blue-hour",
+    "object": "lamp-on-a-rail-and-paper-boat",
+    "tlatoani": "lamp-cord",
+    "macron": "wire-hoop"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The trough from the side at blue hour. The lamp hangs from the rail. The paper boat floats almost under it, a little to one side. Mācron holds the hoop flat above the water, and the boat is inside it.",
+     "purpose": "We know the way of the lamp. The boat stays near it, so we know enough about the boat.",
+     "mustBeTrue": "One lamp, one boat, one hoop. The boat is inside the hoop and not exactly under the lamp. Nothing ties the boat to the lamp.",
+     "captionMust": "This is about one start at a time."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three hoops lie side by side on the tiles, from narrow to wide. The widest is still narrower than the trough beside them.",
+     "purpose": "The bound grows with time, and it must stay below a limit.",
+     "mustBeTrue": "Three hoops, in order of size. Each is narrower than the trough."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The barrier of the three crossed waves of strength 1. A dot runs along the curve to the time 0.1. A dashed line at 16 is the limit, and a mark at 0.064 is the last time at which this flow could break down.",
+     "purpose": "The curve stays below the limit until it is late enough.",
+     "mustBeTrue": "Computed by the build from the formula in Example.lean. The dot ends at about 12.8, below 16."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "ns-plane-max-spin": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A shallow warm pool in the bath house, with a floor of small square tiles.",
+   "time": "snowy-noon",
+   "light": "White light from a round window in the roof, with snow on the glass, and thin steam.",
+   "colours": [
+    "ember red",
+    "steam white",
+    "tile blue"
+   ],
+   "tlatoani": {
+    "wears": "The tunic with rolled sleeves and a bath cloth over one shoulder.",
+    "holds": "A slate with one chalk line: the highest reading so far."
+   },
+   "macron": {
+    "arm": "A long thermometer.",
+    "does": "Dips the thermometer into the warmest patch and calls out the reading."
+   },
+   "together": "Mācron measures the warmest patch again and again. Tlatoāni compares it with the chalk line. The line never has to move up.",
+   "metaphor": "The warmth is the spin. The warm patch drifts, and its edges grow soft. Nobody pours in hot water: nothing pushes the flow from outside. So no reading is ever above the first one.",
+   "may": [
+    "one warm patch, shown as red light in the water",
+    "one long thermometer",
+    "one slate with one chalk line",
+    "steam"
+   ],
+   "mayNot": [
+    "a fire, a tap or a kettle: nothing adds warmth",
+    "deep water: this is the plane",
+    "a paddle wheel or yellow leaves (ns-enstrophy-plane)",
+    "pinwheels (ns-space-spin)",
+    "a chalk line with an arrow that points up"
+   ],
+   "neighbours": [
+    "ns-enstrophy-plane",
+    "ns-space-spin",
+    "ns-plane-global"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "bath-house-pool",
+    "time": "snowy-noon",
+    "object": "warm-patch-in-a-pool",
+    "tlatoani": "slate-with-chalk-line",
+    "macron": "long-thermometer"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The pool from a little above. One patch of the water glows red, strongest in its middle, with soft edges. Mācron holds the thermometer into the middle of it. Tlatoāni kneels at the edge with the slate. The reading is a little below the chalk line.",
+     "purpose": "The hottest spot only cools.",
+     "mustBeTrue": "One warm patch, strongest in the middle. The water is shallow, and the tiles show through. Nothing in the picture heats the water. The reading is not above the line.",
+     "captionMust": "This is about the plane. In space it is false."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Tlatoāni holds one finger into a cool corner of the pool. The warm patch drifts towards it.",
+     "purpose": "At one place it can get warmer, when warmth arrives from elsewhere.",
+     "mustBeTrue": "The patch comes nearer to the finger, and is not hotter than before."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The spin across the layers of an exact flow with viscosity 1/100, carried by a wind of speed 1, from the time 0 to 1/2. Two dashed lines at 2π and −2π. A dot stays at the left edge.",
+     "purpose": "All values stay in the band, and the dot goes from the lowest value to the highest.",
+     "mustBeTrue": "Computed by the build from the formula in tools/figures/ns-plane-max-spin-drift.lua. The greatest value falls from 6.28 to 5.16."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "ns-film-backwards": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A dark room beside the bath house, with a white wall and a lantern that throws pictures on it.",
+   "time": "film-night",
+   "light": "Only the lantern beam, with dust in it, and the pale picture on the wall.",
+   "colours": [
+    "slate grey",
+    "lantern cream",
+    "silver"
+   ],
+   "tlatoani": {
+    "wears": "A long grey coat with the collar turned up.",
+    "holds": "A strip of film against the light, with three pictures on it."
+   },
+   "macron": {
+    "arm": "A small crank.",
+    "does": "Turns the crank of the lantern, first one way and then the other."
+   },
+   "together": "Mācron runs the strip forwards, then backwards. Tlatoāni looks at the wall and cannot say which way was the right one.",
+   "metaphor": "The strip is the flow, and the crank is time. Without friction both directions show a flow that obeys the equations. The room says nothing about how to start such a flow by hand.",
+   "may": [
+    "one strip of film with three pictures of a wave",
+    "one lantern with one crank",
+    "a wave on the wall",
+    "an empty bench"
+   ],
+   "mayNot": [
+    "a cup of tea or a glass that breaks: these have friction or are no fluid",
+    "a clock with an arrow in one direction",
+    "a hand mirror (ns-space-helicity)",
+    "letters or numbers on the film"
+   ],
+   "neighbours": [
+    "ns-comes-to-rest",
+    "ns-plane-frictionless",
+    "ns-space-helicity"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "lantern-room",
+    "time": "film-night",
+    "object": "film-strip-and-lantern",
+    "tlatoani": "film-strip",
+    "macron": "lantern-crank"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The dark room from the side. The lantern throws a smooth wave on the wall. Mācron has the crank in his hand. Tlatoāni holds the end of the strip against the beam and compares it with the wall.",
+     "purpose": "The same film, in both directions.",
+     "mustBeTrue": "The three pictures on the strip show the same wave, moved along a little each time. Nothing on the wall shows which way the film runs.",
+     "captionMust": "This is about flows without friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two strips lie side by side on the bench. On the second one the pictures come in the opposite order, and each wave is turned upside down.",
+     "purpose": "The velocity has to turn as well.",
+     "mustBeTrue": "The second strip is the first in the opposite order, with each wave turned upside down."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The exact flow of the figure, forwards from the time 0 to 1/4, and then the film run backwards.",
+     "purpose": "Both directions obey the equations.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-film-backwards-strips.lua. Backwards, the wave is turned upside down and moves to the left."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
+   }
+  },
+  "ns-friction-arrow": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A bare hill top with a row of windsocks, above the bath house.",
+   "time": "steady-wind-day",
+   "light": "High thin cloud, soft light, one even wind.",
+   "colours": [
+    "umber",
+    "sand",
+    "pale sky"
+   ],
+   "tlatoani": {
+    "wears": "A long umber coat, pressed flat by the wind.",
+    "holds": "A closed film can under one arm."
+   },
+   "macron": {
+    "arm": "A small wind vane.",
+    "does": "Points with the wind and does not move."
+   },
+   "together": "Mācron’s vane and all the windsocks point the same way. Tlatoāni has brought the one film that can be shown in both directions.",
+   "metaphor": "The windsocks are the one flow that is left: the same velocity at every place and at every time. Everything that is stirred would come to rest, and its film could run only one way.",
+   "may": [
+    "one row of equal windsocks, all pointing the same way",
+    "one closed film can",
+    "one bowl of water, already still"
+   ],
+   "mayNot": [
+    "leaves or dust that whirl: they would be stirred",
+    "a sandglass or a clock",
+    "a film strip in a lantern (ns-film-backwards)",
+    "letters or numbers on the can"
+   ],
+   "neighbours": [
+    "ns-film-backwards",
+    "ns-comes-to-rest",
+    "ns-plane-max-spin"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "windsock-hill",
+    "time": "steady-wind-day",
+    "object": "row-of-windsocks",
+    "tlatoani": "film-can",
+    "macron": "wind-vane"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The hill top from the side. Seven windsocks stand in a row, full, all level and all pointing to the right. Tlatoāni walks along them with the film can. Mācron’s vane points the same way.",
+     "purpose": "The only flow that can run both ways.",
+     "mustBeTrue": "All windsocks have the same direction and the same fullness. Nothing whirls.",
+     "captionMust": "This is about flows with friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three bowls on the grass, from left to right: stirred strongly, stirred weakly, still. Mācron stands at the still one.",
+     "purpose": "Friction uses up what is stirred.",
+     "mustBeTrue": "From left to right there is less and less stirred."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The curve of the figure is drawn from left to right. Then the film runs backwards, and the curve rises above the dashed one.",
+     "purpose": "Backwards the rule is broken at once.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-friction-arrow-both-ways.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 1,
+    "missing": 6
+   }
+  },
+  "ns-start-decides": {
+   "page": "theorem",
+   "world": "water",
+   "place": "A small weather hut on a slope, with a wide window.",
+   "time": "front-coming-in",
+   "light": "Low sun under a dark front, and one desk lamp.",
+   "colours": [
+    "violet",
+    "brass",
+    "rain grey"
+   ],
+   "tlatoani": {
+    "wears": "A violet rain cape with a hood.",
+    "holds": "A weather map drawn on glass, against the window."
+   },
+   "macron": {
+    "arm": "A small wind meter with three cups.",
+    "does": "Holds the cups into the wind for the measurement of this morning."
+   },
+   "together": "Tlatoāni lays one glass map on another. Mācron has made both measurements of the morning, and they differ by a hair.",
+   "metaphor": "The two maps are the two flows. On the first pair the lines nearly cover each other. On later pairs they part. The weather is a picture only: the theorem is about the equations of a simple fluid.",
+   "may": [
+    "pairs of glass maps with smooth curves",
+    "one window with a front in the distance",
+    "one desk lamp"
+   ],
+   "mayNot": [
+    "lightning or a destroyed hut: nothing here is about danger",
+    "a butterfly: that picture belongs to another equation",
+    "maps that agree again later",
+    "letters, numbers or real coast lines on the maps"
+   ],
+   "neighbours": [
+    "ns-periodic-uniqueness",
+    "ns-plane-frictionless",
+    "ns-friction-arrow"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "weather-hut",
+    "time": "front-coming-in",
+    "object": "two-glass-weather-maps",
+    "tlatoani": "glass-map",
+    "macron": "cup-wind-meter"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "Inside the hut. Tlatoāni holds two glass maps on top of each other against the window. The curves on them nearly cover each other. Mācron stands at the open door with the wind meter.",
+     "purpose": "Two starts that are almost the same.",
+     "mustBeTrue": "The curves on the two maps are close everywhere, but not equal.",
+     "captionMust": "The weather is only a picture here. Both flows are given."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Three pairs of glass maps lean on a shelf. The curves nearly cover each other on the first pair, differ a little on the second, and part clearly on the third.",
+     "purpose": "The distance grows with time.",
+     "mustBeTrue": "From the first pair to the third the curves are farther and farther apart."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The two exact flows of the figure side by side, for a drift of 1/4 and then of 1/8, with their distance as a curve.",
+     "purpose": "A smaller error takes longer.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-start-decides-later.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 1,
+    "missing": 5
+   }
+  },
+  "ns-spin-grows-smooth": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The felt maker’s corner beside the bath house, with a long low table.",
+   "time": "quiet-forenoon",
+   "light": "Even white light from a high window.",
+   "colours": [
+    "magenta",
+    "undyed wool",
+    "charcoal"
+   ],
+   "tlatoani": {
+    "wears": "A felt coat with thin magenta stripes.",
+    "holds": "A striped scarf, pulled long between both hands."
+   },
+   "macron": {
+    "arm": "A flat wooden pusher.",
+    "does": "Pushes the felt strips along the table, each by its own amount."
+   },
+   "together": "Mācron slides the strips, and the painted stripes get thinner. Tlatoāni counts them and looks for a tear. There is none.",
+   "metaphor": "The strips are the layers, and the painted stripes are the rising and the sinking water. Sliding makes the stripes thin, and nothing tears. Felt can tear in the end, and this flow cannot: the picture stops there.",
+   "may": [
+    "one row of felt strips side by side, with stripes painted across them",
+    "one striped scarf",
+    "one flat pusher"
+   ],
+   "mayNot": [
+    "a torn cloth: nothing breaks here",
+    "a storm or a whirl with one centre",
+    "a thermometer (ns-plane-max-spin)",
+    "letters or numbers on the felt"
+   ],
+   "neighbours": [
+    "ns-plane-max-spin",
+    "ns-space-same-height",
+    "ns-space-spin"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "felt-makers-corner",
+    "time": "quiet-forenoon",
+    "object": "sliding-felt-strips",
+    "tlatoani": "striped-scarf",
+    "macron": "flat-pusher"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The long table from above and from the side. The felt strips are shifted against each other like a wave, and the painted stripes run across them, thin and close. Tlatoāni pulls the scarf long. Mācron pushes one strip.",
+     "purpose": "Thinner and thinner, and nothing tears.",
+     "mustBeTrue": "The stripes go on without a gap from strip to strip. Nothing is torn.",
+     "captionMust": "This is one flow, without friction."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Three small tables in a row with the same felt. On the first the strips are even, on the second shifted a little, on the third shifted much.",
+     "purpose": "Sliding makes the stripes thin.",
+     "mustBeTrue": "The strips have the same length on all three tables. The painted stripes are thinnest on the third."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The three squares of the figure as one moving picture, from the time 0 to 3, with the greatest spin as a rising line beside it.",
+     "purpose": "The spin grows and has a value at every time.",
+     "mustBeTrue": "Computed by the build from the formulas in tools/figures/ns-spin-grows-smooth-stripes.lua and ns-spin-grows-smooth-line.lua."
+    }
+   ],
+   "stepPictures": {
+    "steps": 6,
+    "have": 2,
+    "missing": 4
+   }
+  },
+  "ns-mirror-walls": {
+   "page": "theorem",
+   "world": "water",
+   "place": "The inner court of the bath house, with one square basin sunk into the floor, seen from a gallery above.",
+   "time": "windless-evening",
+   "light": "Low amber light through arches, with long soft shadows.",
+   "colours": [
+    "leaf green",
+    "sandstone",
+    "amber"
+   ],
+   "tlatoani": {
+    "wears": "A plain green cloak with one straight seam down the middle.",
+    "holds": "A sheet of paper folded once, with half a leaf cut out at the fold."
+   },
+   "macron": {
+    "arm": "A small sieve full of flower petals.",
+    "does": "Lets petals fall on both sides of the middle of the basin."
+   },
+   "together": "Mācron drops the petals, and they go round in two whirls beside each other. Tlatoāni unfolds the paper and compares its two halves with the two whirls.",
+   "metaphor": "The petals show the flow. The paper is the mirror symmetry of the start. The clear line between the whirls is the wall, and nothing stands there. The picture shows the motion, and not the path of each drop: that part is not proved.",
+   "may": [
+    "one square basin with two whirls of petals beside each other",
+    "one folded paper with a leaf cut out",
+    "one small sieve"
+   ],
+   "mayNot": [
+    "a glass pane, a plank or a net between the whirls: the wall is not built",
+    "a mirror of glass (ns-space-helicity)",
+    "petals at rest along the line: the wall lets the water slide",
+    "a round basin (ns-enstrophy-plane)",
+    "letters or numbers on the floor"
+   ],
+   "neighbours": [
+    "ns-space-helicity",
+    "ns-start-decides",
+    "ns-energy-cancellation"
+   ],
+   "signature": {
+    "world": "water",
+    "place": "inner-court",
+    "time": "windless-evening",
+    "object": "two-petal-whirls",
+    "tlatoani": "folded-paper-leaf",
+    "macron": "petal-sieve"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The basin from above and from the side. Two whirls of petals turn beside each other, one the mirror picture of the other. Between them lies a straight strip of clear water. Tlatoāni holds the unfolded paper over the edge. Mācron holds the sieve.",
+     "purpose": "Two halves that stay each other’s mirror picture, and no wall between them.",
+     "mustBeTrue": "The two whirls turn in opposite ways. Right beside the clear strip both move along it, in the same direction. Nothing stands in the strip.",
+     "captionMust": "The wall is not built: it comes from the symmetry of the start."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "Two narrow channels side by side with rows of petals. In the left one the petals beside the edge keep up with the others. In the right one they stick to a rough stone edge.",
+     "purpose": "This wall lets the water slide. A real one holds it.",
+     "mustBeTrue": "On the left the petals at the edge are level with their neighbours. On the right the petals at the edge stay behind."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "The whirls of the figure with small arrows along the lines of flow, and one arrow with its mirror picture beside it, in five places.",
+     "purpose": "The closer to the wall, the less the arrow points across.",
+     "mustBeTrue": "Computed by the build from the formula in tools/figures/ns-mirror-walls-cells.lua. On the walls the arrow points along the wall."
+    }
+   ],
+   "stepPictures": {
+    "steps": 8,
+    "have": 2,
     "missing": 6
    }
   },
@@ -2374,6 +3112,88 @@
     "missing": 4
    }
   },
+  "anning-erdos": {
+   "page": "theorem",
+   "world": "bench",
+   "place": "A long gravel strip beside the greenhouse wall, where young vines are tied to pegs.",
+   "time": "fresh-forenoon",
+   "light": "Even, bright light from one side, with short clear shadows.",
+   "colours": [
+    "indigo",
+    "gravel grey",
+    "vine green"
+   ],
+   "tlatoani": {
+    "wears": "A short indigo work jacket with rolled sleeves.",
+    "holds": "A measuring chain with links of equal length."
+   },
+   "macron": {
+    "arm": "A small wooden mallet.",
+    "does": "Sets the next peg."
+   },
+   "together": "Tlatoāni lays the chain between two pegs, and it fits a whole number of links. Mācron sets the next peg, again in the same straight row.",
+   "metaphor": "The pegs are the points, and a link of the chain is the length 1. The row goes on without end, so all pegs stand on one line. The pegs do not have equal gaps: the theorem does not ask for that.",
+   "may": [
+    "one long straight row of pegs that runs out of the picture",
+    "one measuring chain",
+    "one mallet",
+    "one small triangle of three pegs apart from the row"
+   ],
+   "mayNot": [
+    "a peg beside the long row",
+    "equal gaps between all pegs",
+    "stones in a row: they mean the whole numbers (erdos-889-v0-gt-1)",
+    "round pots (erdos-1084-easy-upper-d2)",
+    "letters or numbers on the pegs"
+   ],
+   "neighbours": [
+    "erdos-1084-easy-upper-d2",
+    "erdos-269-infinite",
+    "hidden-orchard-squares"
+   ],
+   "signature": {
+    "world": "bench",
+    "place": "vine-strip",
+    "time": "fresh-forenoon",
+    "object": "pegs-in-one-row",
+    "tlatoani": "measuring-chain",
+    "macron": "peg-mallet"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "A long straight row of pegs in the gravel, with different gaps, runs out of the picture. Tlatoāni and Mācron stretch the chain between two of the pegs. In front, three pegs stand apart as a small triangle.",
+     "purpose": "Infinitely many points with whole distances stand in one row. A few points need not.",
+     "mustBeTrue": "The pegs of the row are exactly on one line. The chain ends exactly at two pegs. The triangle has a right angle and sides as 3, 4 and 5."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "Three pegs form a triangle. Around them lie a few single pegs, scattered. Mācron holds up the mallet and finds no place for another one.",
+     "purpose": "Three pegs that are not in one row leave room for only a few more.",
+     "mustBeTrue": "The three pegs are not on one line. The other pegs are few."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The table of the pairs k and m fills up, one row at a time, for the triangle 3, 4, 5. Beside it stand the points of the plane that belong to the row.",
+     "purpose": "Each pair of differences has at most two points.",
+     "mustBeTrue": "Computed by the build as in tools/figures/anning-erdos-pairs.lua. In all 43 points, and no box has more than two."
+    }
+   ],
+   "stepPictures": {
+    "steps": 9,
+    "have": 2,
+    "missing": 7
+   }
+  },
   "erdos-835": {
    "page": "theorem",
    "world": "bench",
@@ -2773,7 +3593,7 @@
      "where": "top",
      "scene": "Seen from above at an angle: the big triangle of sixteen small tiles, with a coloured stud at every corner point. Mācron stands in one small tile whose three studs are red, teal and yellow, the thread trailing back to the edge. Tlatoāni kneels at the side with the bag.",
      "purpose": "Colour by the rule, and some small triangle gets all three colours.",
-     "mustBeTrue": "Sixteen small triangles. The three big corners have three different colours. Each side of the big triangle uses only the colours of its two ends. The tile where Mācron stands has all three. The number of such tiles in the picture is odd."
+     "mustBeTrue": "Sixteen small triangles. The three big corners have three different colours. Each side of the big triangle uses only the colours of its two ends. The tile where Mācron stands has all three. The number of such tiles in the picture is odd. The studs, the tile of Mācron and the way of the thread are those of lean/art/mathlib-sperner/layout.json."
     },
     {
      "id": "scene-1",
@@ -2807,6 +3627,88 @@
     "steps": 7,
     "have": 0,
     "missing": 7
+   }
+  },
+  "hidden-orchard-squares": {
+   "page": "theorem",
+   "world": "courtyard",
+   "place": "The young orchard behind the courtyard gate, with thin trees in straight rows and equal gaps.",
+   "time": "bare-branch-morning",
+   "light": "Clear, low light after the leaves have fallen, so that the thin trunks stand out.",
+   "colours": [
+    "bark brown",
+    "moss green",
+    "pale sky blue"
+   ],
+   "tlatoani": {
+    "wears": "A moss green scarf over the tunic.",
+    "holds": "A long sighting cord, stretched from the eye to a tree."
+   },
+   "macron": {
+    "arm": "A clip with small tags.",
+    "does": "Hangs a softly golden tag on each hidden tree."
+   },
+   "together": "Tlatoāni stands at the corner of the orchard and stretches the cord to a tree. Another tree stands in its way. Mācron walks behind it and hangs a tag on the tree that cannot be seen from the corner.",
+   "metaphor": "The trees are the points with whole numbers. The cord is a line of sight. The golden tag is the prime of a tree. Four trees with four different tags are the hidden square.",
+   "may": [
+    "one orchard of thin trees in straight rows",
+    "one cord that touches a nearer tree",
+    "four tagged trees in a square"
+   ],
+   "mayNot": [
+    "thick trunks: the trees are as thin as points",
+    "a hedge or a wall in front of the square",
+    "fruit that glows: gold is only on the tags",
+    "all trees hidden: most can be seen",
+    "letters or numbers on the tags"
+   ],
+   "neighbours": [
+    "mathlib-sperner",
+    "loomis-whitney",
+    "anning-erdos"
+   ],
+   "signature": {
+    "world": "courtyard",
+    "place": "young-orchard",
+    "time": "bare-branch-morning",
+    "object": "four-tagged-trees",
+    "tlatoani": "sighting-cord",
+    "macron": "tag-clip"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The orchard from a little above. Tlatoāni stands small at the near corner with the cord. Far behind, four trees in a square carry softly golden tags. Mācron stands beside them.",
+     "purpose": "Four trees that cannot be seen from the corner, although the orchard is open.",
+     "mustBeTrue": "The trees stand in straight rows with equal gaps. The cord meets a nearer tree before it reaches a tagged one. Exactly four trees have tags.",
+     "captionMust": "The picture is not to scale: the nearest hidden square starts at (14, 20)."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 2",
+     "scene": "Four small trees in pots stand in a square on the courtyard floor. Mācron hangs a tag of another shape on each. Tlatoāni looks along one row and then along one column.",
+     "purpose": "Every tree gets its own prime.",
+     "mustBeTrue": "Four trees, four tags, all with different shapes."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 5",
+     "scene": "The lines of sight to the four trees at (14, 20), (14, 21), (15, 20) and (15, 21), one after the other. Each has the nearer tree on it.",
+     "purpose": "For each tree of the square you can check the tree in front of it.",
+     "mustBeTrue": "Computed by the build. The nearer trees are (7, 10), (2, 3), (3, 4) and (5, 7)."
+    }
+   ],
+   "stepPictures": {
+    "steps": 7,
+    "have": 2,
+    "missing": 5
    }
   },
   "p-in-np": {
@@ -2879,9 +3781,9 @@
      "kind": "scene",
      "status": "missing",
      "where": "step 6",
-     "scene": "The wall of pigeonholes. A small group of them is fenced with a teal cord. The rest of the wall is in shade, and a paper question mark shape hangs there without any writing.",
+     "scene": "The wall of pigeonholes. A group of them is fenced with a teal cord. Beside the cord a heavy plain curtain hangs down to the floor, and nobody can see whether the wall goes on behind it.",
      "purpose": "Why prove something so easy: it tests the definitions. Whether the rest of the wall holds more is not settled, and this page does not help to settle it.",
-     "mustBeTrue": "The fenced group is inside the wall and smaller than it. No text. The shape is a plain cut-out."
+     "mustBeTrue": "The fenced group can be seen completely. The curtain is closed. Nothing shows whether there are more pigeonholes behind it: that is the question whether P and NP are equal, and it is not answered. No text and no question mark."
     },
     {
      "id": "loop",
@@ -2990,6 +3892,89 @@
     "missing": 6
    }
   },
+  "reduction-to-np": {
+   "page": "theorem",
+   "world": "post-room",
+   "place": "The packing end of the greenhouse post room: a cutting table with a brass length mark let into the wood.",
+   "time": "windy-afternoon",
+   "light": "Quick changing light from a high window, with leaves moving outside.",
+   "colours": [
+    "paper cream",
+    "ribbon plum",
+    "brass"
+   ],
+   "tlatoani": {
+    "wears": "The tunic and a cloth cap.",
+    "holds": "One end of a long paper ribbon with pressed dots on it: the certificate."
+   },
+   "macron": {
+    "arm": "A pair of paper scissors.",
+    "does": "Cuts the ribbon exactly at the brass mark."
+   },
+   "together": "Tlatoāni pulls the ribbon straight along the table. Mācron cuts at the mark. The first part goes into a small slot in the wall, behind which the checker sits. The rest stays on the floor.",
+   "metaphor": "The ribbon is the hint that shall prove a yes. The brass mark is the limit that the checker of B allows. A ribbon that is shorter than the mark is not touched. The slot is as wide as the mark, so the checker never sees too much.",
+   "may": [
+    "one long ribbon with dots",
+    "one brass mark in the table",
+    "a slot in the wall",
+    "a short rest on the floor"
+   ],
+   "mayNot": [
+    "a sealed envelope or a bead frame (p-in-np)",
+    "a flower card, a punch or two desks (reduction-to-p)",
+    "letters or digits on the ribbon",
+    "a cut at a random place: the mark decides",
+    "a trophy or an open door: P versus NP is not answered here"
+   ],
+   "neighbours": [
+    "reduction-to-p",
+    "p-in-np",
+    "loomis-whitney"
+   ],
+   "signature": {
+    "world": "post-room",
+    "place": "cutting-table",
+    "time": "windy-afternoon",
+    "object": "ribbon-and-brass-mark",
+    "tlatoani": "ribbon-end",
+    "macron": "paper-scissors"
+   },
+   "items": [
+    {
+     "id": "hero",
+     "kind": "hero",
+     "status": "missing",
+     "where": "top",
+     "scene": "The cutting table from the side. The ribbon lies straight across the brass mark. Mācron’s scissors stand exactly at the mark, half closed. In the wall behind, the slot waits.",
+     "purpose": "A hint that is too long is cut to the length that counts.",
+     "mustBeTrue": "One ribbon and one mark. The scissors are at the mark. The ribbon reaches beyond the mark, and both its ends can be seen.",
+     "captionMust": "That a yes of B is quick to check is a condition."
+    },
+    {
+     "id": "scene-1",
+     "kind": "scene",
+     "status": "missing",
+     "where": "step 4",
+     "scene": "Two ribbons on the table. The short one ends before the mark and lies whole. The long one is cut at the mark, and its rest lies apart.",
+     "purpose": "A short hint is not changed. A long one is cut.",
+     "mustBeTrue": "The first ribbon has no cut. The second is cut at the mark. The kept part is as long as the way to the mark."
+    },
+    {
+     "id": "motion",
+     "kind": "motion",
+     "status": "missing",
+     "where": "step 3",
+     "scene": "The third machine at work for a limit of 3 and the certificate 10110: it takes one mark and one symbol in turn. After three marks it throws the last two symbols away.",
+     "purpose": "How a machine that cannot count cuts a word: with one mark for each symbol.",
+     "mustBeTrue": "Computed by the build. Three marks at the start. Kept 101, thrown away 10."
+    }
+   ],
+   "stepPictures": {
+    "steps": 5,
+    "have": 1,
+    "missing": 4
+   }
+  },
   "fermat-right-triangle": {
    "page": "theorem",
    "world": "workshop",
@@ -3044,7 +4029,7 @@
      "where": "top",
      "scene": "Five wooden right triangles lie in a row on the bench, each smaller than the one before. Mācron holds the smallest and looks for one smaller still. Tlatoāni holds the slate tile over the largest: it does not match.",
      "purpose": "No right triangle with whole sides has a square for its area.",
-     "mustBeTrue": "Five triangles, all with a right angle, each strictly smaller than the last. One square tile. The row ends: there is a smallest one."
+     "mustBeTrue": "Five triangles, all with a right angle, each strictly smaller than the last. They are not scaled copies of one shape: some are flatter, some steeper. One square tile. The row ends: there is a smallest one."
     },
     {
      "id": "scene-1",
@@ -3133,9 +4118,9 @@
      "kind": "hero",
      "status": "missing",
      "where": "top",
-     "scene": "A large clock face without digits lies on the bench, with thirteen marks. Three pegs stand at three marks and are joined by one red thread into a triangle. Mācron tightens the last peg. Tlatoāni holds the other two threads.",
+     "scene": "A large clock face without digits lies on the bench, with eleven marks. Three pegs stand at three marks and are joined by one red thread into a triangle. Mācron tightens the last peg. Tlatoāni holds the other two threads.",
      "purpose": "Fermat’s equation has solutions in remainders.",
-     "mustBeTrue": "Thirteen marks, no digits. Exactly three pegs, joined by a thread of one colour. The marks under the pegs are positions a, b and a + b counted round the face."
+     "mustBeTrue": "Eleven marks at equal distances, no digits. Exactly three pegs, each at a mark, joined by a thread of one colour. The colour belongs to the thread, that is to the number of marks between two pegs, and not to the peg."
     },
     {
      "id": "scene-1",
@@ -3144,7 +4129,7 @@
      "where": "step 1",
      "scene": "Six pegs on a small face, every pair joined by a thread in red or blue. Mācron pulls one triangle tight: all three of its threads are red.",
      "purpose": "Triangles of one colour: with enough points, some triangle has all its sides in one colour.",
-     "mustBeTrue": "Six pegs, fifteen threads, two colours, and the marked triangle has three threads of one colour."
+     "mustBeTrue": "Six pegs, fifteen threads, two colours, and the marked triangle has three threads of one colour. The threads are drawn exactly by the block-out and laid over the painting, not painted by the model."
     },
     {
      "id": "motion",

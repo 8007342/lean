@@ -37,10 +37,16 @@ unsafe def main (args : List String) : IO UInt32 := do
     | some i => env.header.moduleNames[i.toNat]!
     | none => .anonymous
   let range (c : Name) : Option DeclarationRange := (declRangeExt.find? (level := .server) env c).map (·.range)
+  -- Made by Lean: an instance from a `deriving` clause (it does not start its line), and the syntax of a tactic macro.
+  let made (c : Name) : Bool :=
+    let parts := (privateToUserName c).components.map (·.toString)
+    (parts.any (·.startsWith "inst") && (range c).any (·.pos.column > 0))
+      || (parts.getLast?.any (·.startsWith "tactic") && (env.find? c).any (·.type.isConstOf ``ParserDescr))
   -- Written by a person: it has a place in the source and a name without generated parts.
   let written (c : Name) : Bool :=
     (range c).isSome && !(privateToUserName c).isInternalDetail && !(env.isProjectionFn c)
       && !(env.find? c matches some (.ctorInfo _)) && !(env.find? c matches some (.recInfo _))
+      && !made c
   let key (c : Name) : String := s!"{moduleOf c}:{privateToUserName c}"
   let mut theorems : NameSet := {}
   let own := (env.header.moduleNames.zip env.header.moduleData).filter (ours ·.1)

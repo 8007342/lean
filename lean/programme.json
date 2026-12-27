@@ -14,20 +14,37 @@
         "A development in another proof assistant, HOL Light, follows OpenAI’s paper and says it proves the same two statements.",
         "Levent Alpöge and Tristan Buckmaster posted a paper and a Lean package on 20 November 2026. They claim a flow without outside force that breaks down, in all of space and on a repeating box. That would refute the other two statements. The certificate that the proof depends on is not public yet; the paper says that it will be released. So the claim is not checked."
       ],
+      "oursAbout": "All of them are about smooth flows that repeat in space, like a pattern of equal boxes, with no outside force.",
       "ours": [
-        ["ns-plane-global", "In the plane, a smooth periodic flow without outside force can go on smoothly for ever.", "It says nothing about space. Clay’s problem is about space, and its text says that the plane gives no hint."],
-        ["ns-space-short-time", "In space, such a flow stays smooth for a short time.", "It says nothing about all times, and not how long the short time is."],
-        ["ns-space-continuation", "In space, such a flow goes on smoothly while its total steepness stays bounded.", "It does not say that the steepness stays bounded. Whether it always does is not settled."],
-        ["ns-space-spin", "In space, such a flow can only break down if its spin grows without bound. This holds for viscosity 0 too.", "It does not say that a flow breaks down, and not that the spin stays bounded."],
-        ["ns-space-slow", "In space, such a flow can go on smoothly for ever if its total steepness is small at the start.", "It says nothing about steeper starts. Clay’s problem is about every start."],
-        ["ns-space-same-height", "In space, such a flow can go on smoothly for ever if it is the same at every height at the start. This holds for viscosity 0 too.", "It is about a special class of starts. Clay’s problem is about every start, and most starts change with the height."],
-        ["ns-plane-frictionless", "In the plane, a smooth periodic flow can go on smoothly for ever also with viscosity 0.", "It is outside Clay’s problem, which asks for viscosity above 0 and is about space."],
-        ["ns-plane-friction-to-zero", "In the plane, for any fixed time, such a flow comes close to the flow without friction as the viscosity goes to 0.", "It is about the plane. Clay’s problem is about space."],
-        ["ns-space-friction-to-zero", "In space, the same holds for a short time that serves for all viscosities.", "It says nothing about later times. Clay’s problem is about all times."],
-        ["ns-space-helicity", "In space, a smooth periodic flow with viscosity 0 keeps its helicity.", "It is outside Clay’s problem, which asks for viscosity above 0. It does not say how long a flow stays smooth."],
-        ["ns-space-frictionless-short", "In space, a smooth periodic flow with viscosity 0 stays smooth for a short time.", "It is outside Clay’s problem, which asks for viscosity above 0. It says nothing about later times."]
+        ["ns-plane-global", "", "It says nothing about space. Clay’s problem is about space, and its text says that the plane gives no hint."],
+        ["ns-space-short-time", "The viscosity is above 0.", "It says nothing about all times, and not how long the short time is."],
+        ["ns-space-continuation", "“Steepness” is here the total over one box of the pattern. The viscosity is above 0.", "It does not say that the steepness stays bounded. Whether it always does is not settled."],
+        ["ns-space-spin", "More exactly: take the greatest spin at each time and add it up over time. If that sum is finite, the flow goes on. The viscosity may be 0.", "It does not say that a flow breaks down, and not that the spin stays bounded."],
+        ["ns-space-slow", "“Little” means: the total steepness over one box is at most the square of the viscosity.", "It says nothing about steeper starts. Clay’s problem is about every start."],
+        ["ns-comes-to-rest", "What is left is the mean velocity. The proven rate depends on the viscosity only, not on the speed at the start.", "It holds only while the flow is smooth. Whether a flow in space stays smooth for ever is the question of Clay’s problem."],
+        ["ns-space-trouble-early", "The energy at the start and the viscosity give the latest possible time.", "It says nothing about what happens before that time. It does not say that a flow breaks down, and not that none does."],
+        ["ns-space-certificate", "It takes one inequality about the approximate flow, the start and the viscosity.", "It is about one start at a time, and it says nothing if the inequality fails. Clay’s problem is about every start."],
+        ["ns-plane-max-spin", "The least spin never falls either. The viscosity may be 0.", "It is about the plane. In space it is false, and Clay’s problem is about space."],
+        ["ns-film-backwards", "This holds in every dimension.", "It is about flows without friction. Clay’s problem asks for friction."],
+        ["ns-friction-arrow", "A steady wind is one velocity, the same at every place and at every time. This holds in every dimension.", "The flow is given. It says nothing about whether flows stay smooth."],
+        ["ns-start-decides", "A known factor bounds how far apart they get. This holds in every dimension, and the viscosity may be 0.", "Both flows are given. It does not say that they exist or stay smooth."],
+        ["ns-spin-grows-smooth", "The flow is in space and lasts for all times. Its greatest spin grows about evenly with time.", "It is one flow, without friction. It shows that growing spin alone breaks nothing."],
+        ["ns-mirror-walls", "Nothing flows through the wall, but the fluid may slide along it. This holds in every dimension, and the viscosity may be 0.", "The flow is given. It says nothing about how long a flow stays smooth."],
+        ["ns-space-same-height", "It also stays the same at every height. The viscosity may be 0.", "It is about a special class of starts. Clay’s problem is about every start, and most starts change with the height."],
+        ["ns-plane-frictionless", "", "It is outside Clay’s problem, which asks for viscosity above 0 and is about space."],
+        ["ns-plane-friction-to-zero", "This holds up to any fixed time.", "It is about the plane. Clay’s problem is about space."],
+        ["ns-space-friction-to-zero", "One short time serves for all viscosities.", "It says nothing about later times. Clay’s problem is about all times."],
+        ["ns-space-helicity", "Helicity adds up, over one box, how far the spin points along the flow.", "It is outside Clay’s problem, which asks for viscosity above 0. It does not say how long a flow stays smooth."],
+        ["ns-space-frictionless-short", "", "It is outside Clay’s problem, which asks for viscosity above 0. It says nothing about later times."]
       ],
-      "accepted": "No prize has been awarded. Clay wrote that the problem “has apparently been settled”, as Wikipedia quotes it. The two forced statements are machine-checked by their authors’ account. Critics argue that the Lean proof does not follow the written proof faithfully (seen only in a summary), and that the method does not reach the case with no outside force. The unforced claim is not verified.",
+      "accepted": [
+        "No prize has been awarded, as far as we found on 27 December 2026. Clay’s own page marks the problem “Active”, not “Solved”.",
+        "In a text dated 11 September 2026, Clay wrote of “the announcement that the Navier-Stokes problem has apparently been settled”. (Clay itself later gave the day as 10 September.) The text names nobody. It came a few days after OpenAI’s announcement. It is older than the claim of Alpöge and Buckmaster of 20 November, so it says nothing about that claim.",
+        "On 23 December 2026 Clay looked back on that text. It called it a statement about “the excitement surrounding the claims that the Navier-Stokes problem has been settled”. We read both texts on Clay’s own site on 27 December 2026.",
+        "The two statements with an outside force are machine-checked, by their authors’ account. Two papers look critically at OpenAI’s work. We have read only their summaries on arXiv, not the papers themselves.",
+        "Alexander Bastounis, Fabian Circelli and Anders Hansen wrote on 6 October 2026 that the Lean proof does not correspond to the written proof. Peter Constantin, Mihaela Ignatova and Vlad Vicol wrote on 17 September 2026 about OpenAI’s construction. They say that near the point of breakdown its force cannot be zero everywhere. So that construction does not reach the case with no outside force.",
+        "The claim without outside force, by Alpöge and Buckmaster, is not checked."
+      ],
       "lean": "Lean statements exist: Google DeepMind’s formal-conjectures project has all four. We have tested their definitions, which does not prove that they say what Clay means. Two traps are known: stating “one of the four” as a single goal makes a triviality, and Lean treats a derivative as zero where a function is not differentiable.",
       "plan": [
         "We cannot be first on the forced statements. What is still open is smaller: a Lean formalisation written from the paper alone, without the existing Lean code.",
@@ -35,6 +52,7 @@
         "A cost estimate for the whole route is one to thirty billion tokens and six to twenty-four months. It is a guess made from one easy run, and it may be far off."
       ],
       "sources": [
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/navier-stokes-equation/"],
         ["Formal Conjectures, Millennium folder", "https://github.com/google-deepmind/formal-conjectures/tree/main/FormalConjectures/Millennium"],
         ["OpenAI: Lean proof of the forced cases", "https://github.com/openai/NavierStokesAndEuler"],
         ["OpenAI: announcement", "https://openai.com/index/navier-stokes-solution/"],
@@ -42,21 +60,30 @@
         ["Alpöge and Buckmaster: unforced blow-up package", "https://github.com/tristanbuckmaster/navier-stokes"],
         ["BlowupZoo: a ladder of blow-up results in Lean", "https://github.com/lean-dojo/BlowupZoo"],
         ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
+        ["Clay: Navier-Stokes Announcement, 11 September 2026", "https://www.claymath.org/news/navier-stokes-announcement/"],
+        ["Clay: Millennium Prize Problems Update, 23 December 2026", "https://www.claymath.org/news/millennium-prize-problems-update-2/"],
+        ["Bastounis, Circelli and Hansen, 6 October 2026 (summary read)", "https://arxiv.org/abs/2610.08144"],
+        ["Constantin, Ignatova and Vicol, 17 September 2026 (summary read)", "https://arxiv.org/abs/2609.20803"],
         ["Wikipedia: Navier–Stokes existence and smoothness", "https://en.wikipedia.org/wiki/Navier%E2%80%93Stokes_existence_and_smoothness"],
         ["Wikipedia: Millennium Prize Problems, with Clay’s words", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"]
       ]
     },
     {
       "id": "riemann",
+      "asOf": "2026-12-27",
       "title": "The Riemann hypothesis",
       "card": "Where do the zeros of the zeta function lie?",
       "question": "The Riemann hypothesis says that every non-trivial zero of the Riemann zeta function has real part one half. It is tied closely to how the prime numbers are spread out.",
       "claimed": [
-        "Alpoge released a Lean proof on 20 November 2026.",
-        "The Lean FRO and the Mathlib Initiative say they certify both the statement and the proof, after builds by many people and checks by several independent kernels.",
-        "No written proof exists. The shortened edition’s own README says that no paper comes with it and that no mathematician has read it through."
+        "Levent Alpöge released a Lean proof on 20 November 2026.",
+        "One day later the Lean FRO and the Mathlib Initiative wrote that they certify both the statement and the proof. Many people had built it, and several independent programs had checked it.",
+        "Wikipedia reports that Alpöge gave no proof in words. The shortened edition’s own README says that no paper comes with it and that no mathematician has read it through. Wikipedia also names two papers by Michael Rubinstein that explain the proof. We could not open them."
       ],
-      "accepted": "Formally checked, and certified as above. Clay has not awarded a prize. It called the result “a moment of enormous historic significance” and the way to human understanding “arduous”, as Wikipedia quotes it. At least one audit paper asks whether a trivially true predicate in the archive matters (seen only in a summary; we have not resolved it).",
+      "accepted": [
+        "Formally checked, and certified as above. No prize has been awarded, as far as we found on 27 December 2026. Clay’s own page marks the problem “Active”, not “Solved”.",
+        "On 23 December 2026 Clay wrote about the announcement that a proof “had been found and formally verified”. It called this “a moment of enormous historic significance”. It also wrote that the way “to the required state of rigorous human understanding will undoubtedly be arduous”. We read this on Clay’s own site on 27 December 2026.",
+        "A paper by Eryk Schiller of 27 November 2026 looks at one objection: a condition inside the proof is always true. Its summary says that Schiller built the whole archive again without error, and that such a condition alone does not make a checked theorem invalid. It also says that the paper “is not a certification of the claimed proof”. We have read only that summary on arXiv, not the paper."
+      ],
       "lean": "The statement is in Mathlib as RiemannHypothesis. We found no fidelity problem.",
       "plan": [
         "We do not attempt an independent proof. We say so plainly.",
@@ -64,6 +91,10 @@
         "The original proof has about 17 million lines. A team at Anthropic shortened it to about 300,000 (readable) and about 76,000 (compact). Any pull request to the community project waits for the project owner."
       ],
       "sources": [
+        ["Clay: Millennium Prize Problems Update, 23 December 2026", "https://www.claymath.org/news/millennium-prize-problems-update-2/"],
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/riemann-hypothesis/"],
+        ["Schiller, 27 November 2026 (summary read)", "https://arxiv.org/abs/2611.37492"],
+        ["Wikipedia: Riemann hypothesis", "https://en.wikipedia.org/wiki/Riemann_hypothesis"],
         ["Lean FRO and Mathlib Initiative: certification", "https://leanprover-community.github.io/blog/posts/riemann-hypothesis"],
         ["Community clean-up project", "https://github.com/leanprover-community/riemann-hypothesis"],
         ["Compact edition", "https://github.com/lsernau/grh-lean"],
@@ -73,19 +104,32 @@
     },
     {
       "id": "bsd",
+      "asOf": "2026-12-27",
       "title": "Birch and Swinnerton-Dyer conjecture",
       "card": "How does counting points on a curve relate to a function built from it?",
-      "question": "The conjecture links the number of independent rational points on an elliptic curve to the behaviour of its L-function at one point.",
+      "question": "An elliptic curve is given by an equation in two unknowns. Count its solutions modulo each prime number. From these counts one builds a function of a complex number s, the L-function of the curve. The rational points are the solutions in fractions. There is a rule for adding two of them, so some points can be made from others. The conjecture links the number of independent rational points to the behaviour of the L-function at one point, s = 1.",
       "claimed": [
-        "OpenAI published a proof of the rank statement over the rationals on 19 December 2026, with a Lean formalisation. The leading coefficient is left open in general.",
-        "Wikipedia reports that the Lean code compiled for two outside checkers, and that the written proof has not been peer reviewed."
+        "OpenAI published a paper of 19 December 2026 with a Lean proof. It claims the rank statement for every elliptic curve over the rational numbers. That is: the number of independent rational points, called the rank, is the order of the zero of the L-function at 1. The order says how many times the function is zero there, as x² is zero twice at 0. If the function is not zero at 1, the order is 0.",
+        "This is one part of the full conjecture. The full one also predicts the first coefficient of the L-function at 1 that is not zero. The page of the paper says that this coefficient stays undetermined in general. Wikipedia says that the prize asks for the rank statement.",
+        "OpenAI published more papers of 25 December 2026, also with Lean proofs. They claim the full conjecture, for elliptic curves over the rational numbers and for wider families. They are newer than Clay’s text below.",
+        "Wikipedia says that Jack McCarthy and Andrew Sutherland each compiled the Lean proof of 19 December. We could not open their pages. It also says that human checks of the Lean definitions and the review by a journal are still in progress. For the papers of 25 December it names no outside check.",
+        "So the claims are not checked by us, and we know of no finished review."
       ],
-      "accepted": "Not accepted. The claim was one day old on 20 December 2026 and had not been reviewed. No prize has been awarded.",
-      "lean": "Google DeepMind’s formal-conjectures project has a weak and a strong form, both still marked open when our notes were written. The statement asserts the analytic continuation instead of assuming it, which makes it stronger than versions that assume it.",
+      "accepted": [
+        "Not accepted. No prize has been awarded, as far as we found on 27 December 2026. Clay’s own page marks the problem “Active”, not “Solved”.",
+        "On 23 December 2026 Clay wrote about “a document proposing a solution to the Birch and Swinnerton-Dyer Conjecture, accompanied by a formal verification”. It called the release of 19 December “an event of comparable importance” to the proof announced for the Riemann hypothesis. It names no author, and it does not say that the proof is right.",
+        "Clay also wrote that the way “to the required state of rigorous human understanding will undoubtedly be arduous”. We read this on Clay’s own site on 27 December 2026."
+      ],
+      "lean": "OpenAI’s Lean statement of the rank part is called weakBSD. The formula made from the counts defines the L-function where the real part of s is above 3/2. The point 1 is not there. So the statement first says that the function has a continuation to the whole complex plane. Then it says that the order of this continuation at 1 is the rank. So the proof must supply the continuation too. The statement is adapted from Google DeepMind’s formal-conjectures project. That project still marks its weak and strong forms as open. We have read the statement and built nothing.",
       "plan": [
-        "Planned, not started: once the December 2026 claim has been reviewed, rebuild its Lean proof here and check it independently."
+        "Planned, not started: once the claims of December 2026 have been reviewed, rebuild the Lean proof here and check it independently."
       ],
       "sources": [
+        ["Clay: Millennium Prize Problems Update, 23 December 2026", "https://www.claymath.org/news/millennium-prize-problems-update-2/"],
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/"],
+        ["OpenAI: the paper of 19 December 2026", "https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026"],
+        ["OpenAI: the Lean statement of the rank part", "https://github.com/openai/math/blob/main/lean/ComparatorChallenges/BSD.lean"],
+        ["OpenAI: note on the papers of 25 December 2026", "https://github.com/openai/math/blob/main/lean/docs/387.md"],
         ["OpenAI: note on the proof", "https://github.com/openai/math/blob/main/lean/docs/386.md"],
         ["OpenAI: history", "https://github.com/openai/math/blob/main/history.md"],
         ["Formal Conjectures: BSD", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/BSD.lean"],
@@ -94,19 +138,22 @@
     },
     {
       "id": "yang-mills",
+      "asOf": "2026-12-27",
       "title": "Yang–Mills existence and mass gap",
       "card": "Can the field theory behind the strong force be built rigorously?",
       "question": "Clay asks for two things: that a quantum Yang–Mills theory exists in four dimensions, and that it has a positive mass gap.",
       "claimed": [
         "A public Lean archive constructs a four-dimensional pure Yang–Mills theory. It says a positive mass gap is outside its scope.",
-        "Wikipedia says a team led by David Gross verified the existence part. A coordinated rewrite says a full build, an axiom audit and a line-by-line audit are still outstanding."
+        "Wikipedia says that OpenAI announced the existence part on 26 October 2026, and that a team led by David Gross verified it. We could not open the team’s own statement.",
+        "A project that rewrites the proof for people says that a full build, an axiom audit and a line-by-line audit are still outstanding."
       ],
-      "accepted": "Not accepted. Clay asks for both parts, so the problem is open: the mass gap is not claimed.",
+      "accepted": "Not accepted. Clay asks for both parts, so the problem is open: the mass gap is not claimed. Clay’s own page marks the problem “Unsolved” (read on 27 December 2026).",
       "lean": "We found no faithful Lean statement. The LeanMillenniumPrizeProblems version is marked incomplete, because a two-dimensional toy model can satisfy it. Mathlib has no Wightman axioms or lattice gauge theory that we found.",
       "plan": [
         "Planned, not started: write a faithful Lean statement. We found none, and a good statement is the first thing any proof will need."
       ],
       "sources": [
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/yang-mills-the-maths-gap/"],
         ["Public Lean archive", "https://github.com/yang-mills-group/OpenAI-YM-20261028"],
         ["Coordinated rewrite", "https://github.com/hairer/humanise-yang-mills"],
         ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
@@ -115,18 +162,20 @@
     },
     {
       "id": "hodge",
+      "asOf": "2026-12-27",
       "title": "The Hodge conjecture",
       "card": "Which shapes inside an algebraic variety come from algebra?",
       "question": "The Hodge conjecture says that certain rational cohomology classes (Hodge classes) of a smooth projective complex variety are rational combinations of the classes of algebraic subvarieties.",
       "claimed": [
         "We found no credible claim of a full proof. OpenAI’s collection has special cases, such as abelian varieties with complex multiplication."
       ],
-      "accepted": "Open.",
+      "accepted": "Open. Clay’s own page marks the problem “Unsolved” (read on 27 December 2026).",
       "lean": "The statement in LeanMillenniumPrizeProblems is vacuously true: a compiled test by Kevin Buzzard shows it holds for a trivial reason. Google DeepMind’s formal-conjectures project has no Hodge file. Mathlib lacks analytic topology on the complex points, a Hodge decomposition and the cycle-class map.",
       "plan": [
         "Planned, not started: write a faithful Lean statement, with tests which show that it is not true for a trivial reason."
       ],
       "sources": [
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/hodge-conjecture/"],
         ["Vacuity test for the Hodge statement", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems/blob/main/Tests/Hodge/StatementIsVacuous.lean"],
         ["OpenAI collection", "https://github.com/openai/math"],
         ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"]
@@ -139,20 +188,24 @@
       "card": "If an answer is quick to check, is it quick to find?",
       "question": "Can every problem whose answers are quick to check also be solved quickly?",
       "claimed": [
-        "We found no credible claim. A preprint title in OpenAI’s collection, as we saw it on 20 December, says two algebraic classes, VP and VNP, differ. That is an algebraic analogue and not P versus NP."
+        "We found no credible claim.",
+        "In November 2026 OpenAI and Anthropic each published a proof that two algebraic classes, VP and VNP, differ. That is an algebraic analogue and not P versus NP. Anthropic’s page says that its result “does not settle P vs NP”, and that no human mathematician has checked the proof."
       ],
       "ours": [
         ["p-in-np", "Every question in P is also in NP.", "It is the easy direction. It does not say whether NP has more in it than P, and that is the whole problem."],
-        ["reduction-to-p", "If a question can be turned quickly into one of P, it is in P too.", "It is a textbook step about the word “easy”. It does not say which questions are easy, and nothing about whether P and NP are equal."]
+        ["reduction-to-p", "If a question can be turned quickly into one of P, it is in P too.", "It is a textbook step about the word “easy”. It does not say which questions are easy, and nothing about whether P and NP are equal."],
+        ["reduction-to-np", "If a question can be turned quickly into one of NP, it is in NP too.", "It is a textbook step about checking. It does not say that any question is hard, and nothing about whether P and NP are equal."]
       ],
-      "accepted": "Open.",
+      "accepted": "Open. Clay’s own page marks the problem “Unsolved” (read on 27 December 2026).",
       "lean": "A faithful statement exists as P_ne_NP in Google DeepMind’s formal-conjectures project. An earlier encoding in LeanMillenniumPrizeProblems put every language in NP, and was fixed in September 2026. We found no complexity classes P or NP in Mathlib.",
       "plan": [
         "Done on 27 December 2026: definitions of P and NP in Lean, with Mathlib’s machines, and a proof that P lies inside NP as a test of them. This is no step towards an answer.",
-        "Done on 27 December 2026: a definition of reductions between problems, and a proof that what reduces to a problem in P is in P. Others had this in Lean before us. This is no step towards an answer either.",
+        "Done on 27 December 2026: a definition of reductions between problems, and proofs that what reduces to a problem in P is in P, and the same for NP. Others had this in Lean before us. This is no step towards an answer either.",
         "Planned, not started: compare our definitions with those of other projects."
       ],
       "sources": [
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/p-vs-np/"],
+        ["Anthropic: VP and VNP", "https://github.com/anthropics/formal-math/tree/main/vp-vnp"],
         ["Formal Conjectures: P versus NP", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/PvsNP.lean"],
         ["Millennium Prize Problems in Lean 4", "https://github.com/lean-dojo/LeanMillenniumPrizeProblems"],
         ["OpenAI collection", "https://github.com/openai/math"]
@@ -160,19 +213,21 @@
     },
     {
       "id": "poincare",
+      "asOf": "2026-12-27",
       "title": "The Poincaré conjecture",
       "card": "The one Millennium problem that is solved.",
       "question": "The Poincaré conjecture says that a closed three-dimensional manifold (finite in extent, without a boundary) in which every loop can be shrunk to a point is a three-dimensional sphere.",
       "claimed": [
-        "Perelman solved it. Clay awarded the prize in 2010, and he declined it.",
+        "Perelman solved it. Clay awarded the prize in 2010, and Perelman declined it.",
         "A repository says it proves the smooth and topological forms in Lean, following Morgan and Tian, with a checking setup."
       ],
-      "accepted": "Yes. It is the only Millennium problem that Clay counts as solved. Do not confuse it with the smooth four-dimensional conjecture, for which OpenAI claims a counterexample.",
+      "accepted": "Yes. It is the only Millennium problem that Clay’s own pages mark “Solved” (read on 27 December 2026). Do not confuse it with the smooth four-dimensional conjecture, for which OpenAI claims a counterexample.",
       "lean": "Mathlib has a file for the statement. Ricci flow, the tool of the proof, is not in Mathlib as far as we found.",
       "plan": [
         "Planned, not started: rebuild the existing Lean proof here, check it independently, and report what we find."
       ],
       "sources": [
+        ["Clay: page of the problem", "https://www.claymath.org/millennium/poincare-conjecture/"],
         ["Wikipedia: Millennium Prize Problems", "https://en.wikipedia.org/wiki/Millennium_Prize_Problems"],
         ["Lean proof, by others", "https://github.com/frenzymath/PoincareConjecture"],
         ["Formal Conjectures: Poincaré", "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Millennium/Poincare.lean"]

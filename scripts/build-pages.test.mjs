@@ -140,6 +140,8 @@ test('the Millennium pages say we proved none, give a date and sources, and have
     const html = read(`site/millennium/${m.id}/index.html`);
     assert.match(html, /We have proved none of the Millennium problems\./);
     assert.ok(html.includes(`as our research notes recorded it on ${Number((m.asOf ?? programme.asOf).slice(8))} December 2026`), m.id);
+    // The description that a search engine shows has the same date as the page.
+    assert.ok(html.match(/<meta name="description" content="([^"]*)"/)[1].includes(`as of ${Number((m.asOf ?? programme.asOf).slice(8))} December 2026`), m.id);
     assert.doesNotMatch(html, /✓|accepted a proof here|Checked by the Lean kernel/);
     assert.ok(m.sources.length >= 2 && m.plan.length >= 1 && m.accepted && m.claimed.length);
     assert.doesNotMatch(html.replace(/We have proved none of the Millennium problems\./g, ''), /\bwe (have )?(solved|proved)\b/i);
@@ -327,4 +329,29 @@ test('a theorem proved elsewhere says that it is not proved here, has no check m
     for (const id of m.ours) assert.ok(problems.some((p) => p.id === id) && html.includes(`/p/${id}/`), id);
     assert.doesNotMatch(html.replace(/This theorem is not proved here\./g, ''), /\bwe (have )?(solved|proved) (it|the theorem|Fermat)/i);
   }
+});
+
+test('bold and italic marks become HTML, and no reader sees their stars', async () => {
+  const { emphasis } = await import('./proof-page.mjs');
+  assert.equal(emphasis('**So \uE0000\uE001 grows.** An *old* remark'), '<strong>So \uE0000\uE001 grows.</strong> An <em>old</em> remark');
+  assert.equal(emphasis('2 * G * t and a*b*c'), '2 * G * t and a*b*c');
+  for (const p of problems) {
+    const text = read(`site/p/${p.id}/index.html`).replace(/<pre[\s\S]*?<\/pre>/g, '').replace(/<code[\s\S]*?<\/code>/g, '');
+    assert.doesNotMatch(text, /\*\*/, p.id);
+  }
+});
+
+test('lines that start with a dash in an explanation are a real list on the page', () => {
+  let lists = 0;
+  for (const p of problems) {
+    const f = join(ROOT, `lean/explain/${p.id}.md`);
+    if (!existsSync(f)) continue;
+    const items = (readFileSync(f, 'utf8').match(/^- /gm) ?? []).length;
+    if (!items) continue;
+    lists++;
+    const html = read(`site/p/${p.id}/index.html`);
+    assert.doesNotMatch(html, /<p[^>]*>- /, p.id);
+    assert.ok((html.match(/<li>/g) ?? []).length >= items, p.id);
+  }
+  assert.ok(lists > 0);
 });

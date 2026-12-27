@@ -4,6 +4,7 @@
 //
 // Marks in lean/explain/*.md and in refs.json: [phrase](ref:id) for an entry of lean/explain/refs.json, and
 // [phrase](lean:name) for a declaration of the problem. Both become buttons that open a preview.
+// Lines that start with "- " are a list. **bold** and *italic* work too, with formulas, code and marks inside them.
 import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,6 +13,8 @@ import { ROOT, read, esc, borrowed, get, proofFiles } from './site-lib.mjs';
 import { scene } from './characters.mjs';
 
 export const math = (tex, displayMode = false) => temml.renderToString(tex, { displayMode, throwOnError: true });
+/** **bold** and *italic*, in text that is HTML already. A star with a space on its inner side is only a star. */
+export const emphasis = (s) => s.replace(/\*\*(?!\s)([^*]+?)(?<!\s)\*\*/g, '<strong>$1</strong>').replace(/(?<![\w*])\*(?![\s*])([^*]+?)(?<!\s)\*(?![\w*])/g, '<em>$1</em>');
 const SHORT = 12, LONG = 40, PHRASE = 44; // lines of a definition shown whole; lines still coloured; letters in a phrase
 
 const BODY = /(:=( by)?| where)$/; // the line after which the body of a definition or structure starts
@@ -209,12 +212,21 @@ export class ProofPage {
       kept.push(this.trigger(kind, id, this.inline(phrase)));
       return `\uE000${kept.length - 1}\uE001`;
     });
-    return t.split(/(\$[^$]+\$)/).map((x) => (x.startsWith('$') ? math(x.slice(1, -1)) : esc(x).replace(/`([^`]+)`/g, '<code>$1</code>')))
-      .join('').replace(/\uE000(\d+)\uE001/g, (_, i) => kept[i]);
+    const keep = (html) => `\uE000${kept.push(html) - 1}\uE001`;
+    const back = (s) => s.replace(/\uE000(\d+)\uE001/g, (_, i) => back(kept[i]));
+    // Formulas and code are put aside first, so that a star inside them stays a star.
+    return back(emphasis(t.split(/(\$[^$]+\$)/).map((x) => (x.startsWith('$') ? keep(math(x.slice(1, -1))) : esc(x).replace(/`([^`]+)`/g, (_, c) => keep(`<code>${c}</code>`)))).join('')));
   }
   // Paragraphs. A display formula stands between them, with its source, because <details> may not sit in a <p>.
   prose(text) {
     return text.trim().split(/\n\n+/).filter(Boolean).map((para) => {
+      const list = para.search(/^- /m); // lines that start with "- " are a list, after any lead-in
+      if (list >= 0) {
+        const items = para.slice(list + 2).split(/\n- /);
+        if (items.some((x) => x.includes('$$'))) throw new Error(`${this.p.id}: a display formula cannot stand in a list`);
+        const lead = para.slice(0, list).trim();
+        return `${lead ? `<p>${this.inline(lead)}</p>\n` : ''}<ul>${items.map((x) => `<li>${this.inline(x.trim())}</li>`).join('\n')}</ul>`;
+      }
       let seen = false;
       return para.split(/(\$\$[\s\S]+?\$\$)/).map((x) => {
         if (!x.trim()) return '';

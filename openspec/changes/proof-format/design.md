@@ -69,13 +69,13 @@ Sections of the design files are numbered `<file>.<section>`: "6.4" is section 4
 `proof-shows` (story and record as two views) is replaced by this change where they differ: its story is the left side, its record the
 right side and the folds. `human-proof-cards` and `human-needed` stay as they are; this change reuses their cards, marks, pictures and words.
 
-## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and `reduction-to-p` added)
+## 4. Numbers on 2026-12-27 (commit 1a7d4b75, and the theorems added later)
 
-- 39 theorems on the board, none marked "coming" (1.9). 178 steps; 41 have a small graph, so **137 are missing**; no step has a structured example.
-- Rendered art (39 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 27 missing**; scenes **56 missing**; chapter pictures **8 missing**. So **91 rendered pictures are missing**.
-- Animations: loops **12 missing**; stepped pictures **40 missing**.
-- **18 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
-  ns-space-continuation, ns-space-spin, ns-space-slow, ns-plane-frictionless, ns-space-frictionless-short, mathlib-sperner, p-in-np, reduction-to-p,
+- 51 theorems on the board, none marked "coming" (1.9). 257 steps; 57 have a small graph, so **200 are missing**; no step has a structured example.
+- Rendered art (51 theorem themes and 8 other pages): heroes 30 exist, **2 to remake, 39 missing**; scenes **68 missing**; chapter pictures **8 missing**. So **115 rendered pictures are missing**.
+- Animations: loops **12 missing**; stepped pictures **52 missing**.
+- **30 theorem pages of the board have no rendered art at all**: zeta-zero-free-region, ns-enstrophy-plane, ns-plane-global, ns-space-short-time,
+  ns-space-continuation, ns-space-spin, ns-space-slow, ns-comes-to-rest, ns-space-trouble-early, ns-space-certificate, ns-plane-max-spin, ns-film-backwards, ns-friction-arrow, ns-start-decides, ns-spin-grows-smooth, ns-mirror-walls, ns-plane-frictionless, ns-space-frictionless-short, anning-erdos, mathlib-sperner, hidden-orchard-squares, p-in-np, reduction-to-p, reduction-to-np,
   fermat-right-triangle, schur-fermat-mod-p, ns-space-helicity, ns-plane-friction-to-zero, ns-space-friction-to-zero, ns-space-same-height. The seven problem pages and the index of `/millennium/` have none either.
 - Of the 21 heroes that theorem pages have, 2 are from the present pipeline and 19 from the older one.
 
@@ -94,13 +94,13 @@ Each has a recommendation. The implementer goes on with the recommendation where
 | D7 | Copy the animation workflows and tools from macron.dev into `lean/art/` (it has no licence file) | Yes, with a line of provenance, since both are yours. Wait |
 | D8 | Loops as WebM and MP4 need an encoder in the forge; `ffmpeg` could not be installed where this was designed | Add the encoder to the forge image, or allow it on the host through the queue. Wait (phase 5 only) |
 | D9 | A Content-Security-Policy for the site (there is none) | Yes, as its own task, tried on the preview, with a wider line for `/board/`. Default: not before the pilot is released |
-| D10 | GPU windows: about 40 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
+| D10 | GPU windows: about 50 hours in all | One family for each window, alternating with proofs as you approved. Say if more windows may be used. Default |
 | D11 | Two columns for Human Needed cards | Last phase, optional. Default: not built until asked |
 | D12 | The reading test with five people after the pilot (8.5) | Do it: it is the only check of the format that is not our own opinion. Wait: you find the people |
 
 ## 6. What worries the designer
 
-1. **Volume.** 137 graphs, 178 examples, 91 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
+1. **Volume.** 200 graphs, 257 examples, 115 pictures, 12 loops. Quality will fall if it is rushed; the levels of 10.6 exist so that a page can be released honest and unfinished.
 2. **Art that lies.** A painting model does not count. Every count must be made by a person on the picture, and many candidates will fail.
 3. **Art that distracts.** The research named in 8.4 warns against exactly the decoration that is asked for. The design keeps art out of the argument; the reading test must show whether that is enough.
 4. **Examples with wrong numbers.** They are remembered better than theorems. Only numbers that the build checks should be released.

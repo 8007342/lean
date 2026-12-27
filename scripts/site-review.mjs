@@ -215,7 +215,7 @@ function landing(items, f, g) {
   const easy = waiting.filter((t) => t.level === 'school').length;
   const all = left ? waiting : order({ ...f, reviews: [] }, g).waiting, size = (t) => of(t).cards.length;
   const first = all.filter((t) => t.level === all[0].level).reduce((a, b) => (size(b) < size(a) ? b : a)); // the shortest of the easiest
-  const q = [...items.values()].map((x) => x.cards.length), [few, many] = [Math.min(...q), Math.max(...q)];
+  const q = [...items.values()].map((x) => x.cards.length), [few, many] = [Math.min(...q), Math.max(...q)], longest = [...items.values()].find((x) => x.cards.length === many).cards;
   const times = [...items.values()].map((x) => x.minutes), usual = times.find((m) => times.filter((x) => x === m).length > times.length / 2);
   const reading = usual ? `Most are about ${usual} minutes of reading.` : `They are about ${Math.min(...times)} to ${Math.max(...times)} minutes of reading.`;
   const row = (t, text) => `<li id="${esc(t.id)}"><a href="${of(t).href}">${esc(of(t).p.title)}</a> <span class="small">${text}</span></li>`;
@@ -238,6 +238,7 @@ function landing(items, f, g) {
 <ol><li>Read one theorem in words.</li>
 <li>Read its translation. We explain every part.</li>
 <li>Answer ${few === many ? word(few) : `${word(few)} ${many - few === 1 ? 'or' : 'to'} ${word(many)}`} questions: yes, no or not sure.</li></ol>
+<p><strong>What do the questions ask?</strong> Each one shows a part of the Lean text beside the same part in words, and asks if they agree. A part is one step of the statement, or one step of a definition that it uses. The last two questions are about the whole claim and its source.${few === many ? '' : ` So a short statement has ${word(few)} questions. The longest has ${word(many)}, and ${word(longest.filter((c) => c.kind === 'definition').length)} of them are about definitions.`}</p>
 <p>You do not check the proof, and you do not need to know Lean. ${reading}</p>
 
 <h2>What is waiting</h2>

@@ -56,11 +56,11 @@ If you were started to make the rendered pictures, this is your part. It does no
 `tasks.md`, steps a to d. Read `design/06-art.md`, `design/07-themes.md`, `design/08-interference.md`, `specs/proof-art/spec.md`, then
 `lean/art/README.md` and `plan/art-pipeline.md`. The list of work is `data/art-inventory.json`: every item with `"status": "missing"`.
 
-**Order.** First one hero for each of the 18 theorem pages that have no rendered picture, in the order of the path:
-`fermat-right-triangle`, `schur-fermat-mod-p`, `mathlib-sperner`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
-`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`,
+**Order.** First one hero for each of the 30 theorem pages that have no rendered picture, in the order of the path:
+`fermat-right-triangle`, `schur-fermat-mod-p`, `hidden-orchard-squares`, `mathlib-sperner`, `anning-erdos`, `zeta-zero-free-region`, `ns-enstrophy-plane`,
+`ns-plane-global`, `ns-space-short-time`, `ns-space-continuation`, `ns-space-spin`, `ns-space-slow`, `ns-comes-to-rest`, `ns-space-trouble-early`, `ns-space-certificate`, `ns-plane-max-spin`, `ns-film-backwards`, `ns-friction-arrow`, `ns-start-decides`, `ns-spin-grows-smooth`, `ns-mirror-walls`,
 `ns-plane-frictionless`, `ns-plane-friction-to-zero`, `ns-space-frictionless-short`, `ns-space-friction-to-zero`,
-`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`.
+`ns-space-helicity`, `ns-space-same-height`, `p-in-np`, `reduction-to-p`, `reduction-to-np`.
 Then the scenes of the same themes, then the two remakes, then the rest. Finish one theme before you open the next.
 
 **For each picture**
@@ -73,11 +73,11 @@ Then the scenes of the same themes, then the two remakes, then the rest. Finish 
 5. The same outfit, place, light, tools and arm in every picture of a theme. No text, digits or formulas in a painted picture.
 6. Where an item has `captionMust`, that sentence belongs under the picture.
 
-**What you may push, and what not.** The repository is public, so a push publishes. Push themes, block-out files, grey renders, prompts and seeds.
-**Do not push painted pictures until the operator has decided their licence (D4).** Keep them in the persistent cache of your forge, not under
-the source folder, and show them to the operator as a contact sheet on your local preview. The operator chooses; you may recommend.
+**What you may push, and what not.** The operator has said that you push artwork to your work branch. `lean/art/DIRECTIONS.md` has the sizes, the
+folders and the standing directions: read it before each batch. The answers to your batches come into `lean/art/REVIEW.md` on your own branch. The
+repository is public, so check a picture before you push it. Nothing goes onto the site before the operator has chosen it and has decided the licence (D4).
 
-**What stops you:** no GPU in your forge, a missing model, no answer on D4 when all block-outs are done. Then say so, and go on with block-outs.
+**What stops you:** no GPU in your forge, a missing model. Then say so in `lean/art/REVIEW.md`, and go on with block-outs.
 Loops and animations wait for D7 and D8.
 
 **If another agent builds the pages at the same time:** task 0.2 moves the inventory to `lean/art/inventory.json`. Until that is on `dev`, change
@@ -130,6 +130,6 @@ Say "not done" and "not checked" in plain words. A phase that is half done and h
 
 ## If you are stuck
 
-The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems, and `reduction-to-p` was added after that. The board grows: if a theorem has joined since, design 1.9
+The numbers and data here were counted at commit `1a7d4b75`, with 38 theorems. The counts are kept up to date for each theorem added after that. The board grows: if a theorem has joined since, design 1.9
 says what it needs. If the data here and the repository disagree, the repository is right about what exists, and this
 change is right about what is wanted. Tell the coordinator about every such difference.

@@ -34,7 +34,7 @@ The level flow can pull the pattern of $w$ apart and make it steeper. The questi
 $$|\nabla w(x,t)|^2 \le e^{2Mt}\,\max_y |\nabla w(y,0)|^2 .$$
 This works for every $\nu \ge 0$ in the same way. It uses no integral, and it follows no particle.
 
-The bound grows with the time. It has to be allowed to: [a test in Lean](ref:paper-height-test) has a flow without friction whose spin grows without bound as time goes on. It stays smooth all the same.
+The bound grows with the time. It has to be allowed to: [a test in Lean](ref:paper-height-test) has a flow without friction whose spin grows without bound as time goes on. It stays smooth all the same, and it is [a theorem of its own](ref:paper-ns-spin-grows-smooth).
 
 ## The spin stays bounded up to T
 lean: curl_norm_sq_heightIndep, spin_uniform_bound, third_uniform_bound

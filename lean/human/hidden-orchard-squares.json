@@ -1,0 +1,189 @@
+{
+ "id": "hidden-orchard-squares",
+ "cards": [
+  {
+   "kind": "piece",
+   "title": "The size",
+   "math": "The claim is made [[a|for every number $k$.]] This is how many trees stand along each side of a square.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(k : ℕ)"
+    }
+   },
+   "explain": "In an orchard a tree stands at every point $(x, y)$ with whole numbers $x$ and $y$ from 1 on. An input before the colon means “for every”. `ℕ` is the whole numbers $0, 1, 2, 3, \\dots$",
+   "picture": {
+    "type": "sizes"
+   },
+   "miss": [
+    {
+     "words": "(k : ℕ)",
+     "text": "The number $k = 0$ is allowed too.",
+     "here": "A square with no trees has nothing to hide. So for $k = 0$ the claim says nothing."
+    }
+   ],
+   "ask": "Is the claim made for every size k, however large?"
+  },
+  {
+   "kind": "piece",
+   "title": "A place in the orchard",
+   "math": "[[a|There are whole numbers $x$ and $y$, both above 0.]] The first corner of the square stands at $(x, y)$.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ x y : ℕ, 0 < x ∧ 0 < y ∧"
+    }
+   },
+   "explain": "`∃` reads “there are”, and `∧` means “and”. You stand at $(0, 0)$ and look at the trees. The picture shows the part of the orchard near you.",
+   "picture": {
+    "type": "orchard"
+   },
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∃ x y",
+     "text": "“There is a square”, not “every square”.",
+     "here": "For each $k$ at least one hidden square is claimed. Many other squares are not hidden."
+    },
+    {
+     "words": "0 < x ∧ 0 < y",
+     "text": "No tree stands at a place with $x = 0$ or $y = 0$.",
+     "here": "So there are no trees straight to the right of you, or straight ahead."
+    }
+   ],
+   "ask": "Is it claimed that at least one such place exists for each k, and not that every place will do?"
+  },
+  {
+   "kind": "piece",
+   "title": "Every tree of the square",
+   "math": "Take [[a|any tree of the square.]] It stands at [[b|$(x+i, y+j)$]] with $i$ and $j$ from 0 to $k-1$.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ i < k, ∀ j < k,",
+     "b": [
+      "a < [[x + i]]",
+      "b < [[y + j]]"
+     ]
+    }
+   },
+   "explain": "`∀` reads “for every”. The number $i$ counts the steps to the right from the first corner, and $j$ counts the steps up.",
+   "picture": {
+    "type": "places"
+   },
+   "miss": [
+    {
+     "words": "∀ i < k",
+     "text": "The sign is `<`, so $i$ stops at $k - 1$.",
+     "here": "It starts at 0. That makes $k$ trees along the side, and not $k + 1$."
+    }
+   ],
+   "ask": "Do i and j together reach all trees of a square with k along each side, and no others?"
+  },
+  {
+   "kind": "piece",
+   "title": "A nearer tree",
+   "math": "[[a|There is a tree at $(a, b)$]] that is nearer in both directions: [[b|$0 < a < x+i$]] and [[c|$0 < b < y+j$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∃ a b : ℕ,",
+     "b": "0 < a ∧ a < x + i",
+     "c": "0 < b ∧ b < y + j"
+    }
+   },
+   "explain": "This is the tree that shall hide the one at $(x+i, y+j)$. The next card says that it stands on the line of sight. Each tree of the square may have another tree in front of it.",
+   "picture": {
+    "type": "nearer"
+   },
+   "miss": [
+    {
+     "words": "∃ a b : ℕ",
+     "text": "The trees are as thin as points.",
+     "here": "A real trunk has some width and hides more. That is another question."
+    },
+    {
+     "words": "0 < a",
+     "text": "The hiding tree stands in the orchard too.",
+     "here": "So $a$ and $b$ are whole numbers from 1 on."
+    }
+   ],
+   "ask": "Is (a, b) a tree of the orchard that is nearer to you, both to the right and up?"
+  },
+  {
+   "kind": "piece",
+   "title": "On the same line",
+   "math": "The tree at $(a, b)$ stands [[a|on the straight line]] from you to the tree at $(x+i, y+j)$: [[a|$a \\cdot (y+j) = b \\cdot (x+i)$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "a * (y + j) = b * (x + i)"
+    }
+   },
+   "explain": "Two points are on one line from $(0, 0)$ if $a / b$ is the same as $(x+i) / (y+j)$. The Lean says it with two products instead of two fractions.",
+   "picture": {
+    "type": "crossways"
+   },
+   "miss": [
+    {
+     "words": "a * (y + j)",
+     "text": "The products say the same as the fractions.",
+     "here": "All four numbers are above 0, so nothing is divided by 0."
+    }
+   ],
+   "ask": "Do the equal products say that you, the tree (a, b) and the tree (x + i, y + j) are on one straight line?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|For every number $k$]] [[b|there is a square of trees, $k$ along each side.]] [[c|Every tree in it is hidden by a nearer tree on the same line.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "(k : ℕ)",
+     "b": [
+      "∃ x y : ℕ, 0 < x ∧ 0 < y ∧",
+      "∀ i < k, ∀ j < k,"
+     ],
+     "c": "∃ a b : ℕ, 0 < a ∧ a < x + i ∧ 0 < b ∧ b < y + j ∧ a * (y + j) = b * (x + i)"
+    }
+   },
+   "explain": "These are all the pieces together. You can check the first picture with a pencil. For the tree $(14, 21)$ behind $(2, 3)$, both $2 \\cdot 21$ and $3 \\cdot 14$ are 42.",
+   "picture": [
+    {
+     "type": "foursights"
+    },
+    {
+     "type": "nine"
+    }
+   ],
+   "miss": [
+    {
+     "level": "changes",
+     "words": "∃ x y : ℕ,",
+     "text": "How far out the square is, is not said.",
+     "here": "For $k = 3$ the first corner in the picture is already more than 1,000 steps to the right."
+    },
+    {
+     "level": "changes",
+     "words": "∀ i < k, ∀ j < k",
+     "text": "Most trees can be seen all the same.",
+     "here": "The claim is only about the trees in this square. How many trees can be seen in all, it does not say."
+    }
+   ],
+   "ask": "Do our words say what the Lean says: for every k there is a hidden square of k by k trees?"
+  },
+  {
+   "kind": "source",
+   "title": "A known fact",
+   "math": "In the orchard there are squares of any size in which you can see no tree.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "This is known mathematics. It follows from the Chinese remainder theorem. That is an old rule about whole numbers with given remainders. It is theorem 5.29 in a textbook by Tom Apostol of 1976, as a later paper says. We did not open the book. In 1971 Herzog and Stewart studied such patterns. We searched for an earlier Lean proof on 27 December 2026 and found none. The statement was written for this project. Antigravity, an AI agent by Google, found the proof. Claude, an AI of another make, attacked that proof on 27 December 2026 and found no gap.",
+   "miss": [],
+   "ask": "Do you know this fact, that hidden squares of every size exist?",
+   "unsure": "If you do not know this fact, “Not sure” is the right answer. If you know where it was written first, please name the place."
+  }
+ ]
+}

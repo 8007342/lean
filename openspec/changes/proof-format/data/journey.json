@@ -1,5 +1,5 @@
 {
- "about": "The guided path of /learn/: 8 chapters, one station for every theorem on the board (39: the 38 of the commit 1a7d4b75, and reduction-to-p), 4 landmarks. One station is one theorem page. Read design/01-journey.md first. When the change is built this file moves to lean/journey.json. meets: Lean ideas met here for the first time, at most three. can: what the reader can do after the station, one sentence that starts with a verb.",
+ "about": "The guided path of /learn/: 8 chapters, one station for every theorem on the board (51: the 38 of the commit 1a7d4b75, and those added later), 4 landmarks. One station is one theorem page. Read design/01-journey.md first. When the change is built this file moves to lean/journey.json. meets: Lean ideas met here for the first time, at most three. can: what the reader can do after the station, one sentence that starts with a verb.",
  "start": "example-exists-prime-ge",
  "before": [
   {
@@ -94,6 +94,15 @@
      "can": "Open a definition from a statement and say what it computes for one small number."
     },
     {
+     "id": "hidden-orchard-squares",
+     "minutes": 10,
+     "meets": [
+      "∀ i < k: a condition written in short",
+      "two “∃”, one inside the other: what may depend on what"
+     ],
+     "can": "Say which numbers of a statement must serve for all cases, and which may change from case to case."
+    },
+    {
      "id": "erdos-1084-easy-upper-d2",
      "minutes": 15,
      "meets": [
@@ -132,6 +141,15 @@
       "a value that Lean gives when there is none (a sum that does not converge is 0)"
      ],
      "can": "Name one place where Lean’s answer differs from the usual one, and say why it does not matter here."
+    },
+    {
+     "id": "anning-erdos",
+     "minutes": 12,
+     "meets": [
+      "the distance of two points: dist p q",
+      "a line as a set of points: a + t • (b - a)"
+     ],
+     "can": "Read a condition on all pairs of points, and say why “infinitely many” is needed."
     },
     {
      "id": "loomis-whitney",
@@ -301,7 +319,7 @@
    "title": "Flows",
    "world": "water",
    "level": "field",
-   "says": "Twelve known facts about the equations of fluid flow. None of them proves the Millennium problem.",
+   "says": "Known facts about the equations of fluid flow. None of them proves the Millennium problem.",
    "stations": [
     {
      "id": "ns-energy-cancellation",
@@ -395,6 +413,68 @@
      "can": "Find the condition that limits a theorem, and say what lies outside it."
     },
     {
+     "id": "ns-comes-to-rest",
+     "minutes": 25,
+     "meets": [
+      "an integral inside an integral",
+      "Real.exp of a negative number"
+     ],
+     "can": "Read a bound that falls with time, and say what it does not promise."
+    },
+    {
+     "id": "ns-space-trouble-early",
+     "minutes": 25,
+     "meets": [
+      "a condition that compares a number of the start with a time"
+     ],
+     "can": "Turn “from then on nothing goes wrong” into “if something goes wrong, then before”."
+    },
+    {
+     "id": "ns-space-certificate",
+     "minutes": 30,
+     "meets": [
+      "a structure that lists what an object must satisfy",
+      "several conditions with names, one after the other"
+     ],
+     "can": "Say what an approximate flow must satisfy, and why it can prove something about the exact one."
+    },
+    {
+     "id": "ns-plane-max-spin",
+     "minutes": 20,
+     "meets": [
+      "a condition for every place at one time: ∀ x, … ∧ …",
+      "two times in order: 0 ≤ s ≤ t"
+     ],
+     "can": "Say why a bound at every place is kept, and a bound at one place is not."
+    },
+    {
+     "id": "ns-film-backwards",
+     "minutes": 10,
+     "meets": [
+      "the closed interval of times Icc 0 T",
+      "a function written on the spot: fun x t => …"
+     ],
+     "can": "Count the signs in Euler’s equations when time runs the other way."
+    },
+    {
+     "id": "ns-friction-arrow",
+     "minutes": 8,
+     "meets": [
+      "a condition on two flows at once: v forwards, and −v at the time T − t",
+      "one constant for all times: ∃ c, ∀ t"
+     ],
+     "can": "Show that a number of 0 or more, which is at most e² times itself with e below 1, is 0."
+    },
+    {
+     "id": "ns-start-decides",
+     "minutes": 10,
+     "meets": [
+      "an integral over a box in Lean: ∫ x in {x | ∀ i, x i ∈ Ico 0 1}",
+      "a bound that grows with time: Real.exp (2 * G * t)"
+     ],
+     "can": "Say why a small error at the start spoils a forecast only later."
+    },
+    {
      "id": "ns-plane-frictionless",
      "minutes": 25,
      "meets": [
@@ -444,6 +524,24 @@
       "a condition on the shape of a flow"
      ],
      "can": "Say which flows a theorem covers, and which it leaves out."
+    },
+    {
+     "id": "ns-spin-grows-smooth",
+     "minutes": 10,
+     "meets": [
+      "a theorem that says there is one: ∃ u₀ v p",
+      "the length of a curl in Lean: ‖curl (v · t) x‖"
+     ],
+     "can": "Say what is missing for a breakdown when a spin grows like a straight line."
+    },
+    {
+     "id": "ns-mirror-walls",
+     "minutes": 10,
+     "meets": [
+      "one direction out of n: k : Fin n",
+      "a new word defined for one theorem: mirror"
+     ],
+     "can": "Say what the symmetry of the start gives, and why it is not the same as a real wall."
     }
    ],
    "landmark": {
@@ -458,7 +556,7 @@
    "title": "Machines",
    "world": "post-room",
    "level": "field",
-   "says": "Two small theorems about machines. The first tests two definitions. The second carries “easy” from one question to another.",
+   "says": "Small theorems about machines. The first tests two definitions. The others carry “easy to answer” and “easy to check” from one question to another.",
    "stations": [
     {
      "id": "p-in-np",
@@ -478,6 +576,14 @@
       "a relation between two problems, defined with ∃ and ↔"
      ],
      "can": "Say which of two questions must be easy, when one is turned into the other."
+    },
+    {
+     "id": "reduction-to-np",
+     "minutes": 20,
+     "meets": [
+      "the same statement for two classes, P and NP"
+     ],
+     "can": "Say what a certificate is for, and why its length matters."
     }
    ],
    "landmark": {

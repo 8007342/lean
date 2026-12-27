@@ -1,0 +1,544 @@
+{
+ "id": "ns-comes-to-rest",
+ "cards": [
+  {
+   "kind": "definition",
+   "title": "The space",
+   "math": "[[a|$\\mathbb{R}^n$ with its usual length]] $|x| = \\sqrt{x_1^2 + \\dots + x_n^2}$, for [[b|a natural number $n$.]]",
+   "lean": {
+    "from": "Space",
+    "mark": {
+     "a": "EuclideanSpace ℝ (Fin n)",
+     "b": "(n : ℕ)"
+    }
+   },
+   "explain": "`Fin n` holds the numbers $0, 1, \\dots, n-1$, one for each coordinate, and `ℝ` says that the coordinates are real numbers. `EuclideanSpace` fixes the length: the root of the sum of the squares. Lean’s plain lists `Fin n → ℝ` have another one: the largest absolute value.",
+   "picture": {
+    "type": "length",
+    "coords": [
+     1,
+     2,
+     2
+    ]
+   },
+   "miss": [
+    {
+     "words": "Fin n",
+     "text": "Lean counts the coordinates from 0, not from 1.",
+     "here": "So $x_1$ is `x 0` in Lean, and $x_2$ is `x 1`."
+    },
+    {
+     "common": "naturals-from-zero",
+     "words": "(n : ℕ)",
+     "here": "So $n = 0$ is allowed too. That space is a single point."
+    }
+   ],
+   "ask": "Is this the space of points with n real coordinates, where (1, 2, 2) has length 3, and not 2 or 5?"
+  },
+  {
+   "kind": "definition",
+   "title": "The divergence",
+   "math": "$\\operatorname{div} v = \\sum_i \\partial v_i / \\partial x_i$. That is [[b|the sum of the diagonal]] of [[a|the matrix of all $\\partial v_i / \\partial x_j$ at $x$.]]",
+   "lean": {
+    "from": "divergence",
+    "mark": {
+     "a": "fderiv ℝ v x",
+     "b": ".trace ℝ (Space n)"
+    }
+   },
+   "explain": "`fderiv ℝ v x` is the derivative of $v$ at the point $x$. It is a linear map, with the matrix of all $\\partial v_i / \\partial x_j$. `trace` adds up the diagonal of that matrix. For $v(x) = x$ in three dimensions, this is $1 + 1 + 1 = 3$.",
+   "picture": {
+    "type": "matrix",
+    "a": [
+     [
+      1,
+      7
+     ],
+     [
+      4,
+      5
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "fderiv ℝ v x",
+     "common": "derivative-when-none-is-zero",
+     "here": "Wherever this statement uses the divergence, the flow has a derivative everywhere. So that case is excluded."
+    }
+   ],
+   "ask": "Is this the sum of ∂vᵢ/∂xᵢ, where each coordinate of v is differentiated in its own direction?"
+  },
+  {
+   "kind": "definition",
+   "title": "Repeating with period 1",
+   "math": "[[a|For every point $x$ and every direction $i$,]] [[b|a step of length 1 in that direction]] [[c|leaves the value of $f$ unchanged:]] $f(x + e_i) = f(x)$.",
+   "lean": {
+    "from": "IsOnePeriodic",
+    "mark": {
+     "a": "∀ x i,",
+     "b": "EuclideanSpace.single i 1",
+     "c": "= f x"
+    }
+   },
+   "explain": "`EuclideanSpace.single i 1` is the unit vector $e_i$: 1 in place $i$, and 0 elsewhere. The letter `α` stands for any kind of value, so the rule serves for a velocity and for a pressure. On a line, $\\sin(2\\pi x)$ passes and $\\sin x$ does not.",
+   "picture": {
+    "type": "tiles",
+    "show": "value"
+   },
+   "miss": [
+    {
+     "words": "= f x",
+     "text": "The number 1 need not be the smallest step after which the function repeats.",
+     "here": "So a constant function passes too."
+    }
+   ],
+   "ask": "Must f repeat in every one of the n directions, and each time after a step of length 1?"
+  },
+  {
+   "kind": "definition",
+   "title": "A solution: the times",
+   "math": "[[a|$J$ is a set of times.]] [[b|All of these conditions must hold]] for a velocity $v$ and a pressure $p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "(J : Set ℝ)",
+     "b": ": Prop [[where]]"
+    }
+   },
+   "explain": "This definition is ours. It repeats Clay’s definition of a periodic solution without force. A set $J$ stands in the place of all times $t \\ge 0$. `where` begins the list of conditions. The next cards show them.",
+   "picture": {
+    "type": "timeaxis",
+    "sets": true
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn",
+     "text": "This is a condition on a given $v$ and $p$. It does not say that there is a solution.",
+     "here": "Whether there is one is a matter for the theorem, not for the definition."
+    },
+    {
+     "words": "(J : Set ℝ)",
+     "text": "The definition allows any set of times, also a strange one.",
+     "here": "This statement uses it only for all times from 0 up to some end, and 0 is always in."
+    }
+   ],
+   "ask": "Are these Clay’s conditions, with the times in J in the place of all times, and with nothing else changed?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, left side",
+   "math": "[[c|At every place $x$ and every time $t$ in $J$:]] [[a|$\\partial_t v$]] $+$ [[b|$(v \\cdot \\nabla) v$]] $= \\nu \\Delta v - \\nabla p$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "derivWithin (v x ·) J t",
+     "b": "fderiv ℝ (v · t) x (v x t)",
+     "c": "navier_stokes : [[∀ x, ∀ t ∈ J,]]"
+    }
+   },
+   "explain": "The dot marks what may vary. `(v x ·)` is the velocity at $x$ as a function of time. `(v · t)` is the velocity at time $t$ as a function of the place. `fderiv ℝ (v · t) x (v x t)` is its derivative at $x$ in the direction $v(x,t)$. In coordinates that is $\\sum_j v_j\\, \\partial v / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "left"
+   },
+   "miss": [
+    {
+     "words": "derivWithin (v x ·) J t",
+     "text": "`derivWithin … J` looks only at times in $J$.",
+     "here": "In this statement $J$ starts at 0, and there the derivative is taken from the right. At an end that is in $J$ it is taken from the left. Between them it is the usual one."
+    },
+    {
+     "words": "fderiv ℝ (v · t) x",
+     "text": "Where a function has no derivative, Lean takes the derivative to be 0.",
+     "here": "The same definition also asks that $v$ is smooth. So the derivatives on this card exist."
+    }
+   ],
+   "ask": "Is the left side the change of v in time, plus its change in the direction of the flow itself?"
+  },
+  {
+   "kind": "definition",
+   "title": "The equation, right side",
+   "math": "$\\partial_t v + (v \\cdot \\nabla) v =$ [[a|$\\nu \\Delta v$]] [[b|$-\\, \\nabla p$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "nu • Δ (v · t) x",
+     "b": "- gradient (p · t) x"
+    }
+   },
+   "explain": "`Δ (v · t) x` is the Laplacian in the place, for each coordinate of $v$: $\\sum_j \\partial^2 v / \\partial x_j^2$. The dot `•` multiplies a vector by a number. `gradient (p · t) x` is the vector of all $\\partial p / \\partial x_j$.",
+   "picture": {
+    "type": "terms",
+    "show": "right"
+   },
+   "miss": [
+    {
+     "words": "- gradient (p · t) x",
+     "text": "No force stands in this equation.",
+     "here": "Clay’s definition has a force $f$. The theorem here is about a fluid that nobody pushes."
+    },
+    {
+     "words": "nu •",
+     "text": "The definition does not ask that $\\nu$ is positive.",
+     "here": "What is asked of $\\nu$ stands in the statement itself."
+    }
+   ],
+   "ask": "Are the signs right: plus ν times the Laplacian, minus the gradient of the pressure, and nothing else?"
+  },
+  {
+   "kind": "definition",
+   "title": "No squeezing, and the start",
+   "math": "[[a|$\\operatorname{div} v = 0$ at every place and every time in $J$,]] and [[b|$v(x, 0) = u_0(x)$ at every place $x$.]]",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "div_free : [[∀ x, ∀ t ∈ J, divergence (v · t) x = 0]]",
+     "b": "∀ x, v x 0 = u₀ x"
+    }
+   },
+   "explain": "`divergence (v · t) x` is the divergence in the place, with the time $t$ held fixed. Divergence 0 says that the fluid is neither squeezed nor stretched. `v x 0` is the velocity at $x$ at time 0.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "div v = 0",
+      "∀ x, ∀ t ∈ J, divergence (v · t) x = 0"
+     ],
+     [
+      "v = u₀",
+      "∀ x, v x 0 = u₀ x"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "v x 0",
+     "text": "The place stands first and the time second.",
+     "here": "So `v x 0` is $v$ at the place $x$ and the time 0, not the other way round."
+    },
+    {
+     "words": "v x 0 = u₀ x",
+     "text": "The line on the start does not ask that 0 is in $J$.",
+     "here": "Wherever this statement uses the definition, 0 is in $J$."
+    }
+   ],
+   "ask": "Is the divergence 0 at all times in J, not only at the start, and is v at time 0 equal to u₀ everywhere?"
+  },
+  {
+   "kind": "definition",
+   "title": "Smooth velocity and pressure",
+   "math": "[[a|The velocity $v$]] and [[b|the pressure $p$]] are smooth on $\\mathbb{R}^n \\times J$.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "ContDiffOn ℝ ∞ (↿v) (univ ×ˢ J)",
+     "b": "ContDiffOn ℝ ∞ (↿p) (univ ×ˢ J)"
+    }
+   },
+   "explain": "`ContDiffOn ℝ ∞` says that there are derivatives of every order. `↿v` is $v$ as a function of the pair $(x, t)$. `univ ×ˢ J` holds the pairs of any place and any time in $J$.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v is smooth",
+      "(↿v) (univ ×ˢ J)"
+     ],
+     [
+      "p is smooth",
+      "(↿p) (univ ×ˢ J)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "(univ ×ˢ J)",
+     "text": "What is asked at an end of $J$ depends on that end being in $J$.",
+     "here": "If an end is in $J$, both must be smooth up to that end, seen from inside. If an end is left out, nothing is asked at it."
+    }
+   ],
+   "ask": "Must both v and p be smooth in place and time together, at every time in J?"
+  },
+  {
+   "kind": "definition",
+   "title": "The solution repeats",
+   "math": "At every time $t$ in $J$, [[a|the velocity]] and [[b|the pressure]] repeat in space with period 1.",
+   "lean": {
+    "from": "PeriodicSolutionOn",
+    "mark": {
+     "a": "∀ t ∈ J, IsOnePeriodic (v · t)",
+     "b": "∀ t ∈ J, IsOnePeriodic (p · t)"
+    }
+   },
+   "explain": "`(p · t)` is the pressure at the time $t$ as a function of the place. `IsOnePeriodic (p · t)` says that it repeats in every direction. Nothing here asks that a flow repeats in time.",
+   "picture": {
+    "type": "tiles",
+    "show": "solution"
+   },
+   "miss": [
+    {
+     "words": "IsOnePeriodic (p · t)",
+     "text": "The pressure must repeat too, not only the velocity.",
+     "here": "Clay’s text first asked this of the velocity only, in its condition (10). Its errata add $p(x + e_j, t) = p(x, t)$."
+    }
+   ],
+   "ask": "Must the velocity and also the pressure repeat in space, at every time in J?"
+  },
+  {
+   "kind": "piece",
+   "title": "The viscosity",
+   "math": "Let $\\nu$ be [[a|a real number, 0 or above.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{[[nu]] T : ℝ}",
+      "(hnu : 0 ≤ nu)"
+     ]
+    }
+   },
+   "explain": "`nu` is the viscosity $\\nu$: how strong the friction in the fluid is. `hnu` is only a name for the condition $0 \\le \\nu$.",
+   "picture": {
+    "type": "line",
+    "set": "ℝ",
+    "atLeast": 0
+   },
+   "miss": [
+    {
+     "words": "0 ≤ nu",
+     "text": "The sign is `≤`, so $\\nu = 0$ is included.",
+     "here": "Without friction the theorem says less. A later card shows what is left of it."
+    }
+   ],
+   "ask": "Is the claim for viscosity 0 too, and for every viscosity above it?"
+  },
+  {
+   "kind": "piece",
+   "title": "A flow up to the time T",
+   "math": "[[a|Let $T$ be a time above 0.]] Let $v$ and $p$ be [[c|a velocity and a pressure in $\\mathbb{R}^n$]] that form [[b|a smooth periodic solution without force for $0 \\le t \\le T$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "{nu [[T]] : ℝ}",
+      "(hT : 0 < T)"
+     ],
+     "b": [
+      "PeriodicSolutionOn (Icc 0 T) nu u₀ v p"
+     ],
+     "c": "{u₀ : Space n → Space n}\n    {v : Space n → ℝ → Space n} {p : Space n → ℝ → ℝ}"
+    }
+   },
+   "explain": "`Icc 0 T` holds the times from 0 to $T$, with both ends. $T$ may be as large as you like. `u₀` is the flow at time 0. `hT` and `hsol` are only names for the conditions.",
+   "picture": {
+    "type": "timeaxis",
+    "rows": [
+     [
+      "v and p",
+      "PeriodicSolutionOn (Icc 0 T)"
+     ]
+    ]
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn",
+     "text": "The smooth flow is given.",
+     "here": "The theorem does not say that there is one. It also does not say how long a smooth flow lasts."
+    },
+    {
+     "words": "Space n",
+     "text": "The letter $n$ is any natural number.",
+     "here": "So this is one theorem for the plane, for space, and for every other number of dimensions."
+    }
+   ],
+   "ask": "Is the smooth flow assumed for all times from 0 to T, in any number of dimensions, and is its existence not claimed?"
+  },
+  {
+   "kind": "piece",
+   "title": "The box",
+   "math": "We integrate over [[a|the box $[0,1)^n$]] of side 1.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(∫ x in [[{x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}]],\n          ‖v x t",
+      "* ∫ x in [[{x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1}]],"
+     ]
+    }
+   },
+   "explain": "The curly brackets hold the points $x$ whose $n$ coordinates are all in `Ico 0 1`. That is from 0 up to 1, with 0 and without 1. The same box stands on both sides of the claim.",
+   "picture": {
+    "type": "boxes"
+   },
+   "miss": [
+    {
+     "words": "∫ x in",
+     "text": "Lean gives the value 0 to an integral that does not exist.",
+     "here": "Here the flow is smooth and the box is bounded. So the integrals exist at each of these times."
+    }
+   ],
+   "ask": "Is this a box of side 1 in each of the n directions, so that one period of the flow is counted once?"
+  },
+  {
+   "kind": "piece",
+   "title": "The mean of the start",
+   "math": "[[a|$m = \\int_{[0,1)^n} u_0\\,dy$]] is the mean velocity of the start $u_0$. It is one vector, the wind.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "‖v x t - [[∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y]]‖",
+      "‖u₀ x - [[∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y]]‖"
+     ]
+    }
+   },
+   "explain": "The box has the volume 1. So the integral over it is the average. We integrate a velocity, so $m$ has $n$ coordinates. The letter `y` runs through the box, and `x` stays free for the integral outside.",
+   "picture": {
+    "type": "wind",
+    "show": "start"
+   },
+   "miss": [
+    {
+     "words": "u₀ y",
+     "text": "The same $m$ stands on both sides of the claim.",
+     "here": "On the left the flow is taken at the time $t$. But the mean there is still the mean of the start."
+    },
+    {
+     "words": "∫ y in",
+     "text": "The theorem does not say that the wind fades.",
+     "here": "It is taken away first, and the claim is about the rest."
+    }
+   ],
+   "ask": "Is the mean on the left also the mean of the start u₀, and not the mean of the flow at the time t?"
+  },
+  {
+   "kind": "piece",
+   "title": "What is left without the wind",
+   "math": "At each place we take [[a|$|v(x,t) - m|^2$, the square of the speed that is left,]] and we integrate it over the box. [[b|For the start we do the same with $u_0$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "‖v x t - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2",
+     "b": "‖u₀ x - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2"
+    }
+   },
+   "explain": "`v x t` is the velocity at the place $x$ and the time $t$. The double bars give the length of the difference, and `^ 2` is its square.",
+   "picture": {
+    "type": "wind",
+    "show": "later"
+   },
+   "miss": [
+    {
+     "words": "^ 2",
+     "text": "The length is squared at each place, and then we integrate.",
+     "here": "It is a total over one box, not the largest speed."
+    }
+   ],
+   "ask": "Is the mean taken away first, then the length squared at each place, and only then the total taken?"
+  },
+  {
+   "kind": "piece",
+   "title": "The factor",
+   "math": "[[a|The factor is $e^{-8\\pi^2\\nu t}$.]] It is multiplied with [[b|the total at the start.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "Real.exp (-(8 * Real.pi ^ 2 * nu * t))",
+     "b": "* [[∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1},\n            ‖u₀ x - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2]]"
+    }
+   },
+   "explain": "`Real.exp` is the exponential function, and `Real.pi` is $\\pi$. The minus sign stands before the whole product. For $\\nu = 0.01$ and $t = 1$ the factor is about 0.454.",
+   "picture": {
+    "type": "fades"
+   },
+   "miss": [
+    {
+     "words": "nu",
+     "text": "For $\\nu = 0$ the factor is 1 at every time.",
+     "here": "Then the theorem says only that the total does not grow. It does not say that it gets smaller."
+    },
+    {
+     "words": "8 * Real.pi ^ 2",
+     "text": "The 8 belongs to the square of the speed.",
+     "here": "For the root of the total, a kind of average speed, the factor is $e^{-4\\pi^2\\nu t}$."
+    }
+   ],
+   "ask": "Is the exponent minus 8π²νt, with one ν, one t, and the 8 for the total of the squares?"
+  },
+  {
+   "kind": "piece",
+   "title": "At most this much",
+   "math": "[[a|At every time $0 \\le t \\le T$]] the total is [[b|at most]] the factor times the total at the start.",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": "∀ t ∈ Icc 0 T,",
+     "b": "‖ ^ 2) [[≤]]"
+    }
+   },
+   "explain": "`∀ t ∈ Icc 0 T` reads “for every $t$ from 0 to $T$, with both ends”. The sign `≤` stands between the total at the time $t$ and the product.",
+   "picture": {
+    "type": "stripes"
+   },
+   "miss": [
+    {
+     "words": "≤",
+     "text": "The sign is “at most”, not “equal”.",
+     "here": "A flow may come to rest faster than this. The theorem does not say how fast it really is."
+    },
+    {
+     "words": "∫ x in",
+     "text": "The claim is about the total only.",
+     "here": "At a single place the water may become faster for a while."
+    }
+   ],
+   "ask": "Is the claim an upper bound for the total, at every time up to T, with nothing about a single place?"
+  },
+  {
+   "kind": "whole",
+   "title": "The whole claim",
+   "math": "[[a|Let $(v,p)$ be a smooth periodic solution in $\\mathbb{R}^n$ for $0 \\le t \\le T$, with viscosity $\\nu \\ge 0$ and without force.]] Let $m$ be the mean velocity of its start $u_0$ over one box $B = [0,1)^n$. [[b|Then for $0 \\le t \\le T$]] [[c|the integral $\\int_B |v(x,t) - m|^2\\,dx$ is at most $e^{-8\\pi^2\\nu t}$ times the integral $\\int_B |u_0 - m|^2\\,dx$.]]",
+   "lean": {
+    "from": "statement",
+    "mark": {
+     "a": [
+      "(hnu : 0 ≤ nu)",
+      "(hT : 0 < T)",
+      "(hsol : PeriodicSolutionOn (Icc 0 T) nu u₀ v p)"
+     ],
+     "b": "∀ t ∈ Icc 0 T,",
+     "c": [
+      "(∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1},\n          ‖v x t - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2) ≤\n        Real.exp (-(8 * Real.pi ^ 2 * nu * t)) *\n          ∫ x in {x : Space n | ∀ i, x i ∈ Ico (0 : ℝ) 1},\n            ‖u₀ x - ∫ y in {y : Space n | ∀ i, y i ∈ Ico (0 : ℝ) 1}, u₀ y‖ ^ 2"
+     ]
+    }
+   },
+   "explain": "These are all the pieces together. With friction, what is left of the flow without its mean wind fades at least this fast. No condition says that the start is slow or small.",
+   "picture": {
+    "type": "implies",
+    "if": "a flow is smooth up to T",
+    "then": "the total is at most this bound",
+    "not": "it is not smooth, or a force acts"
+   },
+   "miss": [
+    {
+     "words": "PeriodicSolutionOn (Icc 0 T)",
+     "text": "The theorem does not say that the flow stays smooth after $T$.",
+     "here": "It is a law for as long as a smooth flow is given."
+    }
+   ],
+   "ask": "Do our words say what the Lean says, for a given smooth flow, with the mean of the start on both sides?"
+  },
+  {
+   "kind": "source",
+   "title": "A known fact, in our words",
+   "math": "With friction and without force, a smooth periodic flow comes to its mean velocity. The integral of $|v - m|^2$ shrinks at least like $e^{-8\\pi^2\\nu t}$.",
+   "lean": {
+    "from": "statement"
+   },
+   "explain": "We believe that this is textbook material, but we have not compared it with a certain book. For flows in space, a Lean proof was there before ours: A pulso, by Adam Hyland, of 26 December 2026. It takes viscosity 1 and mean velocity 0. It rests on the balance of the energy in the project Toromi, by the same author, of 10 December 2026. The collection theorem-b had a Lean proof for small starts before that. Ours is for every dimension, every viscosity from 0 on and any mean velocity. The words of this statement are ours. The solution on a set of times is our own definition. The others come from a public collection by Google DeepMind.",
+   "miss": [],
+   "ask": "Is this the fact that you know about flows with friction, with the factor 8π²ν for period 1 and nothing left out?",
+   "unsure": "If you do not know this theorem, “Not sure” is the right answer. If you know a book or paper with it, please name it."
+  }
+ ]
+}

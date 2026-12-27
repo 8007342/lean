@@ -203,3 +203,86 @@ a retry loop. Antigravity: throttled for some hours. Codex and Big Pickle: onlin
 Claude, `work/4113-rest`. C, in the plane the greatest spin never grows: Antigravity, `work/4114-spin`. The painting forge has its own part in
 `openspec/changes/proof-format/START.md`. Composition of machines was proved by others before us (`research/lean/composition-prior-art.md`);
 we finish our own proof, and its page must say so.
+
+**Released `062e769a`:** the reduction theorem (39 theorems). **Next release, on `work/4124-intg`:** a flow with friction comes to rest, trouble can only come
+early, and NP is closed under reductions. All three are proved and their statements read. Each waits for an attack by Codex (`work/4116-catk`), its page
+(`work/4121-rstn`) and its cards (`work/4120-tcrd`, `work/4123-ecrd`). Only then the lock and the kernel check.
+
+### Small jobs for Big Pickle (27 December, 08:20 UTC)
+
+Take one at a time, from the top. Each is about half an hour, needs no other job, and may be left out. Branch `work/4125-smal` from `dev`; push after each.
+
+1. **Five triangles for the painting forge.** `lean/LeanBoard/Vacuity/Triangles.lean`: the right triangles 20-21-29, 7-24-25, 8-15-17, 5-12-13, 3-4-5. Prove by
+   `norm_num` or `decide`: each has a right angle, the areas 210, 84, 60, 30, 6 fall, none of the areas is a square, and no two have the same shape. The
+   picture of `fermat-right-triangle` then uses exactly these shapes.
+2. **Remainders for the 11-mark dial.** `lean/LeanBoard/Vacuity/SchurSmall.lean`, by `decide`: in `ZMod 7` there are no x, y, z other than 0 with
+   x³ + y³ = z³, and in `ZMod 11` there are. So the "for all large primes" in the theorem of Schur is needed.
+3. **A first-time reader.** Read `site/p/reduction-to-p/index.html` as somebody who knows no Lean. Write the three hardest sentences, and what you would
+   say instead, into `research/lean/reader-notes.md`.
+
+**The operator said go (27 December, 08:25 UTC)** for "a good enough approximate flow certifies a smooth one": the search on `work/4126-cert`, the plan and the proof
+on `work/4127-cprf`. The operator is away for some hours. Releases follow the standing approval: all gates, and an attack by an AI of another make first
+(Codex on `work/4116-catk`, or Antigravity on `work/4128-aatk`). Pictures wait for the operator: the choice and the licence.
+
+**Found before the release:** Toromi (Adam Hyland, 10 December 2026) has "trouble only early" and the certificate, with its converse, in Lean for repeating flows of
+viscosity 1. Our page said "none found": corrected on `work/4129-corr`, the card on `work/4130-ccor`. The certificate theorem for every viscosity is proved
+(`work/4127-cprf`); its page will say "known". **Lesson:** a project that a search note only lists is not read. Open its main theorems before a page says "none found".
+
+**State, 09:25 UTC.** Live: `cbae6922`, the credit for Toromi and 35 source cards. Ready on `work/4124-intg` (42 theorems, all site checks pass): it waits only for
+Codex's verdict on `PNP/ClosureNP.lean`. Ready on `work/4133-cint` (43 theorems, on top of it): `ns-space-certificate`, kernel-checked, with its page and 27 cards; it
+waits for an attack by Codex or Antigravity (`research/lean/certificate-attack.md`). Codex's swarm work is saved in a bundle at `64be3920`, not pushed yet.
+
+**Released `4539cabb`, about 09:30 UTC: 43 theorems.** New: a flow with friction comes to rest; trouble can only come early; what reduces to a problem in NP is in NP; a good
+enough approximate flow proves that the exact one is smooth for ever. Each had a verdict by an AI of another make first (Codex: two, `research/lean/` note still local;
+Antigravity: two, `research/lean/closure-np-attack.md` and `certificate-attack.md`). Antigravity also found that our "371 times" compared two measures of steepness.
+**Lesson:** before two bounds are compared, write down the norm of each. Next: a page that joins the two chapters (`work/4136-join`), row C (`work/4114-spin`).
+
+**For the operator to decide:** the page "What can a calculation prove about a flow?" (`work/4136-join`, `lean/questions.json`) answers the question if flows and P vs NP
+are connected: they share a picture, the certificate, and we know of no theorem that connects them. It would add one line to the menu of every page. To decide: the title,
+the words in the menu, and whether it goes live. Codex is asked to check it against the papers first.
+**In work:** the greatest spin in the plane never grows (`work/4114-spin`, proved by Antigravity; review and trusted pair by Claude on `work/4137-mspn`).
+
+## The second half of the night (27 December 2026, 10:17 UTC)
+
+**45 theorems are live** (`main` d1170d8d, 766 pages compared, 0 differ). New, both proved by Antigravity and attacked by Claude: in the plane the
+greatest spin never grows; without friction the film of a flow can run backwards.
+
+- **Next release, `work/4148-pair`:** friction gives time its direction (proved by Claude, attacked by Antigravity, sound); nearby starts stay near for a
+  while (proved by Antigravity, attacked by Claude, it stands). Cards are done; the page texts are on `work/4147-aent`.
+- **Waits for the operator:** `work/4136-join`, the page on flows and P vs NP, with Codex's five corrections. Codex has not read the changed text.
+- **Codex** can push again; swarm task 2.5 is on `work/4044-swrm` (64be3920) and is not merged. 2.3 is next.
+
+What we learned:
+- **A test whose flow stands still in time is too weak.** Two proofs had one; a wrong theorem would have passed. Test with a flow that moves.
+- **Let another AI read a page as a first-time visitor.** Three hard sentences were found and mended within half an hour.
+- **Guess no pronouns.** Our pages said "he" about living people without knowing. Use the name, "the file" or "they".
+- `msg_send` hangs while a long `msg_recv` waits in the same lane. Wait only for a short time.
+
+### 10:26 UTC: 47 theorems
+
+Live (`main` 4e129f2f, 807 pages compared, 0 differ): with friction only a steady wind can run both ways in time; nearby starts stay near for a while.
+Also: bold marks in page texts are bold now (19 pages showed their stars), and no page guesses the pronouns of a living person.
+
+- The first search for "nearby starts" covered four projects and missed four close relatives. **Search wide before the page is written, not after.**
+- Next: row O, "spin can grow without end and nothing breaks" (`work/4149-grow`, Claude proves, Antigravity attacks); a reader's test of five more
+  pages (`work/4150-read`, Antigravity); swarm 2.3 (Codex).
+
+### 11:00 UTC: 48 theorems
+
+Live (`main` 0979d017, 827 pages compared, 0 differ): without friction, spin can grow without end, and still nothing breaks (proved by Claude, attacked by
+Antigravity, sound). Also 25 hard sentences on ten pages, found by Antigravity as a first-time reader (`research/lean/reader-test.md`) and mended.
+
+- **Check a reader's proposal before you take it.** Three of the first 15 were wrong in the mathematics.
+- **Open the named paper before the page is written.** The paper of 2010 credits the growing spin to Yudovich, whom our notes had missed.
+- A sentence with numbers must count everything: the front page explained 34 of 47 theorems. A test adds them up now.
+- Next: Antigravity's proposal for the next theorem (`work/4157-next`); Codex has swarm 2.3.
+
+### 11:46 UTC: 49 theorems
+
+Live (`main` 87d405f6, 850 pages compared, 0 differ): a mirror symmetry stays, and the mirror is a wall (proved by Antigravity, attacked by Claude, no gap found). The
+core was in Lean before (`mirror_invariant`, 24 November 2026), and the page says so in its first part. "No rhythm with friction" is a remark on `ns-friction-arrow`.
+
+- The prize page on Navier–Stokes now quotes both texts of Clay from Clay's own site, each with its date, and says which claim they cannot be about. Checked against the raw pages.
+- Lesson: test flows that only fade keep every symmetry without the theorem. A test should fail, or at least be hard, without the claim.
+- Next: Clay's text of 23 December on the pages for Riemann and for Birch and Swinnerton-Dyer (`work/4165-clay`); candidates outside the flows (Antigravity, `work/4166-cand`).
+- Waiting for the operator: the page on flows and P versus NP (`work/4136-join`), the picture licence, the choice of pictures.
