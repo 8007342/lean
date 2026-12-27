@@ -579,6 +579,42 @@
     }
    ]
   },
+  "conway-soldiers": {
+   "kind": "tested",
+   "words": "Yes: Lean has played a game with 20 pegs and 19 moves, and the last peg is on row 4. If the jumped peg stayed on the board, two pegs would come to row 5. So that rule is needed.",
+   "tests": [
+    {
+     "file": "LeanBoard/Soldiers/Moves.lean",
+     "at": "theorem row_four"
+    },
+    {
+     "file": "LeanBoard/Soldiers/Test.lean",
+     "at": "theorem keep_reaches_five"
+    },
+    {
+     "file": "LeanBoard/Soldiers/Test.lean",
+     "at": "theorem down_and_sideways"
+    }
+   ]
+  },
+  "fibonacci-nim": {
+   "kind": "tested",
+   "words": "Yes: Lean has played all games from piles of 2 to 20 coins. The first player cannot force a win from 2, 3, 5, 8 and 13 coins, and can from all the others. If the first player might take the whole pile, every pile would be a win.",
+   "tests": [
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem small_piles"
+    },
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem split_twelve"
+    },
+    {
+     "file": "LeanBoard/FibNim/Attack.lean",
+     "at": "theorem must_leave_something"
+    }
+   ]
+  },
   "ns-clay-definitions": {
    "kind": "none",
    "words": "This needs no extra test. The theorem is itself a set of tests with named flows. Two of its five parts say that there is no solution."

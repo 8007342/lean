@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare: Fibonacci Nim · Human Needed</title><meta name="description" content="Step 2 of 3. The Lean statement, piece by piece, beside the claim in words.">
+<meta name="color-scheme" content="light dark"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><link rel="stylesheet" href="/review.css"></head>
+<body class="themed" style="--a:#7a5200;--ad:#f0c674"><a class="skip" href="#main">Skip to the content</a>
+<header class="top"><details class="menu" id="menu"><summary aria-label="Menu"><span class="burger" aria-hidden="true"></span><span>Menu</span></summary>
+<nav aria-label="Site"><ul>
+<li><a href="/">Home</a></li>
+<li class="ask"><a href="/human-needed/" aria-current="true">Human Needed <span class="gn">58 waiting for a reader</span></a></li>
+<li><a href="/findings/">Findings</a></li>
+<li><a href="/graph/">Map of the theorems</a></li>
+<li class="way"><p>How far to trust 58 known theorems</p><ol><li><span>Statement in Lean</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li><span>Proof without gaps</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li><span>Replayed by the Lean kernel</span> <b>58 of 58</b><span class="mb" aria-hidden="true"><i style="flex:58"></i><span style="flex:0"></span></span></li><li class="none"><span>Statement read by a person</span> <b>0 of 58</b><span class="mb" aria-hidden="true"><i style="flex:0"></i><span style="flex:58"></span></span></li></ol></li>
+<li class="find" hidden><label for="find">Find a theorem</label><input id="find" type="search" autocomplete="off"><span role="status"></span></li>
+<li><a class="grp" href="/problems/#primes">Primes and the zeta function <span class="gn">9 of 9 checked</span></a></li>
+<li><a class="grp" href="/problems/#navier-stokes">Navier–Stokes equations <span class="gn">25 of 25 checked</span></a></li>
+<li><a class="grp" href="/problems/#analysis">Inequalities and analysis <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#erdos">Erdős problems <span class="gn">5 of 5 checked</span></a></li>
+<li><a class="grp" href="/problems/#combinatorics">Combinatorics and geometry <span class="gn">7 of 7 checked</span></a></li>
+<li><a class="grp" href="/problems/#computation">Computation <span class="gn">4 of 4 checked</span></a></li>
+<li><a class="grp" href="/problems/#fermat">Fermat’s equations <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#warm-ups">Warm-ups and tests of the tools <span class="gn">2 of 2 checked</span></a></li>
+<li><a class="grp" href="/problems/#millennium">Millennium problems <span class="gn">none proved here</span></a></li>
+<li><details class="grp bench"><summary>How we measure progress <span class="gn">CentiCOLON for code, CentiLEAN for lemmas</span></summary>
+<ul><li><a href="/centicolon/">CentiCOLON: what is still owed, in code</a></li><li><a href="/centilean/">CentiLEAN: what is still owed, in a proof</a></li><li><a href="/measures/statement-to-tool/">From a statement to a working thing</a></li></ul></details></li>
+<li><details class="grp bench"><summary>Fermat’s margin <span class="gn">A workbench: proving with the books of 1637</span></summary>
+<ul><li><a href="/fermat-margin/">The idea and where it stands</a></li><li><a href="/fermat-margin/library/">The books Fermat had</a></li><li><a href="/fermat-margin/checker/">A checker that refuses modern mathematics</a></li><li><a href="/fermat-margin/judges/">Does the Lean say what the book says?</a></li><li><a href="/fermat-margin/observations/">Fermat’s 48 observations</a></li></ul></details></li>
+<li><a href="/progress/">Progress</a></li>
+<li><a href="/board/">Live board</a></li>
+</ul></nav></details><a class="brand" href="/">Lean progress board</a></header>
+
+<main id="main">
+<p class="all"><a href="/human-needed/"><span aria-hidden="true">←</span> All statements</a></p>
+<nav class="walk" aria-label="Steps"><ol><li><a href="/human-needed/fibonacci-nim/">1 The claim</a></li><li><a href="/human-needed/fibonacci-nim/compare/" aria-current="step">2 Compare</a></li><li><a href="/human-needed/fibonacci-nim/answer/">3 Answer</a></li></ol></nav>
+<p class="kicker" id="where">Fibonacci Nim</p>
+<h1>Does the Lean say the same?</h1>
+<p class="note"><strong>The exact claim.</strong> Two players take coins from a pile of <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> coins. The first player can force a win exactly if <math><mi>n</mi></math> is no Fibonacci number. Then a winning first move is the smallest part of a split of <math><mi>n</mi></math> into Fibonacci numbers that are no neighbours.</p>
+<h2>Piece by piece</h2>
+<p>This is the whole Lean statement, cut into pieces. After each piece comes what we think it says. AI wrote these explanations, so they can be wrong. “What do the signs mean?” below lets you check them.</p>
+<details class="signs" open><summary>What do the signs mean?</summary>
+<dl class="read"><div><dt><code>theorem name (x : ℝ) (h : 0 &lt; x) : claim</code></dt><dd>A theorem with its name. The brackets before the last colon hold the variables and the hypotheses. The claim follows the colon.</dd></div>
+<div><dt><code>x : ℝ</code></dt><dd><span class="keep">“<math><mi>x</mi></math></span> is a real number.” ℕ, ℤ and ℂ are the natural numbers (with 0), the integers and the complex numbers.</dd></div>
+<div><dt><code>∀ x, …</code> and <code>∃ x, …</code></dt><dd>“For every <span class="keep"><math><mi>x</mi></math>”</span> and “there is an <span class="keep"><math><mi>x</mi></math>”.</span> The order matters, as on paper.</dd></div>
+<div><dt><code>A ∧ B</code></dt><dd><span class="keep">“<math><mi>A</mi></math></span> and <span class="keep"><math><mi>B</mi></math>.”</span> Both hold.</dd></div>
+<div><dt><code>A → B → C</code></dt><dd>“If <math><mi>A</mi></math> and <span class="keep"><math><mi>B</mi></math>,</span> then <span class="keep"><math><mi>C</mi></math>.”</span> Read each arrow as one more hypothesis.</dd></div>
+<div><dt><code>f x</code></dt><dd><span class="keep"><math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> Lean writes no brackets around an argument. A power is taken last: <code>Real.log t ^ 9</code> is <span class="keep"><math><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>9</mn></msup></math>.</span></dd></div>
+<div><dt><code>¬ A</code></dt><dd>“Not <span class="keep"><math><mi>A</mi></math>.”</span></dd></div>
+<div><dt><code>i ∈ S</code> and <code>n ∉ S</code></dt><dd><span class="keep">“<math><mi>i</mi></math></span> is in <span class="keep"><math><mi>S</mi></math>”</span> and <span class="keep">“<math><mi>n</mi></math></span> is not in <span class="keep"><math><mi>S</mi></math>”.</span></dd></div>
+<div><dt><code>{0, 1, 2} : Finset ℕ</code></dt><dd>The finite set of the natural numbers 0, 1 and 2.</dd></div>
+<div><dt><code>∑ p ∈ S, f p</code></dt><dd>The sum of <math><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>p</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> over all <math><mi>p</mi></math> in the finite set <span class="keep"><math><mi>S</mi></math>.</span> It ends before the next <code>-</code> or <code>+</code> outside brackets.</dd></div>
+<div><dt><code>a ≤ b</code></dt><dd><span class="keep">“<math><mi>a</mi></math></span> is at most <span class="keep"><math><mi>b</mi></math>.”</span> They may be equal.</dd></div>
+<div><dt><code>: Prop</code></dt><dd>What is defined is a claim: it holds or it does not.</dd></div></dl>
+</details>
+<dl class="read"><div><dt><code>theorem fibonacci_nim (n : ℕ) (hn : 2 ≤ n) :</code></dt><dd>For every pile of <math><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow></math> coins:</dd></div>
+<div><dt><code>((∃ k, WinningStart n k) ↔ ¬ ∃ j, n = Nat.fib j) ∧</code></dt><dd>there is a winning first move exactly if <math><mi>n</mi></math> is no Fibonacci number;</dd></div>
+<div><dt><code>((¬ ∃ j, n = Nat.fib j) →</code></dt><dd>and if <math><mi>n</mi></math> is no Fibonacci number,</dd></div>
+<div><dt><code>∃ J, IsSplit J n ∧ ∃ m ∈ J, (∀ j ∈ J, m ≤ j) ∧ WinningStart n (Nat.fib m))</code></dt><dd>then <math><mi>n</mi></math> has a split without neighbours, and its smallest part is a winning first move.</dd></div></dl>
+<h2>Names defined for this statement</h2>
+<p>The questions in step 3 show these again, piece by piece.</p>
+<details class="signs"><summary>The definitions in Lean</summary>
+<p>The statement uses three names that Lean does not know by itself. The definitions are part of what you check.</p>
+<p>There are <math><mi>n</mi></math> coins left, and the player whose turn it is may take at most <math><mi>𝑙𝑖𝑚𝑖𝑡</mi></math> of them. This player can take some <math><mi>k</mi></math> of the coins, at least 1, so that the other cannot force a win. The other then has <math><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> coins and the limit <span class="keep"><math><mrow><mn>2</mn><mi>k</mi></mrow></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of CanWin in Lean"><code><span class="h3">/-- There are `n` coins left, and the player whose turn it is may take at most `limit` of them. This player can force</span>
+<span class="h3">a win: there is a number `k` of coins to take, allowed by the rules, such that the other player, with `n - k` coins</span>
+<span class="h3">and the limit `2 * k`, cannot force a win.</span>
+
+<span class="h3">With no coins left the answer is no: the other player took the last coin and has won. The definition uses itself, but</span>
+<span class="h3">each time with fewer coins, so it comes to an end. -/</span>
+<span class="h2">def</span><span class="h4"> CanWin</span> (n limit : ℕ) : <span class="h2">Prop</span> :=
+  ∃ k, ∃ _ : <span class="h1">1</span> ≤ k ∧ k ≤ limit ∧ k ≤ n, ¬ CanWin (n - k) (<span class="h1">2</span> * k)</code></pre>
+<p>To take <math><mi>k</mi></math> of <math><mi>n</mi></math> coins takes at least one coin and leaves at least one. After that, the other player cannot force a win.</p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of WinningStart in Lean"><code><span class="h3">/-- To take `k` coins is a winning first move from a pile of `n` coins: it takes at least one coin, it leaves at least</span>
+<span class="h3">one, and then the other player cannot force a win. -/</span>
+<span class="h2">def</span><span class="h4"> WinningStart</span> (n k : ℕ) : <span class="h2">Prop</span> :=
+<span class="h1">  1</span> ≤ k ∧ k &#x3C; n ∧ ¬ CanWin (n - k) (<span class="h1">2</span> * k)</code></pre>
+<p><math><mi>J</mi></math> is a set of places in the list of Fibonacci numbers. All places are 2 or more, and no two follow each other. The Fibonacci numbers at these places add up to <span class="keep"><math><mi>n</mi></math>.</span></p><pre class="shiki" tabindex="0" role="group" aria-label="The definition of IsSplit in Lean"><code><span class="h3">/-- `n` is split into Fibonacci numbers that are no neighbours. `Nat.fib 2 = 1`, `Nat.fib 3 = 2`, `Nat.fib 4 = 3`,</span>
+<span class="h3">`Nat.fib 5 = 5`, `Nat.fib 6 = 8` and so on. The set `J` says which of them we take: if one is in it, then the next one</span>
+<span class="h3">is not. Their sum is `n`. (`Nat.fib 0 = 0` and `Nat.fib 1 = 1` are not used, so that 1 occurs only once.) -/</span>
+<span class="h2">def</span><span class="h4"> IsSplit</span> (J : Finset ℕ) (n : ℕ) : <span class="h2">Prop</span> :=
+  (∀ j ∈ J, <span class="h1">2</span> ≤ j ∧ j + <span class="h1">1</span> ∉ J) ∧ ∑ j ∈ J, Nat.fib j = n</code></pre>
+</details>
+<h2>Easy to miss</h2>
+<ul><li><code>Nat.fib j</code> is the Fibonacci number at place <span class="keep"><math><mi>j</mi></math>.</span> The list begins 0, 1, 1, 2, 3, 5.</li>
+<li><math><mi>J</mi></math> is a set of places, and not of the numbers at these places.</li>
+<li><code>WinningStart n k</code> asks that some coins are left: the first player may not take the whole pile.</li>
+<li>The limit for a move is twice the last move. It is not twice all that was taken.</li></ul>
+<details><summary>The exact text, for people who read Lean</summary>
+<pre class="shiki" tabindex="0" role="group" aria-label="The whole statement in Lean"><code><span class="h3">/-- **Fibonacci Nim** (M. J. Whinihan, 1963). Two players take coins from one pile in turn, at least one coin each time.</span>
+<span class="h3">The first player may not take the whole pile. After that, a player may take at most twice as many coins as the other</span>
+<span class="h3">player took just before. Whoever takes the last coin wins. Let the pile have `n ≥ 2` coins.</span>
+
+<span class="h3">**Who wins?** The first player can force a win exactly if `n` is no Fibonacci number. The Fibonacci numbers are 1, 2, 3,</span>
+<span class="h3">5, 8, 13, 21 and so on: each is the sum of the two before it. If `n` is one of them, the second player can force a win.</span>
+
+<span class="h3">**How?** Split `n` into Fibonacci numbers that are no neighbours in this list, and take the smallest of them. An</span>
+<span class="h3">example: 12 = 8 + 3 + 1, so take 1 coin. The second part of the theorem says: if `n` is no Fibonacci number, then</span>
+<span class="h3">there is such a split, and its smallest part is a winning first move. There is only one such split (`split_unique` in</span>
+<span class="h3">our tests). In Lean `J` is the set of the places in the list, and `m` is the smallest place in `J`.</span>
+
+<span class="h3">"Can force a win" is defined step by step: a player can force a win if some allowed move leaves a position from which</span>
+<span class="h3">the other player cannot. Our tests prove that this is the same as having a winning strategy (`canWin_iff_strategy` in</span>
+<span class="h3">`LeanBoard/FibNim/Link.lean`). -/</span>
+<span class="h2">theorem</span><span class="h4"> fibonacci_nim</span> (n : ℕ) (hn : <span class="h1">2</span> ≤ n) : ((∃ k, WinningStart n k) ↔ ¬ ∃ j, n = Nat.fib j) ∧
+    ((¬ ∃ j, n = Nat.fib j) →
+      ∃ J, IsSplit J n ∧ ∃ m ∈ J, (∀ j ∈ J, m ≤ j) ∧ WinningStart n (Nat.fib m)) := <span class="h2">by</span>
+<span class="h6">  sorry</span></code></pre>
+<p>The <code>sorry</code> at the end is there on purpose: this file fixes only the claim. The proof is in another file.</p>
+<p>Files: <a href="https://github.com/8007342/lean/blob/fa7d05c6b4dd8772d9b7f259f6857038cede66fc/lean/LeanBoard/Statements/FibonacciNim.lean">FibonacciNim.lean</a>, <a href="https://github.com/8007342/lean/blob/fa7d05c6b4dd8772d9b7f259f6857038cede66fc/lean/LeanBoard/Defs/FibonacciNim.lean">FibonacciNim.lean</a>. Everything else comes from Mathlib, Lean’s public library of mathematics.</p></details>
+<p class="on"><a class="btn go" href="/human-needed/fibonacci-nim/answer/">Next: 8 questions</a> <a href="/human-needed/fibonacci-nim/">Back: the claim</a></p>
+</main><footer><p>You do not need the proof for this. If you are curious: <a href="/p/fibonacci-nim/">the proof, explained</a>.</p></footer>
+</body></html>
