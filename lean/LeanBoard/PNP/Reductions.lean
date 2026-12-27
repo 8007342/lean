@@ -1,4 +1,4 @@
-import LeanBoard.Defs.PNP
+import LeanBoard.PNP.Wrapper
 
 namespace ComplexityClasses
 
@@ -14,6 +14,90 @@ def PolyTimeManyOneReduces (A B : DecisionProblem) : Prop :=
   ∃ f : List Bool → List Bool,
     IsPolyTimeStringFunction f ∧
     ∀ x, A x = true ↔ B (f x) = true
+
+/-- Embed a statement while redirecting any nested halt to a handoff label. -/
+def embedStmtRedirectHalt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
+    (tm : Turing.FinTM2) (handoff : Λ') :
+    Turing.TM2.Stmt tm.Γ tm.Λ tm.σ →
+      Turing.TM2.Stmt (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ')
+  | .push k f q =>
+      .push (.inl k) (fun s => f s.1) (embedStmtRedirectHalt tm handoff q)
+  | .peek k f q =>
+      .peek (.inl k) (fun s o => (f s.1 o, s.2))
+        (embedStmtRedirectHalt tm handoff q)
+  | .pop k f q =>
+      .pop (.inl k) (fun s o => (f s.1 o, s.2))
+        (embedStmtRedirectHalt tm handoff q)
+  | .load f q =>
+      .load (fun s => (f s.1, s.2)) (embedStmtRedirectHalt tm handoff q)
+  | .branch f q₁ q₂ =>
+      .branch (fun s => f s.1)
+        (embedStmtRedirectHalt tm handoff q₁)
+        (embedStmtRedirectHalt tm handoff q₂)
+  | .goto f => .goto (fun s => .inl (f s.1))
+  | .halt => .goto (fun _ => .inr handoff)
+
+/-- Embed a configuration, replacing its halted label with the handoff label. -/
+def embedCfgRedirectHalt {K' : Type} {Γ' : K' → Type} {Λ' σ' : Type}
+    (handoff : Λ') (c : Turing.TM2.Cfg tm.Γ tm.Λ tm.σ)
+    (s' : σ') (T : ∀ k, List (Γ' k)) :
+    Turing.TM2.Cfg (embedAlphabet tm Γ') (tm.Λ ⊕ Λ') (tm.σ × σ') where
+  l := c.l.elim (some (.inr handoff)) (fun l => some (.inl l))
+  var := (c.var, s')
+  stk := embedStacks c.stk T
+
+private theorem embedStacks_update_left_for_handoff {K' : Type} [DecidableEq K']
+    {Γ' : K' → Type} {tm : Turing.FinTM2} [DecidableEq tm.K]
+    [DecidableEq (tm.K ⊕ K')]
+    (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k))
+    (k : tm.K) (xs : List (tm.Γ k)) :
+    embedStacks (Function.update S k xs) T =
+      Function.update (embedStacks S T) (Sum.inl k) xs := by
+  funext i
+  cases i with
+  | inl j =>
+      by_cases h : j = k
+      · subst j
+        simp [embedStacks, embedAlphabet, Function.update]
+      · have h' : (Sum.inl j : tm.K ⊕ K') ≠ Sum.inl k := by
+          intro heq
+          exact h (Sum.inl.inj heq)
+        simp [embedStacks, embedAlphabet, Function.update, h, h']
+  | inr b => simp [embedStacks, embedAlphabet, Function.update]
+
+/-- The redirected statement follows the original step, with halt sent to handoff. -/
+theorem embedStmtRedirectHalt_stepAux {K' : Type} [DecidableEq K']
+    {Γ' : K' → Type} {Λ' σ' : Type} (tm : Turing.FinTM2)
+    [DecidableEq tm.K] [DecidableEq (tm.K ⊕ K')]
+    (handoff : Λ') (stmt : Turing.TM2.Stmt tm.Γ tm.Λ tm.σ)
+    (v : tm.σ) (s' : σ') (S : ∀ k, List (tm.Γ k)) (T : ∀ k, List (Γ' k)) :
+    Turing.TM2.stepAux (embedStmtRedirectHalt tm handoff stmt) (v, s')
+        (embedStacks S T) =
+      embedCfgRedirectHalt (tm := tm) handoff
+        (Turing.TM2.stepAux stmt v S) s' T := by
+  induction stmt generalizing v s' S T with
+  | push k f q ih =>
+      simpa [embedStmtRedirectHalt, Turing.TM2.stepAux, embedCfgRedirectHalt,
+        embedAlphabet, embedStacks, embedStacks_update_left_for_handoff] using
+        ih v s' (Function.update S k (f v :: S k)) T
+  | peek k f q ih =>
+      simpa [embedStmtRedirectHalt, Turing.TM2.stepAux, embedCfgRedirectHalt,
+        embedStacks, embedAlphabet] using ih (f v (S k).head?) s' S T
+  | pop k f q ih =>
+      simpa [embedStmtRedirectHalt, Turing.TM2.stepAux, embedCfgRedirectHalt,
+        embedStacks, embedAlphabet, embedStacks_update_left_for_handoff] using
+        ih (f v (S k).head?) s' (Function.update S k (S k).tail) T
+  | load f q ih =>
+      simpa [embedStmtRedirectHalt, Turing.TM2.stepAux, embedCfgRedirectHalt,
+        embedStacks, embedAlphabet] using ih (f v) s' S T
+  | branch f q₁ q₂ ih₁ ih₂ =>
+      by_cases h : f v = true <;>
+        simp [embedStmtRedirectHalt, Turing.TM2.stepAux, embedCfgRedirectHalt,
+          embedStacks, embedAlphabet, h, ih₁, ih₂]
+  | goto f =>
+      rfl
+  | halt =>
+      rfl
 
 private def stmtPushBound {K : Type} {Γ : K → Type} {Λ σ : Type} :
     Turing.TM2.Stmt Γ Λ σ → ℕ
@@ -173,5 +257,20 @@ theorem stack_length_le_of_evalsToInTime (tm : Turing.FinTM2)
     (final.stk k).length ≤ (start.stk k).length + machinePushBound tm * m :=
   (stack_length_le_after_steps tm h k).trans
     (Nat.add_le_add_left (Nat.mul_le_mul_left _ h.steps_le_m) _)
+
+/-- Move a word from the temporary stack onto an embedded machine's input stack. -/
+def handoffToEmbeddedInput (tm : Turing.FinTM2)
+    (inputAlphabet : tm.Γ tm.k₀ ≃ Bool) (word : List Bool) :
+    StateTransition.EvalsToInTime (Turing.FinTM2.step (pairTM tm inputAlphabet))
+      (pairCfg inputAlphabet .restore tm.initialState none (fun _ => []) [] word.reverse)
+      (some (embedCfg (Λ' := PairPhase) (σ' := Option (Bool ⊕ Bool))
+        ({ l := some tm.main
+           var := tm.initialState
+           stk := Function.update (fun _ => []) tm.k₀
+             (word.map inputAlphabet.invFun) })
+        none (pairExtraStacks [] [])))
+      (word.length + 1) := by
+  simpa [List.reverse_reverse] using
+    (pairRestoreRun tm inputAlphabet word.reverse tm.initialState none (fun _ => []))
 
 end ComplexityClasses
