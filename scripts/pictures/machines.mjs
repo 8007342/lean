@@ -4,10 +4,10 @@
 import { and, cell, refuse, text, upTo } from './base.mjs';
 
 const squash = (s) => s.replace(/\s+/g, ' ');
-const need = (type, lean, ...parts) => { for (const s of parts) if (!squash(lean).includes(s)) refuse(type)(`“${s}” is not in this Lean`); };
+export const need = (type, lean, ...parts) => { for (const s of parts) if (!squash(lean).includes(s)) refuse(type)(`“${s}” is not in this Lean`); };
 const bits = (type, s) => { if (typeof s !== 'string' || !/^[01]*$/.test(s)) refuse(type)(`“${s}” is not a string of the bits 0 and 1`); return [...s]; };
-const row = (x, y, list, cls, w = 24) => list.map((b, i) => cell(x + i * (w + 2), y, w, 26, b, cls)).join('');
-const arrow = (x1, y, x2) => `<path class="line" d="M${x1} ${y} H${x2} M${x2 - 6} ${y - 4} L${x2} ${y} L${x2 - 6} ${y + 4}"/>`;
+export const row = (x, y, list, cls, w = 24) => list.map((b, i) => cell(x + i * (w + 2), y, w, 26, b, cls)).join('');
+export const arrow = (x1, y, x2) => `<path class="line" d="M${x1} ${y} H${x2} M${x2 - 6} ${y - 4} L${x2} ${y} L${x2 - 6} ${y + 4}"/>`;
 const say = (n, one) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
 /** The question of the examples: is the first bit 1? The empty string gets a no. The same is `firstBit` in lean/LeanBoard/PNP/Test.lean. */
