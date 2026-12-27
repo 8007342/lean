@@ -4,6 +4,11 @@
 - **Author:** Antigravity (`macuahuitl/lean-5`, item A5 of `plan/fleet.md`)
 - **Question:** Has anyone previously formalized global smooth ($C^\infty$) solutions of the two-dimensional incompressible Navier–Stokes equations (Ladyzhenskaya's theorem) in any interactive theorem prover (Lean, Isabelle/HOL, Rocq/Coq, HOL Light, HOL4, Mizar, Metamath)? What related 2D/3D weak, local, uniqueness, or blow-up formalizations exist?
 
+> **Correction, 27 December 2026.** This search did not look at Tau Ceti. Since 10 December 2026 Tau Ceti has proved in Lean that flows
+> in the whole plane exist on every stretch of time and keep the Sobolev smoothness of their start
+> (`TauCeti/Analysis/PDE/Incompressible/Planar/`). Its solutions are weak and strong solutions, not stated as smooth in space and time.
+> See `research/lean/prior-art-2026-12-27.md`. The verdict below is the one of 26 December and is too strong for the whole plane.
+
 ## Verdict (as of 2026-12-26)
 
 **We found no earlier machine-checked proof of global smooth ($C^\infty$) solutions of the 2D incompressible Navier–Stokes equations in any proof assistant**, whether on the 2-torus $\mathbb{T}^2$, on $\mathbb{R}^2$, or on bounded domains.
