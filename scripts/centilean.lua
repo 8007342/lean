@@ -578,7 +578,7 @@ function M.confirm_file(head, parsed, vars, tuples, tail, prefix)
   for k, t in ipairs(tuples) do
     local named = {}
     for j, x in ipairs(vars) do named[j] = "(" .. x.name .. " := (" .. t[j] .. " : " .. x.type .. "))" end
-    body[#body + 1] = prefix .. ("set_option maxHeartbeats 200000 in\ntheorem centilean_refute_%d : ¬ %s := by\n  intro H\n  have := H %s\n  revert this\n  first | decide | norm_num | simp\n#print axioms centilean_refute_%d\n")
+    body[#body + 1] = prefix .. ("set_option maxHeartbeats 200000 in\ntheorem centilean_refute_%d : ¬ %s := by\n  intro H\n  have := H %s\n  revert this\n  first\n  | decide; done\n  | norm_num; done\n  | simp; done\n  | omega; done\n  | grind; done\n  | aesop; done\n#print axioms centilean_refute_%d\n")
       :format(k, forall(parsed, all), table.concat(named, " "), k)
   end
   body[#body + 1] = "end CentiLeanAttack\n"
@@ -588,6 +588,7 @@ end
 -- Which refutations Lean accepted, with the three standard axioms at most.
 function M.read_confirm(out, n)
   local ok = {}
+  local has_error = out:find(": error", 1, true) ~= nil or out:match("^error:") ~= nil
   for k = 1, n do
     local nm = "centilean_refute_" .. k
     local ax = out:match("'[%w_.]*" .. nm .. "' depends on axioms: %[([^%]]*)%]")
@@ -596,7 +597,7 @@ function M.read_confirm(out, n)
       clean = true
       for x in ax:gmatch("[^,%s]+") do if x ~= "propext" and x ~= "Classical.choice" and x ~= "Quot.sound" then clean = false end end
     end
-    ok[k] = clean
+    ok[k] = clean and not has_error
   end
   return ok
 end
@@ -970,6 +971,8 @@ local function self_test()
     check("search output: computed, false, plausible's values", c[1] and c[2] and f[1] == 2 and found[1][1] == "3" and found[1][2] == "0")
     local ok = M.read_confirm("'X.centilean_refute_1' depends on axioms: [propext, sorryAx]\n'X.centilean_refute_2' depends on axioms: [Quot.sound]\n", 3)
     check("only a refutation with the standard axioms counts", not ok[1] and ok[2] and not ok[3])
+    local failed = M.read_confirm("x.lean:3:1: error: unsolved goals\n'X.centilean_refute_1' does not depend on any axioms\n", 1)
+    check("a confirmation run with a Lean error cannot report a refutation", not failed[1])
     -- A whole attack with a fake Lean: the first instance is false and Lean confirms it.
     local calls = {}
     local fake = function(phase, text)
