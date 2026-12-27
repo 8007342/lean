@@ -576,3 +576,32 @@ I read each page before its brief. The pages and the briefs agree. The live pict
 - `ns-energy-cancellation` (2371 to 2374): three patches with the same area and 46 equal petals each; length over width is 1, 2.25 and 5.52. The caption must not say that a real stream keeps its energy: friction takes some away.
 
 Each hand that holds a thing is in the layer.
+
+## 27 December 2026: the descriptions (`alt`) of the 20 `ns-` pictures in `choices.json` (host `memo`)
+
+Read from `dev` at `f0e7b64b3`. I looked at each recommended picture in full size, and at each second candidate in half size. `choices.json` is not changed.
+
+**Wrong, please change:**
+
+- `ns-plane-global`: the robot stands in the boat, it does not sit (both candidates). "The small robot stands there in a little boat."
+- `ns-space-short-time`: the robot does not watch the ribbon. It looks at the viewer and holds a small glass dropper (both candidates). "…, and the small robot stands on the other side with a glass dropper."
+- `ns-plane-max-spin`: "a little below the line" is not what one sees. The top of the glass tube is a little below the line. The red column ends far below it, lower than the slate (both candidates).
+  "…, and the red column of the thermometer stays below the line."
+- `ns-space-frictionless-short`: the large globe stands on the table, and in candidate 1 the axolotl does not hold it: one hand is free and the other is hidden. "The pink axolotl stands behind the large one." The robot also holds a round teal thing that the text leaves out.
+- `ns-plane-friction-to-zero`: the third thing is a flat sheet of pale glass without a rim, not a tray. The two lines on the paper begin together and part a little towards the end; they do not nearly cover each other there.
+  "Two long trays and a sheet of glass lie side by side: dark syrup, golden oil and clear glass. … tracing paper with two lines that begin together and end a little apart." The robot with the oil can is missing in the text.
+
+**Right, but could be clearer:**
+
+- `ns-mirror-walls`: "clear water" can be read as "transparent", but the water is dark. "Between them lies a strip of water without petals." The robot with a bowl of petals is not mentioned.
+- `ns-film-backwards`: the strip shows three pictures of a wave, not only three waves. "a strip of film with three pictures of the wave".
+- `ns-space-helicity`: the axolotl also holds a magnifying glass.
+- `ns-space-spin`: the ribbon is tied to a stick in the hand of the axolotl. "and the pink axolotl holds a stick with a ribbon that streams in the wind".
+- `ns-ladyzhenskaya`: the robot pats the mound with a small trowel, and only a few lines in the sand are raked.
+
+**Right as they are:** `ns-enstrophy-plane`, `ns-plane-frictionless`, `ns-space-continuation`, `ns-space-slow`, `ns-comes-to-rest`, `ns-space-certificate`, `ns-friction-arrow`, `ns-spin-grows-smooth`, `ns-space-same-height`.
+
+**Two faults in the paintings, seen on the way:**
+
+- `ns-plane-max-spin`, candidate 2 (recommended): the red patch has a ragged edge with a point on the right, and the red column fills only the left half of the tube. Candidate 1 has a clean patch and a full column, so I would recommend candidate 1.
+- `ns-ladyzhenskaya`, candidate 1 (recommended): the edge of the low mound has small notches near the rake, and the tall mound has a small bite below the trowel. Both come from the cut-outs in the layer.
