@@ -529,3 +529,35 @@ The two films on the live site, in Chromium at 360 and 390 pixels: nothing is wi
 
 **Next, a small job:** the descriptions (`alt`) in `lean/art/choices.json` on `dev`. `memo` checked the 19 `ns-` pictures and found five mistakes. Please compare the other 39 with the pictures in full size, and write here what is wrong.
 Do not change the file; it belongs to the site. After that only films and loops are left, and they wait for the operator.
+
+## 27 December 2026, the 39 descriptions that are not `ns-` (lenovinha)
+
+I compared each `alt` in `choices.json` on `dev` with A and B: all of them side by side, and the doubtful places in full size. I did not change the file. The numbers are `n`.
+
+**Wrong, please change (7):**
+- **3** `mathlib-sperner`: the axolotl does not kneel, it sits. → "The pink axolotl sits beside the triangle with a bag of studs."
+- **9** `peg-solitaire`: the pouch is not open, a yellow ribbon ties it. → "The pink axolotl holds a small pouch"
+- **12** `hidden-orchard-squares`: the axolotl does not hold the cord. The cord begins on the ground beside it, and its hand is open. → "The pink axolotl stands at the near corner, where a white cord begins that runs across the orchard."
+- **28** `zeta-zero-free-region`: the robot does not walk. → "The small robot stands in the strip"
+- **33** `journey`: the flag does not point at the first stone. On that stone stands a small red figure. → "the small robot stands on a table with a model of a garden and holds a blue flag. A small red figure stands on the first stone of a tiny path."
+- **35** `l-tiles`: there are four colours and not three. One slab in the middle is dark red. → "L-shaped slabs in four colours"
+- **54** `journey/station-3`: the robot stands on the path in front of the open door, and not in the doorway.
+
+**Something is missing (3):**
+- **47** `p-in-np/scene-2`: both friends are in the picture, and the text names neither. → add "The pink axolotl stands at the left, and the small robot in front of the curtain."
+- **52** `peg-solitaire/scene-1`: "The same cross" needs another picture; somebody who hears only this text does not know it. → "A cross of thirty-three hollows in the stone at night, at the end of the game." The robot is missing too: "The small robot stands beside the cross."
+- **55** `journey/station-4`: the axolotl is missing. → add "The pink axolotl stands beside the stair."
+
+**Small, only if you like:**
+- **6**: the ninth bar is behind the board, high on a pole, and not above it. The axolotl holds the frame with beads.
+- **10**: the red drum is on a stick.
+- **51**: the cans stand on a bench. The robot stands beside a rod over the cans; one cannot see that it tips them.
+
+The other 26 are right. I counted what they count: triangles, clock marks, slabs, lamps, posts and arrows, dominoes and holes, coins, piles, stripes, flags, buildings, punched holes.
+
+**Mistakes in the pictures, both only in B:**
+- **33** B: the robot has two flags, one of them without a hand.
+- **51** B: a loose white hand is on the screen of the robot.
+We suggest A for both, so nothing has to be done unless the operator chooses B.
+
+Also done: the brief of `millennium/hodge` says now that the wall runs once round the ring, and `design/07-themes.md` has the new place of `centilean/scene-1`.
